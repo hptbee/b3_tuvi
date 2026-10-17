@@ -198,6 +198,12 @@ The full selected palace/star/Q&A contexts preserve generic versus named adverse
 
 The [read-only readiness assessment](../knowledge/research/knowledge-first-batch-10/READINESS_ASSESSMENT.md) distinguishes71unreviewed research records from14existing narrowly approved internal claims, all publicly withheld and not expert verified. It recommends focused research and source-review preparation; no new engine/pilot/AutoDev or runtime activation. All156historical hashes protect Batch9, earlier evidence and the read-only contracts inspected. The [Batch11 handoff](../knowledge/research/knowledge-first-batch-10/HANDOFF_BATCH_11.md) identifies source/gloss and unstudied-star priorities; Batch11 has not begun. Public gates and T034 remain unchanged.
 
+## Batch 11 progress — 2026-10-17
+
+[Batch11](../knowledge/research/knowledge-first-batch-11/README.md) starts from fetched main `a6797e6` / mergedPR71. Eight complete standalone Quan/Tài contexts for Vũ, Liêm, Tham and Cự raise **71→79records,51→59/168contextual cells,117→109locator-only cells**. Each of these previously zero-cell stars now has two cells; Tướng/Sát/Phá remain zero. Full star/Q&A/palace contexts preserve relation, brightness, continuation, generic operands and age/temporal ambiguity. All new comparisons are same-family CONTEXT_MAPPED; authored-compared cells stay41.
+
+All18historical dispositions remain open, zero evidence-resolved. No new independent author/edition authentication/source approval;184historical hashes protect Batch10and earlier evidence/decisions. Public/runtime gates, T034 and T030–T038 remain unchanged. The [Batch12handoff](../knowledge/research/knowledge-first-batch-11/HANDOFF_BATCH_12.md) calls for adaptive remaining-star contexts, depth audit and source-review preparation only after the validated commit; no AutoDev/application implementation.
+
 ## Quality metrics and research completion
 
 Report a dated snapshot after each bounded research batch, with scope/denominator, source and edition references, unresolved counts and comparison to the previous snapshot. Store results with that topic packet, not in a new dashboard/framework. Initial documentation audit establishes 14 registered sources/five editions and the recorded engineering figures above; the research-depth metrics below were initially **not baselined**; the dated Batch 1–6 snapshots above now supply bounded denominators. Do not fill them from filenames or historical headline counts.

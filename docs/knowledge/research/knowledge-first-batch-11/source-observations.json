@@ -1,0 +1,90 @@
+{
+  "batchId": "KR-B11-20261017",
+  "pinnedCommit": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+  "freshlyReadExcerpts": [
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-11/qa-vu_khuc-excerpt.txt",
+      "sha256": "24208b1dd0e89e506a59d963979569def85c81e04b96c59ae98517ff52ead2f0",
+      "extractionLines": [
+        106,
+        110
+      ],
+      "upstream": {
+        "sourcePath": "docs/zh_TW/learn/ancientBook-qa.html",
+        "gitBlob": "a0f07762f10dd291aa6f049f841a1c0c937e1adb",
+        "sha256": "4dd127acf974b07c4c74c7fe6720575ed046a9fd24e5c163f0fc74ecf2d2846a",
+        "scratchText": "/tmp/research-9-10/ancientBook-qa.txt",
+        "meaning": "Fresh read of same pinned digital family, not print authentication or independent authorship"
+      },
+      "extractionMethodRef": "docs/knowledge/research/knowledge-first-batch-9/source-observations.json",
+      "meaning": "Fresh direct reading from locally retained pinned Git artifact, not a new independent author or external acquisition"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-11/qa-liem_trinh-excerpt.txt",
+      "sha256": "a1f7d6123d4f72973ca9d0974ff3370757d8319620c2d0fa2123473b48fbcf6f",
+      "extractionLines": [
+        116,
+        120
+      ],
+      "upstream": {
+        "sourcePath": "docs/zh_TW/learn/ancientBook-qa.html",
+        "gitBlob": "a0f07762f10dd291aa6f049f841a1c0c937e1adb",
+        "sha256": "4dd127acf974b07c4c74c7fe6720575ed046a9fd24e5c163f0fc74ecf2d2846a",
+        "scratchText": "/tmp/research-9-10/ancientBook-qa.txt",
+        "meaning": "Fresh read of same pinned digital family, not print authentication or independent authorship"
+      },
+      "extractionMethodRef": "docs/knowledge/research/knowledge-first-batch-9/source-observations.json",
+      "meaning": "Fresh direct reading from locally retained pinned Git artifact, not a new independent author or external acquisition"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt",
+      "sha256": "cbfdd890129bf32c0ba913c44eae34a657824f0354efbf5774ca233589f7e52d",
+      "extractionLines": [
+        134,
+        138
+      ],
+      "upstream": {
+        "sourcePath": "docs/zh_TW/learn/ancientBook-qa.html",
+        "gitBlob": "a0f07762f10dd291aa6f049f841a1c0c937e1adb",
+        "sha256": "4dd127acf974b07c4c74c7fe6720575ed046a9fd24e5c163f0fc74ecf2d2846a",
+        "scratchText": "/tmp/research-9-10/ancientBook-qa.txt",
+        "meaning": "Fresh read of same pinned digital family, not print authentication or independent authorship"
+      },
+      "extractionMethodRef": "docs/knowledge/research/knowledge-first-batch-9/source-observations.json",
+      "meaning": "Fresh direct reading from locally retained pinned Git artifact, not a new independent author or external acquisition"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-11/qa-cu_mon-excerpt.txt",
+      "sha256": "4c503875b071325bc67685b88b38bc166796b03c5456542060d4b1bbb0c2716c",
+      "extractionLines": [
+        139,
+        143
+      ],
+      "upstream": {
+        "sourcePath": "docs/zh_TW/learn/ancientBook-qa.html",
+        "gitBlob": "a0f07762f10dd291aa6f049f841a1c0c937e1adb",
+        "sha256": "4dd127acf974b07c4c74c7fe6720575ed046a9fd24e5c163f0fc74ecf2d2846a",
+        "scratchText": "/tmp/research-9-10/ancientBook-qa.txt",
+        "meaning": "Fresh read of same pinned digital family, not print authentication or independent authorship"
+      },
+      "extractionMethodRef": "docs/knowledge/research/knowledge-first-batch-9/source-observations.json",
+      "meaning": "Fresh direct reading from locally retained pinned Git artifact, not a new independent author or external acquisition"
+    }
+  ],
+  "newExternalRequests": 0,
+  "newIndependentAuthoredWitnesses": 0,
+  "newlyAuthenticatedEditions": 0,
+  "readingScope": "Direct full retained palace/star/Q&A reading, same source family only",
+  "editionIdentity": "No new print/folio/year/catalogue authentication; page and edition fields are null where unestablished",
+  "accessBlockersRef": "docs/knowledge/research/knowledge-first-batch-9/source-observations.json",
+  "continuedBlockers": {
+    "viPha": "B8D15–17 unchanged; no exact print/gloss resolving reciprocal conditions",
+    "amMui": "B10D18 unchanged; no identified print/gloss for利益versus陷",
+    "genericOperands": "空/耗/空劫/空亡/四殺 require exact clause-specific definitions, not substitution",
+    "quanshuPrint": "Official catalogue/scan access previously denied; no new route or artefact identity",
+    "hamSo": "V2179 is a web locator, no printed page; no new original body acquired",
+    "assistant": "No new exact independent Cơ–Lương/Mệnh,Tả–Hữu,Vi/Phụ beneficiary witness; Wang898/909 not reverified"
+  },
+  "retryPolicy": "No changed retrieval route/print lead identified; previously failed requests not repeated",
+  "rights": "Only bounded classical extracts and original research notes; modern originals unavailable/rights unresolved"
+}
