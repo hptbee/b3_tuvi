@@ -16,6 +16,7 @@ export const unitTests = [
     'test/combinationMatch.test.mjs',
     'test/palaceRelation.test.mjs',
     'test/normalizeChart.test.mjs',
+    'test/aliasParity.test.mjs',
     'test/ruleEngine.test.mjs',
     'test/provenance.test.mjs',
     'test/knowledgeValidate.test.mjs',

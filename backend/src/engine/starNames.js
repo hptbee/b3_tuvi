@@ -1,8 +1,16 @@
-/** Strip brightness marks like (M), (H), (Đ). */
+// Shared spelling aliases only; historical identity disputes are not aliases.
+const NAME_ALIASES = {
+    'Hỏa tinh': 'Hỏa Tinh',
+    'Linh tinh': 'Linh Tinh',
+    'Tả Phụ': 'Tả Phù'
+};
+
+/** Strip brightness suffixes and canonicalize supported spellings; callers keep raw text. */
 export function cleanStarName(star) {
     if (!star) return '';
     const name = typeof star === 'string' ? star : (star.name || '');
-    return name.replace(/\s*\([^)]*\)\s*$/g, '').trim();
+    const cleaned = name.replace(/\s*\([^)]*\)\s*$/g, '').trim();
+    return Object.hasOwn(NAME_ALIASES, cleaned) ? NAME_ALIASES[cleaned] : cleaned;
 }
 
 export function wrapIndex(i) {

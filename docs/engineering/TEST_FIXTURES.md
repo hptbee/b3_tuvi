@@ -30,6 +30,7 @@ Không có file expert-verified golden. Chưa có lá số nào được một c
 Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ vọng là hành vi hiện tại của repo, không phải bản đã thẩm định sách.
 
 - `engine.test.mjs`
+- `aliasParity.test.mjs`: engineering regression using a real natal placement plus synthetic spelling, brightness and missing/wrong-placement mutations; not expert source verification.
 - `normalizeChart.test.mjs`
 - `ruleEngine.test.mjs`
 - `interpretationBinding.test.mjs`: existing interpretation evidence binding and unreviewed-clone regressions; no new source approval or expert verification.
