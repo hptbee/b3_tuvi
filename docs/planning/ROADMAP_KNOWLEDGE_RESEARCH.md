@@ -269,3 +269,7 @@ The 104 comparison objects remain distinct from the 41 historically authored-com
 ## Batch 21 — evidence-first checkpoint
 
 [Focused Đồng textual research and blocker matrix](../knowledge/research/knowledge-first-batch-21/README.md) concludes **NO_MATERIAL_EVIDENCE_GAIN**. A newly read raw Markdown pin repeats the same unresolved Quan and Canh-branch strings; general modern prose is not independent exact-configuration evidence. B19D19/B19D20 remain open, no candidate qualifies. Canonical index unchanged:109records/89contextual/104comparisonobjects/20open/0resolved; all source/runtime/public gates preserved. Next task is an identified complete Quanpage and exact authored gloss, not automatic coverage expansion.
+
+## Coverage expansion — Batch 22
+
+[Validated research checkpoint](../knowledge/research/knowledge-first-batch-22/README.md): 117 records /97 contextual /71 locator-only; +8 complete contexts. Same-family comparison only; 20 open/0 resolved, no new approvals. Current coverage instruction defers independent source discovery without resolving its blockers.
