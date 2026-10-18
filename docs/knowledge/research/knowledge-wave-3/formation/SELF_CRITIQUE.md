@@ -70,3 +70,9 @@ These were applied where they change an entry: combo_23, 31, 35, 36, 49 and 57, 
 - Triage: RUNTIME_DEVIATES 19 → 17 (combo_20-o2 and combo_30-o2 moved); SOURCE_VARIANT 78 → 80. Priorities unchanged (P1 58, P2 85, P3 24).
 - Runtime predicate class: EXACT_NAMED 16 → 15 and SOURCE_VARIANT 23 → 24 (combo_38).
 - Spec totals unchanged (45; 7 PARTIAL).
+
+## Final fix round (A7)
+
+- Knob citations now use Agent B's knob names instead of numbers, because B inserted a knob and the numbers shifted.
+- HIGH_IMPACT_CONFLICTS and README item 15 no longer call the 天馬, 祿存 stem-list and Tả/Hữu placements "全書". B scopes them QING_WS2_ONLY; only Kình/Đà = Lộc Tồn ±1 and the hour 空/劫 have Ming (AI) and Qing witnesses. The results for combo_17, 19 and 41 that depend on Thiên Mã or the 祿存 stem list now say they rest on the Qing WS2 table.
+- The combo_41 wording "narrow … but do not settle" is unchanged. No git command was run.

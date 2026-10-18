@@ -49,21 +49,21 @@ Positions after Agent B's packet (`../supporting/`, commit 9ed09d1) and the Lead
 
 | # | Item | Formations | B record | Witnesses | Position |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 四殺 = 羊陀火鈴, with 劫空 outside | 49; exclusions of 01, 11, 19, 20, 34, 40, 43, 54 | PROFILE_COMPATIBILITY knob 24 | Q (WS3:302, WS1:247); M-AI (D:23); T1 p.89 (B: T1 rosters inconsistent) | AGREE_WITH_B on the 全書 roster. STILL_DEPENDENT for the generic 殺 in 無殺 clauses (01, 11, 20, 40, 43, 54), which may be wider than 四殺. |
+| 1 | 四殺 = 羊陀火鈴, with 劫空 outside | 49; exclusions of 01, 11, 19, 20, 34, 40, 43, 54 | PROFILE_COMPATIBILITY knob 「四殺 roster」 | Q (WS3:302, WS1:247); M-AI (D:23); T1 p.89 (B: T1 rosters inconsistent) | AGREE_WITH_B on the 全書 roster. STILL_DEPENDENT for the generic 殺 in 無殺 clauses (01, 11, 20, 40, 43, 54), which may be wider than 四殺. |
 | 2 | 全書 天空 = the hour star = runtime Địa Không; Thiên Không (Thái Tuế + 1) is T1/iztro only | 23, 31, 57, 63; 兩重華蓋 (17) | SUPPORTING_STAR_SEMANTICS tiankong_hour, tiankong_year; HW3-B-02, HW3-B-09 | Q (WS2 L88–90); M-AI (K:61–63) | AGREE_WITH_B, still subject to HW3-B-02. combo_23: the formulaV1 空 operand is then right, and only its added Địa Kiếp is unsupported. combo_57: the formulaV1 operands are then the 全書 ones. |
 | 3 | 半天折翅 = 劫空 both in 命 | 31 | SUPPORTING_STAR_SEMANTICS dijie; HW3-B-08 | M-AI (G:40 names 天空 坐守 with hour examples; shisi A/B:15 says 劫空俱在命; A and B are two AI reads of one passage) | AGREE_WITH_B. The G:40 hour examples are the hours at which the hour 空 and 劫 both fall in Mệnh (Tỵ/Hợi), so the two Ming loci agree. |
 | 4 | combo_57 flank possible only for Mệnh 亥/巳; the 卷五 example contradicts the book's own placement example | 57 | SUPPORTING_STAR_SEMANTICS dijie / tiankong_hour | Q + M-AI | AGREE_WITH_B (counts.mjs gives the same result). |
-| 5 | 祿馬交馳: same palace in the 全書, opposite palace in T1 | 19 | PROFILE_COMPATIBILITY knob 22 | Q (WS1:419); M-AI (C:86); T1 p.42 | AGREE_WITH_B. |
-| 6 | 庚 Khôi/Việt = 丑/未 (= runtime); T1 午/寅 | 35, 59 | PROFILE_COMPATIBILITY knob 3 | **Q only (WS2)**: QING_WS2_ONLY; the Ming frames are untranscribed | AGREE_WITH_B, recorded as QING_WS2_ONLY, not as 全書. The stem reach of combo_35 holds for the WS2/runtime table. |
+| 5 | 祿馬交馳: same palace in the 全書, opposite palace in T1 | 19 | PROFILE_COMPATIBILITY knob 「祿馬交馳 geometry」 | Q (WS1:419); M-AI (C:86); T1 p.42 | AGREE_WITH_B. |
+| 6 | 庚 Khôi/Việt = 丑/未 (= runtime); T1 午/寅 | 35, 59 | PROFILE_COMPATIBILITY knob 「天魁/天鉞, 庚 stem」 | **Q only (WS2)**: QING_WS2_ONLY; the Ming frames are untranscribed | AGREE_WITH_B, recorded as QING_WS2_ONLY, not as 全書. The stem reach of combo_35 holds for the WS2/runtime table. |
 | 7 | 魁鉞 flank only 辰/戌 | (35 related; 夾貴) | being re-qualified by B (WS2 L52 丙丁猪狗 vs M-AI F:30) | Q vs M-AI | STILL_DEPENDENT. Track A states no 魁鉞-flank result. |
 | 8 | 左右同宮 only at 丑 (month 10) / 未 (month 4); the 辰戌 cases are opposite-palace; the Ming note is consistent and the Qing note garbled | 36 | SUPPORTING_STAR_SEMANTICS.md:29; HW3-B-05 | M-AI (E:170); Q (WS3:582) | AGREE_WITH_B. B's packet cites both HW3-B-05 and HW3-B-09 for this note (SUPPORTING_STAR_SEMANTICS.md:111); Track A cites HW3-B-05, whose frame matches. |
-| 9 | Hỏa/Linh start and counting direction | 13, 14 | PROFILE_COMPATIBILITY knobs 6–7 (CONFLICT) | no source read states the 全書 direction | STILL_DEPENDENT. |
-| 10 | 截路空亡 / 旬空; 正 vs 傍 Triệt | 19, 26, 45 | PROFILE_COMPATIBILITY knobs 10–11, 23 | Q (WS2); M-AI (C f55 R) | AGREE_WITH_B on the placements. STILL_DEPENDENT on 正/傍 and on what 空亡 means in combo_45. |
+| 9 | Hỏa/Linh start and counting direction | 13, 14 | PROFILE_COMPATIBILITY knobs 「火星/鈴星 start, 亥卯未 years」 and 「火星/鈴星 counting direction」 (CONFLICT) | no source read states the 全書 direction | STILL_DEPENDENT. |
+| 10 | 截路空亡 / 旬空; 正 vs 傍 Triệt | 19, 26, 45 | PROFILE_COMPATIBILITY knobs 「截路空亡 (Triệt) pairs」, 「旬中空亡 (Tuần)」 and 「馬 + 空亡」 | Q (WS2); M-AI (C f55 R) | AGREE_WITH_B on the placements. STILL_DEPENDENT on 正/傍 and on what 空亡 means in combo_45. |
 | 11 | 刑 / 忌 per clause; 天刑 placement | 22, 29, 48 | SUPPORTING_STAR_SEMANTICS tianxing | Q; M-AI | STILL_DEPENDENT. Track A keeps one record per clause. |
 | 12 | Tứ Hóa variants (庚, 壬) | 15, 16, 18, 33, 43, 44 | TU_HOA_VARIANT_MATRIX | M-AI vs Q vs T1 | STILL_DEPENDENT (HW-01). |
 | 13 | Brightness: Cự Môn 陷, Thiên Cơ, 反背 lists | 30, 47, 49 | BRIGHTNESS_PROVENANCE | Q; M-AI | STILL_DEPENDENT. |
 | 14 | 耗 identity (文耗) | 56 | SUPPORTING_STAR_SEMANTICS dahao / xiaohao | Q; M-AI | STILL_DEPENDENT. |
-| 15 | Wave 2's "no 全書 placement rule" claims for 天空/地劫, 火鈴, 昌曲, 魁鉞 and 旬空 are wrong | all | SUPPORTING_STAR_SEMANTICS.md §1 | Q (WS2 L36–219); M-AI (K) | AGREE_WITH_B. No Track A entry relied on those claims. The placement model in counts.mjs uses the Lộc Tồn ±1 and month/hour rules that B lists as shared by WS2 and the runtime (knobs 2 and 5). |
+| 15 | Wave 2's "no 全書 placement rule" claims for 天空/地劫, 火鈴, 昌曲, 魁鉞 and 旬空 are wrong | all | SUPPORTING_STAR_SEMANTICS.md §1 | Q (WS2 L36–219); M-AI (K) | AGREE_WITH_B. No Track A entry relied on those claims. The placement model in counts.mjs uses rules that B records as equal to the runtime, with these witness scopes: Kình/Đà = Lộc Tồn ±1 in Ming and Qing; the 天馬 triad, the 祿存 stem list and Tả/Hữu by month QING_WS2_ONLY (knobs 「天馬, 祿存, 擎羊/陀羅 placement」 and 「左輔/右弼 placement (month)」); the hour-placed 空/劫 in Ming (AI) and Qing. |
 
 There are no DISAGREE positions.
 

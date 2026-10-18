@@ -62,6 +62,6 @@ Track A, knowledge wave 3. The full records are in [PREDICATE_SPECIFICATIONS.jso
 - **PS-A-29 (combo_38).** Equal to the formulaV1 default for Mệnh. The adverse same-palace case is recorded as `relatedAdverse`, not as a predicate.
 - **PS-A-32 / PS-A-33 (combo_41).** 擎羊入廟 and the 太微賦註解 Ngọ pattern are two formations. 遇吉 and 化吉 are open candidates. In PS-A-33 the relation of 天同貪狼 is unstated in C:109, and Đồng and Tham never share a palace.
 - **PS-A-35 (combo_48).** Only the 定貴局 same-palace form is specified. The 太微賦註解 羊貞夾 flank is impossible as a literal flank.
-- **PS-A-36 (combo_49).** Relation and quantifier are both open: candidates A (tam phương, all), B (tam phương, any), C (same palace, any); same palace for all four is impossible. Operand set 羊陀火鈴 (WS3:302; Agent B knob 24).
+- **PS-A-36 (combo_49).** Relation and quantifier are both open: candidates A (tam phương, all), B (tam phương, any), C (same palace, any); same palace for all four is impossible. Operand set 羊陀火鈴 (WS3:302; Agent B knob 「四殺 roster」).
 - **PS-A-40 (combo_58).** Without one of the qualifier candidates, the predicate equals "Lộc Tồn in Mệnh".
 - **Birth time.** PS-A-07, PS-A-08 and PS-A-42 carry a day/night condition (合局). Its boundary definition is a dependency on Agent C.
