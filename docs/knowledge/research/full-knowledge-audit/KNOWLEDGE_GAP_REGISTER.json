@@ -1,0 +1,1868 @@
+{
+ "registerId": "full-knowledge-audit-gap-register",
+ "phase": "CP1-detection",
+ "baseline": "5c4000b (origin/main)",
+ "generatedAt": "2026-10-18",
+ "classificationValues": [
+  "COMPLETE_NOW",
+  "STANDARDIZE_NOW",
+  "RESEARCH_FURTHER",
+  "EXPERT_VERIFICATION_REQUIRED",
+  "ACCESS_OR_RIGHTS_BLOCKED",
+  "CODEX_HANDOFF",
+  "NOT_APPLICABLE"
+ ],
+ "formationAuditClassValues": [
+  "EXACT_SOURCE_DEFINITION",
+  "PARTIAL_SOURCE_DEFINITION",
+  "SOURCE_VARIANT",
+  "NAME_OR_ALIAS_AMBIGUITY",
+  "CONDITION_AMBIGUITY",
+  "CONTRADICTORY_DEFINITIONS",
+  "NO_DIRECT_PASSAGE",
+  "DEPENDENT_SOURCE_ONLY",
+  "UNVERIFIED_FORMATION_IDENTITY"
+ ],
+ "rules": [
+  "This register changes no record, disposition, claim, decision, index or runtime file.",
+  "completionStatus describes research evidence only. It never means a cell, disposition or claim changed state.",
+  "Owner Claude = research and documentation; Codex = engineering and registry changes; human = expert or access tasks."
+ ],
+ "counts": {
+  "total": 94,
+  "byDomain": {
+   "major-star-palace": 6,
+   "supporting-stars": 3,
+   "formation": 41,
+   "interpretation-method": 4,
+   "temporal": 8,
+   "dispute": 20,
+   "source-edition": 8,
+   "terminology": 4
+  },
+  "byClassification": {
+   "NOT_APPLICABLE": 4,
+   "EXPERT_VERIFICATION_REQUIRED": 18,
+   "RESEARCH_FURTHER": 6,
+   "STANDARDIZE_NOW": 7,
+   "COMPLETE_NOW": 42,
+   "ACCESS_OR_RIGHTS_BLOCKED": 14,
+   "CODEX_HANDOFF": 3
+  },
+  "byOwner": {
+   "Claude": 59,
+   "human": 32,
+   "Codex": 3
+  },
+  "byCompletionStatus": {
+   "DETECTED": 94
+  }
+ },
+ "gaps": [
+  {
+   "id": "FKA-MAJ-001",
+   "domain": "major-star-palace",
+   "target": "that_sat × tai_bach",
+   "description": "LOCATOR_ONLY cell (Batch 30 cell-maturity: \"never filled by a cohost mention\"). No contextual Quanshu-profile entry exists.",
+   "currentEvidence": "W2 lacks an own entry; Batch 30 recorded the locator only.",
+   "locators": [
+    "docs/knowledge/research/knowledge-first-batch-30/cell-maturity.json",
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt (財帛)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A Quanshu-profile own entry for this star in this palace.",
+   "dependency": "Coverage contract: only an own entry from the profile witness may fill the cell.",
+   "classification": "NOT_APPLICABLE",
+   "nextAction": "Check W1 and V1 for an own entry; check T1 for a separate-profile entry.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-MAJ-002",
+   "domain": "major-star-palace",
+   "target": "that_sat × dien_trach",
+   "description": "LOCATOR_ONLY cell (Batch 30 cell-maturity: \"never filled by a cohost mention\"). No contextual Quanshu-profile entry exists.",
+   "currentEvidence": "W2 lacks an own entry; Batch 30 recorded the locator only.",
+   "locators": [
+    "docs/knowledge/research/knowledge-first-batch-30/cell-maturity.json",
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt (田宅)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A Quanshu-profile own entry for this star in this palace.",
+   "dependency": "Coverage contract: only an own entry from the profile witness may fill the cell.",
+   "classification": "NOT_APPLICABLE",
+   "nextAction": "Check W1 and V1 for an own entry; check T1 for a separate-profile entry.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-MAJ-003",
+   "domain": "major-star-palace",
+   "target": "tham_lang × tat_ach",
+   "description": "LOCATOR_ONLY cell (Batch 30 cell-maturity: \"never filled by a cohost mention\"). No contextual Quanshu-profile entry exists.",
+   "currentEvidence": "W2 lacks an own entry; Batch 30 recorded the locator only.",
+   "locators": [
+    "docs/knowledge/research/knowledge-first-batch-30/cell-maturity.json",
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt (疾厄)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A Quanshu-profile own entry for this star in this palace.",
+   "dependency": "Coverage contract: only an own entry from the profile witness may fill the cell.",
+   "classification": "NOT_APPLICABLE",
+   "nextAction": "Check W1 and V1 for an own entry; check T1 for a separate-profile entry.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-MAJ-004",
+   "domain": "major-star-palace",
+   "target": "41 compared cells with partial/disputed comparisons",
+   "description": "Cells compared across witnesses still carry PARTIAL or disputed comparison states.",
+   "currentEvidence": "Batch 36 COVERAGE.md: 41 compared cells, 7 with conflicting research status, 20 with contradiction flags.",
+   "locators": [
+    "docs/knowledge/research/knowledge-first-batch-36/COVERAGE.md",
+    "docs/knowledge/research/KNOWLEDGE_RECORD_INDEX.json#metrics"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "Identified printed pages for both readings, or a human paleographic reading of W1.",
+   "dependency": "FKA-SRC-002 (W1 registration) and human review.",
+   "classification": "EXPERT_VERIFICATION_REQUIRED",
+   "nextAction": "Prioritise the 20 contradiction-flagged cells that coincide with open dispositions.",
+   "owner": "human",
+   "relatedDecisions": [
+    "B4D01–B19D20"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-MAJ-005",
+   "domain": "major-star-palace",
+   "target": "W1 readings (Ming print) are AI-only",
+   "description": "Every W1 reading in B3 comes from AI visual reads, with no human paleographic check.",
+   "currentEvidence": "31+2 regions in independent-source-research-claude and vietnamese-source-verification, plus frames 11 and 13 read in this audit.",
+   "locators": [
+    "docs/knowledge/research/vietnamese-source-verification/HANDOFF_TO_CODEX.md#c-independent-verification-steps"
+   ],
+   "severity": "HIGH",
+   "missingEvidence": "A human reading of the cited regions (使/便, 太/大, 繈/襁 and the absence checks).",
+   "dependency": "none",
+   "classification": "EXPERT_VERIFICATION_REQUIRED",
+   "nextAction": "HQ-01 in HUMAN_EXPERT_REVIEW_QUEUE.md.",
+   "owner": "human",
+   "relatedDecisions": [
+    "B4D09",
+    "B8D17",
+    "B19D19",
+    "B19D20"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-MAJ-006",
+   "domain": "major-star-palace",
+   "target": "W1 財帛 entry order and wording (new observation)",
+   "description": "W1 冊2 frame 11 puts 天梁 before 天相 in 財帛 (W2 has 天相 first) and appears to read 發財不少 where W2 has 發財不多.",
+   "currentEvidence": "Single AI read in this audit.",
+   "locators": [
+    "NAJ 內閣文庫 子060-0001 冊2 frame 11",
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:648–650"
+   ],
+   "severity": "LOW",
+   "missingEvidence": "Human reading; the effect on records KR*-TB-LUONG / KR*-TB-TUONG.",
+   "dependency": "FKA-MAJ-005",
+   "classification": "EXPERT_VERIFICATION_REQUIRED",
+   "nextAction": "Add to the human re-read list (HQ-01).",
+   "owner": "human",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-SUP-001",
+   "domain": "supporting-stars",
+   "target": "Palace entries of supporting stars (文昌 文曲 左輔 右弼 祿存 擎羊 陀羅 火星 鈴星 魁鉞)",
+   "description": "The research corpus indexes only 14 major stars × 12 palaces (168 cells). W2 and V1 contain own palace entries for supporting stars, but no records exist for them.",
+   "currentEvidence": "derived-juan2.txt has supporting-star lines in every palace section (e.g. 財帛 653–662). V1 palace sections list Văn Xương, Lộc Tồn, Kình, Đà, Hỏa, Linh, Khôi Việt.",
+   "locators": [
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+    "docs/knowledge/research/KNOWLEDGE_RECORD_INDEX.json#cells"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "Records and a coverage contract for supporting-star cells.",
+   "dependency": "A coverage-contract decision (does the 168-cell index extend?), which is index policy.",
+   "classification": "RESEARCH_FURTHER",
+   "nextAction": "Draft a supporting-star coverage proposal (NEXT_RESEARCH_PRIORITIES R3). Do not add records without an index-policy decision.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-SUP-002",
+   "domain": "supporting-stars",
+   "target": "Brightness (miếu/hãm) of supporting stars",
+   "description": "The runtime starStatus table covers 22 stars (14 major, Xương, Khúc, Mã, Lộc Tồn, four Hóa). Kình, Đà, Hỏa, Linh, Tả, Hữu, Khôi, Việt, Không and Kiếp have no source-traced brightness in the research corpus.",
+   "currentEvidence": "backend/src/data/starStatus.json (read-only observation). V1 star Q&A lists brightness for some of these stars.",
+   "locators": [
+    "backend/src/data/starStatus.json",
+    "V1 p.29–58 (star Q&A)"
+   ],
+   "severity": "LOW",
+   "missingEvidence": "A source-traced brightness table per star with witness comparison.",
+   "dependency": "FKA-SRC-003 (V1 registration)",
+   "classification": "RESEARCH_FURTHER",
+   "nextAction": "NEXT_RESEARCH_PRIORITIES R4.",
+   "owner": "Claude",
+   "relatedDecisions": [
+    "B4D03",
+    "B4D08",
+    "B10D18"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-SUP-003",
+   "domain": "supporting-stars",
+   "target": "Kình–Đà flank equals a Lộc Tồn position",
+   "description": "Kình Dương is always one palace after Lộc Tồn and Đà La one palace before. Every \"Kình Đà giáp X\" condition therefore equals \"Lộc Tồn in X\". Kình never falls at Dần, Tỵ, Thân or Hợi.",
+   "currentEvidence": "Derived from the standard Lộc Tồn table (Giáp Dần, Ất Mão, Bính/Mậu Tỵ, Đinh/Kỷ Ngọ, Canh Thân, Tân Dậu, Nhâm Hợi, Quý Tý).",
+   "locators": [
+    "TERMINOLOGY_STANDARD.md §4"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "none (arithmetical); engine confirmation is Codex's.",
+   "dependency": "none",
+   "classification": "STANDARDIZE_NOW",
+   "nextAction": "Document it; Codex confirms against the engine.",
+   "owner": "Claude",
+   "relatedDecisions": [
+    "combo_24",
+    "combo_29",
+    "combo_58"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-02",
+   "domain": "formation",
+   "target": "combo_02 Tử Phủ Vũ Tướng",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Tử, Phủ, Vũ, Tướng hội chiếu ở Mệnh–Tài–Quan.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_02",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-04",
+   "domain": "formation",
+   "target": "combo_04 Sát Phá Tham",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Sát, Phá, Tham hội chiếu tam hợp.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_04",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-08",
+   "domain": "formation",
+   "target": "combo_08 Dương Lương Xương Lộc",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Dương, Lương, Xương, Lộc hội tụ tại Mão.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_08",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-10",
+   "domain": "formation",
+   "target": "combo_10 Nhật Chiếu Lôi Môn",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Thái Dương tọa Mệnh tại Mão.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_10",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-13",
+   "domain": "formation",
+   "target": "combo_13 Hỏa Tham",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Tham Lang với Hỏa Tinh đắc địa, đồng cung hoặc hội chiếu.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_13",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-14",
+   "domain": "formation",
+   "target": "combo_14 Linh Tham",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Tham Lang với Linh Tinh đắc địa, đồng cung hoặc hội chiếu.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_14",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-15",
+   "domain": "formation",
+   "target": "combo_15 Thạch Trung Ẩn Ngọc",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Cự Môn tọa Mệnh Tý/Ngọ + Hóa Lộc (bắt buộc).",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_15",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-16",
+   "domain": "formation",
+   "target": "combo_16 Tam Kỳ Gia Hội",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Khoa, Quyền, Lộc hội chiếu Mệnh.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_16",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-17",
+   "domain": "formation",
+   "target": "combo_17 Song Lộc Triều Viên",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Hóa Lộc và Lộc Tồn hội chiếu Mệnh.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_17",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-20",
+   "domain": "formation",
+   "target": "combo_20 Hùng Tú Triều Viên",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Liêm Trinh tọa Mệnh tại Dần/Thân.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_20",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-21",
+   "domain": "formation",
+   "target": "combo_21 Linh Xương Đà Vũ",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Linh, Xương, Đà, Vũ hội tụ tại Mệnh hoặc Hạn.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_21",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-22",
+   "domain": "formation",
+   "target": "combo_22 Hình Kỵ Giáp Ấn",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Thiên Tướng ở Mệnh bị Kình (hoặc Thiên Hình) và Hóa Kỵ giáp.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_22",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-23",
+   "domain": "formation",
+   "target": "combo_23 Mệnh Lý Phùng Không",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Địa Không/Tuần/Triệt ở Mệnh, Địa Kiếp ở Thân (hoặc ngược lại).",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_23",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-24",
+   "domain": "formation",
+   "target": "combo_24 Kình Đà Hiệp Kỵ",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Mệnh có Hóa Kỵ, bị Kình và Đà giáp.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_24",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-29",
+   "domain": "formation",
+   "target": "combo_29 Phong Lưu Thái Trượng",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Tham Lang + Đà La đồng cung tại Dần hoặc Thân.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_29",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-30",
+   "domain": "formation",
+   "target": "combo_30 Nhật Nguyệt Tàng Huy",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Thái Dương, Thái Âm đều hãm địa.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_30",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-31",
+   "domain": "formation",
+   "target": "combo_31 Bán Không Chiết Xỉ",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Sát/Tướng… ngộ Không, Kiếp ở Mệnh hoặc Hạn.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_31",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-35",
+   "domain": "formation",
+   "target": "combo_35 Thiên Ất Củng Mệnh",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Khôi, Việt tọa thủ hoặc xung chiếu Mệnh.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_35",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-37",
+   "domain": "formation",
+   "target": "combo_37 Văn Tinh Củng Mệnh",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Xương, Khúc, Hóa Khoa hội tụ tại Mệnh.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_37",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-39",
+   "domain": "formation",
+   "target": "combo_39 Thọ Tinh Nhập Miếu",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Thiên Lương đắc địa tọa Mệnh tại Ngọ.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_39",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-40",
+   "domain": "formation",
+   "target": "combo_40 Anh Tinh Nhập Miếu",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Phá Quân đắc địa tọa thủ tại Tý/Ngọ.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_40",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-42",
+   "domain": "formation",
+   "target": "combo_42 Tài Ấn Giao Trì",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Vũ Khúc + Thiên Tướng đồng cung tại Dần/Thân.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_42",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-43",
+   "domain": "formation",
+   "target": "combo_43 Giáp Đệ Đăng Khoa",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Hóa Khoa ở Mệnh, Hóa Quyền tam hợp chiếu.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_43",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-44",
+   "domain": "formation",
+   "target": "combo_44 Đế Ngộ Hung Đồ",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Tử Vi tọa Mệnh gặp nhiều sát (Kình, Hỏa…).",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_44",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-45",
+   "domain": "formation",
+   "target": "combo_45 Nhật Nguyệt Tật Ách",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Nhật, Nguyệt ở Tật Ách gặp Kỵ, sát.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_45",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-46",
+   "domain": "formation",
+   "target": "combo_46 Khúc Ám Đồng Cung",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Văn Khúc + Cự Môn đồng cung/hội chiếu.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_46",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-47",
+   "domain": "formation",
+   "target": "combo_47 Thiên Cơ Tỵ Hợi",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Thiên Cơ hãm tọa Mệnh Tỵ/Hợi ngộ sát.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_47",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-49",
+   "domain": "formation",
+   "target": "combo_49 Cự Phùng Tứ Sát",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Cự Môn cư Mệnh + Kình, Đà, Hỏa, Linh.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_49",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-50",
+   "domain": "formation",
+   "target": "combo_50 Lộ Bàng Mai Thi",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Liêm + Sát đồng cung Sửu/Mùi gặp Hóa Kỵ, Kình Đà.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_50",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-51",
+   "domain": "formation",
+   "target": "combo_51 Hoa Cái Cư Phu Thê",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Hoa Cái tại Phu Thê gặp sát/Cô Quả.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_51",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-52",
+   "domain": "formation",
+   "target": "combo_52 Lưỡng Trùng Thiên Mã",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Thiên Mã ở Mệnh gặp lưu Mã trùng phùng ngộ sát.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_52",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-53",
+   "domain": "formation",
+   "target": "combo_53 Cát Xứ Tàng Hung",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Chính tinh đắc địa tụ hội nhưng dính Triệt/Kiếp.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_53",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-56",
+   "domain": "formation",
+   "target": "combo_56 Chúng Thủy Triều Đông",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Mệnh/Tài có Đại Hao, Tiểu Hao tọa thủ tại Mão hoặc Dậu.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_56",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-57",
+   "domain": "formation",
+   "target": "combo_57 Không Kiếp Giáp Mệnh",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Mệnh bị Địa Không, Địa Kiếp giáp.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_57",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-58",
+   "domain": "formation",
+   "target": "combo_58 Kình Đà Giáp Mệnh",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Mệnh bị Kình Dương, Đà La giáp.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_58",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-60",
+   "domain": "formation",
+   "target": "combo_60 Cơ Cự Đồng Lâm",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Cơ + Cự đồng cung Mão/Dậu.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_60",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-61",
+   "domain": "formation",
+   "target": "combo_61 Thủy Trừng Quế Ngạc",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Đồng + Âm đồng cung đắc địa tại Tý.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_61",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-62",
+   "domain": "formation",
+   "target": "combo_62 Đồng Lương Tỵ Hợi",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Đồng + Lương hãm đồng cung hoặc xung chiếu tại Tỵ/Hợi.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_62",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-63",
+   "domain": "formation",
+   "target": "combo_63 Mệnh VCD Đắc Tam Không",
+   "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Mệnh vô chính diệu + 3 trong 4 Không.",
+   "currentEvidence": "Search attempts covered only extracted T1 Phú Giải spans; full texts were \"not in the workspace\".",
+   "locators": [
+    "docs/knowledge/combination-research.json#combo_63",
+    "backend/src/data/combinations.json (read-only)"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "A defining passage in an identified edition.",
+   "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Search the full T1, V1 and W2.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-PAGE",
+   "domain": "formation",
+   "target": "24 located formations (14 AI_ACCEPTED, 9 CONFLICT, 1 UNRESOLVED)",
+   "description": "Each limitation reads \"Passage hash is not a PDF page check. The edition file is not in the repository.\"",
+   "currentEvidence": "Evidence binds passage digests to T1 locators (phu-giai/N, dai-cuong/N, §19.x).",
+   "locators": [
+    "docs/knowledge/combination-research.json"
+   ],
+   "severity": "LOW",
+   "missingEvidence": "A page check against the registered edition.",
+   "dependency": "Local T1 PDF with sha256 equal to registry contentSha256.",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Resolve every locator to a page of the registered PDF.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-FOR-VAR",
+   "domain": "formation",
+   "target": "Variants of already-decided formations seen in V1",
+   "description": "V1 gives conditions that differ from T1 for formations that already have decisions.",
+   "currentEvidence": "Not previously recorded.",
+   "locators": [
+    "V1 p.141–143 \"Cách Cục\""
+   ],
+   "severity": "LOW",
+   "missingEvidence": "Comparison notes.",
+   "dependency": "FKA-SRC-003",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Record the variants.",
+   "owner": "Claude",
+   "relatedDecisions": [
+    "combo_11",
+    "combo_09",
+    "combo_05"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-MET-001",
+   "domain": "interpretation-method",
+   "target": "Position vocabulary in runtime formulas",
+   "description": "Runtime formulas use position labels (\"Hội tụ\", \"Toàn cục\", \"Giáp\" for hội hợp, \"Hội chiếu\" for đồng cung) that do not map one-to-one to source relations (thủ/tọa, đồng cung, hợp chiếu, xung chiếu, nhị hợp, giáp, củng).",
+   "currentEvidence": "Formation audit: at least 8 formations whose runtime position differs from the source relation.",
+   "locators": [
+    "backend/src/data/combinations.json (read-only)",
+    "TERMINOLOGY_STANDARD.md §3"
+   ],
+   "severity": "HIGH",
+   "missingEvidence": "none for the vocabulary; the mapping decision belongs to engineering.",
+   "dependency": "none",
+   "classification": "STANDARDIZE_NOW",
+   "nextAction": "Publish a source relation vocabulary; Codex maps the runtime labels to it.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-MET-002",
+   "domain": "interpretation-method",
+   "target": "Host / cohost / assistant method exception (B5D11)",
+   "description": "Open question: how Cơ–Lương with Tả–Hữu is read across palaces.",
+   "currentEvidence": "Disposition B5D11 STILL_UNRESOLVED.",
+   "locators": [
+    "docs/knowledge/research/evidence-integration/dispositions.json#B5D11"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "An independent author on the same relation.",
+   "dependency": "Access to Hàm Số / Tổng Hợp prints.",
+   "classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "nextAction": "As in the disposition.",
+   "owner": "human",
+   "relatedDecisions": [
+    "B5D11"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-MET-003",
+   "domain": "interpretation-method",
+   "target": "Approved interpretation claims (14) remain release-withheld",
+   "description": "14 claims are approvedForInterpretation=true, releasePermission=withheld, expertVerified=false.",
+   "currentEvidence": "interpretation-claims.json; pinned in research-ci.config.json claimPins.",
+   "locators": [
+    "docs/knowledge/interpretation-claims.json"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "Human expert verification and a release decision.",
+   "dependency": "Human expert.",
+   "classification": "EXPERT_VERIFICATION_REQUIRED",
+   "nextAction": "HQ-05. No change in this audit.",
+   "owner": "human",
+   "relatedDecisions": [
+    "interpretation-decisions/*"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-MET-004",
+   "domain": "interpretation-method",
+   "target": "Historical claims about health, marriage, wealth and fate",
+   "description": "Source sentences (e.g. \"nữ đa dâm\", \"chết đường\", \"yểu\") are historical text claims, not empirical facts.",
+   "currentEvidence": "Approved claim wording already appends \"Đây là lời sách truyền thống…\".",
+   "locators": [
+    "docs/knowledge/interpretation-claims.json"
+   ],
+   "severity": "HIGH",
+   "missingEvidence": "none",
+   "dependency": "none",
+   "classification": "STANDARDIZE_NOW",
+   "nextAction": "State the rule in KNOWLEDGE_STANDARDIZATION.md.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-TMP-001",
+   "domain": "temporal",
+   "target": "Classical đại hạn / tiểu hạn rules (Quanshu juan 2)",
+   "description": "Classical đại hạn / tiểu hạn rules (Quanshu juan 2): status of evidence.",
+   "currentEvidence": "juan2-limit-review.json: INSUFFICIENT_FOR_FORMULA (decade length, start age, 陽/陰, lưu niên missing).",
+   "locators": [
+    "docs/knowledge/research/fortune/juan2-limit-review.json"
+   ],
+   "severity": "HIGH",
+   "missingEvidence": "See currentEvidence.",
+   "dependency": "none",
+   "classification": "RESEARCH_FURTHER",
+   "nextAction": "Locate the limit rules in juan 1/3 or an identified print.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-TMP-002",
+   "domain": "temporal",
+   "target": "Modern đại hạn (iztro profile)",
+   "description": "Modern đại hạn (iztro profile): status of evidence.",
+   "currentEvidence": "AI_ACCEPTED for the iztro-pinned explicit-age projection; publicFortune=false; secondary modern source.",
+   "locators": [
+    "docs/knowledge/research/fortune/modern-decadal/decision.json"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "See currentEvidence.",
+   "dependency": "none",
+   "classification": "EXPERT_VERIFICATION_REQUIRED",
+   "nextAction": "A human expert judges whether the modern profile is acceptable for release.",
+   "owner": "human",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-TMP-003",
+   "domain": "temporal",
+   "target": "Modern đại hạn stem and mutagen projections",
+   "description": "Modern đại hạn stem and mutagen projections: status of evidence.",
+   "currentEvidence": "AI_ACCEPTED (T032/T033 lineage); not public.",
+   "locators": [
+    "docs/knowledge/research/fortune/modern-decadal-stem, fortune/modern-decadal-mutagen"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "See currentEvidence.",
+   "dependency": "none",
+   "classification": "EXPERT_VERIFICATION_REQUIRED",
+   "nextAction": "Same as FKA-TMP-002.",
+   "owner": "human",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-TMP-004",
+   "domain": "temporal",
+   "target": "Modern tiểu hạn",
+   "description": "Modern tiểu hạn: status of evidence.",
+   "currentEvidence": "AI_ACCEPTED (age-1 sex triad); not public.",
+   "locators": [
+    "docs/knowledge/research/fortune/modern-minor/decision.json"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "See currentEvidence.",
+   "dependency": "none",
+   "classification": "EXPERT_VERIFICATION_REQUIRED",
+   "nextAction": "Same as FKA-TMP-002.",
+   "owner": "human",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-TMP-005",
+   "domain": "temporal",
+   "target": "Modern tiểu hạn stem (T034)",
+   "description": "Modern tiểu hạn stem (T034): status of evidence.",
+   "currentEvidence": "Incomplete source gate: both review agents hit usage limits; no decision, no formula.",
+   "locators": [
+    "docs/knowledge/research/fortune/modern-minor-stem/STATUS.md"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "See currentEvidence.",
+   "dependency": "none",
+   "classification": "CODEX_HANDOFF",
+   "nextAction": "Re-run the two-review gate (engineering process).",
+   "owner": "Codex",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-TMP-006",
+   "domain": "temporal",
+   "target": "Annual stars: Tang Môn, Lưu Lộc, Thiên Đức direction",
+   "description": "Annual stars: Tang Môn, Lưu Lộc, Thiên Đức direction: status of evidence.",
+   "currentEvidence": "juan2-annual-star-review.json DO_NOT_IMPLEMENT: reviewers disagree on Tang Môn and Thiên Đức; the Lưu Lộc line is an example, not a rule.",
+   "locators": [
+    "docs/knowledge/research/fortune/juan2-annual-star-review.json"
+   ],
+   "severity": "HIGH",
+   "missingEvidence": "See currentEvidence.",
+   "dependency": "none",
+   "classification": "RESEARCH_FURTHER",
+   "nextAction": "Find a rule statement in an identified edition.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-TMP-007",
+   "domain": "temporal",
+   "target": "Thiên Đức / Nguyệt Đức placement",
+   "description": "Thiên Đức / Nguyệt Đức placement: status of evidence.",
+   "currentEvidence": "BRANCH_PLACEMENT_ONLY; interpretation blocked; not public.",
+   "locators": [
+    "docs/knowledge/research/fortune/thien-duc-convention-decision.json, fortune/nguyet-duc-decision.json"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "See currentEvidence.",
+   "dependency": "none",
+   "classification": "EXPERT_VERIFICATION_REQUIRED",
+   "nextAction": "Interpretation stays blocked until source text and expert review exist.",
+   "owner": "human",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-TMP-008",
+   "domain": "temporal",
+   "target": "Lưu tứ hóa and lưu tinh by year stem",
+   "description": "Lưu tứ hóa and lưu tinh by year stem: status of evidence.",
+   "currentEvidence": "No research packet. juan2-limit-review lists them as missing.",
+   "locators": [
+    "docs/knowledge/research/fortune/juan2-limit-review.json#missing"
+   ],
+   "severity": "HIGH",
+   "missingEvidence": "See currentEvidence.",
+   "dependency": "none",
+   "classification": "RESEARCH_FURTHER",
+   "nextAction": "NEXT_RESEARCH_PRIORITIES R5.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-DSP-B4D01",
+   "domain": "dispute",
+   "target": "B4D01 Nhật–Lương reciprocal / Phụ Mẫu",
+   "description": "Official disposition STILL_UNRESOLVED (carried forward to sequence 37).",
+   "currentEvidence": "No newly authenticated exact reciprocal wording; general Cơ material does not settle it.",
+   "locators": [
+    "docs/knowledge/research/evidence-integration/dispositions.json#B4D01"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "Obtain identified pages for both entries including qualifiers.",
+   "dependency": "Identified printed pages or a human reading.",
+   "classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "nextAction": "Obtain identified pages for both entries including qualifiers.",
+   "owner": "human",
+   "relatedDecisions": [
+    "B4D01"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-DSP-B4D02",
+   "domain": "dispute",
+   "target": "B4D02 Tử–Tham / Phụ Mẫu",
+   "description": "Official disposition STILL_UNRESOLVED (carried forward to sequence 37).",
+   "currentEvidence": "New Quan material is a different palace, not resolution of favorable/no-sát versus adverse scope.",
+   "locators": [
+    "docs/knowledge/research/evidence-integration/dispositions.json#B4D02"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "Collate both complete Phụ Mẫu paragraphs, not a general Tham description.",
+   "dependency": "Identified printed pages or a human reading.",
+   "classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "nextAction": "Collate both complete Phụ Mẫu paragraphs, not a general Tham description.",
+   "owner": "human",
+   "relatedDecisions": [
+    "B4D02"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-DSP-B4D03",
+   "domain": "dispute",
+   "target": "B4D03 Thiên Lương brightness at Thân",
+   "description": "Official disposition SOURCE_VARIANT (carried forward to sequence 37).",
+   "currentEvidence": "Retained table/prose and phú give different brightness; label is observational, correction remains unresolved.",
+   "locators": [
+    "docs/knowledge/research/evidence-integration/dispositions.json#B4D03"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "Locate identified print table and complete phú.",
+   "dependency": "Identified printed pages or a human reading.",
+   "classification": "EXPERT_VERIFICATION_REQUIRED",
+   "nextAction": "Locate identified print table and complete phú.",
+   "owner": "human",
+   "relatedDecisions": [
+    "B4D03"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-DSP-B4D04",
+   "domain": "dispute",
+   "target": "B4D04 Thái Dương / Phu Thê timing",
+   "description": "Official disposition INTERPRETATION_DIFFERENCE (carried forward to sequence 37).",
+   "currentEvidence": "Prior authored timing/scope tension remains; Cơ spouse clauses have different subjects and cannot resolve it.",
+   "locators": [
+    "docs/knowledge/research/evidence-integration/dispositions.json#B4D04"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "Compare matching placements, age subject and adverse set in an identified edition.",
+   "dependency": "Identified printed pages or a human reading.",
+   "classification": "EXPERT_VERIFICATION_REQUIRED",
+   "nextAction": "Compare matching placements, age subject and adverse set in an identified edition.",
+   "owner": "human",
+   "relatedDecisions": [
+    "B4D04"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-DSP-B4D05",
+   "domain": "dispute",
+   "target": "B4D05 吉星 / 四殺 / 空 / 耗",
+   "description": "Official disposition STILL_UNRESOLVED (carried forward to sequence 37).",
+   "currentEvidence": "New Cơ–Cự/Nô still leaves 吉星 unnamed; explicit six-name lists elsewhere do not define all generic rosters.",
+   "locators": [
+    "docs/knowledge/research/evidence-integration/dispositions.json#B4D05"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "Preserve clause-specific operands; obtain glossary tied to the same edition.",
+   "dependency": "Identified printed pages or a human reading.",
+   "classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "nextAction": "Preserve clause-specific operands; obtain glossary tied to the same edition.",
+   "owner": "human",
+   "relatedDecisions": [
+    "B4D05"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-DSP-B4D06",
+   "domain": "dispute",
+   "target": "B4D06 Kiếp Sát / Địa Kiếp / Không Vong / Địa Không",
+   "description": "Official disposition STILL_UNRESOLVED (carried forward to sequence 37).",
+   "currentEvidence": "A modern article naming Địa Không/Địa Kiếp does not define all classical 劫殺/空亡 occurrences.",
+   "locators": [
+    "docs/knowledge/research/evidence-integration/dispositions.json#B4D06"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "Collate exact Tật wording and edition glossary; never replace by convenient runtime IDs.",
+   "dependency": "Identified printed pages or a human reading.",
+   "classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "nextAction": "Collate exact Tật wording and edition glossary; never replace by convenient runtime IDs.",
+   "owner": "human",
+   "relatedDecisions": [
+    "B4D06"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-DSP-B4D07",
+   "domain": "dispute",
+   "target": "B4D07 Editorial HTML tip: eighteen 正曜",
+   "description": "Official disposition STILL_UNRESOLVED (carried forward to sequence 37).",
+   "currentEvidence": "Existing tip/custom-block layer evidence preserved; no newly identified textual author or original print.",
+   "locators": [
+    "docs/knowledge/research/evidence-integration/dispositions.json#B4D07"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "Trace upstream editorial history with an identifiable citation; do not retry old scan routes without a new lead.",
+   "dependency": "Identified printed pages or a human reading.",
+   "classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "nextAction": "Trace upstream editorial history with an identifiable citation; do not retry old scan routes without a new lead.",
+   "owner": "human",
+   "relatedDecisions": [
+    "B4D07"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-DSP-B4D08",
+   "domain": "dispute",
+   "target": "B4D08 Thiên Cơ brightness: Q versus Hàm Số",
+   "description": "Official disposition INTERPRETATION_DIFFERENCE (carried forward to sequence 37).",
+   "currentEvidence": "Q148–153 and V2158–2166 attach different brightness to several positions. Both remain source-scoped, no default table selected.",
+   "locators": [
+    "docs/knowledge/research/evidence-integration/dispositions.json#B4D08"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "Identify print tables and school/edition context before interpreting the difference.",
+   "dependency": "Identified printed pages or a human reading.",
+   "classification": "EXPERT_VERIFICATION_REQUIRED",
+   "nextAction": "Identify print tables and school/edition context before interpreting the difference.",
+   "owner": "human",
+   "relatedDecisions": [
+    "B4D08"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-DSP-B4D09",
+   "domain": "dispute",
+   "target": "B4D09 Cơ/Quan 良巨 and 見羊陀火鈴方宜",
+   "description": "Official disposition TRANSCRIPTION_UNCERTAIN (carried forward to sequence 37).",
+   "currentEvidence": "Awkward retained strings at Q739; no independent original correction, no blanket beneficial-sát exception inferred.",
+   "locators": [
+    "docs/knowledge/research/evidence-integration/dispositions.json#B4D09"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "Collate a whole page with identifiable edition and punctuation.",
+   "dependency": "Identified printed pages or a human reading.",
+   "classification": "EXPERT_VERIFICATION_REQUIRED",
+   "nextAction": "Collate a whole page with identifiable edition and punctuation.",
+   "owner": "human",
+   "relatedDecisions": [
+    "B4D09"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-DSP-B4D10",
+   "domain": "dispute",
+   "target": "B4D10 Hàm Số Cơ/Điền Cự Nguyệt; Cơ/Phúc Cự Lương",
+   "description": "Official disposition TRANSCRIPTION_UNCERTAIN (carried forward to sequence 37).",
+   "currentEvidence": "Exact strings V2338/2349 look unexpected in these headings. Neither silently changed to Cơ, nor counted as exact cohost corroboration.",
+   "locators": [
+    "docs/knowledge/research/evidence-integration/dispositions.json#B4D10"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "Check a lawful identified page; until then compare only unaffected clauses.",
+   "dependency": "Identified printed pages or a human reading.",
+   "classification": "EXPERT_VERIFICATION_REQUIRED",
+   "nextAction": "Check a lawful identified page; until then compare only unaffected clauses.",
+   "owner": "human",
+   "relatedDecisions": [
+    "B4D10"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-DSP-B5D11",
+   "domain": "dispute",
+   "target": "B5D11 Cơ–Lương / Tả–Hữu method exception",
+   "description": "Official disposition STILL_UNRESOLVED (carried forward to sequence 37).",
+   "currentEvidence": "V palace-specific examples do not match the complete Mệnh/Phụ Mẫu inputs of Ling. Different contexts can coexist; neither proves a universal assistant rule.",
+   "locators": [
+    "docs/knowledge/research/evidence-integration/dispositions.json#B5D11"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "Read an independent author addressing the same host, cohost, assistant relation and target palace.",
+   "dependency": "Identified printed pages or a human reading.",
+   "classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "nextAction": "Read an independent author addressing the same host, cohost, assistant relation and target palace.",
+   "owner": "human",
+   "relatedDecisions": [
+    "B5D11"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-DSP-B5D12",
+   "domain": "dispute",
+   "target": "B5D12 Cơ–Lương / Tử Tức chi versus natal block",
+   "description": "Official disposition SOURCE_VARIANT (carried forward to sequence 37).",
+   "currentEvidence": "Q607 gives 寅/申 in the Cơ–Lương clause, while Q150/152 give Cơ–Âm寅申 and Cơ–Lương辰戌. Preserve the literal discrepancy; no print or placement correction.",
+   "locators": [
+    "docs/knowledge/research/evidence-integration/dispositions.json#B5D12"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "Obtain a single edition with both full passages and commentary on their relationship.",
+   "dependency": "Identified printed pages or a human reading.",
+   "classification": "EXPERT_VERIFICATION_REQUIRED",
+   "nextAction": "Obtain a single edition with both full passages and commentary on their relationship.",
+   "owner": "human",
+   "relatedDecisions": [
+    "B5D12"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-DSP-B5D13",
+   "domain": "dispute",
+   "target": "B5D13 Cự Lương in Hàm Số Thiên Cơ bệnh lý",
+   "description": "Official disposition TRANSCRIPTION_UNCERTAIN (carried forward to sequence 37).",
+   "currentEvidence": "V2179 literally uses Cự Lương, not Cơ Lương; do not silently repair it or count it as exact Cơ–Lương corroboration.",
+   "locators": [
+    "docs/knowledge/research/evidence-integration/dispositions.json#B5D13"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "Locate the lawful identified print page; compare unaffected branches meanwhile.",
+   "dependency": "Identified printed pages or a human reading.",
+   "classification": "EXPERT_VERIFICATION_REQUIRED",
+   "nextAction": "Locate the lawful identified print page; compare unaffected branches meanwhile.",
+   "owner": "human",
+   "relatedDecisions": [
+    "B5D13"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-DSP-B5D14",
+   "domain": "dispute",
+   "target": "B5D14 Tử–Phá / Thiên Di conditional scope",
+   "description": "Official disposition INTERPRETATION_DIFFERENCE (carried forward to sequence 37).",
+   "currentEvidence": "Q688 has a favorable quý-nhân clause with 小人不足; V3157 groups Phá among adverse Di cases. Same star/palace does not establish identical omitted modifiers.",
+   "locators": [
+    "docs/knowledge/research/evidence-integration/dispositions.json#B5D14"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "Find an identified commentary explaining the full compound inputs and the difficult Q phrase.",
+   "dependency": "Identified printed pages or a human reading.",
+   "classification": "EXPERT_VERIFICATION_REQUIRED",
+   "nextAction": "Find an identified commentary explaining the full compound inputs and the difficult Q phrase.",
+   "owner": "human",
+   "relatedDecisions": [
+    "B5D14"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-DSP-B8D15",
+   "domain": "dispute",
+   "target": "B8D15 Vi–Phá / Huynh Đệ lượng số và conditional scope",
+   "description": "Official disposition STILL_UNRESOLVED (carried forward to sequence 37).",
+   "currentEvidence": "554 entry Vi không chỉ định miếu/hãm: Phá đồng cũng ba;567 entry Phá mở nhập miếu ba, hãm thêm sát cô đơn, nhánh Vi đồng hai, sau có thêm Xương/Khúc/Tả/Hữu ba hòa thuận và bộ sát cuối. Những điều kiện quanh không được nhập ngầm vào nhánh Vi đồng; chưa có bản in/gloss để phân phạm vi.",
+   "locators": [
+    "docs/knowledge/research/evidence-integration/dispositions.json#B8D15"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "Đối đủ hai entry554/567 trên bản in có định danh và chú giải phạm vi miếu/hãm, phụ tá, sát trước khi chọn lượng số hoặc gọi mâu thuẫn.",
+   "dependency": "Identified printed pages or a human reading.",
+   "classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "nextAction": "Đối đủ hai entry554/567 trên bản in có định danh và chú giải phạm vi miếu/hãm, phụ tá, sát trước khi chọn lượng số hoặc gọi mâu thuẫn.",
+   "owner": "human",
+   "relatedDecisions": [
+    "B8D15"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-DSP-B8D16",
+   "domain": "dispute",
+   "target": "B8D16 Tử–Phá / Điền reciprocal scope",
+   "description": "Official disposition STILL_UNRESOLVED (carried forward to sequence 37).",
+   "currentEvidence": "退祖 versus 有見成家業; check property category and scope of子午; no forced reconciliation",
+   "locators": [
+    "docs/knowledge/research/evidence-integration/dispositions.json#B8D16"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "Identified complete print page and edition-specific gloss",
+   "dependency": "Identified printed pages or a human reading.",
+   "classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "nextAction": "Identified complete print page and edition-specific gloss",
+   "owner": "human",
+   "relatedDecisions": [
+    "B8D16"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-DSP-B8D17",
+   "domain": "dispute",
+   "target": "B8D17 Tử–Phá / Phúc reciprocal direction and adverse scope",
+   "description": "Official disposition STILL_UNRESOLVED (carried forward to sequence 37).",
+   "currentEvidence": "勞心費力不安 versus 安樂; five-name list790 omits火; no timing gloss in790/805",
+   "locators": [
+    "docs/knowledge/research/evidence-integration/dispositions.json#B8D17"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "Identified complete print page and commentary; keep adverse lists local",
+   "dependency": "Identified printed pages or a human reading.",
+   "classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "nextAction": "Identified complete print page and commentary; keep adverse lists local",
+   "owner": "human",
+   "relatedDecisions": [
+    "B8D17"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-DSP-B10D18",
+   "domain": "dispute",
+   "target": "B10D18 Thái Âm brightness at 未: Juan2利益 versus Q&A陷",
+   "description": "Official disposition SOURCE_VARIANT (carried forward to sequence 37).",
+   "currentEvidence": "Q257午宮陷未申宮利益 versus completeQA133以卯辰巳午未為陷地; same pinned family, different layers, no generic synonym/correction accepted",
+   "locators": [
+    "docs/knowledge/research/evidence-integration/dispositions.json#B10D18"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "Identified printed complete star table and QA, editiongloss of利益/陷 and explicit application scope; keep both readings until then",
+   "dependency": "Identified printed pages or a human reading.",
+   "classification": "EXPERT_VERIFICATION_REQUIRED",
+   "nextAction": "Identified printed complete star table and QA, editiongloss of利益/陷 and explicit application scope; keep both readings until then",
+   "owner": "human",
+   "relatedDecisions": [
+    "B10D18"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-DSP-B19D19",
+   "domain": "dispute",
+   "target": "B19D19 ĐồngMệnh can Canh: Hợi in201 versus Dậu in QA5",
+   "description": "Official disposition STILL_UNRESOLVED (carried forward to sequence 37).",
+   "currentEvidence": "Retained Q201 若在亥地庚生人下局 versus QA5 不宜六庚生人居酉地終身不守. Different branches and wording, not an accepted default-profile correction.",
+   "locators": [
+    "docs/knowledge/research/evidence-integration/dispositions.json#B19D19"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "Obtain identified full edition/gloss for both star prose and QA; distinguish branch transcription from layer-specific condition.",
+   "dependency": "Identified printed pages or a human reading.",
+   "classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "nextAction": "Obtain identified full edition/gloss for both star prose and QA; distinguish branch transcription from layer-specific condition.",
+   "owner": "human",
+   "relatedDecisions": [
+    "B19D19"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-DSP-B19D20",
+   "domain": "dispute",
+   "target": "B19D20 ĐồngQuan743 grouping, missing relations and 胥更 role term",
+   "description": "Official disposition STILL_UNRESOLVED (carried forward to sequence 37).",
+   "currentEvidence": "太陽昌曲科權祿吉美天姿，同權貴太陰同，陷宮胥更論 retained exactly; no accepted segmentation, added同 or role emendation.",
+   "locators": [
+    "docs/knowledge/research/evidence-integration/dispositions.json#B19D20"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "Identify complete printed entry/gloss and clause boundaries, exact transformation hosts, relations and terminal role before proposing a predicate.",
+   "dependency": "Identified printed pages or a human reading.",
+   "classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "nextAction": "Identify complete printed entry/gloss and clause boundaries, exact transformation hosts, relations and terminal role before proposing a predicate.",
+   "owner": "human",
+   "relatedDecisions": [
+    "B19D20"
+   ],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-SRC-001",
+   "domain": "source-edition",
+   "target": "T1 full text is the registered edition, but only spans are in the repository",
+   "description": "T1 full text is the registered edition, but only spans are in the repository.",
+   "currentEvidence": "Local PDF sha256 941b1045… equals the registry contentSha256; 39 formation searches previously failed because only spans were searched.",
+   "locators": [
+    "docs/knowledge/sources.json#tan-bien-retypeset-277-cover-1956"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "See currentEvidence.",
+   "dependency": "none",
+   "classification": "COMPLETE_NOW",
+   "nextAction": "Use the hash-matched PDF for locators; store only locators and short incipits.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-SRC-002",
+   "domain": "source-edition",
+   "target": "W1 (NAJ Ming print) has no edition record in sources.json",
+   "description": "W1 (NAJ Ming print) has no edition record in sources.json.",
+   "currentEvidence": "Proposal B1 in vietnamese-source-verification is pending.",
+   "locators": [
+    "docs/knowledge/research/vietnamese-source-verification/HANDOFF_TO_CODEX.md"
+   ],
+   "severity": "HIGH",
+   "missingEvidence": "See currentEvidence.",
+   "dependency": "none",
+   "classification": "CODEX_HANDOFF",
+   "nextAction": "A review-only proposal is restated in CODEX_ENGINEERING_HANDOFF H-01; it needs separate authorization because sources.json is runtime-visible.",
+   "owner": "Codex",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-SRC-003",
+   "domain": "source-edition",
+   "target": "V1 (Vũ Tài Lục PDF) has no edition record; publication year unknown",
+   "description": "V1 (Vũ Tài Lục PDF) has no edition record; publication year unknown.",
+   "currentEvidence": "PROVISIONAL; title page names Ngân Hà Thư Xã; no colophon year.",
+   "locators": [
+    "docs/knowledge/research/vietnamese-source-verification/EVIDENCE_MANIFEST.json"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "See currentEvidence.",
+   "dependency": "none",
+   "classification": "CODEX_HANDOFF",
+   "nextAction": "Same as FKA-SRC-002, plus a human finds an independent copy with a colophon.",
+   "owner": "Codex",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-SRC-004",
+   "domain": "source-edition",
+   "target": "Quanshu juan 1 and juan 3 are not in the corpus",
+   "description": "Quanshu juan 1 and juan 3 are not in the corpus.",
+   "currentEvidence": "Only juan 2 (W2) is transcribed in B3. Most Chinese formation definitions (格局, 骨髓賦) sit in juan 1.",
+   "locators": [
+    "docs/knowledge/research/TUVI_JUAN2_JUAN3_SOURCE_ACCESS_PACKET_20261015.md"
+   ],
+   "severity": "HIGH",
+   "missingEvidence": "See currentEvidence.",
+   "dependency": "none",
+   "classification": "RESEARCH_FURTHER",
+   "nextAction": "NEXT_RESEARCH_PRIORITIES R1: obtain juan 1 from the same W1 copy (冊1) and a transcription.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-SRC-005",
+   "domain": "source-edition",
+   "target": "Hàm Số (H1) has no paginated print",
+   "description": "Hàm Số (H1) has no paginated print.",
+   "currentEvidence": "The web excerpt self-describes as \"bản trích lọc\"; it relays T1.",
+   "locators": [
+    "docs/knowledge/research/vietnamese-source-verification/SOURCE_SELECTION.md"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "See currentEvidence.",
+   "dependency": "none",
+   "classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "nextAction": "A human obtains a paginated print.",
+   "owner": "human",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-SRC-006",
+   "domain": "source-edition",
+   "target": "Registry sources without readable text: Tổng Hợp, Nghiệm Lý, Wang Tingzhi (title null)",
+   "description": "Registry sources without readable text: Tổng Hợp, Nghiệm Lý, Wang Tingzhi (title null).",
+   "currentEvidence": "Listed in sources.json; no text in the workspace; Nghiệm Lý has unverified attribution.",
+   "locators": [
+    "docs/knowledge/sources.json"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "See currentEvidence.",
+   "dependency": "none",
+   "classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "nextAction": "Acquire or retire through the registry process.",
+   "owner": "human",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-SRC-007",
+   "domain": "source-edition",
+   "target": "ziwei-quanshu-tradition is marked unverified_attribution",
+   "description": "ziwei-quanshu-tradition is marked unverified_attribution.",
+   "currentEvidence": "Attribution of the Quanshu to Chen Tuan is traditional, not verified.",
+   "locators": [
+    "docs/knowledge/sources.json"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "See currentEvidence.",
+   "dependency": "none",
+   "classification": "NOT_APPLICABLE",
+   "nextAction": "Keep the label. Attribution is not a research target; W1 custody is.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-TRM-001",
+   "domain": "terminology",
+   "target": "Star epithets used in formation names (Ấn, Ấm, Tài, Hình, Tù, Thọ tinh, Anh tinh, Hùng tú, Thiên Ất, Văn tinh)",
+   "description": "Star epithets used in formation names (Ấn, Ấm, Tài, Hình, Tù, Thọ tinh, Anh tinh, Hùng tú, Thiên Ất, Văn tinh).",
+   "currentEvidence": "T1 §19 glosses Ấm = Thiên Lương, Ấn = Thiên Tướng, Tài = Vũ Khúc, Hình = Kình Dương, Tù = Liêm Trinh; p.56 glosses Hình = Kình and Kỵ = Đà in one phú; p.38 Thọ tinh = Thiên Lương.",
+   "locators": [
+    "TERMINOLOGY_STANDARD.md"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "none",
+   "dependency": "none",
+   "classification": "STANDARDIZE_NOW",
+   "nextAction": "Standardize in TERMINOLOGY_STANDARD.md.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-TRM-002",
+   "domain": "terminology",
+   "target": "Branch and star spelling variants (Tỵ/Tị, Tý/Tí, Hỏa/Hoả, Kỵ/Kị, Thiên Phủ/Phú)",
+   "description": "Branch and star spelling variants (Tỵ/Tị, Tý/Tí, Hỏa/Hoả, Kỵ/Kị, Thiên Phủ/Phú).",
+   "currentEvidence": "T1 uses Tỵ/Tý; V1 uses Tị/Tí and has OCR typos (Thiên Phú, Thêin).",
+   "locators": [
+    "TERMINOLOGY_STANDARD.md"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "none",
+   "dependency": "none",
+   "classification": "STANDARDIZE_NOW",
+   "nextAction": "Standardize in TERMINOLOGY_STANDARD.md.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-TRM-003",
+   "domain": "terminology",
+   "target": "Relation vocabulary (thủ, tọa, đồng cung, tịnh thủ, hợp chiếu, xung chiếu, nhị hợp, giáp, hiệp, củng, triều, hội hợp)",
+   "description": "Relation vocabulary (thủ, tọa, đồng cung, tịnh thủ, hợp chiếu, xung chiếu, nhị hợp, giáp, hiệp, củng, triều, hội hợp).",
+   "currentEvidence": "Used inconsistently between sources and runtime labels.",
+   "locators": [
+    "TERMINOLOGY_STANDARD.md"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "none",
+   "dependency": "none",
+   "classification": "STANDARDIZE_NOW",
+   "nextAction": "Standardize in TERMINOLOGY_STANDARD.md.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-TRM-004",
+   "domain": "terminology",
+   "target": "Formation name variants (giao/gia hội, xuất/chiếu, thượng/bàng, chiết sí/xỉ, đăng/chừng/trừng, tàng huy/hung)",
+   "description": "Formation name variants (giao/gia hội, xuất/chiếu, thượng/bàng, chiết sí/xỉ, đăng/chừng/trừng, tàng huy/hung).",
+   "currentEvidence": "Found in this audit.",
+   "locators": [
+    "TERMINOLOGY_STANDARD.md"
+   ],
+   "severity": "MEDIUM",
+   "missingEvidence": "none",
+   "dependency": "none",
+   "classification": "STANDARDIZE_NOW",
+   "nextAction": "Standardize in TERMINOLOGY_STANDARD.md.",
+   "owner": "Claude",
+   "relatedDecisions": [],
+   "completionStatus": "DETECTED"
+  },
+  {
+   "id": "FKA-STR-001",
+   "domain": "source-edition",
+   "target": "T1 p.88: \"Cự, Cơ đồng cung\" placed at Dần",
+   "description": "T1 twice glosses Cự–Cơ đồng cung with \"Cung Mệnh an tại Dần\". Cự Môn and Thiên Cơ share a palace only at Mão or Dậu.",
+   "currentEvidence": "T1 p.88 (hash-matched edition); structural derivation in TERMINOLOGY_STANDARD §4.",
+   "locators": [
+    "T1 = thai-thu-lang-tan-bien / tan-bien-retypeset-277-cover-1956 p.88"
+   ],
+   "severity": "LOW",
+   "missingEvidence": "Another T1 printing (NXB Thời Đại 2012 or archive 2017) to see whether the reading is stable.",
+   "dependency": "none",
+   "classification": "EXPERT_VERIFICATION_REQUIRED",
+   "nextAction": "Do not correct. HQ-04.",
+   "owner": "human",
+   "relatedDecisions": [
+    "combo_60",
+    "combo_07"
+   ],
+   "completionStatus": "DETECTED"
+  }
+ ]
+}
