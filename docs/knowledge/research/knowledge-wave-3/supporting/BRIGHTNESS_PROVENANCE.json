@@ -5,7 +5,7 @@
     "generatedBy": "scratch builder (bri.mjs); recount with supporting/counts.mjs",
     "witnessNote": "W1 = Ming print, AI-read only. WQC/WS2/WS1/WS3/W2 = one Qing family. T1 separate Vietnamese profile; V1 dependent; H1 = Hàm Số excerpt (relays T1 for the 14 majors; its Hóa grades cite an unnamed book)."
   },
-  "polarityRule": "Hard conflict = runtime +(M/V/Đ) vs witness − (陷 family, hãm, 忌星凶) or the reverse. 不得地, 利益, 平和, bình hòa and B never make a hard conflict. Text claims (無用, bất tắc) are counted separately as textConflict. Same crosswalk caveat as wave-2 §C: it is a finding aid, not an equation of grades.",
+  "polarityRule": "Hard conflict = runtime +(M/V/Đ) vs witness − (陷 family, hãm, 忌星凶) or the reverse. 不得地, 利益/利, lợi (V1), 平和, bình hòa and B never make a hard conflict. The WS1 verse word 嫌 is not a grade and is not compared. Conflict cells are split three ways: hard vs a 全書 or T1 grade; text claim only (無用); V1/H1 only. Text claims (無用, bất tắc) are counted separately as textConflict. Same crosswalk caveat as wave-2 §C: it is a finding aid, not an equation of grades.",
   "provenanceLabel": {
     "witness": "RT",
     "profile": "RUNTIME",
@@ -479,9 +479,9 @@
         },
         {
           "witness": "WS1",
-          "compared": 3,
+          "compared": 2,
           "agree": "辰",
-          "hardConflict": "卯巳",
+          "hardConflict": "巳",
           "textConflict": ""
         },
         {
@@ -493,15 +493,20 @@
         },
         {
           "witness": "V1",
-          "compared": 12,
-          "agree": "子寅卯辰申酉亥",
-          "hardConflict": "丑巳午未戌",
+          "compared": 6,
+          "agree": "寅酉",
+          "hardConflict": "丑巳午戌",
           "textConflict": ""
         }
       ],
-      "runtimeCellsInConflict": "丑寅卯巳午未戌",
+      "conflictSplit": {
+        "hardVsQuanshuOrT1": "丑寅巳午未戌",
+        "textClaimOnly": "",
+        "v1OrH1Only": ""
+      },
+      "runtimeCellsInConflict": "丑寅巳午未戌",
       "verdict": "UNSOURCED_CONFLICTING",
-      "note": "Matches no witness. H at 丑 and 巳 contradicts every witness that grades them (all 全書 tables 廟; T1 đắc; V1 miếu). Wave 2 reported the T1 conflicts; the conflict with the 全書 tables is listed here per cell."
+      "note": "Matches no witness. H at 丑 and 巳 contradicts every witness that grades them (all 全書 tables 廟; T1 đắc; V1 miếu). Wave 2 reported the T1 conflicts; the conflict with the 全書 tables is listed here per cell. 卯 is no longer counted: its only negative basis was the WS1 verse word 嫌, which is not a grade."
     },
     {
       "runtimeKey": "Văn Khúc",
@@ -714,6 +719,11 @@
           "textConflict": ""
         }
       ],
+      "conflictSplit": {
+        "hardVsQuanshuOrT1": "丑寅辰巳戌亥",
+        "textClaimOnly": "",
+        "v1OrH1Only": ""
+      },
       "runtimeCellsInConflict": "丑寅辰巳戌亥",
       "verdict": "UNSOURCED_CONFLICTING",
       "note": "Matches no witness; H at 丑 辰 巳 亥 against 廟/得地/旺 in the 全書 tables and đắc in T1."
@@ -781,6 +791,11 @@
           "textConflict": ""
         }
       ],
+      "conflictSplit": {
+        "hardVsQuanshuOrT1": "",
+        "textClaimOnly": "",
+        "v1OrH1Only": ""
+      },
       "runtimeCellsInConflict": "",
       "runtimeCellsAtImpossibleBranches": "",
       "verdict": "PARTIAL_T1",
@@ -928,6 +943,11 @@
           "textConflict": ""
         }
       ],
+      "conflictSplit": {
+        "hardVsQuanshuOrT1": "",
+        "textClaimOnly": "",
+        "v1OrH1Only": ""
+      },
       "runtimeCellsInConflict": "",
       "runtimeCellsAtImpossibleBranches": "丑辰未戌",
       "verdict": "GENERIC_STATEMENT",
@@ -1044,9 +1064,14 @@
           "textConflict": ""
         }
       ],
+      "conflictSplit": {
+        "hardVsQuanshuOrT1": "丑卯辰未戌",
+        "textClaimOnly": "",
+        "v1OrH1Only": "子寅申酉亥"
+      },
       "runtimeCellsInConflict": "子丑寅卯辰未申酉戌亥",
       "verdict": "UNSOURCED_CONFLICTING",
-      "note": "All-H row conflicts with T1 (đắc 辰戌丑未), V1 (miếu 子亥, vượng 寅卯申酉) and the 全書 chart (卯 忌星得地). Only 巳/午 (忌星凶) agree."
+      "note": "All-H row: hard conflicts with T1 (đắc 辰戌丑未) and with the 祿權科忌 chart at 卯 (忌星得地: WQC with printed branch label; W1C the same phrase at the same ring position, no labels printed). The cells 子寅申酉亥 conflict only with V1 (a Vietnamese phú nôm). Only 巳/午 (忌星凶) agree."
     },
     {
       "runtimeKey": "Hóa Lộc",
@@ -1164,9 +1189,14 @@
           "textConflict": ""
         }
       ],
+      "conflictSplit": {
+        "hardVsQuanshuOrT1": "",
+        "textClaimOnly": "子申戌",
+        "v1OrH1Only": "辰午酉"
+      },
       "runtimeCellsInConflict": "子辰午申酉戌",
       "verdict": "UNSOURCED_CONFLICTING",
-      "note": "NEW cell-level audit: conflicts with W1-F (子午申酉 無用) at 子 and 申, with the 墓 rule at 戌, with V1 at 午 and 酉, with H1 at 子 申 辰. No witness matches the row."
+      "note": "NEW cell-level audit. No grade-word conflict with a 全書 or T1 witness (the chart agrees at 申 科禄得地). Text-claim conflicts: 子 申 (W1-F 無用) and 戌 (墓 rule). V1/H1-only conflicts: 辰 午 酉. No witness matches the row."
     },
     {
       "runtimeKey": "Hóa Quyền",
@@ -1247,9 +1277,14 @@
           "textConflict": ""
         }
       ],
+      "conflictSplit": {
+        "hardVsQuanshuOrT1": "",
+        "textClaimOnly": "",
+        "v1OrH1Only": "丑寅未申酉"
+      },
       "runtimeCellsInConflict": "丑寅未申酉",
       "verdict": "UNSOURCED_CONFLICTING",
-      "note": "NEW: conflicts with V1 at 寅 and H1 at 丑 未 申 酉."
+      "note": "NEW: all conflicts are V1/H1-only (V1 寅; H1 丑 未 申 酉). The 全書 chart gives Quyền only 不得地 (子 申 酉), which never makes a hard conflict."
     },
     {
       "runtimeKey": "Hóa Khoa",
@@ -1321,11 +1356,408 @@
           "textConflict": ""
         }
       ],
+      "conflictSplit": {
+        "hardVsQuanshuOrT1": "",
+        "textClaimOnly": "",
+        "v1OrH1Only": ""
+      },
       "runtimeCellsInConflict": "",
       "verdict": "UNSOURCED_PARTIAL",
       "note": "NEW: agrees with the 全書 chart at 午 (科星得地); no grade-word conflict, but 申 (科禄得地 in the chart, tốt in V1) is runtime B. No witness gives a 12-cell 化科 table."
     }
   ],
+  "conflictSplitTotals": {
+    "hardVsQuanshuOrT1": 17,
+    "textClaimOnly": 3,
+    "v1OrH1Only": 13
+  },
+  "luminaryFanbei": {
+    "question": "Agent A (combo_30 日月藏輝 / 反背): which witnesses give which 反背 list, how each relates to the brightness tables and to T1/runtime hãm cells.",
+    "definitionOf藏輝": [
+      {
+        "witness": "W1",
+        "profile": "MING_W1_AI",
+        "locator": "W1 w1_dingju_C.txt:53 (AI)",
+        "excerpt": "日月藏輝〔日月反背又逢巨暗是也〕"
+      },
+      {
+        "witness": "WS1",
+        "profile": "QING_QUANSHU",
+        "locator": "WS1:855",
+        "excerpt": "日月藏辉 日月反背又逢巨暗是也。"
+      }
+    ],
+    "lists": [
+      {
+        "id": "L1",
+        "section": "骨髓賦註解 (W1 冊1 frame 51 R c1)",
+        "word": "無輝 (in the 反背 note)",
+        "sun": "申酉戌亥子",
+        "moon": "寅卯辰巳午",
+        "sources": [
+          {
+            "witness": "W1",
+            "profile": "MING_W1_AI",
+            "locator": "W1 w1_gusui_G.txt:137 (AI)",
+            "excerpt": "太陽在申酉戌亥子太陰在寅卯辰巳午則日月無輝"
+          },
+          {
+            "witness": "W1",
+            "profile": "MING_W1_AI",
+            "locator": "W1 w1_gusui_G.txt:134 (AI)",
+            "excerpt": "日月最嫌反背乃為失輝"
+          }
+        ],
+        "qing": "Qing WS1:600 has the verse only, no note",
+        "vsTables": {
+          "W1V": {
+            "sun": "PARTIAL",
+            "moon": "EQUALS_NEGATIVE_SET"
+          },
+          "W1C": {
+            "sun": "CONFLICT (list includes + branches 申)",
+            "moon": "PARTIAL"
+          },
+          "WQC": {
+            "sun": "CONFLICT (list includes + branches 申)",
+            "moon": "CONFLICT (list includes + branches 寅)"
+          },
+          "WS3": {
+            "sun": "PARTIAL",
+            "moon": "CONFLICT (list includes + branches 寅)"
+          },
+          "W2": {
+            "sun": "CONFLICT (list includes + branches 申)",
+            "moon": "CONFLICT (list includes + branches 寅)"
+          },
+          "WS1": {
+            "sun": "PARTIAL",
+            "moon": "PARTIAL"
+          },
+          "T1": {
+            "sun": "EQUALS_NEGATIVE_SET",
+            "moon": "EQUALS_NEGATIVE_SET"
+          },
+          "V1": {
+            "sun": "PARTIAL",
+            "moon": "EQUALS_NEGATIVE_SET"
+          },
+          "RT": {
+            "sun": "EQUALS_NEGATIVE_SET",
+            "moon": "EQUALS_NEGATIVE_SET"
+          }
+        },
+        "derived": {
+          "bothFallenConfigurations": [
+            "日酉月巳",
+            "日戌月辰",
+            "日亥月卯",
+            "日子月寅",
+            "日申月午"
+          ],
+          "onlyOneFallen": []
+        }
+      },
+      {
+        "id": "L2",
+        "section": "太微賦註解 (W1 冊1 frame 55 L c2)",
+        "word": "反背",
+        "sun": "酉戌亥子丑",
+        "moon": "卯辰巳午未",
+        "sources": [
+          {
+            "witness": "W1",
+            "profile": "MING_W1_AI",
+            "locator": "W1 w1_dingju_C.txt:83 (AI)",
+            "excerpt": "假如日在酉戌亥子丑月在卯辰巳午未皆為反背"
+          }
+        ],
+        "rider": "adds 上弦/下弦 for 月, and 生時 (day/night) when 日月同垣",
+        "qing": "Qing WS1:25 has the verse only, no note",
+        "vsTables": {
+          "W1V": {
+            "sun": "PARTIAL",
+            "moon": "PARTIAL"
+          },
+          "W1C": {
+            "sun": "EQUALS_NON_POSITIVE_SET",
+            "moon": "CONFLICT (list includes + branches 未)"
+          },
+          "WQC": {
+            "sun": "EQUALS_NON_POSITIVE_SET",
+            "moon": "PARTIAL"
+          },
+          "WS3": {
+            "sun": "PARTIAL",
+            "moon": "PARTIAL"
+          },
+          "W2": {
+            "sun": "EQUALS_NON_POSITIVE_SET",
+            "moon": "PARTIAL"
+          },
+          "WS1": {
+            "sun": "PARTIAL",
+            "moon": "EQUALS_NEGATIVE_SET"
+          },
+          "T1": {
+            "sun": "CONFLICT (list includes + branches 丑)",
+            "moon": "CONFLICT (list includes + branches 未)"
+          },
+          "V1": {
+            "sun": "PARTIAL",
+            "moon": "PARTIAL"
+          },
+          "RT": {
+            "sun": "CONFLICT (list includes + branches 丑)",
+            "moon": "CONFLICT (list includes + branches 未)"
+          }
+        },
+        "derived": {
+          "bothFallenConfigurations": [
+            "日酉月巳",
+            "日戌月辰",
+            "日亥月卯"
+          ],
+          "onlyOneFallen": [
+            "日子月寅",
+            "日丑月丑",
+            "日未月未",
+            "日申月午"
+          ]
+        }
+      },
+      {
+        "id": "L3",
+        "section": "卷五 論諸星同位垣 (W1 冊2 frame 50 R c8; Qing WS3:402)",
+        "word": "反背",
+        "pairs": [
+          "戌辰",
+          "亥巳",
+          "子午"
+        ],
+        "sun": "戌亥子",
+        "moon": "辰巳午",
+        "sources": [
+          {
+            "witness": "W1",
+            "profile": "MING_W1_AI",
+            "locator": "W1 w1_tongyuan_D.txt:138 (AI)",
+            "excerpt": "若反背日戌月辰日亥月巳日子月"
+          },
+          {
+            "witness": "WS3",
+            "profile": "QING_QUANSHU",
+            "locator": "WS3:402",
+            "excerpt": "若反背日戌月辰，子月午"
+          }
+        ],
+        "qing": "WS3 prints 日戌月辰，子月午: the middle pair 日亥月巳 and one 日 are missing (probable eye-skip in the Qing copy; inference)",
+        "vsTables": {
+          "W1V": {
+            "sun": "PARTIAL",
+            "moon": "PARTIAL"
+          },
+          "W1C": {
+            "sun": "PARTIAL",
+            "moon": "PARTIAL"
+          },
+          "WQC": {
+            "sun": "PARTIAL",
+            "moon": "PARTIAL"
+          },
+          "WS3": {
+            "sun": "PARTIAL",
+            "moon": "PARTIAL"
+          },
+          "W2": {
+            "sun": "PARTIAL",
+            "moon": "PARTIAL"
+          },
+          "WS1": {
+            "sun": "EQUALS_NEGATIVE_SET",
+            "moon": "PARTIAL"
+          },
+          "T1": {
+            "sun": "PARTIAL",
+            "moon": "PARTIAL"
+          },
+          "V1": {
+            "sun": "EQUALS_NEGATIVE_SET",
+            "moon": "PARTIAL"
+          },
+          "RT": {
+            "sun": "PARTIAL",
+            "moon": "PARTIAL"
+          }
+        },
+        "derived": {
+          "bothFallenConfigurations": [
+            "日戌月辰"
+          ],
+          "onlyOneFallen": [
+            "日酉月巳",
+            "日亥月卯",
+            "日子月寅",
+            "日申月午"
+          ],
+          "jointPairsFeasible": [
+            "戌辰"
+          ]
+        }
+      }
+    ],
+    "tableSets": {
+      "W1V": {
+        "sun": {
+          "negative": "子丑戌亥",
+          "nonPositive": "子丑戌亥",
+          "graded": "子丑寅卯辰巳午戌亥",
+          "locator": "W1-卷五 D L109"
+        },
+        "moon": {
+          "negative": "寅卯辰巳午",
+          "nonPositive": "寅卯辰巳午",
+          "graded": "子丑寅卯辰巳午酉戌亥",
+          "locator": "W1-卷五 D L120"
+        }
+      },
+      "W1C": {
+        "sun": {
+          "negative": "子亥",
+          "nonPositive": "子丑酉戌亥",
+          "graded": "子丑寅卯辰巳午未申酉戌亥",
+          "locator": "W1-卷三圖 w1-transcriptions/w1_juan3_K.txt L187–192 (冊1 f88L 子–巳) + L196–201 (f89R 午–亥)"
+        },
+        "moon": {
+          "negative": "寅卯辰巳",
+          "nonPositive": "寅卯辰巳午申",
+          "graded": "子丑寅卯辰巳午未申酉戌亥",
+          "locator": "W1-卷三圖 w1-transcriptions/w1_juan3_K.txt L187–192 (冊1 f88L 子–巳) + L196–201 (f89R 午–亥)"
+        }
+      },
+      "WQC": {
+        "sun": {
+          "negative": "子亥",
+          "nonPositive": "子丑酉戌亥",
+          "graded": "子丑寅卯辰巳午未申酉戌亥",
+          "locator": "WS2 L517–565 (十二宮廟旺 chart; each branch row printed, e.g. 子 = L519–521)"
+        },
+        "moon": {
+          "negative": "卯辰巳",
+          "nonPositive": "卯辰巳午未申",
+          "graded": "子丑寅卯辰巳午未申酉戌亥",
+          "locator": "WS2 L517–565 (十二宮廟旺 chart; each branch row printed, e.g. 子 = L519–521)"
+        }
+      },
+      "WS3": {
+        "sun": {
+          "negative": "子",
+          "nonPositive": "子",
+          "graded": "子寅卯辰巳午",
+          "locator": "WS3 L375 = IZ3 L319"
+        },
+        "moon": {
+          "negative": "卯辰巳",
+          "nonPositive": "卯辰巳",
+          "graded": "子丑寅卯辰巳酉戌亥",
+          "locator": "WS3 L384 = IZ3 L327"
+        }
+      },
+      "W2": {
+        "sun": {
+          "negative": "子丑戌亥",
+          "nonPositive": "子丑酉戌亥",
+          "graded": "子丑寅卯辰巳午未申酉戌亥",
+          "locator": "W2 L165; W2 L166; W2 L167; W2 L168; W2 L169; W2 L170"
+        },
+        "moon": {
+          "negative": "卯辰巳午",
+          "nonPositive": "卯辰巳午未申",
+          "graded": "子丑寅卯辰巳午未申酉戌亥",
+          "locator": "W2 L255; W2 L256; W2 L257; W2 L258"
+        }
+      },
+      "WS1": {
+        "sun": {
+          "negative": "子戌亥",
+          "nonPositive": "子未申酉戌亥",
+          "graded": "子寅卯辰巳午未申酉戌亥",
+          "locator": "WS1 L276; WS1 L276; WS1 L276; WS1 L276"
+        },
+        "moon": {
+          "negative": "卯辰巳午未",
+          "nonPositive": "卯辰巳午未",
+          "graded": "子丑卯辰巳午未酉戌亥",
+          "locator": "WS1 L306; WS1 L307"
+        }
+      },
+      "T1": {
+        "sun": {
+          "negative": "子申酉戌亥",
+          "nonPositive": "子申酉戌亥",
+          "graded": "子丑寅卯辰巳午未申酉戌亥",
+          "locator": "T1 L1088–1093 (p.35)"
+        },
+        "moon": {
+          "negative": "寅卯辰巳午",
+          "nonPositive": "寅卯辰巳午",
+          "graded": "子丑寅卯辰巳午未申酉戌亥",
+          "locator": "T1 L1129–1134 (p.36)"
+        }
+      },
+      "V1": {
+        "sun": {
+          "negative": "子戌亥",
+          "nonPositive": "子戌亥",
+          "graded": "子寅卯辰巳午戌亥",
+          "locator": "V1 L1114 (p.26)"
+        },
+        "moon": {
+          "negative": "寅卯辰巳午",
+          "nonPositive": "寅卯辰巳午",
+          "graded": "子丑寅卯辰巳午酉戌亥",
+          "locator": "V1 L1346–1347 (p.31)"
+        }
+      },
+      "RT": {
+        "sun": {
+          "negative": "子申酉戌亥",
+          "nonPositive": "子申酉戌亥",
+          "graded": "子丑寅卯辰巳午未申酉戌亥",
+          "locator": "backend/src/data/starStatus.json key \"Thái Dương\""
+        },
+        "moon": {
+          "negative": "寅卯辰巳午",
+          "nonPositive": "寅卯辰巳午",
+          "graded": "子丑寅卯辰巳午未申酉戌亥",
+          "locator": "backend/src/data/starStatus.json key \"Thái Âm\""
+        }
+      }
+    },
+    "feasiblePairsNote": "DERIVED from the ring rule (runtime tuviRules.mjs:121–131; = T1; = the Qing 安南北斗諸星訣 WS2 L33–34): the branch numbers of 太陽 and 太陰 always add up to 寅 (mod 12). So the 12 possible (日, 月) placements are 日酉月巳, 日戌月辰, 日亥月卯, 日子月寅, 日丑月丑, 日寅月子, 日卯月亥, 日辰月戌, 日巳月酉, 日午月申, 日未月未, 日申月午.",
+    "pairsList": [
+      "日酉月巳",
+      "日戌月辰",
+      "日亥月卯",
+      "日子月寅",
+      "日丑月丑",
+      "日寅月子",
+      "日卯月亥",
+      "日辰月戌",
+      "日巳月酉",
+      "日午月申",
+      "日未月未",
+      "日申月午"
+    ],
+    "findings": [
+      "L1 (骨髓賦 note) equals the T1 hãm sets exactly for both luminaries (太陽 hãm 申酉戌亥子; 太陰 hãm 寅卯辰巳午), and so the runtime hãm cells. It also equals the W1V (Ming 卷五 verse table) 太陰 陷 set. It does NOT fit the 廟旺 charts: W1C and WQC grade 太陽 申 得地.",
+      "L2 (太微賦 note): for 太陽 it equals the set of non-positive grades (平和/不得地/落陷/陷) in both 廟旺 charts W1C and WQC and in W2 (太陽 酉 平和, 戌 丑 不得地, 亥 子 落陷). For 太陰 it equals the WS1 Q&A 陷地 list (卯辰巳午未) and the WQC 落陷 + 不得地 branches (WQC also has 申 利益, outside the list); the Ming chart W1C differs (寅 落陷, 未 得地). It does not fit T1/runtime: T1 grades 太陽 丑 and 太陰 未 đắc and gives 日申 and 月寅 hãm, which L2 omits.",
+      "L3 (卷五 note) gives the three branches common to L1 and L2; its 太陽 set 戌亥子 equals the WS1 太陽 失輝 set. As joint positions only 日戌月辰 is possible; 日亥月巳 and 日子月午 cannot occur (derived), so L3 lists per-luminary branches, not joint placements.",
+      "Under L1, the two luminaries are always fallen together or not at all (5 of the 12 placements are both-fallen, none is one-fallen). Under L2, 3 placements are both-fallen and 4 are one-fallen. So L1 behaves as a chart-wide condition and L2 does not (derived).",
+      "Neither list is a palace table of its own; each matches one existing grade layer (L1 → T1/runtime, W1V 太陰; L2 → WQC chart, WS1 太陰). Both lists are Ming notes (AI) in different sections of the same print, so the conflict is internal to W1. The Qing text has the verses without either note."
+    ],
+    "disposition": "OPEN — not settled by research. The governing list for combo_30 depends on which clause B3 cites (骨髓賦 vs 太微賦 note). HW3-B-12 asks for a human read of both notes and a domain decision. Research recommends that a combo_30 predicate name its list and profile explicitly."
+  },
   "omittedRows": {
     "note": "Stars graded by some witness but carrying no runtime mark (observation only; no proposal to add marks).",
     "rows": [

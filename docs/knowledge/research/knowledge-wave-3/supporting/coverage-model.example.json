@@ -1,9 +1,9 @@
 {
   "EXAMPLE_ONLY": true,
-  "notice": "ILLUSTRATIVE EXAMPLE of the proposed unit (COVERAGE_MODEL.md). Five rows chosen to exercise the fields. This is NOT an index, NOT a denominator, and NOT a schema; Codex owns any schema (wave-2 H-S1).",
+  "notice": "ILLUSTRATIVE EXAMPLE of the proposed unit (COVERAGE_MODEL.md). Six rows chosen to exercise the fields (EX-01 appears once per profile). This is NOT an index, NOT a denominator, and NOT a schema; Codex owns any schema (wave-2 H-S1).",
   "rows": [
     {
-      "unitId": "EX-01",
+      "unitId": "EX-01M",
       "starIdentity": "tiankui+tianyue",
       "relation": "夾",
       "context": {
@@ -12,19 +12,13 @@
         "stem": "壬癸 (辰) | 丙丁 (戌)",
         "layer": "natal"
       },
-      "sourceProfile": "MING_W1_AI + QING_QUANSHU",
+      "sourceProfile": "MING_W1_AI",
       "governingPassage": [
         {
           "witness": "W1",
           "profile": "MING_W1_AI",
           "locator": "W1 w1_tongyuan_E.txt:159 (AI)",
           "excerpt": "魁鉞夾命為奇格〔如命安在辰宮魁在卯鉞在巳宮是也〕"
-        },
-        {
-          "witness": "WS3",
-          "profile": "QING_QUANSHU",
-          "locator": "WS3:570",
-          "excerpt": "魁钺夹命为奇格"
         }
       ],
       "supportingPassage": [
@@ -36,22 +30,66 @@
         }
       ],
       "placementBinding": {
-        "profileValue": "WS2 L52 pair verse",
-        "sensitiveKnobs": []
+        "profileValue": "Ming placement verse untranscribed (frame 75); the F:30 note presupposes 丙丁 亥/酉 and 壬癸 卯/巳",
+        "sensitiveKnobs": [
+          "天魁/天鉞, 丙丁 stem"
+        ]
       },
       "requiredConditions": [
         "魁 and 鉞 on the two sides of 命"
       ],
       "exclusions": [],
       "outcomePolarity": "favourable (奇格)",
-      "structuralFeasibility": "FEASIBLE_ONLY_IF 命 = 辰 (壬癸) or 戌 (丙丁) — derived, every profile",
-      "unknownValues": [],
+      "structuralFeasibility": "FEASIBLE_ONLY_IF 命 = 辰 (壬癸) or 戌 (丙丁) — derived under the table implied by the note",
+      "unknownValues": [
+        "Ming placement verse itself"
+      ],
       "reviewStatus": {
-        "W1": "AI_ONLY",
+        "W1": "AI_ONLY"
+      },
+      "level": "CONTEXTUAL",
+      "fieldsFromPassage": "5/5"
+    },
+    {
+      "unitId": "EX-01Q",
+      "starIdentity": "tiankui+tianyue",
+      "relation": "夾",
+      "context": {
+        "palace": "命",
+        "branch": "辰 (as printed, only 壬癸 can produce it)",
+        "stem": "壬癸",
+        "layer": "natal"
+      },
+      "sourceProfile": "QING_QUANSHU",
+      "governingPassage": [
+        {
+          "witness": "WS3",
+          "profile": "QING_QUANSHU",
+          "locator": "WS3:570",
+          "excerpt": "魁钺夹命为奇格  如命安在辰宫，魁在卯，钺在巳宫是也。"
+        }
+      ],
+      "placementBinding": {
+        "profileValue": "WS2 L52 as printed (丙丁 = 亥/戌)",
+        "sensitiveKnobs": [
+          "天魁/天鉞, 丙丁 stem"
+        ]
+      },
+      "requiredConditions": [
+        "魁 and 鉞 on the two sides of 命"
+      ],
+      "exclusions": [],
+      "outcomePolarity": "favourable (奇格)",
+      "structuralFeasibility": "FEASIBLE_ONLY_IF 命 = 辰 (壬癸). The 戌 case is impossible under WS2 as printed, because 亥/戌 are adjacent",
+      "unknownValues": [
+        "whether WS2 L52 丙丁猪狗 is a copy error (HW3-B-01)"
+      ],
+      "reviewStatus": {
         "Qing": "TRANSCRIPTION"
       },
-      "level": "COMPARED",
-      "fieldsFromPassage": "5/5"
+      "level": "CONTEXTUAL",
+      "fieldsFromPassage": "5/5",
+      "note": "EX-01M and EX-01Q are the same clause in two profiles. They are kept as two units because their placement bindings differ; comparing them is what shows the WS2 problem."
     },
     {
       "unitId": "EX-02",

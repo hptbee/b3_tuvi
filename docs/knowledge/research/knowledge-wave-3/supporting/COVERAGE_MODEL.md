@@ -8,13 +8,13 @@
 - aliases are resolved by identity, not by spelling;
 - supporting-star counts are never added to the 168 metric.
 
-[coverage-model.example.json](coverage-model.example.json) has five rows that exercise the fields. **It is an example, not an index.**
+[coverage-model.example.json](coverage-model.example.json) has six rows that exercise the fields. **It is an example, not an index.**
 
 ## 1. Why the wave-2 unit needs more fields
 
 Wave 3 found four things the star × relation × context unit cannot express.
 
-1. **Placement depends on the profile.** The same relation can be feasible under one profile and not under another (天魁/天鉞 for 庚; the 長生 direction). A unit therefore has to state which profile's placement it is computed with.
+1. **Placement depends on the profile.** The same relation can be feasible under one profile and not under another (天魁/天鉞 for 庚 and for 丙丁; the 長生 direction). A unit therefore has to state which profile's placement it is computed with.
 2. **Some relations are impossible by construction.** Examples: 左右同宮 only at 丑/未; 魁鉞夾 only at 辰/戌; 劫空 opposite each other only on 寅申. A coverage count should neither reward nor penalise these.
 3. **Some passages leave values undefined.** Examples: which of 寅/午 is 魁 for 辛; 魁鉞同行; 卯酉劫空臨. These undefined values need a slot. Otherwise a reader may fill them in from another profile.
 4. **Review status differs per witness inside one unit.** The Ming reading can be AI-only while the Qing reading is a transcription of the same clause.
@@ -66,7 +66,7 @@ Do **not** extend this model to every minor star in the runtime. Many of them ha
 
 | Row | Shows |
 | --- | --- |
-| EX-01 魁鉞夾 | FEASIBLE_ONLY_IF geometry; the Ming note states the same condition; COMPARED |
+| EX-01M / EX-01Q 魁鉞夾 | one clause, two profiles, kept as two units. Under the Ming note (AI) the flank occurs at 辰 or 戌. Under Qing WS2 L52 as printed (丙丁 = 亥/戌) only 辰 is possible, so the placement binding changes feasibility |
 | EX-02 左右同宮 | the Ming note is correct while the Qing note is garbled; `unknownValues` |
 | EX-03 劫空 in 命 (半天折翅) | an identity binding (`tiankong_hour`); a sensitive knob (the name of the hour-placed 空) |
 | EX-04 天馬 + 空亡 | different semantics across profiles (截路 vs Tuần/Triệt) |

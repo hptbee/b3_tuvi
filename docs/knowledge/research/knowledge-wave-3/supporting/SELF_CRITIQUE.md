@@ -27,7 +27,7 @@ This is an adversarial pass over this packet. Each item gives the objection, the
    - 左右同宮 only in month 4 (未) and month 10 (丑);
    - 左右夾 only around 未 (months 3, 5) and 丑 (months 9, 11);
    - 左右 opposite only in months 1 and 7;
-   - 魁鉞夾 only 丙丁 at 戌 and 壬癸 at 辰;
+   - 魁鉞夾 only 丙丁 at 戌 and 壬癸 at 辰 (runtime/T1/iztro table; under WS2 L52 as printed only 壬癸 at 辰);
    - 魁鉞 opposite for 甲戊庚 (T1: 甲戊), trine for 乙己辛 (T1: + 庚);
    - 劫空 同宮 only at hour 1 (亥) and hour 7 (巳), flanks only around 亥/巳 (hours 2, 6, 8, 12), opposite only at hours 4 and 10 (寅申);
    - Lộc–Mã 同宮 or opposite only for 甲 and 庚, on 寅申;
@@ -38,7 +38,7 @@ This is an adversarial pass over this packet. Each item gives the objection, the
 5. **Is the runtime Văn Xương/Văn Khúc row a shifted or mirrored copy of some witness?** All 24 rotations and reflections were tested against WQC, W2 and V1. The best match still has 1–3 hard conflicts, so no transform explains the row. It is recorded as untraced, not as a mis-indexed copy.
 6. **T1 equality is not independent of extraction.** The re-parse uses the same pypdf text layer as wave 2, so it is independent of the wave-2 script only. Page-image checks remain HW-09 and HW3-B-10.
 7. **H1 (Hàm Số) Hóa grades.** H1 cites "có sách ghi nhận" without naming a source. H1 relays T1 for the major stars, but its Hóa grades are not T1 (T1 grades only Hóa Kỵ). They are kept as one more profile, not as evidence about the 全書.
-8. **The WS2 transcription is digital** (Wikisource, simplified characters). Visible copy errors: 免 for 兔 (L52), 戍 for 戌 (L58), and 挟火 vs W1 挨次 (L76). Each is quoted as printed.
+8. **The WS2 transcription is digital** (Wikisource, simplified characters). Visible copy errors: 免 for 兔 (L52), 戍 for 戌 (L58), 挟火 vs W1 挨次 (L76), and probably 狗 for 雞 in 丙丁猪狗 (L52; see §D). Each is quoted as printed.
 9. **Count inflation.**
    - 30 identity records, of which 17 are full depth. The brief ones (e.g. 天使, 龍池) carry placement and at most one relation.
    - Relation definitions and placement statements are listed per record. They are not multiplied by palaces.
@@ -51,3 +51,25 @@ This is an adversarial pass over this packet. Each item gives the objection, the
 - Thiên Mã 申 Đ: "no source found" covers T1 §3.30, the wave-2 matrix witnesses and the 全書 lines read. No wider search was made.
 - The Ming 卷二 palace text (W1 counterpart of W2) remains untranscribed. The W2 地空 heading has no Ming check.
 - This packet does not read DZ beyond the wave-2 notes.
+
+## D. Fix round (Checkpoint 2): response to the independent critique
+
+The full critique is in the Lead's scratch file `critique_B.md`. No finding was rejected.
+
+| Finding | Accepted? | Change |
+| --- | --- | --- |
+| MAJOR-1: WS2 L52 丙丁猪狗位 is 亥/戌, but we had recorded it as 亥酉 | **Accepted.** That was a silent emendation | The placement is now recorded as printed (亥/戌) and flagged as a probable Qing copy error: Ming F:30 (AI), T1 L357, IZM 2510 and the runtime all give 亥/酉. Every dependent claim is qualified: under WS2 as printed, 魁鉞夾 is possible only at 辰. Coverage example EX-01 is split into Ming and Qing units. A new profile knob covers "天魁/天鉞, 丙丁 stem". HW3-B-01 now has candidate (d) |
+| MAJOR-2: the 34 conflict cells mix strengths | **Accepted** | The count is now split three ways in JSON, Markdown and counts.mjs. The new totals are **17 / 3 / 13**, not 18 / 3 / 13, because of MINOR-2: the Văn Xương 卯 cell rested only on the WS1 verse word 嫌, which is no longer compared. CP-B2 is reworded: WQC agrees at Hóa Lộc 申, gives Quyền only 不得地, and every Quyền conflict is V1/H1-only |
+| MINOR-1: Qing-only results were labelled 全書 | **Accepted** | Each placement now carries a `witnessScope` and each relation a `witnessBasis`; each profile knob carries a scope. 昌曲, 輔弼, 魁鉞 (including 庚 = 丑未), 天馬, the 祿存 list, 長生, 博士, 台輔/封誥, 刑姚 and the flowing-year stars are QING_WS2_ONLY. The README, SEMANTICS §1, CP-B3 and PROFILE_COMPATIBILITY are reworded |
+| MINOR-2: polarity inconsistencies | **Accepted** | V1 lợi is now 0, like 利益. 嫌 is not compared |
+| MINOR-3: "the Ming note matches exactly" | **Accepted** | It now matches only if the uncertain 十[?] is month 10 (HW3-B-05) |
+| MINOR-4: "卯 忌星得地 in both editions" | **Accepted** | The Qing chart prints the branch label. The Ming chart prints none, so its branch is assigned by ring position |
+| MINOR-5: EX-01 mixed two profiles | **Accepted** | Split into EX-01M and EX-01Q |
+| MINOR-6: composition of the counts | **Accepted** | counts.mjs now reports placement statements by witness scope (64 in all, including 9 RUNTIME and 4 Tứ Hóa pointer rows) and relations by witness basis (23 of 59 rest only on AI Ming readings) |
+| NIT: excerpt count | **Accepted** | Reported as "excerpt fields in the semantics JSON", now 221 after the additions. It counts fields, so a quote repeated in two places counts twice |
+| NIT: counts.mjs re-reads stored values | **Accepted (partly fixable)** | counts.mjs now re-derives everything it can from repo files: the runtime-vs-T1 equality, the conflict split, the Tứ Hóa differing cells, the geometry and the 反背 joint configurations. It exits non-zero on any mismatch with the stored values. Witness cells taken from source files outside the repository can only be re-read, and the script header says so |
+| NIT: knob 8 is a name difference, not a CONFLICT | **Accepted** | New status NAME_ONLY |
+| NIT: the README put combo_35 under 左右同宮 | **Accepted** | Regrouped |
+| NIT: the WS3:7 天空 = hour-star inference was not flagged in kongwang_class | **Accepted** | It is now flagged as an inference |
+
+The critic's "not completed" items (a full V1 comparison, re-checking the WQC-vs-T1 16, H1 cells, IZM 2572/2616/2623, page images) were not re-done. The IZM lines are excerpt-checked by script. The page images remain human-review items.
