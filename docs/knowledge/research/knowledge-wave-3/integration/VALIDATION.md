@@ -92,7 +92,7 @@ The audit was independent, run with Opus at high effort, read-only, on `a3328db`
 | --- | --- |
 | `RESEARCH_CI_BASE=$(git rev-parse origin/main) node scripts/research/validate-research.mjs` | **FAIL, 1 problem:** `Research packet lacks validator: docs/knowledge/research/knowledge-wave-3`. CI requires a packet validator and tests. Codex owns them ([CODEX_VALIDATOR_REQUEST.md](CODEX_VALIDATOR_REQUEST.md); handoff W3-V1). CI was not weakened. |
 
-| `node --test scripts/research/validate-research.test.mjs scripts/research/wave2-integrity.test.mjs` (after merging `main` = `30c439a`, PR #88) | **1 failure of 47:** "real base-anchored CLI rejects manifest-blessed in-place evidence that baseline accepted". It lists every packet that has no validator. **It is pre-existing:** a scratch clone of `main` fails it locally too, for `knowledge-wave-2`. On this branch it also lists `knowledge-wave-3`. See CODEX_VALIDATOR_REQUEST.md, "Related test". |
+| `node --test scripts/research/validate-research.test.mjs scripts/research/wave2-integrity.test.mjs` (after merging `main` = `30c439a`, PR #88) | **1 failure of 47:** "real base-anchored CLI rejects manifest-blessed in-place evidence that baseline accepted". It lists every packet that has no validator. **In GitHub CI it fails for `knowledge-wave-3` only** (test 48), so on CI it is caused by this packet's missing validator. The extra `knowledge-wave-2` line appears only in local runs, including on a clone of `main`. See CODEX_VALIDATOR_REQUEST.md, "Related test". |
 | `node scripts/research/wave2-integrity.mjs` | runs (the PR #88 checker) |
 
 ### Skipped or deferred

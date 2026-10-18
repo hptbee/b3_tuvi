@@ -64,7 +64,7 @@ The tests should cover at least one failing fixture per check.
 
 ## Related test
 
-One repository test fails locally on this branch: `validate-research.test.mjs`, "real base-anchored CLI rejects manifest-blessed in-place evidence that baseline accepted". The test clones HEAD and runs the `cb499ce` validator against it, so it lists every packet that has no validator. On a clone of `main` (`30c439a`) the same test fails locally for `knowledge-wave-2` alone; on this branch it fails for `knowledge-wave-2` and `knowledge-wave-3`. The wave-3 line goes away once this validator exists. Whether the test passes in GitHub CI on `main` was not checked here; it may depend on the environment.
+One repository test fails locally on this branch: `validate-research.test.mjs`, "real base-anchored CLI rejects manifest-blessed in-place evidence that baseline accepted". The test clones HEAD and runs the `cb499ce` validator against it, so it lists every packet that has no validator. On a clone of `main` (`30c439a`) the same test fails locally for `knowledge-wave-2` alone; on this branch it fails for `knowledge-wave-2` and `knowledge-wave-3`. The wave-3 line goes away once this validator exists. **In GitHub CI on this branch the test fails for `knowledge-wave-3` only** (test 48). So on CI this failure is caused by this PR, and only the validator fixes it. The `knowledge-wave-2` line appears only in local runs.
 
 ## Integration
 
