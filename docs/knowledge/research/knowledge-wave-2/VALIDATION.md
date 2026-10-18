@@ -47,3 +47,32 @@ Readers A and B transcribed the 一十四等訣 independently and blind. Each wa
 - Every W1 reading is AI-only. No human paleographic check has been done.
 - Only one printed witness (W1) was read. A second printed edition has not been located.
 - "Located" is not "verified formula". All runtime comparisons are observations for Codex.
+
+## Checkpoint 2 — supporting stars
+
+### Checks run
+
+| Check | Result |
+| --- | --- |
+| Quoted excerpts in SUPPORTING_STAR_INVENTORY.json / OPERAND_TERMINOLOGY_COLLATION.json | 345 objects. 331 verified by script; the rest checked by hand (simplified/traditional gaps in the fold table). One real error, a WS3:594 quote given as 重逢 instead of 重返, was corrected. |
+| W1 line locators | the inventory and collation had been written against the transcription files before their 5-line headers were added. 52 references were shifted by +5, and the 41 locators carrying excerpts were then re-verified against the stored files (all match). One column-style reference was corrected to line 75. |
+| CJK quotations in SUPPORTING_STAR_DOSSIERS.md | 456 runs checked by script; 29 unmatched runs were labels or script variants, all checked by hand |
+| Runtime claims | confirmed by the independent critic and by hand: 83 engine-placed non-major stars; `starStatus.json` contents; Kình = Lộc + 1; Hóa Kỵ H in all 12 palaces; Khôi/Việt (Canh) and Lưu Hà differences from T1 |
+| Research CI validator (base-anchored) and doc-link check | both PASSED at the Checkpoint 2 commit (0 problems, 0 policy changes) |
+
+### Independent critique and handling
+
+| # | Finding | Handling |
+| --- | --- | --- |
+| MAJOR-1 | "Không–Kiếp never opposite" is false: they are opposite on Dần–Thân (Mão/Dậu hours) | Corrected; re-derived (Kiếp = 11 + h, Không = 11 − h) |
+| MAJOR-2 | Lộc + Mã and Đà + Mã same-palace branches ignored stem/branch parity | Corrected: Lộc + Mã only at Dần/Thân; Đà + Mã only at Tỵ/Hợi. Notes T4 and T11 qualified. |
+| MAJOR-3 | W1 line numbers in the inventory/collation 5 lower than the stored files | Shifted and re-verified (above) |
+| MAJOR-4 | Contract and handoff gave 刑囚夾印 a single referent | Both now record two incompatible same-print glosses, one record per clause |
+| MAJOR-5 | 天空 = 地空 stated as settled | Hedged everywhere as "possibly", with its AI-only basis |
+| MINOR-6 | H-S5 "matches no witness" too broad | Narrowed: Lộc all-M and Mã Hợi = H do match sources |
+| MINOR-7/8 | "Copy error" stated as fact; "WS3 omits 子" false | Hedged as probable; corrected (子 is under 地) |
+| MINOR-9 | Misquotations (更/吏, [酉?]/酉) | Corrected, and the dossier header no longer claims every quote passed the script |
+| MINOR-10–14 | Inventory 天祿 gloss, columns, V1 page, contract denominator, AI flag | Fixed: denominator fixed before counting; ABSENT counted, NOT_APPLICABLE excluded |
+| NIT-15/16 | Overstated independence; Tả/Hữu month geometry | Fixed; derived month-9/11 note added |
+
+B4D05 and B4D06 remain STILL_UNRESOLVED. No index, schema or runtime file changed.
