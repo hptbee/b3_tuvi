@@ -9,7 +9,7 @@ const research=read('docs/knowledge/combination-research.json');
 const supplement=read('docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json');
 const passages=read('docs/knowledge/combination-passages.json');
 const catalog=read('backend/src/data/combinations.json');
-const digest=p=>crypto.createHash('sha256').update(fs.readFileSync(new URL(p,root))).digest('hex');
+const digest=p=>crypto.createHash('sha256').update(fs.readFileSync(new URL(p,root),'utf8').replace(/\r\n/g,'\n')).digest('hex');
 assert.equal(data.rows.length,63);
 assert.equal(new Set(data.rows.map(r=>r.formationId)).size,63);
 for(const {file,sha256} of Object.values(data.bindings)) assert.equal(digest(file),sha256,file);
