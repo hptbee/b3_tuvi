@@ -1,0 +1,295 @@
+{
+  "batchId": "KR-B23-20261018",
+  "comparisons": [
+    {
+      "comparisonId": "B23C01",
+      "kind": "within_source_context_comparison",
+      "recordIds": [
+        "KRB23-HUYNH-DE-THAM-LANG"
+      ],
+      "sourceReference": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "page": null,
+        "originalQuotation": null,
+        "section": "Related/reciprocal same-family passage, not independent confirmation",
+        "location": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 559,
+          "endLine": 559,
+          "sha256": "396eac041916c3d2c8c0f6098c6bd36fe700c335ec85826f6fa7df180886133a",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        "sourceLayer": "Pinned digital reproduction; original edition/print unauthenticated"
+      },
+      "family": "quanshu-transmission",
+      "rights": {
+        "retention": "Bounded classical excerpts, exact existing spans/pins and original Vietnamese analysis; no full modern source body/software/book corpus retained",
+        "scope": "Classical underlying work differs from modern reproduction; existing MIT/rights-reserved footer caveat preserved; no new redistribution/public prediction permission"
+      },
+      "independence": "Same Juan2 pinned digital reproduction; no independent authored witness",
+      "observationVi": "Oán và bất hòa có overlap nhưng không cùng exact predicate; hai host cùng reproduction, không xác thực câu kết hoặc independent comparison."
+    },
+    {
+      "comparisonId": "B23C02",
+      "kind": "within_source_context_comparison",
+      "recordIds": [
+        "KRB23-TU-TUC-THAM-LANG"
+      ],
+      "sourceReference": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "page": null,
+        "originalQuotation": null,
+        "section": "Related/reciprocal same-family passage, not independent confirmation",
+        "location": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 609,
+          "endLine": 609,
+          "sha256": "ee9205b244b798e9df247742b5da84ff09a736e3062bd183dfbf798c9a9235aa",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        "sourceLayer": "Pinned digital reproduction; original edition/print unauthenticated"
+      },
+      "family": "quanshu-transmission",
+      "rights": {
+        "retention": "Bounded classical excerpts, exact existing spans/pins and original Vietnamese analysis; no full modern source body/software/book corpus retained",
+        "scope": "Classical underlying work differs from modern reproduction; existing MIT/rights-reserved footer caveat preserved; no new redistribution/public prediction permission"
+      },
+      "independence": "Same Juan2 pinned digital reproduction; no independent authored witness",
+      "observationVi": "Hai so ba và muộn so trước khó/sau dễ là khác host/qualifier; chưa đủ resolution hay xác nhận exact source semantics."
+    },
+    {
+      "comparisonId": "B23C03",
+      "kind": "within_source_context_comparison",
+      "recordIds": [
+        "KRB23-HUYNH-DE-CU-MON"
+      ],
+      "sourceReference": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "page": null,
+        "originalQuotation": null,
+        "section": "Related/reciprocal same-family passage, not independent confirmation",
+        "location": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 556,
+          "endLine": 556,
+          "sha256": "ea1a1cecd1137b3984859e5ee2c9a0bbb39231fcaad217202a0079d84524dcb2",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        "sourceLayer": "Pinned digital reproduction; original edition/print unauthenticated"
+      },
+      "family": "quanshu-transmission",
+      "rights": {
+        "retention": "Bounded classical excerpts, exact existing spans/pins and original Vietnamese analysis; no full modern source body/software/book corpus retained",
+        "scope": "Classical underlying work differs from modern reproduction; existing MIT/rights-reserved footer caveat preserved; no new redistribution/public prediction permission"
+      },
+      "independence": "Same Juan2 pinned digital reproduction; no independent authored witness",
+      "observationVi": "Cùng ba nhưng một bên phủ định sát, bên kia trợ tinh; không hợp nhất điều kiện thành rule hoặc count exact authored match."
+    },
+    {
+      "comparisonId": "B23C04",
+      "kind": "within_source_context_comparison",
+      "recordIds": [
+        "KRB23-TU-TUC-CU-MON"
+      ],
+      "sourceReference": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "page": null,
+        "originalQuotation": null,
+        "section": "Related/reciprocal same-family passage, not independent confirmation",
+        "location": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 607,
+          "endLine": 607,
+          "sha256": "154ae025fe5e5786f98436d55eaca65ce366894fb9bcdff41b224eab4f1fc04f",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        "sourceLayer": "Pinned digital reproduction; original edition/print unauthenticated"
+      },
+      "family": "quanshu-transmission",
+      "rights": {
+        "retention": "Bounded classical excerpts, exact existing spans/pins and original Vietnamese analysis; no full modern source body/software/book corpus retained",
+        "scope": "Classical underlying work differs from modern reproduction; existing MIT/rights-reserved footer caveat preserved; no new redistribution/public prediction permission"
+      },
+      "independence": "Same Juan2 pinned digital reproduction; no independent authored witness",
+      "observationVi": "Overlap số một thiếu modifiers là partial same-family, không confirmation hoàn chỉnh; 二入 còn textual unknown."
+    },
+    {
+      "comparisonId": "B23C05",
+      "kind": "within_source_context_comparison",
+      "recordIds": [
+        "KRB23-HUYNH-DE-THIEN-TUONG"
+      ],
+      "sourceReference": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "page": null,
+        "originalQuotation": null,
+        "section": "Related/reciprocal same-family passage, not independent confirmation",
+        "location": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 554,
+          "endLine": 554,
+          "sha256": "fe1d0cd0683232fa5ab9bf3cfd9e81608314f94f9195e673bce0622ee8183e5a",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        "sourceLayer": "Pinned digital reproduction; original edition/print unauthenticated"
+      },
+      "family": "quanshu-transmission",
+      "rights": {
+        "retention": "Bounded classical excerpts, exact existing spans/pins and original Vietnamese analysis; no full modern source body/software/book corpus retained",
+        "scope": "Classical underlying work differs from modern reproduction; existing MIT/rights-reserved footer caveat preserved; no new redistribution/public prediction permission"
+      },
+      "independence": "Same Juan2 pinned digital reproduction; no independent authored witness",
+      "observationVi": "Ba bốn không đồng nghĩa full configuration hoặc beneficiary agreement; same-family no independent authored witness."
+    },
+    {
+      "comparisonId": "B23C06",
+      "kind": "within_source_context_comparison",
+      "recordIds": [
+        "KRB23-TU-TUC-THIEN-TUONG"
+      ],
+      "sourceReference": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "page": null,
+        "originalQuotation": null,
+        "section": "Related/reciprocal same-family passage, not independent confirmation",
+        "location": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 609,
+          "endLine": 609,
+          "sha256": "ee9205b244b798e9df247742b5da84ff09a736e3062bd183dfbf798c9a9235aa",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        "sourceLayer": "Pinned digital reproduction; original edition/print unauthenticated"
+      },
+      "family": "quanshu-transmission",
+      "rights": {
+        "retention": "Bounded classical excerpts, exact existing spans/pins and original Vietnamese analysis; no full modern source body/software/book corpus retained",
+        "scope": "Classical underlying work differs from modern reproduction; existing MIT/rights-reserved footer caveat preserved; no new redistribution/public prediction permission"
+      },
+      "independence": "Same Juan2 pinned digital reproduction; no independent authored witness",
+      "observationVi": "Endpoint host khác, quantity/timing không đồng nhất; giữ cả hai, không forced harmonization hay chart fixture giả."
+    },
+    {
+      "comparisonId": "B23C07",
+      "kind": "within_source_context_comparison",
+      "recordIds": [
+        "KRB23-HUYNH-DE-THAT-SAT"
+      ],
+      "sourceReference": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "page": null,
+        "originalQuotation": null,
+        "section": "Related/reciprocal same-family passage, not independent confirmation",
+        "location": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 557,
+          "endLine": 557,
+          "sha256": "91d7f2b0aa69de4d471cff8e2889343da91c7b6a0eb6b8099964dc413f574df1",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        "sourceLayer": "Pinned digital reproduction; original edition/print unauthenticated"
+      },
+      "family": "quanshu-transmission",
+      "rights": {
+        "retention": "Bounded classical excerpts, exact existing spans/pins and original Vietnamese analysis; no full modern source body/software/book corpus retained",
+        "scope": "Classical underlying work differs from modern reproduction; existing MIT/rights-reserved footer caveat preserved; no new redistribution/public prediction permission"
+      },
+      "independence": "Same Juan2 pinned digital reproduction; no independent authored witness",
+      "observationVi": "Branch-limited own entry không xác nhận nhóm Phá/Sát của Vũ. Đây là standalone Huynh thật, không fabricated Tài continuation."
+    },
+    {
+      "comparisonId": "B23C08",
+      "kind": "within_source_context_comparison",
+      "recordIds": [
+        "KRB23-TU-TUC-THAT-SAT"
+      ],
+      "sourceReference": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "page": null,
+        "originalQuotation": null,
+        "section": "Related/reciprocal same-family passage, not independent confirmation",
+        "location": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 605,
+          "endLine": 606,
+          "sha256": "a0cbc6935f00334647135fd5c7d8e3256d4d6cbd7ba43d957318b2c9d75e9c76",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        "sourceLayer": "Pinned digital reproduction; original edition/print unauthenticated"
+      },
+      "family": "quanshu-transmission",
+      "rights": {
+        "retention": "Bounded classical excerpts, exact existing spans/pins and original Vietnamese analysis; no full modern source body/software/book corpus retained",
+        "scope": "Classical underlying work differs from modern reproduction; existing MIT/rights-reserved footer caveat preserved; no new redistribution/public prediction permission"
+      },
+      "independence": "Same Juan2 pinned digital reproduction; no independent authored witness",
+      "observationVi": "Gần nhau và cùng số ba không phải cùng star operands; no reciprocal Sát confirmation available in selected Vi passage."
+    },
+    {
+      "comparisonId": "B23C09",
+      "kind": "within_source_context_comparison",
+      "recordIds": [
+        "KRB23-HUYNH-DE-PHA-QUAN"
+      ],
+      "sourceReference": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "page": null,
+        "originalQuotation": null,
+        "section": "Related/reciprocal same-family passage, not independent confirmation",
+        "location": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 554,
+          "endLine": 554,
+          "sha256": "fe1d0cd0683232fa5ab9bf3cfd9e81608314f94f9195e673bce0622ee8183e5a",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        "sourceLayer": "Pinned digital reproduction; original edition/print unauthenticated"
+      },
+      "family": "quanshu-transmission",
+      "rights": {
+        "retention": "Bounded classical excerpts, exact existing spans/pins and original Vietnamese analysis; no full modern source body/software/book corpus retained",
+        "scope": "Classical underlying work differs from modern reproduction; existing MIT/rights-reserved footer caveat preserved; no new redistribution/public prediction permission"
+      },
+      "independence": "Same Juan2 pinned digital reproduction; no independent authored witness",
+      "observationVi": "Existing exact quantity discrepancy remains open; own Phá context adds coverage without resolving same-family disagreement."
+    },
+    {
+      "comparisonId": "B23C10",
+      "kind": "within_source_context_comparison",
+      "recordIds": [
+        "KRB23-TU-TUC-PHA-QUAN"
+      ],
+      "sourceReference": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "page": null,
+        "originalQuotation": null,
+        "section": "Related/reciprocal same-family passage, not independent confirmation",
+        "location": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 609,
+          "endLine": 609,
+          "sha256": "ee9205b244b798e9df247742b5da84ff09a736e3062bd183dfbf798c9a9235aa",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        "sourceLayer": "Pinned digital reproduction; original edition/print unauthenticated"
+      },
+      "family": "quanshu-transmission",
+      "rights": {
+        "retention": "Bounded classical excerpts, exact existing spans/pins and original Vietnamese analysis; no full modern source body/software/book corpus retained",
+        "scope": "Classical underlying work differs from modern reproduction; existing MIT/rights-reserved footer caveat preserved; no new redistribution/public prediction permission"
+      },
+      "independence": "Same Juan2 pinned digital reproduction; no independent authored witness",
+      "observationVi": "Một và ba không cùng modifiers, không forced contradiction/resolution; exact conditions remain source-scoped, same-family only."
+    }
+  ]
+}

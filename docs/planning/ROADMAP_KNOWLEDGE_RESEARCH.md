@@ -273,3 +273,7 @@ The 104 comparison objects remain distinct from the 41 historically authored-com
 ## Coverage expansion — Batch 22
 
 [Validated research checkpoint](../knowledge/research/knowledge-first-batch-22/README.md): 117 records /97 contextual /71 locator-only; +8 complete contexts. Same-family comparison only; 20 open/0 resolved, no new approvals. Current coverage instruction defers independent source discovery without resolving its blockers.
+
+## Coverage expansion — Batch 23
+
+[Validated research checkpoint](../knowledge/research/knowledge-first-batch-23/README.md): 127 records /107 contextual /61 locator-only; +10 complete contexts. Same-family comparison only; 20 open/0 resolved, no new approvals. Current coverage instruction defers independent source discovery without resolving its blockers.
