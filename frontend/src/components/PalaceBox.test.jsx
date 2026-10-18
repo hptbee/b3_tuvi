@@ -33,3 +33,36 @@ it('renders an empty palace when data is missing', () => {
   const { container } = render(<PalaceBox data={null} position={1} />);
   expect(container.querySelector('.empty')).toBeTruthy();
 });
+
+it('retains brightness strings, both boundary markers and callbacks in a dense selected palace', async () => {
+  const onStarClick = vi.fn();
+  const stars = ['Tử Vi (M)', 'Thiên Phủ (Đ)'];
+  const { container } = render(<PalaceBox data={{ ...data, majorStars: stars, isTuan: true, isTriet: true }} position={6} selected selectedStar={stars[1]} focused onStarClick={onStarClick} />);
+  expect(screen.getByRole('region', { name: 'Cung MỆNH' })).toHaveClass('pos-6', 'is-selected', 'is-focused');
+  expect(container.querySelector('.palace-boundary-labels')).toHaveTextContent('TuầnTriệt');
+  const star = screen.getByRole('button', { name: 'Thiên Phủ (Đ)', pressed: true });
+  await userEvent.click(star);
+  expect(onStarClick).toHaveBeenCalledWith('Thiên Phủ (Đ)', 'MỆNH');
+  expect(screen.getByRole('button', { name: 'Tử Vi (M)', pressed: false })).toBeVisible();
+});
+
+it('distinguishes an empty major-star list without adding an interpreted meaning', () => {
+  render(<PalaceBox data={{ ...data, majorStars: [] }} position={1} />);
+  expect(screen.getByText('Không có chính tinh')).toBeVisible();
+  expect(screen.getAllByRole('button')).toHaveLength(3);
+});
+
+it('uses readable element hues without removing any star or brightness text', () => {
+  const stars = ['Thiên Cơ (M)', 'Thái Dương (H)', 'Tử Vi (Đ)', 'Vũ Khúc', 'Thái Âm', 'Sao chưa định danh'];
+  render(<PalaceBox data={{ ...data, majorStars: stars }} position={1} />);
+  const linear = value => { const channel = value / 255; return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4; };
+  const luminance = ([red, green, blue]) => .2126 * linear(red) + .7152 * linear(green) + .0722 * linear(blue);
+  const paper = luminance([255, 253, 248]);
+  const selected = luminance([228, 236, 219]);
+  stars.forEach(name => {
+    const channels = screen.getByRole('button', { name }).style.color.match(/\d+/g).map(Number);
+    const ink = luminance(channels);
+    expect((paper + .05) / (ink + .05)).toBeGreaterThanOrEqual(4.5);
+    expect((selected + .05) / (ink + .05)).toBeGreaterThanOrEqual(4.5);
+  });
+});

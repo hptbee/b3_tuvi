@@ -4,3 +4,10 @@
 .cach-cuc-panel .card-detail[hidden] { display: none; }
 .cach-cuc-panel .cach-cuc-retry { min-height: 44px; margin: 0 18px 18px; padding: 10px 14px; color: var(--ink, #213b32); background: var(--surface, #faf9f5); border: 1px solid var(--line, #e4e7dd); border-radius: 6px; cursor: pointer; }
 @media (max-width: 520px) { .cach-cuc-panel .cach-cuc-grid { grid-template-columns: minmax(0, 1fr); } }
+.cach-cuc-panel .cach-cuc-boundary { margin: 18px; padding: 14px 16px; border-left: 3px solid var(--accent, #265542); border-radius: 0 10px 10px 0; background: var(--surface, #faf9f5); color: var(--ink, #213b32); font-size: 14px; line-height: 1.65; }
+.cach-cuc-panel .cach-cuc-subtitle { line-height: 1.6; }
+.cach-cuc-panel .cach-cuc-card { border-width: 1px; border-radius: 14px; box-shadow: none; }
+.cach-cuc-panel .card-status { font-size: 13px; line-height: 1.6; color: #4e5149; }
+.cach-cuc-panel .card-detail { margin-top: 12px; padding-top: 14px; border-top: 1px solid #d7d9d0; line-height: 1.65; }
+.cach-cuc-panel .cach-cuc-empty { line-height: 1.65; }
+.cach-cuc-panel .card-name { flex: 1; padding-right: 8px; }

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Routes, Route, Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import './App.css';
 import './Landing.css';
+import './TuViExperience.css';
 import TuViChart from './components/TuViChart';
 import CachCucPanel from './components/CachCucPanel';
 import StructuredAnalysis from './components/StructuredAnalysis';
@@ -20,26 +21,41 @@ function readInput(params) {
     key === 'name' ? (params.get(key) ?? fallback) : (params.has(key) ? Number(params.get(key)) : fallback)
   ]));
 }
-function BirthForm({ input, onChange, onSubmit, loading }) {
+// Match the API's Gregorian input contract without timezone-dependent Date coercion.
+function validateBirthInput(input) {
+  if (!Number.isInteger(input.year) || input.year < 1200 || input.year > 2199) return 'Nhập năm sinh từ 1200 đến 2199.';
+  if (!Number.isInteger(input.month) || input.month < 1 || input.month > 12) return 'Nhập tháng sinh từ 1 đến 12.';
+  const leap = input.year % 4 === 0 && (input.year % 100 !== 0 || input.year % 400 === 0);
+  const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  if (!Number.isInteger(input.day) || input.day < 1 || input.day > days[input.month - 1]) return 'Ngày sinh không tồn tại trong tháng đã chọn. Vui lòng kiểm tra lại.';
+  if (!Number.isInteger(input.hour) || input.hour < 0 || input.hour > 23) return 'Chọn giờ sinh từ 00:00 đến 23:00.';
+  if (![1, -1].includes(input.gender)) return 'Chọn giới tính để lập lá số.';
+  if (input.name.length > 100) return 'Họ tên không được dài quá 100 ký tự.';
+  return '';
+}
+function BirthForm({ input, onChange, onSubmit, loading, validationError }) {
+  const errorRef = useRef(null);
+  useEffect(() => { if (validationError) errorRef.current?.focus(); }, [validationError]);
   const change = (key, value) => onChange({ ...input, [key]: value });
-  return <section className="form-container" aria-labelledby="form-heading">
+  return <section className="form-container tuvi-birth-form" aria-labelledby="form-heading">
     <div className="section-kicker">BẮT ĐẦU TỪ BẠN</div>
     <h2 id="form-heading">Lập lá số của bạn</h2>
-    <p className="form-description">Nhập ngày sinh dương lịch và giờ sinh để xem lá số.</p>
-    <form onSubmit={onSubmit} className="tuviform">
+    <p id="birth-date-hint" className="form-description">Nhập ngày sinh dương lịch và giờ sinh để xem lá số.</p>
+    <form onSubmit={onSubmit} className="tuviform" noValidate>
+      {validationError && <p className="birth-validation" id="birth-validation" role="alert" tabIndex={-1} ref={errorRef}>{validationError}</p>}
       <label>Họ và tên <span className="optional">(không bắt buộc)</span>
         <input autoComplete="name" maxLength={100} placeholder="Họ Tên" value={input.name} onChange={e => change('name', e.target.value)} />
       </label>
       <fieldset className="date-fields"><legend>Ngày sinh dương lịch</legend>
         {[['day', 'Ngày', 'Ngày dương', 1, 31], ['month', 'Tháng', 'Tháng dương', 1, 12], ['year', 'Năm', 'Năm dương', 1200, 2199]].map(([key, label, placeholder, min, max]) =>
-          <label key={key}>{label}<input type="number" inputMode="numeric" min={min} max={max} required placeholder={placeholder} value={input[key] || ''} onChange={e => change(key, e.target.value === '' ? '' : Number(e.target.value))} /></label>)}
+          <label key={key}>{label}<input type="number" inputMode="numeric" aria-describedby={`birth-date-hint${validationError ? ' birth-validation' : ''}`} aria-invalid={validationError ? true : undefined} min={min} max={max} required placeholder={placeholder} value={input[key] || ''} onChange={e => change(key, e.target.value === '' ? '' : Number(e.target.value))} /></label>)}
       </fieldset>
       <div className="form-pair"><label>Giờ sinh
-        <select value={input.hour} onChange={e => change('hour', Number(e.target.value))}>{Array.from({ length: 24 }, (_, h) => <option key={h} value={h}>{String(h).padStart(2, '0')}:00 – {BRANCHES[Math.floor((h + 1) / 2) % 12]}</option>)}</select>
+        <select aria-describedby="birth-hour-hint" value={input.hour} onChange={e => change('hour', Number(e.target.value))}>{Array.from({ length: 24 }, (_, h) => <option key={h} value={h}>{String(h).padStart(2, '0')}:00 – {BRANCHES[Math.floor((h + 1) / 2) % 12]}</option>)}</select>
       </label><label>Giới tính
         <select value={input.gender} onChange={e => change('gender', Number(e.target.value))}><option value="1">Nam</option><option value="-1">Nữ</option></select>
       </label></div>
-      <p className="field-hint">Giờ sinh theo giờ Việt Nam. Nếu chưa biết chính xác, lá số có thể thay đổi theo giờ.</p>
+      <p id="birth-hour-hint" className="field-hint">Giờ sinh theo giờ Việt Nam. Nếu chưa biết chính xác, lá số có thể thay đổi theo giờ.</p>
       <button className="primary-button" type="submit" disabled={loading}>{loading ? 'Đang lập lá số…' : 'Lập Lá Số'} <span aria-hidden="true">→</span></button>
       <p className="privacy-note">Ngày giờ sinh không được lưu vào cơ sở dữ liệu. Đường dẫn chia sẻ sẽ chứa thông tin bạn nhập.</p>
     </form>
@@ -83,6 +99,9 @@ function App() {
   const [request, setRequest] = useState({ key: '', status: 'idle', error: '', result: null });
   const [retry, setRetry] = useState(0);
   const sequence = useRef(0);
+  const [validationError, setValidationError] = useState('');
+  const resultHeading = useRef(null);
+  const focusedRequest = useRef('');
   const navigate = useNavigate();
   const location = useLocation();
   const isNumerology = location.pathname === '/than-so-hoc';
@@ -111,15 +130,18 @@ function App() {
   const hasQuery = ['day', 'month', 'year'].every(key => params.has(key));
   const query = params.toString();
   const input = draft.query === query ? draft.input : readInput(params);
-  const setInput = value => setDraft({ query, input: value });
+  const setInput = value => { setValidationError(''); setDraft({ query, input: value }); };
   const requestKey = `${query}:${retry}`;
-  const status = hasQuery && location.pathname === '/la-so' && request.key !== requestKey ? 'loading' : request.status;
-  const error = request.error;
+  const queryError = hasQuery && location.pathname === '/la-so' ? validateBirthInput(readInput(params)) : '';
+  const status = queryError ? 'error' : hasQuery && location.pathname === '/la-so' && request.key !== requestKey ? 'loading' : request.status;
+  const error = queryError || request.error;
   const result = request.result;
   useEffect(() => {
     const id = ++sequence.current;
     if (!hasQuery || location.pathname !== '/la-so') return undefined;
     const birth = readInput(new URLSearchParams(query));
+    const invalid = validateBirthInput(birth);
+    if (invalid) return undefined;
     const controller = new AbortController();
     fetch(`${API_BASE}/api/charts/generate`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(birth), signal: controller.signal })
       .then(async response => {
@@ -135,14 +157,25 @@ function App() {
   }, [query, hasQuery, location.pathname, requestKey]);
   const submit = e => {
     e.preventDefault();
+    const invalid = validateBirthInput(input);
+    setValidationError(invalid);
+    if (invalid) {
+      e.currentTarget.querySelector('[role="alert"]')?.focus();
+      return;
+    }
     const next = new URLSearchParams(Object.entries(input));
     if (location.pathname === '/la-so') {
       if (next.toString() === query) setRetry(value => value + 1);
       else setParams(next);
     } else navigate(`/la-so?${next}`);
   };
-  const form = <BirthForm input={input} onChange={setInput} onSubmit={submit} loading={location.pathname === '/la-so' && status === 'loading'} />;
+  const form = <BirthForm input={input} onChange={setInput} onSubmit={submit} loading={location.pathname === '/la-so' && status === 'loading'} validationError={validationError} />;
   const current = result?.query === query && status === 'ready' ? result : null;
+  useEffect(() => {
+    if (location.pathname !== '/la-so' || !current || focusedRequest.current === request.key) return;
+    focusedRequest.current = request.key;
+    resultHeading.current?.focus();
+  }, [current, request.key, location.pathname]);
   return <div className={`app-container${isNumerology ? ' theme-numbers' : ''}`}>
     <a className="skip-link" href="#main-content">Đến nội dung chính</a>
     <header className="site-nav">
@@ -158,7 +191,7 @@ function App() {
     <div className="app-workspace">
       <main id="main-content" className="app-main"><Routes>
         <Route path="/" element={<Landing form={form} />} />
-        <Route path="/la-so" element={<><section className="results-heading"><div><div className="section-kicker">KHÔNG GIAN TỬ VI</div><h1>Lá số của bạn</h1><p>Chạm vào tên sao hoặc cung để tìm hiểu ý nghĩa.</p></div><Link className="text-link" to="/">← Về trang bắt đầu</Link></section><div className="results-layout"><div className="input-column">{form}</div><section className="result-column" aria-label="Kết quả lá số" aria-busy={status === 'loading'}>{status === 'loading' && <div className="result-message" role="status"><span className="loading-orbit"><YinIcon /></span><h2>Đang lập lá số của bạn</h2><p>Chờ một chút, các cung và sao đang được sắp xếp.</p></div>}{status === 'error' && <div className="result-message error-message" role="alert"><h2>Chưa thể lập lá số</h2><p>{error}</p><button className="primary-button" onClick={() => setRetry(value => value + 1)}>Thử lại</button></div>}{!hasQuery && <div className="result-message"><h2>Bắt đầu với thông tin sinh</h2><p>Điền biểu mẫu và chọn “Lập Lá Số” để xem kết quả.</p></div>}{current && <><div className="chart-view"><ChartActions chartData={current.chart} /><p className="chart-scroll-hint">Trên màn hình nhỏ, vuốt ngang để xem đủ 12 cung.</p><div className="chart-scroll" tabIndex={0} role="region" aria-label="Lá số 12 cung, có thể cuộn ngang"><TuViChart lunarInfo={current.chart.lunarInfo} tuviInfo={current.chart.tuviInfo} userInfo={current.input} /></div></div><CachCucPanel chartData={current.chart} userInfo={current.input} /><StructuredAnalysis userInfo={current.input} /></>}</section></div></>} />
+        <Route path="/la-so" element={<><section className="results-heading"><div><div className="section-kicker">KHÔNG GIAN TỬ VI</div><h1>Lá số của bạn</h1><p>Chạm vào tên sao hoặc cung để tìm hiểu ý nghĩa.</p></div><Link className="text-link" to="/">← Về trang bắt đầu</Link></section><nav className="tuvi-flow-nav" aria-label="Điều hướng lá số"><a href="#birth-details">Thông tin sinh</a><a href="#chart-results">Kết quả lá số</a></nav><div className="results-layout tuvi-results-layout"><div className="input-column" id="birth-details">{current ? <details className="birth-edit" key={current.query}><summary><span>Thông tin sinh</span><strong>{current.input.day}/{current.input.month}/{current.input.year} · {String(current.input.hour).padStart(2, '0')}:00 · {current.input.gender === 1 ? 'Nam' : 'Nữ'}</strong><span className="birth-edit-action">Chỉnh sửa thông tin</span></summary>{form}</details> : form}</div><section id="chart-results" className="result-column" aria-label="Kết quả lá số" aria-busy={status === 'loading'}>{current && <h2 className="tuvi-result-title" tabIndex={-1} ref={resultHeading}>Lá số đã sẵn sàng</h2>}{status === 'loading' && <div className="result-message" role="status"><span className="loading-orbit"><YinIcon /></span><h2>Đang lập lá số của bạn</h2><p>Chờ một chút, các cung và sao đang được sắp xếp.</p></div>}{status === 'error' && <div className="result-message error-message" role="alert"><h2>Chưa thể lập lá số</h2><p>{error}</p><button className="primary-button" onClick={() => setRetry(value => value + 1)}>Thử lại</button></div>}{!hasQuery && <div className="result-message"><h2>Bắt đầu với thông tin sinh</h2><p>Điền biểu mẫu và chọn “Lập Lá Số” để xem kết quả.</p></div>}{current && <><div className="chart-view"><ChartActions chartData={current.chart} /><div className="chart-scroll" tabIndex={0} role="region" aria-label="Lá số 12 cung, có thể cuộn ngang"><TuViChart lunarInfo={current.chart.lunarInfo} tuviInfo={current.chart.tuviInfo} userInfo={current.input} /></div></div><CachCucPanel chartData={current.chart} userInfo={current.input} /><StructuredAnalysis userInfo={current.input} /></>}</section></div></>} />
         <Route path="/than-so-hoc" element={<NumerologyPage />} /><Route path="/luan-giai" element={<LuanGiai />} /><Route path="/kien-thuc" element={<KienThuc />} /><Route path="/tai-lieu" element={<TaiLieu />} /><Route path="/lien-he" element={<LienHe />} /><Route path="*" element={<div className="result-message"><h1>Trang chưa có nội dung</h1><Link className="text-link" to="/">Về trang bắt đầu →</Link></div>} />
       </Routes></main><footer className="app-footer"><span>© {new Date().getFullYear()} Chiêm nghiệm</span><p>Nội dung mang tính tham khảo, không thay thế quyết định của bạn.</p></footer>
     </div>

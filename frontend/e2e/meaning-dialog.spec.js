@@ -26,7 +26,7 @@ test('detail dialog exposes failure and retry, traps keyboard focus and restores
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
   await expect(origin).toBeFocused();
-  await expect(page.locator('.center-info')).toContainText('8 giờ 00 phút');
+  await expect(page.locator('.center-info')).toContainText('8:00 · Thìn');
 });
 
 test('palace details reject malformed success, fit mobile, scroll and close from backdrop', async ({ page }) => {
@@ -37,7 +37,7 @@ test('palace details reject malformed success, fit mobile, scroll and close from
     body: JSON.stringify(calls++ === 0 ? { error: 'not a list' } : [{ title: 'Thông tin mẫu', desc: 'Nội dung tra cứu mẫu. '.repeat(200) }])
   }));
   await page.goto(chartUrl);
-  const origin = page.locator('.cung-name-group').first();
+  const origin = page.locator('.palace-box:visible .cung-name-group').first();
   await expect(origin).toBeVisible();
   await origin.click();
   const dialog = page.getByRole('dialog');

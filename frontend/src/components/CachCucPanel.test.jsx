@@ -74,7 +74,7 @@ it.each([null, {}, { combinations: {} }, { combinations: [null] },
   render(<CachCucPanel chartData={chart} userInfo={birth} />);
   expect(await screen.findByRole('alert')).toHaveTextContent('Không tải được cách cục');
   expect(screen.getByRole('button', { name: 'Thử lại cách cục' })).toBeVisible();
-  expect(screen.queryByText('Không phát hiện cách cục đặc biệt nào trong lá số này.')).not.toBeInTheDocument();
+  expect(screen.queryByText('Chưa có tổ hợp sao khớp trong phạm vi đang hỗ trợ. Điều này không đánh giá lá số tốt hay xấu.')).not.toBeInTheDocument();
 });
 
 it('restores keyboard focus to retry after another failure', async () => {
@@ -89,7 +89,7 @@ it('restores keyboard focus to retry after another failure', async () => {
 it('treats an empty valid match array as an empty result, with no retry error', async () => {
   vi.stubGlobal('fetch', vi.fn(async () => success([])));
   render(<CachCucPanel chartData={chart} userInfo={birth} />);
-  expect(await screen.findByText('Không phát hiện cách cục đặc biệt nào trong lá số này.')).toBeVisible();
+  expect(await screen.findByText('Chưa có tổ hợp sao khớp trong phạm vi đang hỗ trợ. Điều này không đánh giá lá số tốt hay xấu.')).toBeVisible();
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 });
 
@@ -129,4 +129,14 @@ it('keeps category labels and rule-only wording for all three existing types', a
   for (const name of ['Cát Cách', 'Đặc Biệt Cách', 'Hung Bại Cách']) expect(screen.getByRole('heading', { name: new RegExp(name) })).toBeVisible();
   expect(screen.getByText('Chỉ khớp điều kiện sao đã khai báo.')).toBeVisible();
   expect(within(screen.getByText('Tổng:', { exact: false })).getByText('3')).toBeVisible();
+});
+
+// The release boundary stays visible even while individual details are collapsed.
+it('explains structural-only results before users open a card', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => success([{ ...combination, verification_status: 'matching_ok', interpretationReleased: false }])));
+  render(<CachCucPanel chartData={chart} userInfo={birth} />);
+  const toggle = await screen.findByRole('button', { name: 'Cách thử', exact: true });
+  expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  expect(screen.getByText(/lời luận công khai chưa được phát hành/)).toBeVisible();
+  expect(screen.getByText(/Các nhãn Cát \/ Hung/)).toBeVisible();
 });

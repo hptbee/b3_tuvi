@@ -138,6 +138,7 @@ describe('StructuredAnalysis', () => {
     expect(JSON.parse(fetch.mock.calls[2][1].body)).toEqual({ ...birth, viewYearBranch: 'Tí' });
     expect(screen.getByRole('heading', { name: 'Trạng thái chứng cứ' })).toHaveFocus();
     await user.click(pick);
+    await user.click(screen.getByText('Chi tiết kỹ thuật và nguồn đối chiếu', { selector: 'summary' }));
     expect(screen.getByText('rule-recovered')).toBeVisible();
   });
 
@@ -161,6 +162,7 @@ describe('StructuredAnalysis', () => {
     view.rerender(<StructuredAnalysis userInfo={{ ...birth }} />);
     await user.click(await screen.findByRole('button', { name: 'Thử lại chứng cứ' }));
     await user.click(await screen.findByRole('button', { name: /Mệnh:/ }));
+    await user.click(screen.getByText('Chi tiết kỹ thuật và nguồn đối chiếu', { selector: 'summary' }));
     expect(screen.getByText('rule-new')).toBeVisible();
     expect(fetch.mock.calls[0][1].signal.aborted).toBe(true);
     await act(async () => finish({ ok: true, json: async () => analysisBody('old') }));
@@ -981,4 +983,21 @@ describe('explicit modern major source-star associations', () => {
     expect(screen.getByLabelText('Hồ sơ Đại hạn')).toHaveValue(''); expect(screen.getByLabelText('Tuổi mụ cho Đại hạn')).toHaveValue(null);
     expect(JSON.parse(fetch.mock.calls.at(-1)[1].body)).not.toHaveProperty('majorPeriod'); expect(associationList()).not.toBeInTheDocument();
   });
+});
+
+// Synthetic API fixture: tests disclosure and ordering, not domain correctness.
+it('prioritizes palace exploration and keeps source metadata behind a disclosure', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => analysisBody() })));
+  const user = userEvent.setup();
+  render(<StructuredAnalysis userInfo={birth} />);
+  const pick = await screen.findByRole('button', { name: /Mệnh:/ });
+  expect(screen.getByText(/Chọn một cung bên dưới/)).toBeVisible();
+  const tools = screen.getByRole('heading', { name: 'Công cụ đối chiếu vị trí theo thời gian' });
+  expect(pick.compareDocumentPosition(tools) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  await user.click(pick);
+  expect(screen.getByText('Tử Vi — độ sáng M')).toBeVisible();
+  expect(screen.getByText('rule-first')).not.toBeVisible();
+  const disclosure = screen.getByText('Chi tiết kỹ thuật và nguồn đối chiếu', { selector: 'summary' });
+  await user.click(disclosure);
+  expect(screen.getByText('rule-first')).toBeVisible();
 });

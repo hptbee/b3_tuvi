@@ -1,0 +1,18 @@
+/* Birth-input and result flow only; shared landing and numerology stay independent. */
+.tuvi-birth-form input, .tuvi-birth-form select { min-height: 46px; }
+.tuvi-birth-form .birth-validation { padding: 14px; border: 1px solid #9b3b36; border-radius: 8px; background: #fff3f0; color: #752822; font-size: 14px; line-height: 1.6; }
+.tuvi-birth-form [aria-invalid="true"] { border-color: #9b3b36; }
+.tuvi-birth-form :focus-visible, .tuvi-flow-nav a:focus-visible, .birth-edit summary:focus-visible, .tuvi-result-title:focus { outline: 3px solid #3a6554; outline-offset: 4px; }
+.tuvi-flow-nav { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 24px; }
+.tuvi-flow-nav a { min-height: 44px; display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 9px 18px; text-decoration: none; color: var(--ink); font-size: 14px; }
+.tuvi-results-layout #chart-results, .tuvi-results-layout #birth-details { scroll-margin-top: 24px; }
+.tuvi-results-layout .birth-edit { border: 1px solid var(--line); border-radius: 12px; background: var(--surface, #fff); }
+.tuvi-results-layout .birth-edit summary { padding: 20px; cursor: pointer; font-size: 13px; line-height: 1.6; }
+.tuvi-results-layout .birth-edit summary strong { display: block; font-size: 16px; margin-top: 8px; font-weight: 500; }
+.tuvi-results-layout .birth-edit-action { display: block; text-decoration: underline; text-underline-offset: 4px; margin-top: 14px; font-weight: 600; }
+.tuvi-results-layout .birth-edit[open] summary { border-bottom: 1px solid var(--line); }
+.tuvi-results-layout .birth-edit .form-container { border: 0; box-shadow: none; }
+.tuvi-results-layout .tuvi-result-title { font: 24px Georgia, serif; color: var(--ink); margin: 0 0 18px; }
+@media (max-width: 600px) { .tuvi-results-layout { gap: 18px; }.tuvi-results-layout .birth-edit summary { padding: 16px; }.tuvi-flow-nav { margin-bottom: 18px; gap: 8px; }.tuvi-flow-nav a { flex: 1; justify-content: center; } }
+@media print { .tuvi-flow-nav, .tuvi-result-title { display: none !important; } }
+.tuvi-birth-form .section-kicker, .results-heading .section-kicker { color: #546850; }

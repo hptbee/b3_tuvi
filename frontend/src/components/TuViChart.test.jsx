@@ -120,3 +120,47 @@ it.each([['star', { text: '' }], ['palace', []]])('explains empty %s lookup cont
   await user.click(kind === 'star' ? star() : palace());
   expect(await screen.findByText('Chưa có nội dung tra cứu.')).toBeVisible();
 });
+
+it('preserves traditional palace geometry and offers a single reusable focused view', async () => {
+  const user = userEvent.setup();
+  const { container } = show();
+  expect([...container.querySelectorAll('[data-position]')].map(node => Number(node.dataset.position)))
+    .toEqual([6, 7, 8, 9, 5, 10, 4, 11, 3, 2, 1, 12]);
+  await user.click(screen.getByRole('button', { name: 'Đọc từng cung' }));
+  expect(container.querySelector('.chart-focused .is-focused')).toHaveAttribute('data-position', '1');
+  await user.click(screen.getByRole('button', { name: 'Cung tiếp theo' }));
+  expect(screen.getByRole('combobox', { name: 'Cung đang xem' })).toHaveValue('12');
+  await user.click(screen.getByRole('button', { name: 'Cung tiếp theo' }));
+  expect(screen.getByRole('combobox', { name: 'Cung đang xem' })).toHaveValue('6');
+  await user.selectOptions(screen.getByRole('combobox', { name: 'Cung đang xem' }), '2');
+  expect(container.querySelector('.chart-focused .is-focused')).toHaveAttribute('data-position', '2');
+  await user.click(screen.getByRole('button', { name: 'Toàn bộ 12 cung' }));
+  expect(container.querySelectorAll('.palace-box')).toHaveLength(12);
+  expect(container.querySelector('.chart-focused')).toBeNull();
+});
+
+it('defaults small screens to focused reading and restores background scrolling after close', async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: true }));
+  vi.stubGlobal('fetch', vi.fn(async () => success({ text: 'General historical reference' })));
+  const user = userEvent.setup();
+  const { container } = show();
+  expect(screen.getByRole('button', { name: 'Đọc từng cung' })).toHaveAttribute('aria-pressed', 'true');
+  document.body.style.overflow = 'auto';
+  await user.click(star());
+  expect(document.body.style.overflow).toBe('hidden');
+  expect(container.querySelector('[data-position="1"]')).toHaveClass('is-selected');
+  expect(screen.getByText(/Thông tin tra cứu chung/)).toBeVisible();
+  await user.click(screen.getByRole('button', { name: 'Đóng thông tin' }));
+  expect(document.body.style.overflow).toBe('auto');
+  document.body.style.overflow = '';
+});
+
+it('starts with the natal Mệnh even when it is also labeled Thân', async () => {
+  const info = chart();
+  info.menh = 7;
+  info.boxes[7].cungName = 'MỆNH / THÂN';
+  const user = userEvent.setup();
+  const { container } = show(info);
+  await user.click(screen.getByRole('button', { name: 'Đọc từng cung' }));
+  expect(container.querySelector('.chart-focused .is-focused')).toHaveAttribute('data-position', '7');
+});

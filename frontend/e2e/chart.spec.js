@@ -7,7 +7,7 @@ test('generates a chart, evidence, and export controls', async ({ page }) => {
   await page.getByPlaceholder('Năm dương').fill('1990');
   await page.getByRole('combobox').first().selectOption('8');
   await page.getByRole('button', { name: 'Lập Lá Số' }).click();
-  await expect(page.getByRole('heading', { name: 'LÁ SỐ TỬ VI' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Lá số Tử Vi' })).toBeVisible();
   await expect(page.locator('.palace-box').filter({ hasText: 'MỆNH' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Trạng thái chứng cứ' })).toBeVisible();
   await expect(page.getByRole('button', { name: /Mệnh:/ })).toBeVisible();
@@ -25,8 +25,11 @@ test('keeps the newer hour when the first analysis is slow', async ({ page }) =>
     if (body.hour === 8) await new Promise((resolve) => setTimeout(resolve, 800));
     await route.continue();
   });
+  const firstAnalysis = page.waitForRequest(request => request.url().endsWith('/api/interpretations/analyze') && request.postDataJSON().hour === 8);
   await page.goto('/la-so?day=15&month=6&year=1990&hour=8&gender=1');
-  await page.getByRole('combobox').first().selectOption('10');
+  await firstAnalysis;
+  await page.getByText('Chỉnh sửa thông tin', { exact: true }).click();
+  await page.getByRole('combobox', { name: 'Giờ sinh', exact: true }).selectOption('10');
   await page.getByRole('button', { name: 'Lập Lá Số' }).click();
   await expect(page).toHaveURL(/hour=10/);
   await expect(page.getByRole('button', { name: /Mệnh:/ })).toBeVisible();
@@ -40,7 +43,7 @@ test('shows a safe message when analysis fails', async ({ page }) => {
   }));
   await page.goto('/la-so?day=15&month=6&year=1990&hour=8&gender=1');
   await expect(page.getByRole('alert')).toContainText('Lỗi phân tích lá số');
-  await expect(page.getByRole('heading', { name: 'LÁ SỐ TỬ VI' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Lá số Tử Vi' })).toBeVisible();
 });
 
 test('keyboard reaches and activates the print control', async ({ page }) => {
@@ -51,7 +54,13 @@ test('keyboard reaches and activates the print control', async ({ page }) => {
   await page.goto('/la-so?day=15&month=6&year=1990&hour=8&gender=1');
   const print = page.getByRole('button', { name: 'In lá số' });
   await expect(print).toBeVisible();
-  await page.getByRole('button', { name: 'Lập Lá Số' }).focus();
+  const flowNavigation = page.getByRole('navigation', { name: 'Điều hướng lá số' });
+  await flowNavigation.getByRole('link', { name: 'Thông tin sinh', exact: true }).focus();
+  await page.keyboard.press('Tab');
+  await expect(flowNavigation.getByRole('link', { name: 'Kết quả lá số', exact: true })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.birth-edit summary')).toBeFocused();
+  await expect(page.locator('.birth-edit')).not.toHaveAttribute('open', '');
   await page.keyboard.press('Tab');
   await expect(print).toBeFocused();
   await page.keyboard.press('Enter');
@@ -60,11 +69,12 @@ test('keyboard reaches and activates the print control', async ({ page }) => {
 
 test('editing the form keeps the chart tied to the submitted birth time', async ({ page }) => {
   await page.goto('/la-so?day=15&month=6&year=1990&hour=8&gender=1');
-  await expect(page.locator('.center-info')).toContainText('8 giờ 00 phút');
+  await expect(page.locator('.center-info')).toContainText('8:00 · Thìn');
+  await page.getByText('Chỉnh sửa thông tin', { exact: true }).click();
   await page.getByRole('combobox', { name: 'Giờ sinh', exact: true }).selectOption('10');
-  await expect(page.locator('.center-info')).toContainText('8 giờ 00 phút');
+  await expect(page.locator('.center-info')).toContainText('8:00 · Thìn');
   await page.getByRole('button', { name: 'Lập Lá Số' }).click();
-  await expect(page.locator('.center-info')).toContainText('10 giờ 00 phút');
+  await expect(page.locator('.center-info')).toContainText('10:00 · Tị');
 });
 
 test('a slow chart cannot replace the latest chart after navigation', async ({ page }) => {
@@ -80,9 +90,9 @@ test('a slow chart cannot replace the latest chart after navigation', async ({ p
   await hour.selectOption('10');
   await expect(hour).toHaveValue('10');
   await page.getByRole('button', { name: 'Lập Lá Số' }).click();
-  await expect(page.locator('.center-info')).toContainText('10 giờ 00 phút');
+  await expect(page.locator('.center-info')).toContainText('10:00 · Tị');
   await page.waitForTimeout(1000);
-  await expect(page.locator('.center-info')).toContainText('10 giờ 00 phút');
+  await expect(page.locator('.center-info')).toContainText('10:00 · Tị');
 });
 
 test('mobile navigation separates the disciplines without page overflow', async ({ page }) => {
@@ -95,6 +105,11 @@ test('mobile navigation separates the disciplines without page overflow', async 
   await expect(page.getByRole('heading', { name: 'Tính chỉ số của bạn', exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.goto('/la-so?day=15&month=6&year=1990&hour=8&gender=1');
+  await expect(page.getByRole('button', { name: 'Đọc từng cung', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.palace-box.is-focused')).toBeVisible();
+  await expect(page.locator('.center-info')).not.toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.getByRole('button', { name: 'Toàn bộ 12 cung', exact: true }).click();
   await expect(page.locator('.center-info')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

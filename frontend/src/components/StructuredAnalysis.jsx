@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { API_BASE } from '../apiBase';
+import './StructuredAnalysis.css';
 import {
   PALACE_LABELS, YEAR_BRANCHES, MINOR_PROFILE, MINOR_PIN,
   MAJOR_PROFILE, MAJOR_STEM_PROFILE, MAJOR_MUTAGEN_PROFILE, MAJOR_PROFILES,
@@ -77,6 +78,8 @@ function Detail({ statement }) {
       </ul>
       <h4>Quan hệ</h4>
       <p>{relationText(statement.relations)}</p>
+      <details className="evidence-technical">
+      <summary>Chi tiết kỹ thuật và nguồn đối chiếu</summary>
       <h4>Khớp rule lúc chạy</h4>
       <p>Trạng thái runtime: {statement.runtimeMatchStatus || 'không có'}. Thành cách theo nguồn: {statement.formationConditions || 'unknown'}. Phá cách: {statement.breakingConditions || 'not_implemented'}.</p>
       <ul>
@@ -112,6 +115,7 @@ function Detail({ statement }) {
           </ul>
         </>
       )}
+      </details>
     </div>
   );
 }
@@ -286,6 +290,7 @@ export default function StructuredAnalysis({ userInfo }) {
       <div className="evidence-header">
         <h2 id="evidence-heading" ref={heading} tabIndex={-1}>Trạng thái chứng cứ</h2>
         <p>Không phải luận giải đã duyệt. Không có lời luận và không có điểm cuộc đời.</p>
+        <p>Chọn một cung để xem sao và quan hệ trên lá số. Thông tin nguồn và công cụ đối chiếu nằm ở phần chi tiết.</p>
       </div>
       <div className="evidence-body">
         {loading && <p role="status">Đang đọc trạng thái chứng cứ...</p>}
@@ -295,6 +300,35 @@ export default function StructuredAnalysis({ userInfo }) {
             <button type="button" ref={retryButton} onClick={retry}>Thử lại chứng cứ</button>
           </>
         )}
+        {current.status === 'ready' && statements.length === 0 && <p>Phản hồi không có cung.</p>}
+        {current.status === 'ready' && statements.length > 0 && (
+          <>
+            <h3>Khám phá theo cung</h3>
+            {!selected && <p className="evidence-selection-hint">Chọn một cung bên dưới để mở thông tin tương ứng.</p>}
+            <div className="evidence-picks" role="group" aria-label="Chọn cung để xem chứng cứ">
+              {statements.map((statement) => (
+                <button
+                  key={statement.statementId}
+                  type="button"
+                  className={statement.statementId === selectedId ? 'evidence-pick is-selected' : 'evidence-pick'}
+                  aria-pressed={statement.statementId === selectedId}
+                  onClick={() => setSelectedId(statement.statementId)}
+                >
+                  {palaceLabel(statement)}: {labelFrom(AVAILABILITY_LABELS, statement.availabilityStatus, statement.availabilityStatus)}
+                </button>
+              ))}
+            </div>
+            {selected && <Detail statement={selected} />}
+            {blocked.length > 0 && (
+              <p className="evidence-note">
+                {blocked.map(([id]) => CYCLE_LABELS[id] || id).join(', ')}: chưa áp dụng vì chưa có công thức được duyệt. Số đại hạn trên lá số là nhãn nguyên cục, không phải phép tính vận hạn đã duyệt.
+              </p>
+            )}
+          </>
+        )}
+        <div className="evidence-time-tools">
+          <h3>Công cụ đối chiếu vị trí theo thời gian</h3>
+          <p className="evidence-tools-intro">Tùy chọn nâng cao. Chỉ hiển thị vị trí sao hoặc cung theo hồ sơ đã chọn; không cung cấp lời luận vận hạn.</p>
         <label className="evidence-note">
           Chi năm xem
           <select aria-label="Chi năm xem" value={viewYearBranch} onChange={(event) => setViewYearBranch(event.target.value)}>
@@ -327,8 +361,11 @@ export default function StructuredAnalysis({ userInfo }) {
         )}
         <section className="modern-minor-panel" aria-labelledby="modern-minor-heading">
           <h3 id="modern-minor-heading">Vị trí Tiểu hạn — hồ sơ phần mềm iztro</h3>
+          <details className="evidence-technical">
+            <summary>Phạm vi đối chiếu Tiểu hạn và cách nhập tuổi</summary>
           <p id="modern-minor-help">Bạn nhập tuổi mụ; ứng dụng không tự tính tuổi từ ngày hoặc năm xem. Chỉ đối chiếu vị trí trên lá số, chưa có luận vận hạn.</p>
           <p>Dùng chi năm sinh của lá số này; đây là phép đối chiếu theo hồ sơ phần mềm, không xác nhận toàn bộ lịch và lá số iztro.</p>
+          </details>
           <form className="modern-minor-controls" onSubmit={applyMinor} noValidate>
             <label>Hồ sơ Tiểu hạn
               <select aria-label="Hồ sơ Tiểu hạn" value={minorDraft.profile} onChange={event => changeMinorDraft({ profile: event.target.value })}>
@@ -357,8 +394,11 @@ export default function StructuredAnalysis({ userInfo }) {
         </section>
         <section className="modern-minor-panel" aria-labelledby="modern-major-heading">
           <h3 id="modern-major-heading">Vị trí Đại hạn — hồ sơ phần mềm iztro</h3>
+          <details className="evidence-technical">
+            <summary>Phạm vi đối chiếu Đại hạn và cách nhập tuổi</summary>
           <p id="modern-major-help">Bạn nhập tuổi mụ; ứng dụng không tự tính tuổi từ ngày hoặc năm xem. Chỉ đối chiếu vị trí trên lá số, chưa có luận vận hạn. Hồ sơ can và chi dùng can năm sinh âm lịch do máy chủ tính trên lá số B3, không đồng nhất toàn bộ lịch iztro.</p>
           <p>Đối chiếu trên Mệnh, Cục và chi năm sinh của lá số này; không xác nhận toàn bộ lịch hoặc lá số iztro. Hồ sơ này độc lập với nhãn Đại hạn có sẵn và nguồn Toàn Thư cổ điển.</p>
+          </details>
           <form className="modern-minor-controls" onSubmit={applyMajor} noValidate>
             <label>Hồ sơ Đại hạn
               <select aria-label="Hồ sơ Đại hạn" value={majorDraft.profile} onChange={event => changeMajorDraft({ profile: event.target.value })}>
@@ -397,30 +437,7 @@ export default function StructuredAnalysis({ userInfo }) {
           )}
           <p>Nguồn phần mềm: <a href={`https://github.com/SylarLong/iztro/blob/${MINOR_PIN}/src/astro/palace.ts#L174-L214`}>iztro — mã nguồn Đại hạn tại phiên bản đã đối chiếu</a>.</p>
         </section>
-        {current.status === 'ready' && statements.length === 0 && <p>Phản hồi không có cung.</p>}
-        {current.status === 'ready' && statements.length > 0 && (
-          <>
-            <div className="evidence-picks" role="list">
-              {statements.map((statement) => (
-                <button
-                  key={statement.statementId}
-                  type="button"
-                  className={statement.statementId === selectedId ? 'evidence-pick is-selected' : 'evidence-pick'}
-                  aria-pressed={statement.statementId === selectedId}
-                  onClick={() => setSelectedId(statement.statementId)}
-                >
-                  {palaceLabel(statement)}: {labelFrom(AVAILABILITY_LABELS, statement.availabilityStatus, statement.availabilityStatus)}
-                </button>
-              ))}
-            </div>
-            {selected && <Detail statement={selected} />}
-            {blocked.length > 0 && (
-              <p className="evidence-note">
-                {blocked.map(([id]) => CYCLE_LABELS[id] || id).join(', ')}: chưa áp dụng vì chưa có công thức được duyệt. Số đại hạn trên lá số là nhãn nguyên cục, không phải phép tính vận hạn đã duyệt.
-              </p>
-            )}
-          </>
-        )}
+        </div>
       </div>
     </section>
   );
