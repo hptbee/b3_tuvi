@@ -375,7 +375,11 @@ test('real base-anchored CLI rejects manifest-blessed in-place evidence that bas
       fs.writeFileSync(path.join(fixture,addendum,name),content);manifest.files[`${addendum}/${name}`]=H(content);
     }
     fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,1)+'\n');
-    const allowed=run();assert.equal(allowed.status,0,allowed.stderr);assert.match(allowed.stdout,/"packetChecks":2/);
+    const allowed=run();assert.equal(allowed.status,0,allowed.stderr);
+    // The addendum's own validator and test ran: exactly two more packet checks than the baseline run.
+    const allowedSummary=JSON.parse(allowed.stdout.split('\n')[0]);
+    assert.ok(allowedSummary.newPacketsValidated.includes(addendum),allowed.stdout);
+    assert.equal(allowedSummary.packetChecks,beforeSummary.packetChecks+2,allowed.stdout);
     const broken=JSON.stringify({...evidence,ref:'missing-reference.txt'});
     fs.writeFileSync(path.join(fixture,addendum,'evidence.json'),broken);manifest.files[`${addendum}/evidence.json`]=H(broken);
     fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,1)+'\n');
