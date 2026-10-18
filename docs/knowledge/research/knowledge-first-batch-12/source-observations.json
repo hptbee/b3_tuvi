@@ -1,0 +1,61 @@
+{
+  "batchId": "KR-B12-20261017",
+  "pinnedCommit": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+  "freshlyReadExcerpts": [
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-12/qa-thien_tuong-excerpt.txt",
+      "sha256": "55a8b55dec7c4d3702dba7cc40a03a114a284e90e96bfb465f97d27384946abf",
+      "extractionLines": [
+        144,
+        151
+      ],
+      "sourcePath": "docs/zh_TW/learn/ancientBook-qa.html",
+      "gitBlob": "a0f07762f10dd291aa6f049f841a1c0c937e1adb",
+      "rawHtmlSha256": "4dd127acf974b07c4c74c7fe6720575ed046a9fd24e5c163f0fc74ecf2d2846a",
+      "method": "Same documented block-tag LF/strip script-style/inline-whitespace extraction as Batch9; bounded classical source only"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+      "sha256": "cba30372363c78feb47803cfb042e16906e0c492dc331e610c61ec6b18241ae6",
+      "extractionLines": [
+        159,
+        166
+      ],
+      "sourcePath": "docs/zh_TW/learn/ancientBook-qa.html",
+      "gitBlob": "a0f07762f10dd291aa6f049f841a1c0c937e1adb",
+      "rawHtmlSha256": "4dd127acf974b07c4c74c7fe6720575ed046a9fd24e5c163f0fc74ecf2d2846a",
+      "method": "Same documented block-tag LF/strip script-style/inline-whitespace extraction as Batch9; bounded classical source only"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-12/qa-pha_quan-excerpt.txt",
+      "sha256": "de853cc8621e137722d9368a027d36b0075cad5a2e0b990b06503619a66841d7",
+      "extractionLines": [
+        167,
+        169
+      ],
+      "sourcePath": "docs/zh_TW/learn/ancientBook-qa.html",
+      "gitBlob": "a0f07762f10dd291aa6f049f841a1c0c937e1adb",
+      "rawHtmlSha256": "4dd127acf974b07c4c74c7fe6720575ed046a9fd24e5c163f0fc74ecf2d2846a",
+      "method": "Same documented block-tag LF/strip script-style/inline-whitespace extraction as Batch9; bounded classical source only"
+    }
+  ],
+  "newExternalRequests": 1,
+  "newIndependentAuthoredWitnesses": 0,
+  "newlyAuthenticatedEditions": 0,
+  "readingScope": "Direct full retained palace/star/Q&A reading, same source family only",
+  "editionIdentity": "No new print/folio/year/catalogue authentication; page and edition fields are null where unestablished",
+  "accessBlockersRef": "docs/knowledge/research/knowledge-first-batch-9/source-observations.json",
+  "continuedBlockers": {
+    "viPha": "B8D15–17 unchanged; no exact print/gloss resolving reciprocal conditions",
+    "amMui": "B10D18 unchanged; no identified print/gloss for利益versus陷",
+    "genericOperands": "空/耗/空劫/空亡/四殺 require exact clause-specific definitions, not substitution",
+    "quanshuPrint": "Official catalogue/scan access previously denied; no new route or artefact identity",
+    "hamSo": "V2179 is a web locator, no printed page; no new original body acquired",
+    "assistant": "No new exact independent Cơ–Lương/Mệnh,Tả–Hữu,Vi/Phụ beneficiary witness; Wang898/909 not reverified"
+  },
+  "retryPolicy": "No changed retrieval route/print lead identified; previously failed requests not repeated",
+  "rights": "Only bounded classical extracts and original research notes; modern originals unavailable/rights unresolved",
+  "environmentRecovery": "After runtime replacement lost temporary scratch files, retrieved exact same previously used Git pin into workspace/scratch; no authentication or proxy change and no source-identity promotion",
+  "sourcePath": "docs/zh_TW/learn/ancientBook-qa.html",
+  "requestScope": "One successful native-Git retrieval of the exact previously used source pin after environment replacement; not a retry of denied official/print routes"
+}

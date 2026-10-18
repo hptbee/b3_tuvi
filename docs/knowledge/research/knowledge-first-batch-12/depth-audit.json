@@ -1,0 +1,158 @@
+{
+  "kind": "representative_old_new_research_audit",
+  "sampleCount": 7,
+  "samples": [
+    {
+      "recordId": "KRB3-M-ZIWEI",
+      "category": "well_covered",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-3/knowledge-records.json",
+      "jsonPointer": "/records/0",
+      "fileSha256LF": "7c719e7c86f4f67983367be52853a73a3f5c2baa3fab758898ba2bc8ee0f7575",
+      "researchStatus": "COMPARED",
+      "governingContext": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 125,
+        "endLine": 145,
+        "sha256": "e13b47d6b9276133f6d47c2b32ca24561a4d89f6ca0d454e63365b0e07f21c08",
+        "hashMethod": "UTF8 lines joined with LF, no trailing newline; one-based inclusive"
+      },
+      "finding": "FullVi126–145 preserves same/cohost/遇word differences and natal/temporal headings; coverage12palaces is not whole-star completeness.",
+      "modernOriginalVerification": "LIMITATION_NOT_PERFORMED",
+      "sourceReview": "not_executed",
+      "rights": "Bounded retained primary spans and original notes; no new modern book body redistribution",
+      "historicalEdit": false
+    },
+    {
+      "recordId": "KRB4-M-CO",
+      "category": "conflicting",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-4/knowledge-records.json",
+      "jsonPointer": "/records/0",
+      "fileSha256LF": "b34e6f79586c2beb703743dbe5b2ba05a8bcb8142119ac0bf4580949191e4446",
+      "researchStatus": "CONFLICTING",
+      "governingContext": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 146,
+        "endLine": 162,
+        "sha256": "85191478474108ae6f95d0e3ffcfa97ecd13251780ad2133d8f59f957a791cd2",
+        "hashMethod": "UTF8 lines joined with LF, no trailing newline; one-based inclusive"
+      },
+      "finding": "Cơ146–162 natal/stem/brightness disagreement remains; no newly read Hàm Số V2179 print; do not treat disputed labels as approved profile.",
+      "modernOriginalVerification": "LIMITATION_NOT_PERFORMED",
+      "sourceReview": "not_executed",
+      "rights": "Bounded retained primary spans and original notes; no new modern book body redistribution",
+      "historicalEdit": false
+    },
+    {
+      "recordId": "KRB6-PD-LUONG",
+      "category": "cohost_only",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-6/knowledge-records.json",
+      "jsonPointer": "/records/2",
+      "fileSha256LF": "5f305f9d53e18d7ce384ad68dfeb816e71401cf6421e715f8d6023461dd53a45",
+      "researchStatus": "COMPARED",
+      "governingContext": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 789,
+        "endLine": 816,
+        "sha256": "1ad123491278d5fcc8c568956085100468f59e45bc57035339586d3387bc5757",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "finding": "No standalone Lương in fullPhúc789–816. Existing references791/792–793/796 are cohost only. Batch8 schoolScope clarification remains additive; no universal standalone reading.",
+      "modernOriginalVerification": "LIMITATION_NOT_PERFORMED",
+      "sourceReview": "not_executed",
+      "rights": "Bounded retained primary spans and original notes; no new modern book body redistribution",
+      "historicalEdit": false
+    },
+    {
+      "recordId": "KRB4-NB-PHU-LDL",
+      "category": "authored_source_dependent",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-4/knowledge-records.json",
+      "jsonPointer": "/records/11",
+      "fileSha256LF": "b34e6f79586c2beb703743dbe5b2ba05a8bcb8142119ac0bf4580949191e4446",
+      "researchStatus": "COMPARED",
+      "governingContext": null,
+      "finding": "Exact retained Ling154record/hash only; original modern body unavailable. Classical/Q/Ling dependencies remain; no fresh original verification PASS.",
+      "modernOriginalVerification": "LIMITATION_NOT_PERFORMED",
+      "sourceReview": "not_executed",
+      "rights": "Bounded retained primary spans and original notes; no new modern book body redistribution",
+      "historicalEdit": false
+    },
+    {
+      "recordId": "KRB9-METHOD-VI-PHA-SCOPE",
+      "category": "conditional_method",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-9/knowledge-records.json",
+      "jsonPointer": "/records/0",
+      "fileSha256LF": "14bf1c8ecc8cfc3e68d5da477ceeb78f0c3137d20f1e583a81da1432cc5e37f4",
+      "researchStatus": "CONTEXT_MAPPED",
+      "governingContext": {
+        "path": "docs/knowledge/research/knowledge-first-batch-9/qa-pojun-excerpt.txt",
+        "startLine": 1,
+        "endLine": 3,
+        "sha256": "8eebbdc734ae838d6c5960bda82ef848ceae8d3b9b27f823e638b0fb92803056",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "finding": "B9source-only branch intersection and broad Q&A do not determine intended parse or validate chart formulas; B8D15–17remain open.",
+      "modernOriginalVerification": "LIMITATION_NOT_PERFORMED",
+      "sourceReview": "not_executed",
+      "rights": "Bounded retained primary spans and original notes; no new modern book body redistribution",
+      "historicalEdit": false
+    },
+    {
+      "recordId": "KRB11-TB-VU",
+      "category": "new_star_and_age_scope",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-11/knowledge-records.json",
+      "jsonPointer": "/records/1",
+      "fileSha256LF": "b8799fa4d77f8085c8dcc49e2b72bb0df244eddff4f4784e5b6b1133b1cf0147",
+      "researchStatus": "CONTEXT_MAPPED",
+      "governingContext": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 633,
+        "endLine": 662,
+        "sha256": "18e05f3a45cf27553642da48035fa263e267e90d49c9a1211df734a6dc54ee13",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "finding": "Vũ638–639 preserves full continuation, generic化吉/吉/空亡 and30-year age-convention gaps; no age operator or modern financial advice.",
+      "modernOriginalVerification": "LIMITATION_NOT_PERFORMED",
+      "sourceReview": "not_executed",
+      "rights": "Bounded retained primary spans and original notes; no new modern book body redistribution",
+      "historicalEdit": false
+    },
+    {
+      "recordId": "KRB11-QL-CU",
+      "category": "new_star_and_disputed_relation",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-11/knowledge-records.json",
+      "jsonPointer": "/records/6",
+      "fileSha256LF": "b8799fa4d77f8085c8dcc49e2b72bb0df244eddff4f4784e5b6b1133b1cf0147",
+      "researchStatus": "CONTEXT_MAPPED",
+      "governingContext": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 737,
+        "endLine": 764,
+        "sha256": "e036adb619841d719ea2aff35cb75880ae8b050e4aae7702924382383c0e9743",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "finding": "Cự748–749 full continuation/卯酉scope preserved; corrected Q739良巨does not establish Cự/cohost. No reinterpretation or source decision made.",
+      "modernOriginalVerification": "LIMITATION_NOT_PERFORMED",
+      "sourceReview": "not_executed",
+      "rights": "Bounded retained primary spans and original notes; no new modern book body redistribution",
+      "historicalEdit": false
+    }
+  ],
+  "newHistoricalCorrections": 0,
+  "traceableExistingCorrections": [
+    "Batch8 schoolScope supplement forKRB6-PD-LUONG preserved",
+    "Batch11B11R01 Q739良巨notprovenCự/cohost preserved"
+  ],
+  "newSelectionSupplement": {
+    "oldIndexRef": "docs/knowledge/research/knowledge-first-batch-2/major-star-palace-index.json",
+    "cellId": "tai_bach:that_sat",
+    "finding": "Literal index calls639/642paragraph_opening; complete Tài section shows cohost continuations, not standalone Sát. No historical index rewrite. Current selection usesSát/Di700.",
+    "evidence": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "startLine": 633,
+      "endLine": 662,
+      "sha256": "18e05f3a45cf27553642da48035fa263e267e90d49c9a1211df734a6dc54ee13",
+      "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+    }
+  },
+  "claim": "Consistency audit only; not historical authentication, source review or expert judgment"
+}

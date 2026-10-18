@@ -1,0 +1,112 @@
+{
+  "scope": "Independent research consistency/content checkpoint only; not formal source review or runtime/public approval",
+  "baseline": "a6797e6a7191a4d68022226870b385a29dcb548c",
+  "historicalLFHashesIndependentlyCompared": 184,
+  "historicalHashMismatches": [],
+  "oldDispositionsEveryFieldPreserved": 18,
+  "p1FollowupsUnchanged": true,
+  "metricsIndependentRecount": {
+    "records": 79,
+    "contextualCells": 59,
+    "locatorOnlyCells": 109,
+    "authoredComparedIncludingDisputed": 41
+  },
+  "comparedCellsHistorical": 41,
+  "allEightNewResearchContextMapped": true,
+  "nestedSpansChecked": 87,
+  "qaGitPin": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+  "qaExtractedFromActualGitBlob": [
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-11/qa-vu_khuc-excerpt.txt",
+      "extractionLines": [
+        106,
+        110
+      ],
+      "sha256": "24208b1dd0e89e506a59d963979569def85c81e04b96c59ae98517ff52ead2f0"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-11/qa-liem_trinh-excerpt.txt",
+      "extractionLines": [
+        116,
+        120
+      ],
+      "sha256": "a1f7d6123d4f72973ca9d0974ff3370757d8319620c2d0fa2123473b48fbcf6f"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt",
+      "extractionLines": [
+        134,
+        138
+      ],
+      "sha256": "cbfdd890129bf32c0ba913c44eae34a657824f0354efbf5774ca233589f7e52d"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-11/qa-cu_mon-excerpt.txt",
+      "extractionLines": [
+        139,
+        143
+      ],
+      "sha256": "4c503875b071325bc67685b88b38bc166796b03c5456542060d4b1bbb0c2716c"
+    }
+  ],
+  "sourceRangesRead": [
+    [
+      182,
+      199
+    ],
+    [
+      218,
+      235
+    ],
+    [
+      271,
+      290
+    ],
+    [
+      291,
+      310
+    ],
+    [
+      633,
+      662
+    ],
+    [
+      737,
+      764
+    ]
+  ],
+  "checks": {
+    "batch11Validator": "passed",
+    "researchTests": {
+      "passed": 17,
+      "failed": 0,
+      "new": 2,
+      "inherited": 15
+    },
+    "docsLinksTest": "passed",
+    "docsLinks": "passed:327 markdown files",
+    "diffCheck": "passed",
+    "syntheticBatch12Boundary": {
+      "records": 85,
+      "contextualCells": 65,
+      "newCells": 6,
+      "comparedCells": 41,
+      "batch11SnapshotInputUnchanged": true,
+      "batch11RebuildIdentical": true
+    }
+  },
+  "findings": [
+    {
+      "id": "B11R01",
+      "severity": "P2",
+      "status": "RESOLVED_BY_AUTHOR_AND_INDEPENDENTLY_RECHECKED",
+      "file": "docs/knowledge/research/knowledge-first-batch-11/knowledge-records.json",
+      "line": 1617,
+      "issue": "Original relationship wording implied 良巨 at Q739 identified Cự Môn, although actual source names 文曲 and never explicitly 巨門/cohost here.",
+      "fixVerified": "Actual current relationship and DOSSIER line230 explicitly preserve disputed 良巨/見羊陀 and state 巨 is not proven Cự Môn, no accepted Cự cohost or correction authority."
+    }
+  ],
+  "confirmedRedundancy": [],
+  "repoEditsByReviewer": false,
+  "remainingConcreteBlockers": []
+}
