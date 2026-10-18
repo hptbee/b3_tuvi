@@ -1,0 +1,1501 @@
+{
+  "purpose": "Four screened scopes, not a new claim registry. Exclude any predicate requiring guessing. No formal review is conducted.",
+  "screenedScopes": [
+    {
+      "scopeId": "B33S01",
+      "title": "Thiên Tướng / Phụ Mẫu — 廉貞同亦刑",
+      "origin": "New Batch 31 contextual record",
+      "star": "thien_tuong",
+      "palace": "phu_mau",
+      "line": 831,
+      "full": [
+        817,
+        846
+      ],
+      "preamble": [
+        818,
+        818
+      ],
+      "meaningVi": "Trong bản ghim này, mục Tướng/Phụ ghi 廟旺無刑, rồi Vi同無刑克, Liêm同亦刑 và thêm nhóm sát thì 早刑. Đây là thuật ngữ lịch sử về hình/khắc, không là sự kiện gia đình đã được xác thực.",
+      "operands": "Tướng as host at Phụ Mẫu and Liêm as named cohost are explicit. Whether the opening 廟旺 governs the Liêm clause, and the beneficiary/time scope of 亦刑, remain unresolved.",
+      "relationship": "同 supplies a plausible same-palace reading for Liêm relative to host Tướng. The preamble separately refers to Dương/phụ, Âm/mẫu, day/night and 本宮; their precedence is not supplied.",
+      "modifiers": "Opening 廟旺, Vi same-palace exception, named 羊陀火鈴空劫 tail and the 818 preamble must remain visible. No generic brightness default or adverse override is accepted.",
+      "exclusions": "Do not detach the Liêm clause from the opening or adverse tail. This excerpt does not supply a complete exclusion/priority algorithm. Line 846 鬥君 is a separate temporal layer.",
+      "ambiguity": "Opening brightness scope, 亦 reference, historical beneficiary and preamble precedence affect the exact predicate. A bare Tướng+Liêm boolean would guess these conditions.",
+      "related": [
+        826,
+        826
+      ],
+      "recordId": "KRB31-PHU-MAU-THIEN-TUONG",
+      "selected": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 831,
+        "endLine": 831,
+        "sha256": "d81d9faa8019a26b23b3695f22bfee182cfb30f6e9d09922f9d2051e61d2274a",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "governingAvailable": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 817,
+        "endLine": 846,
+        "sha256": "92df67c009e504f7c395daa520ba747e2a42beadd7bb020e9d2740d947c59137",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "governingCompleteness": "Full retained palace section is available; original printed folio authentication remains separate.",
+      "sourceIdentity": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "pin": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+        "scope": "Exact pinned digital reproduction, not an authenticated original print."
+      },
+      "relatedEvidence": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 826,
+        "endLine": 826,
+        "sha256": "6500478aa560eaac195b44e3a83c50dfd1d93ed6b1a7414dc88250dbaca1826e",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "governingPreamble": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 818,
+        "endLine": 818,
+        "sha256": "527ade043dd46e7895658280aa27e4b602824737051f7ae2a17f703237fa8794",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "exactQuotation": "天相廟旺無刑，紫微同無刑克，廉貞同亦刑，加羊陀火鈴空劫早刑。",
+      "disposition": "SCREENED_EXCLUDED_PENDING_EVIDENCE",
+      "candidateEligible": false,
+      "sourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed",
+      "criteria": [
+        {
+          "criterion": 1,
+          "name": "Source identity and accepted edition/profile evidence",
+          "result": "EXACT_PIN_AVAILABLE_ACCEPTABILITY_NOT_REVIEWED",
+          "evidenceAvailable": "Exact pinned digital reproduction, not an authenticated original print.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 831,
+              "endLine": 831,
+              "sha256": "d81d9faa8019a26b23b3695f22bfee182cfb30f6e9d09922f9d2051e61d2274a",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 817,
+              "endLine": 846,
+              "sha256": "92df67c009e504f7c395daa520ba747e2a42beadd7bb020e9d2740d947c59137",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Actual formal acceptability judgment for this exact new wording/profile. Original-print identity only if the future claim asserts that layer.",
+          "predicateImpact": "Restrict identity to what the pin establishes; do not transfer the fourteen other claims’ approvals.",
+          "resolvableFromExistingCorpus": "Formal judgment cannot be supplied by more local documentation.",
+          "externalIndependentEvidenceRequired": "Conditional: original-print or broader attribution assertions need external authentication.",
+          "blockerClasses": [
+            "C",
+            "F"
+          ]
+        },
+        {
+          "criterion": 2,
+          "name": "Full governing passage",
+          "result": "GOVERNING_TEXT_AVAILABLE",
+          "evidenceAvailable": "Full retained palace section is available; original printed folio authentication remains separate.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 831,
+              "endLine": 831,
+              "sha256": "d81d9faa8019a26b23b3695f22bfee182cfb30f6e9d09922f9d2051e61d2274a",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 817,
+              "endLine": 846,
+              "sha256": "92df67c009e504f7c395daa520ba747e2a42beadd7bb020e9d2740d947c59137",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "No missing retained palace lines; semantic attachment is assessed separately.",
+          "predicateImpact": "An excerpt boundary is not proof that qualifications are absent.",
+          "resolvableFromExistingCorpus": "Yes for the retained palace section; not established for the missing Tan Biên chapter.",
+          "externalIndependentEvidenceRequired": "Only if full governing context cannot be recovered locally.",
+          "blockerClasses": [
+            "A"
+          ]
+        },
+        {
+          "criterion": 3,
+          "name": "Complete operands",
+          "result": "PARTIAL",
+          "evidenceAvailable": "Tướng as host at Phụ Mẫu and Liêm as named cohost are explicit. Whether the opening 廟旺 governs the Liêm clause, and the beneficiary/time scope of 亦刑, remain unresolved.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 831,
+              "endLine": 831,
+              "sha256": "d81d9faa8019a26b23b3695f22bfee182cfb30f6e9d09922f9d2051e61d2274a",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 817,
+              "endLine": 846,
+              "sha256": "92df67c009e504f7c395daa520ba747e2a42beadd7bb020e9d2740d947c59137",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Source-specific acceptance of exactly the unresolved operands/quantifiers described above.",
+          "predicateImpact": "Unresolved operands cannot default to true.",
+          "resolvableFromExistingCorpus": "Local context can narrow the reading, but does not yet settle the listed semantics.",
+          "externalIndependentEvidenceRequired": "A precise grammatical or authored gloss is needed if local context remains insufficient.",
+          "blockerClasses": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "criterion": 4,
+          "name": "Exact relationship endpoints",
+          "result": "PARTIAL",
+          "evidenceAvailable": "同 supplies a plausible same-palace reading for Liêm relative to host Tướng. The preamble separately refers to Dương/phụ, Âm/mẫu, day/night and 本宮; their precedence is not supplied.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 831,
+              "endLine": 831,
+              "sha256": "d81d9faa8019a26b23b3695f22bfee182cfb30f6e9d09922f9d2051e61d2274a",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 817,
+              "endLine": 846,
+              "sha256": "92df67c009e504f7c395daa520ba747e2a42beadd7bb020e9d2740d947c59137",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Accepted scope for the relations not explicit in the literal cohost clause.",
+          "predicateImpact": "Do not replace 加/守照 with an arbitrary co-location or trine OR.",
+          "resolvableFromExistingCorpus": "Explicit 同 endpoints can be documented; unresolved operators need exact analysis.",
+          "externalIndependentEvidenceRequired": "Only for relation semantics not resolved by the retained text.",
+          "blockerClasses": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "criterion": 5,
+          "name": "Modifiers",
+          "result": "INCOMPLETE",
+          "evidenceAvailable": "Opening 廟旺, Vi same-palace exception, named 羊陀火鈴空劫 tail and the 818 preamble must remain visible. No generic brightness default or adverse override is accepted.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 831,
+              "endLine": 831,
+              "sha256": "d81d9faa8019a26b23b3695f22bfee182cfb30f6e9d09922f9d2051e61d2274a",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 817,
+              "endLine": 846,
+              "sha256": "92df67c009e504f7c395daa520ba747e2a42beadd7bb020e9d2740d947c59137",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Accepted modifier scope and source/profile mapping, without a universal roster.",
+          "predicateImpact": "Brightness, quantity and temporal scope change whether a predicate can match.",
+          "resolvableFromExistingCorpus": "Existing full sections and Batch 28/32 matrices support inspection, not acceptance.",
+          "externalIndependentEvidenceRequired": "Needed where an exact glossary or missing governing passage is unavailable locally.",
+          "blockerClasses": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "criterion": 6,
+          "name": "Exclusions",
+          "result": "INCOMPLETE",
+          "evidenceAvailable": "Do not detach the Liêm clause from the opening or adverse tail. This excerpt does not supply a complete exclusion/priority algorithm. Line 846 鬥君 is a separate temporal layer.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 831,
+              "endLine": 831,
+              "sha256": "d81d9faa8019a26b23b3695f22bfee182cfb30f6e9d09922f9d2051e61d2274a",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 817,
+              "endLine": 846,
+              "sha256": "92df67c009e504f7c395daa520ba747e2a42beadd7bb020e9d2740d947c59137",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Complete, accepted exclusion and exception scope for the narrow claim.",
+          "predicateImpact": "A favorable/negative fragment cannot ignore contrary or terminal clauses.",
+          "resolvableFromExistingCorpus": "Existing context and reciprocal readings are available, except the full Tan Biên chapter.",
+          "externalIndependentEvidenceRequired": "Needed if the retained corpus cannot settle exclusions or contradictory readings.",
+          "blockerClasses": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "criterion": 7,
+          "name": "Profile compatibility",
+          "result": "NOT_BOUND_OR_APPROVED_FOR_THIS_SCOPE",
+          "evidenceAvailable": "Existing sourcePalaceBinding and interpretationBinding require exact approved subject, profile, wording, conditions and limitations.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 831,
+              "endLine": 831,
+              "sha256": "d81d9faa8019a26b23b3695f22bfee182cfb30f6e9d09922f9d2051e61d2274a",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 817,
+              "endLine": 846,
+              "sha256": "92df67c009e504f7c395daa520ba747e2a42beadd7bb020e9d2740d947c59137",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Future accepted source/profile identity and immutable subject binding; no new binding is made here.",
+          "predicateImpact": "A generally recognized source is insufficient for runtime eligibility of new wording.",
+          "resolvableFromExistingCorpus": "Existing contracts specify the required shape; documentation cannot create approval.",
+          "externalIndependentEvidenceRequired": "Formal judgment first; implementation/release is a separately authorized decision.",
+          "blockerClasses": [
+            "F",
+            "G"
+          ]
+        },
+        {
+          "criterion": 8,
+          "name": "Provenance and rights",
+          "result": "PROVENANCE_REPRODUCIBLE_RIGHTS_BOUNDED",
+          "evidenceAvailable": "Existing retained artifact and exact span/hash. Only bounded quotation and original analysis; no full modern book acquisition.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 831,
+              "endLine": 831,
+              "sha256": "d81d9faa8019a26b23b3695f22bfee182cfb30f6e9d09922f9d2051e61d2274a",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 817,
+              "endLine": 846,
+              "sha256": "92df67c009e504f7c395daa520ba747e2a42beadd7bb020e9d2740d947c59137",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Determine permission for the actual proposed use if it extends beyond existing research excerpts or withheld internal wording.",
+          "predicateImpact": "Research access and quotation are not public personalized narration permission.",
+          "resolvableFromExistingCorpus": "Yes for retained provenance and existing rights limits.",
+          "externalIndependentEvidenceRequired": "Permission/evidence needed only for use or attribution beyond what is documented.",
+          "blockerClasses": [
+            "C",
+            "G"
+          ]
+        },
+        {
+          "criterion": 9,
+          "name": "Independent positive, negative and boundary designs",
+          "result": "NOT_SATISFIED",
+          "evidenceAvailable": "Fixture-design approaches below are plans only. No new birth inputs or expert goldens are asserted.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 831,
+              "endLine": 831,
+              "sha256": "d81d9faa8019a26b23b3695f22bfee182cfb30f6e9d09922f9d2051e61d2274a",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 817,
+              "endLine": 846,
+              "sha256": "92df67c009e504f7c395daa520ba747e2a42beadd7bb020e9d2740d947c59137",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Independently justified reachable positive, negative and boundary designs after exact operand acceptance.",
+          "predicateImpact": "Synthetic metadata changes cannot establish historical domain correctness.",
+          "resolvableFromExistingCorpus": "Potentially: inspect existing valid natal fixtures and independently check source geometry after semantics are settled. Availability for this scope is not established.",
+          "externalIndependentEvidenceRequired": "External expertise is not claimed; use accepted independent source/calculation evidence, and obtain additional evidence where unavailable.",
+          "blockerClasses": [
+            "A",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "criterion": 10,
+          "name": "No unresolved predicate-affecting ambiguity",
+          "result": "NOT_SATISFIED",
+          "evidenceAvailable": "Opening brightness scope, 亦 reference, historical beneficiary and preamble precedence affect the exact predicate. A bare Tướng+Liêm boolean would guess these conditions.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 831,
+              "endLine": 831,
+              "sha256": "d81d9faa8019a26b23b3695f22bfee182cfb30f6e9d09922f9d2051e61d2274a",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 817,
+              "endLine": 846,
+              "sha256": "92df67c009e504f7c395daa520ba747e2a42beadd7bb020e9d2740d947c59137",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "A bounded accepted reading that removes each ambiguity affecting the exact proposed predicate.",
+          "predicateImpact": "Exclude the scope from review candidates until no guessing is required.",
+          "resolvableFromExistingCorpus": "Some contextual narrowing is possible; no resolution is asserted.",
+          "externalIndependentEvidenceRequired": "Exact authored/grammatical evidence where retained wording cannot decide.",
+          "blockerClasses": [
+            "D",
+            "F"
+          ]
+        }
+      ],
+      "fixtureDesignApproaches": {
+        "actualBirthInputsCreated": 0,
+        "expertVerifiedCasesClaimed": 0,
+        "independentDesignCompleted": false,
+        "reachableExamplesEstablishedForThisScope": false,
+        "positive": "After operand acceptance, find a committed valid natal chart satisfying the exact source/profile and independently verify its geometry and governing conditions; no chart is claimed to exist here.",
+        "negative": "Find valid natal charts with the required pair absent or wrong target palace; independently justify source expectations. Do not transplant palace markers and call the result an independent domain reference.",
+        "boundary": "Only after scope acceptance, design brightness, branch, age or adverse-tail partitions actually required by that scope; do not invent numeric late-age cutoffs.",
+        "syntheticRegression": "Missing/malformed/conflicting metadata mutations would be engineering regression cases, separate from source-comparative or expert-verified cases.",
+        "expertGolden": "None acquired or claimed. Earlier accepted fixtures for different subjects do not transfer."
+      }
+    },
+    {
+      "scopeId": "B33S02",
+      "title": "Thất Sát / Tật Ách — 廉貞同主目疾",
+      "origin": "New Batch 31 contextual record",
+      "star": "that_sat",
+      "palace": "tat_ach",
+      "line": 676,
+      "full": [
+        663,
+        686
+      ],
+      "preamble": [
+        664,
+        664
+      ],
+      "meaningVi": "Mục Sát/Tật ghi riêng các mệnh đề tuổi nhỏ, lúc lớn, Vũ+四殺, Liêm同主目疾 và thêm Kình. Giữ nguyên mô tả bệnh tật lịch sử; không diễn thành chẩn đoán hay dự báo rủi ro y tế.",
+      "operands": "Sát host at Tật and Liêm cohost are named. Governing 664 requires examining Mệnh placement, adverse 守照 and Tật brightness; exact logical combination is not provided.",
+      "relationship": "Liêm 同 refers to the Sát host in this entry. 守照 in the Mệnh preamble has multiple relation possibilities; it is not an arbitrary geometric union.",
+      "modifiers": "Retain age clauses, the separate Vũ+四殺 and Kình tails, and full Mệnh/Tật brightness/adverse preamble. 四殺 is not assigned a universal roster here.",
+      "exclusions": "No accepted rule says that the Liêm clause ignores 664, that all age clauses apply to it, or that the final Kình condition overrides every clause. Line 686 is annual 鬥君.",
+      "ambiguity": "Mệnh/Tật preamble gating, age-scope boundaries and generic 四殺 semantics prevent an exact clinical-looking predicate. Reciprocity at 670 says 七殺破軍天府同災少 and cannot be silently reconciled.",
+      "related": [
+        670,
+        670
+      ],
+      "recordId": "KRB31-TAT-ACH-THAT-SAT",
+      "selected": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 676,
+        "endLine": 676,
+        "sha256": "084ee7863021f4a3b64a6f9adf3a17d3a64d0674c3b0f7fc1bc3c719c18dde1e",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "governingAvailable": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 663,
+        "endLine": 686,
+        "sha256": "5983082017347cc98238f468190117431f69e4818aac31ad739196496855534a",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "governingCompleteness": "Full retained palace section is available; original printed folio authentication remains separate.",
+      "sourceIdentity": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "pin": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+        "scope": "Exact pinned digital reproduction, not an authenticated original print."
+      },
+      "relatedEvidence": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 670,
+        "endLine": 670,
+        "sha256": "94c350c83d7c70166d8774884a8b923949c569307dca639b6135fa25b4cc0f3e",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "governingPreamble": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 664,
+        "endLine": 664,
+        "sha256": "68f8092ca016f30a51db79b4f1c7b2658b8aa73fcbbe8eaff4bb110d572d2b48",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "exactQuotation": "七殺幼年多災，長主痔疾，武曲同加四殺手足傷殘，廉貞同主目疾，加擎羊四肢有傷殘。",
+      "disposition": "SCREENED_EXCLUDED_PENDING_EVIDENCE",
+      "candidateEligible": false,
+      "sourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed",
+      "criteria": [
+        {
+          "criterion": 1,
+          "name": "Source identity and accepted edition/profile evidence",
+          "result": "EXACT_PIN_AVAILABLE_ACCEPTABILITY_NOT_REVIEWED",
+          "evidenceAvailable": "Exact pinned digital reproduction, not an authenticated original print.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 676,
+              "endLine": 676,
+              "sha256": "084ee7863021f4a3b64a6f9adf3a17d3a64d0674c3b0f7fc1bc3c719c18dde1e",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 663,
+              "endLine": 686,
+              "sha256": "5983082017347cc98238f468190117431f69e4818aac31ad739196496855534a",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Actual formal acceptability judgment for this exact new wording/profile. Original-print identity only if the future claim asserts that layer.",
+          "predicateImpact": "Restrict identity to what the pin establishes; do not transfer the fourteen other claims’ approvals.",
+          "resolvableFromExistingCorpus": "Formal judgment cannot be supplied by more local documentation.",
+          "externalIndependentEvidenceRequired": "Conditional: original-print or broader attribution assertions need external authentication.",
+          "blockerClasses": [
+            "C",
+            "F"
+          ]
+        },
+        {
+          "criterion": 2,
+          "name": "Full governing passage",
+          "result": "GOVERNING_TEXT_AVAILABLE",
+          "evidenceAvailable": "Full retained palace section is available; original printed folio authentication remains separate.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 676,
+              "endLine": 676,
+              "sha256": "084ee7863021f4a3b64a6f9adf3a17d3a64d0674c3b0f7fc1bc3c719c18dde1e",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 663,
+              "endLine": 686,
+              "sha256": "5983082017347cc98238f468190117431f69e4818aac31ad739196496855534a",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "No missing retained palace lines; semantic attachment is assessed separately.",
+          "predicateImpact": "An excerpt boundary is not proof that qualifications are absent.",
+          "resolvableFromExistingCorpus": "Yes for the retained palace section; not established for the missing Tan Biên chapter.",
+          "externalIndependentEvidenceRequired": "Only if full governing context cannot be recovered locally.",
+          "blockerClasses": [
+            "A"
+          ]
+        },
+        {
+          "criterion": 3,
+          "name": "Complete operands",
+          "result": "PARTIAL",
+          "evidenceAvailable": "Sát host at Tật and Liêm cohost are named. Governing 664 requires examining Mệnh placement, adverse 守照 and Tật brightness; exact logical combination is not provided.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 676,
+              "endLine": 676,
+              "sha256": "084ee7863021f4a3b64a6f9adf3a17d3a64d0674c3b0f7fc1bc3c719c18dde1e",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 663,
+              "endLine": 686,
+              "sha256": "5983082017347cc98238f468190117431f69e4818aac31ad739196496855534a",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Source-specific acceptance of exactly the unresolved operands/quantifiers described above.",
+          "predicateImpact": "Unresolved operands cannot default to true.",
+          "resolvableFromExistingCorpus": "Local context can narrow the reading, but does not yet settle the listed semantics.",
+          "externalIndependentEvidenceRequired": "A precise grammatical or authored gloss is needed if local context remains insufficient.",
+          "blockerClasses": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "criterion": 4,
+          "name": "Exact relationship endpoints",
+          "result": "PARTIAL",
+          "evidenceAvailable": "Liêm 同 refers to the Sát host in this entry. 守照 in the Mệnh preamble has multiple relation possibilities; it is not an arbitrary geometric union.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 676,
+              "endLine": 676,
+              "sha256": "084ee7863021f4a3b64a6f9adf3a17d3a64d0674c3b0f7fc1bc3c719c18dde1e",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 663,
+              "endLine": 686,
+              "sha256": "5983082017347cc98238f468190117431f69e4818aac31ad739196496855534a",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Accepted scope for the relations not explicit in the literal cohost clause.",
+          "predicateImpact": "Do not replace 加/守照 with an arbitrary co-location or trine OR.",
+          "resolvableFromExistingCorpus": "Explicit 同 endpoints can be documented; unresolved operators need exact analysis.",
+          "externalIndependentEvidenceRequired": "Only for relation semantics not resolved by the retained text.",
+          "blockerClasses": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "criterion": 5,
+          "name": "Modifiers",
+          "result": "INCOMPLETE",
+          "evidenceAvailable": "Retain age clauses, the separate Vũ+四殺 and Kình tails, and full Mệnh/Tật brightness/adverse preamble. 四殺 is not assigned a universal roster here.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 676,
+              "endLine": 676,
+              "sha256": "084ee7863021f4a3b64a6f9adf3a17d3a64d0674c3b0f7fc1bc3c719c18dde1e",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 663,
+              "endLine": 686,
+              "sha256": "5983082017347cc98238f468190117431f69e4818aac31ad739196496855534a",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Accepted modifier scope and source/profile mapping, without a universal roster.",
+          "predicateImpact": "Brightness, quantity and temporal scope change whether a predicate can match.",
+          "resolvableFromExistingCorpus": "Existing full sections and Batch 28/32 matrices support inspection, not acceptance.",
+          "externalIndependentEvidenceRequired": "Needed where an exact glossary or missing governing passage is unavailable locally.",
+          "blockerClasses": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "criterion": 6,
+          "name": "Exclusions",
+          "result": "INCOMPLETE",
+          "evidenceAvailable": "No accepted rule says that the Liêm clause ignores 664, that all age clauses apply to it, or that the final Kình condition overrides every clause. Line 686 is annual 鬥君.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 676,
+              "endLine": 676,
+              "sha256": "084ee7863021f4a3b64a6f9adf3a17d3a64d0674c3b0f7fc1bc3c719c18dde1e",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 663,
+              "endLine": 686,
+              "sha256": "5983082017347cc98238f468190117431f69e4818aac31ad739196496855534a",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Complete, accepted exclusion and exception scope for the narrow claim.",
+          "predicateImpact": "A favorable/negative fragment cannot ignore contrary or terminal clauses.",
+          "resolvableFromExistingCorpus": "Existing context and reciprocal readings are available, except the full Tan Biên chapter.",
+          "externalIndependentEvidenceRequired": "Needed if the retained corpus cannot settle exclusions or contradictory readings.",
+          "blockerClasses": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "criterion": 7,
+          "name": "Profile compatibility",
+          "result": "NOT_BOUND_OR_APPROVED_FOR_THIS_SCOPE",
+          "evidenceAvailable": "Existing sourcePalaceBinding and interpretationBinding require exact approved subject, profile, wording, conditions and limitations.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 676,
+              "endLine": 676,
+              "sha256": "084ee7863021f4a3b64a6f9adf3a17d3a64d0674c3b0f7fc1bc3c719c18dde1e",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 663,
+              "endLine": 686,
+              "sha256": "5983082017347cc98238f468190117431f69e4818aac31ad739196496855534a",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Future accepted source/profile identity and immutable subject binding; no new binding is made here.",
+          "predicateImpact": "A generally recognized source is insufficient for runtime eligibility of new wording.",
+          "resolvableFromExistingCorpus": "Existing contracts specify the required shape; documentation cannot create approval.",
+          "externalIndependentEvidenceRequired": "Formal judgment first; implementation/release is a separately authorized decision.",
+          "blockerClasses": [
+            "F",
+            "G"
+          ]
+        },
+        {
+          "criterion": 8,
+          "name": "Provenance and rights",
+          "result": "PROVENANCE_REPRODUCIBLE_RIGHTS_BOUNDED",
+          "evidenceAvailable": "Existing retained artifact and exact span/hash. Only bounded quotation and original analysis; no full modern book acquisition.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 676,
+              "endLine": 676,
+              "sha256": "084ee7863021f4a3b64a6f9adf3a17d3a64d0674c3b0f7fc1bc3c719c18dde1e",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 663,
+              "endLine": 686,
+              "sha256": "5983082017347cc98238f468190117431f69e4818aac31ad739196496855534a",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Determine permission for the actual proposed use if it extends beyond existing research excerpts or withheld internal wording.",
+          "predicateImpact": "Research access and quotation are not public personalized narration permission.",
+          "resolvableFromExistingCorpus": "Yes for retained provenance and existing rights limits.",
+          "externalIndependentEvidenceRequired": "Permission/evidence needed only for use or attribution beyond what is documented.",
+          "blockerClasses": [
+            "C",
+            "G"
+          ]
+        },
+        {
+          "criterion": 9,
+          "name": "Independent positive, negative and boundary designs",
+          "result": "NOT_SATISFIED",
+          "evidenceAvailable": "Fixture-design approaches below are plans only. No new birth inputs or expert goldens are asserted.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 676,
+              "endLine": 676,
+              "sha256": "084ee7863021f4a3b64a6f9adf3a17d3a64d0674c3b0f7fc1bc3c719c18dde1e",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 663,
+              "endLine": 686,
+              "sha256": "5983082017347cc98238f468190117431f69e4818aac31ad739196496855534a",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Independently justified reachable positive, negative and boundary designs after exact operand acceptance.",
+          "predicateImpact": "Synthetic metadata changes cannot establish historical domain correctness.",
+          "resolvableFromExistingCorpus": "Potentially: inspect existing valid natal fixtures and independently check source geometry after semantics are settled. Availability for this scope is not established.",
+          "externalIndependentEvidenceRequired": "External expertise is not claimed; use accepted independent source/calculation evidence, and obtain additional evidence where unavailable.",
+          "blockerClasses": [
+            "A",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "criterion": 10,
+          "name": "No unresolved predicate-affecting ambiguity",
+          "result": "NOT_SATISFIED",
+          "evidenceAvailable": "Mệnh/Tật preamble gating, age-scope boundaries and generic 四殺 semantics prevent an exact clinical-looking predicate. Reciprocity at 670 says 七殺破軍天府同災少 and cannot be silently reconciled.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 676,
+              "endLine": 676,
+              "sha256": "084ee7863021f4a3b64a6f9adf3a17d3a64d0674c3b0f7fc1bc3c719c18dde1e",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 663,
+              "endLine": 686,
+              "sha256": "5983082017347cc98238f468190117431f69e4818aac31ad739196496855534a",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "A bounded accepted reading that removes each ambiguity affecting the exact proposed predicate.",
+          "predicateImpact": "Exclude the scope from review candidates until no guessing is required.",
+          "resolvableFromExistingCorpus": "Some contextual narrowing is possible; no resolution is asserted.",
+          "externalIndependentEvidenceRequired": "Exact authored/grammatical evidence where retained wording cannot decide.",
+          "blockerClasses": [
+            "D",
+            "F"
+          ]
+        }
+      ],
+      "fixtureDesignApproaches": {
+        "actualBirthInputsCreated": 0,
+        "expertVerifiedCasesClaimed": 0,
+        "independentDesignCompleted": false,
+        "reachableExamplesEstablishedForThisScope": false,
+        "positive": "After operand acceptance, find a committed valid natal chart satisfying the exact source/profile and independently verify its geometry and governing conditions; no chart is claimed to exist here.",
+        "negative": "Find valid natal charts with the required pair absent or wrong target palace; independently justify source expectations. Do not transplant palace markers and call the result an independent domain reference.",
+        "boundary": "Only after scope acceptance, design brightness, branch, age or adverse-tail partitions actually required by that scope; do not invent numeric late-age cutoffs.",
+        "syntheticRegression": "Missing/malformed/conflicting metadata mutations would be engineering regression cases, separate from source-comparative or expert-verified cases.",
+        "expertGolden": "None acquired or claimed. Earlier accepted fixtures for different subjects do not transfer."
+      }
+    },
+    {
+      "scopeId": "B33S03",
+      "title": "Thái Âm / Phu Thê — 入廟 with 加昌曲",
+      "origin": "Older Batch 27 contextual record",
+      "star": "thai_am",
+      "palace": "phu_the",
+      "line": 585,
+      "full": [
+        576,
+        599
+      ],
+      "preamble": null,
+      "meaningVi": "Mục Âm/Phu Thê gắn nhập miếu với lời quý/mỹ, thêm 昌曲 rồi một đuôi bất lợi dài và các nhánh cohost. Giữ nguyên 夫同同; chưa hiệu đính thành tên sao khác. Không suy ra dự báo quan hệ hiện đại.",
+      "operands": "Âm, Phu Thê, 入廟 and 昌曲 are explicit. Whether 昌曲 requires both stars, and what 加 requires geometrically, are not fully specified.",
+      "relationship": "加 does not establish same-palace, trine or any single endpoint by itself. Named 太陽同 and 天機同 are separate cohost clauses; 夫同同 remains the exact retained wording.",
+      "modifiers": "Retain 入廟, 羊陀火鈴空劫耗忌, 太陽同, 夫同同 and 天機同 with 宜少年. Do not normalize 耗忌 or 空劫 into a universal list.",
+      "exclusions": "The favorable 昌曲 clause cannot drop the adverse tail, 不克主生離 or adjacent exceptions. Line 599 is temporal 鬥君 and not a natal marriage-age rule.",
+      "ambiguity": "昌曲 quantity, 加 geometry, brightness table/profile mapping and adverse-tail scope are predicate-affecting. Historical 貴美/極美 is not an objectively verified relationship outcome.",
+      "related": [
+        591,
+        592
+      ],
+      "recordId": "KRB27-PHU-THE-THAI-AM",
+      "selected": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 585,
+        "endLine": 585,
+        "sha256": "f4427862e74027897287be8ed3ada15f2129a852dbdd7aeb66ddca79297a3a41",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "governingAvailable": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 576,
+        "endLine": 599,
+        "sha256": "5a30d0702bae7452547d2f7f965ad9e8dc3b84b3a8b07753b9172563c7691a74",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "governingCompleteness": "Full retained palace section is available; original printed folio authentication remains separate.",
+      "sourceIdentity": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "pin": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+        "scope": "Exact pinned digital reproduction, not an authenticated original print."
+      },
+      "relatedEvidence": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 591,
+        "endLine": 592,
+        "sha256": "5e1f2599b5ef1e4d7009a61af9697b049e5d71f3302276802352161e657dbbc3",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "exactQuotation": "太陰入廟男女皆貴美夫婦，加昌曲極美，加羊陀火鈴空劫耗忌，不克主生離，太陽同諧老，夫同同內助，天機同美好宜少年。",
+      "disposition": "SCREENED_EXCLUDED_PENDING_EVIDENCE",
+      "candidateEligible": false,
+      "sourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed",
+      "criteria": [
+        {
+          "criterion": 1,
+          "name": "Source identity and accepted edition/profile evidence",
+          "result": "EXACT_PIN_AVAILABLE_ACCEPTABILITY_NOT_REVIEWED",
+          "evidenceAvailable": "Exact pinned digital reproduction, not an authenticated original print.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 585,
+              "endLine": 585,
+              "sha256": "f4427862e74027897287be8ed3ada15f2129a852dbdd7aeb66ddca79297a3a41",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 576,
+              "endLine": 599,
+              "sha256": "5a30d0702bae7452547d2f7f965ad9e8dc3b84b3a8b07753b9172563c7691a74",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Actual formal acceptability judgment for this exact new wording/profile. Original-print identity only if the future claim asserts that layer.",
+          "predicateImpact": "Restrict identity to what the pin establishes; do not transfer the fourteen other claims’ approvals.",
+          "resolvableFromExistingCorpus": "Formal judgment cannot be supplied by more local documentation.",
+          "externalIndependentEvidenceRequired": "Conditional: original-print or broader attribution assertions need external authentication.",
+          "blockerClasses": [
+            "C",
+            "F"
+          ]
+        },
+        {
+          "criterion": 2,
+          "name": "Full governing passage",
+          "result": "GOVERNING_TEXT_AVAILABLE",
+          "evidenceAvailable": "Full retained palace section is available; original printed folio authentication remains separate.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 585,
+              "endLine": 585,
+              "sha256": "f4427862e74027897287be8ed3ada15f2129a852dbdd7aeb66ddca79297a3a41",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 576,
+              "endLine": 599,
+              "sha256": "5a30d0702bae7452547d2f7f965ad9e8dc3b84b3a8b07753b9172563c7691a74",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "No missing retained palace lines; semantic attachment is assessed separately.",
+          "predicateImpact": "An excerpt boundary is not proof that qualifications are absent.",
+          "resolvableFromExistingCorpus": "Yes for the retained palace section; not established for the missing Tan Biên chapter.",
+          "externalIndependentEvidenceRequired": "Only if full governing context cannot be recovered locally.",
+          "blockerClasses": [
+            "A"
+          ]
+        },
+        {
+          "criterion": 3,
+          "name": "Complete operands",
+          "result": "PARTIAL",
+          "evidenceAvailable": "Âm, Phu Thê, 入廟 and 昌曲 are explicit. Whether 昌曲 requires both stars, and what 加 requires geometrically, are not fully specified.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 585,
+              "endLine": 585,
+              "sha256": "f4427862e74027897287be8ed3ada15f2129a852dbdd7aeb66ddca79297a3a41",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 576,
+              "endLine": 599,
+              "sha256": "5a30d0702bae7452547d2f7f965ad9e8dc3b84b3a8b07753b9172563c7691a74",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Source-specific acceptance of exactly the unresolved operands/quantifiers described above.",
+          "predicateImpact": "Unresolved operands cannot default to true.",
+          "resolvableFromExistingCorpus": "Local context can narrow the reading, but does not yet settle the listed semantics.",
+          "externalIndependentEvidenceRequired": "A precise grammatical or authored gloss is needed if local context remains insufficient.",
+          "blockerClasses": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "criterion": 4,
+          "name": "Exact relationship endpoints",
+          "result": "PARTIAL",
+          "evidenceAvailable": "加 does not establish same-palace, trine or any single endpoint by itself. Named 太陽同 and 天機同 are separate cohost clauses; 夫同同 remains the exact retained wording.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 585,
+              "endLine": 585,
+              "sha256": "f4427862e74027897287be8ed3ada15f2129a852dbdd7aeb66ddca79297a3a41",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 576,
+              "endLine": 599,
+              "sha256": "5a30d0702bae7452547d2f7f965ad9e8dc3b84b3a8b07753b9172563c7691a74",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Accepted scope for the relations not explicit in the literal cohost clause.",
+          "predicateImpact": "Do not replace 加/守照 with an arbitrary co-location or trine OR.",
+          "resolvableFromExistingCorpus": "Explicit 同 endpoints can be documented; unresolved operators need exact analysis.",
+          "externalIndependentEvidenceRequired": "Only for relation semantics not resolved by the retained text.",
+          "blockerClasses": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "criterion": 5,
+          "name": "Modifiers",
+          "result": "INCOMPLETE",
+          "evidenceAvailable": "Retain 入廟, 羊陀火鈴空劫耗忌, 太陽同, 夫同同 and 天機同 with 宜少年. Do not normalize 耗忌 or 空劫 into a universal list.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 585,
+              "endLine": 585,
+              "sha256": "f4427862e74027897287be8ed3ada15f2129a852dbdd7aeb66ddca79297a3a41",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 576,
+              "endLine": 599,
+              "sha256": "5a30d0702bae7452547d2f7f965ad9e8dc3b84b3a8b07753b9172563c7691a74",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Accepted modifier scope and source/profile mapping, without a universal roster.",
+          "predicateImpact": "Brightness, quantity and temporal scope change whether a predicate can match.",
+          "resolvableFromExistingCorpus": "Existing full sections and Batch 28/32 matrices support inspection, not acceptance.",
+          "externalIndependentEvidenceRequired": "Needed where an exact glossary or missing governing passage is unavailable locally.",
+          "blockerClasses": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "criterion": 6,
+          "name": "Exclusions",
+          "result": "INCOMPLETE",
+          "evidenceAvailable": "The favorable 昌曲 clause cannot drop the adverse tail, 不克主生離 or adjacent exceptions. Line 599 is temporal 鬥君 and not a natal marriage-age rule.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 585,
+              "endLine": 585,
+              "sha256": "f4427862e74027897287be8ed3ada15f2129a852dbdd7aeb66ddca79297a3a41",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 576,
+              "endLine": 599,
+              "sha256": "5a30d0702bae7452547d2f7f965ad9e8dc3b84b3a8b07753b9172563c7691a74",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Complete, accepted exclusion and exception scope for the narrow claim.",
+          "predicateImpact": "A favorable/negative fragment cannot ignore contrary or terminal clauses.",
+          "resolvableFromExistingCorpus": "Existing context and reciprocal readings are available, except the full Tan Biên chapter.",
+          "externalIndependentEvidenceRequired": "Needed if the retained corpus cannot settle exclusions or contradictory readings.",
+          "blockerClasses": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "criterion": 7,
+          "name": "Profile compatibility",
+          "result": "NOT_BOUND_OR_APPROVED_FOR_THIS_SCOPE",
+          "evidenceAvailable": "Existing sourcePalaceBinding and interpretationBinding require exact approved subject, profile, wording, conditions and limitations.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 585,
+              "endLine": 585,
+              "sha256": "f4427862e74027897287be8ed3ada15f2129a852dbdd7aeb66ddca79297a3a41",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 576,
+              "endLine": 599,
+              "sha256": "5a30d0702bae7452547d2f7f965ad9e8dc3b84b3a8b07753b9172563c7691a74",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Future accepted source/profile identity and immutable subject binding; no new binding is made here.",
+          "predicateImpact": "A generally recognized source is insufficient for runtime eligibility of new wording.",
+          "resolvableFromExistingCorpus": "Existing contracts specify the required shape; documentation cannot create approval.",
+          "externalIndependentEvidenceRequired": "Formal judgment first; implementation/release is a separately authorized decision.",
+          "blockerClasses": [
+            "F",
+            "G"
+          ]
+        },
+        {
+          "criterion": 8,
+          "name": "Provenance and rights",
+          "result": "PROVENANCE_REPRODUCIBLE_RIGHTS_BOUNDED",
+          "evidenceAvailable": "Existing retained artifact and exact span/hash. Only bounded quotation and original analysis; no full modern book acquisition.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 585,
+              "endLine": 585,
+              "sha256": "f4427862e74027897287be8ed3ada15f2129a852dbdd7aeb66ddca79297a3a41",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 576,
+              "endLine": 599,
+              "sha256": "5a30d0702bae7452547d2f7f965ad9e8dc3b84b3a8b07753b9172563c7691a74",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Determine permission for the actual proposed use if it extends beyond existing research excerpts or withheld internal wording.",
+          "predicateImpact": "Research access and quotation are not public personalized narration permission.",
+          "resolvableFromExistingCorpus": "Yes for retained provenance and existing rights limits.",
+          "externalIndependentEvidenceRequired": "Permission/evidence needed only for use or attribution beyond what is documented.",
+          "blockerClasses": [
+            "C",
+            "G"
+          ]
+        },
+        {
+          "criterion": 9,
+          "name": "Independent positive, negative and boundary designs",
+          "result": "NOT_SATISFIED",
+          "evidenceAvailable": "Fixture-design approaches below are plans only. No new birth inputs or expert goldens are asserted.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 585,
+              "endLine": 585,
+              "sha256": "f4427862e74027897287be8ed3ada15f2129a852dbdd7aeb66ddca79297a3a41",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 576,
+              "endLine": 599,
+              "sha256": "5a30d0702bae7452547d2f7f965ad9e8dc3b84b3a8b07753b9172563c7691a74",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Independently justified reachable positive, negative and boundary designs after exact operand acceptance.",
+          "predicateImpact": "Synthetic metadata changes cannot establish historical domain correctness.",
+          "resolvableFromExistingCorpus": "Potentially: inspect existing valid natal fixtures and independently check source geometry after semantics are settled. Availability for this scope is not established.",
+          "externalIndependentEvidenceRequired": "External expertise is not claimed; use accepted independent source/calculation evidence, and obtain additional evidence where unavailable.",
+          "blockerClasses": [
+            "A",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "criterion": 10,
+          "name": "No unresolved predicate-affecting ambiguity",
+          "result": "NOT_SATISFIED",
+          "evidenceAvailable": "昌曲 quantity, 加 geometry, brightness table/profile mapping and adverse-tail scope are predicate-affecting. Historical 貴美/極美 is not an objectively verified relationship outcome.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 585,
+              "endLine": 585,
+              "sha256": "f4427862e74027897287be8ed3ada15f2129a852dbdd7aeb66ddca79297a3a41",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+              "startLine": 576,
+              "endLine": 599,
+              "sha256": "5a30d0702bae7452547d2f7f965ad9e8dc3b84b3a8b07753b9172563c7691a74",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "A bounded accepted reading that removes each ambiguity affecting the exact proposed predicate.",
+          "predicateImpact": "Exclude the scope from review candidates until no guessing is required.",
+          "resolvableFromExistingCorpus": "Some contextual narrowing is possible; no resolution is asserted.",
+          "externalIndependentEvidenceRequired": "Exact authored/grammatical evidence where retained wording cannot decide.",
+          "blockerClasses": [
+            "D",
+            "F"
+          ]
+        }
+      ],
+      "fixtureDesignApproaches": {
+        "actualBirthInputsCreated": 0,
+        "expertVerifiedCasesClaimed": 0,
+        "independentDesignCompleted": false,
+        "reachableExamplesEstablishedForThisScope": false,
+        "positive": "After operand acceptance, find a committed valid natal chart satisfying the exact source/profile and independently verify its geometry and governing conditions; no chart is claimed to exist here.",
+        "negative": "Find valid natal charts with the required pair absent or wrong target palace; independently justify source expectations. Do not transplant palace markers and call the result an independent domain reference.",
+        "boundary": "Only after scope acceptance, design brightness, branch, age or adverse-tail partitions actually required by that scope; do not invent numeric late-age cutoffs.",
+        "syntheticRegression": "Missing/malformed/conflicting metadata mutations would be engineering regression cases, separate from source-comparative or expert-verified cases.",
+        "expertGolden": "None acquired or claimed. Earlier accepted fixtures for different subjects do not transfer."
+      }
+    },
+    {
+      "scopeId": "B33S04",
+      "title": "Cự Nhật at Mệnh — quan phong tam đại wording",
+      "origin": "Older retained Tan Biên formation excerpt, revisited Batch 32",
+      "star": "cu_mon+thai_duong",
+      "palace": "menh",
+      "file": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+      "meaningVi": "Đoạn lưu trữ nêu Cự/Nhật đồng cung tại Mệnh và lời tam đại vinh hiển. Nhận diện cấu trúc đã có trong Formula V1; điều đó không phê chuẩn nội dung kết quả lịch sử.",
+      "operands": "Cự and Nhật together at Mệnh are explicit. Dần/Thân comes from accepted placement reachability, not an extra literal condition in this two-line excerpt.",
+      "relationship": "The excerpt explicitly states same-palace at Mệnh. It does not justify importing opposite/trine profiles or a separate palace target.",
+      "modifiers": "No full governing chapter, brightness gloss, supporting/adverse qualifications or complete breaking list is present in this retained excerpt.",
+      "exclusions": "Absence of exclusions in two retained lines is not proof of an unconditional honor claim. Do not borrow another formation’s 19.5 scope without evidence.",
+      "ambiguity": "Full governing qualifications and the historical beneficiary/role of three-generation honor are not established. Accepted structural matching cannot validate historical honor as personal fact.",
+      "recordId": null,
+      "selected": {
+        "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+        "startLine": 1,
+        "endLine": 2,
+        "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "governingAvailable": {
+        "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+        "startLine": 1,
+        "endLine": 2,
+        "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "governingCompleteness": "Retained two-line excerpt only; full chapter unavailable in inspected corpus.",
+      "sourceIdentity": {
+        "sourceId": "thai-thu-lang-tan-bien",
+        "scope": "Existing Tan Biên extracted passage identity; use existing source/edition registry and accepted profile evidence without asserting fresh printed-page inspection.",
+        "editionId": "tan-bien-retypeset-277-cover-1956",
+        "authenticationScope": "Owner-accepted digital working text; not original-print authentication."
+      },
+      "exactQuotation": "Cự, Nhật, đồng cung, quan phong tam đại\nCung Mệnh có Cự, Nhật tọa thủ đồng cung, tất từ đời ông đời cha đã vinh hiển và liên tục ba đời đều có danh giá.",
+      "disposition": "SCREENED_EXCLUDED_PENDING_EVIDENCE",
+      "candidateEligible": false,
+      "sourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed",
+      "criteria": [
+        {
+          "criterion": 1,
+          "name": "Source identity and accepted edition/profile evidence",
+          "result": "EXACT_PIN_AVAILABLE_ACCEPTABILITY_NOT_REVIEWED",
+          "evidenceAvailable": "Existing Tan Biên extracted passage identity; use existing source/edition registry and accepted profile evidence without asserting fresh printed-page inspection.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Actual formal acceptability judgment for this exact new wording/profile. Original-print identity only if the future claim asserts that layer.",
+          "predicateImpact": "Restrict identity to what the pin establishes; do not transfer the fourteen other claims’ approvals.",
+          "resolvableFromExistingCorpus": "Formal judgment cannot be supplied by more local documentation.",
+          "externalIndependentEvidenceRequired": "Conditional: original-print or broader attribution assertions need external authentication.",
+          "blockerClasses": [
+            "C",
+            "F"
+          ]
+        },
+        {
+          "criterion": 2,
+          "name": "Full governing passage",
+          "result": "FULL_GOVERNING_CONTEXT_MISSING",
+          "evidenceAvailable": "Retained two-line excerpt only; full chapter unavailable in inspected corpus.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Full original governing chapter and qualifications.",
+          "predicateImpact": "An excerpt boundary is not proof that qualifications are absent.",
+          "resolvableFromExistingCorpus": "Yes for the retained palace section; not established for the missing Tan Biên chapter.",
+          "externalIndependentEvidenceRequired": "Only if full governing context cannot be recovered locally.",
+          "blockerClasses": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "criterion": 3,
+          "name": "Complete operands",
+          "result": "PARTIAL",
+          "evidenceAvailable": "Cự and Nhật together at Mệnh are explicit. Dần/Thân comes from accepted placement reachability, not an extra literal condition in this two-line excerpt.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Source-specific acceptance of exactly the unresolved operands/quantifiers described above.",
+          "predicateImpact": "Unresolved operands cannot default to true.",
+          "resolvableFromExistingCorpus": "Local context can narrow the reading, but does not yet settle the listed semantics.",
+          "externalIndependentEvidenceRequired": "A precise grammatical or authored gloss is needed if local context remains insufficient.",
+          "blockerClasses": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "criterion": 4,
+          "name": "Exact relationship endpoints",
+          "result": "EXPLICIT_STRUCTURAL_ENDPOINT",
+          "evidenceAvailable": "The excerpt explicitly states same-palace at Mệnh. It does not justify importing opposite/trine profiles or a separate palace target.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "No missing same-palace endpoint in the literal excerpt; surrounding scope still missing.",
+          "predicateImpact": "Do not replace 加/守照 with an arbitrary co-location or trine OR.",
+          "resolvableFromExistingCorpus": "Explicit 同 endpoints can be documented; unresolved operators need exact analysis.",
+          "externalIndependentEvidenceRequired": "Only for relation semantics not resolved by the retained text.",
+          "blockerClasses": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "criterion": 5,
+          "name": "Modifiers",
+          "result": "INCOMPLETE",
+          "evidenceAvailable": "No full governing chapter, brightness gloss, supporting/adverse qualifications or complete breaking list is present in this retained excerpt.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Accepted modifier scope and source/profile mapping, without a universal roster.",
+          "predicateImpact": "Brightness, quantity and temporal scope change whether a predicate can match.",
+          "resolvableFromExistingCorpus": "Existing full sections and Batch 28/32 matrices support inspection, not acceptance.",
+          "externalIndependentEvidenceRequired": "Needed where an exact glossary or missing governing passage is unavailable locally.",
+          "blockerClasses": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "criterion": 6,
+          "name": "Exclusions",
+          "result": "INCOMPLETE",
+          "evidenceAvailable": "Absence of exclusions in two retained lines is not proof of an unconditional honor claim. Do not borrow another formation’s 19.5 scope without evidence.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Complete, accepted exclusion and exception scope for the narrow claim.",
+          "predicateImpact": "A favorable/negative fragment cannot ignore contrary or terminal clauses.",
+          "resolvableFromExistingCorpus": "Existing context and reciprocal readings are available, except the full Tan Biên chapter.",
+          "externalIndependentEvidenceRequired": "Needed if the retained corpus cannot settle exclusions or contradictory readings.",
+          "blockerClasses": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "criterion": 7,
+          "name": "Profile compatibility",
+          "result": "NOT_BOUND_OR_APPROVED_FOR_THIS_SCOPE",
+          "evidenceAvailable": "Existing sourcePalaceBinding and interpretationBinding require exact approved subject, profile, wording, conditions and limitations.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Future accepted source/profile identity and immutable subject binding; no new binding is made here.",
+          "predicateImpact": "A generally recognized source is insufficient for runtime eligibility of new wording.",
+          "resolvableFromExistingCorpus": "Existing contracts specify the required shape; documentation cannot create approval.",
+          "externalIndependentEvidenceRequired": "Formal judgment first; implementation/release is a separately authorized decision.",
+          "blockerClasses": [
+            "F",
+            "G"
+          ]
+        },
+        {
+          "criterion": 8,
+          "name": "Provenance and rights",
+          "result": "PROVENANCE_REPRODUCIBLE_RIGHTS_BOUNDED",
+          "evidenceAvailable": "Existing retained artifact and exact span/hash. Only bounded quotation and original analysis; no full modern book acquisition.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Determine permission for the actual proposed use if it extends beyond existing research excerpts or withheld internal wording.",
+          "predicateImpact": "Research access and quotation are not public personalized narration permission.",
+          "resolvableFromExistingCorpus": "Yes for retained provenance and existing rights limits.",
+          "externalIndependentEvidenceRequired": "Permission/evidence needed only for use or attribution beyond what is documented.",
+          "blockerClasses": [
+            "C",
+            "G"
+          ]
+        },
+        {
+          "criterion": 9,
+          "name": "Independent positive, negative and boundary designs",
+          "result": "NOT_SATISFIED",
+          "evidenceAvailable": "Fixture-design approaches below are plans only. No new birth inputs or expert goldens are asserted.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "Independently justified reachable positive, negative and boundary designs after exact operand acceptance.",
+          "predicateImpact": "Synthetic metadata changes cannot establish historical domain correctness.",
+          "resolvableFromExistingCorpus": "Potentially: inspect existing valid natal fixtures and independently check source geometry after semantics are settled. Availability for this scope is not established.",
+          "externalIndependentEvidenceRequired": "External expertise is not claimed; use accepted independent source/calculation evidence, and obtain additional evidence where unavailable.",
+          "blockerClasses": [
+            "A",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "criterion": 10,
+          "name": "No unresolved predicate-affecting ambiguity",
+          "result": "NOT_SATISFIED",
+          "evidenceAvailable": "Full governing qualifications and the historical beneficiary/role of three-generation honor are not established. Accepted structural matching cannot validate historical honor as personal fact.",
+          "evidenceLocator": [
+            {
+              "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            },
+            {
+              "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+              "startLine": 1,
+              "endLine": 2,
+              "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+              "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+            }
+          ],
+          "exactMissingEvidence": "A bounded accepted reading that removes each ambiguity affecting the exact proposed predicate.",
+          "predicateImpact": "Exclude the scope from review candidates until no guessing is required.",
+          "resolvableFromExistingCorpus": "Some contextual narrowing is possible; no resolution is asserted.",
+          "externalIndependentEvidenceRequired": "Exact authored/grammatical evidence where retained wording cannot decide.",
+          "blockerClasses": [
+            "D",
+            "F"
+          ]
+        }
+      ],
+      "fixtureDesignApproaches": {
+        "actualBirthInputsCreated": 0,
+        "expertVerifiedCasesClaimed": 0,
+        "independentDesignCompleted": false,
+        "reachableExamplesEstablishedForThisScope": false,
+        "positive": "After operand acceptance, find a committed valid natal chart satisfying the exact source/profile and independently verify its geometry and governing conditions; no chart is claimed to exist here.",
+        "negative": "Find valid natal charts with the required pair absent or wrong target palace; independently justify source expectations. Do not transplant palace markers and call the result an independent domain reference.",
+        "boundary": "Only after scope acceptance, design brightness, branch, age or adverse-tail partitions actually required by that scope; do not invent numeric late-age cutoffs.",
+        "syntheticRegression": "Missing/malformed/conflicting metadata mutations would be engineering regression cases, separate from source-comparative or expert-verified cases.",
+        "expertGolden": "None acquired or claimed. Earlier accepted fixtures for different subjects do not transfer."
+      }
+    }
+  ],
+  "screenedCount": 4,
+  "eligibleCandidateCount": 0,
+  "result": "NO_ELIGIBLE_CANDIDATE",
+  "sourceReviewExecuted": false,
+  "runtimeApprovalRequested": false,
+  "actualNewFixtures": 0
+}

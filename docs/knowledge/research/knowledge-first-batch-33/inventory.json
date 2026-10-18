@@ -1,0 +1,305 @@
+{
+  "metrics": {
+    "totalResearchRecords": 171,
+    "starPalaceRecords": 164,
+    "nonCellRecords": 7,
+    "contextualCells": 151,
+    "denominator": 168,
+    "locatorOnlyCells": 17,
+    "remainingReadableUnselected": 9,
+    "remainingLayerAnalysis": 5,
+    "remainingNoStandaloneEvidence": 3,
+    "comparisonObjects": 166,
+    "historicallyAttributedAuthoredObjects": 46,
+    "historicallyAuthoredComparedCellsIncludingPartialDisputed": 41,
+    "newIndependentExactComparisons": 0,
+    "exactIndependentTotal": "Not uniformly derivable from historical mixed comparison labels; no blanket exact-confirmation count.",
+    "comparisonKinds": {
+      "LEGACY_UNTYPED": 30,
+      "authored_comparison": 16,
+      "dependent_witness_collation": 7,
+      "within_source_context_comparison": 113
+    },
+    "openDispositions": 20,
+    "resolvedWithEvidence": 0,
+    "formationIdentitiesTraceable": 63,
+    "deepFormationCasesThisRun": 8,
+    "modifierGroups": 6,
+    "crossPalacePreflights": 6,
+    "screenedScopes": 4,
+    "eligibleNewCandidates": 0,
+    "existingInternalApprovedClaims": 14,
+    "newRuntimeClaims": 0,
+    "publicRelease": "withheld_closed"
+  },
+  "coverageRef": "docs/knowledge/research/knowledge-first-batch-33/coverage.json",
+  "remainingCells": [
+    {
+      "cellId": "menh:tham_lang",
+      "localClassification": "READABLE_BUT_SEMANTICALLY_INCOMPLETE",
+      "recovery": "A: existing-corpus layer-specific analysis; no new access required for contextual research. Independentglossstillrequiredfornewapprovedsemantics.",
+      "evidenceSpans": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 271,
+          "endLine": 290,
+          "sha256": "5bc03ed54f8397e1532b817883553848772377335052951bd7f28d8b2c42bc0e",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ]
+    },
+    {
+      "cellId": "menh:cu_mon",
+      "localClassification": "READABLE_BUT_SEMANTICALLY_INCOMPLETE",
+      "recovery": "A: existing-corpus layer-specific analysis; no new access required for contextual research. Independentglossstillrequiredfornewapprovedsemantics.",
+      "evidenceSpans": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 291,
+          "endLine": 310,
+          "sha256": "5b1ca9a97641d08781ee39e06ee8b256405a7fa85636417cffd2c8600c13d6ba",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ]
+    },
+    {
+      "cellId": "menh:thien_tuong",
+      "localClassification": "READABLE_BUT_SEMANTICALLY_INCOMPLETE",
+      "recovery": "A: existing-corpus layer-specific analysis; no new access required for contextual research. Independentglossstillrequiredfornewapprovedsemantics.",
+      "evidenceSpans": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 311,
+          "endLine": 330,
+          "sha256": "ff1bf6819cadf2a8bd053369bc29144bb541c8e2100af9611ffe9ae5924baa34",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ]
+    },
+    {
+      "cellId": "menh:that_sat",
+      "localClassification": "READABLE_BUT_SEMANTICALLY_INCOMPLETE",
+      "recovery": "A: existing-corpus layer-specific analysis; no new access required for contextual research. Independentglossstillrequiredfornewapprovedsemantics.",
+      "evidenceSpans": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 348,
+          "endLine": 365,
+          "sha256": "48a7cc016174becff637ba792da58b49b3e2cfdd0ecc23c595b03a59d21e147d",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ]
+    },
+    {
+      "cellId": "menh:pha_quan",
+      "localClassification": "READABLE_BUT_SEMANTICALLY_INCOMPLETE",
+      "recovery": "A: existing-corpus layer-specific analysis; no new access required for contextual research. Independentglossstillrequiredfornewapprovedsemantics.",
+      "evidenceSpans": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 366,
+          "endLine": 386,
+          "sha256": "79b8ec627a52170bbfdb743c57d49560c8b381e07391b660e379907bfc42fff3",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ]
+    },
+    {
+      "cellId": "tai_bach:thai_duong",
+      "localClassification": "READABLE_STANDALONE_READY",
+      "recovery": "A: readable unselected own context; deferred to keep boundeddepth, not falsely source-blocked.",
+      "evidenceSpans": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 637,
+          "endLine": 637,
+          "sha256": "9c8e9124c60432fb6045dfc3cec6a6f596ecbba836297a817ba745572d1bace7",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ]
+    },
+    {
+      "cellId": "tai_bach:that_sat",
+      "localClassification": "COHOST_ONLY",
+      "recovery": "B/C: a genuinely complete identified own-entry witness required; do not promote current cohosts.",
+      "evidenceSpans": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 635,
+          "endLine": 635,
+          "sha256": "d1e0b4b557ff6d2eda12f85511e3e0f036ab3c02ac8d59c2c8d9abad591edc17",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 639,
+          "endLine": 639,
+          "sha256": "65da744973db91ba81746ae5eca1d8a34585b9775ea909fecc3469aab6f33ad4",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 642,
+          "endLine": 642,
+          "sha256": "25702aa8c1d8fc690900971fc7251f910fee1d06ae5b34d5a5beda6c129368ee",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ]
+    },
+    {
+      "cellId": "tat_ach:tham_lang",
+      "localClassification": "COHOST_ONLY",
+      "recovery": "B/C: a genuinely complete identified own-entry witness required; do not promote current cohosts.",
+      "evidenceSpans": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 668,
+          "endLine": 668,
+          "sha256": "8c379bc78b9246d272678d735558f2636870108ff3e5a2114e7d460e1098e0b1",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 670,
+          "endLine": 670,
+          "sha256": "94c350c83d7c70166d8774884a8b923949c569307dca639b6135fa25b4cc0f3e",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ]
+    },
+    {
+      "cellId": "thien_di:cu_mon",
+      "localClassification": "READABLE_STANDALONE_READY",
+      "recovery": "A: readable unselected own context; deferred to keep boundeddepth, not falsely source-blocked.",
+      "evidenceSpans": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 697,
+          "endLine": 697,
+          "sha256": "07a3061d21a4bbc92d6d0f06d8915ea3a6a52b87f1a74d7f5a537ff04dd7bce7",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ]
+    },
+    {
+      "cellId": "thien_di:thien_tuong",
+      "localClassification": "READABLE_STANDALONE_READY",
+      "recovery": "A: readable unselected own context; deferred to keep boundeddepth, not falsely source-blocked.",
+      "evidenceSpans": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 698,
+          "endLine": 698,
+          "sha256": "534759eeb4ef2254f2feabf20ca4acfe2fb7939cf9b1fc0f0d32fedd5f5eabe4",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ]
+    },
+    {
+      "cellId": "thien_di:pha_quan",
+      "localClassification": "READABLE_STANDALONE_READY",
+      "recovery": "A: readable unselected own context; deferred to keep boundeddepth, not falsely source-blocked.",
+      "evidenceSpans": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 701,
+          "endLine": 701,
+          "sha256": "ee0a3453298a03640a8618cfa811ce202979f319628029b7e16e6bea303066f0",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ]
+    },
+    {
+      "cellId": "no_boc:tham_lang",
+      "localClassification": "READABLE_STANDALONE_READY",
+      "recovery": "A: readable unselected own context; deferred to keep boundeddepth, not falsely source-blocked.",
+      "evidenceSpans": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 721,
+          "endLine": 721,
+          "sha256": "2af117988a7a4ac34934c95c725507f38f1014a75aca5491870001d882e86983",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ]
+    },
+    {
+      "cellId": "no_boc:thien_tuong",
+      "localClassification": "READABLE_STANDALONE_READY",
+      "recovery": "A: readable unselected own context; deferred to keep boundeddepth, not falsely source-blocked.",
+      "evidenceSpans": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 723,
+          "endLine": 723,
+          "sha256": "ef45ac25546b3613c0eea5a800f6d2786f2647f3c616f89ee9645e8d28eb385b",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ]
+    },
+    {
+      "cellId": "no_boc:pha_quan",
+      "localClassification": "READABLE_STANDALONE_READY",
+      "recovery": "A: readable unselected own context; deferred to keep boundeddepth, not falsely source-blocked.",
+      "evidenceSpans": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 726,
+          "endLine": 726,
+          "sha256": "91b0da6da3483edb12bf6511b3c34f7c37110dcd8a255b4ec879a0c39a554b7e",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ]
+    },
+    {
+      "cellId": "quan_loc:thai_am",
+      "localClassification": "READABLE_STANDALONE_READY",
+      "recovery": "A: readable unselected own context; deferred to keep boundeddepth, not falsely source-blocked.",
+      "evidenceSpans": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 746,
+          "endLine": 746,
+          "sha256": "dfe1a6df1fa7fc6a403ddedda8e9cc2825e9470a3b6623baaf42eb847ef0c5eb",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ]
+    },
+    {
+      "cellId": "dien_trach:thai_duong",
+      "localClassification": "READABLE_STANDALONE_READY",
+      "recovery": "A: readable unselected own context; deferred to keep boundeddepth, not falsely source-blocked.",
+      "evidenceSpans": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 768,
+          "endLine": 768,
+          "sha256": "0e346e8297fcfbd9bdbb617aa3aa3e9855b4e26a1c0993e0d4a7f0b1fcfe1acd",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ]
+    },
+    {
+      "cellId": "dien_trach:that_sat",
+      "localClassification": "NO_STANDALONE_ENTRY_FOUND_IN_INSPECTED_SECTION",
+      "recovery": "B/C: a genuinely complete identified own-entry witness required; do not promote current cohosts.",
+      "evidenceSpans": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 770,
+          "endLine": 770,
+          "sha256": "14c6eb24c6adb0c7c81822623525f17f52923cf7375a8c9d8bde0bc53c35c5b9",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 772,
+          "endLine": 772,
+          "sha256": "eb6ed8f4237ca9913a31ea0e7505dacd32aef30868a61d363d0c246f4ecc2c0a",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ]
+    }
+  ],
+  "rightsAndAuthentication": "Existing pin and bounded excerpt rights retained. No new independent source or print authentication. Registry authentication flags are source-specific, not a blanket statement about all works."
+}

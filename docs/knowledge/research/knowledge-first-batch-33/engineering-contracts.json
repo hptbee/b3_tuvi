@@ -1,0 +1,105 @@
+{
+  "inspection": "Read-only; application tests are inspected but NOT executed in this research task.",
+  "contracts": [
+    {
+      "file": "backend/src/knowledge/sourcePalaceBinding.js",
+      "sha256LF": "34dc7d54996918227ba8ab1bb88ac4904be3fa9f3e4b104e563b0a685e343e31",
+      "futureRequirement": "Exact subject/source/edition/profile/locator/conditions/wording/limitations and review decisions are immutably bound. Unknown subjects or altered binding data are denied; caller-supplied approval cannot substitute."
+    },
+    {
+      "file": "backend/src/knowledge/interpretationBinding.js",
+      "sha256LF": "e05f2f0aba0224e2dd47f3f0cddea4eecb55bacfcb39e4f88fc8930f1360d376",
+      "futureRequirement": "Existing source-backed interpretation profiles and approved decisions bind exact data. Research intake cannot silently change an accepted binding."
+    },
+    {
+      "file": "backend/src/engine/conditionEval.js",
+      "sha256LF": "bc353176087ab66dd9fa8f1367e17fc4e1d910b71faa2352956331367b7255f4",
+      "futureRequirement": "Predicate shape and metadata are checked; missing or conflicting information must retain unknown/abstention rather than satisfy an operand."
+    },
+    {
+      "file": "backend/src/interpretation/eligibility.js",
+      "sha256LF": "911fba1cbbfa29f7edc017d358961e2b266fd2d01547743f9d29cc7d04762dbd",
+      "futureRequirement": "Source review, formula-comparison state, interpretation approval, profile and conditions govern eligibility; release permission is separate."
+    },
+    {
+      "file": "backend/src/interpretation/pipeline.js",
+      "sha256LF": "645ca67aaa4aa2cff775948bfe17d21a32d84036cf345083b2f8834740ce8f20",
+      "futureRequirement": "Recognition, formation, grade/breaking completeness and interpretation are separate states. Unknown breaking data cannot certify an interpretation."
+    },
+    {
+      "file": "backend/src/interpretation/synthesis.js",
+      "sha256LF": "b26b4e9fc36317cde00a39f34ebff223d278542a6eb4b6f6c5c11095b2026fcb",
+      "futureRequirement": "Uses exact approved wording and handles contradictory claims under existing contracts; no free narration or new weighting follows from research."
+    },
+    {
+      "file": "backend/src/engine/contradiction.js",
+      "sha256LF": "2251e5b3366dc8cfa1c7d9ba3e82b0327ccd68f02adc4bec67ad0e9fca086e76",
+      "futureRequirement": "Conflict handling must preserve explicit contradictory evidence; new research cannot invent universal precedence."
+    },
+    {
+      "file": "docs/knowledge/provenance-contract.json",
+      "sha256LF": "184bc8b3003f136ce1a2fb01706e4bece7ce4fb97859b33532368bf82c9b4b56",
+      "futureRequirement": "Source/edition, evidence and rights remain attributable; research, source review, runtime approval and public release are separate."
+    }
+  ],
+  "regressionTestsInspected": [
+    {
+      "file": "backend/test/sourcePalaceBinding.test.mjs",
+      "sha256LF": "a52f997ff114195c457c8b7b5411ea599ebc68e69d2241dc9c2db91d238d68bc",
+      "futureRequirement": "Exact binding mutations, unknown subjects, source/profile/wording/tree/limitation changes and unsupported provenance must fail closed.",
+      "executionThisBatch": "NOT_RUN_RESEARCH_ONLY"
+    },
+    {
+      "file": "backend/test/interpretationBinding.test.mjs",
+      "sha256LF": "e0157dc1e711405a1d02ac4e9ff3fe72fadb86c8fb076e04bb5eb6f2e91a360b",
+      "futureRequirement": "Unreviewed intake must not alter existing binding eligibility.",
+      "executionThisBatch": "NOT_RUN_RESEARCH_ONLY"
+    },
+    {
+      "file": "backend/test/conditionEval.test.mjs",
+      "sha256LF": "daa8364171fb185ecc41cb80b2947b00d8b93666a29e4f293cdaac75316c7a02",
+      "futureRequirement": "Synthetic normalized metadata cases protect engineering predicates, not independent historical correctness.",
+      "executionThisBatch": "NOT_RUN_RESEARCH_ONLY"
+    },
+    {
+      "file": "backend/test/interpretationPipeline.test.mjs",
+      "sha256LF": "cd21a04a4af404d67bce7e937eb0e8bd82f29cc434881a304c2b2a4f00a740b9",
+      "futureRequirement": "Unknown grade/breaking and formation states must not promote interpretations.",
+      "executionThisBatch": "NOT_RUN_RESEARCH_ONLY"
+    },
+    {
+      "file": "backend/test/sourcePalaceFoundational.test.mjs",
+      "sha256LF": "064a025fa7eed7b4b750d125781e1dbbaa6e1c400c148aed0a13aca52796b7f1",
+      "futureRequirement": "Existing accepted source-comparative fixtures apply only to their approved subjects.",
+      "executionThisBatch": "NOT_RUN_RESEARCH_ONLY"
+    },
+    {
+      "file": "backend/test/sourcePalaceFamily.test.mjs",
+      "sha256LF": "f30780c35fdfd82e3e2a474a8845f2fa41bdc77027a1a19cf057f1bf7b265ba0",
+      "futureRequirement": "Existing family-scope source comparisons do not transfer approval to these four scopes.",
+      "executionThisBatch": "NOT_RUN_RESEARCH_ONLY"
+    },
+    {
+      "file": "backend/test/sourcePalaceFoundationalApi.test.mjs",
+      "sha256LF": "eafddf18876e3ba7e066de6b8888706e9da4420dbf965dc63e156d3852f73c0a",
+      "futureRequirement": "HTTP responses preserve no-store/privacy, logging and no-write contracts; public prose, fortune and AI remain withheld.",
+      "executionThisBatch": "NOT_RUN_RESEARCH_ONLY"
+    },
+    {
+      "file": "backend/test/sourcePalaceFamilyApi.test.mjs",
+      "sha256LF": "21620b6e9f70c1b1cd34ae8e2f82ab8f2dedba77dc49792bbf2dcc538ccef69a",
+      "futureRequirement": "Future internal capability must preserve privacy/no-write and withheld public interpretation contracts.",
+      "executionThisBatch": "NOT_RUN_RESEARCH_ONLY"
+    },
+    {
+      "file": "backend/test/apiErrors.test.mjs",
+      "sha256LF": "015f67bcc8f472bf92d5e36f658584a700bd4fe21c8dd361ebcc23e53b9a8835",
+      "futureRequirement": "API/error privacy coverage must remain intact.",
+      "executionThisBatch": "NOT_RUN_RESEARCH_ONLY"
+    }
+  ],
+  "existingInternalClaims": 14,
+  "newBindings": 0,
+  "newRuntimeClaims": 0,
+  "releasePermission": "unchanged_closed"
+}

@@ -1,0 +1,255 @@
+{
+  "purpose": "Eight documentary preflight cases, not new formulas or canonical approval states",
+  "cases": [
+    {
+      "caseId": "B32F05",
+      "combinationId": "combo_05",
+      "title": "TịnhMinh: text/rendered/editorial layers",
+      "sourceSpan": {
+        "path": "docs/knowledge/passages/nhat-nguyet-tinh-minh/span.txt",
+        "startLine": 1,
+        "endLine": 5,
+        "sha256": "9a25d0c9264bdb03790256f8117f78975c9d56ca48e83a084b285ca049b0a519",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "sourceArtifact": {
+        "file": "docs/knowledge/passages/nhat-nguyet-tinh-minh/span.txt",
+        "sha256LF": "af22bf28bb473b78583878f1910bb63c6a6c278c41218aeb314b9dbd5435894e"
+      },
+      "pattern": "The retained 19.2.15 text has Sửu with Tý/Hợi; the current editorial profile has Sửu with Tỵ/Dậu. The Mùi–Mão/Hợi arm is separate. Rendered Tỵ/Hợi is a stored correction note, not a newly inspected image.",
+      "grade": "Mệnh OR Quan and the two positional arms identify the pattern. The 19.5 Khoa/Quyền/Lộc meeting and avoidance clauses concern grade; they do not authorize new public wording.",
+      "adverseAndContrary": "Retain 19.5 Tuần, Triệt, Sát tinh, Bại tinh and its three numbered exemptions. Their exact scope and group membership need source-specific evidence.",
+      "missingEvidence": "A future claim must identify its text, rendered-note or editorial layer explicitly. Do not silently replace retained Tý with Tỵ.",
+      "provenanceLimits": "No new printed edition was read. Preserve both the retained excerpt and the deliberately accepted editorial profile.",
+      "newSourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed"
+    },
+    {
+      "caseId": "B32F06",
+      "combinationId": "combo_06",
+      "title": "MinhChâu: cross-reference and variant identity",
+      "sourceSpan": {
+        "path": "docs/knowledge/passages/minh-chau-xuat-hai/span.txt",
+        "startLine": 1,
+        "endLine": 7,
+        "sha256": "80539f3dfae40951f28fbd662d63b2d0966d05a6eb1dcb4b07ad03af25d4c5e2",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "sourceArtifact": {
+        "file": "docs/knowledge/passages/minh-chau-xuat-hai/span.txt",
+        "sha256LF": "15dbfb7e3321decdbfd132c750aa34a5a50ea438598b8e0943ced70b8f9adb7d"
+      },
+      "pattern": "19.2.12 explicitly refers to 19.2.13 Nguyệt Sinh Thương Hải: Mệnh OR Quan at Tý with Âm. The legacy VCD Mùi / Nhật Mão / Nguyệt Hợi profile has different operands.",
+      "grade": "Keep the two identities separate. Tý with Âm alone does not establish all the Phú/Quý conditions in 19.5.",
+      "adverseAndContrary": "Retain the governing 19.5 adverse conditions and Khoa/Quyền/Lộc meeting clause, even though the identifying definition is short.",
+      "missingEvidence": "A precise claim must name the Tan Biên cross-reference profile or the legacy profile, preserve governing exceptions and justify independent boundary designs.",
+      "provenanceLimits": "The existing cross-reference is reproducible text. It does not authenticate a new original title or transfer interpretation permission.",
+      "newSourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed"
+    },
+    {
+      "caseId": "B32F07",
+      "combinationId": "combo_07",
+      "title": "CựNhật: literal same-palace versus placer invariant",
+      "sourceSpan": {
+        "path": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+        "startLine": 1,
+        "endLine": 2,
+        "sha256": "92f5e2400be292d5b760020719797ed802624e53327982e3f30d3d284958b550",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "sourceArtifact": {
+        "file": "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+        "sha256LF": "458967b6a09b7e777c1ddd060ff5ce67c01740f44d40117845902b780a42dd80"
+      },
+      "pattern": "The retained excerpt explicitly places Cự and Nhật together at Mệnh. Dần/Thân is a current placement invariant, not an explicit branch restriction in this excerpt.",
+      "grade": "Same-palace recognition is structural. Three generations of honor is an attributed historical assertion; a natal match does not validate that outcome.",
+      "adverseAndContrary": "The two-line excerpt contains no complete breaking-condition list. A missing list does not establish that adverse conditions are absent.",
+      "missingEvidence": "Obtain the full governing section and clarify role, beneficiary and exceptions. After operand acceptance, justify reachable fixtures independently of catalog detection.",
+      "provenanceLimits": "Juan 2 Dương 167 and Cự 296 provide only partial branch/cohost comparisons. They do not independently confirm the three-generation wording.",
+      "newSourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed",
+      "relatedExistingSpans": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 163,
+          "endLine": 181,
+          "sha256": "e7f8f70714c0db114cb4c51085095bba37d1c5b0dcfef5e683b4b0901013a6ec",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 291,
+          "endLine": 310,
+          "sha256": "5b1ca9a97641d08781ee39e06ee8b256405a7fa85636417cffd2c8600c13d6ba",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ]
+    },
+    {
+      "caseId": "B32F08",
+      "combinationId": "combo_08",
+      "title": "DươngLươngXươngLộc: explicit OR and transformation host",
+      "sourceSpan": {
+        "path": "docs/knowledge/research/sprint-9c/passages/duong-luong-xuong-loc.txt",
+        "startLine": 1,
+        "endLine": 1,
+        "sha256": "83b5137e909cf2d8a3417a81085e4b7905d66f16ee8919f70715687193df741a",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "sourceArtifact": {
+        "file": "docs/knowledge/research/sprint-9c/passages/duong-luong-xuong-loc.txt",
+        "sha256LF": "5da658ffc5f505a728bb462a123e0015e0276e5d06a0e7e5cb0060d9eb202523"
+      },
+      "pattern": "The retained line requires Dương, Lương and Xương together at Mệnh in Mão. 太陽化祿或祿存 is an OR whose transformation host is explicitly Dương; it does not establish an arbitrary Hóa Lộc association.",
+      "grade": "The source calls these 基本條件, or basic conditions. It does not supply complete grade and breaking semantics. Preserve the accepted modern-108s recognition behavior without a new judgment here.",
+      "adverseAndContrary": "Juan 2 Xương 388 uses 會陽梁祿存 in a different geometry and brightness context. It does not establish Mão co-location or Dương as the transformation host.",
+      "missingEvidence": "A future claim using this wording must retain the Dương transformation association and obtain the same author’s full governing grade/adverse context. This packet does not revise accepted runtime behavior.",
+      "provenanceLimits": "The existing excerpt and decision were read. No new modern page or independent authored witness was acquired.",
+      "newSourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed",
+      "relatedExistingSpans": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 387,
+          "endLine": 401,
+          "sha256": "a83faf4599bc103de8678c3c9f4e52703b92f67c8394497f4ff244e3a30c3c25",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ]
+    },
+    {
+      "caseId": "B32F12",
+      "combinationId": "combo_12",
+      "title": "ThamVũ: late role versus numeric age transfer",
+      "sourceSpan": {
+        "path": "docs/knowledge/passages/tham-vu-dong-hanh/span.txt",
+        "startLine": 1,
+        "endLine": 2,
+        "sha256": "d984566cbce8d7ed26acc141c078fc30557f1dc54b0aaa6ccd938fe1e1192786",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "sourceArtifact": {
+        "file": "docs/knowledge/passages/tham-vu-dong-hanh/span.txt",
+        "sha256LF": "74c596c39a7d7b82dc22c22536b4cbed5d8541fafd3901b2c7296c3d2b394ebf"
+      },
+      "pattern": "The Tan Biên passage places Tham and Vũ together at Mệnh in Sửu/Mùi and uses vãn cảnh. The modern opposite-palace Thìn/Tuất profile is a separate pattern.",
+      "grade": "Juan 2 Vũ 189 and Tham 278 add source-specific stem/fire conditions. They are not implicit requirements of the Tan Biên base pattern.",
+      "adverseAndContrary": "Juan 2 Vũ/Tài 639 uses 三十年後 in a different palace. It cannot establish an age-30 cutoff for Mệnh’s vãn cảnh.",
+      "missingEvidence": "Clarify the late-life beneficiary, role and exceptions using full governing context. Fixtures must not present historical prestige as a verified personal outcome.",
+      "provenanceLimits": "Preserve both profiles. Partial geometry overlap does not establish independent exact outcome corroboration.",
+      "newSourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed",
+      "relatedExistingSpans": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 182,
+          "endLine": 199,
+          "sha256": "6b05f29937143881aa5387784199518b82970e7d78d7bf9d7e0aa8089a3c56b9",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 271,
+          "endLine": 290,
+          "sha256": "5bc03ed54f8397e1532b817883553848772377335052951bd7f28d8b2c42bc0e",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 638,
+          "endLine": 639,
+          "sha256": "559b93b68d8378813a53d5bf40d6ebd25874d1f5c25b8b0475ab126aa65056aa",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ]
+    },
+    {
+      "caseId": "B32F18",
+      "combinationId": "combo_18",
+      "title": "KhoaMinhLộcÁm: reciprocal nhị hợp and grade",
+      "sourceSpan": {
+        "path": "docs/knowledge/passages/khoa-minh-loc-am/span.txt",
+        "startLine": 1,
+        "endLine": 5,
+        "sha256": "8bf75a720401adf6633278a514636db453d887e51c548459681d48f7b654fd95",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "sourceArtifact": {
+        "file": "docs/knowledge/passages/khoa-minh-loc-am/span.txt",
+        "sha256LF": "fb67f01a1545db4427391cef634c58d9e42fb2f0e46fc8e6ea0660ac6b18969e"
+      },
+      "pattern": "19.2.25 gives Mệnh OR Quan with Khoa seated and Lộc in nhị hợp, OR Lộc seated and Khoa in nhị hợp. Nhị hợp is distinct from xung and giáp. Generic Lộc needs its own identity decision.",
+      "grade": "The old matrix’s disabled/missing status and current V1 ACTIVE status belong to different historical versions. Preserve both; the stored live Lộc OR does not approve a new interpretation.",
+      "adverseAndContrary": "Retain the governing 19.5 Tuần/Triệt, Sát/Bại tinh, Khoa/Quyền/Lộc clauses and exemptions alongside the identifying two-star pattern.",
+      "missingEvidence": "A future claim needs exact Lộc identity and complete grade/exclusion semantics. The word Lộc alone does not justify a new Hóa Lộc/Lộc Tồn OR.",
+      "provenanceLimits": "No live profile, old status or source permission is changed by describing nhị hợp.",
+      "newSourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed"
+    },
+    {
+      "caseId": "B32F22",
+      "combinationId": "combo_22",
+      "title": "HìnhKỵ versus HìnhTù: school and alias split",
+      "sourceSpan": {
+        "path": "docs/knowledge/research/sprint-9c/passages/hinh-ky-giap-an.txt",
+        "startLine": 1,
+        "endLine": 1,
+        "sha256": "6dcd7372497707ab6ed7bfb40d8a431b999510ce3c649c77aaddf1432bc83cfe",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "sourceArtifact": {
+        "file": "docs/knowledge/research/sprint-9c/passages/hinh-ky-giap-an.txt",
+        "sha256LF": "64e2fd70171a35ad0b7de293f34bbf7aed75822e91fef94e5a143e1f7576515e"
+      },
+      "pattern": "The retained line reports school differences involving the Canh stem and 天相化忌. It does not provide complete positive definitions for every school. Tan Biên’s Hình Tù separately identifies Kình and Liêm flanking Ấn.",
+      "grade": "Live Hình Kỵ has no unqualified default. The Kình/Đà flank profile is distinct from the unsupported Tướng Hóa Kỵ school. Same-palace Hóa Kỵ does not establish a Tướng transformation.",
+      "adverseAndContrary": "Do not transfer the Hình Tù alias to every Hình Kỵ school or replace flanking geometry with co-location. Preserve the existing CONFLICT decision.",
+      "missingEvidence": "Obtain the named school’s full passage, transformation table and exact flanking endpoints. Do not repair a table or invent a positive birth fixture.",
+      "provenanceLimits": "Both existing excerpts were read. This is not a newly acquired independent school text or printed-page inspection.",
+      "newSourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed",
+      "relatedExistingSpans": [
+        {
+          "path": "docs/knowledge/passages/hinh-tu-giap-an/span.txt",
+          "startLine": 1,
+          "endLine": 5,
+          "sha256": "bce5f042964ab0ae3a2afde54e334c6b09eb5207a85bf0225ca064f3f92bcb98",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ]
+    },
+    {
+      "caseId": "B32F63",
+      "combinationId": "combo_63",
+      "title": "VCD TamKhông: quantity, host and named-marker identity",
+      "sourceSpan": {
+        "path": "docs/knowledge/research/sprint-9c/passages/menh-vcd-dac-tam-khong.txt",
+        "startLine": 1,
+        "endLine": 1,
+        "sha256": "64e9300c6dc2d211a86e7aed4b39e965eee97a2299d41697b001e96662563a9d",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "sourceArtifact": {
+        "file": "docs/knowledge/research/sprint-9c/passages/menh-vcd-dac-tam-khong.txt",
+        "sha256LF": "9eb4d7c3a4148e538370c9f6800cbd4ec68b511f7cc7db63dd3e05ca92a3b787"
+      },
+      "pattern": "The sentence names VCD, Tuần OR Triệt thủ and two of Tuần/Triệt/Thiên Không chiếu. The counting scope, overlap and thủ/chiếu distinction remain unresolved. Địa Không is not automatically Thiên Không.",
+      "grade": "The current optional structural profile uses at least one Tuần/Triệt and a Thiên Không aspect. This inventory does not review it anew; named public eligibility remains off.",
+      "adverseAndContrary": "Keep Đắc, Ngộ and Kiến Tam Không distinct. Synthetic marker substitutions cannot establish missing geometry or counting semantics.",
+      "missingEvidence": "A precise interpretation needs the identified school’s full context, exact counting semantics and independently justified reachable designs. None are invented here.",
+      "provenanceLimits": "Preserve unresolved identity and public-withholding decisions. No universal roster of three empty stars is introduced.",
+      "newSourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed"
+    }
+  ],
+  "newApprovals": 0
+}
