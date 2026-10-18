@@ -1,0 +1,101 @@
+{
+ "observedAt": "2026-10-18",
+ "V1": {
+  "url": "https://file.docsach.edu.vn/pdf/tu-vi-dau-so-toan-thu-1772701327.pdf",
+  "sha256": "38ca2325340ff7cf55e1165edc07d1fc1d64c83f69bd0c89a27d08f6e122641b",
+  "matchesPR81": true,
+  "bytes": 884540
+ },
+ "T1": {
+  "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+  "sha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+  "matchesRegistry": "tan-bien-retypeset-277-cover-1956",
+  "bytes": 2202452
+ },
+ "H1": {
+  "url": "https://tuvi.xemtuong.net/show.php?id=tu_vi_ham_so",
+  "selfDescription": "bản trích lọc trong cuốn Tử vi hàm số",
+  "wholePageSha256": {
+   "pr81": "341752ded9e85a7056e6c7d9f399d791cf201fae78494775166bc6c6d0e78a85",
+   "thisRun": "ca5e1d3d34f9776f12e623b7a8e423c3877ac0c3c8376b238adb48966e1b092d",
+   "note": "volatile footer; not a content change"
+  },
+  "thienCoSection": {
+   "extraction": "NFC text from \"THIÊN CƠ Ở CÁC CUNG\", 8000 chars",
+   "sha256": "92c7db8d8a6c1a1f9732f6faec8d0cc7541e2eef4cc73c0544ff4a0089d48840",
+   "identicalToPR81Fetch": "observed_this_run_only",
+   "comparisonMethod": "Compared against the PR #81 working copy kept in this session's local scratch directory (not retained in B3, so not reproducible from the repository). Repository-checkable substitute: every PR #81 quotation located in H1 is re-found in this fetch (vietnamese-quote-audit.json, foundIn H1)."
+  }
+ },
+ "V2": {
+  "query": "\"phương nghi\"",
+  "observedAt": "2026-10-18T09:23:29.336Z",
+  "googleBooksId": "1hHYEAAAQBAJ",
+  "snippets": [
+   "nghĩa) , lúc sinh ra đã sung sướng nhung lụa chỉ phải tính ham tửu sắc. Vô tai vô họa cuộc sống bình an.Thiên Riêu đi cặp với các bại tinh, được gọi là nhân giao tảo khí (?). Tất nhiên suốt đời tàn khổ, lưu lạc tha phương mà cũng chẳng",
+   "nghi tiết dục tức tai thương Đổ đãng phong lưu khứ tài bảo Cát diệu tam phương khả miễu tai Nữ hạn Tham Lang sự bất lương Nghi hoài lục giáp miễu tai ương Nhược vô cát diệu lai tương hội Tu tri nhất mệnh nhập hoàng tuyền. Nghĩa là",
+   "Nghĩa là : / Thái Dương chính chiếu vào cung Thân của đàn bà thì sắc đẹp phi thường, tính ... nghi Sát tinh Nhật Nguyệt hãm cung Nam thì gian đạo, nữ dòng dâm bôn. Nhật đắc địa từ Dần đến Ngọ Tăng phong lưu nếu có cát tinh Hai phương",
+   "nghi mọi đàng Khúc Xương là bậc thanh nhàn Thật thà đứng đắn là làng Đồng Lương Việt Khôi là cách văn chương Khôi là ... phương Khốc Hư quanh mắt thường thường tròn thâm Tham Đào tóc tốt xanh râm Mắt đen Vũ Kị chẳng nhầm một ai",
+   "nghi xuất ngoại. (Hai sao Thất Sát, Phá Quân ở hãm địa, nên tha phương cầu thực vì thường thường là người sảo nghệ). 36. Dương nhẫn Hỏa Tinh uy quyền xuất chúng. (Mệnh có Kình Dương, Hỏa Tinh đắc địa uy quyền hơn người). 37. Thiên Lương",
+   "phương các tinh củng chiếu, đại phú quí. Tuổi Bính, Đinh quí. Tuổi Nhâm Quí phú). 41. Phá Liêm ngộ Hỏa tử nghiệp vô nghi Tham Kị trùng Diêu thủy tai nan miễn. (Phá Quân, Liêm Trinh gặp Hỏa tinh thường chết vì tai nạn nghề nghiệp"
+  ],
+  "results": [
+   {
+    "n": 1,
+    "parts": 1,
+    "allPartsVerbatimInV1": true,
+    "partResults": [
+     true
+    ],
+    "v1Page": 56
+   },
+   {
+    "n": 2,
+    "parts": 1,
+    "allPartsVerbatimInV1": true,
+    "partResults": [
+     true
+    ],
+    "v1Page": "99-100"
+   },
+   {
+    "n": 3,
+    "parts": 2,
+    "allPartsVerbatimInV1": true,
+    "partResults": [
+     true,
+     true
+    ],
+    "v1Page": 109
+   },
+   {
+    "n": 4,
+    "parts": 2,
+    "allPartsVerbatimInV1": true,
+    "partResults": [
+     true,
+     true
+    ],
+    "v1Page": 140
+   },
+   {
+    "n": 5,
+    "parts": 1,
+    "allPartsVerbatimInV1": true,
+    "partResults": [
+     true
+    ],
+    "v1Page": 154
+   },
+   {
+    "n": 6,
+    "parts": 1,
+    "allPartsVerbatimInV1": true,
+    "partResults": [
+     true
+    ],
+    "v1Page": 154
+   }
+  ]
+ }
+}

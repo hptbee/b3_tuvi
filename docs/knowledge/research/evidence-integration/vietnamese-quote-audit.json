@@ -1,0 +1,900 @@
+{
+ "method": "Each double-quoted Vietnamese string in four PR #81 files was normalised (NFC, lowercase, whitespace/punctuation removed, page headers removed) and searched in the V1, T1 and H1 texts as read for PR #81.",
+ "checked": 118,
+ "found": 107,
+ "manualResolution": [
+  {
+   "quote": "tuổi Nhâm, Ất",
+   "status": "VERIFIED_MANUALLY",
+   "note": "V1 p.28 prints VNI \"Nhâm, Aát\" = Nhâm, Ất (converter artifact)",
+   "coversQuotes": [
+    "tuổi **Nhâm, Ất**"
+   ]
+  },
+  {
+   "quote": "…rất tốt cho người tuổi Nhâm, Ất. Hãm địa có Tứ Sát xung phá …",
+   "status": "VERIFIED_MANUALLY",
+   "note": "same V1 p.28 line",
+   "coversQuotes": [
+    "…rất tốt cho người tuổi **Nhâm, Ất**. Hãm địa có Tứ Sát xung phá …"
+   ]
+  },
+  {
+   "quote": "cùng Thiên Lương tật bệnh nơi hạ bộ",
+   "status": "VERIFIED_MANUALLY",
+   "note": "V1 p.90 prints VNI \"ta ät bệnh\" = tật bệnh",
+   "coversQuotes": [
+    "cùng **Thiên Lương** tật bệnh nơi hạ bộ"
+   ]
+  },
+  {
+   "quote": "lúc còn nằm trong nôi … cùng Cự Môn bệnh tại huyết khí …",
+   "status": "VERIFIED_MANUALLY",
+   "note": "V1 p.90; VNI artifacts only",
+   "coversQuotes": [
+    "lúc còn nằm trong nôi đã lắm tật bệnh; ở hãm địa đầu và mặt hơi lệch; cùng Cự Môn bệnh tại"
+   ]
+  },
+  {
+   "quote": "Cự đồng cung: bệnh khí huyết",
+   "status": "QUOTE_SILENTLY_NORMALISED",
+   "note": "T1 p.183 prints \"bệnh khi huyết\" (no acute). PR #81 quoted \"khí\". Correct quotation: \"Cự đồng cung: bệnh khi huyết\".",
+   "coversQuotes": [
+    "Cự đồng cung: bệnh khí huyết; **Lương đồng cung**: bệnh ở hạ bộ; Nguyệt đồng cung: có nhiề",
+    "Cự đồng cung: bệnh khí huyết"
+   ]
+  },
+  {
+   "quote": "h) Ở ĐIỀN − … Cự Cơ ở Mão: có nhiều nhà đất …",
+   "status": "QUOTE_SILENTLY_NORMALISED",
+   "note": "H1 Thiên Cơ section prints \"Cơ Lương đồng cung, Cự Nguyệt ở Thân hay Cự Cơ ở Mão: có nhiều nhà đát\". PR #81 quoted \"đất\" and elided the preceding operands.",
+   "coversQuotes": [
+    "h) Ở ĐIỀN − … Cự Cơ ở Mão: có nhiều nhà đất … Cơ Cự tại Dậu: phá sản hay lìa bỏ tổ nghiệp"
+   ]
+  },
+  {
+   "quote": "Trần Đoàn, Lâm Canh Phàm, StreetLib / Lâm Canh Phàm / cần đối soát / bản in lại",
+   "status": "EXTERNAL_SOURCE",
+   "note": "Google Books record, Sơn Khiêm page and retailer page, not V1/T1/H1; outside this text check",
+   "coversQuotes": [
+    "Trần Đoàn, Lâm Canh Phàm, StreetLib",
+    "Lâm Canh Phàm",
+    "cần đối soát",
+    "bản in lại"
+   ]
+  }
+ ],
+ "results": [
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "cùng **Thiên Lương** quyền quí",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "cùng Thái Âm hãm địa rất xấu",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "hội Tả Hữu, Xương Khúc, Khôi Việt càng hay",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "công danh hiển hách",
+   "foundIn": [
+    "T1",
+    "H1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "kỹ nghệ hay doanh thương",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "Đồng đồng cung tại Tý…",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "làm lương thần",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "có thấy Dương Đà, Linh Hỏa mới tốt",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "kiến … phương nghi",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "Thái Dương",
+   "foundIn": [
+    "V1",
+    "T1",
+    "H1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "Có sao Thái Dương vợ yêu thương chồng; gặp Dương Đà, Linh Hỏa phải lấy muộn mới tốt",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "vợ yêu thương chồng",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "gặp Dương Đà, Linh Hỏa … lấy muộn",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "phải lấy muộn mới tốt",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "Tử đồng cung: hòa hợp trắng răng đến thuở bạc đầu",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "Phủ đồng cung: hòa hợp trắng răng…",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "tuổi **Nhâm, Ất**",
+   "foundIn": []
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "hãm địa Ngọ, Sửu, Mùi, Dậu",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "khắc tuổi Đinh, Canh",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "suốt đời chẳng mấy khi được xứng ý toại lòng",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "Tham Lang gặp Hỏa hoặc Linh Tinh cực tốt nhưng hãy cẩn thận sẽ bị cháy nhà",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "Cự, Hỏa — nhà hay bị cháy",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "Cơ, Hỏa — nhà cháy",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "Hỏa, Tang — cháy nhà",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "hình khắc",
+   "foundIn": [
+    "V1",
+    "T1",
+    "H1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "ruộng vườn",
+   "foundIn": [
+    "V1",
+    "H1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "cùng Thiên cơ lao tâm",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "lúc còn nằm trong nôi đã lắm tật bệnh; ở hãm địa đầu và mặt hơi lệch; cùng Cự Môn bệnh tại",
+   "foundIn": []
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "Cự đồng cung: bệnh khí huyết; **Lương đồng cung**: bệnh ở hạ bộ; Nguyệt đồng cung: có nhiề",
+   "foundIn": []
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "Bệnh ngoài da hay bệnh tê thấp",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "bản trích lọc",
+   "foundIn": [
+    "H1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "Cũng theo tác giả trên",
+   "foundIn": [
+    "H1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "Cự Cơ đồng cung: bệnh tâm linh, khí huyết; **Cự Lương đồng cung**: bệnh ở hạ bộ; Cơ nguyệt",
+   "foundIn": [
+    "H1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "Lương đồng cung: bệnh ở hạ bộ",
+   "foundIn": [
+    "T1",
+    "H1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "Cự Lương",
+   "foundIn": [
+    "V1",
+    "H1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "Cự Nguyệt ở Thân",
+   "foundIn": [
+    "H1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "Cự Lương đồng cung hay Cơ Nguyệt tại Thân",
+   "foundIn": [
+    "H1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "i) Ở PHÚC",
+   "foundIn": [
+    "V1",
+    "H1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "Bệnh ở hạ bộ",
+   "foundIn": [
+    "T1",
+    "H1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "an ổn sung sướng; cùng Cự Môn nhiều buồn hơn vui; cùng Thiên Lương thanh nhàn; cùng Thái Â",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "cùng Thiên Cơ hưởng phúc chung thân",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CONFIGURATION_DECISIONS.md",
+   "quote": "cùng sao **Thiên Đồng** vợ trẻ",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "bản trích lọc",
+   "foundIn": [
+    "H1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "văn võ đều có khả năng nhưng cần không gặp Dương Đà, Linh Hoả; cùng Cự Môn làm ăn trước nh",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "Đơn thủ tại Thìn, Tuất: … công danh trước nhỏ sau lớn",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "Nguyệt đồng cung tại Tý: công danh hiển hách",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "… tại Ngọ: nên chuyên về kỹ nghệ hay doanh thương",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "Lương đồng cung: phú qúy song toàn",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "hội Văn khúc làm lương thần **có thấy** Dương Đà, Linh Hỏa **mới tốt** (kiến Dương Đà Hỏa ",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "Thái Dương",
+   "foundIn": [
+    "V1",
+    "T1",
+    "H1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "vợ yêu thương chồng; gặp Dương Đà, Linh Hỏa phải lấy muộn mới tốt",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "Tử đồng cung: hòa hợp trắng răng đến thuở bạc đầu",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "Liêm đồng cung: nên muộn lập gia đình …",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "Đồng đắc địa tại Tỵ, Hợi, khắc tuổi Đinh, Canh … suốt đời chẳng mấy khi được xứng ý toại l",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "…rất tốt cho người tuổi **Nhâm, Ất**. Hãm địa có Tứ Sát xung phá …",
+   "foundIn": []
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "hãm địa Ngọ, Sửu, Mùi, Dậu",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "Tham Lang gặp Hỏa hoặc Linh Tinh cực tốt nhưng hãy cẩn thận **sẽ bị cháy nhà**",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "Vũ đồng cung: … phải ngoài ba mươi tuổi, mới có nhà đất",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "Cự Tang Hỏa Linh: … có thể bị cháy nhà",
+   "foundIn": [
+    "H1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "Sát Liêm Hỏa: cháy nhà",
+   "foundIn": [
+    "H1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "gặp Dương Đà, Linh Hoả, Không Kiếp **hình khắc**",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "Liêm đồng cung: vợ chồng bất hòa, nếu không tử biệt cũng sinh ly",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "cùng Thiên Đồng vợ chồng hòa thuận … gặp Dương Đà, Linh Hỏa, Không Kiếp **lục đục**",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "cùng Cự Môn tại Mão cung nhiều **ruộng vườn** nhà cửa; ở Dậu cung thường không giữ nổi ngh",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "Cự đồng cung tại Mão: rất nhiều nhà đất …; tại Dậu: phá tán tổ nghiệp",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "h) Ở ĐIỀN − … Cự Cơ ở Mão: có nhiều nhà đất … Cơ Cự tại Dậu: phá sản hay lìa bỏ tổ nghiệp",
+   "foundIn": []
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "Có sao Cự Môn lao lực bất an … cùng Thiên cơ lao tâm",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "i) Ở PHÚC",
+   "foundIn": [
+    "V1",
+    "H1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "cùng **Thiên Lương** tật bệnh nơi hạ bộ",
+   "foundIn": []
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "**Lương đồng cung**: bệnh ở hạ bộ",
+   "foundIn": [
+    "T1",
+    "H1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "Bệnh ở hạ bộ …",
+   "foundIn": [
+    "T1",
+    "H1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "**Cự Lương** đồng cung: bệnh ở hạ bộ",
+   "foundIn": [
+    "H1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "an ổn sung sướng; cùng Cự Môn nhiều buồn hơn vui; cùng Thiên Lương thanh nhàn; cùng Thái Â",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "cùng **Thiên Cơ** hưởng phúc chung thân",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "cùng sao Thiên Phủ tốt đôi; cùng sao **Thiên Đồng** vợ trẻ",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "Cự Lương đồng cung",
+   "foundIn": [
+    "H1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "Cự Nguyệt ở Thân",
+   "foundIn": [
+    "H1"
+   ]
+  },
+  {
+   "file": "CHINESE_VIETNAMESE_COLLATION.md",
+   "quote": "Thiên Đồng vợ trẻ",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CLAIM_IMPACT_REPORT.md",
+   "quote": "…Không Kiếp **hình khắc**",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CLAIM_IMPACT_REPORT.md",
+   "quote": "hình khắc",
+   "foundIn": [
+    "V1",
+    "T1",
+    "H1"
+   ]
+  },
+  {
+   "file": "CLAIM_IMPACT_REPORT.md",
+   "quote": "cùng Thiên Đồng vợ chồng hòa thuận … lục đục",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CLAIM_IMPACT_REPORT.md",
+   "quote": "thê nghi đại (?)",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CLAIM_IMPACT_REPORT.md",
+   "quote": "nhiều **ruộng vườn** nhà cửa",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CLAIM_IMPACT_REPORT.md",
+   "quote": "rất nhiều nhà đất",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "CLAIM_IMPACT_REPORT.md",
+   "quote": "cùng Thiên cơ lao tâm",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CLAIM_IMPACT_REPORT.md",
+   "quote": "kiến … phương nghi",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CLAIM_IMPACT_REPORT.md",
+   "quote": "Thái Dương",
+   "foundIn": [
+    "V1",
+    "T1",
+    "H1"
+   ]
+  },
+  {
+   "file": "CLAIM_IMPACT_REPORT.md",
+   "quote": "gặp Dương Đà, Linh Hỏa phải lấy muộn mới tốt",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "CLAIM_IMPACT_REPORT.md",
+   "quote": "Lương đồng cung",
+   "foundIn": [
+    "T1",
+    "H1"
+   ]
+  },
+  {
+   "file": "CLAIM_IMPACT_REPORT.md",
+   "quote": "Cự Lương đồng cung",
+   "foundIn": [
+    "H1"
+   ]
+  },
+  {
+   "file": "CLAIM_IMPACT_REPORT.md",
+   "quote": "Bệnh ở hạ bộ",
+   "foundIn": [
+    "T1",
+    "H1"
+   ]
+  },
+  {
+   "file": "CLAIM_IMPACT_REPORT.md",
+   "quote": "Thiên Đồng vợ trẻ",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "Hi Di Trần Đoàn",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "TỬ VI ĐẨU SỐ TÒAN THƯ – Vũ Tài Lục",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "NGÂN – HÀ THƯ – XÃ XUẤT – BẢN",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "Trần Đoàn, Lâm Canh Phàm, StreetLib",
+   "foundIn": []
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "SÀI GÒN - 1956",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "bản trích lọc trong cuốn Tử vi hàm số",
+   "foundIn": [
+    "H1"
+   ]
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "3. Ý NGHĨA BỆNH LÝ",
+   "foundIn": [
+    "H1"
+   ]
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "h) Ở ĐIỀN",
+   "foundIn": [
+    "V1",
+    "H1"
+   ]
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "i) Ở PHÚC",
+   "foundIn": [
+    "V1",
+    "H1"
+   ]
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "Cự Tang Hỏa Linh",
+   "foundIn": [
+    "H1"
+   ]
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "Sát Liêm Hỏa",
+   "foundIn": [
+    "H1"
+   ]
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "Tử Vi đẩu số toàn thư",
+   "foundIn": [
+    "V1",
+    "H1"
+   ]
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "(kiến Dương Đà Hỏa Linh phương nghi)",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "nhân giao tảo khí (?)",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "36. Dương nhẫn Hỏa Tinh uy quyền xuất chúng",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "41. Phá Liêm ngộ Hỏa tử nghiệp vô nghi",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "Gốc gác khoa Tử Vi có tự bao giờ ?",
+   "foundIn": [
+    "V1"
+   ]
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "Lâm Canh Phàm",
+   "foundIn": []
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "cần đối soát",
+   "foundIn": []
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "Cự đồng cung: bệnh khí huyết",
+   "foundIn": []
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "Lương đồng cung: bệnh ở hạ bộ",
+   "foundIn": [
+    "T1",
+    "H1"
+   ]
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "Nguyệt đồng cung: có nhiều mụn nhọt",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "…Thứ Lang cho rằng người có Thiên Cơ đắc địa thì 'thân hình cao, xương lộ, da trắng, mặt d",
+   "foundIn": [
+    "H1"
+   ]
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "thân hình cao, xương lộ, da trắng, mặt dài, nhưng đều đặn",
+   "foundIn": [
+    "T1"
+   ]
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "đầy đặn",
+   "foundIn": [
+    "V1",
+    "T1",
+    "H1"
+   ]
+  },
+  {
+   "file": "ACTUALLY_READ_SOURCES.md",
+   "quote": "bản in lại",
+   "foundIn": []
+  }
+ ]
+}

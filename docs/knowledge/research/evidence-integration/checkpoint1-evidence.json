@@ -1,0 +1,38 @@
+{
+ "packet": "evidence-integration",
+ "checkpoint": 1,
+ "baseCommit": "7f2731e9a407da371bb8bec67695918bdcb74e39",
+ "observedAt": "2026-10-18",
+ "pinnedEarlierClaudePackets": {
+  "docs/knowledge/research/independent-source-research-claude/DONG_BRANCH_VARIANT.md": "b2ec400fb9b8c63bb7b8db60795ce3b3c9cc83edc0ed25dfb6280e6c99826292",
+  "docs/knowledge/research/independent-source-research-claude/EVIDENCE_GAIN.md": "10bf776c0658fdff0d7662c9d401c509de9faf19b433a75d777c716364ceb457",
+  "docs/knowledge/research/independent-source-research-claude/HANDOFF_TO_CODEX.md": "592ffeab89ee841b408098241372015b423fa5468a78860ada99f2bef161010d",
+  "docs/knowledge/research/independent-source-research-claude/QUAN_743_ANALYSIS.md": "c996dd5d08dc2617052e5f7a7f51889b2c890455d47de51a076eea2388ee639f",
+  "docs/knowledge/research/independent-source-research-claude/README.md": "0e14a1c2fed9218b72e72f670dceb7560acd5626e40ba99d593820b93cac2c6f",
+  "docs/knowledge/research/independent-source-research-claude/SOURCE_INVENTORY.md": "8913fdcd1d7409a3f472df7f734e0823b6af52b41baeb2f3d34629e154fed3cd",
+  "docs/knowledge/research/independent-source-research-claude/TERMINOLOGY.md": "69329e084f688bde85151a0ff509208eeb6810cdc1ef4506d207c878f5c92207",
+  "docs/knowledge/research/independent-source-research-claude/TRACK_D_PRINT_COLLATION.md": "f6e53cd28f8a23e411f6b4c6918896ef2d64ef02377e69a015fe8fc53f4c7545",
+  "docs/knowledge/research/independent-source-research-claude/witness-image-manifest.json": "8e027ff2e140c7c2fbc828af27aca3f742e1fe56d466c842ac28fe31b5338666",
+  "docs/knowledge/research/vietnamese-source-verification/ACTUALLY_READ_SOURCES.md": "adb2ca058b4508357cad9d2e3a0d4b13c0e2fe2d2ce118bfd15514f094527247",
+  "docs/knowledge/research/vietnamese-source-verification/CHINESE_VIETNAMESE_COLLATION.md": "0014fa7aabd75e6aff91373a6d41d1f17e9ba5531b5a33641505e7fbd0c0e68c",
+  "docs/knowledge/research/vietnamese-source-verification/CLAIM_IMPACT_REPORT.md": "d479dfe4167740952b1484f3c9d0fb3db18c20b3998aac153f2bd1c7b7712ec8",
+  "docs/knowledge/research/vietnamese-source-verification/CONFIGURATION_DECISIONS.md": "a750307b3919745acb23a7d54fc5615dd8c69a4534fbf71e2f7262b60e4c5c33",
+  "docs/knowledge/research/vietnamese-source-verification/EVIDENCE_MANIFEST.json": "444b3151b29a59f2bcee2e46c15ca2578bd2a4d4ffaaa349316a43affce40e58",
+  "docs/knowledge/research/vietnamese-source-verification/HANDOFF_TO_CODEX.md": "b61c12a20c069b329fa7882b1434f338ff6bcf80fd59a55405a44be738b85b26",
+  "docs/knowledge/research/vietnamese-source-verification/README.md": "751e489b4d5369cf022175e8cb37c77aa57867dd448b41f2434be1f333845cfa",
+  "docs/knowledge/research/vietnamese-source-verification/SEMANTIC_FIDELITY_AUDIT.md": "194a7212aeb3a882946dbbe8c9437417c7b1355ebde4efe0290eadcf2d4f7878",
+  "docs/knowledge/research/vietnamese-source-verification/SOURCE_SELECTION.md": "b3c315ed92ccb622bace86bd29caad8510fd07aa635f665a91a5bacd74cec34b",
+  "docs/knowledge/research/vietnamese-source-verification/structural-colocation.mjs": "19359c1f55228fbfe21beeedce93e30adecc458843f985ba57a4e3ac3614914f",
+  "docs/knowledge/research/vietnamese-source-verification/VALIDATION.md": "703552e6eea23363763abf505c6438ae4dc547cf25ee7abda6d22e3408b0942a"
+ },
+ "hashMethod": "UTF-8 text, CRLF normalised to LF, SHA-256",
+ "pinnedHistoricalInputs": {
+  "docs/knowledge/research/knowledge-first-batch-6/scan-collation.json": "48bf103b460dcf3ff31bc29c12a5d22129ee150b53cd039211c72398e2d1f5cb",
+  "docs/knowledge/research/knowledge-first-batch-34/PRINT_VERIFICATION.md": "a94b3934e3409e8d234b22b98de8e1f89f347630de17eca788d867a07247a130",
+  "docs/knowledge/research/knowledge-first-batch-36/edition-proposal.json": "d006f2d049b0dfc3fa28305698be50b3abb26f0daa77853ac6d62fdd143f1d10",
+  "docs/knowledge/research/knowledge-first-batch-36/VERIFIED_INTAKE.md": "6e766fec85890b15f09417ba9ef418cbe8ba4caa6436fbe19cf60b9d7f2da491",
+  "docs/knowledge/research/knowledge-first-batch-36/dispositions.json": "b1fed058fbabbfd5160bd8b833631d123c75d1b3a74ec505bab0ced308081dc2",
+  "docs/knowledge/sources.json": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671",
+  "docs/knowledge/research/fortune/modern-minor/review-context.txt": "084984efdc46adbc115fc35707f80d1dfd28d114ac26645f3c8dd561f1b1cf09"
+ }
+}
