@@ -11,7 +11,7 @@
 
 Without them CI reports `FAIL Research packet lacks validator`. It does not skip the packet. CI must not be weakened to get past this.
 
-Wave 2 (PR #87) was merged without a validator, so its handoff item H-C1 is still open on `main`. The same requirement applies again here.
+Wave 2 (PR #87) was merged without a packet validator. PR #88 (`30c439a`) then added `scripts/research/wave2-integrity.mjs`, which checks merged Wave 2 read-only from outside its frozen packet. It also added a guard that rejects new material inside historical research groups, and that guard requires a separate versioned addendum at the research root with its own validator and tests. Wave 3 is such a root packet, so it needs its own validator and tests.
 
 ## Requested read-only checks
 
@@ -61,6 +61,10 @@ The validator must not write files. Each check below lists the file it runs on a
 10. **Hashes.** The sha256 values of new W1 transcriptions (for example `temporal/w1_juan3_f79_C.txt`) equal the values recorded in the track docs, after LF normalization.
 
 The tests should cover at least one failing fixture per check.
+
+## Related test
+
+One repository test fails locally on this branch: `validate-research.test.mjs`, "real base-anchored CLI rejects manifest-blessed in-place evidence that baseline accepted". The test clones HEAD and runs the `cb499ce` validator against it, so it lists every packet that has no validator. On a clone of `main` (`30c439a`) the same test fails locally for `knowledge-wave-2` alone; on this branch it fails for `knowledge-wave-2` and `knowledge-wave-3`. The wave-3 line goes away once this validator exists. Whether the test passes in GitHub CI on `main` was not checked here; it may depend on the environment.
 
 ## Integration
 

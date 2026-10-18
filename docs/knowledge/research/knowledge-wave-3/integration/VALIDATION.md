@@ -78,7 +78,7 @@ The audit was independent, run with Opus at high effort, read-only, on `a3328db`
 | --- | --- |
 | `node scripts/check-doc-links.mjs` | PASSED (656 markdown files) |
 | `git diff --check` | clean (after the whitespace fix) |
-| Scope: `git diff --name-only 788c4cb..HEAD` | only files under `docs/knowledge/research/knowledge-wave-3/` |
+| Scope: `git diff --name-only origin/main` (after merging `main` = `30c439a`) | only files under `docs/knowledge/research/knowledge-wave-3/` |
 | Forbidden files | `combination-research.json`, `sources.json`, `combinations.json`, `formulaV1.mjs`, `rulesV2.json`, the engines, the index, claims, dispositions, validators, CI and the frozen manifest are unchanged (same scope check) |
 | `expertVerified: true` in the packet | none |
 | Files named `validate*.mjs` or `*.test.mjs` in the packet | none (research may not add them) |
@@ -92,6 +92,9 @@ The audit was independent, run with Opus at high effort, read-only, on `a3328db`
 | --- | --- |
 | `RESEARCH_CI_BASE=$(git rev-parse origin/main) node scripts/research/validate-research.mjs` | **FAIL, 1 problem:** `Research packet lacks validator: docs/knowledge/research/knowledge-wave-3`. CI requires a packet validator and tests. Codex owns them ([CODEX_VALIDATOR_REQUEST.md](CODEX_VALIDATOR_REQUEST.md); handoff W3-V1). CI was not weakened. |
 
+| `node --test scripts/research/validate-research.test.mjs scripts/research/wave2-integrity.test.mjs` (after merging `main` = `30c439a`, PR #88) | **1 failure of 47:** "real base-anchored CLI rejects manifest-blessed in-place evidence that baseline accepted". It lists every packet that has no validator. **It is pre-existing:** a scratch clone of `main` fails it locally too, for `knowledge-wave-2`. On this branch it also lists `knowledge-wave-3`. See CODEX_VALIDATOR_REQUEST.md, "Related test". |
+| `node scripts/research/wave2-integrity.mjs` | runs (the PR #88 checker) |
+
 ### Skipped or deferred
 
 | Check | Reason |
@@ -104,5 +107,5 @@ The audit was independent, run with Opus at high effort, read-only, on `a3328db`
 
 | Kind | Blocker |
 | --- | --- |
-| Engineering | The packet validator and tests (W3-V1), then the freeze. Wave 2's H-C1 is also still open on `main`. |
+| Engineering | The packet validator and tests (W3-V1), then the freeze. Wave 2 is now checked by `wave2-integrity.mjs` from PR #88. |
 | Human / source | 37 new review requests plus the earlier HQ/HW items ([HUMAN_REVIEW_QUEUE.md](HUMAN_REVIEW_QUEUE.md)). Every W1 reading is AI-only. There is no formal Source Review decision. Ming frames 75 and 78 are untranscribed. |

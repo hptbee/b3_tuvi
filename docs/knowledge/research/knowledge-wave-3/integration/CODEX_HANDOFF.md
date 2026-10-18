@@ -88,7 +88,7 @@ Column **Auth** says whether acting on the item changes runtime-visible behaviou
 
 | ID | Item | Auth | Track ref |
 | --- | --- | --- | --- |
-| W3-V1 | **This packet needs a validator and tests.** CI requires them for a new packet that contains JSON or MJS, and it does not skip the packet. The exact checks are in [CODEX_VALIDATOR_REQUEST.md](CODEX_VALIDATOR_REQUEST.md). Wave 2's H-C1 is still open on `main`, because PR #87 merged without a validator. | CI (Codex) | C-A10, CP-B9, CX3-C-06 |
+| W3-V1 | **This packet needs a validator and tests.** CI requires them for a new packet that contains JSON or MJS, and it does not skip the packet. The exact checks are in [CODEX_VALIDATOR_REQUEST.md](CODEX_VALIDATOR_REQUEST.md). Wave 2 is now covered by `wave2-integrity.mjs` (PR #88). The research test that runs the `cb499ce` validator against HEAD fails until this packet has its validator (see the "Related test" section of the request). | CI (Codex) | C-A10, CP-B9, CX3-C-06 |
 
 ## 8. Runtime changes that need separate authorization
 
