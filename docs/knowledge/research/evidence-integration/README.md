@@ -21,3 +21,16 @@ This packet is research-only. It approves nothing, changes no calculation or run
 | Structural placement | Exhaustive 12/12 derivation from the classical placement verse, cross-checked against the engine's ring tables. Every PR #81 sampled result is confirmed and now proven for the standard rule. | [STRUCTURAL_PLACEMENT_VERIFICATION.md](STRUCTURAL_PLACEMENT_VERIFICATION.md), [structural-derivation.mjs](structural-derivation.mjs) |
 | Evidence gain | De-duplicated: 0 new physical witnesses; 1 verified custody route; new AI transcriptions of already-held leaves | [CORRECTED_EVIDENCE_GAIN.md](CORRECTED_EVIDENCE_GAIN.md) |
 | Validation and review | `node docs/knowledge/research/evidence-integration/validate-checkpoint1.mjs` | [REVIEW_NOTES.md](REVIEW_NOTES.md) |
+
+## Checkpoint 2 — controlled knowledge integration
+
+| Topic | Result | File |
+| --- | --- | --- |
+| Intake of the 10 PR #81 proposals | 6 accepted as partial or new research evidence; 1 dependent-witness only; 1 deferred to review-only (registry); claim notes research-only; source policy accepted | [EVIDENCE_INTAKE_LEDGER.md](EVIDENCE_INTAKE_LEDGER.md) |
+| Dispositions | 20 carried forward with `batch37Observation`; 6 gain observations (5 narrowing, 1 dependent-witness: B4D09); **20 open / 0 resolved** | [dispositions.json](dispositions.json), [DISPOSITION_CONTINUITY.md](DISPOSITION_CONTINUITY.md) |
+| Record supplements | 8 unindexed supplements on existing record IDs (no record cloned, counts unchanged) | [comparison-supplements.json](comparison-supplements.json) |
+| Claims | 14/14 unchanged and faithful to their pinned sources; 6 carry research-only variant notes; no predicate affected; low-priority re-review note for `interp-quanshu-phuc-co-cu-host` | [CLAIM_IMPACT_CHECK.md](CLAIM_IMPACT_CHECK.md), [claim-impact-check.json](claim-impact-check.json) |
+| Editions | Review-only proposal (registry is runtime-read and pinned) | [EDITION_DEPENDENCY_AUDIT.md](EDITION_DEPENDENCY_AUDIT.md), [edition-metadata-proposal.json](edition-metadata-proposal.json) |
+| Source roles | Evidence-based role policy | [SOURCE_SELECTION_POLICY.md](SOURCE_SELECTION_POLICY.md) |
+| Canonical changes | Disposition carry-forward plus README and roadmap entries; index, registry and claims unchanged | [CANONICAL_UPDATE_MANIFEST.md](CANONICAL_UPDATE_MANIFEST.md) |
+| Validation | `validate-checkpoint2.mjs` plus mutation tests | [REVIEW_NOTES.md](REVIEW_NOTES.md) |

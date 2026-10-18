@@ -42,3 +42,27 @@ It also ran both scripts and mutated the validator inputs in memory. It is an AI
 - `structural-derivation.mjs` output is unchanged.
 - Docs link check and `git diff --check`: see the commit.
 - No file outside this packet changed.
+
+## Checkpoint 2
+
+**Independent review.** A separate reviewer agent (Claude, not the author; an AI, not a human expert) inspected the uncommitted diff, ran the validator and tests, and probed the validator with in-memory mutations. It confirmed that no claim, decision, span, registry, index, backend or frontend file changed.
+
+**Findings:** 3 blocking and 7 minor. All were checked and fixed.
+
+| # | Finding | Fix |
+| --- | --- | --- |
+| B1 | The claim check omitted the 退宮/退官卸職 tail variant in both Quan Lộc Cơ–Cự claims (already listed by Batch 34). It also labelled the other claims "none found" though they were never re-read. | 冊2 f.20 column 2 read in this run (W1-R34, single AI read: 退官). Six claims now carry notes; 7 are marked "agreement reported, not re-verified"; the Tân Biên claim is marked W1 not applicable. Predicates are unaffected. |
+| B2 | B4D10 cited an unverified T1 p.150 quotation and claimed `LIKELY_ORIGIN_IDENTIFIED` | The quotation is marked "reported by PR #81, not re-verified". The outcome is now structurally constrained / requires further evidence. |
+| B3 | "Same digitization" was re-stated as verified in README, roadmap, audit and policy | All now say "by AI visual comparison" |
+| M4 | EI37-S04 printed 酉 without its uncertainty and inferred transmission history | Reads 居酉〔巳?〕地 with the AI-only note. `historicalTransmissionNarrowedThisRun: false` restored on all 20 observations. The cropping cause is attributed to the integrator. |
+| M5 | Ledger contradicted where the uncertain flags appear | reworded |
+| M6 | EI37-S02 used W1 as its source though the new evidence is V1; EI37-S06 labelling diverged from Batch 6 B6C01 | S02 now references V1 (W1 basis = B6C07/S147); S06 is aligned with B6C01 |
+| M7 | S03 folio inconsistency; the Tướng note lacked the blind reader's page-turn caveat | fixed |
+| M8 | "Byte-identical" dispositions (the file is re-serialised); earlier outcome labels dropped; all evidenceRefs pointed to one file | "value-identical"; earlier labels kept alongside `NO_NEW_EVIDENCE`; specific evidence files for the 6 touched dispositions |
+| M9 | Validator gaps (truncated or swapped retained text, bogus disposition IDs, human-verified status, empty arrays, span hashes, per-claim predicate flags, re-review list, outcome vocabulary, resolution wording, hard-coded counts, no canonical mutation test) | All checked. Retained text is now anchored to the start of its expected line. Counts are computed. Mutation tests were expanded. |
+| M10 | Documentation counts and links | REVIEW_NOTES gained this section; the unchecked "14,344" figure was removed; "6 gain observations (5 narrowing, 1 dependent-witness)" |
+
+**After the fixes:**
+- `validate-checkpoint2.mjs` and `validate-checkpoint1.mjs` pass.
+- Packet tests: 13/13 pass.
+- Docs link check and `git diff --check`: see the commit.

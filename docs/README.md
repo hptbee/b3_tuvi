@@ -194,3 +194,7 @@ The 104 comparison objects remain distinct from the 41 historically authored-com
 ## Research checkpoint — Batch 36
 
 [Packet](knowledge/research/knowledge-first-batch-36/README.md): 185 records, 165/168 contextual, 3 locator-only. Printed-image verification remains unavailable under observed proxy denial; no source approval, independent-author increase or runtime/public permission change.
+
+## Research checkpoint — Evidence integration (sequence 37)
+
+[Packet](knowledge/research/evidence-integration/README.md): 185 records, 165/168 contextual, 3 locator-only (unchanged). The custody of the Ming print 内閣文庫 子060-0001 was verified directly (catalogue plus 33 re-acquired images). Batch 6's archive.org witness is the same copy and, by AI visual comparison, the same digitization. Vietnamese sources were re-verified, structural placement constraints proven, and 20 dispositions carried forward open. No claim, registry, runtime or public permission change.
