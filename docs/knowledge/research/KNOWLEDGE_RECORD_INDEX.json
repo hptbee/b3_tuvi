@@ -17,7 +17,8 @@
     "docs/knowledge/research/knowledge-first-batch-13/knowledge-records.json",
     "docs/knowledge/research/knowledge-first-batch-14/knowledge-records.json",
     "docs/knowledge/research/knowledge-first-batch-15/knowledge-records.json",
-    "docs/knowledge/research/knowledge-first-batch-16/knowledge-records.json"
+    "docs/knowledge/research/knowledge-first-batch-16/knowledge-records.json",
+    "docs/knowledge/research/knowledge-first-batch-17/knowledge-records.json"
   ],
   "metrics": {
     "indexedCells": 168,
@@ -57,7 +58,9 @@
     "newBatch15Records": 6,
     "newBatch15Cells": 6,
     "newBatch16Records": 0,
-    "newBatch16Cells": 0
+    "newBatch16Cells": 0,
+    "newBatch17Records": 0,
+    "newBatch17Cells": 0
   },
   "metricMeaning": "Compared includes actually performed conditional comparisons with identity limits and disputed readings; not source acceptance. Contradiction flags include a linked dispute on a record whose main research status may be COMPARED.",
   "familySummary": [
@@ -1760,5 +1763,5 @@
       ]
     }
   ],
-  "refreshToolRef": "docs/knowledge/research/knowledge-first-batch-16/refresh-index.mjs"
+  "refreshToolRef": "docs/knowledge/research/knowledge-first-batch-17/refresh-index.mjs"
 }

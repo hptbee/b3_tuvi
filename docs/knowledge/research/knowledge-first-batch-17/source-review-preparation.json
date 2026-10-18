@@ -1,0 +1,170 @@
+{
+  "purpose": "Preparation only; no formal source review automatically executed",
+  "status": "NO_ELIGIBLE_CANDIDATE",
+  "candidateCount": 0,
+  "proposedClaimId": null,
+  "screenedScopes": [
+    {
+      "recordId": "KRB12-QL-SAT",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "pin": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+      "entry": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 753,
+        "endLine": 753,
+        "sha256": "e158c74ecf982ebd5aaf42b8bb3b89140d626b89e47106a939478d902a75ca50",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "governingContext": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 737,
+        "endLine": 764,
+        "sha256": "e036adb619841d719ea2aff35cb75880ae8b050e4aae7702924382383c0e9743",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "entryCriteria": [
+        {
+          "criterion": 1,
+          "name": "Exact source/edition scope",
+          "result": "PASS_DIGITAL_SCOPE_ONLY"
+        },
+        {
+          "criterion": 2,
+          "name": "Reproducible evidence",
+          "result": "PASS_RETAINED_SPAN_HASHES"
+        },
+        {
+          "criterion": 3,
+          "name": "Complete governing passage",
+          "result": "PASS_RETAINED_DIGITAL_CONTEXT"
+        },
+        {
+          "criterion": 4,
+          "name": "Explicit operational predicate operands",
+          "result": "NOT_MET",
+          "gap": "廟旺 source-profile compatibility, 不宜文人 historical role and scope across Vũ/Liêm remain undefined."
+        },
+        {
+          "criterion": 5,
+          "name": "Accepted modifier semantics",
+          "result": "NOT_MET"
+        },
+        {
+          "criterion": 6,
+          "name": "Supported exclusions",
+          "result": "NOT_MET"
+        },
+        {
+          "criterion": 7,
+          "name": "Relevant conflicts outside scoped claim",
+          "result": "NOT_ESTABLISHED_SCOPE_AMBIGUOUS"
+        },
+        {
+          "criterion": 8,
+          "name": "Independent reachable positive/negative/boundary fixture design",
+          "result": "NOT_VERIFIED"
+        },
+        {
+          "criterion": 9,
+          "name": "Provenance/rights",
+          "result": "PASS_BOUNDED_RESEARCH_ONLY_PUBLIC_RIGHTS_WITHHELD"
+        },
+        {
+          "criterion": 10,
+          "name": "No unsupported generalization",
+          "result": "NOT_MET_IF_PROPOSED_AS_RULE"
+        }
+      ],
+      "fixtureRequirementsNotExamples": {
+        "positive": "Valid reachable natal input with source-host at target and every accepted qualifier; expected operands justified independently, not by candidate implementation. No such fixture supplied.",
+        "negative": "Reachable absent host/wrong target and separately changed named cohost/adverse qualifiers after semantics defined; distinguish unsatisfied from missing metadata. No such fixture supplied.",
+        "boundary": "Source/profile mismatch, unknown/malformed metadata and explicit brightness/branch/timing transition only where source defines it; no arbitrary age threshold. No such fixture supplied."
+      },
+      "eligible": false,
+      "reviewVerdict": null
+    },
+    {
+      "recordId": "KRB14-PD-THAM",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "pin": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+      "entry": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 800,
+        "endLine": 800,
+        "sha256": "49acc2ee555ade8f754c56c73a47b5abd977bd5fe092fe6c6792786ff73da2a1",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "governingContext": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 789,
+        "endLine": 816,
+        "sha256": "1ad123491278d5fcc8c568956085100468f59e45bc57035339586d3387bc5757",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "entryCriteria": [
+        {
+          "criterion": 1,
+          "name": "Exact source/edition scope",
+          "result": "PASS_DIGITAL_SCOPE_ONLY"
+        },
+        {
+          "criterion": 2,
+          "name": "Reproducible evidence",
+          "result": "PASS_RETAINED_SPAN_HASHES"
+        },
+        {
+          "criterion": 3,
+          "name": "Complete governing passage",
+          "result": "PASS_RETAINED_DIGITAL_CONTEXT"
+        },
+        {
+          "criterion": 4,
+          "name": "Explicit operational predicate operands",
+          "result": "NOT_MET",
+          "gap": "Short entry still contains Liêm/Vi cohost branches,福薄/晚年 semantics and no accepted scope/exclusion to isolate an executable base assertion. No independently established full predicate or reachable chart set."
+        },
+        {
+          "criterion": 5,
+          "name": "Accepted modifier semantics",
+          "result": "NOT_MET"
+        },
+        {
+          "criterion": 6,
+          "name": "Supported exclusions",
+          "result": "NOT_MET"
+        },
+        {
+          "criterion": 7,
+          "name": "Relevant conflicts outside scoped claim",
+          "result": "NOT_ESTABLISHED_SCOPE_AMBIGUOUS"
+        },
+        {
+          "criterion": 8,
+          "name": "Independent reachable positive/negative/boundary fixture design",
+          "result": "NOT_VERIFIED"
+        },
+        {
+          "criterion": 9,
+          "name": "Provenance/rights",
+          "result": "PASS_BOUNDED_RESEARCH_ONLY_PUBLIC_RIGHTS_WITHHELD"
+        },
+        {
+          "criterion": 10,
+          "name": "No unsupported generalization",
+          "result": "NOT_MET_IF_PROPOSED_AS_RULE"
+        }
+      ],
+      "fixtureRequirementsNotExamples": {
+        "positive": "Valid reachable natal input with source-host at target and every accepted qualifier; expected operands justified independently, not by candidate implementation. No such fixture supplied.",
+        "negative": "Reachable absent host/wrong target and separately changed named cohost/adverse qualifiers after semantics defined; distinguish unsatisfied from missing metadata. No such fixture supplied.",
+        "boundary": "Source/profile mismatch, unknown/malformed metadata and explicit brightness/branch/timing transition only where source defines it; no arbitrary age threshold. No such fixture supplied."
+      },
+      "eligible": false,
+      "reviewVerdict": null
+    }
+  ],
+  "newSourceApprovals": 0,
+  "activation": false
+}

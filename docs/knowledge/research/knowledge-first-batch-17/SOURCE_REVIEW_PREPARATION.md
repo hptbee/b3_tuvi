@@ -1,0 +1,7 @@
+# Source review preparation — NO_ELIGIBLE_CANDIDATE
+
+Two scopes screened, zero selected claims. [Structured ten-criterion assessment](source-review-preparation.json) covers prior Sát/Quan753 and new short Tham/Phúc800. Exact digital identity and reproducible full contexts pass with original-print limits; authenticated original print is not falsely introduced as a blanket prerequisite where accepted pinned artifacts are adequate. Neither scope passes semantic operands/exclusions or independently justified reachable positive/negative/boundary fixture requirements.
+
+Sát/Quan still needs accepted brightness/role and cohost scope. Tham/Phúc cannot be simplified to a universal assertion by omitting Liêm/Vi branches and undefined late-life outcomes. No verified birth input, expected life outcome, expert label or independent approval is invented. Fixture entries are explicit unmet design requirements, not test cases reported PASS.
+
+To change this result: obtain exact source-specific gloss defining proposed operands and exclusions, investigate disconfirming/reciprocal clauses, justify reachable natal examples from accepted placement/source decisions independent of a new implementation, retain provenance/rights and only then select a narrowly scoped claim for formal dual-AI source review. Current engineering checkpoint reviewers are not that source review. Public/AI/fortune permissions remain closed.
