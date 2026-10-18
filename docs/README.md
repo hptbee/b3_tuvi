@@ -96,3 +96,7 @@ Details: [DOC_LINK_CHECKER.md](engineering/DOC_LINK_CHECKER.md). CI runs tests +
 ## Knowledge-First Batch 13 checkpoint
 
 [Source identity/conflict audit](knowledge/research/knowledge-first-batch-13/README.md) preserves85records/65contextual cells and18open dispositions. NDL SRU blocked before origin; no new original edition or independent witness. Continue bounded standalone contexts in Batch14; no source approval or runtime changes.
+
+## Knowledge-First Batch 14 checkpoint
+
+[Deep Vũ/Liêm/Tham/Cự Điền–Phúc research](knowledge/research/knowledge-first-batch-14/README.md): eight new standalone contexts,93records/73contextual/95locator-only. Full continuations, source ambiguities and terminal clauses retained; eight same-family comparisons, no new independent author.18open/0resolved; no approval or activation.
