@@ -22,6 +22,7 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { isDeepStrictEqual } from 'node:util';
 import { pathToFileURL } from 'node:url';
+import { validateAuditData } from './audit-integrity.mjs';
 
 export const CONFIG_PATH = 'scripts/research/research-ci.config.json';
 const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
@@ -148,6 +149,9 @@ export function checkScopeCoverage(baseFiles, trust, mutablePaths) {
 
 // ---------- 2. policy ----------
 export const LOOSENING = {
+  researchRoot: (b,h) => b !== h,
+  sourceRegistry: (b,h) => b !== h,
+  frozenManifest: (b,h) => b !== h,
   mutablePaths: (b, h) => h.some((x) => !b.includes(x)),
   frozenScope: (b, h) => b.some((x) => !h.includes(x)),
   metricFloors: (b, h) => Object.entries(b).some(([k, v]) => !(h[k] >= v)),
@@ -162,11 +166,18 @@ export const LOOSENING = {
 export function resolvePolicy(baseCfg, headCfg) {
   if (!baseCfg) return { policy: headCfg, problems: [], changes: [{ key: '*', kind: 'bootstrap', note: 'Policy introduced in this change' }] };
   const problems = [], changes = [], policy = { ...headCfg };
+  const known = new Set([...Object.keys(LOOSENING), 'purpose', 'policyChanges']);
+  for (const key of new Set([...Object.keys(baseCfg), ...Object.keys(headCfg)])) {
+    if (!known.has(key)) {
+      problems.push(`Unknown research CI policy setting: ${key}`);
+      if (key in baseCfg) policy[key] = baseCfg[key]; else delete policy[key];
+    }
+  }
   const declared = new Map((headCfg.policyChanges ?? []).map((c) => [c.key, c]));
   for (const [key, loosens] of Object.entries(LOOSENING)) {
     const b = baseCfg[key] ?? (key === 'frozenOverrides' ? {} : undefined), h = headCfg[key] ?? (key === 'frozenOverrides' ? {} : undefined);
     if (isDeepStrictEqual(b, h)) continue;
-    const loose = loosens(b, h);
+    const loose = h === undefined || b === undefined || loosens(b, h);
     const d = declared.get(key);
     const ok = !loose || (d && d.reason?.length > 10 && d.authorizedBy?.length > 2);
     changes.push({ key, kind: loose ? 'loosening' : 'tightening', declared: Boolean(d), accepted: ok });
@@ -287,9 +298,30 @@ export function partitionPacketChecks(packets, git, read = (p) => fs.readFileSyn
   return { historical, current, main: main ?? null };
 }
 
+export function discoverNewPackets(changedPaths, base, git, researchRoot = 'docs/knowledge/research') {
+  const found = new Set();
+  for (const file of changedPaths.map(toPosix)) {
+    if (!file.startsWith(`${researchRoot}/`)) continue;
+    const parts = file.slice(researchRoot.length + 1).split('/');
+    let dir = researchRoot;
+    for (const part of parts.slice(0, -1)) {
+      dir += `/${part}`;
+      if (!base || git.lsTree(base, [dir]).length === 0) { found.add(dir); break; }
+    }
+  }
+  return [...found].sort();
+}
+
 export function packetCommands(dir, list = (d) => fs.readdirSync(d)) {
   if (!fs.existsSync(dir)) return [];
   const files = list(dir).sort();
+  const containsData = (d) => fs.readdirSync(d, {withFileTypes:true}).some((e) =>
+    e.isDirectory() ? containsData(`${d}/${e.name}`) : /\.(json|mjs)$/.test(e.name));
+  const isPacket = /knowledge-first-batch-/.test(dir) || containsData(dir);
+  if (!isPacket) return [];
+  if (!files.includes('README.md') || !fs.readFileSync(`${dir}/README.md`, 'utf8').trim()) throw new Error(`Research packet lacks README scope: ${dir}`);
+  if (!files.some((f) => /^validate[\w-]*\.mjs$/.test(f) && !f.endsWith('.test.mjs'))) throw new Error(`Research packet lacks validator: ${dir}`);
+  if (!files.some((f) => f.endsWith('.test.mjs'))) throw new Error(`Research packet lacks tests: ${dir}`);
   return [
     ...files.filter((f) => /^validate[\w-]*\.mjs$/.test(f) && !f.endsWith('.test.mjs')).map((f) => ['node', [`${dir}/${f}`]]),
     ...files.filter((f) => f.endsWith('.test.mjs')).map((f) => ['node', ['--test', `${dir}/${f}`]]),
@@ -310,13 +342,24 @@ export async function validateResearch({ env = process.env, git = makeGit(), run
   const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
   const problems = [];
   const headCfg = readJson(CONFIG_PATH);
+  problems.push(...validateAuditData().problems);
   const range = resolveRange(env, git);
   const base = range.base;
+  const ci = env.CI === 'true' || env.GITHUB_ACTIONS === 'true' || Boolean(env.GITHUB_EVENT_NAME);
+  if (!base && (ci || env.RESEARCH_CI_LOCAL_UNTRUSTED !== '1')) throw new Error('Trusted base unavailable; CI fails closed. Local non-authoritative mode requires RESEARCH_CI_LOCAL_UNTRUSTED=1.');
 
   // Policy and history from the base commit (working tree only when no base is available, e.g. a local run
   // without origin/main; the summary says so).
   let baseCfg = null;
-  if (base) { const b = git.show(base, CONFIG_PATH); baseCfg = b ? JSON.parse(b.toString('utf8')) : null; }
+  if (base) {
+    const b = git.show(base, CONFIG_PATH);
+    if (!b) throw new Error('Trusted base config is missing; bootstrap requires a separately reviewed baseline.');
+    baseCfg = JSON.parse(b.toString('utf8'));
+    const manifest = git.show(base, baseCfg.frozenManifest);
+    if (!manifest) throw new Error('Trusted base manifest is missing');
+    const parsed = JSON.parse(manifest.toString('utf8'));
+    if (!parsed.files || typeof parsed.files !== 'object' || Array.isArray(parsed.files)) throw new Error('Trusted base manifest is malformed');
+  }
   const { policy, problems: policyProblems, changes } = resolvePolicy(baseCfg, headCfg);
   problems.push(...policyProblems);
   const research = policy.researchRoot;
@@ -364,16 +407,19 @@ export async function validateResearch({ env = process.env, git = makeGit(), run
   problems.push(...checkClaims(readJson(policy.claimPins.registry.file), policy.claimPins));
 
   // Validators of research packets that are new relative to base (existing packets are frozen by hash).
-  const changedPackets = packetsToValidate(range.paths, research);
-  const newPackets = base ? changedPackets.filter((d) => git.lsTree(base, [d]).length === 0) : changedPackets;
+  const newPackets = discoverNewPackets(range.paths, base, git, research);
   const selection = partitionPacketChecks(newPackets, git);
   let ran = [];
   if (runPackets) {
-    const r = runPacketCommands(selection.current.flatMap((d) => packetCommands(d)));
+    const commands = [];
+    for (const dir of selection.current) {
+      try { commands.push(...packetCommands(dir)); } catch (e) { problems.push(e.message); }
+    }
+    const r = runPacketCommands(commands);
     problems.push(...r.problems); ran = r.ran;
   }
 
-  const summary = { base: base ?? 'none (working-tree trust only)', frozenFiles: trustInfo.trust.size, records: loaded.length, comparisons: comparisons.length, changedPaths: range.paths.length, newPacketsValidated: selection.current, historicalPacketsFromMain: selection.historical, historicalMainSnapshot: selection.main, packetChecks: ran.length, policyChanges: changes, problems: problems.length };
+  const summary = { trustMode: base ? 'base-anchored' : 'LOCAL_NON_AUTHORITATIVE', base: base ?? 'none (working-tree trust only)', frozenFiles: trustInfo.trust.size, records: loaded.length, comparisons: comparisons.length, changedPaths: range.paths.length, newPacketsValidated: selection.current, historicalPacketsFromMain: selection.historical, historicalMainSnapshot: selection.main, packetChecks: ran.length, policyChanges: changes, problems: problems.length };
   log(JSON.stringify(summary));
   if (env.GITHUB_STEP_SUMMARY) {
     const lines = ['### Knowledge Research integrity', `Base: \`${summary.base}\` · frozen files: ${summary.frozenFiles} · records: ${summary.records} · problems: ${summary.problems}`];
@@ -384,7 +430,7 @@ export async function validateResearch({ env = process.env, git = makeGit(), run
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { problems } = await validateResearch();
+  const { problems, summary } = await validateResearch();
   if (problems.length) { for (const p of problems) console.error(`FAIL ${p}`); process.exit(1); }
-  console.log('Research integrity checks PASSED');
+  console.log(summary.trustMode === 'base-anchored' ? 'Research integrity checks PASSED' : 'Local research checks PASSED (NON-AUTHORITATIVE working-tree trust)');
 }
