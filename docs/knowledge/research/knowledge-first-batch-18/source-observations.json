@@ -1,0 +1,29 @@
+{
+  "batchNumber": 18,
+  "newExternalRequests": 2,
+  "newIndependentAuthoredWitnesses": 0,
+  "newlyAuthenticatedEditions": 0,
+  "scope": "Retained pinned text and bounded historical notes only; no fresh modern original or image reading.",
+  "rights": "Original analysis/bounded classical references; no copyrighted book or image redistributed.",
+  "requests": [
+    {
+      "route": "CiNii Books title catalogue search; new institution/protocol route",
+      "url": "https://ci.nii.ac.jp/books/opensearch/search?title=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8&format=json&count=5",
+      "attemptedAt": "2026-10-18T03:48:24.775047+00:00",
+      "originHttpStatus": null,
+      "bodyObserved": false,
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "meaning": "Transport failure, not catalogue absence, author identity or textual verdict."
+    },
+    {
+      "route": "Hong Kong public library title query for Wang/Lu work; different route from prior collection PDF",
+      "url": "https://webcat.hkpl.gov.hk/search/query?term_1=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E8%AC%9B%E7%BE%A9&theme=WEB",
+      "attemptedAt": "2026-10-18T03:48:24.784184+00:00",
+      "originHttpStatus": null,
+      "bodyObserved": false,
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "meaning": "Transport failure, not catalogue absence, author identity or textual verdict."
+    }
+  ],
+  "requestPolicy": "Two materially different institutional routes only, no repeat of old CONNECT403/SRU routes. Denials are transport results, not absent-book verdicts."
+}

@@ -1,6 +1,6 @@
 {
   "purpose": "Canonical research-only navigation to persisted records; no runtime loading or approval changes",
-  "updatedAt": "2026-10-17",
+  "updatedAt": "2026-10-18",
   "baselineNavigationIndexRef": "docs/knowledge/research/knowledge-first-batch-2/major-star-palace-index.json",
   "recordFiles": [
     "docs/knowledge/research/knowledge-first-batch-2/knowledge-records.json",
@@ -18,7 +18,8 @@
     "docs/knowledge/research/knowledge-first-batch-14/knowledge-records.json",
     "docs/knowledge/research/knowledge-first-batch-15/knowledge-records.json",
     "docs/knowledge/research/knowledge-first-batch-16/knowledge-records.json",
-    "docs/knowledge/research/knowledge-first-batch-17/knowledge-records.json"
+    "docs/knowledge/research/knowledge-first-batch-17/knowledge-records.json",
+    "docs/knowledge/research/knowledge-first-batch-18/knowledge-records.json"
   ],
   "metrics": {
     "indexedCells": 168,
@@ -60,7 +61,9 @@
     "newBatch16Records": 0,
     "newBatch16Cells": 0,
     "newBatch17Records": 0,
-    "newBatch17Cells": 0
+    "newBatch17Cells": 0,
+    "newBatch18Records": 0,
+    "newBatch18Cells": 0
   },
   "metricMeaning": "Compared includes actually performed conditional comparisons with identity limits and disputed readings; not source acceptance. Contradiction flags include a linked dispute on a record whose main research status may be COMPARED.",
   "familySummary": [
@@ -1763,5 +1766,5 @@
       ]
     }
   ],
-  "refreshToolRef": "docs/knowledge/research/knowledge-first-batch-17/refresh-index.mjs"
+  "refreshToolRef": "docs/knowledge/research/knowledge-first-batch-18/refresh-index.mjs"
 }

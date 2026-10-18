@@ -1,0 +1,289 @@
+{
+  "purpose": "Evidence-layer audit and scoped negative findings, not ten new interpretation records",
+  "cases": [
+    {
+      "auditId": "B18A01",
+      "topic": "Quanshu custody versus reproduction identity",
+      "differenceType": "IDENTITY_CHAIN_GAP",
+      "evidence": [
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-6/scan-collation.json",
+          "startLine": 1,
+          "endLine": 41,
+          "sha256": "e5ba526e297e0124b45ef5b652eec5da651fd08243a4279a4a69e9e0a9230b05",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "verifiedAtThisCheckpoint": "Prior bounded visual notes record 内閣文庫,子60–1/15856,潘希尹補輯,楊一宇恭閱,書林葆和堂葉梓行. Remote SHA1 fields are metadata values, not locally verified full book hashes.",
+      "notVerified": "Official shelfmark/item chain, date, publisher identity, colophon and printed folio. Historical image hashes cannot substitute a fresh image/catalogue response.",
+      "linkedDispositions": [],
+      "newResolutionClaim": false,
+      "sourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed"
+    },
+    {
+      "auditId": "B18A02",
+      "topic": "Cơ/Quan literal negative and textual variant",
+      "differenceType": "TEXTUAL_VARIANT",
+      "evidence": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 739,
+          "endLine": 739,
+          "sha256": "a6a9db731e2c666e49c900c3fe519839a4b04b62e62ea886361388dfb824599c",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-6/scan-collation.json",
+          "startLine": 230,
+          "endLine": 239,
+          "sha256": "f77fa4e10b47c860d7b2e974c19c5ebf0cad8cea51e6f549b5214370baba3999",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "verifiedAtThisCheckpoint": "Q739會文曲為良巨見羊陀火鈴方宜 differs from retained S147 為良不見羊陀火鈴方宜. Missing不 changes polarity; neither same-family note nor guessed punctuation permits an emendation of Q.",
+      "notVerified": "Fresh full-page image, print identity and exact punctuation/gloss. S147 is a retained manual note only, not newly inspected original.",
+      "linkedDispositions": [
+        "B4D09"
+      ],
+      "newResolutionClaim": false,
+      "sourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed"
+    },
+    {
+      "auditId": "B18A03",
+      "topic": "Phủ/Nô 天家 / 衛家",
+      "differenceType": "TEXTUAL_VARIANT",
+      "evidence": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 719,
+          "endLine": 719,
+          "sha256": "a754bb26697ff472606b10078d644c4f4803e6ff752a68b27d9c9897bddb2e46",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-6/scan-collation.json",
+          "startLine": 242,
+          "endLine": 250,
+          "sha256": "e43ea3da251eaf8cc9a60df27caf3546446aa8113db61a25d43184d1742698dd",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "verifiedAtThisCheckpoint": "Q719天家 and S145衛家 differ in a bounded incipit. This is same-family textual collation, not independent Vietnamese authorship.",
+      "notVerified": "Full later scan clauses, exact term gloss/quantity and print identity; no new image inspection.",
+      "linkedDispositions": [],
+      "newResolutionClaim": false,
+      "sourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed"
+    },
+    {
+      "auditId": "B18A04",
+      "topic": "Cơ–Lương branch operands across layers",
+      "differenceType": "CONDITIONAL_SCOPE_DIFFERENCE",
+      "evidence": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 146,
+          "endLine": 153,
+          "sha256": "6a57dffce81f00e6fde262b8778f0343e9fc21948679d07ebc61edab298c8536",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 600,
+          "endLine": 611,
+          "sha256": "4a5922fb2f3c17efe41aa759336485f7bc0c40fe8b41576e9e4f940513ce1cdc",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "verifiedAtThisCheckpoint": "Cơ natal150has太陰寅申/152天梁辰戌;子entry607天梁寅申. Child preamble601–604 adds target/opposite/triad checks. Exact branch discrepancy retained; changing natal placements is not authorized.",
+      "notVerified": "One identified edition containing both full passages plus explanation whether wording, host or relation scope differs.",
+      "linkedDispositions": [
+        "B5D12"
+      ],
+      "newResolutionClaim": false,
+      "sourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed"
+    },
+    {
+      "auditId": "B18A05",
+      "topic": "Vi–Phá Huynh quantity",
+      "differenceType": "HOST_SCOPE_AND_QUANTITY",
+      "evidence": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 553,
+          "endLine": 575,
+          "sha256": "347e031b5cdac4ae4ce8d733f343eeee7fdf2a48c592ae3ba66263644d598f1d",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "verifiedAtThisCheckpoint": "HostVi554Phá同three versus hostPhá567Vi同two;567also入廟/陷地加殺 and support/adverse clauses. Do not average counts or infer all conditions identical.",
+      "notVerified": "Exact print/interpretive scope of cohost branches, parentage/brightness/support exclusions.",
+      "linkedDispositions": [
+        "B8D15"
+      ],
+      "newResolutionClaim": false,
+      "sourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed"
+    },
+    {
+      "auditId": "B18A06",
+      "topic": "Vi–Phá Điền branch and terminal scope",
+      "differenceType": "HOST_SCOPE_AND_BRANCH",
+      "evidence": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 765,
+          "endLine": 788,
+          "sha256": "66c1a214119aab5b0228ef7cf74fe15f99fa7b01fd5ff0b8704de22aaf6dac83",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "verifiedAtThisCheckpoint": "Vi766Phá同退祖 differs from Phá779opening子午 and Vi同見成家業; progress/reversal/adverse/耗忌 terminal retained. Branch propagation is unknown, not resolved compatibility.",
+      "notVerified": "Source-specific explanation of子午scope and host role, not a global dominant-star priority.",
+      "linkedDispositions": [
+        "B8D16"
+      ],
+      "newResolutionClaim": false,
+      "sourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed"
+    },
+    {
+      "auditId": "B18A07",
+      "topic": "Vi–Phá Phúc polarity",
+      "differenceType": "HOST_SCOPE_AND_ADVERSE_LIST",
+      "evidence": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 789,
+          "endLine": 816,
+          "sha256": "1ad123491278d5fcc8c568956085100468f59e45bc57035339586d3387bc5757",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "verifiedAtThisCheckpoint": "Vi790Phá同不安 versus Phá805Vi同安樂. Vi790adverse list lacks火;805includes火. No shared universal list or cancellation inferred.",
+      "notVerified": "Direct complete edition/gloss addressing reciprocal host and adverse qualifier scope.",
+      "linkedDispositions": [
+        "B8D17"
+      ],
+      "newResolutionClaim": false,
+      "sourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed"
+    },
+    {
+      "auditId": "B18A08",
+      "topic": "Âm/Mùi brightness",
+      "differenceType": "LABEL_CONFLICT",
+      "evidence": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 253,
+          "endLine": 270,
+          "sha256": "c31a3d917282545ca6ebe0f05b399a62aceebced88fa48876df20b590d3d4c90",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt",
+          "startLine": 5,
+          "endLine": 5,
+          "sha256": "46f29ed057308c743c9e9ef3b6b038036b78548b6b3e441254570d859060a8ec",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "verifiedAtThisCheckpoint": "Q257利益 versus QA未in陷list is actual wording difference; neither term silently becomes approved default brightness.",
+      "notVerified": "Exact edition-specific glossary and intended layer/application; no new profile approved.",
+      "linkedDispositions": [
+        "B10D18"
+      ],
+      "newResolutionClaim": false,
+      "sourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed"
+    },
+    {
+      "auditId": "B18A09",
+      "topic": "Generic adverse/empty operands and reciprocal endpoints",
+      "differenceType": "OPERAND_SEMANTICS_GAP",
+      "evidence": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 498,
+          "endLine": 514,
+          "sha256": "624852a2a615f6bba6b1c578c9af70eeefd11ba6e3f50aa390119dfbae22c55b",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 648,
+          "endLine": 648,
+          "sha256": "922f7cc7d6fa3b786da75d03710810b28be5ce69ec3e85cbcf05128d23bb83fb",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "startLine": 48,
+          "endLine": 66,
+          "sha256": "523b5fab97f6e7303aa8d539cad986617c6b37120e8e1b9c05c5eebd97f4ee33",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "verifiedAtThisCheckpoint": "Q3explicitly distinguishes空亡/天空/截空/旬空 in opening and target福德對財帛53. This does not define all空occurrences. Named地空/地劫 descriptions cannot make every空亡/劫殺 universal aliases;四殺648has no roster here.",
+      "notVerified": "Clause-specific group membership, AND/OR, endpoint and exclusion acceptance. Q3method terms must not be propagated into every palace rule.",
+      "linkedDispositions": [
+        "B4D05",
+        "B4D06"
+      ],
+      "newResolutionClaim": false,
+      "sourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed"
+    },
+    {
+      "auditId": "B18A10",
+      "topic": "Exact assistant beneficiary and authored independence",
+      "differenceType": "PARTIAL_AUTHORED_SCOPE_ONLY",
+      "evidence": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 416,
+          "endLine": 434,
+          "sha256": "8809ee55ca54ad72bae1901fba31293096c49add099d05ba2e8583f27b3693ed",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-4/knowledge-records.json",
+          "startLine": 1862,
+          "endLine": 1974,
+          "sha256": "63b4957d0aa60ac9c272520acbcd4e96b056c5cdc980f3a6bb6b5016dc52f48f",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-6/knowledge-records.json",
+          "startLine": 1220,
+          "endLine": 1337,
+          "sha256": "98292740eb0b89edf61f10e61e3557e64861a5df430aa8add6c99e0bd975f0e6",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "verifiedAtThisCheckpoint": "Retained B4 assistant-method and B6 Wang-partial records identify the complete requested host/beneficiary scope and the partial attributed comparison; these are historical research notes, not freshly acquired authored originals. General Q416–434 does not supply all Cơ–Lương/Mệnh+Tả/Hữu+Vi/Phụ endpoints. Ling quotation cannot count as a second Wang original.",
+      "notVerified": "Wang898/909 named work/volume/page/full qualifiers or another author matching every operand, relation and beneficiary.",
+      "linkedDispositions": [
+        "B5D11"
+      ],
+      "newResolutionClaim": false,
+      "sourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed",
+      "evidenceLayerLimitation": "First span is retained classical reproduction; remaining spans are prior structured research notes and their external locators. No current full Wang/Ling body or original page independently inspected."
+    }
+  ]
+}
