@@ -1,0 +1,312 @@
+{
+ "purpose": "Research supplements attached to existing record IDs. Not indexed comparison objects: they do not change comparison counts, record statuses or the canonical index. All W1 readings are AI-only.",
+ "indexed": false,
+ "supplements": [
+  {
+   "comparisonId": "EI37-S01",
+   "kind": "dependent_witness_collation",
+   "indexed": false,
+   "recordIds": [
+    "KRB19-QL-DONG"
+   ],
+   "dispositionIds": [
+    "B19D20"
+   ],
+   "sourceReference": {
+    "sourceId": "ziwei-quanshu-tradition",
+    "editionId": null,
+    "witness": "NAJ 内閣文庫 子060-0001 (same copy as Batch 6 quanshu-naikaku-ia-20260506-1217)",
+    "location": {
+     "frame": "冊2 f.19",
+     "region": "W1-R13, W1-R14, W1-R15, W1-R18",
+     "folio": "17b–18a"
+    },
+    "readerStatus": "AI_READINGS_ONLY_NOT_HUMAN"
+   },
+   "family": "quanshu-transmission",
+   "independence": "Same work; different recension from W2; not an independent author",
+   "rights": "Ming text public domain; images not redistributed; modern Vietnamese works quoted in bounded excerpts only",
+   "retainedText": "天同入廟文武皆宜，無羊陀火鈴吉，巨門同先小後大，太陽昌曲科權祿吉美天姿，同權貴太陰同，陷宮胥更論。",
+   "witnessText": "天同入廟文武皆宜無羊陀火鈴吉巨門同先小後太〔大〕太陰同加權祿吉美天梁同權貴太陰同陷宮胥吏論",
+   "vietnamese": [
+    {
+     "id": "V1",
+     "page": 79,
+     "relation": "DEPENDENT",
+     "supports": "天梁 only"
+    }
+   ],
+   "structural": "太陽 never in 天同 palace or 三方四正 (12/12)",
+   "observationVi": "Bản in Minh (đọc bằng AI, chưa có người đối chiếu) cho 太陰同加…天梁…胥吏 thay cho 太陽昌曲科…天姿…胥更. Không sửa văn bản giữ lại; không chấp nhận H1–H4; nghĩa của 加, 太陰同 lặp và phạm vi 陷宮 vẫn mở.",
+   "resolutionClaim": false
+  },
+  {
+   "comparisonId": "EI37-S02",
+   "kind": "dependent_witness_collation",
+   "indexed": false,
+   "recordIds": [
+    "KRB4-QL-CO",
+    "KRB5-QL-CO-COLLATION",
+    "KRB6-QL-CO-SCAN"
+   ],
+   "dispositionIds": [
+    "B4D09"
+   ],
+   "sourceReference": {
+    "sourceId": "vu-tai-luc-toan-thu",
+    "editionId": null,
+    "witness": "V1 PDF sha256 38ca2325…",
+    "location": {
+     "page": 78
+    }
+   },
+   "family": "vietnamese-translation",
+   "independence": "V1 is downstream of an unread Taiwan 竹林 text; the W1 reading is the already-held Batch 6 S147 leaf",
+   "rights": "Ming text public domain; images not redistributed; modern Vietnamese works quoted in bounded excerpts only",
+   "retainedText": "天機入廟權貴，會文曲為良巨，見羊陀火鈴方宜",
+   "witnessText": "天機入廟權貴會文曲為良不見羊陀火鈴方宜",
+   "vietnamese": [
+    {
+     "id": "V1",
+     "page": 78,
+     "relation": "DEPENDENT",
+     "polarity": "positive (W2-type)"
+    }
+   ],
+   "observationVi": "Bản in giữ chữ 不 (đã ghi ở Batch 6 S147, không đếm lại). Bản dịch Vũ Tài Lục theo chiều “có thấy … mới tốt”, là nhân chứng phụ thuộc; cực tính nguyên bản chưa xác định.",
+   "resolutionClaim": false,
+   "existingW1Basis": "Batch 6 comparison B6C07 / excerpt S147 (same leaf; not re-counted)"
+  },
+  {
+   "comparisonId": "EI37-S03",
+   "kind": "dependent_witness_collation",
+   "indexed": false,
+   "recordIds": [
+    "KRB19-PT-PHU"
+   ],
+   "dispositionIds": [],
+   "sourceReference": {
+    "sourceId": "ziwei-quanshu-tradition",
+    "editionId": null,
+    "witness": "NAJ 内閣文庫 子060-0001 (same copy as Batch 6 quanshu-naikaku-ia-20260506-1217)",
+    "location": {
+     "frame": "冊2 f.5",
+     "region": "W1-R09, W1-R10",
+     "folio": "4a (right page folio not visible)"
+    },
+    "readerStatus": "AI_READINGS_ONLY_NOT_HUMAN"
+   },
+   "family": "quanshu-transmission",
+   "independence": "Same work, different recension",
+   "rights": "Ming text public domain; images not redistributed; modern Vietnamese works quoted in bounded excerpts only",
+   "retainedText": "天府相生寵愛夫主貴，見羊陀火鈴空劫遲娶免刑，晚娶得諧老。",
+   "witnessText": "天府相生寵愛夫主貴見羊陀火鈴空劫遲娶免刑紫微同 / 諧老",
+   "vietnamese": [
+    {
+     "id": "V1",
+     "page": 82,
+     "relation": "DEPENDENT",
+     "note": "entry mislabelled \"Thái Dương\"; renders only \"gặp Dương Đà, Linh Hỏa phải lấy muộn mới tốt\""
+    },
+    {
+     "id": "T1",
+     "page": 210,
+     "relation": "SEPARATE_PROFILE",
+     "note": "mirrors its own Tử Vi entry; cannot choose"
+    }
+   ],
+   "observationVi": "Bản in có 紫微同諧老 (quan hệ đồng cung đối ứng) thay cho 晚娶得諧老; không có ngưỡng tuổi nào. Chưa giải quyết.",
+   "resolutionClaim": false
+  },
+  {
+   "comparisonId": "EI37-S04",
+   "kind": "dependent_witness_collation",
+   "indexed": false,
+   "recordIds": [
+    "KRB19-M-DONG"
+   ],
+   "dispositionIds": [
+    "B19D19"
+   ],
+   "sourceReference": {
+    "sourceId": "ziwei-quanshu-tradition",
+    "editionId": null,
+    "witness": "NAJ 内閣文庫 子060-0001 (same copy as Batch 6 quanshu-naikaku-ia-20260506-1217)",
+    "location": {
+     "frame": "冊1 f.19–20, f.95–96",
+     "region": "W1-R02…R08",
+     "folio": "15a–15b; 23a–23b"
+    },
+    "readerStatus": "AI_READINGS_ONLY_NOT_HUMAN"
+   },
+   "family": "quanshu-transmission",
+   "independence": "Same work, different recension",
+   "rights": "Ming text public domain; images not redistributed; modern Vietnamese works quoted in bounded excerpts only",
+   "witnessText": {
+    "prose": "若在亥地庚生人下 / 局更〔使/便〕羊陀鈴忌沖合則孤單破相目疾",
+    "qa": "喜壬乙生人巳亥得地不宜六庚生人 / 居酉〔巳?〕地終身不守 (AI-only; 酉 read on uncropped NAJ R04; 巳 offered as an alternative on the cropped archive.org leaf)"
+   },
+   "vietnamese": [
+    {
+     "id": "V1",
+     "page": 28,
+     "relation": "DEPENDENT",
+     "note": "Nhâm, Ất; omits 六庚 condition"
+    },
+    {
+     "id": "T1",
+     "page": 62,
+     "relation": "SEPARATE_PROFILE",
+     "note": "Tỵ/Hợi + Đinh, Canh rule"
+    }
+   ],
+   "observationVi": "Cả 亥 (văn xuôi) và 酉 (vấn đáp, có phương án 巳 ở bản chụp bị cắt) đều đọc được trong bản in này (đọc bằng AI). Không suy ra lịch sử truyền bản; chưa xác định là một luật hay hai.",
+   "resolutionClaim": false
+  },
+  {
+   "comparisonId": "EI37-S05",
+   "kind": "dependent_witness_collation",
+   "indexed": false,
+   "recordIds": [
+    "KRB14-DT-THAM"
+   ],
+   "dispositionIds": [],
+   "sourceReference": {
+    "sourceId": "ziwei-quanshu-tradition",
+    "editionId": null,
+    "witness": "NAJ 内閣文庫 子060-0001 (same copy as Batch 6 quanshu-naikaku-ia-20260506-1217)",
+    "location": {
+     "frame": "冊2 f.23",
+     "region": "W1-R20",
+     "folio": "21b–22a"
+    },
+    "readerStatus": "AI_READINGS_ONLY_NOT_HUMAN"
+   },
+   "family": "quanshu-transmission",
+   "independence": "Same work, different recension",
+   "rights": "Ming text public domain; images not redistributed; modern Vietnamese works quoted in bounded excerpts only",
+   "witnessText": "…武曲同晚置見火鈴星守祖業有自創但恐火焚屋宅",
+   "vietnamese": [
+    {
+     "id": "V1",
+     "page": 89,
+     "relation": "DEPENDENT",
+     "note": "keeps the caution (\"sẽ bị cháy nhà\")"
+    },
+    {
+     "id": "T1",
+     "page": "151, 153",
+     "relation": "SEPARATE_PROFILE",
+     "note": "omits the Tham + Hỏa/Linh caution"
+    }
+   ],
+   "observationVi": "Ngoại lệ 但恐火焚屋宅 có trong bản in (hai lượt đọc AI). Không được bỏ ngoại lệ khi dùng hồ sơ Tân Biên.",
+   "resolutionClaim": false
+  },
+  {
+   "comparisonId": "EI37-S06",
+   "kind": "authored_comparison",
+   "indexed": false,
+   "recordIds": [
+    "KRB5-TA-CO",
+    "KRB6-TA-CO-SCAN",
+    "KRB4-DT-CO",
+    "KRB4-PD-CO"
+   ],
+   "dispositionIds": [
+    "B5D13",
+    "B4D10"
+   ],
+   "sourceReference": {
+    "sourceId": "nguyen-phat-loc-ham-so",
+    "editionId": null,
+    "witness": "H1 web excerpt tuvi.xemtuong.net (bản trích lọc)",
+    "location": {
+     "section": "THIÊN CƠ: 3. Ý NGHĨA BỆNH LÝ; h) Ở ĐIỀN; i) Ở PHÚC"
+    }
+   },
+   "family": "ham-so-attributed-web",
+   "independence": "H1 relays T1 (stated); T1 relays Quanshu (uncited)",
+   "rights": "Ming text public domain; images not redistributed; modern Vietnamese works quoted in bounded excerpts only",
+   "chain": [
+    "Quanshu 天梁同下部疾 (W1 = Batch 6 S140; W2)",
+    "T1 p.183 \"Lương đồng cung: bệnh ở hạ bộ\" under Thiên Cơ",
+    "H1 \"Cự Lương đồng cung: bệnh ở hạ bộ\""
+   ],
+   "structural": "Cự+Lương and Cự+Âm never co-locate or meet (12/12)",
+   "observationVi": "Nguồn khả dĩ của mục Hàm Số là Tân Biên tr.183; “Cự Lương” không thể là đồng cung. Có hai cách giải thích cạnh tranh; chưa thấy bản in Hàm Số nên câu hỏi V2179 vẫn mở.",
+   "resolutionClaim": false,
+   "labelNote": "Aligned with Batch 6 B6C01 labelling of Hàm Số web material; the chain is still dependent (H1 relays T1)."
+  },
+  {
+   "comparisonId": "EI37-S07",
+   "kind": "dependent_witness_collation",
+   "indexed": false,
+   "recordIds": [
+    "KRB8-PD-ZIWEI"
+   ],
+   "dispositionIds": [
+    "B8D17"
+   ],
+   "sourceReference": {
+    "sourceId": "ziwei-quanshu-tradition",
+    "editionId": null,
+    "witness": "NAJ 内閣文庫 子060-0001 (same copy as Batch 6 quanshu-naikaku-ia-20260506-1217)",
+    "location": {
+     "frame": "冊2 f.24",
+     "region": "W1-R28",
+     "folio": "22b–23a"
+    },
+    "readerStatus": "AI_READINGS_ONLY_NOT_HUMAN"
+   },
+   "family": "quanshu-transmission",
+   "independence": "Same work, different recension",
+   "rights": "Ming text public domain; images not redistributed; modern Vietnamese works quoted in bounded excerpts only",
+   "retainedText": "紫微福厚享福安樂，天府天相同終身獲吉，破軍同勞心費力不安，加羊陀鈴空劫福薄，天機同享福終身。",
+   "witnessText": "紫微福厚享福安樂府相同終身獲吉破軍同勞心費力不 / 安加羊陀火鈴空刼福薄天府同享福終身",
+   "vietnamese": [
+    {
+     "id": "V1",
+     "page": 84,
+     "relation": "DEPENDENT",
+     "note": "cùng Thiên Cơ hưởng phúc chung thân (follows W2)"
+    }
+   ],
+   "structural": "天機 never in 紫微 palace or 三方四正; 天府 co-locates at 寅/申",
+   "observationVi": "Bản in có danh sách sáu sao gồm 火 và 天府同 ở mệnh đề cuối. Phản biện: 府相同 đã xuất hiện trước trong cùng mục.",
+   "resolutionClaim": false
+  },
+  {
+   "comparisonId": "EI37-S08",
+   "kind": "dependent_witness_collation",
+   "indexed": false,
+   "recordIds": [
+    "KRB6-PT-ZIWEI"
+   ],
+   "dispositionIds": [],
+   "sourceReference": {
+    "sourceId": "vu-tai-luc-toan-thu",
+    "editionId": null,
+    "witness": "V1 PDF sha256 38ca2325…",
+    "location": {
+     "page": 82
+    }
+   },
+   "family": "vietnamese-translation",
+   "independence": "Downstream translation",
+   "rights": "Ming text public domain; images not redistributed; modern Vietnamese works quoted in bounded excerpts only",
+   "retainedText": "紫微晚聘諧老性剛，天府同諧老，天相同年少",
+   "witnessText": "cùng sao Thiên Đồng vợ trẻ",
+   "structural": "Tử+Đồng never co-locate; Tử+Tướng co-locate at 辰/戌",
+   "observationVi": "Bản dịch V1 ghi “Thiên Đồng” cho 天相同 — không thể là đồng cung; chưa rõ lỗi dịch hay dị bản gốc. Không dùng V1 cho mệnh đề này.",
+   "resolutionClaim": false
+  }
+ ],
+ "expectedRetainedLines": {
+  "EI37-S01": 743,
+  "EI37-S02": 739,
+  "EI37-S03": 584,
+  "EI37-S07": 790,
+  "EI37-S08": 577
+ }
+}

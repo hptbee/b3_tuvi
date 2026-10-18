@@ -1,0 +1,1157 @@
+{
+ "supplementId": "full-knowledge-audit-formation-evidence",
+ "baseline": "5c4000b",
+ "purpose": "Located passages for the 39 formations recorded as PASSAGE_NOT_LOCATED in docs/knowledge/combination-research.json. Review-only: it changes no decision, formula or runtime file.",
+ "method": "Diacritic-insensitive search of full local texts identified by hash, with name variants and condition phrases; every hit was read in context. Pages are PDF page numbers of the identified artifact.",
+ "witnesses": {
+  "T1": {
+   "sourceId": "thai-thu-lang-tan-bien",
+   "editionId": "tan-bien-retypeset-277-cover-1956",
+   "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+   "role": "separate authored profile (Vietnamese)",
+   "level": "SOURCE_TEXT"
+  },
+  "V1": {
+   "sourceId": "vu-tai-luc-toan-thu",
+   "editionId": null,
+   "artifactSha256": "38ca2325340ff7cf55e1165edc07d1fc1d64c83f69bd0c89a27d08f6e122641b",
+   "role": "downstream Vietnamese translation of the Quanshu tradition; PROVISIONAL, edition not registered",
+   "level": "DEPENDENT_TEXT"
+  },
+  "W2": {
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "artifactSha256": null,
+   "role": "binding Quanshu juan 2 transcription",
+   "level": "SOURCE_TEXT",
+   "file": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt"
+  }
+ },
+ "limitations": [
+  "T1 and V1 were read from their PDF text layers; no page image was checked.",
+  "V1 is dependent on the Quanshu tradition and has no registered edition; V1-only passages are DEPENDENT_TEXT.",
+  "Quanshu juan 1, where most Chinese formation lists are, is not in B3. NO_DIRECT_PASSAGE means \"not in T1, V1 or W2 juan 2\", not \"not in the tradition\".",
+  "Incipits are short identifying phrases; glosses are paraphrases, not quotations."
+ ],
+ "entries": [
+  {
+   "combinationId": "combo_02",
+   "combinationName": "Tử Phủ Vũ Tướng",
+   "ruleId": "tu_phu_vu_tuong",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Tử, Phủ, Vũ, Tướng hội chiếu ở Mệnh–Tài–Quan",
+   "formationAuditClass": "PARTIAL_SOURCE_DEFINITION",
+   "contentClass": "PARTIAL_SOURCE_DEFINITION",
+   "gapClassification": "CODEX_HANDOFF",
+   "passages": [
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.227 §17.4 \"Phi thường cách\"",
+     "incipit": "Mệnh: Tử, Phủ, Vũ, Tướng hội hợp",
+     "gloss": "one half of a combined Mệnh/Thân \"phi thường cách\"; all four stars miếu/vượng/đắc"
+    },
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.251 §2.4.2",
+     "incipit": "Mệnh có Tử, Phủ, Vũ, Tướng hội hợp",
+     "gloss": "used inside worked historical examples, not defined as a standalone cách"
+    }
+   ],
+   "finding": "The four-star group is attested in T1 only as part of a Mệnh/Thân pair with brightness conditions. The standalone name and the runtime's missing brightness condition are not attested."
+  },
+  {
+   "combinationId": "combo_04",
+   "combinationName": "Sát Phá Tham",
+   "ruleId": "sat_pha_tham",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Sát, Phá, Tham hội chiếu tam hợp",
+   "formationAuditClass": "PARTIAL_SOURCE_DEFINITION",
+   "contentClass": "PARTIAL_SOURCE_DEFINITION",
+   "gapClassification": "CODEX_HANDOFF",
+   "passages": [
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.227 §17.4",
+     "incipit": "Thân: Sát, Phá, Liêm, Tham hội hợp",
+     "gloss": "paired with combo_02 in \"phi thường cách\"; T1 includes Liêm"
+    },
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.97",
+     "incipit": "Sát, Phá, Tham tại Nữ Mệnh nhi ngộ Văn Xương",
+     "gloss": "a women's-chart phú with an extra condition"
+    },
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.57; p.114",
+     "incipit": "Sát Phá Tham tối kị Triệt Tuần",
+     "gloss": "used as a known group in commentary and verse"
+    }
+   ],
+   "finding": "The three-star group is used as a known unit, but no source defines it as a formation with a result. Structurally Sát, Phá and Tham always stand in one tam hợp. Requiring all three in Mệnh's tam hợp is therefore redundant: any one of them there implies the other two. It is not always true; it holds in about a quarter of charts."
+  },
+  {
+   "combinationId": "combo_08",
+   "combinationName": "Dương Lương Xương Lộc",
+   "ruleId": "duong_luong_xuong_loc",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Dương, Lương, Xương, Lộc hội tụ tại Mão",
+   "formationAuditClass": "NO_DIRECT_PASSAGE",
+   "contentClass": "NO_DIRECT_PASSAGE",
+   "gapClassification": "RESEARCH_FURTHER",
+   "passages": [],
+   "finding": "No passage in T1, V1 or W2 (juan 2). V1 p.41 has a Văn Xương verse ending \"Truyền lô đệ nhất danh\" without the four-star definition. The Chinese 陽梁昌祿 lists sit outside juan 2."
+  },
+  {
+   "combinationId": "combo_10",
+   "combinationName": "Nhật Chiếu Lôi Môn",
+   "ruleId": "nhat_chieu_loi_mon",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Thái Dương tọa Mệnh tại Mão",
+   "formationAuditClass": "SOURCE_VARIANT",
+   "contentClass": "SOURCE_VARIANT",
+   "gapClassification": "COMPLETE_NOW",
+   "passages": [
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.70 Phú giải",
+     "incipit": "Nhật xuất Lôi môn, phú qúy vinh hoa",
+     "gloss": "Mệnh at Mão with Thái Dương; Mão = quẻ Chấn (thunder)"
+    },
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.230 §19.2.10",
+     "incipit": "Nhật Xuất Phù Tang",
+     "gloss": "same placement under a different name"
+    },
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.154 no.39",
+     "incipit": "Nhật chiếu lôi môn phú quí vinh hoa",
+     "gloss": "Thái Dương at Mão with Xương Khúc / Khôi Việt in tam phương; suits Canh, Tân, Ất"
+    },
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.26",
+     "incipit": "Nhật chiếu lôi môn, Tí Thìn, Mão địa, trú sinh nhân",
+     "gloss": "a branch list and day-birth condition"
+    }
+   ],
+   "finding": "Located. The T1 core condition (Thái Dương at Mão, Mệnh) matches the runtime. The name varies (xuất/chiếu; also \"Nhật Xuất Phù Tang\" in §19.2.10). V1 adds conditions (tam phương stars; day birth; a different branch list on p.26) that the runtime does not model."
+  },
+  {
+   "combinationId": "combo_13",
+   "combinationName": "Hỏa Tham",
+   "ruleId": "hoa_tham",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Tham Lang với Hỏa Tinh đắc địa, đồng cung hoặc hội chiếu",
+   "formationAuditClass": "CONTRADICTORY_DEFINITIONS",
+   "contentClass": "CONTRADICTORY_DEFINITIONS",
+   "gapClassification": "EXPERT_VERIFICATION_REQUIRED",
+   "passages": [
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.230 §19.2.9",
+     "incipit": "Tham Hỏa Tương phùng",
+     "gloss": "Mệnh or Quan Lộc at Tứ Mộ, Tham thủ with Hỏa đồng cung; §19.5 exempts it from Sát-tinh reduction"
+    },
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.84",
+     "incipit": "Tham miếu/vượng tọa thủ, gặp Hỏa đồng cung",
+     "gloss": "gloss of the phú line preceding \"Tham, Linh tịnh thủ\""
+    },
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.142 Quí cách",
+     "incipit": "Tham Hỏa tương phùng",
+     "gloss": "Tham Lang miếu, thủ Mệnh tại cung Mão"
+    }
+   ],
+   "finding": "Located under the name \"Tham Hỏa tương phùng\". T1 places it at Tứ Mộ and V1 at Mão. The runtime has no palace condition and allows hội chiếu, which neither source states."
+  },
+  {
+   "combinationId": "combo_14",
+   "combinationName": "Linh Tham",
+   "ruleId": "linh_tham",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Tham Lang với Linh Tinh đắc địa, đồng cung hoặc hội chiếu",
+   "formationAuditClass": "PARTIAL_SOURCE_DEFINITION",
+   "contentClass": "PARTIAL_SOURCE_DEFINITION",
+   "gapClassification": "COMPLETE_NOW",
+   "passages": [
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.84 Phú giải",
+     "incipit": "Tham, Linh tịnh thủ, tướng tướng chi danh",
+     "gloss": "Tham miếu/vượng with Linh đồng cung; military distinction"
+    },
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.153 no.29; p.52; p.165 no.57",
+     "incipit": "Tham Linh tịnh thủ tướng tướng chi danh",
+     "gloss": "same phú; V1's explanation of no.29 places it at Tứ Mộ (Tham Lang, Linh Tinh đồng cung); p.52 Hỏa-hãm verse \"Tham Linh củng hội\"; p.165 Tứ Mộ verse \"Hỏa Linh Tham Vũ\""
+    }
+   ],
+   "finding": "Located. The sources state đồng cung (tịnh thủ) with Tham miếu/vượng, and V1's explanation adds Tứ Mộ. The runtime also accepts hội chiếu, has no palace condition, and puts \"đắc địa\" on the pair, not on Tham alone."
+  },
+  {
+   "combinationId": "combo_15",
+   "combinationName": "Thạch Trung Ẩn Ngọc",
+   "ruleId": "thach_trung_an_ngoc",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Cự Môn tọa Mệnh Tý/Ngọ + Hóa Lộc (bắt buộc)",
+   "formationAuditClass": "EXACT_SOURCE_DEFINITION",
+   "contentClass": "EXACT_SOURCE_DEFINITION",
+   "gapClassification": "COMPLETE_NOW",
+   "passages": [
+    {
+     "witness": "W2",
+     "sourceId": "ziwei-quanshu-iztro-transcription",
+     "editionId": "iztro-juan2-2f00e2ab0c80",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "derived-juan2.txt, 巨門 star prose",
+     "incipit": "身命居子午宮為石中隱玉格，更會科權祿",
+     "gloss": "Cự at Tý/Ngọ is the cách; Khoa/Quyền/Lộc are an added blessing"
+    },
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.90 Phú giải",
+     "incipit": "Cự Môn Tý, Ngọ, Khoa, Quyền Lộc, thạch trung ẩn ngọc",
+     "gloss": "Cự at Tý/Ngọ meeting Khoa/Quyền/Lộc"
+    },
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.123",
+     "incipit": "Tí Ngọ Cự Môn thạch trung ẩn ngọc",
+     "gloss": "quoted as an example phú"
+    }
+   ],
+   "finding": "Located in the Quanshu witness (W2) and in T1/V1. W2 defines the cách by Cự Môn at Tý/Ngọ alone and treats 科權祿 as an addition. The runtime makes Hóa Lộc mandatory, which is stricter than W2 and closer to the T1 phú."
+  },
+  {
+   "combinationId": "combo_16",
+   "combinationName": "Tam Kỳ Gia Hội",
+   "ruleId": "tam_ky_gia_hoi",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Khoa, Quyền, Lộc hội chiếu Mệnh",
+   "formationAuditClass": "NAME_OR_ALIAS_AMBIGUITY",
+   "contentClass": "NAME_OR_ALIAS_AMBIGUITY",
+   "gapClassification": "COMPLETE_NOW",
+   "passages": [
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.120 Phú giải",
+     "incipit": "Tam Kỳ giao hội, mạc ngộ Kỵ, Kình",
+     "gloss": "Khoa, Quyền, Lộc hội hợp at Mệnh; Kỵ/Kình spoil it"
+    },
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.231 §19.2.23",
+     "incipit": "Khoa Quyền Lộc Củng",
+     "gloss": "same three transformations hội chiếu at Mệnh/Quan Lộc"
+    }
+   ],
+   "finding": "Located. The condition matches; T1 writes \"giao hội\", not \"gia hội\", and §19.2.23 gives a second name. The source exclusion (Kỵ, Kình) is not modelled."
+  },
+  {
+   "combinationId": "combo_17",
+   "combinationName": "Song Lộc Triều Viên",
+   "ruleId": "song_loc_trieu_vien",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Hóa Lộc và Lộc Tồn hội chiếu Mệnh",
+   "formationAuditClass": "NAME_OR_ALIAS_AMBIGUITY",
+   "contentClass": "NAME_OR_ALIAS_AMBIGUITY",
+   "gapClassification": "CODEX_HANDOFF",
+   "passages": [
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.107",
+     "incipit": "Song Lộc thủ Mệnh, Lã Hậu chuyên quyền",
+     "gloss": "Lộc Tồn and Hóa Lộc đồng cung at Mệnh"
+    },
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.107–108",
+     "incipit": "Song Lộc trùng phùng, chung thân phú qúy",
+     "gloss": "second phú on the same pair"
+    },
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.47",
+     "incipit": "Song lộc trùng phùng chung thân phú quí",
+     "gloss": "Thân/Mệnh with Lộc Tồn plus Hóa Lộc"
+    }
+   ],
+   "finding": "The pair is attested, but as thủ Mệnh / trùng phùng. The name \"triều viên\" and the runtime's hội chiếu condition are not attested."
+  },
+  {
+   "combinationId": "combo_20",
+   "combinationName": "Hùng Tú Triều Viên",
+   "ruleId": "hung_tu_trieu_vien",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Liêm Trinh tọa Mệnh tại Dần/Thân",
+   "formationAuditClass": "SOURCE_VARIANT",
+   "contentClass": "SOURCE_VARIANT",
+   "gapClassification": "EXPERT_VERIFICATION_REQUIRED",
+   "passages": [
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.29",
+     "incipit": "Liêm Trinh Thân Dần cung vô sát, phú quí thanh dương",
+     "gloss": "heading reads Thân Dần, but V1's own gloss directly after it says \"ở cung Thân cung Mùi\""
+    },
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.61",
+     "incipit": "Liêm Trinh Thân, Mùi cung vô Sát",
+     "gloss": "the same phú with Mùi instead of Dần"
+    }
+   ],
+   "finding": "The name \"Hùng Tú Triều Viên\" is not attested in T1, V1 or W2. The nearest phú is internally inconsistent in V1: its heading says Thân Dần, its gloss says Thân Mùi. The V1 gloss agrees with T1 (Thân, Mùi). The runtime's Dần/Thân matches only the V1 heading, and it has no \"vô sát\" exclusion."
+  },
+  {
+   "combinationId": "combo_21",
+   "combinationName": "Linh Xương Đà Vũ",
+   "ruleId": "linh_xuong_da_vu",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Linh, Xương, Đà, Vũ hội tụ tại Mệnh hoặc Hạn",
+   "formationAuditClass": "DEPENDENT_SOURCE_ONLY",
+   "contentClass": "PARTIAL_SOURCE_DEFINITION",
+   "gapClassification": "COMPLETE_NOW",
+   "passages": [
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.155 no.58",
+     "incipit": "Linh, Xương, La Vũ hạn chí đầu hà",
+     "gloss": "a hạn (period) reaching Linh, Xương, Đà La, Vũ Khúc"
+    }
+   ],
+   "finding": "Located in V1 only, with \"La\" for Đà La. The source scopes it to hạn; the runtime also applies it to Mệnh."
+  },
+  {
+   "combinationId": "combo_22",
+   "combinationName": "Hình Kỵ Giáp Ấn",
+   "ruleId": "hinh_ky_giap_an",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Thiên Tướng ở Mệnh bị Kình (hoặc Thiên Hình) và Hóa Kỵ giáp",
+   "formationAuditClass": "CONDITION_AMBIGUITY",
+   "contentClass": "CONDITION_AMBIGUITY",
+   "gapClassification": "EXPERT_VERIFICATION_REQUIRED",
+   "passages": [
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.56",
+     "incipit": "Tử Vi cư Ngọ, vô Hình Kỵ",
+     "gloss": "in this T1 gloss Hình = Kình and Kỵ = Đà (not Hóa Kỵ)"
+    },
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.111; p.230–231 §19.2.18",
+     "incipit": "Kình, Tù, Giáp, Ấn / Hình Tù Giáp Ấn",
+     "gloss": "the attested flank formation is Hình (Kình in T1) + Tù (Liêm)"
+    },
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.142",
+     "incipit": "Hình tù hiệp ấn",
+     "gloss": "V1 glosses Hình here as Thiên Hình"
+    }
+   ],
+   "finding": "No defining passage for this name, and the meaning of \"Hình\" and \"Kỵ\" is unsettled. T1 p.56 glosses \"Hình Kỵ\" in a different phú as Kình and Đà. V1 p.142 glosses Hình in \"Hình tù hiệp ấn\" as Thiên Hình. No source supports either the runtime reading (Kình or Thiên Hình, plus Hóa Kỵ) or an alternative for this formation."
+  },
+  {
+   "combinationId": "combo_23",
+   "combinationName": "Mệnh Lý Phùng Không",
+   "ruleId": "menh_ly_phung_khong",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Địa Không/Tuần/Triệt ở Mệnh, Địa Kiếp ở Thân (hoặc ngược lại)",
+   "formationAuditClass": "DEPENDENT_SOURCE_ONLY",
+   "contentClass": "CONDITION_AMBIGUITY",
+   "gapClassification": "EXPERT_VERIFICATION_REQUIRED",
+   "passages": [
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.156 no.60",
+     "incipit": "Không lý phùng Không bất phiêu lưu tức chủ tật khổ",
+     "gloss": "Mệnh vô chính diệu meeting Kiếp/Không/Tuần/Triệt"
+    }
+   ],
+   "finding": "The only near passage (V1) requires Mệnh vô chính diệu and gives no Mệnh/Thân split. The runtime split is not attested."
+  },
+  {
+   "combinationId": "combo_24",
+   "combinationName": "Kình Đà Hiệp Kỵ",
+   "ruleId": "kinh_da_hiep_ky",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Mệnh có Hóa Kỵ, bị Kình và Đà giáp",
+   "formationAuditClass": "EXACT_SOURCE_DEFINITION",
+   "contentClass": "EXACT_SOURCE_DEFINITION",
+   "gapClassification": "COMPLETE_NOW",
+   "passages": [
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.112 Phú giải",
+     "incipit": "Dương, Đà giáp Kỵ vi bại cục",
+     "gloss": "Kỵ thủ Mệnh flanked by Kình and Đà"
+    }
+   ],
+   "finding": "Located; the condition matches. Structurally, a Kình–Đà flank means Lộc Tồn sits in the flanked palace, so this is \"Lộc Tồn and Hóa Kỵ in Mệnh\" (TERMINOLOGY_STANDARD §4)."
+  },
+  {
+   "combinationId": "combo_29",
+   "combinationName": "Phong Lưu Thái Trượng",
+   "ruleId": "phong_luu_thai_truong",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Tham Lang + Đà La đồng cung tại Dần hoặc Thân",
+   "formationAuditClass": "DEPENDENT_SOURCE_ONLY",
+   "contentClass": "CONTRADICTORY_DEFINITIONS",
+   "gapClassification": "EXPERT_VERIFICATION_REQUIRED",
+   "passages": [
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.33",
+     "incipit": "Tham Lang, Đà La tại Dần cung hiệu viết phong lưu thái trượng",
+     "gloss": "Dần only"
+    },
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.159 no.98",
+     "incipit": "Hình ngộ Tham Lang hiệu viết phong lưu thái trượng",
+     "gloss": "V1 glosses Hình as Kình Dương at Dần; Đà \"also, weaker\""
+    }
+   ],
+   "finding": "Two V1 renderings disagree: Đà La at Dần, or Hình glossed as Kình Dương at Dần. Kình never falls at Dần under the standard Lộc Tồn table, so the second gloss is structurally impossible as written. The runtime adds Thân, which neither passage states."
+  },
+  {
+   "combinationId": "combo_30",
+   "combinationName": "Nhật Nguyệt Tàng Huy",
+   "ruleId": "nhat_nguyet_tang_huy",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Thái Dương, Thái Âm đều hãm địa",
+   "formationAuditClass": "SOURCE_VARIANT",
+   "contentClass": "SOURCE_VARIANT",
+   "gapClassification": "EXPERT_VERIFICATION_REQUIRED",
+   "passages": [
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.143 Bần tiện cách",
+     "incipit": "Nhật Nguyệt tàng huy",
+     "gloss": "Âm and Dương hãm địa meeting Cự Môn"
+    },
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.232 §19.3.4",
+     "incipit": "Nhật Nguyệt Tàng Hung",
+     "gloss": "Nhật/Nguyệt mờ ám thủ, chiếu or giáp Mệnh; one of the same eight bần tiện items that V1 lists"
+    }
+   ],
+   "finding": "Located. V1 requires Cự Môn. T1 has the parallel item as \"Tàng Hung\", with no Cự Môn and with thủ/chiếu/giáp scope. Whether \"Hung\" is a variant or an error for \"Huy\" is not decidable here. The runtime has neither Cự Môn nor Mệnh scope."
+  },
+  {
+   "combinationId": "combo_31",
+   "combinationName": "Bán Không Chiết Xỉ",
+   "ruleId": "ban_khong_chiet_xi",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Sát/Tướng… ngộ Không, Kiếp ở Mệnh hoặc Hạn",
+   "formationAuditClass": "NAME_OR_ALIAS_AMBIGUITY",
+   "contentClass": "NAME_OR_ALIAS_AMBIGUITY",
+   "gapClassification": "CODEX_HANDOFF",
+   "passages": [
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.116 Phú giải",
+     "incipit": "Sinh sử Kiếp, Không do như bán thiên chiết sí",
+     "gloss": "Kiếp, Không hãm thủ Mệnh at Tứ Sinh: a bird breaking its wing mid-sky"
+    }
+   ],
+   "finding": "The nearest passage is \"bán thiên chiết sí\" (翅, wing), not \"chiết xỉ\" (tooth). It concerns Kiếp and Không themselves at Tứ Sinh; Sát/Tướng do not appear. The runtime name looks like a corrupted form, and its condition is not attested."
+  },
+  {
+   "combinationId": "combo_35",
+   "combinationName": "Thiên Ất Củng Mệnh",
+   "ruleId": "thien_at_cung_menh",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Khôi, Việt tọa thủ hoặc xung chiếu Mệnh",
+   "formationAuditClass": "UNVERIFIED_FORMATION_IDENTITY",
+   "contentClass": "UNVERIFIED_FORMATION_IDENTITY",
+   "gapClassification": "EXPERT_VERIFICATION_REQUIRED",
+   "passages": [
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.231 §19.2.21",
+     "incipit": "Tọa Qúy Hưởng Qúy",
+     "gloss": "Khôi thủ with Việt chiếu, or the reverse"
+    },
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.142",
+     "incipit": "Tọa quí hướng quí",
+     "gloss": "Khôi/Việt chiếu Mệnh"
+    }
+   ],
+   "finding": "T1 §3.18 confirms that Thiên Ất qúy nhân means Khôi/Việt, but no source names a formation \"Thiên Ất Củng Mệnh\". The attested Khôi–Việt formation is \"Tọa Quý Hướng Quý\". Equating the two names needs a source; this audit does not merge them."
+  },
+  {
+   "combinationId": "combo_37",
+   "combinationName": "Văn Tinh Củng Mệnh",
+   "ruleId": "van_tinh_cung_menh",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Xương, Khúc, Hóa Khoa hội tụ tại Mệnh",
+   "formationAuditClass": "SOURCE_VARIANT",
+   "contentClass": "SOURCE_VARIANT",
+   "gapClassification": "COMPLETE_NOW",
+   "passages": [
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.104 Phú giải",
+     "incipit": "Văn tinh củng chiếu Giả Nghị niên thiếu đăng khoa",
+     "gloss": "Xương, Khúc, Khôi, Việt hội chiếu"
+    },
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.231 §19.2.22",
+     "incipit": "Văn Tinh Ám Củng",
+     "gloss": "Xương thủ with Khúc chiếu or the reverse; Khôi/Việt/Tuế improve it"
+    }
+   ],
+   "finding": "Located under two names. Neither passage includes Hóa Khoa, which the runtime requires."
+  },
+  {
+   "combinationId": "combo_39",
+   "combinationName": "Thọ Tinh Nhập Miếu",
+   "ruleId": "tho_tinh_nhap_mieu",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Thiên Lương đắc địa tọa Mệnh tại Ngọ",
+   "formationAuditClass": "DEPENDENT_SOURCE_ONLY",
+   "contentClass": "SOURCE_VARIANT",
+   "gapClassification": "EXPERT_VERIFICATION_REQUIRED",
+   "passages": [
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.70 \"Nam Mệnh Thiên Lương ca\"",
+     "incipit": "Thiên Lương tinh tú thọ tinh phùng … Tí Ngọ Dần Thân vi nhập miếu",
+     "gloss": "nhập miếu at Tí, Ngọ, Dần, Thân"
+    },
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.38 §3.12",
+     "incipit": "Thiên Lương (… Thọ tinh …)",
+     "gloss": "epithet only: Thọ tinh = Thiên Lương"
+    }
+   ],
+   "finding": "The epithet is attested. The only \"nhập miếu\" verse lists four branches; the runtime uses Ngọ only."
+  },
+  {
+   "combinationId": "combo_40",
+   "combinationName": "Anh Tinh Nhập Miếu",
+   "ruleId": "anh_tinh_nhap_mieu",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Phá Quân đắc địa tọa thủ tại Tý/Ngọ",
+   "formationAuditClass": "DEPENDENT_SOURCE_ONLY",
+   "contentClass": "NAME_OR_ALIAS_AMBIGUITY",
+   "gapClassification": "COMPLETE_NOW",
+   "passages": [
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.40",
+     "incipit": "Phá Quân Tí Ngọ cung, vô sát quan tư thanh hiển",
+     "gloss": "Phá at Tí/Ngọ without sát"
+    },
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.114 \"Phá Quân nữ mệnh ca\"",
+     "incipit": "Phá Quân Tí Ngọ vi nhập miếu",
+     "gloss": "nhập miếu at Tí/Ngọ"
+    }
+   ],
+   "finding": "The condition (Phá Quân at Tí/Ngọ, nhập miếu) is located in V1. The epithet \"Anh tinh\" for Phá Quân is not attested in T1 or V1, and the \"vô sát\" exclusion is not modelled."
+  },
+  {
+   "combinationId": "combo_42",
+   "combinationName": "Tài Ấn Giao Trì",
+   "ruleId": "tai_an_giao_tri",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Vũ Khúc + Thiên Tướng đồng cung tại Dần/Thân",
+   "formationAuditClass": "UNVERIFIED_FORMATION_IDENTITY",
+   "contentClass": "UNVERIFIED_FORMATION_IDENTITY",
+   "gapClassification": "CODEX_HANDOFF",
+   "passages": [
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.231 §19.2.27",
+     "incipit": "Tài Ấn Giáp Lộc",
+     "gloss": "Lộc thủ Mệnh/Quan with Vũ (Tài) and Tướng (Ấn) flanking"
+    },
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.142",
+     "incipit": "Tài ấn hiệp lộc",
+     "gloss": "Lộc thủ Mệnh with Thiên Lương and Thiên Tướng hội hiệp"
+    }
+   ],
+   "finding": "Only a different formation (\"Tài Ấn giáp/hiệp Lộc\", a flank of Lộc) is attested, and T1 and V1 disagree on its flanking pair. No source defines \"Giao Trì\" as Vũ + Tướng đồng cung."
+  },
+  {
+   "combinationId": "combo_43",
+   "combinationName": "Giáp Đệ Đăng Khoa",
+   "ruleId": "giap_de_dang_khoa",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Hóa Khoa ở Mệnh, Hóa Quyền tam hợp chiếu",
+   "formationAuditClass": "DEPENDENT_SOURCE_ONLY",
+   "contentClass": "NAME_OR_ALIAS_AMBIGUITY",
+   "gapClassification": "COMPLETE_NOW",
+   "passages": [
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.49",
+     "incipit": "Khoa Mệnh, quyền triều đăng dung giáp đệ",
+     "gloss": "Hóa Khoa at Mệnh with Hóa Quyền chiếu"
+    },
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.153 no.28",
+     "incipit": "Thiên Lộc Thiên Mã kinh nhân giáp đệ",
+     "gloss": "a different giáp đệ phú (Lộc Tồn + Mã)"
+    }
+   ],
+   "finding": "The runtime condition matches V1 p.49, phrased as \"đăng dung giáp đệ\", not as a named formation. A second giáp đệ phú with different stars exists."
+  },
+  {
+   "combinationId": "combo_44",
+   "combinationName": "Đế Ngộ Hung Đồ",
+   "ruleId": "de_ngo_hung_do",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Tử Vi tọa Mệnh gặp nhiều sát (Kình, Hỏa…)",
+   "formationAuditClass": "DEPENDENT_SOURCE_ONLY",
+   "contentClass": "PARTIAL_SOURCE_DEFINITION",
+   "gapClassification": "COMPLETE_NOW",
+   "passages": [
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.159 no.100",
+     "incipit": "Đế ngộ hung đồ tuy cát diệc vô đạo",
+     "gloss": "Tử Vi with Khoa/Quyền/Lộc and Kình/Đà/Kỵ/Kiếp"
+    }
+   ],
+   "finding": "Located in V1. The source pairs Khoa/Quyền/Lộc with the adverse stars. The runtime requires Kình and Hỏa, while V1 lists Kình, Đà, Kỵ, Kiếp."
+  },
+  {
+   "combinationId": "combo_45",
+   "combinationName": "Nhật Nguyệt Tật Ách",
+   "ruleId": "nhat_nguyet_tat_ach",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Nhật, Nguyệt ở Tật Ách gặp Kỵ, sát",
+   "formationAuditClass": "NO_DIRECT_PASSAGE",
+   "contentClass": "NO_DIRECT_PASSAGE",
+   "gapClassification": "RESEARCH_FURTHER",
+   "passages": [],
+   "finding": "No passage. The 疾厄 entries for 太陽/太陰 in W1/W2 describe eye illness but do not define a formation."
+  },
+  {
+   "combinationId": "combo_46",
+   "combinationName": "Khúc Ám Đồng Cung",
+   "ruleId": "khuc_am_dong_cung",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Văn Khúc + Cự Môn đồng cung/hội chiếu",
+   "formationAuditClass": "NO_DIRECT_PASSAGE",
+   "contentClass": "NO_DIRECT_PASSAGE",
+   "gapClassification": "RESEARCH_FURTHER",
+   "passages": [],
+   "finding": "No passage for this name or pair in T1, V1 or W2 juan 2."
+  },
+  {
+   "combinationId": "combo_47",
+   "combinationName": "Thiên Cơ Tỵ Hợi",
+   "ruleId": null,
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Thiên Cơ hãm tọa Mệnh Tỵ/Hợi ngộ sát",
+   "formationAuditClass": "NO_DIRECT_PASSAGE",
+   "contentClass": "NO_DIRECT_PASSAGE",
+   "gapClassification": "RESEARCH_FURTHER",
+   "passages": [],
+   "finding": "No formation passage. Thiên Cơ brightness tables exist (dispute B4D08) but do not name a formation."
+  },
+  {
+   "combinationId": "combo_49",
+   "combinationName": "Cự Phùng Tứ Sát",
+   "ruleId": "cu_phung_tu_sat",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Cự Môn cư Mệnh + Kình, Đà, Hỏa, Linh",
+   "formationAuditClass": "EXACT_SOURCE_DEFINITION",
+   "contentClass": "EXACT_SOURCE_DEFINITION",
+   "gapClassification": "COMPLETE_NOW",
+   "passages": [
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.89 Phú giải",
+     "incipit": "Cự Môn, Tứ Sát hãm nhi hung",
+     "gloss": "Cự thủ Mệnh meeting Kình, Đà, Hỏa, Linh hội hợp"
+    },
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.34",
+     "incipit": "Cự Môn tứ sát hãm nhi hung",
+     "gloss": "the same phú"
+    }
+   ],
+   "finding": "Located. The source gives a hãm condition (read either as Cự hãm or as \"becomes adverse\"), which the runtime omits. The runtime position \"Giáp\" is not in the source; the source says hội hợp."
+  },
+  {
+   "combinationId": "combo_50",
+   "combinationName": "Lộ Bàng Mai Thi",
+   "ruleId": "lo_bang_mai_thi",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Liêm + Sát đồng cung Sửu/Mùi gặp Hóa Kỵ, Kình Đà",
+   "formationAuditClass": "PARTIAL_SOURCE_DEFINITION",
+   "contentClass": "PARTIAL_SOURCE_DEFINITION",
+   "gapClassification": "COMPLETE_NOW",
+   "passages": [
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.97 Phú giải",
+     "incipit": "Thất Sát, Liêm Trinh đồng vị, lộ thượng mai thi",
+     "gloss": "Mệnh at Sửu/Mùi with Sát and Liêm đồng cung"
+    },
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.39; p.152",
+     "incipit": "Thất Sát, Liêm Trinh đồng vị lộ thượng mai thi",
+     "gloss": "the same phú, with a Vietnamese verse naming Sửu Mùi"
+    }
+   ],
+   "finding": "Located as \"lộ thượng mai thi\" (not \"lộ bàng\"). The source condition is Liêm + Sát at Sửu/Mùi; the runtime's added Hóa Kỵ / Kình Đà are not in these passages."
+  },
+  {
+   "combinationId": "combo_51",
+   "combinationName": "Hoa Cái Cư Phu Thê",
+   "ruleId": "hoa_cai_cu_phu_the",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Hoa Cái tại Phu Thê gặp sát/Cô Quả",
+   "formationAuditClass": "NO_DIRECT_PASSAGE",
+   "contentClass": "NO_DIRECT_PASSAGE",
+   "gapClassification": "RESEARCH_FURTHER",
+   "passages": [],
+   "finding": "No passage. T1 gives only the Hoa Cái placement table (p.15–16)."
+  },
+  {
+   "combinationId": "combo_52",
+   "combinationName": "Lưỡng Trùng Thiên Mã",
+   "ruleId": null,
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Thiên Mã ở Mệnh gặp lưu Mã trùng phùng ngộ sát",
+   "formationAuditClass": "UNVERIFIED_FORMATION_IDENTITY",
+   "contentClass": "UNVERIFIED_FORMATION_IDENTITY",
+   "gapClassification": "CODEX_HANDOFF",
+   "passages": [
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.232 §19.3.7 (→ §19.3.6)",
+     "incipit": "Lưỡng Trùng Hoa Cái",
+     "gloss": "Lộc Tồn/Hóa Lộc thủ Mệnh with Không, Kiếp"
+    },
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.143",
+     "incipit": "Lưỡng trùng Hoa Cái",
+     "gloss": "Lộc Tồn, Hóa Lộc gặp Không Kiếp"
+    }
+   ],
+   "finding": "The attested \"Lưỡng trùng\" formation is Hoa Cái (Lộc meeting Không/Kiếp), not Thiên Mã. No source supports the runtime name or its condition."
+  },
+  {
+   "combinationId": "combo_53",
+   "combinationName": "Cát Xứ Tàng Hung",
+   "ruleId": null,
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Chính tinh đắc địa tụ hội nhưng dính Triệt/Kiếp",
+   "formationAuditClass": "NO_DIRECT_PASSAGE",
+   "contentClass": "NO_DIRECT_PASSAGE",
+   "gapClassification": "RESEARCH_FURTHER",
+   "passages": [],
+   "finding": "No passage. T1 §19.3.4 \"Nhật Nguyệt Tàng Hung\" is a different formation and must not be merged."
+  },
+  {
+   "combinationId": "combo_56",
+   "combinationName": "Chúng Thủy Triều Đông",
+   "ruleId": "chung_thuy_trieu_dong",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Mệnh/Tài có Đại Hao, Tiểu Hao tọa thủ tại Mão hoặc Dậu",
+   "formationAuditClass": "PARTIAL_SOURCE_DEFINITION",
+   "contentClass": "PARTIAL_SOURCE_DEFINITION",
+   "gapClassification": "CODEX_HANDOFF",
+   "passages": [
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.123 Phú giải",
+     "incipit": "Song Hao Mão, Dậu, chủng thủy triều Đông",
+     "gloss": "Hao thủ Mệnh at Mão/Dậu; dislikes Hóa Lộc, likes Cự/Cơ"
+    },
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.58; p.158 no.89",
+     "incipit": "Song Hao cư Mão Dậu chúng thủy triều đông",
+     "gloss": "one Hao in each of Mão and Dậu"
+    }
+   ],
+   "finding": "Located for Mệnh; Tài Bạch is not attested. V1 says the two Hao occupy Mão and Dậu, one each. The catalogue text (\"Đại Hao, Tiểu Hao tọa thủ tại Mão hoặc Dậu\") could be read as both Hao in one palace, which never occurs. The executable formula is DISABLED (STAR_IDENTITY_UNRESOLVED, formulaV1.mjs). The T1 qualifiers (Hóa Lộc, Cự/Cơ) are not modelled."
+  },
+  {
+   "combinationId": "combo_57",
+   "combinationName": "Không Kiếp Giáp Mệnh",
+   "ruleId": "khong_kiep_giap_menh",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Mệnh bị Địa Không, Địa Kiếp giáp",
+   "formationAuditClass": "DEPENDENT_SOURCE_ONLY",
+   "contentClass": "EXACT_SOURCE_DEFINITION",
+   "gapClassification": "COMPLETE_NOW",
+   "passages": [
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.155 no.46",
+     "incipit": "Không Kiếp giáp mệnh phi yểu tắc bần",
+     "gloss": "paired with \"Nhật Nguyệt giáp mệnh\""
+    }
+   ],
+   "finding": "Located in V1; the condition matches the runtime."
+  },
+  {
+   "combinationId": "combo_58",
+   "combinationName": "Kình Đà Giáp Mệnh",
+   "ruleId": "kinh_da_giap_menh",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Mệnh bị Kình Dương, Đà La giáp",
+   "formationAuditClass": "DEPENDENT_SOURCE_ONLY",
+   "contentClass": "EXACT_SOURCE_DEFINITION",
+   "gapClassification": "COMPLETE_NOW",
+   "passages": [
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.162 \"Phú nôm cốt tủy\" no.1",
+     "incipit": "Kình Đà giáp với Mệnh viên",
+     "gloss": "or Không Kiếp: poverty, early death"
+    }
+   ],
+   "finding": "Located in Vietnamese verse quoted by V1. Structurally this equals Lộc Tồn thủ Mệnh (TERMINOLOGY_STANDARD §4), so the runtime fires for every Lộc Tồn Mệnh."
+  },
+  {
+   "combinationId": "combo_60",
+   "combinationName": "Cơ Cự Đồng Lâm",
+   "ruleId": "co_cu_dong_lam",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Cơ + Cự đồng cung Mão/Dậu",
+   "formationAuditClass": "NAME_OR_ALIAS_AMBIGUITY",
+   "contentClass": "NAME_OR_ALIAS_AMBIGUITY",
+   "gapClassification": "COMPLETE_NOW",
+   "passages": [
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.230 §19.2.7",
+     "incipit": "Cự Cơ Mão Dậu",
+     "gloss": "Mệnh/Quan at Mão/Dậu with Cự, Cơ đồng cung"
+    },
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.88",
+     "incipit": "Cự, Cơ, Mão, Dậu, Ất, Tân, Kỵ, Bính chí công khanh",
+     "gloss": "age-stem qualifiers"
+    },
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.85; p.129",
+     "incipit": "Cự Cơ Mão Dậu phúc càng thêm hay",
+     "gloss": "verse plus commentary"
+    }
+   ],
+   "finding": "The condition is located under the name \"Cự Cơ Mão Dậu\"; \"Đồng Lâm\" is not attested. Separately, T1 p.88 twice places \"Cự, Cơ đồng cung\" at Dần, which is structurally impossible (Cự and Cơ share a palace only at Mão/Dậu). This is recorded for expert review, not corrected."
+  },
+  {
+   "combinationId": "combo_61",
+   "combinationName": "Thủy Trừng Quế Ngạc",
+   "ruleId": "thuy_trung_que_ngac",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Đồng + Âm đồng cung đắc địa tại Tý",
+   "formationAuditClass": "EXACT_SOURCE_DEFINITION",
+   "contentClass": "EXACT_SOURCE_DEFINITION",
+   "gapClassification": "COMPLETE_NOW",
+   "passages": [
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.80 Phú giải",
+     "incipit": "Thái Âm cư Tý, hiệu viết, thủy đăng quế ngạc",
+     "gloss": "Nguyệt thủ Mệnh at Tý"
+    },
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.158 no.91",
+     "incipit": "Thái Âm cư Tí hiệu vi thủy chừng quế ngạc",
+     "gloss": "the same"
+    }
+   ],
+   "finding": "Located. The source names only Thái Âm at Tý, but Thái Âm at Tý always shares the palace with Thiên Đồng, so the runtime condition is structurally the same. The name is spelled đăng/chừng/trừng across witnesses."
+  },
+  {
+   "combinationId": "combo_62",
+   "combinationName": "Đồng Lương Tỵ Hợi",
+   "ruleId": "dong_luong_ty_hoi",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Đồng + Lương hãm đồng cung hoặc xung chiếu tại Tỵ/Hợi",
+   "formationAuditClass": "DEPENDENT_SOURCE_ONLY",
+   "contentClass": "PARTIAL_SOURCE_DEFINITION",
+   "gapClassification": "CODEX_HANDOFF",
+   "passages": [
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.38; p.113; p.164 no.43",
+     "incipit": "Lương Tị Hợi …",
+     "gloss": "Lương at Tị/Hợi: men drift, women \"đa dâm\" (historical claim, not fact)"
+    }
+   ],
+   "finding": "Only Lương at Tị/Hợi is attested. Thiên Đồng is then always in the opposite palace, so \"xung chiếu\" is structurally implied. Đồng and Lương never share a palace at Tỵ/Hợi (only at Dần/Thân), so the \"đồng cung\" option in the catalogue text (combinations.json positions and formula_text) can never apply. The executable formula already uses Đồng at the target with Lương opposite."
+  },
+  {
+   "combinationId": "combo_63",
+   "combinationName": "Mệnh VCD Đắc Tam Không",
+   "ruleId": "menh_vcd_tam_khong",
+   "baselineDecision": "PASSAGE_NOT_LOCATED",
+   "runtimeFormulaSummary": "Mệnh vô chính diệu + 3 trong 4 Không",
+   "formationAuditClass": "SOURCE_VARIANT",
+   "contentClass": "SOURCE_VARIANT",
+   "gapClassification": "COMPLETE_NOW",
+   "passages": [
+    {
+     "witness": "T1",
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "evidenceLevel": "SOURCE_TEXT",
+     "locator": "p.119 Phú giải",
+     "incipit": "Mệnh vô Chính diệu, hoan ngộ Tam Không, hựu Song Lộc",
+     "gloss": "Tuần, Triệt án ngữ and Thiên/Địa Không hội hợp; Song Lộc adds wealth"
+    },
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.151",
+     "incipit": "Đắc Tam Không thượng cách",
+     "gloss": "one Không thủ Mệnh and two củng chiếu; all three in Mệnh is dangerous"
+    }
+   ],
+   "finding": "Located. T1 and V1 count the Không differently, and V1 reverses the reading when all three are in Mệnh. The runtime's \"3 of 4\" matches neither exactly."
+  }
+ ],
+ "counts": {
+  "entries": 39,
+  "withPassage": 33,
+  "withoutPassage": 6,
+  "withDefiningSourceTextPassage": 23,
+  "definingPassageInV1Only": 10,
+  "byAuditClass": {
+   "PARTIAL_SOURCE_DEFINITION": 5,
+   "NO_DIRECT_PASSAGE": 6,
+   "SOURCE_VARIANT": 5,
+   "CONTRADICTORY_DEFINITIONS": 1,
+   "EXACT_SOURCE_DEFINITION": 4,
+   "NAME_OR_ALIAS_AMBIGUITY": 4,
+   "DEPENDENT_SOURCE_ONLY": 10,
+   "CONDITION_AMBIGUITY": 1,
+   "UNVERIFIED_FORMATION_IDENTITY": 3
+  },
+  "byClassification": {
+   "CODEX_HANDOFF": 8,
+   "RESEARCH_FURTHER": 6,
+   "COMPLETE_NOW": 17,
+   "EXPERT_VERIFICATION_REQUIRED": 8
+  }
+ }
+}

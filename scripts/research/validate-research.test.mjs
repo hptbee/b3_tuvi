@@ -1,0 +1,220 @@
+// Regression tests for the research CI. Real research files are only read. Every corruption is applied to an
+// in-memory copy, a stub, an injected fake git, or a temporary file outside the repository.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {
+  validateResearch, checkFrozen, checkManifestChanges, checkScopeCoverage, trustFromBase, resolvePolicy, resolveRange,
+  checkOverrides, applyOverrides, checkIndex, checkRefreshPin, checkRecords, checkComparisonEndpoints, checkClaims,
+  packetsToValidate, packetCommands, runPacketCommands, fileHashes, bufferHashes,
+} from './validate-research.mjs';
+import { buildIndex } from '../../docs/knowledge/research/knowledge-first-batch-35/refresh-index.mjs';
+import { checkEmbeddedSpans } from '../../docs/knowledge/research/knowledge-first-batch-18/validate.mjs';
+import { validateStatuses } from '../../docs/knowledge/research/knowledge-first-batch-7/validate.mjs';
+import { requiresBrowser } from '../../.github/scripts/browser-test-scope.mjs';
+
+const R = 'docs/knowledge/research';
+const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+const cfg = read('scripts/research/research-ci.config.json');
+const index = read(`${R}/KNOWLEDGE_RECORD_INDEX.json`);
+const loaded = index.recordFiles.flatMap((file) => read(file).records.map((record) => ({ file, record })));
+const sources = read('docs/knowledge/sources.json');
+const comparisons = index.recordFiles.flatMap((f) => { const p = f.replace('knowledge-records.json', 'comparisons.json'); return fs.existsSync(p) ? read(p).comparisons : []; });
+const recordsOnly = loaded.map((x) => x.record);
+const clone = (x) => structuredClone(x);
+const nonEmptyOnDisk = fs.readdirSync(R).map((d) => `${R}/${d}/knowledge-records.json`).filter((f) => fs.existsSync(f) && read(f).records.length);
+const H = (s) => bufferHashes(Buffer.from(s))[0];
+
+// Fake git: `files` maps path -> content at the base commit.
+const fakeGit = (files, extra = {}) => ({
+  lsTree: (_sha, prefixes) => Object.keys(files).filter((f) => prefixes.some((p) => f === p || f.startsWith(`${p}/`))),
+  show: (_sha, p) => (p in files ? Buffer.from(files[p]) : null),
+  ...extra,
+});
+
+test('valid current research state passes against the real base (core checks, no packet execution)', async () => {
+  const { problems } = await validateResearch({ runPackets: false, env: { RESEARCH_CI_BASE: '7f2731e9a407da371bb8bec67695918bdcb74e39' }, log: () => {} });
+  assert.deepEqual(problems, []);
+});
+
+// --- attacks on the history trust root ---
+test('a NEW evidence.json cannot legitimise a modified frozen file (trust is read from base only)', () => {
+  const base = { [`${R}/b1/evidence.json`]: JSON.stringify({ historicalSnapshots: { 'docs/knowledge/sources.json': 'h-old' } }) };
+  const { trust } = trustFromBase({ base: 'b', git: fakeGit(base), researchRoot: R, manifestPath: 'm.json' });
+  // The working tree additionally contains R/evil/evidence.json claiming 'h-new'; it is not consulted.
+  assert.deepEqual([...trust.get('docs/knowledge/sources.json')], ['h-old']);
+  assert.ok(checkFrozen(trust, [], ['docs/knowledge'], () => ['h-new'], () => true).some((p) => p.includes('modified')));
+});
+
+test('an unparseable evidence.json at base is reported, not skipped', () => {
+  const { problems } = trustFromBase({ base: 'b', git: fakeGit({ [`${R}/b1/evidence.json`]: '{oops' }), researchRoot: R, manifestPath: 'm.json' });
+  assert.ok(problems.some((p) => p.startsWith('Unparseable evidence.json')));
+});
+
+test('a manifest ADDITION for a path that existed at base must equal its base content', () => {
+  const git = fakeGit({ 'docs/knowledge/sources.json': 'original' });
+  const bad = checkManifestChanges({ baseManifest: {}, headManifest: { 'docs/knowledge/sources.json': H('modified') }, base: 'b', git });
+  assert.ok(bad.problems.some((p) => p.includes('does not match base content')));
+  const good = checkManifestChanges({ baseManifest: {}, headManifest: { 'docs/knowledge/sources.json': H('original'), [`${R}/new/x.md`]: H('x') }, base: 'b', git });
+  assert.deepEqual(good.problems, []);
+  assert.equal(good.accepted.size, 2);
+});
+
+test('manifest entries may not be rewritten or removed', () => {
+  const git = fakeGit({});
+  assert.ok(checkManifestChanges({ baseManifest: { a: '1' }, headManifest: { a: '9' }, base: 'b', git }).problems.some((p) => p.includes('rewritten')));
+  assert.ok(checkManifestChanges({ baseManifest: { a: '1' }, headManifest: {}, base: 'b', git }).problems.some((p) => p.includes('removed')));
+});
+
+test('only frozenScope is enforced: backend or process files in old snapshots do not block product work', () => {
+  const entries = new Map([['backend/src/knowledge/interpretationBinding.js', new Set(['h'])], ['docs/knowledge/sources.json', new Set(['h'])]]);
+  const problems = checkFrozen(entries, [], cfg.frozenScope, () => ['changed'], () => true);
+  assert.equal(problems.length, 1);
+  assert.ok(problems[0].includes('docs/knowledge/sources.json'));
+});
+
+test('every base file inside frozenScope must be frozen', () => {
+  const trust = new Map([[`${R}/a.md`, new Set(['h'])]]);
+  assert.deepEqual(checkScopeCoverage([`${R}/a.md`, `${R}/b.md`], trust, []), [`Research file in frozen scope has no frozen hash: ${R}/b.md`]);
+});
+
+test('unauthorized modification or deletion of historical research is reported, and the real file passes', () => {
+  const file = `${R}/knowledge-first-batch-19/knowledge-records.json`;
+  const entries = new Map([[file, new Set(['a'.repeat(64)])]]);
+  assert.ok(checkFrozen(entries, [], cfg.frozenScope, () => ['b'.repeat(64)]).some((p) => p.startsWith('Frozen research file modified')));
+  assert.ok(checkFrozen(entries, [], cfg.frozenScope, undefined, () => false).some((p) => p.startsWith('Frozen research file deleted')));
+  assert.deepEqual(checkFrozen(new Map([[file, new Set(fileHashes(file))]]), [], cfg.frozenScope), []);
+});
+
+test('frozen hashes accept a CRLF checkout of an LF-committed text file', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'research-ci-'));
+  const lf = path.join(dir, 'lf.txt'), crlf = path.join(dir, 'crlf.txt');
+  fs.writeFileSync(lf, 'a\nb\n'); fs.writeFileSync(crlf, 'a\r\nb\r\n');
+  assert.deepEqual(checkFrozen(new Map([[crlf, new Set([fileHashes(lf)[0]])]]), [], [dir]), []);
+});
+
+// --- policy ---
+test('undeclared loosening of the CI policy is rejected and the base value stays in force', () => {
+  const head = { ...clone(cfg), policyChanges: [], mutablePaths: [...cfg.mutablePaths, 'docs/knowledge/sources.json'] };
+  const r = resolvePolicy(cfg, head);
+  assert.ok(r.problems.some((p) => p.includes('mutablePaths')));
+  assert.deepEqual(r.policy.mutablePaths, cfg.mutablePaths);
+  for (const mutate of [(c) => { c.metricFloors.contextualCells = 1; }, (c) => { c.reuse.refreshIndex = 'evil.mjs'; },
+    (c) => { c.frozenOverrides = { 'docs/knowledge/sources.json': { sha256: 'a'.repeat(64), reason: 'x', authorizedBy: 'y' } }; },
+    (c) => { c.claimPins.claims[0].invariants.releasePermission = 'public'; }, (c) => { c.frozenScope = c.frozenScope.slice(1); }]) {
+    const h = clone(cfg); h.policyChanges = []; mutate(h); assert.ok(resolvePolicy(cfg, h).problems.length > 0);
+  }
+});
+
+test('declared loosening is accepted and reported; tightening needs no declaration', () => {
+  const h = { ...clone(cfg), latestDispositions: { ...cfg.latestDispositions, sequence: 38 }, policyChanges: [{ key: 'latestDispositions', reason: 'New batch 38 carry-forward', authorizedBy: 'research lead' }] };
+  const r = resolvePolicy(cfg, h);
+  assert.deepEqual(r.problems, []);
+  assert.equal(r.changes[0].declared, true);
+  const t = clone(cfg); t.metricFloors.contextualCells += 1;
+  assert.deepEqual(resolvePolicy(cfg, t).problems, []);
+});
+
+test('frozen overrides need a hash, a reason and an authorization', () => {
+  const file = `${R}/knowledge-first-batch-19/knowledge-records.json`;
+  assert.ok(checkOverrides({ [file]: { sha256: 'a'.repeat(64) } }).length > 0);
+  const ok = { [file]: { sha256: 'b'.repeat(64), reason: 'Separately authorised update', authorizedBy: 'owner' } };
+  assert.deepEqual(checkOverrides(ok), []);
+  const entries = new Map([[file, new Set(['a'.repeat(64)])]]); applyOverrides(entries, ok);
+  assert.deepEqual(checkFrozen(entries, [], cfg.frozenScope, () => ['b'.repeat(64)]), []);
+});
+
+// --- change range ---
+test('change range: pull_request diffs against the merge-base; push from a new branch; dispatch; invalid input', () => {
+  const calls = [];
+  const git = { mergeBase: (a, b) => { calls.push([a, b]); return 'c'.repeat(40); }, diffNames: (a, b) => [`${a.slice(0, 1)}..${b?.slice(0, 1)}`], untracked: () => [] };
+  const pr = resolveRange({ GITHUB_EVENT_NAME: 'pull_request', GITHUB_EVENT_PATH: 'e' }, git, () => ({ pull_request: { base: { sha: 'a'.repeat(40) }, head: { sha: 'b'.repeat(40) } } }));
+  assert.equal(pr.base, 'c'.repeat(40)); assert.deepEqual(pr.paths, ['c..b']);
+  const nb = resolveRange({ GITHUB_EVENT_NAME: 'push', GITHUB_EVENT_PATH: 'e' }, git, () => ({ before: '0'.repeat(40), after: 'b'.repeat(40), repository: { default_branch: 'main' } }));
+  assert.equal(calls.at(-1)[0], 'refs/remotes/origin/main'); assert.equal(nb.base, 'c'.repeat(40));
+  const del = resolveRange({ GITHUB_EVENT_NAME: 'push', GITHUB_EVENT_PATH: 'e' }, git, () => ({ before: 'a'.repeat(40), after: '0'.repeat(40) }));
+  assert.deepEqual(del.paths, []);
+  assert.equal(resolveRange({ GITHUB_EVENT_NAME: 'workflow_dispatch' }, git).base, 'c'.repeat(40));
+  assert.throws(() => resolveRange({ GITHUB_EVENT_NAME: 'pull_request', GITHUB_EVENT_PATH: 'e' }, git, () => ({ pull_request: { base: { sha: 'x' }, head: { sha: 'y' } } })));
+});
+
+// --- canonical index ---
+test('stale canonical index is reported', () => {
+  const stale = clone(index); stale.metrics.contextualCells -= 1;
+  assert.ok(checkIndex(stale, buildIndex(loaded, index), nonEmptyOnDisk, cfg.metricFloors).some((p) => p.startsWith('Canonical index is stale')));
+});
+
+test('rollback to an older valid snapshot is reported (record files scanned from disk, as in production)', () => {
+  const older = read(`${R}/knowledge-first-batch-34/index-snapshot.json`);
+  const olderLoaded = older.recordFiles.flatMap((file) => read(file).records.map((record) => ({ file, record })));
+  const problems = checkIndex(older, buildIndex(olderLoaded, older), nonEmptyOnDisk, cfg.metricFloors);
+  assert.ok(problems.some((p) => p.startsWith('Non-empty record file missing')));
+  assert.ok(problems.some((p) => p.includes('below floor')));
+});
+
+test('a repointed refresh tool is reported', () => {
+  assert.deepEqual(checkRefreshPin(index, cfg), []);
+  assert.equal(checkRefreshPin({ ...index, refreshToolRef: 'permissive.mjs' }, cfg).length, 1);
+});
+
+// --- records, comparisons, claims ---
+test('missing evidence reference, duplicate ID, broken locator and unknown source are reported', () => {
+  const a = clone(loaded); a[10].record.evidenceRef = `${R}/does-not-exist/evidence.json`;
+  assert.ok(checkRecords(a, sources, {}).some((p) => p.startsWith('Missing evidenceRef')));
+  const b = clone(loaded); b.push({ file: 'synthetic.json', record: clone(b[0].record) });
+  assert.ok(checkRecords(b, sources, {}).some((p) => p.startsWith('Duplicate record ID')));
+  const c = clone(loaded); const t = c.find((x) => x.record.sourceReferences?.some((s) => s.location?.sha256));
+  t.record.sourceReferences.find((s) => s.location?.sha256).location.sha256 = '0'.repeat(64);
+  assert.ok(checkRecords(c, sources, { spanCheck: checkEmbeddedSpans }).some((p) => p.startsWith('Broken source locator')));
+  const d = clone(loaded); d[5].record.sourceReferences[0].sourceId = 'invented-source';
+  assert.ok(checkRecords(d, sources, {}).some((p) => p.startsWith('Unknown sourceId')));
+});
+
+test('status contract applies from its introducing batch only', () => {
+  assert.deepEqual(checkRecords(loaded, sources, { statusCheck: validateStatuses, statusFromBatch: cfg.statusContractFromBatch }), []);
+  assert.ok(checkRecords(loaded, sources, { statusCheck: validateStatuses, statusFromBatch: 2 }).some((p) => p.startsWith('Status contract violated')));
+});
+
+test('incorrect comparison endpoints are reported in both directions', () => {
+  const c = clone(comparisons); c[0].recordIds = ['KRB-NOT-A-RECORD'];
+  assert.ok(checkComparisonEndpoints(recordsOnly, c).some((p) => p.includes('unknown record')));
+  const r = clone(recordsOnly); r.find((x) => x.comparisonIds?.length).comparisonIds.push('NOT-A-COMPARISON');
+  assert.ok(checkComparisonEndpoints(r, comparisons).some((p) => p.includes('unknown comparison')));
+});
+
+test('unauthorized modification to approved claims, decisions or spans is reported', () => {
+  const doc = read(cfg.claimPins.registry.file);
+  assert.deepEqual(checkClaims(doc, cfg.claimPins), []);
+  const a = clone(doc); a.claims[3].approvedForInterpretation = false;
+  assert.ok(checkClaims(a, cfg.claimPins).some((p) => p.includes('approvedForInterpretation changed')));
+  const b = clone(doc); b.claims[0].approvedWording += ' (edited)';
+  assert.ok(checkClaims(b, cfg.claimPins).some((p) => p.includes('approvedWording changed')));
+  const c = clone(doc); c.claims.pop();
+  assert.ok(checkClaims(c, cfg.claimPins).some((p) => p.includes('Claim count')));
+  const decision = cfg.claimPins.claims[0].decision.file;
+  assert.ok(checkClaims(doc, cfg.claimPins, (f) => (f === decision ? ['0'.repeat(64)] : fileHashes(f))).some((p) => p.includes('Claim decision modified')));
+  const span = cfg.claimPins.claims[1].span.file;
+  assert.ok(checkClaims(doc, cfg.claimPins, (f) => (f === span ? ['0'.repeat(64)] : fileHashes(f))).some((p) => p.includes('Claim source span modified')));
+});
+
+// --- packet selection and execution ---
+test('research-only change: its packet is selected and browser E2E is not', () => {
+  const changed = [`${R}/new-packet/README.md`, `${R}/new-packet/validate.mjs`, 'docs/README.md'];
+  assert.deepEqual(packetsToValidate(changed, R), [`${R}/new-packet`]);
+  assert.equal(requiresBrowser(changed), false);
+});
+
+test('code-only change: no packet validators selected (core research checks still run)', () => {
+  assert.deepEqual(packetsToValidate(['backend/src/engine/lunar.js', 'frontend/src/App.jsx'], R), []);
+});
+
+test('a packet validator runs together with its own tests, and a failure propagates', () => {
+  const flat = packetCommands(`${R}/evidence-integration`).map(([, a]) => a.join(' '));
+  assert.ok(flat.some((x) => x.endsWith('validate-checkpoint1.mjs')));
+  assert.ok(flat.includes(`--test ${R}/evidence-integration/validate-checkpoint1.test.mjs`));
+  const r = runPacketCommands([['node', ['x/validate.mjs']], ['node', ['--test', 'x/a.test.mjs']]], (c, a) => { if (a[0] === '--test') { const e = new Error('fail'); e.stderr = 'not ok 1'; throw e; } });
+  assert.equal(r.problems.length, 1);
+  assert.ok(r.problems[0].includes('not ok 1'));
+});

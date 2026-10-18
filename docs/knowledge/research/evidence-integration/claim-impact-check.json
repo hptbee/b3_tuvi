@@ -1,0 +1,286 @@
+{
+ "purpose": "Research-only claim impact check. No claim, wording, predicate, approval, binding or release field changed.",
+ "registrySha256LF": "3b3f4587a8850c44b57953a783f404663bdd429aaa5fc75e518241e614ec4b7d",
+ "registryEqualsBatch34Pin": true,
+ "count": 14,
+ "predicatesAffected": 0,
+ "reReviewRecommended": [
+  "interp-quanshu-phuc-co-cu-host"
+ ],
+ "claims": [
+  {
+   "claimId": "interp-tu-phu-dong-cung-giap-menh",
+   "approvedSourceId": "thai-thu-lang-tan-bien",
+   "approvedEditionId": "tan-bien-retypeset-277-cover-1956",
+   "faithfulToPinnedSource": true,
+   "spanSha256LF": "107476e3995c1079965e52f718cd90696e226a9dcab0ca27b43d1c0f4b6b559b",
+   "decisionSha256LF": "0eb63c851dde5aae142a521d477c5f519500f5e7cd0206db5a49857c63fd1c62",
+   "approvedForInterpretation": true,
+   "releasePermission": "withheld",
+   "expertVerified": false,
+   "otherWitnessVariant": null,
+   "changeApplied": false,
+   "otherWitnessComparison": {
+    "status": "W1_NOT_APPLICABLE",
+    "note": "Bound to Tân Biên Phú Giải 57; no W1 equivalent."
+   }
+  },
+  {
+   "claimId": "interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+   "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+   "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+   "faithfulToPinnedSource": true,
+   "spanSha256LF": "e1775da2696c9c9069a6f6229b7bb606bfebad004c9e41dc38bab1eb6928599c",
+   "decisionSha256LF": "f9bc08dc182d95d524af215b8630ba4a2f011ce9da774e126cb5491947edcf74",
+   "approvedForInterpretation": true,
+   "releasePermission": "withheld",
+   "expertVerified": false,
+   "otherWitnessVariant": null,
+   "changeApplied": false,
+   "otherWitnessComparison": {
+    "status": "AGREEMENT_REPORTED_NOT_REVERIFIED",
+    "note": "PR #78 reported agreement on the quoted spans from an overview read; not re-read in this run."
+   }
+  },
+  {
+   "claimId": "interp-quanshu-phuc-duc-dong-luong-host",
+   "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+   "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+   "faithfulToPinnedSource": true,
+   "spanSha256LF": "d0ef3ada30bc2f7c5a9ec33e3d94ad295a05ba621db929c8812b11cffe711798",
+   "decisionSha256LF": "5c3b27092cb303cbddd0963dfb1d61ae081c3cc7c0005bf2555de86d74452d21",
+   "approvedForInterpretation": true,
+   "releasePermission": "withheld",
+   "expertVerified": false,
+   "otherWitnessVariant": null,
+   "changeApplied": false,
+   "otherWitnessComparison": {
+    "status": "AGREEMENT_REPORTED_NOT_REVERIFIED",
+    "note": "PR #78 reported agreement on the quoted spans from an overview read; not re-read in this run."
+   }
+  },
+  {
+   "claimId": "interp-quanshu-quan-loc-co-cu-dau-host",
+   "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+   "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+   "faithfulToPinnedSource": true,
+   "spanSha256LF": "fbc4fea90b59869622d5fc3a06dd1ecdbb69060d3d7226135cb0af4d23f60f77",
+   "decisionSha256LF": "b4e8014c425c0716cc6d4b20e614301c28d23d544ff1c0f4a58e548436e8a99b",
+   "approvedForInterpretation": true,
+   "releasePermission": "withheld",
+   "expertVerified": false,
+   "otherWitnessVariant": {
+    "region": "W1-R34 (冊2 f.20, column 2; single AI read in this run) and PR #78 overview",
+    "variant": "W1 …更不美退官卸職 against the pinned span tail …更不美，退宮卸職 (官/宮 differ only in the lower component; needs a human re-read)",
+    "clauseUsedByWording": false,
+    "predicateAffected": false,
+    "impact": "In the adverse tail, which the approved wording does not use. Batch 34 had already listed this as a reported, unverified variant.",
+    "reReview": "NOT_REQUIRED (note for any future Source Review)"
+   },
+   "changeApplied": false
+  },
+  {
+   "claimId": "interp-quanshu-phuc-co-cu-host",
+   "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+   "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+   "faithfulToPinnedSource": true,
+   "spanSha256LF": "ecab3739a743b233911914a43ef297847c2328b60254bddbed4e69c559f7b186",
+   "decisionSha256LF": "c2258755e4caec5ecb7ebfd5d46c72c8a40aa01d6f1c0b5d3f7151570251d9f3",
+   "approvedForInterpretation": true,
+   "releasePermission": "withheld",
+   "expertVerified": false,
+   "otherWitnessVariant": {
+    "region": "W1-R28, W1-R33 (+ n152/n153 blind)",
+    "variant": "W1 天機 entry 巨門勞力欠安 (no 同) against anchor 巨門同勞力欠安; W1 巨門 entry 天機同心忙不安 (agrees); W1 巨門 tail 加羊陀火鈴空刼多憂 against anchor 加羊陀火鈴空劫生平多憂 (no 生平)",
+    "clauseUsedByWording": true,
+    "predicateAffected": false,
+    "impact": "The wording quotes 勞力欠安 and 心忙不安. The same_palace(Cơ, Cự) relation stays explicit in W1 through the reciprocal 天機同. Only the 天機-entry marker differs. The 生平 tail is in an unevaluated clause.",
+    "reReview": "RECOMMENDED_LOW_PRIORITY (record both anchor variants; human glyph confirmation)"
+   },
+   "changeApplied": false
+  },
+  {
+   "claimId": "interp-quanshu-tai-tuvi-pha-quan-host",
+   "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+   "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+   "faithfulToPinnedSource": true,
+   "spanSha256LF": "97c498dbad297a90345a1817af3c8ec19d8793ec67fb1802f88972123efc5df5",
+   "decisionSha256LF": "85fafd2b78e75dd8f2e82ca2ebdc8d9c081732749e32aefcc1368fdb071b89a1",
+   "approvedForInterpretation": true,
+   "releasePermission": "withheld",
+   "expertVerified": false,
+   "otherWitnessVariant": null,
+   "changeApplied": false,
+   "otherWitnessComparison": {
+    "status": "AGREEMENT_REPORTED_NOT_REVERIFIED",
+    "note": "PR #78 reported agreement on the quoted spans from an overview read; not re-read in this run."
+   }
+  },
+  {
+   "claimId": "interp-quanshu-quan-co-cu-mao-host",
+   "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+   "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+   "faithfulToPinnedSource": true,
+   "spanSha256LF": "ae7aec7a8cb175d88b956f6562e7ccc138b45c65268c7bd0f7a7aba5a0966443",
+   "decisionSha256LF": "fe33bcc6d3e7544f3d3fb7e8b56bcc34aa2c25fb711f688f81b194f4320e25b2",
+   "approvedForInterpretation": true,
+   "releasePermission": "withheld",
+   "expertVerified": false,
+   "otherWitnessVariant": {
+    "region": "W1-R34 (冊2 f.20, column 2; single AI read in this run) and PR #78 overview",
+    "variant": "W1 …更不美退官卸職 against the pinned span tail …更不美，退宮卸職 (官/宮 differ only in the lower component; needs a human re-read)",
+    "clauseUsedByWording": false,
+    "predicateAffected": false,
+    "impact": "In the adverse tail, which the approved wording does not use. Batch 34 had already listed this as a reported, unverified variant.",
+    "reReview": "NOT_REQUIRED (note for any future Source Review)"
+   },
+   "changeApplied": false
+  },
+  {
+   "claimId": "interp-quanshu-thien-di-thien-luong-host",
+   "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+   "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+   "faithfulToPinnedSource": true,
+   "spanSha256LF": "dd94a7c808ecefcfe95c66fd8f6c3ec2e6b61a6bb23f604a56a4b9e64be8b217",
+   "decisionSha256LF": "101a52b3a7d25c3d76a8c5797efbf520d2bb52f993a333ae079fe0df64d0020a",
+   "approvedForInterpretation": true,
+   "releasePermission": "withheld",
+   "expertVerified": false,
+   "otherWitnessVariant": null,
+   "changeApplied": false,
+   "otherWitnessComparison": {
+    "status": "AGREEMENT_REPORTED_NOT_REVERIFIED",
+    "note": "PR #78 reported agreement on the quoted spans from an overview read; not re-read in this run."
+   }
+  },
+  {
+   "claimId": "interp-quanshu-no-boc-thien-luong-host",
+   "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+   "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+   "faithfulToPinnedSource": true,
+   "spanSha256LF": "525f6d99ce9ea7241944b550fe9587f318eaad1e32c4d24bca43bc6380549989",
+   "decisionSha256LF": "925cc96225d1e696af5e86ffc2fffb9704eaf65782fe0550174ea5ad79157339",
+   "approvedForInterpretation": true,
+   "releasePermission": "withheld",
+   "expertVerified": false,
+   "otherWitnessVariant": null,
+   "changeApplied": false,
+   "otherWitnessComparison": {
+    "status": "AGREEMENT_REPORTED_NOT_REVERIFIED",
+    "note": "PR #78 reported agreement on the quoted spans from an overview read; not re-read in this run."
+   }
+  },
+  {
+   "claimId": "interp-quanshu-thien-di-cu-mon-host",
+   "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+   "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+   "faithfulToPinnedSource": true,
+   "spanSha256LF": "07a3061d21a4bbc92d6d0f06d8915ea3a6a52b87f1a74d7f5a537ff04dd7bce7",
+   "decisionSha256LF": "39e78665d19b1972100f89a2fdf58d15c09adfc7f21a2057ec0e24a2473c5cde",
+   "approvedForInterpretation": true,
+   "releasePermission": "withheld",
+   "expertVerified": false,
+   "otherWitnessVariant": null,
+   "changeApplied": false,
+   "otherWitnessComparison": {
+    "status": "AGREEMENT_REPORTED_NOT_REVERIFIED",
+    "note": "PR #78 reported agreement on the quoted spans from an overview read; not re-read in this run."
+   }
+  },
+  {
+   "claimId": "interp-quanshu-dien-trach-thien-co-host",
+   "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+   "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+   "faithfulToPinnedSource": true,
+   "spanSha256LF": "4aeb0c94263499259240be3230a90c6aa9227135c49131029c638d834fadecdd",
+   "decisionSha256LF": "b08d54e14a52d2f17682b1ca4d1303aeea2424e196a30460ad3df892c27ffd04",
+   "approvedForInterpretation": true,
+   "releasePermission": "withheld",
+   "expertVerified": false,
+   "otherWitnessVariant": {
+    "region": "W1-R27 (+ n150 blind)",
+    "variant": "W1 有田園 against pinned anchor 有田莊",
+    "clauseUsedByWording": false,
+    "predicateAffected": false,
+    "impact": "Lexical; in the 巨門 branch, which the wording does not synthesise.",
+    "reReview": "NOT_REQUIRED"
+   },
+   "changeApplied": false
+  },
+  {
+   "claimId": "interp-quanshu-huynh-de-tu-vi-host",
+   "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+   "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+   "faithfulToPinnedSource": true,
+   "spanSha256LF": "fe1d0cd0683232fa5ab9bf3cfd9e81608314f94f9195e673bce0622ee8183e5a",
+   "decisionSha256LF": "1eaca4ce00456fdf0fdd9a1076718402d13804091fb9640c47f31b08ee417795",
+   "approvedForInterpretation": true,
+   "releasePermission": "withheld",
+   "expertVerified": false,
+   "otherWitnessVariant": null,
+   "changeApplied": false,
+   "otherWitnessComparison": {
+    "status": "AGREEMENT_REPORTED_NOT_REVERIFIED",
+    "note": "PR #78 reported agreement on the quoted spans from an overview read; not re-read in this run."
+   }
+  },
+  {
+   "claimId": "interp-quanshu-phu-the-thien-luong-host",
+   "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+   "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+   "faithfulToPinnedSource": true,
+   "spanSha256LF": "c241087fa39c77a40db731dec371f0e141a00c79c80652ce877fd560baa41aed",
+   "decisionSha256LF": "94951881f7d6456fea3a288c2469c0d3bbc92311b6f59ac1059a4148a0e2912c",
+   "approvedForInterpretation": true,
+   "releasePermission": "withheld",
+   "expertVerified": false,
+   "otherWitnessVariant": {
+    "region": "W1-R21 (+ n134 blind)",
+    "variant": "W1 天同〻氣 (one or two repetition marks; no 和) and 終不和順 against pinned anchors 天同同和氣 and 朵不和順",
+    "clauseUsedByWording": false,
+    "predicateAffected": false,
+    "impact": "Both variants are in branches the wording declares unevaluated. W1 supplies 終 for the anomalous 朵.",
+    "reReview": "NOT_REQUIRED (record the alternative reading)"
+   },
+   "changeApplied": false
+  },
+  {
+   "claimId": "interp-quanshu-phu-the-thien-tuong-host",
+   "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+   "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+   "faithfulToPinnedSource": true,
+   "spanSha256LF": "37ecb598f32da2f117340fa258b14e6c262a6004079f7b42e38b80e52e0fca73",
+   "decisionSha256LF": "9e35b3eb8e8419afa1318c4274a750b6f1c311d52f92cc31cd875af8357d35ed",
+   "approvedForInterpretation": true,
+   "releasePermission": "withheld",
+   "expertVerified": false,
+   "otherWitnessVariant": {
+    "region": "W1-R21 (+ n133/n134 blind)",
+    "variant": "W1 …加羊陀火鈴空劫也尅 against pinned anchor 加羊陀火鈴空劫刑克",
+    "clauseUsedByWording": false,
+    "predicateAffected": false,
+    "impact": "Variant lies in a tail the approved wording declares unevaluated. Adverse sense preserved; 刑 absent in W1.",
+    "reReview": "NOT_REQUIRED (note for any future Source Review)",
+    "readerNote": "The second blind pass could not decide from layout alone whether the n134 column continues 天相; a page turn intervenes. The pinned W2 text runs on continuously."
+   },
+   "changeApplied": false
+  }
+ ],
+ "claimsWithVariantNotes": [
+  "interp-quanshu-quan-loc-co-cu-dau-host",
+  "interp-quanshu-phuc-co-cu-host",
+  "interp-quanshu-quan-co-cu-mao-host",
+  "interp-quanshu-dien-trach-thien-co-host",
+  "interp-quanshu-phu-the-thien-luong-host",
+  "interp-quanshu-phu-the-thien-tuong-host"
+ ],
+ "additionalRegions": [
+  {
+   "regionId": "W1-R34",
+   "url": "https://www.digital.archives.go.jp/content/item/da12/C102812193200/iiif/M2019050811103949308_0020.jp2/4880,880,330,3320/full/0/default.jpg",
+   "sha256": "44428cfb550f2679333412448944c1f99845103acf88c4e79aa5e44b7277afc9",
+   "content": "冊2 f.20 column 2: 羊陀火鈴空劫更不美退官卸職",
+   "reader": "single AI read (integrator), this run"
+  }
+ ]
+}
