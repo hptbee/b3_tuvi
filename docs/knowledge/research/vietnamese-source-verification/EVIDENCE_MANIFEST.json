@@ -1,0 +1,166 @@
+{
+ "packet": "vietnamese-source-verification",
+ "accessedAt": "2026-10-18",
+ "baseline": "f587914478388950638c21e6bb1b20e2161d7244",
+ "note": "Local research copies were read only; no book bodies or images are stored in B3. Hashes identify the artifacts read.",
+ "artifacts": [
+  {
+   "id": "W1",
+   "kind": "iiif_image_regions",
+   "ref": "docs/knowledge/research/independent-source-research-claude/witness-image-manifest.json",
+   "use": "31 regions from the prior packet; re-read blind (see VALIDATION.md)"
+  },
+  {
+   "id": "W1-R32",
+   "kind": "iiif_image_region",
+   "holding": "National Archives of Japan, 內閣文庫 子060-0001, 冊2 frame 12",
+   "content": "疾厄 天機 entry: 天機襁褓多災陷地頭面破相巨門同血氣疾天梁同下部 | 疾",
+   "url": "https://www.digital.archives.go.jp/content/item/da12/C102812192400/iiif/M2019050811103949308_0012.jp2/1020,880,380,3320/full/0/default.jpg",
+   "sha256": "9e41193e38eedfa7b57b11cb8c1f85905eaa8bf9767241ae2dbc047e60a1ae8e",
+   "readStatus": "single AI read; Batch 6 S140 (same copy) reads 繈褓 where this read has 襁褓"
+  },
+  {
+   "id": "W1-R33",
+   "kind": "iiif_image_region",
+   "holding": "National Archives of Japan, 內閣文庫 子060-0001, 冊2 frame 25",
+   "content": "福德 巨門 entry: 巨門勞力不安太陽同有憂有喜天機同心忙不安天同同",
+   "url": "https://www.digital.archives.go.jp/content/item/da12/C102812193700/iiif/M2019050811103949308_0025.jp2/4420,880,340,3320/full/0/default.jpg",
+   "sha256": "609e079d3c4270af4f830939b7c9afb9bc2cbe6eee06d19d2e690be040de0628",
+   "readStatus": "single AI read"
+  },
+  {
+   "id": "W1-IA",
+   "kind": "prior_B3_witness_same_physical_copy",
+   "ref": "docs/knowledge/research/knowledge-first-batch-6/scan-collation.json",
+   "url": "https://archive.org/details/20260506_20260506_1217",
+   "use": "Batch 6 S140/S147 readings agree with W1 at the same leaves"
+  },
+  {
+   "id": "W2",
+   "kind": "digital_transcription",
+   "edition": "iztro-juan2-2f00e2ab0c80 (B3 registry) + https://zh.wikisource.org/w/index.php?title=紫微斗數全書/卷二&oldid=1963110"
+  },
+  {
+   "id": "V1",
+   "kind": "pdf",
+   "title": "Tử Vi Đẩu Số Toàn Thư — Vũ Tài Lục dịch và bình chú",
+   "url": "https://file.docsach.edu.vn/pdf/tu-vi-dau-so-toan-thu-1772701327.pdf",
+   "landing": "https://docsach.edu.vn/sach/tu-vi-dau-so-toan-thu.html",
+   "sha256": "38ca2325340ff7cf55e1165edc07d1fc1d64c83f69bd0c89a27d08f6e122641b",
+   "pages": 170,
+   "textEncoding": "VNI-Windows (converted for reading)",
+   "pagesCited": [
+    1,
+    2,
+    14,
+    15,
+    27,
+    28,
+    56,
+    78,
+    79,
+    82,
+    83,
+    84,
+    88,
+    89,
+    90,
+    100,
+    154
+   ],
+   "publisherOnTitlePage": "NGÂN – HÀ THƯ – XÃ XUẤT – BẢN"
+  },
+  {
+   "id": "V2",
+   "kind": "google_books_preview",
+   "title": "Tử Vi Đẩu Số Toàn Thư (NXB Thời Đại, 600 tr., dịch Đan Long)",
+   "url": "https://books.google.com/books?id=1hHYEAAAQBAJ",
+   "verbatimMatchQuery": "\"phương nghi\" (6 results; all six snippet texts occur verbatim in V1)",
+   "verbatimSnippetsMatchedInV1": [
+    "Thiên Riêu đi cặp với các bại tinh, được gọi là nhân giao tảo khí (?) — V1 p.56",
+    "Nữ hạn Tham Lang sự bất lương … Cát diệu tam phương khả miễu tai — V1 p.100 (V1 typo \"miễu\")",
+    "Thái Dương chính chiếu vào cung Thân của đàn bà … — V1 nữ mệnh section",
+    "Thật thà đứng đắn là làng Đồng Lương … — V1 phú",
+    "36. Dương nhẫn Hỏa Tinh uy quyền xuất chúng — V1 numbered list",
+    "41. Phá Liêm ngộ Hỏa tử nghiệp vô nghi — V1 p.154"
+   ],
+   "hitCountOnlyQueries": [
+    "\"cùng Thái Âm hãm địa rất xấu\" (1 hit)",
+    "\"cẩn thận sẽ bị cháy nhà\" (1 hit)",
+    "\"kiến Dương Đà Hỏa Linh\" (2 hits; snippets were not the Quan Lộc passage)",
+    "\"Trúc Lâm\" (1 hit; snippet not displayed)"
+   ],
+   "limit": "Snippets only; V2 is 600 tr. against V1 170 pp.; content beyond the sampled passages is unknown."
+  },
+  {
+   "id": "T1",
+   "kind": "pdf",
+   "title": "Tử Vi Đẩu Số Tân Biên — Vân Đằng Thái Thứ Lang (cover SÀI GÒN - 1956, re-typeset)",
+   "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+   "registryEditionId": "tan-bien-retypeset-277-cover-1956",
+   "sha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+   "sha256MatchesRegistry": true,
+   "pages": 277,
+   "pagesCited": [
+    2,
+    3,
+    62,
+    74,
+    150,
+    151,
+    153,
+    158,
+    159,
+    160,
+    183,
+    184,
+    208,
+    210,
+    211,
+    212,
+    213
+   ]
+  },
+  {
+   "id": "H1",
+   "kind": "web_page",
+   "title": "Tử vi hàm số - Nguyễn Phát Lộc",
+   "url": "https://tuvi.xemtuong.net/show.php?id=tu_vi_ham_so",
+   "sha256OfHtml": "341752ded9e85a7056e6c7d9f399d791cf201fae78494775166bc6c6d0e78a85",
+   "locators": [
+    "THIÊN CƠ › 2. tướng mạo (Thứ Lang cho rằng…)",
+    "THIÊN CƠ › 3. Ý NGHĨA BỆNH LÝ (Cự Lương đồng cung: bệnh ở hạ bộ)",
+    "THIÊN CƠ › h) Ở ĐIỀN (Cự Nguyệt ở Thân)",
+    "THIÊN CƠ › i) Ở PHÚC (Cự Lương đồng cung hay Cơ Nguyệt tại Thân)"
+   ]
+  },
+  {
+   "id": "STRUCT",
+   "kind": "reproducible_script",
+   "ref": "docs/knowledge/research/vietnamese-source-verification/structural-colocation.mjs",
+   "result": "74,064 charts. Same-palace NEVER: Đồng+Dương, Cự+Lương, Cự+Âm, Tử+Cơ, Tử+Đồng. 三方四正 NEVER: Thái Dương for Thiên Đồng; Thiên Cơ for Tử Vi."
+  }
+ ],
+ "leads": [
+  {
+   "title": "Tử Vi Nghiệm Lý (Thiên Lương, tự xuất bản 1974, 240 tr.)",
+   "url": "https://quansachmuathu.vn/tu-vi-nghiem-ly",
+   "status": "BIBLIOGRAPHIC_LEAD_ONLY"
+  },
+  {
+   "title": "Tử Vi Nghiệm Lý Toàn Thư (Thiên Lương, di cảo)",
+   "url": "https://tuvisonkhiem.vn/thu-vien/sach/tu-vi-nghiem-ly-toan-thu/",
+   "status": "BIBLIOGRAPHIC_LEAD_ONLY"
+  },
+  {
+   "title": "Tử Vi Tổng Hợp (Nguyễn Phát Lộc, 686 tr., ISBN 8935236401586)",
+   "url": "https://sachhuyenthuat.net/tu-vi-tong-hop-nguyen-phat-loc/",
+   "status": "BIBLIOGRAPHIC_LEAD_ONLY"
+  },
+  {
+   "title": "Trình Minh Đức's Toàn Thư edition (mentioned on the Sơn Khiêm Toàn Thư page)",
+   "url": "https://tuvisonkhiem.vn/thu-vien/sach/tu-vi-dau-so-toan-thu/",
+   "status": "BIBLIOGRAPHIC_LEAD_ONLY"
+  }
+ ]
+}
