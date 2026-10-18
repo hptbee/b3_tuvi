@@ -45,7 +45,7 @@ Legend. Source: Q+M = Qing defining passage plus a W1 (AI) definition or comment
 | combo_35 | Thiên Ất Củng Mệnh | SAME_CFG | MODERN | Q+M | DEFINES | DEFINED | YES (27) | 3 | NORMAL |
 | combo_36 | Tả Hữu Đồng Cung | EXACT | VARIANT | Q+M | DIFFERS | AMBIGUOUS | YES (28) | 2 | NORMAL |
 | combo_37 | Văn Tinh Củng Mệnh | SAME_CFG | EXACT | Q+M | DIFFERS | PARTLY_DEFINED | YES (44) | 2 | NORMAL |
-| combo_38 | Nhật Nguyệt Đồng Lâm | EXACT | EXACT | Q+M | DEFINES | DEFINED | YES (29) | 3 | PRIORITY |
+| combo_38 | Nhật Nguyệt Đồng Lâm | EXACT | VARIANT | Q+M | DEFINES | DEFINED | YES (29) | 3 | PRIORITY |
 | combo_39 | Thọ Tinh Nhập Miếu | SAME_CFG | MODERN | Q+M | DEFINES | DEFINED | YES (30) | 3 | HIGH |
 | combo_40 | Anh Tinh Nhập Miếu | SAME_CFG | EXACT | Q+M | DEFINES | DEFINED | YES (31) | 3 | NORMAL |
 | combo_41 | Kình Dương Nhập Miếu (Mã Đầu Đới Tiễn) | EXACT | EXACT | Q+M | DEFINES | CONTRADICTORY | YES (32, 33) | 3 | PRIORITY |
@@ -75,16 +75,16 @@ Legend. Source: Q+M = Qing defining passage plus a W1 (AI) definition or comment
 ## Totals
 
 - Title class: EXACT_NAMED 35, PARTIAL_CONDITION 6, SAME_CONFIGURATION_OTHER_NAME 14, SOURCE_VARIANT 1, NOT_FOUND 1, RELATED_DIFFERENT_SEMANTICS 4, MODERN_CONVENTION_ONLY 1, VIETNAMESE_AUTHORED_ONLY 1. Only combo_20 changes from wave 2 (PARTIAL_CONDITION → SOURCE_VARIANT: the 全書 name is 雄宿朝元 at Thân/Mùi, and the catalog follows a modern Dần/Thân convention).
-- Runtime predicate class: EXACT_NAMED 16, MODERN_CONVENTION_ONLY 8, SOURCE_VARIANT 23, RELATED_DIFFERENT_SEMANTICS 1, UNRESOLVED 5, NOT_FOUND 5, PARTIAL_CONDITION 4, VIETNAMESE_AUTHORED_ONLY 1.
+- Runtime predicate class: EXACT_NAMED 15, MODERN_CONVENTION_ONLY 8, SOURCE_VARIANT 24, RELATED_DIFFERENT_SEMANTICS 1, UNRESOLVED 5, NOT_FOUND 5, PARTIAL_CONDITION 4, VIETNAMESE_AUTHORED_ONLY 1.
 - Source support: QING_AND_MING_AI_DEFINED 36, RELATED_LINES_ONLY 7, MING_AI_DEFINITION_QING_LINE_ONLY 7, QING_LINE_ONLY 1, NONE 2, QING_DEFINED_MING_LINE 7, QING_ONLY 2, VIETNAMESE_ONLY 1.
 - Semantic clarity: PARTLY_DEFINED 20, UNDEFINED 8, DEFINED 25, AMBIGUOUS 5, CONTRADICTORY 5.
 - Predicate spec possible: YES_SOURCE_SCOPED 37, NO 10, PARTIAL 16. There are 45 proposals in total, 7 of them marked PARTIAL. combo_37 and combo_50 have YES specs that equal the current formulaV1. combo_53 has no spec of its own: its rule is combo_25 (PS-A-20).
 
 ## Main verdicts
 
-- **Unsatisfiable default predicates.** combo_30 (Sun+Cự or Moon+Cự in one palace at the listed branches) and combo_48 (Liêm flank of Thiên Tướng) match 0 of 144 cells under the placement model ([HIGH_IMPACT_CONFLICTS.md](HIGH_IMPACT_CONFLICTS.md) §5 and §8).
+- **Unsatisfiable default predicates** (flag UNSATISFIABLE_DEFAULT in the triage). combo_30 (Sun+Cự or Moon+Cự in one palace at the listed branches) and combo_48 (Liêm flank of Thiên Tướng) match 0 of 144 cells under the placement model ([HIGH_IMPACT_CONFLICTS.md](HIGH_IMPACT_CONFLICTS.md) §5 and §8).
 - **Runtime implements a different pattern under the title.** combo_17 encodes the modern 雙祿朝垣, which corresponds to the Ming 合祿拱祿, not to 雙祿/兩重. combo_30's default is a modern span. combo_49 adds 空劫 to 四殺.
-- **The default follows T1 where Ming and Qing differ:** combo_06, 11, 19, 34, 54, 59 and 60. These are profile differences, not bugs. A classical profile would be a separate, labelled profile.
+- **The default follows T1 where Ming and Qing differ:** combo_06, 11, 19, 34, 38 (Quan Lộc clauses), 54, 59 and 60. These are profile differences, not bugs. A classical profile would be a separate, labelled profile.
 - **The cited profile's own condition is missing:** combo_01 (vô Sát) and combo_16 (Kỵ/Kình) omit an exclusion that T1, the profile they cite, states. combo_09 and combo_10 are labelled tan-bien but omit its Quan Lộc alternative.
 - **Correctly disabled or gated:** combo_20, 22, 25, 31, 42, 44, 52, 53 and 56. combo_44's reason ("historical name not established") is outdated: 帝遇凶徒 is attested.
 - **Cross-formation structure:** the 雄宿朝元 Mùi seat (combo_20) is the 路上埋屍 configuration (combo_50), and the 雄宿 Dần/Thân seat is the top 府相朝垣 configuration (combo_54).

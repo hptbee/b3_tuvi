@@ -192,7 +192,7 @@
    "notRuntimeAuthorization": true,
    "specId": "PS-A-04",
    "formation": "combo_06",
-   "profile": "MING_W1_AI (F f44 R) + V1 p.154 + Qing WS3:396 line",
+   "profile": "MING_W1_AI (F f44 R) + Qing WS3:396 line (V1 p.154, dependent, concurs)",
    "anchor": "MENH",
    "branches": [
     "Mùi"
@@ -744,11 +744,13 @@
     {
      "stars": "空劫",
      "relation": "SAME_PALACE (坐命遇空劫)",
-     "effect": "becomes 兩重華蓋 (adverse, WS1:859)"
+     "effect": "becomes 兩重華蓋 (adverse, WS1:859)",
+     "derived": "from a sibling passage (定貧賤局), not stated in the 雙祿守命 line"
     },
     {
      "stars": "沖破 agent (W1 C:75: 忌)",
-     "effect": "吉也成凶 (WS3:595)"
+     "effect": "吉也成凶 (WS3:595)",
+     "derived": "from the 祿逢沖破 rule, not stated in the 雙祿 lines"
     }
    ],
    "grade": [],
@@ -758,7 +760,7 @@
     "W1 E:184–186",
     "W1 G:47, 50"
    ],
-   "titleNote": "This, not PS-A-15, is what the 雙祿 title denotes in every classical and T1 witness.",
+   "titleNote": "This, not PS-A-15, is what every witness that states a palace for 雙祿 denotes (WS3:596; W1 E:186, G:50; T1 p.107). 雙祿重逢 (E:184) names no palace.",
    "structuralReachability": {
     "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
     "cellsPerAlternative": [
@@ -879,23 +881,17 @@
    ],
    "exclusions": [
     {
-     "stars": "四殺 (羊陀火鈴, per W1 F f44 L 殺謂四殺也)",
+     "stars": "OPERAND:殺 (四殺 if the gloss of the parallel 骨髓賦 verse W1 F:140 is applied; an inference)",
      "relation": "not stated (加殺 → 平常)"
     }
    ],
-   "grade": [
-    "三合吉照"
-   ],
-   "optionalVariant": {
-    "branch": "Mão",
-    "source": "W1 F f44 L (single AI read)"
-   },
+   "grade": [],
    "evidence": [
     "WS3:476",
     "W1 E:53",
-    "W1 F f44 L col 5",
     "T1 p.61"
    ],
+   "relatedVerse": "W1 F:139–140 (AI) 廉貞殺不加聲名遠播: a separate verse with Mão and 未申 seats; not merged into this spec",
    "structuralNote": "At Mùi Liêm always sits with Thất Sát (combo_50 configuration).",
    "profileNote": "Modern profile (Sprint 9C 108s/213): Mệnh Dần/Thân, Tham opposite.",
    "structuralReachability": {
@@ -919,7 +915,7 @@
     },
     {
      "stars": [
-      "OPERAND:天空 (identity: Agent B)"
+      "OPERAND:天空 (the hour star = runtime Địa Không per Agent B tiankong_hour: WS2 L88–90, W1 K:61–63 AI; subject to HW3-B-02)"
      ],
      "relation": "SAME_PALACE"
     }
@@ -945,7 +941,7 @@
    "notRuntimeAuthorization": true,
    "specId": "PS-A-19",
    "formation": "combo_24",
-   "profile": "QUANSHU + T1 + V1",
+   "profile": "QUANSHU + T1 (V1, dependent, concurs)",
    "anchor": "MENH",
    "conditions": [
     {
@@ -1588,8 +1584,9 @@
       "Thiên Đồng",
       "Tham Lang"
      ],
-     "relation": "SAME_PALACE",
-     "quantifier": "ANY"
+     "relation": "遇 (relation unstated in C:109)",
+     "quantifier": "ANY",
+     "note": "Đồng and Tham never share a palace, so 天同貪狼 cannot mean both in Mệnh"
     },
     {
      "yearStem": [
@@ -1615,7 +1612,7 @@
    "structuralReachability": {
     "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
     "cellsPerAlternative": [
-     2
+     12
     ]
    }
   },
@@ -1730,7 +1727,7 @@
      ],
      "relation": "TAM_PHUONG",
      "quantifier": "ALL",
-     "basis": "T1 p.89 hội hợp; catalog"
+     "basis": "T1 p.89 hội hợp"
     },
     {
      "id": "B",
@@ -1743,14 +1740,31 @@
      "relation": "TAM_PHUONG",
      "quantifier": "ANY",
      "basis": "generic 四殺 usage"
+    },
+    {
+     "id": "C",
+     "stars": [
+      "Kình Dương",
+      "Đà La",
+      "Hỏa Tinh",
+      "Linh Tinh"
+     ],
+     "relation": "SAME_PALACE",
+     "quantifier": "ANY",
+     "basis": "verse silent on relation"
+    },
+    {
+     "id": "D",
+     "note": "SAME_PALACE ALL is impossible: Kình and Đà never share a palace"
     }
    ],
    "exclusions": [],
-   "operandSet": "四殺 = 羊陀火鈴 (W1 D:23; WS1:247); 劫空 outside",
+   "operandSet": "四殺 = 羊陀火鈴 (WS3:302; W1 D:23; WS1:247; Agent B knob 24); 劫空 outside",
    "evidence": [
     "WS3:506",
     "W1 E:90",
     "W1 D:23",
+    "WS3:302",
     "T1 p.89"
    ],
    "structuralReachability": {
@@ -1845,7 +1859,7 @@
     {
      "stars": [
       [
-       "OPERAND:空 (天空/地空, Agent B)"
+       "OPERAND:空 (全書 天空; = runtime Địa Không per Agent B tiankong_hour: WS2 L88–90, W1 K:61–63 AI; subject to HW3-B-02)"
       ],
       [
        "Địa Kiếp"
@@ -1897,7 +1911,7 @@
    "candidateQualifiers": [
     {
      "id": "Q1",
-     "text": "Hóa Kỵ in Mệnh (W1 F f40 L 命化忌)"
+     "text": "Hóa Kỵ in Mệnh (W1 F f40 L 命化忌; W1 A:31 命嫌化忌又兼此三夾者為之夾敗)"
     },
     {
      "id": "Q2",

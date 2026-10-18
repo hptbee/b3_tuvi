@@ -52,9 +52,9 @@
    "VIETNAMESE_AUTHORED_ONLY": 1
   },
   "runtimePredicateClass": {
-   "EXACT_NAMED": 16,
+   "EXACT_NAMED": 15,
    "MODERN_CONVENTION_ONLY": 8,
-   "SOURCE_VARIANT": 23,
+   "SOURCE_VARIANT": 24,
    "RELATED_DIFFERENT_SEMANTICS": 1,
    "UNRESOLVED": 5,
    "NOT_FOUND": 5,
@@ -403,7 +403,7 @@
    ],
    "hostPalace": "Mệnh (and Thân, W1 身命)",
    "relation": "TAM_HOP all four (W1 F f44 R 三合曲全)",
-   "branchRestriction": "Dần/Thân (WS3:369 note 方論; WS3:348; W1 F f44 R 訣云寅申; V1 p.154); none in T1 p.76",
+   "branchRestriction": "Dần/Thân (WS3:369 note 方論; WS3:348; W1 F f44 R 訣云寅申; V1 p.154, dependent); none in T1 p.76",
    "stemRestriction": "none",
    "brightness": "not stated",
    "supportingOrAdverseModifiers": "grading: 加吉不論; 無吉無殺 平常; 凶殺空劫化忌 下格 (WS3:369; W1 F f44 R)",
@@ -766,7 +766,7 @@
    ],
    "hostPalace": "Mệnh",
    "relation": "TAM_HOP_PARTNERS",
-   "branchRestriction": "Mệnh Mùi + Nhật Mão + Nguyệt Hợi (W1 F f44 R col 1; WS3:396; V1 p.154)",
+   "branchRestriction": "Mệnh Mùi + Nhật Mão + Nguyệt Hợi (W1 F f44 R col 1; WS3:396; V1 p.154, a dependent translation)",
    "stemRestriction": "none recorded",
    "brightness": "生旺地 (WS1:559)",
    "supportingOrAdverseModifiers": "W1 F f44 R adds an opposite-palace clause (辰日/戌月), unmodelled",
@@ -780,7 +780,7 @@
    "runtimeComparisonReadOnly": {
     "catalog": "Mệnh VCD Mùi, Nguyệt Hợi, Nhật Mão",
     "formulaV1": "VARIANT; default tan-bien Moon Tý; b3-legacy = Mùi+Hợi/Mão",
-    "verdict": "Catalog and b3-legacy match W1/V1/WS3:396; the default follows T1 identity merge, which W1 and WS1 separate."
+    "verdict": "Catalog and b3-legacy match W1 (AI) and WS3:396 (V1, dependent, concurs); the default follows T1 identity merge, which W1 and WS1 separate."
    },
    "structuralChecks": [
     "With Nhật Mão and Nguyệt Hợi, Tử Vi is at Ngọ and Mùi is necessarily empty (VCD implied)."
@@ -1565,7 +1565,7 @@
     "verdict": "soleMajor excludes Qing-attested Tử+Tham and Vũ+Tham cases; brightness and exclusions not modelled."
    },
    "structuralChecks": [
-    "Hỏa placement not checked here (year branch × hour; Agent B)."
+    "Hỏa placement not enumerated here. Agent B: no source read states the 全書 Hỏa/Linh counting direction (supporting/PROFILE_COMPATIBILITY.json knobs 6–7, CONFLICT)."
    ],
    "semanticGaps": [
     "One entry or two (火貴格 vs 貪火相逢)."
@@ -1988,7 +1988,7 @@
    "runtimeComparisonReadOnly": {
     "catalog": "Hóa Lộc + Lộc Tồn hội chiếu Mệnh",
     "formulaV1": "VARIANT MODERN_VARIANT modern-108s split (neither in Mệnh)",
-    "verdict": "Runtime implements the modern 雙祿朝垣 convention, which corresponds to the first clause of the Ming 合祿拱祿 commentary (without its 命坐祿 + 遷移 clause and with an added \"none in Mệnh\" condition). It is not the 雙祿/兩重 configuration of any classical or T1 witness. Profile difference, not a runtime bug; the title binding is the issue."
+    "verdict": "Runtime implements the modern 雙祿朝垣 convention, which corresponds to the first clause of the Ming 合祿拱祿 commentary (without its 命坐祿 + 遷移 clause and with an added \"none in Mệnh\" condition). It is not the 雙祿/兩重 configuration of any witness that states a palace for it (WS3:596 守命; W1 E:186; W1 G:50; T1 p.107). 雙祿重逢 (W1 E:184; WS3:594) names no palace. Profile difference, not a runtime bug; the title binding is the issue."
    },
    "structuralChecks": [
     "Hóa Lộc and Lộc Tồn can share a palace for every stem (10/10 reachable).",
@@ -2286,7 +2286,7 @@
     "雄宿朝元格 (WS3:476 note; W1 E:53)"
    ],
    "notAliases": [
-    "雄宿朝垣 (formulaV1 sourceRef spelling; unattested)"
+    "雄宿朝垣格 — modern: the 108s/213 page title (sprint-9c-url-verification.json:163); the 全書 reads 朝元"
    ],
    "governingPassages": [
     {
@@ -2324,16 +2324,16 @@
    ],
    "hostPalace": "Mệnh",
    "relation": "SITTING",
-   "branchRestriction": "Thân/Mùi (WS3:476; W1 E:53; T1 p.61); Mão also (W1 F f44 L, AI); modern Dần/Thân + Tham opposite (Sprint 9C 108s/213)",
+   "branchRestriction": "Thân/Mùi (WS3:476; W1 E:53; T1 p.61); modern Dần/Thân + Tham opposite (Sprint 9C 108s/213). A parallel 骨髓賦 verse (W1 F:139–140, AI: 廉貞殺不加聲名遠播) adds Mão and 未申 under its own wording; it is not the 雄宿朝元 line.",
    "stemRestriction": "六甲 命坐寅申 上格 (W2:219, not under this name)",
    "brightness": "Liêm 廟寅申 利未 (WS3:474)",
-   "supportingOrAdverseModifiers": "三合吉照 (W1)",
-   "exclusionsPhaCach": "無殺 = 四殺 (W1 F f44 L 殺謂四殺也); 加殺平常",
+   "supportingOrAdverseModifiers": "三合吉照 (parallel verse W1 F:140)",
+   "exclusionsPhaCach": "無殺; 加殺平常 (E:53). The parallel verse glosses its own 殺 as 四殺 (F:140); applying that gloss to E:53 is an inference.",
    "profileComparison": {
-    "ming": "Thân/Mùi (+Mão), 無四殺",
+    "ming": "Thân/Mùi, 無殺 (E:53); parallel verse F:139–140 separate",
     "qing": "Thân/Mùi 無殺",
     "t1": "Thân/Mùi vô Sát",
-    "modern": "Dần/Thân + Tham opposite; 貴格 with Lộc, 無煞忌"
+    "modern": "Dần/Thân + Tham opposite; 貴格 grade: Lộc, 無煞忌"
    },
    "runtimeComparisonReadOnly": {
     "catalog": "Liêm Mệnh Dần/Thân",
@@ -2341,7 +2341,7 @@
     "verdict": "Catalog = modern convention; classical Thân/Mùi. Overlap at Thân only. Disabled state is appropriate until a profile is chosen."
    },
    "structuralChecks": [
-    "Liêm at Mùi always shares Mùi with Thất Sát: the 雄宿朝元 Mùi seat is the same configuration as 七殺廉貞同位 (combo_50 路上埋屍).",
+    "Liêm at Mùi always shares Mùi with Thất Sát: the 雄宿朝元 Mùi seat (E:53, favourable) is the same configuration as 七殺廉貞同位 路上埋屍 (WS1:44, adverse; combo_50).",
     "Liêm alone at Dần/Thân, Tham opposite (invariant).",
     "Liêm sitting Mệnh Dần/Thân is exactly the top-grade 府相朝垣 configuration (Phủ, Tướng in the tam hợp; WS3:329 note) and one of the two 紫府朝垣 Dần/Thân configurations."
    ],
@@ -2353,7 +2353,7 @@
     "PS-A-17"
    ],
    "unverifiedInterpretationClaims": [
-    "Mão seat is a single AI commentary reading."
+    "E:53 and F:139–140 are single AI reads; reading 殺 in E:53 as 四殺 borrows the parallel verse gloss."
    ],
    "crossDomainDependencies": [
     "B: 四殺"
@@ -2644,7 +2644,7 @@
    },
    "structuralChecks": [],
    "semanticGaps": [
-    "天空 identity: hour-placed 地空 or Thái Tuế+1 Thiên Không (H-S3)."
+    "天空 identity. Agent B (supporting/SUPPORTING_STAR_SEMANTICS.json tiankong_hour): 全書 天空 = the hour star = runtime Địa Không, attested in WS2 L88–90 and W1 K:61–63 (AI), still subject to HW3-B-02. On that reading the formulaV1 default is right on the 空 operand and only its added Địa Kiếp lacks support."
    ],
    "predicateSpecPossible": "PARTIAL",
    "predicateSpecIds": [
@@ -3460,7 +3460,10 @@
    "predicateSpecIds": [
     "PS-A-24"
    ],
-   "unverifiedInterpretationClaims": [],
+   "unverifiedInterpretationClaims": [
+    "巨暗 = Cự Môn (V1 gloss).",
+    "Both W1 反背 lists (G f51 R; C f55 L) are single AI reads."
+   ],
    "crossDomainDependencies": [
     "B: luminary brightness / 反背 table"
    ],
@@ -3546,7 +3549,7 @@
    "supportingOrAdverseModifiers": "命內 worse, 三方 lighter (W1)",
    "exclusionsPhaCach": "n/a",
    "profileComparison": {
-    "ming": "simile; 天空 sitting (G f47 R) and 劫空 (A f61 R)",
+    "ming": "simile; G:40 commentary names 天空 坐守 with hour examples (亥子時 / 巳午時) at which the hour 空 and 劫 both fall in Mệnh; shisi A/B (two AI reads of one passage, B:15) says 劫空俱在命. Agent B reads it as 劫空 both in 命 (supporting/SUPPORTING_STAR_SEMANTICS.json dijie / tiankong_hour; HW3-B-08)",
     "qing": "simile",
     "t1": "Kiếp Không hãm thủ Mệnh Tứ Sinh",
     "modern": "n/a"
@@ -3999,7 +4002,7 @@
     "verdict": "Catalog ≈ W1; formulaV1 wider. Title 天乙拱命 unattested."
    },
    "structuralChecks": [
-    "Standard table: opposite pair only for Giáp/Mậu/Canh; tam hợp only Ất/Kỷ and Tân; neither for Bính/Đinh/Nhâm/Quý. T1 Canh variant (Ngọ/Dần) changes this (H-S7)."
+    "Qing WS2 table, QING_WS2_ONLY (Ming frames 75/78 untranscribed); equals the runtime (supporting/PROFILE_COMPATIBILITY.json knob 3): opposite pair only for Giáp/Mậu/Canh; tam hợp only Ất/Kỷ and Tân; neither for Bính/Đinh/Nhâm/Quý. T1 Canh Ngọ/Dần is the outlier."
    ],
    "semanticGaps": [
     "Title."
@@ -4010,7 +4013,7 @@
    ],
    "unverifiedInterpretationClaims": [],
    "crossDomainDependencies": [
-    "B: Khôi/Việt table variant for Canh"
+    "B (agreed, QING_WS2_ONLY): Canh = Sửu/Mùi in WS2; T1 outlier"
    ],
    "humanReviewRequests": [],
    "observationIds": [
@@ -4102,10 +4105,10 @@
     "verdict": "Matches T1; the Ming/Qing tomb list includes Thìn/Tuất where the pair can only be opposite."
    },
    "structuralChecks": [
-    "Tả+Hữu share a palace only at Mùi (month 4) and Sửu (month 10)."
+    "Tả+Hữu share a palace only at Mùi (month 4) and Sửu (month 10). Agent B agrees: the Ming 卷五 note (W1 E:170, AI: 辰戌 months 1/7 = opposite; 丑 month 10, 未 month 4 = same palace) is consistent and the Qing note is garbled (supporting/SUPPORTING_STAR_SEMANTICS.md:29; HW3-B-05)."
    ],
    "semanticGaps": [
-    "Meaning of 同宮 at Thìn/Tuất."
+    "The Thìn/Tuất cases are opposite-palace cases; whether the title covers them."
    ],
    "predicateSpecPossible": "YES_SOURCE_SCOPED",
    "predicateSpecIds": [
@@ -4247,7 +4250,7 @@
    "wave2Ref": "knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json#combo_38",
    "evidenceClass": {
     "title": "EXACT_NAMED",
-    "runtimePredicate": "EXACT_NAMED",
+    "runtimePredicate": "SOURCE_VARIANT",
     "changedFromWave2": false
    },
    "sourceSupport": {
@@ -4336,7 +4339,7 @@
    "runtimeComparisonReadOnly": {
     "catalog": "Nhật+Nguyệt đồng cung Sửu/Mùi",
     "formulaV1": "VARIANT default tan-bien-editorial: Mệnh/Quan Sửu or Mùi with both luminaries opposite; variant 108s same palace in Mệnh",
-    "verdict": "Default Mệnh clauses match W1 exactly; Quan Lộc is T1-only; catalog and the 108s variant encode the configuration that WS3:398, W1 F f44 R and V1 p.76 call adverse without 化吉."
+    "verdict": "Default Mệnh clauses match W1 F:91 (single AI read); its Quan Lộc clauses are T1-only, so the default as a whole is a SOURCE_VARIANT. Catalog and the 108s variant encode the configuration that WS3:398 and W1 F f44 R call adverse without 化吉 (V1 p.76, dependent, concurs)."
    },
    "structuralChecks": [
     "Luminaries share a palace only at Sửu/Mùi.",
@@ -5441,7 +5444,9 @@
    "predicateSpecIds": [
     "PS-A-35"
    ],
-   "unverifiedInterpretationClaims": [],
+   "unverifiedInterpretationClaims": [
+    "Reading (b) rests on a single AI read of W1 C:111; 刑 = 擎羊 there is that read’s gloss."
+   ],
    "crossDomainDependencies": [
     "B: 天刑 placement and 刑 gloss per clause"
    ],
@@ -5511,7 +5516,7 @@
    ],
    "operands": [
     "Cự Môn",
-    "四殺 = 羊陀火鈴 (W1 D:23 gloss, AI; W1 E 廉貞四殺 gloss; WS1:247)"
+    "四殺 = 羊陀火鈴 (WS3:302 note; W1 D:23 gloss, AI; WS1:247; supporting/PROFILE_COMPATIBILITY.json knob 24)"
    ],
    "hostPalace": "Mệnh",
    "relation": "meeting (unspecified)",
@@ -5523,13 +5528,13 @@
    "profileComparison": {
     "ming": "verse; 四殺 glossed 羊陀火鈴 with 劫空 named separately",
     "qing": "verse; WS1:247 gloss",
-    "t1": "Cự thủ Mệnh + Kình Đà Hỏa Linh hội hợp",
+    "t1": "p.89 Cự thủ Mệnh + Kình Đà Hỏa Linh hội hợp; Agent B reports T1 Tứ Sát rosters inconsistent (p.62/89 vs p.59)",
     "modern": "tuvisonkhiem span: (Kình|Đà)+(Hỏa|Linh)+(Không|Kiếp)"
    },
    "runtimeComparisonReadOnly": {
     "catalog": "Cự Mệnh + all four sát; position Giáp",
     "formulaV1": "VARIANT sprint9c-span: one of each pair incl. a Không/Kiếp group in tam phương",
-    "verdict": "Runtime follows a modern span; every other witness, including T1, has exactly the four 羊陀火鈴 and no 空劫. Quantifier (all four vs any) and 陷 scope remain open."
+    "verdict": "Runtime follows a modern span; the 全書 (Ming AI and Qing) has exactly 羊陀火鈴 with 空劫 named outside; T1 p.89 has the four, though T1 rosters elsewhere differ (Agent B). Quantifier, relation and 陷 scope remain open. formulaV1 SAT (7 members) is a separate grade constant."
    },
    "structuralChecks": [
     "Kình and Đà are always two palaces apart (Lộc Tồn between them); both can lie in one Mệnh tam phương tứ chính set only as {a tam hợp partner, the opposite palace}. Hỏa/Linh placement not checked here (Agent B)."
@@ -5617,7 +5622,7 @@
    "supportingOrAdverseModifiers": "Liêm + 耗 in Thiên Di likewise (WS3 note)",
    "exclusionsPhaCach": "n/a",
    "profileComparison": {
-    "ming": "verse; commentary F f40 L treats Liêm+Sát as 積富 unless 陷/化忌",
+    "ming": "verse 同位 (G f6 L). A separate 骨髓賦 verse (F:41) calls 廉貞七殺 積富 without stating a relation; its commentary example 貞居未殺居午 (F:42) is structurally impossible, so it is not placement evidence",
     "qing": "verse + note",
     "t1": "lộ thượng mai thi",
     "modern": "n/a"
@@ -5631,7 +5636,7 @@
     "Liêm+Sát share a palace only at Sửu/Mùi; at Mùi this is also the 雄宿朝元 seat (combo_20)."
    ],
    "semanticGaps": [
-    "Polarity conflict with combo_20 at Mùi and with W1 F f40 L."
+    "Polarity conflict at Mùi: E:53 雄宿朝元 (favourable) vs WS1:44 路上埋屍 (adverse)."
    ],
    "predicateSpecPossible": "YES_SOURCE_SCOPED",
    "predicateSpecIds": [
@@ -6274,7 +6279,7 @@
     "Hour-placed Không/Kiếp flank only Tỵ/Hợi (hours Sửu, Tỵ, Mùi, Hợi)."
    ],
    "semanticGaps": [
-    "Whether the flanking 空 is the hour 地空 (identity, B)."
+    "Agent B (tiankong_hour; WS2 L88–90 and W1 K:61–63 AI; subject to HW3-B-02): 全書 天空 = the hour star = runtime Địa Không, so the formulaV1 Địa Không + Địa Kiếp flank uses the 全書 operands. Agent B also finds the 卷五 example contradicts the book’s own placement example; a flank is possible only for Mệnh 亥/巳 (agrees with counts.mjs)."
    ],
    "predicateSpecPossible": "YES_SOURCE_SCOPED",
    "predicateSpecIds": [

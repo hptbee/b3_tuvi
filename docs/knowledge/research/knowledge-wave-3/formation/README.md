@@ -7,14 +7,15 @@ This track turns wave 2's 167 source-vs-runtime observations into a source-scope
 | Checkpoint | State |
 | --- | --- |
 | A0 inputs (contract, wave-2 packet, PR #86 FORMATION_REMEDIATION.md, read-only formulaV1/combinations.json) | done |
-| A1 structural model and reachability of formulaV1 variants | done (`counts.mjs`; scratch engine sweep of 10,080 charts) |
+| A1 structural model and reachability of formulaV1 variants | done (`counts.mjs`) |
 | A2 adjudication of all 63 formations | done |
 | A3 triage of all 167 observations | done |
 | A4 high-impact conflicts and predicate specifications | done |
-| A5 human review requests, Codex proposals, self-critique | done |
-| Validation | the 3 JSON files parse; LF only; `counts.mjs` runs from the repository root; write scope limited to this directory |
+| A5 human review requests, Codex proposals, self-critique | done (committed by the Lead as 2359199) |
+| A6 fix round: critic findings M1–M3, MINOR 1–10, NITs; Agent B inputs (9ed09d1) and the Lead correction | done; see SELF_CRITIQUE.md, "Fix round" |
+| Validation | the 3 JSON files parse; LF only; `counts.mjs` runs from the repository root and matches the MD/JSON; write scope limited to this directory; no git commands in A6 |
 
-**Last completed unit:** A5. **Remaining:** none for this checkpoint. Follow-up depends on Agents B and C and on human review (below).
+**Last completed unit:** A6. **Remaining:** none for this checkpoint. Follow-up depends on Agent B, Agent C and human review (below).
 
 ## Files
 
@@ -31,8 +32,8 @@ This track turns wave 2's 167 source-vs-runtime observations into a source-scope
 
 ## Counts (from counts.mjs)
 
-- **Adjudication.** Spec possible: YES_SOURCE_SCOPED 37, PARTIAL 16, NO 10. Semantic clarity: DEFINED 25, PARTLY_DEFINED 20, UNDEFINED 8, AMBIGUOUS 5, CONTRADICTORY 5. Runtime predicate class: SOURCE_VARIANT 23, EXACT_NAMED 16, MODERN_CONVENTION_ONLY 8, NOT_FOUND 5, UNRESOLVED 5, PARTIAL_CONDITION 4, RELATED_DIFFERENT_SEMANTICS 1, VIETNAMESE_AUTHORED_ONLY 1. One title class changed from wave 2 (combo_20).
-- **Triage (167).** SOURCE_VARIANT_PROFILE_DIFFERENCE 78, CATALOG_TEXT_ONLY 33, RUNTIME_DEVIATES_FROM_ALL_SOURCES 19, STRUCTURAL 14, SOURCE_CONFIRMS_RUNTIME 10, UNRESOLVED 5, ALREADY_HANDLED_BY_PR86 4, NEEDS_HUMAN_READING 4, DUPLICATE_OF 0. By priority: P1 58, P2 85, P3 24.
+- **Adjudication.** Spec possible: YES_SOURCE_SCOPED 37, PARTIAL 16, NO 10. Semantic clarity: DEFINED 25, PARTLY_DEFINED 20, UNDEFINED 8, AMBIGUOUS 5, CONTRADICTORY 5. Runtime predicate class: SOURCE_VARIANT 24, EXACT_NAMED 15, MODERN_CONVENTION_ONLY 8, NOT_FOUND 5, UNRESOLVED 5, PARTIAL_CONDITION 4, RELATED_DIFFERENT_SEMANTICS 1, VIETNAMESE_AUTHORED_ONLY 1. One title class changed from wave 2 (combo_20).
+- **Triage (167).** SOURCE_VARIANT_PROFILE_DIFFERENCE 80, CATALOG_TEXT_ONLY 33, RUNTIME_DEVIATES_FROM_ALL_SOURCES 17, STRUCTURAL 14, SOURCE_CONFIRMS_RUNTIME 10, UNRESOLVED 5, ALREADY_HANDLED_BY_PR86 4, NEEDS_HUMAN_READING 4, DUPLICATE_OF 0. By priority: P1 58, P2 85, P3 24. Flag UNSATISFIABLE_DEFAULT on combo_30-o2 and combo_48-o1. Category definitions are in the JSON meta.
 - **Specs.** 45 proposals covering 43 formations (7 PARTIAL). There are 13 human review requests.
 
 ## Evidence paths
@@ -44,22 +45,32 @@ This track turns wave 2's 167 source-vs-runtime observations into a source-scope
 
 ## Cross-domain dependencies
 
-On **Agent B** (supporting stars, brightness, Tứ Hóa):
+Positions after Agent B's packet (`../supporting/`, commit 9ed09d1) and the Lead's correction. Witness tags: **Q** = Qing (WS*; IZ3/W2 are copies of the same family); **M-AI** = Ming W1 read by AI only; **T1**; **mod** = modern span. Each item has one position: AGREE_WITH_B, DISAGREE or STILL_DEPENDENT.
 
-1. **The 殺 / 四殺 operand set.** W1 D:23 and WS1:247 give 羊陀火鈴, with 劫空 outside. Blocks the exclusions of combo_01, 11, 19, 20, 34, 40, 43 and 54, and combo_49 itself.
-2. **天空 / 地空 / Thiên Không identity (H-S3).** Blocks combo_23, 31, 57 and 63, and 兩重華蓋 (combo_17).
-3. **空亡 / 截路空亡 / Tuần; 正 vs 傍 Triệt (H-S4).** Bears on combo_19, 26 and 45.
-4. **刑 and 忌 per clause** (擎羊/天刑; 化忌/陀羅). Bears on combo_22, 29 and 48. Also 天刑 placement for PS-A-35.
-5. **Tứ Hóa table variants (庚, 壬; HW-01).** Bear on combo_15, 16, 18, 33, 43 and 44, including which stems put Quyền/Lộc on Tử Vi.
-6. **Brightness tables.** Hỏa/Linh (combo_13, 14), Cự Môn 陷 (combo_49), Thiên Cơ (combo_47), the luminary 反背 lists (combo_30; two conflicting W1 lists).
-7. **The Khôi/Việt Canh variant (H-S7).** Changes the stem reach of combo_35.
-8. **耗 identity** for 文耗 (combo_56).
+| # | Item | Formations | B record | Witnesses | Position |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 四殺 = 羊陀火鈴, with 劫空 outside | 49; exclusions of 01, 11, 19, 20, 34, 40, 43, 54 | PROFILE_COMPATIBILITY knob 24 | Q (WS3:302, WS1:247); M-AI (D:23); T1 p.89 (B: T1 rosters inconsistent) | AGREE_WITH_B on the 全書 roster. STILL_DEPENDENT for the generic 殺 in 無殺 clauses (01, 11, 20, 40, 43, 54), which may be wider than 四殺. |
+| 2 | 全書 天空 = the hour star = runtime Địa Không; Thiên Không (Thái Tuế + 1) is T1/iztro only | 23, 31, 57, 63; 兩重華蓋 (17) | SUPPORTING_STAR_SEMANTICS tiankong_hour, tiankong_year; HW3-B-02, HW3-B-09 | Q (WS2 L88–90); M-AI (K:61–63) | AGREE_WITH_B, still subject to HW3-B-02. combo_23: the formulaV1 空 operand is then right, and only its added Địa Kiếp is unsupported. combo_57: the formulaV1 operands are then the 全書 ones. |
+| 3 | 半天折翅 = 劫空 both in 命 | 31 | SUPPORTING_STAR_SEMANTICS dijie; HW3-B-08 | M-AI (G:40 names 天空 坐守 with hour examples; shisi A/B:15 says 劫空俱在命; A and B are two AI reads of one passage) | AGREE_WITH_B. The G:40 hour examples are the hours at which the hour 空 and 劫 both fall in Mệnh (Tỵ/Hợi), so the two Ming loci agree. |
+| 4 | combo_57 flank possible only for Mệnh 亥/巳; the 卷五 example contradicts the book's own placement example | 57 | SUPPORTING_STAR_SEMANTICS dijie / tiankong_hour | Q + M-AI | AGREE_WITH_B (counts.mjs gives the same result). |
+| 5 | 祿馬交馳: same palace in the 全書, opposite palace in T1 | 19 | PROFILE_COMPATIBILITY knob 22 | Q (WS1:419); M-AI (C:86); T1 p.42 | AGREE_WITH_B. |
+| 6 | 庚 Khôi/Việt = 丑/未 (= runtime); T1 午/寅 | 35, 59 | PROFILE_COMPATIBILITY knob 3 | **Q only (WS2)**: QING_WS2_ONLY; the Ming frames are untranscribed | AGREE_WITH_B, recorded as QING_WS2_ONLY, not as 全書. The stem reach of combo_35 holds for the WS2/runtime table. |
+| 7 | 魁鉞 flank only 辰/戌 | (35 related; 夾貴) | being re-qualified by B (WS2 L52 丙丁猪狗 vs M-AI F:30) | Q vs M-AI | STILL_DEPENDENT. Track A states no 魁鉞-flank result. |
+| 8 | 左右同宮 only at 丑 (month 10) / 未 (month 4); the 辰戌 cases are opposite-palace; the Ming note is consistent and the Qing note garbled | 36 | SUPPORTING_STAR_SEMANTICS.md:29; HW3-B-05 | M-AI (E:170); Q (WS3:582) | AGREE_WITH_B. B's packet cites both HW3-B-05 and HW3-B-09 for this note (SUPPORTING_STAR_SEMANTICS.md:111); Track A cites HW3-B-05, whose frame matches. |
+| 9 | Hỏa/Linh start and counting direction | 13, 14 | PROFILE_COMPATIBILITY knobs 6–7 (CONFLICT) | no source read states the 全書 direction | STILL_DEPENDENT. |
+| 10 | 截路空亡 / 旬空; 正 vs 傍 Triệt | 19, 26, 45 | PROFILE_COMPATIBILITY knobs 10–11, 23 | Q (WS2); M-AI (C f55 R) | AGREE_WITH_B on the placements. STILL_DEPENDENT on 正/傍 and on what 空亡 means in combo_45. |
+| 11 | 刑 / 忌 per clause; 天刑 placement | 22, 29, 48 | SUPPORTING_STAR_SEMANTICS tianxing | Q; M-AI | STILL_DEPENDENT. Track A keeps one record per clause. |
+| 12 | Tứ Hóa variants (庚, 壬) | 15, 16, 18, 33, 43, 44 | TU_HOA_VARIANT_MATRIX | M-AI vs Q vs T1 | STILL_DEPENDENT (HW-01). |
+| 13 | Brightness: Cự Môn 陷, Thiên Cơ, 反背 lists | 30, 47, 49 | BRIGHTNESS_PROVENANCE | Q; M-AI | STILL_DEPENDENT. |
+| 14 | 耗 identity (文耗) | 56 | SUPPORTING_STAR_SEMANTICS dahao / xiaohao | Q; M-AI | STILL_DEPENDENT. |
+| 15 | Wave 2's "no 全書 placement rule" claims for 天空/地劫, 火鈴, 昌曲, 魁鉞 and 旬空 are wrong | all | SUPPORTING_STAR_SEMANTICS.md §1 | Q (WS2 L36–219); M-AI (K) | AGREE_WITH_B. No Track A entry relied on those claims. The placement model in counts.mjs uses the Lộc Tồn ±1 and month/hour rules that B lists as shared by WS2 and the runtime (knobs 2 and 5). |
 
-On **Agent C** (temporal, Source Review):
+There are no DISAGREE positions.
 
-1. **Day/night birth boundary** for 合局 conditions: combo_09, 10 and 61 (PS-A-07, 08, 42); the 日月同垣 qualifier (combo_38).
-2. **Limit-scope evaluation** (限至 / 二限): combo_21, 27 and 25 (limit variant), and 命歲 in combo_24.
-3. **Source Review readiness.** Specs resting on single AI-read W1 commentary (PS-A-03, 04, 13, 15, 18, 20, 21, 26, 27, 33, 34) cannot enter Source Review until HW3-A or HW-04 checks are done.
+On **Agent C** (all STILL_DEPENDENT):
+- the day/night birth boundary for the 合局 conditions (combo_09, 10, 61; PS-A-07, 08, 42) and the 日月同垣 qualifier (combo_38);
+- limit-scope evaluation (combo_21, 25, 27; 命歲 in combo_24);
+- Source Review: specs resting on single AI-read W1 commentary (PS-A-03, 04, 13, 15, 18, 20, 21, 26, 27, 33, 34) cannot enter Source Review until HW3-A or HW-04 checks are done.
 
 ## Open questions
 

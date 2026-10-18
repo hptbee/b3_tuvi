@@ -50,6 +50,20 @@
    "NEEDS_HUMAN_READING",
    "UNRESOLVED"
   ],
+  "categoryDefinitions": {
+   "SOURCE_CONFIRMS_RUNTIME": "the source evidence agrees with the runtime on the point raised",
+   "SOURCE_VARIANT_PROFILE_DIFFERENCE": "the runtime follows one witness or profile (T1, modern span) and another differs, or T1 was not checked; not a defect of the runtime profile as such",
+   "RUNTIME_DEVIATES_FROM_ALL_SOURCES": "no checked witness supports the runtime on this point, or the runtime omits a condition that its own cited profile states",
+   "CATALOG_TEXT_ONLY": "text, labels or metadata in combinations.json or formulaV1 (sourceRef, identityStatus, limitation) with no effect on which charts a formulaV1 predicate matches",
+   "STRUCTURAL": "derived from star-placement arithmetic",
+   "DUPLICATE_OF": "same point as another observation",
+   "ALREADY_HANDLED_BY_PR86": "verified or fixed by PR #86",
+   "NEEDS_HUMAN_READING": "resolution depends on a reading of a print or page",
+   "UNRESOLVED": "semantic question the sources leave open"
+  },
+  "flags": {
+   "UNSATISFIABLE_DEFAULT": "the formulaV1 default predicate matches no valid chart; set on the observation that concerns that predicate, independent of category"
+  },
   "priorities": {
    "P1": "changes which charts an executable formulaV1 default or ACTIVE predicate matches, if acted on",
    "P2": "catalog text/labels, non-default variants, grades/modifiers, or DISABLED/INTERNAL formations",
@@ -60,10 +74,10 @@
  "counts": {
   "total": 167,
   "byCategory": {
-   "RUNTIME_DEVIATES_FROM_ALL_SOURCES": 19,
+   "RUNTIME_DEVIATES_FROM_ALL_SOURCES": 17,
    "SOURCE_CONFIRMS_RUNTIME": 10,
    "STRUCTURAL": 14,
-   "SOURCE_VARIANT_PROFILE_DIFFERENCE": 78,
+   "SOURCE_VARIANT_PROFILE_DIFFERENCE": 80,
    "CATALOG_TEXT_ONLY": 33,
    "ALREADY_HANDLED_BY_PR86": 4,
    "NEEDS_HUMAN_READING": 4,
@@ -75,16 +89,16 @@
    "P2": 85
   },
   "byCategoryPriority": {
-   "RUNTIME_DEVIATES_FROM_ALL_SOURCES|P1": 6,
+   "RUNTIME_DEVIATES_FROM_ALL_SOURCES|P1": 5,
    "SOURCE_CONFIRMS_RUNTIME|P3": 5,
    "STRUCTURAL|P3": 7,
-   "SOURCE_VARIANT_PROFILE_DIFFERENCE|P2": 32,
-   "SOURCE_VARIANT_PROFILE_DIFFERENCE|P1": 44,
+   "SOURCE_VARIANT_PROFILE_DIFFERENCE|P2": 33,
+   "SOURCE_VARIANT_PROFILE_DIFFERENCE|P1": 45,
    "CATALOG_TEXT_ONLY|P2": 27,
    "ALREADY_HANDLED_BY_PR86|P3": 4,
    "NEEDS_HUMAN_READING|P2": 2,
    "CATALOG_TEXT_ONLY|P3": 6,
-   "RUNTIME_DEVIATES_FROM_ALL_SOURCES|P2": 13,
+   "RUNTIME_DEVIATES_FROM_ALL_SOURCES|P2": 12,
    "STRUCTURAL|P2": 5,
    "SOURCE_CONFIRMS_RUNTIME|P2": 4,
    "UNRESOLVED|P2": 2,
@@ -102,7 +116,7 @@
    "MISSING_CONDITION": 17,
    "MISSING_GRADE_OR_MODIFIER": 13,
    "POLARITY": 3,
-   "CONDITION_CONFLICT": 28,
+   "CONDITION_CONFLICT": 29,
    "MISSING_VARIANT": 9,
    "OPERAND": 20,
    "PROFILE_LABEL": 2,
@@ -117,7 +131,6 @@
    "MODERN_ALTERNATIVE": 1,
    "NON_RESCUE": 1,
    "RELATION": 8,
-   "UNSATISFIABLE": 1,
    "STEM_REACH": 1,
    "UNREACHABLE": 2,
    "BRIGHTNESS": 2,
@@ -173,7 +186,8 @@
     "T1 p.57",
     "W1 F f42 R"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_01-o2",
@@ -189,7 +203,8 @@
     "T1 p.57",
     "W1 F f42 R"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_01-o3",
@@ -203,7 +218,8 @@
    "evidence": [
     "counts.mjs geometry"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_02-o1",
@@ -217,7 +233,8 @@
    "evidence": [
     "WS3:307, 661"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_02-o2",
@@ -231,7 +248,8 @@
    "evidence": [
     "T1 p.227"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_02-o3",
@@ -245,7 +263,8 @@
    "evidence": [
     "formulaV1 row 2"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_03-o1",
@@ -261,7 +280,8 @@
     "W1 F f44 R",
     "T1 p.76"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_03-o2",
@@ -276,7 +296,8 @@
     "WS3:369",
     "W1 F f44 R"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_04-o1",
@@ -290,7 +311,8 @@
    "evidence": [
     "W2:376"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_04-o2",
@@ -305,7 +327,8 @@
     "combinations.json type",
     "W1 C f56 R col 4"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_04-o3",
@@ -319,7 +342,8 @@
    "evidence": [
     "FORMATION_REMEDIATION.md"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_05-o1",
@@ -334,7 +358,8 @@
     "counts.mjs",
     "WS3:395–396"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_05-o2",
@@ -350,7 +375,8 @@
     "W1 F f44 R col 1",
     "T1 p.71"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_05-o3",
@@ -364,7 +390,8 @@
    "evidence": [
     "T1 §19.2.15"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_06-o1",
@@ -380,7 +407,8 @@
     "V1 p.142",
     "T1 §19.2.12–13"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_06-o2",
@@ -390,12 +418,13 @@
    "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
    "kind": "IDENTITY",
    "priority": "P1",
-   "disposition": "W1 F f44 R (AI) defines 明珠出海 = Mệnh Mùi + Nhật Mão + Nguyệt Hợi, matching b3-legacy, V1 and WS3:396. T1 merges two distinct 貴局.",
+   "disposition": "W1 F f44 R (AI) defines 明珠出海 = Mệnh Mùi + Nhật Mão + Nguyệt Hợi, matching b3-legacy and WS3:396 (V1, dependent, concurs). T1 merges two distinct 貴局.",
    "evidence": [
     "W1 F f44 R col 1",
     "WS1:824, 833"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_06-o3",
@@ -409,7 +438,8 @@
    "evidence": [
     "counts.mjs geometry"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_07-o1",
@@ -423,7 +453,8 @@
    "evidence": [
     "counts.mjs geometry"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_07-o2",
@@ -438,7 +469,8 @@
     "WS3:492–499",
     "W1 F f43 R col 9"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_08-o1",
@@ -453,7 +485,8 @@
     "T1 p.94",
     "WS3:349"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_08-o2",
@@ -468,7 +501,8 @@
     "WS3:349",
     "T1 p.94"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_08-o3",
@@ -482,7 +516,8 @@
    "evidence": [
     "W2:388"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_09-o1",
@@ -497,7 +532,8 @@
     "W1 frame 62 L",
     "WS3:390"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_09-o2",
@@ -512,7 +548,8 @@
     "WS1:823",
     "T1 §19.2.11"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_10-o1",
@@ -528,7 +565,8 @@
     "T1 §19.2.10",
     "W1 F f44 L"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_10-o2",
@@ -543,7 +581,8 @@
     "W1 frame 62 R",
     "WS3:377"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_10-o3",
@@ -558,7 +597,8 @@
     "WS3:375, 377",
     "HW-05"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_11-o1",
@@ -575,7 +615,8 @@
     "W1 F f41 L",
     "W1 G f49 R"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_11-o2",
@@ -589,7 +630,8 @@
    "evidence": [
     "counts.mjs geometry"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_11-o3",
@@ -603,7 +645,8 @@
    "evidence": [
     "W1 G f49 R col 1"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_12-o1",
@@ -619,7 +662,8 @@
     "W1 F f41 R",
     "W1 G f50 L"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_12-o2",
@@ -633,7 +677,8 @@
    "evidence": [
     "WS3:461 note"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_12-o3",
@@ -647,7 +692,8 @@
    "evidence": [
     "WS3:461, 464"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_13-o1",
@@ -663,7 +709,8 @@
     "W1 F f43 R",
     "T1"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_13-o2",
@@ -677,7 +724,8 @@
    "evidence": [
     "WS1:665"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_13-o3",
@@ -691,7 +739,8 @@
    "evidence": [
     "WS1:837"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_13-o4",
@@ -706,7 +755,8 @@
     "WS1:667",
     "W1 F f43 R"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_14-o1",
@@ -720,7 +770,8 @@
    "evidence": [
     "W2:485"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_14-o2",
@@ -735,7 +786,8 @@
     "WS3:455",
     "W1 F f42 L"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_14-o3",
@@ -749,7 +801,8 @@
    "evidence": [
     "W2:485"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_15-o1",
@@ -764,7 +817,8 @@
     "WS3:495",
     "W1 G f50 R"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_15-o2",
@@ -781,7 +835,8 @@
     "W2:292",
     "W1 G f50 R"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_15-o3",
@@ -796,7 +851,8 @@
     "WS1:663",
     "W1 G f50 R col 5"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_15-o4",
@@ -811,7 +867,8 @@
     "WS1:661",
     "W2:292"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_15-o5",
@@ -826,7 +883,8 @@
     "W2:292",
     "W1 卷五"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_16-o1",
@@ -841,7 +899,8 @@
     "WS3:607",
     "W1 F f42 R"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_16-o2",
@@ -857,7 +916,8 @@
     "WS3:607",
     "W1 F f41 L"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_16-o3",
@@ -872,7 +932,8 @@
     "W1 F f42 R col 9",
     "W1 F f45 R"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_17-o1",
@@ -882,13 +943,14 @@
    "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
    "kind": "IDENTITY",
    "priority": "P1",
-   "disposition": "Not a bug in the modern profile: formulaV1 implements 雙祿朝垣 as the Sprint 9C modern span states it, which is the first clause of the Ming 合祿拱祿 commentary (AI). Every classical and T1 witness of 雙祿/兩重 has both Lộc in Mệnh. The open issue is the title binding (HW3-A-01).",
+   "disposition": "Not a bug in the modern profile: formulaV1 implements 雙祿朝垣 as the Sprint 9C modern span states it, which is the first clause of the Ming 合祿拱祿 commentary (AI). Every witness that states a palace for 雙祿/兩重 (WS3:596; W1 E:186, G:50; T1 p.107) has both Lộc in Mệnh; 雙祿重逢 (E:184) names no palace. The open issue is the title binding (HW3-A-01).",
    "evidence": [
     "WS3:596",
     "W1 G:47, 50, 93–94",
     "Sprint 9C song-loc-trieu-vien"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_17-o2",
@@ -902,7 +964,8 @@
    "evidence": [
     "W1 G:94"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_17-o3",
@@ -917,7 +980,8 @@
     "WS1:859",
     "counts.mjs"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_18-o1",
@@ -932,7 +996,8 @@
     "W1 F f42 L col 3",
     "T1 §19.2.25"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_18-o2",
@@ -946,7 +1011,8 @@
    "evidence": [
     "FORMATION_REMEDIATION.md"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_19-o1",
@@ -962,7 +1028,8 @@
     "W1 C f55 L col 5",
     "T1 p.42"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_19-o2",
@@ -977,7 +1044,8 @@
     "formulaV1 row 19",
     "WS1:419"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_19-o3",
@@ -993,7 +1061,8 @@
     "W2:516",
     "W1 F f43 R"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_20-o1",
@@ -1010,22 +1079,26 @@
     "T1 p.61",
     "Sprint 9C hung-tu-trieu-vien"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_20-o2",
    "formation": "combo_20",
    "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:163",
    "wave2Text": "The 無殺 exclusion is absent from the catalog.",
-   "category": "RUNTIME_DEVIATES_FROM_ALL_SOURCES",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
    "kind": "MISSING_EXCLUSION",
    "priority": "P2",
-   "disposition": "無殺 in every witness incl. the modern span (三方四正無煞忌 for 貴格); W1 defines 殺 = 四殺.",
+   "disposition": "無殺 is in every classical witness (WS3:476; W1 E:53; T1 p.61). The modern span has 三方四正無煞忌 only as a 貴格 grade condition. The 四殺 gloss belongs to a parallel verse (F:140).",
    "evidence": [
     "WS3:476",
-    "W1 F f44 L"
+    "W1 E:53",
+    "T1 p.61",
+    "W1 F:140"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_20-o3",
@@ -1035,12 +1108,14 @@
    "category": "CATALOG_TEXT_ONLY",
    "kind": "NAME",
    "priority": "P2",
-   "disposition": "formulaV1 sourceRef spells 雄宿朝垣; Qing and W1 read 雄宿朝元.",
+   "disposition": "formulaV1 sourceRef 雄宿朝垣 is the modern 108s/213 title (sprint-9c-url-verification.json:163); Qing and W1 read 雄宿朝元. Record both names; neither is a misspelling of the other.",
    "evidence": [
     "WS3:476",
-    "W1 E:53"
+    "W1 E:53",
+    "sprint-9c-url-verification.json:163"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_20-o4",
@@ -1054,7 +1129,8 @@
    "evidence": [
     "counts.mjs geometry"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_21-o1",
@@ -1068,7 +1144,8 @@
    "evidence": [
     "W1 G f48 R col 10"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_21-o2",
@@ -1084,7 +1161,8 @@
     "W1 G f46 L",
     "counts.mjs"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_22-o1",
@@ -1098,7 +1176,8 @@
    "evidence": [
     "wave-2 delta combo_22"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_22-o2",
@@ -1113,7 +1192,8 @@
     "WS3:299",
     "WS1:835"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_22-o3",
@@ -1127,7 +1207,8 @@
    "evidence": [
     "counts.mjs"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_23-o1",
@@ -1141,7 +1222,8 @@
    "evidence": [
     "WS1:584"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_23-o2",
@@ -1156,7 +1238,8 @@
     "W1 G:77–78",
     "WS1:576"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_23-o3",
@@ -1170,7 +1253,8 @@
    "evidence": [
     "W1 G:77–78"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_24-o1",
@@ -1186,7 +1270,8 @@
     "T1 p.112",
     "V1 p.50"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_24-o2",
@@ -1201,7 +1286,8 @@
     "WS3:547 note",
     "W1 F f40 L"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_24-o3",
@@ -1216,7 +1302,8 @@
     "WS3:547",
     "FORMATION_REMEDIATION.md"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_25-o1",
@@ -1230,7 +1317,8 @@
    "evidence": [
     "W1 C:75"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_25-o2",
@@ -1244,7 +1332,8 @@
    "evidence": [
     "WS1:853"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_25-o3",
@@ -1259,7 +1348,8 @@
     "W1 C:75",
     "HW3-A-07"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_26-o1",
@@ -1273,7 +1363,8 @@
    "evidence": [
     "W1 C f55 R col 4"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_26-o2",
@@ -1287,7 +1378,8 @@
    "evidence": [
     "WS1:854"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_26-o3",
@@ -1302,7 +1394,8 @@
     "WS1:854",
     "W1 C f55 R"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_26-o4",
@@ -1316,7 +1409,8 @@
    "evidence": [
     "W1 C f55 R col 4"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_27-o1",
@@ -1332,7 +1426,8 @@
     "W1 G f48 L",
     "WS3:507"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_27-o2",
@@ -1346,7 +1441,8 @@
    "evidence": [
     "W1 G f48 L col 2"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_27-o3",
@@ -1361,7 +1457,8 @@
     "WS3:507",
     "W1 G f48 L"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_28-o1",
@@ -1377,7 +1474,8 @@
     "WS3:466",
     "T1 p.84"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_28-o2",
@@ -1391,7 +1489,8 @@
    "evidence": [
     "WS3:466 note"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_28-o3",
@@ -1405,7 +1504,8 @@
    "evidence": [
     "counts.mjs"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_29-o1",
@@ -1420,7 +1520,8 @@
     "WS3:467",
     "W1 卷五"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_29-o2",
@@ -1435,7 +1536,8 @@
     "WS1:43, 159",
     "W1 G f6 L"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_29-o3",
@@ -1449,7 +1551,8 @@
    "evidence": [
     "counts.mjs"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_30-o1",
@@ -1463,22 +1566,26 @@
    "evidence": [
     "WS1:855"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_30-o2",
    "formation": "combo_30",
    "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:244",
    "wave2Text": "formulaV1 requires only one luminary, with Cự in the same palace. WS1 L855 has both luminaries 反背 and no palace or same-palace condition.",
-   "category": "RUNTIME_DEVIATES_FROM_ALL_SOURCES",
-   "kind": "UNSATISFIABLE",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "CONDITION_CONFLICT",
    "priority": "P1",
-   "disposition": "The formulaV1 default cannot fire: Sun+Cự share a palace only at Dần/Thân, and Moon+Cự never share a palace. The span itself is garbled (同宮或同宮可見). Independently of sources, the predicate is dead.",
+   "disposition": "UNSATISFIABLE DEFAULT. The formulaV1 default cannot fire: Sun+Cự share a palace only at Dần/Thân, and Moon+Cự never share a palace. The span itself is garbled (同宮或同宮可見). Independently of sources, the predicate is dead.",
    "evidence": [
     "counts.mjs reachability",
     "Sprint 9C nhat-nguyet-tang-huy"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": [
+    "UNSATISFIABLE_DEFAULT"
+   ]
   },
   {
    "id": "combo_30-o3",
@@ -1493,7 +1600,8 @@
     "WS3:402",
     "W1 G f51 R"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_31-o1",
@@ -1507,7 +1615,8 @@
    "evidence": [
     "WS1:576"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_31-o2",
@@ -1523,7 +1632,8 @@
     "WS3:622",
     "W1 G f47 R"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_32-o1",
@@ -1537,7 +1647,8 @@
    "evidence": [
     "WS3:15"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_32-o2",
@@ -1552,7 +1663,8 @@
     "WS3:15",
     "T1 p.53"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_33-o1",
@@ -1567,7 +1679,8 @@
     "W1 G f50 R col 7",
     "T1 p.108"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_33-o2",
@@ -1581,7 +1694,8 @@
    "evidence": [
     "WS1:594"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_33-o3",
@@ -1596,7 +1710,8 @@
     "T1",
     "W1 A:67–68"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_34-o1",
@@ -1611,7 +1726,8 @@
     "W1 F f43 L col 2",
     "WS3:305"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_34-o2",
@@ -1625,7 +1741,8 @@
    "evidence": [
     "WS1:761"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_34-o3",
@@ -1640,7 +1757,8 @@
     "W1 F f43 L",
     "T1 §19.2.2"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_34-o4",
@@ -1654,7 +1772,8 @@
    "evidence": [
     "counts.mjs"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_35-o1",
@@ -1668,7 +1787,8 @@
    "evidence": [
     "wave-2 delta combo_35"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_35-o2",
@@ -1682,7 +1802,8 @@
    "evidence": [
     "W1 F f43 R col 1"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_35-o3",
@@ -1692,12 +1813,13 @@
    "category": "STRUCTURAL",
    "kind": "STEM_REACH",
    "priority": "P1",
-   "disposition": "Confirmed for the standard table; Canh variant (T1 Ngọ/Dần, H-S7) changes the stem list — Agent B.",
+   "disposition": "Confirmed for the Qing WS2 table (QING_WS2_ONLY; equals the runtime, Agent B knob 3); T1 Canh Ngọ/Dần is the outlier.",
    "evidence": [
     "counts.mjs",
     "SUPPORTING_STAR_INVENTORY"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_36-o1",
@@ -1712,7 +1834,8 @@
     "counts.mjs",
     "W1 F f45 R"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_36-o2",
@@ -1726,7 +1849,8 @@
    "evidence": [
     "T1 p.109"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_37-o1",
@@ -1740,7 +1864,8 @@
    "evidence": [
     "W1 F f45 R col 11"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_37-o2",
@@ -1755,7 +1880,8 @@
     "WS3:412",
     "W1 F f45 R"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_38-o1",
@@ -1765,13 +1891,14 @@
    "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
    "kind": "POLARITY",
    "priority": "P2",
-   "disposition": "The catalog and the non-default 108s variant score the same-palace-in-Mệnh case favourable; WS3:398, W1 F f44 R and V1 p.76 call it adverse without 化吉 / 三方吉. Modern profile, but it carries the classical title.",
+   "disposition": "The catalog and the non-default 108s variant score the same-palace-in-Mệnh case favourable; WS3:398 and W1 F f44 R call it adverse without 化吉 / 三方吉 (V1 p.76, dependent, concurs). Modern profile, but it carries the classical title.",
    "evidence": [
     "WS3:398",
     "W1 F f44 R col 11",
     "V1 p.76"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_38-o2",
@@ -1781,12 +1908,13 @@
    "category": "SOURCE_CONFIRMS_RUNTIME",
    "kind": "RELATION",
    "priority": "P1",
-   "disposition": "Default Mệnh clauses match W1 F:91 (論對宮, both orientations). Correction to wave 2: the WS3:398 三方無吉 condition belongs to the same-palace case, not to the opposite-palace default. Quan Lộc is T1-only; 丙辛 grade not modelled.",
+   "disposition": "Default Mệnh clauses match W1 F:91 (論對宮, both orientations; single AI read). Correction to wave 2: the WS3:398 三方無吉 condition belongs to the same-palace case, not to the opposite-palace default. Quan Lộc is T1-only; 丙辛 grade not modelled.",
    "evidence": [
     "W1 F:90–91",
     "WS3:397–398"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_38-o3",
@@ -1800,7 +1928,8 @@
    "evidence": [
     "counts.mjs"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_39-o1",
@@ -1814,7 +1943,8 @@
    "evidence": [
     "WS1:565"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_39-o2",
@@ -1829,7 +1959,8 @@
     "W1 F f45 R col 5",
     "WS3:344"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_39-o3",
@@ -1845,7 +1976,8 @@
     "WS3:344",
     "T1 p.94"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_40-o1",
@@ -1861,7 +1993,8 @@
     "V1 p.40",
     "W1 G f48 L"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_40-o2",
@@ -1875,7 +2008,8 @@
    "evidence": [
     "counts.mjs"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_40-o3",
@@ -1889,7 +2023,8 @@
    "evidence": [
     "W2:376"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_41-o1",
@@ -1904,7 +2039,8 @@
     "WS1:830, 843",
     "W1 C:39, 108–109"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_41-o2",
@@ -1919,7 +2055,8 @@
     "WS1:843",
     "WS3:539"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_41-o3",
@@ -1936,7 +2073,8 @@
     "D:88",
     "E:132"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_42-o1",
@@ -1950,7 +2088,8 @@
    "evidence": [
     "WS1:811, 827"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_42-o2",
@@ -1964,7 +2103,8 @@
    "evidence": [
     "counts.mjs"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_43-o1",
@@ -1978,7 +2118,8 @@
    "evidence": [
     "W1 F f43 L col 5"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_43-o2",
@@ -1993,7 +2134,8 @@
     "W1 frame 63 R",
     "WS3:610"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_44-o1",
@@ -2007,7 +2149,8 @@
    "evidence": [
     "WS3:313"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_44-o2",
@@ -2021,7 +2164,8 @@
    "evidence": [
     "WS3:313"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_44-o3",
@@ -2036,7 +2180,8 @@
     "WS1:45",
     "W1 G f6 L col 8"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_45-o1",
@@ -2050,7 +2195,8 @@
    "evidence": [
     "WS3:407 note"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_45-o2",
@@ -2064,7 +2210,8 @@
    "evidence": [
     "WS3:407 note"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_45-o3",
@@ -2078,7 +2225,8 @@
    "evidence": [
     "WS3:407"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_46-o1",
@@ -2092,7 +2240,8 @@
    "evidence": [
     "WS1:365"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_46-o2",
@@ -2106,7 +2255,8 @@
    "evidence": [
     "WS1:367"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_47-o1",
@@ -2121,7 +2271,8 @@
     "T1 p.35",
     "WS3:363"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_47-o2",
@@ -2135,7 +2286,8 @@
    "evidence": [
     "W2:147"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_47-o3",
@@ -2150,7 +2302,8 @@
     "WS3:372",
     "W1 卷五 frame 48 L"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_48-o1",
@@ -2160,13 +2313,16 @@
    "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
    "kind": "OPERAND",
    "priority": "P1",
-   "disposition": "Two formations under one name in the same print: 定貴局 天刑+廉貞 同臨 (noble) vs 太微賦註解 羊貞夾 (adverse). The default flank is structurally unsatisfiable (Liêm never adjacent to Thiên Tướng).",
+   "disposition": "UNSATISFIABLE DEFAULT. Two formations under one name in the same print: 定貴局 天刑+廉貞 同臨 (noble) vs 太微賦註解 羊貞夾 (adverse). The default flank is structurally unsatisfiable (Liêm never adjacent to Thiên Tướng).",
    "evidence": [
     "WS1:835",
     "W1 C:42, 110–111",
     "counts.mjs"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": [
+    "UNSATISFIABLE_DEFAULT"
+   ]
   },
   {
    "id": "combo_48-o2",
@@ -2180,7 +2336,8 @@
    "evidence": [
     "WS1:835"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_49-o1",
@@ -2190,14 +2347,15 @@
    "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
    "kind": "OPERAND",
    "priority": "P1",
-   "disposition": "Runtime follows the modern tuvisonkhiem span; W1 D:23 (AI), WS1:247 and T1 p.89 give 四殺 = 羊陀火鈴 with 劫空 outside. Not a bug in the modern profile, but the SOURCE_SCOPED label hides that every non-modern witness disagrees.",
+   "disposition": "Runtime follows the modern tuvisonkhiem span; WS3:302, W1 D:23 (AI) and WS1:247 give 四殺 = 羊陀火鈴 with 劫空 outside; T1 p.89 lists the four (Agent B: T1 rosters inconsistent, PROFILE_COMPATIBILITY knob 24). Not a bug in the modern profile, but the SOURCE_SCOPED label hides that every non-modern witness disagrees.",
    "evidence": [
     "W1 D:23",
     "WS1:247",
     "T1 p.89",
     "Sprint 9C cu-phung-tu-sat"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_49-o2",
@@ -2212,7 +2370,8 @@
     "WS3:506",
     "W1 G f46 R"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_49-o3",
@@ -2226,7 +2385,8 @@
    "evidence": [
     "WS3:506"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_49-o4",
@@ -2241,7 +2401,8 @@
     "WS3:506",
     "T1 p.89"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_50-o1",
@@ -2255,7 +2416,8 @@
    "evidence": [
     "WS3:515"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_50-o2",
@@ -2269,7 +2431,8 @@
    "evidence": [
     "WS3:515 note"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_51-o1",
@@ -2283,7 +2446,8 @@
    "evidence": [
     "wave-2 delta combo_51"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_51-o2",
@@ -2297,7 +2461,8 @@
    "evidence": [
     "formulaV1 row 51"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_52-o1",
@@ -2312,7 +2477,8 @@
     "WS1:578",
     "W1 G:50"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_53-o1",
@@ -2328,7 +2494,8 @@
     "W1 G:201",
     "W1 C:75"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_54-o1",
@@ -2344,7 +2511,8 @@
     "WS3:329",
     "T1 §19.2.5"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_54-o2",
@@ -2359,7 +2527,8 @@
     "WS3:329",
     "W1 frame 62 L"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_55-o1",
@@ -2374,7 +2543,8 @@
     "WS1:39",
     "WS3:380"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_55-o2",
@@ -2389,7 +2559,8 @@
     "WS3:380",
     "T1 p.70"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_56-o1",
@@ -2404,7 +2575,8 @@
     "WS1:41",
     "W1 G f6 L"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_56-o2",
@@ -2419,7 +2591,8 @@
     "combinations.json",
     "commit 7ee4f20"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_57-o1",
@@ -2433,7 +2606,8 @@
    "evidence": [
     "WS3:620"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_58-o1",
@@ -2443,14 +2617,15 @@
    "category": "RUNTIME_DEVIATES_FROM_ALL_SOURCES",
    "kind": "MISSING_CONDITION",
    "priority": "P1",
-   "disposition": "PR #86 verified the flank-only predicate ≡ Lộc Tồn in Mệnh. Every witness adds a qualifier (W1 命化忌 trigger and 祿存廟旺+吉 exception; T1 Mệnh xấu xa); none treats every Lộc Tồn Mệnh as 夾敗.",
+   "disposition": "PR #86 verified the flank-only predicate ≡ Lộc Tồn in Mệnh. Every witness adds a qualifier (W1 命化忌 as trigger in F f40 L and in 一十四等訣 A:31 命嫌化忌又兼此三夾; 祿存廟旺+吉 exception A:31–32; T1 Mệnh xấu xa); none treats every Lộc Tồn Mệnh as 夾敗.",
    "evidence": [
     "W1 F f40 L",
     "W1 A:30–32",
     "T1 p.112",
     "FORMATION_REMEDIATION.md"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_59-o1",
@@ -2466,7 +2641,8 @@
     "T1 §19.2.4",
     "W1 C f56 R"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_59-o2",
@@ -2480,7 +2656,8 @@
    "evidence": [
     "WS3:331"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_59-o3",
@@ -2494,7 +2671,8 @@
    "evidence": [
     "combinations.json"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_60-o1",
@@ -2511,7 +2689,8 @@
     "WS1:778, 802",
     "T1 p.88–89"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_60-o2",
@@ -2525,7 +2704,8 @@
    "evidence": [
     "WS3:500 note"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_61-o1",
@@ -2540,7 +2720,8 @@
     "WS3:386",
     "T1 p.80"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_62-o1",
@@ -2554,7 +2735,8 @@
    "evidence": [
     "T1 p.94"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_62-o2",
@@ -2568,7 +2750,8 @@
    "evidence": [
     "FORMATION_REMEDIATION.md"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_62-o3",
@@ -2582,7 +2765,8 @@
    "evidence": [
     "WS3:345 note"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_63-o1",
@@ -2596,7 +2780,8 @@
    "evidence": [
     "T1 p.119"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_63-o2",
@@ -2610,7 +2795,8 @@
    "evidence": [
     "combinations.json"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   },
   {
    "id": "combo_63-o3",
@@ -2624,7 +2810,8 @@
    "evidence": [
     "V1 p.151, 161"
    ],
-   "duplicateOf": null
+   "duplicateOf": null,
+   "flags": []
   }
  ]
 }

@@ -24,6 +24,7 @@ console.log('observations', tri.entries.length, 'unique ids', new Set(tri.entrie
 console.log('byCategory', tally(tri.entries, (e) => e.category));
 console.log('byPriority', tally(tri.entries, (e) => e.priority));
 console.log('duplicates', tri.entries.filter((e) => e.duplicateOf).length);
+console.log('flag UNSATISFIABLE_DEFAULT', tri.entries.filter((e) => (e.flags || []).includes('UNSATISFIABLE_DEFAULT')).map((e) => e.id).join(' '));
 console.log('== Specs', spec.specs.length, 'PARTIAL', spec.specs.filter((s) => s.completeness === 'PARTIAL').length);
 
 // ---- placement model (Tý = 0). Tử Vi system z, z-1, z-3, z-4, z-5, z-8; Thiên Phủ = 4 - z and Phủ system +0,1,2,3,4,5,6,10.
