@@ -1,0 +1,625 @@
+{
+  "meta": {
+    "packet": "knowledge-wave-3-1/source-conflicts",
+    "agent": "B",
+    "date": "2026-10-19",
+    "baseline": "origin/main e76c252",
+    "contract": "docs/knowledge/research/knowledge-wave-3-1/integration/BASELINE_AND_CONTRACT.md",
+    "canonicalComparedCells": 41,
+    "packetComparedCells": 0,
+    "note": "No canonical record, claim, disposition, formula, catalog, profile or runtime value is changed. Every W1 reading is AI only; SOURCE_VERIFIED is NO throughout. Wave 3.1 image re-reads are by the same model family as Wave 2 and are not independent corroboration.",
+    "scratchScripts": "reach.mjs / reach.out.json and xiong.mjs / xiong.out.json are in the session scratchpad (w31/B), outside the repository; every number they print is restated in the topics and can be rederived from the placement model in knowledge-wave-3/formation/counts.mjs.",
+    "causeVocabulary": [
+      "SOURCE_PROFILE_DIFFERENCE",
+      "CONFIRMED_IMPLEMENTATION_DEFECT",
+      "UNRESOLVED",
+      "NONE (no defect)"
+    ],
+    "statusVocabulary": [
+      "RESEARCH_COMPLETE",
+      "SOURCE_VERIFIED",
+      "HUMAN_REVIEW_REQUIRED",
+      "ENGINEERING_READY",
+      "RUNTIME_CHANGE_AUTHORIZED",
+      "PUBLIC_RELEASE_ALLOWED"
+    ],
+    "order": "Topics are listed in brief order; field priority gives the impact rank (1 highest)."
+  },
+  "topics": [
+    {
+      "id": "T01",
+      "priority": 1,
+      "topic": "combo_30 Nhật Nguyệt Tàng Huy: unsatisfiable default; is any reading of its source reachable?",
+      "formations": [
+        "combo_30"
+      ],
+      "newVsWave3": "NEW: live-page check of the cited article; reachability of every Mệnh-centred reading; provenance of the article's 古文曰 quote; link of its branch sets to the Ming 太微賦 反背 note (L2). CONFIRMS: default unsatisfiable (W3 HIGH_IMPACT_CONFLICTS §8; C-A1).",
+      "evidence": [
+        {
+          "layer": "exact quotation (retained modern span)",
+          "ref": "docs/knowledge/research/sprint-9c/passages/nhat-nguyet-tang-huy.txt:1",
+          "text": "命宮見太陽，且命宮地支為亥、子、丑，同宮或同宮可見巨門；其二，命宮見太陰，且命宮地支為巳、午、未"
+        },
+        {
+          "layer": "exact quotation (live page, AI-mediated fetch 2026-10-19, not byte-verified)",
+          "ref": "https://www.jollen.tw/97-%E6%97%A5%E6%9C%88%E8%97%8F%E8%BC%9D.html",
+          "text": "Same garbled clause on the page; the page's own procedure checks whether 巨門 falls in the same palace (見 = 同宮); it quotes 古文曰「太陽居亥子丑為陷地，太陰居巳午未為陷地，若又見巨門，名曰日月藏輝格」"
+        },
+        {
+          "layer": "exact quotation (Qing)",
+          "ref": "WS1:855 (scratch w2src/ws1/紫微斗數全書_卷一.txt)",
+          "text": "日月藏辉 日月反背又逢巨暗是也"
+        },
+        {
+          "layer": "AI-only transcription (W1)",
+          "ref": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:53",
+          "text": "日月藏輝〔日月反背又逢巨暗是也〕"
+        },
+        {
+          "layer": "AI-only transcription (W1)",
+          "ref": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:83",
+          "text": "L2: 日在酉戌亥子丑月在卯辰巳午未皆為反背"
+        },
+        {
+          "layer": "runtime engineering observation",
+          "ref": "backend/src/data/formulaV1.mjs:686-716",
+          "text": "default sprint9c-span: Thái Dương + Cự Môn both in target at Hợi/Tí/Sửu, or Thái Âm + Cự Môn both in target at Tị/Ngọ/Mùi"
+        },
+        {
+          "layer": "runtime engineering observation",
+          "ref": "docs/knowledge/research/sprint-9c/reviews/nhat-nguyet-tang-huy/prompt-v1.txt:17",
+          "text": "the replaced rulesV2 rule was Thái Dương H + Thái Âm H anywhere in the chart (a different, reachable predicate)"
+        }
+      ],
+      "editionComparison": "The 全書 (Ming W1 C:53, AI; Qing WS1:855) defines 日月藏輝 as 反背 + 巨暗 and names no Mệnh branch. The 古文曰 sentence quoted by the article was not found in WS1, WS2, WS3 or any W1 transcription (search for 藏輝/藏辉 and 若又見巨門). The article's branch sets (日 亥子丑, 月 巳午未) are subsets of the Ming 太微賦註解 反背 list L2 (日 酉戌亥子丑, 月 卯辰巳午未; W1 C:83, AI), and each includes the one branch where L2 departs from T1/runtime (日 丑, 月 未).",
+      "contradiction": "The cited article, read literally or by its own procedure, requires a luminary and Cự Môn in the same palace at branches where they never meet; the 全書 definition is a different, chart-wide predicate (反背 + 巨暗).",
+      "textualFacts": [
+        "The retained span and the live page both read 同宮或同宮可見巨門 (the garble is in the source, not a capture error; page read through an AI fetch).",
+        "The page operationalises 見 as 同宮.",
+        "The 全書 definition is 日月反背又逢巨暗 (W1 C:53 AI; WS1:855).",
+        "No witness read contains the article's 古文曰 sentence."
+      ],
+      "structuralDeductions": [
+        "Thái Âm and Cự Môn are always two palaces apart (Cự = Âm + 2), so they are never in the same, opposite, trine or adjacent palace; the Moon alternative is unsatisfiable under every Mệnh-centred reading.",
+        "Sun–Cự: same palace only at Dần/Thân; Sun Hợi has Cự opposite (Tử Vi Dần); Sun Tý has Cự in trine (Tử Vi Mão); Sun Sửu has Cự two palaces away (never related).",
+        "Encoded default: 0/144 cells. Reading 同宮或對宮: 1/144 (Sun Hợi). Reading 同宮或三方四正: 2/144 (Sun Hợi, Sun Tý). Chart-wide reading of the 古文曰 sentence (luminary at its listed branch, Cự in the luminary's tam phương tứ chính): 2 of 12 Tử Vi positions, Sun only."
+      ],
+      "cause": {
+        "defect": "CONFIRMED_IMPLEMENTATION_DEFECT",
+        "defectScope": "The default predicate can never match (structural certainty). It is a faithful encoding of an internally impossible modern source, not a transcription error by B3.",
+        "meaning": "SOURCE_PROFILE_DIFFERENCE",
+        "meaningScope": "Modern article (Mệnh-seated luminary at a 陷 branch + 見巨門) vs 全書 (反背 + 巨暗, chart-wide). Which 反背 list governs the 全書 profile stays UNRESOLVED (HW3-B-12)."
+      },
+      "resolvableBy": "The defect needs no further evidence. The intended modern meaning could be clarified only by a modern text by another author that states the 見 relation; the classical side needs HW3-B-12 (L1 vs L2).",
+      "disposition": "UNSATISFIABLE_AS_ENCODED_AND_AS_PUBLISHED. No reading revives the Moon clause. The only reachable modern reading keeps the Sun clause with 見 widened to opposite (Sun Hợi) or tam phương (Sun Hợi, Tý). Neither reading may be substituted without a profile decision.",
+      "humanVerification": "HW31-B-04 (policy: which profile; whether a Sun-only widened reading is acceptable). HW3-A-12 is answered on the page side; HW3-B-12 stays for the classical list.",
+      "statuses": {
+        "RESEARCH_COMPLETE": "YES",
+        "SOURCE_VERIFIED": "NO",
+        "HUMAN_REVIEW_REQUIRED": "YES",
+        "ENGINEERING_READY": "YES (scope: flag the default as unsatisfiable and add a reachability regression; NO for any replacement predicate)",
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "packetComparedCells": 0
+    },
+    {
+      "id": "T02",
+      "priority": 1,
+      "topic": "combo_48 Hình Tù Giáp Ấn: unsatisfiable default; reachable readings of 羊貞夾",
+      "formations": [
+        "combo_48",
+        "combo_58"
+      ],
+      "newVsWave3": "NEW: second AI image read of 羊貞夾 (not 羊陀); census of loose readings; proof that the only Kình-adjacent Liêm–Tướng configuration is also a Lộc Tồn + Kình/Đà flank (overlap with combo_58). CONFIRMS: Liêm never adjacent to Tướng (W3 §5).",
+      "evidence": [
+        {
+          "layer": "AI-only transcription (W1) + Wave 3.1 AI image re-read (冊1 f56 L col 7)",
+          "ref": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:111",
+          "text": "假如身命有天相却被羊貞夾之主人招官非受刑杖"
+        },
+        {
+          "layer": "AI-only transcription (W1)",
+          "ref": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:42",
+          "text": "刑囚夾印〔天刑廉貞同臨身命主武勇之人〕"
+        },
+        {
+          "layer": "runtime engineering observation",
+          "ref": "backend/src/data/formulaV1.mjs:1020-1054",
+          "text": "default tan-bien: anchor Thiên Tướng in Mệnh or Quan Lộc, flanks Kình Dương and Liêm Trinh; limitation cites a 10,800-chart sample"
+        }
+      ],
+      "editionComparison": "定貴局 (W1 C:42 = WS1:835): same palace, 刑 = 天刑, favourable. 太微賦註解 (W1 C:111, AI): 羊貞夾 a 天相 Mệnh, adverse. T1 §19.2.18: Kình and Liêm giáp Ấn. The Wave 3.1 re-read (f56 L, 3000 px) sees 貞 clearly; a misreading of 陀 is not supported.",
+      "contradiction": "T1 and the 太微賦註解 gloss describe a literal Kình/Liêm flank of Thiên Tướng, which the placement algebra forbids; the 定貴局 gloss describes a different, reachable same-palace pattern under the same name.",
+      "textualFacts": [
+        "W1 C:111 reads 羊貞夾 (two AI reads; not human-verified).",
+        "W1 C:42 / WS1:835 read 天刑廉貞同臨身命."
+      ],
+      "structuralDeductions": [
+        "Liêm − Tướng ≡ 2z − 4 (mod 12), always even, for Tử Vi index z; Liêm is never adjacent to Tướng.",
+        "Liêm and Tướng share a palace only at Ngọ (Tử Vi Dần) or Tý (Tử Vi Thân).",
+        "Kình is adjacent to a Liêm–Tướng palace only for Đinh/Kỷ (palace Ngọ) or Quý (palace Tý); in all three cases Lộc Tồn is in that palace and Kình/Đà flank it. The loose reading 'Liêm with Tướng, Kình beside' is therefore a subset of combo_58's flank condition with Liêm + Tướng + Lộc Tồn in Mệnh.",
+        "Wider loose reading (Kình adjacent to Tướng, Liêm anywhere in Tướng's tam phương tứ chính): 12 (Tướng branch, stem) combinations."
+      ],
+      "cause": {
+        "defect": "CONFIRMED_IMPLEMENTATION_DEFECT",
+        "defectScope": "The default can never match (structural certainty). Faithful to T1, whose own definition is impossible under standard placement.",
+        "meaning": "UNRESOLVED",
+        "meaningScope": "Two named patterns share one title (定貴局 vs 太微賦註解); how 夾 is meant in C:111 is open (HW3-A-05)."
+      },
+      "resolvableBy": "Paleography of C:111 cannot make the flank reachable; only a loose domain reading of 夾 or a different star order would. Another Ming or early-Qing edition of the 太微賦註解 note could help.",
+      "disposition": "DEFAULT_UNSATISFIABLE (confirmed). Reachable alternatives: (a) 天刑 + 廉貞 same palace (PS-A-35); (b) 108s same palace; (c) the loose reading, which collapses onto Lộc Tồn + Liêm + Tướng with the Kình/Đà flank and duplicates combo_58 on those charts.",
+      "humanVerification": "HW31-B-05 (domain: is reading (c) acceptable, and how is the overlap with combo_58 handled). HW3-A-05 unchanged.",
+      "statuses": {
+        "RESEARCH_COMPLETE": "YES",
+        "SOURCE_VERIFIED": "NO",
+        "HUMAN_REVIEW_REQUIRED": "YES",
+        "ENGINEERING_READY": "YES (scope: replace the empirical limitation text with the structural statement; NO for a replacement predicate)",
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "packetComparedCells": 0
+    },
+    {
+      "id": "T03",
+      "priority": 2,
+      "topic": "combo_41 馬頭帶劍 vs 馬頭帶箭",
+      "formations": [
+        "combo_41"
+      ],
+      "newVsWave3": "CONFIRMATION of W3 §4 with two image re-reads (f72 R gloss; f56 L verse 帶箭 鎮御). NEW: census of Mã–Kình relations; 天刑 as a structurally reachable but textually unsupported referent of 刄; layout note on the gloss.",
+      "evidence": [
+        {
+          "layer": "AI-only transcription (W1) + Wave 3.1 re-read (f72 R col 6)",
+          "ref": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:39",
+          "text": "馬頭帶劍〔謂馬有刄是也不是居午格〕; the note is split 8/3 across its two sub-columns (謂馬有刄是也不是 | 居午格); the neighbouring 祿馬佩印 note overflows the same way, so the reading order holds"
+        },
+        {
+          "layer": "AI-only transcription (W1) + re-read (f56 L col 4)",
+          "ref": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:108",
+          "text": "馬頭帶箭鎮御邊疆 (箭 with the bamboo radical)"
+        }
+      ],
+      "editionComparison": "Unchanged from W3 §4 (seven loci; the Ming print contradicts itself; Qing WS1:34 帶劍).",
+      "contradiction": "As in W3: one name (帶劍/帶箭) is used for an explicitly non-Ngọ pattern (馬有刄) and for the Ngọ Kình pattern, with opposite polarities.",
+      "textualFacts": [
+        "The C:39 gloss reads 謂馬有刄是也不是居午格 (re-read agrees).",
+        "C:108 reads 帶箭 (re-read agrees)."
+      ],
+      "structuralDeductions": [
+        "Over the 60 valid stem–branch years, Thiên Mã and Kình Dương are: same palace 0, opposite 0, trine 18, adjacent 12, other 30.",
+        "If 刄 were Thiên Hình (placed by month), 馬 + 刄 in one palace is reachable for every Mã branch; no witness read calls 天刑 刄, so this is a structural possibility only.",
+        "Flowing Kình (流羊) uses the same Lộc Tồn + 1 rule and never reaches 寅申巳亥 either."
+      ],
+      "cause": {
+        "defect": "NONE",
+        "meaning": "UNRESOLVED",
+        "meaningScope": "Internal Ming contradiction; formulaV1 already keeps 擎羊入廟 separate (PS-A-32)."
+      },
+      "resolvableBy": "A human read cannot make 馬有刄 reachable under 刄 = 擎羊; a gloss defining 刄 in this book, or another edition of the 定貴局, could.",
+      "disposition": "UNRESOLVED (confirmation of W3). 馬頭帶劍 in the 定貴局 sense is not specifiable; the Ngọ pattern stays PS-A-33 (PARTIAL).",
+      "humanVerification": "HW3-A-04 unchanged; HW31-B-08 adds the gloss layout check.",
+      "statuses": {
+        "RESEARCH_COMPLETE": "YES",
+        "SOURCE_VERIFIED": "NO",
+        "HUMAN_REVIEW_REQUIRED": "YES",
+        "ENGINEERING_READY": "NO",
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "packetComparedCells": 0
+    },
+    {
+      "id": "T04",
+      "priority": 2,
+      "topic": "combo_49 Cự Phùng Tứ Sát: what 四殺 includes",
+      "formations": [
+        "combo_49"
+      ],
+      "newVsWave3": "CONFIRMATION of W3 §6 / X-01. NEW: collocation census showing 四殺 and 空劫 listed as separate items in every Ming and Qing locus read.",
+      "evidence": [
+        {
+          "layer": "AI-only transcription (W1)",
+          "ref": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:23",
+          "text": "〔四殺羊陀火鈴也〕"
+        },
+        {
+          "layer": "AI-only transcription (W1)",
+          "ref": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:64",
+          "text": "廉貞四殺遭刑戮〔同羊陀火鈴是也…〕"
+        },
+        {
+          "layer": "AI-only transcription (W1), collocations",
+          "ref": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:107; w1_gusui_F.txt:117; w1_gusui_G.txt:30; w1_tongyuan_D.txt:101",
+          "text": "無劫空四殺; 加四殺空劫忌; 劫空四殺; 加四殺空劫化忌"
+        },
+        {
+          "layer": "exact quotation (Qing)",
+          "ref": "WS1:247; WS1:436",
+          "text": "四殺（羊陀火鈴）、劫空; 單逢四杀、耗使、劫空"
+        },
+        {
+          "layer": "runtime engineering observation",
+          "ref": "backend/src/data/formulaV1.mjs:10",
+          "text": "SAT = ['Kình Dương','Đà La','Hỏa Tinh','Linh Tinh','Địa Không','Địa Kiếp','Hóa Kỵ']"
+        }
+      ],
+      "editionComparison": "Ming (AI) and Qing agree: 四殺 = 羊陀火鈴; 空劫 is always a separate list item.",
+      "contradiction": "The formulaV1 default (one modern span) requires a 空劫 member; the 全書 roster excludes 空劫.",
+      "textualFacts": [
+        "Two Ming glosses (D:23, E:64) and two Qing loci define 四殺 as 羊陀火鈴.",
+        "At least six loci list 四殺 and 空劫/劫空 side by side as separate items."
+      ],
+      "structuralDeductions": [],
+      "cause": {
+        "defect": "NONE",
+        "meaning": "SOURCE_PROFILE_DIFFERENCE",
+        "meaningScope": "全書 roster vs one modern span; quantifier and relation stay open (PS-A-36)."
+      },
+      "resolvableBy": "Roster: settled at the 全書 level. Quantifier and relation: domain decision.",
+      "disposition": "SOURCE_PROFILE_DIFFERENCE (confirmed). The 全書 operand set is 羊陀火鈴 without 空劫.",
+      "humanVerification": "HW3-A-06 (quantifier, relation, 陷) unchanged.",
+      "statuses": {
+        "RESEARCH_COMPLETE": "YES",
+        "SOURCE_VERIFIED": "NO",
+        "HUMAN_REVIEW_REQUIRED": "YES",
+        "ENGINEERING_READY": "NO",
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "packetComparedCells": 0
+    },
+    {
+      "id": "T05",
+      "priority": 2,
+      "topic": "combo_53 Cát Xứ Tàng Hung: formation vs consequence clause",
+      "formations": [
+        "combo_53",
+        "combo_25"
+      ],
+      "newVsWave3": "CONFIRMATION of W3 §7 with an image re-read of C:75 (忌 is legible).",
+      "evidence": [
+        {
+          "layer": "AI-only transcription (W1) + re-read (冊1 f55 R col 3)",
+          "ref": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:75",
+          "text": "〔假如身命官逢祿存或三合有祿却被忌來冲破反為凶兆…〕"
+        },
+        {
+          "layer": "exact quotation (Qing)",
+          "ref": "WS1:22; WS3:595",
+          "text": "祿逢沖破，吉處藏凶 / 禄逢冲破吉也成凶"
+        }
+      ],
+      "editionComparison": "Ming and Qing 卷一 agree on 吉處藏凶; Qing 卷三 has 吉也成凶. No edition treats 吉處藏凶 as a separate formation.",
+      "contradiction": "The catalog treats an outcome clause as a formation with an unattested condition (bright majors + Triệt/Địa Kiếp).",
+      "textualFacts": [
+        "吉處藏凶 is the second half of 祿逢沖破 in both editions.",
+        "C:75 names 忌 as the breaker (two AI reads)."
+      ],
+      "structuralDeductions": [],
+      "cause": {
+        "defect": "NONE",
+        "meaning": "SOURCE_PROFILE_DIFFERENCE",
+        "meaningScope": "Catalog-only condition vs the 全書 rule; already DISABLED."
+      },
+      "resolvableBy": "HW3-A-07 (human read of C:75).",
+      "disposition": "CONSEQUENCE_CLAUSE_OF_combo_25 (confirmed). Stays DISABLED.",
+      "humanVerification": "HW3-A-07 unchanged.",
+      "statuses": {
+        "RESEARCH_COMPLETE": "YES",
+        "SOURCE_VERIFIED": "NO",
+        "HUMAN_REVIEW_REQUIRED": "YES",
+        "ENGINEERING_READY": "NO",
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "packetComparedCells": 0
+    },
+    {
+      "id": "T06",
+      "priority": 2,
+      "topic": "combo_20 / combo_50: the same Mùi configuration with opposite polarity",
+      "formations": [
+        "combo_20",
+        "combo_50"
+      ],
+      "newVsWave3": "NEW: 路上埋屍 (Liêm + Sát) occurs only at Sửu/Mùi, and at both seats Liêm and Sát are non-陷 in every table read, so the note's aggravator 陷地 cannot be met by the two stars' own grades. CONFIRMS: the Mùi overlap (W3 §2).",
+      "evidence": [
+        {
+          "layer": "exact quotation (Qing)",
+          "ref": "WS3:515",
+          "text": "七杀廉贞同位路上埋尸 观廉贞内注会耗于迁移亦然，若陷地加化忌尤凶"
+        },
+        {
+          "layer": "AI-only transcription (W1)",
+          "ref": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:100",
+          "text": "七殺廉貞同位路上埋屍〔觀廉貞內註會耗於遷移亦然陷地加化忌尤凶〕"
+        },
+        {
+          "layer": "exact quotation (Qing)",
+          "ref": "WS3:476",
+          "text": "廉贞申未宫无杀富贵声扬播远名 雄宿朝元格，加杀平常"
+        },
+        {
+          "layer": "brightness tables (wave 2)",
+          "ref": "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md:342-350, 668-676",
+          "text": "廉貞 丑/未: 利 (W1V, WS3), 利益 (W1C, WQC, W2), đắc (T1); 七殺 丑/未: 廟 (W1V, WQC, WS3, W2; W1C 丑 廟, 未 blank), đắc (T1)"
+        }
+      ],
+      "editionComparison": "Ming (AI) and Qing agree on both verses and on the 陷地加化忌 aggravator.",
+      "contradiction": "At Mùi one chart satisfies a favourable verse (雄宿朝元, 無殺) and an adverse one (路上埋屍).",
+      "textualFacts": [
+        "路上埋屍's note makes 陷地 + 化忌 the aggravating condition.",
+        "No table read grades Liêm or Sát 陷 at Sửu or Mùi."
+      ],
+      "structuralDeductions": [
+        "Liêm and Sát share a palace only at Sửu or Mùi.",
+        "Liêm at Thân sits without Sát, with Tham Lang opposite; Liêm at Mùi always has Sát.",
+        "Combined with the tables: the 陷地 aggravator of 路上埋屍 can never be met by Liêm or Sát at their joint seat; it must refer to another star or palace (for example the 遷移 clause) or be inert there. 化忌 on Liêm needs a Bính year."
+      ],
+      "cause": {
+        "defect": "NONE",
+        "meaning": "SOURCE_PROFILE_DIFFERENCE",
+        "meaningScope": "Tension inside the 全書; the new deduction favours reading (c) of HW3-A-02 (both apply, polarity set by 化忌 or other stars) but does not decide it."
+      },
+      "resolvableBy": "Domain judgement, or a commentary that says what 陷地 refers to in this note.",
+      "disposition": "UNRESOLVED_WITHIN_SOURCE (narrowed). An unconditional adverse reading of 路上埋屍 at Mùi has no 陷 basis in any table.",
+      "humanVerification": "HW31-B-06 (extends HW3-A-02).",
+      "statuses": {
+        "RESEARCH_COMPLETE": "YES",
+        "SOURCE_VERIFIED": "NO",
+        "HUMAN_REVIEW_REQUIRED": "YES",
+        "ENGINEERING_READY": "NO",
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "packetComparedCells": 0
+    },
+    {
+      "id": "T07",
+      "priority": 1,
+      "topic": "Tứ Hóa: the Canh (庚) and Nhâm (壬) variants",
+      "formations": [
+        "combo_15",
+        "combo_16",
+        "combo_18",
+        "combo_43",
+        "combo_22",
+        "combo_24",
+        "combo_45",
+        "combo_50"
+      ],
+      "newVsWave3": "NEW: the Ming 卷五 「不入廟化凶」 lists are 化忌-structured (39 of 95 star–stem pairs are Qing-table 化忌 pairs, against a 5.7% chance share) and pair 庚 with 天同 five times, including the clean 戌 list (7 of 7 pairs = the Qing 化忌 table). Under the Ming 四化訣 row (日武同相) 天同 is never a 化忌 target. The Ming print is therefore internally inconsistent. CONFIRMS: the Ming 四化訣 row reads 庚日武同相為首 (a fourth AI read, f76 L col 10).",
+      "evidence": [
+        {
+          "layer": "AI-only transcription (W1) + Wave 3.1 re-read (冊1 f76 L col 10)",
+          "ref": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:54",
+          "text": "庚日武同相為首 … 壬梁紫府武宿是"
+        },
+        {
+          "layer": "exact quotation (Qing)",
+          "ref": "WS2 L80 (scratch dl/ws2.txt:80)",
+          "text": "庚日武阴同为首"
+        },
+        {
+          "layer": "AI-only transcription (W1) + Wave 3.1 re-read (冊2 f44 R cols 4-8)",
+          "ref": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5b_J.txt:177-181",
+          "text": "戌年太歲併小限不入廟化凶 貪狼癸 天同庚 天機戊 巨門丁 太陽甲 廉貞丙 武曲壬生人不宜"
+        },
+        {
+          "layer": "AI-only transcription (W1)",
+          "ref": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5b_J.txt:61, 96, 135, 152, 165 (天相甲庚 is J:165)",
+          "text": "天同廉貞丁庚生人招官非; 天同巨門丁庚生人悔吝; 天同丁庚生人多灾; 天同甲庚生人灾禍; 天相甲庚生人不宜"
+        },
+        {
+          "layer": "exact quotation (Qing)",
+          "ref": "WS3:169, 205, 241, 253, 265, 277",
+          "text": "the same lists in the Qing 卷三 (天同庚生人不宜 at WS3:277)"
+        },
+        {
+          "layer": "researcher inference (counting script)",
+          "ref": "scratch w31/B/xiong.mjs, xiong.out.json (outside the repository)",
+          "text": "95 star–stem pairs in the 12 化凶 lists; 39 are Qing-table 化忌 pairs, 35 Ming-table 化忌 pairs; 庚 pairs: 天同 ×5 (Qing-consistent), 天相 ×1 (Ming-consistent, in the 酉 list, which also has the non-化忌 pair 天府甲庚壬). Grouped entries were expanded as every star × every stem, which over-counts pairs."
+        }
+      ],
+      "editionComparison": "Qing: the 四化訣 (日武陰同) and the 卷五 lists agree. Ming: the 四化訣 (日武同相, AI) disagrees with the Ming 卷五 lists (AI), which agree with the Qing. 壬: both 全書 editions read 府 in the 四化訣; the 卷五 lists give no clean 壬 test (天府 with 壬 is favourable at 未, J:132, and adverse at 酉, J:164).",
+      "contradiction": "Within the Ming print, the 四化訣 makes 天相 the 庚 化忌 star, while the 卷五 化凶 lists treat 天同 as the adverse star for 庚 births.",
+      "textualFacts": [
+        "The Ming 四化訣 row reads 日武同相 (four AI reads, one model family).",
+        "The Ming and Qing 卷五 戌 化凶 list reads 天同庚生人不宜 (AI + Qing)."
+      ],
+      "structuralDeductions": [
+        "The 戌 list has seven single star–stem pairs, each a 化忌 pair under the Qing table. Under the Ming table six of seven are; the seventh (天同庚) has no Ming-table explanation, because 天同 is never 化忌 there.",
+        "The pair count is a statistical inference about how the lists were composed, not a reading of the 四化訣 itself."
+      ],
+      "cause": {
+        "defect": "NONE",
+        "meaning": "UNRESOLVED",
+        "meaningScope": "庚: an internal inconsistency of the Ming print. The internal evidence favours 日武陰同 as the table the 卷五 compiler used, but the 四化訣 row as printed still reads 同相. 壬: SOURCE_PROFILE_DIFFERENCE (全書 府 vs T1/iztro/runtime 輔), unchanged."
+      },
+      "resolvableBy": "HW-01 (human read of f76 L col 10) plus HW31-B-03 (the 卷五 lists). Another Ming edition of 卷三 would show whether 同相 is specific to this print.",
+      "disposition": "庚: UNRESOLVED, narrowed (the Ming print does not consistently support 日武同相). 壬: SOURCE_PROFILE_DIFFERENCE (unchanged). The runtime table is unchanged.",
+      "humanVerification": "HW-01 (existing) and HW31-B-03.",
+      "statuses": {
+        "RESEARCH_COMPLETE": "YES",
+        "SOURCE_VERIFIED": "NO",
+        "HUMAN_REVIEW_REQUIRED": "YES",
+        "ENGINEERING_READY": "NO",
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "packetComparedCells": 0
+    },
+    {
+      "id": "T08",
+      "priority": 3,
+      "topic": "天空 / 地空: identity and placement",
+      "formations": [
+        "combo_23",
+        "combo_31",
+        "combo_57",
+        "combo_63"
+      ],
+      "newVsWave3": "CONFIRMATION of CP-B4 / X-02 with an image re-read (f77 R col 5: 逆回便是天空鄉; the glyph is 回, not 向). NEW: the 75 R 安南北斗諸星 verse gives the major-star placement algebra a Ming (AI) witness besides the Qing.",
+      "evidence": [
+        {
+          "layer": "AI-only transcription (W1) + re-read",
+          "ref": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:60-63",
+          "text": "亥上起子順安劫　逆回便是天空鄉"
+        },
+        {
+          "layer": "exact quotation (Qing)",
+          "ref": "WS2 L88 (scratch dl/ws2.txt:88)",
+          "text": "亥上起子顺安劫，逆向便是天空乡"
+        },
+        {
+          "layer": "AI-only transcription (Wave 3.1)",
+          "ref": "docs/knowledge/research/knowledge-wave-3-1/source-conflicts/w1_frames_75_76R_B.txt (75 R c1-3)",
+          "text": "紫微天機逆行傍　隔一陽武天同當 …　八星順數細推詳"
+        }
+      ],
+      "editionComparison": "Ming and Qing agree on the hour rule and on the name 天空; 回 vs 向 does not change the counting direction.",
+      "contradiction": "The 全書 hour star is named 天空; the runtime names that position Địa Không and uses Thiên Không for a star placed from Thái Tuế.",
+      "textualFacts": [
+        "Both editions name the hour-placed star 天空."
+      ],
+      "structuralDeductions": [
+        "Its placement equals the runtime Địa Không (W3 SUPPORTING_STAR_SEMANTICS)."
+      ],
+      "cause": {
+        "defect": "NONE",
+        "meaning": "SOURCE_PROFILE_DIFFERENCE",
+        "meaningScope": "Naming difference; mapping per clause (HW3-B-09)."
+      },
+      "resolvableBy": "HW3-B-02 (human read).",
+      "disposition": "SOURCE_PROFILE_DIFFERENCE (confirmed).",
+      "humanVerification": "HW3-B-02 and HW3-B-09 unchanged.",
+      "statuses": {
+        "RESEARCH_COMPLETE": "YES",
+        "SOURCE_VERIFIED": "NO",
+        "HUMAN_REVIEW_REQUIRED": "YES",
+        "ENGINEERING_READY": "NO",
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "packetComparedCells": 0
+    },
+    {
+      "id": "T09",
+      "priority": 3,
+      "topic": "Brightness disagreements: B4D03, B4D08, B10D18, Văn Xương/Văn Khúc, Hóa Kỵ",
+      "formations": [
+        "combo_13",
+        "combo_14",
+        "combo_30",
+        "combo_47",
+        "combo_49"
+      ],
+      "newVsWave3": "NEW: B10D18 gains a Ming-print layer on the 陷 side: the 太微賦註解 反背 list L2 gives 月 卯辰巳午未 (W1 C:83, AI), exactly the WS1 Q&A 陷地 set; the modern article of T01 also asserts 太陰 巳午未 陷地. CONFIRMATIONS: re-read of the Ming chart cells 梁 申 落陷, 機 酉 廟, no 機 at 未, 月 未 得地 (冊1 f89 R); the Văn Xương/Khúc and Hóa Kỵ verdicts of W3 BRIGHTNESS_PROVENANCE stand.",
+      "evidence": [
+        {
+          "layer": "AI-only transcription (W1) + re-read (冊1 f89 R)",
+          "ref": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:196-201",
+          "text": "申: 落陷 梁; 酉: 廟 巨昌机曲; 未: 得地 相日月 (no 机 in any 未 cell)"
+        },
+        {
+          "layer": "AI-only transcription (W1)",
+          "ref": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:83",
+          "text": "月在卯辰巳午未皆為反背"
+        },
+        {
+          "layer": "exact quotation (Qing)",
+          "ref": "WS1:307",
+          "text": "以卯辰巳午未為陷地"
+        },
+        {
+          "layer": "canonical dispositions (read only)",
+          "ref": "docs/knowledge/research/evidence-integration/dispositions.json (B4D03, B4D08, B10D18; batch37Observation CARRIED_OPEN)",
+          "text": "all three open"
+        }
+      ],
+      "editionComparison": "B4D03: every 全書 table 陷 at 申 vs T1 vượng (wave-2 matrix §D). B4D08: 全書 family vs T1. B10D18: Ming chart 得地, Qing chart 不得地, Qing 卷二 利益, against the Q&A 陷 and now the Ming 反背 note (a 反背 list, not a grade table).",
+      "contradiction": "Unchanged for B4D03 and B4D08 (全書 vs the T1 profile). B10D18: 未 is non-negative in the grade charts and negative in two list layers (Qing Q&A; Ming 反背 note).",
+      "textualFacts": [
+        "The re-read agrees with every Wave-2 W1C cell it checked.",
+        "The L2 太陰 set equals the WS1 Q&A 陷地 set."
+      ],
+      "structuralDeductions": [
+        "None new. The Lộc Tồn marks at 丑辰未戌 remain dead data (W3)."
+      ],
+      "cause": {
+        "defect": "NONE",
+        "meaning": "SOURCE_PROFILE_DIFFERENCE",
+        "meaningScope": "B4D03, B4D08: 全書 vs T1. B10D18: a layer difference inside the 全書 (UNRESOLVED). Văn Xương/Khúc and Hóa Kỵ: runtime rows unsourced (W3); not a structural defect."
+      },
+      "resolvableBy": "B10D18: a Ming 卷一 Q&A transcription (frame not yet located) and a gloss of 反背 vs 陷. B4D03: the Ming 入男命 verse for 天梁 (untranscribed). HW-02 for the chart.",
+      "disposition": "All five stay OPEN. B10D18 is narrowed: the 陷 side now has a Ming list layer as well.",
+      "humanVerification": "HW31-B-07; HW-02, HW3-B-10 and HW3-B-12 unchanged.",
+      "statuses": {
+        "RESEARCH_COMPLETE": "YES",
+        "SOURCE_VERIFIED": "NO",
+        "HUMAN_REVIEW_REQUIRED": "YES",
+        "ENGINEERING_READY": "NO",
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "packetComparedCells": 0
+    },
+    {
+      "id": "T10",
+      "priority": 1,
+      "topic": "Untranscribed Ming placement pages: 冊1 frames 75 R/L and 76 R",
+      "formations": [
+        "combo_17",
+        "combo_19",
+        "combo_35",
+        "combo_41",
+        "combo_59"
+      ],
+      "newVsWave3": "NEW: AI transcription of the 安南北斗諸星, 昌曲, 輔弼, 魁鉞, 天馬, 祿存 and 羊陀 verses (w1_frames_75_76R_B.txt). Wave 3 recorded these as QING_WS2_ONLY.",
+      "evidence": [
+        {
+          "layer": "AI-only transcription (Wave 3.1)",
+          "ref": "docs/knowledge/research/knowledge-wave-3-1/source-conflicts/w1_frames_75_76R_B.txt",
+          "text": "甲戊庚牛羊　乙[己/巳]鼠猴鄉　六辛逢馬虎　壬癸兔蛇藏　丙丁猪鷄位; 寅午戌人馬居申…; 甲生祿存在寅宮…壬祿在亥癸祿子; 右弼正月宮尋戌　逆至生月便調停"
+        },
+        {
+          "layer": "exact quotation (Qing)",
+          "ref": "WS2 L46, L52, L58, L64 (scratch dl/ws2.txt)",
+          "text": "逆至正月便调停; 六辛逢虎马; 丙丁猪狗位"
+        },
+        {
+          "layer": "Wave 3 scope statement",
+          "ref": "docs/knowledge/research/knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.md:35-40",
+          "text": "knobs 1, 2, 3, 5 and 6 marked QING_WS2_ONLY"
+        }
+      ],
+      "editionComparison": "Ming (AI) = Qing for 天馬, 祿存, 羊陀, 昌曲 and the 甲戊庚 / 乙己 / 壬癸 魁鉞 pairs. Differences: 丙丁 猪鷄 (亥/酉, Ming) vs 猪狗 (亥/戌, Qing); 六辛 馬虎 (Ming) vs 虎馬 (Qing); 逆至生月 (Ming) vs 逆至正月 (Qing).",
+      "contradiction": "WS2 丙丁 亥/戌 vs runtime 亥/酉 (X-07) is a Qing-only reading. T1 庚 Ngọ/Dần vs runtime 丑/未 (X-06) now has the Ming 甲戊庚牛羊 on the runtime side.",
+      "textualFacts": [
+        "The Ming print (AI) has 甲戊庚牛羊 and 丙丁猪鷄位.",
+        "The Ming print (AI) has the 天馬 triad and the 祿存 stem list with the same values as WS2 and the runtime."
+      ],
+      "structuralDeductions": [
+        "If each verse pair lists 魁 first (as 甲 牛羊 = 魁丑 鉞未 in the runtime), the Ming 六辛逢馬虎 gives 辛 魁午 鉞寅 (= runtime), while WS2 虎馬 gives the reverse. This rests on an order convention that the verse does not state."
+      ],
+      "cause": {
+        "defect": "NONE",
+        "meaning": "SOURCE_PROFILE_DIFFERENCE",
+        "meaningScope": "T1 (庚 Ngọ/Dần) stays a separate profile; WS2 猪狗 becomes a probable Qing-family variant."
+      },
+      "resolvableBy": "Human read of frames 75 L and 76 R (HW31-B-01, HW31-B-02).",
+      "disposition": "WITNESS_SCOPE_WIDENED (AI only): 天馬, 祿存, 昌曲, 輔弼 and 魁鉞 move from QING_WS2_ONLY to MING_W1_AI + QING_WS2, pending human verification. X-07 is narrowed toward 亥/酉.",
+      "humanVerification": "HW31-B-01 and HW31-B-02 (they supersede the paleography part of HW3-B-01).",
+      "statuses": {
+        "RESEARCH_COMPLETE": "YES",
+        "SOURCE_VERIFIED": "NO",
+        "HUMAN_REVIEW_REQUIRED": "YES",
+        "ENGINEERING_READY": "NO",
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "packetComparedCells": 0
+    }
+  ]
+}
