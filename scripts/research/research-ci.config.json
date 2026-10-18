@@ -1,0 +1,310 @@
+{
+ "purpose": "Research CI policy. CI reads this file from the BASE commit; a loosening change here (mutable paths, scope, floors, reused tools, disposition pointer, overrides, claim pins) must be declared in policyChanges [{key, reason, authorizedBy}] and is listed in the CI step summary for review.",
+ "researchRoot": "docs/knowledge/research",
+ "sourceRegistry": "docs/knowledge/sources.json",
+ "mutablePaths": [
+  "docs/knowledge/research/KNOWLEDGE_RECORD_INDEX.json"
+ ],
+ "frozenManifest": "scripts/research/frozen-research-manifest.json",
+ "frozenScope": [
+  "docs/knowledge/research",
+  "docs/knowledge/interpretation-claims.json",
+  "docs/knowledge/interpretation-decisions",
+  "docs/knowledge/passages",
+  "docs/knowledge/sources.json",
+  "docs/knowledge/provenance-contract.json",
+  "docs/knowledge/decisions"
+ ],
+ "metricFloors": {
+  "persistedRecords": 185,
+  "contextualCells": 165,
+  "indexedCells": 168
+ },
+ "statusContractFromBatch": 5,
+ "reuse": {
+  "spanCheck": "docs/knowledge/research/knowledge-first-batch-18/validate.mjs",
+  "statusAndDispositions": "docs/knowledge/research/knowledge-first-batch-7/validate.mjs",
+  "refreshIndex": "docs/knowledge/research/knowledge-first-batch-35/refresh-index.mjs"
+ },
+ "latestDispositions": {
+  "file": "docs/knowledge/research/evidence-integration/dispositions.json",
+  "prior": "docs/knowledge/research/knowledge-first-batch-36/dispositions.json",
+  "sequence": 37
+ },
+ "claimPins": {
+  "registry": {
+   "file": "docs/knowledge/interpretation-claims.json",
+   "sha256LF": "3b3f4587a8850c44b57953a783f404663bdd429aaa5fc75e518241e614ec4b7d"
+  },
+  "claims": [
+   {
+    "claimId": "interp-tu-phu-dong-cung-giap-menh",
+    "invariants": {
+     "approvedForInterpretation": true,
+     "releasePermission": "withheld",
+     "expertVerified": false,
+     "sourceId": "thai-thu-lang-tan-bien",
+     "editionId": "tan-bien-retypeset-277-cover-1956",
+     "approvedWording": "Tuổi Giáp có cách này chắc chắn là được hưởng phúc trọn đời và dĩ nhiên là được hưởng phú qúy song toàn. Đây là lời sách truyền thống, không phải sự kiện đời đã kiểm chứng."
+    },
+    "decision": {
+     "file": "docs/knowledge/interpretation-decisions/tu-phu-dong-cung.json",
+     "sha256LF": "0eb63c851dde5aae142a521d477c5f519500f5e7cd0206db5a49857c63fd1c62"
+    },
+    "span": {
+     "file": "docs/knowledge/passages/tu-phu-dong-cung/span.txt",
+     "sha256LF": "107476e3995c1079965e52f718cd90696e226a9dcab0ca27b43d1c0f4b6b559b"
+    }
+   },
+   {
+    "claimId": "interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+    "invariants": {
+     "approvedForInterpretation": true,
+     "releasePermission": "withheld",
+     "expertVerified": false,
+     "sourceId": "ziwei-quanshu-iztro-transcription",
+     "editionId": "iztro-juan2-2f00e2ab0c80",
+     "approvedWording": "Riêng mục Tử Vi tại Tài Bạch của bản chép này dùng mệnh đề “不旺” khi thêm nhóm sát tinh được nêu. Phạm vi đang xét là Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh đồng cung; không dùng riêng câu mở đầu về sự sung túc làm lời kết cho cung này. Đây là lời sách truyền thống, không phải sự kiện đời đã kiểm chứng."
+    },
+    "decision": {
+     "file": "docs/knowledge/interpretation-decisions/juan2-tai-tuvi.json",
+     "sha256LF": "f9bc08dc182d95d524af215b8630ba4a2f011ce9da774e126cb5491947edcf74"
+    },
+    "span": {
+     "file": "docs/knowledge/research/juan2-palace/tai-tuvi-span.txt",
+     "sha256LF": "e1775da2696c9c9069a6f6229b7bb606bfebad004c9e41dc38bab1eb6928599c"
+    }
+   },
+   {
+    "claimId": "interp-quanshu-phuc-duc-dong-luong-host",
+    "invariants": {
+     "approvedForInterpretation": true,
+     "releasePermission": "withheld",
+     "expertVerified": false,
+     "sourceId": "ziwei-quanshu-iztro-transcription",
+     "editionId": "iztro-juan2-2f00e2ab0c80",
+     "approvedWording": "Riêng mục Thiên Đồng tại Phúc Đức của bản chép này, Thiên Lương đồng cung được mô tả bằng nhánh “清閑快樂”, nghĩa là thanh nhàn, vui vẻ. Câu này chỉ phản ánh nhánh đồng cung đang xét, không tổng kết toàn bộ lá số và không suy ra tuổi thọ. Đây là lời sách truyền thống, không phải sự kiện đời đã kiểm chứng."
+    },
+    "decision": {
+     "file": "docs/knowledge/interpretation-decisions/juan2-phuc-dong-luong.json",
+     "sha256LF": "5c3b27092cb303cbddd0963dfb1d61ae081c3cc7c0005bf2555de86d74452d21"
+    },
+    "span": {
+     "file": "docs/knowledge/research/juan2-palace/phuc-dong-span.txt",
+     "sha256LF": "d0ef3ada30bc2f7c5a9ec33e3d94ad295a05ba621db929c8812b11cffe711798"
+    }
+   },
+   {
+    "claimId": "interp-quanshu-quan-loc-co-cu-dau-host",
+    "invariants": {
+     "approvedForInterpretation": true,
+     "releasePermission": "withheld",
+     "expertVerified": false,
+     "sourceId": "ziwei-quanshu-iztro-transcription",
+     "editionId": "iztro-juan2-2f00e2ab0c80",
+     "approvedWording": "Trong mục Quan Lộc của bản chép này, trường hợp Cự Môn đồng cung Thiên Cơ tại Dậu được ghi ‘雖美無始終’. Đây là ghi chú về đúng nhánh văn bản, không phải kết luận toàn bộ công danh hay sự kiện đời đã kiểm chứng; các điều kiện gia sát trong đoạn chưa được đánh giá."
+    },
+    "decision": {
+     "file": "docs/knowledge/interpretation-decisions/juan2-quan-co-cu-dau.json",
+     "sha256LF": "b4e8014c425c0716cc6d4b20e614301c28d23d544ff1c0f4a58e548436e8a99b"
+    },
+    "span": {
+     "file": "docs/knowledge/research/juan2-palace/quan-co-cu-dau-source-span.txt",
+     "sha256LF": "fbc4fea90b59869622d5fc3a06dd1ecdbb69060d3d7226135cb0af4d23f60f77"
+    }
+   },
+   {
+    "claimId": "interp-quanshu-phuc-co-cu-host",
+    "invariants": {
+     "approvedForInterpretation": true,
+     "releasePermission": "withheld",
+     "expertVerified": false,
+     "sourceId": "ziwei-quanshu-iztro-transcription",
+     "editionId": "iztro-juan2-2f00e2ab0c80",
+     "approvedWording": "Riêng hai mục Thiên Cơ và Cự Môn tại Phúc Đức của bản chép này, nhánh hai sao đồng cung được ghi “勞力欠安” và “心忙不安”, gợi hình ảnh lao lực, lòng bận bịu, chưa yên. Đây là lời mô tả truyền thống cho đúng nhánh văn bản, không xác nhận tính cách hay tình trạng sức khỏe; các điều kiện gia sát ở cuối đoạn chưa được đánh giá."
+    },
+    "decision": {
+     "file": "docs/knowledge/interpretation-decisions/juan2-phuc-co-cu.json",
+     "sha256LF": "c2258755e4caec5ecb7ebfd5d46c72c8a40aa01d6f1c0b5d3f7151570251d9f3"
+    },
+    "span": {
+     "file": "docs/knowledge/research/juan2-palace/phuc-co-cu-complete-spans.txt",
+     "sha256LF": "ecab3739a743b233911914a43ef297847c2328b60254bddbed4e69c559f7b186"
+    }
+   },
+   {
+    "claimId": "interp-quanshu-tai-tuvi-pha-quan-host",
+    "invariants": {
+     "approvedForInterpretation": true,
+     "releasePermission": "withheld",
+     "expertVerified": false,
+     "sourceId": "ziwei-quanshu-iztro-transcription",
+     "editionId": "iztro-juan2-2f00e2ab0c80",
+     "approvedWording": "Riêng mục Tử Vi tại Tài Bạch của bản chép này, nhánh Phá Quân đồng cung được ghi “先難後易”, nghĩa là trước khó, sau dễ. Đây là lời mô tả truyền thống cho đúng nhánh văn bản, không xác nhận tài sản hay kết quả cuộc đời; các điều kiện gia sát ở các đoạn liên quan chưa được đánh giá."
+    },
+    "decision": {
+     "file": "docs/knowledge/interpretation-decisions/juan2-tai-tuvi-pha.json",
+     "sha256LF": "85fafd2b78e75dd8f2e82ca2ebdc8d9c081732749e32aefcc1368fdb071b89a1"
+    },
+    "span": {
+     "file": "docs/knowledge/research/juan2-palace/tai-tuvi-pha-complete-spans.txt",
+     "sha256LF": "97c498dbad297a90345a1817af3c8ec19d8793ec67fb1802f88972123efc5df5"
+    }
+   },
+   {
+    "claimId": "interp-quanshu-quan-co-cu-mao-host",
+    "invariants": {
+     "approvedForInterpretation": true,
+     "releasePermission": "withheld",
+     "expertVerified": false,
+     "sourceId": "ziwei-quanshu-iztro-transcription",
+     "editionId": "iztro-juan2-2f00e2ab0c80",
+     "approvedWording": "Trong mục Quan Lộc của bản chép này, trường hợp Cự Môn đồng cung Thiên Cơ tại Mão được ghi “吉美”. Đây là ghi chú về đúng nhánh văn bản, không phải xếp hạng, kết luận toàn bộ công danh hay sự kiện đời đã kiểm chứng; các điều kiện gia sát trong đoạn chưa được đánh giá."
+    },
+    "decision": {
+     "file": "docs/knowledge/interpretation-decisions/juan2-quan-co-cu-mao.json",
+     "sha256LF": "fe33bcc6d3e7544f3d3fb7e8b56bcc34aa2c25fb711f688f81b194f4320e25b2"
+    },
+    "span": {
+     "file": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-source-span.txt",
+     "sha256LF": "ae7aec7a8cb175d88b956f6562e7ccc138b45c65268c7bd0f7a7aba5a0966443"
+    }
+   },
+   {
+    "claimId": "interp-quanshu-thien-di-thien-luong-host",
+    "invariants": {
+     "approvedForInterpretation": true,
+     "releasePermission": "withheld",
+     "expertVerified": false,
+     "sourceId": "ziwei-quanshu-iztro-transcription",
+     "editionId": "iztro-juan2-2f00e2ab0c80",
+     "approvedWording": "Với Thiên Lương trực tiếp ở Thiên Di, bản chép Juan2 mở mục bằng hình ảnh ra ngoài gần người quyền quý, được quý nhân giúp thành việc. Đây chỉ là ghi chú hình ảnh của câu mở đầu trong nguồn; các nhánh đồng cung Thiên Đồng và Thiên Cơ chưa được diễn giải, không phải kết luận về cuộc đời."
+    },
+    "decision": {
+     "file": "docs/knowledge/interpretation-decisions/juan2-foundational-thien-di-thien-luong.json",
+     "sha256LF": "101a52b3a7d25c3d76a8c5797efbf520d2bb52f993a333ae079fe0df64d0020a"
+    },
+    "span": {
+     "file": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-thien-luong-span.txt",
+     "sha256LF": "dd94a7c808ecefcfe95c66fd8f6c3ec2e6b61a6bb23f604a56a4b9e64be8b217"
+    }
+   },
+   {
+    "claimId": "interp-quanshu-no-boc-thien-luong-host",
+    "invariants": {
+     "approvedForInterpretation": true,
+     "releasePermission": "withheld",
+     "expertVerified": false,
+     "sourceId": "ziwei-quanshu-iztro-transcription",
+     "editionId": "iztro-juan2-2f00e2ab0c80",
+     "approvedWording": "Với Thiên Lương trực tiếp ở Nô Bộc, bản chép Juan2 dùng hình ảnh nhiều người hầu giúp chủ. Đây là cách gọi quan hệ chủ–tớ trong văn bản cổ, không được tự đổi thành lời dự đoán về bạn bè hoặc đồng nghiệp; các nhánh đồng cung chưa được diễn giải."
+    },
+    "decision": {
+     "file": "docs/knowledge/interpretation-decisions/juan2-foundational-no-boc-thien-luong.json",
+     "sha256LF": "925cc96225d1e696af5e86ffc2fffb9704eaf65782fe0550174ea5ad79157339"
+    },
+    "span": {
+     "file": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-span.txt",
+     "sha256LF": "525f6d99ce9ea7241944b550fe9587f318eaad1e32c4d24bca43bc6380549989"
+    }
+   },
+   {
+    "claimId": "interp-quanshu-thien-di-cu-mon-host",
+    "invariants": {
+     "approvedForInterpretation": true,
+     "releasePermission": "withheld",
+     "expertVerified": false,
+     "sourceId": "ziwei-quanshu-iztro-transcription",
+     "editionId": "iztro-juan2-2f00e2ab0c80",
+     "approvedWording": "Với Cự Môn trực tiếp ở Thiên Di, câu mở đầu trong bản chép Juan2 dùng hình ảnh ra ngoài lo nghĩ, khó yên và dễ có điều tiếng trong quan hệ. Đây là ghi chú lời nguồn; nhánh gia Kình, Đà, Hỏa, Linh, Không, Kiếp còn được giữ nhưng chưa đánh giá, không phải dự báo sự việc."
+    },
+    "decision": {
+     "file": "docs/knowledge/interpretation-decisions/juan2-foundational-thien-di-cu-mon.json",
+     "sha256LF": "39e78665d19b1972100f89a2fdf58d15c09adfc7f21a2057ec0e24a2473c5cde"
+    },
+    "span": {
+     "file": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-cu-mon-span.txt",
+     "sha256LF": "07a3061d21a4bbc92d6d0f06d8915ea3a6a52b87f1a74d7f5a537ff04dd7bce7"
+    }
+   },
+   {
+    "claimId": "interp-quanshu-dien-trach-thien-co-host",
+    "invariants": {
+     "approvedForInterpretation": true,
+     "releasePermission": "withheld",
+     "expertVerified": false,
+     "sourceId": "ziwei-quanshu-iztro-transcription",
+     "editionId": "iztro-juan2-2f00e2ab0c80",
+     "approvedWording": "Với Thiên Cơ trực tiếp ở Điền Trạch, bản chép Juan2 mở mục bằng hình ảnh rời sản nghiệp tổ tiên và tạo dựng mới. Ghi chú này chỉ thuật lại câu mở đầu, chưa tổng hợp các nhánh Cự Môn ở Mão/Dậu, Thiên Lương và Thái Âm, không phải dự đoán tài sản."
+    },
+    "decision": {
+     "file": "docs/knowledge/interpretation-decisions/juan2-foundational-dien-trach-thien-co.json",
+     "sha256LF": "b08d54e14a52d2f17682b1ca4d1303aeea2424e196a30460ad3df892c27ffd04"
+    },
+    "span": {
+     "file": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/dien-trach-thien-co-span.txt",
+     "sha256LF": "4aeb0c94263499259240be3230a90c6aa9227135c49131029c638d834fadecdd"
+    }
+   },
+   {
+    "claimId": "interp-quanshu-huynh-de-tu-vi-host",
+    "invariants": {
+     "approvedForInterpretation": true,
+     "releasePermission": "withheld",
+     "expertVerified": false,
+     "sourceId": "ziwei-quanshu-iztro-transcription",
+     "editionId": "iztro-juan2-2f00e2ab0c80",
+     "approvedWording": "Trong mục Huynh Đệ của bản chép Juan2, câu mở đầu ở Tử Vi nêu hình ảnh nương nhờ người anh lớn tuổi. Đây là ghi chú đúng câu mở đầu trong nguồn; các nhánh đồng cung và gia Kình, Đà, Hỏa, Linh, Không, Kiếp trong toàn đoạn còn được giữ nhưng chưa đánh giá. Không suy ra người có lá số thực tế có anh trai hay được anh giúp đỡ."
+    },
+    "decision": {
+     "file": "docs/knowledge/interpretation-decisions/juan2-family-huynh-de-tu-vi.json",
+     "sha256LF": "1eaca4ce00456fdf0fdd9a1076718402d13804091fb9640c47f31b08ee417795"
+    },
+    "span": {
+     "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-span.txt",
+     "sha256LF": "fe1d0cd0683232fa5ab9bf3cfd9e81608314f94f9195e673bce0622ee8183e5a"
+    }
+   },
+   {
+    "claimId": "interp-quanshu-phu-the-thien-luong-host",
+    "invariants": {
+     "approvedForInterpretation": true,
+     "releasePermission": "withheld",
+     "expertVerified": false,
+     "sourceId": "ziwei-quanshu-iztro-transcription",
+     "editionId": "iztro-juan2-2f00e2ab0c80",
+     "approvedWording": "Trong mục Phu Thê của bản chép Juan2, câu mở đầu ở Thiên Lương nêu “妻宜大美容”, lời mô tả truyền thống về người vợ nên lớn tuổi và có dung mạo đẹp. Đây chỉ là ghi chú lời nguồn, chưa đánh giá các nhánh đồng cung Thiên Đồng, Thiên Cơ hoặc gia Kình, Đà, Hỏa, Linh, Không, Kiếp trong toàn đoạn; không khẳng định người phối ngẫu thực tế có đặc điểm này và không phải lời khuyên hôn nhân cá nhân."
+    },
+    "decision": {
+     "file": "docs/knowledge/interpretation-decisions/juan2-family-phu-the-thien-luong.json",
+     "sha256LF": "94951881f7d6456fea3a288c2469c0d3bbc92311b6f59ac1059a4148a0e2912c"
+    },
+    "span": {
+     "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-span.txt",
+     "sha256LF": "c241087fa39c77a40db731dec371f0e141a00c79c80652ce877fd560baa41aed"
+    }
+   },
+   {
+    "claimId": "interp-quanshu-phu-the-thien-tuong-host",
+    "invariants": {
+     "approvedForInterpretation": true,
+     "releasePermission": "withheld",
+     "expertVerified": false,
+     "sourceId": "ziwei-quanshu-iztro-transcription",
+     "editionId": "iztro-juan2-2f00e2ab0c80",
+     "approvedWording": "Trong mục Phu Thê của bản chép Juan2, câu mở đầu ở Thiên Tướng dùng hình ảnh người vợ đẹp, hiền thục, người chồng nên lớn tuổi, và nêu “親上成親” về kết hôn trong quan hệ họ hàng. Đây là ghi chú lời văn truyền thống, không phải lời khuyên chọn bạn đời hay kết luận về hôn nhân thực tế; các nhánh đồng cung Tử Vi, Vũ Khúc, Liêm Trinh và gia Kình, Đà, Hỏa, Linh, Không, Kiếp trong toàn đoạn chưa được đánh giá."
+    },
+    "decision": {
+     "file": "docs/knowledge/interpretation-decisions/juan2-family-phu-the-thien-tuong.json",
+     "sha256LF": "9e35b3eb8e8419afa1318c4274a750b6f1c311d52f92cc31cd875af8357d35ed"
+    },
+    "span": {
+     "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-span.txt",
+     "sha256LF": "37ecb598f32da2f117340fa258b14e6c262a6004079f7b42e38b80e52e0fca73"
+    }
+   }
+  ]
+ },
+ "frozenOverrides": {},
+ "policyChanges": []
+}

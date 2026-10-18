@@ -34,3 +34,13 @@ This packet is research-only. It approves nothing, changes no calculation or run
 | Source roles | Evidence-based role policy | [SOURCE_SELECTION_POLICY.md](SOURCE_SELECTION_POLICY.md) |
 | Canonical changes | Disposition carry-forward plus README and roadmap entries; index, registry and claims unchanged | [CANONICAL_UPDATE_MANIFEST.md](CANONICAL_UPDATE_MANIFEST.md) |
 | Validation | `validate-checkpoint2.mjs` plus mutation tests | [REVIEW_NOTES.md](REVIEW_NOTES.md) |
+
+## Checkpoint 3 — research CI and final assessment
+
+| Topic | Result | File |
+| --- | --- | --- |
+| Research CI job | New `research` job in `.github/workflows/ci.yml`: no path filter, no npm install, no browser; base commit is the trust root | [scripts/research/README.md](../../../../scripts/research/README.md) |
+| Current-state validator | Frozen history read from the base commit (batch snapshot hashes plus a supplementary manifest), policy-loosening detection, pinned index rebuild and rollback detection, records, span hashes, status contract, comparison endpoints, disposition continuity, approved-claim pins, new-packet validators | `scripts/research/validate-research.mjs`, `research-ci.config.json`, `frozen-research-manifest.json` |
+| Historical validators | Checkpoint-bound. Not run on the current tree, but replayable at their own commit (Batch 36 passes at `068ac0c`). | `scripts/research/replay-checkpoint.mjs` |
+| Regression tests | 23 scenarios (including the attacks found in review) | `scripts/research/validate-research.test.mjs` |
+| Final assessment | 165/168 contextual; 20 open / 0 resolved; 0 eligible Source Review candidates; next step is a human paleographic re-read | [FINAL_ASSESSMENT.md](FINAL_ASSESSMENT.md), [SOURCE_REVIEW_READINESS_DELTA.md](SOURCE_REVIEW_READINESS_DELTA.md), [FINAL_VALIDATION.md](FINAL_VALIDATION.md) |

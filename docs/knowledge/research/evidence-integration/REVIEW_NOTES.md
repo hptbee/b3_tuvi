@@ -66,3 +66,24 @@ It also ran both scripts and mutated the validator inputs in memory. It is an AI
 - `validate-checkpoint2.mjs` and `validate-checkpoint1.mjs` pass.
 - Packet tests: 13/13 pass.
 - Docs link check and `git diff --check`: see the commit.
+
+## Checkpoint 3
+
+**Independent review.** A separate reviewer agent (Claude, not the author; an AI, not a human) attacked the CI change. It worked on scratch copies and a scratch clone, simulating pull_request events over real commits.
+
+**Findings:** 4 blocking and 8 minor. All were fixed, by redesigning the validator around the base commit as trust root.
+
+| # | Finding | Fix |
+| --- | --- | --- |
+| B1 | A new `evidence.json` could bless a modified frozen file (union taken from the working tree) | Snapshots and the manifest are read from the base commit with git. Reproduced end-to-end on the real tree: now FAILS. |
+| B2 | A manifest *addition* could bless a modified file; the base check was skipped on some events | Additions for pre-existing paths must equal base content (reproduced: now FAILS). The base comes from the event's merge-base for every event type; `git show` errors fail closed. |
+| B3 | Old snapshots covering backend/AutoDev files would block product work | Only `frozenScope` is enforced (`docs/knowledge/decisions` added to the scope explicitly) |
+| B4 | Broken link to `FINAL_VALIDATION.md` | File created |
+| M5 | `refreshToolRef` read from the mutable index | Pinned as `reuse.refreshIndex`; a mismatch fails |
+| M6 | Config was an unprotected trust root | Policy is read from base. Loosening requires `policyChanges`; every change goes to the step summary. CODEOWNERS and branch protection are recommended in the CI README (repository settings, not changed). |
+| M7 | Two-dot diff gave false positives on stale PRs | Diff against the merge-base |
+| M8 | Changed-packet validators are checkpoint-bound | Only packets new at base are executed; packets are frozen at merge (documented) |
+| M9 | Unfrozen files were unenforced; `--check` always exited 0 | Base in-scope files must be frozen; `freeze-research.mjs --check` exits 1 when anything is unfrozen and runs in CI |
+| M10 | Unparseable `evidence.json` was skipped; `git show` stderr was noisy | Reported as a problem; `stdio: 'pipe'` |
+| M11 | Tests did not exercise the trust root, `changedPaths`, failure propagation, or decision and span changes | 23 tests, with a fake git for base-anchored attacks |
+| M12 | README overstated the guarantees | Rewritten, with a Limits section |

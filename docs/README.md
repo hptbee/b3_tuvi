@@ -93,6 +93,15 @@ npm run docs:links:test
 
 Details: [DOC_LINK_CHECKER.md](engineering/DOC_LINK_CHECKER.md). CI runs tests + link scan on every push and pull request.
 
+## Knowledge Research integrity (CI)
+
+```bash
+node --test scripts/research/validate-research.test.mjs
+node scripts/research/validate-research.mjs
+```
+
+Base-anchored checks for frozen history, CI policy, canonical index, records, comparisons, dispositions, approved-claim pins and new research packets. They run in the `research` CI job on every push and pull request. Details: [scripts/research/README.md](../scripts/research/README.md).
+
 ## Knowledge-First Batch 13 checkpoint
 
 [Source identity/conflict audit](knowledge/research/knowledge-first-batch-13/README.md) preserves85records/65contextual cells and18open dispositions. NDL SRU blocked before origin; no new original edition or independent witness. Continue bounded standalone contexts in Batch14; no source approval or runtime changes.
