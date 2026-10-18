@@ -1,0 +1,74 @@
+{
+  "purpose": "Falsifiable artifact comparison controls, outside indexed interpretation comparison objects",
+  "pairs": [
+    {
+      "comparisonId": "B21X01",
+      "scope": "B19D20 Quan",
+      "oldEvidence": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 743,
+        "endLine": 743,
+        "sha256": "3a8fdd4962ac33ecd5abec00257fbb8825104ff992c09c3c49b8793daac3d543",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "newEvidence": {
+        "path": "docs/knowledge/research/knowledge-first-batch-21/current-juan2-quan-excerpt.txt",
+        "startLine": 13,
+        "endLine": 13,
+        "sha256": "4e1c2b631589e42b54aeee1f695b79600b68a6d8d1dba9cc79a49101762ebbe9",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "normalization": "Remove leading Markdown quote marker and outer whitespace only; preserve all internal characters, punctuation and order.",
+      "equal": true,
+      "normalizedSha256": "3a8fdd4962ac33ecd5abec00257fbb8825104ff992c09c3c49b8793daac3d543",
+      "sourceRelationship": "SAME_SOURCE_FAMILY",
+      "interpretation": "Replication across raw Markdown/current pin and retained extraction only, not independent agreement or accepted semantics."
+    },
+    {
+      "comparisonId": "B21X02",
+      "scope": "B19D19 natal",
+      "oldEvidence": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 201,
+        "endLine": 201,
+        "sha256": "29c628179ae7216bfc596b60c982110357699e60973cd6519206e5ea11d3abae",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "newEvidence": {
+        "path": "docs/knowledge/research/knowledge-first-batch-21/current-juan2-dong-excerpt.txt",
+        "startLine": 4,
+        "endLine": 4,
+        "sha256": "84789ef61fcc981dadbcb35cfa197c80d60f5ed9f6c9e02ebf9dacd839045a2e",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "normalization": "Remove leading Markdown quote marker and outer whitespace only; preserve all internal characters, punctuation and order.",
+      "equal": true,
+      "normalizedSha256": "29c628179ae7216bfc596b60c982110357699e60973cd6519206e5ea11d3abae",
+      "sourceRelationship": "SAME_SOURCE_FAMILY",
+      "interpretation": "Replication across raw Markdown/current pin and retained extraction only, not independent agreement or accepted semantics."
+    },
+    {
+      "comparisonId": "B21X03",
+      "scope": "B19D19 Q&A",
+      "oldEvidence": {
+        "path": "docs/knowledge/research/knowledge-first-batch-10/qa-dong-excerpt.txt",
+        "startLine": 5,
+        "endLine": 5,
+        "sha256": "9951a195b382e24a97572852c504938f8acaca87609610a3ee7b128473a1c3df",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "newEvidence": {
+        "path": "docs/knowledge/research/knowledge-first-batch-21/current-qa-dong-excerpt.txt",
+        "startLine": 9,
+        "endLine": 9,
+        "sha256": "f2603930e31d4354a0097bfb68ebc6272e7c06fb27b54a47df4c684f5c484798",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "normalization": "Remove leading Markdown quote marker and outer whitespace only; preserve all internal characters, punctuation and order.",
+      "equal": true,
+      "normalizedSha256": "9951a195b382e24a97572852c504938f8acaca87609610a3ee7b128473a1c3df",
+      "sourceRelationship": "SAME_SOURCE_FAMILY",
+      "interpretation": "Replication across raw Markdown/current pin and retained extraction only, not independent agreement or accepted semantics."
+    }
+  ]
+}

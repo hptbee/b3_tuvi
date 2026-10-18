@@ -1,0 +1,151 @@
+{
+  "gitFiles": [
+    {
+      "repository": "SylarLong/iztro-docs",
+      "pin": "c409841b3fdf19221adad6f075cf969fa6514fa2",
+      "path": "LICENSE",
+      "gitBlob": "79f3f4bd170d09fdaea2dc9aaed324afb436ac8f",
+      "sha256": "37a7dbd30daa89dca20ca7b860d4ea05e726e6c6ddf36a9b35ee2f3eb3ae31d1",
+      "bytes": 1067,
+      "acquisition": "Native public HTTPS Git, bounded file inspection; no upstream code executed"
+    },
+    {
+      "repository": "SylarLong/iztro-docs",
+      "pin": "c409841b3fdf19221adad6f075cf969fa6514fa2",
+      "path": "README.md",
+      "gitBlob": "46d4203627495a08fc601f91a1114914bfa84167",
+      "sha256": "f0e9de2d5a2faf68c54b79a269eca2f2ac647cb58c8711f3ac791ca6c6f904b3",
+      "bytes": 5359,
+      "acquisition": "Native public HTTPS Git, bounded file inspection; no upstream code executed"
+    },
+    {
+      "repository": "SylarLong/iztro-docs",
+      "pin": "c409841b3fdf19221adad6f075cf969fa6514fa2",
+      "path": "zh_TW/learn/ancientBook-2.md",
+      "gitBlob": "6854d5b72e8b1c805b0c983cef918af2b408878f",
+      "sha256": "65b7d83a8aad4bac49d3831fcf62dd386a608018b45ebd3c835af54cb61692dd",
+      "bytes": 77444,
+      "acquisition": "Native public HTTPS Git, bounded file inspection; no upstream code executed"
+    },
+    {
+      "repository": "SylarLong/iztro-docs",
+      "pin": "c409841b3fdf19221adad6f075cf969fa6514fa2",
+      "path": "zh_TW/learn/ancientBook-qa.md",
+      "gitBlob": "0ff681399df3e132d2ebf700fec4e424f6e9d8d3",
+      "sha256": "2a5570b8718f724310b4392b01c999b509e9cd623a267010399b8b69deacab4a",
+      "bytes": 36175,
+      "acquisition": "Native public HTTPS Git, bounded file inspection; no upstream code executed"
+    },
+    {
+      "repository": "SylarLong/iztro-docs",
+      "pin": "c409841b3fdf19221adad6f075cf969fa6514fa2",
+      "path": "zh_TW/learn/major-star.md",
+      "gitBlob": "209b73314bd177d77382f96bfad6e00136811a3d",
+      "sha256": "786453cd5d485454c5b09ded34e10ab73e9fe2d2f131fd59fb6a3928f0e6d5a9",
+      "bytes": 67163,
+      "acquisition": "Native public HTTPS Git, bounded file inspection; no upstream code executed"
+    },
+    {
+      "repository": "SylarLong/iztro-docs",
+      "pin": "c409841b3fdf19221adad6f075cf969fa6514fa2",
+      "path": "zh_TW/learn/palace.md",
+      "gitBlob": "2f947190921a15066fe66ab906adbe36eabce83d",
+      "sha256": "25609fe5165877fa5d558e441ba99ca092249074eaeb91c3812073e0585e2375",
+      "bytes": 29612,
+      "acquisition": "Native public HTTPS Git, bounded file inspection; no upstream code executed"
+    }
+  ],
+  "httpRequests": [
+    {
+      "purpose": "Target exact Đồng/Quan authored discussion, distinct from previously read Ling154Lương page and denied institutional catalogues",
+      "url": "https://www.xuanmen.com.cn/?s=%E5%A4%A9%E5%90%8C+%E5%AE%98%E7%A6%84",
+      "attemptedAt": "2026-10-18T04:48:55.004506+00:00",
+      "originHttpStatus": null,
+      "bodyObserved": false,
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "meaning": "Transport failure, not an author/text/edition verdict; no search result inspected."
+    }
+  ],
+  "batchNumber": 21,
+  "excerpts": [
+    {
+      "repository": "SylarLong/iztro-docs",
+      "pin": "c409841b3fdf19221adad6f075cf969fa6514fa2",
+      "upstreamPath": "zh_TW/learn/ancientBook-2.md",
+      "upstreamLines": [
+        1171,
+        1226
+      ],
+      "upstreamBlob": "6854d5b72e8b1c805b0c983cef918af2b408878f",
+      "upstreamRawSha256": "65b7d83a8aad4bac49d3831fcf62dd386a608018b45ebd3c835af54cb61692dd",
+      "localEvidence": {
+        "path": "docs/knowledge/research/knowledge-first-batch-21/current-juan2-quan-excerpt.txt",
+        "startLine": 1,
+        "endLine": 55,
+        "sha256": "742f4cea03b1b23fda80aa2f4be7745bdd83aecadb3115d06a6f3ee68f712acf",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "fileSha256LF": "609d486f1408671d330bd5680fa7def77784d9b593a72072b0dc76a72d5cf0b3",
+      "method": "Bounded Markdown source lines; trailing horizontal whitespace and final blank lines removed for Git storage. Remaining line order, text and punctuation preserved. Full upstream raw hash/blob/pin and selected raw-span hash retained; no textual emendation.",
+      "upstreamSelectedSpanSha256LFNoTerminalLF": "609d486f1408671d330bd5680fa7def77784d9b593a72072b0dc76a72d5cf0b3"
+    },
+    {
+      "repository": "SylarLong/iztro-docs",
+      "pin": "c409841b3fdf19221adad6f075cf969fa6514fa2",
+      "upstreamPath": "zh_TW/learn/ancientBook-2.md",
+      "upstreamLines": [
+        228,
+        255
+      ],
+      "upstreamBlob": "6854d5b72e8b1c805b0c983cef918af2b408878f",
+      "upstreamRawSha256": "65b7d83a8aad4bac49d3831fcf62dd386a608018b45ebd3c835af54cb61692dd",
+      "localEvidence": {
+        "path": "docs/knowledge/research/knowledge-first-batch-21/current-juan2-dong-excerpt.txt",
+        "startLine": 1,
+        "endLine": 27,
+        "sha256": "0b96bc5370be2478e7270105d3cff8605ae5721c6131675a39210adc20fb3393",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "fileSha256LF": "95a576f4dd83ec6e1be77ee48e366d9f551cdbc11e1c8862a7ef1907048a1557",
+      "method": "Bounded Markdown source lines; trailing horizontal whitespace and final blank lines removed for Git storage. Remaining line order, text and punctuation preserved. Full upstream raw hash/blob/pin and selected raw-span hash retained; no textual emendation.",
+      "upstreamSelectedSpanSha256LFNoTerminalLF": "09c05d9787c4e2073ee90e0df82c95d6f9e284317b10c5cbbbf9fa2ee89f054a"
+    },
+    {
+      "repository": "SylarLong/iztro-docs",
+      "pin": "c409841b3fdf19221adad6f075cf969fa6514fa2",
+      "upstreamPath": "zh_TW/learn/ancientBook-qa.md",
+      "upstreamLines": [
+        103,
+        112
+      ],
+      "upstreamBlob": "0ff681399df3e132d2ebf700fec4e424f6e9d8d3",
+      "upstreamRawSha256": "2a5570b8718f724310b4392b01c999b509e9cd623a267010399b8b69deacab4a",
+      "localEvidence": {
+        "path": "docs/knowledge/research/knowledge-first-batch-21/current-qa-dong-excerpt.txt",
+        "startLine": 1,
+        "endLine": 9,
+        "sha256": "f8282a11b5d52b56cd09e28bc3020f5caa11103fb75c7118b7db93d9b0013dfb",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "fileSha256LF": "c705dfda43287e692a9ce87621e9ec85d3958d75a9852fc17bc4860f4a69d422",
+      "method": "Bounded Markdown source lines; trailing horizontal whitespace and final blank lines removed for Git storage. Remaining line order, text and punctuation preserved. Full upstream raw hash/blob/pin and selected raw-span hash retained; no textual emendation.",
+      "upstreamSelectedSpanSha256LFNoTerminalLF": "0dec22026943cbcdfb43db02eead759147e912ce48c2eeb6a19457e99e8702be"
+    }
+  ],
+  "readingScope": {
+    "classic": "Complete Quan section1171–1226, full Đồng block228–255 and full Đồng QA103–112. Same-source family; no original scan.",
+    "modern": "major-star.md introduction11–31 and complete Đồng section348–420; palace.md Quan section heading/body. Target configuration absent; not an exhaustive reading of all modern chapters.",
+    "metadata": "README identity/language/ancient-text policy and LICENSE copyright/permission opening; not proof of page author or historical edition."
+  },
+  "newIndependentAuthoredWitnesses": 0,
+  "newAuthenticatedEditions": 0,
+  "newTextualVariants": 0,
+  "priorFailuresChecked": [
+    "knowledge-first-batch-7/source-observations.json",
+    "knowledge-first-batch-9/source-observations.json",
+    "knowledge-first-batch-13/source-observations.json",
+    "knowledge-first-batch-18/source-observations.json"
+  ],
+  "rights": "Only bounded classical excerpts, artifact identities and original analysis retained. Modern prose bodies/license file not republished. Repository MIT notice does not authenticate ancient attribution or sublicense every borrowed quotation.",
+  "materialDifference": "New source repository/commit raw Markdown inspection via authorized native Git instead of old rendered HTML; one targeted Ling site search instead of previously read Lương154 or institutional APIs. No unchanged denied endpoint retried."
+}

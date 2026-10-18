@@ -1,0 +1,92 @@
+{
+  "purpose": "One-scope preparation only; not formal SourceReview",
+  "status": "NO_ELIGIBLE_CANDIDATE",
+  "candidateCount": 0,
+  "proposedClaimId": null,
+  "scope": "Đồng/Quan entry743 with complete governing737–764, not an isolated favorable prefix",
+  "sourceReviewExecuted": false,
+  "runtimeApprovalRequested": false,
+  "publicRelease": "unchanged_closed",
+  "screenedScope": {
+    "recordId": "KRB19-QL-DONG",
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "editionId": "iztro-juan2-2f00e2ab0c80",
+    "evidence": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "startLine": 737,
+      "endLine": 764,
+      "sha256": "e036adb619841d719ea2aff35cb75880ae8b050e4aae7702924382383c0e9743",
+      "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+    },
+    "criteria": [
+      {
+        "criterion": 1,
+        "name": "Exact source identity",
+        "result": "PASS_DIGITAL_SCOPE",
+        "basis": "Original2f00digitalidentity stays pinned; currentc409copy is a dependent control, not an authenticated print."
+      },
+      {
+        "criterion": 2,
+        "name": "Complete governing passage",
+        "result": "PASS_RETAINED_CONTEXT",
+        "basis": "FullQuan737–764 and newraw1171–1226 read, including neighboringentries and temporalending."
+      },
+      {
+        "criterion": 3,
+        "name": "Explicit star/palace operands",
+        "result": "PARTIAL",
+        "basis": "Đồnghost/Quan and Cự同 explicit;太陽昌曲科權祿list roles/hosts incomplete."
+      },
+      {
+        "criterion": 4,
+        "name": "Explicit relationship endpoints",
+        "result": "NOT_MET",
+        "basis": "同has two ungoverned positions;太陰同branch/result/debilityattachment unaccepted."
+      },
+      {
+        "criterion": 5,
+        "name": "Supported modifiers",
+        "result": "NOT_MET",
+        "basis": "Openingmiếu and absencefour are written; propagation, transformationhosts and listquantifiers not established."
+      },
+      {
+        "criterion": 6,
+        "name": "Supported exclusions/exceptions",
+        "result": "NOT_MET",
+        "basis": "Cannot omit tail or decide which brightness/cohost clauses exclude proposed favorable scope."
+      },
+      {
+        "criterion": 7,
+        "name": "Source/profile compatibility",
+        "result": "NOT_MET_FOR_NEW_SCOPE",
+        "basis": "Existingread-onlyprojection doesnotapprove a newbrightness/role/relationpredicate or alter sourceprofile."
+      },
+      {
+        "criterion": 8,
+        "name": "Reproducible evidence/rights",
+        "result": "PASS_BOUNDED_RESEARCH_ONLY",
+        "basis": "Pins/spans/hashes and boundedancientextracts; no publicnarration/rightspromotion."
+      },
+      {
+        "criterion": 9,
+        "name": "Independent reachable positive/negative/boundary designs",
+        "result": "NOT_VERIFIED",
+        "basis": "No independently justified completepredicate or validnatalinputset; no fixtures invented."
+      },
+      {
+        "criterion": 10,
+        "name": "No ambiguity affecting proposed predicate",
+        "result": "NOT_MET",
+        "basis": "Allthreepunctuationhypotheses unapproved; literal胥更unresolved."
+      }
+    ],
+    "eligible": false,
+    "reviewVerdict": null
+  },
+  "fixtureClasses": {
+    "researchExamples": "Text/punctuation comparisons B21X/H are not charts or approved predicates.",
+    "independentSourceComparativeDesign": "Unfulfilled: independently derived reachable validnatalchart with ĐồngQuan,accepted sourcebrightness,allcohost/modifiers/exclusions; distinctvalidnegativecharts changing acceptedconditions. No birthdata or expectedoutputprovided.",
+    "syntheticRegression": "Artifactspan/location/order mutations for integrity; missingmetadata tests cannot masquerade as realnegativecharts.",
+    "expertVerifiedCharts": "None created, acquired or claimed."
+  }
+}
