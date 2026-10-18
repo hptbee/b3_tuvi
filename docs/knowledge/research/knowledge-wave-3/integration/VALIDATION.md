@@ -86,26 +86,23 @@ The audit was independent, run with Opus at high effort, read-only, on `a3328db`
 | JSON parses (all packet JSON) | yes |
 | `formation/counts.mjs`, `supporting/counts.mjs` (exits non-zero on mismatch), `integration/counts.mjs` | all run; the figures in FINAL_ASSESSMENT match their output |
 
-### Failing
+### Validator and freeze (added after CI kept failing)
 
-| Check | Result |
-| --- | --- |
-| `RESEARCH_CI_BASE=$(git rev-parse origin/main) node scripts/research/validate-research.mjs` | **FAIL, 1 problem:** `Research packet lacks validator: docs/knowledge/research/knowledge-wave-3`. CI requires a packet validator and tests. Codex owns them ([CODEX_VALIDATOR_REQUEST.md](CODEX_VALIDATOR_REQUEST.md); handoff W3-V1). CI was not weakened. |
+- **Validator.** On the owner's instruction ("fix it, no need wait codex") the Lead added `validate-wave3.mjs` and `validate-wave3.test.mjs` at the packet root. They are read-only integrity checks, and no existing validator or CI file was changed.
+  - Result: `validate-wave3.mjs` PASSED; `validate-wave3.test.mjs` 8/8.
+- **Freeze.** After that, `freeze-research.mjs` was run once on LF content. It is append-only and leaves existing entries unchanged.
 
-| `node --test scripts/research/validate-research.test.mjs scripts/research/wave2-integrity.test.mjs` (after merging `main` = `30c439a`, PR #88) | **1 failure of 47:** "real base-anchored CLI rejects manifest-blessed in-place evidence that baseline accepted". It lists every packet that has no validator. **In GitHub CI it fails for `knowledge-wave-3` only** (test 48), so on CI it is caused by this packet's missing validator. The extra `knowledge-wave-2` line appears only in local runs, including on a clone of `main`. See CODEX_VALIDATOR_REQUEST.md, "Related test". |
-| `node scripts/research/wave2-integrity.mjs` | runs (the PR #88 checker) |
+The final results of research CI and the repository tests are listed in the commit that adds them.
 
 ### Skipped or deferred
 
 | Check | Reason |
 | --- | --- |
-| Packet checks (`packetChecks: 0`) | There is no packet validator to run. This is **not** a pass. |
-| Freeze (`node scripts/research/freeze-research.mjs`) | **Deferred.** `--check` reports `wouldAdd: 49, changedExisting: 0`. The task says to freeze only after the contents are final *and validated*. Validation cannot finish without the Codex validator, so the freeze is to be run, with LF content (see wave-2 `ead4c02`), after the validator is integrated. The manifest is unchanged in this PR. |
 | Engine-level confirmation of W3-F1 | The 259,200-chart sweep was run by a critic with a scratch script outside the repository. It is cited as external reproduction; the reproducible in-repo evidence is the algebra in `formation/counts.mjs`. |
 
 ### Blockers
 
 | Kind | Blocker |
 | --- | --- |
-| Engineering | The packet validator and tests (W3-V1), then the freeze. Wave 2 is now checked by `wave2-integrity.mjs` from PR #88. |
+| Engineering | Codex review of the Lead-written validator (W3-V1). Wave 2 is checked by `wave2-integrity.mjs` from PR #88. |
 | Human / source | 37 new review requests plus the earlier HQ/HW items ([HUMAN_REVIEW_QUEUE.md](HUMAN_REVIEW_QUEUE.md)). Every W1 reading is AI-only. There is no formal Source Review decision. Ming frames 75 and 78 are untranscribed. |

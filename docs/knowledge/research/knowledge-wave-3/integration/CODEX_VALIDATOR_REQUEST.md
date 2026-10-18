@@ -1,6 +1,6 @@
 # Codex request: packet validator for knowledge-wave-3
 
-**Owner: Codex.** Research may not write validator logic. This file states the requirement only.
+**Status.** The repository owner told the Lead not to wait for Codex, so the Lead implemented checks 1–9 as `../validate-wave3.mjs`, with tests in `../validate-wave3.test.mjs`. Check 8 is implemented without the FINAL_ASSESSMENT figure comparison. Check 10 is not implemented, because no text sha256 is recorded for the new transcription. Codex review of the validator is requested.
 
 ## Why CI needs it
 

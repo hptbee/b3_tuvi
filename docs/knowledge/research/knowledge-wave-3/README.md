@@ -11,7 +11,7 @@ This wave continues from Knowledge Research Wave 2 (PR #87, merged as `788c4cb`)
 - `combinations.json`, `formulaV1.mjs`, `rulesV2.json`, `combination-research.json`, `sources.json`;
 - the 168-cell index;
 - claims, dispositions, review decisions and release permissions;
-- validators and CI;
+- existing validators and CI (this packet adds only its own validator);
 - any earlier research packet.
 
 No formation was activated, the default Tứ Hóa profile is unchanged, and `expertVerified` is never true. Every Ming W1 reading in this packet is **AI-only**, and nothing in it measures or claims better prediction accuracy.
@@ -55,4 +55,14 @@ These are read-only recount scripts, not validators.
 
 ## Validation
 
-Research CI requires a packet validator and tests for this packet. Codex owns them, and they are not here yet, so the packet is **blocked in CI** until they exist (see [integration/CODEX_VALIDATOR_REQUEST.md](integration/CODEX_VALIDATOR_REQUEST.md)).
+Research CI requires a packet validator and tests. On the owner's instruction the Lead added them: `validate-wave3.mjs` (read-only checks of structure, identities, counts and invariants) and `validate-wave3.test.mjs` (one failing fixture per check). Run each from the repository root:
+
+```bash
+node docs/knowledge/research/knowledge-wave-3/validate-wave3.mjs
+```
+
+```bash
+node --test docs/knowledge/research/knowledge-wave-3/validate-wave3.test.mjs
+```
+
+They check integrity only; they do not approve source semantics. Codex may review or replace them (integration/CODEX_VALIDATOR_REQUEST.md).
