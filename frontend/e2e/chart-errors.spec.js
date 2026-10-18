@@ -5,7 +5,7 @@ const chartUrl = '/la-so?day=15&month=6&year=1990&hour=8&gender=1';
 
 test('invalid calendar date is explained and the corrected form succeeds', async ({ page }) => {
   await page.goto('/la-so?day=31&month=2&year=1990&hour=8&gender=1');
-  await expect(page.getByRole('alert')).toContainText('Ngày dương lịch không tồn tại');
+  await expect(page.getByRole('alert')).toContainText('Ngày sinh không tồn tại trong tháng đã chọn');
   await expect(page.locator('.palace-box')).toHaveCount(0);
   await page.getByPlaceholder('Ngày dương').fill('15');
   await page.getByRole('button', { name: 'Lập Lá Số' }).click();
@@ -28,7 +28,7 @@ test('a failed chart request can be retried without changing birth details', asy
   await expect(page.getByRole('alert')).toContainText('Máy chủ tạm thời chưa sẵn sàng');
   recovering = true;
   await page.getByRole('button', { name: 'Thử lại', exact: true }).click();
-  await expect(page.locator('.center-info')).toContainText('8 giờ 00 phút');
+  await expect(page.locator('.center-info')).toContainText('8:00 · Thìn');
   await expect(page.getByRole('alert')).toHaveCount(0);
   expect(retries).toEqual([{ name: '', day: 15, month: 6, year: 1990, hour: 8, gender: 1 }]);
 });

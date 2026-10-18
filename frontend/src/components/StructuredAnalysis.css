@@ -1,0 +1,15 @@
+.evidence-panel .evidence-header p { max-width: 74ch; font-size: 14px; line-height: 1.7; }
+.evidence-panel .evidence-body { line-height: 1.65; }
+.evidence-panel .evidence-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr)); gap: 10px; }
+.evidence-panel .evidence-pick { min-height: 54px; padding: 12px 14px; border-radius: 10px; text-align: left; font: inherit; line-height: 1.5; overflow-wrap: anywhere; }
+.evidence-panel .evidence-selection-hint { color: var(--muted, #58655d); }
+.evidence-panel .evidence-detail { margin-top: 20px; padding: 20px; border: 1px solid var(--line, #d9dfd5); border-radius: 14px; overflow-wrap: anywhere; }
+.evidence-panel .evidence-technical { margin: 16px 0; padding: 12px 14px; border: 1px solid var(--line, #d9dfd5); border-radius: 10px; background: var(--surface, #faf9f5); }
+.evidence-panel .evidence-technical > summary { min-height: 24px; padding: 8px 0; cursor: pointer; font-weight: 650; color: var(--ink, #213b32); }
+.evidence-panel .evidence-technical h4 { margin-bottom: 6px; }
+.evidence-panel .evidence-time-tools { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line, #d9dfd5); }
+.evidence-panel .evidence-tools-intro { max-width: 72ch; }
+.evidence-panel .evidence-pick:focus-visible, .evidence-panel summary:focus-visible, .evidence-panel button:focus-visible, .evidence-panel select:focus-visible, .evidence-panel input:focus-visible { outline: 3px solid var(--accent, #265542); outline-offset: 3px; }
+.evidence-panel .evidence-note select { min-height: 44px; max-width: 100%; margin: 8px; font: inherit; }
+.evidence-panel .modern-minor-controls select { min-width: 0; text-overflow: ellipsis; }
+@media (max-width: 520px) { .evidence-panel .evidence-detail { padding: 14px; } .evidence-panel .evidence-technical { padding: 10px; } }

@@ -3,9 +3,9 @@ import { API_BASE } from '../apiBase';
 import './CachCucPanel.css';
 
 const TYPE_CONFIG = {
-  cat_cach:       { label: 'Cát Cách',       color: '#b8860b', bg: '#fffbeb', badge: '#ffd700', icon: '✦' },
+  cat_cach:       { label: 'Cát Cách',       color: '#795710', bg: '#fffbeb', badge: '#ffd700', icon: '✦' },
   dac_biet_cach:   { label: 'Đặc Biệt Cách', color: '#6a0080', bg: '#fdf4ff', badge: '#d48aff', icon: '◈' },
-  hung_bai_cach:   { label: 'Hung Bại Cách', color: '#8b0000', bg: '#fff5f5', badge: '#ff6b6b', icon: '⚠' },
+  hung_bai_cach:   { label: 'Hung Bại Cách', color: '#674339', bg: '#fcf8f5', badge: '#eee0d8', icon: '◇' },
 };
 
 function validCombinations(data) {
@@ -125,13 +125,15 @@ export default function CachCucPanel({ chartData, userInfo }) {
           Cách cục
         </h2>
         <p className="cach-cuc-subtitle">
-          Tổ hợp sao đặc biệt được phát hiện trong lá số này
+          Các tổ hợp sao khớp điều kiện trên lá số
         </p>
       </div>
 
+      <p className="cach-cuc-boundary">Chỉ đối chiếu cấu trúc sao, không phải lời luận về cuộc đời. Các nhãn Cát / Hung là tên phân loại truyền thống; lời luận công khai chưa được phát hành.</p>
+
       {loading && (
         <div className="cach-cuc-loading" role="status">
-          <span className="spinner">⟳</span> Đang phân tích cách cục...
+          <span className="spinner" aria-hidden="true">⟳</span> Đang phân tích cách cục...
         </div>
       )}
 
@@ -140,8 +142,8 @@ export default function CachCucPanel({ chartData, userInfo }) {
         setRetry(value => value + 1);
       }}>Thử lại cách cục</button></div>}
       {!loading && !error && combinations.length === 0 && (
-        <div className="cach-cuc-empty">
-          Không phát hiện cách cục đặc biệt nào trong lá số này.
+        <div className="cach-cuc-empty" role="status">
+          Chưa có tổ hợp sao khớp trong phạm vi đang hỗ trợ. Điều này không đánh giá lá số tốt hay xấu.
         </div>
       )}
 
@@ -184,10 +186,10 @@ export default function CachCucPanel({ chartData, userInfo }) {
                   </button>
                   <p className="card-desc">{combo.description}</p>
                   {combo.verification_status !== 'matching_ok' && (
-                    <p className="card-desc" style={{ fontSize: '12px', opacity: 0.85 }}>Chưa xác thực — không phải kết luận chắc chắn về cuộc đời.</p>
+                    <p className="card-desc card-status">Chưa xác thực — không phải kết luận chắc chắn về cuộc đời.</p>
                   )}
                   {combo.verification_status === 'matching_ok' && (
-                    <p className="card-desc" style={{ fontSize: '12px', opacity: 0.75 }}>Chỉ khớp điều kiện sao đã khai báo.</p>
+                    <p className="card-desc card-status">Chỉ khớp điều kiện sao đã khai báo.</p>
                   )}
                     <div className="card-detail" id={detailId} hidden={!isExpanded}>
                       <div className="card-formula">
@@ -195,7 +197,7 @@ export default function CachCucPanel({ chartData, userInfo }) {
                         <span>{combo.formula_text}</span>
                       </div>
                       <div className="card-meaning">
-                        <span className="formula-label">Mô tả trong catalog:</span>
+                        <span className="formula-label">Thông tin hiển thị:</span>
                         <span>{combo.summary}</span>
                       </div>
                       {combo.disclaimer && (

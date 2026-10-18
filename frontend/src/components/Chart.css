@@ -1,0 +1,165 @@
+/* Chart-only presentation; source classifications and placement data are unchanged. */
+.tuvi-chart {
+  --chart-paper: #fffdf8;
+  --chart-line: #d5d9cf;
+  --chart-ink: #293b32;
+  --chart-muted: #5c665f;
+  width: 100%;
+  color: var(--chart-ink);
+}
+.tuvi-chart .grid-container {
+  width: 100%;
+  min-width: 760px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(244px, auto));
+  border: 1px solid #7d8f7e;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--chart-paper);
+}
+.tuvi-chart .palace-box {
+  min-width: 0;
+  border: 1px solid var(--chart-line);
+  padding: 10px 8px 8px;
+  background: var(--chart-paper);
+  font-family: inherit;
+  gap: 6px;
+}
+.tuvi-chart .palace-box.is-selected { box-shadow: inset 0 0 0 2px #32634b; background: #f3f7ef; }
+.tuvi-chart .box-header { flex-wrap: wrap; align-items: center; gap: 3px 8px; font-size: .71rem; }
+.tuvi-chart .chi-name { color: #5c665f; letter-spacing: .02em; text-transform: none; }
+.tuvi-chart .cung-name-group {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  min-height: 32px;
+  padding: 3px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  text-align: right;
+}
+.tuvi-chart .cung-name { font-weight: 750; color: var(--chart-ink); overflow-wrap: anywhere; }
+.tuvi-chart .dai-han { color: var(--chart-muted); font-size: .7rem; font-variant-numeric: tabular-nums; }
+.tuvi-chart .major-stars-container { margin: 1px 0 4px; min-height: 55px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.tuvi-chart .major-star, .tuvi-chart .minor-star {
+  border: 0;
+  background: transparent;
+  border-radius: 4px;
+  font-family: inherit;
+  cursor: pointer;
+  max-width: 100%;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  margin: 0;
+}
+.tuvi-chart .major-star { min-height: 32px; padding: 4px 3px; font-weight: 750; font-size: .89rem; text-align: center; }
+.tuvi-chart .minor-stars-container { margin-top: 0; gap: 5px; font-size: .75rem; }
+.tuvi-chart .good-stars, .tuvi-chart .bad-stars { min-width: 0; flex: 1; gap: 0; }
+.tuvi-chart .good-stars { align-items: flex-start; }
+.tuvi-chart .bad-stars { align-items: flex-end; }
+.tuvi-chart .minor-star { min-height: 28px; padding: 3px 2px; font-size: inherit; text-align: inherit; }
+.tuvi-chart .major-star:hover, .tuvi-chart .minor-star:hover, .tuvi-chart .cung-name-group:hover { background: #e9eee2; text-decoration: underline; text-underline-offset: 3px; }
+.tuvi-chart button:focus-visible, .tuvi-chart select:focus-visible { outline: 3px solid #315f86; outline-offset: 1px; position: relative; z-index: 1; }
+.tuvi-chart .major-star.is-selected, .tuvi-chart .minor-star.is-selected { background: #e4ecdb; box-shadow: inset 0 -2px #32634b; }
+.tuvi-chart .no-major-stars { color: var(--chart-muted); font-size: .69rem; font-style: italic; }
+.tuvi-chart .box-footer { flex-wrap: wrap; align-items: baseline; gap: 4px; padding-top: 7px; border-top: 1px solid #e7e9e0; font-size: .66rem; color: var(--chart-muted); }
+.tuvi-chart .trang-sinh { text-align: center; color: var(--chart-ink); }
+.tuvi-chart .thang-lap { color: var(--chart-muted); font-size: inherit; }
+.tuvi-chart .palace-boundary-labels { display: flex; flex-wrap: wrap; gap: 4px; }
+.tuvi-chart .tuan-label, .tuvi-chart .triet-label {
+  position: static;
+  transform: none;
+  background: #e8ede3;
+  color: #344839;
+  border: 1px solid #b7c3b1;
+  border-radius: 3px;
+  font-size: .65rem;
+  padding: 1px 6px;
+  line-height: 1.6;
+  z-index: auto;
+}
+.tuvi-chart .triet-label { background: #f1e9df; color: #644628; border-color: #d5c5ae; }
+.tuvi-chart .center-wrapper { min-width: 0; border: 1px solid var(--chart-line); padding: 22px 16px; background: #f2f4ea; background-image: none; }
+.tuvi-chart .center-info { width: 100%; font-family: inherit; color: var(--chart-ink); }
+.tuvi-chart .chart-eyebrow { margin: 0 0 6px; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--chart-muted); }
+.tuvi-chart .chart-title { margin: 0; color: #284a36; font-size: clamp(1.3rem, 2vw, 1.8rem); font-weight: 650; }
+.tuvi-chart .chart-person-name { margin: 9px 0 20px; font-size: 1rem; font-weight: 650; overflow-wrap: anywhere; }
+.tuvi-chart .info-grid { margin: 0; gap: 7px; font-size: .77rem; }
+.tuvi-chart .info-row { display: grid; grid-template-columns: minmax(78px, .85fr) minmax(0, 1.6fr); gap: 9px; text-align: left; }
+.tuvi-chart .info-row .label { width: auto; font-weight: 500; color: var(--chart-muted); }
+.tuvi-chart .info-row .value { margin: 0; color: var(--chart-ink); overflow-wrap: anywhere; }
+.tuvi-chart .info-row-divider { margin-top: 7px; border-top: 1px solid var(--chart-line); padding-top: 12px; }
+.tuvi-chart .chart-balance { margin-top: 17px; padding-top: 10px; border-top: 1px solid var(--chart-line); font-size: .75rem; font-weight: 650; }
+.tuvi-chart .chart-balance p { margin: 4px 0; }
+.tuvi-chart .chart-source-note { margin: 15px 0 0; font-size: .62rem; color: var(--chart-muted); }
+.tuvi-chart .chart-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 0 0 12px; }
+.tuvi-chart .chart-toolbar button, .tuvi-chart .chart-toolbar select { min-height: 44px; border: 1px solid #c6cebf; border-radius: 7px; padding: 8px 12px; background: #fffdf8; font: inherit; color: var(--chart-ink); cursor: pointer; }
+.tuvi-chart .chart-toolbar button[aria-pressed='true'] { background: #2e543e; color: #fff; border-color: #2e543e; }
+.tuvi-chart .chart-mode-switch, .tuvi-chart .chart-palace-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.tuvi-chart .chart-reference-note { font-size: .8rem; color: var(--chart-muted); line-height: 1.6; }
+.tuvi-chart .grid-container.chart-focused { min-width: 0; display: block; border-radius: 8px; }
+.tuvi-chart .chart-focused > .palace-box:not(.is-focused), .tuvi-chart .chart-focused > .center-wrapper { display: none; }
+.tuvi-chart .chart-focused > .is-focused { padding: 20px; min-height: 340px; }
+.tuvi-chart .chart-focused .major-star { font-size: 1.15rem; min-height: 44px; }
+.tuvi-chart .chart-focused .minor-star { font-size: .95rem; min-height: 44px; }
+.tuvi-chart .chart-focused .box-header { font-size: .9rem; }
+.tuvi-chart .chart-focused .cung-name-group { min-height: 44px; }
+.tuvi-chart .chart-focused .box-footer { font-size: .8rem; }
+@media (prefers-reduced-motion: reduce) { .tuvi-chart *, .tuvi-chart *::before, .tuvi-chart *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media print {
+  @page { size: A4 portrait; margin: 9mm; }
+  .chart-view { width: 100%; display: block; }
+  .chart-scroll { overflow: visible; padding: 0; width: 100%; }
+  .tuvi-chart { width: 100%; }
+  .tuvi-chart .chart-toolbar, .tuvi-chart .chart-reference-note, .tuvi-chart dialog { display: none !important; }
+  .tuvi-chart .grid-container, .tuvi-chart .grid-container.chart-focused {
+    display: grid; min-width: 0; width: 100%; border-radius: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(53mm, auto));
+    overflow: visible; font-size: 8pt;
+  }
+  .tuvi-chart .chart-focused > .palace-box:not(.is-focused), .tuvi-chart .chart-focused > .center-wrapper { display: flex; }
+  .tuvi-chart .palace-box, .tuvi-chart .chart-focused > .is-focused { padding: 2mm 1.3mm; min-height: 0; gap: 1mm; break-inside: avoid; }
+  .tuvi-chart .box-header, .tuvi-chart .chart-focused .box-header { font-size: 7pt; }
+  .tuvi-chart .cung-name-group, .tuvi-chart .chart-focused .cung-name-group { min-height: 0; padding: 0; gap: 1mm; }
+  .tuvi-chart .major-stars-container { min-height: 9mm; margin: 0; }
+  .tuvi-chart .major-star, .tuvi-chart .chart-focused .major-star { min-height: 0; font-size: 8pt; padding: .5mm 0; }
+  .tuvi-chart .minor-star, .tuvi-chart .chart-focused .minor-star { min-height: 0; font-size: 7pt; padding: .4mm 0; }
+  .tuvi-chart .box-footer, .tuvi-chart .chart-focused .box-footer { font-size: 6pt; padding-top: 1mm; }
+  .tuvi-chart .center-wrapper { padding: 3mm; }
+  .tuvi-chart .info-grid { font-size: 7pt; gap: 1.5mm; }
+  .tuvi-chart .info-row { grid-template-columns: minmax(20mm, .85fr) minmax(0, 1.6fr); gap: 1mm; }
+  .tuvi-chart .chart-title { font-size: 15pt; }
+  .tuvi-chart .chart-person-name { font-size: 10pt; margin: 2mm 0 3mm; }
+  .tuvi-chart .chart-eyebrow, .tuvi-chart .chart-source-note { font-size: 6pt; }
+  .tuvi-chart .tuan-label, .tuvi-chart .triet-label { font-size: 6pt; padding: 0 1mm; }
+  .tuvi-chart .palace-box.is-selected, .tuvi-chart .major-star.is-selected, .tuvi-chart .minor-star.is-selected { box-shadow: none; }
+}
+.tuvi-chart .clickable:hover { transform: none; opacity: 1; }
+.tuvi-chart .chart-reading-guide { color: var(--chart-muted); font-size: .8rem; line-height: 1.6; margin: 0 0 14px; }
+.tuvi-chart .chart-palace-nav { width: 100%; flex-wrap: nowrap; }
+.tuvi-chart .chart-palace-nav label { display: grid; gap: 4px; min-width: 0; flex: 1; font-size: .8rem; }
+.tuvi-chart .chart-palace-nav select { width: 100%; min-width: 0; }
+.tuvi-chart .star-modal-content { width: min(640px, calc(100% - 24px)); padding: 28px; border: 1px solid #879780; border-radius: 16px; box-shadow: 0 18px 70px #14251e40; overscroll-behavior: contain; }
+.tuvi-chart .star-modal-content h2 { font-size: 1.5rem; color: var(--chart-ink); padding-right: 46px; margin: 0 0 12px; }
+.tuvi-chart .star-modal-content .close-btn { min-width: 44px; min-height: 44px; top: 12px; right: 12px; color: #344839; border-radius: 8px; background: #fffdf8; }
+.tuvi-chart .star-modal-content .chart-reference-note { padding: 12px; background: #eef2e7; border-radius: 8px; margin-bottom: 20px; }
+.tuvi-chart .star-meaning-body { white-space: pre-line; overflow-wrap: anywhere; }
+.tuvi-chart .star-modal-content p { line-height: 1.7; }
+.tuvi-chart .star-modal-content button:not(.close-btn) { min-height: 44px; padding: 8px 14px; border: 1px solid #879780; border-radius: 6px; background: #f2f4ea; color: var(--chart-ink); cursor: pointer; }
+@media (max-width: 600px) {
+  .tuvi-chart .star-modal-content { padding: 24px 18px; }
+  .tuvi-chart .chart-mode-switch { display: grid; grid-template-columns: 1fr 1fr; width: 100%; font-size: .8rem; }
+  .tuvi-chart .chart-toolbar button { padding: 8px; }
+}
+@media print { .tuvi-chart .chart-reading-guide { display: none !important; } }
+.tuvi-chart .chart-legend { margin: 0 0 16px; font-size: .8rem; color: var(--chart-muted); line-height: 1.7; }
+.tuvi-chart .chart-legend summary { cursor: pointer; min-height: 44px; padding: 10px 0; text-decoration: underline; text-underline-offset: 4px; }
+.tuvi-chart .chart-legend p + p { margin-top: 8px; }
+@media print { .tuvi-chart .chart-legend { display: none !important; } }

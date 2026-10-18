@@ -14,7 +14,16 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     await page.getByRole('combobox', { name: 'Giờ sinh', exact: true }).selectOption('8');
     await page.getByRole('button', { name: 'Lập Lá Số' }).click();
     await expect(page).toHaveURL(/\/la-so\?.*hour=8/);
-    await expect(page.locator('.center-info')).toContainText('8 giờ 00 phút');
+    if (viewport.width <= 600) {
+      await expect(page.getByRole('button', { name: 'Đọc từng cung', exact: true })).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('.palace-box.is-focused')).toBeVisible();
+      await expect(page.locator('.center-info')).not.toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await page.getByRole('button', { name: 'Toàn bộ 12 cung', exact: true }).click();
+    }
+    await expect(page.locator('.center-info')).toBeVisible();
+    await expect(page.locator('.center-info')).toContainText('8:00 · Thìn');
+    await expect(page.locator('.birth-edit')).not.toHaveAttribute('open', '');
   });
 }
 
