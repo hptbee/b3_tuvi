@@ -1,6 +1,6 @@
 # Source Review entry standard — reassessment
 
-Read-only assessment of the ten-criterion entry standard as it is written (Batch 36 `knowledge-first-batch-36/SOURCE_REVIEW_PREFLIGHT.md` L13–22; Batch 33 `knowledge-first-batch-33/SOURCE_REVIEW_PREFLIGHT.md` L15–26; origin Batch 17 `source-review-preparation.json` L26–78) and as wave 2 applied it (`knowledge-wave-2/SOURCE_REVIEW_READINESS.md` §1, §4). Nothing here changes the standard. Proposals go to the human owner (HW3-C-08).
+Read-only assessment of the ten-criterion entry standard as it is written (Batch 36 `knowledge-first-batch-36/SOURCE_REVIEW_PREFLIGHT.md` L13–22; Batch 33 `knowledge-first-batch-33/SOURCE_REVIEW_PREFLIGHT.md` L15–26; origin Batch 17 `source-review-preparation.json` L26–78) and as wave 2 applied it (`knowledge-wave-2/SOURCE_REVIEW_READINESS.md` §1, §4). Nothing here changes the standard. Proposals go to the human owner (HW3-C-08). Phase 2 (Checkpoint 3) results are in §6.
 
 ## 1. Is the standard applied consistently?
 
@@ -38,10 +38,10 @@ This is a stricter reading of the same ten criteria, chosen to remove F3, F6 and
 
 Wave-2 scores are kept beside the W3-C scores in [SOURCE_REVIEW_CANDIDATES.md](SOURCE_REVIEW_CANDIDATES.md). Criterion 1 for a Qing-scoped claim stays PARTLY (pin exists, acceptance pending, no rival identity); it becomes NOT_MET only where the scope's decisive reading is Ming-only AI.
 
-## 4. Results in one line each
+## 4. Results in one line each (Phase 1, superseded by §6)
 
-- Lowered under S3: combo_05, 07, 11, 38, 41, 48, 54, 55, 57, 61, 庚. Unchanged: 壬, B4D03, B4D08, B10D18.
-- One raise under S5: đại hạn criterion 3 (陰陽 basis cannot change the output, TEMPORAL_PROFILES §2.5). The same candidate loses criterion 6 (N_A → NOT_MET) because the 童限 handover is a real scope exclusion.
+- Lowered under S3 in Phase 1: 12 candidates (combo_05, 07, 11, 38, 41, 48, 54, 55, 57, 61, 庚, and đại hạn on criterion 6). Unchanged: 壬, B4D03, B4D08, B10D18. (Phase 1 text said 11; corrected.)
+- One raise under S5: đại hạn criterion 3 (陰陽 basis cannot change the output, TEMPORAL_PROFILES §2.5). The same candidate loses criterion 6 (N_A → NOT_MET) because the 童限 handover is a real scope exclusion. **Reverted in Phase 2** (§6).
 - Eligible: 0 of 16, unchanged. Overall state: **BLOCKED**.
 
 ## 5. Proposals to the standard's owner
@@ -52,3 +52,16 @@ Wave-2 scores are kept beside the W3-C scores in [SOURCE_REVIEW_CANDIDATES.md](S
 4. State that silence in the governing text does not satisfy criterion 6.
 5. Define "independent" in criterion 9 as independent of both the implementation and the researcher who prepared the pack.
 6. Add a short mapping note for calculation-rule scopes (F10).
+
+## 6. Phase 2 (Checkpoint 3): rule applied evenly
+
+The independent critic found the rule unevenly applied (MAJOR 1–2). Corrections:
+
+- **Criterion 2 is never MET.** Every MET was lowered to PARTLY because each governing passage has a witness variant or a rival passage (combo_07, 11, 54; NC-01/02/03). This matches Batch 36, which never scores criterion 2 satisfied.
+- **Decisive Ming AI-only evidence → NOT_MET on criterion 2** where the passage is identified or completed only by a W1 AI reading or has a rival Qing reading: combo_05, combo_38 (見前批注 filled only by W1), 庚. Rival governing passages: B4D03 (W2 L341), B4D08 (辰戌 廟 vs 利益).
+- **Đại hạn criterion 3 reverted** to NOT_MET (critic MAJOR 1, accepted): the year boundary still decides the 陰陽 of the year.
+- **One raise with attributable evidence:** combo_57 criterion 3 (NOT_MET → PARTLY). Agent B cites the Qing placement rule WS2 l.86–90, which defines 天空 as the hour star paired with 地劫; the in-scope rival reading is gone (Thiên Không by year is a T1/iztro profile). This is source evidence, not agreement.
+- **Rejected, with evidence:** combo_38 criterion 4 stays PARTLY. The Qing line itself names both branches (IZ3 L337 / WS3 L397 日月同未命安丑), so the opposite-palace endpoint for the Qing scope does not rest on W1.
+- **Ranking rule refined:** share of NOT_MET among applicable criteria other than 7 and 9, so N_A does not count as strength (critic MINOR 9 asked that the shortlist follow the stated rule).
+
+Result: 0 of 16 eligible; no MET anywhere; tallies in SOURCE_REVIEW_CANDIDATES.md. No final score is higher than its wave-2 score on any criterion except N_A → NOT_MET changes (đại hạn criterion 6), which are lowerings. combo_57 criterion 3 returns to its wave-2 value (PARTLY) after Phase 1 had lowered it.

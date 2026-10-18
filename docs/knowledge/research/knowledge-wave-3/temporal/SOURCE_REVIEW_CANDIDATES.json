@@ -1,25 +1,27 @@
 {
   "packet": "knowledge-wave-3/temporal",
   "agent": "C",
-  "phase": 1,
-  "overallState": "BLOCKED: 0 of 16 candidates eligible to enter formal Source Review; packs are preparation only.",
-  "scoringRule": "W3-C strict rule S1-S6 (SOURCE_REVIEW_CRITERIA_REASSESSMENT.md §3). Criteria order and labels: Batch 36 SOURCE_REVIEW_PREFLIGHT.md L13-22.",
+  "phase": 2,
+  "checkpoint": 3,
+  "overallState": "BLOCKED: 0 of 16 (and 0 of 3 new) candidates can enter formal Source Review. No candidate meets criteria 7 or 9.",
+  "scoringRule": "W3-C strict rule S1-S6 (SOURCE_REVIEW_CRITERIA_REASSESSMENT.md §3), applied evenly in Phase 2. A or B conclusions are AI research; a score rises only for attributable source evidence they cite.",
+  "rankingRule": "Ascending share of NOT_MET among the applicable criteria other than 7 and 9 (N_A excluded from the denominator, so N_A does not count as strength); tie-break: more PARTLY. Shortlist = share ≤ 0.375 (at most 3 of 8 applicable criteria NOT_MET).",
   "criteria": [
-    "1 Exact source/profile identity",
-    "2 Full governing text",
-    "3 Exact operands",
-    "4 Relationship endpoints",
-    "5 Modifiers",
-    "6 Exclusions",
-    "7 Profile compatibility",
-    "8 Reproducible provenance and rights",
-    "9 Independent reachable positive/negative/boundary designs",
-    "10 No unresolved predicate-affecting ambiguity"
+    "1 source identity",
+    "2 governing text",
+    "3 operands",
+    "4 endpoints",
+    "5 modifiers",
+    "6 exclusions",
+    "7 profile compatibility",
+    "8 provenance/rights",
+    "9 independent designs",
+    "10 predicate-affecting ambiguity"
   ],
   "candidates": [
     {
       "id": "combo_11",
-      "title": "Thất Sát Triều Đẩu (全書 Qing scope: 七殺 sitting Mệnh at 寅申子午)",
+      "title": "Thất Sát Triều Đẩu (Qing scope: 七殺 sitting Mệnh at 寅申子午)",
       "wave2Locator": "docs/knowledge/research/knowledge-wave-2/SOURCE_REVIEW_READINESS.md §4.1",
       "domain": "formation",
       "dependsOn": [
@@ -44,7 +46,7 @@
         "NOT_MET": 3,
         "N_A": 0
       },
-      "w3Scores": [
+      "phase1Scores": [
         "PARTLY",
         "MET",
         "NOT_MET",
@@ -56,34 +58,104 @@
         "NOT_MET",
         "NOT_MET"
       ],
-      "w3Tally": {
+      "phase1Tally": {
         "MET": 1,
         "PARTLY": 3,
         "NOT_MET": 6,
         "N_A": 0
       },
-      "changes": [
+      "finalScores": [
+        "PARTLY",
+        "PARTLY",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 4,
+        "NOT_MET": 6,
+        "N_A": 0
+      },
+      "notMetOutside7and9": 4,
+      "rankShare": 0.5,
+      "changesSincePhase1": [
+        {
+          "criterion": 2,
+          "from": "MET",
+          "to": "PARTLY",
+          "reason": "MET→PARTLY (critic MAJOR 2): the Qing family itself varies (W2:349 安命寅亥子午 vs WS3:513 寅申子午); Batch 36 never scores criterion 2 MET"
+        }
+      ],
+      "blockers": [
+        {
+          "criterion": 1,
+          "name": "source identity",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 2,
+          "name": "governing text",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
         {
           "criterion": 3,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "open alternative: 亦要左右魁鉞昌曲 as condition or grade; 身 vs 命 (W1-F L72)"
+          "name": "operands",
+          "score": "NOT_MET",
+          "detail": "亦要左右魁鉞昌曲 requirement or grade; 身 vs 命 (A PS-A-09 anchor THAN_OR_MENH, open)"
+        },
+        {
+          "criterion": 4,
+          "name": "endpoints",
+          "score": "PARTLY",
+          "detail": "ratification pending"
         },
         {
           "criterion": 5,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "open attachment of 丁己 stems (W2:349) and no accepted grade scale"
+          "name": "modifiers",
+          "score": "NOT_MET",
+          "detail": "丁己 (W2:349) attachment; brightness grade scale undefined (B)"
         },
         {
           "criterion": 6,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "殺 roster undefined (B4D05 open); competing roster readings"
+          "name": "exclusions",
+          "score": "NOT_MET",
+          "detail": "generic 殺 in 加殺不是 may be wider than 四殺 (A cross-domain item 1: STILL_DEPENDENT)"
+        },
+        {
+          "criterion": 7,
+          "name": "profile compatibility",
+          "score": "NOT_MET",
+          "detail": "no formal review decision for this scope"
+        },
+        {
+          "criterion": 8,
+          "name": "provenance/rights",
+          "score": "PARTLY",
+          "detail": "archive reuse terms not verified (NAJ); bounded quotation only"
+        },
+        {
+          "criterion": 9,
+          "name": "independent designs",
+          "score": "NOT_MET",
+          "detail": "no independent positive/negative/boundary design"
+        },
+        {
+          "criterion": 10,
+          "name": "predicate-affecting ambiguity",
+          "score": "NOT_MET",
+          "detail": "items 3, 5, 6 above"
         }
       ],
       "eligible": false,
-      "status": "PRELIMINARY_AWAITING_SYNC"
+      "status": "BLOCKED"
     },
     {
       "id": "combo_38",
@@ -112,7 +184,7 @@
         "NOT_MET": 3,
         "N_A": 0
       },
-      "w3Scores": [
+      "phase1Scores": [
         "PARTLY",
         "PARTLY",
         "NOT_MET",
@@ -124,34 +196,104 @@
         "NOT_MET",
         "NOT_MET"
       ],
-      "w3Tally": {
+      "phase1Tally": {
         "MET": 0,
         "PARTLY": 4,
         "NOT_MET": 6,
         "N_A": 0
       },
-      "changes": [
+      "finalScores": [
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 3,
+        "NOT_MET": 7,
+        "N_A": 0
+      },
+      "notMetOutside7and9": 5,
+      "rankShare": 0.625,
+      "changesSincePhase1": [
         {
-          "criterion": 3,
+          "criterion": 2,
           "from": "PARTLY",
           "to": "NOT_MET",
-          "reason": "丙辛 condition vs grade is an open alternative"
+          "reason": "PARTLY→NOT_MET (critic MAJOR 2): WS1:834 見前批注 is filled only by W1 F:91 (AI)"
+        }
+      ],
+      "blockers": [
+        {
+          "criterion": 1,
+          "name": "source identity",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 2,
+          "name": "governing text",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
+        },
+        {
+          "criterion": 3,
+          "name": "operands",
+          "score": "NOT_MET",
+          "detail": "丙辛 condition or grade (A: grade suggested, not settled)"
+        },
+        {
+          "criterion": 4,
+          "name": "endpoints",
+          "score": "PARTLY",
+          "detail": "ratification pending"
         },
         {
           "criterion": 5,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "day/night qualifier not attached (W1-C L83, AI)"
+          "name": "modifiers",
+          "score": "NOT_MET",
+          "detail": "day/night qualifier: no witness defines day/night hours (TEMPORAL_MATRIX TC-51)"
         },
         {
           "criterion": 6,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "吉 roster undefined (B4D05)"
+          "name": "exclusions",
+          "score": "NOT_MET",
+          "detail": "吉 roster for 三方無吉 undefined"
+        },
+        {
+          "criterion": 7,
+          "name": "profile compatibility",
+          "score": "NOT_MET",
+          "detail": "no formal review decision for this scope"
+        },
+        {
+          "criterion": 8,
+          "name": "provenance/rights",
+          "score": "PARTLY",
+          "detail": "archive reuse terms not verified (NAJ); bounded quotation only"
+        },
+        {
+          "criterion": 9,
+          "name": "independent designs",
+          "score": "NOT_MET",
+          "detail": "no independent positive/negative/boundary design"
+        },
+        {
+          "criterion": 10,
+          "name": "predicate-affecting ambiguity",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
         }
       ],
       "eligible": false,
-      "status": "PRELIMINARY_AWAITING_SYNC"
+      "status": "BLOCKED"
     },
     {
       "id": "combo_05",
@@ -180,7 +322,7 @@
         "NOT_MET": 3,
         "N_A": 0
       },
-      "w3Scores": [
+      "phase1Scores": [
         "NOT_MET",
         "PARTLY",
         "NOT_MET",
@@ -192,44 +334,108 @@
         "NOT_MET",
         "NOT_MET"
       ],
-      "w3Tally": {
+      "phase1Tally": {
         "MET": 0,
         "PARTLY": 3,
         "NOT_MET": 7,
         "N_A": 0
       },
-      "changes": [
+      "finalScores": [
+        "NOT_MET",
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 2,
+        "NOT_MET": 8,
+        "N_A": 0
+      },
+      "notMetOutside7and9": 6,
+      "rankShare": 0.75,
+      "changesSincePhase1": [
         {
-          "criterion": 1,
+          "criterion": 2,
           "from": "PARTLY",
           "to": "NOT_MET",
-          "reason": "the naming link (並明) exists only in a W1 AI reading"
+          "reason": "PARTLY→NOT_MET (critic MAJOR 2): the governing passage is identified as 並明 only through W1 F f43L (AI); WS3:395 is unnamed (A: MING_AI_DEFINITION_QING_LINE_ONLY)"
+        }
+      ],
+      "blockers": [
+        {
+          "criterion": 1,
+          "name": "source identity",
+          "score": "NOT_MET",
+          "detail": "naming link Ming AI only"
+        },
+        {
+          "criterion": 2,
+          "name": "governing text",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
         },
         {
           "criterion": 3,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "未 clause overlaps combo_06 (明珠出海): competing scope"
+          "name": "operands",
+          "score": "NOT_MET",
+          "detail": "Mùi clause belongs to 明珠出海 in W1 (A PS-A-03 open question)"
+        },
+        {
+          "criterion": 4,
+          "name": "endpoints",
+          "score": "PARTLY",
+          "detail": "ratification pending"
         },
         {
           "criterion": 5,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "stem grade vs condition open"
+          "name": "modifiers",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
         },
         {
           "criterion": 6,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "roster open (B4D05/B4D06)"
+          "name": "exclusions",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
+        },
+        {
+          "criterion": 7,
+          "name": "profile compatibility",
+          "score": "NOT_MET",
+          "detail": "no formal review decision for this scope"
+        },
+        {
+          "criterion": 8,
+          "name": "provenance/rights",
+          "score": "PARTLY",
+          "detail": "archive reuse terms not verified (NAJ); bounded quotation only"
+        },
+        {
+          "criterion": 9,
+          "name": "independent designs",
+          "score": "NOT_MET",
+          "detail": "no independent positive/negative/boundary design"
+        },
+        {
+          "criterion": 10,
+          "name": "predicate-affecting ambiguity",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
         }
       ],
       "eligible": false,
-      "status": "PRELIMINARY_AWAITING_SYNC"
+      "status": "BLOCKED"
     },
     {
       "id": "combo_54",
-      "title": "Phủ Tướng Triều Viên (全書 relation)",
+      "title": "Phủ Tướng Triều Viên (全書 三合 relation)",
       "wave2Locator": "docs/knowledge/research/knowledge-wave-2/SOURCE_REVIEW_READINESS.md §4.4",
       "domain": "formation",
       "dependsOn": [
@@ -254,7 +460,7 @@
         "NOT_MET": 3,
         "N_A": 0
       },
-      "w3Scores": [
+      "phase1Scores": [
         "PARTLY",
         "MET",
         "NOT_MET",
@@ -266,34 +472,104 @@
         "NOT_MET",
         "NOT_MET"
       ],
-      "w3Tally": {
+      "phase1Tally": {
         "MET": 1,
         "PARTLY": 3,
         "NOT_MET": 6,
         "N_A": 0
       },
-      "changes": [
+      "finalScores": [
+        "PARTLY",
+        "PARTLY",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 4,
+        "NOT_MET": 6,
+        "N_A": 0
+      },
+      "notMetOutside7and9": 4,
+      "rankShare": 0.5,
+      "changesSincePhase1": [
+        {
+          "criterion": 2,
+          "from": "MET",
+          "to": "PARTLY",
+          "reason": "MET→PARTLY (critic MAJOR 2): IZ3 L277 財帛宮，祿官朝 vs W1-D L56 財帛官祿宮 (variant inside the governing note)"
+        }
+      ],
+      "blockers": [
+        {
+          "criterion": 1,
+          "name": "source identity",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 2,
+          "name": "governing text",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
         {
           "criterion": 3,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "甲 as condition (W1-F L66, L146) open; IZ3 L277 punctuation 財帛宮，祿官 vs W1-D 財帛官祿宮"
+          "name": "operands",
+          "score": "NOT_MET",
+          "detail": "甲 (A classes it as grade; source does not say); 身命 anchor (W1 三合照身命 vs A anchor MENH)"
+        },
+        {
+          "criterion": 4,
+          "name": "endpoints",
+          "score": "PARTLY",
+          "detail": "ratification pending"
         },
         {
           "criterion": 5,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "本宮吉多 has no roster"
+          "name": "modifiers",
+          "score": "NOT_MET",
+          "detail": "本宮吉多: no 吉 roster"
         },
         {
           "criterion": 6,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "殺 roster undefined"
+          "name": "exclusions",
+          "score": "NOT_MET",
+          "detail": "generic 殺 (A item 1)"
+        },
+        {
+          "criterion": 7,
+          "name": "profile compatibility",
+          "score": "NOT_MET",
+          "detail": "no formal review decision for this scope"
+        },
+        {
+          "criterion": 8,
+          "name": "provenance/rights",
+          "score": "PARTLY",
+          "detail": "archive reuse terms not verified (NAJ); bounded quotation only"
+        },
+        {
+          "criterion": 9,
+          "name": "independent designs",
+          "score": "NOT_MET",
+          "detail": "no independent positive/negative/boundary design"
+        },
+        {
+          "criterion": 10,
+          "name": "predicate-affecting ambiguity",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
         }
       ],
       "eligible": false,
-      "status": "PRELIMINARY_AWAITING_SYNC"
+      "status": "BLOCKED"
     },
     {
       "id": "combo_41",
@@ -322,7 +598,7 @@
         "NOT_MET": 4,
         "N_A": 0
       },
-      "w3Scores": [
+      "phase1Scores": [
         "PARTLY",
         "PARTLY",
         "NOT_MET",
@@ -334,22 +610,97 @@
         "NOT_MET",
         "NOT_MET"
       ],
-      "w3Tally": {
+      "phase1Tally": {
         "MET": 0,
         "PARTLY": 5,
         "NOT_MET": 5,
         "N_A": 0
       },
-      "changes": [
+      "finalScores": [
+        "PARTLY",
+        "PARTLY",
+        "NOT_MET",
+        "PARTLY",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 5,
+        "NOT_MET": 5,
+        "N_A": 0
+      },
+      "notMetOutside7and9": 3,
+      "rankShare": 0.375,
+      "changesSincePhase1": [],
+      "blockers": [
+        {
+          "criterion": 1,
+          "name": "source identity",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 2,
+          "name": "governing text",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
         {
           "criterion": 3,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "W1-F adds 火 (遇羊火二星入廟): competing operand set; 遇吉 roster open"
+          "name": "operands",
+          "score": "NOT_MET",
+          "detail": "遇吉 roster undefined"
+        },
+        {
+          "criterion": 4,
+          "name": "endpoints",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 5,
+          "name": "modifiers",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 6,
+          "name": "exclusions",
+          "score": "NOT_MET",
+          "detail": "no exclusion stated (silence, rule S3)"
+        },
+        {
+          "criterion": 7,
+          "name": "profile compatibility",
+          "score": "NOT_MET",
+          "detail": "no formal review decision for this scope"
+        },
+        {
+          "criterion": 8,
+          "name": "provenance/rights",
+          "score": "PARTLY",
+          "detail": "archive reuse terms not verified (NAJ); bounded quotation only"
+        },
+        {
+          "criterion": 9,
+          "name": "independent designs",
+          "score": "NOT_MET",
+          "detail": "no independent positive/negative/boundary design"
+        },
+        {
+          "criterion": 10,
+          "name": "predicate-affecting ambiguity",
+          "score": "NOT_MET",
+          "detail": "馬頭帶劍 definitions (HW3-A-04) bear on scope"
         }
       ],
       "eligible": false,
-      "status": "PRELIMINARY_AWAITING_SYNC"
+      "status": "BLOCKED"
     },
     {
       "id": "combo_48",
@@ -378,7 +729,7 @@
         "NOT_MET": 7,
         "N_A": 0
       },
-      "w3Scores": [
+      "phase1Scores": [
         "PARTLY",
         "NOT_MET",
         "NOT_MET",
@@ -390,26 +741,101 @@
         "NOT_MET",
         "NOT_MET"
       ],
-      "w3Tally": {
+      "phase1Tally": {
         "MET": 0,
         "PARTLY": 2,
         "NOT_MET": 8,
         "N_A": 0
       },
-      "changes": [
+      "finalScores": [
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET",
+        "NOT_MET",
+        "NOT_MET",
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 2,
+        "NOT_MET": 8,
+        "N_A": 0
+      },
+      "notMetOutside7and9": 6,
+      "rankShare": 0.75,
+      "changesSincePhase1": [],
+      "blockers": [
+        {
+          "criterion": 1,
+          "name": "source identity",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
         {
           "criterion": 2,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "two formations under one name: which passage governs is open"
+          "name": "governing text",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
+        },
+        {
+          "criterion": 3,
+          "name": "operands",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
+        },
+        {
+          "criterion": 4,
+          "name": "endpoints",
+          "score": "NOT_MET",
+          "detail": "literal flank unsatisfiable (A HW3-A-05)"
+        },
+        {
+          "criterion": 5,
+          "name": "modifiers",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
+        },
+        {
+          "criterion": 6,
+          "name": "exclusions",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
+        },
+        {
+          "criterion": 7,
+          "name": "profile compatibility",
+          "score": "NOT_MET",
+          "detail": "no formal review decision for this scope"
+        },
+        {
+          "criterion": 8,
+          "name": "provenance/rights",
+          "score": "PARTLY",
+          "detail": "archive reuse terms not verified (NAJ); bounded quotation only"
+        },
+        {
+          "criterion": 9,
+          "name": "independent designs",
+          "score": "NOT_MET",
+          "detail": "no independent positive/negative/boundary design"
+        },
+        {
+          "criterion": 10,
+          "name": "predicate-affecting ambiguity",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
         }
       ],
       "eligible": false,
-      "status": "PRELIMINARY_AWAITING_SYNC"
+      "status": "BLOCKED"
     },
     {
       "id": "combo_07",
-      "title": "Cự Nhật Đồng Cung (WS3:492-499, Mệnh 寅/申 same palace)",
+      "title": "Cự Nhật Đồng Cung (Qing: Mệnh 寅/申 same palace)",
       "wave2Locator": "docs/knowledge/research/knowledge-wave-2/SOURCE_REVIEW_READINESS.md §4.7",
       "domain": "formation",
       "dependsOn": [
@@ -434,7 +860,7 @@
         "NOT_MET": 3,
         "N_A": 0
       },
-      "w3Scores": [
+      "phase1Scores": [
         "PARTLY",
         "MET",
         "PARTLY",
@@ -446,28 +872,104 @@
         "NOT_MET",
         "NOT_MET"
       ],
-      "w3Tally": {
+      "phase1Tally": {
         "MET": 1,
         "PARTLY": 4,
         "NOT_MET": 5,
         "N_A": 0
       },
-      "changes": [
+      "finalScores": [
+        "PARTLY",
+        "PARTLY",
+        "PARTLY",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 5,
+        "NOT_MET": 5,
+        "N_A": 0
+      },
+      "notMetOutside7and9": 3,
+      "rankShare": 0.375,
+      "changesSincePhase1": [
+        {
+          "criterion": 2,
+          "from": "MET",
+          "to": "PARTLY",
+          "reason": "MET→PARTLY (critic MAJOR 2 / F8): rival passages in the same star block (IZ3 L424/426 opposite-palace forms)"
+        }
+      ],
+      "blockers": [
+        {
+          "criterion": 1,
+          "name": "source identity",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 2,
+          "name": "governing text",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 3,
+          "name": "operands",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
         {
           "criterion": 4,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "opposite-palace variants WS3:492/494 compete with same-palace"
+          "name": "endpoints",
+          "score": "NOT_MET",
+          "detail": "same-palace vs opposite-palace clauses (IZ3 L424-428)"
+        },
+        {
+          "criterion": 5,
+          "name": "modifiers",
+          "score": "PARTLY",
+          "detail": "ratification pending"
         },
         {
           "criterion": 6,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "roster open"
+          "name": "exclusions",
+          "score": "NOT_MET",
+          "detail": "W1 無劫空四殺 (AI); roster agreed by B for 四殺 only"
+        },
+        {
+          "criterion": 7,
+          "name": "profile compatibility",
+          "score": "NOT_MET",
+          "detail": "no formal review decision for this scope"
+        },
+        {
+          "criterion": 8,
+          "name": "provenance/rights",
+          "score": "PARTLY",
+          "detail": "archive reuse terms not verified (NAJ); bounded quotation only"
+        },
+        {
+          "criterion": 9,
+          "name": "independent designs",
+          "score": "NOT_MET",
+          "detail": "no independent positive/negative/boundary design"
+        },
+        {
+          "criterion": 10,
+          "name": "predicate-affecting ambiguity",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
         }
       ],
       "eligible": false,
-      "status": "PRELIMINARY_AWAITING_SYNC"
+      "status": "BLOCKED"
     },
     {
       "id": "combo_55",
@@ -496,7 +998,7 @@
         "NOT_MET": 3,
         "N_A": 0
       },
-      "w3Scores": [
+      "phase1Scores": [
         "PARTLY",
         "PARTLY",
         "NOT_MET",
@@ -508,44 +1010,101 @@
         "NOT_MET",
         "NOT_MET"
       ],
-      "w3Tally": {
+      "phase1Tally": {
         "MET": 0,
         "PARTLY": 3,
         "NOT_MET": 7,
         "N_A": 0
       },
-      "changes": [
+      "finalScores": [
+        "PARTLY",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET",
+        "NOT_MET",
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 3,
+        "NOT_MET": 7,
+        "N_A": 0
+      },
+      "notMetOutside7and9": 5,
+      "rankShare": 0.625,
+      "changesSincePhase1": [],
+      "blockers": [
+        {
+          "criterion": 1,
+          "name": "source identity",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 2,
+          "name": "governing text",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
         {
           "criterion": 3,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "Mệnh target not stated in WS1 (operand missing)"
+          "name": "operands",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
         },
         {
           "criterion": 4,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "Mệnh endpoint only in T1/V1"
+          "name": "endpoints",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
         },
         {
           "criterion": 5,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "庚辛丁己 grade vs condition open"
+          "name": "modifiers",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
         },
         {
           "criterion": 6,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "no source exclusion: silence is not evidence (rule S3)"
+          "name": "exclusions",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
+        },
+        {
+          "criterion": 7,
+          "name": "profile compatibility",
+          "score": "NOT_MET",
+          "detail": "no formal review decision for this scope"
+        },
+        {
+          "criterion": 8,
+          "name": "provenance/rights",
+          "score": "PARTLY",
+          "detail": "archive reuse terms not verified (NAJ); bounded quotation only"
+        },
+        {
+          "criterion": 9,
+          "name": "independent designs",
+          "score": "NOT_MET",
+          "detail": "no independent positive/negative/boundary design"
+        },
+        {
+          "criterion": 10,
+          "name": "predicate-affecting ambiguity",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
         }
       ],
       "eligible": false,
-      "status": "PRELIMINARY_AWAITING_SYNC"
+      "status": "BLOCKED"
     },
     {
       "id": "combo_57",
-      "title": "Không Kiếp Giáp Mệnh (WS3:620, WS1:542)",
+      "title": "Không Kiếp Giáp Mệnh (Qing: WS3:620 = IZ3 L532)",
       "wave2Locator": "docs/knowledge/research/knowledge-wave-2/SOURCE_REVIEW_READINESS.md §4.7",
       "domain": "formation",
       "dependsOn": [
@@ -570,7 +1129,7 @@
         "NOT_MET": 3,
         "N_A": 0
       },
-      "w3Scores": [
+      "phase1Scores": [
         "PARTLY",
         "PARTLY",
         "NOT_MET",
@@ -582,28 +1141,104 @@
         "NOT_MET",
         "NOT_MET"
       ],
-      "w3Tally": {
+      "phase1Tally": {
         "MET": 0,
         "PARTLY": 5,
         "NOT_MET": 5,
         "N_A": 0
       },
-      "changes": [
+      "finalScores": [
+        "PARTLY",
+        "PARTLY",
+        "PARTLY",
+        "PARTLY",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 6,
+        "NOT_MET": 4,
+        "N_A": 0
+      },
+      "notMetOutside7and9": 2,
+      "rankShare": 0.25,
+      "changesSincePhase1": [
         {
           "criterion": 3,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "天空 vs 地空 (B4D06 open)"
+          "from": "NOT_MET",
+          "to": "PARTLY",
+          "reason": "NOT_MET→PARTLY (attributable source evidence via B): the Qing placement rule WS2 L86-90 (亥上起子順安劫，逆回便是天空鄉) defines 天空 as the hour star that pairs with 地劫; no in-scope rival reading remains (T1/iztro Thiên Không is another profile). Ming half pending HW3-B-02."
+        }
+      ],
+      "blockers": [
+        {
+          "criterion": 1,
+          "name": "source identity",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 2,
+          "name": "governing text",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 3,
+          "name": "operands",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 4,
+          "name": "endpoints",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 5,
+          "name": "modifiers",
+          "score": "PARTLY",
+          "detail": "ratification pending"
         },
         {
           "criterion": 6,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "exceptions exist only in W1-F f40L (AI-only decisive evidence)"
+          "name": "exclusions",
+          "score": "NOT_MET",
+          "detail": "exceptions (羊陀空劫不並臨, 三方遇權祿) only in W1 F L39-40 (AI)"
+        },
+        {
+          "criterion": 7,
+          "name": "profile compatibility",
+          "score": "NOT_MET",
+          "detail": "no formal review decision for this scope"
+        },
+        {
+          "criterion": 8,
+          "name": "provenance/rights",
+          "score": "PARTLY",
+          "detail": "archive reuse terms not verified (NAJ); bounded quotation only"
+        },
+        {
+          "criterion": 9,
+          "name": "independent designs",
+          "score": "NOT_MET",
+          "detail": "no independent positive/negative/boundary design"
+        },
+        {
+          "criterion": 10,
+          "name": "predicate-affecting ambiguity",
+          "score": "NOT_MET",
+          "detail": "source example 命安在亥宮，劫在子宮，空在亥宮 contradicts the placement rule (A/B); precedence of exceptions"
         }
       ],
       "eligible": false,
-      "status": "PRELIMINARY_AWAITING_SYNC"
+      "status": "BLOCKED"
     },
     {
       "id": "combo_61",
@@ -632,7 +1267,7 @@
         "NOT_MET": 3,
         "N_A": 1
       },
-      "w3Scores": [
+      "phase1Scores": [
         "PARTLY",
         "PARTLY",
         "NOT_MET",
@@ -644,38 +1279,95 @@
         "NOT_MET",
         "NOT_MET"
       ],
-      "w3Tally": {
+      "phase1Tally": {
         "MET": 0,
         "PARTLY": 3,
         "NOT_MET": 6,
         "N_A": 1
       },
-      "changes": [
+      "finalScores": [
+        "PARTLY",
+        "PARTLY",
+        "NOT_MET",
+        "N_A",
+        "NOT_MET",
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 3,
+        "NOT_MET": 6,
+        "N_A": 1
+      },
+      "notMetOutside7and9": 4,
+      "rankShare": 0.571,
+      "changesSincePhase1": [],
+      "blockers": [
+        {
+          "criterion": 1,
+          "name": "source identity",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 2,
+          "name": "governing text",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
         {
           "criterion": 3,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "Mệnh implicit (operand missing), same treatment as combo_55"
+          "name": "operands",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
         },
         {
           "criterion": 5,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "夜生人合局 / 丙丁 attachment open"
+          "name": "modifiers",
+          "score": "NOT_MET",
+          "detail": "夜生人合局: day/night hours undefined (TC-51)"
         },
         {
           "criterion": 6,
-          "from": "PARTLY",
-          "to": "NOT_MET",
-          "reason": "silence is not evidence (rule S3)"
+          "name": "exclusions",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
+        },
+        {
+          "criterion": 7,
+          "name": "profile compatibility",
+          "score": "NOT_MET",
+          "detail": "no formal review decision for this scope"
+        },
+        {
+          "criterion": 8,
+          "name": "provenance/rights",
+          "score": "PARTLY",
+          "detail": "archive reuse terms not verified (NAJ); bounded quotation only"
+        },
+        {
+          "criterion": 9,
+          "name": "independent designs",
+          "score": "NOT_MET",
+          "detail": "no independent positive/negative/boundary design"
+        },
+        {
+          "criterion": 10,
+          "name": "predicate-affecting ambiguity",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
         }
       ],
       "eligible": false,
-      "status": "PRELIMINARY_AWAITING_SYNC"
+      "status": "BLOCKED"
     },
     {
       "id": "tuhoa_nham",
-      "title": "Tứ Hóa 壬: 天府化科 (全書 row, Ming = Qing)",
+      "title": "Tứ Hóa 壬: 天府化科 (全書 row; Ming = Qing)",
       "wave2Locator": "docs/knowledge/research/knowledge-wave-2/SOURCE_REVIEW_READINESS.md §4.8",
       "domain": "tu_hoa",
       "dependsOn": [
@@ -699,7 +1391,7 @@
         "NOT_MET": 2,
         "N_A": 3
       },
-      "w3Scores": [
+      "phase1Scores": [
         "PARTLY",
         "PARTLY",
         "PARTLY",
@@ -711,15 +1403,79 @@
         "NOT_MET",
         "PARTLY"
       ],
-      "w3Tally": {
+      "phase1Tally": {
         "MET": 0,
         "PARTLY": 5,
         "NOT_MET": 2,
         "N_A": 3
       },
-      "changes": [],
+      "finalScores": [
+        "PARTLY",
+        "PARTLY",
+        "PARTLY",
+        "N_A",
+        "N_A",
+        "N_A",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "PARTLY"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 5,
+        "NOT_MET": 2,
+        "N_A": 3
+      },
+      "notMetOutside7and9": 0,
+      "rankShare": 0,
+      "changesSincePhase1": [],
+      "blockers": [
+        {
+          "criterion": 1,
+          "name": "source identity",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 2,
+          "name": "governing text",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 3,
+          "name": "operands",
+          "score": "PARTLY",
+          "detail": "府 = 天府 by inference (B: no other 府 star; no gloss)"
+        },
+        {
+          "criterion": 7,
+          "name": "profile compatibility",
+          "score": "NOT_MET",
+          "detail": "no formal review decision for this scope"
+        },
+        {
+          "criterion": 8,
+          "name": "provenance/rights",
+          "score": "PARTLY",
+          "detail": "archive reuse terms not verified (NAJ); bounded quotation only"
+        },
+        {
+          "criterion": 9,
+          "name": "independent designs",
+          "score": "NOT_MET",
+          "detail": "no independent positive/negative/boundary design"
+        },
+        {
+          "criterion": 10,
+          "name": "predicate-affecting ambiguity",
+          "score": "PARTLY",
+          "detail": "Ming side AI-only (HW-01)"
+        }
+      ],
       "eligible": false,
-      "status": "PRELIMINARY_AWAITING_SYNC"
+      "status": "BLOCKED"
     },
     {
       "id": "tuhoa_canh",
@@ -747,7 +1503,7 @@
         "NOT_MET": 3,
         "N_A": 3
       },
-      "w3Scores": [
+      "phase1Scores": [
         "NOT_MET",
         "PARTLY",
         "PARTLY",
@@ -759,22 +1515,86 @@
         "NOT_MET",
         "NOT_MET"
       ],
-      "w3Tally": {
+      "phase1Tally": {
         "MET": 0,
         "PARTLY": 3,
         "NOT_MET": 4,
         "N_A": 3
       },
-      "changes": [
+      "finalScores": [
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "N_A",
+        "N_A",
+        "N_A",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 2,
+        "NOT_MET": 5,
+        "N_A": 3
+      },
+      "notMetOutside7and9": 3,
+      "rankShare": 0.6,
+      "changesSincePhase1": [
         {
-          "criterion": 1,
+          "criterion": 2,
           "from": "PARTLY",
           "to": "NOT_MET",
-          "reason": "decisive reading is Ming-only AI (WS2 reads 日武陰同)"
+          "reason": "PARTLY→NOT_MET (critic MAJOR 2): the decisive glyphs are Ming AI-only and the Qing WS2 L80 is a rival (日武陰同); B: OPEN pending HW-01"
+        }
+      ],
+      "blockers": [
+        {
+          "criterion": 1,
+          "name": "source identity",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
+        },
+        {
+          "criterion": 2,
+          "name": "governing text",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
+        },
+        {
+          "criterion": 3,
+          "name": "operands",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 7,
+          "name": "profile compatibility",
+          "score": "NOT_MET",
+          "detail": "no formal review decision for this scope"
+        },
+        {
+          "criterion": 8,
+          "name": "provenance/rights",
+          "score": "PARTLY",
+          "detail": "archive reuse terms not verified (NAJ); bounded quotation only"
+        },
+        {
+          "criterion": 9,
+          "name": "independent designs",
+          "score": "NOT_MET",
+          "detail": "no independent positive/negative/boundary design"
+        },
+        {
+          "criterion": 10,
+          "name": "predicate-affecting ambiguity",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
         }
       ],
       "eligible": false,
-      "status": "PRELIMINARY_AWAITING_SYNC"
+      "status": "BLOCKED"
     },
     {
       "id": "B4D03",
@@ -802,7 +1622,7 @@
         "NOT_MET": 4,
         "N_A": 2
       },
-      "w3Scores": [
+      "phase1Scores": [
         "PARTLY",
         "PARTLY",
         "PARTLY",
@@ -814,15 +1634,92 @@
         "NOT_MET",
         "NOT_MET"
       ],
-      "w3Tally": {
+      "phase1Tally": {
         "MET": 0,
         "PARTLY": 4,
         "NOT_MET": 4,
         "N_A": 2
       },
-      "changes": [],
+      "finalScores": [
+        "PARTLY",
+        "NOT_MET",
+        "PARTLY",
+        "N_A",
+        "NOT_MET",
+        "N_A",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 3,
+        "NOT_MET": 5,
+        "N_A": 2
+      },
+      "notMetOutside7and9": 3,
+      "rankShare": 0.5,
+      "changesSincePhase1": [
+        {
+          "criterion": 2,
+          "from": "PARTLY",
+          "to": "NOT_MET",
+          "reason": "PARTLY→NOT_MET (critic MAJOR 2): rival governing passage W2 L341 子午寅申為入廟 against the tables"
+        }
+      ],
+      "blockers": [
+        {
+          "criterion": 1,
+          "name": "source identity",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 2,
+          "name": "governing text",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
+        },
+        {
+          "criterion": 3,
+          "name": "operands",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 5,
+          "name": "modifiers",
+          "score": "NOT_MET",
+          "detail": "grade scale undefined; B gives no source definition"
+        },
+        {
+          "criterion": 7,
+          "name": "profile compatibility",
+          "score": "NOT_MET",
+          "detail": "no formal review decision for this scope"
+        },
+        {
+          "criterion": 8,
+          "name": "provenance/rights",
+          "score": "PARTLY",
+          "detail": "archive reuse terms not verified (NAJ); bounded quotation only"
+        },
+        {
+          "criterion": 9,
+          "name": "independent designs",
+          "score": "NOT_MET",
+          "detail": "no independent positive/negative/boundary design"
+        },
+        {
+          "criterion": 10,
+          "name": "predicate-affecting ambiguity",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
+        }
+      ],
       "eligible": false,
-      "status": "PRELIMINARY_AWAITING_SYNC"
+      "status": "BLOCKED"
     },
     {
       "id": "B4D08",
@@ -850,7 +1747,7 @@
         "NOT_MET": 4,
         "N_A": 2
       },
-      "w3Scores": [
+      "phase1Scores": [
         "PARTLY",
         "PARTLY",
         "PARTLY",
@@ -862,15 +1759,92 @@
         "NOT_MET",
         "NOT_MET"
       ],
-      "w3Tally": {
+      "phase1Tally": {
         "MET": 0,
         "PARTLY": 4,
         "NOT_MET": 4,
         "N_A": 2
       },
-      "changes": [],
+      "finalScores": [
+        "PARTLY",
+        "NOT_MET",
+        "PARTLY",
+        "N_A",
+        "NOT_MET",
+        "N_A",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 3,
+        "NOT_MET": 5,
+        "N_A": 2
+      },
+      "notMetOutside7and9": 3,
+      "rankShare": 0.5,
+      "changesSincePhase1": [
+        {
+          "criterion": 2,
+          "from": "PARTLY",
+          "to": "NOT_MET",
+          "reason": "PARTLY→NOT_MET (S3 applied evenly with B4D03): rival 全書 grades for 辰戌 (廟 vs 利益), wave-2 §4.10"
+        }
+      ],
+      "blockers": [
+        {
+          "criterion": 1,
+          "name": "source identity",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 2,
+          "name": "governing text",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
+        },
+        {
+          "criterion": 3,
+          "name": "operands",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 5,
+          "name": "modifiers",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
+        },
+        {
+          "criterion": 7,
+          "name": "profile compatibility",
+          "score": "NOT_MET",
+          "detail": "no formal review decision for this scope"
+        },
+        {
+          "criterion": 8,
+          "name": "provenance/rights",
+          "score": "PARTLY",
+          "detail": "archive reuse terms not verified (NAJ); bounded quotation only"
+        },
+        {
+          "criterion": 9,
+          "name": "independent designs",
+          "score": "NOT_MET",
+          "detail": "no independent positive/negative/boundary design"
+        },
+        {
+          "criterion": 10,
+          "name": "predicate-affecting ambiguity",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
+        }
+      ],
       "eligible": false,
-      "status": "PRELIMINARY_AWAITING_SYNC"
+      "status": "BLOCKED"
     },
     {
       "id": "B10D18",
@@ -898,7 +1872,7 @@
         "NOT_MET": 5,
         "N_A": 2
       },
-      "w3Scores": [
+      "phase1Scores": [
         "PARTLY",
         "NOT_MET",
         "PARTLY",
@@ -910,19 +1884,89 @@
         "NOT_MET",
         "NOT_MET"
       ],
-      "w3Tally": {
+      "phase1Tally": {
         "MET": 0,
         "PARTLY": 3,
         "NOT_MET": 5,
         "N_A": 2
       },
-      "changes": [],
+      "finalScores": [
+        "PARTLY",
+        "NOT_MET",
+        "PARTLY",
+        "N_A",
+        "NOT_MET",
+        "N_A",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 3,
+        "NOT_MET": 5,
+        "N_A": 2
+      },
+      "notMetOutside7and9": 3,
+      "rankShare": 0.5,
+      "changesSincePhase1": [],
+      "blockers": [
+        {
+          "criterion": 1,
+          "name": "source identity",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 2,
+          "name": "governing text",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
+        },
+        {
+          "criterion": 3,
+          "name": "operands",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 5,
+          "name": "modifiers",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
+        },
+        {
+          "criterion": 7,
+          "name": "profile compatibility",
+          "score": "NOT_MET",
+          "detail": "no formal review decision for this scope"
+        },
+        {
+          "criterion": 8,
+          "name": "provenance/rights",
+          "score": "PARTLY",
+          "detail": "archive reuse terms not verified (NAJ); bounded quotation only"
+        },
+        {
+          "criterion": 9,
+          "name": "independent designs",
+          "score": "NOT_MET",
+          "detail": "no independent positive/negative/boundary design"
+        },
+        {
+          "criterion": 10,
+          "name": "predicate-affecting ambiguity",
+          "score": "NOT_MET",
+          "detail": "see SOURCE_REVIEW_READINESS and Phase 1 notes"
+        }
+      ],
       "eligible": false,
-      "status": "PRELIMINARY_AWAITING_SYNC"
+      "status": "BLOCKED"
     },
     {
       "id": "dai_han_anchor",
-      "title": "Đại hạn starting palace (全書 adjacent-palace anchor, reading A)",
+      "title": "Đại hạn first palace (全書 adjacent-palace anchor, anchor only)",
       "wave2Locator": "docs/knowledge/research/knowledge-wave-2/SOURCE_REVIEW_READINESS.md §4.11",
       "domain": "temporal",
       "dependsOn": [],
@@ -944,7 +1988,7 @@
         "NOT_MET": 5,
         "N_A": 1
       },
-      "w3Scores": [
+      "phase1Scores": [
         "PARTLY",
         "PARTLY",
         "PARTLY",
@@ -956,37 +2000,113 @@
         "NOT_MET",
         "NOT_MET"
       ],
-      "w3Tally": {
+      "phase1Tally": {
         "MET": 0,
         "PARTLY": 5,
         "NOT_MET": 5,
         "N_A": 0
       },
-      "changes": [
+      "finalScores": [
+        "PARTLY",
+        "PARTLY",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 4,
+        "NOT_MET": 6,
+        "N_A": 0
+      },
+      "notMetOutside7and9": 4,
+      "rankShare": 0.5,
+      "changesSincePhase1": [
         {
           "criterion": 3,
-          "from": "NOT_MET",
-          "to": "PARTLY",
-          "reason": "RAISE (logical equivalence, not new evidence): stem parity = branch parity in every valid sexagenary pillar, so the undefined 陰陽 basis cannot change the output (TEMPORAL_PROFILES §2.5). Lead may revert."
+          "from": "PARTLY",
+          "to": "NOT_MET",
+          "reason": "PARTLY→NOT_MET (critic MAJOR 1, accepted): the year boundary that fixes 陰陽 of the year is open (HW3-C-10), so the operand is not fully defined"
+        }
+      ],
+      "blockers": [
+        {
+          "criterion": 1,
+          "name": "source identity",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 2,
+          "name": "governing text",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 3,
+          "name": "operands",
+          "score": "NOT_MET",
+          "detail": "陰陽 operand depends on the year boundary"
+        },
+        {
+          "criterion": 4,
+          "name": "endpoints",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 5,
+          "name": "modifiers",
+          "score": "NOT_MET",
+          "detail": "no start age or step"
         },
         {
           "criterion": 6,
-          "from": "N_A",
-          "to": "NOT_MET",
-          "reason": "LOWER: 童限 / adult-limit handover is an unresolved scope exclusion (TC-14/15), not N_A"
+          "name": "exclusions",
+          "score": "NOT_MET",
+          "detail": "童限 handover"
+        },
+        {
+          "criterion": 7,
+          "name": "profile compatibility",
+          "score": "NOT_MET",
+          "detail": "no formal review decision for this scope"
+        },
+        {
+          "criterion": 8,
+          "name": "provenance/rights",
+          "score": "PARTLY",
+          "detail": "archive reuse terms not verified (NAJ); bounded quotation only"
+        },
+        {
+          "criterion": 9,
+          "name": "independent designs",
+          "score": "NOT_MET",
+          "detail": "no independent positive/negative/boundary design"
+        },
+        {
+          "criterion": 10,
+          "name": "predicate-affecting ambiguity",
+          "score": "NOT_MET",
+          "detail": "start age, step, year boundary"
         }
       ],
       "eligible": false,
-      "status": "PRELIMINARY_TEMPORAL_ONLY"
+      "status": "BLOCKED"
     }
   ],
   "newCandidates": [
     {
       "id": "NC-01",
-      "title": "Tiểu hạn anchor and direction (全書: 寅午戌→辰, 申子辰→戌, 巳酉丑→未, 亥卯未→丑; male 順, female 逆)",
+      "title": "Tiểu hạn anchor and direction (全書)",
       "domain": "temporal",
       "dependsOn": [],
-      "w3Scores": [
+      "phase1Scores": [
         "PARTLY",
         "MET",
         "PARTLY",
@@ -998,43 +2118,111 @@
         "NOT_MET",
         "NOT_MET"
       ],
-      "w3Tally": {
+      "phase1Tally": {
         "MET": 1,
         "PARTLY": 4,
         "NOT_MET": 5,
         "N_A": 0
       },
-      "notes": [
+      "finalScores": [
+        "PARTLY",
+        "PARTLY",
+        "PARTLY",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 5,
+        "NOT_MET": 5,
+        "N_A": 0
+      },
+      "notMetOutside7and9": 3,
+      "rankShare": 0.375,
+      "changesSincePhase1": [
         {
           "criterion": 2,
-          "score": "MET",
-          "reason": "W1 f80L c1-3 (AI) and WS2 l.177-179 both carry the complete 訣 with its note"
+          "from": "MET",
+          "to": "PARTLY",
+          "reason": "MET→PARTLY (critic MAJOR 2): 自/起 variant; [己/巳] uncertainty in W1"
+        }
+      ],
+      "blockers": [
+        {
+          "criterion": 1,
+          "name": "source identity",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 2,
+          "name": "governing text",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 3,
+          "name": "operands",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 4,
+          "name": "endpoints",
+          "score": "PARTLY",
+          "detail": "ratification pending"
         },
         {
           "criterion": 5,
+          "name": "modifiers",
           "score": "NOT_MET",
-          "reason": "age on the anchor and step not stated"
+          "detail": "age on the anchor and step"
         },
         {
           "criterion": 6,
+          "name": "exclusions",
           "score": "NOT_MET",
-          "reason": "童限 handover open"
+          "detail": "童限 handover"
+        },
+        {
+          "criterion": 7,
+          "name": "profile compatibility",
+          "score": "NOT_MET",
+          "detail": "no formal review decision"
+        },
+        {
+          "criterion": 8,
+          "name": "provenance/rights",
+          "score": "PARTLY",
+          "detail": "rights bounded"
+        },
+        {
+          "criterion": 9,
+          "name": "independent designs",
+          "score": "NOT_MET",
+          "detail": "no independent design"
         },
         {
           "criterion": 10,
+          "name": "predicate-affecting ambiguity",
           "score": "NOT_MET",
-          "reason": "age on the anchor"
+          "detail": "age on the anchor"
         }
       ],
       "eligible": false,
-      "status": "PRELIMINARY_TEMPORAL_ONLY"
+      "status": "BLOCKED"
     },
     {
       "id": "NC-02",
       "title": "斗君 anchor (全書: 正月 palace from the 流年太歲 palace)",
       "domain": "temporal",
       "dependsOn": [],
-      "w3Scores": [
+      "phase1Scores": [
         "PARTLY",
         "MET",
         "NOT_MET",
@@ -1046,40 +2234,113 @@
         "NOT_MET",
         "NOT_MET"
       ],
-      "w3Tally": {
+      "phase1Tally": {
         "MET": 1,
         "PARTLY": 3,
         "NOT_MET": 6,
         "N_A": 0
       },
-      "notes": [
+      "finalScores": [
+        "PARTLY",
+        "PARTLY",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 4,
+        "NOT_MET": 6,
+        "N_A": 0
+      },
+      "notMetOutside7and9": 4,
+      "rankShare": 0.5,
+      "changesSincePhase1": [
+        {
+          "criterion": 2,
+          "from": "MET",
+          "to": "PARTLY",
+          "reason": "MET→PARTLY (critic MAJOR 2): verse variants 太/大, 到/至; B records the rule as QING_WS2_ONLY because the Ming frame was untranscribed for B (now an AI reading here)"
+        }
+      ],
+      "blockers": [
+        {
+          "criterion": 1,
+          "name": "source identity",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 2,
+          "name": "governing text",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
         {
           "criterion": 3,
+          "name": "operands",
           "score": "NOT_MET",
-          "reason": "birth month undefined for leap-month births"
+          "detail": "leap-month birth month"
+        },
+        {
+          "criterion": 4,
+          "name": "endpoints",
+          "score": "PARTLY",
+          "detail": "ratification pending"
         },
         {
           "criterion": 5,
+          "name": "modifiers",
           "score": "NOT_MET",
-          "reason": "months after 正月 not stated"
+          "detail": "months after 正月"
+        },
+        {
+          "criterion": 6,
+          "name": "exclusions",
+          "score": "NOT_MET",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 7,
+          "name": "profile compatibility",
+          "score": "NOT_MET",
+          "detail": "no formal review decision"
+        },
+        {
+          "criterion": 8,
+          "name": "provenance/rights",
+          "score": "PARTLY",
+          "detail": "rights bounded"
+        },
+        {
+          "criterion": 9,
+          "name": "independent designs",
+          "score": "NOT_MET",
+          "detail": "no independent design"
         },
         {
           "criterion": 10,
+          "name": "predicate-affecting ambiguity",
           "score": "NOT_MET",
-          "reason": "leap month; later months; profile conflict with T1 tiểu-hạn anchor"
+          "detail": "leap month; later months; T1 anchor conflict"
         }
       ],
       "eligible": false,
-      "status": "PRELIMINARY_TEMPORAL_ONLY"
+      "status": "BLOCKED"
     },
     {
       "id": "NC-03",
-      "title": "所忌訣 branch-only lines (子→寅申, 丑午, 寅卯→巳亥, 辰, 巳)",
+      "title": "所忌訣 branch-only lines",
       "domain": "temporal",
       "dependsOn": [
         "B"
       ],
-      "w3Scores": [
+      "phase1Scores": [
         "PARTLY",
         "MET",
         "NOT_MET",
@@ -1091,189 +2352,599 @@
         "NOT_MET",
         "NOT_MET"
       ],
-      "w3Tally": {
+      "phase1Tally": {
         "MET": 1,
         "PARTLY": 3,
         "NOT_MET": 6,
         "N_A": 0
       },
-      "notes": [
+      "finalScores": [
+        "PARTLY",
+        "PARTLY",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 4,
+        "NOT_MET": 6,
+        "N_A": 0
+      },
+      "notMetOutside7and9": 4,
+      "rankShare": 0.5,
+      "changesSincePhase1": [
+        {
+          "criterion": 2,
+          "from": "MET",
+          "to": "PARTLY",
+          "reason": "MET→PARTLY (critic MAJOR 2): 未 酉亥/酉戌 and closing 陀/蛇 variants in the same verse"
+        }
+      ],
+      "blockers": [
+        {
+          "criterion": 1,
+          "name": "source identity",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 2,
+          "name": "governing text",
+          "score": "PARTLY",
+          "detail": "ratification pending"
+        },
         {
           "criterion": 3,
+          "name": "operands",
           "score": "NOT_MET",
-          "reason": "歲限 = 太歲 and/or 大限/小限 open (title 大小二限; glosses mix 年 and 限)"
+          "detail": "歲限 undefined (TC-50)"
+        },
+        {
+          "criterion": 4,
+          "name": "endpoints",
+          "score": "PARTLY",
+          "detail": "ratification pending"
         },
         {
           "criterion": 5,
+          "name": "modifiers",
           "score": "NOT_MET",
-          "reason": "severity note only in W1"
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 6,
+          "name": "exclusions",
+          "score": "NOT_MET",
+          "detail": "ratification pending"
+        },
+        {
+          "criterion": 7,
+          "name": "profile compatibility",
+          "score": "NOT_MET",
+          "detail": "no formal review decision"
+        },
+        {
+          "criterion": 8,
+          "name": "provenance/rights",
+          "score": "PARTLY",
+          "detail": "rights bounded"
+        },
+        {
+          "criterion": 9,
+          "name": "independent designs",
+          "score": "NOT_MET",
+          "detail": "no independent design"
         },
         {
           "criterion": 10,
+          "name": "predicate-affecting ambiguity",
           "score": "NOT_MET",
-          "reason": "pointer set open; W1/WS3 variants in neighbouring lines"
+          "detail": "ratification pending"
         }
       ],
       "eligible": false,
-      "status": "PRELIMINARY_AWAITING_SYNC"
+      "status": "BLOCKED"
+    }
+  ],
+  "ranking": [
+    {
+      "id": "tuhoa_nham",
+      "notMetOutside7and9": 0,
+      "rankShare": 0,
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 5,
+        "NOT_MET": 2,
+        "N_A": 3
+      }
+    },
+    {
+      "id": "combo_57",
+      "notMetOutside7and9": 2,
+      "rankShare": 0.25,
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 6,
+        "NOT_MET": 4,
+        "N_A": 0
+      }
+    },
+    {
+      "id": "combo_41",
+      "notMetOutside7and9": 3,
+      "rankShare": 0.375,
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 5,
+        "NOT_MET": 5,
+        "N_A": 0
+      }
+    },
+    {
+      "id": "combo_07",
+      "notMetOutside7and9": 3,
+      "rankShare": 0.375,
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 5,
+        "NOT_MET": 5,
+        "N_A": 0
+      }
+    },
+    {
+      "id": "NC-01",
+      "notMetOutside7and9": 3,
+      "rankShare": 0.375,
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 5,
+        "NOT_MET": 5,
+        "N_A": 0
+      }
+    },
+    {
+      "id": "combo_11",
+      "notMetOutside7and9": 4,
+      "rankShare": 0.5,
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 4,
+        "NOT_MET": 6,
+        "N_A": 0
+      }
+    },
+    {
+      "id": "combo_54",
+      "notMetOutside7and9": 4,
+      "rankShare": 0.5,
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 4,
+        "NOT_MET": 6,
+        "N_A": 0
+      }
+    },
+    {
+      "id": "dai_han_anchor",
+      "notMetOutside7and9": 4,
+      "rankShare": 0.5,
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 4,
+        "NOT_MET": 6,
+        "N_A": 0
+      }
+    },
+    {
+      "id": "NC-02",
+      "notMetOutside7and9": 4,
+      "rankShare": 0.5,
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 4,
+        "NOT_MET": 6,
+        "N_A": 0
+      }
+    },
+    {
+      "id": "NC-03",
+      "notMetOutside7and9": 4,
+      "rankShare": 0.5,
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 4,
+        "NOT_MET": 6,
+        "N_A": 0
+      }
+    },
+    {
+      "id": "B4D03",
+      "notMetOutside7and9": 3,
+      "rankShare": 0.5,
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 3,
+        "NOT_MET": 5,
+        "N_A": 2
+      }
+    },
+    {
+      "id": "B4D08",
+      "notMetOutside7and9": 3,
+      "rankShare": 0.5,
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 3,
+        "NOT_MET": 5,
+        "N_A": 2
+      }
+    },
+    {
+      "id": "B10D18",
+      "notMetOutside7and9": 3,
+      "rankShare": 0.5,
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 3,
+        "NOT_MET": 5,
+        "N_A": 2
+      }
+    },
+    {
+      "id": "combo_61",
+      "notMetOutside7and9": 4,
+      "rankShare": 0.571,
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 3,
+        "NOT_MET": 6,
+        "N_A": 1
+      }
+    },
+    {
+      "id": "tuhoa_canh",
+      "notMetOutside7and9": 3,
+      "rankShare": 0.6,
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 2,
+        "NOT_MET": 5,
+        "N_A": 3
+      }
+    },
+    {
+      "id": "combo_38",
+      "notMetOutside7and9": 5,
+      "rankShare": 0.625,
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 3,
+        "NOT_MET": 7,
+        "N_A": 0
+      }
+    },
+    {
+      "id": "combo_55",
+      "notMetOutside7and9": 5,
+      "rankShare": 0.625,
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 3,
+        "NOT_MET": 7,
+        "N_A": 0
+      }
+    },
+    {
+      "id": "combo_05",
+      "notMetOutside7and9": 6,
+      "rankShare": 0.75,
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 2,
+        "NOT_MET": 8,
+        "N_A": 0
+      }
+    },
+    {
+      "id": "combo_48",
+      "notMetOutside7and9": 6,
+      "rankShare": 0.75,
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 2,
+        "NOT_MET": 8,
+        "N_A": 0
+      }
     }
   ],
   "shortlist": [
-    "dai_han_anchor",
-    "NC-01",
     "tuhoa_nham",
-    "combo_11",
-    "combo_54"
-  ],
-  "runnerUp": [
-    "combo_07"
+    "combo_57",
+    "combo_41",
+    "combo_07",
+    "NC-01"
   ],
   "packs": [
     {
-      "packId": "SR-C-01",
-      "candidateRef": "dai_han_anchor",
-      "status": "PRELIMINARY_TEMPORAL_ONLY",
-      "dependsOn": [],
-      "title": "Đại hạn first palace — 全書 adjacent-palace anchor (anchor only, no ages)",
-      "sourceIdentity": "QING: Wikisource 紫微斗數全書 卷二 rev 1963110 l.173-175, B3 excerpt docs/knowledge/research/fortune/ziwei-quanshu-juan2-limits.txt L6-7 (unauthenticated digital transcription). MING (supporting, AI-only): NAJ 子060-0001 冊1 frame 80 R c8-10.",
-      "profile": "QUANSHU_CLASSICAL_ANCHOR (proposed name; distinct from iztro-pinned-menh-cuc-decadal)",
+      "packId": "SR-C-03",
+      "candidateRef": "tuhoa_nham",
+      "shortlisted": true,
+      "dependsOn": [
+        "B"
+      ],
+      "syncState": "SYNCED_WITH_B",
+      "title": "Tứ Hóa 壬 row: 天府化科 (全書 profile variant, natal)",
+      "sourceIdentity": "QING: Wikisource 卷二 rev 1963110 l.82 (and l.76 heading). MING (AI): NAJ 子060-0001 冊1 f76L c10.",
+      "profile": "QUANSHU_TU_HOA (proposed; birth-stem keyed, natal only)",
       "governingText": [
         {
-          "witness": "WS2",
-          "locator": "fortune/ziwei-quanshu-juan2-limits.txt L7",
-          "text": "陽男陰女從命前一宮起順行 是父母宮。陰男陽女從命後一宮起逆行 是兄弟宮",
-          "aiOnly": false
+          "witness": "W1",
+          "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt L51, L54",
+          "text": "○安祿權科忌四星變化訣〔論生年干挨次而化〕 … 壬梁紫府武宿是",
+          "aiOnly": true
         },
         {
-          "witness": "W1",
-          "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt L78-79 (f80R c9-10)",
-          "text": "陽男陰女從命前一宮起是父母宮／陰男陽女從命後一宮起是兄弟宮",
-          "aiOnly": true
+          "witness": "WS2",
+          "locator": "WS2 l.76, l.82",
+          "text": "论生年干 挟火而化 … 壬梁紫府武宿是",
+          "aiOnly": false
         }
       ],
       "operands": [
-        "sex (男/女)",
-        "year 陰陽 (stem or branch parity: equivalent, TEMPORAL_PROFILES §2.5)",
-        "natal Mệnh branch"
+        "birth-year stem 壬",
+        "天梁, 紫微, 天府 (府 expanded by inference; B finds no other 府 star), 武曲"
       ],
-      "relationshipSemantics": "陽男 and 陰女: first đại hạn palace = Mệnh branch +1 (父母). 陰男 and 陽女: Mệnh branch −1 (兄弟). QING adds 順行/逆行 for the following palaces. 前 = branch-forward is fixed by the same chapter (TC-29).",
-      "requiredModifiers": [
-        "none for the anchor",
-        "direction after the first palace: QING only (順行/逆行)"
-      ],
-      "exclusions": [
-        "ages before the first đại hạn and the 童限 handover: undefined (U-12)",
-        "no start age, so no age → palace mapping (U-04)"
-      ],
+      "relationshipSemantics": "Natal: 壬 → 天梁化祿, 紫微化權, 天府化科, 武曲化忌. No temporal application: no witness states a year- or decade-stem 四化 (TC-45..48; B TU_HOA_VARIANT_MATRIX §4).",
+      "requiredModifiers": [],
+      "exclusions": [],
       "contradictions": [
-        "T1 method 1, iztro, B3 runtime label: first decade at Mệnh (TC-04, TC-08, TC-09)",
-        "readings A′/B (TEMPORAL_PROFILES §2.3) are IH only, not source readings",
-        "MING lacks 順行/逆行"
+        "T1 §8.23, iztro, runtime tuHoaMap.json: 左輔化科 (B: 4 of 40 cells differ across profiles; 壬科 is the only Qing-vs-runtime difference)",
+        "B notes 府/輔 homophony as a hypothesis only, not evidence"
       ],
-      "provenanceAndRights": "Wikisource text (CC BY-SA attribution). NAJ image reuse terms not inspected; scans not redistributed. W1 reading is AI-only.",
+      "provenanceAndRights": "Wikisource text (CC BY-SA). NAJ reuse terms not inspected. Ming reading AI-only.",
+      "aOrBInput": "docs/knowledge/research/knowledge-wave-3/supporting/TU_HOA_VARIANT_MATRIX.md L18-29, L74, L93; docs/knowledge/research/knowledge-wave-3/supporting/README.md \"Final positions\" (Tứ Hóa 庚/壬)",
       "proposedExamples": [
         {
           "id": "E1",
           "type": "positive",
-          "input": "year pillar 甲子 (陽), male, Mệnh 寅",
-          "expected": "first đại hạn palace 卯 (父母)",
-          "derivation": "陽男 → 命前一宮 = Mệnh +1"
+          "input": "壬 birth year",
+          "expected": "化科 on 天府 (whatever palace it occupies); 祿 天梁, 權 紫微, 忌 武曲",
+          "derivation": "row 壬梁紫府武"
+        },
+        {
+          "id": "E2",
+          "type": "negative",
+          "input": "壬 birth year",
+          "expected": "左輔 receives no 化科 under this profile",
+          "derivation": "row lists 府, not 輔"
+        },
+        {
+          "id": "E3",
+          "type": "boundary",
+          "input": "壬 year with 天府 and 左輔 in one palace",
+          "expected": "palace-level 化科 location equal under both profiles; star label differs",
+          "derivation": "co-location (reachability to be checked independently)"
+        },
+        {
+          "id": "E4",
+          "type": "boundary",
+          "input": "any non-壬 stem except 庚",
+          "expected": "same as the Qing row",
+          "derivation": "Qing vs runtime differ only at 壬科 (B)"
+        },
+        {
+          "id": "E5",
+          "type": "negative",
+          "input": "壬 flowing year (not birth year)",
+          "expected": "no 化 applied",
+          "derivation": "birth-stem keyed only; 流年 四化 unsourced"
+        }
+      ],
+      "reachability": "E1, E2, E4, E5 reachable for every 壬 year. E3 needs an independent check.",
+      "missingFormalDecisions": [
+        "which Tứ Hóa profile(s) B3 records (HW-10)",
+        "acceptance of 府 = 天府"
+      ],
+      "humanReviewBlockers": [
+        "HW-01 (Ming f76L c10)"
+      ],
+      "runtimeIntegrationPrerequisites": [
+        "profile selector (none in tuHoaMap.json)",
+        "formulas keyed on 左輔化科 / 天府化科 become profile-conditional"
+      ],
+      "finalScores": [
+        "PARTLY",
+        "PARTLY",
+        "PARTLY",
+        "N_A",
+        "N_A",
+        "N_A",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "PARTLY"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 5,
+        "NOT_MET": 2,
+        "N_A": 3
+      },
+      "status": "BLOCKED",
+      "exactBlockers": [
+        "c7 profile compatibility: no formal review decision for this scope",
+        "c9 independent designs: no independent positive/negative/boundary design"
+      ],
+      "partlyItemsAwaitingRatification": [
+        "c1 source identity",
+        "c2 governing text",
+        "c3 operands",
+        "c8 provenance/rights",
+        "c10 predicate-affecting ambiguity"
+      ]
+    },
+    {
+      "packId": "SR-C-06",
+      "candidateRef": "combo_57",
+      "shortlisted": true,
+      "dependsOn": [
+        "A",
+        "B"
+      ],
+      "syncState": "SYNCED_WITH_A_AND_B",
+      "title": "Không Kiếp Giáp Mệnh (Qing scope)",
+      "sourceIdentity": "QING: WS3 rev 2268626 l.620 = IZ3 docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L532; WS1:542. MING (AI): 冊1 f40L (w1_gusui_F.txt L36-40).",
+      "profile": "QUANSHU_QING",
+      "governingText": [
+        {
+          "witness": "IZ3",
+          "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L532",
+          "text": "劫空夾命為敗局 假如命安在亥宮，劫在子宮，空在亥宮是也。歲限行到亦兇，夾忌亦兇孤貧刑傷。",
+          "aiOnly": false
+        },
+        {
+          "witness": "WS2",
+          "locator": "WS2 l.88-90 (placement)",
+          "text": "亥上起子順安劫，逆向便是天空鄉 / 若丑時生者劫順在子宮，空逆在戌宮",
+          "aiOnly": false
+        },
+        {
+          "witness": "W1-F",
+          "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt L37-40",
+          "text": "夾空夾劫主貧賤…〔…又或羊陀空劫不並臨及三方遇權祿者亦〕〔不在夾敗論但逢殺運有災〕",
+          "aiOnly": true
+        }
+      ],
+      "operands": [
+        "地劫 (hour star)",
+        "天空 (hour star; B: = runtime Địa Không, Ming half HW3-B-02)",
+        "Mệnh"
+      ],
+      "relationshipSemantics": "FLANK: 劫 and 空 in the two palaces adjacent to Mệnh. Under the WS2 placement (劫 = 亥 + hour, 空 = 亥 − hour) a flank exists only for Mệnh 亥 (hours 丑, 亥) or Mệnh 巳 (hours 巳, 未) (A PS-A-39; B).",
+      "requiredModifiers": [
+        "夾忌亦凶 (化忌 aggravates)",
+        "W1 (AI): 化忌, 廉破武 worsen"
+      ],
+      "exclusions": [
+        "W1 (AI only): 羊陀空劫不並臨 or 三方遇權祿 → 不在夾敗論"
+      ],
+      "contradictions": [
+        "the source example (命 亥, 劫 子, 空 亥) contradicts the placement rule, which puts 空 at 戌 when 劫 is at 子 (A/B; W1 carries it too)",
+        "clause 歲限行到亦兇 is limit-scoped with 歲限 undefined (TC-50, TI-32)"
+      ],
+      "provenanceAndRights": "Qing text; NAJ terms not inspected.",
+      "aOrBInput": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json combo_57; docs/knowledge/research/knowledge-wave-3/formation/PREDICATE_SPECIFICATIONS.json PS-A-39; docs/knowledge/research/knowledge-wave-3/supporting/README.md \"Final positions\" (天空 identity)",
+      "proposedExamples": [
+        {
+          "id": "E1",
+          "type": "positive",
+          "input": "Mệnh 亥, 丑 hour (劫 子, 空 戌)",
+          "expected": "flank: formation (敗局)",
+          "derivation": "WS2 l.90 丑時 example + IZ3 L532"
         },
         {
           "id": "E2",
           "type": "positive",
-          "input": "乙丑 (陰), female, Mệnh 寅",
-          "expected": "卯 (父母)",
-          "derivation": "陰女 grouped with 陽男"
+          "input": "Mệnh 巳, 未 hour (劫 午, 空 辰)",
+          "expected": "flank: formation",
+          "derivation": "placement arithmetic from WS2 l.88"
         },
         {
           "id": "E3",
-          "type": "positive",
-          "input": "乙丑, male, Mệnh 寅",
-          "expected": "丑 (兄弟)",
-          "derivation": "陰男 → 命後一宮 = Mệnh −1"
+          "type": "negative",
+          "input": "Mệnh 子, any hour",
+          "expected": "no flank possible",
+          "derivation": "structural (placement symmetric about 亥/巳)"
         },
         {
           "id": "E4",
-          "type": "positive",
-          "input": "甲子, female, Mệnh 寅",
-          "expected": "丑 (兄弟)",
-          "derivation": "陽女 grouped with 陰男"
+          "type": "boundary",
+          "input": "the printed example: Mệnh 亥, 劫 子, 空 亥",
+          "expected": "UNDETERMINED: not producible by the placement rule",
+          "derivation": "internal contradiction"
         },
         {
           "id": "E5",
           "type": "boundary",
-          "input": "甲子, male, Mệnh 亥",
-          "expected": "子",
-          "derivation": "wrap 亥 → 子"
+          "input": "E1 with 祿 or 權 in the Mệnh 三方",
+          "expected": "MING (AI): not 夾敗; QING: silent → UNDETERMINED",
+          "derivation": "W1 F L39-40"
         },
         {
           "id": "E6",
           "type": "boundary",
-          "input": "乙丑, male, Mệnh 子",
-          "expected": "亥",
-          "derivation": "wrap 子 → 亥"
-        },
-        {
-          "id": "E7",
-          "type": "negative",
-          "input": "any of E1-E6 under this profile",
-          "expected": "first palace is never the Mệnh branch",
-          "derivation": "the 訣 names 父母/兄弟; Mệnh is the iztro/T1-m1 answer"
-        },
-        {
-          "id": "E8",
-          "type": "boundary",
-          "input": "甲子, male, Mệnh 寅, second period",
-          "expected": "QING: 辰 (福德, 順行). MING: NOT_DETERMINED by text",
-          "derivation": "順行 is present only in WS2"
-        },
-        {
-          "id": "E9",
-          "type": "boundary",
-          "input": "any age query",
-          "expected": "NOT_DETERMINED; must not borrow the Cục number",
-          "derivation": "no start age in any 全書 witness"
-        },
-        {
-          "id": "E10",
-          "type": "boundary",
-          "input": "every valid sexagenary pillar",
-          "expected": "stem-parity and branch-parity bases give identical output",
-          "derivation": "stem/branch parity always match in the 60-cycle"
+          "input": "E1 plus 化忌 in Mệnh",
+          "expected": "formation, aggravated",
+          "derivation": "夾忌亦兇"
         }
       ],
-      "reachability": "Inputs are abstract (pillar, sex, Mệnh branch). Every Mệnh branch occurs with every year pillar because Mệnh depends on birth month and hour; a reviewer should confirm this from the natal placement rule, not from engine output.",
+      "reachability": "E1 needs Mệnh 亥 with 丑 hour; E2 Mệnh 巳 with 未 hour. Under the 安命 rule (寅起正月 順至生月, 逆至生時) both occur for some birth month; a reviewer should confirm from the rule, not from engine output.",
       "missingFormalDecisions": [
-        "profile decision: record a classical anchor-only profile beside the accepted iztro profile (criterion 7)",
-        "acceptance of reading A over the IH readings",
-        "acceptance that the 陰陽 basis is non-affecting (criterion 3 raise)"
+        "B4D06 disposition (空 identity) formally closed for the Qing scope",
+        "decision for the 全書 scope"
       ],
       "humanReviewBlockers": [
-        "HW3-C-01 (= HW-06 extended)",
-        "HW3-C-03",
-        "HW3-C-06"
+        "HW3-B-02 (Ming 天空 placement)",
+        "HW-04 (W1 F f40L exceptions)"
       ],
       "runtimeIntegrationPrerequisites": [
-        "no ages without a sourced start age",
-        "separate profile id; must not alter modern-decadal outputs",
-        "publicFortune stays false"
+        "operand = runtime Địa Không + Địa Kiếp (B)",
+        "exception precedence accepted"
       ],
-      "pendingSyncFields": []
+      "finalScores": [
+        "PARTLY",
+        "PARTLY",
+        "PARTLY",
+        "PARTLY",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 6,
+        "NOT_MET": 4,
+        "N_A": 0
+      },
+      "status": "BLOCKED",
+      "exactBlockers": [
+        "c6 exclusions: exceptions (羊陀空劫不並臨, 三方遇權祿) only in W1 F L39-40 (AI)",
+        "c7 profile compatibility: no formal review decision for this scope",
+        "c9 independent designs: no independent positive/negative/boundary design",
+        "c10 predicate-affecting ambiguity: source example 命安在亥宮，劫在子宮，空在亥宮 contradicts the placement rule (A/B); precedence of exceptions"
+      ],
+      "partlyItemsAwaitingRatification": [
+        "c1 source identity",
+        "c2 governing text",
+        "c3 operands",
+        "c4 endpoints",
+        "c5 modifiers",
+        "c8 provenance/rights"
+      ]
     },
     {
       "packId": "SR-C-02",
       "candidateRef": "NC-01",
-      "status": "PRELIMINARY_TEMPORAL_ONLY",
+      "shortlisted": true,
       "dependsOn": [],
-      "title": "Tiểu hạn anchor and direction (全書; ages not included)",
-      "sourceIdentity": "QING: WS2 l.177-179 / fortune/ziwei-quanshu-juan2-limits.txt L9-10. MING (AI): 冊1 frame 80 L c1-3.",
+      "syncState": "TEMPORAL_ONLY",
+      "title": "Tiểu hạn anchor and direction (全書; ages excluded)",
+      "sourceIdentity": "QING: WS2 l.177-179 / fortune/ziwei-quanshu-juan2-limits.txt L9-10. MING (AI): 冊1 f80L c1-3.",
       "profile": "QUANSHU_CLASSICAL_MINOR_ANCHOR (proposed)",
       "governingText": [
         {
           "witness": "W1",
           "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt L83-85",
-          "text": "〔不論陰陽男俱順數／不論陰陽女俱逆數〕寅午戌人起辰宮　申子辰人起戌宮　巳酉丑人起未宮　亥卯未人起丑宮",
+          "text": "〔不論陰陽男俱順數／不論陰陽女俱逆數〕寅午戌人起辰宮　申子辰人起戌宮　[己/巳]酉丑人起未宮　亥卯未人起丑宮",
           "aiOnly": true
         },
         {
@@ -1288,23 +2959,22 @@
         "sex"
       ],
       "relationshipSemantics": "Start palace by triad; male forward, female backward; 陰陽 explicitly irrelevant.",
-      "requiredModifiers": [
-        "none stated"
-      ],
+      "requiredModifiers": [],
       "exclusions": [
-        "童限 ages (TC-14) and handover open"
+        "童限 ages and handover open (TC-14/15)"
       ],
       "contradictions": [
         "none on anchors/direction across MING, QING, T1, iztro",
-        "ages: 全書 silent; T1/iztro age 1 at anchor"
+        "age on anchor: 全書 silent; T1/iztro age 1"
       ],
-      "provenanceAndRights": "As SR-C-01.",
+      "provenanceAndRights": "Wikisource text; NAJ terms not inspected.",
+      "aOrBInput": "none needed",
       "proposedExamples": [
         {
           "id": "E1",
           "type": "positive",
           "input": "子-year male",
-          "expected": "start 戌; next palace 亥",
+          "expected": "start 戌; next 亥",
           "derivation": "申子辰人起戌宮; 男俱順數"
         },
         {
@@ -1319,7 +2989,7 @@
           "type": "positive",
           "input": "午-year female",
           "expected": "start 辰; next 卯",
-          "derivation": "寅午戌人起辰宮 (T1 §10.3 example agrees on the anchor)"
+          "derivation": "寅午戌人起辰宮"
         },
         {
           "id": "E4",
@@ -1345,118 +3015,468 @@
         {
           "id": "E7",
           "type": "boundary",
-          "input": "which age sits on the start palace",
+          "input": "age on the start palace",
           "expected": "NOT_DETERMINED for the 全書 profile",
           "derivation": "not stated"
         }
       ],
       "reachability": "Every birth-year branch and sex is reachable.",
       "missingFormalDecisions": [
-        "profile decision for a classical anchor-only minor profile (criterion 7)",
-        "age-on-anchor convention, if any source supplies it"
+        "classical minor anchor-only profile decision",
+        "age-on-anchor convention, if ever sourced"
       ],
       "humanReviewBlockers": [
         "HW3-C-06"
       ],
       "runtimeIntegrationPrerequisites": [
-        "the accepted modern-minor profile already gives the same anchors; a classical label would add provenance, not new placements"
+        "the accepted modern-minor profile already gives the same anchors; a classical label adds provenance only"
       ],
-      "pendingSyncFields": []
+      "finalScores": [
+        "PARTLY",
+        "PARTLY",
+        "PARTLY",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 5,
+        "NOT_MET": 5,
+        "N_A": 0
+      },
+      "status": "BLOCKED",
+      "exactBlockers": [
+        "c5 modifiers: age on the anchor and step",
+        "c6 exclusions: 童限 handover",
+        "c7 profile compatibility: no formal review decision",
+        "c9 independent designs: no independent design",
+        "c10 predicate-affecting ambiguity: age on the anchor"
+      ],
+      "partlyItemsAwaitingRatification": [
+        "c1 source identity",
+        "c2 governing text",
+        "c3 operands",
+        "c4 endpoints",
+        "c8 provenance/rights"
+      ]
     },
     {
-      "packId": "SR-C-03",
-      "candidateRef": "tuhoa_nham",
-      "status": "PRELIMINARY_AWAITING_SYNC",
+      "packId": "SR-C-07",
+      "candidateRef": "combo_07",
+      "shortlisted": true,
       "dependsOn": [
+        "A",
         "B"
       ],
-      "title": "Tứ Hóa 壬 row: 天府化科 (全書 profile variant)",
-      "sourceIdentity": "QING: WS2 rev 1963110 l.82 (scratch ws2.txt L82). MING (AI): 冊1 frame 76 L c10.",
-      "profile": "QUANSHU_TU_HOA (proposed; natal, birth-stem keyed)",
+      "syncState": "SYNCED_WITH_A_AND_B",
+      "title": "Cự Nhật Đồng Cung (Qing scope, same palace)",
+      "sourceIdentity": "QING: WS3 l.493, l.496 = IZ3 docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L425, L428; WS1:557. MING (AI): 冊1 f43R c8-10.",
+      "profile": "QUANSHU_QING",
       "governingText": [
         {
-          "witness": "W1",
-          "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt L51, L54",
-          "text": "○安祿權科忌四星變化訣〔論生年干挨次而化〕 … 壬梁紫府武宿是",
-          "aiOnly": true
+          "witness": "IZ3",
+          "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L425, L428",
+          "text": "巨日命宮寅位食祿馳名 / 巨日命立申宮亦妙",
+          "aiOnly": false
         },
         {
-          "witness": "WS2",
-          "locator": "WS2 l.76, l.82",
-          "text": "论生年干 挟火而化 … 壬梁紫府武宿是",
+          "witness": "IZ3",
+          "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L424, L426",
+          "text": "巨日寅宮立命申先馳名而食祿 / 巨日申宮立命寅馳名食祿 (opposite-palace forms)",
           "aiOnly": false
+        },
+        {
+          "witness": "W1-F",
+          "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt L106-108",
+          "text": "巨日同宮官封三代〔寅宮安命值此無劫空四殺上格申宮次之巳亥不爲美…〕",
+          "aiOnly": true
         }
       ],
       "operands": [
-        "birth-year stem 壬",
-        "stars 天梁, 紫微, 天府 (府 expanded by inference), 武曲"
+        "巨門",
+        "太陽",
+        "Mệnh"
       ],
-      "relationshipSemantics": "Natal: 壬 → 天梁化祿, 紫微化權, 天府化科, 武曲化忌. No temporal use (TC-45).",
-      "requiredModifiers": [],
-      "exclusions": [],
+      "relationshipSemantics": "SAME_PALACE in Mệnh at 寅 or 申 (A: the pair shares a palace only at 寅/申). The Qing block also has opposite-palace forms (Mệnh 申 with 巨日 at 寅, and the reverse) as separate favourable clauses.",
+      "requiredModifiers": [
+        "MING (AI): 寅 上格, 申 次之"
+      ],
+      "exclusions": [
+        "MING (AI): 無劫空四殺 (四殺 = 羊陀火鈴 per B; 劫空 = hour pair per B)"
+      ],
       "contradictions": [
-        "T1 §8.23, iztro, runtime tuHoaMap.json: 左輔化科"
+        "same-palace vs opposite-palace clauses in one Qing block",
+        "IZ3 L431 note 多方論日忌陷 (Sun brightness, B)"
       ],
-      "provenanceAndRights": "Wikisource text; NAJ terms not inspected.",
+      "provenanceAndRights": "Qing text; NAJ terms not inspected.",
+      "aOrBInput": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json combo_07; docs/knowledge/research/knowledge-wave-3/formation/PREDICATE_SPECIFICATIONS.json PS-A-05; docs/knowledge/research/knowledge-wave-3/supporting/README.md (四殺 roster, 天空 identity)",
       "proposedExamples": [
         {
           "id": "E1",
           "type": "positive",
-          "input": "壬 birth year",
-          "expected": "化科 on 天府 (whatever palace it occupies); 祿 天梁, 權 紫微, 忌 武曲",
-          "derivation": "row 壬梁紫府武"
+          "input": "巨門 and 太陽 together in Mệnh at 寅",
+          "expected": "formation; MING grade 上格",
+          "derivation": "IZ3 L425; W1 F L107"
         },
         {
           "id": "E2",
-          "type": "negative",
-          "input": "壬 birth year",
-          "expected": "左輔 receives no 化科 under this profile",
-          "derivation": "row lists 府, not 輔"
+          "type": "positive",
+          "input": "same at 申",
+          "expected": "formation; MING grade 次之",
+          "derivation": "IZ3 L428; W1 F L107"
         },
         {
           "id": "E3",
-          "type": "boundary",
-          "input": "壬 year with 天府 and 左輔 in one palace",
-          "expected": "palace-level 化科 location equal under both profiles; star-level label differs",
-          "derivation": "co-location"
+          "type": "negative",
+          "input": "Mệnh 申 empty of 巨日, with 巨日 together at 寅",
+          "expected": "not this same-palace formation (a separate opposite-palace clause applies)",
+          "derivation": "IZ3 L424"
         },
         {
           "id": "E4",
           "type": "boundary",
-          "input": "any non-壬 stem",
-          "expected": "unchanged versus the Qing row",
-          "derivation": "variant limited to 壬 (and 庚 in MING only)"
+          "input": "E1 plus 擎羊 in Mệnh",
+          "expected": "MING (AI): not 上格; QING: silent → UNDETERMINED",
+          "derivation": "W1 無劫空四殺"
+        },
+        {
+          "id": "E5",
+          "type": "negative",
+          "input": "巨門 and 太陽 together outside 寅/申",
+          "expected": "cannot occur",
+          "derivation": "A structural invariant"
         }
       ],
-      "reachability": "E1/E2 reachable for every 壬 year. E3 needs an independent check that 天府 and 左輔 can share a palace.",
+      "reachability": "A PS-A-05: 2 structural cells (Tử Vi position × Mệnh branch).",
       "missingFormalDecisions": [
-        "HW-10 / HQ-style policy: which Tứ Hóa profile B3 records",
-        "acceptance of 府 = 天府"
+        "whether the same-palace and opposite-palace clauses form one formation or several",
+        "decision for the 全書 scope (existing CONFLICT decision)"
       ],
       "humanReviewBlockers": [
-        "HW-01 (wave 2)"
+        "HW-04 (W1 F f43R note)"
       ],
       "runtimeIntegrationPrerequisites": [
-        "profile selector (none exists in tuHoaMap.json)",
-        "formulas assuming the iztro table must become profile-conditional"
+        "exclusion and variants not modelled in formulaV1 (A)"
       ],
-      "pendingSyncFields": [
-        "governingText (B: re-check of the row)",
-        "operands.府 roster (B)",
-        "contradictions (B: T1 辛 Quyền)",
-        "criterion 10 score (B)"
+      "finalScores": [
+        "PARTLY",
+        "PARTLY",
+        "PARTLY",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 5,
+        "NOT_MET": 5,
+        "N_A": 0
+      },
+      "status": "BLOCKED",
+      "exactBlockers": [
+        "c4 endpoints: same-palace vs opposite-palace clauses (IZ3 L424-428)",
+        "c6 exclusions: W1 無劫空四殺 (AI); roster agreed by B for 四殺 only",
+        "c7 profile compatibility: no formal review decision for this scope",
+        "c9 independent designs: no independent positive/negative/boundary design",
+        "c10 predicate-affecting ambiguity: see SOURCE_REVIEW_READINESS and Phase 1 notes"
+      ],
+      "partlyItemsAwaitingRatification": [
+        "c1 source identity",
+        "c2 governing text",
+        "c3 operands",
+        "c5 modifiers",
+        "c8 provenance/rights"
+      ]
+    },
+    {
+      "packId": "SR-C-08",
+      "candidateRef": "combo_41",
+      "shortlisted": true,
+      "dependsOn": [
+        "A",
+        "B"
+      ],
+      "syncState": "SYNCED_WITH_A_AND_B",
+      "title": "Kình Dương Nhập Miếu (WS1 定貴局 scope)",
+      "sourceIdentity": "QING: WS1 卷一 l.843 (定貴局); WS3:539. 馬頭帶劍 excluded from scope.",
+      "profile": "QUANSHU_QING",
+      "governingText": [
+        {
+          "witness": "WS1",
+          "locator": "WS1 l.843",
+          "text": "羊刃入廟 辰戌丑未守命遇吉是也",
+          "aiOnly": false
+        }
+      ],
+      "operands": [
+        "擎羊",
+        "Mệnh",
+        "branches 辰戌丑未",
+        "吉 (roster undefined)"
+      ],
+      "relationshipSemantics": "SITTING: 擎羊 in Mệnh at a tomb branch, with 吉 present (relation of 吉 to Mệnh unstated).",
+      "requiredModifiers": [
+        "入廟 implied by the tomb branches"
+      ],
+      "exclusions": [
+        "none stated"
+      ],
+      "contradictions": [
+        "three Ming definitions of the adjacent 馬頭帶劍 (A HW3-A-04)",
+        "T1 adds Quan Lộc"
+      ],
+      "provenanceAndRights": "Wikisource text.",
+      "aOrBInput": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json combo_41; docs/knowledge/research/knowledge-wave-3/formation/PREDICATE_SPECIFICATIONS.json PS-A-32",
+      "proposedExamples": [
+        {
+          "id": "E1",
+          "type": "positive",
+          "input": "擎羊 in Mệnh at 辰 with a named 吉 star in Mệnh",
+          "expected": "formation",
+          "derivation": "WS1 l.843"
+        },
+        {
+          "id": "E2",
+          "type": "negative",
+          "input": "擎羊 in Mệnh at 午",
+          "expected": "not this formation (馬頭帶劍 is separate)",
+          "derivation": "branch set"
+        },
+        {
+          "id": "E3",
+          "type": "boundary",
+          "input": "擎羊 in Mệnh at 戌 with no 吉 star",
+          "expected": "UNDETERMINED until the 吉 roster and relation are fixed",
+          "derivation": "遇吉 undefined"
+        }
+      ],
+      "reachability": "Kình at 辰戌丑未 occurs for 乙/辛/丁己/癸 stems (擎羊 = 祿存 + 1); A to confirm.",
+      "missingFormalDecisions": [
+        "吉 roster",
+        "decision (existing UNRESOLVED)"
+      ],
+      "humanReviewBlockers": [
+        "HW3-A-04"
+      ],
+      "runtimeIntegrationPrerequisites": [
+        "roster acceptance"
+      ],
+      "finalScores": [
+        "PARTLY",
+        "PARTLY",
+        "NOT_MET",
+        "PARTLY",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 5,
+        "NOT_MET": 5,
+        "N_A": 0
+      },
+      "status": "BLOCKED",
+      "exactBlockers": [
+        "c3 operands: 遇吉 roster undefined",
+        "c6 exclusions: no exclusion stated (silence, rule S3)",
+        "c7 profile compatibility: no formal review decision for this scope",
+        "c9 independent designs: no independent positive/negative/boundary design",
+        "c10 predicate-affecting ambiguity: 馬頭帶劍 definitions (HW3-A-04) bear on scope"
+      ],
+      "partlyItemsAwaitingRatification": [
+        "c1 source identity",
+        "c2 governing text",
+        "c4 endpoints",
+        "c5 modifiers",
+        "c8 provenance/rights"
+      ]
+    },
+    {
+      "packId": "SR-C-01",
+      "candidateRef": "dai_han_anchor",
+      "shortlisted": false,
+      "dependsOn": [],
+      "syncState": "TEMPORAL_ONLY",
+      "title": "Đại hạn first palace — 全書 adjacent-palace anchor (anchor only, no ages)",
+      "sourceIdentity": "QING: WS2 l.173-175 = fortune/ziwei-quanshu-juan2-limits.txt L6-7 (unauthenticated). MING (AI): 冊1 f80R c8-10.",
+      "profile": "QUANSHU_CLASSICAL_ANCHOR (proposed)",
+      "governingText": [
+        {
+          "witness": "WS2",
+          "locator": "fortune/ziwei-quanshu-juan2-limits.txt L7",
+          "text": "陽男陰女從命前一宮起順行 是父母宮。陰男陽女從命後一宮起逆行 是兄弟宮",
+          "aiOnly": false
+        },
+        {
+          "witness": "W1",
+          "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt L78-79",
+          "text": "陽男陰女從命前一宮起是父母宮／陰男陽女從命後一宮起是兄弟宮",
+          "aiOnly": true
+        }
+      ],
+      "operands": [
+        "sex",
+        "year 陰陽 (stem/branch parity equivalent within a pillar; the year boundary is open)",
+        "natal Mệnh branch"
+      ],
+      "relationshipSemantics": "陽男/陰女: first palace = Mệnh +1 (父母); 陰男/陽女: Mệnh −1 (兄弟). QING adds 順行/逆行.",
+      "requiredModifiers": [],
+      "exclusions": [
+        "童限 handover undefined",
+        "no start age"
+      ],
+      "contradictions": [
+        "T1 method 1, iztro, runtime: Mệnh first",
+        "readings A′/B are IH only"
+      ],
+      "provenanceAndRights": "Wikisource text; NAJ terms not inspected.",
+      "aOrBInput": "none needed",
+      "proposedExamples": [
+        {
+          "id": "E1",
+          "type": "positive",
+          "input": "甲子, male, Mệnh 寅",
+          "expected": "卯 (父母)",
+          "derivation": "Mệnh +1"
+        },
+        {
+          "id": "E2",
+          "type": "positive",
+          "input": "乙丑, female, Mệnh 寅",
+          "expected": "卯",
+          "derivation": "陰女 with 陽男"
+        },
+        {
+          "id": "E3",
+          "type": "positive",
+          "input": "乙丑, male, Mệnh 寅",
+          "expected": "丑 (兄弟)",
+          "derivation": "Mệnh −1"
+        },
+        {
+          "id": "E4",
+          "type": "positive",
+          "input": "甲子, female, Mệnh 寅",
+          "expected": "丑",
+          "derivation": "陽女 with 陰男"
+        },
+        {
+          "id": "E5",
+          "type": "boundary",
+          "input": "甲子, male, Mệnh 亥",
+          "expected": "子",
+          "derivation": "wrap"
+        },
+        {
+          "id": "E6",
+          "type": "boundary",
+          "input": "乙丑, male, Mệnh 子",
+          "expected": "亥",
+          "derivation": "wrap"
+        },
+        {
+          "id": "E7",
+          "type": "negative",
+          "input": "any of E1-E6",
+          "expected": "never the Mệnh branch",
+          "derivation": "訣 names 父母/兄弟"
+        },
+        {
+          "id": "E8",
+          "type": "boundary",
+          "input": "甲子, male, Mệnh 寅, second period",
+          "expected": "QING: 辰; MING: NOT_DETERMINED",
+          "derivation": "順行 only in WS2"
+        },
+        {
+          "id": "E9",
+          "type": "boundary",
+          "input": "any age query",
+          "expected": "NOT_DETERMINED",
+          "derivation": "no start age"
+        },
+        {
+          "id": "E10",
+          "type": "boundary",
+          "input": "birth just before/after the year boundary",
+          "expected": "NOT_DETERMINED until HW3-C-10",
+          "derivation": "year 陰陽 depends on which year applies"
+        }
+      ],
+      "reachability": "Abstract inputs; every Mệnh branch occurs with every pillar under the 安命 rule (reviewer to confirm).",
+      "missingFormalDecisions": [
+        "classical anchor-only profile decision",
+        "reading A accepted (HW3-C-03)",
+        "year boundary (HW3-C-10)"
+      ],
+      "humanReviewBlockers": [
+        "HW3-C-01",
+        "HW3-C-03",
+        "HW3-C-06",
+        "HW3-C-10"
+      ],
+      "runtimeIntegrationPrerequisites": [
+        "no ages without a sourced start age",
+        "separate profile id"
+      ],
+      "finalScores": [
+        "PARTLY",
+        "PARTLY",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 4,
+        "NOT_MET": 6,
+        "N_A": 0
+      },
+      "status": "BLOCKED",
+      "exactBlockers": [
+        "c3 operands: 陰陽 operand depends on the year boundary",
+        "c5 modifiers: no start age or step",
+        "c6 exclusions: 童限 handover",
+        "c7 profile compatibility: no formal review decision for this scope",
+        "c9 independent designs: no independent positive/negative/boundary design",
+        "c10 predicate-affecting ambiguity: start age, step, year boundary"
+      ],
+      "partlyItemsAwaitingRatification": [
+        "c1 source identity",
+        "c2 governing text",
+        "c4 endpoints",
+        "c8 provenance/rights"
       ]
     },
     {
       "packId": "SR-C-04",
       "candidateRef": "combo_11",
-      "status": "PRELIMINARY_AWAITING_SYNC",
+      "shortlisted": false,
       "dependsOn": [
         "A",
         "B"
       ],
-      "title": "Thất Sát Triều Đẩu (全書 Qing scope)",
-      "sourceIdentity": "QING: WS3 rev 2268626 l.513 = IZ3 docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L444; W2:357. MING (AI): 冊2 f56; 冊1 f41L-f42R, f49R.",
+      "syncState": "SYNCED_WITH_A_AND_B",
+      "title": "Thất Sát Triều Đẩu (Qing scope)",
+      "sourceIdentity": "QING: WS3 l.513 = IZ3 docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L444; W2:357, W2:349. MING (AI): 冊2 f56; 冊1 f41L-f42R, f49R.",
       "profile": "QUANSHU_QING",
       "governingText": [
         {
@@ -1464,12 +3484,6 @@
           "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L444",
           "text": "七殺寅申子午一生爵祿榮昌 為七殺朝鬥格。",
           "aiOnly": false
-        },
-        {
-          "witness": "W1-E",
-          "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt L98",
-          "text": "七殺寅申子午一生爵祿榮昌〔為七殺朝斗格〕",
-          "aiOnly": true
         },
         {
           "witness": "W1-F",
@@ -1486,33 +3500,34 @@
       ],
       "operands": [
         "七殺",
-        "Mệnh (and Thân? open)",
+        "anchor Mệnh or Thân (A PS-A-09: THAN_OR_MENH, from W1 安身命, AI)",
         "branches 寅申子午",
-        "auxiliaries 左右魁鉞昌曲 (condition or grade: open)",
-        "殺 roster (open)"
+        "auxiliaries (requirement or grade: open)",
+        "殺 (generic; A: may be wider than 四殺)"
       ],
-      "relationshipSemantics": "七殺 sitting the Mệnh palace at one of four branches. Auxiliary geometry 坐照拱合 unspecified.",
+      "relationshipSemantics": "SITTING at one of four branches (A).",
       "requiredModifiers": [
-        "旺宮 (brightness; redundant if the table always grades these branches 廟/旺 — B)",
-        "丁己 stems (W2:349) attachment open"
+        "旺宮 (A: 廟寅申 旺子午)",
+        "丁己 (W2:349; attachment open)"
       ],
       "exclusions": [
-        "MING: 若加殺不是",
-        "MING: 迁移官祿二宮不在此論"
+        "MING (AI): 若加殺不是",
+        "MING (AI): 迁移官祿二宮不在此論"
       ],
       "contradictions": [
-        "T1 朝斗 (寅申) / 仰斗 (子午) split vs MING 仰斗 = 三方",
+        "T1 朝斗/仰斗 split",
         "W2:349 亥 vs 申",
-        "T1 §19.2.8 adds 紫府 opposite"
+        "formulaV1 follows T1 naming (A)"
       ],
       "provenanceAndRights": "Qing spans hashed in wave 2; NAJ terms not inspected.",
+      "aOrBInput": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json combo_11; docs/knowledge/research/knowledge-wave-3/formation/PREDICATE_SPECIFICATIONS.json PS-A-09; A README cross-domain item 1; B 四殺 roster",
       "proposedExamples": [
         {
           "id": "E1",
           "type": "positive",
           "input": "七殺 sits Mệnh at 寅 (also 申, 子, 午)",
-          "expected": "QING scope: formation named",
-          "derivation": "IZ3 L444 verse + note"
+          "expected": "QING: formation named",
+          "derivation": "IZ3 L444"
         },
         {
           "id": "E2",
@@ -1524,57 +3539,89 @@
         {
           "id": "E3",
           "type": "negative",
-          "input": "七殺 at 寅 in 遷移 or 官祿, not Mệnh",
+          "input": "七殺 at 寅 in 官祿, not Mệnh/Thân",
           "expected": "MING: 不在此論; QING: not named",
           "derivation": "W1-G L88"
         },
         {
           "id": "E4",
           "type": "boundary",
-          "input": "E1 plus a 殺 star in Mệnh",
+          "input": "E1 plus 擎羊 in Mệnh",
           "expected": "MING: not the formation; QING: UNDETERMINED",
-          "derivation": "W1-F L75 若加殺不是; QING silent"
+          "derivation": "擎羊 is in 四殺 under every roster"
         },
         {
           "id": "E5",
           "type": "boundary",
-          "input": "E1 with none of 左右魁鉞昌曲",
-          "expected": "depends on 亦要 reading (A)",
+          "input": "E1 without 左右魁鉞昌曲",
+          "expected": "depends on the 亦要 reading",
           "derivation": "W1-F L72"
+        },
+        {
+          "id": "E6",
+          "type": "boundary",
+          "input": "七殺 at 寅 in the Thân palace, Mệnh elsewhere",
+          "expected": "MING (AI): formation (安身命); QING: silent",
+          "derivation": "A anchor THAN_OR_MENH"
         }
       ],
-      "reachability": "七殺 at each of 寅申子午 is reachable (it sits six branches from 天府); A should confirm.",
+      "reachability": "A PS-A-09: 4 structural cells.",
       "missingFormalDecisions": [
-        "decision for the 全書 scope (existing decision covers T1 only)",
-        "B4D05 roster"
+        "decision for the 全書 scope",
+        "generic 殺 roster"
       ],
       "humanReviewBlockers": [
-        "HW-04 (wave 2)",
-        "HW3-C-08 (criteria rule)"
+        "HW-04"
       ],
       "runtimeIntegrationPrerequisites": [
-        "profile split T1 vs 全書",
-        "roster acceptance"
+        "T1 vs 全書 profile split"
       ],
-      "pendingSyncFields": [
-        "operands (A: 亦要, 身/命)",
-        "requiredModifiers (B: brightness 旺宮)",
-        "exclusions (B: 殺 roster)",
-        "contradictions (A: 仰斗)",
-        "reachability (A)"
+      "finalScores": [
+        "PARTLY",
+        "PARTLY",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 4,
+        "NOT_MET": 6,
+        "N_A": 0
+      },
+      "status": "BLOCKED",
+      "exactBlockers": [
+        "c3 operands: 亦要左右魁鉞昌曲 requirement or grade; 身 vs 命 (A PS-A-09 anchor THAN_OR_MENH, open)",
+        "c5 modifiers: 丁己 (W2:349) attachment; brightness grade scale undefined (B)",
+        "c6 exclusions: generic 殺 in 加殺不是 may be wider than 四殺 (A cross-domain item 1: STILL_DEPENDENT)",
+        "c7 profile compatibility: no formal review decision for this scope",
+        "c9 independent designs: no independent positive/negative/boundary design",
+        "c10 predicate-affecting ambiguity: items 3, 5, 6 above"
+      ],
+      "partlyItemsAwaitingRatification": [
+        "c1 source identity",
+        "c2 governing text",
+        "c4 endpoints",
+        "c8 provenance/rights"
       ]
     },
     {
       "packId": "SR-C-05",
       "candidateRef": "combo_54",
-      "status": "PRELIMINARY_AWAITING_SYNC",
+      "shortlisted": false,
       "dependsOn": [
         "A",
         "B"
       ],
+      "syncState": "SYNCED_WITH_A_AND_B",
       "title": "Phủ Tướng Triều Viên (全書 三合 relation)",
-      "sourceIdentity": "QING: WS3:329 = IZ3 docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L277. MING (AI): 冊2 (w1_tongyuan_D L56); 冊1 f62L (two blind reads); w1_gusui_F L66, L119, L146.",
-      "profile": "QUANSHU (Qing text; Ming commentary supporting)",
+      "sourceIdentity": "QING: WS3 l.329 = IZ3 docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L277. MING (AI): w1_tongyuan_D L56; 一十四等訣 (two AI reads); w1_gusui_F L66, L119, L146.",
+      "profile": "QUANSHU",
       "governingText": [
         {
           "witness": "IZ3",
@@ -1589,12 +3636,6 @@
           "aiOnly": true
         },
         {
-          "witness": "W1-A/B",
-          "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt L56; w1_shisi_B.txt L52",
-          "text": "論府相朝垣格三合照身命是也命坐寅申者上格餘次之",
-          "aiOnly": true
-        },
-        {
           "witness": "W1-F",
           "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt L66, L146",
           "text": "〔假如丑安命巳酉府相來朝未安命亥卯府相來朝是也／甲生人無殺依此斷如加殺不是〕 〔寅宮安命府午宮相戌宮來朝甲生人遇之是也如加殺〕",
@@ -1604,38 +3645,38 @@
       "operands": [
         "天府",
         "天相",
-        "Mệnh (身命: Thân too? open)",
-        "三合 relation",
-        "甲 stem (open)",
-        "殺 roster (open)"
+        "Mệnh (身命 in W1)",
+        "甲 (grade per A; unstated in source)",
+        "殺 (generic)"
       ],
-      "relationshipSemantics": "Both 府 and 相 in the 三合 of Mệnh, facing it; Mệnh 寅/申 top grade. Structural note (IH-arithmetic, for A to confirm): 天相 always sits four branches after 天府, so the configuration arises exactly when Mệnh sits four branches before 天府, with 府 in 官祿 and 相 in 財帛.",
+      "relationshipSemantics": "Both in the Mệnh 三合 (A PS-A-37: equivalent to Mệnh = 天府 + 8; then 天府 is in 官祿 and 天相 in 財帛). A: Mệnh 寅/申 then holds 廉貞; Mệnh 丑/未 is empty.",
       "requiredModifiers": [
-        "本宮吉多 (W1-F L119)",
-        "grade: 寅申 上格"
+        "本宮吉多 (W1 F L119)",
+        "寅申 上格"
       ],
       "exclusions": [
-        "MING: 如加殺不是"
+        "MING (AI): 如加殺不是"
       ],
       "contradictions": [
-        "T1 §19.2.5 host form (Phủ in Mệnh/Quan)",
-        "IZ3 punctuation 財帛宮，祿官朝 vs W1-D 財帛官祿宮"
+        "T1 §19.2.5 host form",
+        "IZ3 L277 vs W1-D L56 punctuation/wording"
       ],
       "provenanceAndRights": "As SR-C-04.",
+      "aOrBInput": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json combo_54; docs/knowledge/research/knowledge-wave-3/formation/PREDICATE_SPECIFICATIONS.json PS-A-37",
       "proposedExamples": [
         {
           "id": "E1",
           "type": "positive",
           "input": "Mệnh 寅, 天府 午, 天相 戌, no 殺",
           "expected": "formation, top grade",
-          "derivation": "W1-F L146 example; IZ3 L277 命寅申 上格"
+          "derivation": "W1-F L146; IZ3 L277"
         },
         {
           "id": "E2",
           "type": "positive",
           "input": "Mệnh 丑, 天府 巳, 天相 酉, 甲 stem, no 殺",
-          "expected": "formation, lower grade (別宮次之)",
-          "derivation": "W1-F L66 example"
+          "expected": "formation, lower grade",
+          "derivation": "W1-F L66"
         },
         {
           "id": "E3",
@@ -1655,28 +3696,55 @@
           "id": "E5",
           "type": "boundary",
           "input": "天府 sits Mệnh (T1 host form)",
-          "expected": "全書 relation not met unless 照身命 includes sitting (A)",
-          "derivation": "profile split"
+          "expected": "全書 relation not met (Mệnh ≠ 天府 + 8)",
+          "derivation": "A structural note"
         }
       ],
-      "reachability": "Follows from the fixed 府→相 offset; A to confirm.",
+      "reachability": "A PS-A-37: 12 structural cells.",
       "missingFormalDecisions": [
-        "decision for the 全書 relation (existing AI_ACCEPTED is Tân Biên with formulaComparison CONFLICT)"
+        "decision for the 全書 relation"
       ],
       "humanReviewBlockers": [
-        "HW-03, HW-04 (wave 2)"
+        "HW-03, HW-04"
       ],
       "runtimeIntegrationPrerequisites": [
         "two-profile split",
         "roster acceptance"
       ],
-      "pendingSyncFields": [
-        "operands (A: 身命, 甲)",
-        "relationshipSemantics structural note (A)",
-        "requiredModifiers (B: 吉 roster)",
-        "exclusions (B: 殺 roster)"
+      "finalScores": [
+        "PARTLY",
+        "PARTLY",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET",
+        "NOT_MET",
+        "PARTLY",
+        "NOT_MET",
+        "NOT_MET"
+      ],
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 4,
+        "NOT_MET": 6,
+        "N_A": 0
+      },
+      "status": "BLOCKED",
+      "exactBlockers": [
+        "c3 operands: 甲 (A classes it as grade; source does not say); 身命 anchor (W1 三合照身命 vs A anchor MENH)",
+        "c5 modifiers: 本宮吉多: no 吉 roster",
+        "c6 exclusions: generic 殺 (A item 1)",
+        "c7 profile compatibility: no formal review decision for this scope",
+        "c9 independent designs: no independent positive/negative/boundary design",
+        "c10 predicate-affecting ambiguity: see SOURCE_REVIEW_READINESS and Phase 1 notes"
+      ],
+      "partlyItemsAwaitingRatification": [
+        "c1 source identity",
+        "c2 governing text",
+        "c4 endpoints",
+        "c8 provenance/rights"
       ]
     }
   ],
-  "examplesNote": "Every example is a PROPOSAL derived from the cited source rule by Agent C. None was produced or checked by running an engine. None is a golden case. They are not independent designs in the sense of criterion 9, because the researcher wrote them."
+  "examplesNote": "Every example is a PROPOSAL derived from the cited source rule by Agent C. No engine was run to produce or check them. None is a golden case. They are not criterion-9 designs because the researcher wrote them."
 }

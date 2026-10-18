@@ -22,3 +22,28 @@ An adversarial pass over this packet. Each item states the attack, the check mad
 Open weaknesses not fixed:
 - The packet relies on wave-2 locators for W1-I/J and T1 pages that were not re-opened, apart from T1 p.6, p.9, p.20–23 and p.267–269.
 - No second human or non-AI witness was added for any Ming reading.
+
+## Phase 2 (Checkpoint 3): response to the independent critic
+
+Source: the Lead's critic report on commit 7de0614 (MAJOR 1–4, MINOR 5–12, NITs). Each finding was checked against the cited text.
+
+| Finding | Decision | Evidence / change |
+|---|---|---|
+| MAJOR 1 đại hạn c3 raise | **Accepted** | Reverted to NOT_MET; the year boundary keeps the 陰陽 operand open (TEMPORAL_PROFILES §2.5). CX3-C-01 and CX3-C-07 now wait on HW3-C-08/10. |
+| MAJOR 2 S3 uneven | **Accepted, one part rejected** | Criterion 2 lowered for combo_05, 07, 11, 38, 54, 庚, B4D03, B4D08, NC-01/02/03; no MET remains. **Rejected:** combo_38 c4 stays PARTLY, because the Qing line names both branches (IZ3 L337 日月同未命安丑), so the endpoint does not rest on W1. |
+| MAJOR 3 歲限 | **Accepted** | Undefined, two readings cited (TC-50, NATAL §1, HW3-C-12). |
+| MAJOR 4 逆數命後六宮 | **Accepted** | Marked AI-only against WS2 l.96 命后六位; 奴僕/疾厄 cited from WS2 l.96; W1 f77L untranscribed (TC-29, TC-44, PROFILES §2.2, §4, HW3-C-04). |
+| MINOR 5 Tuần/Triệt | **Rejected in part** | T1 p.254 §3.1 (pypdf L9333) does say Tuần/Triệt are read like Bắc Đẩu for the half-period timing. The p.267 child-sex reversal is a separate T1 rule; both are now cited (NATAL §4, TI-23, TI-30). |
+| MINOR 6 TI-23 mapping | Accepted | TI-23 no longer mapped to I22; new excluded row TI-30 (WS1 l.138 child-sex, = I22); PROFILES §7 fixed. |
+| MINOR 7 excerpts/locators | Accepted | TI-12 now quotes IZ3 陰騰 and W1 陰隲 with the W1 locator; TI-28 adds W1 35L c6–8 and the 遇凶則凶 variant; TC-35 → W1-G L229; TC-10/TC-14 keep [己/巳], [派/泒]; HW3-C-04 citation corrected. |
+| MINOR 8 frame-79 variants | Accepted | 到/至 and 即月將星(是也) added to the transcription notes and HW3-C-02. |
+| MINOR 9 shortlist order | Accepted | Ranking now follows the stated rule (refined to a share so N_A is not counted as strength). Shortlist: 壬, combo_57, combo_41, combo_07, NC-01. |
+| MINOR 10 CX3-C-02 | Accepted | Marked IH; wave-2 C26 reviewer disagreement cited. |
+| MINOR 11 Reading A support | Accepted | B3's modern-decadal docs are AI-written, no longer counted as a reader; "period 1" stated as zero-indexed (second modern decade). |
+| MINOR 12 "closed" | Accepted | TC-36 and PROFILES §5: HUMAN_VERIFICATION_REQUIRED. |
+| NITs | Accepted | 11 → 12 lowered; sha256 described as the 3000 px JPEG derivative; folio [六?]; witness filled for all TI rows; joint rows carry HR_MING_AI+HR_QING; TI-19 split into Ming TI-19 and Qing TI-31; runtime column mentions the `dai_han_modern` opt-in. |
+
+New adversarial checks in Phase 2:
+- **A/B agreement used as a raise?** Only combo_57 criterion 3 rose, and it cites the Qing placement rule WS2 l.86–90, which B located. No other A or B conclusion changed a score upward.
+- **QING_WS2_ONLY rule.** B scopes 喪門, 斗君 and 天德/月德 as QING_WS2_ONLY. This packet adds a Ming AI reading of frame 79, which does not change that scope for scoring (AI-only is not decisive). NC-02 criterion 1 stays PARTLY on the Qing pin alone.
+- **Ranking rule changed after seeing results?** Yes, the share refinement was introduced after the count rule put nine candidates in the shortlist, four of them only because of N_A criteria. The reason is stated; under the plain count rule the shortlist would be those nine, and no candidate becomes eligible under either rule.
