@@ -1,0 +1,83 @@
+{
+  "kind": "read_only_recount_not_runtime_execution",
+  "metrics": {
+    "indexedCells": 168,
+    "persistedRecords": 85,
+    "starPalaceRecords": 78,
+    "nonCellRecords": 7,
+    "contextualCells": 65,
+    "locatedOnlyCells": 103,
+    "comparedCellsIncludingDisputed": 41,
+    "cellsWithConflictingResearchStatus": 7,
+    "cellsWithContradictionFlags": 17,
+    "palacesWithContextualRecords": 12,
+    "newBatch3Records": 14,
+    "newBatch3Cells": 11,
+    "newBatch4Records": 14,
+    "newBatch4Cells": 11,
+    "newBatch5Records": 11,
+    "newBatch5Cells": 7,
+    "newBatch6Records": 9,
+    "newBatch6Cells": 3,
+    "newBatch7Records": 3,
+    "newBatch7Cells": 2,
+    "newBatch8Records": 4,
+    "newBatch8Cells": 4,
+    "newBatch9Records": 1,
+    "newBatch9Cells": 0,
+    "newBatch10Records": 6,
+    "newBatch10Cells": 4,
+    "newBatch11Records": 8,
+    "newBatch11Cells": 8,
+    "newBatch12Records": 6,
+    "newBatch12Cells": 6
+  },
+  "starCells": {
+    "tu_vi": 12,
+    "thien_luong": 12,
+    "thai_duong": 4,
+    "thai_am": 5,
+    "thien_phu": 5,
+    "thien_co": 12,
+    "thien_dong": 1,
+    "vu_khuc": 2,
+    "liem_trinh": 2,
+    "tham_lang": 2,
+    "cu_mon": 2,
+    "thien_tuong": 2,
+    "that_sat": 2,
+    "pha_quan": 2
+  },
+  "palaceCells": {
+    "phu_mau": 5,
+    "tu_tuc": 3,
+    "tat_ach": 4,
+    "menh": 4,
+    "quan_loc": 12,
+    "tai_bach": 11,
+    "phuc_duc": 5,
+    "thien_di": 5,
+    "dien_trach": 4,
+    "no_boc": 4,
+    "phu_the": 4,
+    "huynh_de": 4
+  },
+  "researchSourceReviewStates": {
+    "not_executed": 85
+  },
+  "researchRuntimeApprovalStates": {
+    "not_requested": 85
+  },
+  "existingClaims": {
+    "path": "docs/knowledge/interpretation-claims.json",
+    "sha256": "3b3f4587a8850c44b57953a783f404663bdd429aaa5fc75e518241e614ec4b7d",
+    "count": 14,
+    "approvedMetadata": 14,
+    "withheld": 14,
+    "expertVerified": 0,
+    "meaning": "Historical narrow internal registry only, not a new chart-applicability run or renewedapproval"
+  },
+  "reviewReadyCandidates": 0,
+  "newSourceReviewedClaims": 0,
+  "newRuntimeEligibility": 0
+}

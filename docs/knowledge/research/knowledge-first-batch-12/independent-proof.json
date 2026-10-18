@@ -1,0 +1,58 @@
+{
+  "scope": "Independent bounded research consistency/content check; no source approval executed",
+  "baseCommit": "285a838360213cdbb391ed76197f05949840c36b",
+  "sourcePin": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+  "rawQaHtmlSha256": "4dd127acf974b07c4c74c7fe6720575ed046a9fd24e5c163f0fc74ecf2d2846a",
+  "excerptChecks": [
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-12/qa-thien_tuong-excerpt.txt",
+      "extractionLines": [
+        144,
+        151
+      ],
+      "matchesIndependentReextraction": true,
+      "sha256": "55a8b55dec7c4d3702dba7cc40a03a114a284e90e96bfb465f97d27384946abf"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+      "extractionLines": [
+        159,
+        166
+      ],
+      "matchesIndependentReextraction": true,
+      "sha256": "cba30372363c78feb47803cfb042e16906e0c492dc331e610c61ec6b18241ae6"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-12/qa-pha_quan-excerpt.txt",
+      "extractionLines": [
+        167,
+        169
+      ],
+      "matchesIndependentReextraction": true,
+      "sha256": "de853cc8621e137722d9368a027d36b0075cad5a2e0b990b06503619a66841d7"
+    }
+  ],
+  "historicalHashesVerified": 203,
+  "committedBatch11ArtifactsProtected": 19,
+  "priorDispositionFieldsUnchanged": 18,
+  "nestedSpanOccurrencesVerified": 91,
+  "uniqueNestedSpansVerified": 38,
+  "tests": {
+    "batch11Validator": "passed",
+    "batch12Validator": "passed",
+    "research": {
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0
+    },
+    "docsLinkAssertions": "passed",
+    "docsLinks": {
+      "passed": true,
+      "markdownFiles": 336
+    },
+    "diffWhitespace": "passed"
+  },
+  "concreteBlockers": [],
+  "confirmedResidueOrRedundancy": [],
+  "qaGitBlobVerified": "a0f07762f10dd291aa6f049f841a1c0c937e1adb"
+}

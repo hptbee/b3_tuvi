@@ -1,0 +1,118 @@
+{
+  "purpose": "Source-review preparation only, approval process not executed",
+  "status": "NO_ELIGIBLE_CANDIDATE",
+  "candidateCount": 0,
+  "proposedClaimId": null,
+  "sourceReviewExecuted": false,
+  "runtimePredicateAdded": false,
+  "bindingsChanged": false,
+  "publicContentActivated": false,
+  "screenedScope": {
+    "recordId": "KRB12-QL-SAT",
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "editionId": "iztro-juan2-2f00e2ab0c80",
+    "sourcePin": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+    "section": "官祿宮 / 七殺",
+    "page": null,
+    "location": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "startLine": 753,
+      "endLine": 753,
+      "sha256": "e158c74ecf982ebd5aaf42b8bb3b89140d626b89e47106a939478d902a75ca50",
+      "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+    },
+    "fullContext": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "startLine": 737,
+      "endLine": 764,
+      "sha256": "e036adb619841d719ea2aff35cb75880ae8b050e4aae7702924382383c0e9743",
+      "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+    },
+    "permittedReference": "Existing retained classical paragraph by exact line/hash; approved quotation not created",
+    "vietnameseExplanation": "Sát ở Quan trong miếu/vượng được lời về võ chức/quyền quý, nhưng có giới hạn不宜文人vàcohosts. Đây là ngôn ngữ chức tước cổ, không dự báo nghề hiện đại.",
+    "prospectivePredicateNotSelected": "Would require host七殺atQuan plus source-specific廟旺and historical role limits, with exact treatment of Vũ/Liêm cohosts. No executable predicate is written.",
+    "requiredOperands": [
+      "Quan/source identity",
+      "七殺host",
+      "accepted source-specific brightness map",
+      "definition of historical role qualifier",
+      "complete cohost/adverse/absence scope"
+    ],
+    "modifiers": [
+      "Vũ同/Liêm同, clause scope not decided"
+    ],
+    "exceptions": [
+      "不宜文人 retained; no immunity inferred from missing adverse list"
+    ],
+    "knownDisagreements": [
+      "QAfunctional得地notproven identical to753廟旺",
+      "General/natal/timecontrolclauses differ; no universal priority accepted"
+    ]
+  },
+  "entranceCriteria": [
+    {
+      "criterion": 1,
+      "result": "PASS_WITH_PINNED_DIGITAL_LIMITS",
+      "basis": "Exact existing source/edition pin identified; does not authenticate original print."
+    },
+    {
+      "criterion": 2,
+      "result": "PASS",
+      "basis": "Full737–764and exact753read/reproducible."
+    },
+    {
+      "criterion": 3,
+      "result": "NOT_MET",
+      "basis": "Accepted brightness/profile mapping and role/cohost scope incomplete."
+    },
+    {
+      "criterion": 4,
+      "result": "NOT_MET",
+      "basis": "不宜文人 operational semantics and scope across cohosts unresolved."
+    },
+    {
+      "criterion": 5,
+      "result": "NOT_MET",
+      "basis": "Ambiguity affects the proposed predicate, cannot be excluded by simply narrowing wording."
+    },
+    {
+      "criterion": 6,
+      "result": "PASS",
+      "basis": "Exact retained span hashes and identity reproducible."
+    },
+    {
+      "criterion": 7,
+      "result": "NOT_MET",
+      "basis": "No independently verified reachable positive/negative/boundary chart fixtures for complete proposed scope."
+    },
+    {
+      "criterion": 8,
+      "result": "PASS_FOR_BOUNDED_RESEARCH_ONLY",
+      "basis": "Existing bounded classical references/attribution retained; no public reproduction permission granted."
+    },
+    {
+      "criterion": 9,
+      "result": "PASS_FOR_SINGLE_WITNESS_ONLY",
+      "basis": "No school mixing proposed; profile compatibility still must be established."
+    }
+  ],
+  "positiveCases": {
+    "state": "REQUIRED_NOT_VERIFIED",
+    "nextAction": "Reachable valid natal chart with exact accepted source-profilemiếu/vượngQuan/七殺and fully defined historical/cohost conditions; expected interpretation justified independently."
+  },
+  "negativeCases": {
+    "state": "REQUIRED_NOT_VERIFIED",
+    "nextAction": "Wronghost/palace, unsupportedbrightness/profileandindeterminate role/cohost data must refuse; no actualgoldenchart asserted."
+  },
+  "boundaryCases": {
+    "state": "REQUIRED_NOT_VERIFIED",
+    "nextAction": "Source brightness-label boundaries, absent/conflictingmetadata, cohost variation and natal/time separation require independently justified cases; do not invent values."
+  },
+  "missingEvidence": [
+    "Accepted source-scoped brightness/role/exception semantics",
+    "Independent valid-input fixtures and expected-condition reference",
+    "Exact source-review-ready scope rather than a vacuous source-wording metadata claim"
+  ],
+  "reviewReadinessDecision": "NO_ELIGIBLE_CANDIDATE; do not start actual source-review approval or an engineering pilot from this packet",
+  "nextAction": "Complete missing semantics and independently justified examples, then reassess preparation under a separately scoped future task."
+}
