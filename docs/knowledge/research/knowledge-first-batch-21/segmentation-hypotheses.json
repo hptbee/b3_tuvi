@@ -1,0 +1,48 @@
+{
+  "source": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+    "startLine": 743,
+    "endLine": 743,
+    "sha256": "3a8fdd4962ac33ecd5abec00257fbb8825104ff992c09c3c49b8793daac3d543",
+    "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+  },
+  "literalTail": "太陽昌曲科權祿吉美天姿，同權貴太陰同，陷宮胥更論。",
+  "hypotheses": [
+    {
+      "hypothesisId": "B21H1",
+      "text": "太陽昌曲科權祿吉美天姿，同權貴。太陰同，陷宮胥更論。",
+      "hypothesisOnly": true,
+      "accepted": false,
+      "proposedReading": "Possible separate 太陰同 branch with following debility clause.",
+      "argumentFor": "太陰同 resembles explicit cohost patterns in adjacent entries.",
+      "argumentAgainst": "The first 同 still lacks an accepted subject/role; attaching 陷宮 to Âm rather than host is unproved.",
+      "characterOrderPreserved": true
+    },
+    {
+      "hypothesisId": "B21H2",
+      "text": "太陽昌曲科權祿吉美天姿同權貴。太陰同陷宮，胥更論。",
+      "hypothesisOnly": true,
+      "accepted": false,
+      "proposedReading": "Read 同權貴 as a shared-result phrase, then a combined Âm/debility clause.",
+      "argumentFor": "Preserves character order; no missing star or verb is inserted.",
+      "argumentAgainst": "Does not establish whether 同 is relational or adverbial, which star is debilitated, or the meaning of 胥更.",
+      "characterOrderPreserved": true
+    },
+    {
+      "hypothesisId": "B21H3",
+      "text": "太陽昌曲科權祿，吉美天姿同權貴。太陰同。陷宮胥更論。",
+      "hypothesisOnly": true,
+      "accepted": false,
+      "proposedReading": "Treat final 陷宮 as a host-level contrasting clause.",
+      "argumentFor": "Opening 入廟 and terminal 陷宮 could form a contrast, as in nearby entries.",
+      "argumentAgainst": "太陰同 is left without a determinate outcome; analogy to neighbors cannot supply omitted words or accepted scope.",
+      "characterOrderPreserved": true
+    }
+  ],
+  "excludedEmendations": [
+    "Reorder 太陰同/同權貴 to manufacture a fluent clause",
+    "Replace 胥更 with 胥吏 from neighboring entries",
+    "Insert 同, 加, 會 or a transformation host for the ungoverned name list",
+    "Normalize 太陽 to another star based on expected geometry"
+  ]
+}

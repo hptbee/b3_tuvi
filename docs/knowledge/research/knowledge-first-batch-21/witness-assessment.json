@@ -1,0 +1,61 @@
+{
+  "purpose": "Bounded research intake assessments, not a new source registry or runtime enums",
+  "witnesses": [
+    {
+      "witnessId": "B21W01",
+      "author": "Traditional attribution only; ancient editor not authenticated",
+      "work": "Quanshu Juan2 / current iztro-docs Markdown",
+      "edition": "Digital pin c409841b3fdf19221adad6f075cf969fa6514fa2",
+      "publisherYear": "No print publisher/year established",
+      "locator": "zh_TW/learn/ancientBook-2.md:1171–1226 and228–255",
+      "accessType": "Actually read native-Git source text",
+      "fullTextAvailability": "Complete selected sections read; bounded classical excerpts retained",
+      "upstreamDependencies": "Same iztro/Quanshu reproduction lineage as prior HTML, not independent transmission",
+      "configurationMatch": "Exact normalized literal words for Quan743 and natal201; segmentation remains unresolved",
+      "classification": "SAME_SOURCE_FAMILY",
+      "rights": "Underlying classical wording versus modern transcription distinct; bounded references/excerpts only"
+    },
+    {
+      "witnessId": "B21W02",
+      "author": "Traditional 希夷 attribution, not authenticated authorship",
+      "work": "Quanshu star Q&A / current iztro-docs Markdown",
+      "edition": "Digital pin c409841b3fdf19221adad6f075cf969fa6514fa2",
+      "publisherYear": "Unknown original edition",
+      "locator": "zh_TW/learn/ancientBook-qa.md:103–112",
+      "accessType": "Actually read native-Git source text",
+      "fullTextAvailability": "Complete selected Đồng question/answer and attributed layer read",
+      "upstreamDependencies": "Same repository/transmission; embedded attribution not another independent book",
+      "configurationMatch": "Exact normalized QA5 wording including 庚/酉; no textual variant",
+      "classification": "SAME_SOURCE_FAMILY",
+      "rights": "Bounded classical extract only"
+    },
+    {
+      "witnessId": "B21W03",
+      "author": "Project/copyright attribution Sylar Long; individual passage authorship and originality not independently authenticated",
+      "work": "紫微斗數十四主星：特質與組合 / 十二宮 documentation",
+      "edition": "Digital pin c409841b3fdf19221adad6f075cf969fa6514fa2",
+      "publisherYear": "iztro.com documentation repository; no print edition/year established",
+      "locator": "zh_TW/learn/major-star.md:11–31,348–420; zh_TW/learn/palace.md:Quan section",
+      "accessType": "Actually read selected modern prose, not just metadata",
+      "fullTextAvailability": "Selected introduction and complete Đồng section plus Quan definition read; modern body not committed",
+      "upstreamDependencies": "Major-star line29 explicitly embeds classical quotations; Đồng–Lương subsection cites 骨髓賦. Relationship to classical/other commentary cannot establish independent exact doctrine",
+      "configurationMatch": "General personality/Mệnh combinations and generic Quan definition; no exact Quan743 segmentation, Canh/Hợi–Dậu adjudication, child-preamble, Phủ late-marriage or Tham fire-exception comparison",
+      "classification": "INSUFFICIENT_EVIDENCE",
+      "rights": "MIT notice observed, but no inferred blanket permission/independence for borrowed quotes; original notes/locator/hash only"
+    },
+    {
+      "witnessId": "B21W04",
+      "author": "Ling/令东来 lead only; no result/body acquired",
+      "work": "Targeted 天同 官禄 search on existing authored-commentary host",
+      "edition": null,
+      "publisherYear": null,
+      "locator": "https://www.xuanmen.com.cn/?s=%E5%A4%A9%E5%90%8C+%E5%AE%98%E7%A6%84",
+      "accessType": "Proxy CONNECT403, no origin response",
+      "fullTextAvailability": "No search results or target article inspected",
+      "upstreamDependencies": "Unknown for any unavailable target; prior154Lương article cannot stand in for it",
+      "configurationMatch": "Not assessable",
+      "classification": "INSUFFICIENT_EVIDENCE",
+      "rights": "No body retained or reuse permission inferred"
+    }
+  ]
+}

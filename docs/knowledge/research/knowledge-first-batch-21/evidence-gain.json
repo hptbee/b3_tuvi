@@ -1,0 +1,116 @@
+{
+  "conclusion": "NO_MATERIAL_EVIDENCE_GAIN",
+  "definition": "No new independent exact/partial target evidence, new target wording variant, accepted semantic resolution or readiness blocker cleared. Successful raw-source replication is an artifact-lineage control only.",
+  "metricsBefore": {
+    "records": 109,
+    "starPalaceRecords": 102,
+    "nonCellRecords": 7,
+    "contextualCells": 89,
+    "locatorOnlyCells": 79,
+    "comparisonObjects": 104,
+    "historicallyAuthoredComparedCells": 41,
+    "historicallyAttributedAuthoredComparisonObjects": 46,
+    "openDispositions": 20,
+    "resolvedWithEvidence": 0,
+    "eligibleNewCandidates": 0,
+    "existingApprovedInternalClaims": 14,
+    "publiclyWithheldInternalClaims": 14,
+    "unreviewedResearchRecords": 109,
+    "notRuntimeApprovedResearchRecords": 109
+  },
+  "metricsAfter": {
+    "records": 109,
+    "starPalaceRecords": 102,
+    "nonCellRecords": 7,
+    "contextualCells": 89,
+    "locatorOnlyCells": 79,
+    "comparisonObjects": 104,
+    "historicallyAuthoredComparedCells": 41,
+    "historicallyAttributedAuthoredComparisonObjects": 46,
+    "openDispositions": 20,
+    "resolvedWithEvidence": 0,
+    "eligibleNewCandidates": 0,
+    "existingApprovedInternalClaims": 14,
+    "publiclyWithheldInternalClaims": 14,
+    "unreviewedResearchRecords": 109,
+    "notRuntimeApprovedResearchRecords": 109
+  },
+  "questions": [
+    {
+      "question": "B19D20",
+      "outcome": "UNCHANGED_UNRESOLVED",
+      "unknownBefore": "Exactgrouping,同/權貴/太陰scope,brightnesspropagation and胥更meaning",
+      "newEvidence": "RawMarkdown1183/fullsection atnewpin matches old743; compareB21X01",
+      "nowSupported": "Sameambiguouscharacters existininspectedupstreamMarkdown,notonlyB3HTMLextraction. No acceptedgrammar follows.",
+      "unsupported": "Originaleditionwording/segmentation,star/transformationrelations,rolemeaning,sourceprofileandvalidfixturepredicate",
+      "sourceReviewBlockerChanged": false,
+      "evidence": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 743,
+          "endLine": 743,
+          "sha256": "3a8fdd4962ac33ecd5abec00257fbb8825104ff992c09c3c49b8793daac3d543",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-21/current-juan2-quan-excerpt.txt",
+          "startLine": 13,
+          "endLine": 13,
+          "sha256": "4e1c2b631589e42b54aeee1f695b79600b68a6d8d1dba9cc79a49101762ebbe9",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ]
+    },
+    {
+      "question": "B19D19",
+      "outcome": "UNCHANGED_UNRESOLVED",
+      "unknownBefore": "Same/differentgoverningconfiguration,corruptiondirection orbranchvariants",
+      "newEvidence": "Rawprose231andQA111matchold201/QA5;B21X02/X03",
+      "nowSupported": "Bothbranchwordingspersistinspectedlayerswithdifferentlocalqualifications. This doesnotprove compatibility or error.",
+      "unsupported": "Whetheronecorrectstheother,exactconditionpropagation,historicaledition/profiledefaults",
+      "sourceReviewBlockerChanged": false,
+      "evidence": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 200,
+          "endLine": 217,
+          "sha256": "1a2327d921b2a2ecf1138e23960cd0032987ed30e989e4ad95f34bc0dc0092d2",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-21/current-juan2-dong-excerpt.txt",
+          "startLine": 1,
+          "endLine": 27,
+          "sha256": "0b96bc5370be2478e7270105d3cff8605ae5721c6131675a39210adc20fb3393",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-21/current-qa-dong-excerpt.txt",
+          "startLine": 1,
+          "endLine": 9,
+          "sha256": "f8282a11b5d52b56cd09e28bc3020f5caa11103fb75c7118b7db93d9b0013dfb",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ]
+    },
+    {
+      "question": "Independent authored acquisition",
+      "outcome": "UNCHANGED_UNRESOLVED",
+      "newEvidence": "SelectedmodernĐồng/Quanproseactuallyread; notsameexactconfiguration,originalityunestablished",
+      "nowSupported": "Cannotcountasexactorpartialindependentconfigurationconfirmation;W03INSUFFICIENT_EVIDENCE",
+      "sourceReviewBlockerChanged": false
+    },
+    {
+      "question": "Ling exacttargetsearch",
+      "outcome": "NEW_ACCESS_LIMITATION",
+      "newEvidence": "OnenewtargetedqueryfailedCONNECTbeforeorigin;W04",
+      "nowSupported": "Noresult/bodyavailable;notcatalogueno-hitornewsource",
+      "sourceReviewBlockerChanged": false
+    }
+  ],
+  "newIndependentWitnesses": 0,
+  "newTextualVariants": 0,
+  "resolvedDispositions": 0,
+  "acceptedGrammarHypotheses": 0,
+  "claimApprovalChange": false
+}
