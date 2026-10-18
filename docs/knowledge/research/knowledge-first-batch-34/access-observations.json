@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-18",
+  "routeResults": [
+    {
+      "id": "catalog",
+      "url": "https://www.digital.archives.go.jp/DAS/meta/listPhoto?LANG=default&BID=F1000000000000102784",
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+    },
+    {
+      "id": "viewer",
+      "url": "https://www.digital.archives.go.jp/img/4468520",
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+    },
+    {
+      "id": "W1-R13",
+      "url": "https://www.digital.archives.go.jp/content/item/da12/C102812193100/iiif/M2019050811103949308_0019.jp2/3360,180,360,4000/full/0/default.jpg",
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+    }
+  ],
+  "directArchiveCatalogInspected": false,
+  "actualImagesFetched": 0,
+  "actualImagesVisuallyInspected": 0,
+  "catalogRouteCaveat": "Initial legacy catalogue URL was an unverified candidate route, not an authenticated holding record. The committed handoff subsequently identifies /search?kw=紫微斗數. No same-host retry after CONNECT403.",
+  "failureScope": "This execution environment/proxy; not evidence the archive or book is unavailable.",
+  "readingOrder": "User prompt already named proposed variants. Manifest descriptive metadata and README were seen during locator discovery. No blind independent visual transcription was possible or claimed; detailed report was read only after access denial.",
+  "rawImageRedistribution": false
+}

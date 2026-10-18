@@ -1,0 +1,17 @@
+{
+  "untouchedBaseline": "f587914478388950638c21e6bb1b20e2161d7244",
+  "environment": "Node v24.19.0 Linux cloud",
+  "command": "node docs/knowledge/research/knowledge-first-batch-33/validate.mjs",
+  "exitCode": 1,
+  "stderr": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Out of research scope:docs/knowledge/research/independent-source-research-claude/DONG_BRANCH_VARIANT.md\n    at validatePacket (file:///workspace/b3_tuvi-codex34/docs/knowledge/research/knowledge-first-batch-31/validate.mjs:68:63)\n    at file:///workspace/b3_tuvi-codex34/docs/knowledge/research/knowledge-first-batch-33/validate.mjs:3:36\n    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)\n    at async node:internal/modules/esm/loader:643:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n",
+  "result": "FAIL_INHERITED_SCOPE_GUARD",
+  "reason": "Frozen31 guard measures changed paths from 7bac9ef; merged PR78 packet is outside its original31–33 scope. Reproduced before in-scope edits; no historical validator changed.",
+  "focusedSuite": {
+    "command": "node --test docs/knowledge/research/knowledge-first-batch-33/validate.test.mjs",
+    "tests": 42,
+    "pass": 42,
+    "fail": 0,
+    "logSha256LF": "9e9ebe5273beda324525b9332a4ac4dfff2a7a1277a5ee983307aeba07743c82"
+  },
+  "newAdapterPolicy": "Freeze all baseline research and claim/decision bytes; validate34–36 against f587914 using existing pure guards. Never relabel old CLI FAIL as PASS."
+}

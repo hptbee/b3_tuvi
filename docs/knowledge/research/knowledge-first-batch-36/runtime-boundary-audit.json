@@ -1,0 +1,36 @@
+{
+  "inspection": "Read-only code capability, not deployment/usage verification.",
+  "files": [
+    {
+      "file": "backend/src/knowledge/sourcePalaceBinding.js",
+      "sha256LF": "34dc7d54996918227ba8ab1bb88ac4904be3fa9f3e4b104e563b0a685e343e31"
+    },
+    {
+      "file": "backend/src/knowledge/interpretationBinding.js",
+      "sha256LF": "e05f2f0aba0224e2dd47f3f0cddea4eecb55bacfcb39e4f88fc8930f1360d376"
+    },
+    {
+      "file": "backend/src/interpretation/eligibility.js",
+      "sha256LF": "911fba1cbbfa29f7edc017d358961e2b266fd2d01547743f9d29cc7d04762dbd"
+    },
+    {
+      "file": "backend/src/engine/conditionEval.js",
+      "sha256LF": "bc353176087ab66dd9fa8f1367e17fc4e1d910b71faa2352956331367b7255f4"
+    },
+    {
+      "file": "backend/src/interpretation/pipeline.js",
+      "sha256LF": "645ca67aaa4aa2cff775948bfe17d21a32d84036cf345083b2f8834740ce8f20"
+    },
+    {
+      "file": "backend/src/interpretation/synthesis.js",
+      "sha256LF": "b26b4e9fc36317cde00a39f34ebff223d278542a6eb4b6f6c5c11095b2026fcb"
+    }
+  ],
+  "internalClaims": 14,
+  "releasePermission": "withheld",
+  "newBindings": 0,
+  "unknownData": "Retain existing fail-closed/unknown eligibility; research cannot default missing operands true.",
+  "bindingRequirement": "Exact accepted pin, source/edition/profile, wording, conditions, limitations and actual review decisions. No caller-injected approval.",
+  "conflictHandling": "Preserve existing contradiction and source-specific eligibility contracts; no universal weighting or reconciliation added.",
+  "deploymentInspected": false
+}

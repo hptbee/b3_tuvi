@@ -1,0 +1,59 @@
+{
+  "purpose": "Traceable research observations only, not a new disposition registry. Exact inherited objects remain unchanged except additive batch36Observation.",
+  "observations": [
+    {
+      "question": "B19D20",
+      "analysis": "REQUIRES_FURTHER_EVIDENCE",
+      "verifiedVariant": false,
+      "evidence": "docs/knowledge/research/knowledge-first-batch-34/textual-questions.json",
+      "remaining": "Actual V1glyphs, complete adjacent columns, scope of 同加/權祿/陷宮 and authored glossary."
+    },
+    {
+      "question": "B19D19",
+      "analysis": "INTERPRETATION_UNRESOLVED",
+      "verifiedVariant": false,
+      "evidence": "docs/knowledge/research/knowledge-first-batch-34/textual-questions.json",
+      "remaining": "Actual separate prose/table/Q&A image readings including亥/酉,丙,火,使/便/遇 and source-layer compatibility."
+    },
+    {
+      "question": "B4D09 Cơ/Quan polarity",
+      "analysis": "REQUIRES_FURTHER_EVIDENCE",
+      "verifiedVariant": false,
+      "evidence": "docs/knowledge/research/knowledge-first-batch-34/polarity-dependency-audit.json",
+      "remaining": "Clearly observed不or巨 plus full phrase context and relationship to already documented B6witness."
+    },
+    {
+      "question": "Phủ/Phu Thê late marriage/cohost",
+      "analysis": "INTERPRETATION_UNRESOLVED",
+      "verifiedVariant": false,
+      "evidence": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 584,
+        "endLine": 584,
+        "sha256": "bfbd111110e4565f2079795cdbc40ef46ad06c587ac7022f96a0c57081ac7c37",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "remaining": "Both consecutive print columns/folios plus beneficiary/role and timing scope; no numeric late-age cutoff."
+    },
+    {
+      "question": "Tham/Điền terminal exception",
+      "analysis": "REQUIRES_FURTHER_EVIDENCE",
+      "verifiedVariant": false,
+      "evidence": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 775,
+        "endLine": 775,
+        "sha256": "e676d0836423a21b31f0f52de09b504d7e1a0c6a875a7abb00ca7aad3a4bff58",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "remaining": "Actual print terminal tail read; existing digital 但恐火焚屋宅 remains mandatory in research regardless of print access."
+    },
+    {
+      "question": "Fourteen claim spans",
+      "analysis": "REQUIRES_FURTHER_EVIDENCE",
+      "verifiedVariant": false,
+      "evidence": "docs/knowledge/research/knowledge-first-batch-34/claim-impact.json",
+      "remaining": "Direct complete printed passages before assigning agreement/orthography/lexical/semantic/polarity/operand classes."
+    }
+  ]
+}

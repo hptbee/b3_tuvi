@@ -1,0 +1,585 @@
+{
+  "baselineContextual": 151,
+  "baselineMissing": 17,
+  "nineStandalone": [
+    {
+      "cellId": "tai_bach:thai_duong",
+      "priorClassification": "READABLE_STANDALONE_READY",
+      "governing": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 633,
+        "endLine": 662,
+        "sha256": "18e05f3a45cf27553642da48035fa263e267e90d49c9a1211df734a6dc54ee13",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "selectedRecordId": "KRB35-TAI-BACH-THAI-DUONG",
+      "promotionBasis": "Own complete entry, full governing section, visible conditions and tails retained; no unverified Ming reading imported."
+    },
+    {
+      "cellId": "thien_di:cu_mon",
+      "priorClassification": "READABLE_STANDALONE_READY",
+      "governing": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 687,
+        "endLine": 711,
+        "sha256": "13c11e31194596e1f7c20d8a5ab975cd566d90c6b5d681cf097053c9033f9591",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "selectedRecordId": "KRB35-THIEN-DI-CU-MON",
+      "promotionBasis": "Own complete entry, full governing section, visible conditions and tails retained; no unverified Ming reading imported."
+    },
+    {
+      "cellId": "thien_di:thien_tuong",
+      "priorClassification": "READABLE_STANDALONE_READY",
+      "governing": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 687,
+        "endLine": 711,
+        "sha256": "13c11e31194596e1f7c20d8a5ab975cd566d90c6b5d681cf097053c9033f9591",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "selectedRecordId": "KRB35-THIEN-DI-THIEN-TUONG",
+      "promotionBasis": "Own complete entry, full governing section, visible conditions and tails retained; no unverified Ming reading imported."
+    },
+    {
+      "cellId": "thien_di:pha_quan",
+      "priorClassification": "READABLE_STANDALONE_READY",
+      "governing": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 687,
+        "endLine": 711,
+        "sha256": "13c11e31194596e1f7c20d8a5ab975cd566d90c6b5d681cf097053c9033f9591",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "selectedRecordId": "KRB35-THIEN-DI-PHA-QUAN",
+      "promotionBasis": "Own complete entry, full governing section, visible conditions and tails retained; no unverified Ming reading imported."
+    },
+    {
+      "cellId": "no_boc:tham_lang",
+      "priorClassification": "READABLE_STANDALONE_READY",
+      "governing": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 712,
+        "endLine": 736,
+        "sha256": "efe76b53589501d504df967b87a6ba97cc845756e62ded80f41a10ee80993647",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "selectedRecordId": "KRB35-NO-BOC-THAM-LANG",
+      "promotionBasis": "Own complete entry, full governing section, visible conditions and tails retained; no unverified Ming reading imported."
+    },
+    {
+      "cellId": "no_boc:thien_tuong",
+      "priorClassification": "READABLE_STANDALONE_READY",
+      "governing": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 712,
+        "endLine": 736,
+        "sha256": "efe76b53589501d504df967b87a6ba97cc845756e62ded80f41a10ee80993647",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "selectedRecordId": "KRB35-NO-BOC-THIEN-TUONG",
+      "promotionBasis": "Own complete entry, full governing section, visible conditions and tails retained; no unverified Ming reading imported."
+    },
+    {
+      "cellId": "no_boc:pha_quan",
+      "priorClassification": "READABLE_STANDALONE_READY",
+      "governing": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 712,
+        "endLine": 736,
+        "sha256": "efe76b53589501d504df967b87a6ba97cc845756e62ded80f41a10ee80993647",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "selectedRecordId": "KRB35-NO-BOC-PHA-QUAN",
+      "promotionBasis": "Own complete entry, full governing section, visible conditions and tails retained; no unverified Ming reading imported."
+    },
+    {
+      "cellId": "quan_loc:thai_am",
+      "priorClassification": "READABLE_STANDALONE_READY",
+      "governing": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 737,
+        "endLine": 764,
+        "sha256": "e036adb619841d719ea2aff35cb75880ae8b050e4aae7702924382383c0e9743",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "selectedRecordId": "KRB35-QUAN-LOC-THAI-AM",
+      "promotionBasis": "Own complete entry, full governing section, visible conditions and tails retained; no unverified Ming reading imported."
+    },
+    {
+      "cellId": "dien_trach:thai_duong",
+      "priorClassification": "READABLE_STANDALONE_READY",
+      "governing": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 765,
+        "endLine": 788,
+        "sha256": "66c1a214119aab5b0228ef7cf74fe15f99fa7b01fd5ff0b8704de22aaf6dac83",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "selectedRecordId": "KRB35-DIEN-TRACH-THAI-DUONG",
+      "promotionBasis": "Own complete entry, full governing section, visible conditions and tails retained; no unverified Ming reading imported."
+    }
+  ],
+  "fiveLayered": [
+    {
+      "cellId": "menh:tham_lang",
+      "previousClassification": "READABLE_BUT_SEMANTICALLY_INCOMPLETE",
+      "layers": [
+        {
+          "layer": "general_star_prose",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 271,
+            "endLine": 272,
+            "sha256": "f637ec339988cf79c434e61bf9aff25c8782c6583399d287f201a69382b08b6c",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "貪狼\n貪狼屬木，化桃花殺。貪狼入廟長聳肥胖，陷宮形小聲高而量大，性格不常，心多計較，作事急速不耐靜，作巧反拙，好賭博花酒。 陷地加羊陀化忌，則孤貧破相殘疾，斑痕疤痣。入廟多居武藝之中，遇火鈴喜戊己生人合局，不喜六癸生人，不耐久長。 女命平常，若居陷地傷夫克子且不正，大多為娼婢，僧道亦不清潔。",
+          "natalMệnhUse": "Separate source layer, not automatically inherited by every natal verse"
+        },
+        {
+          "layer": "branch_brightness_table",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 273,
+            "endLine": 278,
+            "sha256": "ec2d83e1a777715f14e51c355b42ce8f2b10a70469fa270b034f3c6aeb87e353",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "子午宮旺地，丁己生人福厚，丙戊庚生寅申人下局。\n卯酉宮利益，與紫微同度，見火星貴，乙辛己生人宜之，財官格。\n寅申宮和平，庚生人財官格。\n巳亥宮陷地，與廉貞同度，丙戊壬生人為福不耐久。\n辰戌宮入廟，戊己生人財官格。\n丑未宮入廟，與武曲同度，見火星，戊己庚生人貴格。",
+          "natalMệnhUse": "Separate source layer, not automatically inherited by every natal verse"
+        },
+        {
+          "layer": "male_natal_menh",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 279,
+            "endLine": 282,
+            "sha256": "207711132375dcf8bc961753bf7ec46ab87aa7e222e7716456e6899fd38a830a",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "貪狼入男命吉兇訣\n四墓宮中福氣濃，提兵指日立邊功，火星拱會誠為貴，名震諸夷定有封。\n貪狼守命擎羊逢，陀殺交加必困窮，武破廉貞同殺劫，百藝防身度歲終。\n四墓貪狼廟旺宮，加臨左右富財翁，若然再化科權祿，文武才能顯大功。",
+          "natalMệnhUse": "Direct scoped historical natal verses; not a universal predicate"
+        },
+        {
+          "layer": "female_natal_menh",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 283,
+            "endLine": 285,
+            "sha256": "ee64c5298b071244a5901f3cab1bb285660c7a371fa12a3fc0ef840aa6574aaa",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "貪狼入女命吉兇訣\n四墓宮中多吉利，更逢左右方為貴，祿財豐富旺夫君，性格剛強多誌氣。\n貪狼陷地女非祥，衣食雖豐也不良，克害良人並男女，又教衾枕守孤孀。",
+          "natalMệnhUse": "Direct scoped historical natal verses; not a universal predicate"
+        },
+        {
+          "layer": "temporal_ru_xian",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 286,
+            "endLine": 290,
+            "sha256": "348a21af0226515462bbd424c0035e5b13569cbb9db6a81149b8ea88368c534e",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "貪狼入限吉兇訣\n北鬥貪狼入限來，若還入廟事和諧，科權仕路多成就，必主當年發橫財。\n貪狼主限四墓臨，更喜人生四墓生，若見火星多橫發，自然富貴冠鄉鄰。\n限至貪狼陷不良，只宜節欲息災傷，賭蕩風流去財寶，吉曜三方可免災。\n女限貪狼事不良，宜懷六甲免災殃，若無吉曜來相會，須知一命入黃泉。",
+          "natalMệnhUse": "Temporal only; excluded from natal claim operands"
+        }
+      ],
+      "directNatalSupport": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 279,
+        "endLine": 285,
+        "sha256": "b67295cdd6427963536a958206353a5b3278341f3084f3460d1e72a748502f42",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "unresolvedCrossLayerScope": "273 丙戊庚生寅申人 được giữ ở bảng dưới 子午, không tự chuyển dòng. 272/278 Hỏa/Linh và can có phạm vi khác; 四墓, 陀殺 và 武破廉貞同殺劫 chưa được formal hóa AND/OR. 286–290 chỉ 入限, không nhập vào Mệnh.",
+      "contextualPromotionJustified": true,
+      "justification": "Explicit 入男命 and 入女命 headings plus source-specific 守命/身命/居命 or 命主 wording directly establish natal context; full adjacent layers and adverse clauses are preserved separately. This is contextual documentation, not acceptance of every conditional meaning.",
+      "formulaApprovedByMapping": false
+    },
+    {
+      "cellId": "menh:cu_mon",
+      "previousClassification": "READABLE_BUT_SEMANTICALLY_INCOMPLETE",
+      "layers": [
+        {
+          "layer": "general_star_prose",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 291,
+            "endLine": 293,
+            "sha256": "bf4aa912deb56edee3c5f84064e6f11519dc49e9edcf8d03aa7bc98ee4289196",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "巨門\n巨門水，北鬥化暗，主是非。入廟身長肥胖敦厚清秀，不入廟五短瘦小，作事進退，多疑且多學少精，與人寡合，多是多非，奔波勞碌。 喜左右祿存六癸六辛生人，命坐子卯合局。六庚六丁生人，辰戌安命卻不富貴。 子午宮安命，丙戊生人孤寡夭折。六甲生人居卯宮雖入廟，與擎羊同度破局平常論。 身命居子午宮為石中隱玉格，更會科權祿，終身福厚，會羊陀火鈴化忌，若不夭折，男盜女娼。\n女命入廟，六癸六辛生人享福，陷地傷夫克子，丁人遇極淫，此星在女命多有瑕玷。",
+          "natalMệnhUse": "Separate source layer, not automatically inherited by every natal verse"
+        },
+        {
+          "layer": "branch_brightness_table",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 294,
+            "endLine": 299,
+            "sha256": "95af4d30ea4c4f5c84bd836049c02b5e1ef1643c63225fa828b163220ef28e62",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "子午宮旺地，丁己癸辛生人福厚，丙戊生人主困。\n卯酉宮入廟，與天機同度，乙辛己丙生人財官格，丁戊生人有成敗。\n寅申宮入廟，與太陽同度，庚癸辛生人財官格。\n巳亥旺宮單守，癸辛丙生人財官格。\n辰戌宮和平，癸辛生人主貴，丁生人困。\n丑未宮不得地，癸辛丙生人財官格。",
+          "natalMệnhUse": "Separate source layer, not automatically inherited by every natal verse"
+        },
+        {
+          "layer": "male_natal_menh",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 300,
+            "endLine": 303,
+            "sha256": "8220d4d9d743574ae0d8001f722d89c4e98f6f485642a7b0f93a66314667ed75",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "巨門入男命吉兇訣\n巨門子午二宮逢，局中得遇以為榮，三合化吉科權祿，官高極品衣紫袍。\n此星化暗不宜逢，更會殺星愈肆兇，唇齒有傷兼性猛，若然入廟可和平。\n巨門守命遇擎羊，火鈴逢之事不祥，為人性急多顛倒，百事茫茫亂主張。",
+          "natalMệnhUse": "Direct scoped historical natal verses; not a universal predicate"
+        },
+        {
+          "layer": "female_natal_menh",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 304,
+            "endLine": 306,
+            "sha256": "b7f3f9323ba98e32c7d6d20a0c6fb777c75450bdd32ecf26a690ad4f8f0cacac",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "巨門入女命吉兇訣\n巨門旺地多生吉，左右加臨壽更長，女人得此誠為貴，簾卷珍珠坐繡房。\n巨門命陷主淫娼，侍女偏房免災殃，相貌清奇多近寵，不然壽夭或兇亡。",
+          "natalMệnhUse": "Direct scoped historical natal verses; not a universal predicate"
+        },
+        {
+          "layer": "temporal_ru_xian",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 307,
+            "endLine": 310,
+            "sha256": "73b930d0071d4bf6e14c38c4224387491718cb6d24bcaac04e3fb9ffbdd58eaf",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "巨門入限吉兇訣\n巨門主限化權星，最喜求謀萬事成，雖有官災並口舌，逢兇化吉得安寧。\n巨門入限動人愁，若遇喪門事不周，士庶逢之多惹訟，居官失職有丁憂。\n巨門限陷最乖張，無事官非鬧一場，哭泣喪禍終不免，破財嘔氣受淒涼。",
+          "natalMệnhUse": "Temporal only; excluded from natal claim operands"
+        }
+      ],
+      "directNatalSupport": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 300,
+        "endLine": 306,
+        "sha256": "a212beda767699fe53d284570cb29e8ba4931c1a4f6edead381381deff8fab0c",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "unresolvedCrossLayerScope": "292 ghi 丙戊子午 bất lợi và bảng294 giữ 丁己癸辛/丙戊; không gộp thơ301 thành tốt vô điều kiện. 石中隱玉 ở văn xuôi là formation riêng, không chứng minh grade. 307–310 là 入限, không làm natal Hóa Quyền mặc định.",
+      "contextualPromotionJustified": true,
+      "justification": "Explicit 入男命 and 入女命 headings plus source-specific 守命/身命/居命 or 命主 wording directly establish natal context; full adjacent layers and adverse clauses are preserved separately. This is contextual documentation, not acceptance of every conditional meaning.",
+      "formulaApprovedByMapping": false
+    },
+    {
+      "cellId": "menh:thien_tuong",
+      "previousClassification": "READABLE_BUT_SEMANTICALLY_INCOMPLETE",
+      "layers": [
+        {
+          "layer": "general_star_prose",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 311,
+            "endLine": 313,
+            "sha256": "02621cb702e851bd472b84c28a81367f9a72f91c5511b5a3b9064929d311ee34",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "天相\n天相水，南鬥化印，為官祿主。為人相貌敦厚持重，清白好酒食，衣祿豐足。 紫府左右昌曲日月嘉會，財官雙美，位至三公。 與武破羊陀同行則為巧藝，更加火鈴巨機，則傷刑不善終，天相又能化廉貞之惡。\n女命入廟性溫和，衣祿遂心，僧道屯吉。",
+          "natalMệnhUse": "Separate source layer, not automatically inherited by every natal verse"
+        },
+        {
+          "layer": "branch_brightness_table",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 314,
+            "endLine": 319,
+            "sha256": "5510a8d9592459b4c684e853dd0a1e23736a8f306df5e9eaba4cfda5cb3dc60b",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "子午宮入廟，與廉貞同度，丁己癸甲生人財官格。\n卯酉宮陷地，乙辛生人吉。甲庚生人主困。\n辰戌宮得地，與紫微同度，財官格。\n丑宮入廟未宮得地，加吉星財官格。\n寅申宮入廟，與武曲同度，丁甲庚生人財官格。\n巳亥宮得地，丙戊壬生人為福。",
+          "natalMệnhUse": "Separate source layer, not automatically inherited by every natal verse"
+        },
+        {
+          "layer": "male_natal_menh",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 320,
+            "endLine": 323,
+            "sha256": "84267f2ec4f382d301458c02048249da939fe8ff1e8091e5c69d1921bc8f57fa",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "天相入男命吉兇訣\n天相星辰貴等倫，照守身命喜無垠，為官必主居元宰，三合相逢福不輕。\n天相吉星為命主，必定斯人多克己，財官祿主旺家資，權壓當時誰不美。\n天相之星武破同，羊陀火鈴更為兇，或作技術經商輩，若在空門享福隆。",
+          "natalMệnhUse": "Direct scoped historical natal verses; not a universal predicate"
+        },
+        {
+          "layer": "female_natal_menh",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 324,
+            "endLine": 326,
+            "sha256": "bad0bfde7df9ed4dd4f709458ef7e824393ee83f677fe882a97399049ccfcde4",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "天相入女命吉兇訣\n女人之命天相星，性格聰明百事寧，衣祿豐盈財帛足，旺夫貴子顯門庭。\n破軍七殺來相會，羊陀火鈴最所忌，孤刑克害六親無，只可偏房與侍婢。",
+          "natalMệnhUse": "Direct scoped historical natal verses; not a universal predicate"
+        },
+        {
+          "layer": "temporal_ru_xian",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 327,
+            "endLine": 330,
+            "sha256": "d93ac6a895e73ef72935c043f8875f7ebfadb0d32f4df13a3400b144578fbfdb",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "天相入限吉兇訣\n天相之星敢主財，照臨二限悉無災，動作謀為皆遂意，悠遊享福自然來。\n天相之星有幾般，三方不喜惡星纏，羊陀空劫重相會，口舌官災禍亦連。\n限臨天相遇擎羊，作禍興殃不可當，更有火鈴諸殺湊，須教一命入泉鄉。",
+          "natalMệnhUse": "Temporal only; excluded from natal claim operands"
+        }
+      ],
+      "directNatalSupport": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 320,
+        "endLine": 326,
+        "sha256": "d6e31b6683d0657810fdb88b50e7f1273f398a10955400dbfb49be27b97f0d61",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "unresolvedCrossLayerScope": "312 紫府左右昌曲日月嘉會 là prose, không tự áp hết vào thơ321–323. 三合, 照守 và 相會 không cùng một hình học. Dòng326 có 破軍 là tiếp thơ nữ Tướng, không phải locator cho Phá standalone. 327–330 là 入限.",
+      "contextualPromotionJustified": true,
+      "justification": "Explicit 入男命 and 入女命 headings plus source-specific 守命/身命/居命 or 命主 wording directly establish natal context; full adjacent layers and adverse clauses are preserved separately. This is contextual documentation, not acceptance of every conditional meaning.",
+      "formulaApprovedByMapping": false
+    },
+    {
+      "cellId": "menh:that_sat",
+      "previousClassification": "READABLE_BUT_SEMANTICALLY_INCOMPLETE",
+      "layers": [
+        {
+          "layer": "general_star_prose",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 348,
+            "endLine": 349,
+            "sha256": "33bb7016eb033142fadc6b750639b30ec86461677b39f36661eac4cbc2622a5f",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "七殺\n七殺火金，南鬥將星，遇帝為權，其余諸宮皆殺。為人目大性急，喜怒無常，作事進退沈吟。 廟旺有謀略，遇紫微掌生殺之權，武職最利。加左右昌曲魁鉞會合，位至極品。落空亡無威力。 遇兇曜於生鄉，定為屠宰，會刑囚傷克。 安命寅亥子午宮，丁己生人合局，不喜壬癸午戌生人，六丙六戊生人中平。 辰宮安命六庚生人吉利，羊陀火鈴沖會，又在陷地殘疾下局，雖富貴不耐久。 女人入廟加權祿，旺夫益子，陷地遇羊火，則以傷克下賤論。",
+          "natalMệnhUse": "Separate source layer, not automatically inherited by every natal verse"
+        },
+        {
+          "layer": "branch_brightness_table",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 350,
+            "endLine": 355,
+            "sha256": "65e15fd14d1a691cadfdf1ec0c1eb6c3edc5d2e5abe4e8c49452f9d542a492c6",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "子午宮旺地，丁己甲生人財官格。\n卯酉宮旺地，與武曲同度，乙辛生人福厚財官格。\n辰戌宮入廟，加吉星財官格。\n丑未宮入廟，與廉貞同度，加吉星財官格。\n寅申宮入廟，甲庚丁己生人財官格。\n巳亥宮和平，與紫微同度，丙戊壬生人財官格。",
+          "natalMệnhUse": "Separate source layer, not automatically inherited by every natal verse"
+        },
+        {
+          "layer": "male_natal_menh",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 356,
+            "endLine": 359,
+            "sha256": "9056f3081fba4c808b74c93544d196da62b27ad024a42d0d4f16aa1992113193",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "七殺入男命吉兇訣\n七殺寅申子午宮，四夷拱手服英雄，魁鉞左右文昌會，科祿名高食萬鍾。\n殺居陷地不堪言，兇禍猶如伴虎眠，若是殺強無製伏，少年惡死到黃泉。\n七殺居命落閑宮，巨宿羊陀更照沖，若不傷肢必損骨，空門僧道可興隆。",
+          "natalMệnhUse": "Direct scoped historical natal verses; not a universal predicate"
+        },
+        {
+          "layer": "female_natal_menh",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 360,
+            "endLine": 362,
+            "sha256": "77485cf6186db52ffa5b4fc89986fb3add515990f9e7d6d62ab2b040290843fa",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "七殺入女命吉兇訣\n女命愁逢七殺星，作事果斷又聰明，氣高誌大無男女，不免刑夫歷苦辛。\n七殺孤星貪宿逢，火陀湊合非為貴，女人得此性不良，只好偏房為使婢。",
+          "natalMệnhUse": "Direct scoped historical natal verses; not a universal predicate"
+        },
+        {
+          "layer": "temporal_ru_xian",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 363,
+            "endLine": 365,
+            "sha256": "8bf3c8190c827911a3383a43595677e476eabf5d425e6774af5a87fa039d8746",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "七殺入限吉兇訣\n二限雖然逢七殺，從容和緩家道發，對宮天府正來朝，仕宦逢之名顯達。\n七殺之星主啾唧，作事艱難俱有失，更加惡曜在限中，主有官災多病疾。",
+          "natalMệnhUse": "Temporal only; excluded from natal claim operands"
+        }
+      ],
+      "directNatalSupport": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 356,
+        "endLine": 362,
+        "sha256": "6ed3cf3960de5140f535ef8284b33259440ebdaabf1210078d65b3d0f5c47b0a",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "unresolvedCrossLayerScope": "349 遇帝/紫微, 落空亡, 生鄉/刑囚 và can/chi là prose điều kiện riêng; bảng350–355 không thay thế thơ357. 閑宮 không tự normalize thành hãm. 363–365 入限/對宮天府 không được dùng như ngoại lệ natal.",
+      "contextualPromotionJustified": true,
+      "justification": "Explicit 入男命 and 入女命 headings plus source-specific 守命/身命/居命 or 命主 wording directly establish natal context; full adjacent layers and adverse clauses are preserved separately. This is contextual documentation, not acceptance of every conditional meaning.",
+      "formulaApprovedByMapping": false
+    },
+    {
+      "cellId": "menh:pha_quan",
+      "previousClassification": "READABLE_BUT_SEMANTICALLY_INCOMPLETE",
+      "layers": [
+        {
+          "layer": "general_star_prose",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 366,
+            "endLine": 367,
+            "sha256": "d657ec5d12ab4417f25520dadfb5eec3e9cfbca6fee965314f9decc2843a392b",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "破軍\n破軍水，北鬥化耗星，主妻子、奴仆。體型五短背厚眉寬腰斜，性剛寡合，好爭強。棄祖發福，好博禽捕獵。 喜紫微有威權，天梁天府能製其惡，與文曲同度一生貧士，更入水鄉殘疾，雖富不久、夭折。 六癸甲生人，坐子午宮者位至三公。若丙戊寅生人命坐子午宮，則孤單殘疾，雖富貴不久、夭折。 丙戊生人，命坐辰戌丑未，與紫微同垣或對居，富貴不小。遇廉貞羊陀火鈴於陷宮，爭鬥疾病。僧道宜之",
+          "natalMệnhUse": "Separate source layer, not automatically inherited by every natal verse"
+        },
+        {
+          "layer": "branch_brightness_table",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 368,
+            "endLine": 374,
+            "sha256": "aa05bc2184c5aacd90caf99bb28330588534408889a8d81fd22626c6424622cb",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "子午入廟，陷地加殺則殘疾下賤淫欲。\n子午宮入廟，丁己癸生人福厚，丙戊生人主困。\n卯酉宮陷地與廉貞同度，乙辛癸生人利，甲庚丙生人不耐久。\n辰戌宮旺地，甲癸生人為福。\n丑未宮旺地與紫微同度，丙戊乙生人財官格。\n寅申宮得地，甲庚丁己生人財官格。\n巳亥宮與武曲同度，戊生人福厚。",
+          "natalMệnhUse": "Separate source layer, not automatically inherited by every natal verse"
+        },
+        {
+          "layer": "male_natal_menh",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 375,
+            "endLine": 379,
+            "sha256": "2bab562c5c44ec9960217bd53443181f40baadb8130324eb141f8cf7f83629d7",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "破軍入男命吉兇訣\n破軍七殺與貪狼，入廟英雄不可當，關羽命逢為上將，庶人富足置田莊。\n破軍子午會文昌，左右雙雙入廟廊，財帛豐盈多慷慨，祿官昭著佐君王。\n破軍一曜最難當，化祿科權喜異常，若還陷地仍加殺，破祖離宗出遠鄉。\n破軍不喜在身宮，廉貞火羊陀會兇，不見傷殘定壽夭，只宜僧道度平生。",
+          "natalMệnhUse": "Direct scoped historical natal verses; not a universal predicate"
+        },
+        {
+          "layer": "female_natal_menh",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 380,
+            "endLine": 382,
+            "sha256": "f744185baa067098fabb29e0faaa1de7ac366829df88309b0b74e81bf269b3a8",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "破軍入女命吉兇訣\n破軍子午為入廟，女命逢之福壽昌，性格有能偏出眾，旺夫益子姓名香。\n破軍女命不宜逢，擎羊加陷便為兇，克害良人非一次，須教悲哭度朝昏。",
+          "natalMệnhUse": "Direct scoped historical natal verses; not a universal predicate"
+        },
+        {
+          "layer": "temporal_ru_xian",
+          "source": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 383,
+            "endLine": 386,
+            "sha256": "a4689b59dde3141daf3c3695430653a6fac08701fbe31cd9061da159d587d8f0",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactRetainedText": "破軍入限吉兇訣\n破軍入限要推詳，廟地方知福祿昌，更遇文昌同魁鉞，限臨此地極風光。\n破軍入限細推詳，廟地無兇少損傷，殺湊破軍防破耗，更防妻子自身亡。\n破軍主限多濃血，失脫乖張不可說，更值女人主孝服，血光產難災殃節。",
+          "natalMệnhUse": "Temporal only; excluded from natal claim operands"
+        }
+      ],
+      "directNatalSupport": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 375,
+        "endLine": 382,
+        "sha256": "7d50610707ad717a4e5fed32fe0e9bf809bbe44364d4c8ae7d64efae4bf82dc0",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "unresolvedCrossLayerScope": "368 và369 đều 子午, giữ cả hai thay vì xóa lặp; 367 can/chi/cặp Vi đồng垣或對居 khác phạm vi thơ376. Câu nhắc Quan Vũ là minh họa lịch sử, không expert golden. Thân379 không biến thành Mệnh; 383–386 là 入限.",
+      "contextualPromotionJustified": true,
+      "justification": "Explicit 入男命 and 入女命 headings plus source-specific 守命/身命/居命 or 命主 wording directly establish natal context; full adjacent layers and adverse clauses are preserved separately. This is contextual documentation, not acceptance of every conditional meaning.",
+      "formulaApprovedByMapping": false
+    }
+  ],
+  "excluded": [
+    {
+      "cellId": "tai_bach:that_sat",
+      "classification": "COHOST_ONLY",
+      "evidenceSpans": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 635,
+          "endLine": 635,
+          "sha256": "d1e0b4b557ff6d2eda12f85511e3e0f036ab3c02ac8d59c2c8d9abad591edc17",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 639,
+          "endLine": 639,
+          "sha256": "65da744973db91ba81746ae5eca1d8a34585b9775ea909fecc3469aab6f33ad4",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 642,
+          "endLine": 642,
+          "sha256": "25702aa8c1d8fc690900971fc7251f910fee1d06ae5b34d5a5beda6c129368ee",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "reason": "All cited occurrences are cohost/continuation under other major-star hosts; no own entry in this full inspected palace section. Not evidence of absence in every book.",
+      "promoted": false
+    },
+    {
+      "cellId": "tat_ach:tham_lang",
+      "classification": "COHOST_ONLY",
+      "evidenceSpans": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 668,
+          "endLine": 668,
+          "sha256": "8c379bc78b9246d272678d735558f2636870108ff3e5a2114e7d460e1098e0b1",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 670,
+          "endLine": 670,
+          "sha256": "94c350c83d7c70166d8774884a8b923949c569307dca639b6135fa25b4cc0f3e",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "reason": "All cited occurrences are cohost/continuation under other major-star hosts; no own entry in this full inspected palace section. Not evidence of absence in every book.",
+      "promoted": false
+    },
+    {
+      "cellId": "dien_trach:that_sat",
+      "classification": "NO_STANDALONE_ENTRY_FOUND_IN_INSPECTED_SECTION",
+      "evidenceSpans": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 770,
+          "endLine": 770,
+          "sha256": "14c6eb24c6adb0c7c81822623525f17f52923cf7375a8c9d8bde0bc53c35c5b9",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 772,
+          "endLine": 772,
+          "sha256": "eb6ed8f4237ca9913a31ea0e7505dacd32aef30868a61d363d0c246f4ecc2c0a",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "reason": "All cited occurrences are cohost/continuation under other major-star hosts; no own entry in this full inspected palace section. Not evidence of absence in every book.",
+      "promoted": false
+    }
+  ]
+}
