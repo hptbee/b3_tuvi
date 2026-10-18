@@ -337,3 +337,15 @@ Read [final maturity](../knowledge/research/knowledge-first-batch-24/MATURITY_AS
 ## Research checkpoint — Batch 35
 
 [Packet](../knowledge/research/knowledge-first-batch-35/README.md): 185 records, 165/168 contextual, 3 locator-only. Printed-image verification remains unavailable under observed proxy denial; no source approval, independent-author increase or runtime/public permission change.
+
+## Research checkpoint — Batch 36
+
+[Packet](../knowledge/research/knowledge-first-batch-36/README.md): 185 records, 165/168 contextual, 3 locator-only. Printed-image verification remains unavailable under observed proxy denial; no source approval, independent-author increase or runtime/public permission change.
+
+## Post-Batch36 decision
+
+Retained-source recovery added fourteen contexts: all nine readable own palace entries and five explicit natal Mệnh layer dossiers. Current inventory is 185 records /165 contextual /3 locator-only. The three own-entry limitations remain Sát/Tài, Sát/Điền and Tham/Tật; no further promotion is justified by existing cohost material.
+
+The archive catalog/IIIF host was denied by the current proxy: zero images read, zero printed findings integrated, no source-registry change. All fourteen current claim approvals remain unchanged and withheld. Five scopes were screened against fifty entry criteria; no eligible new candidate or independently justified fixture design was produced.
+
+Recommend [future verified Vietnamese comparison](../knowledge/research/knowledge-first-batch-36/NEXT_DECISION.md) only after separate authorization and actual passage/edition verification, with the [translator-versus-commentator interface](../knowledge/research/knowledge-first-batch-36/VIETNAMESE_HANDOFF.md). Print re-verification also needs a permitted archive session, not repeated denied requests. See [exact blockers](../knowledge/research/knowledge-first-batch-36/SEMANTIC_BLOCKERS.md) and [maturity](../knowledge/research/knowledge-first-batch-36/MATURITY_ASSESSMENT.md). No automatic Batch37, Source Review, engineering pilot or public release.

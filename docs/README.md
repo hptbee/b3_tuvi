@@ -190,3 +190,7 @@ The 104 comparison objects remain distinct from the 41 historically authored-com
 ## Research checkpoint — Batch 35
 
 [Packet](knowledge/research/knowledge-first-batch-35/README.md): 185 records, 165/168 contextual, 3 locator-only. Printed-image verification remains unavailable under observed proxy denial; no source approval, independent-author increase or runtime/public permission change.
+
+## Research checkpoint — Batch 36
+
+[Packet](knowledge/research/knowledge-first-batch-36/README.md): 185 records, 165/168 contextual, 3 locator-only. Printed-image verification remains unavailable under observed proxy denial; no source approval, independent-author increase or runtime/public permission change.
