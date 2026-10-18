@@ -24,7 +24,13 @@ out.B = { counts: 'run supporting/counts.mjs (re-derives and exits non-zero on m
 
 const tm = J('temporal/TEMPORAL_MATRIX.json');
 const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
-out.C = { calculationRows: sum(tm.counts.calculation), interpretationRows: sum(tm.counts.interpretation), calculationByProfile: tm.counts.calculation, interpretationByProfile: tm.counts.interpretation, unsupportedClaims: (tm.unsupported || []).length, humanReviewRequests: hw('temporal/HUMAN_REVIEW_REQUESTS.md') };
+// recount from rows; compare with the stored totals
+const rowsOf = (k) => tm.rows.filter((x) => x.kind === k);
+const calcByProfile = tally(rowsOf('calculation'), (x) => x.profile), interpByProfile = tally(rowsOf('interpretation'), (x) => x.profile);
+const same = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
+out.C = { calculationRows: rowsOf('calculation').length, interpretationRows: rowsOf('interpretation').length, calculationByProfile: calcByProfile, interpretationByProfile: interpByProfile,
+  storedTotalsMatchRows: same(calcByProfile, tm.counts.calculation) && same(interpByProfile, tm.counts.interpretation) && sum(tm.counts.calculation) === rowsOf('calculation').length,
+  unsupportedClaims: (tm.unsupported || []).length, humanReviewRequests: hw('temporal/HUMAN_REVIEW_REQUESTS.md') };
 
 const sr = J('temporal/SOURCE_REVIEW_CANDIDATES.json');
 const cands = [...(sr.candidates || []), ...(sr.newCandidates || [])];

@@ -4,7 +4,8 @@
  "basis": {
   "A": "formation/README.md cross-domain table at 9c3200a",
   "B": "supporting/README.md final positions at 45e8659",
-  "C": "temporal/ at phase-2 commit (README, TEMPORAL_MATRIX TC-51, TI-32, NATAL §5, SOURCE_REVIEW_CANDIDATES)"
+  "C": "temporal/ at a18c982 (phase 2 plus Checkpoint 4 fixes)",
+  "audit": "Checkpoint 4 audit corrections applied to X-01, X-02 and X-17"
  },
  "rule": "No track position overwrites another. An unresolved disagreement stays unresolved. AGREED means the tracks agree on the source reading; it is not expert verification.",
  "items": [
@@ -13,7 +14,7 @@
    "topic": "四殺 roster",
    "formations": "49; exclusions of 01, 11, 19, 20, 34, 40, 43, 54",
    "positionA": "AGREE_WITH_B (roster); generic 殺 in 無殺 clauses STILL_DEPENDENT",
-   "positionB": "AGREED for the 卷五 notes; QUALIFIED elsewhere (T1 inconsistent; formulaV1 SAT has 7 members)",
+   "positionB": "AGREED for the 卷五 notes; QUALIFIED elsewhere (T1 inconsistent; formulaV1 SAT has 7 members; PROFILE_COMPATIBILITY knob \"四殺 roster\")",
    "positionC": "—",
    "witnesses": "Q WS3:302, WS1:247; M-AI D:23; T1 p.59 vs p.62/89",
    "state": "AGREED_SOURCE_PROFILE_CONFLICT",
@@ -24,8 +25,8 @@
    "topic": "天空 identity",
    "formations": "23, 31, 57, 63; 兩重華蓋 (17)",
    "positionA": "AGREE_WITH_B, conditional on HW3-B-02",
-   "positionB": "AGREED (placement): 全書 天空 = hour star = runtime Địa Không; Thiên Không (Thái Tuế + 1) is T1/iztro only",
-   "positionC": "combo_57 pack uses the hour-star reading, cites WS2 l.86–90; still subject to HW3-B-02",
+   "positionB": "AGREED (placement): 全書 天空 = hour star = runtime Địa Không; Thiên Không (Thái Tuế + 1) is T1/iztro only (Ming half pending HW3-B-02)",
+   "positionC": "The combo_57 pack uses the hour-star reading. It quotes WS2 l.88 as printed (逆向) and keeps 逆回 as the W1 AI variant; criterion 3 stays NOT_MET",
    "witnesses": "Q WS2 L86–90; M-AI K:60–63; W2:505–511; IZM 2504; runtime tuviRules.mjs:163, :226 (critic-B checked)",
    "state": "AGREED_PENDING_HUMAN",
    "next": "HW3-B-02 (Ming reading); HW3-B-09 (mapping policy)"
@@ -186,14 +187,14 @@
   },
   {
    "id": "X-17",
-   "topic": "Flowing-year keying of the 喪門 group, 斗君, 天德/月德",
+   "topic": "Keying of the 喪門 group, 斗君 and 天德/月德",
    "formations": "temporal",
    "positionA": "—",
-   "positionB": "全書 keys them to the flowing-year 太歲; runtime places them natally; T1 斗君 from the tiểu hạn palace",
-   "positionC": "AGREED: W1 frame 79 (AI) matches the Qing wording for 斗君 / 喪門 / 天德 / 月德 / 解神; 斗君 from the 流年太歲 palace (全書) vs the tiểu hạn palace (T1). 喪門 direction forward; count (one or two palaces) OPEN (HW3-C-04)",
-   "witnesses": "PROFILE_COMPATIBILITY knobs 17–19; W1 frame 79 (AI, Agent C); WS2 l.145–149",
-   "state": "AGREED_PROFILE_CONFLICT",
-   "next": "HW3-C-02 (frame-79 reading, 紅鸞 [喪/喜], not covered by B), HW3-C-04"
+   "positionB": "The 全書 keys 喪門/白虎/吊客/官符 and 斗君 to the flowing-year 太歲 (PROFILE_COMPATIBILITY knobs \"喪門/白虎/吊客/官符\" and \"斗君\"). T1 §8.35 and the runtime count Đẩu Quân from the natal Thái Tuế palace (tuviRules.mjs:224). 天德/月德 were decided separately (2026-10-14)",
+   "positionC": "W1 frame 79 (AI) matches the Qing wording for 斗君, 喪門, 天德/月德 and 解神. 喪門 direction forward is an interpretive hypothesis (TC-29, IH); the count of one or two palaces is OPEN (HW3-C-04)",
+   "witnesses": "WS2 l.141–149; W1 frame 79 (AI, temporal/w1_juan3_f79_C.txt); T1 §8.35 (p.16, text layer L520–523) and §10.4 (L702 ff., lưu nguyệt hạn, a separate rule); runtime tuviRules.mjs:224, :237–238; timeEngine.js:37–38; thienDuc.js:43–49",
+   "state": "QUALIFIED_PROFILE_CONFLICT",
+   "next": "Three 斗君 profiles: 全書 流年太歲 palace; T1 §8.35 natal Thái Tuế (= runtime); T1 §10.4 lưu nguyệt from the tiểu hạn palace (not a 斗君 rule). 天德/月德 are already placed both natally (tuviRules.mjs:237–238; 月德 from Tỵ) and by the viewed year (thienDuc.js; 月德 from Tý). HW3-C-02, HW3-C-04"
   },
   {
    "id": "X-18",
@@ -234,7 +235,7 @@
    "formations": "PS-A-03, 04, 13, 15, 18, 20, 21, 26, 27, 33, 34; SR-C-03..05",
    "positionA": "these specs cannot enter Source Review before human checks",
    "positionB": "—",
-   "positionC": "All 19 candidates BLOCKED. Criterion 2 is not MET anywhere; NOT_MET where the governing passage rests on W1 AI or has a rival passage. Only raise: combo_57 criterion 3, on the cited Qing rule WS2 l.86–90, not on agent agreement",
+   "positionC": "All 19 candidates BLOCKED. No criterion is MET anywhere; criteria 7 and 9 are NOT_MET for every candidate. No score is raised in wave 3: the one Phase-2 raise (combo_57 criterion 3) was reverted after the audit, because WS2 l.88 reads 逆向 and the 回 reading is W1 AI only (HW3-B-02).",
    "witnesses": "—",
    "state": "BLOCKED",
    "next": "human checks (HW-01, HW3-A/B/C), formal review decisions, criteria 7 and 9"
@@ -247,12 +248,13 @@
    "AGREED_PENDING_HUMAN": 2,
    "AGREED_AI_ONLY": 1,
    "AGREED": 1,
-   "AGREED_PROFILE_CONFLICT": 2,
+   "AGREED_PROFILE_CONFLICT": 1,
    "QUALIFIED_SINGLE_WITNESS": 1,
    "OPEN_HUMAN": 4,
    "OPEN": 4,
    "QUALIFIED_OPEN": 1,
    "AGREED_CORRECTION_TO_WAVE2": 1,
+   "QUALIFIED_PROFILE_CONFLICT": 1,
    "AGREED_UNSUPPORTED": 1,
    "QUALIFIED_PROFILE_DEPENDENT": 1,
    "BLOCKED": 1

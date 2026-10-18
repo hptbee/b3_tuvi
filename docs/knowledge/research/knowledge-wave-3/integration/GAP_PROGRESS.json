@@ -34,7 +34,7 @@
   ],
   "repoState": "branch claude/knowledge-wave-3-parallel at c47a50f plus the uncommitted integration files; read only"
  },
- "rule": "One label per gap for what wave 3 added to the gap's exact remaining question (wave-2 remainingQuestion; where that is \"none\", its nextAction; else the PR #83 question). RESOLVED only if attributable source evidence answers the exact question; AI-only W1 readings and agreement between AI agents never count. MATERIAL_EVIDENCE_GAIN = a new located passage, new witness reading or structural proof bearing directly on the question without answering it. NARROWED = candidate answers or scope reduced. HUMAN_VERIFICATION_REQUIRED / CODEX_HANDOFF = wave 3's only contribution is a new targeted human request or a concrete Codex proposal/spec for a question that is itself a human or engineering decision. STILL_OPEN = wave 3 added nothing to the exact question (also used for gaps with no open question since wave 2), whatever the wave-2 label was. Restated wave-2 evidence is not a gain. changedFromWave2 counts gaps whose wave3State is not STILL_OPEN (i.e. wave 3 contributed something); sameLabelAsWave2 counts literal label equality. Two fields: wave3Contribution is what wave 3 itself added to the exact remaining question (STILL_OPEN = nothing added); cumulativeState is that label when wave 3 added something, otherwise the wave-2 state mapped to the wave-3 label set (STANDARDIZED_WITHOUT_NEW_EVIDENCE and NOT_APPLICABLE keep their wave-2 names). A gap is RESOLVED only when its exact question is answered by attributable evidence; AI-only readings and agreement between agents never resolve a gap.",
+ "rule": "wave3Contribution records what wave 3 itself added to each gap's exact remaining question (STILL_OPEN = nothing added). wave2State is kept unchanged as the prior state; the two are reported as a pair, not merged, because the labels are not ordinal. A gap is RESOLVED only when its exact question is answered by attributable evidence; AI-only readings and agreement between agents never resolve a gap.",
  "gaps": [
   {
    "gapId": "FKA-MAJ-001",
@@ -44,8 +44,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "W1 卷之四 (冊2 frames 1–28) own entry still unread by a human (HQ-03); wave 3 did not touch the palace-by-star section.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "HUMAN_VERIFICATION_REQUIRED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-MAJ-002",
@@ -55,8 +54,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "As FKA-MAJ-001 (HQ-03).",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "HUMAN_VERIFICATION_REQUIRED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-MAJ-003",
@@ -66,8 +64,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "As FKA-MAJ-001 (HQ-03).",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "HUMAN_VERIFICATION_REQUIRED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-MAJ-004",
@@ -77,8 +74,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Printed pages or a human W1 reading for the 41 compared cells; wave 3 did not address the major-star palace cells.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "HUMAN_VERIFICATION_REQUIRED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-MAJ-005",
@@ -95,8 +91,7 @@
    ],
    "answered": "none. Wave 3 added exact-frame requests for further W1 regions (f76L 火鈴, f77R 天空地劫訣, f88R 祿權科忌 chart cells, f80R margins, new f79 transcription) but no human reading was made.",
    "remaining": "Human paleography of every cited W1 region, now including frames 76L, 77R, 79, 80R and 88R.",
-   "wave3Contribution": "HUMAN_VERIFICATION_REQUIRED",
-   "cumulativeState": "HUMAN_VERIFICATION_REQUIRED"
+   "wave3Contribution": "HUMAN_VERIFICATION_REQUIRED"
   },
   {
    "gapId": "FKA-MAJ-006",
@@ -106,8 +101,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Human reading of the W1 財帛 entry order and 天梁 wording.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "HUMAN_VERIFICATION_REQUIRED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-SUP-001",
@@ -122,8 +116,7 @@
    ],
    "answered": "none (policy). Wave 3 delivered a coverage-unit model (CH W3-X1) and 30 per-star identity/relation records, i.e. inputs for the index decision.",
    "remaining": "Codex/index owner decides whether B3 adopts a separate supporting-star index (H-S1, W3-X1); no CONTEXTUAL/COMPARED records exist until then.",
-   "wave3Contribution": "CODEX_HANDOFF",
-   "cumulativeState": "CODEX_HANDOFF"
+   "wave3Contribution": "CODEX_HANDOFF"
   },
   {
    "gapId": "FKA-SUP-002",
@@ -138,8 +131,7 @@
    ],
    "answered": "Partly the tracing sub-question: each runtime supporting-star mark is now traced per cell against 全書/T1/V1/H1 grades, and marks at structurally impossible branches are listed. No grade-scale gloss, no profile choice, no human HW-08 check.",
    "remaining": "Human HW-02/HW-08; a gloss of the grade scale; which profile B3 adopts; Codex relabel (W3-B1/CP-B1).",
-   "wave3Contribution": "MATERIAL_EVIDENCE_GAIN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "MATERIAL_EVIDENCE_GAIN"
   },
   {
    "gapId": "FKA-SUP-003",
@@ -149,8 +141,7 @@
    "wave3Evidence": [],
    "answered": "No open question since wave 2 (RESOLVED_BY_SOURCE_EVIDENCE). Wave 3 only restates the Lộc Tồn ±1 placement as shared by WS2 and the runtime (PROFILE_COMPATIBILITY knob 2).",
    "remaining": "none (Codex citation choice H-F4 unchanged).",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "RESOLVED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-02",
@@ -162,8 +153,7 @@
    ],
    "answered": "none",
    "remaining": "Catalog-name policy; Mệnh anchor vs Tài/Điền + Quyền/Lộc (WS3:307) undecided.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "NARROWED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-04",
@@ -173,8 +163,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "No favourable 殺破狼 格 found in any classical source; wave 3 only reproduced PR #86 36/144.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "NARROWED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-08",
@@ -186,8 +175,7 @@
    ],
    "answered": "none. Wave 3 adds only a structural fact (Nhật+Lương share a palace only at Mão/Dậu), which explains where a Mão reading could come from but is no classical basis.",
    "remaining": "Which palace/branch the Qing verse requires; any classical basis for Mão.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-10",
@@ -201,8 +189,7 @@
    ],
    "answered": "Only the day-birth part: no witness read defines day/night birth hours (TC-51), and the 六陽時/六陰時 split is ruled out as a substitute (it puts 子 among 陽 hours).",
    "remaining": "WS3:377 子 vs 陷子 (printed edition); stem conditions; a sourced or adopted day/night hour definition (HW3-C-11).",
-   "wave3Contribution": "NARROWED",
-   "cumulativeState": "NARROWED"
+   "wave3Contribution": "NARROWED"
   },
   {
    "gapId": "FKA-FOR-13",
@@ -214,8 +201,7 @@
    ],
    "answered": "none",
    "remaining": "火貴格 vs 貪火相逢: one entry or two; human check of the 一十四等訣 火貴格.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-14",
@@ -227,8 +213,7 @@
    ],
    "answered": "none",
    "remaining": "Engineering review of the runtime differences; human check of the W1 additions. No spec was produced for combo_14.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-15",
@@ -240,8 +225,7 @@
    ],
    "answered": "none new. Wave 3 repeats wave 2 (化 as a 三方 upgrade, WS1:663); the WS3:495 note ending is still unread.",
    "remaining": "Full WS3:495 note after 丙戊主男 (W1 主困); Hóa Lộc status beyond the wave-2 reading.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "NARROWED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-16",
@@ -251,8 +235,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Origin of the catalog name Tam Kỳ Gia Hội.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-17",
@@ -266,8 +249,7 @@
    ],
    "answered": "none. Wave 3 adds an exact-frame request with candidate readings (HW3-A-01) and structural facts (兩重天祿天馬 only at Mệnh Dần/Thân; 兩重華蓋 cannot co-occur with the split predicate).",
    "remaining": "Human check of W1 G:50/G:94; triều viên for the pair still unattested in a classical source; title-binding policy.",
-   "wave3Contribution": "HUMAN_VERIFICATION_REQUIRED",
-   "cumulativeState": "HUMAN_VERIFICATION_REQUIRED"
+   "wave3Contribution": "HUMAN_VERIFICATION_REQUIRED"
   },
   {
    "gapId": "FKA-FOR-20",
@@ -283,8 +265,7 @@
    ],
    "answered": "none. New: 雄宿朝垣 is located as the modern 108s/213 page title (so both 朝垣 and 朝元 are attested, in different layers); the 四殺 gloss of a parallel verse bears on 無殺 (inference); Mùi seat proven identical to 路上埋屍.",
    "remaining": "Catalog naming decision (product); whether E:53 無殺 takes the 四殺 gloss (HW3-A-02).",
-   "wave3Contribution": "MATERIAL_EVIDENCE_GAIN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "MATERIAL_EVIDENCE_GAIN"
   },
   {
    "gapId": "FKA-FOR-21",
@@ -299,8 +280,8 @@
    ],
    "answered": "none. Structural proof: Vũ at Thìn/Tuất is always alone with Tham opposite, so the formulaV1 soleMajor + Tham clauses add no condition; the formulation reduces to the 辰戌 meeting of the W1 鈴昌羅武 commentary (AI, wave 2). TI-32 states how the limit clause is tested.",
    "remaining": "Documented source of the 108s formulation; human check of W1 G f48 R; the limit pointer is profile-dependent.",
-   "wave3Contribution": "MATERIAL_EVIDENCE_GAIN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "NARROWED",
+   "leadAdjustment": "Lead adjustment after the Checkpoint 4 audit: a redundancy proof reduces the formulaV1 Thìn/Tuất clause to the W1 辰戌 meeting comment; it narrows, but does not answer, where the formulation comes from (was MATERIAL_EVIDENCE_GAIN)."
   },
   {
    "gapId": "FKA-FOR-22",
@@ -312,8 +293,7 @@
    ],
    "answered": "none",
    "remaining": "Title policy; per-clause referent of 刑 and 忌 (X-11 OPEN).",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "NARROWED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-23",
@@ -328,8 +308,7 @@
    ],
    "answered": "none. New located passage: the 全書 天空地劫訣 (Qing WS2 L86–90; Ming K:60–63, AI) places 天空 by birth hour = runtime Địa Không, so the W1 commentary 天空 has a placed referent. Pending HW3-B-02.",
    "remaining": "Human check of the W1 命裡逢空 commentary and of K:60–63; the runtime Mệnh/Thân split and added Địa Kiếp remain unattested.",
-   "wave3Contribution": "MATERIAL_EVIDENCE_GAIN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "MATERIAL_EVIDENCE_GAIN"
   },
   {
    "gapId": "FKA-FOR-24",
@@ -341,8 +320,7 @@
    ],
    "answered": "none",
    "remaining": "Printed-edition check of the WS3/IZ3 note; the equivalence point was already handled by PR #86.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-29",
@@ -357,8 +335,7 @@
    ],
    "answered": "none. Structural: catalog Thân is reachable (Tân years) but unattested; the 刑/天刑 layer is left unspecified; Codex proposal C-A6/W3-F6 lists Thân as a catalog condition with no witness.",
    "remaining": "Whether the WS1 刑/天刑 layer becomes a separate variant (modelling decision); Thân branch (catalog edit).",
-   "wave3Contribution": "CODEX_HANDOFF",
-   "cumulativeState": "CODEX_HANDOFF"
+   "wave3Contribution": "CODEX_HANDOFF"
   },
   {
    "gapId": "FKA-FOR-30",
@@ -375,8 +352,7 @@
    ],
    "answered": "none. New: three Ming 反背 notes compared (G:137, C:83, D:138; AI): L1 = T1/runtime hãm sets, L2 = Qing chart (太陽) + WS1 (太陰), L3 as joint placement allows only 日戌月辰. Structural proof that the formulaV1 default is unsatisfiable (0/144).",
    "remaining": "Which 反背 list governs (HW3-B-12, AI-only notes); meaning of 巨暗; Mệnh scope.",
-   "wave3Contribution": "MATERIAL_EVIDENCE_GAIN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "MATERIAL_EVIDENCE_GAIN"
   },
   {
    "gapId": "FKA-FOR-31",
@@ -388,8 +364,7 @@
    ],
    "answered": "none. Ming notes reading 半天折翅 as 劫空 both in 命 are AI-only and do not bear on rename/deprecate.",
    "remaining": "Rename or deprecate the catalog entry (product decision).",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "NARROWED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-35",
@@ -401,8 +376,7 @@
    ],
    "answered": "none",
    "remaining": "Editorial decision equating Thiên Ất Củng Mệnh with 坐貴向貴.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "NARROWED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-37",
@@ -412,8 +386,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "文科 = 文昌+化科 or a graphic variant of 文星; W1 美/矣.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-39",
@@ -423,8 +396,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Editorial title mapping to 梁居午位; stem grading 丁己癸.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "NARROWED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-40",
@@ -436,8 +408,7 @@
    ],
    "answered": "none",
    "remaining": "Source of 英星; stem conditions.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "NARROWED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-42",
@@ -447,8 +418,7 @@
    "wave3Evidence": [],
    "answered": "none new (adjacency proofs were already in wave 2).",
    "remaining": "Giao Trì undefined; 梁/武 readings vs other editions.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "NARROWED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-43",
@@ -458,8 +428,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Printed check of the 卷三 verse and W1 甲第登庸格 (HW-03); 不陷 pha-cách.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-44",
@@ -469,8 +438,8 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Quyền/Lộc on Tử Vi itself or anywhere in Mệnh; Hỏa unsupported (already known).",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "CODEX_HANDOFF",
+   "leadAdjustment": "Lead adjustment after the Checkpoint 4 audit: consistency with FKA-FOR-29: the unsupported runtime Hỏa condition is listed in W3-F6 / C-A6 (was STILL_OPEN)."
   },
   {
    "gapId": "FKA-FOR-45",
@@ -484,8 +453,7 @@
    ],
    "answered": "Candidate referents for 空亡 in a 全書 profile shrink: the 全書 places no year-based Thiên Không (B tiankong_year: T1/iztro only), so the candidates are hour-天空 (= Địa Không position), 截路 or 旬空 (WS3:7 class). Not decided for this clause.",
    "remaining": "Which of these 空亡 means in WS3:407; whether 日月 means either luminary; punctuation.",
-   "wave3Contribution": "NARROWED",
-   "cumulativeState": "NARROWED"
+   "wave3Contribution": "NARROWED"
   },
   {
    "gapId": "FKA-FOR-46",
@@ -495,8 +463,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "W1 諸星問答論 (冊1 13–38) still unread.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-47",
@@ -506,8 +473,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "巳宮酉逢 reading; polarity.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "NARROWED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-49",
@@ -521,8 +487,7 @@
    ],
    "answered": "none. Wave 3 frames the 陷 scope with quantifier/relation candidates (HW3-A-06, PS-A-36); the 四殺 roster agreement was already wave-2 evidence.",
    "remaining": "Scope of 陷 (Cự hãm vs outcome) by human reading.",
-   "wave3Contribution": "HUMAN_VERIFICATION_REQUIRED",
-   "cumulativeState": "HUMAN_VERIFICATION_REQUIRED"
+   "wave3Contribution": "HUMAN_VERIFICATION_REQUIRED"
   },
   {
    "gapId": "FKA-FOR-50",
@@ -534,8 +499,8 @@
    ],
    "answered": "none",
    "remaining": "Whether Hóa Kỵ / Kình Đà are conditions or grade modifiers.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "NARROWED"
+   "wave3Contribution": "CODEX_HANDOFF",
+   "leadAdjustment": "Lead adjustment after the Checkpoint 4 audit: consistency with FKA-FOR-29: the Kỵ/Kình/Đà condition-vs-grade question is listed in W3-F6 / C-A6 (was STILL_OPEN)."
   },
   {
    "gapId": "FKA-FOR-51",
@@ -545,8 +510,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Policy on recording an unattested formation.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "STILL_OPEN"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-52",
@@ -556,8 +520,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Rename or re-define (product).",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-53",
@@ -570,8 +533,7 @@
    ],
    "answered": "none. Wave 3 adjudicates 吉處藏凶 as the outcome clause of combo_25 resting on W1 C:75 (AI) and asks for the reading of 忌 (HW3-A-07).",
    "remaining": "Human reading of C:75; catalog condition change is a product decision.",
-   "wave3Contribution": "HUMAN_VERIFICATION_REQUIRED",
-   "cumulativeState": "HUMAN_VERIFICATION_REQUIRED"
+   "wave3Contribution": "HUMAN_VERIFICATION_REQUIRED"
   },
   {
    "gapId": "FKA-FOR-56",
@@ -583,8 +545,7 @@
    ],
    "answered": "none",
    "remaining": "文耗 reading; Tài Bạch unattested.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "NARROWED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-57",
@@ -599,8 +560,7 @@
    ],
    "answered": "none. New: the placement rule (Qing WS2 L86–90; Ming K AI) plus geometry shows a 劫空 flank is possible only for Mệnh 亥/巳, so the 卷五 example contradicts the book's own placement example. This explains the 亥/戌 anomaly without settling the reading.",
    "remaining": "Human reading of the example; whether the 三方遇權祿 exception is modelled (Codex).",
-   "wave3Contribution": "MATERIAL_EVIDENCE_GAIN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "MATERIAL_EVIDENCE_GAIN"
   },
   {
    "gapId": "FKA-FOR-58",
@@ -614,8 +574,7 @@
    ],
    "answered": "none. Three qualifier candidates (Hóa Kỵ; Lộc Tồn not 廟旺 with 吉; dark Mệnh) are listed; A:31 命嫌化忌 is added as a second W1 trigger locus (AI, same passage wave 2 read).",
    "remaining": "Human check of the W1 exemption; qualifier choice is policy (HW3-A-13).",
-   "wave3Contribution": "HUMAN_VERIFICATION_REQUIRED",
-   "cumulativeState": "HUMAN_VERIFICATION_REQUIRED"
+   "wave3Contribution": "HUMAN_VERIFICATION_REQUIRED"
   },
   {
    "gapId": "FKA-FOR-60",
@@ -625,8 +584,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Dậu option and catalog name (evidence unchanged from wave 2).",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "NARROWED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-61",
@@ -640,8 +598,7 @@
    ],
    "answered": "none. A profile-scoped spec proposal now carries the Bính/Đinh grade and the 夜生 condition (PS-A-42); TC-51 shows night birth cannot be evaluated from any witness read.",
    "remaining": "Codex modelling of the stem condition; night-birth definition (HW3-C-11) before the 夜生 clause can be modelled.",
-   "wave3Contribution": "CODEX_HANDOFF",
-   "cumulativeState": "CODEX_HANDOFF"
+   "wave3Contribution": "CODEX_HANDOFF"
   },
   {
    "gapId": "FKA-FOR-62",
@@ -651,8 +608,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "己/巳 and 梁同/梁月 need a printed edition.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-63",
@@ -666,8 +622,7 @@
    ],
    "answered": "none. New T1 locus p.53 (Thiên Không only) beside p.119 (Thiên + Địa Không) bears on the Không identity for the T1 profile; the 全書 天空 = hour star.",
    "remaining": "Which counting rule and which Không identity a profile adopts (school/policy choice).",
-   "wave3Contribution": "MATERIAL_EVIDENCE_GAIN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "MATERIAL_EVIDENCE_GAIN"
   },
   {
    "gapId": "FKA-FOR-PAGE",
@@ -677,8 +632,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Passage digests not recomputed; optional page-image check of T1.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "CODEX_HANDOFF"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-FOR-VAR",
@@ -688,8 +642,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Kim Dư Phù Giá not re-examined; CONFLICT decisions stay with Codex/human.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-MET-001",
@@ -703,8 +656,7 @@
    ],
    "answered": "none. Per-clause relation definitions (41 DEFINED, 15 PARTIAL, 3 UNDEFINED; 23 rest only on AI Ming readings) are new input for the mapping.",
    "remaining": "Codex maps runtime position labels to the standard relations per clause (H-03).",
-   "wave3Contribution": "CODEX_HANDOFF",
-   "cumulativeState": "CODEX_HANDOFF"
+   "wave3Contribution": "CODEX_HANDOFF"
   },
   {
    "gapId": "FKA-MET-002",
@@ -714,8 +666,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "An independent author on the same host/cohost/assistant relation (access blocked).",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "ACCESS_BLOCKED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-MET-003",
@@ -725,8 +676,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Human expert verification and release decision.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "HUMAN_VERIFICATION_REQUIRED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-MET-004",
@@ -736,8 +686,7 @@
    "wave3Evidence": [],
    "answered": "No open question since wave 2.",
    "remaining": "none",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "STANDARDIZED_WITHOUT_NEW_EVIDENCE"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-TMP-001",
@@ -751,8 +700,8 @@
    ],
    "answered": "none. Structural proof: stem and branch parity never disagree in a sexagenary year pillar, so the 陰陽 basis reduces to the year boundary (HW3-C-10). Start age, years per palace and the 童限 handover are confirmed absent from every 全書 witness read.",
    "remaining": "Start age; explicit years per palace; year boundary; 十五命宮 handover (HW3-C-06).",
-   "wave3Contribution": "MATERIAL_EVIDENCE_GAIN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "NARROWED",
+   "leadAdjustment": "Lead adjustment after the Checkpoint 4 audit: the stem/branch parity proof removes one open parameter (陰陽 basis reduces to the year boundary); start age, step and 童限 handover remain (was MATERIAL_EVIDENCE_GAIN)."
   },
   {
    "gapId": "FKA-TMP-002",
@@ -762,8 +711,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Human expert release judgement on the modern đại hạn profile.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "HUMAN_VERIFICATION_REQUIRED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-TMP-003",
@@ -773,8 +721,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Human expert release judgement (decadal stem/mutagen; TC-47 software only).",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "HUMAN_VERIFICATION_REQUIRED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-TMP-004",
@@ -784,8 +731,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Human expert release judgement on modern tiểu hạn.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "HUMAN_VERIFICATION_REQUIRED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-TMP-005",
@@ -795,8 +741,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Re-run the two-review source gate for T034.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "CODEX_HANDOFF"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-TMP-006",
@@ -812,8 +757,7 @@
    ],
    "answered": "none (AI-only). New witness reading: W1 冊1 frame 79 transcribed (AI) — 天德 wording = WS2 (天德星從酉上起子順數至流年太歲上); the 喪門 rule is stated as a rule (流年太歲前二位), and 前 is read as branch-forward from 卷三 usage (TC-29, inference). Count +1/+2 open; Lưu Lộc still two examples only.",
    "remaining": "Human check of frame 79 (HW3-C-02); 喪門 count convention (HW3-C-04); a stated 全書 ten-stem 流祿 rule.",
-   "wave3Contribution": "MATERIAL_EVIDENCE_GAIN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "MATERIAL_EVIDENCE_GAIN"
   },
   {
    "gapId": "FKA-TMP-007",
@@ -825,8 +769,7 @@
    ],
    "answered": "none. Frame 79 gives placement only; no interpretation text found.",
    "remaining": "Source text for 天德/月德 interpretation.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "STILL_OPEN"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-TMP-008",
@@ -839,8 +782,7 @@
    ],
    "answered": "none. Wave 3 confirms no explicit rule and no lưu 四化 in any witness.",
    "remaining": "Explicit 全書 流祿/流羊/流陀 rule; any school source for lưu 四化.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-DSP-B4D01",
@@ -850,8 +792,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Identified pages for both entries.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "ACCESS_BLOCKED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-DSP-B4D02",
@@ -861,8 +802,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Collate both full Phụ Mẫu paragraphs.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "ACCESS_BLOCKED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-DSP-B4D03",
@@ -875,8 +815,7 @@
    ],
    "answered": "none",
    "remaining": "Verse vs formation branches; T1 source table; HW-02; profile.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-DSP-B4D04",
@@ -886,8 +825,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Compare placements, age subject and adverse set in an identified edition.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "HUMAN_VERIFICATION_REQUIRED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-DSP-B4D05",
@@ -899,8 +837,7 @@
    ],
    "answered": "none. The 四殺 gloss (WS3:302, W1 D:23) was already wave-2 evidence; no edition-wide roster glossary found.",
    "remaining": "Edition-bound glossary for generic 吉星/四殺/空/耗 in the W2 palace text.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "NARROWED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-DSP-B4D06",
@@ -914,8 +851,7 @@
    ],
    "answered": "none. New: the 全書 placement verse identifies 天空 as the hour star (Địa Không position), and W1 G:17 (AI) names 空亡 apart from 地劫天空 in one note. 劫殺 is still unresolved; the W1 Tật leaf is still unread.",
    "remaining": "Edition glossary for 劫殺/空亡; human reading of the W1 疾厄 leaf; HW3-B-02.",
-   "wave3Contribution": "MATERIAL_EVIDENCE_GAIN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "MATERIAL_EVIDENCE_GAIN"
   },
   {
    "gapId": "FKA-DSP-B4D07",
@@ -925,8 +861,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Upstream editorial history of the eighteen 正曜 tip.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "ACCESS_BLOCKED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-DSP-B4D08",
@@ -938,8 +873,7 @@
    ],
    "answered": "none",
    "remaining": "T1 source table; W1C 酉/未 (AI); 辰戌 廟 vs 利益.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-DSP-B4D09",
@@ -949,8 +883,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Collate a whole identified page.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "HUMAN_VERIFICATION_REQUIRED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-DSP-B4D10",
@@ -960,8 +893,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Check a lawful identified page.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "HUMAN_VERIFICATION_REQUIRED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-DSP-B5D11",
@@ -971,8 +903,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Independent author for the method exception.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "ACCESS_BLOCKED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-DSP-B5D12",
@@ -982,8 +913,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Single edition with both passages and commentary.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "HUMAN_VERIFICATION_REQUIRED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-DSP-B5D13",
@@ -993,8 +923,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Lawful identified print page.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "HUMAN_VERIFICATION_REQUIRED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-DSP-B5D14",
@@ -1004,8 +933,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Identified commentary on compound inputs.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "HUMAN_VERIFICATION_REQUIRED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-DSP-B8D15",
@@ -1015,8 +943,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Identified print of entries 554/567 with scope gloss.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "ACCESS_BLOCKED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-DSP-B8D16",
@@ -1026,8 +953,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Identified page and gloss.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "ACCESS_BLOCKED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-DSP-B8D17",
@@ -1037,8 +963,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Identified page and commentary.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "ACCESS_BLOCKED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-DSP-B10D18",
@@ -1051,8 +976,7 @@
    ],
    "answered": "none",
    "remaining": "Ming 卷一 Q&A transcription; grade-term order; Q&A scope; human W1C check.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-DSP-B19D19",
@@ -1062,8 +986,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Identified edition/gloss for star prose and QA.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "ACCESS_BLOCKED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-DSP-B19D20",
@@ -1073,8 +996,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Identified printed entry, clause boundaries, hosts, relations.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "ACCESS_BLOCKED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-SRC-001",
@@ -1084,8 +1006,7 @@
    "wave3Evidence": [],
    "answered": "No open question since wave 2.",
    "remaining": "none",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "NOT_APPLICABLE"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-SRC-002",
@@ -1095,8 +1016,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Codex: W1 edition record in sources.json.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "CODEX_HANDOFF"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-SRC-003",
@@ -1106,8 +1026,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "V1 colophon (year) and registry record.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "CODEX_HANDOFF"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-SRC-004",
@@ -1120,8 +1039,7 @@
    ],
    "answered": "Partly: 卷三 frame 79, one of the listed unread W1 sections, is now AI-transcribed (not human-verified).",
    "remaining": "諸星問答論 冊1 13–38; 女命/補遺骨髓賦註解; 卷三 frames 75, 77L, 78, 89L–115; 卷六–七; human paleography; a second printed edition.",
-   "wave3Contribution": "MATERIAL_EVIDENCE_GAIN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "MATERIAL_EVIDENCE_GAIN"
   },
   {
    "gapId": "FKA-SRC-005",
@@ -1131,8 +1049,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "A paginated print of Hàm Số.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "ACCESS_BLOCKED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-SRC-006",
@@ -1142,8 +1059,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Readable text for Tổng Hợp, Nghiệm Lý, Wang Tingzhi.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "ACCESS_BLOCKED"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-SRC-007",
@@ -1153,8 +1069,7 @@
    "wave3Evidence": [],
    "answered": "No open question since wave 2.",
    "remaining": "none",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "NOT_APPLICABLE"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-TRM-001",
@@ -1167,8 +1082,7 @@
    ],
    "answered": "none new (刑/忌 per-clause glosses WS3:299, WS1:448 were wave-2 evidence).",
    "remaining": "Source of 英星; per-clause 刑/忌 mapping.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-TRM-002",
@@ -1178,8 +1092,7 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Runtime display-name choice (product).",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "STANDARDIZED_WITHOUT_NEW_EVIDENCE"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-TRM-003",
@@ -1192,8 +1105,8 @@
    ],
    "answered": "none. New per-clause relation records with governing locators (41 DEFINED); many rest on AI Ming readings only.",
    "remaining": "Mapping stays per clause; terms used wider than defined remain.",
-   "wave3Contribution": "MATERIAL_EVIDENCE_GAIN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "STILL_OPEN",
+   "leadAdjustment": "Lead adjustment after the Checkpoint 4 audit: per-clause relation records reorganise passages already located; under the rule this is not new evidence (was MATERIAL_EVIDENCE_GAIN)."
   },
   {
    "gapId": "FKA-TRM-004",
@@ -1205,8 +1118,7 @@
    ],
    "answered": "none",
    "remaining": "文耗 reading; Hung vs Huy; catalog renaming (product).",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "MATERIAL_EVIDENCE_GAIN"
+   "wave3Contribution": "STILL_OPEN"
   },
   {
    "gapId": "FKA-STR-001",
@@ -1216,31 +1128,69 @@
    "wave3Evidence": [],
    "answered": "none",
    "remaining": "Another T1 printing or the p.88 page image.",
-   "wave3Contribution": "STILL_OPEN",
-   "cumulativeState": "HUMAN_VERIFICATION_REQUIRED"
+   "wave3Contribution": "STILL_OPEN"
   }
  ],
  "counts": {
   "gaps": 94,
-  "byWave3Contribution": {
-   "STILL_OPEN": 71,
-   "HUMAN_VERIFICATION_REQUIRED": 5,
-   "CODEX_HANDOFF": 4,
-   "MATERIAL_EVIDENCE_GAIN": 12,
-   "NARROWED": 2
-  },
-  "gapsWithWave3Contribution": 23,
-  "byCumulativeState": {
-   "HUMAN_VERIFICATION_REQUIRED": 21,
-   "CODEX_HANDOFF": 8,
-   "MATERIAL_EVIDENCE_GAIN": 30,
-   "RESOLVED": 1,
-   "NARROWED": 16,
+  "byWave2State": {
+   "HUMAN_VERIFICATION_REQUIRED": 17,
+   "CODEX_HANDOFF": 6,
+   "MATERIAL_EVIDENCE_GAIN": 33,
+   "RESOLVED_BY_SOURCE_EVIDENCE": 1,
+   "PARTIALLY_NARROWED": 19,
    "STILL_OPEN": 2,
-   "ACCESS_BLOCKED": 12,
+   "ACCESS_OR_RIGHTS_BLOCKED": 12,
    "STANDARDIZED_WITHOUT_NEW_EVIDENCE": 2,
    "NOT_APPLICABLE": 2
   },
+  "byWave3Contribution": {
+   "STILL_OPEN": 70,
+   "HUMAN_VERIFICATION_REQUIRED": 5,
+   "CODEX_HANDOFF": 6,
+   "MATERIAL_EVIDENCE_GAIN": 9,
+   "NARROWED": 4
+  },
+  "gapsWithWave3Contribution": 24,
+  "crossTabWave2ByWave3": {
+   "HUMAN_VERIFICATION_REQUIRED": {
+    "STILL_OPEN": 16,
+    "HUMAN_VERIFICATION_REQUIRED": 1
+   },
+   "CODEX_HANDOFF": {
+    "CODEX_HANDOFF": 2,
+    "STILL_OPEN": 4
+   },
+   "MATERIAL_EVIDENCE_GAIN": {
+    "MATERIAL_EVIDENCE_GAIN": 6,
+    "STILL_OPEN": 18,
+    "NARROWED": 3,
+    "HUMAN_VERIFICATION_REQUIRED": 4,
+    "CODEX_HANDOFF": 2
+   },
+   "RESOLVED_BY_SOURCE_EVIDENCE": {
+    "STILL_OPEN": 1
+   },
+   "PARTIALLY_NARROWED": {
+    "STILL_OPEN": 13,
+    "CODEX_HANDOFF": 2,
+    "MATERIAL_EVIDENCE_GAIN": 3,
+    "NARROWED": 1
+   },
+   "STILL_OPEN": {
+    "STILL_OPEN": 2
+   },
+   "ACCESS_OR_RIGHTS_BLOCKED": {
+    "STILL_OPEN": 12
+   },
+   "STANDARDIZED_WITHOUT_NEW_EVIDENCE": {
+    "STILL_OPEN": 2
+   },
+   "NOT_APPLICABLE": {
+    "STILL_OPEN": 2
+   }
+  },
+  "leadAdjustments": 5,
   "byDomainWithContribution": {
    "major-star-palace": {
     "total": 6,
@@ -1252,7 +1202,7 @@
    },
    "formation": {
     "total": 41,
-    "withContribution": 14
+    "withContribution": 16
    },
    "interpretation-method": {
     "total": 4,
@@ -1272,7 +1222,7 @@
    },
    "terminology": {
     "total": 4,
-    "withContribution": 1
+    "withContribution": 0
    }
   }
  }

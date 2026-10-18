@@ -355,4 +355,3 @@ Every example is a PROPOSAL derived from the cited source rule by Agent C. No en
 - **Missing formal decisions:** decision for the 全書 relation
 - **Human-review blockers:** HW-03, HW-04
 - **Runtime prerequisites:** two-profile split; roster acceptance
-
