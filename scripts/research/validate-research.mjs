@@ -266,6 +266,27 @@ export function packetsToValidate(changedPaths, researchRoot = 'docs/knowledge/r
   return [...dirs].sort();
 }
 
+// A push that merges main imports checkpoint-bound packets already present on main. They are
+// historical only when the entire packet still matches that reachable main snapshot byte-for-byte.
+// Modified or extra files keep the packet eligible for execution; frozen checks always run above.
+export function partitionPacketChecks(packets, git, read = (p) => fs.readFileSync(p), list = (d) => {
+  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]);
+  return fs.existsSync(d) ? walk(d) : [];
+}) {
+  let main;
+  try { main = git.mergeBase('HEAD', 'refs/remotes/origin/main'); } catch { /* no reachable main snapshot */ }
+  const historical = [], current = [];
+  for (const dir of packets) {
+    const files = main ? git.lsTree(main, [dir]) : [];
+    const actual = list(dir);
+    const exact = files.length > 0 && files.length === actual.length &&
+      files.every((p) => actual.includes(p) && read(p).equals(git.show(main, p)));
+    (exact ? historical : current).push(dir);
+  }
+  return { historical, current, main: main ?? null };
+}
+
 export function packetCommands(dir, list = (d) => fs.readdirSync(d)) {
   if (!fs.existsSync(dir)) return [];
   const files = list(dir).sort();
@@ -345,13 +366,14 @@ export async function validateResearch({ env = process.env, git = makeGit(), run
   // Validators of research packets that are new relative to base (existing packets are frozen by hash).
   const changedPackets = packetsToValidate(range.paths, research);
   const newPackets = base ? changedPackets.filter((d) => git.lsTree(base, [d]).length === 0) : changedPackets;
+  const selection = partitionPacketChecks(newPackets, git);
   let ran = [];
   if (runPackets) {
-    const r = runPacketCommands(newPackets.flatMap((d) => packetCommands(d)));
+    const r = runPacketCommands(selection.current.flatMap((d) => packetCommands(d)));
     problems.push(...r.problems); ran = r.ran;
   }
 
-  const summary = { base: base ?? 'none (working-tree trust only)', frozenFiles: trustInfo.trust.size, records: loaded.length, comparisons: comparisons.length, changedPaths: range.paths.length, newPacketsValidated: newPackets, packetChecks: ran.length, policyChanges: changes, problems: problems.length };
+  const summary = { base: base ?? 'none (working-tree trust only)', frozenFiles: trustInfo.trust.size, records: loaded.length, comparisons: comparisons.length, changedPaths: range.paths.length, newPacketsValidated: selection.current, historicalPacketsFromMain: selection.historical, historicalMainSnapshot: selection.main, packetChecks: ran.length, policyChanges: changes, problems: problems.length };
   log(JSON.stringify(summary));
   if (env.GITHUB_STEP_SUMMARY) {
     const lines = ['### Knowledge Research integrity', `Base: \`${summary.base}\` · frozen files: ${summary.frozenFiles} · records: ${summary.records} · problems: ${summary.problems}`];

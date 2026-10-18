@@ -67,7 +67,7 @@ node scripts/research/replay-checkpoint.mjs docs/knowledge/research/knowledge-fi
   - Recommended: branch protection on `main` and a CODEOWNERS entry for `scripts/research/**`, `.github/**` and `docs/knowledge/interpretation-*`. These are repository settings and were not changed here.
 - `policyChanges` and `frozenOverrides` are declarations visible in the diff and the step summary. They are not cryptographic authorization.
 
-Tests (`node --test scripts/research/validate-research.test.mjs`, 23 cases) cover:
+Tests (`node --test scripts/research/validate-research.test.mjs`, 24 cases) cover:
 - the real tree against the real base;
 - base-only trust (new `evidence.json` attack); unparseable base evidence; manifest additions, rewrites and removals; scope enforcement and coverage;
 - historical modification, deletion and CRLF tolerance;
@@ -76,3 +76,13 @@ Tests (`node --test scripts/research/validate-research.test.mjs`, 23 cases) cove
 - stale index, rollback and refresh-tool pin;
 - records, comparisons, claims, decisions and spans;
 - research-only versus code-only selection; packet tests running with their validator; failure propagation.
+
+### Pushes that integrate main
+
+A merge push can import research packets absent from the feature branch's previous HEAD.
+Their checkpoint-bound validators must not run against a newer canonical index. Research CI
+recognizes them as historical only when every file, including the complete path set, exactly
+matches the reachable merge-base with `origin/main`. Added, removed or modified files retain
+normal packet execution. The JSON summary lists `historicalPacketsFromMain` and the exact
+`historicalMainSnapshot`; these are not reported as executed tests. Base-anchored hashes,
+canonical-index checks, claim pins and all other integrity gates continue to run.

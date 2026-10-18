@@ -8,7 +8,7 @@ import path from 'node:path';
 import {
   validateResearch, checkFrozen, checkManifestChanges, checkScopeCoverage, trustFromBase, resolvePolicy, resolveRange,
   checkOverrides, applyOverrides, checkIndex, checkRefreshPin, checkRecords, checkComparisonEndpoints, checkClaims,
-  packetsToValidate, packetCommands, runPacketCommands, fileHashes, bufferHashes,
+  packetsToValidate, partitionPacketChecks, packetCommands, runPacketCommands, fileHashes, bufferHashes,
 } from './validate-research.mjs';
 import { buildIndex } from '../../docs/knowledge/research/knowledge-first-batch-35/refresh-index.mjs';
 import { checkEmbeddedSpans } from '../../docs/knowledge/research/knowledge-first-batch-18/validate.mjs';
@@ -217,4 +217,17 @@ test('a packet validator runs together with its own tests, and a failure propaga
   const r = runPacketCommands([['node', ['x/validate.mjs']], ['node', ['--test', 'x/a.test.mjs']]], (c, a) => { if (a[0] === '--test') { const e = new Error('fail'); e.stderr = 'not ok 1'; throw e; } });
   assert.equal(r.problems.length, 1);
   assert.ok(r.problems[0].includes('not ok 1'));
+});
+
+
+test('merged main packets are historical only with an exact complete snapshot; modifications still run', () => {
+  const packet = `${R}/imported`, file = `${packet}/validate.mjs`;
+  const git = { mergeBase: () => 'a'.repeat(40), lsTree: () => [file], show: () => Buffer.from('original') };
+  const select = (read, list) => partitionPacketChecks([packet], git, read, list);
+  assert.deepEqual(select(() => Buffer.from('original'), () => [file]).historical, [packet]);
+  assert.deepEqual(select(() => Buffer.from('modified'), () => [file]).current, [packet]);
+  assert.deepEqual(select(() => Buffer.from('original'), () => [file, `${packet}/extra.mjs`]).current, [packet]);
+  assert.deepEqual(select(() => Buffer.from('original'), () => []).current, [packet]);
+  assert.deepEqual(partitionPacketChecks([packet], { ...git, lsTree: () => [] }, () => Buffer.from('original'), () => [file]).current, [packet]);
+  assert.deepEqual(partitionPacketChecks([packet], { ...git, mergeBase: () => { throw new Error('missing main'); } }, () => Buffer.from('original'), () => [file]).current, [packet]);
 });
