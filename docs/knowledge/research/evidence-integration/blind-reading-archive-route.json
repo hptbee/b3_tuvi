@@ -1,0 +1,128 @@
+{
+ "reader": "Separate AI subagent (Claude), blind: no repository files, no editions, no prior transcriptions, no web pages beyond image downloads",
+ "route": "archive.org 20260506_20260506_1217 (derivative of the NAJ digitization; same physical copy)",
+ "observedAt": "2026-10-18",
+ "humanReader": false,
+ "leafHashes": {
+  "n133": "eeedc6bd072f2f14270f5bff8b530044245c6e3879b8d946a890e5ef913f548b",
+  "n134": "ff313c1d2e7551b9016cd674f62d8eafe6d93785bb084005cf4622580943c3d0",
+  "n140": "2054faec09a3df0ae0a9431f1f8bec203af87df2084c1f5baffefc1a1433f04c",
+  "n147": "466f6d8b587b76a6b1f9cd019290ece7585d9f45fbaca4de050a2381fd2a0d0a",
+  "n150": "0820e862b25d74b60ad86a96d699bfa2f176710dd217882f3535db274579329f",
+  "n151": "e5099bc026d0f0b6e06a1faee7ddd1036cd0a6430d77bdd0d522fabd4a127608",
+  "n152": "6023d996f9de38dfcabfe96113bffad242c28120bf8d8560025dc0372d4b6671",
+  "n153": "743e6a441936a8ff9d5e1caf4c94e5d37333838b6b57184f02ab6a86b9b1dd31",
+  "n18": "5417d7d721991347e220ee541332a97911e901a6fca8423b8a54bfd6fe3b0db2",
+  "n19": "8175d4dd2a1082935079ec3147aadc5b409f945739952b9a186229f1f4bb7931",
+  "n94": "a30a0228b33aac7b6c1e72397e290d8f9c409f1bca4b95a5b57d56e75af12c8c",
+  "n95": "74d07d82815783e5fe659dbf9aecd01ade6d7f7644bcc12d8f1264a74bc2bf46"
+ },
+ "readings": [
+  {
+   "case": "C01",
+   "leaf": "n147",
+   "folios": "十七 / 十八 (卷之四), consecutive",
+   "text": "天同入廟文武皆宜無羊陀火鈴吉巨門同先小後[太?]太陰 // 同加權祿吉美天梁同權貴太陰同陷宮[胥?]吏論",
+   "uncertain": [
+    "後太/大",
+    "胥 variant form"
+   ]
+  },
+  {
+   "case": "C02",
+   "leaf": "n147",
+   "text": "天機入廟權貴會文曲為良不見羊陀火鈴方宜天梁同文武之材太陰同名振邊夷陷宮退官失職吏員立脚"
+  },
+  {
+   "case": "C03",
+   "leaf": "n133",
+   "folios": "right not visible / 四 (卷之四)",
+   "text": "天府相生寵愛夫主貴見羊陀火鈴空刼遲娶免刑紫微同 // 諧老",
+   "continuation": "left col 1 continues the 天府 entry"
+  },
+  {
+   "case": "C06a",
+   "leaf": "n133-n134",
+   "folios": "4a / 4b-5a",
+   "text": "(n133 left last col) 天相貌美賢淑夫宜年長親上成親紫微同諧老武曲少和 // (n134 right col 1) 廉貞同入廟免刑加羊陀火鈴空刼也尅",
+   "note": "reader could not decide from layout alone whether the n134 column continues 天相; page turn intervenes"
+  },
+  {
+   "case": "C06b",
+   "leaf": "n134",
+   "text": "天梁妻宜大美容天同〻〻氣天机招美淑加羊陀火鈴空刼 / 終不和順",
+   "uncertain": [],
+   "integratorNotes": [
+    "two repetition marks after 天同 (earlier passes read one)"
+   ]
+  },
+  {
+   "case": "C04b",
+   "leaf": "n18-n19",
+   "folios": "十五 / 十六 (label read 卷之二 faint)",
+   "text": "…遇左右昌梁貴顯喜壬乙生人巳亥得地不宜六庚生人 // 居[酉?]地終身不守會四殺居巳亥為陷殘疾孤尅…",
+   "uncertain": [
+    "酉 partly cut at image edge; alternative 巳"
+   ],
+   "integratorNotes": [
+    "The archive.org leaf is cropped at this column. The PR #81 blind pass on the uncropped NAJ region (R04) read 酉 with medium-high confidence."
+   ]
+  },
+  {
+   "case": "C04a",
+   "leaf": "n94-n95",
+   "folios": "二十三 / 二十四 (label read 卷之二 faint)",
+   "text": "天同水南斗化福為福德主天同入廟肥滿清明仁慈耿直 / 與天梁左右[星?][魁?]會[丙?]生人於巳亥酉宮安命財官雙美福 // 非小可未宮次之午陷丁生人宜之若在亥地庚生人下 / 局[更?]使羊陀鈴忌冲合則孤單破相目疾",
+   "uncertain": [
+    "左右[星?][魁?]會: 口/日 over 土/王 then a 鬼-like glyph; possibly one compressed glyph or 昌魁",
+    "丙 faint (內 possible)",
+    "[更?] resembles 勇/甬"
+   ],
+   "integratorNotes": [
+    "W2 reads 與天梁左右嘉會丙生人",
+    "the PR #81 blind pass (R-BL1) read the verb as 便; this pass reads 使"
+   ]
+  },
+  {
+   "case": "S1",
+   "leaf": "n140",
+   "text": "天機[襁?][褓?]多災陷地頭面破相巨門同血氣疾天梁同下部 / 疾太陰同瘡災加羊火陷宮有目疾四肢無力",
+   "uncertain": [
+    "襁褓: radical 礻/衤-like; first glyph also resembles 稀 at low resolution"
+   ],
+   "integratorNotes": [
+    "Batch 6 S140 reads 繈褓"
+   ]
+  },
+  {
+   "case": "C06c",
+   "leaf": "n150",
+   "folios": "二十 / 二十一",
+   "text": "天機退祖新創置巨門同在卯宮有田園在酉宮不守祖業 / 先大後小天梁同有置晚年冨太陰同自置旺相"
+  },
+  {
+   "case": "C05",
+   "leaf": "n151",
+   "folios": "二十一 / 二十二",
+   "text": "貪狼陷退祖一世田少廟旺有祖業也去中末自有置廉貞 / 同無分紫微同有祖業武曲同晚置見火鈴星守祖業有 / 自創但恐火焚屋宅"
+  },
+  {
+   "case": "X1/C06d/S2",
+   "leaf": "n152",
+   "folios": "二十二 / 二十三",
+   "text": "紫微福厚享福安樂府相同終身獲吉破軍同勞心費力不 / 安加羊陀火鈴空刼福薄天府同享福終身 || 天機先勞後逸巨門勞力欠安天梁同享福太陰同主快樂 / 加羊陀火鈴空刼奔走不得寧靜 || 天同快樂有福有壽巨門同多憂少喜太陰同享福天梁同 / 清閑快樂"
+  },
+  {
+   "case": "C06d reciprocal",
+   "leaf": "n153",
+   "folios": "二十三 / 二十四",
+   "text": "巨門勞力不安太陽同有憂有喜天机同心忙不安天同同 / 享福加羊陀火鈴空刼多憂"
+  }
+ ],
+ "juanLabelDisagreement": {
+  "blindReader": "卷之二 (faint) on n18, n19, n94, n95",
+  "claudeNAJCrop": "卷之一 (冊1 f.19 left strip) and 卷之三 (冊1 f.96 right strip)",
+  "supportingStructure": "目錄: 星垣問答論 in 卷一; per-star prose before 論命宮訣 in 卷三",
+  "status": "label glyph reader-disputed; juan assignment supported by 目錄"
+ }
+}

@@ -93,6 +93,15 @@ npm run docs:links:test
 
 Details: [DOC_LINK_CHECKER.md](engineering/DOC_LINK_CHECKER.md). CI runs tests + link scan on every push and pull request.
 
+## Knowledge Research integrity (CI)
+
+```bash
+node --test scripts/research/validate-research.test.mjs
+node scripts/research/validate-research.mjs
+```
+
+Base-anchored checks for frozen history, CI policy, canonical index, records, comparisons, dispositions, approved-claim pins and new research packets. They run in the `research` CI job on every push and pull request. Details: [scripts/research/README.md](../scripts/research/README.md).
+
 ## Knowledge-First Batch 13 checkpoint
 
 [Source identity/conflict audit](knowledge/research/knowledge-first-batch-13/README.md) preserves85records/65contextual cells and18open dispositions. NDL SRU blocked before origin; no new original edition or independent witness. Continue bounded standalone contexts in Batch14; no source approval or runtime changes.
@@ -194,3 +203,7 @@ The 104 comparison objects remain distinct from the 41 historically authored-com
 ## Research checkpoint — Batch 36
 
 [Packet](knowledge/research/knowledge-first-batch-36/README.md): 185 records, 165/168 contextual, 3 locator-only. Printed-image verification remains unavailable under observed proxy denial; no source approval, independent-author increase or runtime/public permission change.
+
+## Research checkpoint — Evidence integration (sequence 37)
+
+[Packet](knowledge/research/evidence-integration/README.md): 185 records, 165/168 contextual, 3 locator-only (unchanged). The custody of the Ming print 内閣文庫 子060-0001 was verified directly (catalogue plus 33 re-acquired images). Batch 6's archive.org witness is the same copy and, by AI visual comparison, the same digitization. Vietnamese sources were re-verified, structural placement constraints proven, and 20 dispositions carried forward open. No claim, registry, runtime or public permission change.

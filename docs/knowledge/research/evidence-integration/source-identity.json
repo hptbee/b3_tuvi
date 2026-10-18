@@ -1,0 +1,169 @@
+{
+ "purpose": "Research-only identity reconciliation. Not a registry entry, not a source approval, not a runtime profile.",
+ "observedAt": "2026-10-18",
+ "work": {
+  "registrySourceId": "ziwei-quanshu-tradition"
+ },
+ "edition": {
+  "title": "新鋟希夷陳先生紫微斗數全書",
+  "juan": 7,
+  "creditsOnTitleLeaf": [
+   "江西負鼎子潘希尹補輯",
+   "閩關西後裔楊一宇忝閱 (Batch 6 reads 恭閱)",
+   "書林葆和堂葉□□梓行 (Claude PR #78 marks two unread glyphs; Batch 6 reads 書林葆和堂葉梓行 with no lacuna)"
+  ],
+  "catalogueDating": "刊本:明",
+  "printYear": null,
+  "printYearVerified": false
+ },
+ "physicalCopy": {
+  "holder": "National Archives of Japan (国立公文書館)",
+  "collection": "内閣文庫 漢書 子の部",
+  "callNumber": "子060-0001",
+  "volumes": 2,
+  "formerOwner": "紅葉山文庫",
+  "catalogueNames": "選者:陳搏（宋） / 補訂者:潘希尹（明）",
+  "catalogueUrl": "https://www.digital.archives.go.jp/file/1078787",
+  "catalogueVerifiedDirectly": true,
+  "catalogueMetadataLicence": "CC0 (metadata only)",
+  "coverSlip": "内閣文庫 番號 漢15856, 冊數 2(2), 函號 子60 1",
+  "imageReuseTermsChecked": false,
+  "coverSlipComparison": "NAJ 冊2 cover slip (漢15856, 2(2), 子60 1) read in this run; Batch 6 recorded \"子60–1 / 15856\" on the 冊1 cover leaf n0. The two volumes carry matching slips."
+ },
+ "digitalRoutes": [
+  {
+   "routeId": "NAJ-IIIF",
+   "kind": "institutional_digitization",
+   "viewerItems": {
+    "冊1": "https://www.digital.archives.go.jp/img/4468520",
+    "冊2": "https://www.digital.archives.go.jp/img/4469314"
+   },
+   "frames": {
+    "冊1": 129,
+    "冊2": 137
+   },
+   "regionsReacquiredThisRun": 33,
+   "regionsHashIdentical": 33,
+   "evidence": "naj-region-reacquisition.json",
+   "aliases": [
+    "W1 (Claude PR #78/#81)"
+   ]
+  },
+  {
+   "routeId": "IA-20260506_20260506_1217",
+   "kind": "derivative_reupload_of_same_digitization",
+   "url": "https://archive.org/details/20260506_20260506_1217",
+   "uploadedAt": "2026-05-06",
+   "pdfBytes": 853249683,
+   "existingProvisionalWitnessId": "quanshu-naikaku-ia-20260506-1217",
+   "existingEvidence": "docs/knowledge/research/knowledge-first-batch-6/scan-collation.json",
+   "leavesRehashedThisRun": {
+    "n0": "d48a61a316d7a3cb31995f1e689731f75b871f6a49e12aa9d1f94e725d7daa2d",
+    "n140": "2054faec09a3df0ae0a9431f1f8bec203af87df2084c1f5baffefc1a1433f04c",
+    "n147": "466f6d8b587b76a6b1f9cd019290ece7585d9f45fbaca4de050a2381fd2a0d0a",
+    "n129": "fa566a76e786db96b8c9b5e405803cb9f1e4ebf1f5d9c698f1dc3def87211bc7 (not in Batch 6)"
+   },
+   "hashesEqualBatch6": true,
+   "leafMapping": "n<=128 -> 冊1 frame n+1; n>=129 -> 冊2 frame n-128 (checked: n0, n18-19, n94-95, n129, n140, n147, n150-153)",
+   "sameCaptureEvidence": "Observed by AI visual comparison (no pixel-level check): n129 shows the same Kodak grey scale and X-Rite ColorChecker as NAJ 冊2 frame 1; text leaves (n147) show the same ink breaks and stains as NAJ frames, cropped.",
+   "probableChain": "NAJ digitization -> 書格 (shuge.org) PDF (813M) -> archive.org upload (inferred from title string and size; not proven)",
+   "leavesHashEqualToBatch6": {
+    "n0": true,
+    "n140": true,
+    "n147": true,
+    "n95": "via blind reader R-BL2",
+    "n150": "via blind reader R-BL2"
+   },
+   "uploaderTitleNote": "The PDF title string \"明代南陽堂刊本\" comes from the uploader and is unauthenticated; the title leaf reads 葆和堂."
+  }
+ ],
+ "independenceDecision": {
+  "physicalWitnesses": 1,
+  "countAsIndependentOfEachOther": false,
+  "keepHistoricalIds": true
+ },
+ "supersessions": [
+  {
+   "id": "EI-SUP-01",
+   "targets": [
+    {
+     "path": "docs/knowledge/research/independent-source-research-claude/README.md",
+     "quote": "No earlier B3 packet used it"
+    }
+   ],
+   "correction": "Batch 6 used the same copy (archive.org route). PR #78 added the institutional custody route and new transcriptions only.",
+   "firstCorrectedIn": "docs/knowledge/research/vietnamese-source-verification/HANDOFF_TO_CODEX.md"
+  },
+  {
+   "id": "EI-SUP-02",
+   "targets": [
+    {
+     "path": "docs/knowledge/research/independent-source-research-claude/README.md",
+     "quote": "會文曲為良不見羊陀火鈴方宜"
+    },
+    {
+     "path": "docs/knowledge/research/independent-source-research-claude/QUAN_743_ANALYSIS.md",
+     "quote": "為良**不見**羊陀火鈴方宜"
+    }
+   ],
+   "correction": "First observed in Batch 6 S147 (KRB6-QL-CO-SCAN). Count once.",
+   "firstCorrectedIn": "docs/knowledge/research/vietnamese-source-verification/HANDOFF_TO_CODEX.md"
+  },
+  {
+   "id": "EI-SUP-03",
+   "targets": [
+    {
+     "path": "docs/knowledge/research/independent-source-research-claude/EVIDENCE_GAIN.md",
+     "quote": "B3 had no identified printed witness before this"
+    },
+    {
+     "path": "docs/knowledge/research/independent-source-research-claude/EVIDENCE_GAIN.md",
+     "quote": "**NEW_INDEPENDENT_EVIDENCE.**"
+    }
+   ],
+   "correction": "Batch 6 had identified the title leaf. PR #78 was the first to verify institutional custody (re-confirmed here). The NEW_INDEPENDENT_EVIDENCE label is re-classed in CORRECTED_EVIDENCE_GAIN.md: 0 new physical witnesses.",
+   "firstCorrectedIn": "docs/knowledge/research/vietnamese-source-verification/HANDOFF_TO_CODEX.md"
+  },
+  {
+   "id": "EI-SUP-04",
+   "targets": [
+    {
+     "path": "docs/knowledge/research/independent-source-research-claude/DONG_BRANCH_VARIANT.md",
+     "quote": "**更使**"
+    }
+   ],
+   "correction": "使/便 unresolved, not 遇: the PR #81 blind pass read 便 and this run's blind pass read 使.",
+   "firstCorrectedIn": "docs/knowledge/research/vietnamese-source-verification/VALIDATION.md"
+  },
+  {
+   "id": "EI-SUP-05",
+   "targets": [
+    {
+     "path": "docs/knowledge/research/vietnamese-source-verification/CONFIGURATION_DECISIONS.md",
+     "quote": "bệnh khí huyết"
+    },
+    {
+     "path": "docs/knowledge/research/vietnamese-source-verification/ACTUALLY_READ_SOURCES.md",
+     "quote": "bệnh khí huyết"
+    },
+    {
+     "path": "docs/knowledge/research/vietnamese-source-verification/CHINESE_VIETNAMESE_COLLATION.md",
+     "quote": "có nhiều nhà đất"
+    }
+   ],
+   "correction": "Printed forms are \"khi huyết\" (T1 p.183) and \"nhà đát\" (H1). See vietnamese-quote-audit.json.",
+   "firstCorrectedIn": "this packet"
+  }
+ ],
+ "historicalPacketsEdited": false,
+ "newInThisRun": [
+  "NAJ catalogue record read directly",
+  "33/33 NAJ regions re-acquired with identical hashes",
+  "archive.org route observed to be the same digitization (grey-scale card), not only the same copy",
+  "Batch 6 leaf hashes reproduced (n0, n140, n147; plus n95, n150 via R-BL2)",
+  "second blind AI reading with folio continuity"
+ ],
+ "alreadyEstablishedBeforeThisRun": [
+  "same physical copy (PR #81 HANDOFF_TO_CODEX.md and VALIDATION.md)"
+ ]
+}

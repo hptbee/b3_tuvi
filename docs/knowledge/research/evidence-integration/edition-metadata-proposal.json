@@ -1,0 +1,64 @@
+{
+ "purpose": "REVIEW-ONLY edition metadata proposal. Not added to docs/knowledge/sources.json because that file is read at runtime (backend/src/knowledge/*Binding.js, coverageReport.js editionCount and authenticatedEditionIds, interpretation pipeline) and pinned by the Batch 36 validator. Registration needs separate authorization.",
+ "registryChangeApplied": false,
+ "runtimeImpactIfApplied": "coverageReport editionCount and authenticatedEditionIds would change; binding modules read the editions array",
+ "proposals": [
+  {
+   "proposedEditionId": "quanshu-naikaku-bohetang-ming-ko060-0001",
+   "sourceId": "ziwei-quanshu-tradition",
+   "documentType": "institutional_iiif_images",
+   "holding": "National Archives of Japan, 内閣文庫 子060-0001 (2 冊, 旧蔵 紅葉山文庫)",
+   "catalogueUrl": "https://www.digital.archives.go.jp/file/1078787",
+   "viewerUrls": [
+    "https://www.digital.archives.go.jp/img/4468520",
+    "https://www.digital.archives.go.jp/img/4469314"
+   ],
+   "titleOnLeaf": "新鋟希夷陳先生紫微斗數全書",
+   "publisherOnLeaf": "書林葆和堂 (personal name partly unread)",
+   "publicationYear": null,
+   "authenticated": false,
+   "authenticationNote": "Catalogue and image custody verified directly; glyph readings are AI-only; no human authentication.",
+   "aliases": [
+    {
+     "id": "quanshu-naikaku-ia-20260506-1217",
+     "relation": "derivative re-upload of the same digitization (archive.org)"
+    },
+    {
+     "id": "W1",
+     "relation": "label used in PR #78/#81"
+    }
+   ]
+  },
+  {
+   "proposedEditionId": "vu-tai-luc-toan-thu-docsach-pdf",
+   "sourceId": "vu-tai-luc-toan-thu",
+   "documentType": "pdf_vni_text_layer",
+   "documentUrl": "https://file.docsach.edu.vn/pdf/tu-vi-dau-so-toan-thu-1772701327.pdf",
+   "contentSha256": "38ca2325340ff7cf55e1165edc07d1fc1d64c83f69bd0c89a27d08f6e122641b",
+   "pageCount": 170,
+   "publisherOnTitlePage": "Ngân Hà Thư Xã",
+   "publicationYear": null,
+   "statedChineseBase": "Taiwan 竹林 (Trúc Lâm Ấn Thư Cục) printing — not read",
+   "authenticated": false,
+   "role": "provisional downstream translation"
+  }
+ ],
+ "notProposed": [
+  {
+   "source": "thai-thu-lang-tan-bien",
+   "reason": "Edition tan-bien-retypeset-277-cover-1956 already registered with matching contentSha256; no change needed"
+  },
+  {
+   "source": "Đan Long / NXB Thời Đại",
+   "reason": "Only six snippets; content beyond them unknown; attribution unverified"
+  },
+  {
+   "source": "Hàm Số web excerpt",
+   "reason": "Self-described excerpt; no printed edition seen"
+  },
+  {
+   "source": "Thiên Lương Nghiệm Lý",
+   "reason": "Not read"
+  }
+ ]
+}

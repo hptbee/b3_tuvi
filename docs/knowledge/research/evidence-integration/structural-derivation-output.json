@@ -1,0 +1,106 @@
+{
+ "engineRings": {
+  "offsetsAgree": true,
+  "mismatches": [],
+  "mirrorAgrees": true
+ },
+ "derivation": {
+  "Thiên Đồng + Thái Dương": {
+   "samePalace": "NEVER",
+   "inSanFangSiZheng": false,
+   "configurationsChecked": 12
+  },
+  "Thiên Đồng + Thái Âm": {
+   "samePalace": [
+    "Ngọ",
+    "Tý"
+   ],
+   "inSanFangSiZheng": true,
+   "configurationsChecked": 12
+  },
+  "Thiên Đồng + Thiên Lương": {
+   "samePalace": [
+    "Dần",
+    "Thân"
+   ],
+   "inSanFangSiZheng": true,
+   "configurationsChecked": 12
+  },
+  "Thiên Đồng + Cự Môn": {
+   "samePalace": [
+    "Mùi",
+    "Sửu"
+   ],
+   "inSanFangSiZheng": true,
+   "configurationsChecked": 12
+  },
+  "Cự Môn + Thiên Lương": {
+   "samePalace": "NEVER",
+   "inSanFangSiZheng": false,
+   "configurationsChecked": 12
+  },
+  "Cự Môn + Thái Âm": {
+   "samePalace": "NEVER",
+   "inSanFangSiZheng": false,
+   "configurationsChecked": 12
+  },
+  "Thiên Cơ + Thiên Lương": {
+   "samePalace": [
+    "Thìn",
+    "Tuất"
+   ],
+   "inSanFangSiZheng": true,
+   "configurationsChecked": 12
+  },
+  "Thiên Cơ + Cự Môn": {
+   "samePalace": [
+    "Dậu",
+    "Mão"
+   ],
+   "inSanFangSiZheng": true,
+   "configurationsChecked": 12
+  },
+  "Thiên Cơ + Thái Âm": {
+   "samePalace": [
+    "Dần",
+    "Thân"
+   ],
+   "inSanFangSiZheng": true,
+   "configurationsChecked": 12
+  },
+  "Tử Vi + Thiên Cơ": {
+   "samePalace": "NEVER",
+   "inSanFangSiZheng": false,
+   "configurationsChecked": 12
+  },
+  "Tử Vi + Thiên Đồng": {
+   "samePalace": "NEVER",
+   "inSanFangSiZheng": false,
+   "configurationsChecked": 12
+  },
+  "Tử Vi + Thiên Phủ": {
+   "samePalace": [
+    "Dần",
+    "Thân"
+   ],
+   "inSanFangSiZheng": true,
+   "configurationsChecked": 12
+  },
+  "Tử Vi + Thiên Tướng": {
+   "samePalace": [
+    "Thìn",
+    "Tuất"
+   ],
+   "inSanFangSiZheng": true,
+   "configurationsChecked": 12
+  },
+  "Thiên Tướng + Liêm Trinh": {
+   "samePalace": [
+    "Ngọ",
+    "Tý"
+   ],
+   "inSanFangSiZheng": true,
+   "configurationsChecked": 12
+  }
+ }
+}
