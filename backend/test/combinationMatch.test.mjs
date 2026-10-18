@@ -2,7 +2,31 @@ import assert from 'assert';
 import { calculateTuVi } from '../src/engine/tuviRules.mjs';
 import { matchCombinations, palaceRelations } from '../src/engine/combinationMatch.js';
 import catalog from '../src/data/combinations.json' with { type: 'json' };
-import { formulaByName, resolveRuntime } from '../src/data/formulaV1.mjs';
+import { FORMULAS, formulaByName, resolveRuntime } from '../src/data/formulaV1.mjs';
+import { publicCatalogCombination, publicMatchedCombination } from '../src/engine/combinationPublic.js';
+
+// Synthetic DTO corruption tests exercise release boundaries, not source approval.
+const profiles = [undefined, ...new Set(FORMULAS.flatMap((entry) => entry.variants.map((variant) => variant.profile)))];
+for (const combo of catalog) {
+    const poisoned = { ...combo, description: 'PRIVATE_PROSE_MARKER', disclaimer: 'PRIVATE_PROSE_MARKER',
+        tags: ['PRIVATE_PROSE_MARKER'], interpretations: [{ content: 'PRIVATE_PROSE_MARKER' }],
+        logic_conditions: { ...combo.logic_conditions, formula_text: 'PRIVATE_PROSE_MARKER' } };
+    const fabricatedMatch = { gradeStatus: 'PRIVATE_PROSE_MARKER', placements: [{ starId: 'tu_vi', palaces: [1], secret: 'PRIVATE_PROSE_MARKER' }],
+        evidence: { palaceId: 1, sourceRef: 'PRIVATE_PROSE_MARKER', nested: { description: 'PRIVATE_PROSE_MARKER' } } };
+    for (const profile of profiles) {
+        const identity = publicCatalogCombination(poisoned, profile);
+        assert.ok(!JSON.stringify(identity).includes('PRIVATE_PROSE_MARKER'));
+        const dto = publicMatchedCombination(fabricatedMatch, poisoned, profile);
+        const allowed = resolveRuntime(formulaByName(combo.name), profile).publicInterpretationAllowed;
+        assert.strictEqual(dto !== null, allowed, `${combo.name}/${profile}: existing structural profile gate`);
+        if (dto) {
+            assert.ok(!JSON.stringify(dto).includes('PRIVATE_PROSE_MARKER'));
+            assert.strictEqual(dto.interpretationReleased, false);
+            assert.deepStrictEqual(dto.placements, [{ star: 'Tử Vi', starId: 'tu_vi', palaces: [1] }]);
+        }
+    }
+}
+console.log('All 63 public DTO identities/profile gates withhold poisoned legacy and nested prose');
 
 const DANGEROUS_ALWAYS = [
     'Mệnh Lý Phùng Không',
@@ -238,7 +262,7 @@ function testDisclaimerOnHung() {
     const ctx = chartContext(0, 1, 1, 1, 1, 1);
     const hung = matchCombinations(ctx, catalog).filter((m) => m.type === 'hung_bai_cach');
     for (const m of hung) {
-        assert.ok(m.disclaimer && m.disclaimer.includes('không phải kết luận'), m.name);
+        assert.strictEqual(m.disclaimer, 'A structural match is not a prediction about a person or their life.', m.name);
     }
     console.log('hung disclaimer passed');
 }
