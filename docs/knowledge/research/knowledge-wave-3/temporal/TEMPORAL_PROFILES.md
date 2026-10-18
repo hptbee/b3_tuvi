@@ -19,7 +19,7 @@ Profile codes: **MING** = 全書 Ming print W1 (AI-read, not human-verified). **
 | 流祿/羊/陀 | example 己丑 + interpretive tail (TC-22) | example, truncated (TC-23) | full ten-stem table (TC-26) | (not packeted) | blocked |
 | 喪門 group | 太歲前二位 (TC-27, new Ming read) | same (TC-28) | +2 forward (TC-30) | — | blocked |
 | 飛天三殺 | triads (TC-31, new Ming read) | same (TC-32) | absent | — | — |
-| 斗君 / lưu nguyệt | anchor 流年太歲 palace (TC-36, new Ming read) | same (TC-37) | anchor tiểu hạn palace, 3 methods (TC-39) | — | — |
+| 斗君 / lưu nguyệt | 斗君 from the 流年太歲 palace (TC-36, Ming AI read) | same (TC-37) | two separate rules: Đẩu Quân §8.35 from the **natal** Thái Tuế palace (TC-52); lưu nguyệt hạn §10.4 from the tiểu hạn palace, 3 methods (TC-39) | — | Đẩu Quân from the natal Thái Tuế palace (`tuviRules.mjs` L224, = T1 §8.35) |
 | 天德/月德/解神 | from 酉/子/戌 (TC-42, new Ming read) | same (TC-43) | — | — | placement only (decisions) |
 | Lưu nhật / thời / lưu đại hạn | — | — | yes (TC-40/41) | — | — |
 | Lưu / decade Tứ Hóa | none (birth stem only) | none | none (no lưu Hóa) | decade/year mutagens | blocked; modern opt-in |
@@ -78,14 +78,14 @@ The 全書 does not say whether 陽男 is set by the year stem or the year branc
 ## 4. Annual pointers
 
 - **太歲** = palace of the current year branch (MING/QING by example; T1 explicitly).
-- **喪門 group.** Wave 3 adds the Ming reading (W1 f79R c3–7, AI), identical to WS2. By section 2.2, 前 is forward. The count is open: with the inclusive count of 命前六位 it would be +1; with the exclusive count of 命前一宮 it is +2. The word used does not settle it either way. WS2 alone (命前六位, 命后六位 inclusive; 命前一宮 exclusive) fits a 位-inclusive / 宮-exclusive convention, which would give 喪門 +1 (前二位) but 吊客 −2 (verse 後二宮): an asymmetric pair. The only witness that breaks that convention is W1's 逆數命後六宮, which is an AI-only reading against WS2 命后六位 (HW3-C-04). So neither convention is established, and the AI reading is not treated as decisive. T1 uses +2 and matches its natal 太歲 ring (Tang Môn +2, Bạch Hổ +8, Điếu Khách +10); the 全書 does not contain that ring. For the 全書 profile the direction is narrowed, the offset is not (U-07). B3's DO_NOT_IMPLEMENT for Tang Môn stays correct (HW3-C-04).
+- **喪門 group.** Wave 3 adds the Ming reading (W1 f79R c3–7, AI), identical to WS2. Reading 前 as forward here is an interpretive hypothesis carried over from the rules in section 2.2 that name their targets; it is not stated for 喪門, and B3 reviewers disagreed on it (wave-2 C26). The count is open too: with the inclusive count of 命前六位 it would be +1; with the exclusive count of 命前一宮 it is +2. The word used does not settle it either way. WS2 alone (命前六位, 命后六位 inclusive; 命前一宮 exclusive) fits a 位-inclusive / 宮-exclusive convention, which would give 喪門 +1 (前二位) but 吊客 −2 (verse 後二宮): an asymmetric pair. The only witness that breaks that convention is W1's 逆數命後六宮, which is an AI-only reading against WS2 命后六位 (HW3-C-04). So neither convention is established, and the AI reading is not treated as decisive. T1 uses +2 and matches its natal 太歲 ring (Tang Môn +2, Bạch Hổ +8, Điếu Khách +10); the 全書 does not contain that ring. For the 全書 profile neither the direction (IH only) nor the offset is settled (U-07). B3's DO_NOT_IMPLEMENT for Tang Môn stays correct (HW3-C-04).
 - **流祿/羊/陀.** Two 全書 examples and the natal ±1 offset. T1 has the full table. Still example-level for the 全書 (U-08).
 - **飛天三殺.** Ming and Qing agree on the triads. They give no single palace per star.
 
 ## 5. Lưu nguyệt (斗君)
 
 - MING (new, W1 f79R c8–10 and f79L c1–2, AI) and QING (WS2 l.145–149) agree: start 正月 at the flowing-year 太歲 palace, count back to the birth month, then count from 子 forward to the birth hour. The result is the 正月 palace of that year.
-- T1 method 1 uses the same counting but starts from the **tiểu hạn** palace. The two profiles disagree only on the anchor.
+- T1 has two separate rules, which must not be merged. §8.35 Đẩu Quân (p.16) uses the same counting from the **natal** Thái Tuế palace (birth year); the runtime places Đẩu Quân the same way (`tuviRules.mjs` L224; B knob 19). §10.4 lưu nguyệt hạn (p.23) is a monthly limit; its method 1 uses the same counting from the **tiểu hạn** palace. So three anchors exist: 全書 流年太歲, T1 §8.35 / runtime natal Thái Tuế, T1 §10.4 tiểu hạn. (Phase 1–2 wrongly called T1 §10.4 the T1 斗君.)
 - Months after 正月 are not spelled out in either 全書 witness. Forward movement is implied by 斗君過度 (IH; U-06).
 - Wave 2 marked W1 frame 79 as untranscribed. It now has an AI transcription for 斗君, 四飛星, 天德/月德/解神 and 飛天三殺; the gap moves to HUMAN_VERIFICATION_REQUIRED (HW3-C-02), it is not closed. Agent B's PROFILE_COMPATIBILITY knobs 18–20 record these rules as QING_WS2_ONLY because B did not have this file; the Ming side remains AI-only either way.
 

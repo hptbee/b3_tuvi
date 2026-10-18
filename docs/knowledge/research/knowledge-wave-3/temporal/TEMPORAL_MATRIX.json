@@ -14,8 +14,8 @@
     "UN": "no source found"
   },
   "totals": {
-    "rows": 83,
-    "calculation": 51,
+    "rows": 84,
+    "calculation": 52,
     "interpretation": 32,
     "unsupported": 16
   },
@@ -24,7 +24,7 @@
       "MING_QUANSHU": 9,
       "QING_QUANSHU": 9,
       "MING_QUANSHU+QING_QUANSHU": 11,
-      "T1": 13,
+      "T1": 14,
       "V1": 2,
       "IZTRO": 4,
       "B3_RUNTIME": 3
@@ -39,7 +39,7 @@
       "HR_MING_AI": 9,
       "HR_QING": 8,
       "HR_MING_AI+HR_QING": 8,
-      "SMC_T1": 12,
+      "SMC_T1": 13,
       "SMC_V1": 1,
       "SW": 7,
       "IH": 2,
@@ -503,7 +503,7 @@
       "witness": "W1-K; WS2",
       "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt L64-66 (f77R c8-10); WS2 l.92-96; W1-K 76L c2-3; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt L77-79",
       "excerpt": "W1 (AI): 順數命前六位是天傷逆數命後六宮是天使 / WS2 l.96: 顺数命前六位是天伤，命后六位是天使，天伤安在奴仆宫，天使安在疾厄宫",
-      "rule": "Inside 卷三, 前 is used for the branch-forward direction (WS2 l.96 順數命前…天傷安在奴仆宮; 祿前擎羊 子→丑; 命前一宮 = 父母). So 喪門 lies forward of 太歲. The count is not uniform: in WS2 l.96 命前六位 = 奴僕 and 命后六位 = 疾厄 (inclusive, ±5), while 命前一宮 = 父母 (exclusive, +1). WS2 alone fits a 位-inclusive / 宮-exclusive convention, which would give 喪門 +1 but 吊客 (verse 後二宮) −2, an asymmetric result. W1 (AI only) reads 逆數命後六宮 instead of WS2 命后六位, which would break that convention. Neither witness settles 前二位: +1 or +2 (T1 uses +2). The 奴僕/疾厄 names are on W1 frame 77L, untranscribed; for W1 they rest on WS2.",
+      "rule": "Inside 卷三, 前 is used for the branch-forward direction in the rules that name their target (WS2 l.96 順數命前…天傷安在奴仆宮; 祿前擎羊 子→丑; 命前一宮 = 父母). Applying that to 喪門 (forward of 太歲) is an interpretive hypothesis, not a stated rule; B3 reviewers disagreed on it (wave-2 C26). The count is not uniform: in WS2 l.96 命前六位 = 奴僕 and 命后六位 = 疾厄 (inclusive, ±5), while 命前一宮 = 父母 (exclusive, +1). WS2 alone fits a 位-inclusive / 宮-exclusive convention, which would give 喪門 +1 but 吊客 (verse 後二宮) −2, an asymmetric result. W1 (AI only) reads 逆數命後六宮 instead of WS2 命后六位, which would break that convention. Neither witness settles 前二位: +1 or +2 (T1 uses +2). The 奴僕/疾厄 names are on W1 frame 77L, untranscribed; for W1 they rest on WS2.",
       "doesNotSay": [
         "which count applies to 喪門"
       ]
@@ -597,7 +597,7 @@
       "attestation": "HR_MING_AI+HR_QING",
       "wave2Row": "C31",
       "witness": "W1-G; WS1",
-      "locator": "W1-G L229 (w1_gusui_G.txt); WS1 l.57",
+      "locator": "W1-G L229 (w1_gusui_G.txt); WS1 l.56",
       "excerpt": "羊鈴/羊陀憑太歲以引行",
       "rule": "Doctrinal phrase with a 鈴/陀 variant, not a placement rule.",
       "doesNotSay": []
@@ -650,15 +650,33 @@
       "dependsOn": [],
       "id": "TC-39",
       "kind": "calculation",
-      "topic": "dau_quan",
+      "topic": "luu_nguyet_han",
       "profile": "T1",
       "attestation": "SMC_T1",
       "wave2Row": "C34",
       "witness": "T1",
       "locator": "T1 p.23 §10.4",
       "excerpt": "(paraphrase) three methods, all starting at the lưu niên tiểu hạn palace; method 1 = back to birth month, forward to birth hour",
-      "rule": "T1 method 1 has the same counting as TC-36 but a different anchor (tiểu hạn palace, not 太歲 palace). T1 asks readers to test all three.",
-      "doesNotSay": []
+      "rule": "T1 §10.4 lưu nguyệt hạn (the monthly limit), a separate T1 rule from its Đẩu Quân star (TC-52). Method 1 has the same counting as TC-36 but starts at the tiểu hạn palace. T1 asks readers to test all three methods.",
+      "doesNotSay": [
+        "that this is the T1 Đẩu Quân star"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-52",
+      "kind": "calculation",
+      "topic": "dau_quan",
+      "profile": "T1",
+      "attestation": "SMC_T1",
+      "wave2Row": "C34",
+      "witness": "T1; runtime",
+      "locator": "T1 p.16 §8.35 (pypdf L520-523); backend/src/engine/tuviRules.mjs L224",
+      "excerpt": "(paraphrase) Đẩu Quân: start 正月 at the natal Thái Tuế palace, count back to the birth month, then forward from Tý to the birth hour; runtime fixChi(thaiTuePos - anSaoMonth + hour)",
+      "rule": "T1 Đẩu Quân (Nguyệt Tướng) is a natal star keyed to the birth-year Thái Tuế, not the flowing year. The runtime equals it (B PROFILE_COMPATIBILITY knob 19). Three profiles therefore exist: 全書 (流年太歲 palace, TC-36/37), T1 §8.35 / runtime (natal Thái Tuế), and T1 §10.4 lưu nguyệt hạn (tiểu hạn palace, TC-39).",
+      "doesNotSay": [
+        "a monthly sequence"
+      ]
     },
     {
       "dependsOn": [],
@@ -1365,7 +1383,7 @@
     {
       "id": "U-07",
       "claim": "全書 exact 喪門 offset (+1 or +2)",
-      "reason": "Direction forward (TC-29); count (+1 or +2) open inside the 全書."
+      "reason": "Direction forward only as an interpretive hypothesis (TC-29); count (+1 or +2) open inside the 全書."
     },
     {
       "id": "U-08",

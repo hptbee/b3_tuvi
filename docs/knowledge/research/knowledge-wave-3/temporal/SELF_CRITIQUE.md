@@ -44,6 +44,17 @@ Source: the Lead's critic report on commit 7de0614 (MAJOR 1–4, MINOR 5–12, N
 | NITs | Accepted | 11 → 12 lowered; sha256 described as the 3000 px JPEG derivative; folio [六?]; witness filled for all TI rows; joint rows carry HR_MING_AI+HR_QING; TI-19 split into Ming TI-19 and Qing TI-31; runtime column mentions the `dai_han_modern` opt-in. |
 
 New adversarial checks in Phase 2:
-- **A/B agreement used as a raise?** Only combo_57 criterion 3 rose, and it cites the Qing placement rule WS2 l.86–90, which B located. No other A or B conclusion changed a score upward.
+- **A/B agreement used as a raise?** Only combo_57 criterion 3 rose in Phase 2, citing the Qing placement rule; it was reverted at Checkpoint 4 (below). No final score is above its wave-2 value.
 - **QING_WS2_ONLY rule.** B scopes 喪門, 斗君 and 天德/月德 as QING_WS2_ONLY. This packet adds a Ming AI reading of frame 79, which does not change that scope for scoring (AI-only is not decisive). NC-02 criterion 1 stays PARTLY on the Qing pin alone.
 - **Ranking rule changed after seeing results?** Yes, the share refinement was introduced after the count rule put nine candidates in the shortlist, four of them only because of N_A criteria. The reason is stated; under the plain count rule the shortlist would be those nine, and no candidate becomes eligible under either rule.
+
+## Checkpoint 4: consolidated audit
+
+| Finding | Decision | Change |
+|---|---|---|
+| MAJOR 1 T1 斗君 | **Accepted** | T1 §8.35 Đẩu Quân counts from the natal Thái Tuế palace (= runtime `tuviRules.mjs` L224, B knob 19); T1 §10.4 is the separate lưu nguyệt hạn from the tiểu hạn palace. New row TC-52; TC-39 relabelled; PROFILES §1 and §5, HW3-C-05, CX3-C-04 and NC-02 now record three profiles. |
+| MAJOR 3 unreachable examples | **Accepted** | 擎羊 never sits at 寅申巳亥 (擎羊 = 祿存 + 1). SR-C-04/05/07 E4 now use 陀羅 at 寅 in an 乙 year (祿存 卯), with the Tử Vi days that put the majors in place computed by placement algebra (Cục by 五虎遁 + 納音). All 48 examples in the 8 packs carry a `reachabilityCheck`; none is "not checked". The check is algebra on placement rules, not engine output. |
+| MINOR 1 SR-C-05 labels | Accepted | E3 → positive, E5 → negative; new negative E6 (Mệnh = 天府 + 2). |
+| MINOR 2 combo_57 | **Accepted** | Quote corrected to WS2 l.88 逆向 (simplified, as printed); 逆回 noted as the W1 AI reading. Criterion 3 reverted to NOT_MET under S3 (the printed example is an in-scope operand conflict). Tally 0/6/4/0 → 0/5/5/0; share 0.25 → 0.375; still shortlisted. |
+| MINOR 10 喪門 forward | Accepted | PROFILES §4, TC-29 and U-07 now state the direction as an interpretive hypothesis only. |
+| NITs | Accepted | TC-35 → WS1 l.56; SR-C-08 quotes WS1 l.843 as printed (庙/戍) with the reading noted; SR-C-08 E2 says "outside this sub-scope" (the catalog entry covers Ngọ); E1's expectation is marked conditional on the undefined 吉 roster. |

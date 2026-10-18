@@ -18,7 +18,7 @@ Cells: M/P/N/– = MET/PARTLY/NOT_MET/N_A. Tally = M/P/N/NA. "Key" = NOT_MET out
 | combo_48 — Hình Tù Giáp Ấn | A,B | 0/3/7/0 | 0/2/8/0 | P N N N N N N P N N | 0/2/8/0 | 6 / 0.75 | BLOCKED | — |
 | combo_07 — Cự Nhật Đồng Cung (Qing: Mệnh 寅/申 same palace) | A,B | 1/6/3/0 | 1/4/5/0 | P P P N P N N P N N | 0/5/5/0 | 3 / 0.375 | BLOCKED | c2 MET→PARTLY (critic MAJOR 2 / F8): rival passages in the same star block (IZ3 L424/426 opposite-palace forms) |
 | combo_55 — Nhật Lệ Trung Thiên (WS1:39, WS3:380) | A,B | 0/7/3/0 | 0/3/7/0 | P P N N N N N P N N | 0/3/7/0 | 5 / 0.625 | BLOCKED | — |
-| combo_57 — Không Kiếp Giáp Mệnh (Qing: WS3:620 = IZ3 L532) | A,B | 0/7/3/0 | 0/5/5/0 | P P P P P N N P N N | 0/6/4/0 | 2 / 0.25 | BLOCKED | c3 NOT_MET→PARTLY (attributable source evidence via B): the Qing placement rule WS2 L86-90 (亥上起子順安劫，逆回便是天空鄉) defines 天空 as the hour star that pairs with 地劫; no in-scope rival reading remains (T1/iztro Thiên Không is another profile). Ming half pending HW3-B-02. |
+| combo_57 — Không Kiếp Giáp Mệnh (Qing: WS3:620 = IZ3 L532) | A,B | 0/7/3/0 | 0/5/5/0 | P P N P P N N P N N | 0/5/5/0 | 3 / 0.375 | BLOCKED | c3 Unchanged net (NOT_MET). Raised to PARTLY in Phase 2 on the Qing placement rule WS2 l.88 (亥上起子顺安劫，逆向便是天空乡; 逆回 is the W1 AI reading), reverted at Checkpoint 4 under S3: the source example itself (空在亥 with Mệnh 亥 and 劫 子) is an in-scope conflict on which star or position 空 denotes |
 | combo_61 — Thủy Trừng Quế Ngạc (WS1:40, WS3:386) | A,B | 0/6/3/1 | 0/3/6/1 | P P N – N N N P N N | 0/3/6/1 | 4 / 0.571 | BLOCKED | — |
 | tuhoa_nham — Tứ Hóa 壬: 天府化科 (全書 row; Ming = Qing) | B | 0/5/2/3 | 0/5/2/3 | P P P – – – N P N P | 0/5/2/3 | 0 / 0 | BLOCKED | — |
 | tuhoa_canh — Tứ Hóa 庚: 武同相 (Ming only) | B | 0/4/3/3 | 0/3/4/3 | N N P – – – N P N N | 0/2/5/3 | 3 / 0.6 | BLOCKED | c2 PARTLY→NOT_MET (critic MAJOR 2): the decisive glyphs are Ming AI-only and the Qing WS2 L80 is a rival (日武陰同); B: OPEN pending HW-01 |
@@ -42,9 +42,9 @@ Rule: Ascending share of NOT_MET among the applicable criteria other than 7 and 
 | Rank | Candidate | NOT_MET outside 7/9 | Share | Tally |
 |---|---|---|---|---|
 | 1 | tuhoa_nham | 0 | 0 | 0/5/2/3 |
-| 2 | combo_57 | 2 | 0.25 | 0/6/4/0 |
-| 3 | combo_41 | 3 | 0.375 | 0/5/5/0 |
-| 4 | combo_07 | 3 | 0.375 | 0/5/5/0 |
+| 2 | combo_41 | 3 | 0.375 | 0/5/5/0 |
+| 3 | combo_07 | 3 | 0.375 | 0/5/5/0 |
+| 4 | combo_57 | 3 | 0.375 | 0/5/5/0 |
 | 5 | NC-01 | 3 | 0.375 | 0/5/5/0 |
 | 6 | combo_11 | 4 | 0.5 | 0/4/6/0 |
 | 7 | combo_54 | 4 | 0.5 | 0/4/6/0 |
@@ -61,7 +61,7 @@ Rule: Ascending share of NOT_MET among the applicable criteria other than 7 and 
 | 18 | combo_05 | 6 | 0.75 | 0/2/8/0 |
 | 19 | combo_48 | 6 | 0.75 | 0/2/8/0 |
 
-Shortlist (share ≤ 0.375): tuhoa_nham, combo_57, combo_41, combo_07, NC-01. The three brightness candidates and 庚 also have 3 NOT_MET, but over fewer applicable criteria (share 0.5–0.6). Packs SR-C-01 (đại hạn), SR-C-04 (combo_11) and SR-C-05 (combo_54) are kept and synced but are not shortlisted (4 of 8 = 0.5).
+Shortlist (share ≤ 0.375): tuhoa_nham, combo_41, combo_07, combo_57, NC-01. The three brightness candidates and 庚 also have 3 NOT_MET, but over fewer applicable criteria (share 0.5–0.6). Packs SR-C-01 (đại hạn), SR-C-04 (combo_11) and SR-C-05 (combo_54) are kept and synced but are not shortlisted (4 of 8 = 0.5).
 
 Every example is a PROPOSAL derived from the cited source rule by Agent C. No engine was run to produce or check them. None is a golden case. They are not criterion-9 designs because the researcher wrote them.
 
@@ -87,13 +87,13 @@ Every example is a PROPOSAL derived from the cited source rule by Agent C. No en
 - **Contradictions:** T1 §8.23, iztro, runtime tuHoaMap.json: 左輔化科 (B: 4 of 40 cells differ across profiles; 壬科 is the only Qing-vs-runtime difference); B notes 府/輔 homophony as a hypothesis only, not evidence
 - **Provenance and rights:** Wikisource text (CC BY-SA). NAJ reuse terms not inspected. Ming reading AI-only.
 
-| ID | Type | Input | Expected (from the source rule) | Derivation |
-|---|---|---|---|---|
-| E1 | positive | 壬 birth year | 化科 on 天府 (whatever palace it occupies); 祿 天梁, 權 紫微, 忌 武曲 | row 壬梁紫府武 |
-| E2 | negative | 壬 birth year | 左輔 receives no 化科 under this profile | row lists 府, not 輔 |
-| E3 | boundary | 壬 year with 天府 and 左輔 in one palace | palace-level 化科 location equal under both profiles; star label differs | co-location (reachability to be checked independently) |
-| E4 | boundary | any non-壬 stem except 庚 | same as the Qing row | Qing vs runtime differ only at 壬科 (B) |
-| E5 | negative | 壬 flowing year (not birth year) | no 化 applied | birth-stem keyed only; 流年 四化 unsourced |
+| ID | Type | Input | Expected (from the source rule) | Derivation | Reachability check |
+|---|---|---|---|---|---|
+| E1 | positive | 壬 birth year | 化科 on 天府 (whatever palace it occupies); 祿 天梁, 權 紫微, 忌 武曲 | row 壬梁紫府武 | any 壬 year |
+| E2 | negative | 壬 birth year | 左輔 receives no 化科 under this profile | row lists 府, not 輔 | any 壬 year |
+| E3 | boundary | 壬 year with 天府 and 左輔 in one palace | palace-level 化科 location equal under both profiles; star label differs | co-location (reachability to be checked independently) | 左輔 by month (辰 + month − 1) and 天府 by day/Cục can share any branch |
+| E4 | boundary | any non-壬 stem except 庚 | same as the Qing row | Qing vs runtime differ only at 壬科 (B) | any stem |
+| E5 | negative | 壬 flowing year (not birth year) | no 化 applied | birth-stem keyed only; 流年 四化 unsourced | any flowing year |
 
 - **Reachability:** E1, E2, E4, E5 reachable for every 壬 year. E3 needs an independent check.
 - **Missing formal decisions:** which Tứ Hóa profile(s) B3 records (HW-10); acceptance of 府 = 天府
@@ -103,9 +103,9 @@ Every example is a PROPOSAL derived from the cited source rule by Agent C. No en
 ## SR-C-06 — Không Kiếp Giáp Mệnh (Qing scope)
 
 - **Status:** BLOCKED · shortlisted: yes · sync: SYNCED_WITH_A_AND_B · dependsOn A, B
-- **Final scores:** P P P P P N N P N N (0/6/4/0)
-- **Exact blockers (NOT_MET):** c6 exclusions: exceptions (羊陀空劫不並臨, 三方遇權祿) only in W1 F L39-40 (AI); c7 profile compatibility: no formal review decision for this scope; c9 independent designs: no independent positive/negative/boundary design; c10 predicate-affecting ambiguity: source example 命安在亥宮，劫在子宮，空在亥宮 contradicts the placement rule (A/B); precedence of exceptions
-- **PARTLY, awaiting ratification:** c1 source identity; c2 governing text; c3 operands; c4 endpoints; c5 modifiers; c8 provenance/rights
+- **Final scores:** P P N P P N N P N N (0/5/5/0)
+- **Exact blockers (NOT_MET):** c3 operands: 空 operand: the printed example conflicts with the placement rule (in-scope rival); c6 exclusions: exceptions (羊陀空劫不並臨, 三方遇權祿) only in W1 F L39-40 (AI); c7 profile compatibility: no formal review decision for this scope; c9 independent designs: no independent positive/negative/boundary design; c10 predicate-affecting ambiguity: source example 命安在亥宮，劫在子宮，空在亥宮 contradicts the placement rule (A/B); precedence of exceptions
+- **PARTLY, awaiting ratification:** c1 source identity; c2 governing text; c4 endpoints; c5 modifiers; c8 provenance/rights
 - **Source identity:** QING: WS3 rev 2268626 l.620 = IZ3 docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L532; WS1:542. MING (AI): 冊1 f40L (w1_gusui_F.txt L36-40).
 - **Profile:** QUANSHU_QING
 - **A/B input used:** docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json combo_57; docs/knowledge/research/knowledge-wave-3/formation/PREDICATE_SPECIFICATIONS.json PS-A-39; docs/knowledge/research/knowledge-wave-3/supporting/README.md "Final positions" (天空 identity)
@@ -113,7 +113,7 @@ Every example is a PROPOSAL derived from the cited source rule by Agent C. No en
 | Witness | Locator | Governing text | AI-only |
 |---|---|---|---|
 | IZ3 | docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L532 | 劫空夾命為敗局 假如命安在亥宮，劫在子宮，空在亥宮是也。歲限行到亦兇，夾忌亦兇孤貧刑傷。 | no |
-| WS2 | WS2 l.88-90 (placement) | 亥上起子順安劫，逆向便是天空鄉 / 若丑時生者劫順在子宮，空逆在戌宮 | no |
+| WS2 | WS2 l.88, l.90 (placement; simplified as printed) | 亥上起子顺安劫，逆向便是天空乡 / 若丑时生者劫顺在子宫，空逆在戌宫 | no |
 | W1-F | docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt L37-40 | 夾空夾劫主貧賤…〔…又或羊陀空劫不並臨及三方遇權祿者亦〕〔不在夾敗論但逢殺運有災〕 | yes |
 
 - **Operands:** 地劫 (hour star); 天空 (hour star; B: = runtime Địa Không, Ming half HW3-B-02); Mệnh
@@ -123,14 +123,14 @@ Every example is a PROPOSAL derived from the cited source rule by Agent C. No en
 - **Contradictions:** the source example (命 亥, 劫 子, 空 亥) contradicts the placement rule, which puts 空 at 戌 when 劫 is at 子 (A/B; W1 carries it too); clause 歲限行到亦兇 is limit-scoped with 歲限 undefined (TC-50, TI-32)
 - **Provenance and rights:** Qing text; NAJ terms not inspected.
 
-| ID | Type | Input | Expected (from the source rule) | Derivation |
-|---|---|---|---|---|
-| E1 | positive | Mệnh 亥, 丑 hour (劫 子, 空 戌) | flank: formation (敗局) | WS2 l.90 丑時 example + IZ3 L532 |
-| E2 | positive | Mệnh 巳, 未 hour (劫 午, 空 辰) | flank: formation | placement arithmetic from WS2 l.88 |
-| E3 | negative | Mệnh 子, any hour | no flank possible | structural (placement symmetric about 亥/巳) |
-| E4 | boundary | the printed example: Mệnh 亥, 劫 子, 空 亥 | UNDETERMINED: not producible by the placement rule | internal contradiction |
-| E5 | boundary | E1 with 祿 or 權 in the Mệnh 三方 | MING (AI): not 夾敗; QING: silent → UNDETERMINED | W1 F L39-40 |
-| E6 | boundary | E1 plus 化忌 in Mệnh | formation, aggravated | 夾忌亦兇 |
+| ID | Type | Input | Expected (from the source rule) | Derivation | Reachability check |
+|---|---|---|---|---|---|
+| E1 | positive | Mệnh 亥, 丑 hour (劫 子, 空 戌) | flank: formation (敗局) | WS2 l.90 丑時 example + IZ3 L532 | month 11 with 丑 hour gives Mệnh 亥 |
+| E2 | positive | Mệnh 巳, 未 hour (劫 午, 空 辰) | flank: formation | placement arithmetic from WS2 l.88 | month 11 with 未 hour gives Mệnh 巳 |
+| E3 | negative | Mệnh 子, any hour | no flank possible | structural (placement symmetric about 亥/巳) | structural negative |
+| E4 | boundary | the printed example: Mệnh 亥, 劫 子, 空 亥 | UNDETERMINED: not producible by the placement rule | internal contradiction | printed example; not producible |
+| E5 | boundary | E1 in an 乙 year (祿存 at 卯, in the Mệnh 三方) | MING (AI): not 夾敗; QING: silent → UNDETERMINED | W1 F L39-40 | 乙 year: 祿存 卯 |
+| E6 | boundary | E1 in a 甲 year with 太陽 (甲 化忌) in Mệnh 亥 | formation, aggravated | 夾忌亦兇 | 甲 year, Mệnh 亥 → 乙亥 Hỏa 6; Tử Vi at 寅 on days 6, 11, 21, so 太陽 at 亥 |
 
 - **Reachability:** E1 needs Mệnh 亥 with 丑 hour; E2 Mệnh 巳 with 未 hour. Under the 安命 rule (寅起正月 順至生月, 逆至生時) both occur for some birth month; a reviewer should confirm from the rule, not from engine output.
 - **Missing formal decisions:** B4D06 disposition (空 identity) formally closed for the Qing scope; decision for the 全書 scope
@@ -159,15 +159,15 @@ Every example is a PROPOSAL derived from the cited source rule by Agent C. No en
 - **Contradictions:** none on anchors/direction across MING, QING, T1, iztro; age on anchor: 全書 silent; T1/iztro age 1
 - **Provenance and rights:** Wikisource text; NAJ terms not inspected.
 
-| ID | Type | Input | Expected (from the source rule) | Derivation |
-|---|---|---|---|---|
-| E1 | positive | 子-year male | start 戌; next 亥 | 申子辰人起戌宮; 男俱順數 |
-| E2 | positive | 子-year female | start 戌; next 酉 | 女俱逆數 |
-| E3 | positive | 午-year female | start 辰; next 卯 | 寅午戌人起辰宮 |
-| E4 | positive | 巳-year male | start 未 | 巳酉丑人起未宮 |
-| E5 | negative | 丑-year (陰) male | direction still forward | 不論陰陽 |
-| E6 | boundary | 亥-year female | start 丑; then 子; then 亥 | wrap across 子 |
-| E7 | boundary | age on the start palace | NOT_DETERMINED for the 全書 profile | not stated |
+| ID | Type | Input | Expected (from the source rule) | Derivation | Reachability check |
+|---|---|---|---|---|---|
+| E1 | positive | 子-year male | start 戌; next 亥 | 申子辰人起戌宮; 男俱順數 | abstract |
+| E2 | positive | 子-year female | start 戌; next 酉 | 女俱逆數 | abstract |
+| E3 | positive | 午-year female | start 辰; next 卯 | 寅午戌人起辰宮 | abstract |
+| E4 | positive | 巳-year male | start 未 | 巳酉丑人起未宮 | abstract |
+| E5 | negative | 丑-year (陰) male | direction still forward | 不論陰陽 | abstract |
+| E6 | boundary | 亥-year female | start 丑; then 子; then 亥 | wrap across 子 | abstract |
+| E7 | boundary | age on the start palace | NOT_DETERMINED for the 全書 profile | not stated | abstract |
 
 - **Reachability:** Every birth-year branch and sex is reachable.
 - **Missing formal decisions:** classical minor anchor-only profile decision; age-on-anchor convention, if ever sourced
@@ -197,20 +197,20 @@ Every example is a PROPOSAL derived from the cited source rule by Agent C. No en
 - **Contradictions:** same-palace vs opposite-palace clauses in one Qing block; IZ3 L431 note 多方論日忌陷 (Sun brightness, B)
 - **Provenance and rights:** Qing text; NAJ terms not inspected.
 
-| ID | Type | Input | Expected (from the source rule) | Derivation |
-|---|---|---|---|---|
-| E1 | positive | 巨門 and 太陽 together in Mệnh at 寅 | formation; MING grade 上格 | IZ3 L425; W1 F L107 |
-| E2 | positive | same at 申 | formation; MING grade 次之 | IZ3 L428; W1 F L107 |
-| E3 | negative | Mệnh 申 empty of 巨日, with 巨日 together at 寅 | not this same-palace formation (a separate opposite-palace clause applies) | IZ3 L424 |
-| E4 | boundary | E1 plus 擎羊 in Mệnh | MING (AI): not 上格; QING: silent → UNDETERMINED | W1 無劫空四殺 |
-| E5 | negative | 巨門 and 太陽 together outside 寅/申 | cannot occur | A structural invariant |
+| ID | Type | Input | Expected (from the source rule) | Derivation | Reachability check |
+|---|---|---|---|---|---|
+| E1 | positive | 巨門 and 太陽 together in Mệnh at 寅 | formation; MING grade 上格 | IZ3 L425; W1 F L107 | Tử Vi at 巳 puts 太陽 and 巨門 at 寅 |
+| E2 | positive | same at 申 | formation; MING grade 次之 | IZ3 L428; W1 F L107 | Tử Vi at 亥 puts both at 申 |
+| E3 | negative | Mệnh 申 empty of 巨日, with 巨日 together at 寅 | not this same-palace formation (a separate opposite-palace clause applies) | IZ3 L424 | Mệnh 申 opposite the pair at 寅 |
+| E4 | boundary | E1 (巨日 in Mệnh 寅) in an 乙 year, so 陀羅 also sits in Mệnh 寅 (祿存 卯) | MING (AI): not 上格; QING: silent → UNDETERMINED | W1 無劫空四殺; 陀羅 is in 四殺 | 乙 year, Mệnh 寅 → 戊寅 Thổ 5; Tử Vi at 巳 on days 8, 20, 24; 陀羅 寅 |
+| E5 | negative | 巨門 and 太陽 together outside 寅/申 | cannot occur (structural negative, no chart exists) | A structural invariant | structural negative |
 
 - **Reachability:** A PS-A-05: 2 structural cells (Tử Vi position × Mệnh branch).
 - **Missing formal decisions:** whether the same-palace and opposite-palace clauses form one formation or several; decision for the 全書 scope (existing CONFLICT decision)
 - **Human-review blockers:** HW-04 (W1 F f43R note)
 - **Runtime prerequisites:** exclusion and variants not modelled in formulaV1 (A)
 
-## SR-C-08 — Kình Dương Nhập Miếu (WS1 定貴局 scope)
+## SR-C-08 — Kình Dương Nhập Miếu — WS1 定貴局 sub-scope (the catalog combo_41 "Kình Dương Nhập Miếu (Mã Đầu Đới Tiễn)" also covers Ngọ)
 
 - **Status:** BLOCKED · shortlisted: yes · sync: SYNCED_WITH_A_AND_B · dependsOn A, B
 - **Final scores:** P P N P P N N P N N (0/5/5/0)
@@ -222,7 +222,7 @@ Every example is a PROPOSAL derived from the cited source rule by Agent C. No en
 
 | Witness | Locator | Governing text | AI-only |
 |---|---|---|---|
-| WS1 | WS1 l.843 | 羊刃入廟 辰戌丑未守命遇吉是也 | no |
+| WS1 | WS1 l.843 | 羊刃入庙 辰戍丑未守命遇吉是也 (as printed; 庙 = 廟 and 戍 = 戌 by context) | no |
 
 - **Operands:** 擎羊; Mệnh; branches 辰戌丑未; 吉 (roster undefined)
 - **Relationship:** SITTING: 擎羊 in Mệnh at a tomb branch, with 吉 present (relation of 吉 to Mệnh unstated).
@@ -231,11 +231,11 @@ Every example is a PROPOSAL derived from the cited source rule by Agent C. No en
 - **Contradictions:** three Ming definitions of the adjacent 馬頭帶劍 (A HW3-A-04); T1 adds Quan Lộc
 - **Provenance and rights:** Wikisource text.
 
-| ID | Type | Input | Expected (from the source rule) | Derivation |
-|---|---|---|---|---|
-| E1 | positive | 擎羊 in Mệnh at 辰 with a named 吉 star in Mệnh | formation | WS1 l.843 |
-| E2 | negative | 擎羊 in Mệnh at 午 | not this formation (馬頭帶劍 is separate) | branch set |
-| E3 | boundary | 擎羊 in Mệnh at 戌 with no 吉 star | UNDETERMINED until the 吉 roster and relation are fixed | 遇吉 undefined |
+| ID | Type | Input | Expected (from the source rule) | Derivation | Reachability check |
+|---|---|---|---|---|---|
+| E1 | positive | 擎羊 in Mệnh at 辰 (乙 year) with 左輔 in Mệnh (month 1) | formation only if 左輔 counts as 吉; the 吉 roster is undefined, so the expectation is conditional | WS1 l.843 | 乙 year: 擎羊 辰; month 1: 左輔 辰 |
+| E2 | negative | 擎羊 in Mệnh at 午 (丙 or 戊 year) | outside this sub-scope (the catalog entry covers Ngọ under 馬頭帶劍) | branch set of WS1 l.843 | 丙/戊 year: 擎羊 午 |
+| E3 | boundary | 擎羊 in Mệnh at 戌 (辛 year) with no star of any proposed 吉 roster | UNDETERMINED until the 吉 roster and relation are fixed | 遇吉 undefined | 辛 year: 擎羊 戌 |
 
 - **Reachability:** Kình at 辰戌丑未 occurs for 乙/辛/丁己/癸 stems (擎羊 = 祿存 + 1); A to confirm.
 - **Missing formal decisions:** 吉 roster; decision (existing UNRESOLVED)
@@ -264,18 +264,18 @@ Every example is a PROPOSAL derived from the cited source rule by Agent C. No en
 - **Contradictions:** T1 method 1, iztro, runtime: Mệnh first; readings A′/B are IH only
 - **Provenance and rights:** Wikisource text; NAJ terms not inspected.
 
-| ID | Type | Input | Expected (from the source rule) | Derivation |
-|---|---|---|---|---|
-| E1 | positive | 甲子, male, Mệnh 寅 | 卯 (父母) | Mệnh +1 |
-| E2 | positive | 乙丑, female, Mệnh 寅 | 卯 | 陰女 with 陽男 |
-| E3 | positive | 乙丑, male, Mệnh 寅 | 丑 (兄弟) | Mệnh −1 |
-| E4 | positive | 甲子, female, Mệnh 寅 | 丑 | 陽女 with 陰男 |
-| E5 | boundary | 甲子, male, Mệnh 亥 | 子 | wrap |
-| E6 | boundary | 乙丑, male, Mệnh 子 | 亥 | wrap |
-| E7 | negative | any of E1-E6 | never the Mệnh branch | 訣 names 父母/兄弟 |
-| E8 | boundary | 甲子, male, Mệnh 寅, second period | QING: 辰; MING: NOT_DETERMINED | 順行 only in WS2 |
-| E9 | boundary | any age query | NOT_DETERMINED | no start age |
-| E10 | boundary | birth just before/after the year boundary | NOT_DETERMINED until HW3-C-10 | year 陰陽 depends on which year applies |
+| ID | Type | Input | Expected (from the source rule) | Derivation | Reachability check |
+|---|---|---|---|---|---|
+| E1 | positive | 甲子, male, Mệnh 寅 | 卯 (父母) | Mệnh +1 | abstract |
+| E2 | positive | 乙丑, female, Mệnh 寅 | 卯 | 陰女 with 陽男 | abstract |
+| E3 | positive | 乙丑, male, Mệnh 寅 | 丑 (兄弟) | Mệnh −1 | abstract |
+| E4 | positive | 甲子, female, Mệnh 寅 | 丑 | 陽女 with 陰男 | abstract |
+| E5 | boundary | 甲子, male, Mệnh 亥 | 子 | wrap | abstract |
+| E6 | boundary | 乙丑, male, Mệnh 子 | 亥 | wrap | abstract |
+| E7 | negative | any of E1-E6 | never the Mệnh branch | 訣 names 父母/兄弟 | abstract |
+| E8 | boundary | 甲子, male, Mệnh 寅, second period | QING: 辰; MING: NOT_DETERMINED | 順行 only in WS2 | abstract |
+| E9 | boundary | any age query | NOT_DETERMINED | no start age | abstract |
+| E10 | boundary | birth just before/after the year boundary | NOT_DETERMINED until HW3-C-10 | year 陰陽 depends on which year applies | abstract |
 
 - **Reachability:** Abstract inputs; every Mệnh branch occurs with every pillar under the 安命 rule (reviewer to confirm).
 - **Missing formal decisions:** classical anchor-only profile decision; reading A accepted (HW3-C-03); year boundary (HW3-C-10)
@@ -305,14 +305,14 @@ Every example is a PROPOSAL derived from the cited source rule by Agent C. No en
 - **Contradictions:** T1 朝斗/仰斗 split; W2:349 亥 vs 申; formulaV1 follows T1 naming (A)
 - **Provenance and rights:** Qing spans hashed in wave 2; NAJ terms not inspected.
 
-| ID | Type | Input | Expected (from the source rule) | Derivation |
-|---|---|---|---|---|
-| E1 | positive | 七殺 sits Mệnh at 寅 (also 申, 子, 午) | QING: formation named | IZ3 L444 |
-| E2 | negative | 七殺 sits Mệnh at 辰 | not this formation | branch set |
-| E3 | negative | 七殺 at 寅 in 官祿, not Mệnh/Thân | MING: 不在此論; QING: not named | W1-G L88 |
-| E4 | boundary | E1 plus 擎羊 in Mệnh | MING: not the formation; QING: UNDETERMINED | 擎羊 is in 四殺 under every roster |
-| E5 | boundary | E1 without 左右魁鉞昌曲 | depends on the 亦要 reading | W1-F L72 |
-| E6 | boundary | 七殺 at 寅 in the Thân palace, Mệnh elsewhere | MING (AI): formation (安身命); QING: silent | A anchor THAN_OR_MENH |
+| ID | Type | Input | Expected (from the source rule) | Derivation | Reachability check |
+|---|---|---|---|---|---|
+| E1 | positive | 七殺 sits Mệnh at 寅 (also 申, 子, 午) | QING: formation named | IZ3 L444 | 七殺 at 寅 ⇔ 天府/紫微 at 申; 子/午 likewise reachable |
+| E2 | negative | 七殺 sits Mệnh at 辰 | not this formation | branch set | 七殺 at 辰 reachable |
+| E3 | negative | 七殺 at 寅 in 官祿, not Mệnh/Thân | MING: 不在此論; QING: not named | W1-G L88 | Mệnh 戌 puts 官祿 at 寅 |
+| E4 | boundary | 七殺 sits Mệnh at 寅 in an 乙 year, so 陀羅 also sits there (祿存 卯) | MING: not the formation (加殺); QING: UNDETERMINED | 陀羅 is in 四殺; 擎羊 can never sit at 寅申巳亥 | 乙 year, Mệnh 寅 → 戊寅 Thổ 5; Tử Vi at 申 on days 11, 23; 陀羅 寅 |
+| E5 | boundary | E1 without 左右魁鉞昌曲 | depends on the 亦要 reading | W1-F L72 | auxiliaries depend on month/hour |
+| E6 | boundary | 七殺 at 寅 in the Thân palace, Mệnh elsewhere | MING (AI): formation (安身命); QING: silent | A anchor THAN_OR_MENH | Thân by month and hour |
 
 - **Reachability:** A PS-A-09: 4 structural cells.
 - **Missing formal decisions:** decision for the 全書 scope; generic 殺 roster
@@ -342,13 +342,14 @@ Every example is a PROPOSAL derived from the cited source rule by Agent C. No en
 - **Contradictions:** T1 §19.2.5 host form; IZ3 L277 vs W1-D L56 punctuation/wording
 - **Provenance and rights:** As SR-C-04.
 
-| ID | Type | Input | Expected (from the source rule) | Derivation |
-|---|---|---|---|---|
-| E1 | positive | Mệnh 寅, 天府 午, 天相 戌, no 殺 | formation, top grade | W1-F L146; IZ3 L277 |
-| E2 | positive | Mệnh 丑, 天府 巳, 天相 酉, 甲 stem, no 殺 | formation, lower grade | W1-F L66 |
-| E3 | boundary | Mệnh 申, 天府 子, 天相 辰 | formation, top grade | 命坐寅申 |
-| E4 | boundary | E1 plus 擎羊 in Mệnh | MING: not the formation; QING: UNDETERMINED | 如加殺不是 |
-| E5 | boundary | 天府 sits Mệnh (T1 host form) | 全書 relation not met (Mệnh ≠ 天府 + 8) | A structural note |
+| ID | Type | Input | Expected (from the source rule) | Derivation | Reachability check |
+|---|---|---|---|---|---|
+| E1 | positive | Mệnh 寅, 天府 午, 天相 戌, no 殺 | formation, top grade | W1-F L146; IZ3 L277 | Tử Vi at 戌 puts 天府 午, 天相 戌 |
+| E2 | positive | Mệnh 丑, 天府 巳, 天相 酉, 甲 stem, no 殺 | formation, lower grade | W1-F L66 | 甲 year, Mệnh 丑 → 丁丑 Thủy 2; Tử Vi at 亥 on days 20, 21 (天府 巳) |
+| E3 | positive | Mệnh 申, 天府 子, 天相 辰 | formation, top grade | 命坐寅申 | Tử Vi at 辰 puts 天府 子 |
+| E4 | boundary | E1 in an 乙 year, so 陀羅 sits in Mệnh 寅 | MING: not the formation; QING: UNDETERMINED | 如加殺不是; 陀羅 is in 四殺 | 乙 year, Mệnh 寅 → Thổ 5; Tử Vi at 戌 on day 21; 陀羅 寅 |
+| E5 | negative | 天府 sits Mệnh (T1 host form) | 全書 relation not met (Mệnh ≠ 天府 + 8) | A structural note | any Mệnh holding 天府 |
+| E6 | negative | Mệnh 申, 天府 午, 天相 戌 (Mệnh = 天府 + 2) | not the formation: neither star is in the Mệnh 三合 (子, 辰) | 三合照 required | Tử Vi at 戌 with Mệnh 申 |
 
 - **Reachability:** A PS-A-37: 12 structural cells.
 - **Missing formal decisions:** decision for the 全書 relation

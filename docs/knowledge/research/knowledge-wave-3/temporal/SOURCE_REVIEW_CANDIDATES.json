@@ -1150,7 +1150,7 @@
       "finalScores": [
         "PARTLY",
         "PARTLY",
-        "PARTLY",
+        "NOT_MET",
         "PARTLY",
         "PARTLY",
         "NOT_MET",
@@ -1161,18 +1161,18 @@
       ],
       "finalTally": {
         "MET": 0,
-        "PARTLY": 6,
-        "NOT_MET": 4,
+        "PARTLY": 5,
+        "NOT_MET": 5,
         "N_A": 0
       },
-      "notMetOutside7and9": 2,
-      "rankShare": 0.25,
+      "notMetOutside7and9": 3,
+      "rankShare": 0.375,
       "changesSincePhase1": [
         {
           "criterion": 3,
           "from": "NOT_MET",
-          "to": "PARTLY",
-          "reason": "NOT_MET→PARTLY (attributable source evidence via B): the Qing placement rule WS2 L86-90 (亥上起子順安劫，逆回便是天空鄉) defines 天空 as the hour star that pairs with 地劫; no in-scope rival reading remains (T1/iztro Thiên Không is another profile). Ming half pending HW3-B-02."
+          "to": "NOT_MET",
+          "reason": "Unchanged net (NOT_MET). Raised to PARTLY in Phase 2 on the Qing placement rule WS2 l.88 (亥上起子顺安劫，逆向便是天空乡; 逆回 is the W1 AI reading), reverted at Checkpoint 4 under S3: the source example itself (空在亥 with Mệnh 亥 and 劫 子) is an in-scope conflict on which star or position 空 denotes"
         }
       ],
       "blockers": [
@@ -1191,8 +1191,8 @@
         {
           "criterion": 3,
           "name": "operands",
-          "score": "PARTLY",
-          "detail": "ratification pending"
+          "score": "NOT_MET",
+          "detail": "空 operand: the printed example conflicts with the placement rule (in-scope rival)"
         },
         {
           "criterion": 4,
@@ -2327,7 +2327,7 @@
           "criterion": 10,
           "name": "predicate-affecting ambiguity",
           "score": "NOT_MET",
-          "detail": "leap month; later months; T1 anchor conflict"
+          "detail": "leap month; later months; conflicts with T1 §8.35 Đẩu Quân (natal Thái Tuế, = runtime) and T1 §10.4 lưu nguyệt hạn (tiểu hạn palace)"
         }
       ],
       "eligible": false,
@@ -2465,17 +2465,6 @@
       }
     },
     {
-      "id": "combo_57",
-      "notMetOutside7and9": 2,
-      "rankShare": 0.25,
-      "finalTally": {
-        "MET": 0,
-        "PARTLY": 6,
-        "NOT_MET": 4,
-        "N_A": 0
-      }
-    },
-    {
       "id": "combo_41",
       "notMetOutside7and9": 3,
       "rankShare": 0.375,
@@ -2488,6 +2477,17 @@
     },
     {
       "id": "combo_07",
+      "notMetOutside7and9": 3,
+      "rankShare": 0.375,
+      "finalTally": {
+        "MET": 0,
+        "PARTLY": 5,
+        "NOT_MET": 5,
+        "N_A": 0
+      }
+    },
+    {
+      "id": "combo_57",
       "notMetOutside7and9": 3,
       "rankShare": 0.375,
       "finalTally": {
@@ -2665,9 +2665,9 @@
   ],
   "shortlist": [
     "tuhoa_nham",
-    "combo_57",
     "combo_41",
     "combo_07",
+    "combo_57",
     "NC-01"
   ],
   "packs": [
@@ -2715,35 +2715,40 @@
           "type": "positive",
           "input": "壬 birth year",
           "expected": "化科 on 天府 (whatever palace it occupies); 祿 天梁, 權 紫微, 忌 武曲",
-          "derivation": "row 壬梁紫府武"
+          "derivation": "row 壬梁紫府武",
+          "reachabilityCheck": "any 壬 year"
         },
         {
           "id": "E2",
           "type": "negative",
           "input": "壬 birth year",
           "expected": "左輔 receives no 化科 under this profile",
-          "derivation": "row lists 府, not 輔"
+          "derivation": "row lists 府, not 輔",
+          "reachabilityCheck": "any 壬 year"
         },
         {
           "id": "E3",
           "type": "boundary",
           "input": "壬 year with 天府 and 左輔 in one palace",
           "expected": "palace-level 化科 location equal under both profiles; star label differs",
-          "derivation": "co-location (reachability to be checked independently)"
+          "derivation": "co-location (reachability to be checked independently)",
+          "reachabilityCheck": "左輔 by month (辰 + month − 1) and 天府 by day/Cục can share any branch"
         },
         {
           "id": "E4",
           "type": "boundary",
           "input": "any non-壬 stem except 庚",
           "expected": "same as the Qing row",
-          "derivation": "Qing vs runtime differ only at 壬科 (B)"
+          "derivation": "Qing vs runtime differ only at 壬科 (B)",
+          "reachabilityCheck": "any stem"
         },
         {
           "id": "E5",
           "type": "negative",
           "input": "壬 flowing year (not birth year)",
           "expected": "no 化 applied",
-          "derivation": "birth-stem keyed only; 流年 四化 unsourced"
+          "derivation": "birth-stem keyed only; 流年 四化 unsourced",
+          "reachabilityCheck": "any flowing year"
         }
       ],
       "reachability": "E1, E2, E4, E5 reachable for every 壬 year. E3 needs an independent check.",
@@ -2810,8 +2815,8 @@
         },
         {
           "witness": "WS2",
-          "locator": "WS2 l.88-90 (placement)",
-          "text": "亥上起子順安劫，逆向便是天空鄉 / 若丑時生者劫順在子宮，空逆在戌宮",
+          "locator": "WS2 l.88, l.90 (placement; simplified as printed)",
+          "text": "亥上起子顺安劫，逆向便是天空乡 / 若丑时生者劫顺在子宫，空逆在戌宫",
           "aiOnly": false
         },
         {
@@ -2846,42 +2851,48 @@
           "type": "positive",
           "input": "Mệnh 亥, 丑 hour (劫 子, 空 戌)",
           "expected": "flank: formation (敗局)",
-          "derivation": "WS2 l.90 丑時 example + IZ3 L532"
+          "derivation": "WS2 l.90 丑時 example + IZ3 L532",
+          "reachabilityCheck": "month 11 with 丑 hour gives Mệnh 亥"
         },
         {
           "id": "E2",
           "type": "positive",
           "input": "Mệnh 巳, 未 hour (劫 午, 空 辰)",
           "expected": "flank: formation",
-          "derivation": "placement arithmetic from WS2 l.88"
+          "derivation": "placement arithmetic from WS2 l.88",
+          "reachabilityCheck": "month 11 with 未 hour gives Mệnh 巳"
         },
         {
           "id": "E3",
           "type": "negative",
           "input": "Mệnh 子, any hour",
           "expected": "no flank possible",
-          "derivation": "structural (placement symmetric about 亥/巳)"
+          "derivation": "structural (placement symmetric about 亥/巳)",
+          "reachabilityCheck": "structural negative"
         },
         {
           "id": "E4",
           "type": "boundary",
           "input": "the printed example: Mệnh 亥, 劫 子, 空 亥",
           "expected": "UNDETERMINED: not producible by the placement rule",
-          "derivation": "internal contradiction"
+          "derivation": "internal contradiction",
+          "reachabilityCheck": "printed example; not producible"
         },
         {
           "id": "E5",
           "type": "boundary",
-          "input": "E1 with 祿 or 權 in the Mệnh 三方",
+          "input": "E1 in an 乙 year (祿存 at 卯, in the Mệnh 三方)",
           "expected": "MING (AI): not 夾敗; QING: silent → UNDETERMINED",
-          "derivation": "W1 F L39-40"
+          "derivation": "W1 F L39-40",
+          "reachabilityCheck": "乙 year: 祿存 卯"
         },
         {
           "id": "E6",
           "type": "boundary",
-          "input": "E1 plus 化忌 in Mệnh",
+          "input": "E1 in a 甲 year with 太陽 (甲 化忌) in Mệnh 亥",
           "expected": "formation, aggravated",
-          "derivation": "夾忌亦兇"
+          "derivation": "夾忌亦兇",
+          "reachabilityCheck": "甲 year, Mệnh 亥 → 乙亥 Hỏa 6; Tử Vi at 寅 on days 6, 11, 21, so 太陽 at 亥"
         }
       ],
       "reachability": "E1 needs Mệnh 亥 with 丑 hour; E2 Mệnh 巳 with 未 hour. Under the 安命 rule (寅起正月 順至生月, 逆至生時) both occur for some birth month; a reviewer should confirm from the rule, not from engine output.",
@@ -2900,7 +2911,7 @@
       "finalScores": [
         "PARTLY",
         "PARTLY",
-        "PARTLY",
+        "NOT_MET",
         "PARTLY",
         "PARTLY",
         "NOT_MET",
@@ -2911,12 +2922,13 @@
       ],
       "finalTally": {
         "MET": 0,
-        "PARTLY": 6,
-        "NOT_MET": 4,
+        "PARTLY": 5,
+        "NOT_MET": 5,
         "N_A": 0
       },
       "status": "BLOCKED",
       "exactBlockers": [
+        "c3 operands: 空 operand: the printed example conflicts with the placement rule (in-scope rival)",
         "c6 exclusions: exceptions (羊陀空劫不並臨, 三方遇權祿) only in W1 F L39-40 (AI)",
         "c7 profile compatibility: no formal review decision for this scope",
         "c9 independent designs: no independent positive/negative/boundary design",
@@ -2925,7 +2937,6 @@
       "partlyItemsAwaitingRatification": [
         "c1 source identity",
         "c2 governing text",
-        "c3 operands",
         "c4 endpoints",
         "c5 modifiers",
         "c8 provenance/rights"
@@ -2975,49 +2986,56 @@
           "type": "positive",
           "input": "子-year male",
           "expected": "start 戌; next 亥",
-          "derivation": "申子辰人起戌宮; 男俱順數"
+          "derivation": "申子辰人起戌宮; 男俱順數",
+          "reachabilityCheck": "abstract"
         },
         {
           "id": "E2",
           "type": "positive",
           "input": "子-year female",
           "expected": "start 戌; next 酉",
-          "derivation": "女俱逆數"
+          "derivation": "女俱逆數",
+          "reachabilityCheck": "abstract"
         },
         {
           "id": "E3",
           "type": "positive",
           "input": "午-year female",
           "expected": "start 辰; next 卯",
-          "derivation": "寅午戌人起辰宮"
+          "derivation": "寅午戌人起辰宮",
+          "reachabilityCheck": "abstract"
         },
         {
           "id": "E4",
           "type": "positive",
           "input": "巳-year male",
           "expected": "start 未",
-          "derivation": "巳酉丑人起未宮"
+          "derivation": "巳酉丑人起未宮",
+          "reachabilityCheck": "abstract"
         },
         {
           "id": "E5",
           "type": "negative",
           "input": "丑-year (陰) male",
           "expected": "direction still forward",
-          "derivation": "不論陰陽"
+          "derivation": "不論陰陽",
+          "reachabilityCheck": "abstract"
         },
         {
           "id": "E6",
           "type": "boundary",
           "input": "亥-year female",
           "expected": "start 丑; then 子; then 亥",
-          "derivation": "wrap across 子"
+          "derivation": "wrap across 子",
+          "reachabilityCheck": "abstract"
         },
         {
           "id": "E7",
           "type": "boundary",
           "input": "age on the start palace",
           "expected": "NOT_DETERMINED for the 全書 profile",
-          "derivation": "not stated"
+          "derivation": "not stated",
+          "reachabilityCheck": "abstract"
         }
       ],
       "reachability": "Every birth-year branch and sex is reachable.",
@@ -3121,35 +3139,40 @@
           "type": "positive",
           "input": "巨門 and 太陽 together in Mệnh at 寅",
           "expected": "formation; MING grade 上格",
-          "derivation": "IZ3 L425; W1 F L107"
+          "derivation": "IZ3 L425; W1 F L107",
+          "reachabilityCheck": "Tử Vi at 巳 puts 太陽 and 巨門 at 寅"
         },
         {
           "id": "E2",
           "type": "positive",
           "input": "same at 申",
           "expected": "formation; MING grade 次之",
-          "derivation": "IZ3 L428; W1 F L107"
+          "derivation": "IZ3 L428; W1 F L107",
+          "reachabilityCheck": "Tử Vi at 亥 puts both at 申"
         },
         {
           "id": "E3",
           "type": "negative",
           "input": "Mệnh 申 empty of 巨日, with 巨日 together at 寅",
           "expected": "not this same-palace formation (a separate opposite-palace clause applies)",
-          "derivation": "IZ3 L424"
+          "derivation": "IZ3 L424",
+          "reachabilityCheck": "Mệnh 申 opposite the pair at 寅"
         },
         {
           "id": "E4",
           "type": "boundary",
-          "input": "E1 plus 擎羊 in Mệnh",
+          "input": "E1 (巨日 in Mệnh 寅) in an 乙 year, so 陀羅 also sits in Mệnh 寅 (祿存 卯)",
           "expected": "MING (AI): not 上格; QING: silent → UNDETERMINED",
-          "derivation": "W1 無劫空四殺"
+          "derivation": "W1 無劫空四殺; 陀羅 is in 四殺",
+          "reachabilityCheck": "乙 year, Mệnh 寅 → 戊寅 Thổ 5; Tử Vi at 巳 on days 8, 20, 24; 陀羅 寅"
         },
         {
           "id": "E5",
           "type": "negative",
           "input": "巨門 and 太陽 together outside 寅/申",
-          "expected": "cannot occur",
-          "derivation": "A structural invariant"
+          "expected": "cannot occur (structural negative, no chart exists)",
+          "derivation": "A structural invariant",
+          "reachabilityCheck": "structural negative"
         }
       ],
       "reachability": "A PS-A-05: 2 structural cells (Tử Vi position × Mệnh branch).",
@@ -3206,14 +3229,14 @@
         "B"
       ],
       "syncState": "SYNCED_WITH_A_AND_B",
-      "title": "Kình Dương Nhập Miếu (WS1 定貴局 scope)",
+      "title": "Kình Dương Nhập Miếu — WS1 定貴局 sub-scope (the catalog combo_41 \"Kình Dương Nhập Miếu (Mã Đầu Đới Tiễn)\" also covers Ngọ)",
       "sourceIdentity": "QING: WS1 卷一 l.843 (定貴局); WS3:539. 馬頭帶劍 excluded from scope.",
       "profile": "QUANSHU_QING",
       "governingText": [
         {
           "witness": "WS1",
           "locator": "WS1 l.843",
-          "text": "羊刃入廟 辰戌丑未守命遇吉是也",
+          "text": "羊刃入庙 辰戍丑未守命遇吉是也 (as printed; 庙 = 廟 and 戍 = 戌 by context)",
           "aiOnly": false
         }
       ],
@@ -3240,23 +3263,26 @@
         {
           "id": "E1",
           "type": "positive",
-          "input": "擎羊 in Mệnh at 辰 with a named 吉 star in Mệnh",
-          "expected": "formation",
-          "derivation": "WS1 l.843"
+          "input": "擎羊 in Mệnh at 辰 (乙 year) with 左輔 in Mệnh (month 1)",
+          "expected": "formation only if 左輔 counts as 吉; the 吉 roster is undefined, so the expectation is conditional",
+          "derivation": "WS1 l.843",
+          "reachabilityCheck": "乙 year: 擎羊 辰; month 1: 左輔 辰"
         },
         {
           "id": "E2",
           "type": "negative",
-          "input": "擎羊 in Mệnh at 午",
-          "expected": "not this formation (馬頭帶劍 is separate)",
-          "derivation": "branch set"
+          "input": "擎羊 in Mệnh at 午 (丙 or 戊 year)",
+          "expected": "outside this sub-scope (the catalog entry covers Ngọ under 馬頭帶劍)",
+          "derivation": "branch set of WS1 l.843",
+          "reachabilityCheck": "丙/戊 year: 擎羊 午"
         },
         {
           "id": "E3",
           "type": "boundary",
-          "input": "擎羊 in Mệnh at 戌 with no 吉 star",
+          "input": "擎羊 in Mệnh at 戌 (辛 year) with no star of any proposed 吉 roster",
           "expected": "UNDETERMINED until the 吉 roster and relation are fixed",
-          "derivation": "遇吉 undefined"
+          "derivation": "遇吉 undefined",
+          "reachabilityCheck": "辛 year: 擎羊 戌"
         }
       ],
       "reachability": "Kình at 辰戌丑未 occurs for 乙/辛/丁己/癸 stems (擎羊 = 祿存 + 1); A to confirm.",
@@ -3350,70 +3376,80 @@
           "type": "positive",
           "input": "甲子, male, Mệnh 寅",
           "expected": "卯 (父母)",
-          "derivation": "Mệnh +1"
+          "derivation": "Mệnh +1",
+          "reachabilityCheck": "abstract"
         },
         {
           "id": "E2",
           "type": "positive",
           "input": "乙丑, female, Mệnh 寅",
           "expected": "卯",
-          "derivation": "陰女 with 陽男"
+          "derivation": "陰女 with 陽男",
+          "reachabilityCheck": "abstract"
         },
         {
           "id": "E3",
           "type": "positive",
           "input": "乙丑, male, Mệnh 寅",
           "expected": "丑 (兄弟)",
-          "derivation": "Mệnh −1"
+          "derivation": "Mệnh −1",
+          "reachabilityCheck": "abstract"
         },
         {
           "id": "E4",
           "type": "positive",
           "input": "甲子, female, Mệnh 寅",
           "expected": "丑",
-          "derivation": "陽女 with 陰男"
+          "derivation": "陽女 with 陰男",
+          "reachabilityCheck": "abstract"
         },
         {
           "id": "E5",
           "type": "boundary",
           "input": "甲子, male, Mệnh 亥",
           "expected": "子",
-          "derivation": "wrap"
+          "derivation": "wrap",
+          "reachabilityCheck": "abstract"
         },
         {
           "id": "E6",
           "type": "boundary",
           "input": "乙丑, male, Mệnh 子",
           "expected": "亥",
-          "derivation": "wrap"
+          "derivation": "wrap",
+          "reachabilityCheck": "abstract"
         },
         {
           "id": "E7",
           "type": "negative",
           "input": "any of E1-E6",
           "expected": "never the Mệnh branch",
-          "derivation": "訣 names 父母/兄弟"
+          "derivation": "訣 names 父母/兄弟",
+          "reachabilityCheck": "abstract"
         },
         {
           "id": "E8",
           "type": "boundary",
           "input": "甲子, male, Mệnh 寅, second period",
           "expected": "QING: 辰; MING: NOT_DETERMINED",
-          "derivation": "順行 only in WS2"
+          "derivation": "順行 only in WS2",
+          "reachabilityCheck": "abstract"
         },
         {
           "id": "E9",
           "type": "boundary",
           "input": "any age query",
           "expected": "NOT_DETERMINED",
-          "derivation": "no start age"
+          "derivation": "no start age",
+          "reachabilityCheck": "abstract"
         },
         {
           "id": "E10",
           "type": "boundary",
           "input": "birth just before/after the year boundary",
           "expected": "NOT_DETERMINED until HW3-C-10",
-          "derivation": "year 陰陽 depends on which year applies"
+          "derivation": "year 陰陽 depends on which year applies",
+          "reachabilityCheck": "abstract"
         }
       ],
       "reachability": "Abstract inputs; every Mệnh branch occurs with every pillar under the 安命 rule (reviewer to confirm).",
@@ -3527,42 +3563,48 @@
           "type": "positive",
           "input": "七殺 sits Mệnh at 寅 (also 申, 子, 午)",
           "expected": "QING: formation named",
-          "derivation": "IZ3 L444"
+          "derivation": "IZ3 L444",
+          "reachabilityCheck": "七殺 at 寅 ⇔ 天府/紫微 at 申; 子/午 likewise reachable"
         },
         {
           "id": "E2",
           "type": "negative",
           "input": "七殺 sits Mệnh at 辰",
           "expected": "not this formation",
-          "derivation": "branch set"
+          "derivation": "branch set",
+          "reachabilityCheck": "七殺 at 辰 reachable"
         },
         {
           "id": "E3",
           "type": "negative",
           "input": "七殺 at 寅 in 官祿, not Mệnh/Thân",
           "expected": "MING: 不在此論; QING: not named",
-          "derivation": "W1-G L88"
+          "derivation": "W1-G L88",
+          "reachabilityCheck": "Mệnh 戌 puts 官祿 at 寅"
         },
         {
           "id": "E4",
           "type": "boundary",
-          "input": "E1 plus 擎羊 in Mệnh",
-          "expected": "MING: not the formation; QING: UNDETERMINED",
-          "derivation": "擎羊 is in 四殺 under every roster"
+          "input": "七殺 sits Mệnh at 寅 in an 乙 year, so 陀羅 also sits there (祿存 卯)",
+          "expected": "MING: not the formation (加殺); QING: UNDETERMINED",
+          "derivation": "陀羅 is in 四殺; 擎羊 can never sit at 寅申巳亥",
+          "reachabilityCheck": "乙 year, Mệnh 寅 → 戊寅 Thổ 5; Tử Vi at 申 on days 11, 23; 陀羅 寅"
         },
         {
           "id": "E5",
           "type": "boundary",
           "input": "E1 without 左右魁鉞昌曲",
           "expected": "depends on the 亦要 reading",
-          "derivation": "W1-F L72"
+          "derivation": "W1-F L72",
+          "reachabilityCheck": "auxiliaries depend on month/hour"
         },
         {
           "id": "E6",
           "type": "boundary",
           "input": "七殺 at 寅 in the Thân palace, Mệnh elsewhere",
           "expected": "MING (AI): formation (安身命); QING: silent",
-          "derivation": "A anchor THAN_OR_MENH"
+          "derivation": "A anchor THAN_OR_MENH",
+          "reachabilityCheck": "Thân by month and hour"
         }
       ],
       "reachability": "A PS-A-09: 4 structural cells.",
@@ -3669,35 +3711,48 @@
           "type": "positive",
           "input": "Mệnh 寅, 天府 午, 天相 戌, no 殺",
           "expected": "formation, top grade",
-          "derivation": "W1-F L146; IZ3 L277"
+          "derivation": "W1-F L146; IZ3 L277",
+          "reachabilityCheck": "Tử Vi at 戌 puts 天府 午, 天相 戌"
         },
         {
           "id": "E2",
           "type": "positive",
           "input": "Mệnh 丑, 天府 巳, 天相 酉, 甲 stem, no 殺",
           "expected": "formation, lower grade",
-          "derivation": "W1-F L66"
+          "derivation": "W1-F L66",
+          "reachabilityCheck": "甲 year, Mệnh 丑 → 丁丑 Thủy 2; Tử Vi at 亥 on days 20, 21 (天府 巳)"
         },
         {
           "id": "E3",
-          "type": "boundary",
+          "type": "positive",
           "input": "Mệnh 申, 天府 子, 天相 辰",
           "expected": "formation, top grade",
-          "derivation": "命坐寅申"
+          "derivation": "命坐寅申",
+          "reachabilityCheck": "Tử Vi at 辰 puts 天府 子"
         },
         {
           "id": "E4",
           "type": "boundary",
-          "input": "E1 plus 擎羊 in Mệnh",
+          "input": "E1 in an 乙 year, so 陀羅 sits in Mệnh 寅",
           "expected": "MING: not the formation; QING: UNDETERMINED",
-          "derivation": "如加殺不是"
+          "derivation": "如加殺不是; 陀羅 is in 四殺",
+          "reachabilityCheck": "乙 year, Mệnh 寅 → Thổ 5; Tử Vi at 戌 on day 21; 陀羅 寅"
         },
         {
           "id": "E5",
-          "type": "boundary",
+          "type": "negative",
           "input": "天府 sits Mệnh (T1 host form)",
           "expected": "全書 relation not met (Mệnh ≠ 天府 + 8)",
-          "derivation": "A structural note"
+          "derivation": "A structural note",
+          "reachabilityCheck": "any Mệnh holding 天府"
+        },
+        {
+          "id": "E6",
+          "type": "negative",
+          "input": "Mệnh 申, 天府 午, 天相 戌 (Mệnh = 天府 + 2)",
+          "expected": "not the formation: neither star is in the Mệnh 三合 (子, 辰)",
+          "derivation": "三合照 required",
+          "reachabilityCheck": "Tử Vi at 戌 with Mệnh 申"
         }
       ],
       "reachability": "A PS-A-37: 12 structural cells.",
@@ -3746,5 +3801,6 @@
       ]
     }
   ],
+  "reachabilityMethod": "Placement algebra, not engine output: 擎羊 = 祿存 + 1 (branches 卯辰午未酉戌子丑, never 寅申巳亥), 陀羅 = 祿存 − 1 (丑寅辰巳未申戌亥); Cục by 五虎遁 + 納音 of the Mệnh pillar; Tử Vi by the day/Cục rule; 天府 mirrors 紫微 on the 寅–申 axis; 天相 = 天府 + 4, 七殺 = 天府 + 6, 太陽 = 紫微 − 3, 巨門 = 天府 + 3; 地劫 = 亥 + hour, 天空 = 亥 − hour (WS2 l.88). Checked at Checkpoint 4 for every example of all 8 packs.",
   "examplesNote": "Every example is a PROPOSAL derived from the cited source rule by Agent C. No engine was run to produce or check them. None is a golden case. They are not criterion-9 designs because the researcher wrote them."
 }
