@@ -22,4 +22,14 @@ This is research and documentation only. No application code, runtime data, cata
 | [FORMATION_FORMULA_DISCREPANCIES.md](FORMATION_FORMULA_DISCREPANCIES.md) | source-to-formula discrepancy list for Codex (observations only) |
 | [w1-transcriptions/](w1-transcriptions/) | AI transcriptions of the W1 sections read (not human-verified) |
 
-Checkpoints 2–4 add supporting stars, brightness / Tứ Hóa / temporal research, and the gap delta and maturity.
+## Checkpoint 2 — supporting-star foundation
+
+| File | Content |
+| --- | --- |
+| [SUPPORTING_STAR_INVENTORY.md](SUPPORTING_STAR_INVENTORY.md) / [.json](SUPPORTING_STAR_INVENTORY.json) | 52 star records: runtime placement (83 engine-placed stars), source aliases and hidden identities, classifications, brightness entries, rules, gaps |
+| [SUPPORTING_STAR_COVERAGE_CONTRACT.md](SUPPORTING_STAR_COVERAGE_CONTRACT.md) | research-only proposal: star × relation × context unit, coverage levels, alias and cohost rules, a denominator that keeps the 168 metric separate |
+| [SUPPORTING_STAR_DOSSIERS.md](SUPPORTING_STAR_DOSSIERS.md) | six S1 dossiers (Kình/Đà, Lộc Tồn, Thiên Mã, Không/Kiếp, Hỏa/Linh, Xương/Khúc) with about 190 conditional rules |
+| [OPERAND_TERMINOLOGY_COLLATION.md](OPERAND_TERMINOLOGY_COLLATION.md) / [.json](OPERAND_TERMINOLOGY_COLLATION.json) | 12 ambiguous operand terms collated per source and clause; B4D05 and B4D06 stay open |
+| [CODEX_ENGINEERING_HANDOFF.md](CODEX_ENGINEERING_HANDOFF.md) | H-F (formations) and H-S (supporting stars) items |
+
+Checkpoints 3–4 add brightness, Tứ Hóa and temporal research, and the gap delta and maturity.
