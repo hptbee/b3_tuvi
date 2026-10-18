@@ -23,10 +23,11 @@ import { execFileSync } from 'node:child_process';
 import { isDeepStrictEqual } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { validateAuditData } from './audit-integrity.mjs';
+import { validateWave2Data } from './wave2-integrity.mjs';
 
 export const CONFIG_PATH = 'scripts/research/research-ci.config.json';
 const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
-const toPosix = (p) => p.split(path.sep).join('/');
+const toPosix = (p) => p.replace(/\\/g, '/');
 const SHA = /^[a-f0-9]{40}$/, ZERO = /^0{40}$/;
 
 // A file matches a recorded hash if either its raw bytes or its CRLF→LF-normalised text hash to it. Raw covers
@@ -139,6 +140,26 @@ export function checkFrozen(entries, mutablePaths, scope, hashesOf = fileHashes,
     if (mutablePaths.includes(file) || !inScope(file, scope)) continue;
     if (!exists(file)) { problems.push(`Frozen research file deleted: ${file}`); continue; }
     if (!hashesOf(file).some((h) => hashes.has(h))) problems.push(`Frozen research file modified: ${file}`);
+  }
+  return problems;
+}
+
+// A newly blessed hash does not validate an extension to an old research scope.
+// Preserve historical packets, including their filenames, instead of replaying checkpoint validators.
+export function checkHistoricalExtensions({base, git, researchRoot, changedPaths, overrides={}, hashesOf=fileHashes}) {
+  if (!base) return []; // explicitly non-authoritative local mode only
+  const prefix = `${toPosix(researchRoot)}/`;
+  const old = new Set(git.lsTree(base, [researchRoot]).map(toPosix));
+  const groups = new Set([...old].filter(p=>p.startsWith(prefix)).map(p=>p.slice(prefix.length).split('/')[0]));
+  const problems=[];
+  for(const file of new Set(changedPaths.map(toPosix))) {
+    if (!file.startsWith(prefix) || old.has(file)) continue;
+    const relative=file.slice(prefix.length);
+    if (relative.includes('/') && !groups.has(relative.split('/')[0])) continue;
+    const exception=overrides[file];
+    if (file.endsWith('.md') && exception?.reason?.length>10 && exception?.authorizedBy?.length>2 &&
+        hashesOf(file).includes(exception.sha256)) continue;
+    problems.push(`Historical research scope cannot be extended in place: ${file}. Use a separate versioned addendum with its own validator/tests; documentation corrections require an exact reviewed override.`);
   }
   return problems;
 }
@@ -343,6 +364,7 @@ export async function validateResearch({ env = process.env, git = makeGit(), run
   const problems = [];
   const headCfg = readJson(CONFIG_PATH);
   problems.push(...validateAuditData().problems);
+  problems.push(...validateWave2Data().problems);
   const range = resolveRange(env, git);
   const base = range.base;
   const ci = env.CI === 'true' || env.GITHUB_ACTIONS === 'true' || Boolean(env.GITHUB_EVENT_NAME);
@@ -363,6 +385,7 @@ export async function validateResearch({ env = process.env, git = makeGit(), run
   const { policy, problems: policyProblems, changes } = resolvePolicy(baseCfg, headCfg);
   problems.push(...policyProblems);
   const research = policy.researchRoot;
+  problems.push(...checkHistoricalExtensions({base,git,researchRoot:research,changedPaths:range.paths,overrides:policy.frozenOverrides}));
   const headManifest = readJson(policy.frozenManifest).files;
   let trustInfo;
   if (base) {
