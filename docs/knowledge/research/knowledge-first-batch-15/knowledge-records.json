@@ -1,0 +1,1224 @@
+{
+  "batchId": "KR-B15-20261018",
+  "records": [
+    {
+      "recordId": "KRB15-DT-TUONG",
+      "claimType": "interpretation",
+      "subject": {
+        "starId": "thien_tuong",
+        "palaceId": "dien_trach"
+      },
+      "schoolId": null,
+      "schoolScope": "One pinned Quanshu reproduction, no verified school attribution; original edition unknown",
+      "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+      "status": {
+        "collection": "COLLECTED",
+        "contextMapping": "CONTEXT_MAPPED",
+        "comparison": "performed_with_identity_limits",
+        "research": "CONTEXT_MAPPED",
+        "sourceReview": "not_executed",
+        "runtimeApproval": "not_requested",
+        "publicRelease": "withheld_closed"
+      },
+      "verificationStatus": {
+        "implementationStatus": "not_executable",
+        "formulaStatus": "undocumented",
+        "bibliographicStatus": "secondary",
+        "interpretationStatus": "unreviewed"
+      },
+      "rights": {
+        "retention": "Bounded classical excerpts, exact existing spans/pins and original Vietnamese analysis; no full modern source body/software/book corpus retained",
+        "scope": "Classical underlying work differs from modern reproduction; existing MIT/rights-reserved footer caveat preserved; no new redistribution/public prediction permission"
+      },
+      "exclusions": [
+        "Không biến mô tả tài sản, chức vị, bệnh tật, gia đình, giới hay phẩm chất đạo đức cổ thành sự thật cá nhân hoặc lời khuyên hiện đại.",
+        "Không suy điều kiện không được nhắc là luôn thỏa; không triển khai phép AND/OR, ưu tiên, điểm số hoặc tác dụng sao chưa được nguồn định nghĩa.",
+        "Nghiên cứu không là source review, xác thực ấn bản, expert verification, runtime approval hay quyền phát hành."
+      ],
+      "sourceFamilyDependencies": [
+        "quanshu-transmission: Juan2 and Q&A share the same pinned iztro reproduction; embedded traditional attribution is not a second independently inspected book."
+      ],
+      "dossierRef": "docs/knowledge/research/knowledge-first-batch-15/DOSSIER.md#krb15-dt-tuong",
+      "evidenceRef": "docs/knowledge/research/knowledge-first-batch-15/evidence.json",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-15/knowledge-records.json",
+      "sourceReferences": [
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "page": null,
+          "originalQuotation": null,
+          "section": "Complete standalone entry including continuation",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 777,
+            "endLine": 777,
+            "sha256": "78556d2a754f1853d4aa38b184ef2f65073a7ecb3e7a6c23834ec0ff5876acb7",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital reproduction; not authenticated original print"
+        },
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "page": null,
+          "originalQuotation": null,
+          "section": "Full governing palace section; temporal endings kept separate",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 765,
+            "endLine": 788,
+            "sha256": "66c1a214119aab5b0228ef7cf74fe15f99fa7b01fd5ff0b8704de22aaf6dac83",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital reproduction; not authenticated original print"
+        },
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "page": null,
+          "originalQuotation": null,
+          "section": "Full star block: natal and temporal layers separate",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 311,
+            "endLine": 330,
+            "sha256": "ff1bf6819cadf2a8bd053369bc29144bb541c8e2100af9611ffe9ae5924baa34",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital transcription, not authenticated original print"
+        },
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": null,
+          "page": null,
+          "originalQuotation": null,
+          "section": "Complete selected Q&A",
+          "location": {
+            "path": "docs/knowledge/research/knowledge-first-batch-12/qa-thien_tuong-excerpt.txt",
+            "startLine": 1,
+            "endLine": 8,
+            "sha256": "861e1fe6b69ebbe16a986e1f010556788a924a6790b6aa44cf6182484a6d311f",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital transcription, not authenticated original print"
+        }
+      ],
+      "predicate": "thien_tuong/dien_trach: source-scoped full standalone entry, not executable",
+      "meaningVi": "Tướng/Điền miếu vượng có phần; Vi đồng tự tạo; Vũ đồng vô phần. Cụm 廉貞加羊陀火鈴空劫飄零祖業 giữ nguyên, không tự chèn chữ đồng bị thiếu hoặc khẳng định toàn sáu sao phải cùng có.",
+      "governingContext": {
+        "location": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 765,
+          "endLine": 788,
+          "sha256": "66c1a214119aab5b0228ef7cf74fe15f99fa7b01fd5ff0b8704de22aaf6dac83",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        "preambleStatus": "No separate preamble before first principal star in this section",
+        "meaningVi": "Full palace context retained; star character, source 入限 and terminal 鬥君/歲君 passages are separate layers."
+      },
+      "conditions": [
+        "Standalone777, full765–788; 廟旺 mở đầu chưa có approved brightness profile.",
+        "Vi同/Vũ同 rõ chữ同, nhưng 廉貞加 không có同: relation riêng chưa hoàn chỉnh."
+      ],
+      "modifiers": [
+        "Adverse tail gồm sáu tên, chưa rõ quantifier/scope qua Liêm.",
+        "有分/無分 không tự thay thành định lượng sở hữu."
+      ],
+      "exceptions": [
+        "Không dùng Tướng general化廉貞之惡 để xóa adverse777.",
+        "Không nhập tuổi hay can/chi natal314–319."
+      ],
+      "relationships": [
+        {
+          "type": "reciprocal_or_related_entry",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 769,
+            "endLine": 770,
+            "sha256": "6a4a0e4ebfd77ef0a59977868a4759246d81dc1ff62ae06adfdd969f77216442",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "scope": "Vũ770 Tướng同 trước phá sau có khác Tướng777 Vũ同無分; giữ host asymmetry."
+        },
+        {
+          "type": "reciprocal_or_related_entry",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 766,
+            "endLine": 766,
+            "sha256": "eecb46d1daf90b16dcd165e50cd7a4223b97592643c3c7c443f94c0a9ef64701",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "scope": "Vi766 Tướng同見成家業 khác Tướng777 Vi同自置; không đóng tranh luận bằng đồng thuận giả."
+        }
+      ],
+      "positiveBranches": [
+        "Only favorable clauses explicitly described in meaningVi; not verified real-life outcomes"
+      ],
+      "adverseBranches": [
+        "All adverse and terminal clauses retained in meaningVi/modifiers; no universal override"
+      ],
+      "comparisonIds": [
+        "B15C01"
+      ],
+      "uncertainties": [
+        "Quan hệ Liêm–Tướng và phần thêm sát thiếu accepted endpoint.",
+        "Scope miếu vượng qua các nhánh và rights cho public prose chưa giải."
+      ],
+      "contradicts": [],
+      "nextAction": "Identify source-specific glossary/complete qualifier scope and a genuinely independent exact authored comparison; design independently justified reachable chart fixtures only after operands accepted.",
+      "originalTerms": [
+        "天相",
+        "廟旺",
+        "紫微同自置",
+        "武曲同無分",
+        "廉貞加羊陀火鈴空劫"
+      ],
+      "starIdentity": {
+        "chineseName": "天相",
+        "vietnameseProjectLabel": "Thiên Tướng",
+        "sourceTerms": [
+          "化印",
+          "官祿主",
+          "司爵"
+        ],
+        "element": "水 atQ312andQA146",
+        "character": [
+          311,
+          330
+        ],
+        "aliasStatus": "Vietnamese project/user label; descriptive化/role terms not verified separate star IDs",
+        "classification": "B3 fourteen-major-star index; editorial十八正曜 and underlying classical roster not merged",
+        "brightness": "Source-specific natal branch/brightness labels; not a newly approved B3/default/source-profile table",
+        "schoolId": null,
+        "edition": "Pinned digital reproduction, original print unauthenticated"
+      },
+      "conditionCoverage": {
+        "branch_stem": "Only explicitly stated in selected entry; not imported from natal character or another host",
+        "brightness": "Source-specific terms only; scope across later cohosts remains unapproved",
+        "same_palace": "Named 同 retained; absent 同 is not supplied",
+        "opposite_trine_hoi_giap": "Not inferred where absent; Q&A endpoints not silently copied into selected entry",
+        "transformations": "No unmentioned transformation host or effect introduced",
+        "tuan_triet": "Not stated in selected entry; not proof of universal absence",
+        "natal_temporal": "Palace wording separated from named time headings; 先/後/晚年 not turned into numeric ages",
+        "unknown_values": "Unknown is not false, satisfied, optional or an approved predicate"
+      }
+    },
+    {
+      "recordId": "KRB15-PD-TUONG",
+      "claimType": "interpretation",
+      "subject": {
+        "starId": "thien_tuong",
+        "palaceId": "phuc_duc"
+      },
+      "schoolId": null,
+      "schoolScope": "One pinned Quanshu reproduction, no verified school attribution; original edition unknown",
+      "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+      "status": {
+        "collection": "COLLECTED",
+        "contextMapping": "CONTEXT_MAPPED",
+        "comparison": "performed_with_identity_limits",
+        "research": "CONTEXT_MAPPED",
+        "sourceReview": "not_executed",
+        "runtimeApproval": "not_requested",
+        "publicRelease": "withheld_closed"
+      },
+      "verificationStatus": {
+        "implementationStatus": "not_executable",
+        "formulaStatus": "undocumented",
+        "bibliographicStatus": "secondary",
+        "interpretationStatus": "unreviewed"
+      },
+      "rights": {
+        "retention": "Bounded classical excerpts, exact existing spans/pins and original Vietnamese analysis; no full modern source body/software/book corpus retained",
+        "scope": "Classical underlying work differs from modern reproduction; existing MIT/rights-reserved footer caveat preserved; no new redistribution/public prediction permission"
+      },
+      "exclusions": [
+        "Không biến mô tả tài sản, chức vị, bệnh tật, gia đình, giới hay phẩm chất đạo đức cổ thành sự thật cá nhân hoặc lời khuyên hiện đại.",
+        "Không suy điều kiện không được nhắc là luôn thỏa; không triển khai phép AND/OR, ưu tiên, điểm số hoặc tác dụng sao chưa được nguồn định nghĩa.",
+        "Nghiên cứu không là source review, xác thực ấn bản, expert verification, runtime approval hay quyền phát hành."
+      ],
+      "sourceFamilyDependencies": [
+        "quanshu-transmission: Juan2 and Q&A share the same pinned iztro reproduction; embedded traditional attribution is not a second independently inspected book."
+      ],
+      "dossierRef": "docs/knowledge/research/knowledge-first-batch-15/DOSSIER.md#krb15-pd-tuong",
+      "evidenceRef": "docs/knowledge/research/knowledge-first-batch-15/evidence.json",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-15/knowledge-records.json",
+      "sourceReferences": [
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "page": null,
+          "originalQuotation": null,
+          "section": "Complete standalone entry including continuation",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 802,
+            "endLine": 802,
+            "sha256": "cd522db7425a61433e367dcb7156df0cf77f12729f2047edbdff7351b8ac1211",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital reproduction; not authenticated original print"
+        },
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "page": null,
+          "originalQuotation": null,
+          "section": "Full governing palace section; temporal endings kept separate",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 789,
+            "endLine": 816,
+            "sha256": "1ad123491278d5fcc8c568956085100468f59e45bc57035339586d3387bc5757",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital reproduction; not authenticated original print"
+        },
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "page": null,
+          "originalQuotation": null,
+          "section": "Full star block: natal and temporal layers separate",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 311,
+            "endLine": 330,
+            "sha256": "ff1bf6819cadf2a8bd053369bc29144bb541c8e2100af9611ffe9ae5924baa34",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital transcription, not authenticated original print"
+        },
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": null,
+          "page": null,
+          "originalQuotation": null,
+          "section": "Complete selected Q&A",
+          "location": {
+            "path": "docs/knowledge/research/knowledge-first-batch-12/qa-thien_tuong-excerpt.txt",
+            "startLine": 1,
+            "endLine": 8,
+            "sha256": "861e1fe6b69ebbe16a986e1f010556788a924a6790b6aa44cf6182484a6d311f",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital transcription, not authenticated original print"
+        }
+      ],
+      "predicate": "thien_tuong/phuc_duc: source-scoped full standalone entry, not executable",
+      "meaningVi": "Tướng/Phúc an dật hưởng phúc có thọ; Vi đồng vui; Cơ đồng trong bận có cát; Dương đồng phúc thọ song toàn. Thêm Dương/Đà/Hỏa/Linh/Không/Kiếp thì tâm không yên; không bỏ tail vì lời mở thuận.",
+      "governingContext": {
+        "location": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 789,
+          "endLine": 816,
+          "sha256": "1ad123491278d5fcc8c568956085100468f59e45bc57035339586d3387bc5757",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        "preambleStatus": "No separate preamble before first principal star in this section",
+        "meaningVi": "Full palace context retained; star character, source 入限 and terminal 鬥君/歲君 passages are separate layers."
+      },
+      "conditions": [
+        "Giữ nguyên cả802, nguồn không nêu brightness/chi/can.",
+        "Cơ同 xuất hiện tại802 nhưng không tự chứng minh tổ hợp reachable trong chart hoặc bản in đúng chữ."
+      ],
+      "modifiers": [
+        "Tail 加羊陀火鈴空劫 đứng liền nhánh Dương, scope toàn entry hay gần nhất chưa accepted.",
+        "不得心靜 là lời cổ, không chẩn đoán lo âu."
+      ],
+      "exceptions": [
+        "Không tự sửa 天機 thành sao khác theo bảng an sao.",
+        "Không áp general不隨惡 như rule miễn sát."
+      ],
+      "relationships": [
+        {
+          "type": "reciprocal_or_related_entry",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 790,
+            "endLine": 790,
+            "sha256": "b8baa51cf0b10f4f8afe12ddfa4c88cf81567fe795e28c6a6332427fffaf1ef4",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "scope": "Vi790 Tướng/Phủ同 có终身獲吉 khác Tướng802 Vi同快樂, chưa same operands."
+        },
+        {
+          "type": "reciprocal_or_related_entry",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 791,
+            "endLine": 791,
+            "sha256": "4f88f899563c41f21430fb4f6a5240e754a9683f65327833fe0eb9ac3ee16294",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "scope": "Cơ791 không nêuTướng; không bổ sung missing reciprocal."
+        }
+      ],
+      "positiveBranches": [
+        "Only favorable clauses explicitly described in meaningVi; not verified real-life outcomes"
+      ],
+      "adverseBranches": [
+        "All adverse and terminal clauses retained in meaningVi/modifiers; no universal override"
+      ],
+      "comparisonIds": [
+        "B15C02"
+      ],
+      "uncertainties": [
+        "Reachability Cơ–Tướng và grouping terminal cần đối nguồn, không có chart fixture được xác minh.",
+        "Không có định nghĩa AND/OR hay ưu tiên cát/sát."
+      ],
+      "contradicts": [],
+      "nextAction": "Identify source-specific glossary/complete qualifier scope and a genuinely independent exact authored comparison; design independently justified reachable chart fixtures only after operands accepted.",
+      "originalTerms": [
+        "天相",
+        "天機同",
+        "太陽同",
+        "加羊陀火鈴空劫",
+        "不得心靜"
+      ],
+      "starIdentity": {
+        "chineseName": "天相",
+        "vietnameseProjectLabel": "Thiên Tướng",
+        "sourceTerms": [
+          "化印",
+          "官祿主",
+          "司爵"
+        ],
+        "element": "水 atQ312andQA146",
+        "character": [
+          311,
+          330
+        ],
+        "aliasStatus": "Vietnamese project/user label; descriptive化/role terms not verified separate star IDs",
+        "classification": "B3 fourteen-major-star index; editorial十八正曜 and underlying classical roster not merged",
+        "brightness": "Source-specific natal branch/brightness labels; not a newly approved B3/default/source-profile table",
+        "schoolId": null,
+        "edition": "Pinned digital reproduction, original print unauthenticated"
+      },
+      "conditionCoverage": {
+        "branch_stem": "Only explicitly stated in selected entry; not imported from natal character or another host",
+        "brightness": "Source-specific terms only; scope across later cohosts remains unapproved",
+        "same_palace": "Named 同 retained; absent 同 is not supplied",
+        "opposite_trine_hoi_giap": "Not inferred where absent; Q&A endpoints not silently copied into selected entry",
+        "transformations": "No unmentioned transformation host or effect introduced",
+        "tuan_triet": "Not stated in selected entry; not proof of universal absence",
+        "natal_temporal": "Palace wording separated from named time headings; 先/後/晚年 not turned into numeric ages",
+        "unknown_values": "Unknown is not false, satisfied, optional or an approved predicate"
+      }
+    },
+    {
+      "recordId": "KRB15-NB-SAT",
+      "claimType": "interpretation",
+      "subject": {
+        "starId": "that_sat",
+        "palaceId": "no_boc"
+      },
+      "schoolId": null,
+      "schoolScope": "One pinned Quanshu reproduction, no verified school attribution; original edition unknown",
+      "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+      "status": {
+        "collection": "COLLECTED",
+        "contextMapping": "CONTEXT_MAPPED",
+        "comparison": "performed_with_identity_limits",
+        "research": "CONTEXT_MAPPED",
+        "sourceReview": "not_executed",
+        "runtimeApproval": "not_requested",
+        "publicRelease": "withheld_closed"
+      },
+      "verificationStatus": {
+        "implementationStatus": "not_executable",
+        "formulaStatus": "undocumented",
+        "bibliographicStatus": "secondary",
+        "interpretationStatus": "unreviewed"
+      },
+      "rights": {
+        "retention": "Bounded classical excerpts, exact existing spans/pins and original Vietnamese analysis; no full modern source body/software/book corpus retained",
+        "scope": "Classical underlying work differs from modern reproduction; existing MIT/rights-reserved footer caveat preserved; no new redistribution/public prediction permission"
+      },
+      "exclusions": [
+        "Không biến mô tả tài sản, chức vị, bệnh tật, gia đình, giới hay phẩm chất đạo đức cổ thành sự thật cá nhân hoặc lời khuyên hiện đại.",
+        "Không suy điều kiện không được nhắc là luôn thỏa; không triển khai phép AND/OR, ưu tiên, điểm số hoặc tác dụng sao chưa được nguồn định nghĩa.",
+        "Nghiên cứu không là source review, xác thực ấn bản, expert verification, runtime approval hay quyền phát hành."
+      ],
+      "sourceFamilyDependencies": [
+        "quanshu-transmission: Juan2 and Q&A share the same pinned iztro reproduction; embedded traditional attribution is not a second independently inspected book."
+      ],
+      "dossierRef": "docs/knowledge/research/knowledge-first-batch-15/DOSSIER.md#krb15-nb-sat",
+      "evidenceRef": "docs/knowledge/research/knowledge-first-batch-15/evidence.json",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-15/knowledge-records.json",
+      "sourceReferences": [
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "page": null,
+          "originalQuotation": null,
+          "section": "Complete standalone entry including continuation",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 725,
+            "endLine": 725,
+            "sha256": "797611f0a7ffc24d0540e6da084297ee72c01a9f3e697e5fe0b448c70a6c399b",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital reproduction; not authenticated original print"
+        },
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "page": null,
+          "originalQuotation": null,
+          "section": "Full governing palace section; temporal endings kept separate",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 712,
+            "endLine": 736,
+            "sha256": "efe76b53589501d504df967b87a6ba97cc845756e62ded80f41a10ee80993647",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital reproduction; not authenticated original print"
+        },
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "page": null,
+          "originalQuotation": null,
+          "section": "Full star block: natal and temporal layers separate",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 348,
+            "endLine": 365,
+            "sha256": "48a7cc016174becff637ba792da58b49b3e2cfdd0ecc23c595b03a59d21e147d",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital transcription, not authenticated original print"
+        },
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": null,
+          "page": null,
+          "originalQuotation": null,
+          "section": "Complete selected Q&A",
+          "location": {
+            "path": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+            "startLine": 1,
+            "endLine": 8,
+            "sha256": "e008992e76cb02f26c5601d2dc0a02293035c9affcff20b14826384213ff7da4",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital transcription, not authenticated original print"
+        }
+      ],
+      "predicate": "that_sat/no_boc: source-scoped full standalone entry, not executable",
+      "meaningVi": "Sát/Nô mô tả người hầu cương cường, lừa chủ, trộm tài; Vũ đồng phản chủ, cụm 廉貞欠力 không ghi 同. Thêm Dương/Đà/Hỏa/Linh/Không/Kiếp 全，難招 giữ nguyên dấu/ngắt chưa rõ. Đây là quan hệ chủ–tớ lịch sử, không gán người quen hay nhân viên hiện đại là trộm.",
+      "governingContext": {
+        "location": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 712,
+          "endLine": 736,
+          "sha256": "efe76b53589501d504df967b87a6ba97cc845756e62ded80f41a10ee80993647",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        "preambleStatus": "No separate preamble before first principal star in this section",
+        "meaningVi": "Full palace context retained; star character, source 入限 and terminal 鬥君/歲君 passages are separate layers."
+      },
+      "conditions": [
+        "Standalone725 trong712–736; đọc cả phrase 欺主/仆 để giữ beneficiary là chủ trong từ vựng cổ.",
+        "Vũ同 có relation explicit; Liêm không được tự thêm同."
+      ],
+      "modifiers": [
+        "Sáu tên với 全，難招 chưa định nghĩa toàn bộ hay kết quả; không chuẩn hóa comma.",
+        "Không brightness/chi/can tại725; không đọc 旺主 ở entry khác thành brightness cho Sát."
+      ],
+      "exceptions": [
+        "Không chuyển Nô thành score bạn bè/nhân viên.",
+        "Q364 đối Phủ là入限, không predicate Nô725."
+      ],
+      "relationships": [
+        {
+          "type": "reciprocal_or_related_entry",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 716,
+            "endLine": 716,
+            "sha256": "1de0aa071077594dc4bcb39016439ae023f5b6f57d2c5c9d45b26660d4afe7cb",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "scope": "Vũ716 Sát同背主 overlap một clause; Vũentry có旺宮và các cohost khác."
+        },
+        {
+          "type": "reciprocal_or_related_entry",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 718,
+            "endLine": 718,
+            "sha256": "ae6b7acae607787e8d7fedcd0bd1c57da874e366b7e9a30798813549640599af",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "scope": "Liêm718 Sát同背主 khác Sát725Liêm欠力 và không同."
+        }
+      ],
+      "positiveBranches": [
+        "Only favorable clauses explicitly described in meaningVi; not verified real-life outcomes"
+      ],
+      "adverseBranches": [
+        "All adverse and terminal clauses retained in meaningVi/modifiers; no universal override"
+      ],
+      "comparisonIds": [
+        "B15C03"
+      ],
+      "uncertainties": [
+        "Phạm vi Vũ/Liêm, grouping tail và quan hệ 缺同 cần gloss/bản in.",
+        "Không independent authored original hay verified fixtures."
+      ],
+      "contradicts": [],
+      "nextAction": "Identify source-specific glossary/complete qualifier scope and a genuinely independent exact authored comparison; design independently justified reachable chart fixtures only after operands accepted.",
+      "originalTerms": [
+        "七殺",
+        "欺主",
+        "武曲同",
+        "廉貞欠力",
+        "羊陀火鈴空劫全"
+      ],
+      "starIdentity": {
+        "chineseName": "七殺",
+        "vietnameseProjectLabel": "Thất Sát",
+        "sourceTerms": [
+          "火金",
+          "遇帝為權",
+          "將星"
+        ],
+        "element": "火金 atQ349andQA161; no computational weighting",
+        "character": [
+          348,
+          365
+        ],
+        "aliasStatus": "Vietnamese project/user label; descriptive化/role terms not verified separate star IDs",
+        "classification": "B3 fourteen-major-star index; editorial十八正曜 and underlying classical roster not merged",
+        "brightness": "Source-specific natal branch/brightness labels; not a newly approved B3/default/source-profile table",
+        "schoolId": null,
+        "edition": "Pinned digital reproduction, original print unauthenticated"
+      },
+      "conditionCoverage": {
+        "branch_stem": "Only explicitly stated in selected entry; not imported from natal character or another host",
+        "brightness": "Source-specific terms only; scope across later cohosts remains unapproved",
+        "same_palace": "Named 同 retained; absent 同 is not supplied",
+        "opposite_trine_hoi_giap": "Not inferred where absent; Q&A endpoints not silently copied into selected entry",
+        "transformations": "No unmentioned transformation host or effect introduced",
+        "tuan_triet": "Not stated in selected entry; not proof of universal absence",
+        "natal_temporal": "Palace wording separated from named time headings; 先/後/晚年 not turned into numeric ages",
+        "unknown_values": "Unknown is not false, satisfied, optional or an approved predicate"
+      }
+    },
+    {
+      "recordId": "KRB15-PD-SAT",
+      "claimType": "interpretation",
+      "subject": {
+        "starId": "that_sat",
+        "palaceId": "phuc_duc"
+      },
+      "schoolId": null,
+      "schoolScope": "One pinned Quanshu reproduction, no verified school attribution; original edition unknown",
+      "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+      "status": {
+        "collection": "COLLECTED",
+        "contextMapping": "CONTEXT_MAPPED",
+        "comparison": "performed_with_identity_limits",
+        "research": "CONTEXT_MAPPED",
+        "sourceReview": "not_executed",
+        "runtimeApproval": "not_requested",
+        "publicRelease": "withheld_closed"
+      },
+      "verificationStatus": {
+        "implementationStatus": "not_executable",
+        "formulaStatus": "undocumented",
+        "bibliographicStatus": "secondary",
+        "interpretationStatus": "unreviewed"
+      },
+      "rights": {
+        "retention": "Bounded classical excerpts, exact existing spans/pins and original Vietnamese analysis; no full modern source body/software/book corpus retained",
+        "scope": "Classical underlying work differs from modern reproduction; existing MIT/rights-reserved footer caveat preserved; no new redistribution/public prediction permission"
+      },
+      "exclusions": [
+        "Không biến mô tả tài sản, chức vị, bệnh tật, gia đình, giới hay phẩm chất đạo đức cổ thành sự thật cá nhân hoặc lời khuyên hiện đại.",
+        "Không suy điều kiện không được nhắc là luôn thỏa; không triển khai phép AND/OR, ưu tiên, điểm số hoặc tác dụng sao chưa được nguồn định nghĩa.",
+        "Nghiên cứu không là source review, xác thực ấn bản, expert verification, runtime approval hay quyền phát hành."
+      ],
+      "sourceFamilyDependencies": [
+        "quanshu-transmission: Juan2 and Q&A share the same pinned iztro reproduction; embedded traditional attribution is not a second independently inspected book."
+      ],
+      "dossierRef": "docs/knowledge/research/knowledge-first-batch-15/DOSSIER.md#krb15-pd-sat",
+      "evidenceRef": "docs/knowledge/research/knowledge-first-batch-15/evidence.json",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-15/knowledge-records.json",
+      "sourceReferences": [
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "page": null,
+          "originalQuotation": null,
+          "section": "Complete standalone entry including continuation",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 803,
+            "endLine": 804,
+            "sha256": "72efdd42fa285a1c916bd76127ed98ebf2f035250bc35c1d83eecf5a84abea12",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital reproduction; not authenticated original print"
+        },
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "page": null,
+          "originalQuotation": null,
+          "section": "Full governing palace section; temporal endings kept separate",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 789,
+            "endLine": 816,
+            "sha256": "1ad123491278d5fcc8c568956085100468f59e45bc57035339586d3387bc5757",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital reproduction; not authenticated original print"
+        },
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "page": null,
+          "originalQuotation": null,
+          "section": "Full star block: natal and temporal layers separate",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 348,
+            "endLine": 365,
+            "sha256": "48a7cc016174becff637ba792da58b49b3e2cfdd0ecc23c595b03a59d21e147d",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital transcription, not authenticated original print"
+        },
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": null,
+          "page": null,
+          "originalQuotation": null,
+          "section": "Complete selected Q&A",
+          "location": {
+            "path": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+            "startLine": 1,
+            "endLine": 8,
+            "sha256": "e008992e76cb02f26c5601d2dc0a02293035c9affcff20b14826384213ff7da4",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital transcription, not authenticated original print"
+        }
+      ],
+      "predicate": "that_sat/phuc_duc: source-scoped full standalone entry, not executable",
+      "meaningVi": "Sát/Phúc nhập miếu hưởng phúc; hãm thêm Dương/Đà/Hỏa/Linh lao tâm phí lực. Vũ đồng kém an, Liêm đồng vất vả; Vi đồng trước vất vả sau nhàn, cuối đời mới như ý. Continuation kết bằng một khẳng định kỳ thị phụ nữ độc cư Phúc (娼婢): phải lưu như nội dung lịch sử chưa kiểm, không phát thành nhận xét người dùng hay xóa khỏi context.",
+      "governingContext": {
+        "location": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 789,
+          "endLine": 816,
+          "sha256": "1ad123491278d5fcc8c568956085100468f59e45bc57035339586d3387bc5757",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        "preambleStatus": "No separate preamble before first principal star in this section",
+        "meaningVi": "Full palace context retained; star character, source 入限 and terminal 鬥君/歲君 passages are separate layers."
+      },
+      "conditions": [
+        "803–804 là một entry đầy đủ, không cắt trước Vi đồng hay terminal giới.",
+        "女人單居福德 giữ cả giới và độc cư, không gán cho các nhánh đồng cung."
+      ],
+      "modifiers": [
+        "陷地加羊陀火鈴 là qualified adverse, không thêm Không/Kiếp.",
+        "先勞後逸/末年 không định tuổi hoặc số thập niên."
+      ],
+      "exceptions": [
+        "Không chấp nhận khẳng định giới/đạo đức cổ là sự thật hoặc dự báo.",
+        "General遇帝為權 không xóa mọi giới hạn Phúc."
+      ],
+      "relationships": [
+        {
+          "type": "reciprocal_or_related_entry",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 794,
+            "endLine": 795,
+            "sha256": "ea43af5484d4587b69782df4a3957835c385a0b44f27b4ec965e740a165972d1",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "scope": "Vũ795 Sát同欠安康 overlap một phần Sát803 Vũ同欠安."
+        },
+        {
+          "type": "reciprocal_or_related_entry",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 790,
+            "endLine": 790,
+            "sha256": "b8baa51cf0b10f4f8afe12ddfa4c88cf81567fe795e28c6a6332427fffaf1ef4",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "scope": "Vi790 không nêuSát, không lấy其 cát khác để invented reciprocal."
+        }
+      ],
+      "positiveBranches": [
+        "Only favorable clauses explicitly described in meaningVi; not verified real-life outcomes"
+      ],
+      "adverseBranches": [
+        "All adverse and terminal clauses retained in meaningVi/modifiers; no universal override"
+      ],
+      "comparisonIds": [
+        "B15C04"
+      ],
+      "uncertainties": [
+        "Scope 入廟 qua cohost, term đơn cư và terminal historical category chưa accepted.",
+        "Reachable positive/negative/boundary chart design chưa được độc lập xác minh."
+      ],
+      "contradicts": [],
+      "nextAction": "Identify source-specific glossary/complete qualifier scope and a genuinely independent exact authored comparison; design independently justified reachable chart fixtures only after operands accepted.",
+      "originalTerms": [
+        "七殺",
+        "入廟",
+        "陷地加羊陀火鈴",
+        "紫微同",
+        "末年",
+        "女人單居福德",
+        "娼婢"
+      ],
+      "starIdentity": {
+        "chineseName": "七殺",
+        "vietnameseProjectLabel": "Thất Sát",
+        "sourceTerms": [
+          "火金",
+          "遇帝為權",
+          "將星"
+        ],
+        "element": "火金 atQ349andQA161; no computational weighting",
+        "character": [
+          348,
+          365
+        ],
+        "aliasStatus": "Vietnamese project/user label; descriptive化/role terms not verified separate star IDs",
+        "classification": "B3 fourteen-major-star index; editorial十八正曜 and underlying classical roster not merged",
+        "brightness": "Source-specific natal branch/brightness labels; not a newly approved B3/default/source-profile table",
+        "schoolId": null,
+        "edition": "Pinned digital reproduction, original print unauthenticated"
+      },
+      "conditionCoverage": {
+        "branch_stem": "Only explicitly stated in selected entry; not imported from natal character or another host",
+        "brightness": "Source-specific terms only; scope across later cohosts remains unapproved",
+        "same_palace": "Named 同 retained; absent 同 is not supplied",
+        "opposite_trine_hoi_giap": "Not inferred where absent; Q&A endpoints not silently copied into selected entry",
+        "transformations": "No unmentioned transformation host or effect introduced",
+        "tuan_triet": "Not stated in selected entry; not proof of universal absence",
+        "natal_temporal": "Palace wording separated from named time headings; 先/後/晚年 not turned into numeric ages",
+        "unknown_values": "Unknown is not false, satisfied, optional or an approved predicate"
+      }
+    },
+    {
+      "recordId": "KRB15-DT-PHA",
+      "claimType": "interpretation",
+      "subject": {
+        "starId": "pha_quan",
+        "palaceId": "dien_trach"
+      },
+      "schoolId": null,
+      "schoolScope": "One pinned Quanshu reproduction, no verified school attribution; original edition unknown",
+      "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+      "status": {
+        "collection": "COLLECTED",
+        "contextMapping": "CONTEXT_MAPPED",
+        "comparison": "performed_with_identity_limits",
+        "research": "CONTEXT_MAPPED",
+        "sourceReview": "not_executed",
+        "runtimeApproval": "not_requested",
+        "publicRelease": "withheld_closed"
+      },
+      "verificationStatus": {
+        "implementationStatus": "not_executable",
+        "formulaStatus": "undocumented",
+        "bibliographicStatus": "secondary",
+        "interpretationStatus": "unreviewed"
+      },
+      "rights": {
+        "retention": "Bounded classical excerpts, exact existing spans/pins and original Vietnamese analysis; no full modern source body/software/book corpus retained",
+        "scope": "Classical underlying work differs from modern reproduction; existing MIT/rights-reserved footer caveat preserved; no new redistribution/public prediction permission"
+      },
+      "exclusions": [
+        "Không biến mô tả tài sản, chức vị, bệnh tật, gia đình, giới hay phẩm chất đạo đức cổ thành sự thật cá nhân hoặc lời khuyên hiện đại.",
+        "Không suy điều kiện không được nhắc là luôn thỏa; không triển khai phép AND/OR, ưu tiên, điểm số hoặc tác dụng sao chưa được nguồn định nghĩa.",
+        "Nghiên cứu không là source review, xác thực ấn bản, expert verification, runtime approval hay quyền phát hành."
+      ],
+      "sourceFamilyDependencies": [
+        "quanshu-transmission: Juan2 and Q&A share the same pinned iztro reproduction; embedded traditional attribution is not a second independently inspected book."
+      ],
+      "dossierRef": "docs/knowledge/research/knowledge-first-batch-15/DOSSIER.md#krb15-dt-pha",
+      "evidenceRef": "docs/knowledge/research/knowledge-first-batch-15/evidence.json",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-15/knowledge-records.json",
+      "sourceReferences": [
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "page": null,
+          "originalQuotation": null,
+          "section": "Complete standalone entry including continuation",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 779,
+            "endLine": 779,
+            "sha256": "53778b07e3161973d4a3c0a2c8d7abdf909c1131925bdd90077ffada7e9a2d83",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital reproduction; not authenticated original print"
+        },
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "page": null,
+          "originalQuotation": null,
+          "section": "Full governing palace section; temporal endings kept separate",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 765,
+            "endLine": 788,
+            "sha256": "66c1a214119aab5b0228ef7cf74fe15f99fa7b01fd5ff0b8704de22aaf6dac83",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital reproduction; not authenticated original print"
+        },
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "page": null,
+          "originalQuotation": null,
+          "section": "Full star block: natal and temporal layers separate",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 366,
+            "endLine": 386,
+            "sha256": "79b8ec627a52170bbfdb743c57d49560c8b381e07391b660e379907bfc42fff3",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital transcription, not authenticated original print"
+        },
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": null,
+          "page": null,
+          "originalQuotation": null,
+          "section": "Complete selected Q&A",
+          "location": {
+            "path": "docs/knowledge/research/knowledge-first-batch-12/qa-pha_quan-excerpt.txt",
+            "startLine": 1,
+            "endLine": 3,
+            "sha256": "8eebbdc734ae838d6c5960bda82ef848ceae8d3b9b27f823e638b0fb92803056",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital transcription, not authenticated original print"
+        }
+      ],
+      "predicate": "pha_quan/dien_trach: source-scoped full standalone entry, not executable",
+      "meaningVi": "Phá/Điền tại Tý/Ngọ giữ tổ nghiệp vinh xương nhưng có tiến thoái. Thêm Dương/Đà/Hỏa/Linh thì lui tổ ít điền; Vi đồng có sản nghiệp có sẵn; Liêm đồng trước phá sau tạo; Hao/Kỵ toàn vô. Phải giữ 子午 và 但見有進退, không trích riêng câu Vi để xóa tranh luận Vi–Phá.",
+      "governingContext": {
+        "location": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 765,
+          "endLine": 788,
+          "sha256": "66c1a214119aab5b0228ef7cf74fe15f99fa7b01fd5ff0b8704de22aaf6dac83",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        "preambleStatus": "No separate preamble before first principal star in this section",
+        "meaningVi": "Full palace context retained; star character, source 入限 and terminal 鬥君/歲君 passages are separate layers."
+      },
+      "conditions": [
+        "子午 explicit ở opening, chưa quyết scope chi qua cohosts/tail.",
+        "耗忌 cuối thiếu host/identity/quan hệ và AND/OR accepted."
+      ],
+      "modifiers": [
+        "Bốn tên adverse khác các list sáu tên; không nhập Không/Kiếp.",
+        "先破後有置 không tự thành tuổi/hạn."
+      ],
+      "exceptions": [
+        "Không đóng B8D16: Vi766 Phá同退祖 khác779 Vi同見成家業 với chi scope chưa rõ.",
+        "Không dùng Phá367同垣或對居 đổi 同 của779 thành đối cung."
+      ],
+      "relationships": [
+        {
+          "type": "reciprocal_or_related_entry",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 766,
+            "endLine": 766,
+            "sha256": "eecb46d1daf90b16dcd165e50cd7a4223b97592643c3c7c443f94c0a9ef64701",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "scope": "Vi766 Phá同退祖 giữ cạnh Phá779 Vi同見成家業; chưa giải."
+        },
+        {
+          "type": "reciprocal_or_related_entry",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 772,
+            "endLine": 772,
+            "sha256": "eb6ed8f4237ca9913a31ea0e7505dacd32aef30868a61d363d0c246f4ecc2c0a",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "scope": "Liêm772 không nêuPhá, không tạo reciprocal."
+        }
+      ],
+      "positiveBranches": [
+        "Only favorable clauses explicitly described in meaningVi; not verified real-life outcomes"
+      ],
+      "adverseBranches": [
+        "All adverse and terminal clauses retained in meaningVi/modifiers; no universal override"
+      ],
+      "comparisonIds": [
+        "B15C05"
+      ],
+      "uncertainties": [
+        "Scope branch và generic耗/忌 chưa đủ làm rule.",
+        "Không độc lập print/gloss hay accepted chart fixture."
+      ],
+      "contradicts": [],
+      "nextAction": "Identify source-specific glossary/complete qualifier scope and a genuinely independent exact authored comparison; design independently justified reachable chart fixtures only after operands accepted.",
+      "originalTerms": [
+        "破軍",
+        "子午宮",
+        "但見有進退",
+        "紫微同",
+        "廉貞同",
+        "耗忌全無"
+      ],
+      "starIdentity": {
+        "chineseName": "破軍",
+        "vietnameseProjectLabel": "Phá Quân",
+        "sourceTerms": [
+          "化耗",
+          "司夫妻子女奴仆"
+        ],
+        "element": "水 atQ367andQA169",
+        "character": [
+          366,
+          386
+        ],
+        "aliasStatus": "Vietnamese project/user label; descriptive化/role terms not verified separate star IDs",
+        "classification": "B3 fourteen-major-star index; editorial十八正曜 and underlying classical roster not merged",
+        "brightness": "Source-specific natal branch/brightness labels; not a newly approved B3/default/source-profile table",
+        "schoolId": null,
+        "edition": "Pinned digital reproduction, original print unauthenticated"
+      },
+      "conditionCoverage": {
+        "branch_stem": "Only explicitly stated in selected entry; not imported from natal character or another host",
+        "brightness": "Source-specific terms only; scope across later cohosts remains unapproved",
+        "same_palace": "Named 同 retained; absent 同 is not supplied",
+        "opposite_trine_hoi_giap": "Not inferred where absent; Q&A endpoints not silently copied into selected entry",
+        "transformations": "No unmentioned transformation host or effect introduced",
+        "tuan_triet": "Not stated in selected entry; not proof of universal absence",
+        "natal_temporal": "Palace wording separated from named time headings; 先/後/晚年 not turned into numeric ages",
+        "unknown_values": "Unknown is not false, satisfied, optional or an approved predicate"
+      }
+    },
+    {
+      "recordId": "KRB15-PD-PHA",
+      "claimType": "interpretation",
+      "subject": {
+        "starId": "pha_quan",
+        "palaceId": "phuc_duc"
+      },
+      "schoolId": null,
+      "schoolScope": "One pinned Quanshu reproduction, no verified school attribution; original edition unknown",
+      "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+      "status": {
+        "collection": "COLLECTED",
+        "contextMapping": "CONTEXT_MAPPED",
+        "comparison": "performed_with_identity_limits",
+        "research": "CONTEXT_MAPPED",
+        "sourceReview": "not_executed",
+        "runtimeApproval": "not_requested",
+        "publicRelease": "withheld_closed"
+      },
+      "verificationStatus": {
+        "implementationStatus": "not_executable",
+        "formulaStatus": "undocumented",
+        "bibliographicStatus": "secondary",
+        "interpretationStatus": "unreviewed"
+      },
+      "rights": {
+        "retention": "Bounded classical excerpts, exact existing spans/pins and original Vietnamese analysis; no full modern source body/software/book corpus retained",
+        "scope": "Classical underlying work differs from modern reproduction; existing MIT/rights-reserved footer caveat preserved; no new redistribution/public prediction permission"
+      },
+      "exclusions": [
+        "Không biến mô tả tài sản, chức vị, bệnh tật, gia đình, giới hay phẩm chất đạo đức cổ thành sự thật cá nhân hoặc lời khuyên hiện đại.",
+        "Không suy điều kiện không được nhắc là luôn thỏa; không triển khai phép AND/OR, ưu tiên, điểm số hoặc tác dụng sao chưa được nguồn định nghĩa.",
+        "Nghiên cứu không là source review, xác thực ấn bản, expert verification, runtime approval hay quyền phát hành."
+      ],
+      "sourceFamilyDependencies": [
+        "quanshu-transmission: Juan2 and Q&A share the same pinned iztro reproduction; embedded traditional attribution is not a second independently inspected book."
+      ],
+      "dossierRef": "docs/knowledge/research/knowledge-first-batch-15/DOSSIER.md#krb15-pd-pha",
+      "evidenceRef": "docs/knowledge/research/knowledge-first-batch-15/evidence.json",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-15/knowledge-records.json",
+      "sourceReferences": [
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "page": null,
+          "originalQuotation": null,
+          "section": "Complete standalone entry including continuation",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 805,
+            "endLine": 805,
+            "sha256": "2130af8b897c398e3e73e302fc46ae46e80082f57b27c1aa1e5720f21a513d2f",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital reproduction; not authenticated original print"
+        },
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "page": null,
+          "originalQuotation": null,
+          "section": "Full governing palace section; temporal endings kept separate",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 789,
+            "endLine": 816,
+            "sha256": "1ad123491278d5fcc8c568956085100468f59e45bc57035339586d3387bc5757",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital reproduction; not authenticated original print"
+        },
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "page": null,
+          "originalQuotation": null,
+          "section": "Full star block: natal and temporal layers separate",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 366,
+            "endLine": 386,
+            "sha256": "79b8ec627a52170bbfdb743c57d49560c8b381e07391b660e379907bfc42fff3",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital transcription, not authenticated original print"
+        },
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": null,
+          "page": null,
+          "originalQuotation": null,
+          "section": "Complete selected Q&A",
+          "location": {
+            "path": "docs/knowledge/research/knowledge-first-batch-12/qa-pha_quan-excerpt.txt",
+            "startLine": 1,
+            "endLine": 3,
+            "sha256": "8eebbdc734ae838d6c5960bda82ef848ceae8d3b9b27f823e638b0fb92803056",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Pinned digital transcription, not authenticated original print"
+        }
+      ],
+      "predicate": "pha_quan/phuc_duc: source-scoped full standalone entry, not executable",
+      "meaningVi": "Phá/Phúc lao tâm phí lực; Vũ đồng kém an; Liêm đồng vất vả; Vi đồng an lạc. Thêm Dương/Đà/Hỏa/Linh/Không/Kiếp thì thao tâm không yên. Giữ song song với Vi/Phúc nói Phá đồng bất an; chưa có evidence quy định cung chủ nào ưu tiên.",
+      "governingContext": {
+        "location": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 789,
+          "endLine": 816,
+          "sha256": "1ad123491278d5fcc8c568956085100468f59e45bc57035339586d3387bc5757",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        "preambleStatus": "No separate preamble before first principal star in this section",
+        "meaningVi": "Full palace context retained; star character, source 入限 and terminal 鬥君/歲君 passages are separate layers."
+      },
+      "conditions": [
+        "Standalone805 full789–816; không nêu branch/brightness explicit.",
+        "Vũ/Liêm/Vi同 là các clause riêng, không tất cảcohost đồng thời."
+      ],
+      "modifiers": [
+        "Sáu tên tail không thay bằng universal四殺/空亡.",
+        "Adverse tail có scope chưa accepted qua nhánh Vi thuận."
+      ],
+      "exceptions": [
+        "Không đóng B8D17 từ general喜紫微 hay ưu tiên sao chủ.",
+        "Không áp generic Sát–Phá–Tham hero verse376 thành universal Phúc outcome."
+      ],
+      "relationships": [
+        {
+          "type": "reciprocal_or_related_entry",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 790,
+            "endLine": 790,
+            "sha256": "b8baa51cf0b10f4f8afe12ddfa4c88cf81567fe795e28c6a6332427fffaf1ef4",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "scope": "Vi790 Phá同勞心費力不安 khác805 Vi同安樂; list790 còn omits火."
+        },
+        {
+          "type": "reciprocal_or_related_entry",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 797,
+            "endLine": 797,
+            "sha256": "cfa8b0ad1dc218b9fee02665db05efdc6d7f4a9fc81d003bdebb02a46c0e6889",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "scope": "Liêm797 Phá同不守靜勞心 phí lực có末年如意;805 không có terminal đó."
+        }
+      ],
+      "positiveBranches": [
+        "Only favorable clauses explicitly described in meaningVi; not verified real-life outcomes"
+      ],
+      "adverseBranches": [
+        "All adverse and terminal clauses retained in meaningVi/modifiers; no universal override"
+      ],
+      "comparisonIds": [
+        "B15C06"
+      ],
+      "uncertainties": [
+        "Vi–Phá favorable/adverse exact host difference vẫn unresolved.",
+        "Thiếu source-specific quantifier/tail/exclusions và independent fixture design."
+      ],
+      "contradicts": [],
+      "nextAction": "Identify source-specific glossary/complete qualifier scope and a genuinely independent exact authored comparison; design independently justified reachable chart fixtures only after operands accepted.",
+      "originalTerms": [
+        "破軍",
+        "武曲同",
+        "廉貞同",
+        "紫微同安樂",
+        "羊陀火鈴空劫"
+      ],
+      "starIdentity": {
+        "chineseName": "破軍",
+        "vietnameseProjectLabel": "Phá Quân",
+        "sourceTerms": [
+          "化耗",
+          "司夫妻子女奴仆"
+        ],
+        "element": "水 atQ367andQA169",
+        "character": [
+          366,
+          386
+        ],
+        "aliasStatus": "Vietnamese project/user label; descriptive化/role terms not verified separate star IDs",
+        "classification": "B3 fourteen-major-star index; editorial十八正曜 and underlying classical roster not merged",
+        "brightness": "Source-specific natal branch/brightness labels; not a newly approved B3/default/source-profile table",
+        "schoolId": null,
+        "edition": "Pinned digital reproduction, original print unauthenticated"
+      },
+      "conditionCoverage": {
+        "branch_stem": "Only explicitly stated in selected entry; not imported from natal character or another host",
+        "brightness": "Source-specific terms only; scope across later cohosts remains unapproved",
+        "same_palace": "Named 同 retained; absent 同 is not supplied",
+        "opposite_trine_hoi_giap": "Not inferred where absent; Q&A endpoints not silently copied into selected entry",
+        "transformations": "No unmentioned transformation host or effect introduced",
+        "tuan_triet": "Not stated in selected entry; not proof of universal absence",
+        "natal_temporal": "Palace wording separated from named time headings; 先/後/晚年 not turned into numeric ages",
+        "unknown_values": "Unknown is not false, satisfied, optional or an approved predicate"
+      }
+    }
+  ]
+}

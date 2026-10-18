@@ -237,3 +237,7 @@ This file owns the active research strategy, priorities, statuses and quality de
 ## Knowledge-First Batch 14 checkpoint
 
 [Deep Vũ/Liêm/Tham/Cự Điền–Phúc research](../knowledge/research/knowledge-first-batch-14/README.md): eight new standalone contexts,93records/73contextual/95locator-only. Full continuations, source ambiguities and terminal clauses retained; eight same-family comparisons, no new independent author.18open/0resolved; no approval or activation.
+
+## Knowledge-First Batch 15 checkpoint
+
+[Tướng/Sát/Phá complete contexts](../knowledge/research/knowledge-first-batch-15/README.md): six new standalone contexts,99records/79contextual/89locator-only. Sát uses Nô and Phúc; no invented Sát/Điền or Sát/Tài standalone. Terminal gender claim retained as unverified historical text, no personal inference.18open/0resolved; all new comparisons same-family, no source approval.
