@@ -5,9 +5,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { execFileSync, spawnSync } from 'node:child_process';
 import {
   validateResearch, makeGit, checkFrozen, checkManifestChanges, checkScopeCoverage, trustFromBase, resolvePolicy, resolveRange,
-  checkOverrides, applyOverrides, checkIndex, checkRefreshPin, checkRecords, checkComparisonEndpoints, checkClaims,
+  checkHistoricalExtensions, checkOverrides, applyOverrides, checkIndex, checkRefreshPin, checkRecords, checkComparisonEndpoints, checkClaims,
   packetsToValidate, discoverNewPackets, partitionPacketChecks, packetCommands, runPacketCommands, fileHashes, bufferHashes,
 } from './validate-research.mjs';
 import { buildIndex } from '../../docs/knowledge/research/knowledge-first-batch-35/refresh-index.mjs';
@@ -308,4 +309,68 @@ test('explicit local fallback is labelled non-authoritative and is never enabled
   assert.deepEqual(result.problems,[]);
   assert.match(result.summary.base,/working-tree trust only/);
   await assert.rejects(validateResearch({env:{...env,CI:'true'},git,log:()=>{}}),/base|trust/i);
+});
+
+
+// Extensions are not new packets: a poisoned manifest used to accept these without any validator.
+test('historical packet extensions are filename-independent and require a separate addendum', () => {
+  const existing = `${R}/old`, baseFile = `${existing}/README.md`;
+  const git = fakeGit({[baseFile]:'# Frozen', [`${existing}/evidence.json`]:'{}'});
+  const run = (file, overrides={}) => checkHistoricalExtensions({base:'base',git,researchRoot:R,changedPaths:[file],overrides,hashesOf:()=>['a'.repeat(64)]});
+  for(const suffix of ['extra.json','extra.mjs','nested/evidence.json','note.md','invalid-refs.json','new-source.txt','data.csv']) {
+    assert.ok(run(`${existing}/${suffix}`).length>0,suffix);
+  }
+  assert.deepEqual(run(baseFile),[]); // existing-byte mutation remains the frozen check's job
+  assert.deepEqual(run(`${R}/old-addendum-v2/evidence.json`),[]); // must pass new-packet contract separately
+  const note=`${existing}/correction.md`;
+  assert.ok(run(note,{[note]:{sha256:'b'.repeat(64),reason:'Documentation correction only',authorizedBy:'review declaration'}}).length);
+  assert.deepEqual(run(note,{[note]:{sha256:'a'.repeat(64),reason:'Documentation correction only',authorizedBy:'review declaration'}}),[]);
+  assert.ok(run(`${existing}/new.json`,{[`${existing}/new.json`]:{sha256:'a'.repeat(64),reason:'Documentation correction only',authorizedBy:'review declaration'}}).length);
+  assert.ok(run(`${existing}/note.md`.replaceAll('/','\\')).length);
+});
+
+
+test('real base-anchored CLI rejects manifest-blessed in-place evidence that baseline accepted', () => {
+  const fixture=fs.mkdtempSync(path.join(os.tmpdir(),'historical-extension-'));
+  const baseline='cb499ce2a9ca0564d339476c437f92693ff87344';
+  const original=fs.readFileSync('scripts/research/validate-research.mjs');
+  try {
+    execFileSync('git',['clone','--quiet','--shared',process.cwd(),fixture],{stdio:'pipe'});
+    const file=`${R}/knowledge-first-batch-37/unreviewed-extension.json`;
+    fs.writeFileSync(path.join(fixture,file),JSON.stringify({sourceEvidence:'not validated',sourceReview:'fabricated'}));
+    const manifestPath=path.join(fixture,cfg.frozenManifest);
+    const manifest=JSON.parse(fs.readFileSync(manifestPath));
+    manifest.files[file]=H(fs.readFileSync(path.join(fixture,file)));
+    fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,1)+'\n');
+    const script=path.join(fixture,'scripts/research/validate-research.mjs');
+    fs.writeFileSync(script,execFileSync('git',['show',`${baseline}:scripts/research/validate-research.mjs`]));
+    const run=()=>spawnSync(process.execPath,[script],{cwd:fixture,env:{...process.env,RESEARCH_CI_BASE:baseline},encoding:'utf8'});
+    const before=run();assert.equal(before.status,0,before.stderr);assert.match(before.stdout, /"packetChecks":0/);
+    fs.writeFileSync(script,original);
+    const after=run();assert.equal(after.status,1,after.stderr);assert.match(after.stderr,/Historical research scope cannot be extended/);
+    const freeze=spawnSync(process.execPath,['scripts/research/freeze-research.mjs','--check'],{cwd:fixture,encoding:'utf8'});
+    assert.equal(freeze.status,0,freeze.stderr); // hashing alone cannot close the bypass
+
+    // A separate addendum owns validation of its reference, never replays old checkpoint validators.
+    fs.unlinkSync(path.join(fixture,file));delete manifest.files[file];
+    const addendum=`${R}/extension-regression-addendum-v1`;
+    fs.mkdirSync(path.join(fixture,addendum));
+    const ref=`${R}/knowledge-first-batch-37/README.md`;
+    const evidence={ref,sha256:H(fs.readFileSync(path.join(fixture,ref)))};
+    const contents={
+      'README.md':'# Scope\nEngineering reference-validation regression only; no source approval.\n',
+      'evidence.json':JSON.stringify(evidence),
+      'validate.mjs':`import fs from 'node:fs';import assert from 'node:assert/strict';import crypto from 'node:crypto';const e=JSON.parse(fs.readFileSync(new URL('./evidence.json',import.meta.url)));assert.equal(crypto.createHash('sha256').update(fs.readFileSync(e.ref)).digest('hex'),e.sha256);`,
+      'validate.test.mjs':"import './validate.mjs';"
+    };
+    for(const [name,content] of Object.entries(contents)) {
+      fs.writeFileSync(path.join(fixture,addendum,name),content);manifest.files[`${addendum}/${name}`]=H(content);
+    }
+    fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,1)+'\n');
+    const allowed=run();assert.equal(allowed.status,0,allowed.stderr);assert.match(allowed.stdout,/"packetChecks":2/);
+    const broken=JSON.stringify({...evidence,ref:'missing-reference.txt'});
+    fs.writeFileSync(path.join(fixture,addendum,'evidence.json'),broken);manifest.files[`${addendum}/evidence.json`]=H(broken);
+    fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,1)+'\n');
+    const invalid=run();assert.equal(invalid.status,1);assert.match(invalid.stderr,/Packet check failed/);
+  } finally {fs.rmSync(fixture,{recursive:true,force:true});}
 });

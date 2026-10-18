@@ -116,3 +116,18 @@ register and 39-formation supplement. Its tests corrupt in-memory copies. Compat
 with provisional V1 and existing numeric bibliographic suffixes is explicit: a
 page/line/section suffix checks the containing file, not the source's historical
 meaning. Existing hashes still protect the exact artifact bytes.
+
+## Extending an existing historical packet
+
+A new manifest entry does not authorize new material inside a historical research
+group. New JSON, MJS, nested data, Markdown notes and renamed payloads are rejected
+there by the base-anchored extension guard. Use a separate versioned addendum at the
+research root with its own scope, validator and tests. This preserves old checkpoint
+semantics instead of rerunning their validators against a newer index.
+
+A documentation-only Markdown correction needs an exact `frozenOverrides` hash,
+reason and explicit review declaration under the existing protected policy contract.
+This is not authenticated approval, and it grants no source or interpretation
+permission. Non-Markdown evidence must use an addendum. Existing frozen files
+continue to use the original hash/override protections. See
+[the follow-up assessment](../../docs/engineering/quality/RESEARCH_CATALOG_FOLLOWUP.md).
