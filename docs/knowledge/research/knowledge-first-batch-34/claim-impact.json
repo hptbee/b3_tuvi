@@ -1,0 +1,896 @@
+{
+  "registry": {
+    "file": "docs/knowledge/interpretation-claims.json",
+    "sha256LF": "3b3f4587a8850c44b57953a783f404663bdd429aaa5fc75e518241e614ec4b7d"
+  },
+  "claims": [
+    {
+      "claimId": "interp-tu-phu-dong-cung-giap-menh",
+      "approvedSourceId": "thai-thu-lang-tan-bien",
+      "approvedEditionId": "tan-bien-retypeset-277-cover-1956",
+      "approvedSourceProfile": "tan-bien",
+      "section": "phu-giai/57",
+      "approvedWording": "Tuổi Giáp có cách này chắc chắn là được hưởng phúc trọn đời và dĩ nhiên là được hưởng phú qúy song toàn. Đây là lời sách truyền thống, không phải sự kiện đời đã kiểm chứng.",
+      "approvedSourceSpan": {
+        "file": "docs/knowledge/passages/tu-phu-dong-cung/span.txt",
+        "sha256LF": "107476e3995c1079965e52f718cd90696e226a9dcab0ca27b43d1c0f4b6b559b",
+        "exactText": "Tử Phủ đồng cung vô Sát, Giáp nhân hưởng phúc chung thân.\nCung Mệnh an tại Dần, Thân có Tử Phủ tọa thủ đồng cung nên rất rực rỡ tốt đẹp. Tuổi Giáp có cách này chắc chắn là được hưởng phúc trọn đời và dĩ nhiên là được hưởng phú qúy song toàn. Các tuổi khác có cách này rất qúy hiển và khá giả.\n"
+      },
+      "contextFile": null,
+      "decision": {
+        "file": "docs/knowledge/interpretation-decisions/tu-phu-dong-cung.json",
+        "sha256LF": "0eb63c851dde5aae142a521d477c5f519500f5e7cd0206db5a49857c63fd1c62"
+      },
+      "requiredAnchorsAsApproved": [],
+      "conditionTreeAsApproved": null,
+      "limitationsAsApproved": [
+        "giap_age_only",
+        "not_a_verified_life_event",
+        "verse_vo_sat_not_in_approved_sentence",
+        "grade_not_certified",
+        "breaking_not_implemented"
+      ],
+      "reportedPrintRegionIds": [],
+      "actualVerificationStatus": "NO_COMPARABLE_PASSAGE",
+      "reportedTextualDifferenceNotVerified": "Tan Biên Phú Giải 57 is a different source scope; no W1 equivalent was established.",
+      "provisionalVariantClassIfConfirmed": null,
+      "semanticAndPredicateImpact": "No printed agreement or disagreement established in this run; current source-specific approval remains as committed.",
+      "verifiedMateriality": "INSUFFICIENT_EVIDENCE",
+      "releaseImpact": "None: releasePermission remains withheld; alternate editions do not automatically invalidate exact pinned-edition approvals.",
+      "runtimeExposure": "Existing code capability only; actual production deployment or usage was not inspected. No runtime changes.",
+      "sourceReviewStatusAsApproved": "AI_CROSS_REVIEWED",
+      "approvedForInterpretationAsApproved": true,
+      "releasePermissionAsApproved": "withheld",
+      "formalRereviewRequirement": "Verify printed glyphs and complete governing context first. If confirmed, assess exact edition-specific semantic/predicate differences under a separately authorized formal process; do not rewrite or revoke this decision."
+    },
+    {
+      "claimId": "interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+      "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+      "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+      "approvedSourceProfile": "quanshu-iztro-2f00e2ab",
+      "section": "juan2/財帛宮/紫微",
+      "approvedWording": "Riêng mục Tử Vi tại Tài Bạch của bản chép này dùng mệnh đề “不旺” khi thêm nhóm sát tinh được nêu. Phạm vi đang xét là Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh đồng cung; không dùng riêng câu mở đầu về sự sung túc làm lời kết cho cung này. Đây là lời sách truyền thống, không phải sự kiện đời đã kiểm chứng.",
+      "approvedSourceSpan": {
+        "file": "docs/knowledge/research/juan2-palace/tai-tuvi-span.txt",
+        "sha256LF": "e1775da2696c9c9069a6f6229b7bb606bfebad004c9e41dc38bab1eb6928599c",
+        "exactText": "紫微豐足倉箱，加羊陀火鈴空劫不旺，破軍同先難後易，天相同財帛蓄積，\n天府同富足終身保守，加左右為財富之官，七殺同加吉財帛橫發。"
+      },
+      "contextFile": {
+        "file": "docs/knowledge/research/juan2-palace/I02-full-section.txt",
+        "sha256LF": "d01cdb3c1b04aefd5a835d6829c416cab5ccdb46a257d55c4466dfb4288430f5"
+      },
+      "decision": {
+        "file": "docs/knowledge/interpretation-decisions/juan2-tai-tuvi.json",
+        "sha256LF": "f9bc08dc182d95d524af215b8630ba4a2f011ce9da774e126cb5491947edcf74"
+      },
+      "requiredAnchorsAsApproved": [
+        "加羊陀火鈴空劫不旺",
+        "天府同富足終身保守"
+      ],
+      "conditionTreeAsApproved": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "star": "Tử Vi"
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "star": "Kình Dương"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "star": "Đà La"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "star": "Hỏa Tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "star": "Linh Tinh"
+              }
+            ]
+          }
+        ]
+      },
+      "limitationsAsApproved": [
+        "paragraph_scoped_only",
+        "direct_host_sufficient_subset_only",
+        "khong_kiep_aliases_not_implemented",
+        "not_a_brightness_change",
+        "not_a_verified_life_event",
+        "no_whole_chart_or_public_release"
+      ],
+      "reportedPrintRegionIds": [
+        "W1-R23"
+      ],
+      "actualVerificationStatus": "UNVERIFIED_IMAGE",
+      "reportedTextualDifferenceNotVerified": "Prior report proposes agreement; not independently confirmed here.",
+      "provisionalVariantClassIfConfirmed": null,
+      "semanticAndPredicateImpact": "No printed agreement or disagreement established in this run; current source-specific approval remains as committed.",
+      "verifiedMateriality": "INSUFFICIENT_EVIDENCE",
+      "releaseImpact": "None: releasePermission remains withheld; alternate editions do not automatically invalidate exact pinned-edition approvals.",
+      "runtimeExposure": "Existing code capability only; actual production deployment or usage was not inspected. No runtime changes.",
+      "sourceReviewStatusAsApproved": "AI_CROSS_REVIEWED",
+      "approvedForInterpretationAsApproved": true,
+      "releasePermissionAsApproved": "withheld",
+      "formalRereviewRequirement": "Verify printed glyphs and complete governing context first. If confirmed, assess exact edition-specific semantic/predicate differences under a separately authorized formal process; do not rewrite or revoke this decision."
+    },
+    {
+      "claimId": "interp-quanshu-phuc-duc-dong-luong-host",
+      "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+      "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+      "approvedSourceProfile": "quanshu-iztro-2f00e2ab",
+      "section": "juan2/福德宮/天同",
+      "approvedWording": "Riêng mục Thiên Đồng tại Phúc Đức của bản chép này, Thiên Lương đồng cung được mô tả bằng nhánh “清閑快樂”, nghĩa là thanh nhàn, vui vẻ. Câu này chỉ phản ánh nhánh đồng cung đang xét, không tổng kết toàn bộ lá số và không suy ra tuổi thọ. Đây là lời sách truyền thống, không phải sự kiện đời đã kiểm chứng.",
+      "approvedSourceSpan": {
+        "file": "docs/knowledge/research/juan2-palace/phuc-dong-span.txt",
+        "sha256LF": "d0ef3ada30bc2f7c5a9ec33e3d94ad295a05ba621db929c8812b11cffe711798",
+        "exactText": "天同快樂有福有壽，巨門同多憂少喜，太陰同享福，天梁同清閑快樂。"
+      },
+      "contextFile": {
+        "file": "docs/knowledge/research/juan2-palace/I04-full-section.txt",
+        "sha256LF": "94595d84e838faa7e43d2c424c63d0268e10eb77789f0c37a36f857b0b658039"
+      },
+      "decision": {
+        "file": "docs/knowledge/interpretation-decisions/juan2-phuc-dong-luong.json",
+        "sha256LF": "5c3b27092cb303cbddd0963dfb1d61ae081c3cc7c0005bf2555de86d74452d21"
+      },
+      "requiredAnchorsAsApproved": [
+        "天同快樂有福有壽",
+        "天梁同清閑快樂"
+      ],
+      "conditionTreeAsApproved": {
+        "op": "same_palace",
+        "target": "phuc_duc",
+        "stars": [
+          "Thiên Đồng",
+          "Thiên Lương"
+        ]
+      },
+      "limitationsAsApproved": [
+        "paragraph_scoped_only",
+        "dong_cu_tension_not_adjudicated",
+        "no_inherited_longevity_claim",
+        "not_a_whole_chart_judgment",
+        "not_a_verified_life_event",
+        "no_public_release"
+      ],
+      "reportedPrintRegionIds": [
+        "W1-R28"
+      ],
+      "actualVerificationStatus": "UNVERIFIED_IMAGE",
+      "reportedTextualDifferenceNotVerified": "Prior report proposes agreement; not independently confirmed here.",
+      "provisionalVariantClassIfConfirmed": null,
+      "semanticAndPredicateImpact": "No printed agreement or disagreement established in this run; current source-specific approval remains as committed.",
+      "verifiedMateriality": "INSUFFICIENT_EVIDENCE",
+      "releaseImpact": "None: releasePermission remains withheld; alternate editions do not automatically invalidate exact pinned-edition approvals.",
+      "runtimeExposure": "Existing code capability only; actual production deployment or usage was not inspected. No runtime changes.",
+      "sourceReviewStatusAsApproved": "AI_CROSS_REVIEWED",
+      "approvedForInterpretationAsApproved": true,
+      "releasePermissionAsApproved": "withheld",
+      "formalRereviewRequirement": "Verify printed glyphs and complete governing context first. If confirmed, assess exact edition-specific semantic/predicate differences under a separately authorized formal process; do not rewrite or revoke this decision."
+    },
+    {
+      "claimId": "interp-quanshu-quan-loc-co-cu-dau-host",
+      "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+      "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+      "approvedSourceProfile": "quanshu-iztro-2f00e2ab",
+      "section": "juan2/官祿宮/巨門",
+      "approvedWording": "Trong mục Quan Lộc của bản chép này, trường hợp Cự Môn đồng cung Thiên Cơ tại Dậu được ghi ‘雖美無始終’. Đây là ghi chú về đúng nhánh văn bản, không phải kết luận toàn bộ công danh hay sự kiện đời đã kiểm chứng; các điều kiện gia sát trong đoạn chưa được đánh giá.",
+      "approvedSourceSpan": {
+        "file": "docs/knowledge/research/juan2-palace/quan-co-cu-dau-source-span.txt",
+        "sha256LF": "fbc4fea90b59869622d5fc3a06dd1ecdbb69060d3d7226135cb0af4d23f60f77",
+        "exactText": "巨門入廟武職權貴，文人不耐久，太陽同有進退，入廟久長，天機同在卯宮吉美，在酉宮雖美無始終，\n陷宮遭悔吝，加羊陀火鈴空劫更不美，退宮卸職。\n"
+      },
+      "contextFile": {
+        "file": "docs/knowledge/research/juan2-palace/quan-co-cu-dau-review-context.txt",
+        "sha256LF": "e9e86155c9bf6d83741aeb4cbca33bd577033e48f64522cf2da1535ec91062eb"
+      },
+      "decision": {
+        "file": "docs/knowledge/interpretation-decisions/juan2-quan-co-cu-dau.json",
+        "sha256LF": "b4e8014c425c0716cc6d4b20e614301c28d23d544ff1c0f4a58e548436e8a99b"
+      },
+      "requiredAnchorsAsApproved": [
+        "巨門入廟武職權貴",
+        "天機同在卯宮吉美",
+        "在酉宮雖美無始終",
+        "陷宮遭悔吝",
+        "加羊陀火鈴空劫更不美",
+        "退宮卸職"
+      ],
+      "conditionTreeAsApproved": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "quan_loc",
+            "stars": [
+              "Thiên Cơ",
+              "Cự Môn"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "quan_loc",
+            "branches": [
+              "Dậu"
+            ]
+          }
+        ]
+      },
+      "limitationsAsApproved": [
+        "paragraph_scoped_only",
+        "textual_branch_clause_only",
+        "modifier_not_evaluated",
+        "following_adverse_clause_not_omitted",
+        "not_an_integrated_career_judgment",
+        "not_a_whole_chart_judgment",
+        "not_a_brightness_change",
+        "source_brightness_not_engine_equivalence",
+        "not_a_verified_life_event",
+        "no_public_release"
+      ],
+      "reportedPrintRegionIds": [
+        "W1-R25",
+        "W1-R26"
+      ],
+      "actualVerificationStatus": "UNVERIFIED_IMAGE",
+      "reportedTextualDifferenceNotVerified": "退宮卸職 versus reported 退官卸職",
+      "provisionalVariantClassIfConfirmed": "LEXICAL_VARIANT",
+      "semanticAndPredicateImpact": "Tail lexical difference; the selected 酉 branch wording is distinct. Do not substitute the adjacent Cơ-entry polarity into this Cự-entry decision.",
+      "verifiedMateriality": "INSUFFICIENT_EVIDENCE",
+      "releaseImpact": "None: releasePermission remains withheld; alternate editions do not automatically invalidate exact pinned-edition approvals.",
+      "runtimeExposure": "Existing code capability only; actual production deployment or usage was not inspected. No runtime changes.",
+      "sourceReviewStatusAsApproved": "AI_CROSS_REVIEWED",
+      "approvedForInterpretationAsApproved": true,
+      "releasePermissionAsApproved": "withheld",
+      "formalRereviewRequirement": "Verify printed glyphs and complete governing context first. If confirmed, assess exact edition-specific semantic/predicate differences under a separately authorized formal process; do not rewrite or revoke this decision."
+    },
+    {
+      "claimId": "interp-quanshu-phuc-co-cu-host",
+      "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+      "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+      "approvedSourceProfile": "quanshu-iztro-2f00e2ab",
+      "section": "juan2/福德宮/天機+巨門",
+      "approvedWording": "Riêng hai mục Thiên Cơ và Cự Môn tại Phúc Đức của bản chép này, nhánh hai sao đồng cung được ghi “勞力欠安” và “心忙不安”, gợi hình ảnh lao lực, lòng bận bịu, chưa yên. Đây là lời mô tả truyền thống cho đúng nhánh văn bản, không xác nhận tính cách hay tình trạng sức khỏe; các điều kiện gia sát ở cuối đoạn chưa được đánh giá.",
+      "approvedSourceSpan": {
+        "file": "docs/knowledge/research/juan2-palace/phuc-co-cu-complete-spans.txt",
+        "sha256LF": "ecab3739a743b233911914a43ef297847c2328b60254bddbed4e69c559f7b186",
+        "exactText": "天機先勞後逸，巨門同勞力欠安，天梁同享福，太陰同主快樂，加羊陀火鈴空劫奔走不得寧靜。\n巨門勞力不安，太陽同有憂有喜，天機同心忙不安，天同同享福，加羊陀火鈴空劫生平多憂。"
+      },
+      "contextFile": {
+        "file": "docs/knowledge/research/juan2-palace/phuc-full-section.txt",
+        "sha256LF": "1ad123491278d5fcc8c568956085100468f59e45bc57035339586d3387bc5757"
+      },
+      "decision": {
+        "file": "docs/knowledge/interpretation-decisions/juan2-phuc-co-cu.json",
+        "sha256LF": "c2258755e4caec5ecb7ebfd5d46c72c8a40aa01d6f1c0b5d3f7151570251d9f3"
+      },
+      "requiredAnchorsAsApproved": [
+        "巨門同勞力欠安",
+        "天機同心忙不安",
+        "加羊陀火鈴空劫奔走不得寧靜",
+        "加羊陀火鈴空劫生平多憂"
+      ],
+      "conditionTreeAsApproved": {
+        "op": "same_palace",
+        "target": "phuc_duc",
+        "stars": [
+          "Thiên Cơ",
+          "Cự Môn"
+        ]
+      },
+      "limitationsAsApproved": [
+        "reciprocal_paragraph_baseline_only",
+        "direct_host_only",
+        "added_adverse_clauses_retained_but_not_evaluated",
+        "kong_kiep_aliases_not_implemented",
+        "no_invented_brightness_or_branch_requirement",
+        "not_personality_or_health_diagnosis",
+        "not_a_whole_chart_judgment",
+        "not_a_verified_life_event",
+        "no_natal_formula_change",
+        "no_public_release"
+      ],
+      "reportedPrintRegionIds": [
+        "W1-R28"
+      ],
+      "actualVerificationStatus": "UNVERIFIED_IMAGE",
+      "reportedTextualDifferenceNotVerified": "巨門同勞力欠安 versus reported 巨門勞力欠安",
+      "provisionalVariantClassIfConfirmed": "RELATIONSHIP_OPERAND_VARIANT",
+      "semanticAndPredicateImpact": "Potential relationship-operand difference affects evidence for a cohost reading; must compare both complete reciprocal passages before any future re-review.",
+      "verifiedMateriality": "INSUFFICIENT_EVIDENCE",
+      "releaseImpact": "None: releasePermission remains withheld; alternate editions do not automatically invalidate exact pinned-edition approvals.",
+      "runtimeExposure": "Existing code capability only; actual production deployment or usage was not inspected. No runtime changes.",
+      "sourceReviewStatusAsApproved": "AI_CROSS_REVIEWED",
+      "approvedForInterpretationAsApproved": true,
+      "releasePermissionAsApproved": "withheld",
+      "formalRereviewRequirement": "Verify printed glyphs and complete governing context first. If confirmed, assess exact edition-specific semantic/predicate differences under a separately authorized formal process; do not rewrite or revoke this decision."
+    },
+    {
+      "claimId": "interp-quanshu-tai-tuvi-pha-quan-host",
+      "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+      "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+      "approvedSourceProfile": "quanshu-iztro-2f00e2ab",
+      "section": "juan2/財帛宮/紫微+破軍",
+      "approvedWording": "Riêng mục Tử Vi tại Tài Bạch của bản chép này, nhánh Phá Quân đồng cung được ghi “先難後易”, nghĩa là trước khó, sau dễ. Đây là lời mô tả truyền thống cho đúng nhánh văn bản, không xác nhận tài sản hay kết quả cuộc đời; các điều kiện gia sát ở các đoạn liên quan chưa được đánh giá.",
+      "approvedSourceSpan": {
+        "file": "docs/knowledge/research/juan2-palace/tai-tuvi-pha-complete-spans.txt",
+        "sha256LF": "97c498dbad297a90345a1817af3c8ec19d8793ec67fb1802f88972123efc5df5",
+        "exactText": "紫微豐足倉箱，加羊陀火鈴空劫不旺，破軍同先難後易，天相同財帛蓄積，\n天府同富足終身保守，加左右為財富之官，七殺同加吉財帛橫發。\n破軍在子午宮，多有金銀寶貝蓄積，辰戌旺宮亦財盛，陷宮破不祖聚，\n武曲同守巳亥宮，東來西去，紫微同先去後生，廉貞同勞碌生財，先難後遂，加空劫極貧。"
+      },
+      "contextFile": {
+        "file": "docs/knowledge/research/juan2-palace/tai-full-section.txt",
+        "sha256LF": "18e05f3a45cf27553642da48035fa263e267e90d49c9a1211df734a6dc54ee13"
+      },
+      "decision": {
+        "file": "docs/knowledge/interpretation-decisions/juan2-tai-tuvi-pha.json",
+        "sha256LF": "85fafd2b78e75dd8f2e82ca2ebdc8d9c081732749e32aefcc1368fdb071b89a1"
+      },
+      "requiredAnchorsAsApproved": [
+        "加羊陀火鈴空劫不旺",
+        "破軍同先難後易",
+        "紫微同先去後生",
+        "加空劫極貧"
+      ],
+      "conditionTreeAsApproved": {
+        "op": "same_palace",
+        "target": "tai_bach",
+        "stars": [
+          "Tử Vi",
+          "Phá Quân"
+        ]
+      },
+      "limitationsAsApproved": [
+        "primary_paragraph_baseline_only",
+        "direct_host_only",
+        "reciprocal_context_retained_not_harmonized",
+        "added_adverse_clauses_retained_but_not_evaluated",
+        "kong_kiep_aliases_not_implemented",
+        "no_invented_brightness_or_branch_requirement",
+        "no_age_or_date_prediction",
+        "not_a_whole_chart_judgment",
+        "not_a_verified_life_event",
+        "no_natal_formula_change",
+        "no_public_release"
+      ],
+      "reportedPrintRegionIds": [
+        "W1-R23"
+      ],
+      "actualVerificationStatus": "UNVERIFIED_IMAGE",
+      "reportedTextualDifferenceNotVerified": "Prior report proposes agreement; not independently confirmed here.",
+      "provisionalVariantClassIfConfirmed": null,
+      "semanticAndPredicateImpact": "No printed agreement or disagreement established in this run; current source-specific approval remains as committed.",
+      "verifiedMateriality": "INSUFFICIENT_EVIDENCE",
+      "releaseImpact": "None: releasePermission remains withheld; alternate editions do not automatically invalidate exact pinned-edition approvals.",
+      "runtimeExposure": "Existing code capability only; actual production deployment or usage was not inspected. No runtime changes.",
+      "sourceReviewStatusAsApproved": "AI_CROSS_REVIEWED",
+      "approvedForInterpretationAsApproved": true,
+      "releasePermissionAsApproved": "withheld",
+      "formalRereviewRequirement": "Verify printed glyphs and complete governing context first. If confirmed, assess exact edition-specific semantic/predicate differences under a separately authorized formal process; do not rewrite or revoke this decision."
+    },
+    {
+      "claimId": "interp-quanshu-quan-co-cu-mao-host",
+      "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+      "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+      "approvedSourceProfile": "quanshu-iztro-2f00e2ab",
+      "section": "juan2/官祿宮/巨門",
+      "approvedWording": "Trong mục Quan Lộc của bản chép này, trường hợp Cự Môn đồng cung Thiên Cơ tại Mão được ghi “吉美”. Đây là ghi chú về đúng nhánh văn bản, không phải xếp hạng, kết luận toàn bộ công danh hay sự kiện đời đã kiểm chứng; các điều kiện gia sát trong đoạn chưa được đánh giá.",
+      "approvedSourceSpan": {
+        "file": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-source-span.txt",
+        "sha256LF": "ae7aec7a8cb175d88b956f6562e7ccc138b45c65268c7bd0f7a7aba5a0966443",
+        "exactText": "巨門入廟武職權貴，文人不耐久，太陽同有進退，入廟久長，天機同在卯宮吉美，在酉宮雖美無始終，\n陷宮遭悔吝，加羊陀火鈴空劫更不美，退宮卸職。"
+      },
+      "contextFile": {
+        "file": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-context.txt",
+        "sha256LF": "bc5cb3737a70e083f983b4498af51281a266ae35ba2df71aa75fa46e7ad42ba4"
+      },
+      "decision": {
+        "file": "docs/knowledge/interpretation-decisions/juan2-quan-co-cu-mao.json",
+        "sha256LF": "fe33bcc6d3e7544f3d3fb7e8b56bcc34aa2c25fb711f688f81b194f4320e25b2"
+      },
+      "requiredAnchorsAsApproved": [
+        "天機同在卯宮吉美",
+        "在酉宮雖美無始終",
+        "加羊陀火鈴空劫更不美",
+        "退宮卸職"
+      ],
+      "conditionTreeAsApproved": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "quan_loc",
+            "stars": [
+              "Thiên Cơ",
+              "Cự Môn"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "quan_loc",
+            "branches": [
+              "Mão"
+            ]
+          }
+        ]
+      },
+      "limitationsAsApproved": [
+        "paragraph_scoped_only",
+        "textual_branch_clause_only",
+        "modifier_not_evaluated",
+        "following_adverse_clause_not_omitted",
+        "not_an_integrated_career_judgment",
+        "not_a_whole_chart_judgment",
+        "not_a_brightness_change",
+        "source_brightness_not_engine_equivalence",
+        "not_a_verified_life_event",
+        "no_public_release"
+      ],
+      "reportedPrintRegionIds": [
+        "W1-R25",
+        "W1-R26"
+      ],
+      "actualVerificationStatus": "UNVERIFIED_IMAGE",
+      "reportedTextualDifferenceNotVerified": "退宮卸職 versus reported 退官卸職",
+      "provisionalVariantClassIfConfirmed": "LEXICAL_VARIANT",
+      "semanticAndPredicateImpact": "Tail lexical difference; the selected 卯 branch is distinct from the adjacent Cơ-entry polarity.",
+      "verifiedMateriality": "INSUFFICIENT_EVIDENCE",
+      "releaseImpact": "None: releasePermission remains withheld; alternate editions do not automatically invalidate exact pinned-edition approvals.",
+      "runtimeExposure": "Existing code capability only; actual production deployment or usage was not inspected. No runtime changes.",
+      "sourceReviewStatusAsApproved": "AI_CROSS_REVIEWED",
+      "approvedForInterpretationAsApproved": true,
+      "releasePermissionAsApproved": "withheld",
+      "formalRereviewRequirement": "Verify printed glyphs and complete governing context first. If confirmed, assess exact edition-specific semantic/predicate differences under a separately authorized formal process; do not rewrite or revoke this decision."
+    },
+    {
+      "claimId": "interp-quanshu-thien-di-thien-luong-host",
+      "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+      "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+      "approvedSourceProfile": "quanshu-iztro-2f00e2ab",
+      "section": "juan2/遷移宮/天梁",
+      "approvedWording": "Với Thiên Lương trực tiếp ở Thiên Di, bản chép Juan2 mở mục bằng hình ảnh ra ngoài gần người quyền quý, được quý nhân giúp thành việc. Đây chỉ là ghi chú hình ảnh của câu mở đầu trong nguồn; các nhánh đồng cung Thiên Đồng và Thiên Cơ chưa được diễn giải, không phải kết luận về cuộc đời.",
+      "approvedSourceSpan": {
+        "file": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-thien-luong-span.txt",
+        "sha256LF": "dd94a7c808ecefcfe95c66fd8f6c3ec2e6b61a6bb23f604a56a4b9e64be8b217",
+        "exactText": "天梁出外近貴貴人成就，天同同福厚，天機同藝術途中走。"
+      },
+      "contextFile": {
+        "file": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-thien-luong-context.txt",
+        "sha256LF": "e5319ff9178dfe2c269c1ca97db08ef187a59cfe044d3ab2449c1b7e638cadee"
+      },
+      "decision": {
+        "file": "docs/knowledge/interpretation-decisions/juan2-foundational-thien-di-thien-luong.json",
+        "sha256LF": "101a52b3a7d25c3d76a8c5797efbf520d2bb52f993a333ae079fe0df64d0020a"
+      },
+      "requiredAnchorsAsApproved": [
+        "出外近貴貴人成就",
+        "天同同福厚",
+        "天機同藝術途中走"
+      ],
+      "conditionTreeAsApproved": {
+        "op": "star_present",
+        "target": "thien_di",
+        "star": "Thiên Lương"
+      },
+      "limitationsAsApproved": [
+        "literal_source_opening_annotation_only",
+        "direct_host_only",
+        "not_a_standalone_star_predicate",
+        "cohost_branches_preserved_not_evaluated",
+        "not_an_integrated_palace_judgment",
+        "not_a_whole_chart_judgment",
+        "natal_star_section_retained_not_imported_as_palace_conditions",
+        "not_a_brightness_change",
+        "source_brightness_not_engine_equivalence",
+        "not_a_verified_life_event",
+        "no_public_release"
+      ],
+      "reportedPrintRegionIds": [
+        "W1-R24"
+      ],
+      "actualVerificationStatus": "UNVERIFIED_IMAGE",
+      "reportedTextualDifferenceNotVerified": "Prior report proposes agreement; not independently confirmed here.",
+      "provisionalVariantClassIfConfirmed": null,
+      "semanticAndPredicateImpact": "No printed agreement or disagreement established in this run; current source-specific approval remains as committed.",
+      "verifiedMateriality": "INSUFFICIENT_EVIDENCE",
+      "releaseImpact": "None: releasePermission remains withheld; alternate editions do not automatically invalidate exact pinned-edition approvals.",
+      "runtimeExposure": "Existing code capability only; actual production deployment or usage was not inspected. No runtime changes.",
+      "sourceReviewStatusAsApproved": "AI_CROSS_REVIEWED",
+      "approvedForInterpretationAsApproved": true,
+      "releasePermissionAsApproved": "withheld",
+      "formalRereviewRequirement": "Verify printed glyphs and complete governing context first. If confirmed, assess exact edition-specific semantic/predicate differences under a separately authorized formal process; do not rewrite or revoke this decision."
+    },
+    {
+      "claimId": "interp-quanshu-no-boc-thien-luong-host",
+      "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+      "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+      "approvedSourceProfile": "quanshu-iztro-2f00e2ab",
+      "section": "juan2/奴仆宮/天梁",
+      "approvedWording": "Với Thiên Lương trực tiếp ở Nô Bộc, bản chép Juan2 dùng hình ảnh nhiều người hầu giúp chủ. Đây là cách gọi quan hệ chủ–tớ trong văn bản cổ, không được tự đổi thành lời dự đoán về bạn bè hoặc đồng nghiệp; các nhánh đồng cung chưa được diễn giải.",
+      "approvedSourceSpan": {
+        "file": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-span.txt",
+        "sha256LF": "525f6d99ce9ea7241944b550fe9587f318eaad1e32c4d24bca43bc6380549989",
+        "exactText": "天梁奴多旺主，天同同有衛家之奴，天機同不一心。"
+      },
+      "contextFile": {
+        "file": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-context.txt",
+        "sha256LF": "5c5f7a54b37ec1695bd08f0b6c8691760955c3c3c1bdc33cae4569838986acf2"
+      },
+      "decision": {
+        "file": "docs/knowledge/interpretation-decisions/juan2-foundational-no-boc-thien-luong.json",
+        "sha256LF": "925cc96225d1e696af5e86ffc2fffb9704eaf65782fe0550174ea5ad79157339"
+      },
+      "requiredAnchorsAsApproved": [
+        "奴多旺主",
+        "天同同有衛家之奴",
+        "天機同不一心"
+      ],
+      "conditionTreeAsApproved": {
+        "op": "star_present",
+        "target": "no_boc",
+        "star": "Thiên Lương"
+      },
+      "limitationsAsApproved": [
+        "literal_source_opening_annotation_only",
+        "direct_host_only",
+        "not_a_standalone_star_predicate",
+        "cohost_branches_preserved_not_evaluated",
+        "not_an_integrated_palace_judgment",
+        "not_a_whole_chart_judgment",
+        "natal_star_section_retained_not_imported_as_palace_conditions",
+        "not_a_brightness_change",
+        "source_brightness_not_engine_equivalence",
+        "not_a_verified_life_event",
+        "no_public_release",
+        "historical_servant_role_not_general_friend_or_colleague",
+        "not_a_relationship_prediction"
+      ],
+      "reportedPrintRegionIds": [
+        "W1-R11"
+      ],
+      "actualVerificationStatus": "UNVERIFIED_IMAGE",
+      "reportedTextualDifferenceNotVerified": "Prior report proposes agreement; not independently confirmed here.",
+      "provisionalVariantClassIfConfirmed": null,
+      "semanticAndPredicateImpact": "No printed agreement or disagreement established in this run; current source-specific approval remains as committed.",
+      "verifiedMateriality": "INSUFFICIENT_EVIDENCE",
+      "releaseImpact": "None: releasePermission remains withheld; alternate editions do not automatically invalidate exact pinned-edition approvals.",
+      "runtimeExposure": "Existing code capability only; actual production deployment or usage was not inspected. No runtime changes.",
+      "sourceReviewStatusAsApproved": "AI_CROSS_REVIEWED",
+      "approvedForInterpretationAsApproved": true,
+      "releasePermissionAsApproved": "withheld",
+      "formalRereviewRequirement": "Verify printed glyphs and complete governing context first. If confirmed, assess exact edition-specific semantic/predicate differences under a separately authorized formal process; do not rewrite or revoke this decision."
+    },
+    {
+      "claimId": "interp-quanshu-thien-di-cu-mon-host",
+      "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+      "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+      "approvedSourceProfile": "quanshu-iztro-2f00e2ab",
+      "section": "juan2/遷移宮/巨門",
+      "approvedWording": "Với Cự Môn trực tiếp ở Thiên Di, câu mở đầu trong bản chép Juan2 dùng hình ảnh ra ngoài lo nghĩ, khó yên và dễ có điều tiếng trong quan hệ. Đây là ghi chú lời nguồn; nhánh gia Kình, Đà, Hỏa, Linh, Không, Kiếp còn được giữ nhưng chưa đánh giá, không phải dự báo sự việc.",
+      "approvedSourceSpan": {
+        "file": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-cu-mon-span.txt",
+        "sha256LF": "07a3061d21a4bbc92d6d0f06d8915ea3a6a52b87f1a74d7f5a537ff04dd7bce7",
+        "exactText": "巨門出外勞心不安，與人不足多是非，加羊陀火鈴空劫愈甚。"
+      },
+      "contextFile": {
+        "file": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-cu-mon-context.txt",
+        "sha256LF": "bb3286776f073e145c1ca12a20c79d1bf81afdd626a0bedd3abac9574a873e73"
+      },
+      "decision": {
+        "file": "docs/knowledge/interpretation-decisions/juan2-foundational-thien-di-cu-mon.json",
+        "sha256LF": "39e78665d19b1972100f89a2fdf58d15c09adfc7f21a2057ec0e24a2473c5cde"
+      },
+      "requiredAnchorsAsApproved": [
+        "出外勞心不安",
+        "與人不足多是非",
+        "加羊陀火鈴空劫愈甚"
+      ],
+      "conditionTreeAsApproved": {
+        "op": "star_present",
+        "target": "thien_di",
+        "star": "Cự Môn"
+      },
+      "limitationsAsApproved": [
+        "literal_source_opening_annotation_only",
+        "direct_host_only",
+        "not_a_standalone_star_predicate",
+        "cohost_branches_preserved_not_evaluated",
+        "not_an_integrated_palace_judgment",
+        "not_a_whole_chart_judgment",
+        "natal_star_section_retained_not_imported_as_palace_conditions",
+        "not_a_brightness_change",
+        "source_brightness_not_engine_equivalence",
+        "not_a_verified_life_event",
+        "no_public_release",
+        "six_adverse_intensifier_retained_not_evaluated",
+        "not_a_diagnosis_or_behavior_prediction"
+      ],
+      "reportedPrintRegionIds": [
+        "W1-R24"
+      ],
+      "actualVerificationStatus": "UNVERIFIED_IMAGE",
+      "reportedTextualDifferenceNotVerified": "Prior report proposes agreement; not independently confirmed here.",
+      "provisionalVariantClassIfConfirmed": null,
+      "semanticAndPredicateImpact": "No printed agreement or disagreement established in this run; current source-specific approval remains as committed.",
+      "verifiedMateriality": "INSUFFICIENT_EVIDENCE",
+      "releaseImpact": "None: releasePermission remains withheld; alternate editions do not automatically invalidate exact pinned-edition approvals.",
+      "runtimeExposure": "Existing code capability only; actual production deployment or usage was not inspected. No runtime changes.",
+      "sourceReviewStatusAsApproved": "AI_CROSS_REVIEWED",
+      "approvedForInterpretationAsApproved": true,
+      "releasePermissionAsApproved": "withheld",
+      "formalRereviewRequirement": "Verify printed glyphs and complete governing context first. If confirmed, assess exact edition-specific semantic/predicate differences under a separately authorized formal process; do not rewrite or revoke this decision."
+    },
+    {
+      "claimId": "interp-quanshu-dien-trach-thien-co-host",
+      "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+      "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+      "approvedSourceProfile": "quanshu-iztro-2f00e2ab",
+      "section": "juan2/田宅宮/天機",
+      "approvedWording": "Với Thiên Cơ trực tiếp ở Điền Trạch, bản chép Juan2 mở mục bằng hình ảnh rời sản nghiệp tổ tiên và tạo dựng mới. Ghi chú này chỉ thuật lại câu mở đầu, chưa tổng hợp các nhánh Cự Môn ở Mão/Dậu, Thiên Lương và Thái Âm, không phải dự đoán tài sản.",
+      "approvedSourceSpan": {
+        "file": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/dien-trach-thien-co-span.txt",
+        "sha256LF": "4aeb0c94263499259240be3230a90c6aa9227135c49131029c638d834fadecdd",
+        "exactText": "天機退祖新創置，巨門同在卯宮有田莊，在酉宮不守祖業，先大後小，天梁同有置晚年富，太陰同自置旺相。"
+      },
+      "contextFile": {
+        "file": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/dien-trach-thien-co-context.txt",
+        "sha256LF": "dcc35fed124101895768b322b65bca804bfd9279afd747f20dd3579e02a05971"
+      },
+      "decision": {
+        "file": "docs/knowledge/interpretation-decisions/juan2-foundational-dien-trach-thien-co.json",
+        "sha256LF": "b08d54e14a52d2f17682b1ca4d1303aeea2424e196a30460ad3df892c27ffd04"
+      },
+      "requiredAnchorsAsApproved": [
+        "退祖新創置",
+        "巨門同在卯宮有田莊",
+        "在酉宮不守祖業",
+        "先大後小",
+        "天梁同有置晚年富",
+        "太陰同自置旺相"
+      ],
+      "conditionTreeAsApproved": {
+        "op": "star_present",
+        "target": "dien_trach",
+        "star": "Thiên Cơ"
+      },
+      "limitationsAsApproved": [
+        "literal_source_opening_annotation_only",
+        "direct_host_only",
+        "not_a_standalone_star_predicate",
+        "cohost_branches_preserved_not_evaluated",
+        "not_an_integrated_palace_judgment",
+        "not_a_whole_chart_judgment",
+        "natal_star_section_retained_not_imported_as_palace_conditions",
+        "not_a_brightness_change",
+        "source_brightness_not_engine_equivalence",
+        "not_a_verified_life_event",
+        "no_public_release",
+        "mao_dau_cohost_distinction_retained_not_evaluated",
+        "not_a_property_prediction"
+      ],
+      "reportedPrintRegionIds": [
+        "W1-R27"
+      ],
+      "actualVerificationStatus": "UNVERIFIED_IMAGE",
+      "reportedTextualDifferenceNotVerified": "田莊 versus reported 田園",
+      "provisionalVariantClassIfConfirmed": "LEXICAL_VARIANT",
+      "semanticAndPredicateImpact": "Lexical object in retained Cự/Mão branch; current approved opening is 退祖新創置, not an evaluated cohost property forecast.",
+      "verifiedMateriality": "INSUFFICIENT_EVIDENCE",
+      "releaseImpact": "None: releasePermission remains withheld; alternate editions do not automatically invalidate exact pinned-edition approvals.",
+      "runtimeExposure": "Existing code capability only; actual production deployment or usage was not inspected. No runtime changes.",
+      "sourceReviewStatusAsApproved": "AI_CROSS_REVIEWED",
+      "approvedForInterpretationAsApproved": true,
+      "releasePermissionAsApproved": "withheld",
+      "formalRereviewRequirement": "Verify printed glyphs and complete governing context first. If confirmed, assess exact edition-specific semantic/predicate differences under a separately authorized formal process; do not rewrite or revoke this decision."
+    },
+    {
+      "claimId": "interp-quanshu-huynh-de-tu-vi-host",
+      "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+      "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+      "approvedSourceProfile": "quanshu-iztro-2f00e2ab",
+      "section": "juan2/兄弟宮/紫微",
+      "approvedWording": "Trong mục Huynh Đệ của bản chép Juan2, câu mở đầu ở Tử Vi nêu hình ảnh nương nhờ người anh lớn tuổi. Đây là ghi chú đúng câu mở đầu trong nguồn; các nhánh đồng cung và gia Kình, Đà, Hỏa, Linh, Không, Kiếp trong toàn đoạn còn được giữ nhưng chưa đánh giá. Không suy ra người có lá số thực tế có anh trai hay được anh giúp đỡ.",
+      "approvedSourceSpan": {
+        "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-span.txt",
+        "sha256LF": "fe1d0cd0683232fa5ab9bf3cfd9e81608314f94f9195e673bce0622ee8183e5a",
+        "exactText": "紫微有倚靠年長之兄，天府同三人，天相同三四人，破軍同亦有三人，或各胞生，加羊陀火鈴空劫克害有則欠和。"
+      },
+      "contextFile": {
+        "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-context.txt",
+        "sha256LF": "942fc38de490d0204a85ed272da3f982db415162f69da9ae74623930ecfe2c97"
+      },
+      "decision": {
+        "file": "docs/knowledge/interpretation-decisions/juan2-family-huynh-de-tu-vi.json",
+        "sha256LF": "1eaca4ce00456fdf0fdd9a1076718402d13804091fb9640c47f31b08ee417795"
+      },
+      "requiredAnchorsAsApproved": [
+        "有倚靠年長之兄",
+        "天府同三人",
+        "天相同三四人",
+        "破軍同亦有三人",
+        "加羊陀火鈴空劫克害有則欠和"
+      ],
+      "conditionTreeAsApproved": {
+        "op": "star_present",
+        "target": "huynh_de",
+        "star": "Tử Vi"
+      },
+      "limitationsAsApproved": [
+        "literal_source_opening_annotation_only",
+        "direct_host_only",
+        "presence_does_not_mean_standalone",
+        "cohost_branches_preserved_not_evaluated",
+        "adverse_branches_preserved_not_evaluated",
+        "not_an_integrated_palace_judgment",
+        "not_a_whole_chart_judgment",
+        "natal_star_context_retained_not_imported_as_palace_conditions",
+        "not_a_brightness_change",
+        "source_brightness_not_engine_equivalence",
+        "not_a_verified_life_event",
+        "no_public_release",
+        "no_factual_older_brother_or_support_claim",
+        "cohost_numeric_counts_unevaluated"
+      ],
+      "reportedPrintRegionIds": [
+        "W1-R22"
+      ],
+      "actualVerificationStatus": "UNVERIFIED_IMAGE",
+      "reportedTextualDifferenceNotVerified": "Prior report proposes agreement; not independently confirmed here.",
+      "provisionalVariantClassIfConfirmed": null,
+      "semanticAndPredicateImpact": "No printed agreement or disagreement established in this run; current source-specific approval remains as committed.",
+      "verifiedMateriality": "INSUFFICIENT_EVIDENCE",
+      "releaseImpact": "None: releasePermission remains withheld; alternate editions do not automatically invalidate exact pinned-edition approvals.",
+      "runtimeExposure": "Existing code capability only; actual production deployment or usage was not inspected. No runtime changes.",
+      "sourceReviewStatusAsApproved": "AI_CROSS_REVIEWED",
+      "approvedForInterpretationAsApproved": true,
+      "releasePermissionAsApproved": "withheld",
+      "formalRereviewRequirement": "Verify printed glyphs and complete governing context first. If confirmed, assess exact edition-specific semantic/predicate differences under a separately authorized formal process; do not rewrite or revoke this decision."
+    },
+    {
+      "claimId": "interp-quanshu-phu-the-thien-luong-host",
+      "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+      "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+      "approvedSourceProfile": "quanshu-iztro-2f00e2ab",
+      "section": "juan2/夫妻宮/天梁",
+      "approvedWording": "Trong mục Phu Thê của bản chép Juan2, câu mở đầu ở Thiên Lương nêu “妻宜大美容”, lời mô tả truyền thống về người vợ nên lớn tuổi và có dung mạo đẹp. Đây chỉ là ghi chú lời nguồn, chưa đánh giá các nhánh đồng cung Thiên Đồng, Thiên Cơ hoặc gia Kình, Đà, Hỏa, Linh, Không, Kiếp trong toàn đoạn; không khẳng định người phối ngẫu thực tế có đặc điểm này và không phải lời khuyên hôn nhân cá nhân.",
+      "approvedSourceSpan": {
+        "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-span.txt",
+        "sha256LF": "c241087fa39c77a40db731dec371f0e141a00c79c80652ce877fd560baa41aed",
+        "exactText": "天梁妻宜大美容，天同同和氣，天機招美淑，加羊陀火鈴空劫朵不和順。"
+      },
+      "contextFile": {
+        "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-context.txt",
+        "sha256LF": "edc5f04d128d12cadd447f093e983621b177c61bdf80a7b048bf42fdcfa3ce38"
+      },
+      "decision": {
+        "file": "docs/knowledge/interpretation-decisions/juan2-family-phu-the-thien-luong.json",
+        "sha256LF": "94951881f7d6456fea3a288c2469c0d3bbc92311b6f59ac1059a4148a0e2912c"
+      },
+      "requiredAnchorsAsApproved": [
+        "妻宜大美容",
+        "天同同和氣",
+        "天機招美淑",
+        "加羊陀火鈴空劫朵不和順"
+      ],
+      "conditionTreeAsApproved": {
+        "op": "star_present",
+        "target": "phu_the",
+        "star": "Thiên Lương"
+      },
+      "limitationsAsApproved": [
+        "literal_source_opening_annotation_only",
+        "direct_host_only",
+        "presence_does_not_mean_standalone",
+        "cohost_branches_preserved_not_evaluated",
+        "adverse_branches_preserved_not_evaluated",
+        "not_an_integrated_palace_judgment",
+        "not_a_whole_chart_judgment",
+        "natal_star_context_retained_not_imported_as_palace_conditions",
+        "not_a_brightness_change",
+        "source_brightness_not_engine_equivalence",
+        "not_a_verified_life_event",
+        "no_public_release",
+        "historical_gender_and_relative_age_preserved",
+        "not_personal_marriage_advice",
+        "no_factual_spouse_traits_or_marriage_event_claim",
+        "original_adverse_transcription_not_silently_emended"
+      ],
+      "reportedPrintRegionIds": [
+        "W1-R21"
+      ],
+      "actualVerificationStatus": "UNVERIFIED_IMAGE",
+      "reportedTextualDifferenceNotVerified": "朵不和順 versus reported 終不和順; 天同同和氣 versus reported 天同〻氣",
+      "provisionalVariantClassIfConfirmed": "MATERIAL_SEMANTIC_VARIANT",
+      "semanticAndPredicateImpact": "Terminal adverse wording and the Đồng clause could differ; those branches are retained but not evaluated by this approved opening-only claim.",
+      "verifiedMateriality": "INSUFFICIENT_EVIDENCE",
+      "releaseImpact": "None: releasePermission remains withheld; alternate editions do not automatically invalidate exact pinned-edition approvals.",
+      "runtimeExposure": "Existing code capability only; actual production deployment or usage was not inspected. No runtime changes.",
+      "sourceReviewStatusAsApproved": "AI_CROSS_REVIEWED",
+      "approvedForInterpretationAsApproved": true,
+      "releasePermissionAsApproved": "withheld",
+      "formalRereviewRequirement": "Verify printed glyphs and complete governing context first. If confirmed, assess exact edition-specific semantic/predicate differences under a separately authorized formal process; do not rewrite or revoke this decision."
+    },
+    {
+      "claimId": "interp-quanshu-phu-the-thien-tuong-host",
+      "approvedSourceId": "ziwei-quanshu-iztro-transcription",
+      "approvedEditionId": "iztro-juan2-2f00e2ab0c80",
+      "approvedSourceProfile": "quanshu-iztro-2f00e2ab",
+      "section": "juan2/夫妻宮/天相",
+      "approvedWording": "Trong mục Phu Thê của bản chép Juan2, câu mở đầu ở Thiên Tướng dùng hình ảnh người vợ đẹp, hiền thục, người chồng nên lớn tuổi, và nêu “親上成親” về kết hôn trong quan hệ họ hàng. Đây là ghi chú lời văn truyền thống, không phải lời khuyên chọn bạn đời hay kết luận về hôn nhân thực tế; các nhánh đồng cung Tử Vi, Vũ Khúc, Liêm Trinh và gia Kình, Đà, Hỏa, Linh, Không, Kiếp trong toàn đoạn chưa được đánh giá.",
+      "approvedSourceSpan": {
+        "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-span.txt",
+        "sha256LF": "37ecb598f32da2f117340fa258b14e6c262a6004079f7b42e38b80e52e0fca73",
+        "exactText": "天相貌美賢淑夫宜年長，親上成親，紫微同諧老，武曲少和，廉貞同入廟免刑，加羊陀火鈴空劫刑克。"
+      },
+      "contextFile": {
+        "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-context.txt",
+        "sha256LF": "d889dcd19caabb150b5b371fbf20b3bc33d1aed2b7a9e36db4bf03e7b0060104"
+      },
+      "decision": {
+        "file": "docs/knowledge/interpretation-decisions/juan2-family-phu-the-thien-tuong.json",
+        "sha256LF": "9e35b3eb8e8419afa1318c4274a750b6f1c311d52f92cc31cd875af8357d35ed"
+      },
+      "requiredAnchorsAsApproved": [
+        "貌美賢淑夫宜年長，親上成親",
+        "紫微同諧老",
+        "武曲少和",
+        "廉貞同入廟免刑",
+        "加羊陀火鈴空劫刑克"
+      ],
+      "conditionTreeAsApproved": {
+        "op": "star_present",
+        "target": "phu_the",
+        "star": "Thiên Tướng"
+      },
+      "limitationsAsApproved": [
+        "literal_source_opening_annotation_only",
+        "direct_host_only",
+        "presence_does_not_mean_standalone",
+        "cohost_branches_preserved_not_evaluated",
+        "adverse_branches_preserved_not_evaluated",
+        "not_an_integrated_palace_judgment",
+        "not_a_whole_chart_judgment",
+        "natal_star_context_retained_not_imported_as_palace_conditions",
+        "not_a_brightness_change",
+        "source_brightness_not_engine_equivalence",
+        "not_a_verified_life_event",
+        "no_public_release",
+        "historical_gender_and_relative_age_preserved",
+        "not_personal_marriage_advice",
+        "no_factual_spouse_traits_or_marriage_event_claim",
+        "historical_kin_marriage_phrase_preserved_not_endorsed",
+        "liem_trinh_brightness_branch_retained_not_evaluated"
+      ],
+      "reportedPrintRegionIds": [
+        "W1-R21"
+      ],
+      "actualVerificationStatus": "UNVERIFIED_IMAGE",
+      "reportedTextualDifferenceNotVerified": "刑克 versus reported 也尅",
+      "provisionalVariantClassIfConfirmed": "LEXICAL_VARIANT",
+      "semanticAndPredicateImpact": "Adverse sense may remain while lexical content differs; outside the approved opening-only annotation.",
+      "verifiedMateriality": "INSUFFICIENT_EVIDENCE",
+      "releaseImpact": "None: releasePermission remains withheld; alternate editions do not automatically invalidate exact pinned-edition approvals.",
+      "runtimeExposure": "Existing code capability only; actual production deployment or usage was not inspected. No runtime changes.",
+      "sourceReviewStatusAsApproved": "AI_CROSS_REVIEWED",
+      "approvedForInterpretationAsApproved": true,
+      "releasePermissionAsApproved": "withheld",
+      "formalRereviewRequirement": "Verify printed glyphs and complete governing context first. If confirmed, assess exact edition-specific semantic/predicate differences under a separately authorized formal process; do not rewrite or revoke this decision."
+    }
+  ],
+  "claimCount": 14,
+  "actualImagesInspected": 0,
+  "newApprovals": 0,
+  "revokedApprovals": 0,
+  "riskAssessment": "All 14 are insufficient-evidence for NEW printed impact; proposed lexical/relationship differences are prioritized leads, not verified outcomes."
+}

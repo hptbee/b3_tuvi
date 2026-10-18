@@ -1,0 +1,56 @@
+{
+  "retainedDisputedLine": {
+    "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+    "startLine": 739,
+    "endLine": 739,
+    "sha256": "a6a9db731e2c666e49c900c3fe519839a4b04b62e62ea886361388dfb824599c",
+    "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+  },
+  "researchRecords": [
+    {
+      "recordId": "KRB4-QL-CO",
+      "file": "docs/knowledge/research/knowledge-first-batch-4/knowledge-records.json",
+      "meaningVi": "Q phân nhập miếu quyền quý với hãm và các vai trò thấp hơn trong hệ quan chế cổ. Cơ–Lương được gọi văn võ chi tài; Cơ–Âm mang lời danh tiếng, nhưng entry Âm chỉ nhấn mạnh tiến thân giữa bận rộn và vai trò lại viên. Cự entry phân Mão thuận và Dậu không bền. Câu Văn Khúc chứa 良巨 và câu gặp Dương/Đà/Hỏa/Linh chứa 方宜 có vẻ bất thường; giữ đúng chữ, không sửa thành 良臣 hoặc suy bốn sát luôn có lợi."
+    },
+    {
+      "recordId": "KRB5-QL-CO-COLLATION",
+      "file": "docs/knowledge/research/knowledge-first-batch-5/knowledge-records.json",
+      "meaningVi": "Wikisource cũng giữ 良巨 và 見羊陀火鈴方宜 trong entry Cơ. Chưa có chứng cứ bản in cho phép sửa 良巨 thành 良臣 hoặc biến sát thành cát."
+    },
+    {
+      "recordId": "KRB6-QL-CO-SCAN",
+      "file": "docs/knowledge/research/knowledge-first-batch-6/knowledge-records.json",
+      "meaningVi": "Ảnh147 có chuỗi 會文曲為良不見羊陀火鈴方宜: sau 良 là 不, không có 巨/臣 được đọc trong đoạn này. Ngắt phân tích đề xuất: 為良 / 不見羊陀火鈴 / 方宜. Q739 lại là 良巨，見…方宜. Ghi dị văn xác định theo witness; chưa sửa Q, chưa chọn chữ “良臣”. Cơ miếu/quyền quý, Lương đồng văn võ, Âm đồng, hãm thoái quan vẫn thuộc paragraph."
+    }
+  ],
+  "inspectedContracts": [
+    {
+      "file": "backend/src/data/formulaV1.mjs",
+      "sha256LF": "615fe1b579a113eac74b084eccb8e78088fd3acd2a818c59ebf6965b23d8af90",
+      "disputedLiteralPresent": false
+    },
+    {
+      "file": "backend/src/knowledge/sourcePalaceBinding.js",
+      "sha256LF": "34dc7d54996918227ba8ab1bb88ac4904be3fa9f3e4b104e563b0a685e343e31",
+      "disputedLiteralPresent": false
+    },
+    {
+      "file": "backend/src/knowledge/interpretationBinding.js",
+      "sha256LF": "e05f2f0aba0224e2dd47f3f0cddea4eecb55bacfcb39e4f88fc8930f1360d376",
+      "disputedLiteralPresent": false
+    },
+    {
+      "file": "backend/src/interpretation/eligibility.js",
+      "sha256LF": "911fba1cbbfa29f7edc017d358961e2b266fd2d01547743f9d29cc7d04762dbd",
+      "disputedLiteralPresent": false
+    },
+    {
+      "file": "docs/knowledge/combination-source-matrix.json",
+      "sha256LF": "257823a28f85c1f84eb8080a470de1fa1767eecf5de5df6ce1823bb22119470e",
+      "disputedLiteralPresent": false
+    }
+  ],
+  "approvedClaimAnalysis": "Both Quan Cơ/Cự decisions cite the Cự Môn entry (Juan2 748–749), not Cơ 739. Their branch selectors do not encode this 不/巨 polarity. All fourteen actual decision spans were inspected; none uses line739 polarity as an executable predicate. B6 already records a source-layer variant; it is not a new discovery here.",
+  "conclusion": "No direct runtime predicate reliance established in inspected current contracts. This is not a production deployment audit and does not prove every prose use across all historical files.",
+  "runtimeModified": false
+}
