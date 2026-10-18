@@ -333,3 +333,7 @@ Read [final maturity](../knowledge/research/knowledge-first-batch-24/MATURITY_AS
 ## Research checkpoint — Batch 34
 
 [Packet](../knowledge/research/knowledge-first-batch-34/README.md): 171 records, 151/168 contextual, 17 locator-only. Printed-image verification remains unavailable under observed proxy denial; no source approval, independent-author increase or runtime/public permission change.
+
+## Research checkpoint — Batch 35
+
+[Packet](../knowledge/research/knowledge-first-batch-35/README.md): 185 records, 165/168 contextual, 3 locator-only. Printed-image verification remains unavailable under observed proxy denial; no source approval, independent-author increase or runtime/public permission change.
