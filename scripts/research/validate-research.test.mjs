@@ -348,7 +348,12 @@ test('real base-anchored CLI rejects manifest-blessed in-place evidence that bas
     fs.copyFileSync('scripts/research/wave2-integrity.mjs',path.join(fixture,'scripts/research/wave2-integrity.mjs'));
     fs.writeFileSync(script,execFileSync('git',['show',`${baseline}:scripts/research/validate-research.mjs`]));
     const run=()=>spawnSync(process.execPath,[script],{cwd:fixture,env:{...process.env,RESEARCH_CI_BASE:baseline},encoding:'utf8'});
-    const before=run();assert.equal(before.status,0,before.stderr);assert.match(before.stdout, /"packetChecks":0/);
+    const before=run();assert.equal(before.status,0,before.stderr);
+    // The baseline accepted the in-place extension without validating batch 37 as a packet. Other new
+    // root packets on the branch (with their own validators) may still be checked, so count-based
+    // assertions such as packetChecks:0 do not hold in general.
+    const beforeSummary=JSON.parse(before.stdout.split('\n')[0]);
+    assert.ok(!beforeSummary.newPacketsValidated.some((d)=>d.includes('knowledge-first-batch-37')),before.stdout);
     fs.writeFileSync(script,original);
     const after=run();assert.equal(after.status,1,after.stderr);assert.match(after.stderr,/Historical research scope cannot be extended/);
     const freeze=spawnSync(process.execPath,['scripts/research/freeze-research.mjs','--check'],{cwd:fixture,encoding:'utf8'});
