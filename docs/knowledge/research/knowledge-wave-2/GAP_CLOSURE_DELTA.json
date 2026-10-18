@@ -1,0 +1,2623 @@
+{
+ "baselineRegister": "docs/knowledge/research/full-knowledge-audit/KNOWLEDGE_GAP_REGISTER.json",
+ "baselineCommit": "dee49e0fba1503d39c5bf2c3975b65a0253df2bc",
+ "evidencePacket": "docs/knowledge/research/knowledge-wave-2/ (checkpoints 1–3 on this branch: 80fbd84, 6584135, a7f33b7)",
+ "dispositionsFile": "docs/knowledge/research/evidence-integration/dispositions.json (unchanged)",
+ "note": "HUMAN_REVIEW_QUEUE_DELTA.md is cited for HW-xx item numbers; it was untracked (not committed) when this delta was built.",
+ "labels": [
+  "RESOLVED_BY_SOURCE_EVIDENCE",
+  "MATERIAL_EVIDENCE_GAIN",
+  "PARTIALLY_NARROWED",
+  "STANDARDIZED_WITHOUT_NEW_EVIDENCE",
+  "DEPENDENT_SOURCE_ONLY",
+  "HUMAN_VERIFICATION_REQUIRED",
+  "ACCESS_OR_RIGHTS_BLOCKED",
+  "CODEX_HANDOFF",
+  "STILL_OPEN",
+  "NOT_APPLICABLE"
+ ],
+ "rules": [
+  "Audit labels only. They are not runtime values, disposition values, decision values or claim states, and they change no file in the repository.",
+  "RESOLVED_BY_SOURCE_EVIDENCE only when a cited passage directly answers the exact question the PR #83 gap asked and the reading does not rest solely on an unverified AI image reading (W1). A located paragraph is not an authenticated formation definition, and a definition is not a verified executable formula.",
+  "MATERIAL_EVIDENCE_GAIN: wave 2 added primary or same-family passages that substantively change the evidence picture (new defining line, a correction of PR #83, or removal of V1-only dependence), but the gap's question is not fully closed.",
+  "PARTIALLY_NARROWED: some sub-questions are answered or the search space is reduced; the core identity, condition or decision stays open.",
+  "STANDARDIZED_WITHOUT_NEW_EVIDENCE: a standardization gap whose rule still holds; wave 2 adds no source evidence that changes it.",
+  "DEPENDENT_SOURCE_ONLY: the evidence still rests only on a dependent witness (V1 or a relay).",
+  "HUMAN_VERIFICATION_REQUIRED / ACCESS_OR_RIGHTS_BLOCKED / CODEX_HANDOFF: the next step belongs to a human reader, to access or rights, or to Codex engineering review; wave-2 evidence (if any) is listed but does not close the gap.",
+  "STILL_OPEN: no material change; the question is unanswered. NOT_APPLICABLE: the gap was closed in PR #83 or is not a research target, and wave 2 has nothing to add.",
+  "A documentation file existing is never a reason to resolve a gap.",
+  "Dispute gaps (FKA-DSP-*): every disposition in docs/knowledge/research/evidence-integration/dispositions.json is unchanged. A dispute label records evidence gain only and never implies the disposition is resolved.",
+  "Every W1 (Ming print, NAJ 子060-0001) reading cited here is an AI visual transcription that no human has verified. Two blind AI reads (一十四等訣) and same-model re-reads are still AI evidence.",
+  "Qing-family witnesses (WS1, WS2, WS3, IZ3, W2) are one transcription family; agreement among them is not independent confirmation. V1 is dependent on the 全書; T1 is a separate Vietnamese profile."
+ ],
+ "counts": {
+  "total": 94,
+  "byDeltaState": {
+   "HUMAN_VERIFICATION_REQUIRED": 17,
+   "CODEX_HANDOFF": 6,
+   "MATERIAL_EVIDENCE_GAIN": 33,
+   "RESOLVED_BY_SOURCE_EVIDENCE": 1,
+   "PARTIALLY_NARROWED": 19,
+   "STILL_OPEN": 2,
+   "ACCESS_OR_RIGHTS_BLOCKED": 12,
+   "STANDARDIZED_WITHOUT_NEW_EVIDENCE": 2,
+   "NOT_APPLICABLE": 2
+  },
+  "byDomain": {
+   "major-star-palace": {
+    "total": 6,
+    "HUMAN_VERIFICATION_REQUIRED": 6
+   },
+   "supporting-stars": {
+    "total": 3,
+    "CODEX_HANDOFF": 1,
+    "MATERIAL_EVIDENCE_GAIN": 1,
+    "RESOLVED_BY_SOURCE_EVIDENCE": 1
+   },
+   "formation": {
+    "total": 41,
+    "PARTIALLY_NARROWED": 15,
+    "MATERIAL_EVIDENCE_GAIN": 24,
+    "STILL_OPEN": 1,
+    "CODEX_HANDOFF": 1
+   },
+   "interpretation-method": {
+    "total": 4,
+    "CODEX_HANDOFF": 1,
+    "ACCESS_OR_RIGHTS_BLOCKED": 1,
+    "HUMAN_VERIFICATION_REQUIRED": 1,
+    "STANDARDIZED_WITHOUT_NEW_EVIDENCE": 1
+   },
+   "temporal": {
+    "total": 8,
+    "PARTIALLY_NARROWED": 2,
+    "HUMAN_VERIFICATION_REQUIRED": 3,
+    "CODEX_HANDOFF": 1,
+    "STILL_OPEN": 1,
+    "MATERIAL_EVIDENCE_GAIN": 1
+   },
+   "dispute": {
+    "total": 20,
+    "ACCESS_OR_RIGHTS_BLOCKED": 9,
+    "MATERIAL_EVIDENCE_GAIN": 3,
+    "HUMAN_VERIFICATION_REQUIRED": 6,
+    "PARTIALLY_NARROWED": 2
+   },
+   "source-edition": {
+    "total": 8,
+    "NOT_APPLICABLE": 2,
+    "CODEX_HANDOFF": 2,
+    "MATERIAL_EVIDENCE_GAIN": 1,
+    "ACCESS_OR_RIGHTS_BLOCKED": 2,
+    "HUMAN_VERIFICATION_REQUIRED": 1
+   },
+   "terminology": {
+    "total": 4,
+    "MATERIAL_EVIDENCE_GAIN": 3,
+    "STANDARDIZED_WITHOUT_NEW_EVIDENCE": 1
+   }
+  },
+  "byOwner": {
+   "human": 45,
+   "Codex": 37,
+   "Claude": 12
+  }
+ },
+ "pr83Corrections": [
+  {
+   "gapId": "FKA-FOR-08",
+   "pr83Said": "SEARCHED_NOT_FOUND: no passage in full T1, V1 or W2 juan 2; the Chinese 陽梁昌祿 lists sit outside juan 2.",
+   "correction": "T1 p.94 has the phú (Lương, Dương, Xương, Lộc hội; Tý/Ngọ), and W2:388 (文昌 prose, 會陽梁祿存財官昭卓) is inside juan 2. The Qing verse is WS3:349 = IZ3:295. Sprint 9 had a modern Mão lead (108s.tw/225) that PR #83 did not cite.",
+   "source": "docs/knowledge/research/knowledge-wave-2/FORMATION_REASSESSMENT.md (Six formations PR #83 could not locate, combo_08); FORMATION_EVIDENCE_DELTA.json combo_08"
+  },
+  {
+   "gapId": "FKA-SRC-004",
+   "pr83Said": "Quanshu juan 1 and juan 3 are not in the corpus.",
+   "correction": "Overstated. Sprint 9 had used Wikisource 卷一/卷三 (rev 7913704 / 2268626) in B3_TUVI_SOURCE_DISCOVERY_39.json and B3_S9_ADJUDICATION_EVIDENCE_21.json, and IZ3 (juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt) was in the repository. What was missing was a systematic located reading and a printed-witness check.",
+   "source": "docs/knowledge/research/knowledge-wave-2/CLASSICAL_FORMATION_SOURCE_MAP.md §2"
+  },
+  {
+   "gapId": "FKA-FOR-45, FKA-FOR-46, FKA-FOR-47, FKA-FOR-53 (and FKA-FOR-08)",
+   "pr83Said": "SEARCHED_NOT_FOUND; next action: Quanshu formation chapters not in B3.",
+   "correction": "IZ3 卷三 was already in B3 and holds WS3:407 (combo_45) and WS3:372 (combo_47). combo_46: V1 p.42 translates WS1:365 (文曲逢巨門共其度), so 'no passage in V1' was wrong. combo_53: Sprint 9C had bound WS1:22 祿逢沖破，吉處藏凶, and T1 p.107 / V1 p.47 carry the same rule as 'Lộc phùng xung phá, cát dã thành hung'. Only combo_51 remains without a historical passage.",
+   "source": "docs/knowledge/research/knowledge-wave-2/FORMATION_REASSESSMENT.md §Six formations; FORMATION_EVIDENCE_DELTA.json"
+  },
+  {
+   "gapId": "FKA-FOR-13",
+   "pr83Said": "The runtime has no palace condition and allows hội chiếu, which neither source states.",
+   "correction": "WS1:665 論貪狼遇火名為火貴格 三合照身命 states an aspect form, and the WS3:455 note allows 守照. T1 Tứ Mộ and V1 Mão both have Qing roots (WS3:455; W2:274).",
+   "source": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json combo_13"
+  },
+  {
+   "gapId": "FKA-FOR-37",
+   "pr83Said": "Neither passage includes Hóa Khoa, which the runtime requires.",
+   "correction": "True only of the two T1 passages cited. V1 p.42 reads Văn Xương + Hóa Khoa, after WS3:412 文科拱照; the W1 commentary (AI) counts 科星.",
+   "source": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json combo_37"
+  },
+  {
+   "gapId": "FKA-FOR-20",
+   "pr83Said": "The name Hùng Tú Triều Viên is not attested in T1, V1 or W2.",
+   "correction": "True as scoped, but the 全書 names it: WS3:476 note = IZ3:409 雄宿朝元格 (朝元, not 朝垣), Liêm at 申/未 無殺, agreeing with T1 p.61 and V1's gloss.",
+   "source": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json combo_20"
+  },
+  {
+   "gapId": "FKA-FOR-21, -23, -29, -39, -40, -43, -44, -57, -58, -62",
+   "pr83Said": "formationAuditClass DEPENDENT_SOURCE_ONLY (V1 only).",
+   "correction": "Superseded. Each now has Qing-family primary lines (WS1/WS3/IZ3/W2), and combo_43, 57, 58 and 62 also have T1 phú. No PR #83 formation gap remains dependent-source-only.",
+   "source": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json (governingPassages per entry)"
+  },
+  {
+   "gapId": "FKA-FOR-29",
+   "pr83Said": "V1 glosses Hình as Kình Dương at Dần; the second gloss is structurally impossible as written.",
+   "correction": "The Chinese origin of the 刑 rendering is WS1:43 刑遇貪狼, and WS1:159 天刑遭貪 shows 刑 = 天刑 in-family. The impossible Kình reading is V1's own gloss, not the source's.",
+   "source": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json combo_29"
+  },
+  {
+   "gapId": "FKA-FOR-44, FKA-FOR-56, FKA-FOR-61",
+   "pr83Said": "currentEvidence cites only T1/V1.",
+   "correction": "Sprint 9C had already bound the Chinese lines WS1:45 帝遇凶徒, WS1:41 文耗居寅卯謂之眾水朝東 (which contradicts the Mão/Dậu reading) and WS1:40 太陰居子號曰水澄桂萼. PR #83 did not cite them.",
+   "source": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json sprint9Lead for combo_44, combo_56, combo_61"
+  },
+  {
+   "gapId": "FKA-FOR-62",
+   "pr83Said": "V1 p.38; p.113; p.164: 'Lương Tị Hợi …' (Lương only).",
+   "correction": "V1 p.38 reads 'Lương Nguyệt Tị Hợi' (梁月), a variant against WS3:345/IZ3:291/T1 p.94 梁同.",
+   "source": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json combo_62"
+  },
+  {
+   "gapId": "FKA-SUP-002",
+   "pr83Said": "Kình, Đà, Hỏa, Linh, Tả, Hữu, Khôi, Việt, Không and Kiếp have no source-traced brightness in the research corpus.",
+   "correction": "Overstated for Kình/Đà (and Hỏa/Linh by triad): W2 (derived-juan2.txt, in the corpus) has 擎羊/陀羅 辰戌丑未入廟 … 陷地 (W2:454–455, 468–469), and IZ3 has the WS3 tables. It holds for Tả/Hữu/Khôi/Việt (no table in any witness) and for Không/Kiếp in the 全書.",
+   "source": "docs/knowledge/research/knowledge-wave-2/SUPPORTING_STAR_DOSSIERS.md Kình/Đà §3; 地空/地劫 §3"
+  },
+  {
+   "gapId": "FKA-SUP-003",
+   "pr83Said": "Derived arithmetically; missing evidence none (arithmetical).",
+   "correction": "Not a correction of substance: the offset is also stated in source text (W2:457 祿前一位安擎羊; T1 p.10 §8.6.1; W1 卷三 祿前安擎羊祿後安陀羅, AI), so it need not rest on arithmetic.",
+   "source": "docs/knowledge/research/knowledge-wave-2/SUPPORTING_STAR_DOSSIERS.md Kình/Đà §2"
+  },
+  {
+   "gapId": "FKA-TRM-001",
+   "pr83Said": "T1 §19 glosses Hình = Kình Dương (standardized).",
+   "correction": "Valid for the T1 profile only. In the 全書 family 刑 has incompatible glosses: 擎羊 (WS3:299, in 刑忌), 天刑 (WS1:159; WS1:835 刑囚夾印 = 天刑廉貞同臨), and a 羊貞 flank in the W1 太微賦註解 (AI). Standardization must be per clause.",
+   "source": "docs/knowledge/research/knowledge-wave-2/OPERAND_TERMINOLOGY_COLLATION.md ## 刑"
+  },
+  {
+   "gapId": "FKA-FOR-30",
+   "pr83Said": "Whether 'Hung' is a variant or an error for 'Huy' is not decidable here.",
+   "correction": "The Chinese item is 日月藏輝 謂日月反背又逢巨暗 (WS1:855), which V1 translates; T1's 'Tàng Hung' (without Cự) departs from it. Whether T1's form is an error is still interpretation.",
+   "source": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json combo_30"
+  },
+  {
+   "gapId": "FKA-TMP-001",
+   "pr83Said": "INSUFFICIENT_FOR_FORMULA; next action: locate the limit rules in juan 1/3.",
+   "correction": "The 全書 adjacent-palace đại hạn rule was already in B3 (fortune/ziwei-quanshu-juan2-limits.txt, from Wikisource 卷二) together with its conflict with the Mệnh-start convention; the rules sit in 卷二/卷三 placement sections, not only juan 1/3.",
+   "source": "docs/knowledge/research/knowledge-wave-2/TEMPORAL_INTERPRETATION_RESEARCH.md coordinator note"
+  },
+  {
+   "gapId": "FKA-MAJ-001, -002, -003",
+   "pr83Said": "Absence of an own entry in W1 (AI) and W2; other Quanshu chapters not checked.",
+   "correction": "No correction. Wave 2 read W1 卷五 and Qing 卷三 star sections; this delta checked their 七殺 and 貪狼 groups and found no own palace clause for these cells, but those are star-group verses, not the palace profile, so the cells stay LOCATOR_ONLY and HQ-03 is unchanged.",
+   "source": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt; docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt"
+  }
+ ],
+ "gaps": [
+  {
+   "gapId": "FKA-MAJ-001",
+   "domain": "major-star-palace",
+   "target": "that_sat × tai_bach",
+   "pr83Classification": "NOT_APPLICABLE",
+   "pr83CompletionStatus": "NO_OWN_ENTRY_IN_W1_W2_CELL_UNCHANGED",
+   "deltaState": "HUMAN_VERIFICATION_REQUIRED",
+   "questionAnswered": "none. Wave 2 did not re-read the W1 卷之四 palace frames (冊2 frames 1–28) that hold the profile entries. The coverage contract restates that a cohost mention (X同 under host Y) never fills X's cell.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/CLASSICAL_FORMATION_SOURCE_MAP.md",
+     "anchor": "§2 W1 table of contents (卷之四 = 冊2 –28)",
+     "summary": "Locates the palace-by-star section that would carry an own entry; it is not among the sections read in wave 2."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/SUPPORTING_STAR_COVERAGE_CONTRACT.md",
+     "anchor": "§4 rule 1",
+     "summary": "Cohost mentions are interaction records of the host, never the cohost's own entry; consistent with keeping the cell LOCATOR_ONLY."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+     "anchor": "### 七殺 group (卷五 論諸星同位垣)",
+     "summary": "Read by this delta: the W1 卷五 七殺 verses contain no own palace clause for this cell. That section is a star-group verse list, not the palace profile, so it neither fills nor confirms the cell (AI transcription)."
+    }
+   ],
+   "remainingQuestion": "Does the W1 Ming print (卷之四) or any other identified 全書 edition contain an own entry for this star in this palace? Human confirmation of the AI-read absence (HQ-03).",
+   "nextAction": "Keep LOCATOR_ONLY. HQ-03 stays as written (HUMAN_REVIEW_QUEUE_DELTA lists it as unchanged). Optionally, Claude can AI-transcribe the full 卷之四 section to give the human reader a complete frame list.",
+   "owner": "human",
+   "note": "Batch 37 (main) also examined this cell and left it LOCATOR_ONLY."
+  },
+  {
+   "gapId": "FKA-MAJ-002",
+   "domain": "major-star-palace",
+   "target": "that_sat × dien_trach",
+   "pr83Classification": "NOT_APPLICABLE",
+   "pr83CompletionStatus": "NO_OWN_ENTRY_IN_W1_W2_CELL_UNCHANGED",
+   "deltaState": "HUMAN_VERIFICATION_REQUIRED",
+   "questionAnswered": "none by wave 2. PR #83's question (an own entry in the palace profile, and human confirmation of its absence in W1) is unanswered.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-first-batch-37/knowledge-records.json",
+     "anchor": "KRB37-DIEN-TRACH-THAT-SAT",
+     "summary": "CONTEXT_MAPPED; sourceReview not_executed; publicRelease withheld_closed"
+    }
+   ],
+   "remainingQuestion": "Does the W1 Ming print (卷之四) or any other identified 全書 edition contain an own entry for this star in this palace? Human confirmation of the AI-read absence (HQ-03).",
+   "nextAction": "HQ-03 (human check of the W1 own-entry absence) remains open; no longer blocks coverage.",
+   "owner": "human",
+   "coverageNote": "The canonical cell is now CONTEXT_MAPPED by knowledge-first-batch-37 (KRB37-DIEN-TRACH-THAT-SAT, from an own-star Q&A palace clause; juan2OwnEntryClaimed false; sourceReview not_executed). This is another track's coverage decision, not an answer to this gap."
+  },
+  {
+   "gapId": "FKA-MAJ-003",
+   "domain": "major-star-palace",
+   "target": "tham_lang × tat_ach",
+   "pr83Classification": "NOT_APPLICABLE",
+   "pr83CompletionStatus": "NO_OWN_ENTRY_IN_W1_W2_CELL_UNCHANGED",
+   "deltaState": "HUMAN_VERIFICATION_REQUIRED",
+   "questionAnswered": "none by wave 2. PR #83's question (an own entry in the palace profile, and human confirmation of its absence in W1) is unanswered.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-first-batch-37/knowledge-records.json",
+     "anchor": "KRB37-TAT-ACH-THAM-LANG",
+     "summary": "CONTEXT_MAPPED; sourceReview not_executed; publicRelease withheld_closed"
+    }
+   ],
+   "remainingQuestion": "Does the W1 Ming print (卷之四) or any other identified 全書 edition contain an own entry for this star in this palace? Human confirmation of the AI-read absence (HQ-03).",
+   "nextAction": "HQ-03 (human check of the W1 own-entry absence) remains open; no longer blocks coverage.",
+   "owner": "human",
+   "coverageNote": "The canonical cell is now CONTEXT_MAPPED by knowledge-first-batch-37 (KRB37-TAT-ACH-THAM-LANG, from an own-star Q&A palace clause; juan2OwnEntryClaimed false; sourceReview not_executed). This is another track's coverage decision, not an answer to this gap."
+  },
+  {
+   "gapId": "FKA-MAJ-004",
+   "domain": "major-star-palace",
+   "target": "41 compared cells with partial/disputed comparisons",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "OPEN",
+   "deltaState": "HUMAN_VERIFICATION_REQUIRED",
+   "questionAnswered": "Only for the three brightness-linked cells: B4D03, B4D08 and B10D18 now have per-witness brightness tables including two Ming tables and the labelled Qing chart. The palace-text comparisons themselves were not re-collated.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md",
+     "anchor": "§D The three B3 disputes",
+     "summary": "Brightness evidence bearing on three contradiction-flagged cells; no palace-entry collation."
+    }
+   ],
+   "remainingQuestion": "Identified printed pages or a human reading of W1 for the 41 compared cells, prioritising the 20 contradiction-flagged ones.",
+   "nextAction": "Unchanged from PR #83: human review prioritising contradiction-flagged cells that coincide with open dispositions.",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-MAJ-005",
+   "domain": "major-star-palace",
+   "target": "W1 readings (Ming print) are AI-only",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "OPEN",
+   "deltaState": "HUMAN_VERIFICATION_REQUIRED",
+   "questionAnswered": "none. The AI-only basis is wider now: eleven W1 transcription files (卷一, 卷二, 卷三, 卷五) instead of about 33 image regions. Two blind AI reads of the 一十四等訣 agree on 95.3 % of 2,049 characters; that raises transcription confidence but is not human verification.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/VALIDATION.md",
+     "anchor": "Checkpoint 1 ### Ming-print transcriptions; ### Limits",
+     "summary": "Records sha256 of each W1 transcription and the blind-read agreement; states no human paleographic check was done."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/CLASSICAL_FORMATION_SOURCE_MAP.md",
+     "anchor": "§4 Blind-read collation; §5 W1 vs Qing variants",
+     "summary": "Lists the substantive disagreements and the W1/Qing variants that a human must check."
+    }
+   ],
+   "remainingQuestion": "Human paleographic reading of the cited regions, now including the 四化訣 (冊1 f76L), the 十二宮廟旺 chart (f88L–89R) and the 一十四等訣 (f61–67R).",
+   "nextAction": "HQ-01, extended by HW-01 to HW-08 (HUMAN_REVIEW_QUEUE_DELTA.md).",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-MAJ-006",
+   "domain": "major-star-palace",
+   "target": "W1 財帛 entry order and wording (new observation)",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "RECORDED_FOR_REVIEW",
+   "deltaState": "HUMAN_VERIFICATION_REQUIRED",
+   "questionAnswered": "none. Wave 2 did not re-read 冊2 frame 11.",
+   "evidence": [],
+   "remainingQuestion": "Human reading of W1 財帛 entry order and the 天梁 wording (勞心力 … 發財不少 vs W2 勞心用力 … 發財不多).",
+   "nextAction": "Keep on the HQ-01 re-read list.",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-SUP-001",
+   "domain": "supporting-stars",
+   "target": "Palace entries of supporting stars (文昌 文曲 左輔 右弼 祿存 擎羊 陀羅 火星 鈴星 魁鉞)",
+   "pr83Classification": "RESEARCH_FURTHER",
+   "pr83CompletionStatus": "SCOPED",
+   "deltaState": "CODEX_HANDOFF",
+   "questionAnswered": "The research part asked for (a supporting-star coverage proposal) now exists: a star × relation × context unit, coverage levels, alias and cohost rules, a denominator kept separate from the 168-cell metric, a 52-record inventory and six S1 dossiers (about 190 conditional rules). The index-policy decision the gap depends on is not made.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/SUPPORTING_STAR_COVERAGE_CONTRACT.md",
+     "anchor": "§2–§5",
+     "summary": "Research-only proposal; explicitly does not extend KNOWLEDGE_RECORD_INDEX.json."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/SUPPORTING_STAR_INVENTORY.json",
+     "anchor": "52 star records",
+     "summary": "Runtime placement (83 engine-placed non-major stars), aliases, hidden identities, gaps."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/SUPPORTING_STAR_DOSSIERS.md",
+     "anchor": "S1 dossiers (Kình/Đà, Lộc Tồn, Thiên Mã, Không/Kiếp, Hỏa/Linh, Xương/Khúc)",
+     "summary": "Conditional rules with locators per witness family."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/CODEX_ENGINEERING_HANDOFF.md",
+     "anchor": "H-S1",
+     "summary": "Index policy decision; do not add supporting stars to the 168-cell metric."
+    }
+   ],
+   "remainingQuestion": "Whether B3 adopts a separate supporting-star index (index policy), and then CONTEXTUAL/COMPARED records per star.",
+   "nextAction": "Codex/index owner decides H-S1. No records are added before that decision.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-SUP-002",
+   "domain": "supporting-stars",
+   "target": "Brightness (miếu/hãm) of supporting stars",
+   "pr83Classification": "RESEARCH_FURTHER",
+   "pr83CompletionStatus": "SCOPED",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "Source-traced brightness tables per witness now exist for 擎羊, 陀羅, 火星, 鈴星, 文昌, 文曲, 祿存, 天馬 and 化忌 (Ming verse tables, Ming 卷三 chart, Qing chart and lists, W2, T1, V1, runtime). For 左輔, 右弼, 天魁, 天鉞 no witness gives a table (recorded as absent). For 地空/地劫 only T1 p.40 §3.21 gives đắc Dần/Thân/Tỵ/Hợi; no 全書 table.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.json",
+     "anchor": "stars[祿存…化忌]",
+     "summary": "Per-branch brightness per witness for nine supporting stars."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/SUPPORTING_STAR_DOSSIERS.md",
+     "anchor": "Kình/Đà §3 Brightness; 地空/天空/地劫 §3; 火星/鈴星 §3; 文昌/文曲 §3",
+     "summary": "W1/V1 Kình–Đà tables include structurally impossible branches; the Qing tables do not. Không/Kiếp: no 全書 table."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/SUPPORTING_STAR_COVERAGE_CONTRACT.md",
+     "anchor": "§2 tier S2",
+     "summary": "Tả/Hữu/Khôi/Việt: no brightness in any witness."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md",
+     "anchor": "§A item 1",
+     "summary": "Runtime Văn Xương/Văn Khúc H cells contradict T1 đắc; Thiên Mã has 4 runtime entries; Hóa Kỵ H at all 12 branches against T1."
+    }
+   ],
+   "remainingQuestion": "Human check of the W1 tables with impossible branches (HW-08); a gloss of the grade scale; which profile, if any, B3 adopts; tracing or labelling the unsourced runtime marks.",
+   "nextAction": "Codex H-S5/H-B2 (trace or label runtime marks); human HW-02/HW-08.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-SUP-003",
+   "domain": "supporting-stars",
+   "target": "Kình–Đà flank equals a Lộc Tồn position",
+   "pr83Classification": "STANDARDIZE_NOW",
+   "pr83CompletionStatus": "STANDARDIZED",
+   "deltaState": "RESOLVED_BY_SOURCE_EVIDENCE",
+   "questionAnswered": "Yes. The Kình = Lộc + 1 / Đà = Lộc − 1 placement that PR #83 derived arithmetically is stated in source text: W2:457 「祿前一位安擎羊」 (Qing transcription, not an image reading) and T1 p.10 §8.6.1 (Kình in front of Lộc Tồn, Đà behind it), with the W1 卷三 rule 祿前安擎羊祿後安陀羅 as supporting AI evidence. The CP2 critic confirmed Kình = Lộc + 1 in the engine (read-only). Hence every 'Kình Đà giáp X' equals 'Lộc Tồn in X'.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/SUPPORTING_STAR_DOSSIERS.md",
+     "anchor": "Kình Dương/Đà La §2 Placement (W2:457; T1 p.10 §8.6.1)",
+     "summary": "Source statements of the offset; structural consequences (Kình never at Dần/Tỵ/Thân/Hợi)."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md",
+     "anchor": "Structural rule paragraph (w1_juan3_K.txt L46–47)",
+     "summary": "W1 卷三 祿前安擎羊祿後安陀羅 (AI reading)."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/VALIDATION.md",
+     "anchor": "Checkpoint 2 ### Checks run, Runtime claims",
+     "summary": "Kình = Lộc + 1 confirmed against the runtime by the critic and by hand."
+    }
+   ],
+   "remainingQuestion": "none for the placement identity itself. PR #86 examined runtime equivalence for combo_24/58 (FORMATION_REMEDIATION.md); no further research question.",
+   "nextAction": "Codex may cite the source statements instead of the arithmetic when revisiting combo_24/29/58 (H-F4).",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-02",
+   "domain": "formation",
+   "target": "combo_02 Tử Phủ Vũ Tướng",
+   "pr83Classification": "CODEX_HANDOFF",
+   "pr83CompletionStatus": "PASSAGE_LOCATED_IDENTITY_OR_CONDITION_OPEN",
+   "pr83FormationAuditClass": "PARTIAL_SOURCE_DEFINITION",
+   "deltaState": "PARTIALLY_NARROWED",
+   "questionAnswered": "Qing lines attest only parts of the group: 紫府武曲 in 財/宅 with 權祿 (WS3:307/661), 府相 meeting Mệnh (WS1:559). No primary source names a four-star Tử Phủ Vũ Tướng cách; the label is probably a modern/Vietnamese grouping.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_02] identityClass=PARTIAL_CONDITION, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "New beyond PR83 (T1 only) and Sprint 9 (tertiary newton.com.tw): the closest primary Qing lines, WS3:307 (note included), WS3:661, WS1:559 and W2:312. They attest only parts of the group, with a Tài/Điền + Quyền/Lộc condition."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_02].governingPassages",
+     "summary": "Governing passages (first three): WS3 WS3:307 [論諸星同垣…紫微] = IZ3:257 「紫府武曲临财宅更兼权禄富奢翁」; WS3 WS3:661 [財宅] = IZ3:561 「紫府武曲居财帛更兼权禄富奢翁」; WS1 WS1:559 [斗數骨髓賦] 「府相同来会命宫全家食禄」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_02].w1CommentaryEvidence[0] (w1_gusui_F.txt 冊1 frame 43 L col 9)",
+     "summary": "W1 AI reading, not human-verified: Confirms that WS1:559 is the Phủ Tướng 朝垣 pattern only. There is still no four-star Tử Phủ Vũ Tướng cách, so the blocker stands."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_02 Tử Phủ Vũ Tướng",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] No primary passage names the four-star formation; the catalog label may be a Vietnamese/modern grouping."
+    }
+   ],
+   "remainingQuestion": "Whether the catalog keeps a name no primary source defines, and whether a Mệnh anchor or the Tài/Điền + Quyền/Lộc condition applies.",
+   "nextAction": "Codex reviews H-F1; naming policy is HW-10.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-04",
+   "domain": "formation",
+   "target": "combo_04 Sát Phá Tham",
+   "pr83Classification": "CODEX_HANDOFF",
+   "pr83CompletionStatus": "PASSAGE_LOCATED_IDENTITY_OR_CONDITION_OPEN",
+   "pr83FormationAuditClass": "PARTIAL_SOURCE_DEFINITION",
+   "deltaState": "PARTIALLY_NARROWED",
+   "questionAnswered": "W2:376 and W2:145 are primary Qing lines naming the 殺破狼 triad (one with 入廟, one adverse), but no witness gives it a 格 name. Ming commentary groups 武破廉貪 (weak support for T1 adding Liêm). The redundancy observation stands.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_04] identityClass=PARTIAL_CONDITION, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "New beyond both. PR83 found only T1/V1 usages. Sprint 9 reports that Astroverse found no 古書 line. W2:376 and W2:145 are primary Qing-family lines naming the triad, one with a brightness condition and one adverse."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_04].governingPassages",
+     "summary": "Governing passages (first three): W2 W2:376 (破軍入男命吉兇訣) 「破軍七殺與貪狼，入廟英雄不可當」; W2 W2:145 (紫微入限吉兇訣) 「紫微入限本為祥，只恐三方殺破狼」; WS1 WS1:560 [斗數骨髓賦] 「七杀破军宜出外」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_04].w1CommentaryEvidence[0] (w1_gusui_F.txt 冊1 frame 44 R col 4)",
+     "summary": "W1 AI reading, not human-verified: Pair only (no Tham Lang), and framed for 陷地/crafts, not a favourable group. Supports the blocker that no 格 for 殺破狼 is attested here, and the discrepancy that the runtime treats the group as favourable."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_04 Sát Phá Tham",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] W2 is an iztro transcription; printed check needed. No witness gives a formal 格 name."
+    }
+   ],
+   "remainingQuestion": "Whether a favourable 'Sát Phá Tham' formation exists at all in a classical source.",
+   "nextAction": "Codex H-F1/H-F4.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-08",
+   "domain": "formation",
+   "target": "combo_08 Dương Lương Xương Lộc",
+   "pr83Classification": "RESEARCH_FURTHER",
+   "pr83CompletionStatus": "SEARCHED_NOT_FOUND",
+   "pr83FormationAuditClass": "NO_DIRECT_PASSAGE",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "A passage exists, contrary to PR #83: T1 p.94 phú (Lương, Dương, Xương, Lộc hội; Tý/Ngọ), the Qing verse WS3:349 = IZ3:295 天梁太陽昌祿會臚傳第一名, and W2:388 inside juan 2 itself. The runtime's Mão condition rests only on a modern lead (108s.tw/225, Sprint 9).",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_08] identityClass=PARTIAL_CONDITION, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "New beyond both. PR #83 recorded no passage in T1, V1 or W2. T1 p.94 does have the phú (Tý/Ngọ). The primary Qing verse is WS3:349 / IZ3:295, and W2:388 (文昌 prose) is in juan 2 itself. Sprint 9 had only the modern 108s Mão lead."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_08].governingPassages",
+     "summary": "Governing passages (first three): WS3 WS3:349 [天梁] = IZ3:295 「天梁太阳昌禄会胪传第一名」; WS1 WS1:361 [問文昌星所主若何？] 「太陽蔭福集，傳臚第一名。」; WS1 WS1:161 [重補斗數彀率] 「太陽會文昌於官祿金殿傳臚」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_08 Dương Lương Xương Lộc",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] No classical witness gives a palace for the verse; the Mão condition rests only on a modern lead."
+    }
+   ],
+   "remainingQuestion": "Which palace or branch, if any, the classical verse requires; whether Mão has any classical basis.",
+   "nextAction": "Codex H-F1 (Mão vs T1 Tý/Ngọ); record the modern provenance of Mão.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-10",
+   "domain": "formation",
+   "target": "combo_10 Nhật Chiếu Lôi Môn",
+   "pr83Classification": "COMPLETE_NOW",
+   "pr83CompletionStatus": "PASSAGE_LOCATED",
+   "pr83FormationAuditClass": "SOURCE_VARIANT",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "Exact Chinese name 日照雷門 (WS1:563; WS3:377 = IZ3:320), 日出扶桑 as a separate same-placement name with a Quan Lộc extension (WS1:822). W1 commentary (AI) gives Mão only, supporting the runtime against WS3:377's 子辰卯 list.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_10] identityClass=EXACT_NAMED, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "PR83 had T1 p.70/§19.2.10 and V1 p.26/p.154, including the day-birth condition and branch list. New: primary Chinese locators (WS1:563, WS3:377/IZ3:320), WS1:822's explicit Quan Lộc extension, the 子 vs 陷子 anomaly, W2:164's stem preference, and the Daozang same-name use for a different star. Sprint 9 has no record."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_10].governingPassages",
+     "summary": "Governing passages (first three): WS1 WS1:563 [斗數骨髓賦] 「日照雷门富贵荣华」; WS3 WS3:377 [太陽] = IZ3:320 「日照雷门子辰卯地昼生富贵声扬」; WS1 WS1:822 [定貴局] 「日出扶桑 日在卯守命是也，守官禄宫亦然。」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_10].w1CommentaryEvidence[0] (w1_gusui_F.txt 冊1 frame 44 L col 7)",
+     "summary": "W1 AI reading, not human-verified: Mão only (no Thìn/Tý), which supports the runtime against the WS3:377 子辰卯 list. Adds stems 甲乙庚辛 (vs W2 Canh best). No day-birth condition here. W1 verse '榮華富貴' vs WS1 '富贵荣华' (order variant)."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_10 Nhật Chiếu Lôi Môn",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] The original branch reading in WS3:377 is unresolved; printed edition needed."
+    }
+   ],
+   "remainingQuestion": "The original branch list in WS3:377 (子 vs the 陷子 table); stem conditions; day-birth condition.",
+   "nextAction": "Codex H-F1; human check of the W1 commentary.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-13",
+   "domain": "formation",
+   "target": "combo_13 Hỏa Tham",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "PASSAGE_LOCATED_IDENTITY_OR_CONDITION_OPEN",
+   "pr83FormationAuditClass": "CONTRADICTORY_DEFINITIONS",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "Exact Chinese name 貪火相逢 defined as same palace, 廟旺 (WS1:837); a separately named aspect form 火貴格 三合照身命 (WS1:665) corrects PR #83's 'neither source states hội chiếu'. T1 Tứ Mộ and V1 Mão both have Qing roots (WS3:455, W2:274); one Ming passage (AI) ranks tombs first, Mão second.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_13] identityClass=SAME_CONFIGURATION_OTHER_NAME, w1Verification.status=W1_LOCATED_WITH_SUBSTANTIVE_VARIANTS",
+     "summary": "New beyond both. Exact Chinese name 貪火相逢 with definition (WS1:837). A separately named aspect form 火貴格 (WS1:665) corrects PR83's 'neither source states hội chiếu'. Also new: the W2:274 Mão/Dậu root for V1, and formulaV1's soleMajor exclusion of attested pairs. Sprint 9 has no record."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_13].governingPassages",
+     "summary": "Governing passages (first three): WS1 WS1:837 [定貴局] 「贪火相逢 谓二星守命同居庙旺是也。」; WS1 WS1:665, 667 「论贪狼遇火名为火贵格 三合照身命是也」; WS1 WS1:556 [斗數骨髓賦] 「贪狼火星居庙旺名镇诸邦」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_13].w1CommentaryEvidence[0] (w1_gusui_F.txt 冊1 frame 43 R col 7)",
+     "summary": "W1 AI reading, not human-verified: One Ming passage ranks both seats: tombs first, Mão second. This reconciles the CON 'T1 (Tứ Mộ) vs V1 (Mão)'. Adds an exclusion 羊陀劫空, not modelled."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_13 Hỏa Tham",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] Whether 火貴格 (aspect) and 貪火相逢 (same palace) should be one catalog entry or two."
+    }
+   ],
+   "remainingQuestion": "Whether 火貴格 and 貪火相逢 are one catalog entry or two; human check of the 一十四等訣 火貴格.",
+   "nextAction": "Human HW-03/HQ-09; then Codex H-F1.",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-FOR-14",
+   "domain": "formation",
+   "target": "combo_14 Linh Tham",
+   "pr83Classification": "COMPLETE_NOW",
+   "pr83CompletionStatus": "PASSAGE_LOCATED",
+   "pr83FormationAuditClass": "PARTIAL_SOURCE_DEFINITION",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "Exact Chinese name 貪鈴並守 (WS1:554); WS3:455 note with branch ranking and 守照; W2:485/487. W1 commentary (AI) reads 並守 as sitting together and adds a 子 branch and 戊己 stems.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_14] identityClass=SAME_CONFIGURATION_OTHER_NAME, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "PR83 had T1 p.84 and V1 p.153/p.52/p.165. New: the exact Chinese name 貪鈴並守 (WS1:554), the WS3:455 note with branch ranking and 守照, and W2:485/487. Sprint 9 has no record."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_14].governingPassages",
+     "summary": "Governing passages (first three): WS1 WS1:554 [斗數骨髓賦] 「巨机同宫公卿之位，贪铃并守将相之名。」; WS3 WS3:455 = IZ3:389 「贪狼遇铃火四墓宫豪富家资侯伯贵」; W2 W2:485 (鈴星 prose) 「入廟遇貪狼武曲，威鎮邊夷」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_14].w1CommentaryEvidence[0] (w1_gusui_F.txt 冊1 frame 42 L col 9)",
+     "summary": "W1 AI reading, not human-verified: Adds the 子 branch, which no current SC lists. Ranks 子/辰 best, against the WS3:455 note's Thìn/Tuất best. Adds a stem condition 戊己 (己 vs 巳 unresolved in print). Confirms 坐守 (sitting) for 並守."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_14 Linh Tham",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: none listed"
+    }
+   ],
+   "remainingQuestion": "Runtime differences (hội chiếu, no palace, đắc địa on the pair) remain an engineering review; the W1 additions need a human check.",
+   "nextAction": "Codex H-F1.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-15",
+   "domain": "formation",
+   "target": "combo_15 Thạch Trung Ẩn Ngọc",
+   "pr83Classification": "COMPLETE_NOW",
+   "pr83CompletionStatus": "PASSAGE_LOCATED",
+   "pr83FormationAuditClass": "EXACT_SOURCE_DEFINITION",
+   "deltaState": "PARTIALLY_NARROWED",
+   "questionAnswered": "The definition was already located (W2:292; Sprint 9 WS1:661). New: WS3:495 verse with a truncated stem note, and W1 commentary (AI) saying Khoa/Lộc come from the 三合, so Hóa Lộc is an upgrade, not a requirement.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_15] identityClass=EXACT_NAMED, w1Verification.status=W1_LOCATED_WITH_SUBSTANTIVE_VARIANTS",
+     "summary": "PR83 had W2:292 and T1/V1. Sprint 9 had WS1 女命骨髓賦 appended 格 (WS1:661/663) and 108s, so those are not new. New: WS3:495/IZ3:427 verse and stem-grade note with its truncation anomaly, and three specific mismatches in the formulaV1 grade rule (Tý-only, missing Hóa Khoa, Mệnh-palace vs 三方)."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_15].governingPassages",
+     "summary": "Governing passages (first three): WS1 WS1:661, 663 「论石中隐玉格 命在子午逢巨门是也」; WS3 WS3:495 [巨門] = IZ3:427 「巨门子午科权禄石中隐玉福兴隆」; W2 W2:292 (巨門 prose) 「身命居子午宮為石中隱玉格，更會科權祿，終身福厚」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_15].w1CommentaryEvidence[0] (w1_gusui_G.txt 冊1 frame 50 R col 5)",
+     "summary": "W1 AI reading, not human-verified: Khoa/Lộc come from the 三合 palaces, not from Mệnh. This contradicts the formulaV1 grade rule requiring the Hóa in Mệnh and the catalog making Hóa Lộc mandatory (更得 = upgrade). It includes Khoa, which the grade rule omits. No stems are given here."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_15 Thạch Trung Ẩn Ngọc",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] Full text of the WS3:495 note after 丙戊主男."
+    }
+   ],
+   "remainingQuestion": "Full text of the WS3:495 note after 丙戊主男 (W1 reads 主困); whether Hóa Lộc is mandatory.",
+   "nextAction": "Codex H-F1; human HW-05 (主困/主男).",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-16",
+   "domain": "formation",
+   "target": "combo_16 Tam Kỳ Gia Hội",
+   "pr83Classification": "COMPLETE_NOW",
+   "pr83CompletionStatus": "PASSAGE_LOCATED",
+   "pr83FormationAuditClass": "NAME_OR_ALIAS_AMBIGUITY",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "Chinese names 科權祿拱 (WS1:552, 206, 836) and 科權祿合 (WS3:607), 三方四正 wording (WS1:745); W1 commentary (AI) gives the geometry (one Hóa in Mệnh, two in the 三合) and a 空劫羊陀 exclusion.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_16] identityClass=SAME_CONFIGURATION_OTHER_NAME, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "PR83 had T1 p.120 and §19.2.23. New: the Chinese names 科權祿拱 and 科權祿合 with locators, the 三方四正 wording (WS1:745), and the WS3:607 note's Lộc Tồn substitution and grading. Sprint 9 has no record."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_16].governingPassages",
+     "summary": "Governing passages (first three): WS1 WS1:552 [斗數骨髓賦] 「科权禄拱名誉昭彰」; WS1 WS1:206 [增補太微賦] 「科權祿拱，定為扳桂之高人」; WS3 WS3:607 [科權祿] = IZ3:521 「科权禄合富贵双全」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_16].w1CommentaryEvidence[0] (w1_gusui_F.txt 冊1 frame 41 L col 7)",
+     "summary": "W1 AI reading, not human-verified: Supplies a concrete 全書 exclusion (空劫羊陀; fallen host) for 科權祿 patterns. It supports the unmodelled 凶多/Kình exclusions."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_16 Tam Kỳ Gia Hội",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] Origin of the catalog name 'Tam Kỳ Gia Hội' (likely modern 三奇嘉會) is not in these witnesses."
+    }
+   ],
+   "remainingQuestion": "Origin of the catalog name 'Tam Kỳ Gia Hội' (not in these witnesses).",
+   "nextAction": "Codex H-F1; naming HW-10.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-17",
+   "domain": "formation",
+   "target": "combo_17 Song Lộc Triều Viên",
+   "pr83Classification": "CODEX_HANDOFF",
+   "pr83CompletionStatus": "PASSAGE_LOCATED_IDENTITY_OR_CONDITION_OPEN",
+   "pr83FormationAuditClass": "NAME_OR_ALIAS_AMBIGUITY",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "Every witness puts both Lộc in Mệnh: 雙祿守命 (WS3:596), 雙祿重返/重逢 (WS3:594; W1 reads 重逢), T1/V1. The executable predicate (neither Lộc in Mệnh) is the opposite. Ming commentary (AI) assigns the split Tài/Quan form to a different pattern (合祿/拱祿).",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_17] identityClass=PARTIAL_CONDITION, w1Verification.status=W1_LOCATED_WITH_SUBSTANTIVE_VARIANTS",
+     "summary": "PR83 had T1 p.107 and V1 p.47 (thủ Mệnh / trùng phùng). New: Chinese lines WS3:594/596 (with the 重返 anomaly), WS1:578's variant attribution, and the adverse WS1:859 兩重華蓋. Also new: formulaV1's split-palace predicate is the opposite of every witness. Sprint 9 has no record."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_17].governingPassages",
+     "summary": "Governing passages (first three): WS3 WS3:596 [祿存] = IZ3:514 「双禄守命吕后专权」; WS3 WS3:594 = IZ3:512 「双禄重返终身富贵」; WS1 WS1:578 [斗數骨髓賦] 「吕后专权两重天禄天马」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_17].w1CommentaryEvidence[0] (w1_gusui_G.txt 冊1 frame 47 L col 1)",
+     "summary": "W1 AI reading, not human-verified: Ming definition: both Lộc IN Mệnh, with Mã. This directly contradicts formulaV1 requiring Mệnh to hold neither Lộc, and the catalog's hội chiếu. It also explains the WS1:578 vs WS3:596 CON: the Ming text includes 天馬."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_17 Song Lộc Triều Viên",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [NARROWED_BY_W1_AI_READING_PENDING_HUMAN_CHECK] Source of the 108s split Tài/Quan definition is outside these witnesses."
+    }
+   ],
+   "remainingQuestion": "Human check of the W1 commentary (blocker NARROWED_BY_W1_AI_READING_PENDING_HUMAN_CHECK); catalog name 'triều viên' is still unattested.",
+   "nextAction": "Codex H-F1 (highest impact); human HW-04/HW-05.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-20",
+   "domain": "formation",
+   "target": "combo_20 Hùng Tú Triều Viên",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "PASSAGE_LOCATED_IDENTITY_OR_CONDITION_OPEN",
+   "pr83FormationAuditClass": "SOURCE_VARIANT",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "The 全書 names the formation: WS3:476 note = IZ3:409 雄宿朝元格, Liêm at 申/未 無殺, agreeing with T1 p.61 and the V1 gloss. PR #83's 'name not attested' was true only of T1/V1/W2. The runtime Dần/Thân matches only the V1 heading.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_20] identityClass=PARTIAL_CONDITION, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "New beyond both. PR83 said the name is not attested in T1, V1 or W2. The primary Qing note WS3:476/IZ3:409 names it 雄宿朝元格 with branches 申未, agreeing with T1 p.61 and the V1 gloss. Also new: W2:219's dual seats and the 朝元/朝垣 spelling issue behind formulaV1's NAME_MISMATCH. Sprint 9 has no record."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_20].governingPassages",
+     "summary": "Governing passages (first three): WS3 WS3:476 [廉貞] = IZ3:409 「廉贞申未宫无杀富贵声扬播远名」; WS3 WS3:474 (not present in IZ3) 「廉贞 庙寅申 利辰戌丑未 陷巳亥」; W2 W2:219 (廉貞 prose) 「六甲生人命坐寅申者上格」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_20].w1CommentaryEvidence[0] (w1_gusui_F.txt 冊1 frame 44 L col 5)",
+     "summary": "W1 AI reading, not human-verified: Ming support for the Thân/Mùi seats (WS3:476, T1 p.61) against the catalog's Dần/Thân. Confirms the unmodelled 無殺 exclusion and defines 殺 = 四殺. Adds a Mão seat."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_20 Hùng Tú Triều Viên",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] Whether the catalog should keep 'Triều Viên' (垣) or follow the note's 朝元."
+    }
+   ],
+   "remainingQuestion": "Whether the catalog keeps 'Triều Viên' (垣) or follows 朝元; the 無殺 exclusion.",
+   "nextAction": "Codex H-F1; human HQ-09.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-21",
+   "domain": "formation",
+   "target": "combo_21 Linh Xương Đà Vũ",
+   "pr83Classification": "COMPLETE_NOW",
+   "pr83CompletionStatus": "PASSAGE_LOCATED",
+   "pr83FormationAuditClass": "DEPENDENT_SOURCE_ONLY",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "The Chinese original of the V1 line is WS1:583 鈴昌羅武限至投河 (斗數骨髓賦), so the formation is no longer V1-only. W1 commentary (AI) extends it to natal Mệnh (坐命亦然).",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_21] identityClass=EXACT_NAMED, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "PR83 found it in V1 only (DEPENDENT_SOURCE_ONLY). New: the Chinese original WS1:583 in the 斗數骨髓賦 (the line V1 translates) and the related WS3:430 Thìn/Tuất limit line. Sprint 9 has no record."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_21].governingPassages",
+     "summary": "Governing passages (first three): WS1 WS1:583 [斗數骨髓賦] 「铃昌罗武限至投河，巨火擎羊终身缢死。」; WS3 WS3:430 [文昌文曲] = IZ3:366 「昌曲己辛壬生人限逢辰戌虑投河」; V1 V1 p.155 no.58 「Hạn đến Linh Tinh Văn Xư」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_21].w1CommentaryEvidence[0] (w1_gusui_G.txt 冊1 frame 46 L col 7)",
+     "summary": "W1 AI reading, not human-verified: Likely 全書 root for the 108s Thìn/Tuất Vũ–Tham formulation (blocker). It belongs to the 天羅地網 drowning verse, not to 鈴昌羅武. So the formulaV1 Thìn/Tuất + Vũ + Tham conditions merge two Ming verses (interpretation)."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_21 Linh Xương Đà Vũ",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] Source of 108s's Thìn/Tuất Vũ–Tham formulation."
+    }
+   ],
+   "remainingQuestion": "Source of the Thìn/Tuất Vũ–Tham formulation in formulaV1 (likely a merge of two Ming verses).",
+   "nextAction": "Codex H-F1.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-22",
+   "domain": "formation",
+   "target": "combo_22 Hình Kỵ Giáp Ấn",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "PASSAGE_LOCATED_IDENTITY_OR_CONDITION_OPEN",
+   "pr83FormationAuditClass": "CONDITION_AMBIGUITY",
+   "deltaState": "PARTIALLY_NARROWED",
+   "questionAnswered": "Confirmed absence of 刑忌夾印 in WS1/WS3/IZ3/W2/DZ. The related 刑囚夾印 has two incompatible glosses in one print (天刑+廉貞 同臨, WS1:835; a 羊貞 flank in the W1 太微賦註解, AI). The 全書 glosses 刑 in 刑忌 as 擎羊 (WS3:299). 忌 in 刑忌 has no Qing gloss.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_22] identityClass=NOT_FOUND, w1Verification.status=NO_GOVERNING_PASSAGE_RELATED_LINES_ONLY",
+     "summary": "New beyond PR #83 and Sprint 9: (1) the primary 全書 lines for 刑囚夾印, WS1 L35 and L835; L835 defines it as 天刑+廉貞 in the same palace, which conflicts with T1 §19.2.18's flank definition; (2) the 全書's own gloss 刑乃擎羊也 (WS3 L299, = IZ3 L249) for 刑忌; (3) confirmed absence of 刑忌夾印 in WS1/WS3/IZ3/W2/DZ. Sprint 9's school variants are secondary web material only and are not re-claimed here."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_22].governingPassages",
+     "summary": "Governing passages (first three): WS1 WS1 L35 [太微賦, 例曰] 「刑囚夾印，刑杖惟司。」; WS1 WS1 L835 [定貴局] 「刑囚夹印 天刑廉贞同临身命主武勇之人。」; WS3 WS3 L299 [論諸星同垣… / 紫微]; IZ3 L249 identical 「紫微居午无刑忌甲丁己命至公卿」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_22].w1CommentaryEvidence[0] (w1_dingju_C.txt 冊1 frame 56 L col 7)",
+     "summary": "W1 AI reading, not human-verified: Related only: the Ming gloss reads 刑 = 擎羊 in an 印-flank, which supports the runtime 'Kình' for 刑. Still no 刑忌夾印 text; the blocker 'no primary text for this title' stands."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_22 Hình Kỵ Giáp Ấn",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] No primary text for this title. The 108s/Lu Bin Zhao school claims need a printed edition.; [OPEN] The meaning of 忌 in 刑忌 has no gloss in the Qing family."
+    }
+   ],
+   "remainingQuestion": "Whether the catalog keeps a title no primary source attests; which referent of 刑 and 忌 applies.",
+   "nextAction": "Product/catalog decision (H-F3, HW-10).",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-FOR-23",
+   "domain": "formation",
+   "target": "combo_23 Mệnh Lý Phùng Không",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "PASSAGE_LOCATED_IDENTITY_OR_CONDITION_OPEN",
+   "pr83FormationAuditClass": "DEPENDENT_SOURCE_ONLY",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "Exact Chinese name 命裏逢空 (WS1:584), so no longer V1-only. W1 commentary (AI) says the 空 is 天空 and adds a vô chính diệu requirement.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_23] identityClass=EXACT_NAMED, w1Verification.status=W1_LOCATED_WITH_SUBSTANTIVE_VARIANTS",
+     "summary": "New: the primary Chinese line WS1 L584, with an exact name match. PR #83 had only V1, and Sprint 9 had only the 108s-style passage. Also new: the 命裏 vs 'Không lý' heading variant, and the observation that WS1 L576 separates 天空 from 劫."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_23].governingPassages",
+     "summary": "Governing passages (first three): WS1 WS1 L584 [斗數骨髓賦] 「命里逢空不飘流即主疾苦」; WS1 WS1 L576 [斗數骨髓賦] 「生逢天空犹如半天折翅，命中遇劫恰如浪里行船。」; V1 V1 p.156 no.60 「Không lý phùng Không bắt」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_23].w1CommentaryEvidence[0] (w1_gusui_G.txt 冊1 frame 47 R col 6)",
+     "summary": "W1 AI reading, not human-verified: Confirms in the Ming commentary that 劫 is treated separately from 空. Supports the discrepancy against formulaV1 requiring both Không and Kiếp."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_23 Mệnh Lý Phùng Không",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [NARROWED_BY_W1_AI_READING_PENDING_HUMAN_CHECK] Which 空 (天空, 地空, 空亡/Tuần/Triệt) the 骨髓賦 means is not stated in any 全書 witness."
+    }
+   ],
+   "remainingQuestion": "Which 空 is meant needs a human check of the W1 commentary; the runtime Mệnh/Thân split is unattested.",
+   "nextAction": "Human HW-04; Codex H-F1/H-S3.",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-FOR-24",
+   "domain": "formation",
+   "target": "combo_24 Kình Đà Hiệp Kỵ",
+   "pr83Classification": "COMPLETE_NOW",
+   "pr83CompletionStatus": "PASSAGE_LOCATED",
+   "pr83FormationAuditClass": "EXACT_SOURCE_DEFINITION",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "Primary Chinese line 羊陀夾忌為敗局 (WS3:547 = IZ3:476) with a worked example and a mention of 祿存; a W1 骨髓賦 commentary witness (AI). The condition matches the runtime.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_24] identityClass=EXACT_NAMED, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "New: the primary Chinese line with its interlinear worked example (Mệnh Thân, Kình Dậu, Đà Mùi), the note's own mention of 祿存, and the 命歲 scope. PR #83 had T1 only. Sprint 9 had only the modern 9c passage."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_24].governingPassages",
+     "summary": "Governing passages (first three): WS3 WS3 L547 [論諸星同垣… / 擎羊]; IZ3 L476 agrees (traditional chars, 兇 for 凶) 「羊陀夹忌为败局」; T1 T1 p.112 「Cung Mệnh có Kỵ tọa thủ,」; V1 V1 p.50 「Mệnh có Hoá Kị lại gia ù」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_24].w1CommentaryEvidence[0] (w1_gusui_F.txt 冊1 frame 40 L col 3)",
+     "summary": "W1 AI reading, not human-verified: Ming 全書 support for Kình Đà hiệp Kỵ: Hóa Kỵ (example: Liêm Kỵ) in Mệnh flanked by Kình/Đà. Adds a 全書 骨髓賦-commentary witness beside WS3/IZ3. Partly answers the blocker 'printed-edition check of the WS3/IZ3 note'. Also adds the 祿在生旺 exception (col 4)."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_24 Kình Đà Hiệp Kỵ",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] Printed-edition check of the WS3/IZ3 note."
+    }
+   ],
+   "remainingQuestion": "Printed-edition check of the WS3/IZ3 note; formula consequence that it equals Lộc Tồn + Hóa Kỵ in Mệnh.",
+   "nextAction": "Codex H-F1/H-F4.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-29",
+   "domain": "formation",
+   "target": "combo_29 Phong Lưu Thái Trượng",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "PASSAGE_LOCATED_IDENTITY_OR_CONDITION_OPEN",
+   "pr83FormationAuditClass": "DEPENDENT_SOURCE_ONLY",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "Chinese origins of V1's two renderings: 刑遇貪狼號曰風流彩杖 (WS1:43) and 貪狼陀羅在寅宮 (WS3:467). WS1:159 天刑遭貪 shows the 刑 is 天刑 in-family, so V1's Kình gloss is the outlier (resolving PR #83's 'structurally impossible' puzzle at the gloss level). Thân is in no source.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_29] identityClass=EXACT_NAMED, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "New: the Chinese origin of V1's two renderings (V1 p.159 = WS1 L43; V1 p.33 = WS3 L467), and WS1 L159's explicit 天刑, which undercuts V1's Kình gloss. Sprint 9's 9c passage already quoted 刑遇貪狼 (no locator); that wording is not re-claimed, only its WS1 L43 locator and the L159 variant."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_29].governingPassages",
+     "summary": "Governing passages (first three): WS1 WS1 L43 [太微賦, 例曰] 「刑遇貪狼，號曰風流彩杖。」; WS1 WS1 L159 [重補斗數彀率] 「天刑遭貪必主風流刑杖」; WS3 WS3 L467 [貪狼]; IZ3 L401 agrees 「贪狼陀罗在寅宫号曰风流彩杖」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_29].w1CommentaryEvidence[0] (w1_gusui_G.txt 冊1 frame 6 L col 7)",
+     "summary": "W1 AI reading, not human-verified: Identical to WS1 L43. No branch and no Đà La, so the WS1 layer is confirmed in Ming. The runtime's WS3 L467 Dần + Đà La layer stays unsupported by this line."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_29 Phong Lưu Thái Trượng",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] Whether the WS1 刑 form should be modelled as a separate Thiên Hình variant."
+    }
+   ],
+   "remainingQuestion": "Whether the 刑/天刑 form is modelled as a separate variant; the runtime Thân branch.",
+   "nextAction": "Human HQ-09; Codex H-F1.",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-FOR-30",
+   "domain": "formation",
+   "target": "combo_30 Nhật Nguyệt Tàng Huy",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "PASSAGE_LOCATED_IDENTITY_OR_CONDITION_OPEN",
+   "pr83FormationAuditClass": "SOURCE_VARIANT",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "Chinese source of V1's item: 日月藏輝 謂日月反背又逢巨暗 (WS1:855). The Chinese wording is 輝, so T1's 'Tàng Hung' departs from the item V1 translates. The 反背 branch lists in W1 commentaries (AI) are internally inconsistent.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_30] identityClass=EXACT_NAMED, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "New: the Chinese source line for V1's list item (WS1 L855, wording 巨暗), and the WS3 L402 note defining 反背 with a mitigation. Sprint 9 supplied the modern 9c span used by formulaV1; no primary line."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_30].governingPassages",
+     "summary": "Governing passages (first three): WS1 WS1 L855 [定貧賤局] 「日月藏辉 日月反背又逢巨暗是也。」; WS3 WS3 L402 [太陽太陰拱照 subsection]; IZ3 L342 agrees 「日月最嫌反背」; V1 V1 p.143 「Thái Aâm, Thái Dương hãm」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_30].w1CommentaryEvidence[0] (w1_gusui_F.txt 冊1 frame 40 L col 9)",
+     "summary": "W1 AI reading, not human-verified: Gives Ming Moon-fallen seats (卯辰巳午). This list differs from the 太微賦註解 list (C f55 L: 卯辰巳午未) and the 骨髓賦 反背 note (G f51 R: 寅卯辰巳午). The 反背 branch list is attested but internally inconsistent."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_30 Nhật Nguyệt Tàng Huy",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] The meaning of 巨暗 and the exact 反背 branch list need the printed edition."
+    }
+   ],
+   "remainingQuestion": "The meaning of 巨暗 and the exact 反背 branch list; Mệnh scope.",
+   "nextAction": "Human HQ-09; Codex H-F1.",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-FOR-31",
+   "domain": "formation",
+   "target": "combo_31 Bán Không Chiết Xỉ",
+   "pr83Classification": "CODEX_HANDOFF",
+   "pr83CompletionStatus": "PASSAGE_LOCATED_IDENTITY_OR_CONDITION_OPEN",
+   "pr83FormationAuditClass": "NAME_OR_ALIAS_AMBIGUITY",
+   "deltaState": "PARTIALLY_NARROWED",
+   "questionAnswered": "半天折翅 is a simile for 天空/劫空 at birth (WS1:576; WS3:622 = IZ3:534); 折齒 is not attested; Sát/Tướng do not appear. W1 commentary (AI) defines the case as 天空 sitting in Mệnh.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_31] identityClass=RELATED_DIFFERENT_SEMANTICS, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "Sprint 9 already found the 生逢天空 wording (secondary). New: the line locators, and the WS1 (天空) vs WS3/IZ3 (劫空) variant."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_31].governingPassages",
+     "summary": "Governing passages (first three): WS1 WS1 L576 [斗數骨髓賦] 「生逢天空犹如半天折翅」; WS3 WS3 L622 [劫空]; IZ3 L534 agrees 「生处劫空犹如半天折翅」; T1 T1 p.116 「Kiếp, Không hãm địa thủ 」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_31].w1CommentaryEvidence[0] (w1_gusui_G.txt 冊1 frame 47 R col 3)",
+     "summary": "W1 AI reading, not human-verified: Verse variant: W1 '生逢空' (no 天) vs WS1:576 '生逢天空'. The Ming verse does not by itself restrict the star to 天空. This weakens the CON 'WS1 天空 only vs WS3 劫空'."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_31 Bán Không Chiết Xỉ",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] Renaming or deprecating the catalogue entry needs a separate approved proposal."
+    }
+   ],
+   "remainingQuestion": "Rename or deprecate the catalog entry.",
+   "nextAction": "Codex/product H-F3.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-35",
+   "domain": "formation",
+   "target": "combo_35 Thiên Ất Củng Mệnh",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "PASSAGE_LOCATED_IDENTITY_OR_CONDITION_OPEN",
+   "pr83FormationAuditClass": "UNVERIFIED_FORMATION_IDENTITY",
+   "deltaState": "PARTIALLY_NARROWED",
+   "questionAnswered": "Primary 坐貴向貴 魁鉞在命迭相坐拱 (WS1:829); 天乙貴人 = 魁鉞 in the Qing family (W2:449; DZ uses a different 天乙). No source names 天乙拱命. W1 commentary (AI) restricts 坐貴向貴 to Mệnh + opposite palace.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_35] identityClass=SAME_CONFIGURATION_OTHER_NAME, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "New: primary lines for 坐貴向貴 (WS1 L829), the WS3 L571 grading note, 魁鉞夾命 (WS3 L570), W2 L449 天乙 = 魁鉞, and DZ's distinct 天乙. Sprint 9 cited 魁鉞同行 on Wikisource without a line, plus 108s; not re-claimed."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_35].governingPassages",
+     "summary": "Governing passages (first three): WS1 WS1 L829 [定貴局] 「坐贵向贵 谓魁钺在命迭相坐拱是也。」; WS3 WS3 L571 [魁鉞]; IZ3 L493 「魁钺命身多折桂」; WS3 WS3 L570 [魁鉞]; IZ3 L492 「魁钺夹命为奇格」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_35].w1CommentaryEvidence[0] (w1_gusui_F.txt 冊1 frame 40 R col 7)",
+     "summary": "W1 AI reading, not human-verified: Related flank variant, not 坐貴向貴. Adds a flank formation of Khôi/Việt (夾貴) with stems 丙丁壬癸 and Mệnh 辰戌. Derived (interpretation): this is consistent with the standard table (丙丁 Khôi Việt at 亥/酉 flank 戌; 壬癸 at 卯/巳 flank 辰). Keep it separate from combo_35."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_35 Thiên Ất Củng Mệnh",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] No source names 天乙拱命. Equating it with 坐貴向貴 would be an editorial decision."
+    }
+   ],
+   "remainingQuestion": "Equating 'Thiên Ất Củng Mệnh' with 坐貴向貴 is an editorial decision.",
+   "nextAction": "Human HW-10 / HQ-10.",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-FOR-37",
+   "domain": "formation",
+   "target": "combo_37 Văn Tinh Củng Mệnh",
+   "pr83Classification": "COMPLETE_NOW",
+   "pr83CompletionStatus": "PASSAGE_LOCATED",
+   "pr83FormationAuditClass": "SOURCE_VARIANT",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "Corrects PR #83's 'neither passage includes Hóa Khoa': V1 p.42 reads Văn Xương + Hóa Khoa after WS3:412 文科拱照; W1 commentary (AI) on 文星暗拱 counts 科星. Line locators for 文星暗拱 (WS1:566) and 論文星朝命格 (WS1:657).",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_37] identityClass=SAME_CONFIGURATION_OTHER_NAME, w1Verification.status=W1_LOCATED_WITH_SUBSTANTIVE_VARIANTS",
+     "summary": "Corrects PR #83's 'neither passage includes Hóa Khoa': V1 p.42 explicitly reads Văn Xương + Hóa Khoa, after WS3 L412/IZ3 L351 文科拱照. Also new: line locators for 文星暗拱 and for 論文星朝命格 (WS1 L657); Sprint 9 cited the latter by chapter only and is not re-claimed."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_37].governingPassages",
+     "summary": "Governing passages (first three): WS1 WS1 L566 [斗數骨髓賦] 「文星暗拱贾谊允矣登科」; WS3 WS3 L412 [文昌]; IZ3 L351 agrees 「文科拱照贾谊年少登科」; WS1 WS1 L657-659 [論文星朝命格] 「文昌文曲最荣华…更得三方祥曜拱」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_37].w1CommentaryEvidence[0] (w1_gusui_F.txt 冊1 frame 45 R col 11)",
+     "summary": "W1 AI reading, not human-verified: Includes 科星 with 昌曲. Partly answers the blocker on whether 文科 means 文昌 + 化科: the Ming commentary on 文星暗拱 already counts Khoa. Supports combinations.json requiring Khoa (as an option) and contradicts the runtime 'hội tụ tại Mệnh' (aspect from 三方 incl. 遷移). Fills 定貴局 '文星暗拱 見前註解'. W1 verse [允/尤]美 vs WS"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_37 Văn Tinh Củng Mệnh",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] Whether 文科 means 文昌 + 化科 or is a graphic variant of 文星."
+    }
+   ],
+   "remainingQuestion": "Whether 文科 means 文昌 + 化科 or is a graphic variant of 文星; W1 美/矣 variant.",
+   "nextAction": "Codex H-F1; human HW-05.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-39",
+   "domain": "formation",
+   "target": "combo_39 Thọ Tinh Nhập Miếu",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "PASSAGE_LOCATED_IDENTITY_OR_CONDITION_OPEN",
+   "pr83FormationAuditClass": "DEPENDENT_SOURCE_ONLY",
+   "deltaState": "PARTIALLY_NARROWED",
+   "questionAnswered": "Primary 梁居午位 (WS1:565; WS3:344 = IZ3:290) at Ngọ only, which agrees with the runtime's Ngọ; 壽星 = 天梁 in the Qing family (W2:78, 332, 341) but a different star in DZ. The W2 verse counts Thân as 入廟 against the WS3 table.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_39] identityClass=SAME_CONFIGURATION_OTHER_NAME, w1Verification.status=W1_LOCATED_WITH_SUBSTANTIVE_VARIANTS",
+     "summary": "New: the primary lines (WS1 L565, WS3 L344 with its stem note, W2 L332/L341 for the epithet), the WS3-table-vs-W2-verse contradiction over Thân, and DZ's distinct 壽星. Sprint 9: modern 9c passage only."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_39].governingPassages",
+     "summary": "Governing passages (first three): WS3 WS3 L344 [天梁]; IZ3 L290 agrees 「天梁居午位官资清显朝堂」; WS1 WS1 L565 [斗數骨髓賦] 「梁居午位官资清显」; W2 W2 L341 [天梁入男命吉兇訣] 「天梁星宿壽星逢，機日文昌左右同，子午寅申為入廟」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_39].w1CommentaryEvidence[0] (w1_gusui_F.txt 冊1 frame 45 R col 5)",
+     "summary": "W1 AI reading, not human-verified: Ming root for the 丁己癸 stem grading (not modelled). Ngọ only, which contradicts the formulaV1 Tý/Ngọ widening."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_39 Thọ Tinh Nhập Miếu",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] Whether the catalogue's title maps to 梁居午位 is an editorial decision."
+    }
+   ],
+   "remainingQuestion": "Whether the catalog title maps to 梁居午位 (editorial); stem grading (丁己癸).",
+   "nextAction": "Human HW-10; Codex H-F1.",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-FOR-40",
+   "domain": "formation",
+   "target": "combo_40 Anh Tinh Nhập Miếu",
+   "pr83Classification": "COMPLETE_NOW",
+   "pr83CompletionStatus": "PASSAGE_LOCATED",
+   "pr83FormationAuditClass": "DEPENDENT_SOURCE_ONLY",
+   "deltaState": "PARTIALLY_NARROWED",
+   "questionAnswered": "Primary lines 子午破軍加官進祿 (WS1:585) and 破軍子午宮無殺 (WS3:530 = IZ3:460); conflicting stem lists inside the Qing family; W1 supports 丙戊 rather than 丙戌 (AI). The epithet 'Anh tinh' (英星) is still unattested.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_40] identityClass=SAME_CONFIGURATION_OTHER_NAME, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "New: the primary lines, the conflicting stem lists inside the Qing family, the transcription anomalies 丁巳/丙戌 in WS3 = IZ3 (likely 丁己/丙戊; interpretation), and W2's 英雄 wording as the nearest 'anh' term. Sprint 9 had secondary (108s/astroverse) two-tier material only."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_40].governingPassages",
+     "summary": "Governing passages (first three): WS3 WS3 L530 [破軍]; IZ3 L460 agrees 「破军子午宫无杀官资清显至三公」; W2 W2 L369 [破軍] 「子午宮入廟，丁己癸生人福厚，丙戊生人主困。」; WS1 WS1 L585 [斗數骨髓賦] 「子午破军加官进禄」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_40].w1CommentaryEvidence[0] (w1_gusui_G.txt 冊1 frame 48 L col 8)",
+     "summary": "W1 AI reading, not human-verified: Confirms Tý/Ngọ sitting. Adds 加吉星 as a grade condition. Gives no stems and no explicit 無殺 (that exclusion stays WS3/V1-only)."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_40 Anh Tinh Nhập Miếu",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] Source of the 英星 epithet."
+    }
+   ],
+   "remainingQuestion": "Source of the 英星 epithet; stem conditions.",
+   "nextAction": "Codex H-F1; human HW-05.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-42",
+   "domain": "formation",
+   "target": "combo_42 Tài Ấn Giao Trì",
+   "pr83Classification": "CODEX_HANDOFF",
+   "pr83CompletionStatus": "PASSAGE_LOCATED_IDENTITY_OR_CONDITION_OPEN",
+   "pr83FormationAuditClass": "UNVERIFIED_FORMATION_IDENTITY",
+   "deltaState": "PARTIALLY_NARROWED",
+   "questionAnswered": "Only related formations exist: 財印夾祿 (WS1:827), 財蔭夾印 (WS1:811), 財印夾命 (WS1:157). V1 follows the 全書, T1 departs; both 全書 flank definitions are impossible as literal flanks. 財印交馳 appears only in a modern passage.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_42] identityClass=RELATED_DIFFERENT_SEMANTICS, w1Verification.status=W1_LOCATED_WITH_SUBSTANTIVE_VARIANTS",
+     "summary": "New: the WS1 L827/L811/L157 primary lines, showing that V1 follows the 全書 and T1 departs from it; also the structural observation that both 全書 flank definitions are impossible as literal flanks while T1's version is possible (interpretation). Sprint 9 had a modern 财印交驰 passage only."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_42].governingPassages",
+     "summary": "Governing passages (first three): WS1 WS1 L827 [定貴局] 「财印夹禄 禄守命梁相来夹是也，入财亦然。」; WS1 WS1 L811 [定富局] 「财荫夹印 相守命武梁来夹是也，田宅宫亦然。」; WS1 WS1 L157 [重補斗數彀率] 「財印夾命日月夾財，其富何疑」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_42 Tài Ấn Giao Trì",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] Whether the 全書 梁/武 readings are transcription errors cannot be decided without other editions."
+    }
+   ],
+   "remainingQuestion": "No source defines 'Giao Trì' as Vũ + Tướng đồng cung; whether the 全書 梁/武 readings are transcription errors.",
+   "nextAction": "Codex/product H-F3.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-43",
+   "domain": "formation",
+   "target": "combo_43 Giáp Đệ Đăng Khoa",
+   "pr83Classification": "COMPLETE_NOW",
+   "pr83CompletionStatus": "PASSAGE_LOCATED",
+   "pr83FormationAuditClass": "DEPENDENT_SOURCE_ONLY",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "No longer V1-only: Qing verse 科命權朝登庸甲第 (WS3:610 = IZ3:524) and T1 p.120 phú. The W1 一十四等訣 has a named 甲第登庸格 (two blind AI reads; absent from WS1).",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_43] identityClass=SAME_CONFIGURATION_OTHER_NAME, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "New: the Qing 卷三 verse WS3:610/IZ3:524 with its note, and the T1 p.120 phú. PR83 had V1 only (DEPENDENT_SOURCE_ONLY), so the T1 witness moves this away from V1-only."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_43].governingPassages",
+     "summary": "Governing passages (first three): WS3 WS3:610 [論諸星同垣各司所宜分別富貴貧賤夭壽]; IZ3:524 「科命權朝登庸甲第」; T1 T1 p.120 Phú giải 「Khoa Mệnh Quyền triều, đ」; WS1 WS1:555 [斗數骨髓賦] 「天魁天鉞蓋世文章，天祿天馬驚人甲第」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_43].w1CommentaryEvidence[0] (w1_gusui_F.txt 冊1 frame 41 L col 7)",
+     "summary": "W1 AI reading, not human-verified: Adds a pha-cach for Khoa formations not in the runtime: the Khoa star must not be fallen or sit among Không/Kiếp/Kình/Đà. This matches 一十四等訣 '不陷科名始吉亨'."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_43 Giáp Đệ Đăng Khoa",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] Printed edition page check for T1 p.120 and the 卷三 verse."
+    }
+   ],
+   "remainingQuestion": "Printed check of the 卷三 verse and the W1 甲第登庸格 (HW-03); the 不陷 pha-cách.",
+   "nextAction": "Human HW-03; Codex H-F1.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-44",
+   "domain": "formation",
+   "target": "combo_44 Đế Ngộ Hung Đồ",
+   "pr83Classification": "COMPLETE_NOW",
+   "pr83CompletionStatus": "PASSAGE_LOCATED",
+   "pr83FormationAuditClass": "DEPENDENT_SOURCE_ONLY",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "Qing definition 紫微權祿遇羊陀雖獲吉而無道 (WS3:313 = IZ3:263) supplies the condition; the name 帝遇凶徒 (WS1:45) was already bound by Sprint 9C and is in W1 (AI). The runtime note 'historical name not established' is stale.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_44] identityClass=EXACT_NAMED, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "New: WS3:313/IZ3:263 is a Qing-family definition (紫微權祿遇羊陀) that supplies the condition. T1 p.34 is a related prose line. PR83 had V1 p.159 only."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_44].governingPassages",
+     "summary": "Governing passages (first three): WS1 WS1:45 [太微賦] 「帝遇凶徒，雖獲吉而無道」; WS3 WS3:313 [論諸星同垣…]; IZ3:263 「紫微權祿遇羊陀虽獲吉而無道」; V1 V1 p.159 no.100 「Đế ngộ hung đồ tuy cát d」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_44].w1CommentaryEvidence[0] (w1_gusui_G.txt 冊1 frame 6 L col 8)",
+     "summary": "W1 AI reading, not human-verified: Identical to WS1 L45. 帝遇凶徒 is attested in the Ming print, so the formulaV1 'historical name not established' note is outdated. No star list is given, and the catalog's Hỏa Tinh is still unsupported."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_44 Đế Ngộ Hung Đồ",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] Whether Quyền/Lộc must be on Tử Vi itself or only in Mệnh is not explicit."
+    }
+   ],
+   "remainingQuestion": "Whether Quyền/Lộc must be on Tử Vi itself; Hỏa Tinh in the runtime is unsupported.",
+   "nextAction": "Codex H-F1/H-F2.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-45",
+   "domain": "formation",
+   "target": "combo_45 Nhật Nguyệt Tật Ách",
+   "pr83Classification": "RESEARCH_FURTHER",
+   "pr83CompletionStatus": "SEARCHED_NOT_FOUND",
+   "pr83FormationAuditClass": "NO_DIRECT_PASSAGE",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "A passage exists, contrary to PR #83 SEARCHED_NOT_FOUND: 日月疾厄命宮空腰陀目瞽 (WS3:407 = IZ3:347, in IZ3 already in the repository), also in W1 卷五 with commentary (AI). It requires 空亡, not Hóa Kỵ/sát.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_45] identityClass=EXACT_NAMED, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "New: PR83 found no passage. WS3:407/IZ3:347 is a Qing 卷三 verse with this exact incipit and an interlinear note that requires 空亡."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_45].governingPassages",
+     "summary": "Governing passages (first three): WS3 WS3:407 [論諸星同垣各司所宜分別富貴貧賤夭壽, 太陽/太陰 group]; IZ3:347 「日月疾厄命宮空腰陀目瞽」; WS1 WS1:307 [問太陰星所主若何？] 「在疾厄遇陀暗為目疾」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_45 Nhật Nguyệt Tật Ách",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] What 空亡 means here (Tuần/Triệt or Thiên Không/Địa Không) is not stated.; [OPEN] The verse may be read as 日月 + 疾厄 + 命宮空; the punctuation is not certain."
+    }
+   ],
+   "remainingQuestion": "What 空亡 means here; verse punctuation.",
+   "nextAction": "Codex H-F1; human HW-05.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-46",
+   "domain": "formation",
+   "target": "combo_46 Khúc Ám Đồng Cung",
+   "pr83Classification": "RESEARCH_FURTHER",
+   "pr83CompletionStatus": "SEARCHED_NOT_FOUND",
+   "pr83FormationAuditClass": "NO_DIRECT_PASSAGE",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "The configuration is attested though unnamed: 文曲 … 逢巨門共其度，和而喪志 (WS1:365), translated by V1 p.42 (missed by PR #83), plus WS1:367 and W2:403; 暗 = 巨門 (WS1:316, T1 p.37). No historical title 曲暗 exists.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_46] identityClass=PARTIAL_CONDITION, w1Verification.status=NOT_IN_W1_SECTIONS_READ",
+     "summary": "New: PR83 found nothing in T1, V1 or W2. The configuration is in WS1:365 (with V1 p.42 as its translation), WS1:367 and W2:403. WS1:316 and T1 p.37 confirm 暗 = Cự Môn. Exhaustive search of 曲暗/暗曲/文曲巨門/巨門文曲/曲巨/巨曲 found no named formation."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_46].governingPassages",
+     "summary": "Governing passages (first three): WS1 WS1:365 [問文曲星所主若何？] 「逢巨門共其度，和而丧志」; WS1 WS1:316 [問巨門所主若何？] 「為陰精之星，化氣為暗」; WS1 WS1:367 [問文曲星所主若何？, 希夷先生曰 passage] 「午戌之地，巨门羊陀冲破，丧命夭折」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_46 Khúc Ám Đồng Cung",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] No historical formation title \"曲暗\"; the name stays a modern label."
+    }
+   ],
+   "remainingQuestion": "The W1 諸星問答論 (冊1 13–38) is unread; the name stays a modern label.",
+   "nextAction": "Claude: transcribe W1 冊1 13–38; Codex H-F1.",
+   "owner": "Claude"
+  },
+  {
+   "gapId": "FKA-FOR-47",
+   "domain": "formation",
+   "target": "combo_47 Thiên Cơ Tỵ Hợi",
+   "pr83Classification": "RESEARCH_FURTHER",
+   "pr83CompletionStatus": "SEARCHED_NOT_FOUND",
+   "pr83FormationAuditClass": "NO_DIRECT_PASSAGE",
+   "deltaState": "PARTIALLY_NARROWED",
+   "questionAnswered": "Qing verse 天機巳宮酉逢，好飲離宗奸狡重 (WS3:372, anomaly; W1 reads 巳宮酉宮逢, AI) is adverse; W2:147 gives a sát-qualified low pattern; WS1 得地 lists treat Cơ at Tỵ/Hợi as auspicious.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_47] identityClass=PARTIAL_CONDITION, w1Verification.status=W1_LOCATED_WITH_SUBSTANTIVE_VARIANTS",
+     "summary": "New: PR83 found no formation passage. WS3:372/IZ3:316 is a Qing 卷三 verse on Thiên Cơ at Tỵ with adverse meaning, plus its 巳宮酉逢 anomaly. W2:147 gives a sát-qualified low pattern. The WS1 得地 lists contradict the catalog."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_47].governingPassages",
+     "summary": "Governing passages (first three): WS3 WS3:372 [論諸星同垣…, 天機 group]; IZ3:316 「天机巳宫酉逢，好饮离宗奸狡重」; W2 W2:147 (天機 star prose) 「加巨門羊陀火鈴忌，巳酉丑亥為下局」; WS1 WS1:787 [十二宮諸星得地富貴論] 「巳亥天機天相貴」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_47 Thiên Cơ Tỵ Hợi",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] The 巳宮酉逢 reading cannot be settled without a printed edition."
+    }
+   ],
+   "remainingQuestion": "The 巳宮酉逢 reading; which polarity the catalog should follow.",
+   "nextAction": "Human HW-05; Codex H-F1.",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-FOR-49",
+   "domain": "formation",
+   "target": "combo_49 Cự Phùng Tứ Sát",
+   "pr83Classification": "COMPLETE_NOW",
+   "pr83CompletionStatus": "PASSAGE_LOCATED",
+   "pr83FormationAuditClass": "EXACT_SOURCE_DEFINITION",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "Qing verse 巨門四殺陷而凶 (WS3:506 = IZ3:438) with the in-family gloss 四殺 = 羊陀火鈴 (WS1:247; also inline in W1, AI). The runtime's Không/Kiếp group comes from a modern Vietnamese span, not the 全書.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_49] identityClass=SAME_CONFIGURATION_OTHER_NAME, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "New: the Qing 卷三 verse WS3:506/IZ3:438 and the in-family gloss 四殺 = 羊陀火鈴 (WS1:247). Together they show that the runtime's Không/Kiếp group is not classical."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_49].governingPassages",
+     "summary": "Governing passages (first three): WS3 WS3:506 [論諸星同垣…, 巨門 group]; IZ3:438 「巨门四杀陷而凶」; WS1 WS1:247 [問紫微所主若何？] 「四殺（羊陀火鈴）」; T1 T1 p.89 Phú giải 「Cự Môn, Tứ Sát hãm nhi h」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_49].w1CommentaryEvidence[0] (w1_gusui_G.txt 冊1 frame 46 R col 4)",
+     "summary": "W1 AI reading, not human-verified: Supports reading 陷 as Cự Môn's own fallen seat (with sát aggravating). Bears on the blocker 'scope of 陷 unresolved' for 巨門四殺陷而凶 (interpretation)."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_49 Cự Phùng Tứ Sát",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] The scope of 陷 (Cự hãm vs outcome) is unresolved."
+    }
+   ],
+   "remainingQuestion": "Scope of 陷 (Cự hãm vs outcome).",
+   "nextAction": "Codex H-F1.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-50",
+   "domain": "formation",
+   "target": "combo_50 Lộ Bàng Mai Thi",
+   "pr83Classification": "COMPLETE_NOW",
+   "pr83CompletionStatus": "PASSAGE_LOCATED",
+   "pr83FormationAuditClass": "PARTIAL_SOURCE_DEFINITION",
+   "deltaState": "PARTIALLY_NARROWED",
+   "questionAnswered": "The phú was already located (路上埋屍, so 'thượng' not 'bàng'). New: the WS3:515 note makes 陷 + 化忌 an aggravation (not a defining condition) and adds a Thiên Di 耗 extension; W1 commentary (AI) treats Liêm + Sát as favourable unless 陷/化忌.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_50] identityClass=SAME_CONFIGURATION_OTHER_NAME, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "New: the WS3:515/IZ3:446 interlinear note, a classical source for \"hãm + Hóa Kỵ = worse\" and the Thiên Di 耗 extension."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_50].governingPassages",
+     "summary": "Governing passages (first three): WS1 WS1:44 [太微賦] 「七殺廉貞同位，路上埋屍」; WS3 WS3:515 [論諸星同垣…, 七殺 group]; IZ3:446 「七杀廉贞同位路上埋尸」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_50].w1CommentaryEvidence[0] (w1_gusui_F.txt 冊1 frame 40 L col 7)",
+     "summary": "W1 AI reading, not human-verified: Ming commentary treats Liêm+Sát as favourable (積富) unless 陷/化忌. That contrasts with 太微賦 路上埋屍 and supports the WS3 note that Hóa Kỵ aggravates. Derived (interpretation): Liêm at Mùi always shares Mùi with Sát, so '殺居午' is structurally anomalous. This is evidence against hard-wiring a Sửu/Mùi same-pal"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_50 Lộ Bàng Mai Thi",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: none listed"
+    }
+   ],
+   "remainingQuestion": "Whether Hóa Kỵ / Kình Đà should be conditions or grade modifiers.",
+   "nextAction": "Codex H-F1.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-51",
+   "domain": "formation",
+   "target": "combo_51 Hoa Cái Cư Phu Thê",
+   "pr83Classification": "RESEARCH_FURTHER",
+   "pr83CompletionStatus": "SEARCHED_NOT_FOUND",
+   "pr83FormationAuditClass": "NO_DIRECT_PASSAGE",
+   "deltaState": "STILL_OPEN",
+   "questionAnswered": "none positively. The negative result is extended to all Chinese witnesses (華蓋 with 夫妻/妻宮 not found); the only historical 華蓋 formation is 兩重華蓋 (WS1:859), unrelated.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_51] identityClass=MODERN_CONVENTION_ONLY, w1Verification.status=NO_GOVERNING_PASSAGE_RELATED_LINES_ONLY",
+     "summary": "Negative result extended: PR83 checked T1/V1. This pass also checked all Chinese witnesses for 華蓋 together with 夫妻/妻宮: not found."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_51].governingPassages",
+     "summary": "Governing passages (first three): WS1 WS1:859 [定貧賤局] 「兩重華蓋 謂祿存化祿坐命遇空劫是也」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_51 Hoa Cái Cư Phu Thê",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] A historical source is needed if the formation is to be published as historical."
+    }
+   ],
+   "remainingQuestion": "Whether B3 records a formation that no historical source attests (policy).",
+   "nextAction": "Human/product HW-10.",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-FOR-52",
+   "domain": "formation",
+   "target": "combo_52 Lưỡng Trùng Thiên Mã",
+   "pr83Classification": "CODEX_HANDOFF",
+   "pr83CompletionStatus": "PASSAGE_LOCATED_IDENTITY_OR_CONDITION_OPEN",
+   "pr83FormationAuditClass": "UNVERIFIED_FORMATION_IDENTITY",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "Chinese 兩重天祿天馬 (WS1:578) and 兩重華蓋 (WS1:859); W1 commentary (AI) reads 兩重天祿天馬 as two Lộc and one Mã. No 全書 support for the catalog's two Thiên Mã with sát.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_52] identityClass=RELATED_DIFFERENT_SEMANTICS, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "New: the Chinese sources WS1:578, WS1:859 and WS3:596. WS3 drops 天馬 from the Lü line. PR83 had only T1/V1 Lưỡng trùng Hoa Cái."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_52].governingPassages",
+     "summary": "Governing passages (first three): WS1 WS1:578 [斗數骨髓賦] 「吕后专权两重天禄天马」; WS3 WS3:596 [論諸星同垣…, 祿存 group]; IZ3:514 「双禄守命吕后专权」; WS1 WS1:859 [定貧賤局] 「两重华盖 谓禄存化禄坐命遇空劫是也」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_52].w1CommentaryEvidence[0] (w1_gusui_G.txt 冊1 frame 47 L col 1)",
+     "summary": "W1 AI reading, not human-verified: Resolves the meaning of 兩重天祿天馬 in a Ming commentary: two Lộc and one Mã. This contradicts the catalog reading of two Thiên Mã with sát. No sát or Kình is mentioned. The catalog formula has no 全書 support."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_52 Lưỡng Trùng Thiên Mã",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: none listed"
+    }
+   ],
+   "remainingQuestion": "Rename or re-define the catalog entry.",
+   "nextAction": "Codex/product H-F3.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-53",
+   "domain": "formation",
+   "target": "combo_53 Cát Xứ Tàng Hung",
+   "pr83Classification": "RESEARCH_FURTHER",
+   "pr83CompletionStatus": "SEARCHED_NOT_FOUND",
+   "pr83FormationAuditClass": "NO_DIRECT_PASSAGE",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "A passage exists, contrary to PR #83 SEARCHED_NOT_FOUND: 祿逢沖破，吉處藏凶 (WS1:22, already bound by Sprint 9C); the same rule as 吉也成凶 in WS3:595, T1 p.107 and V1 p.47; W1 太微賦註解 (AI) defines it as Lộc hit by 忌. The catalog condition (bright majors + Triệt/Kiếp) has no source.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_53] identityClass=RELATED_DIFFERENT_SEMANTICS, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "Sprint 9C already bound 祿逢沖破，吉處藏凶 (WS1:22) to this catalog name; that is not new. New here: WS3:595 / IZ3:513, T1 p.107 and V1 p.47 carry the same rule as 吉也成凶, and the W1 太微賦註解 (冊1 frame 55 R) defines it as Lộc (Lộc Tồn in Mệnh, or a Lộc in tam hợp) hit by 忌 — the configuration of combo_25, not the runtime's."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_53].governingPassages",
+     "summary": "Governing passages (first three): WS1 WS1:22 [太微賦] 「祿逢沖破，吉處藏凶」; WS3 WS3:595 [論諸星同垣…, 祿存 group]; IZ3:513 「禄逢冲破吉也成凶」; T1 T1 p.107 Phú giải 「Lộc phùng xung Phá, cát 」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_53].w1CommentaryEvidence[0] (w1_gusui_G.txt 冊1 frame 6 R col 4)",
+     "summary": "W1 AI reading, not human-verified: Confirms that 吉處藏凶 is the consequence clause of the Lộc rule in the Ming print as well. The catalog condition (bright majors + Triệt/Kiếp) has no basis here."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_53 Cát Xứ Tàng Hung",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: none listed"
+    }
+   ],
+   "remainingQuestion": "Catalog condition vs the source condition (Lộc + 忌).",
+   "nextAction": "Codex H-F1/H-F3.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-56",
+   "domain": "formation",
+   "target": "combo_56 Chúng Thủy Triều Đông",
+   "pr83Classification": "CODEX_HANDOFF",
+   "pr83CompletionStatus": "PASSAGE_LOCATED_IDENTITY_OR_CONDITION_OPEN",
+   "pr83FormationAuditClass": "PARTIAL_SOURCE_DEFINITION",
+   "deltaState": "PARTIALLY_NARROWED",
+   "questionAnswered": "The Chinese line 文耗居寅卯，謂之眾水朝東 (WS1:41) had been bound by Sprint 9C but was not cited by PR #83; W1 also reads 寅卯 (AI). Both the stars (文耗 vs Song Hao) and branches (寅卯 vs Mão/Dậu) differ from T1/V1. No 卷三 or DZ witness.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_56] identityClass=EXACT_NAMED, w1Verification.status=W1_LOCATED_MINOR_DIFFERENCES",
+     "summary": "none beyond Sprint 9 (WS1:41 was already bound by Sprint 9C and cited in formulaV1). This pass confirms there is no 卷三 or DZ witness."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_56].governingPassages",
+     "summary": "Governing passages (first three): WS1 WS1:41 [太微賦] 「文耗居寅卯，謂之眾水朝東」; T1 T1 p.123 Phú giải 「Song Hao Mão, Dậu, chủng」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_56].w1CommentaryEvidence[0] (w1_gusui_G.txt 冊1 frame 6 L col 5)",
+     "summary": "W1 AI reading, not human-verified: The Ming print also reads 寅卯 (WS1 L41), not Mão/Dậu. The CON against T1/V1 stands, and the catalog Mão/Dậu has no 全書 support. The reading of 文耗 is still unsettled."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_56 Chúng Thủy Triều Đông",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] The reading of 文耗 is not settled."
+    }
+   ],
+   "remainingQuestion": "The reading of 文耗; Tài Bạch is unattested.",
+   "nextAction": "Human HW-05/HQ-10; Codex keeps the formula disabled.",
+   "owner": "human",
+   "postBaselineNote": "PR #86 corrected the catalog formula_text (combo_56: the two Hao are opposite, no executable formula; combo_62: Đồng at Tỵ/Hợi with Lương opposite). Wave-2 discrepancy entries for these formations compare against the pre-#86 catalog text where they mention it."
+  },
+  {
+   "gapId": "FKA-FOR-57",
+   "domain": "formation",
+   "target": "combo_57 Không Kiếp Giáp Mệnh",
+   "pr83Classification": "COMPLETE_NOW",
+   "pr83CompletionStatus": "PASSAGE_LOCATED",
+   "pr83FormationAuditClass": "DEPENDENT_SOURCE_ONLY",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "No longer V1-only: 劫空夾命為敗局 (WS3:620 = IZ3:532, with the 空在亥 anomaly also in W1), 夾空夾劫主貧賤 (WS1:542), T1 p.116. W1 commentary (AI) adds aggravating and cancelling conditions (三方遇權祿).",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_57] identityClass=EXACT_NAMED, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "New: the Qing witnesses WS3:620/IZ3:532 (with the note anomaly), WS1:542 and WS3:631, and the T1 p.116 phú with Tỵ/Hợi. PR83 had V1 only."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_57].governingPassages",
+     "summary": "Governing passages (first three): WS3 WS3:620 [論諸星同垣…]; IZ3:532 「劫空夹命为败局」; WS1 WS1:542 [斗數骨髓賦] 「夹空夹劫主贫贱」; T1 T1 p.116 Phú giải 「Kiếp, Không giáp Mệnh vi」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_57].w1CommentaryEvidence[0] (w1_gusui_F.txt 冊1 frame 40 L col 3)",
+     "summary": "W1 AI reading, not human-verified: Adds conditions the runtime lacks: Hóa Kỵ in Mệnh and Liêm/Phá/Vũ in Mệnh aggravate it. The flankers are 天空 + 地劫, which bears on which Không is meant. The runtime flank alone goes beyond this commentary."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_57 Không Kiếp Giáp Mệnh",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: none listed"
+    }
+   ],
+   "remainingQuestion": "The 亥/戌 anomaly; whether the exceptions are modelled.",
+   "nextAction": "Codex H-F1/H-F4.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-58",
+   "domain": "formation",
+   "target": "combo_58 Kình Đà Giáp Mệnh",
+   "pr83Classification": "COMPLETE_NOW",
+   "pr83CompletionStatus": "PASSAGE_LOCATED",
+   "pr83FormationAuditClass": "DEPENDENT_SOURCE_ONLY",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "No longer V1-only: 夾羊夾陀為乞丐 (WS1:542), T1 p.112. W1 commentary (AI) exempts the Lộc Tồn flank at a 生旺 seat, which narrows the 'fires for every Lộc Tồn Mệnh' problem.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_58] identityClass=SAME_CONFIGURATION_OTHER_NAME, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "New: the Qing 骨髓賦 line WS1:542 and the T1 p.112 phú. PR83 had V1 only."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_58].governingPassages",
+     "summary": "Governing passages (first three): WS1 WS1:542 [斗數骨髓賦] 「夹羊夹陀为乞丐」; T1 T1 p.112 Phú giải 「Giáp Dương, giáp Đà vi k」; WS3 WS3:547 [羊陀夾忌 note] 「若单守禄存无吉星同垣，亦有灾殃之凶」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_58].w1CommentaryEvidence[0] (w1_gusui_F.txt 冊1 frame 40 L col 4)",
+     "summary": "W1 AI reading, not human-verified: Resolves in part the blocker 'qualifier needed so the formation does not fire for every Lộc Tồn Mệnh'. The Ming commentary itself exempts the Lộc Tồn flank at a 生旺 seat, and it makes 命化忌 (col 3) the basic trigger. The runtime should require Hóa Kỵ in Mệnh (or a weak Lộc), not the bare flank. Also ex"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_58 Kình Đà Giáp Mệnh",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] A qualifier is needed so the formation does not fire for every Lộc Tồn Mệnh."
+    }
+   ],
+   "remainingQuestion": "Human check of the W1 exemption (HW-03); qualifier for the formula.",
+   "nextAction": "Codex H-F1; human HW-03.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-60",
+   "domain": "formation",
+   "target": "combo_60 Cơ Cự Đồng Lâm",
+   "pr83Classification": "COMPLETE_NOW",
+   "pr83CompletionStatus": "PASSAGE_LOCATED",
+   "pr83FormationAuditClass": "NAME_OR_ALIAS_AMBIGUITY",
+   "deltaState": "PARTIALLY_NARROWED",
+   "questionAnswered": "Qing 巨機居卯 with stems and a Giáp-year break (WS3:500); 失陷 lines against Dậu (WS1:778, 802); W1 commentary (AI) restricts the formation to 卯. 'Đồng Lâm' is still unattested.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_60] identityClass=SAME_CONFIGURATION_OTHER_NAME, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "New: the Qing WS3:500/IZ3:432 note (stems and Giáp-year break), WS1:554, and the Qing 失陷 lines against Dậu (WS1:778, WS1:802). These, with T1 p.89 (Dậu), give source evidence that the runtime Dậu option is lower grade."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_60].governingPassages",
+     "summary": "Governing passages (first three): WS3 WS3:500 [論諸星同垣…, 巨門 group]; IZ3:432 「巨机居卯乙辛己丙至公卿」; WS1 WS1:802 [十二宮諸星失陷貧賤論] 「酉逢機巨日無精」; WS1 WS1:778 [十二宮諸星失陷破格訣, 申酉安命] 「申宫机巨为破格」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_60].w1CommentaryEvidence[0] (w1_gusui_F.txt 冊1 frame 42 L col 7)",
+     "summary": "W1 AI reading, not human-verified: Restricts the formation to 卯 (其餘宮分不在此論). This contradicts the runtime treating Dậu like Mão. Adds stem grading: 辛乙 top, 丙 next, 丁 ordinary. 己 is not mentioned, unlike the WS3 note's Ất/Tân/Kỷ/Bính. Fills the 定貴局 '巨机居卯 見前註解'."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_60 Cơ Cự Đồng Lâm",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: none listed"
+    }
+   ],
+   "remainingQuestion": "Whether the Dậu option belongs to the formation; the catalog name.",
+   "nextAction": "Codex H-F1.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-61",
+   "domain": "formation",
+   "target": "combo_61 Thủy Trừng Quế Ngạc",
+   "pr83Classification": "COMPLETE_NOW",
+   "pr83CompletionStatus": "PASSAGE_LOCATED",
+   "pr83FormationAuditClass": "EXACT_SOURCE_DEFINITION",
+   "deltaState": "PARTIALLY_NARROWED",
+   "questionAnswered": "Already EXACT in PR #83. New: the stem verse 太陰居子丙丁富貴忠良 with a night-birth note (WS3:386) and T1 p.80's second phú. WS1:40 had been bound by Sprint 9C.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_61] identityClass=EXACT_NAMED, w1Verification.status=W1_LOCATED_NO_VARIANT_DETECTED",
+     "summary": "New: the WS3:386/IZ3:328 stem verse with its night-birth note, and T1 p.80's second phú."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_61].governingPassages",
+     "summary": "Governing passages (first three): WS1 WS1:40 [太微賦] 「太陰居子，號曰水澄桂萼」; WS3 WS3:386 [論諸星同垣…, 太陰 group]; IZ3:328 「太阴居子丙丁富贵忠良」; T1 T1 p.80 Phú giải 「Thái Âm cư Tý, Bính, Đin」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_61].w1CommentaryEvidence[0] (w1_gusui_G.txt 冊1 frame 6 L col 4)",
+     "summary": "W1 AI reading, not human-verified: Identical to WS1 L40. No Ming commentary in the frames read."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_61 Thủy Trừng Quế Ngạc",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: none listed"
+    }
+   ],
+   "remainingQuestion": "Stem and night-birth conditions are not modelled.",
+   "nextAction": "Codex H-F1.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-62",
+   "domain": "formation",
+   "target": "combo_62 Đồng Lương Tỵ Hợi",
+   "pr83Classification": "CODEX_HANDOFF",
+   "pr83CompletionStatus": "PASSAGE_LOCATED_IDENTITY_OR_CONDITION_OPEN",
+   "pr83FormationAuditClass": "DEPENDENT_SOURCE_ONLY",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "No longer V1-only: 梁同己亥男多浪蕩 (WS3:345 = IZ3:291; 己 likely 巳) and T1 p.94 (Lương or Đồng). V1 p.38 reads 'Lương Nguyệt', a variant PR #83 did not note. W1 (AI) supports Lương 失陷 at 巳亥.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_62] identityClass=SAME_CONFIGURATION_OTHER_NAME, w1Verification.status=W1_LOCATED_WITH_SUBSTANTIVE_VARIANTS",
+     "summary": "New: the Qing WS3:345/IZ3:291 verse (己亥 anomaly) and the T1 p.94 phú, which allows either host star. V1 p.38 reads Lương Nguyệt; PR83 cited the page but not that variant. PR83 had V1 only."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_62].governingPassages",
+     "summary": "Governing passages (first three): WS3 WS3:345 [論諸星同垣…, 天梁 group]; IZ3:291 「梁同己亥男多浪荡女多淫」; T1 T1 p.94 Phú giải 「có Lương hay Đồng tọa th」; V1 V1 p.38 「Lương Nguyệt Tị Hợi nam 」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_62].w1CommentaryEvidence[0] (w1_gusui_F.txt 冊1 frame 40 L col 9)",
+     "summary": "W1 AI reading, not human-verified: Ming evidence that Lương at 巳亥 is adverse, in a 天梁+太陰 verse. This is relevant to the V1 梁月 variant and the 己亥→巳亥 reading. Here 巳 is unmarked, so the Tỵ/Hợi reading of 梁同己亥 gains support (interpretation). It does not settle 梁同 vs 梁月."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_62 Đồng Lương Tỵ Hợi",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] The 己/巳 reading and the V1 梁月 variant need a printed edition."
+    }
+   ],
+   "remainingQuestion": "The 己/巳 reading and the V1 梁月 variant need a printed edition.",
+   "nextAction": "Human HW-05; Codex H-F1/H-F4.",
+   "owner": "Codex",
+   "postBaselineNote": "PR #86 corrected the catalog formula_text (combo_56: the two Hao are opposite, no executable formula; combo_62: Đồng at Tỵ/Hợi with Lương opposite). Wave-2 discrepancy entries for these formations compare against the pre-#86 catalog text where they mention it."
+  },
+  {
+   "gapId": "FKA-FOR-63",
+   "domain": "formation",
+   "target": "combo_63 Mệnh VCD Đắc Tam Không",
+   "pr83Classification": "COMPLETE_NOW",
+   "pr83CompletionStatus": "PASSAGE_LOCATED",
+   "pr83FormationAuditClass": "SOURCE_VARIANT",
+   "deltaState": "PARTIALLY_NARROWED",
+   "questionAnswered": "Confirmed VIETNAMESE_AUTHORED_ONLY: exhaustive search found no Chinese 三空 formation; the Qing text treats 命無正曜 as adverse (WS1:537, also in W1, AI); V1 p.161 has a counter-phú and p.151 says the 全書 has no separate VCD passage.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_63] identityClass=VIETNAMESE_AUTHORED_ONLY, w1Verification.status=NO_GOVERNING_PASSAGE_RELATED_LINES_ONLY",
+     "summary": "New: V1 p.161 no.124 (a counter-phú), WS1:537 (Qing adverse reading of 命無正曜), WS3:7/IZ3:49 (the only place 天空/截空/旬空 appear together, with adverse meaning), and V1 p.151's own statement that the 全書 has no separate VCD passage. Exhaustive search for 三空, 旬空, 截空 and 空亡 with 命無正曜: no Chinese 三空 formation."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_63].governingPassages",
+     "summary": "Governing passages (first three): T1 T1 p.119 Phú giải 「Mệnh vô Chính diệu, hoan」; V1 V1 p.151 「Đắc Tam Không thượng các」; V1 V1 p.161 no.124 「Tam không độc thủ, phú q」"
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_63].w1CommentaryEvidence[0] (w1_gusui_F.txt 冊1 frame 39 L col 9)",
+     "summary": "W1 AI reading, not human-verified: Qing contrary evidence (WS1:537) now also in the Ming print. Still no commentary here, so nothing supports the VCD + Tam Không favourable reading."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md",
+     "anchor": "## combo_63 Mệnh VCD Đắc Tam Không",
+     "summary": "Source-to-formula observations for Codex. Blockers in delta: [OPEN] No single Vietnamese definition prevails; the counting rule is a school choice."
+    }
+   ],
+   "remainingQuestion": "Which counting rule (T1, V1 or the Sprint 9 page) and which Không identity (Địa vs Thiên Không) a profile uses.",
+   "nextAction": "Human school choice HW-10; Codex H-S3.",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-FOR-PAGE",
+   "domain": "formation",
+   "target": "24 located formations (14 AI_ACCEPTED, 9 CONFLICT, 1 UNRESOLVED)",
+   "pr83Classification": "COMPLETE_NOW",
+   "pr83CompletionStatus": "PAGE_LOCATORS_CONFIRMED",
+   "deltaState": "CODEX_HANDOFF",
+   "questionAnswered": "No change in wave 2; the PR #83 text-layer page-locator check stands. PR #86 already attributed it in additive metadata (H-09).",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/CODEX_ENGINEERING_HANDOFF.md",
+     "anchor": "H-F2",
+     "summary": "Stale state in combination-research.json (combo_18 ruleId null, 33 PASSAGE_NOT_LOCATED with passages)."
+    }
+   ],
+   "remainingQuestion": "Passage digests were not recomputed; a page-image check of the registered T1 edition remains optional.",
+   "nextAction": "None beyond PR #86 for the page check. Wave-2 evidence for combo_08/45/46/47/53 is listed in CODEX_ENGINEERING_HANDOFF H-F2.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-FOR-VAR",
+   "domain": "formation",
+   "target": "Variants of already-decided formations seen in V1",
+   "pr83Classification": "COMPLETE_NOW",
+   "pr83CompletionStatus": "RECORDED",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "Several V1 variants now have Chinese roots: 七殺朝斗 four branches (WS3:513 note = IZ3:444; W2:357), matching V1's Dần/Thân/Tý/Ngọ; the alias 月落亥宮 (WS1:823) behind V1's 'Nguyệt lạc Hợi cung', plus DZ 月照天門格; 日月並明 placements (WS3:395–396); three distinct Ming definitions of 馬頭帶劍/箭 that should not be aliased (WS1:830 不是居午格; WS3:358).",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combo_05], [combo_09], [combo_11], [combo_41]",
+     "summary": "Primary Chinese lines and contradictions for the decided formations whose V1 variants PR #83 recorded."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/CLASSICAL_FORMATION_SOURCE_MAP.md",
+     "anchor": "§5 (帶劍/帶箭 variants)",
+     "summary": "W1 太微賦 帶箭 vs WS1 帶劍; W1 卷五 帶劍 vs WS3 帶箭."
+    }
+   ],
+   "remainingQuestion": "Kim Dư Phù Giá was not re-examined; the CONFLICT decisions themselves stay with Codex/human.",
+   "nextAction": "Codex/human consider these when revisiting the CONFLICT decisions (H-F1).",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-MET-001",
+   "domain": "interpretation-method",
+   "target": "Position vocabulary in runtime formulas",
+   "pr83Classification": "STANDARDIZE_NOW",
+   "pr83CompletionStatus": "STANDARDIZED",
+   "deltaState": "CODEX_HANDOFF",
+   "questionAnswered": "The vocabulary standard stands. Wave 2 adds per-clause source evidence on what relations mean: 對宮 and 三合 are named separately (WS1:536), 三方 sometimes includes Thiên Di (W1-I 29L, AI), 輔弼拱主 accepts 夾 (WS1:825), 機梁會合 includes the opposite palace, and 坐貴向貴 is Mệnh + opposite only (W1, AI). 六合 is not addressed in any 全書 method passage; T1 adds nhị hợp.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/INTERPRETATION_METHOD_COMPARISON.md",
+     "anchor": "§4 三方四正: what counts",
+     "summary": "Explicit relation statements per witness."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/OPERAND_TERMINOLOGY_COLLATION.md",
+     "anchor": "## 會, ## 拱照, ## 夾",
+     "summary": "Per-clause collation of relation words; formulaV1 relation labels map only per clause."
+    }
+   ],
+   "remainingQuestion": "Mapping runtime position labels to the standard relations, per clause.",
+   "nextAction": "Codex: H-03 (PR #83) with the per-clause notes in OPERAND_TERMINOLOGY_COLLATION.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-MET-002",
+   "domain": "interpretation-method",
+   "target": "Host / cohost / assistant method exception (B5D11)",
+   "pr83Classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "pr83CompletionStatus": "OPEN",
+   "deltaState": "ACCESS_OR_RIGHTS_BLOCKED",
+   "questionAnswered": "none. Wave 2 found no independent author on the Cơ–Lương + Tả–Hữu relation. V1's own host/guest (chủ/khách) borrowing rule is a different, V1-only method statement and does not address it.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/INTERPRETATION_METHOD_COMPARISON.md",
+     "anchor": "§1 Main vs supporting stars (V1 p.18)",
+     "summary": "V1-only host/guest rule; not the B5D11 relation."
+    }
+   ],
+   "remainingQuestion": "An independent author addressing the same host, cohost, assistant relation and target palace.",
+   "nextAction": "As in disposition B5D11 (unchanged): obtain Hàm Số / Tổng Hợp prints.",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-MET-003",
+   "domain": "interpretation-method",
+   "target": "Approved interpretation claims (14) remain release-withheld",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "UNCHANGED",
+   "deltaState": "HUMAN_VERIFICATION_REQUIRED",
+   "questionAnswered": "none. Claims and release state are untouched.",
+   "evidence": [],
+   "remainingQuestion": "Human expert verification and a release decision.",
+   "nextAction": "HQ-05, unchanged.",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-MET-004",
+   "domain": "interpretation-method",
+   "target": "Historical claims about health, marriage, wealth and fate",
+   "pr83Classification": "STANDARDIZE_NOW",
+   "pr83CompletionStatus": "STANDARDIZED",
+   "deltaState": "STANDARDIZED_WITHOUT_NEW_EVIDENCE",
+   "questionAnswered": "The rule still holds and every wave-2 document repeats it ('Outcome statements are historical text claims'). Wave 2 also excludes prediction procedures from use (death, lifespan, child-sex; TEMPORAL §6 item 8).",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/TEMPORAL_INTERPRETATION_RESEARCH.md",
+     "anchor": "§2 I11, I22, I25; §6 item 8",
+     "summary": "Moral, lifespan and death-timing procedures recorded as not usable."
+    }
+   ],
+   "remainingQuestion": "none",
+   "nextAction": "Keep the rule in KNOWLEDGE_STANDARDIZATION.md.",
+   "owner": "Claude"
+  },
+  {
+   "gapId": "FKA-TMP-001",
+   "domain": "temporal",
+   "target": "Classical đại hạn / tiểu hạn rules (Quanshu juan 2)",
+   "pr83Classification": "RESEARCH_FURTHER",
+   "pr83CompletionStatus": "OPEN",
+   "deltaState": "PARTIALLY_NARROWED",
+   "questionAnswered": "Partly. The 全書 đại hạn anchor (陽男陰女 from 父母宮, 陰男陽女 from 兄弟宮) is now Ming-attested (W1 卷三 80R, AI; W1 lacks 順行/逆行), alongside the Qing WS2 l.173–175 already in B3. The tiểu hạn anchors and direction (W1 80L; WS2 l.177–179) agree with iztro. Ten-year span is implicit (論大限十年, 上五年/下五年).",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/TEMPORAL_INTERPRETATION_RESEARCH.md",
+     "anchor": "§1.1 C1–C8; §1.2 C9–C16; §5",
+     "summary": "Calculation rules by layer, with what each witness does not say."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/CODEX_ENGINEERING_HANDOFF.md",
+     "anchor": "H-TM1",
+     "summary": "Đại hạn starting palace: 全書 adjacent palace vs runtime/iztro/T1 Mệnh."
+    }
+   ],
+   "remainingQuestion": "Start age, years per palace, the definition of 陽/陰 (stem or branch), and how 童限 hands over (十五命宮 vs T1's switch at 13) are still not stated in any 全書 witness.",
+   "nextAction": "Human HW-06 (W1 80R); Claude: transcribe W1 卷三 frame 79 and 入限訣 frames 89L–115.",
+   "owner": "Claude"
+  },
+  {
+   "gapId": "FKA-TMP-002",
+   "domain": "temporal",
+   "target": "Modern đại hạn (iztro profile)",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "OPEN",
+   "deltaState": "HUMAN_VERIFICATION_REQUIRED",
+   "questionAnswered": "Context only: the iztro Mệnh anchor conflicts with both Ming and Qing 全書 (adjacent palace); T1 method 1 = iztro, T1 method 2 = 全書; V1 records the dispute without settling it.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/TEMPORAL_INTERPRETATION_RESEARCH.md",
+     "anchor": "§5 Classical vs iztro packets",
+     "summary": "Layer comparison for modern đại hạn."
+    }
+   ],
+   "remainingQuestion": "A human expert judges whether the modern profile is acceptable for release, now with the classical comparison in hand.",
+   "nextAction": "Human release judgment; publicFortune stays false.",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-TMP-003",
+   "domain": "temporal",
+   "target": "Modern đại hạn stem and mutagen projections",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "OPEN",
+   "deltaState": "HUMAN_VERIFICATION_REQUIRED",
+   "questionAnswered": "Context only: no witness read (全書 Ming/Qing, DZ, T1, V1, H1) states a decade-stem or year-stem 四化; the decade stem (T030) and mutagen (T032) are software-only with no historical basis found.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/TEMPORAL_INTERPRETATION_RESEARCH.md",
+     "anchor": "§5 Classical vs iztro packets",
+     "summary": "Layer comparison for modern decade stem and mutagen projections."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/TU_HOA_RESEARCH.md",
+     "anchor": "§C Time-dependent 四化",
+     "summary": "No classical lưu 四化."
+    }
+   ],
+   "remainingQuestion": "A human expert judges whether the modern profile is acceptable for release, now with the classical comparison in hand.",
+   "nextAction": "Human release judgment; publicFortune stays false.",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-TMP-004",
+   "domain": "temporal",
+   "target": "Modern tiểu hạn",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "OPEN",
+   "deltaState": "HUMAN_VERIFICATION_REQUIRED",
+   "questionAnswered": "Context only: the iztro tiểu hạn anchors and directions agree with the 全書 (W1 80L, WS2 l.177–179); age at the anchor is not stated classically; T1's year-branch labelling is equivalent (inference).",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/TEMPORAL_INTERPRETATION_RESEARCH.md",
+     "anchor": "§5 Classical vs iztro packets",
+     "summary": "Layer comparison for modern tiểu hạn."
+    }
+   ],
+   "remainingQuestion": "A human expert judges whether the modern profile is acceptable for release, now with the classical comparison in hand.",
+   "nextAction": "Human release judgment; publicFortune stays false.",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-TMP-005",
+   "domain": "temporal",
+   "target": "Modern tiểu hạn stem (T034)",
+   "pr83Classification": "CODEX_HANDOFF",
+   "pr83CompletionStatus": "OPEN",
+   "deltaState": "CODEX_HANDOFF",
+   "questionAnswered": "none for the gate. Wave 2 notes no classical witness gives a minor-hạn stem (software-only).",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/TEMPORAL_INTERPRETATION_RESEARCH.md",
+     "anchor": "§5 row 'Minor stem (T034)'",
+     "summary": "No historical basis found."
+    }
+   ],
+   "remainingQuestion": "Re-run the two-review source gate.",
+   "nextAction": "Codex re-runs the T034 gate.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-TMP-006",
+   "domain": "temporal",
+   "target": "Annual stars: Tang Môn, Lưu Lộc, Thiên Đức direction",
+   "pr83Classification": "RESEARCH_FURTHER",
+   "pr83CompletionStatus": "OPEN",
+   "deltaState": "PARTIALLY_NARROWED",
+   "questionAnswered": "Partly. Tang Môn: WS2 l.141 前二位 does not define direction; T1 p.268 §4.1 fixes +2 forward for the T1 profile only. Lưu Lộc: the 己丑 example (W1 卷三 82R, AI; WS2 l.217–219) and a second 庚 example (W1-I 36R; WS3) show 流羊 = 流祿 + 1, and the 己丑 example implies the current-year stem drives it (inference from one example); W1 adds a 驗訣 tail missing from WS2; T1 gives the full table. Still examples, not a stated 全書 rule. Thiên Đức: not attested in WS1/WS3/W2/DZ; W1 卷三 frame 79 has a 天德月德 heading that is untranscribed.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/TEMPORAL_INTERPRETATION_RESEARCH.md",
+     "anchor": "§1.4 C21–C27; §6 item 7",
+     "summary": "Lưu tinh calculation evidence and the untranscribed W1 frame 79."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/SUPPORTING_STAR_INVENTORY.md",
+     "anchor": "§4 Thiên Đức / Nguyệt Đức",
+     "summary": "Not attested in WS1/WS3/W2/DZ."
+    }
+   ],
+   "remainingQuestion": "A rule statement (not an example) in an identified edition for Lưu Lộc and Tang Môn direction; the W1 frame 79 wording for 天德.",
+   "nextAction": "Claude: transcribe W1 卷三 frame 79; DO_NOT_IMPLEMENT stays.",
+   "owner": "Claude"
+  },
+  {
+   "gapId": "FKA-TMP-007",
+   "domain": "temporal",
+   "target": "Thiên Đức / Nguyệt Đức placement",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "OPEN",
+   "deltaState": "STILL_OPEN",
+   "questionAnswered": "none. Negative result only: 天德/月德 are not attested in WS1/WS3/W2/DZ (DZ L22 lists them only as 子平 vocabulary). A lead exists in W1 卷三 frame 79 (heading 天德月德), not yet transcribed.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/SUPPORTING_STAR_INVENTORY.md",
+     "anchor": "§4 Thiên Đức / Nguyệt Đức",
+     "summary": "Not attested in the Qing witnesses or DZ."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/TEMPORAL_INTERPRETATION_RESEARCH.md",
+     "anchor": "§6 item 7",
+     "summary": "W1 卷三 frame 79 not transcribed."
+    }
+   ],
+   "remainingQuestion": "Source text for 天德/月德 interpretation, then expert review.",
+   "nextAction": "Claude: transcribe W1 frame 79; interpretation stays blocked.",
+   "owner": "Claude"
+  },
+  {
+   "gapId": "FKA-TMP-008",
+   "domain": "temporal",
+   "target": "Lưu tứ hóa and lưu tinh by year stem",
+   "pr83Classification": "RESEARCH_FURTHER",
+   "pr83CompletionStatus": "OPEN",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "A research packet now exists. Lưu Tứ Hóa: no witness read (全書 Ming and Qing, DZ, T1, V1, HS) states a year-stem or decade-stem 四化; the 全書 reads the natal 化 through limits; T1's lưu-star list excludes Hóa; 飛星/宮干四化 are unsupported. Lưu tinh: two 全書 worked examples plus the natal ±1 offset, and T1's full ten-stem table.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/TU_HOA_RESEARCH.md",
+     "anchor": "§C; §D",
+     "summary": "No classical 流年 or flying 四化."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/TEMPORAL_INTERPRETATION_RESEARCH.md",
+     "anchor": "§1.4 C21–C25; §1.6 C37–C40",
+     "summary": "Lưu tinh examples and lưu Tứ Hóa absence by layer."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/CODEX_ENGINEERING_HANDOFF.md",
+     "anchor": "H-T2",
+     "summary": "Keep tu_hoa_han blocked; decade/annual 四化 is an iztro convention."
+    }
+   ],
+   "remainingQuestion": "An explicit 全書 rule (not an example) for 流祿/流羊/流陀 keyed to the year stem; any identified school source for lưu 四化 if one is ever wanted.",
+   "nextAction": "Keep blocked; no further classical search expected to change the absence without a new edition.",
+   "owner": "Claude"
+  },
+  {
+   "gapId": "FKA-DSP-B4D01",
+   "domain": "dispute",
+   "target": "B4D01 Nhật–Lương reciprocal / Phụ Mẫu",
+   "pr83Classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "pr83CompletionStatus": "OPEN_UNCHANGED",
+   "deltaState": "ACCESS_OR_RIGHTS_BLOCKED",
+   "questionAnswered": "none. Disposition unchanged. Wave 2 adds no evidence on this dispute. The W1 palace section (卷之四) that would hold the matching printed entries was not read in wave 2.",
+   "evidence": [],
+   "remainingQuestion": "Obtain identified pages for both entries including qualifiers.",
+   "nextAction": "Obtain identified pages for both entries including qualifiers. (Disposition unchanged by this audit; see DISPUTE_RESOLUTION_AUDIT.md.)",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-DSP-B4D02",
+   "domain": "dispute",
+   "target": "B4D02 Tử–Tham / Phụ Mẫu",
+   "pr83Classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "pr83CompletionStatus": "OPEN_UNCHANGED",
+   "deltaState": "ACCESS_OR_RIGHTS_BLOCKED",
+   "questionAnswered": "none. Disposition unchanged. Wave 2 adds no evidence on this dispute. The W1 palace section (卷之四) that would hold the matching printed entries was not read in wave 2.",
+   "evidence": [],
+   "remainingQuestion": "Collate both complete Phụ Mẫu paragraphs, not a general Tham description.",
+   "nextAction": "Collate both complete Phụ Mẫu paragraphs, not a general Tham description. (Disposition unchanged by this audit; see DISPUTE_RESOLUTION_AUDIT.md.)",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-DSP-B4D03",
+   "domain": "dispute",
+   "target": "B4D03 Thiên Lương brightness at Thân",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "OPEN_UNCHANGED",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "Evidence gain only; the disposition (SOURCE_VARIANT) is unchanged. All five tabular Chinese layers give 天梁 申 陷/落陷: both Ming tables (W1 卷五 verse table and W1 卷三 chart, AI, not copies of each other), the labelled Qing chart (WS2 L551–553), WS3 L341 and W2 L338. 入廟 at 申 occurs only in the 入男命 verse (W2 L341) and V1's translation of it. The favourable side is the T1 profile (T1, H1 relay, V1 list, runtime copy).",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md",
+     "anchor": "§D B4D03 天梁 at 申",
+     "summary": "Per-witness table with locators and verbatim cells."
+    }
+   ],
+   "remainingQuestion": "Whether the verse names brightness or formation branches; T1's source table; human check of the Ming cells (HW-02); which profile B3 uses.",
+   "nextAction": "Human HW-02; disposition stays open.",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-DSP-B4D04",
+   "domain": "dispute",
+   "target": "B4D04 Thái Dương / Phu Thê timing",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "OPEN_UNCHANGED",
+   "deltaState": "HUMAN_VERIFICATION_REQUIRED",
+   "questionAnswered": "none. Disposition unchanged. Wave 2 adds no evidence on this dispute. The W1 palace section (卷之四) that would hold the matching printed entries was not read in wave 2.",
+   "evidence": [],
+   "remainingQuestion": "Compare matching placements, age subject and adverse set in an identified edition.",
+   "nextAction": "Compare matching placements, age subject and adverse set in an identified edition. (Disposition unchanged by this audit; see DISPUTE_RESOLUTION_AUDIT.md.)",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-DSP-B4D05",
+   "domain": "dispute",
+   "target": "B4D05 吉星 / 四殺 / 空 / 耗",
+   "pr83Classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "pr83CompletionStatus": "OPEN_UNCHANGED",
+   "deltaState": "PARTIALLY_NARROWED",
+   "questionAnswered": "Evidence gain only; the disposition (STILL_UNRESOLVED) is unchanged. The Ming print itself carries the inline gloss 四殺羊陀火鈴也 twice (AI), an edition-bound gloss for the 卷五 clauses only; 耗 now has same-family glosses for each sense (破軍 化氣曰耗; 博士 ring 大小耗; 天傷 虛耗之神); W1C:71 glosses one 空亡 clause. No edition-wide glossary for 吉星 or generic rosters was found; the closest rosters (WS3:107, 六夾) are clause-bound.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/OPERAND_TERMINOLOGY_COLLATION.md",
+     "anchor": "## 吉星; ## 四殺; ## 空; ## 耗",
+     "summary": "Per-clause collation; dispositions stay open."
+    }
+   ],
+   "remainingQuestion": "An edition-bound glossary for generic 吉星/四殺/空/耗 rosters in the W2 palace text (e.g. 四殺 at W2:648).",
+   "nextAction": "Keep clause-specific operands (as in the disposition).",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-DSP-B4D06",
+   "domain": "dispute",
+   "target": "B4D06 Kiếp Sát / Địa Kiếp / Không Vong / Địa Không",
+   "pr83Classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "pr83CompletionStatus": "OPEN_UNCHANGED",
+   "deltaState": "PARTIALLY_NARROWED",
+   "questionAnswered": "Evidence gain only; the disposition (STILL_UNRESOLVED) is unchanged. The exact Tật wording is collated: W2:671 廉貞同加劫殺空亡, co-occurring with 空劫 in one sentence. The disputed pair is also 天空/地空: WS1 and the W2 list layer pair 天空 with 地劫, W2's 地空 entry quotes 天空, and V1 p.16 says the 全書 lacks 地空. W1's Tật leaf was not read.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/OPERAND_TERMINOLOGY_COLLATION.md",
+     "anchor": "## 空; ## 空亡; ## 劫殺",
+     "summary": "Tật wording collated; only an attributive same-source link (W2:499)."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/SUPPORTING_STAR_DOSSIERS.md",
+     "anchor": "地空/天空/地劫 dossier",
+     "summary": "Identity of 天空 is possibly the hour-placed 地空 (AI-only W1 basis)."
+    }
+   ],
+   "remainingQuestion": "An edition glossary for 劫殺/空亡 and the W1 Tật leaf; never replace by convenient runtime IDs.",
+   "nextAction": "As in the disposition; human reading of the W1 疾厄 section.",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-DSP-B4D07",
+   "domain": "dispute",
+   "target": "B4D07 Editorial HTML tip: eighteen 正曜",
+   "pr83Classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "pr83CompletionStatus": "OPEN_UNCHANGED",
+   "deltaState": "ACCESS_OR_RIGHTS_BLOCKED",
+   "questionAnswered": "none. Disposition unchanged. Wave 2 adds no evidence on this dispute.",
+   "evidence": [],
+   "remainingQuestion": "Trace upstream editorial history with an identifiable citation; do not retry old scan routes without a new lead.",
+   "nextAction": "Trace upstream editorial history with an identifiable citation; do not retry old scan routes without a new lead. (Disposition unchanged by this audit; see DISPUTE_RESOLUTION_AUDIT.md.)",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-DSP-B4D08",
+   "domain": "dispute",
+   "target": "B4D08 Thiên Cơ brightness: Q versus Hàm Số",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "OPEN_UNCHANGED",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "Evidence gain only; the disposition (INTERPRETATION_DIFFERENCE) is unchanged. The labelled Qing chart (WQC) matches W2 (Q) in polarity on all 12 branches, and the Ming 卷三 chart (AI) has the same polarity on the 11 branches it shares. Hàm Số (H1) is character-for-character T1 §3.6, so the dispute is 全書 family vs the T1 profile. Hard conflicts at 丑/寅 (W1C, WQC vs T1) and 未.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md",
+     "anchor": "§D B4D08 天機",
+     "summary": "Branch-by-witness table; label differences and silent layers listed."
+    }
+   ],
+   "remainingQuestion": "T1's source table; W1C 酉 廟 and blank 未 (AI); the 辰戌 廟 vs 利益 internal 全書 grade conflict.",
+   "nextAction": "Human HW-02; disposition stays open.",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-DSP-B4D09",
+   "domain": "dispute",
+   "target": "B4D09 Cơ/Quan 良巨 and 見羊陀火鈴方宜",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "OPEN_UNCHANGED",
+   "deltaState": "HUMAN_VERIFICATION_REQUIRED",
+   "questionAnswered": "none. Disposition unchanged. Wave 2 adds no evidence on this dispute. The W1 palace section (卷之四) that would hold the matching printed entries was not read in wave 2.",
+   "evidence": [],
+   "remainingQuestion": "Collate a whole page with identifiable edition and punctuation.",
+   "nextAction": "Collate a whole page with identifiable edition and punctuation. (Disposition unchanged by this audit; see DISPUTE_RESOLUTION_AUDIT.md.)",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-DSP-B4D10",
+   "domain": "dispute",
+   "target": "B4D10 Hàm Số Cơ/Điền Cự Nguyệt; Cơ/Phúc Cự Lương",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "OPEN_UNCHANGED",
+   "deltaState": "HUMAN_VERIFICATION_REQUIRED",
+   "questionAnswered": "none. Disposition unchanged. Wave 2 adds no evidence on this dispute. The W1 palace section (卷之四) that would hold the matching printed entries was not read in wave 2.",
+   "evidence": [],
+   "remainingQuestion": "Check a lawful identified page; until then compare only unaffected clauses.",
+   "nextAction": "Check a lawful identified page; until then compare only unaffected clauses. (Disposition unchanged by this audit; see DISPUTE_RESOLUTION_AUDIT.md.)",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-DSP-B5D11",
+   "domain": "dispute",
+   "target": "B5D11 Cơ–Lương / Tả–Hữu method exception",
+   "pr83Classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "pr83CompletionStatus": "OPEN_UNCHANGED",
+   "deltaState": "ACCESS_OR_RIGHTS_BLOCKED",
+   "questionAnswered": "none. Disposition unchanged. Wave 2 adds no evidence on this dispute.",
+   "evidence": [],
+   "remainingQuestion": "Read an independent author addressing the same host, cohost, assistant relation and target palace.",
+   "nextAction": "Read an independent author addressing the same host, cohost, assistant relation and target palace. (Disposition unchanged by this audit; see DISPUTE_RESOLUTION_AUDIT.md.)",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-DSP-B5D12",
+   "domain": "dispute",
+   "target": "B5D12 Cơ–Lương / Tử Tức chi versus natal block",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "OPEN_UNCHANGED",
+   "deltaState": "HUMAN_VERIFICATION_REQUIRED",
+   "questionAnswered": "none. Disposition unchanged. Wave 2 adds no evidence on this dispute. The W1 palace section (卷之四) that would hold the matching printed entries was not read in wave 2.",
+   "evidence": [],
+   "remainingQuestion": "Obtain a single edition with both full passages and commentary on their relationship.",
+   "nextAction": "Obtain a single edition with both full passages and commentary on their relationship. (Disposition unchanged by this audit; see DISPUTE_RESOLUTION_AUDIT.md.)",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-DSP-B5D13",
+   "domain": "dispute",
+   "target": "B5D13 Cự Lương in Hàm Số Thiên Cơ bệnh lý",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "OPEN_UNCHANGED",
+   "deltaState": "HUMAN_VERIFICATION_REQUIRED",
+   "questionAnswered": "none. Disposition unchanged. Wave 2 adds no evidence on this dispute. The W1 palace section (卷之四) that would hold the matching printed entries was not read in wave 2.",
+   "evidence": [],
+   "remainingQuestion": "Locate the lawful identified print page; compare unaffected branches meanwhile.",
+   "nextAction": "Locate the lawful identified print page; compare unaffected branches meanwhile. (Disposition unchanged by this audit; see DISPUTE_RESOLUTION_AUDIT.md.)",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-DSP-B5D14",
+   "domain": "dispute",
+   "target": "B5D14 Tử–Phá / Thiên Di conditional scope",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "OPEN_UNCHANGED",
+   "deltaState": "HUMAN_VERIFICATION_REQUIRED",
+   "questionAnswered": "none. Disposition unchanged. Wave 2 adds no evidence on this dispute. The W1 palace section (卷之四) that would hold the matching printed entries was not read in wave 2.",
+   "evidence": [],
+   "remainingQuestion": "Find an identified commentary explaining the full compound inputs and the difficult Q phrase.",
+   "nextAction": "Find an identified commentary explaining the full compound inputs and the difficult Q phrase. (Disposition unchanged by this audit; see DISPUTE_RESOLUTION_AUDIT.md.)",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-DSP-B8D15",
+   "domain": "dispute",
+   "target": "B8D15 Vi–Phá / Huynh Đệ lượng số và conditional scope",
+   "pr83Classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "pr83CompletionStatus": "OPEN_UNCHANGED",
+   "deltaState": "ACCESS_OR_RIGHTS_BLOCKED",
+   "questionAnswered": "none. Disposition unchanged. Wave 2 adds no evidence on this dispute. The W1 palace section (卷之四) that would hold the matching printed entries was not read in wave 2.",
+   "evidence": [],
+   "remainingQuestion": "Đối đủ hai entry554/567 trên bản in có định danh và chú giải phạm vi miếu/hãm, phụ tá, sát trước khi chọn lượng số hoặc gọi mâu thuẫn.",
+   "nextAction": "Đối đủ hai entry554/567 trên bản in có định danh và chú giải phạm vi miếu/hãm, phụ tá, sát trước khi chọn lượng số hoặc gọi mâu thuẫn. (Disposition unchanged by this audit; see DISPUTE_RESOLUTION_AUDIT.md.)",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-DSP-B8D16",
+   "domain": "dispute",
+   "target": "B8D16 Tử–Phá / Điền reciprocal scope",
+   "pr83Classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "pr83CompletionStatus": "OPEN_UNCHANGED",
+   "deltaState": "ACCESS_OR_RIGHTS_BLOCKED",
+   "questionAnswered": "none. Disposition unchanged. Wave 2 adds no evidence on this dispute. The W1 palace section (卷之四) that would hold the matching printed entries was not read in wave 2.",
+   "evidence": [],
+   "remainingQuestion": "Identified complete print page and edition-specific gloss",
+   "nextAction": "Identified complete print page and edition-specific gloss (Disposition unchanged by this audit; see DISPUTE_RESOLUTION_AUDIT.md.)",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-DSP-B8D17",
+   "domain": "dispute",
+   "target": "B8D17 Tử–Phá / Phúc reciprocal direction and adverse scope",
+   "pr83Classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "pr83CompletionStatus": "OPEN_UNCHANGED",
+   "deltaState": "ACCESS_OR_RIGHTS_BLOCKED",
+   "questionAnswered": "none. Disposition unchanged. Wave 2 adds no evidence on this dispute. The W1 palace section (卷之四) that would hold the matching printed entries was not read in wave 2.",
+   "evidence": [],
+   "remainingQuestion": "Identified complete print page and commentary; keep adverse lists local",
+   "nextAction": "Identified complete print page and commentary; keep adverse lists local (Disposition unchanged by this audit; see DISPUTE_RESOLUTION_AUDIT.md.)",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-DSP-B10D18",
+   "domain": "dispute",
+   "target": "B10D18 Thái Âm brightness at 未: Juan2利益 versus Q&A陷",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "OPEN_UNCHANGED",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "Evidence gain only; the disposition (SOURCE_VARIANT) is unchanged. Neither chart edition grades 太陰 未 陷: Ming 卷三 chart 得地 (AI), Qing chart 不得地 (labelled). The only Chinese 陷 at 未 in this survey is the WS1 Q&A list; V1's translation of that sentence omits 未.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md",
+     "anchor": "§D B10D18 太陰 at 未",
+     "summary": "Per-witness table including neighbours 午/申."
+    }
+   ],
+   "remainingQuestion": "A Ming 卷一 Q&A transcription; the meaning and order of 得地/利益/不得地/陷; scope of the Q&A list (crescent rule?); human check of W1C.",
+   "nextAction": "Claude: transcribe W1 卷一 諸星問答論 (冊1 13–38); human HW-02.",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-DSP-B19D19",
+   "domain": "dispute",
+   "target": "B19D19 ĐồngMệnh can Canh: Hợi in201 versus Dậu in QA5",
+   "pr83Classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "pr83CompletionStatus": "OPEN_UNCHANGED",
+   "deltaState": "ACCESS_OR_RIGHTS_BLOCKED",
+   "questionAnswered": "none. Disposition unchanged. Wave 2 adds no evidence on this dispute. The W1 palace section (卷之四) that would hold the matching printed entries was not read in wave 2.",
+   "evidence": [],
+   "remainingQuestion": "Obtain identified full edition/gloss for both star prose and QA; distinguish branch transcription from layer-specific condition.",
+   "nextAction": "Obtain identified full edition/gloss for both star prose and QA; distinguish branch transcription from layer-specific condition. (Disposition unchanged by this audit; see DISPUTE_RESOLUTION_AUDIT.md.)",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-DSP-B19D20",
+   "domain": "dispute",
+   "target": "B19D20 ĐồngQuan743 grouping, missing relations and 胥更 role term",
+   "pr83Classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "pr83CompletionStatus": "OPEN_UNCHANGED",
+   "deltaState": "ACCESS_OR_RIGHTS_BLOCKED",
+   "questionAnswered": "none. Disposition unchanged. Wave 2 adds no evidence on this dispute. The W1 palace section (卷之四) that would hold the matching printed entries was not read in wave 2.",
+   "evidence": [],
+   "remainingQuestion": "Identify complete printed entry/gloss and clause boundaries, exact transformation hosts, relations and terminal role before proposing a predicate.",
+   "nextAction": "Identify complete printed entry/gloss and clause boundaries, exact transformation hosts, relations and terminal role before proposing a predicate. (Disposition unchanged by this audit; see DISPUTE_RESOLUTION_AUDIT.md.)",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-SRC-001",
+   "domain": "source-edition",
+   "target": "T1 full text is the registered edition, but only spans are in the repository",
+   "pr83Classification": "COMPLETE_NOW",
+   "pr83CompletionStatus": "COMPLETED_IN_THIS_AUDIT",
+   "deltaState": "NOT_APPLICABLE",
+   "questionAnswered": "Closed in PR #83; wave 2 used the hash-matched T1 throughout. Wave 2 adds T1 text-layer doubts that need page images (p.11 Hỏa start, p.14 辛 Quyền 'Thiên Lương', p.88), tracked separately.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/TU_HOA_RESEARCH.md",
+     "anchor": "§G Open items (T1 p.14 image)",
+     "summary": "Text-layer reading of 辛 Quyền needs the page image."
+    }
+   ],
+   "remainingQuestion": "none for this gap.",
+   "nextAction": "none; T1 image checks go to HW-09.",
+   "owner": "Claude"
+  },
+  {
+   "gapId": "FKA-SRC-002",
+   "domain": "source-edition",
+   "target": "W1 (NAJ Ming print) has no edition record in sources.json",
+   "pr83Classification": "CODEX_HANDOFF",
+   "pr83CompletionStatus": "HANDED_OFF",
+   "deltaState": "CODEX_HANDOFF",
+   "questionAnswered": "Wave 2 sharpens the identity: the archive.org item 20260506_20260506_1217 is the same physical copy as NAJ 子060-0001 (one witness), and the 冊/frame/leaf map of the chapters is recorded. The registry record itself is still missing.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/CLASSICAL_FORMATION_SOURCE_MAP.md",
+     "anchor": "§1 Witnesses; §2 W1 table of contents",
+     "summary": "Physical-copy identity and chapter map by frame."
+    }
+   ],
+   "remainingQuestion": "An edition record for W1 in sources.json (runtime-visible).",
+   "nextAction": "Codex H-01 (PR #83), with separate authorization.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-SRC-003",
+   "domain": "source-edition",
+   "target": "V1 (Vũ Tài Lục PDF) has no edition record; publication year unknown",
+   "pr83Classification": "CODEX_HANDOFF",
+   "pr83CompletionStatus": "HANDED_OFF",
+   "deltaState": "CODEX_HANDOFF",
+   "questionAnswered": "none on the publication year. Wave 2 reinforces V1's dependence (it follows the 全書 lines and states that the 全書 has no separate VCD passage).",
+   "evidence": [],
+   "remainingQuestion": "A colophon copy for the year; the registry record.",
+   "nextAction": "Codex registry proposal; human finds an independent copy with a colophon.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-SRC-004",
+   "domain": "source-edition",
+   "target": "Quanshu juan 1 and juan 3 are not in the corpus",
+   "pr83Classification": "RESEARCH_FURTHER",
+   "pr83CompletionStatus": "SCOPED",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "The premise is corrected and much of the gap is filled: Qing 卷一 and 卷三 (WS1 rev 7913704, WS3 rev 2268626, IZ3 in the repository) were systematically read for all 63 formations; the W1 Ming 冊1 sections 太微賦, 骨髓賦註解, 太微賦註解, 一十四等訣, 定富貴局, part of 卷三 and the 卷五 同位垣 and temporal sections were AI-transcribed. The W1 骨髓賦註解 commentary is absent from WS1. Sprint 9 had already used WS1/WS3.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/CLASSICAL_FORMATION_SOURCE_MAP.md",
+     "anchor": "§2 correction to PR #83; §3 sections read; §7 blockers",
+     "summary": "What was read and what was not."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/VALIDATION.md",
+     "anchor": "Checkpoint 1/3 transcription hashes",
+     "summary": "sha256 for each W1 transcription."
+    }
+   ],
+   "remainingQuestion": "Unread W1 sections (諸星問答論 冊1 13–38; 女命/補遺骨髓賦註解; 卷三 frame 79 and 89L–115; 卷六–七); human paleography; a second printed edition.",
+   "nextAction": "Claude transcribes the remaining W1 sections; human HW-11 for a second print.",
+   "owner": "Claude"
+  },
+  {
+   "gapId": "FKA-SRC-005",
+   "domain": "source-edition",
+   "target": "Hàm Số (H1) has no paginated print",
+   "pr83Classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "pr83CompletionStatus": "OPEN",
+   "deltaState": "ACCESS_OR_RIGHTS_BLOCKED",
+   "questionAnswered": "none on a print. Wave 2 confirms H1 relays T1 (brightness tables identical apart from two typos), so it is not an independent witness.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md",
+     "anchor": "§A item 2; §D B4D08",
+     "summary": "H1 = T1."
+    }
+   ],
+   "remainingQuestion": "A paginated print of Hàm Số.",
+   "nextAction": "Human obtains a paginated print.",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-SRC-006",
+   "domain": "source-edition",
+   "target": "Registry sources without readable text: Tổng Hợp, Nghiệm Lý, Wang Tingzhi (title null)",
+   "pr83Classification": "ACCESS_OR_RIGHTS_BLOCKED",
+   "pr83CompletionStatus": "OPEN",
+   "deltaState": "ACCESS_OR_RIGHTS_BLOCKED",
+   "questionAnswered": "none.",
+   "evidence": [],
+   "remainingQuestion": "Readable text for Tổng Hợp, Nghiệm Lý, Wang Tingzhi.",
+   "nextAction": "Acquire or retire through the registry process.",
+   "owner": "human"
+  },
+  {
+   "gapId": "FKA-SRC-007",
+   "domain": "source-edition",
+   "target": "ziwei-quanshu-tradition is marked unverified_attribution",
+   "pr83Classification": "NOT_APPLICABLE",
+   "pr83CompletionStatus": "NOT_APPLICABLE",
+   "deltaState": "NOT_APPLICABLE",
+   "questionAnswered": "Not a research target; W1 custody is now documented instead (same physical copy on NAJ and archive.org).",
+   "evidence": [],
+   "remainingQuestion": "none",
+   "nextAction": "Keep the label.",
+   "owner": "Claude"
+  },
+  {
+   "gapId": "FKA-TRM-001",
+   "domain": "terminology",
+   "target": "Star epithets used in formation names (Ấn, Ấm, Tài, Hình, Tù, Thọ tinh, Anh tinh, Hùng tú, Thiên Ất, Văn tinh)",
+   "pr83Classification": "STANDARDIZE_NOW",
+   "pr83CompletionStatus": "STANDARDIZED",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "Chinese same-family glosses now exist for several epithets: 壽星 = 天梁 (W2:78, 332, 341; DZ uses a different 壽星); 天乙貴人 = 魁鉞 (W2:449; DZ differs); 雄宿 attached to 廉貞 (雄宿朝元格, WS3:476). 刑 has incompatible glosses: 擎羊 (WS3:299), 天刑 (WS1:159; WS1:835), and a 羊貞 flank in the W1 太微賦註解 (AI). 'Anh tinh' (英星) remains unattested.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/OPERAND_TERMINOLOGY_COLLATION.md",
+     "anchor": "## 刑; ## 祿; ## 忌",
+     "summary": "Per-clause glosses; 刑囚夾印 has two referents in one print."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combo_20], [combo_35], [combo_39], [combo_40]",
+     "summary": "Epithet attestations and their family scope."
+    }
+   ],
+   "remainingQuestion": "Source of 英星; per-clause rather than global mapping of 刑/忌.",
+   "nextAction": "Claude updates TERMINOLOGY_STANDARD to scope the T1 glosses as T1-profile and to add the per-clause 全書 glosses (a documentation change, separate from this delta).",
+   "owner": "Claude"
+  },
+  {
+   "gapId": "FKA-TRM-002",
+   "domain": "terminology",
+   "target": "Branch and star spelling variants (Tỵ/Tị, Tý/Tí, Hỏa/Hoả, Kỵ/Kị, Thiên Phủ/Phú)",
+   "pr83Classification": "STANDARDIZE_NOW",
+   "pr83CompletionStatus": "STANDARDIZED",
+   "deltaState": "STANDARDIZED_WITHOUT_NEW_EVIDENCE",
+   "questionAnswered": "The rule holds. Wave 2 lists further runtime-vs-source spelling variants (Tả Phù/Tả Phụ, Thiên Diêu/Riêu, Trường/Tràng Sinh, Hỉ/Hỷ Thần, Bác Sĩ/Sỹ, Quan Phủ/Phù) as observations.",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/SUPPORTING_STAR_INVENTORY.md",
+     "anchor": "§1 Spelling variants",
+     "summary": "Runtime vs T1/V1 spellings."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/CODEX_ENGINEERING_HANDOFF.md",
+     "anchor": "H-S6",
+     "summary": "Display-name decision."
+    }
+   ],
+   "remainingQuestion": "Display-name choice for the runtime (engineering/product).",
+   "nextAction": "Codex H-S6 for runtime names; the standard itself is unchanged.",
+   "owner": "Codex"
+  },
+  {
+   "gapId": "FKA-TRM-003",
+   "domain": "terminology",
+   "target": "Relation vocabulary (thủ, tọa, đồng cung, tịnh thủ, hợp chiếu, xung chiếu, nhị hợp, giáp, hiệp, củng, triều, hội hợp)",
+   "pr83Classification": "STANDARDIZE_NOW",
+   "pr83CompletionStatus": "STANDARDIZED",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "Source usage of relation words is now collated per clause: 朝 is trine in 府相朝垣 but a branch condition in 仰面朝斗; 拱 accepts 夾 in 輔弼拱主 (WS1:825); 會合 includes the opposite palace in 機梁會合 (W1 commentary, AI); 對照 and 合照 are named separately (WS1:130–131); 並守 = sitting together (W1, AI).",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/OPERAND_TERMINOLOGY_COLLATION.md",
+     "anchor": "## 會; ## 拱照; ## 夾",
+     "summary": "Per-clause relation evidence."
+    },
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/INTERPRETATION_METHOD_COMPARISON.md",
+     "anchor": "§4",
+     "summary": "三方四正 statements per witness."
+    }
+   ],
+   "remainingQuestion": "Some terms are used more widely than defined; mapping stays per clause.",
+   "nextAction": "Claude adds per-clause notes to TERMINOLOGY_STANDARD §3 (documentation only).",
+   "owner": "Claude"
+  },
+  {
+   "gapId": "FKA-TRM-004",
+   "domain": "terminology",
+   "target": "Formation name variants (giao/gia hội, xuất/chiếu, thượng/bàng, chiết sí/xỉ, đăng/chừng/trừng, tàng huy/hung)",
+   "pr83Classification": "STANDARDIZE_NOW",
+   "pr83CompletionStatus": "STANDARDIZED",
+   "deltaState": "MATERIAL_EVIDENCE_GAIN",
+   "questionAnswered": "Chinese forms behind most variants: 日照雷門 (照; 日出扶桑 is a separate name), 科權祿拱/合 (no 三奇嘉會 in the witnesses), 路上埋屍 (thượng), 半天折翅 (sí, wing), 水澄桂萼 (澄 = trừng; đăng/chừng are romanisation variants), 日月藏輝 (輝; T1's 'Hung' departs from the item V1 translates). Also 雄宿朝元 vs catalog 'Triều Viên' (元/垣).",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combo_10], [combo_16], [combo_20], [combo_30], [combo_31], [combo_50], [combo_61]",
+     "summary": "historicalNames with locators."
+    }
+   ],
+   "remainingQuestion": "文耗 reading (combo_56); whether 'Hung' is an error is still interpretation; catalog renaming is a product decision (H-F3).",
+   "nextAction": "Claude updates TERMINOLOGY_STANDARD with the Chinese forms; renaming goes to Codex/product.",
+   "owner": "Claude"
+  },
+  {
+   "gapId": "FKA-STR-001",
+   "domain": "source-edition",
+   "target": "T1 p.88: \"Cự, Cơ đồng cung\" placed at Dần",
+   "pr83Classification": "EXPERT_VERIFICATION_REQUIRED",
+   "pr83CompletionStatus": "RECORDED_FOR_REVIEW",
+   "deltaState": "HUMAN_VERIFICATION_REQUIRED",
+   "questionAnswered": "none on the T1 reading. Wave 2 adds Chinese context: WS3:500 巨機居卯 only; 失陷 lines against Dậu (WS1:778, 802). T1 p.89 also prints 'Dậy' for Dậu (OCR).",
+   "evidence": [
+    {
+     "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+     "anchor": "entries[combinationId=combo_60].contradictions",
+     "summary": "T1 p.88 Dần placement recorded, not corrected."
+    }
+   ],
+   "remainingQuestion": "Another T1 printing or the page image to see whether the Dần reading is stable.",
+   "nextAction": "Do not correct; HQ-04, now part of HW-09.",
+   "owner": "human"
+  }
+ ],
+ "postBaselineMainChanges": {
+  "note": "While wave 2 ran, origin/main advanced from dee49e0 to cb499ce (merged by others; not part of this wave). The wave-2 branch is now based on 81ac167, whose tree equals cb499ce. Changes relevant to this register are recorded here and on the affected gaps; they are attributed to their own packets, not to wave 2.",
+  "changes": [
+   {
+    "packet": "docs/knowledge/research/knowledge-first-batch-37/",
+    "effect": "Records KRB37-DIEN-TRACH-THAT-SAT and KRB37-TAT-ACH-THAM-LANG (CONTEXT_MAPPED from own-star Q&A clauses). Canonical index 185 → 187 records, 165 → 167/168 contextual; Thất Sát × Tài Bạch remains LOCATOR_ONLY.",
+    "gaps": [
+     "FKA-MAJ-002",
+     "FKA-MAJ-003"
+    ]
+   },
+   {
+    "packet": "docs/engineering/quality/FORMATION_REMEDIATION.md (PR #86)",
+    "effect": "Codex processed PR #83 handoff H-02, H-03, H-04 (combo_56/62 catalog descriptions corrected), H-05 (Tả Phụ alias) and H-09; H-01 NEEDS_HUMAN_APPROVAL; H-06 NEEDS_SOURCE_REVIEW. Additive docs/knowledge/formation-engineering-integration.json.",
+    "gaps": [
+     "FKA-FOR-PAGE",
+     "FKA-MET-001",
+     "FKA-FOR-56",
+     "FKA-FOR-62",
+     "FKA-SRC-002",
+     "FKA-SRC-003",
+     "FKA-TMP-005"
+    ]
+   },
+   {
+    "packet": "docs/engineering/quality/RESEARCH_CI_HARDENING.md (PR #85)",
+    "effect": "New research packets with JSON/MJS now require a root validate*.mjs and *.test.mjs; audit-integrity.mjs checks the PR #83 register. Wave 2 has no validator (instruction: research does not implement validators) — Codex handoff H-C1.",
+    "gaps": []
+   }
+  ]
+ },
+ "pr83CorrectionsNote": "16 entries: 14 substantive corrections; the FKA-SUP-003 and FKA-MAJ-001…003 entries are recorded confirmations (\"not a correction of substance\" / \"no correction\")."
+}

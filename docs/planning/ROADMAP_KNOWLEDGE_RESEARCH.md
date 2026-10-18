@@ -370,3 +370,10 @@ Recommend [future verified Vietnamese comparison](../knowledge/research/knowledg
 Canonical union 167/168 is based on the unchanged record contract: Sát/Điền is a **joint 田宅、父母 QA context**, and Tham/Tật is the exact conditional QA clause. The immutable Juan2 classifications remain missing-own-entry/cohost-limited for all three original targets. No missing passage was rewritten. See [metric contract](../knowledge/research/knowledge-first-batch-37/COVERAGE_CONTRACT.md).
 
 Only Sát/Tài remains locator-only. Next exact research task: obtain an identifiable readable 七殺/財帛 governing passage with all cohost, branch/brightness, supporting/adverse and terminal qualifications. Do not reassign Vi/Vũ/Liêm cohost outcomes to Sát. Use the recorded acquisition routes only in a permitted environment; no unchanged denied retry or unfinished Claude intake. The two QA contexts still lack accepted predicate semantics and independent reachable fixture designs; formal review and engineering require separate authorization. Read [acceptance/action matrix](../knowledge/research/knowledge-first-batch-37/TARGET_ACCEPTANCE.md) and [handoff](../knowledge/research/knowledge-first-batch-37/HANDOFF.md).
+
+## Research — Knowledge wave 2
+
+[Packet](../knowledge/research/knowledge-wave-2/README.md): the Ming print (NAJ 子060-0001) was mapped by chapter and partly read by AI. Its 定富貴貧賤一十四等訣 has named 格 absent from the Qing transcription (e.g. 甲第登庸格, 夾貴/夾敗格, 日月並明格). All 63 formations were reassessed. Results:
+- Formation discrepancies, supporting-star foundations, brightness, Tứ Hóa and temporal matrices go to [Codex](../knowledge/research/knowledge-wave-2/CODEX_ENGINEERING_HANDOFF.md).
+- New paleography tasks go to [human review](../knowledge/research/knowledge-wave-2/HUMAN_REVIEW_QUEUE_DELTA.md).
+- No disposition, claim, index or runtime change; 0 Source Review candidates are eligible.
