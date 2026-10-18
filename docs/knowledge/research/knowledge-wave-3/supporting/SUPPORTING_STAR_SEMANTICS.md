@@ -19,7 +19,7 @@ Data: [SUPPORTING_STAR_SEMANTICS.json](SUPPORTING_STAR_SEMANTICS.json). This is 
 
 1. **There is a 全書 placement chapter for supporting stars, and wave 2 did not apply it.** Its scope differs by star:
    - **Ming and Qing both (W1 K, AI; WS2):** 天空/地劫, 火鈴 start branches, 截路空亡, 旬中空亡, the 羊陀 rule, and the 天傷/天使 verse.
-   - **Qing WS2 only:** 昌曲, 輔弼, 魁鉞, 天馬, the 祿存 stem list (the Ming text has one example, 癸), the fixed 天傷 = 奴僕 sentence, the 博士 ring, 天刑/天姚, 龍池/鳳閣, 台輔/封誥, 長生, 紅鸞/天喜, and the flowing-year stars. The Ming verses at frames 75, 78 and 79 are untranscribed (HW3-B-01, HW3-B-03).
+   - **Qing WS2 only:** 昌曲, 輔弼, 魁鉞, 天馬, the 祿存 stem list (the Ming text has one example, 癸), the fixed 天傷 = 奴僕 sentence, the 博士 ring, 天刑/天姚, 龍池/鳳閣, 台輔/封誥, 長生, 紅鸞/天喜. The Ming verses at frames 75 and 78 are untranscribed (HW3-B-01, HW3-B-03). The flowing-year stars (喪門 group, 斗君, 天德/月德) and the natal 解神 are Qing WS2 + Ming frame 79, read by Agent C (AI; `temporal/w1_juan3_f79_C.txt`).
    - Wave-2 statements that no 全書 rule exists for 天空/地劫, 火鈴, 昌曲, 魁鉞 and 旬空 are superseded (dossier §2 tables; collation §空; inventory §4). For 昌曲 and 魁鉞 the replacement evidence is Qing-only. The wave-2 files are not edited.
    - The natal placements checked give the runtime position, with these exceptions:
      - WS2 L52 prints the 丙丁 魁鉞 pair as 亥/戌 (see item 7);
@@ -120,7 +120,7 @@ Data: [SUPPORTING_STAR_SEMANTICS.json](SUPPORTING_STAR_SEMANTICS.json). This is 
 - **Exclusions:** 輔弼夾帝 cancels the 桃花犯主 (紫微 + 貪狼) verdict (W1 w1_dingju_C.txt:100 (AI) 「得輔弼夾帝貪狼受制則不拘此論」)
 - **Major-star interactions:** 紫微 (拱主, 慶會, 夾帝); 紫府 (WS3:303 紫府得辅弼同垣); 貪狼 via 紫微 (C:100)
 - **School variation:** Tứ Hóa host for 壬 化科: T1/iztro/runtime 左輔; Ming and Qing 全書 read 府 (天府). See TU_HOA_VARIANT_MATRIX.; Name spelling Tả Phù/Tả Phụ (PR #86 handled).
-- **Unresolved:** Ming placement verse (frame 75) not transcribed (HW3-B-01).; 左右夾命 month list W1 九月十一月 vs WS3 四七十一月 (wave-2 inventory note).; 左右同宮 month list W1 vs WS3 (HW3-B-09).
+- **Unresolved:** Ming placement verse (frame 75) not transcribed (HW3-B-01).; 左右夾命 month list W1 九月十一月 vs WS3 四七十一月 (wave-2 inventory note).; 左右同宮 month list W1 vs WS3 (HW3-B-05).
 - **Wave-2 reference:** docs/knowledge/research/knowledge-wave-2/SUPPORTING_STAR_INVENTORY.md §2 row 左輔, §4
 
 ### 右弼 — Hữu Bật (`youbi`)

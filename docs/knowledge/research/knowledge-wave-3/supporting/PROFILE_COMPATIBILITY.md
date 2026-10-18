@@ -30,7 +30,7 @@ V1 depends on other sources and is cited only where it adds a rule.
 
 ## 2. Knobs
 
-| # | Knob | 全書 value | 全書 witness scope | T1 | iztro (modern) | Runtime | Status | Consequence | Sources | Dependent agent |
+| # | Knob | 全書-family value (read with scope) | Witness scope | T1 | iztro (modern) | Runtime | Status | Consequence | Sources | Dependent agent |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 文昌/文曲 placement (hour) | 戌 逆 / 辰 順 | QING_WS2_ONLY | same | same | same | SHARED | none | WS2 L38 「子时戌上起文昌」; IZM fortune/modern-minor/review-context.txt:2503 「戌上逆時覓文昌」 |  |
 | 2 | 左輔/右弼 placement (month) | 辰 順 / 戌 逆 | QING_WS2_ONLY | same | same | same | SHARED | none | WS2 L46 「左辅正月起于辰」 |  |
@@ -48,10 +48,10 @@ V1 depends on other sources and is cited only where it adds a rule.
 | 14 | 長生 ring direction | 男命順, 女命逆 (by sex only; WS2) | QING_WS2_ONLY | dương nam/âm nữ thuận | 陽男陰女順 | isThuan (= T1) | CONFLICT | Differs for âm nam (WS2 順, runtime 逆) and âm nữ (WS2 逆, runtime 順): half of all charts get a mirrored ring. Ming frame 78 not transcribed (HW3-B-03). Not used by any formation in the catalog (inventory: none). | WS2 L130 「男命顺数、女命逆数」; T1 L296 (p.10) 「Sau khi an Tràng Sinh dương nam, âm nữ, theo chiều thuận」; IZM fortune/modern-minor/review-context.txt:2623 「陽男陰女順行」; RT engine/tuviRules.mjs:135 「isThuan ? tsStart[cucId] + i」 |  |
 | 15 | 博士 ring direction | 陽男陰女順 (WS2) | QING_WS2_ONLY | same | same | same | SHARED | none | WS2 L102 「阳男阴女顺推轮」 |  |
 | 16 | 台輔/封誥 | 午 / 寅 起子, both 順 by hour | QING_WS2_ONLY | same (two equivalent methods) | 封誥 逆 (doc) | = Văn Khúc ± 2 (順) | CONFLICT | iztro doc is the outlier for 封誥. | WS2 L128 「由寅起宫子顺数至本生时安之」; IZM fortune/modern-minor/review-context.txt:2537 「封誥寅宮起子逆到時」 |  |
-| 17 | 天刑/天姚, 龍池/鳳閣, 紅鸞/天喜, 天哭/天虛, 三台/八座, 解神 | stated | QING_WS2_ONLY | same | same | same | SHARED | none found | WS2 L109 「天刑星从酉上起正月」; WS2 L155 「解神从戌上起子，逆数至当生年太岁上是也」 |  |
-| 18 | 喪門/白虎/吊客/官符 | offsets from the 流年 太歲 | QING_WS2_ONLY | natal Thái Tuế ring | 流年歲前十二神 (different ring) | natal ring | TEMPORAL_KEYING | A 全書 reading of these four is a 流年 reading; a natal runtime position does not satisfy it. | WS2 L141 「流年太岁前二位是丧门」 | C |
-| 19 | 斗君 | from the 流年 太歲 palace | QING_WS2_ONLY | from the (natal) Thái Tuế palace | — | natal Thái Tuế | TEMPORAL_KEYING | see wave-2 H-TM2 | WS2 L147 「于流年太岁宫起正月逆至本生月」; T1 L521 (p.16) 「Bắt đầu từ cung đã an Thái Tuế kể là tháng Giêng」 | C |
-| 20 | 天德/月德 | 流年 (月德 from 子) | QING_WS2_ONLY | — | — | natal by year branch (Dậu / Tỵ start) | TEMPORAL_KEYING | Already handled by the 2026-10-14 fortune decisions (nguyet-duc-decision.json, thien-duc-convention-decision.json); not repeated. | WS2 L153 「月德星从子上起子，顺数至流年太岁上是也」 | C |
+| 17 | 天刑/天姚, 龍池/鳳閣, 紅鸞/天喜, 天哭/天虛, 三台/八座, 解神 | stated | MIXED (解神 and the end of the 紅鸞天喜 verse: QING_WS2 + MING_W1_AI (AI, temporal/w1_juan3_f79_C.txt); the others QING_WS2_ONLY) | same | same | same | SHARED | none found | WS2 L109 「天刑星从酉上起正月」; WS2 L155 「解神从戌上起子，逆数至当生年太岁上是也」 |  |
+| 18 | 喪門/白虎/吊客/官符 | offsets from the 流年 太歲 | QING_WS2 + MING_W1_AI (AI, temporal/w1_juan3_f79_C.txt) | natal Thái Tuế ring | 流年歲前十二神 (different ring) | natal ring | TEMPORAL_KEYING | A 全書 reading of these four is a 流年 reading; a natal runtime position does not satisfy it. | WS2 L141 「流年太岁前二位是丧门」; W1 temporal/w1_juan3_f79_C.txt:11 (AI) 「流年太歲前二位是喪門」 | C |
+| 19 | 斗君 | from the 流年 太歲 palace | QING_WS2 + MING_W1_AI (AI, temporal/w1_juan3_f79_C.txt) | from the (natal) Thái Tuế palace | — | natal Thái Tuế | TEMPORAL_KEYING | see wave-2 H-TM2 | WS2 L147 「于流年太岁宫起正月逆至本生月」; W1 temporal/w1_juan3_f79_C.txt:16 (AI) 「於流年太歲宮起正月逆至本生月」; T1 L521 (p.16) 「Bắt đầu từ cung đã an Thái Tuế kể là tháng Giêng」 | C |
+| 20 | 天德/月德 | 流年 (天德 from 酉, 月德 from 子, counted to the flowing-year 太歲) | QING_WS2 + MING_W1_AI (AI, temporal/w1_juan3_f79_C.txt) | — | — | both: natal stars by birth-year branch (tuviRules.mjs:237–238; Thiên Đức from Dậu, Nguyệt Đức from Tỵ) AND an annual branch placement by the viewed year (timeEngine.js:37–38 via thienDuc.js:43–49; Thiên Đức from Dậu, Nguyệt Đức from Tí = the 全書 rule; interpretation blocked) | TEMPORAL_KEYING | The runtime annual placement follows the 全書 rule (2026-10-14 fortune decisions; not repeated). The natal Nguyệt Đức (Tỵ start) differs from the 全書 月德 start (子) and is a Vietnamese natal convention; a 全書 reading is satisfied only by the annual placement. | WS2 L153 「月德星从子上起子，顺数至流年太岁上是也」; W1 temporal/w1_juan3_f79_C.txt:25 (AI) 「月德星從子上起子順數至流年太歲上是也」; RT engine/tuviRules.mjs:237 「addGood(fixChi(6 + chiYearIndex - 1), "Nguyệt Đức")」 | C |
 | 21 | Tứ Hóa table | Ming: 庚 科同 忌相, 壬 科府; Qing: 壬 科府 | QUANSHU_MING_AND_QING (they differ at 庚) | 辛 權 Lương (text layer) | = runtime | iztro default | CONFLICT | see TU_HOA_VARIANT_MATRIX.json (4 cells) |  | C |
 | 22 | Brightness (14 majors) | Ming chart, Ming verse tables, Qing chart, Qing lists (disagree among themselves) | QUANSHU_MING_AND_QING (they differ) | §3 | — | = T1 §3 | CONFLICT | RT inherits 16 hard conflicts with the Qing chart; see BRIGHTNESS_PROVENANCE.json. |  |  |
 | 23 | 祿馬交馳 geometry | 同宮 (W1 note; WS1) | QUANSHU_MING_AND_QING (W1 C:86 note; WS1:419) | xung chiếu (đồng cung = Chiết Tiễn Mã) | — | see formulaV1 combo_19 | CONFLICT | combo_19 (Agent A). | W1 w1_dingju_C.txt:86 (AI) 「謂之祿馬交馳」; T1 L1347 (p.42) 「Lộc, Mã giao trì」 | A |
@@ -66,7 +66,7 @@ V1 depends on other sources and is cited only where it adds a rule.
 - Khôi/Việt 庚: Qing WS2 = iztro, not T1 (Ming unread). Hỏa/Linh 亥卯未 start: Ming + Qing = iztro, not the T1 text layer. Khôi/Việt 丙丁: T1 = iztro, not WS2 as printed.
 - Hỏa/Linh direction, Tràng Sinh direction: T1 (= iztro for Tràng Sinh).
 - Thiên Không (year), Địa Không name, Tam Không usage: T1/iztro.
-- Natal Thái Tuế ring, Đẩu Quân, Thiên Đức/Nguyệt Đức: Vietnamese natal convention; the 全書 keys them to 流年.
+- Natal Thái Tuế ring and Đẩu Quân: Vietnamese natal convention; the 全書 keys them to 流年. Thiên Đức/Nguyệt Đức: placed both natally (tuviRules.mjs:237–238, Nguyệt Đức from Tỵ) and by the viewed year (timeEngine.js:37–38, thienDuc.js:43–49, Nguyệt Đức from Tí = the 全書 rule; interpretation blocked).
 
 ## 4. Mixing rules (proposal)
 

@@ -97,13 +97,13 @@ Research only. No application code, runtime data, catalog, formula, index, claim
 
 **Agent C (temporal and Source Review):**
 - Only natal Tứ Hóa is classical. 流祿/流羊/流陀 is a 祿存 transform, not 四化.
-- The 全書 keys the 喪門 group, 斗君 and 天德/月德 to the flowing year; WS2 is the only witness, because the Ming frame 79 is untranscribed.
+- The 全書 keys the 喪門 group, 斗君 and 天德/月德 to the flowing year (Qing WS2 L139–155 + Ming frame 79, AI, `temporal/w1_juan3_f79_C.txt`). The runtime places 天德/月德 both natally (tuviRules.mjs:237–238) and by the viewed year (timeEngine.js:37–38; thienDuc.js:43–49); only the annual placement follows the 全書 rule.
 - Limit clauses: G:44, WS2 L96/WS3:107 (傷使夾), WS3:546, E:162.
 - Source Review inputs: HW3-B-02, HW3-B-06, HW3-B-12 and HW-01.
 
 ## Open questions
 
-- The Ming placement verses at frames 75, 78 and 79 (HW3-B-01, HW3-B-03).
+- The Ming placement verses at frames 75 and 78 (HW3-B-01, HW3-B-03).
 - Which of 寅/午 is 魁 for 辛.
 - The 全書 Hỏa/Linh counting direction.
 - The meaning of 魁鉞同行 and of 卯酉劫空臨.
