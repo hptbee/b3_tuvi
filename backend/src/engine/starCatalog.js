@@ -1,28 +1,16 @@
 import { STAR_COLORS } from './constants.js';
 import { cleanStarName, brightnessOf } from './starNames.js';
+import legacyStars from '../data/meanings/legacy-stars.v1.json' with { type: 'json' };
 
 /**
- * Ngũ hành chỉ lấy từ seed trong migrate.js khi trường element có giá trị.
+ * Ngũ hành chỉ lấy từ nội dung seed legacy (src/data/meanings/legacy-stars.v1.json) khi trường element có giá trị.
  * Sao không có trong seed, hoặc element rỗng, để null — không suy từ màu UI.
  */
-const SEEDED_ELEMENT = {
-    'Tử Vi': 'Thổ',
-    'Thiên Cơ': 'Mộc',
-    'Thái Dương': 'Hỏa',
-    'Thái Âm': 'Thủy',
-    'Vũ Khúc': 'Kim',
-    'Thiên Đồng': 'Thủy',
-    'Thiên Phủ': 'Thổ',
-    'Liêm Trinh': 'Hỏa',
-    'Tham Lang': 'Mộc',
-    'Cự Môn': 'Thủy',
-    'Thiên Tướng': 'Thủy',
-    'Thiên Lương': 'Thổ',
-    'Thất Sát': 'Kim',
-    'Phá Quân': 'Thủy',
-    'Lộc Tồn': 'Thổ'
-};
+const SEEDED_ELEMENT = Object.freeze(Object.fromEntries(
+    legacyStars.stars.filter((star) => star.element).map((star) => [star.name, star.element])
+));
 
+/** Nhóm của catalog (khác từ vựng cột legacy group_name: Hóa là 'tu_hoa' ở đây, 'hoa_tinh' trong seed). */
 const SEEDED_GROUP = {
     'Tử Vi': 'chinh_tinh',
     'Thiên Cơ': 'chinh_tinh',

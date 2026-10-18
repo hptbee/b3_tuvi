@@ -1,6 +1,15 @@
 import express from 'express';
 import { findPalaceByName, findStarByName } from '../db/repositories.js';
 import { logSafeError } from '../http/safeErrorLog.js';
+import { listFunctionPalaces } from '../engine/palaceCatalog.js';
+
+/** Quy tắc tra cứu cũ: viết hoa chữ đầu, phần còn lại viết thường ("PHỤ MẪU" → "Phụ mẫu"). */
+function legacyCapitalize(text) {
+    return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+}
+
+// "Phụ mẫu" → "Phụ Mẫu" (khóa palace_meanings), suy ra từ palaceCatalog thay cho bảng viết tay.
+const STAR_PALACE_KEY = new Map(listFunctionPalaces().map((p) => [legacyCapitalize(p.canonicalName), p.canonicalName]));
 
 const router = express.Router();
 
@@ -22,30 +31,12 @@ router.get('/star/:name', async (req, res) => {
             return res.json({ text: `Chưa có dữ liệu hồ sơ cho sao ${cleanName}.` });
         }
 
-        // Chuẩn hóa tên cung để tra cứu trong Map
-        let mainCung = cungName.includes('/') ? cungName.split('/')[0].trim() : cungName;
-        // Chuyển về Capitalize (Ví dụ: "mệnh" -> "Mệnh", "PHỤ MẪU" -> "Phụ mẫu")
-        mainCung = mainCung.charAt(0).toUpperCase() + mainCung.slice(1).toLowerCase();
-        
-        // Đặc biệt cho Phụ mẫu, Phúc đức... (có dấu cách)
-        // Lưu ý: Dữ liệu seed dùng: "Mệnh", "Phụ Mẫu", "Phúc Đức", "Điền Trạch", "Quan Lộc", "Nô Bộc", "Thiên Di", "Tật Ách", "Tài Bạch", "Tử Tức", "Phu Thê", "Huynh Đệ"
-        const palaceMapping = {
-            'Phụ mẫu': 'Phụ Mẫu',
-            'Phúc đức': 'Phúc Đức',
-            'Điền trạch': 'Điền Trạch',
-            'Quan lộc': 'Quan Lộc',
-            'Nô bộc': 'Nô Bộc',
-            'Thiên di': 'Thiên Di',
-            'Tật ách': 'Tật Ách',
-            'Tài bạch': 'Tài Bạch',
-            'Tử tức': 'Tử Tức',
-            'Phu thê': 'Phu Thê',
-            'Huynh đệ': 'Huynh Đệ'
-        };
-        const searchKey = palaceMapping[mainCung] || mainCung;
+        // Chuẩn hóa tên cung ("Mệnh / Thân" lấy phần đầu) rồi map về khóa palace_meanings legacy.
+        const mainCung = legacyCapitalize(cungName.includes('/') ? cungName.split('/')[0].trim() : cungName);
+        const searchKey = STAR_PALACE_KEY.get(mainCung) || mainCung;
 
         const palaceMeanings = doc.palace_meanings || {};
-        const specific = palaceMeanings[searchKey];
+        const specific = Object.hasOwn(palaceMeanings, searchKey) ? palaceMeanings[searchKey] : undefined;
 
         if (specific) {
             return res.json({ text: specific });

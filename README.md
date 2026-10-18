@@ -117,7 +117,8 @@ npm run db:seed --prefix backend
 npm run db:combinations --prefix backend
 ```
 
-- `db:seed`: upsert dữ liệu ý nghĩa sao và cung; cần cho thao tác tra cứu trên lá số.
+- `db:seed`: upsert dữ liệu ý nghĩa sao và cung (nội dung legacy trong `backend/src/data/meanings/`); idempotent, một transaction, không xóa dòng nào; cần cho thao tác tra cứu trên lá số.
+- `knowledge:project` / `knowledge:project:check`: dựng hoặc kiểm tra projection nghiên cứu (research-only, không ghi SQLite); xem [docs/engineering/KNOWLEDGE_PROJECTION_CONTRACT.md](docs/engineering/KNOWLEDGE_PROJECTION_CONTRACT.md).
 - `db:combinations`: upsert bản catalog vào SQLite; API cách cục vẫn đọc JSON và không phụ thuộc bước seed này.
 - SQLite mặc định: `backend/data/tuvi.sqlite`. Không xóa hoặc ghi đè file của người dùng; sao lưu trước khi thay đổi schema hoặc dữ liệu đang sử dụng.
 
