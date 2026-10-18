@@ -229,3 +229,7 @@ A batch is complete when its question and searched corpus are bounded, retained 
 This file owns the active research strategy, priorities, statuses and quality definitions. [sources.json](../knowledge/sources.json) owns registered identities; topic packets own collected evidence and comparative results; existing decisions own exact source verdicts; current bindings own executable scope; release permissions remain separately governed. [Documentation navigation](../README.md) and the [canonical map](../engineering/meta/CANONICAL_SOURCES.md) point here.
 
 [Master Plan V2](AUTODEV_MASTER_PLAN_V2.md) retains engineering history/backlog, and [Sprint 9–14](ROADMAP_SPRINT_9_14.md) retains the previous conditional engineering sequence. They do not schedule new features ahead of this research phase. A future explicitly requested engineering task may reuse AutoDev and its normal readiness/testing/review gates, naming the exact research evidence it consumes; this roadmap does not authorize that transition or change the previous invocation's budget.
+
+## Knowledge-First Batch 13 checkpoint
+
+[Source identity/conflict audit](../knowledge/research/knowledge-first-batch-13/README.md) preserves85records/65contextual cells and18open dispositions. NDL SRU blocked before origin; no new original edition or independent witness. Continue bounded standalone contexts in Batch14; no source approval or runtime changes.

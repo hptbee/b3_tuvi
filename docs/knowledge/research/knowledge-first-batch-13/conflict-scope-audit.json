@@ -1,0 +1,147 @@
+{
+  "scope": "Traceable negative/conditional findings, not new interpretation records or resolved disputes",
+  "cases": [
+    {
+      "question": "Vi–Phá / Huynh",
+      "primary": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 554,
+        "endLine": 554,
+        "sha256": "fe1d0cd0683232fa5ab9bf3cfd9e81608314f94f9195e673bce0622ee8183e5a",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "counterpart": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 567,
+        "endLine": 567,
+        "sha256": "ef78da41dcc198d1b3b233a3253a2d94a684016b3c44b35834a9c2212fb273ef",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "finding": "Vi host gives three with Phá; Phá host gives two with Vi. Host direction, grouping and complete sibling preamble matter. Do not average or assert a universal count.",
+      "historicalQuestion": "B8D15",
+      "resolution": "OPEN"
+    },
+    {
+      "question": "Vi–Phá / Điền",
+      "primary": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 766,
+        "endLine": 766,
+        "sha256": "eecb46d1daf90b16dcd165e50cd7a4223b97592643c3c7c443f94c0a9ef64701",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "counterpart": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 779,
+        "endLine": 779,
+        "sha256": "53778b07e3161973d4a3c0a2c8d7abdf909c1131925bdd90077ffada7e9a2d83",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "finding": "退祖 in Vi entry versus 見成家業 in Phá entry opening 子午. Branch scope over later cohosts is not accepted; conditional compatibility is a hypothesis, not resolution.",
+      "historicalQuestion": "B8D16",
+      "resolution": "OPEN"
+    },
+    {
+      "question": "Vi–Phá / Phúc",
+      "primary": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 790,
+        "endLine": 790,
+        "sha256": "b8baa51cf0b10f4f8afe12ddfa4c88cf81567fe795e28c6a6332427fffaf1ef4",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "counterpart": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 805,
+        "endLine": 805,
+        "sha256": "2130af8b897c398e3e73e302fc46ae46e80082f57b27c1aa1e5720f21a513d2f",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "finding": "不安 versus 安樂, different host entries; Vi adverse list 羊陀鈴空劫 has no 火. No invented priority, negation or shared full-six roster.",
+      "historicalQuestion": "B8D17",
+      "resolution": "OPEN"
+    },
+    {
+      "question": "Âm / Mùi",
+      "primary": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 257,
+        "endLine": 257,
+        "sha256": "839857663ad0cc2924910dfbb7dff4d8bb0475d78264ad7447184106b3696bb4",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "counterpart": {
+        "path": "docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt",
+        "startLine": 5,
+        "endLine": 5,
+        "sha256": "46f29ed057308c743c9e9ef3b6b038036b78548b6b3e441254570d859060a8ec",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "finding": "利益 at Q257 versus 陷 in Q&A133 (retained Batch10 excerpt). Preserve both terms without normalizing an approved brightness table.",
+      "historicalQuestion": "B10D18",
+      "resolution": "OPEN"
+    },
+    {
+      "question": "Cơ / Quan",
+      "primary": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 739,
+        "endLine": 739,
+        "sha256": "a6a9db731e2c666e49c900c3fe519839a4b04b62e62ea886361388dfb824599c",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "counterpart": {
+        "path": "docs/knowledge/research/knowledge-first-batch-6/scan-collation.json",
+        "startLine": 230,
+        "endLine": 239,
+        "sha256": "f77fa4e10b47c860d7b2e974c19c5ebf0cad8cea51e6f549b5214370baba3999",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "finding": "良巨 remains the exact text; 巨 is not thereby a Cự cohost. 見羊陀火鈴方宜 and preceding scope remain unresolved; no emendation to another edition.",
+      "historicalQuestion": "B4D09",
+      "resolution": "OPEN",
+      "comparisonLimitation": "Retained Batch6 S147 manual transcript only, no fresh image or print authentication; reads 為良不見...; analyst segmentation not diplomatic punctuation."
+    },
+    {
+      "question": "Cơ–Lương / Tử",
+      "primary": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 607,
+        "endLine": 607,
+        "sha256": "154ae025fe5e5786f98436d55eaca65ce366894fb9bcdff41b224eab4f1fc04f",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "counterpart": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 150,
+        "endLine": 152,
+        "sha256": "09ed1d79003734a7933f6a5c6f29d24aa81d216444edf89beaab24926d1ceea1",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "finding": "Read complete Tử preamble601–604 and selected entry; compare B5D12 natal branch scope, not interchangeable palace contexts.",
+      "historicalQuestion": "B5D12",
+      "resolution": "OPEN"
+    },
+    {
+      "question": "Phủ / Nô",
+      "primary": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 719,
+        "endLine": 719,
+        "sha256": "a754bb26697ff472606b10078d644c4f4803e6ff752a68b27d9c9897bddb2e46",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "counterpart": {
+        "path": "docs/knowledge/research/knowledge-first-batch-6/scan-collation.json",
+        "startLine": 242,
+        "endLine": 250,
+        "sha256": "e43ea3da251eaf8cc9a60df27caf3546446aa8113db61a25d43184d1742698dd",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "finding": "Q719天家 versus retained S145 助主衛家; this is same-family textual collation, not another Vietnamese author. The incipit difference is already observed; full later qualifiers, edition identity and gloss remain unresolved.",
+      "historicalQuestion": "Historical Phủ/Nô P1 terminology follow-up",
+      "resolution": "OPEN",
+      "comparisonLimitation": "Retained Batch6 S145 bounded incipit/manual visual note, no fresh full scan; not Hàm Số or an independently authored family."
+    }
+  ]
+}
