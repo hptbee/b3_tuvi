@@ -5,6 +5,7 @@
  *  - một adapter mới cho định dạng của nó được thêm ở đây kèm test.
  */
 import { ingestCanonicalIndex, ingestClaimsRegistry } from './adapters.js';
+import { ingestWave3Formation, WAVE3_FILES } from './wave3Formation.js';
 
 export const PACKET_REGISTRY = Object.freeze([
     Object.freeze({
@@ -21,6 +22,13 @@ export const PACKET_REGISTRY = Object.freeze([
         entry: 'docs/knowledge/interpretation-claims.json',
         ingest: ingestClaimsRegistry
     })
+]);
+
+/** Opt-in V2: exactly one new adapter; V1's registry remains unchanged. */
+export const PACKET_REGISTRY_V2 = Object.freeze([
+    ...PACKET_REGISTRY,
+    Object.freeze({ packetType: 'wave3-formation-evidence', version: 1,
+        category: 'structured_supplementary_evidence', entry: WAVE3_FILES[0], ingest: ingestWave3Formation })
 ]);
 
 /**

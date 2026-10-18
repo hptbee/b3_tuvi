@@ -6,9 +6,11 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
+import { assertFormationEvidence } from './wave3Formation.js';
 import { evaluateClaimRelease, evaluateRecordRelease } from './releasePolicy.js';
 
 export const PROJECTION_FORMAT = 'b3.research-projection/1';
+export const PROJECTION_FORMAT_V2 = 'b3.research-projection/2';
 
 /** Sắp khóa object đệ quy để cùng nội dung luôn cho cùng chuỗi JSON. */
 export function canonicalize(value) {
@@ -68,7 +70,17 @@ export function serializeProjection(projection) {
 export function validateProjection(projection) {
     const errors = [];
     if (!projection || typeof projection !== 'object') return { ok: false, errors: ['projection must be an object'] };
-    if (projection.formatVersion !== PROJECTION_FORMAT) errors.push(`unsupported formatVersion ${JSON.stringify(projection.formatVersion)}`);
+    if (![PROJECTION_FORMAT, PROJECTION_FORMAT_V2].includes(projection.formatVersion)) errors.push(`unsupported formatVersion ${JSON.stringify(projection.formatVersion)}`);
+    if (projection.formatVersion === PROJECTION_FORMAT_V2) {
+        try {
+            const evidence = assertFormationEvidence(projection.formationEvidence);
+            if (!isDeepStrictEqual(projection.inputs?.formationEvidence, evidence.inputs.map(({ path, sha256 }) => ({ path, sha256 })))) errors.push('formation input manifest mismatch');
+            const packets = projection.packets?.ingested?.filter(packet => packet.packetType === 'wave3-formation-evidence');
+            if (packets?.length !== 1 || packets[0].version !== 1 || packets[0].entry !== evidence.inputs[0].path) errors.push('formation adapter registry mismatch');
+        } catch (error) { errors.push(`invalid formation evidence: ${error.message}`); }
+    } else if (Object.hasOwn(projection, 'formationEvidence') || Object.hasOwn(projection.inputs || {}, 'formationEvidence')) {
+        errors.push('formation evidence requires V2');
+    }
     if (projection.usage !== 'research_only') errors.push('usage must be research_only');
     if (projection.publicApiExposure !== 'none') errors.push('publicApiExposure must be none');
     if (typeof projection.contentDigest !== 'string' || projection.contentDigest !== digestOf(projection)) errors.push('contentDigest mismatch');
