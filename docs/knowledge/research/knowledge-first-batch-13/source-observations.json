@@ -1,0 +1,19 @@
+{
+  "batchNumber": 13,
+  "newExternalRequests": 1,
+  "catalogueAttempt": {
+    "route": "NDL SRU searchRetrieve, alternative to previously blocked HTML/OpenSearch",
+    "url": "https://ndlsearch.ndl.go.jp/api/sru?operation=searchRetrieve&version=1.2&query=title%3D%22%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8%22&maximumRecords=5&recordSchema=dc",
+    "question": "Find catalogue identifiers to follow up 子60–1 / 15856; title query is not a shelfmark match",
+    "attemptedAt": "2026-10-18T02:01:22.665640+00:00",
+    "originHttpStatus": null,
+    "bodyObserved": false,
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+    "meaning": "No origin catalogue response; not proof of absent record or edition identity"
+  },
+  "newIndependentAuthoredWitnesses": 0,
+  "newlyAuthenticatedEditions": 0,
+  "freshInspection": "Pinned QA HTML metadata/header, exact disputed retained Juan2 and Q&A contexts, B1 acquisition/dependency evidence; no new modern original acquired.",
+  "rights": "No modern book or HTML body added; existing retained classical line/hash references and original notes only.",
+  "noRetry": "No repeats of Archives DAS, OpenLibrary, Wang or Hàm Số denied URLs. NDL SRU is a different catalogue protocol, attempted once; do not retry absent changed access."
+}

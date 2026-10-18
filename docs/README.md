@@ -92,3 +92,25 @@ npm run docs:links:test
 ```
 
 Details: [DOC_LINK_CHECKER.md](engineering/DOC_LINK_CHECKER.md). CI runs tests + link scan on every push and pull request.
+
+## Knowledge-First Batch 13 checkpoint
+
+[Source identity/conflict audit](knowledge/research/knowledge-first-batch-13/README.md) preserves85records/65contextual cells and18open dispositions. NDL SRU blocked before origin; no new original edition or independent witness. Continue bounded standalone contexts in Batch14; no source approval or runtime changes.
+
+## Knowledge-First Batch 14 checkpoint
+
+[Deep Vũ/Liêm/Tham/Cự Điền–Phúc research](knowledge/research/knowledge-first-batch-14/README.md): eight new standalone contexts,93records/73contextual/95locator-only. Full continuations, source ambiguities and terminal clauses retained; eight same-family comparisons, no new independent author.18open/0resolved; no approval or activation.
+
+## Knowledge-First Batch 15 checkpoint
+
+[Tướng/Sát/Phá complete contexts](knowledge/research/knowledge-first-batch-15/README.md): six new standalone contexts,99records/79contextual/89locator-only. Sát uses Nô and Phúc; no invented Sát/Điền or Sát/Tài standalone. Terminal gender claim retained as unverified historical text, no personal inference.18open/0resolved; all new comparisons same-family, no source approval.
+
+## Knowledge-First Batch 16 checkpoint
+
+[Modifier/relation/exception analysis](knowledge/research/knowledge-first-batch-16/README.md):20bounded documentation matrix topics and semantic audit, zero new indexed records.99records/79contextual/89locator-only unchanged. Distinguishes named/generic operands, host/beneficiary, missing relations, natal/temporal layers and terminal exclusions. No scoring, runtime rules or approval.
+
+## Knowledge-First Batch 17 — consolidated current checkpoint
+
+[Final maturity, readiness and next roadmap](knowledge/research/knowledge-first-batch-17/README.md): 99 records (92 star/palace and 7 non-cell), 79/168 contextual cells (47.02%), and 89 locator-only cells. The 41 historically authored-compared cells include partial and disputed scopes. All 18 dispositions remain open; none is resolved with evidence. No new independent author or original edition was authenticated.
+
+All 168 cells have a non-exclusive research-depth assessment. The 20 methodology topics are documentation, not approved rules. Source-review preparation remains **NO_ELIGIBLE_CANDIDATE**: all 99 research records have source review unexecuted, while the separate 14 internal claims remain publicly withheld. Continue targeted source, glossary and independent exact-context research; formal review requires its actual entry criteria, and an engineering pilot requires separate authorization. No AutoDev, merge, deployment or runtime/public-gate change.
