@@ -241,3 +241,7 @@ This file owns the active research strategy, priorities, statuses and quality de
 ## Knowledge-First Batch 15 checkpoint
 
 [Tướng/Sát/Phá complete contexts](../knowledge/research/knowledge-first-batch-15/README.md): six new standalone contexts,99records/79contextual/89locator-only. Sát uses Nô and Phúc; no invented Sát/Điền or Sát/Tài standalone. Terminal gender claim retained as unverified historical text, no personal inference.18open/0resolved; all new comparisons same-family, no source approval.
+
+## Knowledge-First Batch 16 checkpoint
+
+[Modifier/relation/exception analysis](../knowledge/research/knowledge-first-batch-16/README.md):20bounded documentation matrix topics and semantic audit, zero new indexed records.99records/79contextual/89locator-only unchanged. Distinguishes named/generic operands, host/beneficiary, missing relations, natal/temporal layers and terminal exclusions. No scoring, runtime rules or approval.
