@@ -8,6 +8,7 @@ Bảng hoặc quan hệ có thể đối chiếu với quy ước đã ghi trong
 
 - `placement.tables.test.mjs`
 - `palaceRelation.test.mjs`
+- `formationConsistency.test.mjs`: independently enumerated 12 major-star ring anchors and all 24 feasible same-palace pairs, checked against 2,880 reachable solar charts; Kình/Đà/Lộc and opposite Hao geometry. Catalogue identity, disabled/formula/profile and real orientation negatives are engineering regressions. Two additional real solar witnesses cover both Kình Đà Hiệp Kỵ branches. These checks do not authenticate historical formation names or approve source formulas.
 
 ## Source-comparative fixture
 
@@ -97,6 +98,7 @@ Khóa tính chất: không nâng nguồn từ test pass, catalog không thành p
 - `combinationMatch.test.mjs`
 - `provenance.test.mjs`
 - `knowledgeCatalog.test.mjs`
+- `formationIntegration.test.mjs`: additive engineering integration inventory of 63 identities, 39 research-supplement entries and 24 later locator notes, with historical decisions and source/public approval states preserved; documentary integrity, not new source approval.
 - `knowledgeValidate.test.mjs`
 - `sourceHygiene.test.mjs`
 - `crossReview.test.mjs`

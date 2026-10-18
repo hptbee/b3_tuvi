@@ -50,6 +50,15 @@ function testCatalog() {
     assert.notStrictEqual(tuVi.displayName, tuVi.canonicalName);
     const alias = resolveStar('Hỏa tinh');
     assert.strictEqual(alias.starId, 'hoa_tinh');
+    for (const raw of ['Tả Phụ', 'Tả Phụ (M)']) {
+        const taPhu = resolveStar(raw);
+        assert.strictEqual(taPhu.status, 'known');
+        assert.strictEqual(taPhu.starId, 'ta_phu');
+        assert.strictEqual(taPhu.canonicalName, 'Tả Phù');
+        assert.strictEqual(taPhu.displayName, raw);
+        assert.strictEqual(taPhu.brightness, raw.endsWith('(M)') ? 'M' : null);
+        assert.strictEqual(taPhu.starId, resolveStar(raw.replace('Phụ', 'Phù')).starId);
+    }
     const unknown = resolveStar('Sao Không Có (H)');
     assert.strictEqual(unknown.status, 'unknown');
     assert.strictEqual(unknown.starId, null);
@@ -92,6 +101,23 @@ function testIdentity() {
     assert.ok(hasStarAtPalace(normalized, 'van_xuong', hoaKhoa.palaceId));
     assert.notStrictEqual(hoaKhoa.starId, hoaKhoa.association.sourceStarId);
     console.log('normalized identity passed');
+}
+
+function testTaPhuAliasRoundTrip() {
+    // Synthetic spelling mutation of a real natal chart; placement is unchanged.
+    const tuviInfo = chartOf(0, 1, 20, 4, 11, 1);
+    const legacy = { boxes: tuviInfo.boxes, menhIndex: tuviInfo.menh, menhChi: tuviInfo.boxes[tuviInfo.menh].chiName };
+    const expected = matchCombinations(legacy, catalog);
+    assert.ok(expected.some((combination) => combination.name === 'Tả Hữu Đồng Cung'));
+    for (const box of Object.values(tuviInfo.boxes)) {
+        box.goodStars = box.goodStars.map((star) => star.replace('Tả Phù', 'Tả Phụ'));
+    }
+    const normalized = testNoLoss(tuviInfo, { canIndex: 0, chiIndex: 1 });
+    const taPhu = normalized.palaces.flatMap((palace) => palace.stars).find((star) => star.starId === 'ta_phu');
+    assert.ok(taPhu);
+    assert.strictEqual(taPhu.canonicalName, 'Tả Phù');
+    assert.match(taPhu.displayName, /^Tả Phụ/);
+    assert.deepStrictEqual(matchCombinations(legacy, catalog), expected);
 }
 
 function testUnknownKept() {
@@ -159,6 +185,7 @@ function testRegressionSample() {
 }
 
 testCatalog();
+testTaPhuAliasRoundTrip();
 testIdentity();
 testUnknownKept();
 testRelationsOnChart();

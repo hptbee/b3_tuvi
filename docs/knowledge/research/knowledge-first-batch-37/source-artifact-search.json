@@ -1,0 +1,626 @@
+{
+  "method": "Search all tracked UTF8 .txt/.html artifacts under docs/knowledge; group by exact bytes. Text-wide star/palace co-occurrence and same-line hits are candidate locators only, not acceptance. JSON/Markdown research reports, repeated snapshots and software outputs are not independent sources.",
+  "trackedTextArtifactPathsScanned": [
+    "docs/knowledge/passages/am-loc/span.txt",
+    "docs/knowledge/passages/co-nguyet-dong-luong/span.txt",
+    "docs/knowledge/passages/cu-hoa-kinh-duong/span.txt",
+    "docs/knowledge/passages/cu-nhat-dong-cung/span.txt",
+    "docs/knowledge/passages/hinh-tu-giap-an/span.txt",
+    "docs/knowledge/passages/khoa-minh-loc-am/span.txt",
+    "docs/knowledge/passages/kinh-duong-nhap-mieu/span.txt",
+    "docs/knowledge/passages/loc-ma-giao-tri/span.txt",
+    "docs/knowledge/passages/loc-phung-xung-pha/span.txt",
+    "docs/knowledge/passages/ma-lac-khong-vong/span.txt",
+    "docs/knowledge/passages/menh-vo-chinh-dieu/span.txt",
+    "docs/knowledge/passages/minh-chau-xuat-hai/span.txt",
+    "docs/knowledge/passages/nhat-le-trung-thien/span.txt",
+    "docs/knowledge/passages/nhat-nguyet-dong-lam/span.txt",
+    "docs/knowledge/passages/nhat-nguyet-tinh-minh/span.txt",
+    "docs/knowledge/passages/phiem-thuy-dao-hoa/span.txt",
+    "docs/knowledge/passages/phu-tuong-trieu-vien/span.txt",
+    "docs/knowledge/passages/quan-than-khanh-hoi/span.txt",
+    "docs/knowledge/passages/ta-huu-dong-cung/span.txt",
+    "docs/knowledge/passages/tham-vu-dong-hanh/span.txt",
+    "docs/knowledge/passages/that-sat-trieu-dau/span.txt",
+    "docs/knowledge/passages/tu-phu-dong-cung/span.txt",
+    "docs/knowledge/passages/tu-phu-trieu-vien/span.txt",
+    "docs/knowledge/research/fortune/modern-decadal-mutagen/engineering-review/r3501-fixer-component-after.log.txt",
+    "docs/knowledge/research/fortune/modern-decadal-mutagen/engineering-review/r3501-fixer-component-before.log.txt",
+    "docs/knowledge/research/fortune/modern-decadal-mutagen/engineering-review/r3501-fixer-frontend-build.log.txt",
+    "docs/knowledge/research/fortune/modern-decadal-mutagen/engineering-review/r3501-fixer-frontend-ci.log.txt",
+    "docs/knowledge/research/fortune/modern-decadal-mutagen/engineering-review/r3501-fixer-frontend-lint.log.txt",
+    "docs/knowledge/research/fortune/modern-decadal-mutagen/engineering-review/r3501-fixer-http-after.log.txt",
+    "docs/knowledge/research/fortune/modern-decadal-mutagen/engineering-review/r3501-fixer-http-before.log.txt",
+    "docs/knowledge/research/fortune/modern-decadal-mutagen/engineering-review/t033-mutant-test.log.txt",
+    "docs/knowledge/research/fortune/modern-decadal-mutagen/review-context.txt",
+    "docs/knowledge/research/fortune/modern-decadal-mutagen/source-span.txt",
+    "docs/knowledge/research/fortune/modern-decadal-stem/decadal-main-block.txt",
+    "docs/knowledge/research/fortune/modern-decadal-stem/engineering-review/api-ui-probe.log.txt",
+    "docs/knowledge/research/fortune/modern-decadal-stem/engineering-review/crosscut-probe.log.txt",
+    "docs/knowledge/research/fortune/modern-decadal-stem/review-context.txt",
+    "docs/knowledge/research/fortune/modern-decadal-stem/source-span.txt",
+    "docs/knowledge/research/fortune/modern-decadal/LICENSE.txt",
+    "docs/knowledge/research/fortune/modern-decadal/derived/bounded-source-context.txt",
+    "docs/knowledge/research/fortune/modern-decadal/derived/config-n-plugin-text.txt",
+    "docs/knowledge/research/fortune/modern-decadal/derived/horoscope-text.txt",
+    "docs/knowledge/research/fortune/modern-decadal/product-context/docs/knowledge/research/fortune/ziwei-quanshu-juan2-limits.txt",
+    "docs/knowledge/research/fortune/modern-decadal/raw/docs/zh_TW/learn/horoscope.html",
+    "docs/knowledge/research/fortune/modern-decadal/raw/docs/zh_TW/posts/config-n-plugin.html",
+    "docs/knowledge/research/fortune/modern-decadal/review-context.txt",
+    "docs/knowledge/research/fortune/modern-decadal/source-span.txt",
+    "docs/knowledge/research/fortune/modern-minor-stem/review-context.txt",
+    "docs/knowledge/research/fortune/modern-minor-stem/source-span.txt",
+    "docs/knowledge/research/fortune/modern-minor/LICENSE.txt",
+    "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+    "docs/knowledge/research/fortune/modern-minor/source-span.txt",
+    "docs/knowledge/research/fortune/modern-minor/supplement/src__i18n__locales__en-US__earthlyBranch.ts.txt",
+    "docs/knowledge/research/fortune/modern-minor/supplement/src__i18n__locales__en-US__index.ts.txt",
+    "docs/knowledge/research/fortune/modern-minor/supplement/src__i18n__starAliases.ts.txt",
+    "docs/knowledge/research/fortune/ziwei-quanshu-juan2-annual-stars.txt",
+    "docs/knowledge/research/fortune/ziwei-quanshu-juan2-limits.txt",
+    "docs/knowledge/research/juan2-palace/I02-full-section.txt",
+    "docs/knowledge/research/juan2-palace/I04-full-section.txt",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-full-section.txt",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-context.txt",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-span.txt",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/mirror-LICENSE.txt",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/natal-thien-luong.txt",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/natal-thien-tuong.txt",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/natal-tu-vi.txt",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-full-section.txt",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-context.txt",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-span.txt",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-context.txt",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-span.txt",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/raw-juan2.html",
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/dien-trach-full-section.txt",
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/dien-trach-thien-co-context.txt",
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/dien-trach-thien-co-span.txt",
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/mirror-LICENSE.txt",
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/natal-cu-mon.txt",
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/natal-thien-co.txt",
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/natal-thien-luong.txt",
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-full-section.txt",
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-context.txt",
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-span.txt",
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/raw-juan2.html",
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-cu-mon-context.txt",
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-cu-mon-span.txt",
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-full-section.txt",
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-thien-luong-context.txt",
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-thien-luong-span.txt",
+    "docs/knowledge/research/juan2-palace/mirror-LICENSE.txt",
+    "docs/knowledge/research/juan2-palace/phuc-co-cu-complete-spans.txt",
+    "docs/knowledge/research/juan2-palace/phuc-co-cu-packet/actual-review-checks/review-a-replay.log.txt",
+    "docs/knowledge/research/juan2-palace/phuc-co-cu-packet/actual-review-checks/review-a-source.log.txt",
+    "docs/knowledge/research/juan2-palace/phuc-co-cu-packet/actual-review-checks/reviewer-b-check.log.txt",
+    "docs/knowledge/research/juan2-palace/phuc-co-cu-packet/actual-review-checks/reviewer-b-downloaded.html",
+    "docs/knowledge/research/juan2-palace/phuc-co-cu-packet/actual-review-checks/reviewer-b-source.log.txt",
+    "docs/knowledge/research/juan2-palace/phuc-co-cu-packet/derived-juan2.txt",
+    "docs/knowledge/research/juan2-palace/phuc-co-cu-packet/mirror-LICENSE.txt",
+    "docs/knowledge/research/juan2-palace/phuc-co-cu-packet/phuc-co-cu-complete-spans.txt",
+    "docs/knowledge/research/juan2-palace/phuc-co-cu-packet/phuc-full-section.txt",
+    "docs/knowledge/research/juan2-palace/phuc-co-cu-packet/raw-juan2.html",
+    "docs/knowledge/research/juan2-palace/phuc-dong-span.txt",
+    "docs/knowledge/research/juan2-palace/phuc-full-section.txt",
+    "docs/knowledge/research/juan2-palace/quan-co-cu-dau-review-context.txt",
+    "docs/knowledge/research/juan2-palace/quan-co-cu-dau-source-span.txt",
+    "docs/knowledge/research/juan2-palace/quan-co-cu-mao-context.txt",
+    "docs/knowledge/research/juan2-palace/quan-co-cu-mao-packet/actual-review-checks/a-raw.html",
+    "docs/knowledge/research/juan2-palace/quan-co-cu-mao-packet/actual-review-checks/reviewer-b-verify.log.txt",
+    "docs/knowledge/research/juan2-palace/quan-co-cu-mao-packet/branch-brightness-context.txt",
+    "docs/knowledge/research/juan2-palace/quan-co-cu-mao-packet/derived-juan2.txt",
+    "docs/knowledge/research/juan2-palace/quan-co-cu-mao-packet/mirror-LICENSE.txt",
+    "docs/knowledge/research/juan2-palace/quan-co-cu-mao-packet/quan-co-cu-mao-context.txt",
+    "docs/knowledge/research/juan2-palace/quan-co-cu-mao-packet/quan-co-cu-mao-source-span.txt",
+    "docs/knowledge/research/juan2-palace/quan-co-cu-mao-packet/quan-full-section.txt",
+    "docs/knowledge/research/juan2-palace/quan-co-cu-mao-packet/raw-juan2.html",
+    "docs/knowledge/research/juan2-palace/quan-co-cu-mao-source-span.txt",
+    "docs/knowledge/research/juan2-palace/tai-full-section.txt",
+    "docs/knowledge/research/juan2-palace/tai-tuvi-pha-complete-spans.txt",
+    "docs/knowledge/research/juan2-palace/tai-tuvi-pha-packet/actual-review-checks/reviewer-a-remote.html",
+    "docs/knowledge/research/juan2-palace/tai-tuvi-pha-packet/actual-review-checks/t028-b-fetched.html",
+    "docs/knowledge/research/juan2-palace/tai-tuvi-pha-packet/actual-review-checks/t028-b-proof.log.txt",
+    "docs/knowledge/research/juan2-palace/tai-tuvi-pha-packet/branch-brightness-context.txt",
+    "docs/knowledge/research/juan2-palace/tai-tuvi-pha-packet/derived-juan2.txt",
+    "docs/knowledge/research/juan2-palace/tai-tuvi-pha-packet/mirror-LICENSE.txt",
+    "docs/knowledge/research/juan2-palace/tai-tuvi-pha-packet/raw-juan2.html",
+    "docs/knowledge/research/juan2-palace/tai-tuvi-pha-packet/tai-full-section.txt",
+    "docs/knowledge/research/juan2-palace/tai-tuvi-pha-packet/tai-tuvi-pha-complete-spans.txt",
+    "docs/knowledge/research/juan2-palace/tai-tuvi-span.txt",
+    "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/actual-review-checks/reviewer-a-check.log.txt",
+    "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/actual-review-checks/reviewer-a-raw.html",
+    "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/actual-review-checks/reviewer-b-check.log.txt",
+    "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/actual-review-checks/reviewer-b-raw.html",
+    "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+    "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/juan3-ziwei-complete-context.txt",
+    "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/mirror-LICENSE.txt",
+    "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/raw-juan3.html",
+    "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/tai-ziwei-fubi-span.txt",
+    "docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt",
+    "docs/knowledge/research/knowledge-first-batch-10/qa-dong-excerpt.txt",
+    "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt",
+    "docs/knowledge/research/knowledge-first-batch-10/qa-phu-excerpt.txt",
+    "docs/knowledge/research/knowledge-first-batch-11/qa-cu_mon-excerpt.txt",
+    "docs/knowledge/research/knowledge-first-batch-11/qa-liem_trinh-excerpt.txt",
+    "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt",
+    "docs/knowledge/research/knowledge-first-batch-11/qa-vu_khuc-excerpt.txt",
+    "docs/knowledge/research/knowledge-first-batch-12/qa-pha_quan-excerpt.txt",
+    "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+    "docs/knowledge/research/knowledge-first-batch-12/qa-thien_tuong-excerpt.txt",
+    "docs/knowledge/research/knowledge-first-batch-21/current-juan2-dong-excerpt.txt",
+    "docs/knowledge/research/knowledge-first-batch-21/current-juan2-quan-excerpt.txt",
+    "docs/knowledge/research/knowledge-first-batch-21/current-qa-dong-excerpt.txt",
+    "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt",
+    "docs/knowledge/research/knowledge-first-batch-9/qa-assistants-excerpt.txt",
+    "docs/knowledge/research/knowledge-first-batch-9/qa-pojun-excerpt.txt",
+    "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt",
+    "docs/knowledge/research/sprint-9c/passages/anh-tinh-nhap-mieu.txt",
+    "docs/knowledge/research/sprint-9c/passages/ban-khong-chiet-xi.txt",
+    "docs/knowledge/research/sprint-9c/passages/cat-xu-tang-hung.txt",
+    "docs/knowledge/research/sprint-9c/passages/chung-thuy-trieu-dong.txt",
+    "docs/knowledge/research/sprint-9c/passages/co-cu-dong-lam.txt",
+    "docs/knowledge/research/sprint-9c/passages/cu-phung-tu-sat.txt",
+    "docs/knowledge/research/sprint-9c/passages/de-ngo-hung-do.txt",
+    "docs/knowledge/research/sprint-9c/passages/dong-luong-ty-hoi.txt",
+    "docs/knowledge/research/sprint-9c/passages/duong-luong-xuong-loc.txt",
+    "docs/knowledge/research/sprint-9c/passages/giap-de-dang-khoa.txt",
+    "docs/knowledge/research/sprint-9c/passages/hinh-ky-giap-an.txt",
+    "docs/knowledge/research/sprint-9c/passages/hoa-cai-cu-phu-the.txt",
+    "docs/knowledge/research/sprint-9c/passages/hoa-tham.txt",
+    "docs/knowledge/research/sprint-9c/passages/hung-tu-trieu-vien.txt",
+    "docs/knowledge/research/sprint-9c/passages/khong-kiep-giap-menh.txt",
+    "docs/knowledge/research/sprint-9c/passages/khuc-am-dong-cung.txt",
+    "docs/knowledge/research/sprint-9c/passages/kinh-da-giap-menh.txt",
+    "docs/knowledge/research/sprint-9c/passages/kinh-da-hiep-ky.txt",
+    "docs/knowledge/research/sprint-9c/passages/linh-tham.txt",
+    "docs/knowledge/research/sprint-9c/passages/linh-xuong-da-vu.txt",
+    "docs/knowledge/research/sprint-9c/passages/lo-bang-mai-thi.txt",
+    "docs/knowledge/research/sprint-9c/passages/luong-trung-thien-ma.txt",
+    "docs/knowledge/research/sprint-9c/passages/menh-ly-phung-khong.txt",
+    "docs/knowledge/research/sprint-9c/passages/menh-vcd-dac-tam-khong.txt",
+    "docs/knowledge/research/sprint-9c/passages/nhat-chieu-loi-mon.txt",
+    "docs/knowledge/research/sprint-9c/passages/nhat-nguyet-tang-huy.txt",
+    "docs/knowledge/research/sprint-9c/passages/nhat-nguyet-tat-ach.txt",
+    "docs/knowledge/research/sprint-9c/passages/phong-luu-thai-truong.txt",
+    "docs/knowledge/research/sprint-9c/passages/sat-pha-tham.txt",
+    "docs/knowledge/research/sprint-9c/passages/song-loc-trieu-vien.txt",
+    "docs/knowledge/research/sprint-9c/passages/tai-an-giao-tri.txt",
+    "docs/knowledge/research/sprint-9c/passages/tam-ky-gia-hoi.txt",
+    "docs/knowledge/research/sprint-9c/passages/thach-trung-an-ngoc.txt",
+    "docs/knowledge/research/sprint-9c/passages/thien-at-cung-menh.txt",
+    "docs/knowledge/research/sprint-9c/passages/thien-co-ty-hoi.txt",
+    "docs/knowledge/research/sprint-9c/passages/tho-tinh-nhap-mieu.txt",
+    "docs/knowledge/research/sprint-9c/passages/thuy-trung-que-ngac.txt",
+    "docs/knowledge/research/sprint-9c/passages/tu-phu-vu-tuong.txt",
+    "docs/knowledge/research/sprint-9c/passages/van-tinh-cung-menh.txt",
+    "docs/knowledge/research/sprint-9c/reviews/anh-tinh-nhap-mieu/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/ban-khong-chiet-xi/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/cat-xu-tang-hung/prompt-v1-pass1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/cat-xu-tang-hung/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/cat-xu-tang-hung/prompt-v2.txt",
+    "docs/knowledge/research/sprint-9c/reviews/chung-thuy-trieu-dong/prompt-v1-pass1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/chung-thuy-trieu-dong/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/chung-thuy-trieu-dong/prompt-v2.txt",
+    "docs/knowledge/research/sprint-9c/reviews/co-cu-dong-lam/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/cu-phung-tu-sat/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/de-ngo-hung-do/prompt-v1-pass1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/de-ngo-hung-do/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/de-ngo-hung-do/prompt-v2.txt",
+    "docs/knowledge/research/sprint-9c/reviews/dong-luong-ty-hoi/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/duong-luong-xuong-loc/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/giap-de-dang-khoa/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/hinh-ky-giap-an/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/hoa-cai-cu-phu-the/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/hoa-tham/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/hung-tu-trieu-vien/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/khong-kiep-giap-menh/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/khuc-am-dong-cung/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/kinh-da-giap-menh/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/kinh-da-hiep-ky/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/linh-tham/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/linh-xuong-da-vu/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/lo-bang-mai-thi/prompt-v1-pass1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/lo-bang-mai-thi/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/lo-bang-mai-thi/prompt-v2.txt",
+    "docs/knowledge/research/sprint-9c/reviews/luong-trung-thien-ma/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/menh-ly-phung-khong/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/menh-vcd-dac-tam-khong/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/nhat-chieu-loi-mon/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/nhat-nguyet-tang-huy/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/nhat-nguyet-tat-ach/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/phong-luu-thai-truong/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/sat-pha-tham/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/song-loc-trieu-vien/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/tai-an-giao-tri/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/tam-ky-gia-hoi/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/thach-trung-an-ngoc/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/thien-at-cung-menh/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/thien-co-ty-hoi/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/tho-tinh-nhap-mieu/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/thuy-trung-que-ngac/prompt-v1-pass1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/thuy-trung-que-ngac/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/thuy-trung-que-ngac/prompt-v2.txt",
+    "docs/knowledge/research/sprint-9c/reviews/tu-phu-vu-tuong/prompt-v1.txt",
+    "docs/knowledge/research/sprint-9c/reviews/van-tinh-cung-menh/prompt-v1.txt",
+    "docs/knowledge/reviews/am-loc/prompt-v1.txt",
+    "docs/knowledge/reviews/co-nguyet-dong-luong/prompt-v1.txt",
+    "docs/knowledge/reviews/cu-hoa-kinh-duong/prompt-v1.txt",
+    "docs/knowledge/reviews/cu-nhat-dong-cung/prompt-v1.txt",
+    "docs/knowledge/reviews/hinh-tu-giap-an/prompt-v1.txt",
+    "docs/knowledge/reviews/khoa-minh-loc-am/prompt-v1.txt",
+    "docs/knowledge/reviews/kinh-duong-nhap-mieu/prompt-v1.txt",
+    "docs/knowledge/reviews/loc-ma-giao-tri/prompt-v1.txt",
+    "docs/knowledge/reviews/loc-phung-xung-pha/prompt-v1.txt",
+    "docs/knowledge/reviews/ma-lac-khong-vong/prompt-v1.txt",
+    "docs/knowledge/reviews/menh-vo-chinh-dieu/prompt-v1.txt",
+    "docs/knowledge/reviews/minh-chau-xuat-hai/prompt-v1.txt",
+    "docs/knowledge/reviews/nguyet-lang-thien-mon/prompt-v1.txt",
+    "docs/knowledge/reviews/nguyet-lang-thien-mon/span.txt",
+    "docs/knowledge/reviews/nhat-le-trung-thien/prompt-v1.txt",
+    "docs/knowledge/reviews/nhat-nguyet-dong-lam/prompt-v1.txt",
+    "docs/knowledge/reviews/nhat-nguyet-tinh-minh/prompt-v1.txt",
+    "docs/knowledge/reviews/phiem-thuy-dao-hoa/prompt-v1.txt",
+    "docs/knowledge/reviews/phu-tuong-trieu-vien/prompt-v1.txt",
+    "docs/knowledge/reviews/quan-than-khanh-hoi/prompt-v1.txt",
+    "docs/knowledge/reviews/ta-huu-dong-cung/prompt-v1.txt",
+    "docs/knowledge/reviews/tham-vu-dong-hanh/prompt-v1.txt",
+    "docs/knowledge/reviews/that-sat-trieu-dau/prompt-v1.txt",
+    "docs/knowledge/reviews/tu-phu-dong-cung/prompt-v1.txt",
+    "docs/knowledge/reviews/tu-phu-trieu-vien/prompt-v1.txt"
+  ],
+  "uniqueArtifactHashes": 231,
+  "candidateGroups": [
+    {
+      "sha256Raw": "ec445067020c392a2187fe2261e9c8ec53eb1cb679795d50acaed7febcca2321",
+      "paths": [
+        "docs/knowledge/research/fortune/modern-decadal/review-context.txt"
+      ],
+      "termHits": {
+        "tat_ach:tham_lang": []
+      },
+      "manualClassification": "Software/documentation/nav context; co-occurring names are not a target historical palace paragraph."
+    },
+    {
+      "sha256Raw": "084984efdc46adbc115fc35707f80d1dfd28d114ac26645f3c8dd561f1b1cf09",
+      "paths": [
+        "docs/knowledge/research/fortune/modern-minor/review-context.txt"
+      ],
+      "termHits": {
+        "tai_bach:that_sat": [
+          57
+        ],
+        "dien_trach:that_sat": [
+          57
+        ],
+        "tat_ach:tham_lang": [
+          57
+        ]
+      },
+      "manualClassification": "Software/documentation/nav context; co-occurring names are not a target historical palace paragraph."
+    },
+    {
+      "sha256Raw": "d01cdb3c1b04aefd5a835d6829c416cab5ccdb46a257d55c4466dfb4288430f5",
+      "paths": [
+        "docs/knowledge/research/juan2-palace/I02-full-section.txt"
+      ],
+      "termHits": {
+        "tai_bach:that_sat": [
+          3
+        ]
+      },
+      "manualClassification": "Same Quanshu Juan2 or selected review/context copies. Target cohosts/palace words remain under the original named host; no new witness."
+    },
+    {
+      "sha256Raw": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "paths": [
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "docs/knowledge/research/juan2-palace/phuc-co-cu-packet/derived-juan2.txt",
+        "docs/knowledge/research/juan2-palace/quan-co-cu-mao-packet/derived-juan2.txt",
+        "docs/knowledge/research/juan2-palace/tai-tuvi-pha-packet/derived-juan2.txt"
+      ],
+      "termHits": {
+        "tai_bach:that_sat": [
+          635
+        ],
+        "dien_trach:that_sat": [],
+        "tat_ach:tham_lang": []
+      },
+      "manualClassification": "Same Quanshu Juan2 or selected review/context copies. Target cohosts/palace words remain under the original named host; no new witness."
+    },
+    {
+      "sha256Raw": "0ae22877ad4e7591573158c35076cd99b53a9bdd005b975c98eeecf8388afeb2",
+      "paths": [
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/natal-thien-tuong.txt"
+      ],
+      "termHits": {
+        "tai_bach:that_sat": [
+          8
+        ]
+      },
+      "manualClassification": "Own Tướng natal verse:財帛足 and Phá/Sát meeting are not Sát/Tài evidence."
+    },
+    {
+      "sha256Raw": "d889dcd19caabb150b5b371fbf20b3bc33d1aed2b7a9e36db4bf03e7b0060104",
+      "paths": [
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-context.txt"
+      ],
+      "termHits": {
+        "tai_bach:that_sat": [
+          33
+        ]
+      },
+      "manualClassification": "Same Quanshu Juan2 or selected review/context copies. Target cohosts/palace words remain under the original named host; no new witness."
+    },
+    {
+      "sha256Raw": "438d8a20c62e9e27168f5b7e2f969d6ea196ce2b83732b8679ab14644118443a",
+      "paths": [
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/raw-juan2.html",
+        "docs/knowledge/research/juan2-palace/foundational-single-star-packet/raw-juan2.html",
+        "docs/knowledge/research/juan2-palace/phuc-co-cu-packet/actual-review-checks/reviewer-b-downloaded.html",
+        "docs/knowledge/research/juan2-palace/phuc-co-cu-packet/raw-juan2.html",
+        "docs/knowledge/research/juan2-palace/quan-co-cu-mao-packet/actual-review-checks/a-raw.html",
+        "docs/knowledge/research/juan2-palace/quan-co-cu-mao-packet/raw-juan2.html",
+        "docs/knowledge/research/juan2-palace/tai-tuvi-pha-packet/actual-review-checks/reviewer-a-remote.html",
+        "docs/knowledge/research/juan2-palace/tai-tuvi-pha-packet/actual-review-checks/t028-b-fetched.html",
+        "docs/knowledge/research/juan2-palace/tai-tuvi-pha-packet/raw-juan2.html"
+      ],
+      "termHits": {
+        "tai_bach:that_sat": [
+          30
+        ],
+        "dien_trach:that_sat": [
+          30
+        ],
+        "tat_ach:tham_lang": [
+          30
+        ]
+      },
+      "manualClassification": "Same Quanshu Juan2 or selected review/context copies. Target cohosts/palace words remain under the original named host; no new witness."
+    },
+    {
+      "sha256Raw": "9faf5bda3f394161267039e63915d61a9ab37319ebf1a9adc833f52730ed6877",
+      "paths": [
+        "docs/knowledge/research/juan2-palace/foundational-single-star-packet/dien-trach-full-section.txt"
+      ],
+      "termHits": {
+        "dien_trach:that_sat": []
+      },
+      "manualClassification": "Same Quanshu Juan2 or selected review/context copies. Target cohosts/palace words remain under the original named host; no new witness."
+    },
+    {
+      "sha256Raw": "dcc35fed124101895768b322b65bca804bfd9279afd747f20dd3579e02a05971",
+      "paths": [
+        "docs/knowledge/research/juan2-palace/foundational-single-star-packet/dien-trach-thien-co-context.txt"
+      ],
+      "termHits": {
+        "tai_bach:that_sat": [],
+        "dien_trach:that_sat": []
+      },
+      "manualClassification": "Same Quanshu Juan2 or selected review/context copies. Target cohosts/palace words remain under the original named host; no new witness."
+    },
+    {
+      "sha256Raw": "e9e86155c9bf6d83741aeb4cbca33bd577033e48f64522cf2da1535ec91062eb",
+      "paths": [
+        "docs/knowledge/research/juan2-palace/quan-co-cu-dau-review-context.txt"
+      ],
+      "termHits": {
+        "tai_bach:that_sat": []
+      },
+      "manualClassification": "Same Quanshu Juan2 or selected review/context copies. Target cohosts/palace words remain under the original named host; no new witness."
+    },
+    {
+      "sha256Raw": "bc5cb3737a70e083f983b4498af51281a266ae35ba2df71aa75fa46e7ad42ba4",
+      "paths": [
+        "docs/knowledge/research/juan2-palace/quan-co-cu-mao-context.txt",
+        "docs/knowledge/research/juan2-palace/quan-co-cu-mao-packet/quan-co-cu-mao-context.txt"
+      ],
+      "termHits": {
+        "tai_bach:that_sat": []
+      },
+      "manualClassification": "Same Quanshu Juan2 or selected review/context copies. Target cohosts/palace words remain under the original named host; no new witness."
+    },
+    {
+      "sha256Raw": "18e05f3a45cf27553642da48035fa263e267e90d49c9a1211df734a6dc54ee13",
+      "paths": [
+        "docs/knowledge/research/juan2-palace/tai-full-section.txt",
+        "docs/knowledge/research/juan2-palace/tai-tuvi-pha-packet/tai-full-section.txt"
+      ],
+      "termHits": {
+        "tai_bach:that_sat": [
+          3
+        ]
+      },
+      "manualClassification": "Same Quanshu Juan2 or selected review/context copies. Target cohosts/palace words remain under the original named host; no new witness."
+    },
+    {
+      "sha256Raw": "97c498dbad297a90345a1817af3c8ec19d8793ec67fb1802f88972123efc5df5",
+      "paths": [
+        "docs/knowledge/research/juan2-palace/tai-tuvi-pha-complete-spans.txt",
+        "docs/knowledge/research/juan2-palace/tai-tuvi-pha-packet/tai-tuvi-pha-complete-spans.txt"
+      ],
+      "termHits": {
+        "tai_bach:that_sat": [
+          2
+        ]
+      },
+      "manualClassification": "Same Quanshu Juan2 or selected review/context copies. Target cohosts/palace words remain under the original named host; no new witness."
+    },
+    {
+      "sha256Raw": "e1775da2696c9c9069a6f6229b7bb606bfebad004c9e41dc38bab1eb6928599c",
+      "paths": [
+        "docs/knowledge/research/juan2-palace/tai-tuvi-span.txt"
+      ],
+      "termHits": {
+        "tai_bach:that_sat": [
+          2
+        ]
+      },
+      "manualClassification": "Same Quanshu Juan2 or selected review/context copies. Target cohosts/palace words remain under the original named host; no new witness."
+    },
+    {
+      "sha256Raw": "3b85b99796ee0dbf0f6285bd5c60f7b590e8d124fa52fe229413309dd495245c",
+      "paths": [
+        "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/actual-review-checks/reviewer-a-raw.html",
+        "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/actual-review-checks/reviewer-b-raw.html",
+        "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/raw-juan3.html"
+      ],
+      "termHits": {
+        "tai_bach:that_sat": [
+          30
+        ],
+        "dien_trach:that_sat": [
+          30
+        ],
+        "tat_ach:tham_lang": [
+          30
+        ]
+      },
+      "manualClassification": "Same Quanshu Juan3: named star/generic gender,身命/歲限/formations; target terms do not establish the missing Sát/Tài own context."
+    },
+    {
+      "sha256Raw": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+      "paths": [
+        "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt"
+      ],
+      "termHits": {
+        "tai_bach:that_sat": [
+          99
+        ],
+        "dien_trach:that_sat": [
+          99
+        ],
+        "tat_ach:tham_lang": []
+      },
+      "manualClassification": "Same Quanshu Juan3: named star/generic gender,身命/歲限/formations; target terms do not establish the missing Sát/Tài own context."
+    },
+    {
+      "sha256Raw": "750f2cb32f124562bb12608eeebe485ad6f3fe3d9ecd5122aa70ce1984f2f537",
+      "paths": [
+        "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/juan3-ziwei-complete-context.txt"
+      ],
+      "termHits": {
+        "tai_bach:that_sat": []
+      },
+      "manualClassification": "Same Quanshu Juan3: named star/generic gender,身命/歲限/formations; target terms do not establish the missing Sát/Tài own context."
+    },
+    {
+      "sha256Raw": "d1ff5b49e6eb8730c2f4a5d52485ca05e0b6c1674b47ef3e59cfc738abf94efb",
+      "paths": [
+        "docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt"
+      ],
+      "termHits": {
+        "dien_trach:that_sat": [
+          5
+        ]
+      },
+      "manualClassification": "Own Âm QA: 七殺相沖 and Âm as田宅宮主; not a Sát/Điền clause."
+    },
+    {
+      "sha256Raw": "4c503875b071325bc67685b88b38bc166796b03c5456542060d4b1bbb0c2716c",
+      "paths": [
+        "docs/knowledge/research/knowledge-first-batch-11/qa-cu_mon-excerpt.txt"
+      ],
+      "termHits": {
+        "tai_bach:that_sat": [],
+        "dien_trach:that_sat": []
+      },
+      "manualClassification": "Same Quanshu Juan2 or selected review/context copies. Target cohosts/palace words remain under the original named host; no new witness."
+    },
+    {
+      "sha256Raw": "cbfdd890129bf32c0ba913c44eae34a657824f0354efbf5774ca233589f7e52d",
+      "paths": [
+        "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt"
+      ],
+      "termHits": {
+        "tai_bach:that_sat": [
+          3
+        ],
+        "dien_trach:that_sat": [
+          3
+        ],
+        "tat_ach:tham_lang": [
+          3
+        ]
+      },
+      "manualClassification": "Accepted bounded own Tham QA疾厄 clause. Other named palaces do not create Sát/Tài."
+    },
+    {
+      "sha256Raw": "24208b1dd0e89e506a59d963979569def85c81e04b96c59ae98517ff52ead2f0",
+      "paths": [
+        "docs/knowledge/research/knowledge-first-batch-11/qa-vu_khuc-excerpt.txt"
+      ],
+      "termHits": {
+        "tai_bach:that_sat": [
+          5
+        ],
+        "dien_trach:that_sat": [
+          5
+        ]
+      },
+      "manualClassification": "Own Vũ QA:財帛田宅專司 plus 七殺火星同宮因財被劫. Different host/cohost and no target own Sát/Tài clause."
+    },
+    {
+      "sha256Raw": "de853cc8621e137722d9368a027d36b0075cad5a2e0b990b06503619a66841d7",
+      "paths": [
+        "docs/knowledge/research/knowledge-first-batch-12/qa-pha_quan-excerpt.txt",
+        "docs/knowledge/research/knowledge-first-batch-9/qa-pojun-excerpt.txt"
+      ],
+      "termHits": {
+        "tai_bach:that_sat": [
+          3
+        ],
+        "dien_trach:that_sat": [
+          3
+        ],
+        "tat_ach:tham_lang": [
+          3
+        ]
+      },
+      "manualClassification": "Own Phá QA: Tham/Sát aspect身命, separate Phá palace list. No Sát/Tài or Tham/Tật own clause."
+    },
+    {
+      "sha256Raw": "cba30372363c78feb47803cfb042e16906e0c492dc331e610c61ec6b18241ae6",
+      "paths": [
+        "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt"
+      ],
+      "termHits": {
+        "dien_trach:that_sat": [
+          3
+        ]
+      },
+      "manualClassification": "Accepted bounded own Sát QA joint田宅、父母 conditional context; no財帛 clause."
+    },
+    {
+      "sha256Raw": "d77f1e9344638b547a92b05b0e85cc7cc17bfbcb60f6522fd6a88221ead710cf",
+      "paths": [
+        "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt"
+      ],
+      "termHits": {
+        "tai_bach:that_sat": [],
+        "dien_trach:that_sat": []
+      },
+      "manualClassification": "General Fa Wei discussion; no explicit target star/palace own context established."
+    },
+    {
+      "sha256Raw": "a527e1ee5669a11444a2ea11b3cf9f4e1913de3a8b961ab98d422195e6d03867",
+      "paths": [
+        "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt"
+      ],
+      "termHits": {
+        "tai_bach:that_sat": [
+          3
+        ],
+        "dien_trach:that_sat": [
+          3
+        ]
+      },
+      "manualClassification": "Own Vi QA:帝降七殺 and separate財帛田宅/左右/VũÂm context. Cannot reassign this to Sát/Tài."
+    }
+  ],
+  "manualSourceFrontierRef": "forensic-audit.json",
+  "scopeLimit": "This corpus audit cannot search unavailable external works or prove absence from every book."
+}

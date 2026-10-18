@@ -99,6 +99,9 @@ async function testGetUsesJsonNotSqlite() {
         assert.strictEqual(payload.length, catalog.length);
         assert.ok(payload.every((item) => item.name !== 'Cách Chỉ Có Trong SQLite'));
         assert.deepStrictEqual(payload.map((item) => item.name), catalog.map((item) => item.name));
+        assert.deepStrictEqual(payload.map(item => item.logic_conditions.formula_text), catalog.map(item => item.logic_conditions.formula_text));
+        assert.match(payload[55].logic_conditions.formula_text, /không cùng tọa/);
+        assert.match(payload[61].logic_conditions.formula_text, /độc tọa Mệnh/);
         console.log('GET /combinations follows JSON catalog passed');
     } finally {
         await new Promise((resolve, reject) => server.close((err) => (err ? reject(err) : resolve())));

@@ -211,3 +211,7 @@ The 104 comparison objects remain distinct from the 41 historically authored-com
 ## Research audit — Full knowledge audit and standardization
 
 [Packet](knowledge/research/full-knowledge-audit/KNOWLEDGE_AUDIT_REPORT.md): repository-wide audit with a 94-gap register, terminology standard and evidence rules. 33 of the 39 formations previously recorded as PASSAGE_NOT_LOCATED now have located passages (T1, V1 or W2), all review-only for Codex. The 3 locator-only cells have no own entry in W2 or the W1 print (AI read) and stay unchanged. Records, index, dispositions (20 open), claims, decisions, registry and runtime are unchanged.
+
+## Research checkpoint — Batch 37
+
+[Packet](knowledge/research/knowledge-first-batch-37/README.md): 187 records, 167/168 contextual, 1 locator-only. Two direct named-star QA contexts, with explicit joint/conditional limits, add 2 cells; Sát/Tài stays locator-only. Seven external searches were inaccessible, while native Git reproduced the existing QA pin. No new author, print witness, source approval or runtime/public permission change.

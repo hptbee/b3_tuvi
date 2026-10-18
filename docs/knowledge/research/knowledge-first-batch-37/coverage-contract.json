@@ -1,0 +1,34 @@
+{
+  "canonicalMeaning": "Union of persisted, subject-qualified bounded contextual research records over fourteen major stars and twelve palace labels. Not a count of standalone Juan2 paragraphs or approved interpretations.",
+  "canonicalBuilder": {
+    "file": "docs/knowledge/research/knowledge-first-batch-5/refresh-index.mjs",
+    "sha256LF": "91a3a5ff627fb5dfa05699766684ab78b259100c98e0c15c6ccb535059d5a8bd"
+  },
+  "acceptanceGuards": [
+    {
+      "file": "docs/knowledge/research/knowledge-first-batch-5/validate.mjs",
+      "sha256LF": "e799ea5801d8293881a0cb36cf311344cdf01164ee28c16c6e257390775cacb7"
+    },
+    {
+      "file": "docs/knowledge/research/knowledge-first-batch-7/validate.mjs",
+      "sha256LF": "ce820f5712db4919646688003f781a5ad1a84b451a5e6a93259cb30e18ffe14d"
+    }
+  ],
+  "historicalPrecedents": [
+    {
+      "recordId": "KRB2-TA-LUONG",
+      "file": "docs/knowledge/research/knowledge-first-batch-2/knowledge-records.json",
+      "point": "Conditional contextual record can preserve cohost/source limits without inventing a missing standalone paragraph."
+    },
+    {
+      "recordId": "KRB3-TA-LUONG-LDL",
+      "file": "docs/knowledge/research/knowledge-first-batch-3/knowledge-records.json",
+      "point": "A named author-published palace discussion is separately stored with source identity and does not restore a missing Quanshu own entry."
+    }
+  ],
+  "frozenLocatorMeaning": "Batch2 major-star-palace-index searches one named Juan2 corpus; its location/status/recordIds are an immutable historical snapshot. No source-school change can rewrite it.",
+  "otherSourcePermittedForCanonicalBoundedResearch": true,
+  "restriction": "A different work/school must be attributable, complete for the claimed scope and kept separate. Validator acceptance is not permission to count cohost references or source guesses. No new different-school context was acquired here.",
+  "newContextsThisBatch": "Two direct named-star Q&A palace clauses in the already identified Quanshu family, not new authors or new Juan2 own entries. Joint-palace scope and unresolved grammar are retained.",
+  "metricSchemaChanged": false
+}

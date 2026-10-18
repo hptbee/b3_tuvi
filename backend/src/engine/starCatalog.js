@@ -58,7 +58,8 @@ const BRIGHTNESS_LABEL = {
 /** Alias chính tả đã gặp trong dữ liệu. Không gộp sao khác nhau. */
 const NAME_ALIASES = {
     'Hỏa tinh': 'Hỏa Tinh',
-    'Linh tinh': 'Linh Tinh'
+    'Linh tinh': 'Linh Tinh',
+    'Tả Phụ': 'Tả Phù'
 };
 
 function slug(name) {

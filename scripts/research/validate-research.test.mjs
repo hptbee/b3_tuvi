@@ -6,9 +6,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {
-  validateResearch, checkFrozen, checkManifestChanges, checkScopeCoverage, trustFromBase, resolvePolicy, resolveRange,
+  validateResearch, makeGit, checkFrozen, checkManifestChanges, checkScopeCoverage, trustFromBase, resolvePolicy, resolveRange,
   checkOverrides, applyOverrides, checkIndex, checkRefreshPin, checkRecords, checkComparisonEndpoints, checkClaims,
-  packetsToValidate, packetCommands, runPacketCommands, fileHashes, bufferHashes,
+  packetsToValidate, discoverNewPackets, partitionPacketChecks, packetCommands, runPacketCommands, fileHashes, bufferHashes,
 } from './validate-research.mjs';
 import { buildIndex } from '../../docs/knowledge/research/knowledge-first-batch-35/refresh-index.mjs';
 import { checkEmbeddedSpans } from '../../docs/knowledge/research/knowledge-first-batch-18/validate.mjs';
@@ -35,7 +35,7 @@ const fakeGit = (files, extra = {}) => ({
 });
 
 test('valid current research state passes against the real base (core checks, no packet execution)', async () => {
-  const { problems } = await validateResearch({ runPackets: false, env: { RESEARCH_CI_BASE: '7f2731e9a407da371bb8bec67695918bdcb74e39' }, log: () => {} });
+  const { problems } = await validateResearch({ runPackets: false, env: { RESEARCH_CI_BASE: '12f12d9f1717a5768fbafc50c63b8c71e374676e' }, log: () => {} });
   assert.deepEqual(problems, []);
 });
 
@@ -97,14 +97,14 @@ test('frozen hashes accept a CRLF checkout of an LF-committed text file', () => 
 
 // --- policy ---
 test('undeclared loosening of the CI policy is rejected and the base value stays in force', () => {
-  const head = { ...clone(cfg), mutablePaths: [...cfg.mutablePaths, 'docs/knowledge/sources.json'] };
+  const head = { ...clone(cfg), policyChanges: [], mutablePaths: [...cfg.mutablePaths, 'docs/knowledge/sources.json'] };
   const r = resolvePolicy(cfg, head);
   assert.ok(r.problems.some((p) => p.includes('mutablePaths')));
   assert.deepEqual(r.policy.mutablePaths, cfg.mutablePaths);
   for (const mutate of [(c) => { c.metricFloors.contextualCells = 1; }, (c) => { c.reuse.refreshIndex = 'evil.mjs'; },
     (c) => { c.frozenOverrides = { 'docs/knowledge/sources.json': { sha256: 'a'.repeat(64), reason: 'x', authorizedBy: 'y' } }; },
     (c) => { c.claimPins.claims[0].invariants.releasePermission = 'public'; }, (c) => { c.frozenScope = c.frozenScope.slice(1); }]) {
-    const h = clone(cfg); mutate(h); assert.ok(resolvePolicy(cfg, h).problems.length > 0);
+    const h = clone(cfg); h.policyChanges = []; mutate(h); assert.ok(resolvePolicy(cfg, h).problems.length > 0);
   }
 });
 
@@ -217,4 +217,95 @@ test('a packet validator runs together with its own tests, and a failure propaga
   const r = runPacketCommands([['node', ['x/validate.mjs']], ['node', ['--test', 'x/a.test.mjs']]], (c, a) => { if (a[0] === '--test') { const e = new Error('fail'); e.stderr = 'not ok 1'; throw e; } });
   assert.equal(r.problems.length, 1);
   assert.ok(r.problems[0].includes('not ok 1'));
+});
+
+
+test('merged main packets are historical only with an exact complete snapshot; modifications still run', () => {
+  const packet = `${R}/imported`, file = `${packet}/validate.mjs`;
+  const git = { mergeBase: () => 'a'.repeat(40), lsTree: () => [file], show: () => Buffer.from('original') };
+  const select = (read, list) => partitionPacketChecks([packet], git, read, list);
+  assert.deepEqual(select(() => Buffer.from('original'), () => [file]).historical, [packet]);
+  assert.deepEqual(select(() => Buffer.from('modified'), () => [file]).current, [packet]);
+  assert.deepEqual(select(() => Buffer.from('original'), () => [file, `${packet}/extra.mjs`]).current, [packet]);
+  assert.deepEqual(select(() => Buffer.from('original'), () => []).current, [packet]);
+  assert.deepEqual(partitionPacketChecks([packet], { ...git, lsTree: () => [] }, () => Buffer.from('original'), () => [file]).current, [packet]);
+  assert.deepEqual(partitionPacketChecks([packet], { ...git, mergeBase: () => { throw new Error('missing main'); } }, () => Buffer.from('original'), () => [file]).current, [packet]);
+});
+
+test('trust-sensitive roots cannot be redirected independently or together', () => {
+  for (const updates of [{sourceRegistry:'evil.json'}, {researchRoot:'empty'}, {frozenManifest:'poison.json'},
+    {sourceRegistry:'evil.json',researchRoot:'empty',frozenManifest:'poison.json'}, {unknownTrustSwitch:true}]) {
+    const result = resolvePolicy(cfg, {...clone(cfg), ...updates});
+    assert.ok(result.problems.length > 0);
+    for (const key of Object.keys(updates)) assert.equal(result.policy[key], cfg[key]);
+  }
+});
+
+test('new research packets require scope, a validator and tests; ordinary navigation does not', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'research-packet-'));
+  try {
+    fs.writeFileSync(`${dir}/README.md`, '# Scope: engineering regression');
+    assert.deepEqual(packetCommands(dir), []);
+    fs.writeFileSync(`${dir}/metadata.json`, '{}');
+    assert.throws(() => packetCommands(dir), /validator/);
+    fs.writeFileSync(`${dir}/validate.fake.mjs`, '');
+    assert.throws(() => packetCommands(dir), /validator/);
+    fs.writeFileSync(`${dir}/validate.mjs`, '');
+    assert.throws(() => packetCommands(dir), /test/);
+    fs.writeFileSync(`${dir}/validate.test.mjs`, '');
+    assert.equal(packetCommands(dir).length, 2);
+    fs.unlinkSync(`${dir}/README.md`);
+    assert.throws(() => packetCommands(dir), /scope/);
+  } finally {fs.rmSync(dir, {recursive:true, force:true});}
+});
+
+test('CI cannot fall back to working-tree trust or bootstrap missing base config/manifest', async () => {
+  for (const env of [{CI:'true'}, {GITHUB_ACTIONS:'true',GITHUB_EVENT_NAME:'workflow_dispatch'}]) {
+    await assert.rejects(validateResearch({env, git:{mergeBase:()=>{throw new Error('shallow');}}, log:()=>{}}), /base|trust/i);
+  }
+  const git = {diffNames:()=>[],untracked:()=>[],show:()=>null};
+  await assert.rejects(validateResearch({env:{CI:'true',RESEARCH_CI_BASE:'a'.repeat(40)},git,log:()=>{}}), /config/i);
+  git.show=(_sha,p)=>p.endsWith('config.json')?Buffer.from(JSON.stringify(cfg)):null;
+  await assert.rejects(validateResearch({env:{CI:'true',RESEARCH_CI_BASE:'a'.repeat(40)},git,log:()=>{}}), /manifest/i);
+});
+
+test('CI trust failures propagate for invalid/missing event SHAs and Git retrieval errors', async () => {
+  for (const event of ['pull_request', 'push']) {
+    assert.throws(() => resolveRange({GITHUB_EVENT_NAME:event,GITHUB_EVENT_PATH:'event'}, {}, () => ({})), /SHA/);
+    assert.throws(() => resolveRange({GITHUB_EVENT_NAME:event,GITHUB_EVENT_PATH:'event'}, {}, () => ({before:'invalid',after:'invalid',pull_request:{base:{sha:'invalid'},head:{sha:'invalid'}}})), /SHA/);
+  }
+  await assert.rejects(validateResearch({env:{CI:'true',RESEARCH_CI_BASE:'a'.repeat(40)},git:{diffNames:()=>{throw new Error('unavailable history');}},log:()=>{}}), /unavailable history/);
+  await assert.rejects(validateResearch({env:{CI:'true',RESEARCH_CI_BASE:'a'.repeat(40)},git:{diffNames:()=>[],untracked:()=>[],show:()=>{throw new Error('retrieval denied');}},log:()=>{}}), /retrieval denied/);
+});
+
+test('both validator and test nonzero exits fail the packet run', () => {
+  for (const bad of ['validator','test']) {
+    const result = runPacketCommands([['node',['validate.mjs']],['node',['--test','validate.test.mjs']]], (_c,args)=> {
+      if ((args[0]==='--test') === (bad==='test')) throw new Error('nonzero');
+    });
+    assert.equal(result.problems.length,1);
+    assert.equal(result.ran.length,1);
+  }
+});
+
+
+test('new nested packets in an existing research group cannot evade discovery', () => {
+  const git = {lsTree: (_b,[p]) => p === R || p === `${R}/existing` ? ['old'] : []};
+  assert.deepEqual(discoverNewPackets([`${R}/existing/new-case/metadata.json`], 'base', git), [`${R}/existing/new-case`]);
+  assert.deepEqual(discoverNewPackets([`${R}/new-wrapper/data/metadata.json`], 'base', git), [`${R}/new-wrapper`]);
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'research-nested-'));
+  try {
+    fs.mkdirSync(`${dir}/data`);fs.writeFileSync(`${dir}/data/metadata.json`,'{}');fs.writeFileSync(`${dir}/README.md`,'Scope');
+    assert.throws(()=>packetCommands(dir),/validator/);
+  } finally {fs.rmSync(dir,{recursive:true,force:true});}
+});
+
+
+test('explicit local fallback is labelled non-authoritative and is never enabled in CI', async () => {
+  const git={...makeGit(),mergeBase:()=>null};
+  const env={RESEARCH_CI_LOCAL_UNTRUSTED:'1'};
+  const result=await validateResearch({env,git,log:()=>{},runPackets:false});
+  assert.deepEqual(result.problems,[]);
+  assert.match(result.summary.base,/working-tree trust only/);
+  await assert.rejects(validateResearch({env:{...env,CI:'true'},git,log:()=>{}}),/base|trust/i);
 });

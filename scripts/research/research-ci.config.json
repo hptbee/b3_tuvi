@@ -16,15 +16,15 @@
   "docs/knowledge/decisions"
  ],
  "metricFloors": {
-  "persistedRecords": 185,
-  "contextualCells": 165,
+  "persistedRecords": 187,
+  "contextualCells": 167,
   "indexedCells": 168
  },
  "statusContractFromBatch": 5,
  "reuse": {
   "spanCheck": "docs/knowledge/research/knowledge-first-batch-18/validate.mjs",
   "statusAndDispositions": "docs/knowledge/research/knowledge-first-batch-7/validate.mjs",
-  "refreshIndex": "docs/knowledge/research/knowledge-first-batch-35/refresh-index.mjs"
+  "refreshIndex": "docs/knowledge/research/knowledge-first-batch-37/refresh-index.mjs"
  },
  "latestDispositions": {
   "file": "docs/knowledge/research/evidence-integration/dispositions.json",
@@ -305,6 +305,28 @@
    }
   ]
  },
- "frozenOverrides": {},
- "policyChanges": []
+ "frozenOverrides": {
+  "docs/knowledge/research/knowledge-first-batch-37/validate.mjs": {
+   "sha256": "6b8215618d1c56f8395d75088e29771c2af9d261e5e5c3d94ad23a209061c31b",
+   "reason": "Merge-compatibility adapter/test for exact incoming main; original research records, index semantics and all historical evidence unchanged.",
+   "authorizedBy": "User request: fix conflict with main; retain validated Batch37 research and satisfy merged Research CI."
+  },
+  "docs/knowledge/research/knowledge-first-batch-37/validate.test.mjs": {
+   "sha256": "350ea02c2431eb6e3685eae59c85376e14690b1b6ab72dab6db185bcce4a41fa",
+   "reason": "Merge-compatibility adapter/test for exact incoming main; original research records, index semantics and all historical evidence unchanged.",
+   "authorizedBy": "User request: fix conflict with main; retain validated Batch37 research and satisfy merged Research CI."
+  }
+ },
+ "policyChanges": [
+  {
+   "key": "reuse",
+   "reason": "Pin the already validated Batch37 deterministic builder for its two accepted QA contexts; all span/status/disposition helpers remain unchanged.",
+   "authorizedBy": "User request: fix conflict with main; retain validated Batch37 research and satisfy merged Research CI."
+  },
+  {
+   "key": "frozenOverrides",
+   "reason": "Only Batch37 validator and tests adapt to the exact merged-main commit; retain original checkpoint hashes and prohibit changed incoming-main bytes. No source, claim or approval changes.",
+   "authorizedBy": "User request: fix conflict with main; retain validated Batch37 research and satisfy merged Research CI."
+  }
+ ]
 }

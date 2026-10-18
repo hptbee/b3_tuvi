@@ -1,0 +1,35 @@
+{
+  "method": "Native HTTPS Git with existing authentication; no proxy/credential changes. Fetch exact existing public commit with depth1/filterblobnone, no checkout/import/execution.",
+  "repository": "https://github.com/SylarLong/iztro.git",
+  "commit": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+  "gitPath": "docs/zh_TW/learn/ancientBook-qa.html",
+  "gitBlob": "a0f07762f10dd291aa6f049f841a1c0c937e1adb",
+  "rawHtmlSha256": "4dd127acf974b07c4c74c7fe6720575ed046a9fd24e5c163f0fc74ecf2d2846a",
+  "rawHtmlRetainedInPacket": false,
+  "extractionMethod": "HTMLParser: suppress script/style data; block tags to LF; normalize inline whitespace; omit blank lines. Same historical method, reproduced in this invocation.",
+  "boundedExtracts": [
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt",
+      "sha256LF": "cbfdd890129bf32c0ba913c44eae34a657824f0354efbf5774ca233589f7e52d",
+      "extractionLines": [
+        134,
+        138
+      ],
+      "byteMatch": true
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+      "sha256LF": "cba30372363c78feb47803cfb042e16906e0c492dc331e610c61ec6b18241ae6",
+      "extractionLines": [
+        159,
+        166
+      ],
+      "byteMatch": true
+    }
+  ],
+  "historicalEditionAuthenticated": false,
+  "newEditionWitness": false,
+  "independentAuthor": false,
+  "sourceFamily": "quanshu-transmission",
+  "rights": "Existing bounded classical excerpts, source locators and original analysis; modern MIT notice and footer rights caveats retained. No complete modern book, source page or scan redistributed."
+}

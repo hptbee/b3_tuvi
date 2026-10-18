@@ -1,0 +1,4689 @@
+{
+  "purpose": "Additive engineering comparison, not a runtime registry or source decision. Existing frozen research stays unchanged.",
+  "baseline": "12f12d9f1717a5768fbafc50c63b8c71e374676e",
+  "bindings": {
+    "formula": {
+      "file": "backend/src/data/formulaV1.mjs",
+      "sha256": "615fe1b579a113eac74b084eccb8e78088fd3acd2a818c59ebf6965b23d8af90"
+    },
+    "research": {
+      "file": "docs/knowledge/combination-research.json",
+      "sha256": "c074766cef92fb60b810c838d13cb93f2d3f3e6f7df48c51489f9ec55ebd6a99"
+    },
+    "passages": {
+      "file": "docs/knowledge/combination-passages.json",
+      "sha256": "7c9175d0e099bf35a6ccf4f6f956bdbaf41001fd8ee2c542701d8d0e56789719"
+    },
+    "supplement": {
+      "file": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json",
+      "sha256": "6e0ce489faba09e5a20aaeb2fa9020a122e2c5b3ae754e9238eb6d7d6e93e253"
+    }
+  },
+  "counts": {
+    "formations": 63,
+    "supplement": 39,
+    "located": 33,
+    "noDirectPassage": 6,
+    "laterLocatorNotes": 24,
+    "nullRuleIds": 5,
+    "unattestedNameCases": 9
+  },
+  "rows": [
+    {
+      "formationId": "combo_01",
+      "name": "Tử Phủ Đồng Cung",
+      "historicalRuleId": "tu_phu_dong_cung",
+      "runtime": {
+        "formulaId": "tu_phu_dong_cung",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "tu_phu_dong_cung",
+          "target": "menh",
+          "branches": [
+            "Dần",
+            "Thân"
+          ],
+          "samePalace": [
+            "Tử Vi",
+            "Thiên Phủ"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "AI_ACCEPTED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 57,
+        "locator": "phu-giai/57",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Đồng cung"
+      ]
+    },
+    {
+      "formationId": "combo_02",
+      "name": "Tử Phủ Vũ Tướng",
+      "historicalRuleId": "tu_phu_vu_tuong",
+      "runtime": {
+        "formulaId": "tu_phu_vu_tuong",
+        "state": "VARIANT",
+        "profile": "modern-structural",
+        "rule": {
+          "id": "tu_phu_vu_tuong",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Tử Vi",
+                "Thiên Phủ",
+                "Vũ Khúc",
+                "Thiên Tướng"
+              ],
+              "at": "tam_phuong_tu_chinh"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_02",
+        "classification": "PARTIAL_SOURCE_DEFINITION",
+        "locatingStatus": "CODEX_HANDOFF",
+        "passageLocators": [
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.227 §17.4 \"Phi thường cách\""
+          },
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.251 §2.4.2"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Actual four-star zone is tam_phuong_tu_chinh including opposition, not only Menh/Tai/Quan.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Tam hợp",
+        "Xung chiếu"
+      ]
+    },
+    {
+      "formationId": "combo_03",
+      "name": "Cơ Nguyệt Đồng Lương",
+      "historicalRuleId": "co_nguyet_dong_luong",
+      "runtime": {
+        "formulaId": "co_nguyet_dong_luong",
+        "state": "ACTIVE",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "co_nguyet_dong_luong",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Thiên Cơ",
+                "Thái Âm",
+                "Thiên Đồng",
+                "Thiên Lương"
+              ],
+              "at": "tam_hop"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "AI_ACCEPTED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 76,
+        "locator": "phu-giai/76",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Tam hợp",
+        "Xung chiếu"
+      ]
+    },
+    {
+      "formationId": "combo_04",
+      "name": "Sát Phá Tham",
+      "historicalRuleId": "sat_pha_tham",
+      "runtime": {
+        "formulaId": "sat_pha_tham",
+        "state": "ACTIVE",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "sat_pha_tham",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Thất Sát",
+                "Phá Quân",
+                "Tham Lang"
+              ],
+              "at": "tam_hop"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_04",
+        "classification": "PARTIAL_SOURCE_DEFINITION",
+        "locatingStatus": "CODEX_HANDOFF",
+        "passageLocators": [
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.227 §17.4"
+          },
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.97"
+          },
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.57; p.114"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Three-star tam_hop condition is structurally redundant on natal ring but target-specific, not always true.",
+      "structuralValidity": "See independently enumerated twelve-anchor/24-pair and actual natal-chart proof in /tmp/workstream-b-formation-probe.json; no textual authenticity inferred.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Tam hợp"
+      ]
+    },
+    {
+      "formationId": "combo_05",
+      "name": "Nhật Nguyệt Tịnh Minh",
+      "historicalRuleId": "nhat_nguyet_tinh_minh",
+      "runtime": {
+        "formulaId": "nhat_nguyet_tinh_minh",
+        "state": "VARIANT",
+        "profile": "tan-bien-editorial",
+        "rule": {
+          "id": "nhat_nguyet_tinh_minh_editorial",
+          "anyOf": [
+            {
+              "target": "menh",
+              "branches": [
+                "Sửu"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Thái Dương"
+                  ],
+                  "at": "chart",
+                  "branches": [
+                    "Tị"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Thái Âm"
+                  ],
+                  "at": "chart",
+                  "branches": [
+                    "Dậu"
+                  ]
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "branches": [
+                "Sửu"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Thái Dương"
+                  ],
+                  "at": "chart",
+                  "branches": [
+                    "Tị"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Thái Âm"
+                  ],
+                  "at": "chart",
+                  "branches": [
+                    "Dậu"
+                  ]
+                }
+              ]
+            },
+            {
+              "target": "menh",
+              "branches": [
+                "Mùi"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Thái Dương"
+                  ],
+                  "at": "chart",
+                  "branches": [
+                    "Mão"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Thái Âm"
+                  ],
+                  "at": "chart",
+                  "branches": [
+                    "Hợi"
+                  ]
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "branches": [
+                "Mùi"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Thái Dương"
+                  ],
+                  "at": "chart",
+                  "branches": [
+                    "Mão"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Thái Âm"
+                  ],
+                  "at": "chart",
+                  "branches": [
+                    "Hợi"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "CONFLICT",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 230,
+        "locator": "19.2.15+19.5",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Hội chiếu"
+      ]
+    },
+    {
+      "formationId": "combo_06",
+      "name": "Minh Châu Xuất Hải",
+      "historicalRuleId": "minh_chau_xuat_hai",
+      "runtime": {
+        "formulaId": "minh_chau_xuat_hai",
+        "state": "VARIANT",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "minh_chau_nguyet_sinh_thuong_hai",
+          "anyOf": [
+            {
+              "target": "menh",
+              "branches": [
+                "Tí"
+              ],
+              "samePalace": [
+                "Thái Âm"
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "branches": [
+                "Tí"
+              ],
+              "samePalace": [
+                "Thái Âm"
+              ]
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "AI_ACCEPTED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 230,
+        "locator": "19.2.12+19.2.13+19.5",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Xung chiếu"
+      ]
+    },
+    {
+      "formationId": "combo_07",
+      "name": "Cự Nhật Đồng Cung",
+      "historicalRuleId": "cu_nhat_dong_cung",
+      "runtime": {
+        "formulaId": "cu_nhat_dong_cung",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "cu_nhat_dong_cung",
+          "target": "menh",
+          "samePalace": [
+            "Cự Môn",
+            "Thái Dương"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "CONFLICT",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 88,
+        "locator": "phu-giai/88",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Đồng cung"
+      ]
+    },
+    {
+      "formationId": "combo_08",
+      "name": "Dương Lương Xương Lộc",
+      "historicalRuleId": "duong_luong_xuong_loc",
+      "runtime": {
+        "formulaId": "duong_luong_xuong_loc",
+        "state": "VARIANT",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "duong_luong_xuong_loc",
+          "target": "menh",
+          "branches": [
+            "Mão"
+          ],
+          "clauses": [
+            {
+              "stars": [
+                "Thái Dương",
+                "Thiên Lương",
+                "Văn Xương"
+              ],
+              "at": "target"
+            },
+            {
+              "stars": [
+                "Hóa Lộc",
+                "Lộc Tồn"
+              ],
+              "at": "target",
+              "any": true
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_08",
+        "classification": "NO_DIRECT_PASSAGE",
+        "locatingStatus": "RESEARCH_FURTHER",
+        "passageLocators": []
+      },
+      "exactDiscrepancy": "Actual rule requires three named stars at target Mao plus either HoaLoc or LocTon; HoiTu catalog label does not describe current same-palace rule.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW"
+      ],
+      "states": {
+        "passageLocated": false,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Hội tụ"
+      ]
+    },
+    {
+      "formationId": "combo_09",
+      "name": "Nguyệt Lãng Thiên Môn",
+      "historicalRuleId": "nguyet_lang_thien_mon",
+      "runtime": {
+        "formulaId": "nguyet_lang_thien_mon",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "nguyet_lang_thien_mon",
+          "target": "menh",
+          "branches": [
+            "Hợi"
+          ],
+          "samePalace": [
+            "Thái Âm"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "AI_ACCEPTED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 230,
+        "locator": "19.2.11+19.5",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Tọa thủ"
+      ]
+    },
+    {
+      "formationId": "combo_10",
+      "name": "Nhật Chiếu Lôi Môn",
+      "historicalRuleId": "nhat_chieu_loi_mon",
+      "runtime": {
+        "formulaId": "nhat_chieu_loi_mon",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "nhat_chieu_loi_mon",
+          "target": "menh",
+          "branches": [
+            "Mão"
+          ],
+          "samePalace": [
+            "Thái Dương"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_10",
+        "classification": "SOURCE_VARIANT",
+        "locatingStatus": "COMPLETE_NOW",
+        "passageLocators": [
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.70 Phú giải"
+          },
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.230 §19.2.10"
+          },
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.154 no.39"
+          },
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.26"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Core ThaiDuong at Mao current; no automatic source/name or adverse-condition promotion.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Tọa thủ"
+      ]
+    },
+    {
+      "formationId": "combo_11",
+      "name": "Thất Sát Triều Đẩu",
+      "historicalRuleId": "that_sat_trieu_dau",
+      "runtime": {
+        "formulaId": "that_sat_trieu_dau",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "that_sat_trieu_dau_tan_bien",
+          "anyOf": [
+            {
+              "target": "menh",
+              "branches": [
+                "Dần",
+                "Thân"
+              ],
+              "samePalace": [
+                "Thất Sát"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Tử Vi",
+                    "Thiên Phủ"
+                  ],
+                  "at": "opposite"
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "branches": [
+                "Dần",
+                "Thân"
+              ],
+              "samePalace": [
+                "Thất Sát"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Tử Vi",
+                    "Thiên Phủ"
+                  ],
+                  "at": "opposite"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "CONFLICT",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 230,
+        "locator": "19.2.8+19.5",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Tọa thủ"
+      ]
+    },
+    {
+      "formationId": "combo_12",
+      "name": "Tham Vũ Đồng Hành",
+      "historicalRuleId": "tham_vu_dong_hanh",
+      "runtime": {
+        "formulaId": "tham_vu_dong_hanh",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "tham_vu_dong_hanh",
+          "target": "menh",
+          "branches": [
+            "Sửu",
+            "Mùi"
+          ],
+          "samePalace": [
+            "Tham Lang",
+            "Vũ Khúc"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "CONFLICT",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 83,
+        "locator": "phu-giai/83",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Đồng cung"
+      ]
+    },
+    {
+      "formationId": "combo_13",
+      "name": "Hỏa Tham",
+      "historicalRuleId": "hoa_tham",
+      "runtime": {
+        "formulaId": "hoa_tham",
+        "state": "VARIANT",
+        "profile": "same-palace",
+        "rule": {
+          "id": "hoa_tham_same",
+          "target": "menh",
+          "soleMajor": [
+            "Tham Lang"
+          ],
+          "samePalace": [
+            "Tham Lang",
+            "Hỏa Tinh"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_13",
+        "classification": "CONTRADICTORY_DEFINITIONS",
+        "locatingStatus": "EXPERT_VERIFICATION_REQUIRED",
+        "passageLocators": [
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.230 §19.2.9"
+          },
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.84"
+          },
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.142 Quí cách"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Current default same-palace Tham soleMajor plus Hoa; hoi-chieu is another explicit variant, not current default.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW",
+        "SOURCE_CONFLICT"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Đồng cung",
+        "Hội chiếu"
+      ]
+    },
+    {
+      "formationId": "combo_14",
+      "name": "Linh Tham",
+      "historicalRuleId": "linh_tham",
+      "runtime": {
+        "formulaId": "linh_tham",
+        "state": "VARIANT",
+        "profile": "same-palace",
+        "rule": {
+          "id": "linh_tham_same",
+          "target": "menh",
+          "soleMajor": [
+            "Tham Lang"
+          ],
+          "samePalace": [
+            "Tham Lang",
+            "Linh Tinh"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_14",
+        "classification": "PARTIAL_SOURCE_DEFINITION",
+        "locatingStatus": "COMPLETE_NOW",
+        "passageLocators": [
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.84 Phú giải"
+          },
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.153 no.29; p.52; p.165 no.57"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Current default same-palace Tham soleMajor plus Linh; no brightness requirement. Historical research summary broadens default incorrectly.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Đồng cung",
+        "Hội chiếu"
+      ]
+    },
+    {
+      "formationId": "combo_15",
+      "name": "Thạch Trung Ẩn Ngọc",
+      "historicalRuleId": "thach_trung_an_ngoc",
+      "runtime": {
+        "formulaId": "thach_trung_an_ngoc",
+        "state": "ACTIVE",
+        "profile": "toan-thu",
+        "rule": {
+          "id": "thach_trung_an_ngoc",
+          "target": "menh",
+          "branches": [
+            "Tí",
+            "Ngọ"
+          ],
+          "samePalace": [
+            "Cự Môn"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_15",
+        "classification": "EXACT_SOURCE_DEFINITION",
+        "locatingStatus": "COMPLETE_NOW",
+        "passageLocators": [
+          {
+            "witness": "W2",
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "editionId": "iztro-juan2-2f00e2ab0c80",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "derived-juan2.txt, 巨門 star prose"
+          },
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.90 Phú giải"
+          },
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.123"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Current base CuMon at Ti/Ngo; HoaLoc is not mandatory. Grade is separate; historical research finding describes old catalog.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Tọa thủ"
+      ]
+    },
+    {
+      "formationId": "combo_16",
+      "name": "Tam Kỳ Gia Hội",
+      "historicalRuleId": "tam_ky_gia_hoi",
+      "runtime": {
+        "formulaId": "tam_ky_gia_hoi",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "tam_ky_gia_hoi",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Hóa Lộc",
+                "Hóa Quyền",
+                "Hóa Khoa"
+              ],
+              "at": "tam_phuong_tu_chinh"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_16",
+        "classification": "NAME_OR_ALIAS_AMBIGUITY",
+        "locatingStatus": "COMPLETE_NOW",
+        "passageLocators": [
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.120 Phú giải"
+          },
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.231 §19.2.23"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Actual three transformations TPTC; source exclusion remains an independent review issue.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Hội chiếu"
+      ]
+    },
+    {
+      "formationId": "combo_17",
+      "name": "Song Lộc Triều Viên",
+      "historicalRuleId": "song_loc_trieu_vien",
+      "runtime": {
+        "formulaId": "song_loc_trieu_vien",
+        "state": "VARIANT",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "song_loc_trieu_vien",
+          "target": "menh",
+          "splitPalaces": {
+            "absentAt": "menh",
+            "stars": [
+              "Hóa Lộc",
+              "Lộc Tồn"
+            ],
+            "oneEach": [
+              "tai_bach",
+              "quan_loc"
+            ]
+          }
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_17",
+        "classification": "NAME_OR_ALIAS_AMBIGUITY",
+        "locatingStatus": "CODEX_HANDOFF",
+        "passageLocators": [
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.107"
+          },
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.107–108"
+          },
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.47"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Current Loc pair split one each Tai/Quan, absent at Menh; not unrestricted hoi-chieu.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW",
+        "FORMATION_IDENTITY_UNRESOLVED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": true,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Hội chiếu"
+      ]
+    },
+    {
+      "formationId": "combo_18",
+      "name": "Khoa Minh Lộc Ám",
+      "historicalRuleId": null,
+      "runtime": {
+        "formulaId": "khoa_minh_loc_am",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "khoa_minh_loc_am",
+          "anyOf": [
+            {
+              "target": "menh",
+              "clauses": [
+                {
+                  "stars": [
+                    "Hóa Khoa"
+                  ],
+                  "at": "target"
+                },
+                {
+                  "stars": [
+                    "Hóa Lộc",
+                    "Lộc Tồn"
+                  ],
+                  "at": "nhi_hop",
+                  "any": true
+                }
+              ]
+            },
+            {
+              "target": "menh",
+              "clauses": [
+                {
+                  "stars": [
+                    "Hóa Lộc",
+                    "Lộc Tồn"
+                  ],
+                  "at": "target",
+                  "any": true
+                },
+                {
+                  "stars": [
+                    "Hóa Khoa"
+                  ],
+                  "at": "nhi_hop"
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "clauses": [
+                {
+                  "stars": [
+                    "Hóa Khoa"
+                  ],
+                  "at": "target"
+                },
+                {
+                  "stars": [
+                    "Hóa Lộc",
+                    "Lộc Tồn"
+                  ],
+                  "at": "nhi_hop",
+                  "any": true
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "clauses": [
+                {
+                  "stars": [
+                    "Hóa Lộc",
+                    "Lộc Tồn"
+                  ],
+                  "at": "target",
+                  "any": true
+                },
+                {
+                  "stars": [
+                    "Hóa Khoa"
+                  ],
+                  "at": "nhi_hop"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED",
+        "NO_CHANGE_REQUIRED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "AI_ACCEPTED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": true,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 231,
+        "locator": "19.2.25+19.5",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Nhị hợp",
+        "Ám hợp"
+      ]
+    },
+    {
+      "formationId": "combo_19",
+      "name": "Lộc Mã Giao Trì",
+      "historicalRuleId": "loc_ma_giao_tri",
+      "runtime": {
+        "formulaId": "loc_ma_giao_tri",
+        "state": "VARIANT",
+        "profile": "tan-bien-xung",
+        "rule": {
+          "id": "loc_ma_tan_bien_xung",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Lộc Tồn"
+              ],
+              "at": "opposite"
+            },
+            {
+              "stars": [
+                "Thiên Mã"
+              ],
+              "at": "menh_or_opposite"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "AI_ACCEPTED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 42,
+        "locator": "phu-giai/42",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Đồng cung",
+        "Hội chiếu"
+      ]
+    },
+    {
+      "formationId": "combo_20",
+      "name": "Hùng Tú Triều Viên",
+      "historicalRuleId": "hung_tu_trieu_vien",
+      "runtime": {
+        "formulaId": "hung_tu_trieu_vien",
+        "state": "DISABLED",
+        "profile": null,
+        "rule": null,
+        "reason": "The Liêm Trinh Dần/Thân predicate is not kept under this title. A modern 雄宿朝垣 formula would need a distinct id and display name.",
+        "evaluable": false,
+        "legacyPublicDisplayFlag": false
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_20",
+        "classification": "SOURCE_VARIANT",
+        "locatingStatus": "EXPERT_VERIFICATION_REQUIRED",
+        "passageLocators": [
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.29"
+          },
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.61"
+          }
+        ]
+      },
+      "exactDiscrepancy": "DISABLED NAME_MISMATCH already, not executable LiemDanThan.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW",
+        "FORMATION_IDENTITY_UNRESOLVED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": false,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": true,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Tọa thủ"
+      ]
+    },
+    {
+      "formationId": "combo_21",
+      "name": "Linh Xương Đà Vũ",
+      "historicalRuleId": "linh_xuong_da_vu",
+      "runtime": {
+        "formulaId": "linh_xuong_da_vu",
+        "state": "VARIANT",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "linh_xuong_da_vu",
+          "target": "menh",
+          "branches": [
+            "Thìn",
+            "Tuất"
+          ],
+          "soleMajor": [
+            "Vũ Khúc"
+          ],
+          "clauses": [
+            {
+              "stars": [
+                "Vũ Khúc"
+              ],
+              "at": "target"
+            },
+            {
+              "stars": [
+                "Tham Lang"
+              ],
+              "at": "opposite"
+            },
+            {
+              "stars": [
+                "Linh Tinh",
+                "Văn Xương",
+                "Đà La"
+              ],
+              "at": "tam_phuong_tu_chinh"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_21",
+        "classification": "DEPENDENT_SOURCE_ONLY",
+        "locatingStatus": "COMPLETE_NOW",
+        "passageLocators": [
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.155 no.58"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Current Vu soleMajor Thin/Tuat, Tham opposite and Linh/Xuong/Da TPTC; period not computed.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Hội tụ"
+      ]
+    },
+    {
+      "formationId": "combo_22",
+      "name": "Hình Kỵ Giáp Ấn",
+      "historicalRuleId": "hinh_ky_giap_an",
+      "runtime": {
+        "formulaId": "hinh_ky_giap_an",
+        "state": "VARIANT",
+        "profile": null,
+        "rule": null,
+        "reason": "no_default_profile",
+        "evaluable": false,
+        "legacyPublicDisplayFlag": false
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_22",
+        "classification": "CONDITION_AMBIGUITY",
+        "locatingStatus": "EXPERT_VERIFICATION_REQUIRED",
+        "passageLocators": [
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.56"
+          },
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.111; p.230–231 §19.2.18"
+          },
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.142"
+          }
+        ]
+      },
+      "exactDiscrepancy": "No default profile; explicit variants exist. Preserve no-default state and all source identity distinctions.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW",
+        "SOURCE_CONFLICT"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": false,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Giáp"
+      ]
+    },
+    {
+      "formationId": "combo_23",
+      "name": "Mệnh Lý Phùng Không",
+      "historicalRuleId": "menh_ly_phung_khong",
+      "runtime": {
+        "formulaId": "menh_ly_phung_khong",
+        "state": "VARIANT",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "menh_ly_phung_khong",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Địa Không",
+                "Địa Kiếp"
+              ],
+              "at": "target"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_23",
+        "classification": "DEPENDENT_SOURCE_ONLY",
+        "locatingStatus": "EXPERT_VERIFICATION_REQUIRED",
+        "passageLocators": [
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.156 no.60"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Current default DiaKhong+DiaKiep target; VCD/noMajor is a separate variant, not universal default.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Tọa thủ"
+      ]
+    },
+    {
+      "formationId": "combo_24",
+      "name": "Kình Đà Hiệp Kỵ",
+      "historicalRuleId": "kinh_da_hiep_ky",
+      "runtime": {
+        "formulaId": "kinh_da_hiep_ky",
+        "state": "VARIANT",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "kinh_da_hiep_ky",
+          "anyOf": [
+            {
+              "target": "menh",
+              "giap": {
+                "mode": "anchor_flanks",
+                "anchor": "Lộc Tồn",
+                "flankGroups": [
+                  [
+                    "Kình Dương"
+                  ],
+                  [
+                    "Đà La"
+                  ]
+                ]
+              },
+              "clauses": [
+                {
+                  "stars": [
+                    "Hóa Kỵ"
+                  ],
+                  "at": "target"
+                }
+              ]
+            },
+            {
+              "target": "menh",
+              "noMajor": true,
+              "giap": {
+                "mode": "anchor_flanks",
+                "anchor": "Lộc Tồn",
+                "flankGroups": [
+                  [
+                    "Kình Dương"
+                  ],
+                  [
+                    "Đà La"
+                  ]
+                ]
+              },
+              "clauses": [
+                {
+                  "stars": [
+                    "Hóa Kỵ"
+                  ],
+                  "at": "opposite"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_24",
+        "classification": "EXACT_SOURCE_DEFINITION",
+        "locatingStatus": "COMPLETE_NOW",
+        "passageLocators": [
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.112 Phú giải"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Actual Loc anchor flank plus HoaKy target OR VCD plus HoaKy opposite. Full predicate not equivalent to LocMenh.",
+      "structuralValidity": "See independently enumerated twelve-anchor/24-pair and actual natal-chart proof in /tmp/workstream-b-formation-probe.json; no textual authenticity inferred.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Giáp"
+      ]
+    },
+    {
+      "formationId": "combo_25",
+      "name": "Lộc Phùng Xung Phá",
+      "historicalRuleId": "loc_phung_xung_pha",
+      "runtime": {
+        "formulaId": "loc_phung_xung_pha",
+        "state": "DISABLED",
+        "profile": null,
+        "rule": null,
+        "reason": "The star-alias map does not establish which Phá is meant. Không, Kiếp, Hóa Kỵ, Tuần and Triệt are not substituted.",
+        "evaluable": false,
+        "legacyPublicDisplayFlag": false
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "AI_ACCEPTED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": false,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 107,
+        "locator": "phu-giai/107",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Tọa thủ",
+        "Xung chiếu"
+      ]
+    },
+    {
+      "formationId": "combo_26",
+      "name": "Mã Lạc Không Vong",
+      "historicalRuleId": "ma_lac_khong_vong",
+      "runtime": {
+        "formulaId": "ma_lac_khong_vong",
+        "state": "VARIANT",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "ma_lac_tan_bien",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Thiên Mã"
+              ],
+              "at": "target"
+            }
+          ],
+          "countAtLeast": {
+            "n": 1,
+            "markers": [
+              "tuan",
+              "triet"
+            ]
+          }
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "CONFLICT",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 232,
+        "locator": "19.3.8+19.5",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Đồng cung",
+        "Hội chiếu"
+      ]
+    },
+    {
+      "formationId": "combo_27",
+      "name": "Cự Hỏa Kình Dương",
+      "historicalRuleId": "cu_hoa_kinh_duong",
+      "runtime": {
+        "formulaId": "cu_hoa_kinh_duong",
+        "state": "VARIANT",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "cu_hoa_kinh_duong",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Cự Môn"
+              ],
+              "at": "target"
+            },
+            {
+              "stars": [
+                "Hỏa Tinh"
+              ],
+              "at": "tam_phuong_tu_chinh"
+            },
+            {
+              "stars": [
+                "Kình Dương"
+              ],
+              "at": "tam_phuong_tu_chinh"
+            },
+            {
+              "stars": [
+                "Đà La"
+              ],
+              "at": "tam_phuong_tu_chinh"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": false
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "AI_ACCEPTED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 90,
+        "locator": "phu-giai/90",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Đồng cung",
+        "Hội chiếu"
+      ]
+    },
+    {
+      "formationId": "combo_28",
+      "name": "Phiếm Thủy Đào Hoa",
+      "historicalRuleId": "phiem_thuy_dao_hoa",
+      "runtime": {
+        "formulaId": "phiem_thuy_dao_hoa",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "phiem_thuy_dao_hoa",
+          "target": "menh",
+          "branches": [
+            "Tí",
+            "Hợi"
+          ],
+          "samePalace": [
+            "Tham Lang"
+          ],
+          "clauses": [
+            {
+              "stars": [
+                "Kình Dương",
+                "Đà La"
+              ],
+              "at": "target",
+              "any": true
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "AI_ACCEPTED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 84,
+        "locator": "phu-giai/84",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Tọa thủ"
+      ]
+    },
+    {
+      "formationId": "combo_29",
+      "name": "Phong Lưu Thái Trượng",
+      "historicalRuleId": "phong_luu_thai_truong",
+      "runtime": {
+        "formulaId": "phong_luu_thai_truong",
+        "state": "ACTIVE",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "phong_luu_thai_truong",
+          "target": "menh",
+          "branches": [
+            "Dần"
+          ],
+          "soleMajor": [
+            "Tham Lang"
+          ],
+          "samePalace": [
+            "Tham Lang",
+            "Đà La"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_29",
+        "classification": "DEPENDENT_SOURCE_ONLY",
+        "locatingStatus": "EXPERT_VERIFICATION_REQUIRED",
+        "passageLocators": [
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.33"
+          },
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.159 no.98"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Current default Dan only, soleMajorTham+Da; not Dan/Than as catalog summary.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Đồng cung"
+      ]
+    },
+    {
+      "formationId": "combo_30",
+      "name": "Nhật Nguyệt Tàng Huy",
+      "historicalRuleId": "nhat_nguyet_tang_huy",
+      "runtime": {
+        "formulaId": "nhat_nguyet_tang_huy",
+        "state": "VARIANT",
+        "profile": "sprint9c-span",
+        "rule": {
+          "id": "nhat_nguyet_tang_huy",
+          "anyOf": [
+            {
+              "target": "menh",
+              "branches": [
+                "Hợi",
+                "Tí",
+                "Sửu"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Thái Dương"
+                  ],
+                  "at": "target"
+                },
+                {
+                  "stars": [
+                    "Cự Môn"
+                  ],
+                  "at": "target"
+                }
+              ]
+            },
+            {
+              "target": "menh",
+              "branches": [
+                "Tị",
+                "Ngọ",
+                "Mùi"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Thái Âm"
+                  ],
+                  "at": "target"
+                },
+                {
+                  "stars": [
+                    "Cự Môn"
+                  ],
+                  "at": "target"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_30",
+        "classification": "SOURCE_VARIANT",
+        "locatingStatus": "EXPERT_VERIFICATION_REQUIRED",
+        "passageLocators": [
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.143 Bần tiện cách"
+          },
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.232 §19.3.4"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Actual default Sun+Cu target Hoi/Ti/Suu OR Moon+Cu target Ti/Ngo/Mui; historical fullchart brightness summary is obsolete.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW",
+        "SOURCE_CONFLICT"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Toàn cục"
+      ]
+    },
+    {
+      "formationId": "combo_31",
+      "name": "Bán Không Chiết Xỉ",
+      "historicalRuleId": "ban_khong_chiet_xi",
+      "runtime": {
+        "formulaId": "ban_khong_chiet_xi",
+        "state": "DISABLED",
+        "profile": null,
+        "rule": null,
+        "reason": "Catalog identity is not established. The phrase is not implemented as this name.",
+        "evaluable": false,
+        "legacyPublicDisplayFlag": false
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_31",
+        "classification": "NAME_OR_ALIAS_AMBIGUITY",
+        "locatingStatus": "CODEX_HANDOFF",
+        "passageLocators": [
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.116 Phú giải"
+          }
+        ]
+      },
+      "exactDiscrepancy": "DISABLED NAME_MISMATCH already.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW",
+        "FORMATION_IDENTITY_UNRESOLVED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": false,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": true,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Tọa thủ"
+      ]
+    },
+    {
+      "formationId": "combo_32",
+      "name": "Mệnh Vô Chính Diệu",
+      "historicalRuleId": "menh_vo_chinh_dieu",
+      "runtime": {
+        "formulaId": "menh_vo_chinh_dieu",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "menh_vo_chinh_dieu",
+          "target": "menh",
+          "noMajor": true
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "AI_ACCEPTED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 31,
+        "locator": "dai-cuong/31",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Tọa thủ"
+      ]
+    },
+    {
+      "formationId": "combo_33",
+      "name": "Ám Lộc",
+      "historicalRuleId": null,
+      "runtime": {
+        "formulaId": "am_loc",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "am_loc",
+          "anyOf": [
+            {
+              "target": "menh",
+              "clauses": [
+                {
+                  "stars": [
+                    "Lộc Tồn"
+                  ],
+                  "at": "target"
+                },
+                {
+                  "stars": [
+                    "Hóa Lộc"
+                  ],
+                  "at": "nhi_hop"
+                }
+              ],
+              "brightHost": true
+            },
+            {
+              "target": "menh",
+              "clauses": [
+                {
+                  "stars": [
+                    "Hóa Lộc"
+                  ],
+                  "at": "target"
+                },
+                {
+                  "stars": [
+                    "Lộc Tồn"
+                  ],
+                  "at": "nhi_hop"
+                }
+              ],
+              "brightHost": true
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED",
+        "NO_CHANGE_REQUIRED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "AI_ACCEPTED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": true,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 108,
+        "locator": "phu-giai/108",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Nhị hợp",
+        "Ám hợp"
+      ]
+    },
+    {
+      "formationId": "combo_34",
+      "name": "Tử Phủ Triều Viên",
+      "historicalRuleId": "tu_phu_trieu_vien",
+      "runtime": {
+        "formulaId": "tu_phu_trieu_vien",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "tu_phu_trieu_vien",
+          "anyOf": [
+            {
+              "target": "menh",
+              "clauses": [
+                {
+                  "stars": [
+                    "Tử Vi"
+                  ],
+                  "at": "target",
+                  "brightness": [
+                    "M",
+                    "V",
+                    "Đ"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Thiên Phủ"
+                  ],
+                  "at": "aspect"
+                }
+              ]
+            },
+            {
+              "target": "menh",
+              "clauses": [
+                {
+                  "stars": [
+                    "Thiên Phủ"
+                  ],
+                  "at": "target",
+                  "brightness": [
+                    "M",
+                    "V",
+                    "Đ"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Tử Vi"
+                  ],
+                  "at": "aspect"
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "clauses": [
+                {
+                  "stars": [
+                    "Tử Vi"
+                  ],
+                  "at": "target",
+                  "brightness": [
+                    "M",
+                    "V",
+                    "Đ"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Thiên Phủ"
+                  ],
+                  "at": "aspect"
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "clauses": [
+                {
+                  "stars": [
+                    "Thiên Phủ"
+                  ],
+                  "at": "target",
+                  "brightness": [
+                    "M",
+                    "V",
+                    "Đ"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Tử Vi"
+                  ],
+                  "at": "aspect"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "CONFLICT",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 229,
+        "locator": "19.2.2+19.5",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Tam hợp",
+        "Xung chiếu"
+      ]
+    },
+    {
+      "formationId": "combo_35",
+      "name": "Thiên Ất Củng Mệnh",
+      "historicalRuleId": "thien_at_cung_menh",
+      "runtime": {
+        "formulaId": "thien_at_cung_menh",
+        "state": "ACTIVE",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "thien_at_cung_menh",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Thiên Khôi",
+                "Thiên Việt"
+              ],
+              "at": "tam_phuong_tu_chinh"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_35",
+        "classification": "UNVERIFIED_FORMATION_IDENTITY",
+        "locatingStatus": "EXPERT_VERIFICATION_REQUIRED",
+        "passageLocators": [
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.231 §19.2.21"
+          },
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.142"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Current modern108s Khoi/Viet TPTC; searched historical witness name absence does not disprove separate modern reference.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW",
+        "FORMATION_IDENTITY_UNRESOLVED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": true,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Tọa thủ",
+        "Xung chiếu"
+      ]
+    },
+    {
+      "formationId": "combo_36",
+      "name": "Tả Hữu Đồng Cung",
+      "historicalRuleId": "ta_huu_dong_cung",
+      "runtime": {
+        "formulaId": "ta_huu_dong_cung",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "ta_huu_dong_cung",
+          "target": "menh",
+          "branches": [
+            "Sửu",
+            "Mùi"
+          ],
+          "samePalace": [
+            "Tả Phù",
+            "Hữu Bật"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "AI_ACCEPTED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 109,
+        "locator": "phu-giai/109",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Đồng cung"
+      ]
+    },
+    {
+      "formationId": "combo_37",
+      "name": "Văn Tinh Củng Mệnh",
+      "historicalRuleId": "van_tinh_cung_menh",
+      "runtime": {
+        "formulaId": "van_tinh_cung_menh",
+        "state": "ACTIVE",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "van_tinh_cung_menh",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Văn Xương",
+                "Văn Khúc"
+              ],
+              "at": "tam_phuong_tu_chinh"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_37",
+        "classification": "SOURCE_VARIANT",
+        "locatingStatus": "COMPLETE_NOW",
+        "passageLocators": [
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.104 Phú giải"
+          },
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.231 §19.2.22"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Current base Xuong/Khuc TPTC, no mandatory HoaKhoa; separate grade. Research runtime assertion stale.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Hội tụ"
+      ]
+    },
+    {
+      "formationId": "combo_38",
+      "name": "Nhật Nguyệt Đồng Lâm",
+      "historicalRuleId": "nhat_nguyet_dong_lam",
+      "runtime": {
+        "formulaId": "nhat_nguyet_dong_lam",
+        "state": "VARIANT",
+        "profile": "tan-bien-editorial",
+        "rule": {
+          "id": "nhat_nguyet_dong_lam_opposite",
+          "anyOf": [
+            {
+              "target": "menh",
+              "branches": [
+                "Sửu"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Thái Dương",
+                    "Thái Âm"
+                  ],
+                  "at": "opposite"
+                }
+              ]
+            },
+            {
+              "target": "menh",
+              "branches": [
+                "Mùi"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Thái Dương",
+                    "Thái Âm"
+                  ],
+                  "at": "opposite"
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "branches": [
+                "Sửu"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Thái Dương",
+                    "Thái Âm"
+                  ],
+                  "at": "opposite"
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "branches": [
+                "Mùi"
+              ],
+              "clauses": [
+                {
+                  "stars": [
+                    "Thái Dương",
+                    "Thái Âm"
+                  ],
+                  "at": "opposite"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "CONFLICT",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 230,
+        "locator": "19.2.14+19.5",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Đồng cung"
+      ]
+    },
+    {
+      "formationId": "combo_39",
+      "name": "Thọ Tinh Nhập Miếu",
+      "historicalRuleId": "tho_tinh_nhap_mieu",
+      "runtime": {
+        "formulaId": "tho_tinh_nhap_mieu",
+        "state": "ACTIVE",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "tho_tinh_nhap_mieu",
+          "target": "menh",
+          "branches": [
+            "Tí",
+            "Ngọ"
+          ],
+          "samePalace": [
+            "Thiên Lương"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_39",
+        "classification": "DEPENDENT_SOURCE_ONLY",
+        "locatingStatus": "EXPERT_VERIFICATION_REQUIRED",
+        "passageLocators": [
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.70 \"Nam Mệnh Thiên Lương ca\""
+          },
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.38 §3.12"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Current ThienLuong Ti OR Ngo, not Ngo-only. Separate uncertified grade.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Tọa thủ"
+      ]
+    },
+    {
+      "formationId": "combo_40",
+      "name": "Anh Tinh Nhập Miếu",
+      "historicalRuleId": "anh_tinh_nhap_mieu",
+      "runtime": {
+        "formulaId": "anh_tinh_nhap_mieu",
+        "state": "ACTIVE",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "anh_tinh_nhap_mieu",
+          "target": "menh",
+          "branches": [
+            "Tí",
+            "Ngọ"
+          ],
+          "soleMajor": [
+            "Phá Quân"
+          ],
+          "clauses": [
+            {
+              "stars": [
+                "Phá Quân"
+              ],
+              "at": "target"
+            },
+            {
+              "stars": [
+                "Liêm Trinh",
+                "Thiên Tướng"
+              ],
+              "at": "opposite"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_40",
+        "classification": "DEPENDENT_SOURCE_ONLY",
+        "locatingStatus": "COMPLETE_NOW",
+        "passageLocators": [
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.40"
+          },
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.114 \"Phá Quân nữ mệnh ca\""
+          }
+        ]
+      },
+      "exactDiscrepancy": "Current Pha soleMajor Ti/Ngo, Liem/Tuong opposite; source name issue requires separate review, no automatic rename.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW",
+        "FORMATION_IDENTITY_UNRESOLVED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": true,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Tọa thủ"
+      ]
+    },
+    {
+      "formationId": "combo_41",
+      "name": "Kình Dương Nhập Miếu (Mã Đầu Đới Tiễn)",
+      "historicalRuleId": "kinh_duong_nhap_mieu",
+      "runtime": {
+        "formulaId": "kinh_duong_nhap_mieu",
+        "state": "ACTIVE",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "kinh_duong_nhap_mieu",
+          "target": "menh",
+          "branches": [
+            "Sửu",
+            "Thìn",
+            "Mùi",
+            "Tuất"
+          ],
+          "samePalace": [
+            "Kình Dương"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "UNRESOLVED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 111,
+        "locator": "phu-giai/111",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Tọa thủ"
+      ]
+    },
+    {
+      "formationId": "combo_42",
+      "name": "Tài Ấn Giao Trì",
+      "historicalRuleId": "tai_an_giao_tri",
+      "runtime": {
+        "formulaId": "tai_an_giao_tri",
+        "state": "DISABLED",
+        "profile": null,
+        "rule": null,
+        "reason": "Vũ Khúc + Thiên Tướng at Dần/Thân may be discussed as an internal pair. It is not published under this historical title.",
+        "evaluable": false,
+        "legacyPublicDisplayFlag": false
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_42",
+        "classification": "UNVERIFIED_FORMATION_IDENTITY",
+        "locatingStatus": "CODEX_HANDOFF",
+        "passageLocators": [
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.231 §19.2.27"
+          },
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.142"
+          }
+        ]
+      },
+      "exactDiscrepancy": "DISABLED HISTORICAL_NAME_NOT_ESTABLISHED already.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW",
+        "FORMATION_IDENTITY_UNRESOLVED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": false,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": true,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Đồng cung"
+      ]
+    },
+    {
+      "formationId": "combo_43",
+      "name": "Giáp Đệ Đăng Khoa",
+      "historicalRuleId": "giap_de_dang_khoa",
+      "runtime": {
+        "formulaId": "giap_de_dang_khoa",
+        "state": "ACTIVE",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "giap_de_dang_khoa",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Hóa Khoa"
+              ],
+              "at": "target"
+            },
+            {
+              "stars": [
+                "Hóa Quyền"
+              ],
+              "at": "tam_phuong_tu_chinh"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_43",
+        "classification": "DEPENDENT_SOURCE_ONLY",
+        "locatingStatus": "COMPLETE_NOW",
+        "passageLocators": [
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.49"
+          },
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.153 no.28"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Current HoaKhoa target+HoaQuyenTPTC; name preservation independent of source review.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW",
+        "FORMATION_IDENTITY_UNRESOLVED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": true,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Tam hợp",
+        "Xung chiếu"
+      ]
+    },
+    {
+      "formationId": "combo_44",
+      "name": "Đế Ngộ Hung Đồ",
+      "historicalRuleId": "de_ngo_hung_do",
+      "runtime": {
+        "formulaId": "de_ngo_hung_do",
+        "state": "DISABLED",
+        "profile": null,
+        "rule": null,
+        "reason": "No precise rule is invented from the aphorism.",
+        "evaluable": false,
+        "legacyPublicDisplayFlag": false
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_44",
+        "classification": "DEPENDENT_SOURCE_ONLY",
+        "locatingStatus": "COMPLETE_NOW",
+        "passageLocators": [
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.159 no.100"
+          }
+        ]
+      },
+      "exactDiscrepancy": "DISABLED already; no executed Kinh/Hoa formula.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": false,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Tọa thủ"
+      ]
+    },
+    {
+      "formationId": "combo_45",
+      "name": "Nhật Nguyệt Tật Ách",
+      "historicalRuleId": "nhat_nguyet_tat_ach",
+      "runtime": {
+        "formulaId": "nhat_nguyet_tat_ach",
+        "state": "VARIANT",
+        "profile": "source-wording",
+        "rule": {
+          "id": "nhat_nguyet_tat_ach",
+          "target": "tat_ach",
+          "samePalace": [
+            "Thái Dương",
+            "Thái Âm"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_45",
+        "classification": "NO_DIRECT_PASSAGE",
+        "locatingStatus": "RESEARCH_FURTHER",
+        "passageLocators": []
+      },
+      "exactDiscrepancy": "Current source-wording profile Sun+Moon target tat_ach, despite catalog disabled flag; do not automatically change existing eligibility.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW"
+      ],
+      "states": {
+        "passageLocated": false,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Tọa thủ"
+      ]
+    },
+    {
+      "formationId": "combo_46",
+      "name": "Khúc Ám Đồng Cung",
+      "historicalRuleId": "khuc_am_dong_cung",
+      "runtime": {
+        "formulaId": "khuc_am_dong_cung",
+        "state": "INTERNAL_ONLY",
+        "profile": "structural",
+        "rule": {
+          "id": "khuc_am_dong_cung",
+          "target": "menh",
+          "samePalace": [
+            "Văn Khúc",
+            "Cự Môn"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": false
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_46",
+        "classification": "NO_DIRECT_PASSAGE",
+        "locatingStatus": "RESEARCH_FURTHER",
+        "passageLocators": []
+      },
+      "exactDiscrepancy": "INTERNAL_ONLY structural Khuc/Cu same-palace; no public default.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW"
+      ],
+      "states": {
+        "passageLocated": false,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Đồng cung",
+        "Hội chiếu"
+      ]
+    },
+    {
+      "formationId": "combo_47",
+      "name": "Thiên Cơ Tỵ Hợi",
+      "historicalRuleId": null,
+      "runtime": {
+        "formulaId": "thien_co_ty_hoi",
+        "state": "VARIANT",
+        "profile": "modern-source",
+        "rule": {
+          "id": "thien_co_ty_hoi",
+          "target": "menh",
+          "branches": [
+            "Tị",
+            "Hợi"
+          ],
+          "soleMajor": [
+            "Thiên Cơ"
+          ],
+          "clauses": [
+            {
+              "stars": [
+                "Thiên Cơ"
+              ],
+              "at": "target"
+            },
+            {
+              "stars": [
+                "Thái Âm"
+              ],
+              "at": "opposite"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_47",
+        "classification": "NO_DIRECT_PASSAGE",
+        "locatingStatus": "RESEARCH_FURTHER",
+        "passageLocators": []
+      },
+      "exactDiscrepancy": "Current Co soleMajorTi/Hoi+Moonopposite; no sat/ham requirement.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW",
+        "NO_CHANGE_REQUIRED"
+      ],
+      "states": {
+        "passageLocated": false,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": true,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Tọa thủ"
+      ]
+    },
+    {
+      "formationId": "combo_48",
+      "name": "Hình Tù Giáp Ấn",
+      "historicalRuleId": "hinh_tu_giap_an",
+      "runtime": {
+        "formulaId": "hinh_tu_giap_an",
+        "state": "VARIANT",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "hinh_tu_tan_bien_giap",
+          "anyOf": [
+            {
+              "target": "menh",
+              "giap": {
+                "mode": "anchor_flanks",
+                "anchor": "Thiên Tướng",
+                "flankGroups": [
+                  [
+                    "Kình Dương"
+                  ],
+                  [
+                    "Liêm Trinh"
+                  ]
+                ]
+              }
+            },
+            {
+              "target": "quan_loc",
+              "giap": {
+                "mode": "anchor_flanks",
+                "anchor": "Thiên Tướng",
+                "flankGroups": [
+                  [
+                    "Kình Dương"
+                  ],
+                  [
+                    "Liêm Trinh"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "CONFLICT",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 231,
+        "locator": "19.2.18+19.5",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Giáp"
+      ]
+    },
+    {
+      "formationId": "combo_49",
+      "name": "Cự Phùng Tứ Sát",
+      "historicalRuleId": "cu_phung_tu_sat",
+      "runtime": {
+        "formulaId": "cu_phung_tu_sat",
+        "state": "VARIANT",
+        "profile": "sprint9c-span",
+        "rule": {
+          "id": "cu_phung_tu_sat",
+          "target": "menh",
+          "clauses": [
+            {
+              "stars": [
+                "Cự Môn"
+              ],
+              "at": "target"
+            },
+            {
+              "stars": [
+                "Kình Dương",
+                "Đà La"
+              ],
+              "at": "tam_phuong_tu_chinh",
+              "any": true
+            },
+            {
+              "stars": [
+                "Linh Tinh",
+                "Hỏa Tinh"
+              ],
+              "at": "tam_phuong_tu_chinh",
+              "any": true
+            },
+            {
+              "stars": [
+                "Địa Không",
+                "Địa Kiếp"
+              ],
+              "at": "tam_phuong_tu_chinh",
+              "any": true
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_49",
+        "classification": "EXACT_SOURCE_DEFINITION",
+        "locatingStatus": "COMPLETE_NOW",
+        "passageLocators": [
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.89 Phú giải"
+          },
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.34"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Current Cu target and anyKinh/Da, anyLinh/Hoa, anyDiaKhong/DiaKiep inTPTC; neither all4 nor Giap condition.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Tọa thủ",
+        "Giáp"
+      ]
+    },
+    {
+      "formationId": "combo_50",
+      "name": "Lộ Bàng Mai Thi",
+      "historicalRuleId": "lo_bang_mai_thi",
+      "runtime": {
+        "formulaId": "lo_bang_mai_thi",
+        "state": "INTERNAL_ONLY",
+        "profile": "structural",
+        "rule": {
+          "id": "lo_bang_mai_thi",
+          "target": "menh",
+          "samePalace": [
+            "Liêm Trinh",
+            "Thất Sát"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": false
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_50",
+        "classification": "PARTIAL_SOURCE_DEFINITION",
+        "locatingStatus": "COMPLETE_NOW",
+        "passageLocators": [
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.97 Phú giải"
+          },
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.39; p.152"
+          }
+        ]
+      },
+      "exactDiscrepancy": "INTERNAL_ONLY Liem/Sat same-palace; no automatic source/name/adverse promotion.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Tọa thủ"
+      ]
+    },
+    {
+      "formationId": "combo_51",
+      "name": "Hoa Cái Cư Phu Thê",
+      "historicalRuleId": "hoa_cai_cu_phu_the",
+      "runtime": {
+        "formulaId": "hoa_cai_cu_phu_the",
+        "state": "VARIANT",
+        "profile": "bound-source",
+        "rule": {
+          "id": "hoa_cai_cu_phu_the",
+          "target": "phu_the",
+          "samePalace": [
+            "Hoa Cái"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_51",
+        "classification": "NO_DIRECT_PASSAGE",
+        "locatingStatus": "RESEARCH_FURTHER",
+        "passageLocators": []
+      },
+      "exactDiscrepancy": "Current HoaCai at phu_the, not catalog old HoaKy/Menh; retain current formula.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW"
+      ],
+      "states": {
+        "passageLocated": false,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Tọa thủ"
+      ]
+    },
+    {
+      "formationId": "combo_52",
+      "name": "Lưỡng Trùng Thiên Mã",
+      "historicalRuleId": null,
+      "runtime": {
+        "formulaId": "luong_trung_thien_ma",
+        "state": "DISABLED",
+        "profile": null,
+        "rule": null,
+        "reason": "No Lưu Thiên Mã overlay is invented for two Thiên Mã.",
+        "evaluable": false,
+        "legacyPublicDisplayFlag": false
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_52",
+        "classification": "UNVERIFIED_FORMATION_IDENTITY",
+        "locatingStatus": "CODEX_HANDOFF",
+        "passageLocators": [
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.232 §19.3.7 (→ §19.3.6)"
+          },
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.143"
+          }
+        ]
+      },
+      "exactDiscrepancy": "DISABLED NAME_MISMATCH already, no temporal ThienMa overlay.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW",
+        "NO_CHANGE_REQUIRED",
+        "FORMATION_IDENTITY_UNRESOLVED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": false,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": true,
+      "unattestedNameCase": true,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Tọa thủ",
+        "Hội chiếu"
+      ]
+    },
+    {
+      "formationId": "combo_53",
+      "name": "Cát Xứ Tàng Hung",
+      "historicalRuleId": null,
+      "runtime": {
+        "formulaId": "cat_xu_tang_hung",
+        "state": "DISABLED",
+        "profile": null,
+        "rule": null,
+        "reason": "Not promoted to a standalone Địa Kiếp/Triệt pattern.",
+        "evaluable": false,
+        "legacyPublicDisplayFlag": false
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_53",
+        "classification": "NO_DIRECT_PASSAGE",
+        "locatingStatus": "RESEARCH_FURTHER",
+        "passageLocators": []
+      },
+      "exactDiscrepancy": "DISABLED HISTORICAL_NAME_NOT_ESTABLISHED already.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW",
+        "NO_CHANGE_REQUIRED"
+      ],
+      "states": {
+        "passageLocated": false,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": false,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": true,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Tọa thủ"
+      ]
+    },
+    {
+      "formationId": "combo_54",
+      "name": "Phủ Tướng Triều Viên",
+      "historicalRuleId": "phu_tuong_trieu_vien",
+      "runtime": {
+        "formulaId": "phu_tuong_trieu_vien",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "phu_tuong_trieu_vien",
+          "anyOf": [
+            {
+              "target": "menh",
+              "clauses": [
+                {
+                  "stars": [
+                    "Thiên Phủ"
+                  ],
+                  "at": "target",
+                  "brightness": [
+                    "M",
+                    "V",
+                    "Đ"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Thiên Tướng"
+                  ],
+                  "at": "aspect"
+                }
+              ]
+            },
+            {
+              "target": "menh",
+              "clauses": [
+                {
+                  "stars": [
+                    "Thiên Tướng"
+                  ],
+                  "at": "target",
+                  "brightness": [
+                    "M",
+                    "V",
+                    "Đ"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Thiên Phủ"
+                  ],
+                  "at": "aspect"
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "clauses": [
+                {
+                  "stars": [
+                    "Thiên Phủ"
+                  ],
+                  "at": "target",
+                  "brightness": [
+                    "M",
+                    "V",
+                    "Đ"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Thiên Tướng"
+                  ],
+                  "at": "aspect"
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "clauses": [
+                {
+                  "stars": [
+                    "Thiên Tướng"
+                  ],
+                  "at": "target",
+                  "brightness": [
+                    "M",
+                    "V",
+                    "Đ"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Thiên Phủ"
+                  ],
+                  "at": "aspect"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "AI_ACCEPTED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 229,
+        "locator": "19.2.5+19.5",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Tam hợp",
+        "Hội chiếu"
+      ]
+    },
+    {
+      "formationId": "combo_55",
+      "name": "Nhật Lệ Trung Thiên",
+      "historicalRuleId": "nhat_le_trung_thien",
+      "runtime": {
+        "formulaId": "nhat_le_trung_thien",
+        "state": "ACTIVE",
+        "profile": "modern-108s",
+        "rule": {
+          "id": "nhat_le_trung_thien",
+          "target": "menh",
+          "branches": [
+            "Ngọ"
+          ],
+          "samePalace": [
+            "Thái Dương"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "CONFLICT",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 70,
+        "locator": "phu-giai/70",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Tọa thủ"
+      ]
+    },
+    {
+      "formationId": "combo_56",
+      "name": "Chúng Thủy Triều Đông",
+      "historicalRuleId": "chung_thuy_trieu_dong",
+      "runtime": {
+        "formulaId": "chung_thuy_trieu_dong",
+        "state": "DISABLED",
+        "profile": null,
+        "rule": null,
+        "reason": "Đại Hao + Tiểu Hao at Mão/Dậu is not an authorized substitute. The classical statement remains research evidence.",
+        "evaluable": false,
+        "legacyPublicDisplayFlag": false
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_56",
+        "classification": "PARTIAL_SOURCE_DEFINITION",
+        "locatingStatus": "CODEX_HANDOFF",
+        "passageLocators": [
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.123 Phú giải"
+          },
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.58; p.158 no.89"
+          }
+        ]
+      },
+      "exactDiscrepancy": "DISABLED STAR_IDENTITY_UNRESOLVED; Hao opposition verified; catalog impossible conjunction should be marked historical/unimplemented, not activated.",
+      "structuralValidity": "See independently enumerated twelve-anchor/24-pair and actual natal-chart proof in /tmp/workstream-b-formation-probe.json; no textual authenticity inferred.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW",
+        "METADATA_ERROR_CONFIRMED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": false,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Bounded catalog explanatory correction; preserve legacy fields and all current formula/eligibility. Other evidence additive only.",
+      "implementationAuthorized": "catalog description only; predicate unchanged",
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Tọa thủ"
+      ]
+    },
+    {
+      "formationId": "combo_57",
+      "name": "Không Kiếp Giáp Mệnh",
+      "historicalRuleId": "khong_kiep_giap_menh",
+      "runtime": {
+        "formulaId": "khong_kiep_giap_menh",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "khong_kiep_giap_menh",
+          "target": "menh",
+          "giap": {
+            "mode": "split_flanks",
+            "stars": [
+              "Địa Không",
+              "Địa Kiếp"
+            ]
+          }
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_57",
+        "classification": "DEPENDENT_SOURCE_ONLY",
+        "locatingStatus": "COMPLETE_NOW",
+        "passageLocators": [
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.155 no.46"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Split-flank DiaKhong/DiaKiep current; dependent-source locator is not historical authentication.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Giáp"
+      ]
+    },
+    {
+      "formationId": "combo_58",
+      "name": "Kình Đà Giáp Mệnh",
+      "historicalRuleId": "kinh_da_giap_menh",
+      "runtime": {
+        "formulaId": "kinh_da_giap_menh",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "kinh_da_giap_menh",
+          "target": "menh",
+          "giap": {
+            "mode": "split_flanks",
+            "stars": [
+              "Kình Dương",
+              "Đà La"
+            ]
+          }
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_58",
+        "classification": "DEPENDENT_SOURCE_ONLY",
+        "locatingStatus": "COMPLETE_NOW",
+        "passageLocators": [
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.162 \"Phú nôm cốt tủy\" no.1"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Split-flank Kinh/Da equivalent LocMenh on valid natal engine charts only.",
+      "structuralValidity": "See independently enumerated twelve-anchor/24-pair and actual natal-chart proof in /tmp/workstream-b-formation-probe.json; no textual authenticity inferred.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Giáp"
+      ]
+    },
+    {
+      "formationId": "combo_59",
+      "name": "Quân Thần Khánh Hội",
+      "historicalRuleId": "quan_than_khanh_hoi",
+      "runtime": {
+        "formulaId": "quan_than_khanh_hoi",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "quan_than_khanh_hoi",
+          "anyOf": [
+            {
+              "target": "menh",
+              "clauses": [
+                {
+                  "stars": [
+                    "Tử Vi"
+                  ],
+                  "at": "target",
+                  "brightness": [
+                    "M",
+                    "V",
+                    "Đ"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Tả Phù",
+                    "Hữu Bật",
+                    "Văn Xương",
+                    "Văn Khúc",
+                    "Thiên Khôi",
+                    "Thiên Việt",
+                    "Long Trì",
+                    "Phượng Các"
+                  ],
+                  "at": "tam_phuong_tu_chinh"
+                }
+              ]
+            },
+            {
+              "target": "quan_loc",
+              "clauses": [
+                {
+                  "stars": [
+                    "Tử Vi"
+                  ],
+                  "at": "target",
+                  "brightness": [
+                    "M",
+                    "V",
+                    "Đ"
+                  ]
+                },
+                {
+                  "stars": [
+                    "Tả Phù",
+                    "Hữu Bật",
+                    "Văn Xương",
+                    "Văn Khúc",
+                    "Thiên Khôi",
+                    "Thiên Việt",
+                    "Long Trì",
+                    "Phượng Các"
+                  ],
+                  "at": "tam_phuong_tu_chinh"
+                }
+              ]
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": null,
+      "exactDiscrepancy": "Existing decided formation; preserve stored decision/source scope.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "HISTORICAL_DECISION_LOCKED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "AI_ACCEPTED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Preserve historical record; additive PDF text-layer check note only.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": {
+        "pdfPage": 229,
+        "locator": "19.2.3+19.2.4+19.5",
+        "artifactSha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "reportedBy": "docs/knowledge/research/full-knowledge-audit/EVIDENCE_COMPLETION_LOG.md action 2",
+        "scope": "Later audit reports PDF text-layer page location on hash-matched artifact. Original passage_hash_only check/decision remains historical; no new page-image, original-print, human or span-digest verification."
+      },
+      "legacyPositionLabels": [
+        "Hội chiếu",
+        "Đồng cung"
+      ]
+    },
+    {
+      "formationId": "combo_60",
+      "name": "Cơ Cự Đồng Lâm",
+      "historicalRuleId": "co_cu_dong_lam",
+      "runtime": {
+        "formulaId": "co_cu_dong_lam",
+        "state": "ACTIVE",
+        "profile": "tan-bien",
+        "rule": {
+          "id": "co_cu_dong_lam",
+          "target": "menh",
+          "branches": [
+            "Mão",
+            "Dậu"
+          ],
+          "samePalace": [
+            "Thiên Cơ",
+            "Cự Môn"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_60",
+        "classification": "NAME_OR_ALIAS_AMBIGUITY",
+        "locatingStatus": "COMPLETE_NOW",
+        "passageLocators": [
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.230 §19.2.7"
+          },
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.88"
+          },
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.85; p.129"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Current Co/CuMenhMao/Dau; do not rewrite name or source Dan typo.",
+      "structuralValidity": "See independently enumerated twelve-anchor/24-pair and actual natal-chart proof in /tmp/workstream-b-formation-probe.json; no textual authenticity inferred.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW",
+        "FORMATION_IDENTITY_UNRESOLVED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": true,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Đồng cung"
+      ]
+    },
+    {
+      "formationId": "combo_61",
+      "name": "Thủy Trừng Quế Ngạc",
+      "historicalRuleId": "thuy_trung_que_ngac",
+      "runtime": {
+        "formulaId": "thuy_trung_que_ngac",
+        "state": "VARIANT",
+        "profile": "classical",
+        "rule": {
+          "id": "thuy_trung_que_ngac",
+          "target": "menh",
+          "branches": [
+            "Tí"
+          ],
+          "samePalace": [
+            "Thái Âm"
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_61",
+        "classification": "EXACT_SOURCE_DEFINITION",
+        "locatingStatus": "COMPLETE_NOW",
+        "passageLocators": [
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.80 Phú giải"
+          },
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.158 no.91"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Current base MoonTi only (Dong structurally implied on valid ring); no mandatory brightness or Dong operand.",
+      "structuralValidity": "See independently enumerated twelve-anchor/24-pair and actual natal-chart proof in /tmp/workstream-b-formation-probe.json; no textual authenticity inferred.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Đồng cung"
+      ]
+    },
+    {
+      "formationId": "combo_62",
+      "name": "Đồng Lương Tỵ Hợi",
+      "historicalRuleId": "dong_luong_ty_hoi",
+      "runtime": {
+        "formulaId": "dong_luong_ty_hoi",
+        "state": "VARIANT",
+        "profile": "modern-source",
+        "rule": {
+          "id": "dong_luong_ty_hoi",
+          "target": "menh",
+          "branches": [
+            "Tị",
+            "Hợi"
+          ],
+          "soleMajor": [
+            "Thiên Đồng"
+          ],
+          "clauses": [
+            {
+              "stars": [
+                "Thiên Đồng"
+              ],
+              "at": "target"
+            },
+            {
+              "stars": [
+                "Thiên Lương"
+              ],
+              "at": "opposite"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": true
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_62",
+        "classification": "DEPENDENT_SOURCE_ONLY",
+        "locatingStatus": "CODEX_HANDOFF",
+        "passageLocators": [
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.38; p.113; p.164 no.43"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Current oriented Dong soleMajorMenhTi/Hoi + Luong opposite; no same-palace or ham requirement. Correct catalog label/wording only.",
+      "structuralValidity": "See independently enumerated twelve-anchor/24-pair and actual natal-chart proof in /tmp/workstream-b-formation-probe.json; no textual authenticity inferred.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW",
+        "METADATA_ERROR_CONFIRMED"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Bounded catalog explanatory correction; preserve legacy fields and all current formula/eligibility. Other evidence additive only.",
+      "implementationAuthorized": "catalog description only; predicate unchanged",
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Đồng cung",
+        "Xung chiếu"
+      ]
+    },
+    {
+      "formationId": "combo_63",
+      "name": "Mệnh VCD Đắc Tam Không",
+      "historicalRuleId": "menh_vcd_tam_khong",
+      "runtime": {
+        "formulaId": "menh_vcd_tam_khong",
+        "state": "VARIANT",
+        "profile": "school-specific",
+        "rule": {
+          "id": "menh_vcd_tam_khong",
+          "target": "menh",
+          "noMajor": true,
+          "countAtLeast": {
+            "n": 1,
+            "markers": [
+              "tuan",
+              "triet"
+            ]
+          },
+          "clauses": [
+            {
+              "stars": [
+                "Thiên Không"
+              ],
+              "at": "aspect"
+            }
+          ]
+        },
+        "reason": null,
+        "evaluable": true,
+        "legacyPublicDisplayFlag": false
+      },
+      "researchEvidence": {
+        "ref": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json#combo_63",
+        "classification": "SOURCE_VARIANT",
+        "locatingStatus": "COMPLETE_NOW",
+        "passageLocators": [
+          {
+            "witness": "T1",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "evidenceLevel": "SOURCE_TEXT",
+            "locator": "p.119 Phú giải"
+          },
+          {
+            "witness": "V1",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "editionId": null,
+            "evidenceLevel": "DEPENDENT_TEXT",
+            "locator": "p.151"
+          }
+        ]
+      },
+      "exactDiscrepancy": "Current VCD+atleast1Tuan/Triet target+ThienKhong aspect; no DiaKhong count; public namedformation disabled. Old3of4 research runtime summary stale.",
+      "structuralValidity": "No new mathematical impossibility established for current executable predicate in this audit; not a source approval.",
+      "classifications": [
+        "NEEDS_SOURCE_REVIEW",
+        "SOURCE_CONFLICT"
+      ],
+      "states": {
+        "passageLocated": true,
+        "identityDecision": "PASSAGE_NOT_LOCATED",
+        "conditionsDecision": "unchanged historical decision; no new acceptance",
+        "executablePredicate": "unchanged FormulaV1 profile",
+        "implemented": true,
+        "publicRelease": "no new permission; 14 interpretation claims remain withheld",
+        "newSourceReview": "not_executed",
+        "newRuntimeApproval": "not_requested"
+      },
+      "nullRuleIdCase": false,
+      "unattestedNameCase": false,
+      "predicateImpact": "No predicate change authorized/recommended",
+      "recommendedAction": "Additive documentary locator/discrepancy note; do not mutate reviewed decisions or runtime source status.",
+      "implementationAuthorized": false,
+      "laterLocatorNote": null,
+      "legacyPositionLabels": [
+        "Tọa thủ"
+      ]
+    }
+  ]
+}

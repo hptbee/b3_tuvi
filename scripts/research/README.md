@@ -1,7 +1,7 @@
 # Knowledge Research CI
 
 The `research` job in [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) runs on every push and pull request:
-1. `node --test scripts/research/validate-research.test.mjs`
+1. `node --test scripts/research/validate-research.test.mjs scripts/research/audit-integrity.test.mjs`
 2. `node scripts/research/validate-research.mjs`
 3. `node scripts/research/freeze-research.mjs --check`
 
@@ -67,7 +67,7 @@ node scripts/research/replay-checkpoint.mjs docs/knowledge/research/knowledge-fi
   - Recommended: branch protection on `main` and a CODEOWNERS entry for `scripts/research/**`, `.github/**` and `docs/knowledge/interpretation-*`. These are repository settings and were not changed here.
 - `policyChanges` and `frozenOverrides` are declarations visible in the diff and the step summary. They are not cryptographic authorization.
 
-Tests (`node --test scripts/research/validate-research.test.mjs`, 23 cases) cover:
+Tests (`node --test scripts/research/validate-research.test.mjs scripts/research/audit-integrity.test.mjs` plus audit integrity cases) cover:
 - the real tree against the real base;
 - base-only trust (new `evidence.json` attack); unparseable base evidence; manifest additions, rewrites and removals; scope enforcement and coverage;
 - historical modification, deletion and CRLF tolerance;
@@ -76,3 +76,43 @@ Tests (`node --test scripts/research/validate-research.test.mjs`, 23 cases) cove
 - stale index, rollback and refresh-tool pin;
 - records, comparisons, claims, decisions and spans;
 - research-only versus code-only selection; packet tests running with their validator; failure propagation.
+
+### Pushes that integrate main
+
+A merge push can import research packets absent from the feature branch's previous HEAD.
+Their checkpoint-bound validators must not run against a newer canonical index. Research CI
+recognizes them as historical only when every file, including the complete path set, exactly
+matches the reachable merge-base with `origin/main`. Added, removed or modified files retain
+normal packet execution. The JSON summary lists `historicalPacketsFromMain` and the exact
+`historicalMainSnapshot`; these are not reported as executed tests. Base-anchored hashes,
+canonical-index checks, claim pins and all other integrity gates continue to run.
+
+## Trust and packet hardening
+
+All recognized trust settings, including `researchRoot`, `sourceRegistry` and
+`frozenManifest`, participate in the base-policy comparison. Unknown policy keys
+fail validation. Declarations describe reviewable changes; `authorizedBy` is a
+statement in a file, not authenticated owner approval. Code/workflow review and
+repository protection remain necessary. No maintainer or protection settings are
+created by these checks.
+
+CI requires a retrievable comparison base, policy and manifest. Missing or shallow
+history, missing event SHAs and Git read failures fail closed. A local checkout
+without a base can explicitly opt into `RESEARCH_CI_LOCAL_UNTRUSTED=1`; its output
+is non-authoritative and this option cannot enable fallback in GitHub Actions.
+Initial policy bootstrapping is not accepted by the CI orchestrator.
+
+New packet discovery includes new subdirectories inside existing research groups.
+A new scope containing JSON/MJS anywhere below it, or named `knowledge-first-batch-*`,
+requires a non-empty `README.md`, a root `validate*.mjs` entry and root `*.test.mjs`
+tests. Validators and tests both execute and either nonzero result fails the job.
+Ordinary Markdown navigation folders need no packet validator. Frozen historical
+packets imported unchanged from reachable main retain their snapshot exemption;
+the complete path set and bytes must match, while current integrity checks remain
+mandatory. Batch37's existing README, validator and tests satisfy the new contract.
+
+The current-state job also runs `audit-integrity.mjs` read-only over PR83's 94-gap
+register and 39-formation supplement. Its tests corrupt in-memory copies. Compatibility
+with provisional V1 and existing numeric bibliographic suffixes is explicit: a
+page/line/section suffix checks the containing file, not the source's historical
+meaning. Existing hashes still protect the exact artifact bytes.
