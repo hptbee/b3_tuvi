@@ -51,7 +51,7 @@ Do not create a competing “Master Plan V3”. Completed sprint **reports** liv
 
 Research priority and batch selection belong to the [knowledge research roadmap](planning/ROADMAP_KNOWLEDGE_RESEARCH.md). The two lists above retain detailed combination gaps, not a competing roadmap. Registered identities remain in [sources.json](knowledge/sources.json); the [dated source register](tuvi/TU_VI_SOURCE_REGISTRY.md) and [source coverage report](knowledge/SOURCE_COVERAGE_REPORT.md) retain their historical scope. New topic research reuses [knowledge/research/](knowledge/research/), existing passages, reviews and decisions.
 
-Latest research: [Batches22–24 final assessment](knowledge/research/knowledge-first-batch-24/MATURITY_ASSESSMENT.md), [supporting-star contexts](knowledge/research/knowledge-first-batch-24/SUPPORTING_STAR_CONTEXT.md) and [next-stage recommendation](knowledge/research/knowledge-first-batch-24/POST_BATCH_24_ROADMAP.md). The [canonical cumulative index](knowledge/research/KNOWLEDGE_RECORD_INDEX.json) now has133records/113contextual/55locator-only cells. The24new contexts are same-family research, not approved interpretations.41historicallyauthored-comparedcells,20open/0resolveddispositions and0eligiblecandidates remain;14existinginternalclaims publiclywithheld. Earlier checkpoints below are historical snapshots, not current totals.
+Latest research: [Batch30 assessment](knowledge/research/knowledge-first-batch-30/MATURITY_ASSESSMENT.md), [all-star/palace A–F matrix](knowledge/research/knowledge-first-batch-30/PER_STAR_PALACE_ASSESSMENT.md), [domain gaps](knowledge/research/knowledge-first-batch-30/DOMAIN_GAPS.md) and [next roadmap](knowledge/research/knowledge-first-batch-30/POST_BATCH_30_ROADMAP.md). Canonical index:160records/140contextual/28locator-only;155comparisonobjects. The27newcontexts and supporting/formation research are not new approvedinterpretations.20open/0resolved,0eligiblecandidates;14internalclaims publiclywithheld. Earlier checkpoint sections are historical snapshots.
 
 ## Thần Số Học domain
 
@@ -164,3 +164,7 @@ The 104 comparison objects remain distinct from the 41 historically authored-com
 ## Coverage expansion — Batch 29
 
 [Validated research checkpoint](knowledge/research/knowledge-first-batch-29/README.md): 160 records /140 contextual /28 locator-only; +0 complete contexts. Same-family comparison only; 20 open/0 resolved, no new approvals. Current coverage instruction defers independent source discovery without resolving its blockers.
+
+## Coverage expansion — Batch 30
+
+[Validated research checkpoint](knowledge/research/knowledge-first-batch-30/README.md): 160 records /140 contextual /28 locator-only; +0 complete contexts. Same-family comparison only; 20 open/0 resolved, no new approvals. Current coverage instruction defers independent source discovery without resolving its blockers.

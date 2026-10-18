@@ -1,0 +1,104 @@
+{
+  "scope": "Read-only current contract/hash and saved-decision inspection; no app/fixture/source-review execution",
+  "files": [
+    {
+      "file": "backend/src/engine/conditionEval.js",
+      "sha256LF": "bc353176087ab66dd9fa8f1367e17fc4e1d910b71faa2352956331367b7255f4"
+    },
+    {
+      "file": "backend/src/knowledge/sourcePalaceBinding.js",
+      "sha256LF": "34dc7d54996918227ba8ab1bb88ac4904be3fa9f3e4b104e563b0a685e343e31"
+    },
+    {
+      "file": "backend/src/knowledge/interpretationBinding.js",
+      "sha256LF": "e05f2f0aba0224e2dd47f3f0cddea4eecb55bacfcb39e4f88fc8930f1360d376"
+    },
+    {
+      "file": "backend/src/interpretation/eligibility.js",
+      "sha256LF": "911fba1cbbfa29f7edc017d358961e2b266fd2d01547743f9d29cc7d04762dbd"
+    },
+    {
+      "file": "backend/src/interpretation/pipeline.js",
+      "sha256LF": "645ca67aaa4aa2cff775948bfe17d21a32d84036cf345083b2f8834740ce8f20"
+    },
+    {
+      "file": "backend/src/interpretation/synthesis.js",
+      "sha256LF": "b26b4e9fc36317cde00a39f34ebff223d278542a6eb4b6f6c5c11095b2026fcb"
+    },
+    {
+      "file": "backend/src/interpretation/wholeChart.js",
+      "sha256LF": "73bcfeebffb1a9803dcba022ce78a83999ec0411954cdde8c0d71c990191fbe7"
+    },
+    {
+      "file": "backend/src/interpretation/analyze.js",
+      "sha256LF": "82ee058ef64c95bd02051c55a42b65636193b216d7d7649c86043a3656d2c3dc"
+    },
+    {
+      "file": "backend/src/ai/narrator.js",
+      "sha256LF": "0cd9055f2d1419cd7f40a59ea9c9e043d757cdbdd2c214126b9639ba470044ac"
+    },
+    {
+      "file": "docs/knowledge/interpretation-claims.json",
+      "sha256LF": "3b3f4587a8850c44b57953a783f404663bdd429aaa5fc75e518241e614ec4b7d"
+    },
+    {
+      "file": "backend/src/time/timeEngine.js",
+      "sha256LF": "7ca8e2e705c0d44f8d07c095043736fd1fedf8cb4ffc595ff9a9c65a137e0d3c"
+    },
+    {
+      "file": "backend/src/time/modernMajor.js",
+      "sha256LF": "dd44fd407ac85f4b9214a7e7135e7634a049b7f319af56ae413b4015771364be"
+    },
+    {
+      "file": "backend/src/time/modernMinor.js",
+      "sha256LF": "b02aecf753c0df8ce8653d9def38f7a0fede3b2fd490811c210e65d032394d85"
+    },
+    {
+      "file": "backend/src/time/thienDuc.js",
+      "sha256LF": "52f2f896a4af98bc8e751f46832e9edbcfb587cd5bf65de499ba0fa54310446c"
+    },
+    {
+      "file": "backend/src/data/formulaV1.mjs",
+      "sha256LF": "615fe1b579a113eac74b084eccb8e78088fd3acd2a818c59ebf6965b23d8af90"
+    },
+    {
+      "file": "backend/src/data/tuHoaMap.json",
+      "sha256LF": "9701e02c33471ecccdc60b070e6a419b172e9e86928151230fe92979fcbc7494"
+    },
+    {
+      "file": "docs/knowledge/provenance-contract.json",
+      "sha256LF": "184bc8b3003f136ce1a2fb01706e4bece7ce4fb97859b33532368bf82c9b4b56"
+    },
+    {
+      "file": "docs/planning/AUTODEV_MASTER_PLAN_V2.md",
+      "sha256LF": "3164999f6872a895b91b0f991c7e84f9674229f423f2498e59118988a7cb0395"
+    },
+    {
+      "file": "docs/knowledge/research/fortune/modern-minor-stem/STATUS.md",
+      "sha256LF": "eefcae25199126dbc08da05dc614f4b79f38609792add798288789134c51555c"
+    },
+    {
+      "file": "docs/knowledge/research/fortune/modern-decadal/decision.json",
+      "sha256LF": "b7e73d897aea97374cf6c630ec23ac65e67674455bf50fbd6b18e9b0053363fb"
+    },
+    {
+      "file": "docs/knowledge/research/fortune/modern-decadal-stem/decision.json",
+      "sha256LF": "12090304924096be326c0c40881b911af0c4330f46680e4f6ca597cccf12a672"
+    },
+    {
+      "file": "docs/knowledge/research/fortune/modern-decadal-mutagen/decision.json",
+      "sha256LF": "7bd579dfaf54bd4facce27d41f737a06cdfa6ba666f743b5028a65d6b76403bd"
+    },
+    {
+      "file": "docs/knowledge/research/fortune/modern-minor/decision.json",
+      "sha256LF": "d562dd3eaee04c2ea09c3da163ece60d778b057fd5239e09e962590b816302fb"
+    }
+  ],
+  "counts": {
+    "claims": 14,
+    "AI_CROSS_REVIEWED": 14,
+    "approvedForInterpretation": 14,
+    "publiclyWithheld": 14,
+    "expertVerified": 0
+  }
+}

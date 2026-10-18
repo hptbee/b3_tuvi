@@ -307,3 +307,11 @@ Read [final maturity](../knowledge/research/knowledge-first-batch-24/MATURITY_AS
 ## Coverage expansion — Batch 29
 
 [Validated research checkpoint](../knowledge/research/knowledge-first-batch-29/README.md): 160 records /140 contextual /28 locator-only; +0 complete contexts. Same-family comparison only; 20 open/0 resolved, no new approvals. Current coverage instruction defers independent source discovery without resolving its blockers.
+
+## Coverage expansion — Batch 30
+
+[Validated research checkpoint](../knowledge/research/knowledge-first-batch-30/README.md): 160 records /140 contextual /28 locator-only; +0 complete contexts. Same-family comparison only; 20 open/0 resolved, no new approvals. Current coverage instruction defers independent source discovery without resolving its blockers.
+
+## Post-Batch30 current research state
+
+160records(153star/palace+7non-cell),140/168contextual(83.33%),28locator-only,155comparisonobjects;41historicallyauthored-comparedcellsincludepartial/disputedscopes.27newcontexts25–27,13methodfindings28and6formations/6relations29; no indexedaddition28–30.20open/0resolved,0eligiblecandidate,newindependentsource0.14existinginternalclaimsremainwithheld. Read [A–Fassessment](../knowledge/research/knowledge-first-batch-30/PER_STAR_PALACE_ASSESSMENT.md), [domainreadiness](../knowledge/research/knowledge-first-batch-30/DOMAIN_GAPS.md) and [nextroadmap](../knowledge/research/knowledge-first-batch-30/POST_BATCH_30_ROADMAP.md). RecommendB:newidentifiedreadableindependentevidencewithspecificentry/exitcriteria;A/Csecondary;Drequiresseparateauthorization/exactapprovedscope. NoautomaticBatch31,AutoDev,sourceapproval,merge/deploy.

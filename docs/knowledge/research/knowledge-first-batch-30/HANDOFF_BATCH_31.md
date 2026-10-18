@@ -1,0 +1,3 @@
+# Future research handoff — not automatic authorization
+
+Resumeaftermain/PRreconciliationfromtheactualBatch30commit. Inventory160records/140contextual/28locator-only,155comparisons,20open/0resolved,0eligiblecandidates; recomputeifmainadvances. ReadPOST_BATCH_30_ROADMAPandten-entrypreparationmatrix. PrimaryB:onenewidentifiedreadableindependentedition/glossforexactQuan743orPhủlate/Thamfirequestion,notanothermirror/genericstararticle. SecondaryA:remainingown-entryMệnh/Di/Nô/Phụ/Tậtifcomplete; excludedSátTài/Điền,ThamTậtstayunpromoted,LươngPhúccohostscopepreserved. Allapprovals/runtime/publicgate/T034restrictionsunchanged. Batch31requiresfuturetaskauthorization,notstartedhere.

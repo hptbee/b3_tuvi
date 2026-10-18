@@ -1,0 +1,144 @@
+{
+  "status": "NO_ELIGIBLE_CANDIDATE",
+  "candidateCount": 0,
+  "proposedClaimId": null,
+  "newSourceApprovals": 0,
+  "activation": false,
+  "sourceReviewExecuted": false,
+  "screenedScopes": [
+    {
+      "scope": "Tướng/Tật675: Vũ同加四殺 branch (requires664)",
+      "eligible": false,
+      "reviewVerdict": null,
+      "entryCriteria": [
+        {
+          "criterion": 1,
+          "name": "Source identity",
+          "result": "PARTIAL",
+          "reason": "Exact pinned digital reproduction, underlying edition/print not authenticated."
+        },
+        {
+          "criterion": 2,
+          "name": "Complete governing passage",
+          "result": "MET_FOR_RESEARCH_ONLY",
+          "reason": "Complete literal entry, full governing section and preamble where present, exact hashes in25/27records."
+        },
+        {
+          "criterion": 3,
+          "name": "Star and palace operands",
+          "result": "MET_FOR_RESEARCH_ONLY",
+          "reason": "Host and target palace explicit; not every cohostgroup formalized."
+        },
+        {
+          "criterion": 4,
+          "name": "Relation endpoints",
+          "result": "NOT_MET",
+          "reason": "Exact clause-specific relation/group quantifier, modifier/brightness scope and adverse-tail exclusions not independently accepted; no generic group/absence defaults."
+        },
+        {
+          "criterion": 5,
+          "name": "Modifiers",
+          "result": "NOT_MET",
+          "reason": "Exact clause-specific relation/group quantifier, modifier/brightness scope and adverse-tail exclusions not independently accepted; no generic group/absence defaults."
+        },
+        {
+          "criterion": 6,
+          "name": "Exclusions/contradictions",
+          "result": "NOT_MET",
+          "reason": "Exact clause-specific relation/group quantifier, modifier/brightness scope and adverse-tail exclusions not independently accepted; no generic group/absence defaults."
+        },
+        {
+          "criterion": 7,
+          "name": "Source/profile compatibility",
+          "result": "NOT_MET",
+          "reason": "No approved binding for these new source-scoped predicates."
+        },
+        {
+          "criterion": 8,
+          "name": "Evidence and rights",
+          "result": "PARTIAL",
+          "reason": "Retained pin/spans reproducible; underlying classical/modern reproduction and public rights distinct."
+        },
+        {
+          "criterion": 9,
+          "name": "Independent reachable positive/negative/boundary designs",
+          "result": "NOT_MET",
+          "reason": "No independently justified reachable positive/negative/boundary fixtures; no expert examples invented."
+        },
+        {
+          "criterion": 10,
+          "name": "No predicate-affecting ambiguity",
+          "result": "NOT_MET",
+          "reason": "Exact clause-specific relation/group quantifier, modifier/brightness scope and adverse-tail exclusions not independently accepted; no generic group/absence defaults."
+        }
+      ]
+    },
+    {
+      "scope": "Âm/PhuThê585: 入廟+加昌曲 qualified favorable clause",
+      "eligible": false,
+      "reviewVerdict": null,
+      "entryCriteria": [
+        {
+          "criterion": 1,
+          "name": "Source identity",
+          "result": "PARTIAL",
+          "reason": "Exact pinned digital reproduction, underlying edition/print not authenticated."
+        },
+        {
+          "criterion": 2,
+          "name": "Complete governing passage",
+          "result": "MET_FOR_RESEARCH_ONLY",
+          "reason": "Complete literal entry, full governing section and preamble where present, exact hashes in25/27records."
+        },
+        {
+          "criterion": 3,
+          "name": "Star and palace operands",
+          "result": "MET_FOR_RESEARCH_ONLY",
+          "reason": "Host and target palace explicit; not every cohostgroup formalized."
+        },
+        {
+          "criterion": 4,
+          "name": "Relation endpoints",
+          "result": "NOT_MET",
+          "reason": "Exact clause-specific relation/group quantifier, modifier/brightness scope and adverse-tail exclusions not independently accepted; no generic group/absence defaults."
+        },
+        {
+          "criterion": 5,
+          "name": "Modifiers",
+          "result": "NOT_MET",
+          "reason": "Exact clause-specific relation/group quantifier, modifier/brightness scope and adverse-tail exclusions not independently accepted; no generic group/absence defaults."
+        },
+        {
+          "criterion": 6,
+          "name": "Exclusions/contradictions",
+          "result": "NOT_MET",
+          "reason": "Exact clause-specific relation/group quantifier, modifier/brightness scope and adverse-tail exclusions not independently accepted; no generic group/absence defaults."
+        },
+        {
+          "criterion": 7,
+          "name": "Source/profile compatibility",
+          "result": "NOT_MET",
+          "reason": "No approved binding for these new source-scoped predicates."
+        },
+        {
+          "criterion": 8,
+          "name": "Evidence and rights",
+          "result": "PARTIAL",
+          "reason": "Retained pin/spans reproducible; underlying classical/modern reproduction and public rights distinct."
+        },
+        {
+          "criterion": 9,
+          "name": "Independent reachable positive/negative/boundary designs",
+          "result": "NOT_MET",
+          "reason": "No independently justified reachable positive/negative/boundary fixtures; no expert examples invented."
+        },
+        {
+          "criterion": 10,
+          "name": "No predicate-affecting ambiguity",
+          "result": "NOT_MET",
+          "reason": "Exact clause-specific relation/group quantifier, modifier/brightness scope and adverse-tail exclusions not independently accepted; no generic group/absence defaults."
+        }
+      ]
+    }
+  ]
+}

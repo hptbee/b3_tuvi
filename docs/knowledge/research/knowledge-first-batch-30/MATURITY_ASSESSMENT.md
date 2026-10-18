@@ -1,0 +1,9 @@
+# Post-Batch30 knowledge maturity
+
+160records=153major-star/palace+7non-cell;140/168contextual(83.33%),28locator-only. Initial133/113 gains27substantivenewcontexts in25–27.28adds13supporting/TứHóamethodfindings;29sixformationcomparisons+sixcross-palacerelations;30consolidates,allthreeadd0indexedrecords/cells. No arbitrarypercentageoftotalTửViknowledgecompleteness.
+
+[Per-star/palaceA–Fassessment](PER_STAR_PALACE_ASSESSMENT.md),[all168cells](cell-maturity.json),[coverage](COVERAGE.md),[comparisoninventory](comparison-inventory.json)and[derivedcounts](assessment-evidence.json)separatebreadth,documentedconditions,authoredattribution,readiness,conflictandverification.140cellsdocumentconditions/modifiers/exceptions;thisdoesnotaccepttheirsemantics. Somehistoricalcontextshavecohost-onlyqualifications(Lương/Phúc),not140universallystandalonepassages. Sát/Tài, Sát/Điền andTham/Tật remainlocator-onlyunderknownsourceexclusions.
+
+155comparisonobjects,41historicallyauthored-comparedcellswithpartial/disputedscopes,0newindependentsourceorprintauthentication; exacthistoricalindependencecannotbeuniformlycounted.20open/0resolveddispositions,7CONFLICTINGcells,20flaggedcells/29flaggedrecords.160researchsourceReviewnot_executed/runtimenot_requested; separate14internalclaimsremainapprovedinternally/publiclywithheld/expertVerifiedfalse. No newcandidatepassespreparation.
+
+Semanticdepth improved through Mệnhcharacter/table/natal/limitseparation, TậtMệnh→Tậtpreamble, Phụdaynight/roleconditions, Nôbeneficiary/brightnessambiguity, Didifferentcohost/adversetails, PhuThêrelativetiming, TứHóaexceptionsandformationpattern-versus-grade/profilecomparison. UnknownAND/OR/groupidentity, missing同, brightnessscope, historicalrole/time, textualoddities andeditionidentityremainvisible. Zeroformulaapproval,predictionvalidationorpublic-readinessgaininferredfromcoverage.
