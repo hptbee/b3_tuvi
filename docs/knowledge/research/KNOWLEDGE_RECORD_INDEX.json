@@ -21,18 +21,22 @@
     "docs/knowledge/research/knowledge-first-batch-17/knowledge-records.json",
     "docs/knowledge/research/knowledge-first-batch-18/knowledge-records.json",
     "docs/knowledge/research/knowledge-first-batch-19/knowledge-records.json",
-    "docs/knowledge/research/knowledge-first-batch-20/knowledge-records.json"
+    "docs/knowledge/research/knowledge-first-batch-20/knowledge-records.json",
+    "docs/knowledge/research/knowledge-first-batch-21/knowledge-records.json",
+    "docs/knowledge/research/knowledge-first-batch-22/knowledge-records.json",
+    "docs/knowledge/research/knowledge-first-batch-23/knowledge-records.json",
+    "docs/knowledge/research/knowledge-first-batch-24/knowledge-records.json"
   ],
   "metrics": {
     "indexedCells": 168,
-    "persistedRecords": 109,
-    "starPalaceRecords": 102,
+    "persistedRecords": 133,
+    "starPalaceRecords": 126,
     "nonCellRecords": 7,
-    "contextualCells": 89,
-    "locatedOnlyCells": 79,
+    "contextualCells": 113,
+    "locatedOnlyCells": 55,
     "comparedCellsIncludingDisputed": 41,
     "cellsWithConflictingResearchStatus": 7,
-    "cellsWithContradictionFlags": 19,
+    "cellsWithContradictionFlags": 20,
     "palacesWithContextualRecords": 12,
     "newBatch3Records": 14,
     "newBatch3Cells": 11,
@@ -69,7 +73,15 @@
     "newBatch19Records": 10,
     "newBatch19Cells": 10,
     "newBatch20Records": 0,
-    "newBatch20Cells": 0
+    "newBatch20Cells": 0,
+    "newBatch21Records": 0,
+    "newBatch21Cells": 0,
+    "newBatch22Records": 8,
+    "newBatch22Cells": 8,
+    "newBatch23Records": 10,
+    "newBatch23Cells": 10,
+    "newBatch24Records": 6,
+    "newBatch24Cells": 6
   },
   "metricMeaning": "Compared includes actually performed conditional comparisons with identity limits and disputed readings; not source acceptance. Contradiction flags include a linked dispute on a record whose main research status may be COMPARED.",
   "familySummary": [
@@ -1126,6 +1138,222 @@
         "palaceId": "phu_the"
       },
       "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB22-HUYNH-DE-THAI-DUONG",
+      "file": "docs/knowledge/research/knowledge-first-batch-22/knowledge-records.json",
+      "subject": {
+        "starId": "thai_duong",
+        "palaceId": "huynh_de"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB22-TU-TUC-THAI-DUONG",
+      "file": "docs/knowledge/research/knowledge-first-batch-22/knowledge-records.json",
+      "subject": {
+        "starId": "thai_duong",
+        "palaceId": "tu_tuc"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB22-TU-TUC-THAI-AM",
+      "file": "docs/knowledge/research/knowledge-first-batch-22/knowledge-records.json",
+      "subject": {
+        "starId": "thai_am",
+        "palaceId": "tu_tuc"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB22-TAT-ACH-THAI-AM",
+      "file": "docs/knowledge/research/knowledge-first-batch-22/knowledge-records.json",
+      "subject": {
+        "starId": "thai_am",
+        "palaceId": "tat_ach"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB22-HUYNH-DE-VU-KHUC",
+      "file": "docs/knowledge/research/knowledge-first-batch-22/knowledge-records.json",
+      "subject": {
+        "starId": "vu_khuc",
+        "palaceId": "huynh_de"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB22-TU-TUC-VU-KHUC",
+      "file": "docs/knowledge/research/knowledge-first-batch-22/knowledge-records.json",
+      "subject": {
+        "starId": "vu_khuc",
+        "palaceId": "tu_tuc"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB22-HUYNH-DE-LIEM-TRINH",
+      "file": "docs/knowledge/research/knowledge-first-batch-22/knowledge-records.json",
+      "subject": {
+        "starId": "liem_trinh",
+        "palaceId": "huynh_de"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB22-TU-TUC-LIEM-TRINH",
+      "file": "docs/knowledge/research/knowledge-first-batch-22/knowledge-records.json",
+      "subject": {
+        "starId": "liem_trinh",
+        "palaceId": "tu_tuc"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB23-HUYNH-DE-THAM-LANG",
+      "file": "docs/knowledge/research/knowledge-first-batch-23/knowledge-records.json",
+      "subject": {
+        "starId": "tham_lang",
+        "palaceId": "huynh_de"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB23-TU-TUC-THAM-LANG",
+      "file": "docs/knowledge/research/knowledge-first-batch-23/knowledge-records.json",
+      "subject": {
+        "starId": "tham_lang",
+        "palaceId": "tu_tuc"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB23-HUYNH-DE-CU-MON",
+      "file": "docs/knowledge/research/knowledge-first-batch-23/knowledge-records.json",
+      "subject": {
+        "starId": "cu_mon",
+        "palaceId": "huynh_de"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB23-TU-TUC-CU-MON",
+      "file": "docs/knowledge/research/knowledge-first-batch-23/knowledge-records.json",
+      "subject": {
+        "starId": "cu_mon",
+        "palaceId": "tu_tuc"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB23-HUYNH-DE-THIEN-TUONG",
+      "file": "docs/knowledge/research/knowledge-first-batch-23/knowledge-records.json",
+      "subject": {
+        "starId": "thien_tuong",
+        "palaceId": "huynh_de"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB23-TU-TUC-THIEN-TUONG",
+      "file": "docs/knowledge/research/knowledge-first-batch-23/knowledge-records.json",
+      "subject": {
+        "starId": "thien_tuong",
+        "palaceId": "tu_tuc"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB23-HUYNH-DE-THAT-SAT",
+      "file": "docs/knowledge/research/knowledge-first-batch-23/knowledge-records.json",
+      "subject": {
+        "starId": "that_sat",
+        "palaceId": "huynh_de"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB23-TU-TUC-THAT-SAT",
+      "file": "docs/knowledge/research/knowledge-first-batch-23/knowledge-records.json",
+      "subject": {
+        "starId": "that_sat",
+        "palaceId": "tu_tuc"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB23-HUYNH-DE-PHA-QUAN",
+      "file": "docs/knowledge/research/knowledge-first-batch-23/knowledge-records.json",
+      "subject": {
+        "starId": "pha_quan",
+        "palaceId": "huynh_de"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB23-TU-TUC-PHA-QUAN",
+      "file": "docs/knowledge/research/knowledge-first-batch-23/knowledge-records.json",
+      "subject": {
+        "starId": "pha_quan",
+        "palaceId": "tu_tuc"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB24-HUYNH-DE-THIEN-DONG",
+      "file": "docs/knowledge/research/knowledge-first-batch-24/knowledge-records.json",
+      "subject": {
+        "starId": "thien_dong",
+        "palaceId": "huynh_de"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB24-NO-BOC-THIEN-DONG",
+      "file": "docs/knowledge/research/knowledge-first-batch-24/knowledge-records.json",
+      "subject": {
+        "starId": "thien_dong",
+        "palaceId": "no_boc"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB24-PHU-MAU-THIEN-DONG",
+      "file": "docs/knowledge/research/knowledge-first-batch-24/knowledge-records.json",
+      "subject": {
+        "starId": "thien_dong",
+        "palaceId": "phu_mau"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB24-HUYNH-DE-THIEN-PHU",
+      "file": "docs/knowledge/research/knowledge-first-batch-24/knowledge-records.json",
+      "subject": {
+        "starId": "thien_phu",
+        "palaceId": "huynh_de"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB24-TU-TUC-THIEN-PHU",
+      "file": "docs/knowledge/research/knowledge-first-batch-24/knowledge-records.json",
+      "subject": {
+        "starId": "thien_phu",
+        "palaceId": "tu_tuc"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB24-PHU-MAU-THIEN-PHU",
+      "file": "docs/knowledge/research/knowledge-first-batch-24/knowledge-records.json",
+      "subject": {
+        "starId": "thien_phu",
+        "palaceId": "phu_mau"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
     }
   ],
   "cells": [
@@ -1950,7 +2178,223 @@
       "researchStatesObserved": [
         "CONTEXT_MAPPED"
       ]
+    },
+    {
+      "cellId": "huynh_de:thai_duong",
+      "recordIds": [
+        "KRB22-HUYNH-DE-THAI-DUONG"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "tu_tuc:thai_duong",
+      "recordIds": [
+        "KRB22-TU-TUC-THAI-DUONG"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "tu_tuc:thai_am",
+      "recordIds": [
+        "KRB22-TU-TUC-THAI-AM"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "tat_ach:thai_am",
+      "recordIds": [
+        "KRB22-TAT-ACH-THAI-AM"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "huynh_de:vu_khuc",
+      "recordIds": [
+        "KRB22-HUYNH-DE-VU-KHUC"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "tu_tuc:vu_khuc",
+      "recordIds": [
+        "KRB22-TU-TUC-VU-KHUC"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "huynh_de:liem_trinh",
+      "recordIds": [
+        "KRB22-HUYNH-DE-LIEM-TRINH"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "tu_tuc:liem_trinh",
+      "recordIds": [
+        "KRB22-TU-TUC-LIEM-TRINH"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "huynh_de:tham_lang",
+      "recordIds": [
+        "KRB23-HUYNH-DE-THAM-LANG"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "tu_tuc:tham_lang",
+      "recordIds": [
+        "KRB23-TU-TUC-THAM-LANG"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "huynh_de:cu_mon",
+      "recordIds": [
+        "KRB23-HUYNH-DE-CU-MON"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "tu_tuc:cu_mon",
+      "recordIds": [
+        "KRB23-TU-TUC-CU-MON"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "huynh_de:thien_tuong",
+      "recordIds": [
+        "KRB23-HUYNH-DE-THIEN-TUONG"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "tu_tuc:thien_tuong",
+      "recordIds": [
+        "KRB23-TU-TUC-THIEN-TUONG"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "huynh_de:that_sat",
+      "recordIds": [
+        "KRB23-HUYNH-DE-THAT-SAT"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "tu_tuc:that_sat",
+      "recordIds": [
+        "KRB23-TU-TUC-THAT-SAT"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "huynh_de:pha_quan",
+      "recordIds": [
+        "KRB23-HUYNH-DE-PHA-QUAN"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "tu_tuc:pha_quan",
+      "recordIds": [
+        "KRB23-TU-TUC-PHA-QUAN"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "huynh_de:thien_dong",
+      "recordIds": [
+        "KRB24-HUYNH-DE-THIEN-DONG"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "no_boc:thien_dong",
+      "recordIds": [
+        "KRB24-NO-BOC-THIEN-DONG"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "phu_mau:thien_dong",
+      "recordIds": [
+        "KRB24-PHU-MAU-THIEN-DONG"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "huynh_de:thien_phu",
+      "recordIds": [
+        "KRB24-HUYNH-DE-THIEN-PHU"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "tu_tuc:thien_phu",
+      "recordIds": [
+        "KRB24-TU-TUC-THIEN-PHU"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "phu_mau:thien_phu",
+      "recordIds": [
+        "KRB24-PHU-MAU-THIEN-PHU"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
     }
   ],
-  "refreshToolRef": "docs/knowledge/research/knowledge-first-batch-20/refresh-index.mjs"
+  "refreshToolRef": "docs/knowledge/research/knowledge-first-batch-24/refresh-index.mjs"
 }
