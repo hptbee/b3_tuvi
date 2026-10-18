@@ -1,6 +1,6 @@
 {
   "purpose": "Canonical research-only navigation to persisted records; no runtime loading or approval changes",
-  "updatedAt": "2026-10-17",
+  "updatedAt": "2026-10-18",
   "baselineNavigationIndexRef": "docs/knowledge/research/knowledge-first-batch-2/major-star-palace-index.json",
   "recordFiles": [
     "docs/knowledge/research/knowledge-first-batch-2/knowledge-records.json",
@@ -18,18 +18,21 @@
     "docs/knowledge/research/knowledge-first-batch-14/knowledge-records.json",
     "docs/knowledge/research/knowledge-first-batch-15/knowledge-records.json",
     "docs/knowledge/research/knowledge-first-batch-16/knowledge-records.json",
-    "docs/knowledge/research/knowledge-first-batch-17/knowledge-records.json"
+    "docs/knowledge/research/knowledge-first-batch-17/knowledge-records.json",
+    "docs/knowledge/research/knowledge-first-batch-18/knowledge-records.json",
+    "docs/knowledge/research/knowledge-first-batch-19/knowledge-records.json",
+    "docs/knowledge/research/knowledge-first-batch-20/knowledge-records.json"
   ],
   "metrics": {
     "indexedCells": 168,
-    "persistedRecords": 99,
-    "starPalaceRecords": 92,
+    "persistedRecords": 109,
+    "starPalaceRecords": 102,
     "nonCellRecords": 7,
-    "contextualCells": 79,
-    "locatedOnlyCells": 89,
+    "contextualCells": 89,
+    "locatedOnlyCells": 79,
     "comparedCellsIncludingDisputed": 41,
     "cellsWithConflictingResearchStatus": 7,
-    "cellsWithContradictionFlags": 17,
+    "cellsWithContradictionFlags": 19,
     "palacesWithContextualRecords": 12,
     "newBatch3Records": 14,
     "newBatch3Cells": 11,
@@ -60,7 +63,13 @@
     "newBatch16Records": 0,
     "newBatch16Cells": 0,
     "newBatch17Records": 0,
-    "newBatch17Cells": 0
+    "newBatch17Cells": 0,
+    "newBatch18Records": 0,
+    "newBatch18Cells": 0,
+    "newBatch19Records": 10,
+    "newBatch19Cells": 10,
+    "newBatch20Records": 0,
+    "newBatch20Cells": 0
   },
   "metricMeaning": "Compared includes actually performed conditional comparisons with identity limits and disputed readings; not source acceptance. Contradiction flags include a linked dispute on a record whose main research status may be COMPARED.",
   "familySummary": [
@@ -1027,6 +1036,96 @@
         "palaceId": "phuc_duc"
       },
       "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB19-M-DONG",
+      "file": "docs/knowledge/research/knowledge-first-batch-19/knowledge-records.json",
+      "subject": {
+        "starId": "thien_dong",
+        "palaceId": "menh"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB19-QL-DONG",
+      "file": "docs/knowledge/research/knowledge-first-batch-19/knowledge-records.json",
+      "subject": {
+        "starId": "thien_dong",
+        "palaceId": "quan_loc"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB19-TB-DONG",
+      "file": "docs/knowledge/research/knowledge-first-batch-19/knowledge-records.json",
+      "subject": {
+        "starId": "thien_dong",
+        "palaceId": "tai_bach"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB19-DI-DONG",
+      "file": "docs/knowledge/research/knowledge-first-batch-19/knowledge-records.json",
+      "subject": {
+        "starId": "thien_dong",
+        "palaceId": "thien_di"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB19-DT-DONG",
+      "file": "docs/knowledge/research/knowledge-first-batch-19/knowledge-records.json",
+      "subject": {
+        "starId": "thien_dong",
+        "palaceId": "dien_trach"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB19-PT-DONG",
+      "file": "docs/knowledge/research/knowledge-first-batch-19/knowledge-records.json",
+      "subject": {
+        "starId": "thien_dong",
+        "palaceId": "phu_the"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB19-TA-DONG",
+      "file": "docs/knowledge/research/knowledge-first-batch-19/knowledge-records.json",
+      "subject": {
+        "starId": "thien_dong",
+        "palaceId": "tat_ach"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB19-TT-DONG",
+      "file": "docs/knowledge/research/knowledge-first-batch-19/knowledge-records.json",
+      "subject": {
+        "starId": "thien_dong",
+        "palaceId": "tu_tuc"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB19-DT-PHU",
+      "file": "docs/knowledge/research/knowledge-first-batch-19/knowledge-records.json",
+      "subject": {
+        "starId": "thien_phu",
+        "palaceId": "dien_trach"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
+    },
+    {
+      "recordId": "KRB19-PT-PHU",
+      "file": "docs/knowledge/research/knowledge-first-batch-19/knowledge-records.json",
+      "subject": {
+        "starId": "thien_phu",
+        "palaceId": "phu_the"
+      },
+      "researchStatus": "CONTEXT_MAPPED"
     }
   ],
   "cells": [
@@ -1761,7 +1860,97 @@
       "researchStatesObserved": [
         "CONTEXT_MAPPED"
       ]
+    },
+    {
+      "cellId": "menh:thien_dong",
+      "recordIds": [
+        "KRB19-M-DONG"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "quan_loc:thien_dong",
+      "recordIds": [
+        "KRB19-QL-DONG"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "tai_bach:thien_dong",
+      "recordIds": [
+        "KRB19-TB-DONG"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "thien_di:thien_dong",
+      "recordIds": [
+        "KRB19-DI-DONG"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "dien_trach:thien_dong",
+      "recordIds": [
+        "KRB19-DT-DONG"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "phu_the:thien_dong",
+      "recordIds": [
+        "KRB19-PT-DONG"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "tat_ach:thien_dong",
+      "recordIds": [
+        "KRB19-TA-DONG"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "tu_tuc:thien_dong",
+      "recordIds": [
+        "KRB19-TT-DONG"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "dien_trach:thien_phu",
+      "recordIds": [
+        "KRB19-DT-PHU"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
+    },
+    {
+      "cellId": "phu_the:thien_phu",
+      "recordIds": [
+        "KRB19-PT-PHU"
+      ],
+      "researchStatesObserved": [
+        "CONTEXT_MAPPED"
+      ]
     }
   ],
-  "refreshToolRef": "docs/knowledge/research/knowledge-first-batch-17/refresh-index.mjs"
+  "refreshToolRef": "docs/knowledge/research/knowledge-first-batch-20/refresh-index.mjs"
 }

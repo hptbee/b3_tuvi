@@ -114,3 +114,17 @@ Details: [DOC_LINK_CHECKER.md](engineering/DOC_LINK_CHECKER.md). CI runs tests +
 [Final maturity, readiness and next roadmap](knowledge/research/knowledge-first-batch-17/README.md): 99 records (92 star/palace and 7 non-cell), 79/168 contextual cells (47.02%), and 89 locator-only cells. The 41 historically authored-compared cells include partial and disputed scopes. All 18 dispositions remain open; none is resolved with evidence. No new independent author or original edition was authenticated.
 
 All 168 cells have a non-exclusive research-depth assessment. The 20 methodology topics are documentation, not approved rules. Source-review preparation remains **NO_ELIGIBLE_CANDIDATE**: all 99 research records have source review unexecuted, while the separate 14 internal claims remain publicly withheld. Continue targeted source, glossary and independent exact-context research; formal review requires its actual entry criteria, and an engineering pilot requires separate authorization. No AutoDev, merge, deployment or runtime/public-gate change.
+
+## Knowledge-First Batch 18 checkpoint
+
+[Evidence-layer and textual audit](knowledge/research/knowledge-first-batch-18/README.md): ten scoped cases, no new indexed records. Two new institutional catalogue routes denied before origin. Retained S145/S147 notes separated from fresh image authentication; source/predicate gaps remain explicit.99records/79contextual/18open/0resolved; no new independent author, edition or approval.
+
+## Knowledge-First Batch 19 checkpoint
+
+[Deep Đồng and Phủ contexts](knowledge/research/knowledge-first-batch-19/README.md): eight new Đồng cells and PhủĐiền/PhuThê, ten full standalone records with governing preambles/continuations and modifier analysis.109records/89contextual/79locator-only; Đồng9contexts,Phủ7. New comparisons are all same-family;41historicallyauthored-compared cells remain; two newly recorded Đồng questions bring open dispositions to20,0resolved. No source/runtime/public approval.
+
+## Knowledge-First Batch 20 — current consolidated checkpoint
+
+[Semantic completeness, maturity and next roadmap](knowledge/research/knowledge-first-batch-20/README.md): 109 records (102 star/palace and 7 non-cell), 89/168 contextual cells (52.98%), and 79 locator-only cells. Ten representative old/new cases were audited. There are 20 open dispositions (18 inherited plus 2 new Đồng questions), none resolved with evidence.
+
+The 104 comparison objects remain distinct from the 41 historically authored-compared cells, which include partial/disputed scopes. No new independent exact authored match or edition authentication. Source-review preparation remains **NO_ELIGIBLE_CANDIDATE**; all 109 research source reviews are unexecuted, and the separate 14 internal claims remain publicly withheld. Continue targeted source, glossary and independent-context research. Formal review and any future authorized engineering pilot retain their actual entry gates. No AutoDev, runtime or public-permission change.
