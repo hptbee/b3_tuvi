@@ -303,3 +303,7 @@ Read [final maturity](../knowledge/research/knowledge-first-batch-24/MATURITY_AS
 ## Coverage expansion — Batch 28
 
 [Validated research checkpoint](../knowledge/research/knowledge-first-batch-28/README.md): 160 records /140 contextual /28 locator-only; +0 complete contexts. Same-family comparison only; 20 open/0 resolved, no new approvals. Current coverage instruction defers independent source discovery without resolving its blockers.
+
+## Coverage expansion — Batch 29
+
+[Validated research checkpoint](../knowledge/research/knowledge-first-batch-29/README.md): 160 records /140 contextual /28 locator-only; +0 complete contexts. Same-family comparison only; 20 open/0 resolved, no new approvals. Current coverage instruction defers independent source discovery without resolving its blockers.
