@@ -43,7 +43,7 @@ jobs:
         with:
           node-version: 22
       - name: Research CI regression tests
-        run: node --test scripts/research/validate-research.test.mjs scripts/research/audit-integrity.test.mjs
+        run: node --test scripts/research/validate-research.test.mjs scripts/research/audit-integrity.test.mjs scripts/research/wave2-integrity.test.mjs
       - name: Current-state research integrity, base-anchored (and validators of new research packets)
         run: node scripts/research/validate-research.mjs
       - name: Every in-scope research file is frozen

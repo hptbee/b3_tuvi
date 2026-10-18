@@ -2,7 +2,7 @@
 
 Baseline: `cb499ce2a9ca0564d339476c437f92693ff87344` (PR84, PR85 and PR86 merged).
 This is an engineering follow-up, not AutoDev or a Source Review invocation.
-Research Wave 2 branches and unfinished evidence are not inputs to this work.
+After the user requested main synchronization, official main `788c4cb` (merged PR87) was integrated without conflicts. Only that committed Wave 2 packet is inspected; no unfinished branch is an input. The new feature branches have no `origin/main` push upstream.
 
 ## PR86 backend failure
 
@@ -71,3 +71,54 @@ interpretations and AI narration remain gated. No merge or deployment is perform
 Executed tests, independent review and remote-delivery limitations are recorded
 with the final PR description. The last-cell investigation remains isolated from
 this engineering diff; no canonical update is made without admissible evidence.
+
+
+## Read-only validation of merged Wave 2
+
+The merged handoff reports that Wave 2 lacked a packet validator (H-C1). An external
+checker under `scripts/research` validates its 63 formation IDs, 94 gap IDs, eleven
+transcription hashes, JSON structures, README references and maturity figures.
+This avoids adding files to the frozen historical packet. It grants no source or
+runtime approval and executes no packet code. Historical report figures use the
+frozen Batch37 checkpoint metrics; current canonical integrity is checked separately.
+Source/formation/brightness/Tứ Hóa proposals from the handoff are not implemented.
+
+## Findings and compatibility
+
+| Finding | Reproduction | Correction | Limit |
+| --- | --- | --- | --- |
+| Public catalog exposure | GET serialized all legacy descriptions and interpretation arrays; matcher summaries copied raw catalog text. | Explicit allowlisted DTOs with English structural-only placeholders; profile gates preserved; source/evidence free text omitted from HTTP. | No catalog interpretation is released merely because a structural profile is display-eligible. |
+| Historical packet extension | An added JSON and matching manifest hash passed the actual base-anchored CLI without a packet validator. | Reject in-place additions regardless of nesting/filename; require separate validated addenda. | Exact Markdown correction declarations remain a manual review boundary, not authenticated approval. |
+| Alias mismatch | A real chart's Tả/Hữu match disappeared only on the legacy path after replacing Tả Phù with Tả Phụ. | One shared spelling resolver used by all matching helpers and catalog resolution. | Malformed duplicate input records retain raw identity/brightness rather than being silently merged. |
+| Wave2 H-C1 | Merged research data had no dedicated integrity checker. | External read-only checks, with historical metrics isolated from future canonical growth. | Green metadata checks do not authenticate AI readings or approve research conclusions. |
+
+Public GET retains all 63 stable identities and status metadata. Matching still
+excludes disabled/internal/non-public variants even if a client sends forged
+`includeNonPublic` or `useV2` options. The routes accept only the existing source-profile
+selection. Existing frontend string/array fields remain usable; no new internal
+endpoint is introduced. Direct legacy/normalized matching no longer returns raw
+catalog prose. Internal pipeline evidence stays internal; chart generation has no
+combination payload, and analysis/narration release gates remain closed.
+
+Independent reviewers examined API/security, Research CI and domain engineering.
+The first full backend run caught missing classification of the new alias test;
+its regression/synthetic provenance was then registered in TEST_FIXTURES.md and
+full CI passed. No assertion or coverage floor was disabled.
+
+Executed on Node 22.23.3: standard backend CI passed (89.35% lines,90.11% branches);
+frontend CI passed 314 tests across 9 files, plus lint/build. Actual Express tests
+exercise all 63 catalog identities across 23 profile cases and 19 structural matches,
+including catalog, match, chart, analyze and ask paths; forged internal options and
+nested prose are rejected. Research tests, the frozen check, docs checks and final
+independent review are recorded in the PR body. Remote Actions status is not inferred
+from local results while GitHub API access is Forbidden. No browser E2E is required
+by these internal/API changes.
+
+
+Final research validation: 62 Node 22 tests passed (33 core, 15 PR83 audit, 14 Wave2),
+with 1768 frozen files checked, 187 records, 182 comparison objects and zero current-state
+problems. Freeze found zero additions or mutations. The frozen Wave2 report regression
+now explicitly accepts future current-index 168/0 while retaining historical 167/1;
+corrupting that historical snapshot still fails. Independent review confirmed the fix.
+Documentation-link tests and the 590-file scan passed; whitespace checks passed.
+No disabled checks, lowered floors or rewritten expected hashes were used.

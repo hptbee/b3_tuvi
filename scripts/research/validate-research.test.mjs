@@ -336,6 +336,8 @@ test('real base-anchored CLI rejects manifest-blessed in-place evidence that bas
   const original=fs.readFileSync('scripts/research/validate-research.mjs');
   try {
     execFileSync('git',['clone','--quiet','--shared',process.cwd(),fixture],{stdio:'pipe'});
+    const officialMain=execFileSync('git',['rev-parse','refs/remotes/origin/main'],{encoding:'utf8'}).trim();
+    execFileSync('git',['update-ref','refs/remotes/origin/main',officialMain],{cwd:fixture});
     const file=`${R}/knowledge-first-batch-37/unreviewed-extension.json`;
     fs.writeFileSync(path.join(fixture,file),JSON.stringify({sourceEvidence:'not validated',sourceReview:'fabricated'}));
     const manifestPath=path.join(fixture,cfg.frozenManifest);
@@ -343,6 +345,7 @@ test('real base-anchored CLI rejects manifest-blessed in-place evidence that bas
     manifest.files[file]=H(fs.readFileSync(path.join(fixture,file)));
     fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,1)+'\n');
     const script=path.join(fixture,'scripts/research/validate-research.mjs');
+    fs.copyFileSync('scripts/research/wave2-integrity.mjs',path.join(fixture,'scripts/research/wave2-integrity.mjs'));
     fs.writeFileSync(script,execFileSync('git',['show',`${baseline}:scripts/research/validate-research.mjs`]));
     const run=()=>spawnSync(process.execPath,[script],{cwd:fixture,env:{...process.env,RESEARCH_CI_BASE:baseline},encoding:'utf8'});
     const before=run();assert.equal(before.status,0,before.stderr);assert.match(before.stdout, /"packetChecks":0/);

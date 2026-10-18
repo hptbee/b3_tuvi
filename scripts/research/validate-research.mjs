@@ -23,6 +23,7 @@ import { execFileSync } from 'node:child_process';
 import { isDeepStrictEqual } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { validateAuditData } from './audit-integrity.mjs';
+import { validateWave2Data } from './wave2-integrity.mjs';
 
 export const CONFIG_PATH = 'scripts/research/research-ci.config.json';
 const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
@@ -363,6 +364,7 @@ export async function validateResearch({ env = process.env, git = makeGit(), run
   const problems = [];
   const headCfg = readJson(CONFIG_PATH);
   problems.push(...validateAuditData().problems);
+  problems.push(...validateWave2Data().problems);
   const range = resolveRange(env, git);
   const base = range.base;
   const ci = env.CI === 'true' || env.GITHUB_ACTIONS === 'true' || Boolean(env.GITHUB_EVENT_NAME);
