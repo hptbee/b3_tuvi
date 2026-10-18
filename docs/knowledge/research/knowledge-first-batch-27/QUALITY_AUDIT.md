@@ -1,0 +1,3 @@
+# Bounded major-star audit
+
+All27newcells in25–27 checked against baseline/newindex,selected/full/related source spans and literalquotes. Mệnhselectedpart ends before入限; fullblockretainsit for separation. Tật664/Phụ818preambles retained; source-rolebeneficiary not modernmapped. PhuThê585夫同同,587天同同性聰之妻並頭,591克三/別聚 and583府without同 remain unnormalized. Full792–793continuation and798adversetailretained. No numericlateage, no synthetic/experthartfixtures. Existing20dispositionsunclosed; SátTài/Điền,ThamTật excluded, LươngPhúccohostqualification retained. Allnewcomparisons samefamily, not sourceapproval.
