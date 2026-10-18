@@ -255,3 +255,7 @@ All 168 cells have a non-exclusive research-depth assessment. The 20 methodology
 ## Knowledge-First Batch 18 checkpoint
 
 [Evidence-layer and textual audit](../knowledge/research/knowledge-first-batch-18/README.md): ten scoped cases, no new indexed records. Two new institutional catalogue routes denied before origin. Retained S145/S147 notes separated from fresh image authentication; source/predicate gaps remain explicit.99records/79contextual/18open/0resolved; no new independent author, edition or approval.
+
+## Knowledge-First Batch 19 checkpoint
+
+[Deep Đồng and Phủ contexts](../knowledge/research/knowledge-first-batch-19/README.md): eight new Đồng cells and PhủĐiền/PhuThê, ten full standalone records with governing preambles/continuations and modifier analysis.109records/89contextual/79locator-only; Đồng9contexts,Phủ7. New comparisons are all same-family;41historicallyauthored-compared cells remain; two newly recorded Đồng questions bring open dispositions to20,0resolved. No source/runtime/public approval.
