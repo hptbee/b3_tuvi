@@ -352,7 +352,7 @@ Stars covered: (1) 地空/天空 + 地劫, (2) 火星 + 鈴星, (3) 文昌 + 文
 
 **Conventions**
 
-- Witness sigla follow CP2_COMMON.md.
+- Witness sigla follow [CLASSICAL_FORMATION_SOURCE_MAP.md](CLASSICAL_FORMATION_SOURCE_MAP.md).
 - W1 locators are files in `docs/knowledge/research/knowledge-wave-2/w1-transcriptions/`, given as `W1-D` = w1_tongyuan_D.txt (and so on), followed by frame/page/column.
 - Every W1 reading is a **single-pass AI visual transcription (AI-only), not human-verified**. The exception is 一十四等訣 (W1-A/B), which has two blind AI reads.
 - WS1/WS3 excerpts are copied in the script of the digital witness (often simplified).

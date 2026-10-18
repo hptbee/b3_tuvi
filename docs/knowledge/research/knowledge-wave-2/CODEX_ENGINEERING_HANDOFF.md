@@ -25,4 +25,16 @@ Every item here is a **research observation for Codex to verify independently**.
 | H-S6 | Spelling variants | runtime "Tả Phù" vs Tả Phụ; "Thiên Diêu" vs T1 Thiên Riêu; Trường/Tràng Sinh; Hỉ/Hỷ Thần | Display-name decision |
 | H-S7 | Placement differences vs T1 (observations) | Khôi/Việt for Canh years (engine Sửu/Mùi vs T1 Ngọ/Dần); Lưu Hà for Đinh, Canh, Tân | Variant documentation (TU_VI_SCHOOL_VARIANTS), not a correction |
 
-Checkpoints 3–4 add brightness, Tứ Hóa, temporal and gap-delta items.
+## Brightness, Tứ Hóa, temporal (Checkpoint 3)
+
+| ID | Item | Evidence | Proposal |
+| --- | --- | --- | --- |
+| H-B1 | Provenance of the runtime 14-star brightness table | `starStatus.json` equals T1 §3 cell for cell (verified for all 14 stars by the CP3 critic). `tuviRules.mjs` L28 attributes it to "Tử Vi Đẩu Số Toàn Thư". | Relabel the provenance as T1 (Tân Biên), or document the mapping. The Ming/Qing 全書 tables differ in grade on many cells ([BRIGHTNESS_SOURCE_MATRIX.md](BRIGHTNESS_SOURCE_MATRIX.md)). |
+| H-B2 | Supporting-star and Hóa brightness marks | Văn Xương/Văn Khúc runtime H cells contradict T1 đắc (Xương 丑巳未; Khúc 丑辰巳亥); Thiên Mã has only 4 runtime entries; Hóa Kỵ is H at all 12 branches | Trace each mark to a source or label it unsourced |
+| H-B3 | No default brightness table | Ming chart, Ming verse tables, Qing chart/tables, T1 and V1 disagree in grade; polarity mostly agrees | A default-table decision needs the evidence listed in BRIGHTNESS_SOURCE_MATRIX §E; research does not choose one |
+| H-T1 | Year-stem Tứ Hóa variants | `tuHoaMap.json` = iztro default = T1 except 辛. **庚**: Ming print reads 日武同相 (天同科, 天相忌); the Qing 全書 reads 日武陰同 (= runtime). **壬**: both Ming and Qing 全書 read 梁紫府武 (天府化科); runtime and T1 have 左輔化科. T1's 辛 Quyền reads Thiên Lương in its text layer (likely typo; page image unchecked). | Record as profile variants with source labels. A variant switch, if ever wanted, is an engineering and product decision; W1 readings need a human check first. |
+| H-T2 | Time-dependent 四化 | No witness read (全書 Ming/Qing, Daozang, T1, V1, H1) states lưu-niên 四化 or 飛星/宮干 四化; the runtime `tu_hoa_han` is blocked | Keep blocked; decadal/annual 四化 remains an iztro modern convention |
+| H-TM1 | Đại hạn starting palace | Ming and Qing 全書: 陽男陰女 from 父母宮 (命前一宮), 陰男陽女 from 兄弟宮 (命後一宮); the Ming print lacks 順行/逆行. Runtime/iztro/T1 start at Mệnh. (Known in B3 since `fortune/ziwei-quanshu-juan2-limits.txt`; now Ming-attested.) | Profile difference; no change implied |
+| H-TM2 | 斗君 (monthly) anchor | 全書 (Wikisource 卷二 l.145–149): count from the 流年太歲 palace; T1 counts from the tiểu hạn palace | Record if a monthly layer is ever built |
+
+Checkpoint 4 adds gap-delta items.
