@@ -176,3 +176,9 @@ The 104 comparison objects remain distinct from the 41 historically authored-com
 ## Coverage expansion — Batch 32
 
 [Validated research checkpoint](knowledge/research/knowledge-first-batch-32/README.md): 171 records /151 contextual /17 locator-only; +0 complete contexts. Same-family comparison only; 20 open/0 resolved, no new approvals. Current coverage instruction defers independent source discovery without resolving its blockers.
+
+## Knowledge hardening — Batch 33
+
+[Consolidated checkpoint](knowledge/research/knowledge-first-batch-33/README.md): 171 records, 151/168 contextual cells and seventeen remaining locators. Four scopes screened against all ten Source Review entry criteria; zero eligible candidates, no formal review or new approval. Canonical index unchanged since Batch 31.
+
+[Next bounded research option](knowledge/research/knowledge-first-batch-33/NEXT_STEP.md): recover selected readable Nô Bộc contexts from the existing corpus. Remaining gaps comprise nine readable unselected cells, five Mệnh layer analyses and three cases without standalone evidence in the inspected section. External evidence intake follows the [future integration checklist](knowledge/research/knowledge-first-batch-33/CLAUDE_INTEGRATION_CHECKLIST.md) only when separately authorized and independently verified. No automatic next batch, engineering or release transition.
