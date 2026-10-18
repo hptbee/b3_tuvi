@@ -76,3 +76,35 @@ Readers A and B transcribed the 一十四等訣 independently and blind. Each wa
 | NIT-15/16 | Overstated independence; Tả/Hữu month geometry | Fixed; derived month-9/11 note added |
 
 B4D05 and B4D06 remain STILL_UNRESOLVED. No index, schema or runtime file changed.
+
+## Checkpoint 3 — brightness, Tứ Hóa, temporal, method
+
+### New Ming-print transcriptions
+
+The provenance note sits at the **end** of each file, so the line numbers cited in the CP3 documents match.
+
+| File | sha256 |
+| --- | --- |
+| w1_juan5a_I.txt | `5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198` |
+| w1_juan5b_J.txt | `977254af62570984acae0a38ef3078d650956e452b4d575a4700dc78f5f01a47` |
+| w1_juan3_K.txt | `91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6` |
+
+### Checks
+
+| Check | Result |
+| --- | --- |
+| Quotations in the four CP3 documents | Script plus hand checks. Three compressed quotations in the method draft were corrected to source wording (立命會在強宮…, 擎羊陀羅七殺…, 財官二宮有吉星拱照…). Two temporal attributions were fixed (traditional-character form of the 大限 rule; 挨次/挟火). Chart quotations from Wikisource 卷二 are column-wise readings of a vertical-text grid and were checked by eye. |
+| Coordinator image checks | 冊1 frame 89 R (廟旺 chart cells 未/申 and row labels) and frame 76 L (四化訣, 庚 and 壬 rows): consistent with the transcription. These are AI readings, not human verification. |
+| Runtime claims | `starStatus.json` = T1 §3 for all 14 major stars (critic), and 天機/天梁 by the coordinator; `tuHoaMap.json` = iztro default = T1 except 辛 |
+| Research CI validator and doc-link check | PASSED at the Checkpoint 3 commit |
+
+### Independent critique and handling
+
+| # | Finding | Handling |
+| --- | --- | --- |
+| BLOCKER 1 | Wikisource 卷二 rev 1963110, already in the source set, holds the Qing 四化訣, 祿權科忌圖 and 廟旺 chart, but they were not used | Added as the Qing column (WS2/WQC) in the Tứ Hóa and brightness matrices. The 庚/壬 findings were restated: 庚 武同相 is Ming-only; 壬 天府化科 is the 全書 reading in both Ming and Qing, and 左輔 occurs only in T1/iztro/runtime. WS2's labelled chart confirmed the Ming ring assignment cell by cell. The dispute observations were restated with WQC. |
+| MAJOR 2 | B4D08 overclaimed "same grade word" | Now "same polarity", with label differences and silent layers listed |
+| MINOR 3–7 | 火/鈴 triads; runtime summary; WS3 locators in the method doc; missing hashes; AI re-reads counted as corroboration | Fixed; hashes above; same-model re-reads are now described as consistent re-reads, not independent confirmations |
+| NIT 8–10 | Non-repo paths; quote fidelity (W2:552, 兇, 挨次/挟火); count rules | Fixed; the comparison rule for ?, / and 閑 is stated and the pair counts recomputed |
+
+All dispositions remain open. No default brightness table is chosen. Tam Hợp, Tứ Hóa/Phi Tinh and Trung Châu are not merged.

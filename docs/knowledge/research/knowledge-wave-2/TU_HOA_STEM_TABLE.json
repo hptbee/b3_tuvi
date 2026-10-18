@@ -1,0 +1,538 @@
+{
+ "id": "CP3-TUHOA-STEM-TABLE",
+ "status": "research_evidence_only_not_approved",
+ "order": [
+  "祿 Lộc",
+  "權 Quyền",
+  "科 Khoa",
+  "忌 Kỵ"
+ ],
+ "orderEvidence": "W1 冊1 f77R c2 worked example 如甲生人廉貞化祿破軍化權武曲化科太陽化忌 (AI transcription K); WS2 L84 如甲生人廉贞化禄、破军化权、武曲化科、太阳化忌是也; T1 p.13 §8.23 'theo thứ tự: Lộc, Quyền, Khoa, Kỵ'",
+ "witnesses": {
+  "W1_jue": {
+   "label": "Ming print NAJ 子060-0001 卷三 ○安祿權科忌四星變化訣〔論生年干挨次而化〕, 冊1 f76L c7-10 + f77R c1",
+   "profile": "classical 全書, Ming print",
+   "reading": "AI-only: single-pass transcription K (w1-transcriptions/w1_juan3_K.txt L51-58), re-read by the analysis agent and by the coordinator (same model family; re-read, consistent; still AI-only, not independent confirmations); not human-verified",
+   "glossNote": "訣 uses one-character abbreviations; only the 甲 row is glossed by the print itself (f77R c2). All other expansions (陽=太陽, 月=太陰, 昌=文昌, 曲=文曲, 弼=右弼, 相=天相, 府=天府, 日=太陽) are inferences.",
+   "headingGloss": "〔論生年干挨次而化〕"
+  },
+  "W1_chart_88R": {
+   "label": "W1 冊1 f88R 祿權科忌 chart",
+   "note": "Not a stem table. Twelve-palace chart of where 科/權/祿/忌 are 得地/不得地 etc. No branch labels printed; transcriber K assigned them by ring position. WS2's labelled 禄权科忌图 (L489-513) confirms K's assignment at all 12 cells; variants: 丑 (K [際?]木 = WS2 紧不, K misread), 酉 (K 科祿不得地 vs WS2 权忌不得地 as first phrase), 戌 (K 忌星重 vs WS2 忌星重重). See TU_HOA research §E2-9."
+  },
+  "WS2_jue": {
+   "label": "Wikisource 《紫微斗數全書》卷二 rev 1963110 (simplified), 安禄权科忌四星变化诀, heading L76, verse L78-82, worked example L84",
+   "profile": "classical 全書, Qing family (same family as WS1/WS3/W2; not independent of them)",
+   "reading": "digital transcription text, read directly",
+   "headingGloss": "论生年干 挟火而化 (W1: 論生年干挨次而化 — witness variant, meaning of 挟火 not explained in the file)",
+   "glossNote": "Same one-character abbreviations as W1; only the 甲 row is glossed (L84). Expansions are inferences."
+  },
+  "WS2_chart": {
+   "label": "WS2 L489-513 禄权科忌图",
+   "note": "Palace-quality chart for 科权禄忌 with branch labels printed in every cell; used to check the W1 f88R ring assignment."
+  },
+  "Qing": {
+   "label": "WS1 卷一, WS3 卷三, IZ3, W2 derived-juan2",
+   "note": "None of these files contains the stem-to-star 四化訣; the Qing 訣 is in WS2 卷二 (WS2_jue). WS1 卷一 has the 化祿/權/科/忌 Q&A (lines 421-437); W2 has 化祿/權/科/忌 essays (lines 520-552) and the element line (94-97)."
+  },
+  "iztro_doc": {
+   "label": "iztro knowledge page 安四化星訣, captured in docs/knowledge/research/fortune/modern-minor/review-context.txt:2527-2534",
+   "profile": "modern software documentation; self-labelled 南派四化 (line 2535-2536)"
+  },
+  "iztro_code": {
+   "label": "iztro pin 2f00e2ab0c80 heavenlyStems[].mutagen, docs/knowledge/research/fortune/modern-decadal-mutagen/source-span.txt:35-87",
+   "profile": "modern software (MIT), not a classical edition"
+  },
+  "T1": {
+   "label": "Tân Biên §8.23 Bộ sao Tứ Hóa, p.13-14 (pypdf text extraction l.431-449; cross-checked against a second extraction l.617-640)",
+   "profile": "Vietnamese authored profile",
+   "reading": "PDF text layer only; page image not rendered (no rasteriser available)"
+  },
+  "V1": {
+   "label": "Vũ Tài Lục",
+   "note": "No stem-to-star table found in the V1 text."
+  },
+  "HS": {
+   "label": "Hàm Số excerpt",
+   "note": "No stem table in the excerpt."
+  },
+  "DZ": {
+   "label": "Daozang 《紫微斗數》",
+   "note": "No 四化 system. Only the procedural labels 八書化曜 (line 12) and 化曜吉凶 (line 46); its roster (天印, 天杖, 天祿 …) has no 化祿/權/科/忌 star."
+  },
+  "runtime": {
+   "label": "backend/src/data/tuHoaMap.json (keys 0-9 = 甲-癸), applied by engine/tuviRules.mjs:249-257 and engine/normalizeChart.js:72-89",
+   "profile": "B3 runtime"
+  }
+ },
+ "stems": [
+  {
+   "stem": "甲",
+   "viet": "Giáp",
+   "W1_jue": [
+    "廉貞",
+    "破軍",
+    "武曲",
+    "太陽"
+   ],
+   "W1_jue_raw": "甲廉破武陽為伴",
+   "WS2_jue": [
+    "廉貞",
+    "破軍",
+    "武曲",
+    "太陽"
+   ],
+   "WS2_jue_raw": "甲廉破武阳为伴",
+   "WS2_loc": "WS2 L78",
+   "T1": [
+    "Liêm Trinh",
+    "Phá Quân",
+    "Vũ Khúc",
+    "Thái Dương"
+   ],
+   "iztro_doc": [
+    "廉",
+    "破",
+    "武",
+    "陽"
+   ],
+   "iztro_code": [
+    "lianzhen",
+    "pojun",
+    "wuqu",
+    "taiyang"
+   ],
+   "runtime": [
+    "Liêm Trinh",
+    "Phá Quân",
+    "Vũ Khúc",
+    "Thái Dương"
+   ],
+   "agreement": "all",
+   "corroboration": "W1 f77R c2 and WS2 L84 worked example; W1-F f40R c9 commentary 廉貞化祿居亥破軍化權居丑 (AI)"
+  },
+  {
+   "stem": "乙",
+   "viet": "Ất",
+   "W1_jue": [
+    "天機",
+    "天梁",
+    "紫微",
+    "太陰"
+   ],
+   "W1_jue_raw": "乙機梁紫月交侵",
+   "WS2_jue": [
+    "天機",
+    "天梁",
+    "紫微",
+    "太陰"
+   ],
+   "WS2_jue_raw": "乙机梁紫月交侵",
+   "WS2_loc": "WS2 L78",
+   "T1": [
+    "Thiên Cơ",
+    "Thiên Lương",
+    "Tử Vi",
+    "Thái Âm"
+   ],
+   "iztro_doc": [
+    "機",
+    "梁",
+    "紫",
+    "陰"
+   ],
+   "iztro_code": [
+    "tianji",
+    "tianliang",
+    "ziwei",
+    "taiyin"
+   ],
+   "runtime": [
+    "Thiên Cơ",
+    "Thiên Lương",
+    "Tử Vi",
+    "Thái Âm"
+   ],
+   "agreement": "all (W1 writes 月 for 太陰 — inference)"
+  },
+  {
+   "stem": "丙",
+   "viet": "Bính",
+   "W1_jue": [
+    "天同",
+    "天機",
+    "文昌",
+    "廉貞"
+   ],
+   "W1_jue_raw": "丙同機昌廉貞位",
+   "WS2_jue": [
+    "天同",
+    "天機",
+    "文昌",
+    "廉貞"
+   ],
+   "WS2_jue_raw": "丙同机昌廉贞位",
+   "WS2_loc": "WS2 L78",
+   "T1": [
+    "Thiên Đồng",
+    "Thiên Cơ",
+    "Văn Xương",
+    "Liêm Trinh"
+   ],
+   "iztro_doc": [
+    "同",
+    "機",
+    "昌",
+    "廉"
+   ],
+   "iztro_code": [
+    "tiantong",
+    "tianji",
+    "wenchang",
+    "lianzhen"
+   ],
+   "runtime": [
+    "Thiên Đồng",
+    "Thiên Cơ",
+    "Văn Xương",
+    "Liêm Trinh"
+   ],
+   "agreement": "all"
+  },
+  {
+   "stem": "丁",
+   "viet": "Đinh",
+   "W1_jue": [
+    "太陰",
+    "天同",
+    "天機",
+    "巨門"
+   ],
+   "W1_jue_raw": "丁月同機巨門尋",
+   "WS2_jue": [
+    "太陰",
+    "天同",
+    "天機",
+    "巨門"
+   ],
+   "WS2_jue_raw": "丁月同机巨门寻",
+   "WS2_loc": "WS2 L78",
+   "T1": [
+    "Thái Âm",
+    "Thiên Đồng",
+    "Thiên Cơ",
+    "Cự Môn"
+   ],
+   "iztro_doc": [
+    "陰",
+    "同",
+    "機",
+    "巨"
+   ],
+   "iztro_code": [
+    "taiyin",
+    "tiantong",
+    "tianji",
+    "jumen"
+   ],
+   "runtime": [
+    "Thái Âm",
+    "Thiên Đồng",
+    "Thiên Cơ",
+    "Cự Môn"
+   ],
+   "agreement": "all",
+   "corroboration": "T1 p.14 worked example Đinh Mão"
+  },
+  {
+   "stem": "戊",
+   "viet": "Mậu",
+   "W1_jue": [
+    "貪狼",
+    "太陰",
+    "右弼",
+    "天機"
+   ],
+   "W1_jue_raw": "戊貪月弼機為主",
+   "WS2_jue": [
+    "貪狼",
+    "太陰",
+    "右弼",
+    "天機"
+   ],
+   "WS2_jue_raw": "戊贪月弼机为主",
+   "WS2_loc": "WS2 L80",
+   "T1": [
+    "Tham Lang",
+    "Thái Âm",
+    "Hữu Bật",
+    "Thiên Cơ"
+   ],
+   "iztro_doc": [
+    "貪",
+    "陰",
+    "右",
+    "機"
+   ],
+   "iztro_code": [
+    "tanlang",
+    "taiyin",
+    "youbi",
+    "tianji"
+   ],
+   "runtime": [
+    "Tham Lang",
+    "Thái Âm",
+    "Hữu Bật",
+    "Thiên Cơ"
+   ],
+   "agreement": "all read witnesses agree; no 戊 variant attested in the files read (W1 and WS2 write 弼 without 左/右 — 右弼 is an inference; iztro writes 右)"
+  },
+  {
+   "stem": "己",
+   "viet": "Kỷ",
+   "W1_jue": [
+    "武曲",
+    "貪狼",
+    "天梁",
+    "文曲"
+   ],
+   "W1_jue_raw": "[己/巳]武貪梁曲最平",
+   "WS2_jue": [
+    "武曲",
+    "貪狼",
+    "天梁",
+    "文曲"
+   ],
+   "WS2_jue_raw": "己武贪梁曲最平",
+   "WS2_loc": "WS2 L80",
+   "T1": [
+    "Vũ Khúc",
+    "Tham Lang",
+    "Thiên Lương",
+    "Văn Khúc"
+   ],
+   "iztro_doc": [
+    "武",
+    "貪",
+    "梁",
+    "曲"
+   ],
+   "iztro_code": [
+    "wuqu",
+    "tanlang",
+    "tianliang",
+    "wenqu"
+   ],
+   "runtime": [
+    "Vũ Khúc",
+    "Tham Lang",
+    "Thiên Lương",
+    "Văn Khúc"
+   ],
+   "agreement": "all; W1 stem glyph 己/巳 indistinguishable (read 己 by context), WS2 prints 己; 曲=文曲 is an inference"
+  },
+  {
+   "stem": "庚",
+   "viet": "Canh",
+   "W1_jue": [
+    "太陽",
+    "武曲",
+    "天同",
+    "天相"
+   ],
+   "W1_jue_raw": "庚日武同相為首",
+   "WS2_jue": [
+    "太陽",
+    "武曲",
+    "太陰",
+    "天同"
+   ],
+   "WS2_jue_raw": "庚日武阴同为首",
+   "WS2_loc": "WS2 L80",
+   "T1": [
+    "Thái Dương",
+    "Vũ Khúc",
+    "Thái Âm",
+    "Thiên Đồng"
+   ],
+   "iztro_doc": [
+    "陽",
+    "武",
+    "陰",
+    "同"
+   ],
+   "iztro_code": [
+    "taiyang",
+    "wuqu",
+    "taiyin",
+    "tiantong"
+   ],
+   "runtime": [
+    "Thái Dương",
+    "Vũ Khúc",
+    "Thái Âm",
+    "Thiên Đồng"
+   ],
+   "agreement": "DISAGREE (W1 Ming only)",
+   "disagreement": "W1 (Ming, AI): 科=天同, 忌=天相. WS2 (Qing) = T1 = iztro = runtime: 科=太陰, 忌=天同. 祿 and 權 agree everywhere.",
+   "corroboration": "庚 太陽化祿 consistent with W1 shisi_A f61R c3 and WS3:611 (太陽化祿 in 午) — inference that the stem is 庚"
+  },
+  {
+   "stem": "辛",
+   "viet": "Tân",
+   "W1_jue": [
+    "巨門",
+    "太陽",
+    "文曲",
+    "文昌"
+   ],
+   "W1_jue_raw": "辛巨陽曲昌至臨",
+   "WS2_jue": [
+    "巨門",
+    "太陽",
+    "文曲",
+    "文昌"
+   ],
+   "WS2_jue_raw": "辛巨阳曲昌至临",
+   "WS2_loc": "WS2 L80",
+   "T1": [
+    "Cự Môn",
+    "Thiên Lương",
+    "Văn Khúc",
+    "Văn Xương"
+   ],
+   "iztro_doc": [
+    "巨",
+    "陽",
+    "曲",
+    "昌"
+   ],
+   "iztro_code": [
+    "jumen",
+    "taiyang",
+    "wenqu",
+    "wenchang"
+   ],
+   "runtime": [
+    "Cự Môn",
+    "Thái Dương",
+    "Văn Khúc",
+    "Văn Xương"
+   ],
+   "agreement": "DISAGREE (T1 only)",
+   "disagreement": "T1 text layer gives Quyền = Thiên Lương (both PDF extractions); all others give 太陽. Possible T1 typographical error — not verified against the page image.",
+   "corroboration": "W1-G f50L c7 commentary 辛生人則巨門化祿 (AI) agrees with 辛 祿=巨門"
+  },
+  {
+   "stem": "壬",
+   "viet": "Nhâm",
+   "W1_jue": [
+    "天梁",
+    "紫微",
+    "天府",
+    "武曲"
+   ],
+   "W1_jue_raw": "壬梁紫府武宿是",
+   "WS2_jue": [
+    "天梁",
+    "紫微",
+    "天府",
+    "武曲"
+   ],
+   "WS2_jue_raw": "壬梁紫府武宿是",
+   "WS2_loc": "WS2 L82",
+   "T1": [
+    "Thiên Lương",
+    "Tử Vi",
+    "Tả Phụ",
+    "Vũ Khúc"
+   ],
+   "iztro_doc": [
+    "梁",
+    "紫",
+    "左",
+    "武"
+   ],
+   "iztro_code": [
+    "tianliang",
+    "ziwei",
+    "zuofu",
+    "wuqu"
+   ],
+   "runtime": [
+    "Thiên Lương",
+    "Tử Vi",
+    "Tả Phù",
+    "Vũ Khúc"
+   ],
+   "agreement": "DISAGREE (W1 = WS2 vs T1/iztro/runtime)",
+   "disagreement": "W1 (Ming, AI) and WS2 (Qing) both 梁紫府武: 科=天府 (府 = inference). 左輔化科 only in T1/iztro/runtime."
+  },
+  {
+   "stem": "癸",
+   "viet": "Quý",
+   "W1_jue": [
+    "破軍",
+    "巨門",
+    "太陰",
+    "貪狼"
+   ],
+   "W1_jue_raw": "癸破巨陰貪狼停",
+   "WS2_jue": [
+    "破軍",
+    "巨門",
+    "太陰",
+    "貪狼"
+   ],
+   "WS2_jue_raw": "癸破巨阴贪狼停",
+   "WS2_loc": "WS2 L82",
+   "T1": [
+    "Phá Quân",
+    "Cự Môn",
+    "Thái Âm",
+    "Tham Lang"
+   ],
+   "iztro_doc": [
+    "破",
+    "巨",
+    "陰",
+    "貪"
+   ],
+   "iztro_code": [
+    "pojun",
+    "jumen",
+    "taiyin",
+    "tanlang"
+   ],
+   "runtime": [
+    "Phá Quân",
+    "Cự Môn",
+    "Thái Âm",
+    "Tham Lang"
+   ],
+   "agreement": "all"
+  }
+ ],
+ "summary": {
+  "agreeAll": [
+   "甲",
+   "乙",
+   "丙",
+   "丁",
+   "戊",
+   "己",
+   "癸"
+  ],
+  "disagree": {
+   "庚": "W1 (Ming) 日武同相 only; WS2 (Qing) 日武陰同 = T1/iztro/runtime 陽武陰同",
+   "壬": "W1 (Ming) and WS2 (Qing) 梁紫府武 vs T1/iztro/runtime 梁紫左武",
+   "辛": "T1 text layer Thiên Lương for Quyền vs all others 太陽"
+  },
+  "headingVariant": "W1 論生年干挨次而化 vs WS2 论生年干 挟火而化",
+  "notAttested": "No 戊 variant in any file read. No stem table in WS1/WS3/IZ3/W2 (the Qing 訣 is in WS2 卷二). No table in V1, HS excerpt or DZ.",
+  "runtimeMatches": "iztro default table exactly; = T1 except 辛 Quyền; = WS2 except 壬 科; ≠ W1 at 庚 (科/忌) and 壬 (科).",
+  "aiReadingCount": "W1 verse: transcription K, re-read by the analysis agent and by the coordinator (same model family): re-read, consistent; still AI-only."
+ },
+ "revision": "r2: Qing WS2 (Wikisource 卷二 rev 1963110) added as the Qing column"
+}

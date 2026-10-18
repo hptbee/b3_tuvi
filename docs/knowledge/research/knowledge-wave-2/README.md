@@ -32,4 +32,14 @@ This is research and documentation only. No application code, runtime data, cata
 | [OPERAND_TERMINOLOGY_COLLATION.md](OPERAND_TERMINOLOGY_COLLATION.md) / [.json](OPERAND_TERMINOLOGY_COLLATION.json) | 12 ambiguous operand terms collated per source and clause; B4D05 and B4D06 stay open |
 | [CODEX_ENGINEERING_HANDOFF.md](CODEX_ENGINEERING_HANDOFF.md) | H-F (formations) and H-S (supporting stars) items |
 
-Checkpoints 3–4 add brightness, Tứ Hóa and temporal research, and the gap delta and maturity.
+## Checkpoint 3 — brightness, Tứ Hóa, temporal, method
+
+| File | Content |
+| --- | --- |
+| [BRIGHTNESS_SOURCE_MATRIX.md](BRIGHTNESS_SOURCE_MATRIX.md) / [.json](BRIGHTNESS_SOURCE_MATRIX.json) | per-star × 12-branch brightness per witness (Ming chart and verse tables, Qing chart and tables, W2, T1, V1, H1, runtime); B4D03/B4D08/B10D18 observations; no default table |
+| [TU_HOA_RESEARCH.md](TU_HOA_RESEARCH.md) / [TU_HOA_STEM_TABLE.json](TU_HOA_STEM_TABLE.json) | year-stem Tứ Hóa per witness (Ming 訣, Qing 訣, T1, iztro/runtime), interpretation rules, school separation |
+| [TEMPORAL_INTERPRETATION_RESEARCH.md](TEMPORAL_INTERPRETATION_RESEARCH.md) | đại/tiểu hạn, lưu niên, lưu tinh, 斗君: calculation vs interpretation, layer labels |
+| [INTERPRETATION_METHOD_COMPARISON.md](INTERPRETATION_METHOD_COMPARISON.md) | explicit method statements per source and a comparison table |
+| w1-transcriptions/w1_juan5a_I.txt, w1_juan5b_J.txt, w1_juan3_K.txt | new Ming-print AI transcriptions (卷五 frames 29–45R; 卷三 placement rules and charts) |
+
+Checkpoint 4 adds the gap delta, Source Review readiness and maturity.
