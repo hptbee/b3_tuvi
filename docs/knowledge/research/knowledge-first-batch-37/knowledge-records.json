@@ -1,0 +1,392 @@
+{
+  "batchId": "KR-B37-20261018",
+  "records": [
+    {
+      "recordId": "KRB37-DIEN-TRACH-THAT-SAT",
+      "claimType": "interpretation",
+      "subject": {
+        "starId": "that_sat",
+        "palaceId": "dien_trach"
+      },
+      "schoolId": null,
+      "schoolScope": "One pinned Quanshu reproduction, no verified school attribution; original edition unknown",
+      "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+      "status": {
+        "collection": "COLLECTED",
+        "contextMapping": "CONTEXT_MAPPED",
+        "comparison": "performed_with_identity_limits",
+        "research": "CONTEXT_MAPPED",
+        "sourceReview": "not_executed",
+        "runtimeApproval": "not_requested",
+        "publicRelease": "withheld_closed"
+      },
+      "verificationStatus": {
+        "implementationStatus": "not_executable",
+        "formulaStatus": "undocumented",
+        "bibliographicStatus": "secondary",
+        "interpretationStatus": "unreviewed"
+      },
+      "rights": {
+        "retention": "Bounded classical excerpts, exact existing spans/pins and original Vietnamese analysis; no full modern source body/software/book corpus retained",
+        "scope": "Classical underlying work differs from modern reproduction; existing MIT/rights-reserved footer caveat preserved; no new redistribution/public prediction permission"
+      },
+      "exclusions": [
+        "Không biến mô tả tài sản, chức vị, bệnh tật, gia đình, giới hay phẩm chất đạo đức cổ thành sự thật cá nhân hoặc lời khuyên hiện đại.",
+        "Không suy điều kiện không được nhắc là luôn thỏa; không triển khai phép AND/OR, ưu tiên, điểm số hoặc tác dụng sao chưa được nguồn định nghĩa.",
+        "Nghiên cứu không là source review, xác thực ấn bản, expert verification, runtime approval hay quyền phát hành."
+      ],
+      "sourceFamilyDependencies": [
+        "quanshu-transmission: Juan2 and Q&A share the same pinned iztro reproduction; embedded traditional attribution is not a second independently inspected book."
+      ],
+      "dossierRef": "docs/knowledge/research/knowledge-first-batch-37/DOSSIER.md#krb37-dien-trach-that-sat",
+      "evidenceRef": "docs/knowledge/research/knowledge-first-batch-37/evidence.json",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-37/knowledge-records.json",
+      "sourceReferences": [
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": null,
+          "page": null,
+          "originalQuotation": null,
+          "section": "Exact palace-specific clause inside own named-star answer; full answer line retained by locator",
+          "location": {
+            "path": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+            "startLine": 3,
+            "endLine": 3,
+            "sha256": "27e1c9b3b3562251197db8c6cf286a24a59da9ef76ed7bdf2ebd375b8f874ecc",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Named star Q&A at exact existing Git pin; not an authenticated print or Juan2 edition"
+        },
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": null,
+          "page": null,
+          "originalQuotation": null,
+          "section": "Complete question, answer, attributed commentary and verse where present",
+          "location": {
+            "path": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+            "startLine": 1,
+            "endLine": 8,
+            "sha256": "e008992e76cb02f26c5601d2dc0a02293035c9affcff20b14826384213ff7da4",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Named star Q&A at exact existing Git pin; not an authenticated print or Juan2 edition"
+        },
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "page": null,
+          "originalQuotation": null,
+          "section": "Full Juan2 comparison section; target own-entry absent",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 765,
+            "endLine": 788,
+            "sha256": "66c1a214119aab5b0228ef7cf74fe15f99fa7b01fd5ff0b8704de22aaf6dac83",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Existing Juan2 comparator only; not target own-entry evidence"
+        }
+      ],
+      "predicate": "that_sat/dien_trach: bounded conditional Q&A context, not executable",
+      "meaningVi": "Trong 答曰 của câu hỏi riêng về 七殺, nguồn đặt 田宅 và 父母 cùng trong điều kiện 會刑囚, sau đó nêu 刑傷父母 và 產業難留. Hồ sơ chỉ lập bản đồ ngữ cảnh chung có nhắc Điền Trạch; chưa phân phối từng kết quả cho từng cung, chưa khẳng định Sát đơn thủ Điền hoặc kết quả tài sản thực tế.",
+      "governingContext": {
+        "location": {
+          "path": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+          "startLine": 1,
+          "endLine": 8,
+          "sha256": "e008992e76cb02f26c5601d2dc0a02293035c9affcff20b14826384213ff7da4",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        "preambleStatus": "Named question and full 答曰; separate 希夷先生曰 and 歌曰 where present",
+        "meaningVi": "Nghiên cứu scope QA có điều kiện; không thay thế mục cung Juan2 hoặc gộp các lớp thời gian.",
+        "unallocatedQualifiers": [
+          "Later 答曰 mentions 陷弱/正陰, 流年/二限, 合太陽巨門會帝旺 and 處空亡犯刑殺; do not silently make these exceptions to the joint 田宅/父母 clause.",
+          "Separate 希夷先生曰 discusses 紫微, 火鈴, 生鄉, 昌曲, 帝祿, 左右昌曲 and 四殺忌星; the verse returns to 寅申子午 and 陷地. These are retained layers, not accepted target-palace overrides."
+        ]
+      },
+      "conditions": [
+        "Chủ đề 七殺 được xác định từ câu hỏi và câu mở đầu của chính 答曰, không lấy từ đoạn cohost sao khác.",
+        "Giữ nguyên cả 田宅、父母 dưới 會刑囚; không bỏ 父母 hoặc chọn duy nhất một beneficiary."
+      ],
+      "modifiers": [
+        "刑囚 là toán hạng nguồn chưa được quy thành sao nào; 會 chưa thành một phép hình học/AND–OR.",
+        "Các câu kế tiếp 遷移、疾厄 và nhánh 身命/流年/二限 giữ là lớp và endpoint riêng."
+      ],
+      "exceptions": [
+        "Phạm vi phân phối giữa hai cung, hai kết quả và nghĩa 刑囚 chưa được chấp nhận. Không diễn thành dự báo sản nghiệp hoặc điều kiện runtime. Đoạn named QA là thảo luận có điều kiện, không là own-entry Điền Trạch của Juan2."
+      ],
+      "relationships": [
+        {
+          "type": "same_source_different_textual_layer",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 765,
+            "endLine": 788,
+            "sha256": "66c1a214119aab5b0228ef7cf74fe15f99fa7b01fd5ff0b8704de22aaf6dac83",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "scope": "Juan2 lacks target own entry; cohost readings and Q&A remain separate, not contradictory merely because scopes differ."
+        }
+      ],
+      "positiveBranches": [
+        "No favorable immunity or modern outcome inferred from absent qualifiers."
+      ],
+      "adverseBranches": [
+        "Full explicit target-clause adversity retained; unknown source operands remain unknown."
+      ],
+      "comparisonIds": [
+        "B37C01"
+      ],
+      "uncertainties": [
+        "Phạm vi phân phối giữa hai cung, hai kết quả và nghĩa 刑囚 chưa được chấp nhận. Không diễn thành dự báo sản nghiệp hoặc điều kiện runtime. Đoạn named QA là thảo luận có điều kiện, không là own-entry Điền Trạch của Juan2.",
+        "Research presence never certifies independent authorship, printed edition, accepted predicates, chart outcomes or release rights."
+      ],
+      "contradicts": [],
+      "nextAction": "Obtain precise source-specific gloss/identified print and independent authored comparator; justify reachable designs only after exact predicate scope is accepted.",
+      "originalTerms": [
+        "會刑囚於田宅、父母，刑傷父母，產業難留。"
+      ],
+      "starIdentity": {
+        "chineseName": "七殺",
+        "vietnameseProjectLabel": "that_sat",
+        "sourceLayer": "Named-star Q&A at exact iztro Git pin, editionId null as in existing QA convention",
+        "brightness": "Not established for this exact clause; no default inherited"
+      },
+      "conditionCoverage": {
+        "branch_stem": "No branch/stem added to this clause from neighboring material",
+        "brightness": "Source-wide words retained by full context, no automatic mapping",
+        "relations": "會/交並 and named operands not converted into executable geometry",
+        "natal_temporal": "Local palace clause separated from adjacent 身命/流年/二限 material",
+        "comparison": "Same Quanshu family, distinct QA/ordinary-palace textual layers, no independent authored confirmation"
+      },
+      "contextualEvidenceKind": "named_star_qa_explicit_palace_clause",
+      "juan2OwnEntryClaimed": false,
+      "evidenceClause": {
+        "text": "會刑囚於田宅、父母，刑傷父母，產業難留。",
+        "wholeAnswerLocation": {
+          "path": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+          "startLine": 3,
+          "endLine": 3,
+          "sha256": "27e1c9b3b3562251197db8c6cf286a24a59da9ef76ed7bdf2ebd375b8f874ecc",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        "utf16Start": 110,
+        "locatorUnit": "zero-based UTF16 offset within retained answer line; these excerpts contain BMP characters only"
+      },
+      "sourcePin": {
+        "repository": "https://github.com/SylarLong/iztro.git",
+        "commit": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+        "gitPath": "docs/zh_TW/learn/ancientBook-qa.html",
+        "gitBlob": "a0f07762f10dd291aa6f049f841a1c0c937e1adb",
+        "rawHtmlSha256": "4dd127acf974b07c4c74c7fe6720575ed046a9fd24e5c163f0fc74ecf2d2846a",
+        "reacquisitionRef": "docs/knowledge/research/knowledge-first-batch-37/source-reacquisition.json"
+      },
+      "researchScope": {
+        "targetPalace": "dien_trach",
+        "jointPalaceLabels": [
+          "田宅",
+          "父母"
+        ],
+        "standaloneStarQA": true,
+        "standalonePalaceEntry": false,
+        "solitaryStarPlacementAsserted": false,
+        "distributiveBeneficiaryResolved": false,
+        "sourceFamily": "quanshu-transmission"
+      }
+    },
+    {
+      "recordId": "KRB37-TAT-ACH-THAM-LANG",
+      "claimType": "interpretation",
+      "subject": {
+        "starId": "tham_lang",
+        "palaceId": "tat_ach"
+      },
+      "schoolId": null,
+      "schoolScope": "One pinned Quanshu reproduction, no verified school attribution; original edition unknown",
+      "researchStorage": "accepted_for_bounded_research_with_uncertainty",
+      "status": {
+        "collection": "COLLECTED",
+        "contextMapping": "CONTEXT_MAPPED",
+        "comparison": "performed_with_identity_limits",
+        "research": "CONTEXT_MAPPED",
+        "sourceReview": "not_executed",
+        "runtimeApproval": "not_requested",
+        "publicRelease": "withheld_closed"
+      },
+      "verificationStatus": {
+        "implementationStatus": "not_executable",
+        "formulaStatus": "undocumented",
+        "bibliographicStatus": "secondary",
+        "interpretationStatus": "unreviewed"
+      },
+      "rights": {
+        "retention": "Bounded classical excerpts, exact existing spans/pins and original Vietnamese analysis; no full modern source body/software/book corpus retained",
+        "scope": "Classical underlying work differs from modern reproduction; existing MIT/rights-reserved footer caveat preserved; no new redistribution/public prediction permission"
+      },
+      "exclusions": [
+        "Không biến mô tả tài sản, chức vị, bệnh tật, gia đình, giới hay phẩm chất đạo đức cổ thành sự thật cá nhân hoặc lời khuyên hiện đại.",
+        "Không suy điều kiện không được nhắc là luôn thỏa; không triển khai phép AND/OR, ưu tiên, điểm số hoặc tác dụng sao chưa được nguồn định nghĩa.",
+        "Nghiên cứu không là source review, xác thực ấn bản, expert verification, runtime approval hay quyền phát hành."
+      ],
+      "sourceFamilyDependencies": [
+        "quanshu-transmission: Juan2 and Q&A share the same pinned iztro reproduction; embedded traditional attribution is not a second independently inspected book."
+      ],
+      "dossierRef": "docs/knowledge/research/knowledge-first-batch-37/DOSSIER.md#krb37-tat-ach-tham-lang",
+      "evidenceRef": "docs/knowledge/research/knowledge-first-batch-37/evidence.json",
+      "recordFile": "docs/knowledge/research/knowledge-first-batch-37/knowledge-records.json",
+      "sourceReferences": [
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": null,
+          "page": null,
+          "originalQuotation": null,
+          "section": "Exact palace-specific clause inside own named-star answer; full answer line retained by locator",
+          "location": {
+            "path": "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt",
+            "startLine": 3,
+            "endLine": 3,
+            "sha256": "0d956238f3eac86d75be27a6bfe9a8cab4bd80d766318b9a467d80af8d1579ab",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Named star Q&A at exact existing Git pin; not an authenticated print or Juan2 edition"
+        },
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": null,
+          "page": null,
+          "originalQuotation": null,
+          "section": "Complete question, answer, attributed commentary and verse where present",
+          "location": {
+            "path": "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt",
+            "startLine": 1,
+            "endLine": 5,
+            "sha256": "353850620dff621a595d8159d30ab2193dfcf2cb809425e606ef115cd6e3e296",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Named star Q&A at exact existing Git pin; not an authenticated print or Juan2 edition"
+        },
+        {
+          "sourceId": "ziwei-quanshu-iztro-transcription",
+          "editionId": "iztro-juan2-2f00e2ab0c80",
+          "page": null,
+          "originalQuotation": null,
+          "section": "Full Juan2 comparison section; target own-entry absent",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 663,
+            "endLine": 686,
+            "sha256": "5983082017347cc98238f468190117431f69e4818aac31ad739196496855534a",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "sourceLayer": "Existing Juan2 comparator only; not target own-entry evidence"
+        }
+      ],
+      "predicate": "tham_lang/tat_ach: bounded conditional Q&A context, not executable",
+      "meaningVi": "Trong 答曰 của câu hỏi riêng về 貪狼 có nhánh 疾厄與羊陀暗殺交並，酒色之病. Giữ là thuật ngữ bệnh sử liệu, không đồng nhất với chẩn đoán hiện đại, hành vi cá nhân hoặc dự báo y tế. Đây là nhánh cung được nêu trực tiếp, không được trích từ mục Vũ/Liêm đồng Tham ở Juan2.",
+      "governingContext": {
+        "location": {
+          "path": "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt",
+          "startLine": 1,
+          "endLine": 5,
+          "sha256": "353850620dff621a595d8159d30ab2193dfcf2cb809425e606ef115cd6e3e296",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        "preambleStatus": "Named question and full 答曰; separate 希夷先生曰 and 歌曰 where present",
+        "meaningVi": "Nghiên cứu scope QA có điều kiện; không thay thế mục cung Juan2 hoặc gộp các lớp thời gian.",
+        "unallocatedQualifiers": [
+          "Earlier 答曰 mentions 入廟, 空亡, 輔弼昌曲夾製, 吉/兇 and 二限; attachment to the exact 疾厄 sentence is not established.",
+          "Separate 希夷先生曰 has its own 吉/兇, 廟旺火星, 戊己, 天相, 廉武, 祿存 and 破殺 conditions. No blanket transfer into the target clause."
+        ]
+      },
+      "conditions": [
+        "Chủ đề 貪狼 thuộc named-star Q&A; cung 疾厄 và điều kiện 與羊陀暗殺交並 được giữ trọn.",
+        "Câu trước 夫妻宮 và câu sau 遷移 lập ranh giới nhánh; không nhập 流年歲殺叠並 của câu sau vào Tật."
+      ],
+      "modifiers": [
+        "Giữ 羊陀暗殺, không coi 暗殺 là một sao đã định danh hoặc thay bằng bất kỳ roster sát tinh phổ quát.",
+        "交並 chưa có lượng sao/hình học/AND–OR được chấp nhận; không tự thêm hoặc bỏ chi/can/độ sáng."
+      ],
+      "exceptions": [
+        "Không gán 酒色之病 một bệnh danh hoặc yếu tố nguy cơ hiện đại. Các đoạn toàn answer về 入廟, 空亡, 輔弼昌曲夾製 và 二限 vẫn được dẫn đầy đủ với scope chưa chốt; không tự coi chúng là override cho Tật."
+      ],
+      "relationships": [
+        {
+          "type": "same_source_different_textual_layer",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 663,
+            "endLine": 686,
+            "sha256": "5983082017347cc98238f468190117431f69e4818aac31ad739196496855534a",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "scope": "Juan2 lacks target own entry; cohost readings and Q&A remain separate, not contradictory merely because scopes differ."
+        }
+      ],
+      "positiveBranches": [
+        "No favorable immunity or modern outcome inferred from absent qualifiers."
+      ],
+      "adverseBranches": [
+        "Full explicit target-clause adversity retained; unknown source operands remain unknown."
+      ],
+      "comparisonIds": [
+        "B37C02"
+      ],
+      "uncertainties": [
+        "Không gán 酒色之病 một bệnh danh hoặc yếu tố nguy cơ hiện đại. Các đoạn toàn answer về 入廟, 空亡, 輔弼昌曲夾製 và 二限 vẫn được dẫn đầy đủ với scope chưa chốt; không tự coi chúng là override cho Tật.",
+        "Research presence never certifies independent authorship, printed edition, accepted predicates, chart outcomes or release rights."
+      ],
+      "contradicts": [],
+      "nextAction": "Obtain precise source-specific gloss/identified print and independent authored comparator; justify reachable designs only after exact predicate scope is accepted.",
+      "originalTerms": [
+        "疾厄與羊陀暗殺交並，酒色之病。"
+      ],
+      "starIdentity": {
+        "chineseName": "貪狼",
+        "vietnameseProjectLabel": "tham_lang",
+        "sourceLayer": "Named-star Q&A at exact iztro Git pin, editionId null as in existing QA convention",
+        "brightness": "Not established for this exact clause; no default inherited"
+      },
+      "conditionCoverage": {
+        "branch_stem": "No branch/stem added to this clause from neighboring material",
+        "brightness": "Source-wide words retained by full context, no automatic mapping",
+        "relations": "會/交並 and named operands not converted into executable geometry",
+        "natal_temporal": "Local palace clause separated from adjacent 身命/流年/二限 material",
+        "comparison": "Same Quanshu family, distinct QA/ordinary-palace textual layers, no independent authored confirmation"
+      },
+      "contextualEvidenceKind": "named_star_qa_explicit_palace_clause",
+      "juan2OwnEntryClaimed": false,
+      "evidenceClause": {
+        "text": "疾厄與羊陀暗殺交並，酒色之病。",
+        "wholeAnswerLocation": {
+          "path": "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt",
+          "startLine": 3,
+          "endLine": 3,
+          "sha256": "0d956238f3eac86d75be27a6bfe9a8cab4bd80d766318b9a467d80af8d1579ab",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        "utf16Start": 504,
+        "locatorUnit": "zero-based UTF16 offset within retained answer line; these excerpts contain BMP characters only"
+      },
+      "sourcePin": {
+        "repository": "https://github.com/SylarLong/iztro.git",
+        "commit": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+        "gitPath": "docs/zh_TW/learn/ancientBook-qa.html",
+        "gitBlob": "a0f07762f10dd291aa6f049f841a1c0c937e1adb",
+        "rawHtmlSha256": "4dd127acf974b07c4c74c7fe6720575ed046a9fd24e5c163f0fc74ecf2d2846a",
+        "reacquisitionRef": "docs/knowledge/research/knowledge-first-batch-37/source-reacquisition.json"
+      },
+      "researchScope": {
+        "targetPalace": "tat_ach",
+        "jointPalaceLabels": [
+          "疾厄"
+        ],
+        "standaloneStarQA": true,
+        "standalonePalaceEntry": false,
+        "solitaryStarPlacementAsserted": false,
+        "distributiveBeneficiaryResolved": false,
+        "sourceFamily": "quanshu-transmission"
+      }
+    }
+  ]
+}

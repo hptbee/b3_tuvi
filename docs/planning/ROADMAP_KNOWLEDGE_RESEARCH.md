@@ -360,3 +360,13 @@ Recommend [future verified Vietnamese comparison](../knowledge/research/knowledg
 - Searching the full hash-matched T1 edition, V1 and W2 located passages for 33 of 39 unlocated formations. 10 of these rest only on dependent V1 text, and all differ from the runtime formulas in some condition.
 - Proposals go to [Codex](../knowledge/research/full-knowledge-audit/CODEX_ENGINEERING_HANDOFF.md) and a [human expert queue](../knowledge/research/full-knowledge-audit/HUMAN_EXPERT_REVIEW_QUEUE.md).
 - Next: [research priorities](../knowledge/research/full-knowledge-audit/NEXT_RESEARCH_PRIORITIES.md), starting with the Quanshu formation chapters in W1 and a human paleographic read.
+
+## Research checkpoint — Batch 37
+
+[Packet](../knowledge/research/knowledge-first-batch-37/README.md): 187 records, 167/168 contextual, 1 locator-only. Two direct named-star QA contexts, with explicit joint/conditional limits, add 2 cells; Sát/Tài stays locator-only. Seven external searches were inaccessible, while native Git reproduced the existing QA pin. No new author, print witness, source approval or runtime/public permission change.
+
+## Post-Batch37 bounded decision
+
+Canonical union 167/168 is based on the unchanged record contract: Sát/Điền is a **joint 田宅、父母 QA context**, and Tham/Tật is the exact conditional QA clause. The immutable Juan2 classifications remain missing-own-entry/cohost-limited for all three original targets. No missing passage was rewritten. See [metric contract](../knowledge/research/knowledge-first-batch-37/COVERAGE_CONTRACT.md).
+
+Only Sát/Tài remains locator-only. Next exact research task: obtain an identifiable readable 七殺/財帛 governing passage with all cohost, branch/brightness, supporting/adverse and terminal qualifications. Do not reassign Vi/Vũ/Liêm cohost outcomes to Sát. Use the recorded acquisition routes only in a permitted environment; no unchanged denied retry or unfinished Claude intake. The two QA contexts still lack accepted predicate semantics and independent reachable fixture designs; formal review and engineering require separate authorization. Read [acceptance/action matrix](../knowledge/research/knowledge-first-batch-37/TARGET_ACCEPTANCE.md) and [handoff](../knowledge/research/knowledge-first-batch-37/HANDOFF.md).

@@ -1,0 +1,81 @@
+{
+  "decision": "PARTIAL_CONTEXT_COMPLETION",
+  "independentlyJustifiedContexts": 2,
+  "targets": [
+    {
+      "cellId": "tai_bach:that_sat",
+      "before": "LOCATOR_ONLY",
+      "after": "LOCATOR_ONLY",
+      "recordId": null,
+      "acceptance": "NOT_PROMOTABLE_NO_EXACT_PALACE_CLAUSE",
+      "sourceClassification": "SAME_SOURCE_FAMILY",
+      "targetSpecificContextObserved": false,
+      "independentAuthoredWitness": false,
+      "juan2OwnEntryEstablished": false,
+      "standalonePalaceEntryAsserted": false,
+      "basis": "Complete Sát Q&A and Juan3 named section contain no exact Sát/Tài clause. Juan2 mentions635/639/642 are under Vi/Vũ/Liêm; no target own entry is constructed. All outside exact-target queries failed; no inferred unseen source.",
+      "sourceScope": null,
+      "sourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed"
+    },
+    {
+      "cellId": "dien_trach:that_sat",
+      "before": "LOCATOR_ONLY",
+      "after": "CONTEXT_MAPPED",
+      "recordId": "KRB37-DIEN-TRACH-THAT-SAT",
+      "acceptance": "BOUNDED_CONDITIONAL_QA_CONTEXT",
+      "sourceClassification": "SAME_SOURCE_FAMILY",
+      "targetSpecificContextObserved": true,
+      "independentAuthoredWitness": false,
+      "juan2OwnEntryEstablished": false,
+      "standalonePalaceEntryAsserted": false,
+      "basis": "Trong 答曰 của câu hỏi riêng về 七殺, nguồn đặt 田宅 và 父母 cùng trong điều kiện 會刑囚, sau đó nêu 刑傷父母 và 產業難留. Hồ sơ chỉ lập bản đồ ngữ cảnh chung có nhắc Điền Trạch; chưa phân phối từng kết quả cho từng cung, chưa khẳng định Sát đơn thủ Điền hoặc kết quả tài sản thực tế.",
+      "sourceScope": {
+        "targetPalace": "dien_trach",
+        "jointPalaceLabels": [
+          "田宅",
+          "父母"
+        ],
+        "standaloneStarQA": true,
+        "standalonePalaceEntry": false,
+        "solitaryStarPlacementAsserted": false,
+        "distributiveBeneficiaryResolved": false,
+        "sourceFamily": "quanshu-transmission"
+      },
+      "sourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed"
+    },
+    {
+      "cellId": "tat_ach:tham_lang",
+      "before": "LOCATOR_ONLY",
+      "after": "CONTEXT_MAPPED",
+      "recordId": "KRB37-TAT-ACH-THAM-LANG",
+      "acceptance": "BOUNDED_CONDITIONAL_QA_CONTEXT",
+      "sourceClassification": "SAME_SOURCE_FAMILY",
+      "targetSpecificContextObserved": true,
+      "independentAuthoredWitness": false,
+      "juan2OwnEntryEstablished": false,
+      "standalonePalaceEntryAsserted": false,
+      "basis": "Trong 答曰 của câu hỏi riêng về 貪狼 có nhánh 疾厄與羊陀暗殺交並，酒色之病. Giữ là thuật ngữ bệnh sử liệu, không đồng nhất với chẩn đoán hiện đại, hành vi cá nhân hoặc dự báo y tế. Đây là nhánh cung được nêu trực tiếp, không được trích từ mục Vũ/Liêm đồng Tham ở Juan2.",
+      "sourceScope": {
+        "targetPalace": "tat_ach",
+        "jointPalaceLabels": [
+          "疾厄"
+        ],
+        "standaloneStarQA": true,
+        "standalonePalaceEntry": false,
+        "solitaryStarPlacementAsserted": false,
+        "distributiveBeneficiaryResolved": false,
+        "sourceFamily": "quanshu-transmission"
+      },
+      "sourceReview": "not_executed",
+      "runtimeApproval": "not_requested",
+      "publicRelease": "withheld_closed"
+    }
+  ],
+  "formalSourceReviewExecuted": false,
+  "independenceMeaning": "Two source-fidelity-checked bounded contexts, not two independently authored confirmations.",
+  "historicalLocatorChanges": 0
+}

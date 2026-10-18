@@ -1,0 +1,63 @@
+{
+  "batchId": "KR-B37-20261018",
+  "comparisons": [
+    {
+      "comparisonId": "B37C01",
+      "kind": "within_source_context_comparison",
+      "recordIds": [
+        "KRB37-DIEN-TRACH-THAT-SAT"
+      ],
+      "sourceReference": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "page": null,
+        "originalQuotation": null,
+        "section": "Full Juan2 comparison section; target own-entry absent",
+        "location": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 765,
+          "endLine": 788,
+          "sha256": "66c1a214119aab5b0228ef7cf74fe15f99fa7b01fd5ff0b8704de22aaf6dac83",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        "sourceLayer": "Existing Juan2 comparator only; not target own-entry evidence"
+      },
+      "family": "quanshu-transmission",
+      "rights": {
+        "retention": "Bounded classical excerpts, exact existing spans/pins and original Vietnamese analysis; no full modern source body/software/book corpus retained",
+        "scope": "Classical underlying work differs from modern reproduction; existing MIT/rights-reserved footer caveat preserved; no new redistribution/public prediction permission"
+      },
+      "independence": "Same pinned Quanshu family; named Q&A and ordinary palace chapter are not independent authors.",
+      "observationVi": "QA có nhánh cung đích trực tiếp, Juan2 chỉ có mention cohost dưới chủ tinh khác hoặc thiếu mục riêng. Giữ hai lớp, không dùng QA để sửa văn bản/locator cũ hay quyết định ưu tiên."
+    },
+    {
+      "comparisonId": "B37C02",
+      "kind": "within_source_context_comparison",
+      "recordIds": [
+        "KRB37-TAT-ACH-THAM-LANG"
+      ],
+      "sourceReference": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "page": null,
+        "originalQuotation": null,
+        "section": "Full Juan2 comparison section; target own-entry absent",
+        "location": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 663,
+          "endLine": 686,
+          "sha256": "5983082017347cc98238f468190117431f69e4818aac31ad739196496855534a",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        "sourceLayer": "Existing Juan2 comparator only; not target own-entry evidence"
+      },
+      "family": "quanshu-transmission",
+      "rights": {
+        "retention": "Bounded classical excerpts, exact existing spans/pins and original Vietnamese analysis; no full modern source body/software/book corpus retained",
+        "scope": "Classical underlying work differs from modern reproduction; existing MIT/rights-reserved footer caveat preserved; no new redistribution/public prediction permission"
+      },
+      "independence": "Same pinned Quanshu family; named Q&A and ordinary palace chapter are not independent authors.",
+      "observationVi": "QA có nhánh cung đích trực tiếp, Juan2 chỉ có mention cohost dưới chủ tinh khác hoặc thiếu mục riêng. Giữ hai lớp, không dùng QA để sửa văn bản/locator cũ hay quyết định ưu tiên."
+    }
+  ]
+}

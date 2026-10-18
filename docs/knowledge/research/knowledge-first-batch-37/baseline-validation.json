@@ -1,0 +1,20 @@
+{
+  "baseline": "9b02064525eca7e8813b05781f74522377d6d603",
+  "nodeVersion": "v24.19.0",
+  "beforeEdits": {
+    "command": "node docs/knowledge/research/knowledge-first-batch-36/validate.mjs",
+    "result": "PASS",
+    "focusedCommand": "node --test docs/knowledge/research/knowledge-first-batch-36/validate.test.mjs",
+    "tests": 43,
+    "passed": 43,
+    "failed": 0,
+    "testLogSha256": "09b403c0c0ba5fe4f72734fa94ee6304905d71bfe689232bfaad02cd1cc84131"
+  },
+  "afterNewScope": {
+    "command": "node docs/knowledge/research/knowledge-first-batch-36/validate.mjs",
+    "exitCode": 1,
+    "result": "FAIL_HISTORICAL_PINNED_SCOPE",
+    "stderr": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Out of research scope:docs/knowledge/research/knowledge-first-batch-37/ACQUISITION.md\n    at checkHistory (file:///workspace/b3_tuvi-codex37/docs/knowledge/research/knowledge-first-batch-34/validate.mjs:23:170)\n    at validatePacket (file:///workspace/b3_tuvi-codex37/docs/knowledge/research/knowledge-first-batch-34/validate.mjs:27:119)\n    at file:///workspace/b3_tuvi-codex37/docs/knowledge/research/knowledge-first-batch-36/validate.mjs:2:36\n    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)\n    at async node:internal/modules/esm/loader:643:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n"
+  },
+  "treatment": "Old guard is frozen and not weakened. Current37 uses the same pure status/span/disposition guards plus an adapter based on actual main and source-specific QA contracts; old full-entrypoint failure is never reported as PASS."
+}

@@ -1,0 +1,273 @@
+{
+  "sourceGroups": [
+    {
+      "representative": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "sha256Raw": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "identicalCopies": [
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "docs/knowledge/research/juan2-palace/phuc-co-cu-packet/derived-juan2.txt",
+        "docs/knowledge/research/juan2-palace/quan-co-cu-mao-packet/derived-juan2.txt",
+        "docs/knowledge/research/juan2-palace/tai-tuvi-pha-packet/derived-juan2.txt"
+      ],
+      "independence": "Same bytes/corpus or bounded extraction, not extra authored witnesses."
+    },
+    {
+      "representative": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "sha256Raw": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+      "identicalCopies": [
+        "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt"
+      ],
+      "independence": "Same bytes/corpus or bounded extraction, not extra authored witnesses."
+    },
+    {
+      "representative": "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt",
+      "sha256Raw": "cbfdd890129bf32c0ba913c44eae34a657824f0354efbf5774ca233589f7e52d",
+      "identicalCopies": [
+        "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt"
+      ],
+      "independence": "Same bytes/corpus or bounded extraction, not extra authored witnesses."
+    },
+    {
+      "representative": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+      "sha256Raw": "cba30372363c78feb47803cfb042e16906e0c492dc331e610c61ec6b18241ae6",
+      "identicalCopies": [
+        "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt"
+      ],
+      "independence": "Same bytes/corpus or bounded extraction, not extra authored witnesses."
+    },
+    {
+      "representative": "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt",
+      "sha256Raw": "d77f1e9344638b547a92b05b0e85cc7cc17bfbcb60f6522fd6a88221ead710cf",
+      "identicalCopies": [
+        "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt"
+      ],
+      "independence": "Same bytes/corpus or bounded extraction, not extra authored witnesses."
+    }
+  ],
+  "targets": [
+    {
+      "cellId": "tai_bach:that_sat",
+      "juan2CompleteSection": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 633,
+        "endLine": 662,
+        "sha256": "18e05f3a45cf27553642da48035fa263e267e90d49c9a1211df734a6dc54ee13",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "juan2Mentions": [
+        {
+          "classification": "COHOST_REFERENCE",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 635,
+            "endLine": 635,
+            "sha256": "d1e0b4b557ff6d2eda12f85511e3e0f036ab3c02ac8d59c2c8d9abad591edc17",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactText": "天府同富足終身保守，加左右為財富之官，七殺同加吉財帛橫發。",
+          "scope": "Under a different principal-star own entry; cannot become a target own entry."
+        },
+        {
+          "classification": "COHOST_REFERENCE",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 639,
+            "endLine": 639,
+            "sha256": "65da744973db91ba81746ae5eca1d8a34585b9775ea909fecc3469aab6f33ad4",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactText": "七殺同白手生財成家，貪狼同三十年後方發財，加羊陀火鈴不聚極怕空亡。",
+          "scope": "Under a different principal-star own entry; cannot become a target own entry."
+        },
+        {
+          "classification": "COHOST_REFERENCE",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 642,
+            "endLine": 642,
+            "sha256": "25702aa8c1d8fc690900971fc7251f910fee1d06ae5b34d5a5beda6c129368ee",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactText": "七殺同鬧中取，天相同富足倉箱，如耗劫天空常在官府中破財。",
+          "scope": "Under a different principal-star own entry; cannot become a target own entry."
+        }
+      ],
+      "juan2OwnEntryEstablished": false,
+      "namedStarQA": {
+        "path": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+        "startLine": 1,
+        "endLine": 8,
+        "sha256": "e008992e76cb02f26c5601d2dc0a02293035c9affcff20b14826384213ff7da4",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "qaAssessment": "No 財帛 statement anywhere in the complete named Sát question/answer/commentary/verse.",
+      "genericStarProse": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 348,
+        "endLine": 365,
+        "sha256": "48a7cc016174becff637ba792da58b49b3e2cfdd0ecc23c595b03a59d21e147d",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "juan3StarSection": {
+        "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+        "startLine": 442,
+        "endLine": 457,
+        "sha256": "6a72ccecd4511a55627bd1c75cb58a0b042f647b6eedcd02f6f4390cbac2b8c6",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "juan3Result": "Generic star/branch/natal/limit material, not a target standalone palace statement. 財/health words alone do not establish 財帛/疾厄 scope.",
+      "otherRelevantJuan3": {
+        "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+        "startLine": 413,
+        "endLine": 415,
+        "sha256": "4ecb223464395cb81f4ed3e2646f73bafd01e163aa827a772231e853c0995ba7",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "otherRelevantLimit": "Sát/Liêm cohost wealth/migration, or Vũ/Tham財宅 cohost; not target standalone evidence.",
+      "translationOrModernAuthoredExactContext": "None newly read. Failed queries are not passages.",
+      "editionVariant": "Ming proposed witness remains unverified in this environment; no image retrieved or glyph comparison accepted."
+    },
+    {
+      "cellId": "dien_trach:that_sat",
+      "juan2CompleteSection": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 765,
+        "endLine": 788,
+        "sha256": "66c1a214119aab5b0228ef7cf74fe15f99fa7b01fd5ff0b8704de22aaf6dac83",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "juan2Mentions": [
+        {
+          "classification": "COHOST_REFERENCE",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 770,
+            "endLine": 770,
+            "sha256": "14c6eb24c6adb0c7c81822623525f17f52923cf7375a8c9d8bde0bc53c35c5b9",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactText": "天相同先見破後方有，七殺同心不欲，天府同守見成家業，貪狼同晚置，見火鈴星同極美，田產茂盛，同空劫有進有退。",
+          "scope": "Under a different principal-star own entry; cannot become a target own entry."
+        },
+        {
+          "classification": "COHOST_REFERENCE",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 772,
+            "endLine": 772,
+            "sha256": "eb6ed8f4237ca9913a31ea0e7505dacd32aef30868a61d363d0c246f4ecc2c0a",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactText": "廉貞破祖，貪狼同有祖業，不耐久，七殺同自置，天府同守見成家業，天相同先無後有。",
+          "scope": "Under a different principal-star own entry; cannot become a target own entry."
+        }
+      ],
+      "juan2OwnEntryEstablished": false,
+      "namedStarQA": {
+        "path": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+        "startLine": 1,
+        "endLine": 8,
+        "sha256": "e008992e76cb02f26c5601d2dc0a02293035c9affcff20b14826384213ff7da4",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "qaAssessment": "Explicit joint 田宅、父母 clause in the Sát answer, with unresolved distributive/beneficiary semantics.",
+      "genericStarProse": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 348,
+        "endLine": 365,
+        "sha256": "48a7cc016174becff637ba792da58b49b3e2cfdd0ecc23c595b03a59d21e147d",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "juan3StarSection": {
+        "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+        "startLine": 442,
+        "endLine": 457,
+        "sha256": "6a72ccecd4511a55627bd1c75cb58a0b042f647b6eedcd02f6f4390cbac2b8c6",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "juan3Result": "Generic star/branch/natal/limit material, not a target standalone palace statement. 財/health words alone do not establish 財帛/疾厄 scope.",
+      "otherRelevantJuan3": {
+        "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+        "startLine": 413,
+        "endLine": 415,
+        "sha256": "4ecb223464395cb81f4ed3e2646f73bafd01e163aa827a772231e853c0995ba7",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "otherRelevantLimit": "Sát/Liêm cohost wealth/migration, or Vũ/Tham財宅 cohost; not target standalone evidence.",
+      "translationOrModernAuthoredExactContext": "None newly read. Failed queries are not passages.",
+      "editionVariant": "Ming proposed witness remains unverified in this environment; no image retrieved or glyph comparison accepted."
+    },
+    {
+      "cellId": "tat_ach:tham_lang",
+      "juan2CompleteSection": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 663,
+        "endLine": 686,
+        "sha256": "5983082017347cc98238f468190117431f69e4818aac31ad739196496855534a",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "juan2Mentions": [
+        {
+          "classification": "COHOST_REFERENCE",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 668,
+            "endLine": 668,
+            "sha256": "8c379bc78b9246d272678d735558f2636870108ff3e5a2114e7d460e1098e0b1",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactText": "武曲繈褓災迍手足頭面有傷，羊陀同一生常有災，天相同招暗疾，七殺同血疾，貪狼同廟旺無疾，陷地加四殺，眼手足疾痔疾瘋瘡。",
+          "scope": "Under a different principal-star own entry; cannot become a target own entry."
+        },
+        {
+          "classification": "COHOST_REFERENCE",
+          "location": {
+            "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "startLine": 670,
+            "endLine": 670,
+            "sha256": "94c350c83d7c70166d8774884a8b923949c569307dca639b6135fa25b4cc0f3e",
+            "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+          },
+          "exactText": "廉貞繈褓災瘡腰足之疾，入廟加吉和平，遇貪狼同，陷地眼疾災多，七殺破軍天府同災少。",
+          "scope": "Under a different principal-star own entry; cannot become a target own entry."
+        }
+      ],
+      "juan2OwnEntryEstablished": false,
+      "namedStarQA": {
+        "path": "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt",
+        "startLine": 1,
+        "endLine": 5,
+        "sha256": "353850620dff621a595d8159d30ab2193dfcf2cb809425e606ef115cd6e3e296",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "qaAssessment": "Explicit 疾厄 clause in the Tham answer, with 羊陀暗殺交並 and historical 酒色之病.",
+      "genericStarProse": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 271,
+        "endLine": 290,
+        "sha256": "5bc03ed54f8397e1532b817883553848772377335052951bd7f28d8b2c42bc0e",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "juan3StarSection": {
+        "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+        "startLine": 387,
+        "endLine": 406,
+        "sha256": "b9b7acfaae22a49852f2e2d3e09ab23c7671d69d14191d22f07ed0566d4d7cad",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "juan3Result": "Generic star/branch/natal/limit material, not a target standalone palace statement. 財/health words alone do not establish 財帛/疾厄 scope.",
+      "otherRelevantJuan3": {
+        "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+        "startLine": 382,
+        "endLine": 383,
+        "sha256": "a0eb60a37e7b438ef73e82daaca4106009eb0329d6256060a05faa0a04c1f139",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "otherRelevantLimit": "Sát/Liêm cohost wealth/migration, or Vũ/Tham財宅 cohost; not target standalone evidence.",
+      "translationOrModernAuthoredExactContext": "None newly read. Failed queries are not passages.",
+      "editionVariant": "Ming proposed witness remains unverified in this environment; no image retrieved or glyph comparison accepted."
+    }
+  ],
+  "searchBoundary": "All target mentions in complete Juan2 sections enumerated. Complete named Q&A sections, Juan2 natal/general blocks and Juan3 named star sections read. Identical derived/raw snapshots and reports are not counted as new witnesses. No claim of an exhaustive search across every book or all hidden/unacquired corpora."
+}
