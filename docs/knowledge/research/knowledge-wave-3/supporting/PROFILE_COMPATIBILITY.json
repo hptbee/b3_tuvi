@@ -1,0 +1,697 @@
+{
+  "meta": {
+    "packet": "knowledge-wave-3 / supporting (Agent B)",
+    "status": "research observation; no profile chosen",
+    "valueKeyNote": "values.QUANSHU_PER_SCOPE is the value stated by the witnesses named in witnessScope. When witnessScope is QING_WS2_ONLY it is a Qing-only value (one Wikisource witness), not a value of the whole 全書; only QUANSHU_MING_AND_QING (or a scope naming both editions) supports a 全書 claim.",
+    "statusValues": {
+      "SHARED": "every profile that states the rule gives the same result",
+      "CONFLICT": "profiles give different results",
+      "PARTIAL": "one profile silent, others agree or differ",
+      "TEMPORAL_KEYING": "same offsets, but the 全書 keys the star to the flowing year while the runtime places it natally",
+      "NAME_ONLY": "same position, different star name"
+    },
+    "witnessScopeValues": {
+      "QUANSHU_MING_AND_QING": "the Ming print (W1, AI) and the Qing family both state the rule",
+      "QING_WS2_ONLY": "only the Qing Wikisource 卷二 (WS2) states it; the Ming verse is untranscribed",
+      "MING_W1_AI_ONLY": "only a Ming note (AI) states it",
+      "NO_QUANSHU": "no 全書 statement",
+      "MIXED": "see note"
+    }
+  },
+  "knobs": [
+    {
+      "knob": "文昌/文曲 placement (hour)",
+      "values": {
+        "QUANSHU_PER_SCOPE": "戌 逆 / 辰 順",
+        "T1": "same",
+        "IZTRO": "same",
+        "RUNTIME": "same"
+      },
+      "status": "SHARED",
+      "consequence": "none",
+      "sources": [
+        {
+          "witness": "WS2",
+          "profile": "QING_QUANSHU",
+          "locator": "WS2 L38",
+          "excerpt": "子时戌上起文昌"
+        },
+        {
+          "witness": "IZM",
+          "profile": "IZTRO_MODERN",
+          "locator": "IZM fortune/modern-minor/review-context.txt:2503",
+          "excerpt": "戌上逆時覓文昌"
+        }
+      ],
+      "witnessScope": "QING_WS2_ONLY"
+    },
+    {
+      "knob": "左輔/右弼 placement (month)",
+      "values": {
+        "QUANSHU_PER_SCOPE": "辰 順 / 戌 逆",
+        "T1": "same",
+        "IZTRO": "same",
+        "RUNTIME": "same"
+      },
+      "status": "SHARED",
+      "consequence": "none",
+      "sources": [
+        {
+          "witness": "WS2",
+          "profile": "QING_QUANSHU",
+          "locator": "WS2 L46",
+          "excerpt": "左辅正月起于辰"
+        }
+      ],
+      "witnessScope": "QING_WS2_ONLY"
+    },
+    {
+      "knob": "天魁/天鉞, 庚 stem",
+      "values": {
+        "QUANSHU_PER_SCOPE": "丑/未 (Qing WS2; Ming not transcribed)",
+        "T1": "Ngọ/Dần",
+        "IZTRO": "丑/未",
+        "RUNTIME": "Sửu/Mùi"
+      },
+      "status": "CONFLICT",
+      "consequence": "T1 is the outlier. Formations with 魁鉞 (combo_35, combo_59) give different results for 庚 births under T1. The runtime choice now has a Qing-only basis (WS2 L52, one Wikisource witness); the Ming verse is untranscribed (HW3-B-01).",
+      "sources": [
+        {
+          "witness": "WS2",
+          "profile": "QING_QUANSHU",
+          "locator": "WS2 L52",
+          "excerpt": "甲戊庚牛羊"
+        },
+        {
+          "witness": "T1",
+          "profile": "T1_TANBIEN",
+          "locator": "T1 L356 (p.11)",
+          "excerpt": "Canh, Tân Ngọ Dần"
+        },
+        {
+          "witness": "IZM",
+          "profile": "IZTRO_MODERN",
+          "locator": "IZM fortune/modern-minor/review-context.txt:2506",
+          "excerpt": "甲戊庚之年丑未"
+        }
+      ],
+      "witnessScope": "QING_WS2_ONLY"
+    },
+    {
+      "knob": "天魁/天鉞, 丙丁 stem",
+      "values": {
+        "QUANSHU_PER_SCOPE": "WS2 as printed 亥/戌 (猪狗); Ming note F:30 (AI) presupposes 亥/酉",
+        "T1": "Hợi/Dậu",
+        "IZTRO": "亥/酉",
+        "RUNTIME": "Hợi/Dậu"
+      },
+      "status": "CONFLICT",
+      "consequence": "WS2 L52 is the outlier and probably corrupt (狗 for 雞). Under WS2 as printed the 丙丁 魁鉞 flank at 戌 cannot occur. Not emended; HW3-B-01.",
+      "sources": [
+        {
+          "witness": "WS2",
+          "profile": "QING_QUANSHU",
+          "locator": "WS2 L52",
+          "excerpt": "丙丁猪狗位"
+        },
+        {
+          "witness": "W1",
+          "profile": "MING_W1_AI",
+          "locator": "W1 w1_gusui_F.txt:30 (AI)",
+          "excerpt": "假如丙丁壬癸生人在辰戌安命魁鉞加夾"
+        },
+        {
+          "witness": "T1",
+          "profile": "T1_TANBIEN",
+          "locator": "T1 L357 (p.11)",
+          "excerpt": "Bính, Đinh Hợi Dậu"
+        },
+        {
+          "witness": "IZM",
+          "profile": "IZTRO_MODERN",
+          "locator": "IZM fortune/modern-minor/review-context.txt:2510",
+          "excerpt": "丙丁之年亥酉"
+        }
+      ],
+      "dependentAgent": "A",
+      "witnessScope": "MIXED (WS2 printed 亥戌; Ming note F:30 implies 亥酉)"
+    },
+    {
+      "knob": "天魁/天鉞, 辛: which branch is 魁",
+      "values": {
+        "QUANSHU_PER_SCOPE": "{寅, 午} pair only (verse 六辛逢虎馬)",
+        "T1": "Khôi Ngọ, Việt Dần",
+        "IZTRO": "午寅",
+        "RUNTIME": "Khôi Ngọ"
+      },
+      "status": "PARTIAL",
+      "consequence": "Only matters where a reading distinguishes 魁 from 鉞 (WS1:396 魁临命钺守身).",
+      "sources": [
+        {
+          "witness": "WS2",
+          "profile": "QING_QUANSHU",
+          "locator": "WS2 L52",
+          "excerpt": "六辛逢虎马"
+        },
+        {
+          "witness": "IZM",
+          "profile": "IZTRO_MODERN",
+          "locator": "IZM fortune/modern-minor/review-context.txt:2508",
+          "excerpt": "辛年午寅"
+        }
+      ],
+      "witnessScope": "QING_WS2_ONLY"
+    },
+    {
+      "knob": "天馬, 祿存, 擎羊/陀羅 placement",
+      "values": {
+        "QUANSHU_PER_SCOPE": "triad / stem / 祿±1",
+        "T1": "same",
+        "IZTRO": "same",
+        "RUNTIME": "same"
+      },
+      "status": "SHARED",
+      "consequence": "none",
+      "sources": [
+        {
+          "witness": "WS2",
+          "profile": "QING_QUANSHU",
+          "locator": "WS2 L58",
+          "excerpt": "寅午戍人马居申"
+        },
+        {
+          "witness": "WS2",
+          "profile": "QING_QUANSHU",
+          "locator": "WS2 L64",
+          "excerpt": "甲生禄存在寅宫"
+        }
+      ],
+      "witnessScope": "MIXED (羊陀 rule Ming + Qing; 天馬 and the 祿存 stem list Qing WS2 only; Ming 祿存 one example)"
+    },
+    {
+      "knob": "火星/鈴星 start, 亥卯未 years",
+      "values": {
+        "QUANSHU_PER_SCOPE": "酉 / 戌 (W1 and WS2)",
+        "T1": "Dần / Tuất (text layer)",
+        "IZTRO": "酉 / 戌",
+        "RUNTIME": "Dậu / Tuất"
+      },
+      "status": "CONFLICT",
+      "consequence": "T1 text layer is the outlier (HW-09 image check). Runtime = 全書 = iztro.",
+      "sources": [
+        {
+          "witness": "W1",
+          "profile": "MING_W1_AI",
+          "locator": "W1 w1_juan3_K.txt:50 (AI)",
+          "excerpt": "亥卯未人酉戌房"
+        },
+        {
+          "witness": "WS2",
+          "profile": "QING_QUANSHU",
+          "locator": "WS2 L74",
+          "excerpt": "亥卯未人酉戌房"
+        },
+        {
+          "witness": "T1",
+          "profile": "T1_TANBIEN",
+          "locator": "T1 L329 (p.11)",
+          "excerpt": "Hợi, Mão, Mùi Dần Tuất"
+        }
+      ],
+      "witnessScope": "QUANSHU_MING_AND_QING"
+    },
+    {
+      "knob": "火星/鈴星 counting direction",
+      "values": {
+        "QUANSHU_PER_SCOPE": "not stated",
+        "T1": "dương nam/âm nữ: Hỏa thuận, Linh nghịch; reversed otherwise",
+        "IZTRO": "doc example: both forward",
+        "RUNTIME": "T1 rule (isThuan)"
+      },
+      "status": "CONFLICT",
+      "consequence": "Hỏa/Linh positions differ between the T1 rule and the iztro doc for every chart where the two rules diverge; 全書 cannot arbitrate. Affects combo_13/14 (火貪/鈴貪), combo_21, combo_27, 火鈴夾 and every 四殺 test.",
+      "sources": [
+        {
+          "witness": "T1",
+          "profile": "T1_TANBIEN",
+          "locator": "T1 L312–313 (p.10)",
+          "excerpt": "đếm theo chiều thuận"
+        },
+        {
+          "witness": "IZM",
+          "profile": "IZTRO_MODERN",
+          "locator": "IZM fortune/modern-minor/review-context.txt:2527",
+          "excerpt": "順數至卯時，即火星在巳，鈴星在丑"
+        }
+      ],
+      "witnessScope": "NO_QUANSHU"
+    },
+    {
+      "knob": "hour-placed 空 (亥 逆): name",
+      "values": {
+        "QUANSHU_PER_SCOPE": "天空",
+        "T1": "Địa Không",
+        "IZTRO": "地空",
+        "RUNTIME": "Địa Không"
+      },
+      "status": "NAME_ONLY",
+      "consequence": "Same position, different name. A 全書 clause naming 天空 maps to runtime Địa Không, not runtime Thiên Không.",
+      "sources": [
+        {
+          "witness": "W1",
+          "profile": "MING_W1_AI",
+          "locator": "W1 w1_juan3_K.txt:61 (AI)",
+          "excerpt": "逆回便是天空鄉"
+        },
+        {
+          "witness": "IZM",
+          "profile": "IZTRO_MODERN",
+          "locator": "IZM fortune/modern-minor/review-context.txt:2504",
+          "excerpt": "逆回便是地空亡"
+        }
+      ],
+      "dependentAgent": "A",
+      "witnessScope": "QUANSHU_MING_AND_QING"
+    },
+    {
+      "knob": "year-placed 天空 (Thái Tuế + 1)",
+      "values": {
+        "QUANSHU_PER_SCOPE": "absent from the placement chapter",
+        "T1": "Thiên Không",
+        "IZTRO": "天空",
+        "RUNTIME": "Thiên Không"
+      },
+      "status": "PARTIAL",
+      "consequence": "Tam Không and every Thiên Không reading are T1/iztro-profile only.",
+      "sources": [
+        {
+          "witness": "T1",
+          "profile": "T1_TANBIEN",
+          "locator": "T1 L525 (p.16)",
+          "excerpt": "An Thiên Không ở cung đằng trước cung đã an Thái Tuế."
+        },
+        {
+          "witness": "IZM",
+          "profile": "IZTRO_MODERN",
+          "locator": "IZM fortune/modern-minor/review-context.txt:2572",
+          "excerpt": "生年支順數的前一位就是。"
+        }
+      ],
+      "dependentAgent": "A",
+      "witnessScope": "NO_QUANSHU"
+    },
+    {
+      "knob": "截路空亡 (Triệt) pairs",
+      "values": {
+        "QUANSHU_PER_SCOPE": "same pairs; Ming note splits 正/傍 for 甲",
+        "T1": "same pairs, án ngữ",
+        "IZTRO": "same pairs",
+        "RUNTIME": "same pairs, both marked"
+      },
+      "status": "SHARED",
+      "consequence": "Pairs agree; only the 正/傍 sub-identity (W1 AI) is unmodelled (wave-2 H-S4).",
+      "sources": [
+        {
+          "witness": "WS2",
+          "profile": "QING_QUANSHU",
+          "locator": "WS2 L166",
+          "excerpt": "甲己申酉宫"
+        },
+        {
+          "witness": "W1",
+          "profile": "MING_W1_AI",
+          "locator": "W1 w1_dingju_C.txt:76 (AI)",
+          "excerpt": "傍空在酉"
+        }
+      ],
+      "witnessScope": "QUANSHU_MING_AND_QING (正/傍 split MING_W1_AI_ONLY)"
+    },
+    {
+      "knob": "旬中空亡 (Tuần)",
+      "values": {
+        "QUANSHU_PER_SCOPE": "by 旬",
+        "T1": "same",
+        "IZTRO": "—",
+        "RUNTIME": "same"
+      },
+      "status": "SHARED",
+      "consequence": "none",
+      "sources": [
+        {
+          "witness": "WS2",
+          "profile": "QING_QUANSHU",
+          "locator": "WS2 L170",
+          "excerpt": "甲子旬中空戌亥"
+        }
+      ],
+      "witnessScope": "QUANSHU_MING_AND_QING"
+    },
+    {
+      "knob": "天傷/天使",
+      "values": {
+        "QUANSHU_PER_SCOPE": "fixed 奴僕 / 疾厄",
+        "T1": "fixed",
+        "IZTRO": "fixed",
+        "RUNTIME": "fixed"
+      },
+      "status": "SHARED",
+      "consequence": "The âm nam/dương nữ swap listed as a variant in docs/tuvi/TU_VI_SCHOOL_VARIANTS.md has no basis in the witnesses read.",
+      "sources": [
+        {
+          "witness": "WS2",
+          "profile": "QING_QUANSHU",
+          "locator": "WS2 L96",
+          "excerpt": "天伤安在奴仆宫"
+        },
+        {
+          "witness": "IZM",
+          "profile": "IZTRO_MODERN",
+          "locator": "IZM fortune/modern-minor/review-context.txt:2616",
+          "excerpt": "天傷在仆役宮，天使在疾厄宮。"
+        }
+      ],
+      "witnessScope": "MIXED (verse Ming + Qing; the fixed 奴僕/疾厄 sentence Qing WS2 only)"
+    },
+    {
+      "knob": "長生 ring direction",
+      "values": {
+        "QUANSHU_PER_SCOPE": "男命順, 女命逆 (by sex only; WS2)",
+        "T1": "dương nam/âm nữ thuận",
+        "IZTRO": "陽男陰女順",
+        "RUNTIME": "isThuan (= T1)"
+      },
+      "status": "CONFLICT",
+      "consequence": "Differs for âm nam (WS2 順, runtime 逆) and âm nữ (WS2 逆, runtime 順): half of all charts get a mirrored ring. Ming frame 78 not transcribed (HW3-B-03). Not used by any formation in the catalog (inventory: none).",
+      "sources": [
+        {
+          "witness": "WS2",
+          "profile": "QING_QUANSHU",
+          "locator": "WS2 L130",
+          "excerpt": "男命顺数、女命逆数"
+        },
+        {
+          "witness": "T1",
+          "profile": "T1_TANBIEN",
+          "locator": "T1 L296 (p.10)",
+          "excerpt": "Sau khi an Tràng Sinh dương nam, âm nữ, theo chiều thuận"
+        },
+        {
+          "witness": "IZM",
+          "profile": "IZTRO_MODERN",
+          "locator": "IZM fortune/modern-minor/review-context.txt:2623",
+          "excerpt": "陽男陰女順行"
+        },
+        {
+          "witness": "RT",
+          "profile": "RUNTIME",
+          "locator": "RT engine/tuviRules.mjs:135",
+          "excerpt": "isThuan ? tsStart[cucId] + i"
+        }
+      ],
+      "witnessScope": "QING_WS2_ONLY"
+    },
+    {
+      "knob": "博士 ring direction",
+      "values": {
+        "QUANSHU_PER_SCOPE": "陽男陰女順 (WS2)",
+        "T1": "same",
+        "IZTRO": "same",
+        "RUNTIME": "same"
+      },
+      "status": "SHARED",
+      "consequence": "none",
+      "sources": [
+        {
+          "witness": "WS2",
+          "profile": "QING_QUANSHU",
+          "locator": "WS2 L102",
+          "excerpt": "阳男阴女顺推轮"
+        }
+      ],
+      "witnessScope": "QING_WS2_ONLY"
+    },
+    {
+      "knob": "台輔/封誥",
+      "values": {
+        "QUANSHU_PER_SCOPE": "午 / 寅 起子, both 順 by hour",
+        "T1": "same (two equivalent methods)",
+        "IZTRO": "封誥 逆 (doc)",
+        "RUNTIME": "= Văn Khúc ± 2 (順)"
+      },
+      "status": "CONFLICT",
+      "consequence": "iztro doc is the outlier for 封誥.",
+      "sources": [
+        {
+          "witness": "WS2",
+          "profile": "QING_QUANSHU",
+          "locator": "WS2 L128",
+          "excerpt": "由寅起宫子顺数至本生时安之"
+        },
+        {
+          "witness": "IZM",
+          "profile": "IZTRO_MODERN",
+          "locator": "IZM fortune/modern-minor/review-context.txt:2537",
+          "excerpt": "封誥寅宮起子逆到時"
+        }
+      ],
+      "witnessScope": "QING_WS2_ONLY"
+    },
+    {
+      "knob": "天刑/天姚, 龍池/鳳閣, 紅鸞/天喜, 天哭/天虛, 三台/八座, 解神",
+      "values": {
+        "QUANSHU_PER_SCOPE": "stated",
+        "T1": "same",
+        "IZTRO": "same",
+        "RUNTIME": "same"
+      },
+      "status": "SHARED",
+      "consequence": "none found",
+      "sources": [
+        {
+          "witness": "WS2",
+          "profile": "QING_QUANSHU",
+          "locator": "WS2 L109",
+          "excerpt": "天刑星从酉上起正月"
+        },
+        {
+          "witness": "WS2",
+          "profile": "QING_QUANSHU",
+          "locator": "WS2 L155",
+          "excerpt": "解神从戌上起子，逆数至当生年太岁上是也"
+        }
+      ],
+      "witnessScope": "MIXED (解神 and the end of the 紅鸞天喜 verse: QING_WS2 + MING_W1_AI (AI, temporal/w1_juan3_f79_C.txt); the others QING_WS2_ONLY)"
+    },
+    {
+      "knob": "喪門/白虎/吊客/官符",
+      "values": {
+        "QUANSHU_PER_SCOPE": "offsets from the 流年 太歲",
+        "T1": "natal Thái Tuế ring",
+        "IZTRO": "流年歲前十二神 (different ring)",
+        "RUNTIME": "natal ring"
+      },
+      "status": "TEMPORAL_KEYING",
+      "consequence": "A 全書 reading of these four is a 流年 reading; a natal runtime position does not satisfy it.",
+      "sources": [
+        {
+          "witness": "WS2",
+          "profile": "QING_QUANSHU",
+          "locator": "WS2 L141",
+          "excerpt": "流年太岁前二位是丧门"
+        },
+        {
+          "witness": "W1",
+          "profile": "MING_W1_AI",
+          "locator": "W1 temporal/w1_juan3_f79_C.txt:11 (AI)",
+          "excerpt": "流年太歲前二位是喪門"
+        }
+      ],
+      "dependentAgent": "C",
+      "witnessScope": "QING_WS2 + MING_W1_AI (AI, temporal/w1_juan3_f79_C.txt)"
+    },
+    {
+      "knob": "斗君",
+      "values": {
+        "QUANSHU_PER_SCOPE": "from the 流年 太歲 palace",
+        "T1": "from the (natal) Thái Tuế palace",
+        "IZTRO": "—",
+        "RUNTIME": "natal Thái Tuế"
+      },
+      "status": "TEMPORAL_KEYING",
+      "consequence": "see wave-2 H-TM2",
+      "sources": [
+        {
+          "witness": "WS2",
+          "profile": "QING_QUANSHU",
+          "locator": "WS2 L147",
+          "excerpt": "于流年太岁宫起正月逆至本生月"
+        },
+        {
+          "witness": "W1",
+          "profile": "MING_W1_AI",
+          "locator": "W1 temporal/w1_juan3_f79_C.txt:16 (AI)",
+          "excerpt": "於流年太歲宮起正月逆至本生月"
+        },
+        {
+          "witness": "T1",
+          "profile": "T1_TANBIEN",
+          "locator": "T1 L521 (p.16)",
+          "excerpt": "Bắt đầu từ cung đã an Thái Tuế kể là tháng Giêng"
+        }
+      ],
+      "dependentAgent": "C",
+      "witnessScope": "QING_WS2 + MING_W1_AI (AI, temporal/w1_juan3_f79_C.txt)"
+    },
+    {
+      "knob": "天德/月德",
+      "values": {
+        "QUANSHU_PER_SCOPE": "流年 (天德 from 酉, 月德 from 子, counted to the flowing-year 太歲)",
+        "T1": "—",
+        "IZTRO": "—",
+        "RUNTIME": "both: natal stars by birth-year branch (tuviRules.mjs:237–238; Thiên Đức from Dậu, Nguyệt Đức from Tỵ) AND an annual branch placement by the viewed year (timeEngine.js:37–38 via thienDuc.js:43–49; Thiên Đức from Dậu, Nguyệt Đức from Tí = the 全書 rule; interpretation blocked)"
+      },
+      "status": "TEMPORAL_KEYING",
+      "consequence": "The runtime annual placement follows the 全書 rule (2026-10-14 fortune decisions; not repeated). The natal Nguyệt Đức (Tỵ start) differs from the 全書 月德 start (子) and is a Vietnamese natal convention; a 全書 reading is satisfied only by the annual placement.",
+      "sources": [
+        {
+          "witness": "WS2",
+          "profile": "QING_QUANSHU",
+          "locator": "WS2 L153",
+          "excerpt": "月德星从子上起子，顺数至流年太岁上是也"
+        },
+        {
+          "witness": "W1",
+          "profile": "MING_W1_AI",
+          "locator": "W1 temporal/w1_juan3_f79_C.txt:25 (AI)",
+          "excerpt": "月德星從子上起子順數至流年太歲上是也"
+        },
+        {
+          "witness": "RT",
+          "profile": "RUNTIME",
+          "locator": "RT engine/tuviRules.mjs:237",
+          "excerpt": "addGood(fixChi(6 + chiYearIndex - 1), \"Nguyệt Đức\")"
+        }
+      ],
+      "dependentAgent": "C",
+      "witnessScope": "QING_WS2 + MING_W1_AI (AI, temporal/w1_juan3_f79_C.txt)"
+    },
+    {
+      "knob": "Tứ Hóa table",
+      "values": {
+        "QUANSHU_PER_SCOPE": "Ming: 庚 科同 忌相, 壬 科府; Qing: 壬 科府",
+        "T1": "辛 權 Lương (text layer)",
+        "IZTRO": "= runtime",
+        "RUNTIME": "iztro default"
+      },
+      "status": "CONFLICT",
+      "consequence": "see TU_HOA_VARIANT_MATRIX.json (4 cells)",
+      "sources": [],
+      "dependentAgent": "C",
+      "witnessScope": "QUANSHU_MING_AND_QING (they differ at 庚)"
+    },
+    {
+      "knob": "Brightness (14 majors)",
+      "values": {
+        "QUANSHU_PER_SCOPE": "Ming chart, Ming verse tables, Qing chart, Qing lists (disagree among themselves)",
+        "T1": "§3",
+        "IZTRO": "—",
+        "RUNTIME": "= T1 §3"
+      },
+      "status": "CONFLICT",
+      "consequence": "RT inherits 16 hard conflicts with the Qing chart; see BRIGHTNESS_PROVENANCE.json.",
+      "sources": [],
+      "witnessScope": "QUANSHU_MING_AND_QING (they differ)"
+    },
+    {
+      "knob": "祿馬交馳 geometry",
+      "values": {
+        "QUANSHU_PER_SCOPE": "同宮 (W1 note; WS1)",
+        "T1": "xung chiếu (đồng cung = Chiết Tiễn Mã)",
+        "IZTRO": "—",
+        "RUNTIME": "see formulaV1 combo_19"
+      },
+      "status": "CONFLICT",
+      "consequence": "combo_19 (Agent A).",
+      "sources": [
+        {
+          "witness": "W1",
+          "profile": "MING_W1_AI",
+          "locator": "W1 w1_dingju_C.txt:86 (AI)",
+          "excerpt": "謂之祿馬交馳"
+        },
+        {
+          "witness": "T1",
+          "profile": "T1_TANBIEN",
+          "locator": "T1 L1347 (p.42)",
+          "excerpt": "Lộc, Mã giao trì"
+        }
+      ],
+      "dependentAgent": "A",
+      "witnessScope": "QUANSHU_MING_AND_QING (W1 C:86 note; WS1:419)"
+    },
+    {
+      "knob": "馬 + 空亡",
+      "values": {
+        "QUANSHU_PER_SCOPE": "截路空亡 (正/傍) — W1 note, W2",
+        "T1": "Tuần/Triệt án ngữ (Tử Mã)",
+        "IZTRO": "—",
+        "RUNTIME": "formulaV1 ma_lac variants"
+      },
+      "status": "CONFLICT",
+      "consequence": "combo_26 (Agent A).",
+      "sources": [
+        {
+          "witness": "W1",
+          "profile": "MING_W1_AI",
+          "locator": "W1 w1_dingju_C.txt:76 (AI)",
+          "excerpt": "正截路空亡在申"
+        },
+        {
+          "witness": "T1",
+          "profile": "T1_TANBIEN",
+          "locator": "T1 L1360 (p.42)",
+          "excerpt": "Tuần, Triệt án ngữ (Tử Mã"
+        }
+      ],
+      "dependentAgent": "A",
+      "witnessScope": "MIXED (截路 named in W2:516; 正/傍 MING_W1_AI_ONLY)"
+    },
+    {
+      "knob": "四殺 roster",
+      "values": {
+        "QUANSHU_PER_SCOPE": "羊陀火鈴 (卷五 notes, twice)",
+        "T1": "Kình Đà Hỏa Linh (p.62, p.89) vs Kình Đà Không Kiếp (p.59)",
+        "IZTRO": "—",
+        "RUNTIME": "formulaV1 SAT has 7 members"
+      },
+      "status": "CONFLICT",
+      "consequence": "wave-2 collation §四殺; Agent A.",
+      "sources": [
+        {
+          "witness": "WS3",
+          "profile": "QING_QUANSHU",
+          "locator": "WS3:302",
+          "excerpt": "四杀羊陀火铃也"
+        }
+      ],
+      "dependentAgent": "A",
+      "witnessScope": "QUANSHU_MING_AND_QING (卷五 notes, W1 = WS3 family)"
+    }
+  ],
+  "runtimeComposition": [
+    "Brightness 14 majors: T1.",
+    "Brightness 8 supporting rows: no single source (BRIGHTNESS_PROVENANCE).",
+    "Tứ Hóa: iztro default (= Qing 全書 except 壬; = T1 except T1 辛 typo).",
+    "Khôi/Việt 庚: Qing WS2 = iztro, not T1 (Ming unread). Hỏa/Linh 亥卯未 start: Ming + Qing = iztro, not the T1 text layer. Khôi/Việt 丙丁: T1 = iztro, not WS2 as printed.",
+    "Hỏa/Linh direction, Tràng Sinh direction: T1 (= iztro for Tràng Sinh).",
+    "Thiên Không (year), Địa Không name, Tam Không usage: T1/iztro.",
+    "Natal Thái Tuế ring and Đẩu Quân: Vietnamese natal convention; the 全書 keys them to 流年. Thiên Đức/Nguyệt Đức: placed both natally (tuviRules.mjs:237–238, Nguyệt Đức from Tỵ) and by the viewed year (timeEngine.js:37–38, thienDuc.js:43–49, Nguyệt Đức from Tí = the 全書 rule; interpretation blocked)."
+  ],
+  "mixingRules": [
+    "A reading carries the profile of its governing passage. Evaluate it with that profile's value for every knob it touches; do not take a 全書 clause and a T1 knob value together.",
+    "Knobs marked SHARED can be combined across profiles without changing any result found here.",
+    "Where a knob is CONFLICT, a record must name the profile whose value it uses, and a cross-profile comparison must say so explicitly.",
+    "TEMPORAL_KEYING items never satisfy a natal condition (wave-2 coverage contract rule 2).",
+    "AI-only W1 values (庚 化科/化忌; the Ming 左右同宮 month list; the 正/傍 split) are candidate values, not usable values, until HW review."
+  ]
+}

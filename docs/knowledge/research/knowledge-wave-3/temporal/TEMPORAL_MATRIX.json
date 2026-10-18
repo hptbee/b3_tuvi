@@ -1,0 +1,1434 @@
+{
+  "packet": "knowledge-wave-3/temporal",
+  "agent": "C",
+  "phase": 1,
+  "note": "Calculation (where a hạn/lưu pointer lands) is kept separate from interpretation (what it means). Profiles are never merged. W1 readings are AI-only. QING_QUANSHU rows come from one transcription family (WS1/WS2/WS3/IZ3/W2). MING_QUANSHU+QING_QUANSHU means the same wording in both, with the Ming side AI-read.",
+  "attestationCodes": {
+    "HR_MING_AI": "historical rule in the Ming print, AI reading only (not human-verified)",
+    "HR_MING_AI+HR_QING": "same rule in the Ming print (AI reading) and in the Qing transcription family",
+    "HR_QING": "historical rule in the Qing transcription family (unauthenticated digital text)",
+    "SMC_T1": "Tân Biên profile",
+    "SMC_V1": "Vũ Tài Lục (dependent)",
+    "SW": "software (iztro / B3 runtime)",
+    "IH": "interpretive hypothesis or arithmetic derived from sourced rules",
+    "UN": "no source found"
+  },
+  "totals": {
+    "rows": 84,
+    "calculation": 52,
+    "interpretation": 32,
+    "unsupported": 16
+  },
+  "counts": {
+    "calculation": {
+      "MING_QUANSHU": 9,
+      "QING_QUANSHU": 9,
+      "MING_QUANSHU+QING_QUANSHU": 11,
+      "T1": 14,
+      "V1": 2,
+      "IZTRO": 4,
+      "B3_RUNTIME": 3
+    },
+    "interpretation": {
+      "MING_QUANSHU+QING_QUANSHU": 16,
+      "QING_QUANSHU": 9,
+      "T1": 6,
+      "MING_QUANSHU": 1
+    },
+    "calcByAttestation": {
+      "HR_MING_AI": 9,
+      "HR_QING": 8,
+      "HR_MING_AI+HR_QING": 8,
+      "SMC_T1": 13,
+      "SMC_V1": 1,
+      "SW": 7,
+      "IH": 2,
+      "UN": 4
+    },
+    "interpByAttestation": {
+      "HR_MING_AI+HR_QING": 15,
+      "IH": 1,
+      "HR_QING": 9,
+      "SMC_T1": 6,
+      "HR_MING_AI": 1
+    }
+  },
+  "rows": [
+    {
+      "dependsOn": [],
+      "id": "TC-01",
+      "kind": "calculation",
+      "topic": "dai_han_anchor",
+      "profile": "MING_QUANSHU",
+      "attestation": "HR_MING_AI",
+      "wave2Row": "C1",
+      "witness": "W1",
+      "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt L77-79 (冊1 f80R c8-10)",
+      "excerpt": "陽男陰女從命前一宮起是父母宮／陰男陽女從命後一宮起是兄弟宮",
+      "rule": "First đại hạn palace: 陽男陰女 = palace one step forward of Mệnh (父母); 陰男陽女 = one step back (兄弟).",
+      "doesNotSay": [
+        "direction after the first palace",
+        "start age",
+        "years per palace",
+        "stem or branch basis of 陰陽"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-02",
+      "kind": "calculation",
+      "topic": "dai_han_anchor_direction",
+      "profile": "QING_QUANSHU",
+      "attestation": "HR_QING",
+      "wave2Row": "C2",
+      "witness": "WS2",
+      "locator": "docs/knowledge/research/fortune/ziwei-quanshu-juan2-limits.txt L6-7 (= WS2 l.173-175)",
+      "excerpt": "陽男陰女從命前一宮起順行 是父母宮。陰男陽女從命後一宮起逆行 是兄弟宮",
+      "rule": "As TC-01, plus 順行 (陽男陰女) and 逆行 (陰男陽女).",
+      "doesNotSay": [
+        "start age",
+        "years per palace",
+        "stem or branch basis of 陰陽"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-03",
+      "kind": "calculation",
+      "topic": "dai_han_span",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "HR_MING_AI+HR_QING",
+      "wave2Row": "C3",
+      "witness": "W1-I; WS3/IZ3",
+      "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L125, L145-147; W1-I 34R c3, 35L c1-4",
+      "excerpt": "論大限十年禍福何如／北鬥諸星吉兇，大限斷上五年應",
+      "rule": "A đại hạn spans ten years (implied by the heading and by the 上五年/下五年 split).",
+      "doesNotSay": [
+        "start age",
+        "which palace holds which ten years"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-04",
+      "kind": "calculation",
+      "topic": "dai_han_anchor",
+      "profile": "T1",
+      "attestation": "SMC_T1",
+      "wave2Row": "C4",
+      "witness": "T1",
+      "locator": "T1 p.20 §10.1 (method 1)",
+      "excerpt": "(paraphrase) write the Cục number at Mệnh; dương nam/âm nữ forward, âm nam/dương nữ backward; +10 per palace",
+      "rule": "First decade at Mệnh starting at age = Cục number; T1 calls this the more accurate, commonly used method.",
+      "doesNotSay": [
+        "a classical source for this method"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-05",
+      "kind": "calculation",
+      "topic": "dai_han_anchor",
+      "profile": "T1",
+      "attestation": "SMC_T1",
+      "wave2Row": "C5",
+      "witness": "T1",
+      "locator": "T1 p.21 §10.1 (method 2)",
+      "excerpt": "(paraphrase) do not write the Cục number at Mệnh; âm nam/dương nữ write it at Huynh Đệ; example Thổ ngũ cục: 5 at Huynh Đệ, 15 at Phu Thê",
+      "rule": "First decade at the adjacent palace, starting at age = Cục number. T1 reads the adjacent-palace rule as first-decade placement, not as a direction marker.",
+      "doesNotSay": [
+        "the dương nam palace is not named explicitly in the method-2 sentence (only the âm nam example is given)"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-06",
+      "kind": "calculation",
+      "topic": "yin_yang_basis",
+      "profile": "T1",
+      "attestation": "SMC_T1",
+      "wave2Row": null,
+      "witness": "T1",
+      "locator": "T1 p.6 §3.1-3.2 (Phân âm dương)",
+      "excerpt": "(paraphrase) âm/dương may be set by the year stem or by the year branch; examples Giáp Tý, Đinh Mão, Mậu Thìn, Kỷ Tỵ",
+      "rule": "T1 gives both bases. In a valid sexagenary year pillar stem parity always equals branch parity, so the two bases never disagree (IH-arithmetic).",
+      "doesNotSay": [
+        "which calendar boundary fixes the year (lunar new year vs 立春)"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-07",
+      "kind": "calculation",
+      "topic": "dai_han_anchor",
+      "profile": "V1",
+      "attestation": "SMC_V1",
+      "wave2Row": "C6",
+      "witness": "V1",
+      "locator": "V1 p.96",
+      "excerpt": "(paraphrase) one school starts the đại hạn at Mệnh; the adjacent-palace rule is attributed to La Hồng Tiên; V1 cannot decide",
+      "rule": "Records the dispute without a decision. Dependent translation; not an independent witness.",
+      "doesNotSay": [
+        "a decision"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-08",
+      "kind": "calculation",
+      "topic": "dai_han_full",
+      "profile": "IZTRO",
+      "attestation": "SW",
+      "wave2Row": "C7",
+      "witness": "iztro pin 2f00e2ab0c80",
+      "locator": "docs/knowledge/research/fortune/modern-decadal/decision.json algorithmSpec; source-analysis.md L30-32",
+      "excerpt": "firstPalace natal_menh; startingAge cuc_number; direction gender × birth-year branch parity; 12 × 10 years",
+      "rule": "Accepted internal modern projection (AI_ACCEPTED, publicRelease false). Not a 全書 rule.",
+      "doesNotSay": [
+        "childhood placement"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-09",
+      "kind": "calculation",
+      "topic": "dai_han_label",
+      "profile": "B3_RUNTIME",
+      "attestation": "SW",
+      "wave2Row": "C8",
+      "witness": "backend/src/engine/tuviRules.mjs",
+      "locator": "backend/src/engine/tuviRules.mjs L102, L110-111; backend/src/time/timeEngine.js L24-29",
+      "excerpt": "daiHan = cucId + i*10 from Mệnh; direction from year-stem parity",
+      "rule": "Natal label only; timeEngine marks it natal_label_is_not_a_reviewed_fortune_formula.",
+      "doesNotSay": [
+        "fortune approval"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-10",
+      "kind": "calculation",
+      "topic": "tieu_han_anchor_direction",
+      "profile": "MING_QUANSHU",
+      "attestation": "HR_MING_AI",
+      "wave2Row": "C9",
+      "witness": "W1",
+      "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt L83-85 (冊1 f80L c1-3)",
+      "excerpt": "〔不論陰陽男俱順數／不論陰陽女俱逆數〕寅午戌人起辰宮　申子辰人起戌宮　[己/巳]酉丑人起未宮　亥卯未人起丑宮",
+      "rule": "Start palace by birth-year branch triad; male forward, female backward regardless of 陰陽.",
+      "doesNotSay": [
+        "age on the start palace",
+        "step per year (implied, IH)"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-11",
+      "kind": "calculation",
+      "topic": "tieu_han_anchor_direction",
+      "profile": "QING_QUANSHU",
+      "attestation": "HR_QING",
+      "wave2Row": "C10",
+      "witness": "WS2",
+      "locator": "docs/knowledge/research/fortune/ziwei-quanshu-juan2-limits.txt L9-10 (= WS2 l.177-179)",
+      "excerpt": "寅午戌人起辰宮，申子辰人自戌宮，巳酉醜人起未宮，亥卯未人起丑宮",
+      "rule": "Same as TC-10 (variant 自/起).",
+      "doesNotSay": [
+        "age on the start palace"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-12",
+      "kind": "calculation",
+      "topic": "tieu_han_anchor_direction",
+      "profile": "T1",
+      "attestation": "SMC_T1",
+      "wave2Row": "C11",
+      "witness": "T1",
+      "locator": "T1 p.22-23 §10.3",
+      "excerpt": "(paraphrase) label the start palace with the birth-year branch, then label palaces in branch order (male forward, female backward)",
+      "rule": "Year-branch labelling; equivalent to age 1 at the start palace under nominal age (IH).",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-13",
+      "kind": "calculation",
+      "topic": "tieu_han_full",
+      "profile": "IZTRO",
+      "attestation": "SW",
+      "wave2Row": "C12",
+      "witness": "iztro",
+      "locator": "docs/knowledge/research/fortune/modern-minor/README.md; backend/src/time/modernMinor.js L19-26",
+      "excerpt": "four triad anchors, age 1 at anchor, male forward, female reverse, ages 1-120",
+      "rule": "Accepted internal modern projection. Agrees with TC-10/11 on anchors and direction.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-14",
+      "kind": "calculation",
+      "topic": "tong_han",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "HR_MING_AI+HR_QING",
+      "wave2Row": "C13",
+      "witness": "W1; WS2",
+      "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt L86-88 (f80L c4-6); WS2 l.181-183",
+      "excerpt": "一命二財三疾厄　四妻五福六官祿　餘年一派[派/泒]順流行　十五命宮看端的 (W1 AI; WS2 l.183 余年一派顺流行)",
+      "rule": "Childhood ages 1-6 mapped to six named palaces.",
+      "doesNotSay": [
+        "meaning of 餘年…順流行 and 十五命宮",
+        "handover to the adult limits"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-15",
+      "kind": "calculation",
+      "topic": "tong_han",
+      "profile": "T1",
+      "attestation": "SMC_T1",
+      "wave2Row": "C14",
+      "witness": "T1",
+      "locator": "T1 p.239 §21.3",
+      "excerpt": "(paraphrase) table to age 12; from 13 use the adult limits",
+      "rule": "Conflicts with the 十五命宮 clue.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-16",
+      "kind": "calculation",
+      "topic": "tong_han",
+      "profile": "IZTRO",
+      "attestation": "SW",
+      "wave2Row": "C15",
+      "witness": "iztro",
+      "locator": "fortune/modern-decadal/source-analysis.md item 6",
+      "excerpt": "six-age childhood fallback",
+      "rule": "Excluded from B3 approval.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-17",
+      "kind": "calculation",
+      "topic": "truc_la_tam_han",
+      "profile": "MING_QUANSHU",
+      "attestation": "HR_MING_AI",
+      "wave2Row": "C16",
+      "witness": "W1",
+      "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt L96-99 (f81L c1-4)",
+      "excerpt": "只把三方四正七殺破軍佳作竹羅三限",
+      "rule": "Opaque; do not use.",
+      "doesNotSay": [
+        "a usable method"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-18",
+      "kind": "calculation",
+      "topic": "thai_tue_palace",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "HR_MING_AI+HR_QING",
+      "wave2Row": "C17",
+      "witness": "W1-I; IZ3",
+      "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L149; W1-I 35L c6-8",
+      "excerpt": "太歲在命宮行者禍福尤緊。如命在子宮太歲到子",
+      "rule": "The 太歲 palace is the palace of the current year branch (shown by example).",
+      "doesNotSay": [
+        "a separate lưu-niên Mệnh rotation"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-19",
+      "kind": "calculation",
+      "topic": "thai_tue_vs_tieu_han",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "HR_MING_AI+HR_QING",
+      "wave2Row": "C18",
+      "witness": "W1-J; IZ3",
+      "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L176 ff.; W1-J 38R c10 ff.",
+      "excerpt": "子年太歲並小限到子宮入廟化吉",
+      "rule": "太歲 and 小限 are separate pointers that can coincide.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-20",
+      "kind": "calculation",
+      "topic": "thai_tue_palace",
+      "profile": "T1",
+      "attestation": "SMC_T1",
+      "wave2Row": "C19",
+      "witness": "T1",
+      "locator": "T1 p.268 §4.1",
+      "excerpt": "(paraphrase) Lưu Thái Tuế sits in the palace named by the year branch",
+      "rule": "Agrees with TC-18.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-21",
+      "kind": "calculation",
+      "topic": "luu_nien",
+      "profile": "B3_RUNTIME",
+      "attestation": "SW",
+      "wave2Row": "C20",
+      "witness": "backend/src/time/timeEngine.js",
+      "locator": "backend/src/time/timeEngine.js L33, L44",
+      "excerpt": "luu_nien: blocked; research BLOCKED_SOURCE",
+      "rule": "Blocked.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-22",
+      "kind": "calculation",
+      "topic": "luu_loc_duong_da",
+      "profile": "MING_QUANSHU",
+      "attestation": "HR_MING_AI",
+      "wave2Row": "C21",
+      "witness": "W1",
+      "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt L106-110 (f82R c4-8)",
+      "excerpt": "論流年太歲假如[己/巳]丑年流祿在午流羊在未流陀在[己/巳]",
+      "rule": "Worked example only: 己丑 year → 流祿 午, 流羊 未, 流陀 巳; the 甲子-born subject shows the current-year stem drives it (IH from one example).",
+      "doesNotSay": [
+        "a ten-stem table"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-23",
+      "kind": "calculation",
+      "topic": "luu_loc_duong_da",
+      "profile": "QING_QUANSHU",
+      "attestation": "HR_QING",
+      "wave2Row": "C22",
+      "witness": "WS2",
+      "locator": "docs/knowledge/research/fortune/ziwei-quanshu-juan2-annual-stars.txt L9-10 (= WS2 l.217-219)",
+      "excerpt": "假如己丑流年流祿在午、流羊在未、流陀在巳",
+      "rule": "Same example, truncated (no 七殺重逢 tail). B3 decision: example, not a rule (juan2-annual-star-review.json).",
+      "doesNotSay": [
+        "a ten-stem table"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-24",
+      "kind": "calculation",
+      "topic": "luu_loc_duong_da",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "HR_MING_AI+HR_QING",
+      "wave2Row": "C23",
+      "witness": "W1-I; IZ3",
+      "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L155; W1-I 36R c6-8",
+      "excerpt": "流年亦庚祿居申，流羊在酉，流陀在未",
+      "rule": "Second example (庚). Birth stem = year stem here, so it cannot show which stem drives the rule.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-25",
+      "kind": "calculation",
+      "topic": "loc_duong_da_offset",
+      "profile": "MING_QUANSHU",
+      "attestation": "HR_MING_AI",
+      "wave2Row": "C24",
+      "witness": "W1",
+      "locator": "W1-K 76L c2-3 (natal rule)",
+      "excerpt": "祿前安擎羊祿後安陀羅假如癸祿在子丑宮安擎羊亥宮安陀羅",
+      "rule": "Natal offset ±1, with 前 = branch-forward shown by the 癸 example.",
+      "doesNotSay": [
+        "that 流 stars reuse it (IH from TC-22/24)"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-26",
+      "kind": "calculation",
+      "topic": "luu_loc_duong_da",
+      "profile": "T1",
+      "attestation": "SMC_T1",
+      "wave2Row": "C25",
+      "witness": "T1",
+      "locator": "T1 p.268-269 §4.3",
+      "excerpt": "(paraphrase) full ten-stem table keyed to the year examined; Lưu Kình one palace in front, Lưu Đà one behind",
+      "rule": "Complete table; agrees with both 全書 examples.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-27",
+      "kind": "calculation",
+      "topic": "tang_mon_group",
+      "profile": "MING_QUANSHU",
+      "attestation": "HR_MING_AI",
+      "wave2Row": "C26",
+      "witness": "W1 (new, wave 3)",
+      "locator": "docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt 79R c3-7",
+      "excerpt": "流年太歲前二位是喪門後二位是吊客喪門對照安白虎",
+      "rule": "Ming attestation (AI) of the 四飛星 rule; wording equals WS2.",
+      "doesNotSay": [
+        "whether 二位 counts inclusively"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-28",
+      "kind": "calculation",
+      "topic": "tang_mon_group",
+      "profile": "QING_QUANSHU",
+      "attestation": "HR_QING",
+      "wave2Row": "C26",
+      "witness": "WS2",
+      "locator": "docs/knowledge/research/fortune/ziwei-quanshu-juan2-annual-stars.txt L5-7 (= WS2 l.141-143)",
+      "excerpt": "流年太歲前二位是喪門，後二位是弔客",
+      "rule": "As TC-27.",
+      "doesNotSay": [
+        "offset counting convention"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-29",
+      "kind": "calculation",
+      "topic": "qian_direction_gloss",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "IH",
+      "wave2Row": null,
+      "witness": "W1-K; WS2",
+      "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt L64-66 (f77R c8-10); WS2 l.92-96; W1-K 76L c2-3; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt L77-79",
+      "excerpt": "W1 (AI): 順數命前六位是天傷逆數命後六宮是天使 / WS2 l.96: 顺数命前六位是天伤，命后六位是天使，天伤安在奴仆宫，天使安在疾厄宫",
+      "rule": "Inside 卷三, 前 is used for the branch-forward direction in the rules that name their target (WS2 l.96 順數命前…天傷安在奴仆宮; 祿前擎羊 子→丑; 命前一宮 = 父母). Applying that to 喪門 (forward of 太歲) is an interpretive hypothesis, not a stated rule; B3 reviewers disagreed on it (wave-2 C26). The count is not uniform: in WS2 l.96 命前六位 = 奴僕 and 命后六位 = 疾厄 (inclusive, ±5), while 命前一宮 = 父母 (exclusive, +1). WS2 alone fits a 位-inclusive / 宮-exclusive convention, which would give 喪門 +1 but 吊客 (verse 後二宮) −2, an asymmetric result. W1 (AI only) reads 逆數命後六宮 instead of WS2 命后六位, which would break that convention. Neither witness settles 前二位: +1 or +2 (T1 uses +2). The 奴僕/疾厄 names are on W1 frame 77L, untranscribed; for W1 they rest on WS2.",
+      "doesNotSay": [
+        "which count applies to 喪門"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-30",
+      "kind": "calculation",
+      "topic": "tang_mon_group",
+      "profile": "T1",
+      "attestation": "SMC_T1",
+      "wave2Row": "C27",
+      "witness": "T1",
+      "locator": "T1 p.268 §4.1; natal ring p.9 §8.3",
+      "excerpt": "(paraphrase) Lưu Tang Môn two palaces after Thái Tuế in the forward direction; example Mùi → Dậu, Bạch Hổ Mão",
+      "rule": "+2 forward (exclusive), consistent with T1 natal Thái Tuế ring (Tang Môn +2, Bạch Hổ +8, Điếu Khách +10).",
+      "doesNotSay": [
+        "lưu Điếu Khách, lưu Quan Phù"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-31",
+      "kind": "calculation",
+      "topic": "phi_thien_tam_sat",
+      "profile": "MING_QUANSHU",
+      "attestation": "HR_MING_AI",
+      "wave2Row": "C28",
+      "witness": "W1 (new, wave 3)",
+      "locator": "docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt 79L c7-10; docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt L70",
+      "excerpt": "寅午戌年飛入亥卯未宮　申子辰年飛入巳酉丑宮",
+      "rule": "Ming attestation (AI) of the annual three-killer triads; equals WS2 l.157-162.",
+      "doesNotSay": [
+        "which of the three palaces each killer occupies"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-32",
+      "kind": "calculation",
+      "topic": "phi_thien_tam_sat",
+      "profile": "QING_QUANSHU",
+      "attestation": "HR_QING",
+      "wave2Row": "C28",
+      "witness": "WS2",
+      "locator": "WS2 l.157-162",
+      "excerpt": "寅午戍年飛入亥卯未宮",
+      "rule": "Target triad only. Absent from T1; V1 p.59 says Vietnamese practice does not use it.",
+      "doesNotSay": [
+        "single-palace placement"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-33",
+      "kind": "calculation",
+      "topic": "luu_khoc_hu_ma",
+      "profile": "T1",
+      "attestation": "SMC_T1",
+      "wave2Row": "C29",
+      "witness": "T1",
+      "locator": "T1 p.268-269 §4.2, §4.4",
+      "excerpt": "(paraphrase) Khốc/Hư counted from Ngọ as year Tý; Mã by year-branch triad",
+      "rule": "T1 only.",
+      "doesNotSay": [
+        "a 全書 source"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-34",
+      "kind": "calculation",
+      "topic": "luu_xuong_khuc",
+      "profile": "QING_QUANSHU",
+      "attestation": "UN",
+      "wave2Row": "C30",
+      "witness": "WS1",
+      "locator": "WS1 l.369-371",
+      "excerpt": "命逢流年昌曲",
+      "rule": "Mentioned, never placed.",
+      "doesNotSay": [
+        "a placement rule"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-35",
+      "kind": "calculation",
+      "topic": "thai_vi_phu_variant",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "HR_MING_AI+HR_QING",
+      "wave2Row": "C31",
+      "witness": "W1-G; WS1",
+      "locator": "W1-G L229 (w1_gusui_G.txt); WS1 l.56",
+      "excerpt": "羊鈴/羊陀憑太歲以引行",
+      "rule": "Doctrinal phrase with a 鈴/陀 variant, not a placement rule.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-36",
+      "kind": "calculation",
+      "topic": "dau_quan",
+      "profile": "MING_QUANSHU",
+      "attestation": "HR_MING_AI",
+      "wave2Row": "C32",
+      "witness": "W1 (new, wave 3)",
+      "locator": "docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt 79R c8-10, 79L c1-2",
+      "excerpt": "於流年太歲宮起正月逆至本生月又從本生月起子順數至本生時安斗君",
+      "rule": "Ming attestation (AI): 斗君 = start 正月 at the flowing-year 太歲 palace, count back to the birth month, then count forward from 子 to the birth hour. Moves the wave-2 gap \"W1 frame 79 not transcribed\" to HUMAN_VERIFICATION_REQUIRED (HW3-C-02); it is not closed.",
+      "doesNotSay": [
+        "the palaces of months after 正月 (forward per 斗君過度 is IH)"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-37",
+      "kind": "calculation",
+      "topic": "dau_quan",
+      "profile": "QING_QUANSHU",
+      "attestation": "HR_QING",
+      "wave2Row": "C32",
+      "witness": "WS2",
+      "locator": "WS2 l.145-149",
+      "excerpt": "于流年太岁宫起正月逆至本生月，又从本生月起子顺数至本生时安斗君",
+      "rule": "As TC-36; verse 大岁宫中 (W1 太歲宮中).",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-38",
+      "kind": "calculation",
+      "topic": "dau_quan_use",
+      "profile": "QING_QUANSHU",
+      "attestation": "HR_QING",
+      "wave2Row": "C33",
+      "witness": "WS2",
+      "locator": "WS2 l.1317-1318",
+      "excerpt": "斗君，正月初一日管事 … 依月限斷之",
+      "rule": "斗君 governs from the first day of 正月 and is read month by month.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-39",
+      "kind": "calculation",
+      "topic": "luu_nguyet_han",
+      "profile": "T1",
+      "attestation": "SMC_T1",
+      "wave2Row": "C34",
+      "witness": "T1",
+      "locator": "T1 p.23 §10.4",
+      "excerpt": "(paraphrase) three methods, all starting at the lưu niên tiểu hạn palace; method 1 = back to birth month, forward to birth hour",
+      "rule": "T1 §10.4 lưu nguyệt hạn (the monthly limit), a separate T1 rule from its Đẩu Quân star (TC-52). Method 1 has the same counting as TC-36 but starts at the tiểu hạn palace. T1 asks readers to test all three methods.",
+      "doesNotSay": [
+        "that this is the T1 Đẩu Quân star"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-52",
+      "kind": "calculation",
+      "topic": "dau_quan",
+      "profile": "T1",
+      "attestation": "SMC_T1",
+      "wave2Row": "C34",
+      "witness": "T1; runtime",
+      "locator": "T1 p.16 §8.35 (pypdf L520-523); backend/src/engine/tuviRules.mjs L224",
+      "excerpt": "(paraphrase) Đẩu Quân: start 正月 at the natal Thái Tuế palace, count back to the birth month, then forward from Tý to the birth hour; runtime fixChi(thaiTuePos - anSaoMonth + hour)",
+      "rule": "T1 Đẩu Quân (Nguyệt Tướng) is a natal star keyed to the birth-year Thái Tuế, not the flowing year. The runtime equals it (B PROFILE_COMPATIBILITY knob 19). Three profiles therefore exist: 全書 (流年太歲 palace, TC-36/37), T1 §8.35 / runtime (natal Thái Tuế), and T1 §10.4 lưu nguyệt hạn (tiểu hạn palace, TC-39).",
+      "doesNotSay": [
+        "a monthly sequence"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-40",
+      "kind": "calculation",
+      "topic": "luu_nhat_thoi",
+      "profile": "T1",
+      "attestation": "SMC_T1",
+      "wave2Row": "C35",
+      "witness": "T1",
+      "locator": "T1 p.23-24 §10.5-10.6",
+      "excerpt": "(paraphrase) day 1 at the month palace, forward; hour Tý at the day palace, forward",
+      "rule": "T1 only.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-41",
+      "kind": "calculation",
+      "topic": "luu_dai_han",
+      "profile": "T1",
+      "attestation": "SMC_T1",
+      "wave2Row": "C36",
+      "witness": "T1",
+      "locator": "T1 p.21-22 §10.2",
+      "excerpt": "(paraphrase) yearly path inside a decade via the opposite palace, then step by step",
+      "rule": "T1 only; not in 全書 or iztro.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-42",
+      "kind": "calculation",
+      "topic": "thien_duc_nguyet_duc_giai_than",
+      "profile": "MING_QUANSHU",
+      "attestation": "HR_MING_AI",
+      "wave2Row": null,
+      "witness": "W1 (new, wave 3)",
+      "locator": "docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt 79L c3-6",
+      "excerpt": "天德星從酉上起子順數至流年太歲上是也",
+      "rule": "Ming attestation (AI) of the rules B3 already places from WS2 (thien-duc / nguyet-duc BRANCH_PLACEMENT_ONLY). 解神 is keyed to the birth-year 太歲, not the flowing year.",
+      "doesNotSay": [
+        "interpretation"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-43",
+      "kind": "calculation",
+      "topic": "thien_duc_nguyet_duc_giai_than",
+      "profile": "QING_QUANSHU",
+      "attestation": "HR_QING",
+      "wave2Row": null,
+      "witness": "WS2",
+      "locator": "docs/knowledge/research/fortune/ziwei-quanshu-juan2-annual-stars.txt L12-13 (= WS2 l.151-155)",
+      "excerpt": "天德星從酉上起子，順數至流年太歲上是也",
+      "rule": "Basis of the existing B3 decisions. Wave 2 recorded 天德 as not attested in WS1/WS3/W2/DZ; WS2 has it.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-44",
+      "kind": "calculation",
+      "topic": "thien_thuong_thien_su",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "HR_MING_AI+HR_QING",
+      "wave2Row": null,
+      "witness": "W1-K; WS2",
+      "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt L64-67 (f77R c8-10); WS2 l.92-96",
+      "excerpt": "命前六位是天傷　命後六位天使當",
+      "rule": "天傷 at 奴僕 (Mệnh +5 branch-forward), 天使 at 疾厄 (Mệnh −5): palace names from WS2 l.96; the W1 continuation (frame 77L) is untranscribed. Natal-fixed; used by the 夾 rule TI-04.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-45",
+      "kind": "calculation",
+      "topic": "tu_hoa_basis",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "HR_MING_AI+HR_QING",
+      "wave2Row": "C37",
+      "witness": "W1-K; WS2",
+      "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt L51 (f76L c7); WS2 l.76",
+      "excerpt": "〔論生年干挨次而化〕",
+      "rule": "四化 keyed by birth stem only.",
+      "doesNotSay": [
+        "any year- or decade-stem 四化"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-46",
+      "kind": "calculation",
+      "topic": "luu_tu_hoa",
+      "profile": "T1",
+      "attestation": "UN",
+      "wave2Row": "C38",
+      "witness": "T1",
+      "locator": "T1 p.267 §4",
+      "excerpt": "(paraphrase) moving stars: Thái Tuế, Tang Môn, Bạch Hổ, Khốc, Hư, Lộc Tồn, Kình, Đà, Mã",
+      "rule": "No lưu Hóa in T1.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-47",
+      "kind": "calculation",
+      "topic": "decade_stem_mutagen",
+      "profile": "IZTRO",
+      "attestation": "SW",
+      "wave2Row": "C39",
+      "witness": "iztro",
+      "locator": "fortune/modern-decadal-stem, modern-decadal-mutagen, modern-minor-stem; backend/src/time/modernMajor.js L35-89",
+      "excerpt": "decade stem by 五虎遁; decade mutagen; minor stem",
+      "rule": "Software only; no historical basis found.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-48",
+      "kind": "calculation",
+      "topic": "luu_tu_hoa",
+      "profile": "V1",
+      "attestation": "UN",
+      "wave2Row": "C40",
+      "witness": "V1",
+      "locator": "V1 (whole)",
+      "excerpt": "—",
+      "rule": "Nothing on lưu Hóa.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-49",
+      "kind": "calculation",
+      "topic": "tu_hoa_han",
+      "profile": "B3_RUNTIME",
+      "attestation": "SW",
+      "wave2Row": null,
+      "witness": "backend/src/time/timeEngine.js",
+      "locator": "backend/src/time/timeEngine.js L35, L46",
+      "excerpt": "tu_hoa_han: blocked",
+      "rule": "Blocked; consistent with TC-45/46/48.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-50",
+      "kind": "calculation",
+      "topic": "sui_xian_term",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "IH",
+      "wave2Row": null,
+      "witness": "W1-I; IZ3",
+      "locator": "W1-I 35R c6-7; ${IZ3} L141 (歲限俱兇則兇 after 大限/小限/太歲 獨守); ${IZ3} L166 (忌逢巳年及忌行到巳限); ${IZ3} L133-134 and W1-I (w1_juan5a_I.txt L135-136) (並夾歲限…歲限在丑宮)",
+      "excerpt": "如歲限俱兇則兇 / 天傷在子天使在寅歲限在丑宮乃並夾也",
+      "rule": "歲限 is undefined. Reading 1: 歲 = 太歲 and 限 = the limits (大限/小限), a pair of pointers (support: the 論二限太歲 sequence that names 大限, 小限 and 太歲 and then says 歲限俱兇; the 所忌訣 gloss that separates 巳年 from 巳限). Reading 2: one annual pointer occupying a single palace (support: 歲限在丑宮, a single palace in the 夾 example; the 所忌訣 title 大小二限 without 太歲). No witness defines it.",
+      "doesNotSay": [
+        "which pointer(s) 歲限 denotes"
+      ]
+    },
+    {
+      "dependsOn": [],
+      "id": "TC-51",
+      "kind": "calculation",
+      "topic": "day_night_birth",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "UN",
+      "wave2Row": null,
+      "witness": "W1-I; IZ3; W1-A/B; W1-D; T1",
+      "locator": "W1-I 33R c2-4 and ${IZ3} L110 (六陽時/六陰時); W1-I 33R c5-8 and ${IZ3} L112 (子時 split); W1-A L44-49 / W1-B L40-45 (日生人/夜生人合局); W1-D L110, L121, L125, L138 and ${IZ3} L320, L328, L332, L342 (晝生, 夜生人, 夜時生, 看人之生時); T1 p.35-36 (sinh ban ngày / ban đêm)",
+      "excerpt": "凡男女生在寅午戌申子辰六陽時… / 如子時有十刻，上五刻屬昨夜亥時，下五刻屬今日子時",
+      "rule": "No witness read states which birth hours count as day (晝/日生) or night (夜生). The nearest rules are different things: (1) the 六陽時/六陰時 split (寅午戌申子辰 vs 巳酉丑亥卯未) classifies hours by 陰陽 and puts 子 among the 陽 hours, so it cannot be a day/night split; (2) the 子時 rule divides 子 hour between the previous night and the current day, which fixes the day boundary, not daylight. T1 uses \"sinh ban ngày / ban đêm\" without an hour list and adds a lunar-day qualifier (days 1-15) for Thái Âm (p.36). Any hour partition (e.g. 卯-申 vs 酉-寅, or 寅-酉 vs 戌-丑) would be an unsourced convention.",
+      "doesNotSay": [
+        "the hour boundary of day and night"
+      ]
+    },
+    {
+      "dependsOn": [
+        "B"
+      ],
+      "id": "TI-01",
+      "kind": "interpretation",
+      "topic": "dai_han_quality",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "HR_MING_AI+HR_QING",
+      "wave2Row": "I1",
+      "witness": "IZ3; W1-I",
+      "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L126-128; W1-I 34R c4-7",
+      "excerpt": "如宮分星纏全吉廟旺得地，無擎羊陀羅火鈴空劫者，主十年安靜",
+      "rule": "Đại hạn palace read from its natal stars, their brightness and the 六殺+忌 set; death/官災 needs 大限 + 流年惡殺 + 小限凶殺 together.",
+      "doesNotSay": [
+        "weights",
+        "brightness scale"
+      ]
+    },
+    {
+      "dependsOn": [
+        "B"
+      ],
+      "id": "TI-02",
+      "kind": "interpretation",
+      "topic": "dai_han_branch_class",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "HR_MING_AI+HR_QING",
+      "wave2Row": "I2",
+      "witness": "IZ3; W1-I",
+      "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L130-131; W1-I 34R c8-34L c2",
+      "excerpt": "凡行至寅申巳亥子午宮，遇紫微天府…主人財興旺",
+      "rule": "Branch class paired with star class; branches alone do not decide.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [
+        "B"
+      ],
+      "id": "TI-03",
+      "kind": "interpretation",
+      "topic": "han_flank_exclusion",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "HR_MING_AI+HR_QING",
+      "wave2Row": "I3",
+      "witness": "IZ3; W1-I",
+      "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L133-134; W1-I 34L c3-7",
+      "excerpt": "如天傷在子，天使在寅，歲限在丑宮，乃並夾也",
+      "rule": "Danger when 歲限 is flanked by 天傷/天使, 劫空, 羊陀.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TI-04",
+      "kind": "interpretation",
+      "topic": "han_flank_geometry",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "IH",
+      "wave2Row": null,
+      "witness": "IZ3",
+      "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L134 with TC-44",
+      "excerpt": "天傷在子，天使在寅，歲限在丑",
+      "rule": "Derived: 天傷 = Mệnh+5 and 天使 = Mệnh−5 are two branches apart and flank Mệnh+6, i.e. the 遷移 palace. The 傷使夾 condition therefore holds exactly when the 歲限 palace is the natal 遷移 palace. The source example fits (Mệnh 未: 天傷 子, 天使 寅, 歲限 丑 = 遷移). Arithmetic from sourced positions; not a stated rule.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [
+        "A"
+      ],
+      "id": "TI-05",
+      "kind": "interpretation",
+      "topic": "natal_rescue",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "HR_MING_AI+HR_QING",
+      "wave2Row": "I4",
+      "witness": "IZ3; W1-I",
+      "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L135; W1-I 34L c7-8",
+      "excerpt": "若逃得過須看壽星，紫微天同天梁貪狼坐命可解",
+      "rule": "A natal Mệnh star rescues a temporal 夾 danger (natal → temporal only).",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TI-06",
+      "kind": "interpretation",
+      "topic": "five_layer",
+      "profile": "QING_QUANSHU",
+      "attestation": "HR_QING",
+      "wave2Row": "I5",
+      "witness": "IZ3",
+      "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L136",
+      "excerpt": "加湊大小歲月日時五者參詳吉兇推斷",
+      "rule": "Five layers combined; no order, no weights.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [
+        "B"
+      ],
+      "id": "TI-07",
+      "kind": "interpretation",
+      "topic": "thai_tue_killers",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "HR_MING_AI+HR_QING",
+      "wave2Row": "I6",
+      "witness": "IZ3; W1-I",
+      "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L137; W1-I 34L c9-35R c4",
+      "excerpt": "太歲行至奏書將軍直符天使天傷羊陀火鈴空劫忌星，逢一二位",
+      "rule": "太歲 meeting one or two of the listed stars = loss and illness. 奏書/將軍/直符 here = 飛天三殺 (TC-31; IH).",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TI-08",
+      "kind": "interpretation",
+      "topic": "han_reading_order",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "HR_MING_AI+HR_QING",
+      "wave2Row": "I7",
+      "witness": "IZ3; W1-I",
+      "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L141-143; W1-I 35R c6-10",
+      "excerpt": "須詳大限獨守吉兇何如，小限獨守吉兇何如，太歲獨守吉兇何如",
+      "rule": "Each layer alone, then pairs, then 太歲 against the limits and against 羊陀七殺. Order of reading, not a hierarchy.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TI-09",
+      "kind": "interpretation",
+      "topic": "han_hierarchy",
+      "profile": "T1",
+      "attestation": "SMC_T1",
+      "wave2Row": "I8",
+      "witness": "T1",
+      "locator": "T1 p.249 §2.1",
+      "excerpt": "(paraphrase) a good decade absorbs a bad year",
+      "rule": "T1-only hierarchy đại > tiểu.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [
+        "B"
+      ],
+      "id": "TI-10",
+      "kind": "interpretation",
+      "topic": "natal_precedence",
+      "profile": "QING_QUANSHU",
+      "attestation": "HR_QING",
+      "wave2Row": "I9",
+      "witness": "WS1",
+      "locator": "WS1 l.135",
+      "excerpt": "行限逢乎弱地未必為災，立命會在強宮必能降福",
+      "rule": "Natal strength moderates the hạn.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TI-11",
+      "kind": "interpretation",
+      "topic": "natal_taboo_gate",
+      "profile": "QING_QUANSHU",
+      "attestation": "HR_QING",
+      "wave2Row": "I10",
+      "witness": "WS3",
+      "locator": "WS3 l.633",
+      "excerpt": "必太歲二限有凶，又且本生人所忌方凶",
+      "rule": "Harm needs a temporal 凶 plus a native-specific taboo (see TI-15).",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TI-12",
+      "kind": "interpretation",
+      "topic": "moral_override",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "HR_MING_AI+HR_QING",
+      "wave2Row": "I11",
+      "witness": "IZ3; W1-I",
+      "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L151-153; W1-I 35L c9-36R c4 (w1_juan5a_I.txt L159)",
+      "excerpt": "IZ3: 陰騰延壽生百福，雖然倒限不遭傷 / W1 (AI): 陰隲延壽生百福雖然倒限不遭傷",
+      "rule": "Moral claim; cannot be modelled. Excluded.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [
+        "B"
+      ],
+      "id": "TI-13",
+      "kind": "interpretation",
+      "topic": "yang_da_die_bing",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "HR_MING_AI+HR_QING",
+      "wave2Row": "I12",
+      "witness": "IZ3; W1-I",
+      "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L155; W1-I 36R c5-8",
+      "excerpt": "是命在卯宮原有酉宮擎羊沖合，流年又遇流羊流陀，謂之羊陀叠並",
+      "rule": "Natal 擎羊 opposite Mệnh + annual 流羊/流陀 = 羊陀疊並. Needs the lưu Lộc rule (example-level, TC-22..26).",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [
+        "A",
+        "B"
+      ],
+      "id": "TI-14",
+      "kind": "interpretation",
+      "topic": "that_sat_trung_phung",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "HR_MING_AI+HR_QING",
+      "wave2Row": "I13",
+      "witness": "IZ3; W1-I",
+      "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L157-159; W1-I 36R c10-36L c4",
+      "excerpt": "如命中三合原有七殺守照，而流年又遇流羊流陀沖照",
+      "rule": "Natal 七殺 in the Mệnh triad + 流羊/流陀 冲照. Mitigation: 入廟; 七殺逢吉曜眾; rescue: 紫微天相祿存三合拱照. W1 defines it with 謂之; WS3 punctuation blurs it.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [
+        "B"
+      ],
+      "id": "TI-15",
+      "kind": "interpretation",
+      "topic": "birth_branch_taboo",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "HR_MING_AI+HR_QING",
+      "wave2Row": "I14",
+      "witness": "IZ3; W1-I; W1-J",
+      "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L162-171; W1-I 36L c7-W1-J 38R c2",
+      "excerpt": "人生子命忌寅申 假如子年生人切忌寅申歲限",
+      "rule": "Birth-year branch × 歲限 branch taboo list; some lines add star conditions (火鈴, 羊陀, 七殺). Variants: 未 酉亥 (W1, T1) vs 酉戌 (WS3); closing 陀 (W1) vs 蛇 (WS3).",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TI-16",
+      "kind": "interpretation",
+      "topic": "birth_branch_taboo",
+      "profile": "T1",
+      "attestation": "SMC_T1",
+      "wave2Row": "I15",
+      "witness": "T1",
+      "locator": "T1 p.253 §2.3",
+      "excerpt": "(paraphrase) table Tuổi / Năm Hạn / Năm Xung",
+      "rule": "Same family as TI-15; agrees with W1 on 未.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TI-17",
+      "kind": "interpretation",
+      "topic": "element_trigram",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "HR_MING_AI+HR_QING",
+      "wave2Row": "I16",
+      "witness": "IZ3; W1-J",
+      "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L173-174; W1-J 38R c3-7",
+      "excerpt": "金人遇坎命須傷，木命落離有禍殃",
+      "rule": "Element vs trigram palace; element basis undefined.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TI-18",
+      "kind": "interpretation",
+      "topic": "element_trigram",
+      "profile": "T1",
+      "attestation": "SMC_T1",
+      "wave2Row": "I17",
+      "witness": "T1",
+      "locator": "T1 p.249 §2.3",
+      "excerpt": "(paraphrase) Kim Mệnh: hạn at Tý = Khảm",
+      "rule": "T1 glosses trigrams as branches.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [
+        "B"
+      ],
+      "id": "TI-19",
+      "kind": "interpretation",
+      "topic": "year_branch_table",
+      "profile": "MING_QUANSHU",
+      "attestation": "HR_MING_AI",
+      "wave2Row": "I18",
+      "witness": "W1-J",
+      "locator": "W1-J 38R c8-45R c4",
+      "excerpt": "子年太歲並小限到子宮入廟化吉",
+      "rule": "Ming per-branch year table (AI). At least three polarity reversals against the Qing table (TI-31). Unreliable without a second Ming witness. 化吉 is not Tứ Hóa.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [
+        "B"
+      ],
+      "id": "TI-31",
+      "kind": "interpretation",
+      "topic": "year_branch_table",
+      "profile": "QING_QUANSHU",
+      "attestation": "HR_QING",
+      "wave2Row": "I18",
+      "witness": "IZ3; WS3",
+      "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L175-244; WS3 l.149-194",
+      "excerpt": "子年太歲並小限到子宮入廟化吉",
+      "rule": "Qing per-branch year table. Kept separate from TI-19 because of the polarity reversals (e.g. 發禍/發福, 發財/破財, 太陽/太陰).",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [
+        "A",
+        "B"
+      ],
+      "id": "TI-20",
+      "kind": "interpretation",
+      "topic": "per_star_ru_xian",
+      "profile": "QING_QUANSHU",
+      "attestation": "HR_QING",
+      "wave2Row": "I19",
+      "witness": "W2",
+      "locator": "W2 l.143-346",
+      "excerpt": "紫微垣內吉星臨，二限相逢福祿興",
+      "rule": "Per-star 入限訣; W1 frames 89L-115 untranscribed.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [
+        "B"
+      ],
+      "id": "TI-21",
+      "kind": "interpretation",
+      "topic": "natal_hoa_in_han",
+      "profile": "QING_QUANSHU",
+      "attestation": "HR_QING",
+      "wave2Row": "I20",
+      "witness": "WS1; WS2",
+      "locator": "WS1 l.423, l.435; WS2 l.1287",
+      "excerpt": "小限逢之一年不足，大限相遇十年悔吝",
+      "rule": "Natal 化忌 met in a hạn; not an annual Hóa.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [
+        "B"
+      ],
+      "id": "TI-22",
+      "kind": "interpretation",
+      "topic": "dau_quan_monthly",
+      "profile": "QING_QUANSHU",
+      "attestation": "HR_QING",
+      "wave2Row": "I21",
+      "witness": "WS2",
+      "locator": "WS2 l.1317-1658 (斗君過度 lines)",
+      "excerpt": "斗君遇吉其月發財",
+      "rule": "Palace-specific monthly readings.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [
+        "B"
+      ],
+      "id": "TI-23",
+      "kind": "interpretation",
+      "topic": "nam_bac_dau_timing",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "HR_MING_AI+HR_QING",
+      "wave2Row": null,
+      "witness": "IZ3; W1-I",
+      "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L145-147; W1-I 35L c1-4",
+      "excerpt": "陽男陰女南鬥為福。陰男陽女北鬥為福。北鬥諸星吉兇，大限斷上五年應",
+      "rule": "Polarity and half-period timing by 南/北斗 membership (wave-2 §4, not an I-row). Star membership differs between 全書 and T1; T1 p.254 §3.1 adds that Tuần/Triệt are read as 北斗 for this timing.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TI-30",
+      "kind": "interpretation",
+      "topic": "nam_bac_dau_child_sex",
+      "profile": "QING_QUANSHU",
+      "attestation": "HR_QING",
+      "wave2Row": "I22",
+      "witness": "WS1; T1",
+      "locator": "WS1 l.138 (斗數發微論); T1 p.267 §3.3",
+      "excerpt": "南斗主限必生男，北斗加臨先得女",
+      "rule": "Child-sex prediction by the limit star. Excluded from any use. T1 p.267 adds a Tuần/Triệt reversal.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TI-24",
+      "kind": "interpretation",
+      "topic": "t1_element_chain",
+      "profile": "T1",
+      "attestation": "SMC_T1",
+      "wave2Row": "I23",
+      "witness": "T1",
+      "locator": "T1 p.248 §1.1-1.2",
+      "excerpt": "(paraphrase) hạn palace → major star → Bản Mệnh element chain",
+      "rule": "T1 only.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [
+        "B"
+      ],
+      "id": "TI-25",
+      "kind": "interpretation",
+      "topic": "t1_star_notes",
+      "profile": "T1",
+      "attestation": "SMC_T1",
+      "wave2Row": "I24",
+      "witness": "T1",
+      "locator": "T1 p.254 ff.",
+      "excerpt": "(paraphrase) per-star hạn notes using natal Hóa",
+      "rule": "T1 only.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [],
+      "id": "TI-26",
+      "kind": "interpretation",
+      "topic": "death_timing",
+      "profile": "T1",
+      "attestation": "SMC_T1",
+      "wave2Row": "I25",
+      "witness": "T1",
+      "locator": "T1 p.269-270 §5.1",
+      "excerpt": "(paraphrase) death year/month procedure",
+      "rule": "Must not be used.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [
+        "B"
+      ],
+      "id": "TI-27",
+      "kind": "interpretation",
+      "topic": "thien_thuong_su_ru_xian",
+      "profile": "QING_QUANSHU",
+      "attestation": "HR_QING",
+      "wave2Row": null,
+      "witness": "WS2",
+      "locator": "WS2 l.1218-1226",
+      "excerpt": "天傷水，乃虛耗之神，守臨二限遇太歲",
+      "rule": "天傷 in the limit with 太歲: needs many 吉 stars; without a main star and with 羊火巨機 → 官災 etc.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [
+        "B"
+      ],
+      "id": "TI-28",
+      "kind": "interpretation",
+      "topic": "thai_tue_in_menh",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "HR_MING_AI+HR_QING",
+      "wave2Row": null,
+      "witness": "IZ3; W1-I",
+      "locator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt L149; W1-I 35L c6-8 (w1_juan5a_I.txt L155-157)",
+      "excerpt": "IZ3: …又癸生人逢吉則吉逢兇則兇 / W1 (AI): …又癸生人逢吉則吉遇凶則凶",
+      "rule": "Year branch = Mệnh branch intensifies the year; a birth-stem qualifier follows.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [
+        "B"
+      ],
+      "id": "TI-29",
+      "kind": "interpretation",
+      "topic": "hong_loan_age_band",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "HR_MING_AI+HR_QING",
+      "wave2Row": null,
+      "witness": "W1; WS2",
+      "locator": "docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt 79R c1-2; WS2 l.137",
+      "excerpt": "三十年前為吉曜　五十年後不相宜",
+      "rule": "Age-banded reading of a natal supporting star (紅鸞/天喜 verse end). Supporting-star domain; recorded for B.",
+      "doesNotSay": []
+    },
+    {
+      "dependsOn": [
+        "A",
+        "B"
+      ],
+      "id": "TI-32",
+      "kind": "interpretation",
+      "topic": "limit_scoped_formation",
+      "profile": "MING_QUANSHU+QING_QUANSHU",
+      "attestation": "HR_MING_AI+HR_QING",
+      "wave2Row": null,
+      "witness": "W1-G; W1-E; W1-C; WS1",
+      "locator": "W1-G f48R c9-10 (w1_gusui_G.txt L71-72); W1-G f48L c1-2 (L75-76); W1-E L91; W1-C L75 (w1_dingju_C.txt); W1-E L138-139; WS1 l.583; ${IZ3} L439, L476",
+      "excerpt": "鈴昌羅武限至投河〔此四星交會辰戌二宮…二限行至辰戌最忌…如四星在辰戌坐命亦然〕",
+      "rule": "How limit-scoped formation clauses are tested. combo_21: the four natal stars meet in 辰/戌; the clause fires when either of the two limits (大限, 小限) reaches that 辰/戌 palace; natal Mệnh at 辰/戌 counts too (W1 note, AI; WS1 l.583 has only 限至). combo_27: the three stars sit natal 身命; the clause fires when 大小二限 also meet 惡殺 (W1-G note, AI); W1-E reads 逢惡限, the Qing IZ3 L439 reads 逢惡曜 (a star condition, no limit). combo_25: natal 祿 in 身命官 or 三合 broken by 忌; limit variant: 限步到於祿位凶星同聚, i.e. the limit palace is the palace of the natal 祿 and 凶 stars gather there (W1-C, AI; which limit is unstated). combo_24: W1-E reads 命歲二限行至此亦凶 (Mệnh, 太歲? and the two limits reaching the flanked palace); IZ3 L476 reads 命歲兇 (no 二限). In every case the test is: the natal stars of the palace that the pointer occupies. Per profile the pointer itself differs: 全書 大限 anchor = adjacent palace with no ages (TC-01/02), 小限 anchor by triad with no age-on-anchor (TC-10/11); T1 method 1 / iztro / runtime label = Mệnh-start with Cục ages (TC-04/08/09) and age 1 at the 小限 anchor (TC-12/13). So the same chart can satisfy the clause in different years under different profiles, and under the 全書 profile alone no year can be assigned at all.",
+      "doesNotSay": []
+    }
+  ],
+  "unsupported": [
+    {
+      "id": "U-01",
+      "claim": "Lưu (annual) Tứ Hóa by year stem",
+      "reason": "No witness read (全書 Ming/Qing, DZ, T1, V1, H1). iztro only."
+    },
+    {
+      "id": "U-02",
+      "claim": "Decade-stem Tứ Hóa / decade stem / minor stem",
+      "reason": "iztro software only (TC-47)."
+    },
+    {
+      "id": "U-03",
+      "claim": "飛星 / 宮干四化 / 自化 (Phi Tinh)",
+      "reason": "No witness; 飛星 in W1 卷三 means the four annual spirits (TC-27)."
+    },
+    {
+      "id": "U-04",
+      "claim": "A 全書 start age for đại hạn",
+      "reason": "Not stated in any 全書 witness; Cục start comes from T1 and iztro."
+    },
+    {
+      "id": "U-05",
+      "claim": "An explicit 全書 years-per-palace sentence",
+      "reason": "Only implied (TC-03)."
+    },
+    {
+      "id": "U-06",
+      "claim": "全書 direction of months after 正月 (斗君)",
+      "reason": "Not stated; forward is IH from 斗君過度."
+    },
+    {
+      "id": "U-07",
+      "claim": "全書 exact 喪門 offset (+1 or +2)",
+      "reason": "Direction forward only as an interpretive hypothesis (TC-29); count (+1 or +2) open inside the 全書."
+    },
+    {
+      "id": "U-08",
+      "claim": "全書 ten-stem 流祿 table",
+      "reason": "Two examples only; T1 has the table."
+    },
+    {
+      "id": "U-09",
+      "claim": "流昌/流曲 placement",
+      "reason": "Mentioned, never placed (TC-34)."
+    },
+    {
+      "id": "U-10",
+      "claim": "Lưu đại hạn, lưu nhật, lưu thời in 全書",
+      "reason": "T1 only."
+    },
+    {
+      "id": "U-11",
+      "claim": "A 全書 hierarchy đại > tiểu > nguyệt",
+      "reason": "T1 only (TI-09); 全書 gives a reading order only."
+    },
+    {
+      "id": "U-12",
+      "claim": "Handover age from 童限 to adult limits",
+      "reason": "十五命宮 unexplained; T1 says 13."
+    },
+    {
+      "id": "U-13",
+      "claim": "天德/月德/解神 interpretation",
+      "reason": "Placement only; interpretation blocked."
+    },
+    {
+      "id": "U-14",
+      "claim": "Numeric weights for natal vs temporal",
+      "reason": "No source gives weights."
+    },
+    {
+      "id": "U-15",
+      "claim": "Hour boundary of day (晝/日生) and night (夜生) births",
+      "reason": "No witness read (TC-51)."
+    },
+    {
+      "id": "U-16",
+      "claim": "Definition of 歲限",
+      "reason": "Two readings, neither stated (TC-50)."
+    }
+  ]
+}

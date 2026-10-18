@@ -1,0 +1,2148 @@
+{
+ "meta": {
+  "packet": "knowledge-wave-3 / Track A (formation)",
+  "baseline": "origin/main 788c4cb",
+  "status": "research only; no runtime authorization; expertVerified never set",
+  "locatorConventions": {
+   "WSn:line": "Wikisource Qing 全書 juan n line",
+   "W1 X:line": "knowledge-wave-2/w1-transcriptions/w1_*_X.txt line (AI read)",
+   "W1 X fNN R/L col c": "frame locator as recorded in wave-2 w1CommentaryEvidence (AI read)",
+   "T1 p.": "Tân Biên page",
+   "V1 p.": "Vũ Tài Lục page"
+  },
+  "evidenceClassSemantics": {
+   "title": "contract class of the catalog title against the witnesses (a name match is not a formula match)",
+   "runtimePredicate": "contract class of what the current default formulaV1 predicate (or, if DISABLED, the catalog condition) corresponds to: EXACT_NAMED = equals a configuration a witness defines under this name; SOURCE_VARIANT = equals one witness/profile while others differ; MODERN_CONVENTION_ONLY = only a modern profile; PARTIAL_CONDITION = covers part of a defined configuration; RELATED_DIFFERENT_SEMANTICS = a configuration attested under another name; NOT_FOUND / UNRESOLVED = disabled or undecidable"
+  },
+  "enumerations": {
+   "sourceSupport": [
+    "QING_AND_MING_AI_DEFINED",
+    "QING_DEFINED_MING_LINE",
+    "MING_AI_DEFINITION_QING_LINE_ONLY",
+    "QING_ONLY",
+    "QING_LINE_ONLY",
+    "RELATED_LINES_ONLY",
+    "VIETNAMESE_ONLY",
+    "NONE"
+   ],
+   "semanticClarity": [
+    "DEFINED",
+    "PARTLY_DEFINED",
+    "AMBIGUOUS",
+    "CONTRADICTORY",
+    "UNDEFINED"
+   ],
+   "predicateSpecPossible": [
+    "YES_SOURCE_SCOPED",
+    "PARTIAL",
+    "NO"
+   ]
+  },
+  "rule": "Every spec is a PROPOSAL scoped to the named profile. It is not a correction of another profile and not runtime authorization. OPERAND:x marks an operand whose star identity is open."
+ },
+ "counts": {
+  "specs": 45,
+  "formationsCovered": 43,
+  "partial": 7
+ },
+ "specs": [
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-01",
+   "formation": "combo_01",
+   "profile": "QUANSHU (Qing WS3:304 + W1 AI; T1 p.57 agrees)",
+   "anchor": "MENH",
+   "branches": [
+    "Dần",
+    "Thân"
+   ],
+   "conditions": [
+    {
+     "stars": [
+      "Tử Vi",
+      "Thiên Phủ"
+     ],
+     "relation": "SAME_PALACE",
+     "quantifier": "ALL"
+    }
+   ],
+   "exclusions": [
+    {
+     "stars": "OPERAND:殺 (set to be fixed by Agent B)",
+     "relation": "SAME_PALACE (湊; scope beyond Mệnh not stated)",
+     "source": "WS3:304 無殺湊; T1 p.57 vô Sát"
+    }
+   ],
+   "grade": [
+    "Giáp year: full grade (享福)",
+    "Tả/Hữu (W1: also Khôi/Việt) in 三方 → lasting"
+   ],
+   "evidence": [
+    "WS3:304",
+    "W1 F f42 R col 3",
+    "T1 p.57"
+   ],
+   "openQuestions": [
+    "殺 set",
+    "exclusion scope"
+   ],
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     2
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-02",
+   "formation": "combo_03",
+   "profile": "QUANSHU (W1 F f44 R AI + WS3:369 note)",
+   "anchor": "THAN_OR_MENH",
+   "branches": [
+    "Dần",
+    "Thân"
+   ],
+   "conditions": [
+    {
+     "stars": [
+      "Thiên Cơ",
+      "Thái Âm",
+      "Thiên Đồng",
+      "Thiên Lương"
+     ],
+     "relation": "TAM_HOP (anchor + trine partners)",
+     "quantifier": "ALL"
+    }
+   ],
+   "exclusions": [],
+   "grade": [
+    "加吉: clerk verdict does not apply",
+    "凶殺/空劫/化忌 → 下格"
+   ],
+   "evidence": [
+    "WS3:369",
+    "W1 F f44 R col 6"
+   ],
+   "openQuestions": [
+    "方論 hard restriction (HW3-A-09)"
+   ],
+   "profileNote": "T1 p.76 profile = same without branch (= current runtime).",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     6
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-03",
+   "formation": "combo_05",
+   "profile": "MING_W1_AI (F f43 L) + Qing WS3:395 line",
+   "anchor": "MENH",
+   "branches": [
+    "Sửu"
+   ],
+   "conditions": [
+    {
+     "stars": [
+      "Thái Dương"
+     ],
+     "relation": "AT_BRANCH",
+     "branch": "Tỵ"
+    },
+    {
+     "stars": [
+      "Thái Âm"
+     ],
+     "relation": "AT_BRANCH",
+     "branch": "Dậu"
+    }
+   ],
+   "exclusions": [
+    {
+     "stars": "四殺, 空劫, 化忌",
+     "relation": "scope not stated",
+     "source": "W1 F f43 L (AI)"
+    }
+   ],
+   "grade": [
+    "辛乙 合格; 丙 貴; 丁 富 (AI)"
+   ],
+   "evidence": [
+    "W1 F f43 L col 7",
+    "WS3:395"
+   ],
+   "openQuestions": [
+    "Mùi + Mão/Hợi belongs to 明珠出海 in W1 (PS-A-04), to 並明 in T1 p.71"
+   ],
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     1
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-04",
+   "formation": "combo_06",
+   "profile": "MING_W1_AI (F f44 R) + Qing WS3:396 line (V1 p.154, dependent, concurs)",
+   "anchor": "MENH",
+   "branches": [
+    "Mùi"
+   ],
+   "conditions": [
+    {
+     "stars": [
+      "Thái Dương"
+     ],
+     "relation": "AT_BRANCH",
+     "branch": "Mão"
+    },
+    {
+     "stars": [
+      "Thái Âm"
+     ],
+     "relation": "AT_BRANCH",
+     "branch": "Hợi"
+    }
+   ],
+   "exclusions": [],
+   "grade": [],
+   "evidence": [
+    "W1 F f44 R col 1",
+    "V1 p.154",
+    "WS3:396"
+   ],
+   "openQuestions": [
+    "W1 opposite-palace clause (辰日/戌月) not specified here"
+   ],
+   "note": "Equals formulaV1 b3-legacy (VCD implied).",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     1
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-05",
+   "formation": "combo_07",
+   "profile": "QUANSHU",
+   "anchor": "MENH",
+   "branches": [
+    "Dần",
+    "Thân"
+   ],
+   "conditions": [
+    {
+     "stars": [
+      "Cự Môn",
+      "Thái Dương"
+     ],
+     "relation": "SAME_PALACE",
+     "quantifier": "ALL"
+    }
+   ],
+   "exclusions": [
+    {
+     "stars": "劫空, 四殺",
+     "relation": "not stated",
+     "source": "W1 F f43 R (AI)"
+    }
+   ],
+   "grade": [
+    "Dần 上格, Thân 次之 (W1)"
+   ],
+   "evidence": [
+    "WS3:493, 496",
+    "W1 F f43 R col 9"
+   ],
+   "variantsNotSpecified": [
+    "Mệnh Tỵ Nhật + Hợi Cự (opposite) top"
+   ],
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     2
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-06",
+   "formation": "combo_08",
+   "profile": "T1 p.94",
+   "anchor": "MENH",
+   "branches": [
+    "Tý",
+    "Ngọ"
+   ],
+   "conditions": [
+    {
+     "anyOf": [
+      [
+       {
+        "stars": [
+         "Thiên Lương"
+        ],
+        "relation": "SAME_PALACE",
+        "branchOfAnchor": "Tý"
+       },
+       {
+        "stars": [
+         "Thái Dương"
+        ],
+        "relation": "OPPOSITE"
+       }
+      ],
+      [
+       {
+        "stars": [
+         "Thái Dương"
+        ],
+        "relation": "SAME_PALACE",
+        "branchOfAnchor": "Ngọ"
+       },
+       {
+        "stars": [
+         "Thiên Lương"
+        ],
+        "relation": "OPPOSITE"
+       }
+      ]
+     ]
+    },
+    {
+     "stars": [
+      "Văn Xương"
+     ],
+     "relation": "TAM_PHUONG"
+    },
+    {
+     "stars": [
+      "Lộc Tồn",
+      "Hóa Lộc"
+     ],
+     "relation": "TAM_PHUONG",
+     "quantifier": "ANY"
+    }
+   ],
+   "exclusions": [],
+   "grade": [],
+   "evidence": [
+    "T1 p.94",
+    "WS3:349 (verse, no palace)"
+   ],
+   "openQuestions": [
+    "Which Lộc (W2:388 Lộc Tồn)",
+    "hội = tam phương?"
+   ],
+   "completeness": "PARTIAL",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     2
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-07",
+   "formation": "combo_09",
+   "profile": "QUANSHU (W1 一十四等訣 two AI reads + WS3:390)",
+   "anchor": "MENH",
+   "branches": [
+    "Hợi"
+   ],
+   "conditions": [
+    {
+     "stars": [
+      "Thái Âm"
+     ],
+     "relation": "SAME_PALACE"
+    }
+   ],
+   "birthTime": "NIGHT (夜生人合局)",
+   "exclusions": [],
+   "grade": [
+    "丙丁 貴, 壬癸 富 (W1 F f44 L AI; V1)",
+    "W2:254 乙庚戊 上格 (competing)"
+   ],
+   "evidence": [
+    "W1 frame 62 L",
+    "WS3:390",
+    "WS1:823"
+   ],
+   "openQuestions": [
+    "子生人 meaning",
+    "night boundary (Agent C)"
+   ],
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     1
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-08",
+   "formation": "combo_10",
+   "profile": "QUANSHU (W1 F f44 L; 一十四等訣)",
+   "anchor": "MENH",
+   "branches": [
+    "Mão"
+   ],
+   "conditions": [
+    {
+     "stars": [
+      "Thái Dương"
+     ],
+     "relation": "SAME_PALACE"
+    }
+   ],
+   "birthTime": "DAY (日生人合局)",
+   "exclusions": [],
+   "grade": [
+    "甲乙庚辛 (W1 AI)",
+    "三方 左右昌曲魁鉞"
+   ],
+   "evidence": [
+    "W1 F f44 L col 7",
+    "W1 frame 62 R"
+   ],
+   "profileNote": "T1 profile adds Quan Lộc Mão; WS1:822 日出扶桑 is a separate entry with the same placement.",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     1
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-09",
+   "formation": "combo_11",
+   "profile": "QUANSHU (WS3:513; W1 F f41 L; W1 G f49 R)",
+   "anchor": "THAN_OR_MENH",
+   "branches": [
+    "Dần",
+    "Thân",
+    "Tý",
+    "Ngọ"
+   ],
+   "conditions": [
+    {
+     "stars": [
+      "Thất Sát"
+     ],
+     "relation": "SAME_PALACE"
+    }
+   ],
+   "exclusions": [
+    {
+     "stars": "OPERAND:殺",
+     "relation": "not stated",
+     "source": "W1 F f41 L 加殺不是 (AI)"
+    },
+    {
+     "note": "Quan Lộc / Thiên Di anchors excluded (W1 G f49 R, AI)"
+    }
+   ],
+   "grade": [
+    "Khôi Việt, Tả Hữu, Xương raise (W2:357); W1 亦要左右魁… may be a requirement"
+   ],
+   "evidence": [
+    "WS3:513",
+    "W2:357",
+    "W1 F f41 L col 11",
+    "W1 G f49 R col 1"
+   ],
+   "openQuestions": [
+    "亦要 = requirement or grade"
+   ],
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     4
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-10",
+   "formation": "combo_12",
+   "profile": "TWO PROFILES",
+   "anchor": "MENH",
+   "alternatives": [
+    {
+     "profile": "MING_W1_F (f41 R) / T1",
+     "branches": [
+      "Sửu",
+      "Mùi"
+     ],
+     "conditions": [
+      {
+       "stars": [
+        "Tham Lang",
+        "Vũ Khúc"
+       ],
+       "relation": "SAME_PALACE",
+       "quantifier": "ALL"
+      }
+     ]
+    },
+    {
+     "profile": "QING WS3:461 守照 / MING_W1_G (f50 L)",
+     "branches": [
+      "Thìn",
+      "Tuất",
+      "Sửu",
+      "Mùi"
+     ],
+     "conditions": [
+      {
+       "stars": [
+        "Tham Lang",
+        "Vũ Khúc"
+       ],
+       "relation": "SAME_PALACE",
+       "quantifier": "ANY"
+      },
+      {
+       "stars": [
+        "Tham Lang",
+        "Vũ Khúc"
+       ],
+       "relation": "SAME_PALACE_OR_OPPOSITE",
+       "quantifier": "ALL"
+      }
+     ]
+    }
+   ],
+   "exclusions": [
+    {
+     "stars": "殺, 忌",
+     "relation": "not stated",
+     "source": "W1 G f50 L"
+    }
+   ],
+   "grade": [
+    "辰戌 佳 丑未 次 (Qing)",
+    "三方 昌曲左右 (W1)",
+    "Hỏa + 戊己庚 (W2:278)"
+   ],
+   "evidence": [
+    "WS3:461",
+    "W1 F f41 R",
+    "W1 G f50 L"
+   ],
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     2,
+     6
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-11",
+   "formation": "combo_13",
+   "profile": "QUANSHU two named forms",
+   "anchor": "MENH",
+   "completeness": "PARTIAL",
+   "alternatives": [
+    {
+     "name": "貪火相逢 (WS1:837; W1 frame 72 R)",
+     "conditions": [
+      {
+       "stars": [
+        "Tham Lang",
+        "Hỏa Tinh"
+       ],
+       "relation": "SAME_PALACE",
+       "quantifier": "ALL",
+       "brightness": "both 廟旺 (table: Agent B)"
+      }
+     ]
+    },
+    {
+     "name": "火貴格 (WS1:665; W1 frame 64 R)",
+     "anchor": "THAN_OR_MENH",
+     "conditions": [
+      {
+       "stars": [
+        "Tham Lang",
+        "Hỏa Tinh"
+       ],
+       "relation": "TAM_HOP",
+       "quantifier": "ALL"
+      }
+     ],
+     "exclusions": [
+      {
+       "stars": "凶殺",
+       "relation": "TAM_PHUONG",
+       "source": "WS1:667"
+      }
+     ]
+    }
+   ],
+   "grade": [
+    "tombs 上, Mão 次 (W1 F f43 R)"
+   ],
+   "exclusionsCommon": [
+    {
+     "stars": "羊陀劫空",
+     "source": "W1 F f43 R (AI)"
+    }
+   ],
+   "evidence": [
+    "WS1:665, 667, 837",
+    "W1 F f43 R"
+   ],
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     12,
+     36
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-12",
+   "formation": "combo_15",
+   "profile": "QUANSHU",
+   "anchor": "THAN_OR_MENH",
+   "branches": [
+    "Tý",
+    "Ngọ"
+   ],
+   "conditions": [
+    {
+     "stars": [
+      "Cự Môn"
+     ],
+     "relation": "SAME_PALACE"
+    }
+   ],
+   "exclusions": [],
+   "grade": [
+    "UPGRADE: Hóa Khoa/Quyền/Lộc in the trine partners (W1 寅戌申辰 科祿合照; WS1:663 三方)",
+    "stems: Tân/Quý 上, Đinh/Kỷ 次 (WS3:495)",
+    "Bính/Mậu adverse (W2:292; W1 主困 vs Qing 主男, HW-05)",
+    "Kình Đà Hỏa Linh Kỵ adverse (W2:292)"
+   ],
+   "evidence": [
+    "WS1:661, 663",
+    "WS3:495",
+    "W2:292",
+    "W1 G f50 R col 5"
+   ],
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     2
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-13",
+   "formation": "combo_16",
+   "profile": "MING_W1_AI (F f42 R)",
+   "anchor": "MENH",
+   "conditions": [
+    {
+     "stars": [
+      "Hóa Khoa",
+      "Hóa Quyền",
+      "Hóa Lộc"
+     ],
+     "relation": "EXACTLY_ONE_SAME_PALACE"
+    },
+    {
+     "stars": [
+      "the other two"
+     ],
+     "relation": "TRINE_PARTNERS (財帛, 官祿)",
+     "quantifier": "ALL"
+    }
+   ],
+   "exclusions": [
+    {
+     "stars": "空劫羊陀 around a fallen Khoa",
+     "source": "W1 F f41 L (AI)"
+    },
+    {
+     "stars": "Hóa Kỵ, Kình",
+     "source": "T1 p.120"
+    }
+   ],
+   "grade": [
+    "Khôi Việt in Mệnh best (WS3:607)",
+    "Tả Hữu (W1)"
+   ],
+   "evidence": [
+    "W1 F f42 R col 9"
+   ],
+   "profileNote": "Qing WS3:607 graded (命宮 best, 三方 next) and accepts Lộc Tồn for Lộc; a looser W1 sibling (F f45 R) includes 冲.",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     144
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-14",
+   "formation": "combo_17",
+   "profile": "QUANSHU 雙祿守命 (WS3:596; W1 E:186) / T1 p.107",
+   "anchor": "MENH",
+   "conditions": [
+    {
+     "stars": [
+      "Lộc Tồn",
+      "Hóa Lộc"
+     ],
+     "relation": "SAME_PALACE",
+     "quantifier": "ALL"
+    }
+   ],
+   "optionalVariant": {
+    "name": "兩重天祿天馬 (WS1:578; W1 G:47, 50 AI)",
+    "addCondition": {
+     "stars": [
+      "Thiên Mã"
+     ],
+     "relation": "SAME_PALACE"
+    },
+    "structuralNote": "Then only Mệnh Dần (Giáp; Tý/Thìn/Thân years) or Thân (Canh; Dần/Ngọ/Tuất years)."
+   },
+   "exclusions": [
+    {
+     "stars": "空劫",
+     "relation": "SAME_PALACE (坐命遇空劫)",
+     "effect": "becomes 兩重華蓋 (adverse, WS1:859)",
+     "derived": "from a sibling passage (定貧賤局), not stated in the 雙祿守命 line"
+    },
+    {
+     "stars": "沖破 agent (W1 C:75: 忌)",
+     "effect": "吉也成凶 (WS3:595)",
+     "derived": "from the 祿逢沖破 rule, not stated in the 雙祿 lines"
+    }
+   ],
+   "grade": [],
+   "evidence": [
+    "WS3:594, 596",
+    "WS1:578, 859",
+    "W1 E:184–186",
+    "W1 G:47, 50"
+   ],
+   "titleNote": "This, not PS-A-15, is what every witness that states a palace for 雙祿 denotes (WS3:596; W1 E:186, G:50; T1 p.107). 雙祿重逢 (E:184) names no palace.",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     144
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-15",
+   "formation": "combo_17 (separately named: 合祿拱祿)",
+   "profile": "MING_W1_AI (G:93–94); modern 雙祿朝垣 = clause A with Mệnh empty of Lộc",
+   "anchor": "MENH",
+   "alternatives": [
+    {
+     "clause": "A",
+     "conditions": [
+      {
+       "stars": [
+        "Lộc Tồn",
+        "Hóa Lộc"
+       ],
+       "relation": "ONE_EACH in 財帛 and 官祿"
+      }
+     ]
+    },
+    {
+     "clause": "B",
+     "conditions": [
+      {
+       "stars": [
+        "Lộc Tồn",
+        "Hóa Lộc"
+       ],
+       "relation": "ONE in Mệnh, the OTHER OPPOSITE (遷移)"
+      }
+     ]
+    }
+   ],
+   "exclusions": [],
+   "grade": [],
+   "evidence": [
+    "W1 G:94",
+    "WS1:587 (verse)"
+   ],
+   "titleNote": "Current formulaV1 = clause A + \"neither Lộc in Mệnh\" (Sprint 9C modern span). Clause B is not modelled anywhere.",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     144,
+     144
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-16",
+   "formation": "combo_19",
+   "profile": "QUANSHU (WS1:419; W1 C f55 L; V1 p.47)",
+   "anchor": "THAN_OR_MENH",
+   "conditions": [
+    {
+     "stars": [
+      "Thiên Mã",
+      "Lộc Tồn"
+     ],
+     "relation": "SAME_PALACE",
+     "quantifier": "ALL"
+    }
+   ],
+   "exclusions": [
+    {
+     "stars": "OPERAND:殺, Kình, Hỏa",
+     "source": "WS3:601"
+    },
+    {
+     "stars": "OPERAND:截路空亡 (Triệt; 正/傍)",
+     "source": "WS3:601; W2:516"
+    }
+   ],
+   "grade": [
+    "坐生鄉 (WS1:225)"
+   ],
+   "evidence": [
+    "WS1:419",
+    "W1 C f55 L col 5",
+    "WS3:601"
+   ],
+   "structuralNote": "Reachable only Giáp (Dần) and Canh (Thân).",
+   "profileNote": "T1 p.42 profile: Lộc Tồn xung = Lộc Mã giao trì; same palace = Chiết Tiễn Mã.",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     144
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-17",
+   "formation": "combo_20",
+   "profile": "QUANSHU 雄宿朝元 (WS3:476; W1 E:53) / T1 p.61",
+   "anchor": "MENH",
+   "branches": [
+    "Thân",
+    "Mùi"
+   ],
+   "conditions": [
+    {
+     "stars": [
+      "Liêm Trinh"
+     ],
+     "relation": "SAME_PALACE"
+    }
+   ],
+   "exclusions": [
+    {
+     "stars": "OPERAND:殺 (四殺 if the gloss of the parallel 骨髓賦 verse W1 F:140 is applied; an inference)",
+     "relation": "not stated (加殺 → 平常)"
+    }
+   ],
+   "grade": [],
+   "evidence": [
+    "WS3:476",
+    "W1 E:53",
+    "T1 p.61"
+   ],
+   "relatedVerse": "W1 F:139–140 (AI) 廉貞殺不加聲名遠播: a separate verse with Mão and 未申 seats; not merged into this spec",
+   "structuralNote": "At Mùi Liêm always sits with Thất Sát (combo_50 configuration).",
+   "profileNote": "Modern profile (Sprint 9C 108s/213): Mệnh Dần/Thân, Tham opposite.",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     2
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-18",
+   "formation": "combo_23",
+   "profile": "MING_W1_AI (G:77–78)",
+   "anchor": "MENH",
+   "completeness": "PARTIAL",
+   "conditions": [
+    {
+     "relation": "ABSENT_MAJOR"
+    },
+    {
+     "stars": [
+      "OPERAND:天空 (the hour star = runtime Địa Không per Agent B tiankong_hour: WS2 L88–90, W1 K:61–63 AI; subject to HW3-B-02)"
+     ],
+     "relation": "SAME_PALACE"
+    }
+   ],
+   "exclusions": [],
+   "grade": [
+    "三合加殺化忌 → worse",
+    "加吉星 → milder"
+   ],
+   "evidence": [
+    "W1 G:77–78",
+    "WS1:584"
+   ],
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     24
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-19",
+   "formation": "combo_24",
+   "profile": "QUANSHU + T1 (V1, dependent, concurs)",
+   "anchor": "MENH",
+   "conditions": [
+    {
+     "stars": [
+      "Hóa Kỵ"
+     ],
+     "relation": "SAME_PALACE"
+    },
+    {
+     "stars": [
+      [
+       "Kình Dương"
+      ],
+      [
+       "Đà La"
+      ]
+     ],
+     "relation": "FLANK"
+    }
+   ],
+   "exclusions": [
+    {
+     "note": "祿在生旺 exception (W1 F f40 L col 4, AI)"
+    }
+   ],
+   "grade": [
+    "命歲 scope (WS3:547 note)"
+   ],
+   "evidence": [
+    "WS3:547",
+    "W1 F f40 L",
+    "T1 p.112",
+    "V1 p.50"
+   ],
+   "structuralNote": "The flank implies Lộc Tồn in Mệnh.",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     144
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-20",
+   "formation": "combo_25 (and combo_53 consequence clause)",
+   "profile": "MING_W1_AI (C:75)",
+   "anchor": "THAN_OR_MENH",
+   "completeness": "PARTIAL",
+   "conditions": [
+    {
+     "stars": [
+      "Lộc Tồn"
+     ],
+     "relation": "SAME_PALACE",
+     "or": {
+      "stars": [
+       "Lộc Tồn",
+       "Hóa Lộc"
+      ],
+      "relation": "TRINE_PARTNERS",
+      "quantifier": "ANY"
+     }
+    },
+    {
+     "stars": [
+      "Hóa Kỵ"
+     ],
+     "relation": "沖 (geometry not stated)"
+    }
+   ],
+   "exclusions": [],
+   "grade": [],
+   "evidence": [
+    "W1 C:75",
+    "WS1:22"
+   ],
+   "openQuestions": [
+    "沖 = opposite only?"
+   ],
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     144
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-21",
+   "formation": "combo_26",
+   "profile": "MING_W1_AI (C f55 R col 4) / T1",
+   "anchor": "MENH",
+   "conditions": [
+    {
+     "stars": [
+      "Thiên Mã"
+     ],
+     "relation": "SAME_PALACE"
+    },
+    {
+     "stars": [
+      "OPERAND:截路空亡 (Triệt; W1 正 vs 傍)"
+     ],
+     "relation": "SAME_PALACE"
+    }
+   ],
+   "exclusions": [],
+   "grade": [
+    "Lộc does not rescue (WS1:854)"
+   ],
+   "evidence": [
+    "W1 C f55 R col 4",
+    "WS1:854",
+    "T1 §19.3.8"
+   ],
+   "profileNote": "T1 adds Tuần.",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     144
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-22",
+   "formation": "combo_28",
+   "profile": "THREE LAYERS",
+   "anchor": "MENH",
+   "branches": [
+    "Hợi",
+    "Tý"
+   ],
+   "alternatives": [
+    {
+     "profile": "WS1:43 / W1 G f6 L 太微賦",
+     "conditions": [
+      {
+       "stars": [
+        "Tham Lang"
+       ],
+       "relation": "SAME_PALACE"
+      }
+     ]
+    },
+    {
+     "profile": "WS3:466",
+     "conditions": [
+      {
+       "stars": [
+        "Tham Lang"
+       ],
+       "relation": "SAME_PALACE"
+      },
+      {
+       "stars": [
+        "Kình Dương",
+        "Đà La"
+       ],
+       "relation": "遇 (not stated)",
+       "quantifier": "ANY"
+      }
+     ]
+    },
+    {
+     "profile": "T1 p.84 (= formulaV1)",
+     "conditions": [
+      {
+       "stars": [
+        "Tham Lang"
+       ],
+       "relation": "SAME_PALACE"
+      },
+      {
+       "stars": [
+        "Kình Dương",
+        "Đà La"
+       ],
+       "relation": "SAME_PALACE",
+       "quantifier": "ANY"
+      }
+     ]
+    }
+   ],
+   "grade": [
+    "有吉曜則吉 (WS3 note)"
+   ],
+   "evidence": [
+    "WS1:43, 159",
+    "WS3:466",
+    "T1 p.84"
+   ],
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     2,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-23",
+   "formation": "combo_29",
+   "profile": "WS3:467 / W1 卷五 / T1 (= formulaV1)",
+   "anchor": "MENH",
+   "branches": [
+    "Dần"
+   ],
+   "conditions": [
+    {
+     "stars": [
+      "Tham Lang",
+      "Đà La"
+     ],
+     "relation": "SAME_PALACE",
+     "quantifier": "ALL"
+    }
+   ],
+   "exclusions": [],
+   "grade": [],
+   "evidence": [
+    "WS3:467",
+    "T1 p.84"
+   ],
+   "profileNote": "WS1 layer (刑遇貪狼) unspecified pending 刑 identity.",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     1
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-24",
+   "formation": "combo_30",
+   "profile": "QING WS1:855",
+   "anchor": "MENH (V1/T1 gloss; the Chinese does not state)",
+   "completeness": "PARTIAL",
+   "conditions": [
+    {
+     "stars": [
+      "Thái Dương",
+      "Thái Âm"
+     ],
+     "relation": "BOTH 反背 (branch list: Agent B; W1 has two conflicting lists)"
+    },
+    {
+     "stars": [
+      "Cự Môn (巨暗, interpretation)"
+     ],
+     "relation": "逢 (not stated)"
+    }
+   ],
+   "exclusions": [],
+   "grade": [
+    "出外離宗 mitigates (WS3:402)",
+    "三合吉化 不加殺 rescues (W1 G f51 R)"
+   ],
+   "evidence": [
+    "WS1:855",
+    "W1 G f51 R",
+    "W1 C f55 L"
+   ],
+   "structuralNote": "Thái Âm and Cự Môn are always two palaces apart.",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     144
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-25",
+   "formation": "combo_32",
+   "profile": "ALL",
+   "anchor": "MENH",
+   "conditions": [
+    {
+     "relation": "ABSENT_MAJOR"
+    }
+   ],
+   "exclusions": [],
+   "grade": [
+    "財官二宮吉星拱照 → 富貴 (WS3:15)"
+   ],
+   "evidence": [
+    "WS1:537",
+    "WS3:15, 632"
+   ],
+   "note": "Equals current formulaV1.",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     24
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-26",
+   "formation": "combo_34",
+   "profile": "MING_W1_AI (F f43 L) + WS3:305 note",
+   "anchor": "MENH",
+   "branches": [
+    "Dần",
+    "Thân"
+   ],
+   "conditions": [
+    {
+     "stars": [
+      "Tử Vi",
+      "Thiên Phủ"
+     ],
+     "relation": "TRINE_PARTNERS",
+     "quantifier": "ALL"
+    }
+   ],
+   "exclusions": [],
+   "grade": [
+    "四殺/化忌 → 平常",
+    "流祿巡逢 / 活祿 upgrade"
+   ],
+   "evidence": [
+    "W1 F f43 L col 2",
+    "WS3:305"
+   ],
+   "profileNote": "T1 §19.2.2: bright host in Mệnh/Quan + other aspect.",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     4
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-27",
+   "formation": "combo_35",
+   "profile": "MING_W1_AI (F f43 R)",
+   "anchor": "THAN_OR_MENH",
+   "conditions": [
+    {
+     "anyOf": [
+      [
+       {
+        "stars": [
+         "Thiên Khôi"
+        ],
+        "relation": "SAME_PALACE"
+       },
+       {
+        "stars": [
+         "Thiên Việt"
+        ],
+        "relation": "OPPOSITE"
+       }
+      ],
+      [
+       {
+        "stars": [
+         "Thiên Việt"
+        ],
+        "relation": "SAME_PALACE"
+       },
+       {
+        "stars": [
+         "Thiên Khôi"
+        ],
+        "relation": "OPPOSITE"
+       }
+      ]
+     ]
+    }
+   ],
+   "exclusions": [],
+   "grade": [],
+   "evidence": [
+    "W1 F f43 R col 1",
+    "WS1:829"
+   ],
+   "structuralNote": "Standard Khôi/Việt table: Giáp/Mậu/Canh only.",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     144
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-28",
+   "formation": "combo_36",
+   "profile": "T1 p.109 (= formulaV1)",
+   "anchor": "MENH",
+   "branches": [
+    "Sửu",
+    "Mùi"
+   ],
+   "conditions": [
+    {
+     "stars": [
+      "Tả Phù",
+      "Hữu Bật"
+     ],
+     "relation": "SAME_PALACE",
+     "quantifier": "ALL"
+    }
+   ],
+   "exclusions": [],
+   "grade": [
+    "Khoa Quyền Lộc (T1)"
+   ],
+   "evidence": [
+    "T1 p.109"
+   ],
+   "openQuestions": [
+    "W1 F f45 R / WS3 note tomb list incl. Thìn/Tuất (opposite only there)"
+   ],
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     24
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-29",
+   "formation": "combo_38",
+   "profile": "MING_W1_AI (F:90–91) + WS3:397 + T1 clause 2",
+   "anchor": "MENH",
+   "alternatives": [
+    {
+     "branches": [
+      "Sửu"
+     ],
+     "conditions": [
+      {
+       "stars": [
+        "Thái Dương",
+        "Thái Âm"
+       ],
+       "relation": "OPPOSITE",
+       "quantifier": "ALL"
+      }
+     ]
+    },
+    {
+     "branches": [
+      "Mùi"
+     ],
+     "conditions": [
+      {
+       "stars": [
+        "Thái Dương",
+        "Thái Âm"
+       ],
+       "relation": "OPPOSITE",
+       "quantifier": "ALL"
+      }
+     ]
+    }
+   ],
+   "exclusions": [],
+   "grade": [
+    "丙辛人遇福興隆 (W1 訣)"
+   ],
+   "relatedAdverse": {
+    "name": "日月命身居丑未 (WS3:398; W1 F f44 R)",
+    "conditions": "both luminaries in Mệnh/Thân at Sửu/Mùi",
+    "effect": "adverse unless 三方吉 / 化吉"
+   },
+   "evidence": [
+    "W1 F:90–91",
+    "WS3:397–398"
+   ],
+   "note": "Mệnh clauses equal the formulaV1 default; Quan Lộc clauses are T1-only.",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-30",
+   "formation": "combo_39",
+   "profile": "QUANSHU + T1",
+   "anchor": "MENH",
+   "branches": [
+    "Ngọ"
+   ],
+   "conditions": [
+    {
+     "stars": [
+      "Thiên Lương"
+     ],
+     "relation": "SAME_PALACE"
+    }
+   ],
+   "exclusions": [],
+   "grade": [
+    "丁 上, 己 次, 癸 富 (W1 AI)",
+    "丁己癸 合格 (WS3; T1)"
+   ],
+   "evidence": [
+    "WS3:344",
+    "W1 F f45 R col 5",
+    "T1 p.94"
+   ],
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     1
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-31",
+   "formation": "combo_40",
+   "profile": "QING WS3:530 + V1",
+   "anchor": "MENH",
+   "branches": [
+    "Tý",
+    "Ngọ"
+   ],
+   "conditions": [
+    {
+     "stars": [
+      "Phá Quân"
+     ],
+     "relation": "SAME_PALACE"
+    }
+   ],
+   "exclusions": [
+    {
+     "stars": "OPERAND:殺",
+     "relation": "not stated",
+     "source": "WS3:530 無殺; V1 p.40"
+    }
+   ],
+   "grade": [
+    "加吉星 → 三公 (W1 G f48 L)",
+    "stems: WS3 vs W2:369 differ"
+   ],
+   "evidence": [
+    "WS3:530",
+    "W1 G f48 L"
+   ],
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     2
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-32",
+   "formation": "combo_41",
+   "profile": "QUANSHU 擎羊入廟",
+   "anchor": "MENH",
+   "branches": [
+    "Thìn",
+    "Tuất",
+    "Sửu",
+    "Mùi"
+   ],
+   "conditions": [
+    {
+     "stars": [
+      "Kình Dương"
+     ],
+     "relation": "SAME_PALACE"
+    }
+   ],
+   "candidateCondition": {
+    "stars": "OPERAND:吉",
+    "relation": "遇 (not stated)",
+    "source": "WS1:843 守命遇吉是也",
+    "status": "definitional or grade — open"
+   },
+   "exclusions": [],
+   "grade": [
+    "羊火 入廟 文武雙全 (W1 F f45 L)"
+   ],
+   "evidence": [
+    "WS1:843",
+    "WS3:539",
+    "W1 F f45 L"
+   ],
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     48
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-33",
+   "formation": "combo_41 (separately named: 馬頭帶箭, W1 太微賦註解)",
+   "profile": "MING_W1_AI (C:108–109)",
+   "anchor": "MENH",
+   "branches": [
+    "Ngọ"
+   ],
+   "completeness": "PARTIAL",
+   "conditions": [
+    {
+     "stars": [
+      "Kình Dương"
+     ],
+     "relation": "SAME_PALACE"
+    },
+    {
+     "stars": [
+      "Thiên Đồng",
+      "Tham Lang"
+     ],
+     "relation": "遇 (relation unstated in C:109)",
+     "quantifier": "ANY",
+     "note": "Đồng and Tham never share a palace, so 天同貪狼 cannot mean both in Mệnh"
+    },
+    {
+     "yearStem": [
+      "Bính",
+      "Mậu"
+     ],
+     "note": "entailed by Kình at Ngọ"
+    },
+    {
+     "candidate": "化吉 (逢之化吉)",
+     "status": "open"
+    }
+   ],
+   "exclusions": [],
+   "grade": [
+    "只不耐久 (C:109)"
+   ],
+   "evidence": [
+    "W1 C:108–109",
+    "WS3:358 (adds 陀; 陀 cannot be at Ngọ)"
+   ],
+   "titleNote": "Not part of the 擎羊入廟 predicate.",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     12
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-34",
+   "formation": "combo_43",
+   "profile": "MING_W1_AI 甲第登庸格 (frame 63 R) + F f43 L",
+   "anchor": "MENH",
+   "conditions": [
+    {
+     "stars": [
+      "Hóa Khoa"
+     ],
+     "relation": "SAME_PALACE"
+    },
+    {
+     "stars": [
+      "Hóa Quyền",
+      "Hóa Lộc"
+     ],
+     "relation": "TAM_PHUONG (excluding anchor)",
+     "quantifier": "ANY"
+    }
+   ],
+   "exclusions": [
+    {
+     "stars": "Khoa fallen, or among 空劫羊陀",
+     "source": "W1 F f41 L"
+    },
+    {
+     "stars": "OPERAND:殺",
+     "source": "W1 F f43 L 無殺"
+    }
+   ],
+   "grade": [
+    "all three → better (WS3:610)"
+   ],
+   "evidence": [
+    "W1 frame 63 R",
+    "W1 F f43 L col 5",
+    "WS3:610"
+   ],
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     144
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-35",
+   "formation": "combo_48",
+   "profile": "QUANSHU 定貴局 (WS1:835; W1 C:42)",
+   "anchor": "THAN_OR_MENH",
+   "conditions": [
+    {
+     "stars": [
+      "Thiên Hình",
+      "Liêm Trinh"
+     ],
+     "relation": "SAME_PALACE",
+     "quantifier": "ALL"
+    }
+   ],
+   "exclusions": [],
+   "grade": [],
+   "polarity": "noble (martial)",
+   "evidence": [
+    "WS1:835",
+    "W1 C:42"
+   ],
+   "notSpecified": {
+    "name": "太微賦註解 羊貞夾天相 (W1 C:111)",
+    "reason": "Liêm Trinh is never adjacent to Thiên Tướng; a literal flank is unsatisfiable."
+   },
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     12
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-36",
+   "formation": "combo_49",
+   "profile": "QUANSHU / T1",
+   "anchor": "MENH",
+   "completeness": "PARTIAL",
+   "conditions": [
+    {
+     "stars": [
+      "Cự Môn"
+     ],
+     "relation": "SAME_PALACE",
+     "candidateBrightness": "陷 (scope open)"
+    }
+   ],
+   "candidates": [
+    {
+     "id": "A",
+     "stars": [
+      "Kình Dương",
+      "Đà La",
+      "Hỏa Tinh",
+      "Linh Tinh"
+     ],
+     "relation": "TAM_PHUONG",
+     "quantifier": "ALL",
+     "basis": "T1 p.89 hội hợp"
+    },
+    {
+     "id": "B",
+     "stars": [
+      "Kình Dương",
+      "Đà La",
+      "Hỏa Tinh",
+      "Linh Tinh"
+     ],
+     "relation": "TAM_PHUONG",
+     "quantifier": "ANY",
+     "basis": "generic 四殺 usage"
+    },
+    {
+     "id": "C",
+     "stars": [
+      "Kình Dương",
+      "Đà La",
+      "Hỏa Tinh",
+      "Linh Tinh"
+     ],
+     "relation": "SAME_PALACE",
+     "quantifier": "ANY",
+     "basis": "verse silent on relation"
+    },
+    {
+     "id": "D",
+     "note": "SAME_PALACE ALL is impossible: Kình and Đà never share a palace"
+    }
+   ],
+   "exclusions": [],
+   "operandSet": "四殺 = 羊陀火鈴 (WS3:302; W1 D:23; WS1:247; Agent B knob 「四殺 roster」); 劫空 outside",
+   "evidence": [
+    "WS3:506",
+    "W1 E:90",
+    "W1 D:23",
+    "WS3:302",
+    "T1 p.89"
+   ],
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     12
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-37",
+   "formation": "combo_54",
+   "profile": "QUANSHU (W1 F f41 L, f43 L, f44 L; WS3:329)",
+   "anchor": "MENH",
+   "conditions": [
+    {
+     "stars": [
+      "Thiên Phủ",
+      "Thiên Tướng"
+     ],
+     "relation": "TRINE_PARTNERS",
+     "quantifier": "ALL"
+    }
+   ],
+   "exclusions": [
+    {
+     "stars": "OPERAND:殺",
+     "source": "W1 加殺不是"
+    }
+   ],
+   "grade": [
+    "Mệnh Dần/Thân 上格 (WS3:329; W1 一十四等訣)",
+    "甲 (W1)"
+   ],
+   "evidence": [
+    "WS3:329",
+    "W1 F f41 L col 5",
+    "W1 F f44 L col 11"
+   ],
+   "structuralNote": "Equivalent to Mệnh = Phủ + 8 palaces.",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     12
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-38",
+   "formation": "combo_55",
+   "profile": "QUANSHU + T1 (= formulaV1)",
+   "anchor": "MENH",
+   "branches": [
+    "Ngọ"
+   ],
+   "conditions": [
+    {
+     "stars": [
+      "Thái Dương"
+     ],
+     "relation": "SAME_PALACE"
+    }
+   ],
+   "exclusions": [],
+   "grade": [
+    "庚辛丁己"
+   ],
+   "evidence": [
+    "WS1:39",
+    "WS3:380",
+    "T1 p.70"
+   ],
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     1
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-39",
+   "formation": "combo_57",
+   "profile": "QUANSHU + T1 (= formulaV1 geometry)",
+   "anchor": "MENH",
+   "conditions": [
+    {
+     "stars": [
+      [
+       "OPERAND:空 (全書 天空; = runtime Địa Không per Agent B tiankong_hour: WS2 L88–90, W1 K:61–63 AI; subject to HW3-B-02)"
+      ],
+      [
+       "Địa Kiếp"
+      ]
+     ],
+     "relation": "FLANK"
+    }
+   ],
+   "exclusions": [
+    {
+     "note": "三方遇權祿 → not 夾敗 (W1 F f40 L col 4–5, AI)"
+    }
+   ],
+   "grade": [
+    "命化忌; 廉破武 in Mệnh → worse (W1)"
+   ],
+   "evidence": [
+    "WS3:620",
+    "WS1:542",
+    "W1 F f40 L"
+   ],
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     144
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-40",
+   "formation": "combo_58",
+   "profile": "MING_W1_AI + T1 qualifier candidates",
+   "anchor": "MENH",
+   "conditions": [
+    {
+     "stars": [
+      [
+       "Kình Dương"
+      ],
+      [
+       "Đà La"
+      ]
+     ],
+     "relation": "FLANK"
+    }
+   ],
+   "candidateQualifiers": [
+    {
+     "id": "Q1",
+     "text": "Hóa Kỵ in Mệnh (W1 F f40 L 命化忌; W1 A:31 命嫌化忌又兼此三夾者為之夾敗)"
+    },
+    {
+     "id": "Q2",
+     "text": "NOT (Lộc Tồn 廟旺 with 吉星) (W1 一十四等訣 A:30–32)"
+    },
+    {
+     "id": "Q3",
+     "text": "dark Mệnh (T1 xấu xa; undefined)"
+    }
+   ],
+   "exclusions": [],
+   "grade": [],
+   "evidence": [
+    "W1 F f40 L",
+    "W1 A:30–32",
+    "T1 p.112"
+   ],
+   "note": "Without a qualifier the predicate equals \"Lộc Tồn in Mệnh\" (PR #86).",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     144
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-41",
+   "formation": "combo_60",
+   "profile": "MING_W1_AI (F f42 L) + WS3:500",
+   "anchor": "MENH",
+   "branches": [
+    "Mão"
+   ],
+   "conditions": [
+    {
+     "stars": [
+      "Cự Môn",
+      "Thiên Cơ"
+     ],
+     "relation": "SAME_PALACE",
+     "quantifier": "ALL"
+    }
+   ],
+   "exclusions": [
+    {
+     "yearStem": [
+      "Giáp"
+     ],
+     "reason": "Kình at Mão 破格 (WS3:500 note)"
+    }
+   ],
+   "grade": [
+    "辛乙 上, 丙 次, 丁 平 (W1)",
+    "乙辛己丙 (WS3)"
+   ],
+   "evidence": [
+    "W1 F f42 L col 7",
+    "WS3:500"
+   ],
+   "profileNote": "T1 p.88 profile includes Dậu.",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     1
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-42",
+   "formation": "combo_61",
+   "profile": "QING WS3:386 + T1",
+   "anchor": "MENH",
+   "branches": [
+    "Tý"
+   ],
+   "conditions": [
+    {
+     "stars": [
+      "Thái Âm"
+     ],
+     "relation": "SAME_PALACE"
+    }
+   ],
+   "birthTime": "NIGHT (夜生人合局, WS3 note)",
+   "exclusions": [],
+   "grade": [
+    "Bính/Đinh"
+   ],
+   "evidence": [
+    "WS1:40",
+    "WS3:386",
+    "T1 p.80"
+   ],
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     1
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-43",
+   "formation": "combo_62",
+   "profile": "T1 p.94",
+   "anchor": "MENH",
+   "branches": [
+    "Tỵ",
+    "Hợi"
+   ],
+   "conditions": [
+    {
+     "anyOf": [
+      [
+       {
+        "stars": [
+         "Thiên Đồng"
+        ],
+        "relation": "SAME_PALACE"
+       },
+       {
+        "stars": [
+         "Thiên Lương"
+        ],
+        "relation": "OPPOSITE"
+       }
+      ],
+      [
+       {
+        "stars": [
+         "Thiên Lương"
+        ],
+        "relation": "SAME_PALACE"
+       },
+       {
+        "stars": [
+         "Thiên Đồng"
+        ],
+        "relation": "OPPOSITE"
+       }
+      ]
+     ]
+    }
+   ],
+   "exclusions": [],
+   "grade": [
+    "刑忌殺 → 下賤 (WS3 note)"
+   ],
+   "evidence": [
+    "T1 p.94",
+    "WS3:345"
+   ],
+   "note": "formulaV1 covers the first alternative only.",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     4
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-44",
+   "formation": "combo_37",
+   "profile": "QUANSHU (W1 F f45 R; WS3:412 論三方)",
+   "anchor": "MENH",
+   "conditions": [
+    {
+     "stars": [
+      "Văn Xương",
+      "Văn Khúc"
+     ],
+     "relation": "TAM_PHUONG",
+     "quantifier": "ALL"
+    }
+   ],
+   "exclusions": [],
+   "grade": [
+    "科星 adds (W1)",
+    "三方祥曜 (WS1:659)"
+   ],
+   "evidence": [
+    "W1 F f45 R col 11",
+    "WS3:412"
+   ],
+   "note": "Equals current formulaV1 base.",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     144
+    ]
+   }
+  },
+  {
+   "status": "PROPOSAL",
+   "notRuntimeAuthorization": true,
+   "specId": "PS-A-45",
+   "formation": "combo_50",
+   "profile": "QUANSHU (= formulaV1)",
+   "anchor": "MENH",
+   "conditions": [
+    {
+     "stars": [
+      "Liêm Trinh",
+      "Thất Sát"
+     ],
+     "relation": "SAME_PALACE",
+     "quantifier": "ALL"
+    }
+   ],
+   "exclusions": [],
+   "grade": [
+    "陷地 + 化忌 → worse (WS3:515)"
+   ],
+   "evidence": [
+    "WS1:44",
+    "WS3:515"
+   ],
+   "note": "Polarity conflicts with W1 F f40 L and with combo_20 at Mùi; no interpretation text proposed.",
+   "structuralReachability": {
+    "method": "majors-only: cells (Tử Vi position × anchor branch, 144) where all major-star conditions hold; non-major operands unconstrained",
+    "cellsPerAlternative": [
+     2
+    ]
+   }
+  }
+ ]
+}

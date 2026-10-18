@@ -1,0 +1,3859 @@
+{
+  "meta": {
+    "packet": "knowledge-wave-3 / supporting (Agent B)",
+    "status": "research matrix; not an index; no 168-cell supporting-star index is built",
+    "witnesses": "W1 = Ming print NAJ 子060-0001, AI transcriptions (wave-2 w1-transcriptions), not human-verified. WS1/WS2/WS3/W2 = one Qing 全書 family (not independent). T1 = Tân Biên. V1 = dependent. H1 = Hàm Số excerpt. IZM = iztro doc/code (modern). RT = runtime (comparison only).",
+    "fieldLegend": {
+      "basis": "ATTESTED_RULE (verse/prose states it) | ATTESTED_EXAMPLE (worked example) | ATTESTED_GLOSS (interlinear note or explicit definition) | SECTION_CONTEXT (only the section heading ties it) | DERIVED (arithmetic from placement rules; not a source claim)",
+      "sourceBacked": "true unless basis = DERIVED",
+      "runtimeMatch": "placement result compared with backend/src/engine/tuviRules.mjs"
+    },
+    "witnessScopeLegend": "placement[].witnessScope: QUANSHU_MING_AND_QING = the Ming print (AI) and the Qing family both state it; QING_WS2_ONLY = only the Qing Wikisource 卷二 (one witness); MING_W1_AI_ONLY; MING_NOT_TRANSCRIBED. relations[].witnessBasis: MING_W1_AI_ONLY when every cited source is W1.",
+    "supersedes": "Wave-2 statements that no 全書 placement rule exists for 天空/地劫, 火鈴, 昌曲, 魁鉞, 旬空 (SUPPORTING_STAR_DOSSIERS §2 tables; OPERAND_TERMINOLOGY_COLLATION §空; SUPPORTING_STAR_INVENTORY §4) — the Qing 卷二 placement chapter (WS2 L36–219) and the Ming 卷三 transcription (w1_juan3_K.txt) contain them. Wave-2 files are not edited."
+  },
+  "stars": [
+    {
+      "id": "zuofu",
+      "zh": "左輔",
+      "vi": "Tả Phụ",
+      "runtimeName": "Tả Phù",
+      "depth": "full",
+      "kind": "star",
+      "aliases": [
+        {
+          "text": "輔弼 (pair, element/rank line)",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:141 (AI)",
+              "excerpt": "輔弼二星屬土南北斗善佐帝令星"
+            }
+          ]
+        },
+        {
+          "text": "左右 (pair short form in 卷五 headings and verses)",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_tongyuan_E.txt:168 (AI)",
+              "excerpt": "左右夾命為貴格"
+            },
+            {
+              "witness": "WS3",
+              "profile": "QING_QUANSHU",
+              "locator": "WS3:580",
+              "excerpt": "左右夹命为贵格"
+            }
+          ]
+        },
+        {
+          "text": "Tả Phù = runtime spelling; Tả Phụ = T1 spelling (alias handled by PR #86 H-05, not repeated)",
+          "sources": [
+            {
+              "witness": "RT",
+              "profile": "RUNTIME",
+              "locator": "RT engine/tuviRules.mjs:158",
+              "excerpt": "addGood(taPhu, \"Tả Phù\")"
+            },
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L336 (p.11)",
+              "excerpt": "Tả Phụ: Bắt đầu từ cung Thìn"
+            }
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "profile": "QING_QUANSHU",
+          "rule": "birth month: 辰 = month 1, count forward",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L46",
+              "excerpt": "左辅正月起于辰，顺逢生月是贵方"
+            }
+          ],
+          "witnessScope": "QING_WS2_ONLY"
+        },
+        {
+          "profile": "T1_TANBIEN",
+          "rule": "Thìn = tháng Giêng, thuận",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L336 (p.11)",
+              "excerpt": "Bắt đầu từ cung Thìn kể là tháng Giêng, đếm theo chiều thuận"
+            }
+          ],
+          "witnessScope": "T1_TANBIEN"
+        },
+        {
+          "profile": "IZTRO_MODERN",
+          "rule": "辰上順正",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "IZM",
+              "profile": "IZTRO_MODERN",
+              "locator": "IZM fortune/modern-minor/review-context.txt:2502",
+              "excerpt": "辰上順正尋左輔"
+            }
+          ],
+          "witnessScope": "IZTRO_MODERN"
+        },
+        {
+          "profile": "MING_W1_AI",
+          "rule": "verse located at 冊1 frame 75 but not transcribed",
+          "runtimeMatch": "unknown",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:14 (AI)",
+              "excerpt": "安左輔右弼"
+            }
+          ],
+          "note": "HW3-B-01",
+          "witnessScope": "MING_NOT_TRANSCRIBED"
+        }
+      ],
+      "relations": [
+        {
+          "relation": "夾 (flank of 命)",
+          "definition": "左輔 and 右弼 in the two palaces adjacent to 命; worked example 命丑, 左子, 右寅",
+          "basis": "ATTESTED_EXAMPLE",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing; month list differs",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_tongyuan_E.txt:168 (AI)",
+              "excerpt": "如安命在丑左輔在子右弼在寅宮九月十一月生者是也"
+            },
+            {
+              "witness": "WS3",
+              "profile": "QING_QUANSHU",
+              "locator": "WS3:580",
+              "excerpt": "四七十一月生者是也"
+            }
+          ],
+          "note": "DERIVED (from WS2 L46, Qing only; = T1 = runtime): 左+右 ≡ 辰+戌, so a flank exists only around 丑 (months 9, 11) or 未 (months 3, 5). The Ming month list fits; the Qing list fits only month 11. Wave 2 recorded the month-list variant; the 未 case is new here.",
+          "witnessBasis": "INCLUDES_MING_W1_AI"
+        },
+        {
+          "relation": "同宮",
+          "definition": "左輔 and 右弼 in one palace",
+          "basis": "ATTESTED_EXAMPLE",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing; Qing example garbled",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_tongyuan_E.txt:170 (AI)",
+              "excerpt": "左右同宮披緋衣紫〔辰戌安命正月七月生者丑安命十[?]月生者未安命四月生者"
+            },
+            {
+              "witness": "WS3",
+              "profile": "QING_QUANSHU",
+              "locator": "WS3:582",
+              "excerpt": "辰戌宫安命，正月七月生者，丑宫安命。四月生者卯亥宫安命"
+            }
+          ],
+          "note": "DERIVED (from WS2 L46, Qing only; = T1 = runtime): 同宮 only at 丑 (month 10) and 未 (month 4). The Ming note (AI) reads 丑 十[?]月, 未 四月: it matches if the uncertain [?] adds nothing, i.e. month 10 (it could also hide 十一/十二; HW3-B-05). the Qing note joins 丑 to 四月 and loses 未/十月. The note's 辰戌 正月七月 cases are opposite-palace (照) cases, not 同宮. Agent A: combo_36.",
+          "witnessBasis": "INCLUDES_MING_W1_AI"
+        },
+        {
+          "relation": "拱 / 夾 紫微 (輔弼拱主)",
+          "definition": "紫微 in 命, 輔弼 in aspect; the note says flanking counts too",
+          "basis": "ATTESTED_GLOSS",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) only for the note",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_dingju_C.txt:37 (AI)",
+              "excerpt": "輔弼拱主〔紫微守命二星來拱是也夾之亦然〕"
+            }
+          ],
+          "witnessBasis": "MING_W1_AI_ONLY"
+        },
+        {
+          "relation": "同守 with 紫微 (君臣慶會)",
+          "definition": "紫微 and 左右 together in 命",
+          "basis": "ATTESTED_GLOSS",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI)",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_dingju_C.txt:37 (AI)",
+              "excerpt": "君臣慶會〔紫微左右同守命是也"
+            }
+          ],
+          "witnessBasis": "MING_W1_AI_ONLY"
+        },
+        {
+          "relation": "單守 (alone in 命/身 without major star)",
+          "definition": "左右 single in 命 with no major star: 離宗庶出; rescued if 三方 has 紫府相",
+          "basis": "ATTESTED_GLOSS",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_tongyuan_E.txt:172 (AI)",
+              "excerpt": "左右單守照命宮離宗庶出〔身命無正曜是也"
+            }
+          ],
+          "witnessBasis": "MING_W1_AI_ONLY"
+        },
+        {
+          "relation": "夾拱 財官",
+          "definition": "左右 flanking or aspecting 財帛/官祿",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI)",
+          "semanticClarity": "PARTIAL",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_tongyuan_E.txt:175 (AI)",
+              "excerpt": "左右財宮兼夾拱衣祿豐盈"
+            }
+          ],
+          "note": "W1 prints 財宮; whether 官 is meant is not glossed.",
+          "witnessBasis": "MING_W1_AI_ONLY"
+        }
+      ],
+      "hostPalace": "命/身 (守); 遷移 counts as strong, 三方 weaker (E:169 note 在命宮遷移是也三方次之).",
+      "brightness": "No brightness table in any witness read (W1C, WQC, WS3, W2, T1, V1). No runtime mark. See BRIGHTNESS_PROVENANCE.",
+      "modifiers": [
+        {
+          "text": "Qing Q&A: 帝極主宰之星, blessings in every palace when in 身命",
+          "sources": [
+            {
+              "witness": "WS1",
+              "profile": "QING_QUANSHU",
+              "locator": "WS1:381",
+              "excerpt": "左辅帝极主宰之星，守身命诸宫降福"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        },
+        {
+          "text": "T1: amplifier in both directions (good with good stars, worse with bad stars)",
+          "sources": [
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L1253 (p.39)",
+              "excerpt": "Gặp nhiều sao tốt đẹp: làm cho tốt đẹp thêm."
+            }
+          ],
+          "profile": "T1_TANBIEN"
+        }
+      ],
+      "adverse": [
+        {
+          "text": "火忌冲破: wealth/rank does not last",
+          "sources": [
+            {
+              "witness": "WS1",
+              "profile": "QING_QUANSHU",
+              "locator": "WS1:381",
+              "excerpt": "火忌冲破，虽富贵不久"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        },
+        {
+          "text": "左右 with 廉貞 and 擎羊: punishment, robbery",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_tongyuan_E.txt:173 (AI)",
+              "excerpt": "左右貞羊遭刑盜"
+            }
+          ],
+          "profile": "MING_W1_AI"
+        }
+      ],
+      "exclusions": [
+        {
+          "text": "輔弼夾帝 cancels the 桃花犯主 (紫微 + 貪狼) verdict",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_dingju_C.txt:100 (AI)",
+              "excerpt": "得輔弼夾帝貪狼受制則不拘此論"
+            }
+          ],
+          "profile": "MING_W1_AI"
+        }
+      ],
+      "majorInteractions": [
+        "紫微 (拱主, 慶會, 夾帝)",
+        "紫府 (WS3:303 紫府得辅弼同垣)",
+        "貪狼 via 紫微 (C:100)"
+      ],
+      "schoolVariation": [
+        "Tứ Hóa host for 壬 化科: T1/iztro/runtime 左輔; Ming and Qing 全書 read 府 (天府). See TU_HOA_VARIANT_MATRIX.",
+        "Name spelling Tả Phù/Tả Phụ (PR #86 handled)."
+      ],
+      "unresolved": [
+        "Ming placement verse (frame 75) not transcribed (HW3-B-01).",
+        "左右夾命 month list W1 九月十一月 vs WS3 四七十一月 (wave-2 inventory note).",
+        "左右同宮 month list W1 vs WS3 (HW3-B-05)."
+      ],
+      "wave2": [
+        "docs/knowledge/research/knowledge-wave-2/SUPPORTING_STAR_INVENTORY.md §2 row 左輔, §4"
+      ]
+    },
+    {
+      "id": "youbi",
+      "zh": "右弼",
+      "vi": "Hữu Bật",
+      "runtimeName": "Hữu Bật",
+      "depth": "full",
+      "kind": "star",
+      "pairWith": "zuofu",
+      "aliases": [
+        {
+          "text": "弼 alone in the 戊 四化 verse = 右弼 (左 is 輔)",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:53 (AI)",
+              "excerpt": "戊貪月弼機為主"
+            },
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L80",
+              "excerpt": "戊贪月弼机为主"
+            }
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "profile": "QING_QUANSHU",
+          "rule": "birth month: 戌 = month 1, count backward",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L46",
+              "excerpt": "右弼正月宫寻戌"
+            }
+          ],
+          "note": "WS2 prints 逆至正月 where 生月 is expected; the explanatory note (same line) confirms 戌 then 酉 for month 2.",
+          "witnessScope": "QING_WS2_ONLY"
+        },
+        {
+          "profile": "T1_TANBIEN",
+          "rule": "Tuất = tháng Giêng, nghịch",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L338 (p.11)",
+              "excerpt": "Hữu Bật: Bắt đầu từ cung Tuất kể là tháng Giêng, đếm theo chiều nghịch"
+            }
+          ],
+          "witnessScope": "T1_TANBIEN"
+        },
+        {
+          "profile": "IZTRO_MODERN",
+          "rule": "戌上逆正",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "IZM",
+              "profile": "IZTRO_MODERN",
+              "locator": "IZM fortune/modern-minor/review-context.txt:2502",
+              "excerpt": "戌上逆正右弼當"
+            }
+          ],
+          "witnessScope": "IZTRO_MODERN"
+        }
+      ],
+      "relations": [
+        {
+          "relation": "同宮 with 天相 (右弼天相)",
+          "definition": "右弼 with 天相: blessing in all palaces except 丑未亥; 卯酉 weak",
+          "basis": "ATTESTED_GLOSS",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_tongyuan_E.txt:179 (AI)",
+              "excerpt": "右弼天相福來臨〔諸宮降福丑未亥三官[?]不貴"
+            }
+          ],
+          "note": "Pair relations (夾, 同宮, 拱主, 單守) are recorded under 左輔.",
+          "witnessBasis": "MING_W1_AI_ONLY"
+        }
+      ],
+      "hostPalace": "as 左輔; W2 prose prefers the four tombs.",
+      "brightness": "No table anywhere. W2 prose only: 居四墓尤佳 (W2:428).",
+      "modifiers": [
+        {
+          "text": "W2 prose position preference",
+          "sources": [
+            {
+              "witness": "W2",
+              "profile": "QING_QUANSHU",
+              "locator": "W2:428",
+              "excerpt": "居四墓尤佳"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        }
+      ],
+      "adverse": [
+        {
+          "text": "羊陀火忌冲破 → 下局",
+          "sources": [
+            {
+              "witness": "WS1",
+              "profile": "QING_QUANSHU",
+              "locator": "WS1:385",
+              "excerpt": "羊陀火忌冲破，下局断之"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        }
+      ],
+      "exclusions": [],
+      "majorInteractions": [
+        "紫府 (WS1:385 紫府吉星同垣)",
+        "天相 (右弼天相)"
+      ],
+      "schoolVariation": [
+        "戊 化科 host in every profile (no variant)."
+      ],
+      "unresolved": [],
+      "wave2": [
+        "docs/knowledge/research/knowledge-wave-2/SUPPORTING_STAR_INVENTORY.md §2 row 右弼"
+      ]
+    },
+    {
+      "id": "wenchang",
+      "zh": "文昌",
+      "vi": "Văn Xương",
+      "runtimeName": "Văn Xương",
+      "depth": "full",
+      "kind": "star",
+      "aliases": [
+        {
+          "text": "昌 / 昌曲 (pair)",
+          "sources": [
+            {
+              "witness": "WS3",
+              "profile": "QING_QUANSHU",
+              "locator": "WS3:424",
+              "excerpt": "昌曲夹命最为奇"
+            }
+          ]
+        },
+        {
+          "text": "文星 / Văn tinh is a set word (Xương, Khúc, Khôi, Việt in T1), not this star alone; runtime \"Văn Tinh\" is the T1 Lưu Niên Văn Tinh",
+          "sources": [
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L1292 (p.41)",
+              "excerpt": "Gặp Xương, Khúc, Khôi, Việt: kết hợp thành một bộ Văn tinh."
+            }
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "profile": "QING_QUANSHU",
+          "rule": "birth hour: 戌 = 子 hour, count backward",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L38",
+              "excerpt": "子时戌上起文昌，逆到生时是贵乡"
+            }
+          ],
+          "witnessScope": "QING_WS2_ONLY"
+        },
+        {
+          "profile": "T1_TANBIEN",
+          "rule": "Tuất = giờ Tý, nghịch",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L341 (p.11)",
+              "excerpt": "Văn Xương: Bắt đầu từ cung Tuất kể là giờ Tý, đếm theo chiều nghịch"
+            }
+          ],
+          "witnessScope": "T1_TANBIEN"
+        },
+        {
+          "profile": "IZTRO_MODERN",
+          "rule": "戌上逆時",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "IZM",
+              "profile": "IZTRO_MODERN",
+              "locator": "IZM fortune/modern-minor/review-context.txt:2503",
+              "excerpt": "戌上逆時覓文昌"
+            }
+          ],
+          "witnessScope": "IZTRO_MODERN"
+        }
+      ],
+      "relations": [
+        {
+          "relation": "夾 (昌曲夾命)",
+          "definition": "Xương and Khúc in the two palaces next to 命; example 命丑, 昌寅, 曲子",
+          "basis": "ATTESTED_EXAMPLE",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_tongyuan_D.txt:166 (AI)",
+              "excerpt": "昌曲夾命最為奇〔假若命在丑宮文昌在寅文曲在子是也"
+            },
+            {
+              "witness": "WS3",
+              "profile": "QING_QUANSHU",
+              "locator": "WS3:424",
+              "excerpt": "假若命在丑宫，文昌在寅，文曲在子是也"
+            }
+          ],
+          "note": "DERIVED: possible only for 命 丑/未 (wave-2 dossier §2); now grounded in the Qing placement verse (WS2 L38; the Ming verse at frame 75 is untranscribed) as well as T1.",
+          "witnessBasis": "INCLUDES_MING_W1_AI"
+        },
+        {
+          "relation": "同宮 at 丑未 by 卯酉 hour",
+          "definition": "Xương and Khúc together at 丑/未, born 卯 or 酉 hour",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "Qing",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "WS3",
+              "profile": "QING_QUANSHU",
+              "locator": "WS3:425",
+              "excerpt": "昌曲临于丑未时逢卯酉"
+            }
+          ],
+          "note": "The verse itself encodes the hour placement (wave-2 dossier).",
+          "witnessBasis": "NO_MING"
+        },
+        {
+          "relation": "巳亥 臨",
+          "definition": "one of 昌曲 at 巳/亥 (they cannot be together or opposite there)",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "Qing",
+          "semanticClarity": "PARTIAL",
+          "sources": [
+            {
+              "witness": "WS3",
+              "profile": "QING_QUANSHU",
+              "locator": "WS3:431",
+              "excerpt": "昌曲廉贞于巳亥遭刑不善且虚夸"
+            }
+          ],
+          "note": "Which star stands at 巳/亥 is not stated (DERIVED impossibility of both).",
+          "witnessBasis": "NO_MING"
+        }
+      ],
+      "hostPalace": "命/身, 官祿 (W2 定文官 verse: 官祿之中喜有之).",
+      "brightness": "Contradictory across witnesses; runtime row untraced. See BRIGHTNESS_PROVENANCE (文昌).",
+      "modifiers": [
+        {
+          "text": "文魁之宿, 司科甲",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:137 (AI)",
+              "excerpt": "文昌屬金南北斗司科甲乃文魁之宿"
+            }
+          ],
+          "profile": "MING_W1_AI"
+        }
+      ],
+      "adverse": [
+        {
+          "text": "Xương in an unfavourable palace in a 限 with 羊陀火鈴忌",
+          "sources": [
+            {
+              "witness": "W2",
+              "profile": "QING_QUANSHU",
+              "locator": "W2:401",
+              "excerpt": "限遇文昌不得地，更有羊陀火鈴忌"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        },
+        {
+          "text": "T1: with sát tinh, Kỵ, Riêu",
+          "sources": [
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L1243 (p.39)",
+              "excerpt": "Gặp sát tinh, Kỵ, Riêu: dâm đãng, giảm thọ."
+            }
+          ],
+          "profile": "T1_TANBIEN"
+        }
+      ],
+      "exclusions": [],
+      "majorInteractions": [
+        "太陽/天梁/祿存 (陽梁昌祿, combo_08; wave-2 delta)",
+        "廉貞 at 巳亥 (WS3:431)"
+      ],
+      "schoolVariation": [
+        "Host of 丙 化科 and 辛 化忌 in every profile.",
+        "Nam/Bắc Đẩu labels differ between T1 and 全書 for 文曲 (wave-2 inventory)."
+      ],
+      "unresolved": [
+        "Runtime brightness row (H at 丑巳未, also 寅) matches no witness; see BRIGHTNESS_PROVENANCE."
+      ],
+      "wave2": [
+        "docs/knowledge/research/knowledge-wave-2/SUPPORTING_STAR_DOSSIERS.md §文昌/文曲"
+      ]
+    },
+    {
+      "id": "wenqu",
+      "zh": "文曲",
+      "vi": "Văn Khúc",
+      "runtimeName": "Văn Khúc",
+      "depth": "full",
+      "kind": "star",
+      "pairWith": "wenchang",
+      "aliases": [
+        {
+          "text": "二曲 = 文曲 + 武曲, not a doubled 文曲",
+          "sources": [
+            {
+              "witness": "WS3",
+              "profile": "QING_QUANSHU",
+              "locator": "WS3:418",
+              "excerpt": "二曲庙垣逢左右"
+            }
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "profile": "QING_QUANSHU",
+          "rule": "birth hour: 辰 = 子 hour, count forward",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L38",
+              "excerpt": "文曲数从辰上起，顺到生时是本乡"
+            }
+          ],
+          "witnessScope": "QING_WS2_ONLY"
+        },
+        {
+          "profile": "IZTRO_MODERN",
+          "rule": "辰上順時",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "IZM",
+              "profile": "IZTRO_MODERN",
+              "locator": "IZM fortune/modern-minor/review-context.txt:2503",
+              "excerpt": "辰上順時文曲位"
+            }
+          ],
+          "witnessScope": "IZTRO_MODERN"
+        }
+      ],
+      "relations": [],
+      "hostPalace": "as 文昌 (pair relations are recorded under 文昌).",
+      "brightness": "Contradictory; runtime row untraced. See BRIGHTNESS_PROVENANCE (文曲).",
+      "modifiers": [
+        {
+          "text": "主科甲星",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:140 (AI)",
+              "excerpt": "文曲屬水北斗主科甲星"
+            }
+          ],
+          "profile": "MING_W1_AI"
+        }
+      ],
+      "adverse": [],
+      "exclusions": [],
+      "majorInteractions": [
+        "太陰 (combo_46 曲陰)",
+        "武曲 (二曲)"
+      ],
+      "schoolVariation": [
+        "Host of 己 化忌 and 辛 化科 in every profile; W1 己 glyph is 己/巳-ambiguous (row identity not affected)."
+      ],
+      "unresolved": [],
+      "wave2": [
+        "docs/knowledge/research/knowledge-wave-2/SUPPORTING_STAR_DOSSIERS.md §文昌/文曲"
+      ]
+    },
+    {
+      "id": "tiankui",
+      "zh": "天魁",
+      "vi": "Thiên Khôi",
+      "runtimeName": "Thiên Khôi",
+      "depth": "full",
+      "kind": "star",
+      "aliases": [
+        {
+          "text": "魁鉞 = 天乙貴人 (pair epithet)",
+          "sources": [
+            {
+              "witness": "W2",
+              "profile": "QING_QUANSHU",
+              "locator": "W2:449",
+              "excerpt": "魁鉞火，即天乙貴人"
+            }
+          ]
+        },
+        {
+          "text": "T1: Thiên Ất quý nhân",
+          "sources": [
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L1247 (p.39)",
+              "excerpt": "Còn được gọi là Thiên Ất qúy nhân."
+            }
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "profile": "QING_QUANSHU",
+          "rule": "birth-year stem, pair verse AS PRINTED: 甲戊庚 牛羊 丑未; 乙己 鼠猴 子申; 六辛 虎馬 寅午; 壬癸 兔蛇 卯巳; 丙丁 猪狗 亥戌. The verse names the pair of branches, not which branch is 魁.",
+          "runtimeMatch": "differs for 丙丁 (printed 亥/戌; runtime 亥/酉); same pairs for the other stems; star-level assignment not stated",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L52",
+              "excerpt": "甲戊庚牛羊，乙己鼠猴乡，六辛逢虎马，壬癸免蛇藏，丙丁猪狗位"
+            }
+          ],
+          "note": "Recorded as printed. 狗 = 戌, so 丙丁 = 亥/戌, an adjacent pair. Probable Qing copy error (狗 for 雞 = 酉): the Ming 骨髓賦 note F:30 (AI) presupposes a 魁鉞 flank at 戌 for 丙丁, which requires 亥/酉, and T1 (L357), the iztro doc (IZM 2510) and the runtime all give 亥/酉. Not emended. WS2 also prints 免 for 兔. For four pairs the first-named animal matches the runtime 魁; for 辛 it does not, so verse order is not a star assignment.",
+          "witnessScope": "QING_WS2_ONLY"
+        },
+        {
+          "profile": "T1_TANBIEN",
+          "rule": "Canh, Tân: Khôi Ngọ, Việt Dần; Bính, Đinh: Hợi, Dậu",
+          "runtimeMatch": "differs for 庚",
+          "sources": [
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L356 (p.11)",
+              "excerpt": "Canh, Tân Ngọ Dần"
+            },
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L357 (p.11)",
+              "excerpt": "Bính, Đinh Hợi Dậu"
+            }
+          ],
+          "note": "T1 differs from the Qing WS2 verse, the iztro doc and the runtime for 庚; for 丙丁 it agrees with the runtime against WS2 as printed.",
+          "witnessScope": "T1_TANBIEN"
+        },
+        {
+          "profile": "IZTRO_MODERN",
+          "rule": "甲戊庚 丑未 … 辛 午寅 … 丙丁 亥酉",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "IZM",
+              "profile": "IZTRO_MODERN",
+              "locator": "IZM fortune/modern-minor/review-context.txt:2506–2508",
+              "excerpt": "甲戊庚之年丑未"
+            },
+            {
+              "witness": "IZM",
+              "profile": "IZTRO_MODERN",
+              "locator": "IZM fortune/modern-minor/review-context.txt:2510",
+              "excerpt": "丙丁之年亥酉"
+            }
+          ],
+          "witnessScope": "IZTRO_MODERN"
+        },
+        {
+          "profile": "RUNTIME",
+          "rule": "khoiMap: 庚 → 丑, 辛 → 午",
+          "runtimeMatch": "n/a",
+          "sources": [
+            {
+              "witness": "RT",
+              "profile": "RUNTIME",
+              "locator": "RT engine/tuviRules.mjs:166",
+              "excerpt": "addGood(khoiMap[canYearIndex], \"Thiên Khôi\")"
+            }
+          ],
+          "note": "NEW (Qing only): the runtime 庚 = 丑/未 choice, documented in docs/tuvi/TU_VI_SCHOOL_VARIANTS.md as lacking a unified source, is the reading of the one Qing witness WS2 L52 (and of the iztro doc); T1 is the variant. The Ming verse is untranscribed (HW3-B-01).",
+          "witnessScope": "RUNTIME"
+        },
+        {
+          "profile": "MING_W1_AI",
+          "rule": "verse at 冊1 frame 75 not transcribed; W1-F commentary presupposes 丙丁 and 壬癸 at 辰戌 flanks",
+          "runtimeMatch": "unknown",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_gusui_F.txt:30 (AI)",
+              "excerpt": "假如丙丁壬癸生人在辰戌安命魁鉞加夾"
+            }
+          ],
+          "note": "HW3-B-01",
+          "witnessScope": "MING_NOT_TRANSCRIBED"
+        }
+      ],
+      "relations": [
+        {
+          "relation": "夾 (魁鉞夾命)",
+          "definition": "魁 and 鉞 in the two palaces next to 命; example 命辰, 魁卯, 鉞巳",
+          "basis": "ATTESTED_EXAMPLE",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_tongyuan_E.txt:159 (AI)",
+              "excerpt": "魁鉞夾命為奇格〔如命安在辰宮魁在卯鉞在巳宮是也〕"
+            },
+            {
+              "witness": "WS3",
+              "profile": "QING_QUANSHU",
+              "locator": "WS3:570",
+              "excerpt": "如命安在辰宫，魁在卯，钺在巳宫是也"
+            }
+          ],
+          "note": "DERIVED: under the T1, iztro and runtime tables a flank exists only for 命 辰 (壬癸) or 戌 (丙丁); the Ming 骨髓賦 note (F:30, AI: 丙丁壬癸 … 辰戌) states these two cases. Under WS2 L52 as printed (丙丁 亥/戌) the 戌 case is impossible and only 辰 (壬癸) remains — one more sign that WS2 L52 is corrupt at 丙丁.",
+          "witnessBasis": "INCLUDES_MING_W1_AI"
+        },
+        {
+          "relation": "坐貴向貴 (迭相坐拱)",
+          "definition": "one of 魁鉞 in 命, the other aspecting it",
+          "basis": "ATTESTED_GLOSS",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing",
+          "semanticClarity": "PARTIAL",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_dingju_C.txt:39 (AI)",
+              "excerpt": "坐貴向貴〔謂魁鉞在命迭相坐拱是也〕"
+            },
+            {
+              "witness": "WS1",
+              "profile": "QING_QUANSHU",
+              "locator": "WS1:396",
+              "excerpt": "若魁临命，钺守身，更迭相守"
+            }
+          ],
+          "note": "DERIVED (runtime table): an aspect pair exists for 甲戊庚 (丑未 opposite), 乙己 (子申 trine) and 辛 (寅午 trine); never for 丙丁 or 壬癸, whose pairs are flank pairs (under WS2 as printed 丙丁 is an adjacent pair, still no aspect). Under T1, 庚 is a trine pair instead of opposite. WS1 adds a 命/身 split reading.",
+          "witnessBasis": "INCLUDES_MING_W1_AI"
+        },
+        {
+          "relation": "同行",
+          "definition": "meaning not defined; 魁 and 鉞 never share a palace under any table read",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing",
+          "semanticClarity": "UNDEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_dingju_C.txt:106 (AI)",
+              "excerpt": "魁鉞同行位居台輔"
+            }
+          ],
+          "note": "同行 ≠ 同宮 (DERIVED impossibility).",
+          "witnessBasis": "MING_W1_AI_ONLY"
+        },
+        {
+          "relation": "重逢 + 殺",
+          "definition": "魁鉞 doubled with 殺; 殺 glossed here as 羊鈴空劫",
+          "basis": "ATTESTED_GLOSS",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_tongyuan_E.txt:162 (AI)",
+              "excerpt": "魁鉞重逢殺湊痼疾烟霞〔殺乃羊鈴空劫〕"
+            }
+          ],
+          "note": "重逢 (natal + 流?) not glossed; Agent C.",
+          "witnessBasis": "MING_W1_AI_ONLY"
+        }
+      ],
+      "hostPalace": "命/身 best, 三方 next (E:160 note 在命身最妙三方次之).",
+      "brightness": "No table in any witness; no runtime mark.",
+      "modifiers": [
+        {
+          "text": "吉星 but not 正曜",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:142–143 (AI)",
+              "excerpt": "亦是吉星但不入正曜"
+            }
+          ],
+          "profile": "MING_W1_AI"
+        },
+        {
+          "text": "化科 likes 魁鉞",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:152 (AI)",
+              "excerpt": "化科屬水喜會魁鉞"
+            }
+          ],
+          "profile": "MING_W1_AI"
+        }
+      ],
+      "adverse": [
+        {
+          "text": "T1: with Hỏa, Linh, Hình",
+          "sources": [
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L1249 (p.39)",
+              "excerpt": "Gặp Hỏa, Linh, Hình: gây tai họa khủng khiếp."
+            }
+          ],
+          "profile": "T1_TANBIEN"
+        }
+      ],
+      "exclusions": [],
+      "majorInteractions": [
+        "紫微 (W1-G:58 note 左右魁鉞)",
+        "武曲 (WS3:446 武曲魁钺居庙旺)"
+      ],
+      "schoolVariation": [
+        "庚 placement (Qing WS2/iztro/runtime 丑未 vs T1 寅午; Ming unread).",
+        "丙丁 placement (WS2 as printed 亥戌 vs T1/iztro/runtime 亥酉)."
+      ],
+      "unresolved": [
+        "Which of 寅/午 is 魁 for 辛 in the 全書 (verse unordered).",
+        "丙丁 pair: WS2 L52 as printed 亥/戌 vs every other table 亥/酉 (HW3-B-01).",
+        "Ming 卷三 placement (HW3-B-01)."
+      ],
+      "wave2": [
+        "docs/knowledge/research/knowledge-wave-2/CODEX_ENGINEERING_HANDOFF.md H-S7"
+      ]
+    },
+    {
+      "id": "tianyue",
+      "zh": "天鉞",
+      "vi": "Thiên Việt",
+      "runtimeName": "Thiên Việt",
+      "depth": "brief",
+      "kind": "star",
+      "pairWith": "tiankui",
+      "aliases": [],
+      "placement": [
+        {
+          "profile": "RUNTIME",
+          "rule": "vietMap: 庚 → 未, 辛 → 寅",
+          "runtimeMatch": "n/a",
+          "sources": [
+            {
+              "witness": "RT",
+              "profile": "RUNTIME",
+              "locator": "RT engine/tuviRules.mjs:166",
+              "excerpt": "addGood(vietMap[canYearIndex], \"Thiên Việt\")"
+            }
+          ],
+          "note": "Placement evidence as for 天魁.",
+          "witnessScope": "RUNTIME"
+        }
+      ],
+      "relations": [],
+      "hostPalace": "as 天魁.",
+      "brightness": "none anywhere.",
+      "modifiers": [],
+      "adverse": [],
+      "exclusions": [],
+      "majorInteractions": [],
+      "schoolVariation": [
+        "as 天魁"
+      ],
+      "unresolved": [],
+      "wave2": []
+    },
+    {
+      "id": "lucun",
+      "zh": "祿存",
+      "vi": "Lộc Tồn",
+      "runtimeName": "Lộc Tồn",
+      "depth": "full",
+      "kind": "star",
+      "aliases": [
+        {
+          "text": "祿 alone = 祿存 or 化祿; one note widens 祿 explicitly",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_tongyuan_E.txt:195 (AI)",
+              "excerpt": "祿存亦是祿"
+            }
+          ],
+          "profile": "MING_W1_AI"
+        },
+        {
+          "text": "Song Lộc = Lộc Tồn + Hóa Lộc (V1 gloss; wave-2 inventory)",
+          "sources": []
+        }
+      ],
+      "placement": [
+        {
+          "profile": "QING_QUANSHU",
+          "rule": "year stem: 甲寅 乙卯 丙戊巳 丁己午 庚申 辛酉 壬亥 癸子",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L64",
+              "excerpt": "甲生禄存在寅宫，乙生在卯丙戊巳，丁己禄存停午方，庚禄居申辛禄酉，壬禄在亥癸禄子。"
+            }
+          ],
+          "witnessScope": "QING_WS2_ONLY (Ming agrees on part: same (one stem only))"
+        },
+        {
+          "profile": "MING_W1_AI",
+          "rule": "worked example 癸祿在子 only (the stem list itself is on frame 76R, not transcribed)",
+          "runtimeMatch": "same (one stem only)",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:46 (AI)",
+              "excerpt": "祿前安擎羊祿後安陀羅假如癸祿"
+            }
+          ],
+          "witnessScope": "QUANSHU_MING_AND_QING"
+        }
+      ],
+      "relations": [
+        {
+          "relation": "羊陀夾 (structural)",
+          "definition": "擎羊 = 祿前, 陀羅 = 祿後, so 祿存 is always flanked by 羊陀",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing + T1",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:46 (AI)",
+              "excerpt": "祿前安擎羊祿後安陀羅"
+            },
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L70",
+              "excerpt": "前安擎羊禄后安陀罗"
+            }
+          ],
+          "witnessBasis": "INCLUDES_MING_W1_AI"
+        },
+        {
+          "relation": "夾敗 exception",
+          "definition": "羊陀夾 is 夾敗, but not when 祿存 sits in 命 廟旺 with 吉星",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI, 2 blind reads of 一十四等訣)",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_shisi_A.txt:31–32 (AI)",
+              "excerpt": "惟祿存在命庙旺兼有吉星而羊陀夾者亦吉"
+            }
+          ],
+          "note": "Because of the structural flank, every 羊陀夾命 chart has 祿存 in 命 (PR #86 checked combo_58). The exception therefore governs the whole class.",
+          "witnessBasis": "MING_W1_AI_ONLY"
+        },
+        {
+          "relation": "祿馬交馳 (Ming/Qing: 同宮)",
+          "definition": "祿存 and 天馬 in one palace",
+          "basis": "ATTESTED_GLOSS",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_dingju_C.txt:86 (AI)",
+              "excerpt": "假如甲祿在寅而申子辰馬亦在寅遇此得地謂之祿馬交馳"
+            },
+            {
+              "witness": "WS1",
+              "profile": "QING_QUANSHU",
+              "locator": "WS1:419",
+              "excerpt": "如与禄存同宫，谓之禄马交驰，又曰折鞭马"
+            }
+          ],
+          "note": "T1 gives 交馳 to the opposite case and calls 同宮 Chiết Tiễn Mã (see 天馬). DERIVED: 祿存 and 天馬 meet (同宮 or 對) only on the 寅申 axis, in 甲 or 庚 years.",
+          "witnessBasis": "INCLUDES_MING_W1_AI"
+        },
+        {
+          "relation": "雙祿 重逢 / 守命",
+          "definition": "祿存 + 化祿 together",
+          "basis": "SECTION_CONTEXT",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing (variant 重逢/重返)",
+          "semanticClarity": "PARTIAL",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_tongyuan_E.txt:184 (AI)",
+              "excerpt": "雙祿重逢終身富貴"
+            },
+            {
+              "witness": "WS3",
+              "profile": "QING_QUANSHU",
+              "locator": "WS3:594",
+              "excerpt": "双禄重返终身富贵"
+            }
+          ],
+          "note": "Song Lộc gloss is V1; the 全書 lines sit in the 祿存 section without a gloss.",
+          "witnessBasis": "INCLUDES_MING_W1_AI"
+        },
+        {
+          "relation": "沖破",
+          "definition": "祿 meets 沖破",
+          "basis": "SECTION_CONTEXT",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing",
+          "semanticClarity": "PARTIAL",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_tongyuan_E.txt:185 (AI)",
+              "excerpt": "祿逢冲破吉也成凶"
+            }
+          ],
+          "note": "In 卷五 this line stands under the heading 祿存, which favours 祿存 for this occurrence; the 太微賦 occurrence stays unmapped (wave-2 TU_HOA F4).",
+          "witnessBasis": "MING_W1_AI_ONLY"
+        }
+      ],
+      "hostPalace": "財帛/田宅 (積玉堆金), 遷移 at 子午.",
+      "brightness": "全書 generic statement 十二宮中皆入廟 (formally includes 4 impossible branches); W1C grades differ; runtime all M. See BRIGHTNESS_PROVENANCE.",
+      "modifiers": [
+        {
+          "text": "in 財宅",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_tongyuan_E.txt:181 (AI)",
+              "excerpt": "祿存守於財宅積玉堆金"
+            }
+          ],
+          "profile": "MING_W1_AI"
+        }
+      ],
+      "adverse": [
+        {
+          "text": "空劫火鈴 沖照 → 下局",
+          "sources": [
+            {
+              "witness": "W2",
+              "profile": "QING_QUANSHU",
+              "locator": "W2:436",
+              "excerpt": "怕空劫火鈴沖照則為下局"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        }
+      ],
+      "exclusions": [
+        {
+          "text": "夾敗 exception above",
+          "sources": [],
+          "profile": "MING_W1_AI"
+        }
+      ],
+      "majorInteractions": [
+        "紫府/日月/武曲 (W2:436)",
+        "天機 + 空劫 (W2 verse)"
+      ],
+      "schoolVariation": [
+        "T1 交馳 = xung chiếu; 全書 = 同宮."
+      ],
+      "unresolved": [
+        "Whether 祿 in the 太微賦 line is 祿存 or 化祿."
+      ],
+      "wave2": [
+        "docs/knowledge/research/knowledge-wave-2/SUPPORTING_STAR_DOSSIERS.md §祿存"
+      ]
+    },
+    {
+      "id": "tianma",
+      "zh": "天馬",
+      "vi": "Thiên Mã",
+      "runtimeName": "Thiên Mã",
+      "depth": "full",
+      "kind": "star",
+      "aliases": [
+        {
+          "text": "驛馬 when in 身命",
+          "sources": [
+            {
+              "witness": "WS1",
+              "profile": "QING_QUANSHU",
+              "locator": "WS1:419",
+              "excerpt": "如身命临之谓之驿马"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        }
+      ],
+      "placement": [
+        {
+          "profile": "QING_QUANSHU",
+          "rule": "year-branch triad: 寅午戌→申, 申子辰→寅, 巳酉丑→亥, 亥卯未→巳",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L58",
+              "excerpt": "寅午戍人马居申，申子辰人马居寅，巳酉丑人马居亥，亥卯未人马居巳。"
+            }
+          ],
+          "note": "WS2 prints 戍 for 戌.",
+          "witnessScope": "QING_WS2_ONLY"
+        },
+        {
+          "profile": "IZTRO_MODERN",
+          "rule": "same verse",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "IZM",
+              "profile": "IZTRO_MODERN",
+              "locator": "IZM fortune/modern-minor/review-context.txt:2518",
+              "excerpt": "寅午戍年馬在申"
+            }
+          ],
+          "witnessScope": "IZTRO_MODERN"
+        }
+      ],
+      "relations": [
+        {
+          "relation": "與祿存同宮",
+          "definition": "see 祿存: 全書 祿馬交驰 / 折鞭馬; T1 Chiết Tiễn Mã",
+          "basis": "ATTESTED_GLOSS",
+          "sourceBacked": true,
+          "sourceSupport": "Qing; T1",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "WS1",
+              "profile": "QING_QUANSHU",
+              "locator": "WS1:419",
+              "excerpt": "又曰折鞭马"
+            },
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L1345 (p.42)",
+              "excerpt": "Lộc Tồn đồng cung (Chiết Tiễn Mã"
+            }
+          ],
+          "witnessBasis": "NO_MING"
+        },
+        {
+          "relation": "與祿存對 (T1 Lộc Mã giao trì)",
+          "definition": "祿存 opposite 天馬",
+          "basis": "ATTESTED_GLOSS",
+          "sourceBacked": true,
+          "sourceSupport": "T1 only",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L1347 (p.42)",
+              "excerpt": "Lộc Tồn xung chiếu (Lộc, Mã giao trì"
+            }
+          ],
+          "witnessBasis": "NO_MING"
+        },
+        {
+          "relation": "named 同宮 compounds (扶轝/負尸/戰/雌雄/折足)",
+          "definition": "紫府, 刑殺, 火星, 日月 同宮; 遇陀羅",
+          "basis": "ATTESTED_GLOSS",
+          "sourceBacked": true,
+          "sourceSupport": "Qing; T1 parallel list",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "WS1",
+              "profile": "QING_QUANSHU",
+              "locator": "WS1:419",
+              "excerpt": "遇陀罗谓之折足马"
+            }
+          ],
+          "note": "T1 renames and widens several (Đà đồng cung hay xung chiếu = Chiết Túc Mã).",
+          "witnessBasis": "NO_MING"
+        },
+        {
+          "relation": "遇空亡 (Ming: 截路空亡 正/傍)",
+          "definition": "空亡 for 天馬 = 截路空亡 by year stem; 甲: 正 at 申, 傍空 at 酉",
+          "basis": "ATTESTED_GLOSS",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI); W2 names 截路空亡 for 天馬",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_dingju_C.txt:76 (AI)",
+              "excerpt": "假如甲生人正截路空亡在申傍空在酉"
+            },
+            {
+              "witness": "W2",
+              "profile": "QING_QUANSHU",
+              "locator": "W2:516",
+              "excerpt": "極忌截路空亡"
+            }
+          ],
+          "note": "T1 instead reads Tuần/Triệt án ngữ (Tử Mã, T1 L1360). WS1:419 逢空亡 is unglossed.",
+          "witnessBasis": "INCLUDES_MING_W1_AI"
+        },
+        {
+          "relation": "四生 妻宮",
+          "definition": "天馬 at 寅申巳亥 in 夫妻 (命 at a tomb branch)",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_tongyuan_E.txt:192 (AI)",
+              "excerpt": "天馬四生妻宮富貴還當封贈"
+            },
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L60",
+              "excerpt": "不然禄马交驰亦吉"
+            }
+          ],
+          "witnessBasis": "INCLUDES_MING_W1_AI"
+        },
+        {
+          "relation": "居絕死 / 居亥",
+          "definition": "Qing: 居絕死 = 死馬; T1: tọa thủ tại Hợi = Cùng Đồ Mã",
+          "basis": "ATTESTED_GLOSS",
+          "sourceBacked": true,
+          "sourceSupport": "Qing; T1",
+          "semanticClarity": "PARTIAL",
+          "sources": [
+            {
+              "witness": "WS1",
+              "profile": "QING_QUANSHU",
+              "locator": "WS1:419",
+              "excerpt": "居绝死谓之死马"
+            },
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L1358 (p.42)",
+              "excerpt": "Tuyệt đồng cung hay tọa thủ tại Hợi (Cùng Đồ Mã"
+            }
+          ],
+          "note": "This T1 sentence is the only text basis for the runtime 亥 = H mark.",
+          "witnessBasis": "NO_MING"
+        }
+      ],
+      "hostPalace": "身命 (驛馬); 夫妻 (四生).",
+      "brightness": "W1C 寅 廟 only; T1 đắc Tỵ Dần; runtime adds 申 Đ (unsourced) and 亥 H (T1 prose only).",
+      "modifiers": [
+        {
+          "text": "最喜會祿存",
+          "sources": [
+            {
+              "witness": "W2",
+              "profile": "QING_QUANSHU",
+              "locator": "W2:516",
+              "excerpt": "最喜會祿存"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        }
+      ],
+      "adverse": [
+        {
+          "text": "殺羊火 + 截路空亡 → 勞苦",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_tongyuan_E.txt:191 (AI)",
+              "excerpt": "祿馬最喜交馳〔忌見殺羊火截路空亡主勞苦〕"
+            }
+          ],
+          "profile": "MING_W1_AI"
+        }
+      ],
+      "exclusions": [],
+      "majorInteractions": [
+        "紫府 (扶轝馬 / Phù Du Mã)",
+        "日月 (雌雄馬)",
+        "天梁 (W1-F note 天梁失陷而天馬同宮)"
+      ],
+      "schoolVariation": [
+        "交馳 geometry (同宮 vs đối).",
+        "空亡 identity for 天馬 (截路 vs Tuần/Triệt)."
+      ],
+      "unresolved": [
+        "WS1 逢空亡 unglossed."
+      ],
+      "wave2": [
+        "docs/knowledge/research/knowledge-wave-2/SUPPORTING_STAR_DOSSIERS.md §天馬"
+      ]
+    },
+    {
+      "id": "qingyang",
+      "zh": "擎羊",
+      "vi": "Kình Dương",
+      "runtimeName": "Kình Dương",
+      "depth": "full",
+      "kind": "star",
+      "aliases": [
+        {
+          "text": "化氣曰刑",
+          "sources": [
+            {
+              "witness": "WS1",
+              "profile": "QING_QUANSHU",
+              "locator": "WS1:448",
+              "excerpt": "羊化气曰刑"
+            },
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:145 (AI)",
+              "excerpt": "擎羊屬金北斗浮星化刑"
+            }
+          ]
+        },
+        {
+          "text": "刑 = 擎羊 in 紫微居午無刑忌 (clause gloss)",
+          "sources": [
+            {
+              "witness": "WS3",
+              "profile": "QING_QUANSHU",
+              "locator": "WS3:299",
+              "excerpt": "刑乃擎羊也"
+            }
+          ]
+        },
+        {
+          "text": "羊刄 (Ming note)",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_shisi_B.txt:14 (AI)",
+              "excerpt": "安命在午有羊刄"
+            }
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "profile": "QING_QUANSHU",
+          "rule": "祿存 + 1",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L70",
+              "excerpt": "前安擎羊禄后安陀罗"
+            }
+          ],
+          "witnessScope": "QUANSHU_MING_AND_QING"
+        },
+        {
+          "profile": "MING_W1_AI",
+          "rule": "祿前 (祿存 + 1), with the 癸 example",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:46 (AI)",
+              "excerpt": "祿前安擎羊祿後安陀羅"
+            }
+          ],
+          "witnessScope": "QUANSHU_MING_AND_QING"
+        }
+      ],
+      "relations": [
+        {
+          "relation": "羊陀夾 (夾敗)",
+          "definition": "one of the three 夾敗 pairs",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_shisi_A.txt:30 (AI)",
+              "excerpt": "論夾敗格者有三有劫空夾命有火鈴夾命有羊陀夾命"
+            },
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_tongyuan_H.txt:27 (AI)",
+              "excerpt": "三夾是劫空火鈴羊陀是也"
+            }
+          ],
+          "note": "Structurally always around 祿存; see 祿存 exception.",
+          "witnessBasis": "MING_W1_AI_ONLY"
+        },
+        {
+          "relation": "對守 酉 for 庚 (迭并)",
+          "definition": "擎羊 at 酉 (庚 year) met again by 流羊",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "Qing",
+          "semanticClarity": "PARTIAL",
+          "sources": [
+            {
+              "witness": "WS3",
+              "profile": "QING_QUANSHU",
+              "locator": "WS3:546",
+              "excerpt": "擎羊对守在酉宫岁迭羊陀庚命凶"
+            }
+          ],
+          "note": "Temporal component → Agent C.",
+          "witnessBasis": "NO_MING"
+        }
+      ],
+      "hostPalace": "favourable at the four tombs; adverse 卯酉.",
+      "brightness": "Ming vs Qing hard conflict at 子/酉; W1V lists impossible branches (wave-2). No runtime mark.",
+      "modifiers": [
+        {
+          "text": "birth-year condition, not palace",
+          "sources": [
+            {
+              "witness": "WS1",
+              "profile": "QING_QUANSHU",
+              "locator": "WS1:440",
+              "excerpt": "北方生人为福，四墓生人不忌"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        }
+      ],
+      "adverse": [
+        {
+          "text": "卯酉",
+          "sources": [
+            {
+              "witness": "WS1",
+              "profile": "QING_QUANSHU",
+              "locator": "WS1:440",
+              "excerpt": "居卯酉作祸兴殃"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        }
+      ],
+      "exclusions": [
+        {
+          "text": "四墓生人不忌 (birth-year exclusion)",
+          "sources": [
+            {
+              "witness": "WS1",
+              "profile": "QING_QUANSHU",
+              "locator": "WS1:440",
+              "excerpt": "四墓生人不忌"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        }
+      ],
+      "majorInteractions": [
+        "紫微 (無刑忌, WS3:299)",
+        "廉貞 (刑囚夾印, two glosses; wave-2)",
+        "巨門/火星 (combo_27)"
+      ],
+      "schoolVariation": [
+        "T1 groups Kình–Đà under one đắc list (辰戌丑未)."
+      ],
+      "unresolved": [
+        "刑 in 刑囚夾印: 擎羊 flank vs 天刑 同臨 (wave-2 H-S2; Agent A)."
+      ],
+      "wave2": [
+        "docs/knowledge/research/knowledge-wave-2/SUPPORTING_STAR_DOSSIERS.md §擎羊/陀羅"
+      ]
+    },
+    {
+      "id": "tuoluo",
+      "zh": "陀羅",
+      "vi": "Đà La",
+      "runtimeName": "Đà La",
+      "depth": "full",
+      "kind": "star",
+      "aliases": [
+        {
+          "text": "化氣曰忌 — collides with 化忌",
+          "sources": [
+            {
+              "witness": "WS1",
+              "profile": "QING_QUANSHU",
+              "locator": "WS1:448",
+              "excerpt": "陀化气曰忌"
+            },
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:146 (AI)",
+              "excerpt": "陀羅屬金北斗助星化忌"
+            }
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "profile": "QING_QUANSHU",
+          "rule": "祿存 − 1",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L70",
+              "excerpt": "前安擎羊禄后安陀罗"
+            }
+          ],
+          "witnessScope": "QUANSHU_MING_AND_QING"
+        },
+        {
+          "profile": "MING_W1_AI",
+          "rule": "祿後 (祿存 − 1)",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:46 (AI)",
+              "excerpt": "祿後安陀羅"
+            }
+          ],
+          "witnessScope": "QUANSHU_MING_AND_QING"
+        }
+      ],
+      "relations": [
+        {
+          "relation": "遇天馬 (折足馬)",
+          "definition": "陀羅 with 天馬",
+          "basis": "ATTESTED_GLOSS",
+          "sourceBacked": true,
+          "sourceSupport": "Qing; T1 adds xung chiếu",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "WS1",
+              "profile": "QING_QUANSHU",
+              "locator": "WS1:419",
+              "excerpt": "遇陀罗谓之折足马"
+            }
+          ],
+          "witnessBasis": "NO_MING"
+        }
+      ],
+      "hostPalace": "favourable for tomb-branch births.",
+      "brightness": "see wave-2 matrix; no runtime mark.",
+      "modifiers": [
+        {
+          "text": "birth-year condition",
+          "sources": [
+            {
+              "witness": "WS1",
+              "profile": "QING_QUANSHU",
+              "locator": "WS1:444",
+              "excerpt": "辰戌丑未生人为福"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        }
+      ],
+      "adverse": [],
+      "exclusions": [],
+      "majorInteractions": [
+        "貪狼 (風流綵杖, combo_29; Agent A)"
+      ],
+      "schoolVariation": [],
+      "unresolved": [
+        "忌 = 陀羅 or 化忌 per clause (wave-2 collation 忌)."
+      ],
+      "wave2": [
+        "docs/knowledge/research/knowledge-wave-2/OPERAND_TERMINOLOGY_COLLATION.md §忌"
+      ]
+    },
+    {
+      "id": "huoxing",
+      "zh": "火星",
+      "vi": "Hỏa Tinh",
+      "runtimeName": "Hỏa Tinh",
+      "depth": "full",
+      "kind": "star",
+      "aliases": [
+        {
+          "text": "火 alone can be a 納音 element, not the star (wave-2 inventory)",
+          "sources": []
+        }
+      ],
+      "placement": [
+        {
+          "profile": "MING_W1_AI",
+          "rule": "start (= 子 hour) by year-branch triad: 寅午戌 丑, 申子辰 寅, 巳酉丑 卯, 亥卯未 酉; direction not stated",
+          "runtimeMatch": "same (start)",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:49–50 (AI)",
+              "excerpt": "寅午戌人丑卯方　申子辰人寅戌場"
+            },
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:50 (AI)",
+              "excerpt": "亥卯未人酉戌房"
+            }
+          ],
+          "witnessScope": "QUANSHU_MING_AND_QING"
+        },
+        {
+          "profile": "QING_QUANSHU",
+          "rule": "same verse; direction not stated",
+          "runtimeMatch": "same (start)",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L74",
+              "excerpt": "寅午戌人丑卯方，申子辰人寅戌扬，巳酉丑人卯戌位，亥卯未人酉戌房。"
+            }
+          ],
+          "witnessScope": "QUANSHU_MING_AND_QING"
+        },
+        {
+          "profile": "T1_TANBIEN",
+          "rule": "same starts except 亥卯未 printed 寅 (text layer); direction: dương nam/âm nữ Hỏa thuận, Linh nghịch; reversed otherwise",
+          "runtimeMatch": "differs (亥卯未 start)",
+          "sources": [
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L329 (p.11)",
+              "excerpt": "Hợi, Mão, Mùi Dần Tuất"
+            },
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L312–313 (p.10)",
+              "excerpt": "Hỏa Tinh: Bắt đầu từ một cung đã định trước, kể là giờ Tý, đếm theo chiều thuận"
+            }
+          ],
+          "note": "NEW: the runtime 亥卯未 = 酉 start, which wave 2 compared only with T1, is the Ming and Qing 全書 reading. T1 p.11 image check is HW-09.",
+          "witnessScope": "T1_TANBIEN"
+        },
+        {
+          "profile": "IZTRO_MODERN",
+          "rule": "same starts; worked example counts both 火 and 鈴 forward",
+          "runtimeMatch": "same (start); direction differs",
+          "sources": [
+            {
+              "witness": "IZM",
+              "profile": "IZTRO_MODERN",
+              "locator": "IZM fortune/modern-minor/review-context.txt:2527",
+              "excerpt": "火星在寅宮起子時，鈴星在戌宮起子時，順數至卯時"
+            }
+          ],
+          "note": "Matches the \"luôn đếm thuận\" variant already listed in docs/tuvi/TU_VI_SCHOOL_VARIANTS.md.",
+          "witnessScope": "IZTRO_MODERN"
+        },
+        {
+          "profile": "RUNTIME",
+          "rule": "starts = 全書; direction = T1 (isThuan)",
+          "runtimeMatch": "n/a",
+          "sources": [
+            {
+              "witness": "RT",
+              "profile": "RUNTIME",
+              "locator": "RT engine/tuviRules.mjs:175",
+              "excerpt": "let ht = fixChi(hoaStart + hour - 1), lt = fixChi(linhStart - hour + 1);"
+            }
+          ],
+          "witnessScope": "RUNTIME"
+        }
+      ],
+      "relations": [
+        {
+          "relation": "夾 (火鈴夾命, 敗局)",
+          "definition": "Hỏa and Linh flank 命; example 命寅, 火丑, 鈴卯",
+          "basis": "ATTESTED_EXAMPLE",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI); Qing prints 寅申",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_tongyuan_E.txt:151 (AI)",
+              "excerpt": "火鈴夾命為敗局〔如命安寅宮火星在丑鈴星在卯"
+            },
+            {
+              "witness": "WS3",
+              "profile": "QING_QUANSHU",
+              "locator": "WS3:560",
+              "excerpt": "如命安寅申，火星在丑，铃星在卯"
+            }
+          ],
+          "note": "DERIVED: the example is the 子-hour case of 寅午戌人丑卯方 under the 全書 verse, independent of direction. 申 cannot be flanked by 丑/卯.",
+          "witnessBasis": "INCLUDES_MING_W1_AI"
+        },
+        {
+          "relation": "同度 with 貪狼 (火貪)",
+          "definition": "火星 with 貪狼 廟旺 in one palace",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "Qing",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W2",
+              "profile": "QING_QUANSHU",
+              "locator": "W2:479",
+              "excerpt": "惟貪狼廟旺同度"
+            }
+          ],
+          "note": "combo_13 (Agent A).",
+          "witnessBasis": "NO_MING"
+        },
+        {
+          "relation": "member of 四殺 (clause gloss)",
+          "definition": "四殺 = 羊陀火鈴 in 卷五 notes",
+          "basis": "ATTESTED_GLOSS",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "WS3",
+              "profile": "QING_QUANSHU",
+              "locator": "WS3:302",
+              "excerpt": "四杀羊陀火铃也"
+            }
+          ],
+          "witnessBasis": "NO_MING"
+        }
+      ],
+      "hostPalace": "—",
+      "brightness": "Palace tables vs W2 birth-year triads (wave-2 §B). No runtime mark.",
+      "modifiers": [
+        {
+          "text": "birth-year triads",
+          "sources": [
+            {
+              "witness": "W2",
+              "profile": "QING_QUANSHU",
+              "locator": "W2:480",
+              "excerpt": "寅午戌人宜，申子辰人陷災吝困頓"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        }
+      ],
+      "adverse": [],
+      "exclusions": [],
+      "majorInteractions": [
+        "貪狼",
+        "七殺 (WS1:343 遇火鈴則長其殺威)"
+      ],
+      "schoolVariation": [
+        "direction rule (T1/runtime vs iztro doc vs 全書 silent)",
+        "亥卯未 start (T1 text vs others)"
+      ],
+      "unresolved": [
+        "全書 direction rule not stated anywhere read."
+      ],
+      "wave2": [
+        "docs/knowledge/research/knowledge-wave-2/SUPPORTING_STAR_DOSSIERS.md §火星/鈴星"
+      ]
+    },
+    {
+      "id": "lingxing",
+      "zh": "鈴星",
+      "vi": "Linh Tinh",
+      "runtimeName": "Linh Tinh",
+      "depth": "brief",
+      "kind": "star",
+      "pairWith": "huoxing",
+      "aliases": [],
+      "placement": [
+        {
+          "profile": "QING_QUANSHU",
+          "rule": "start 卯 for 寅午戌, else 戌 (same verse as 火星)",
+          "runtimeMatch": "same (start)",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L74",
+              "excerpt": "寅午戌人丑卯方"
+            }
+          ],
+          "witnessScope": "QING_WS2_ONLY"
+        }
+      ],
+      "relations": [],
+      "hostPalace": "—",
+      "brightness": "W1V 鈴星 table departs from the triad pattern (wave-2). No runtime mark.",
+      "modifiers": [
+        {
+          "text": "birth-year triad",
+          "sources": [
+            {
+              "witness": "W2",
+              "profile": "QING_QUANSHU",
+              "locator": "W2:485",
+              "excerpt": "宜寅午戌人權貴"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        }
+      ],
+      "adverse": [],
+      "exclusions": [],
+      "majorInteractions": [
+        "貪狼 (combo_14)"
+      ],
+      "schoolVariation": [
+        "as 火星"
+      ],
+      "unresolved": [],
+      "wave2": []
+    },
+    {
+      "id": "dijie",
+      "zh": "地劫",
+      "vi": "Địa Kiếp",
+      "runtimeName": "Địa Kiếp",
+      "depth": "full",
+      "kind": "star",
+      "aliases": [
+        {
+          "text": "劫 / 劫空 / 空劫 (pair)",
+          "sources": [
+            {
+              "witness": "WS1",
+              "profile": "QING_QUANSHU",
+              "locator": "WS1:491",
+              "excerpt": "问天空地劫所主若何"
+            }
+          ]
+        },
+        {
+          "text": "劫殺之神 (epithet) — collides with the separate star 劫殺 / Kiếp Sát",
+          "sources": [
+            {
+              "witness": "W2",
+              "profile": "QING_QUANSHU",
+              "locator": "W2:499",
+              "excerpt": "地劫火，乃劫殺之神"
+            }
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "profile": "MING_W1_AI",
+          "rule": "from 亥 = 子 hour, forward",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:61 (AI)",
+              "excerpt": "亥上起子順安劫"
+            }
+          ],
+          "witnessScope": "QUANSHU_MING_AND_QING"
+        },
+        {
+          "profile": "QING_QUANSHU",
+          "rule": "same, with worked examples",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L88",
+              "excerpt": "亥上起子顺安劫"
+            },
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L90",
+              "excerpt": "若丑时生者劫顺在子宫，空逆在戌宫"
+            }
+          ],
+          "witnessScope": "QUANSHU_MING_AND_QING"
+        },
+        {
+          "profile": "T1_TANBIEN",
+          "rule": "Hợi = giờ Tý, thuận",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L306–307 (p.10)",
+              "excerpt": "Bắt đầu từ cung Hợi, kể là giờ Tý, đếm theo chiều thuận đến giờ sinh"
+            }
+          ],
+          "witnessScope": "T1_TANBIEN"
+        }
+      ],
+      "relations": [
+        {
+          "relation": "劫空同宮",
+          "definition": "劫 and 空 in one palace: only 亥 (子 hour) and 巳 (午 hour)",
+          "basis": "ATTESTED_EXAMPLE",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L90",
+              "excerpt": "如子时生者劫空俱在亥宫"
+            },
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:62 (AI)",
+              "excerpt": "如子時生者劫空俱在亥宮"
+            }
+          ],
+          "witnessBasis": "INCLUDES_MING_W1_AI"
+        },
+        {
+          "relation": "劫空夾命 (敗局)",
+          "definition": "劫 and 空 flank 命; example 命亥, 劫子, 空亥 (sic)",
+          "basis": "ATTESTED_EXAMPLE",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing, both print 空在亥",
+          "semanticClarity": "PARTIAL",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_tongyuan_H.txt:18 (AI)",
+              "excerpt": "劫空夾命為敗局〔如安命在亥宮劫在子宮空在亥宮"
+            },
+            {
+              "witness": "WS3",
+              "profile": "QING_QUANSHU",
+              "locator": "WS3:620",
+              "excerpt": "劫在子宫，空在亥宫是也"
+            }
+          ],
+          "note": "NEW: the same work's placement example (WS2 L90; W1 K:62–63) puts 空 at 戌 whenever 劫 is at 子, so the 卷五 example contradicts the 卷二/卷三 verse of the same book; wave 2 had this only as arithmetic against T1. Flank possible only for 命 亥/巳.",
+          "witnessBasis": "INCLUDES_MING_W1_AI"
+        },
+        {
+          "relation": "生逢空 / 半天折翅 (Ming note = 劫空 both in 命)",
+          "definition": "Ming notes read the verse as 劫空 together in 命 (亥 for 子 hour, 巳 for 午 hour)",
+          "basis": "ATTESTED_GLOSS",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI); not in the Qing commentary",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_gusui_G.txt:40 (AI)",
+              "excerpt": "如命在亥子時生人命在巳午時生人是也"
+            },
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_shisi_B.txt:15 (AI)",
+              "excerpt": "劫空俱在命"
+            }
+          ],
+          "note": "The G note's two cases are exactly the two 同宮 cases of the placement verse. WS1:576 reads 生逢天空; WS3:622 reads 生处劫空. Agent A: combo_31.",
+          "witnessBasis": "MING_W1_AI_ONLY"
+        },
+        {
+          "relation": "三夾 member",
+          "definition": "劫空 is one of the three 夾敗 pairs",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_tongyuan_H.txt:27 (AI)",
+              "excerpt": "三夾是劫空火鈴羊陀是也"
+            }
+          ],
+          "witnessBasis": "MING_W1_AI_ONLY"
+        },
+        {
+          "relation": "卯酉 劫空臨 (限)",
+          "definition": "\"卯酉\" undefined: palaces or hours",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "Qing",
+          "semanticClarity": "UNDEFINED",
+          "sources": [
+            {
+              "witness": "W2",
+              "profile": "QING_QUANSHU",
+              "locator": "W2:513",
+              "excerpt": "極居卯酉劫空臨"
+            }
+          ],
+          "note": "DERIVED: under the hour rule 劫 and 空 are never both at 卯/酉; at 卯/酉 hours they stand on the 寅申 axis. The clause cannot be computed until 卯酉 is read.",
+          "witnessBasis": "NO_MING"
+        }
+      ],
+      "hostPalace": "命/身, 財帛/福德 (生來貧賤劫空臨財福之鄉).",
+      "brightness": "No 全書 table (卷五 劫空 heading has none). T1 đắc Dần Thân Tỵ Hợi for both. No runtime mark.",
+      "modifiers": [],
+      "adverse": [
+        {
+          "text": "劫空 in 財福",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_gusui_F.txt:58 (AI)",
+              "excerpt": "生來貧賤劫空臨財福之鄉"
+            }
+          ],
+          "profile": "MING_W1_AI"
+        }
+      ],
+      "exclusions": [
+        {
+          "text": "四殺 does not include 劫空 in the 卷五 notes (they are named beside it)",
+          "sources": [
+            {
+              "witness": "WS3",
+              "profile": "QING_QUANSHU",
+              "locator": "WS3:302",
+              "excerpt": "紫微卯酉劫空四杀多为脱俗之僧"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        }
+      ],
+      "majorInteractions": [
+        "紫微 卯酉 (僧道)",
+        "天機/天梁"
+      ],
+      "schoolVariation": [
+        "T1 Lục Sát includes Không/Kiếp; 全書 四殺 does not."
+      ],
+      "unresolved": [
+        "劫殺 referents (B4D06)."
+      ],
+      "wave2": [
+        "docs/knowledge/research/knowledge-wave-2/SUPPORTING_STAR_DOSSIERS.md §地空/天空 and 地劫"
+      ]
+    },
+    {
+      "id": "tiankong_hour",
+      "zh": "天空 (全書) = 地空 (W2 heading, iztro, T1)",
+      "vi": "Địa Không (runtime position)",
+      "runtimeName": "Địa Không",
+      "depth": "full",
+      "kind": "star",
+      "identityNote": "NEW, clause-level: the 全書 placement verse 天空地劫訣 (W1 K:60–63, AI; WS2 L86–90) places 天空 by birth hour from 亥, counting backward, with worked examples. That is exactly the runtime/T1 Địa Không position (tuviRules.mjs:163; T1 L308–309), and the iztro doc gives the same verse with the name 地空 (IZM 2504). No 全書 witness read places a separate 地空 or a year-based 天空. So, in the 全書 profile, 天空 = the hour star = runtime Địa Không, and is NOT runtime Thiên Không (Thái Tuế + 1). This supersedes the wave-2 statement \"No 全書-family witness here gives a placement rule for 天空, 地劫 or 地空\" (OPERAND_TERMINOLOGY_COLLATION.md §空; dossier §2), which was written before WS2 and the W1 卷三 transcription were read. It does not settle what every bare 空 or 空亡 means.",
+      "aliases": [
+        {
+          "text": "地空 (W2 卷二 entry heading) with 天空 inside the same entry",
+          "sources": [
+            {
+              "witness": "W2",
+              "profile": "QING_QUANSHU",
+              "locator": "W2:505",
+              "excerpt": "地空"
+            },
+            {
+              "witness": "W2",
+              "profile": "QING_QUANSHU",
+              "locator": "W2:506",
+              "excerpt": "限到天空而喪國"
+            },
+            {
+              "witness": "W2",
+              "profile": "QING_QUANSHU",
+              "locator": "W2:511",
+              "excerpt": "天空入限破田莊"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        },
+        {
+          "text": "地空亡 (iztro doc, same verse)",
+          "sources": [
+            {
+              "witness": "IZM",
+              "profile": "IZTRO_MODERN",
+              "locator": "IZM fortune/modern-minor/review-context.txt:2504",
+              "excerpt": "亥上子時順安劫，逆回便是地空亡。"
+            }
+          ],
+          "profile": "IZTRO_MODERN"
+        },
+        {
+          "text": "劫空 / 空劫 / 空 (short)",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:62 (AI)",
+              "excerpt": "劫空俱在亥宮"
+            }
+          ],
+          "profile": "MING_W1_AI"
+        }
+      ],
+      "placement": [
+        {
+          "profile": "MING_W1_AI",
+          "rule": "from 亥 = 子 hour, backward",
+          "runtimeMatch": "same as runtime Địa Không",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:61 (AI)",
+              "excerpt": "逆回便是天空鄉"
+            },
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:62–63 (AI)",
+              "excerpt": "若丑時生者劫順在子宮空逆在戌宮"
+            }
+          ],
+          "witnessScope": "QUANSHU_MING_AND_QING"
+        },
+        {
+          "profile": "QING_QUANSHU",
+          "rule": "same",
+          "runtimeMatch": "same as runtime Địa Không",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L88",
+              "excerpt": "逆向便是天空乡"
+            },
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L90",
+              "excerpt": "空逆在戌宫"
+            }
+          ],
+          "note": "WS2 逆向 vs W1 逆回: wording variant, same rule.",
+          "witnessScope": "QUANSHU_MING_AND_QING"
+        },
+        {
+          "profile": "T1_TANBIEN",
+          "rule": "Địa Không: Hợi = giờ Tý, nghịch",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L308–309 (p.10)",
+              "excerpt": "Bắt đầu từ cung Hợi, kể là giờ Tý, đếm theo chiều nghịch"
+            }
+          ],
+          "witnessScope": "T1_TANBIEN"
+        },
+        {
+          "profile": "RUNTIME",
+          "rule": "diaKhong = fixChi(12 - hour + 1)",
+          "runtimeMatch": "n/a",
+          "sources": [
+            {
+              "witness": "RT",
+              "profile": "RUNTIME",
+              "locator": "RT engine/tuviRules.mjs:163",
+              "excerpt": "let diaKhong = fixChi(12 - hour + 1)"
+            }
+          ],
+          "witnessScope": "RUNTIME"
+        }
+      ],
+      "relations": [
+        {
+          "relation": "限至天空 (both limits)",
+          "definition": "both 大限 and 小限 reach 天空",
+          "basis": "ATTESTED_GLOSS",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI)",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_gusui_G.txt:44 (AI)",
+              "excerpt": "大小二限俱逢天空是也"
+            }
+          ],
+          "note": "Temporal reading → Agent C.",
+          "witnessBasis": "MING_W1_AI_ONLY"
+        },
+        {
+          "relation": "單值天空 in VCD 命",
+          "definition": "命 without a major star, 天空 alone, plus 殺/化忌 in 三合",
+          "basis": "ATTESTED_GLOSS",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI)",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_gusui_G.txt:78 (AI)",
+              "excerpt": "如命宮不見正星單值天空坐守"
+            }
+          ],
+          "note": "Adverse; relevant to combo_63 (Agent A).",
+          "witnessBasis": "MING_W1_AI_ONLY"
+        },
+        {
+          "relation": "畏忌 (for 化科) beside 截路/旬空",
+          "definition": "天空 named as a third item beside 截路空亡 and 旬空",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "Qing",
+          "semanticClarity": "PARTIAL",
+          "sources": [
+            {
+              "witness": "W2",
+              "profile": "QING_QUANSHU",
+              "locator": "W2:536",
+              "excerpt": "但嫌截路空亡、旬空、亦畏忌天空"
+            }
+          ],
+          "note": "Within the 全書 only the hour star carries the name 天空, so the hour star is the likely referent (inference).",
+          "witnessBasis": "NO_MING"
+        }
+      ],
+      "hostPalace": "命 (adverse; 命坐地空定出家 W2:509).",
+      "brightness": "none in 全書; T1 Địa Không đắc Dần Thân Tỵ Hợi; no runtime mark.",
+      "modifiers": [
+        {
+          "text": "element 火 (paired with 地劫)",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:148 (AI)",
+              "excerpt": "天空地劫屬火"
+            }
+          ],
+          "profile": "MING_W1_AI"
+        }
+      ],
+      "adverse": [
+        {
+          "text": "命坐地空",
+          "sources": [
+            {
+              "witness": "W2",
+              "profile": "QING_QUANSHU",
+              "locator": "W2:509",
+              "excerpt": "命坐地空定出家"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        }
+      ],
+      "exclusions": [],
+      "majorInteractions": [
+        "文昌/天相 rescue in the W2 verse"
+      ],
+      "schoolVariation": [
+        "Name: 全書 天空 vs W2/iztro/T1 地空 for the same placement."
+      ],
+      "unresolved": [
+        "Whether V1 p.16 (全書 has Thiên Không + Địa Kiếp, lacks Địa Không) meant the hour star; if it meant the year star, the 全書 verse contradicts it.",
+        "W1 K:61 天空 needs a human check (HW3-B-02)."
+      ],
+      "wave2": [
+        "docs/knowledge/research/knowledge-wave-2/OPERAND_TERMINOLOGY_COLLATION.md §空 (superseded on the placement point)",
+        "docs/knowledge/research/knowledge-wave-2/CODEX_ENGINEERING_HANDOFF.md H-S3"
+      ]
+    },
+    {
+      "id": "tiankong_year",
+      "zh": "天空 (T1/iztro year star)",
+      "vi": "Thiên Không",
+      "runtimeName": "Thiên Không",
+      "depth": "full",
+      "kind": "star",
+      "identityNote": "A different star from the 全書 天空: placed by the birth-year branch + 1. Attested in T1 and the iztro doc; not in any 全書 witness read.",
+      "aliases": [
+        {
+          "text": "V1: also called Không Vong",
+          "sources": [
+            {
+              "witness": "V1",
+              "profile": "V1_DEPENDENT",
+              "locator": "V1 L2348 (p.54)",
+              "excerpt": "Sao Thiên Không con có một tên khác là Không Vong."
+            }
+          ],
+          "profile": "V1_DEPENDENT"
+        }
+      ],
+      "placement": [
+        {
+          "profile": "T1_TANBIEN",
+          "rule": "Thái Tuế + 1",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L525 (p.16)",
+              "excerpt": "An Thiên Không ở cung đằng trước cung đã an Thái Tuế."
+            }
+          ],
+          "witnessScope": "T1_TANBIEN"
+        },
+        {
+          "profile": "IZTRO_MODERN",
+          "rule": "year branch + 1",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "IZM",
+              "profile": "IZTRO_MODERN",
+              "locator": "IZM fortune/modern-minor/review-context.txt:2572",
+              "excerpt": "生年支順數的前一位就是。"
+            }
+          ],
+          "witnessScope": "IZTRO_MODERN"
+        },
+        {
+          "profile": "RUNTIME",
+          "rule": "thaiTuePos + 1",
+          "runtimeMatch": "n/a",
+          "sources": [
+            {
+              "witness": "RT",
+              "profile": "RUNTIME",
+              "locator": "RT engine/tuviRules.mjs:226",
+              "excerpt": "addBad(fixChi(thaiTuePos + 1), \"Thiên Không\")"
+            }
+          ],
+          "note": "DERIVED: always in the same palace as the runtime Thiếu Dương (ring index 1).",
+          "witnessScope": "RUNTIME"
+        }
+      ],
+      "relations": [
+        {
+          "relation": "Tam Không (T1)",
+          "definition": "Mệnh VCD with Tuần/Triệt án ngữ and Thiên Không + Địa Không hội hợp",
+          "basis": "ATTESTED_GLOSS",
+          "sourceBacked": true,
+          "sourceSupport": "T1",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L4445–4446 (p.119)",
+              "excerpt": "Cung Mệnh vô Chính diệu, có Tuần, Triệt án ngữ và Thiên, Địa Không hội"
+            },
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L1761–1762 (p.53)",
+              "excerpt": "Mệnh vô Chính diệu rất cần có Tuần, Triệt án ngữ và Thiên Không"
+            }
+          ],
+          "note": "Both stars are named; formulaV1 counts only Thiên Không (wave-2 combo_63 discrepancy, not new).",
+          "witnessBasis": "NO_MING"
+        },
+        {
+          "relation": "đồng cung with Đào / Hồng",
+          "definition": "Thiên Không with Đào Hoa or Hồng Loan in Mệnh",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "T1",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L1271 (p.40)",
+              "excerpt": "Cung Mệnh có Không, Đào tọa thủ đồng cung"
+            }
+          ],
+          "witnessBasis": "NO_MING"
+        }
+      ],
+      "hostPalace": "Mệnh (T1).",
+      "brightness": "none (T1 §3.22 has no grade).",
+      "modifiers": [],
+      "adverse": [
+        {
+          "text": "Hóa Lộc meeting Kiếp, Không, Thiên Không",
+          "sources": [
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L1280 (p.40)",
+              "excerpt": "Gặp Kiếp, Không, Thiên Không hay Hao"
+            }
+          ],
+          "profile": "T1_TANBIEN"
+        }
+      ],
+      "exclusions": [],
+      "majorInteractions": [],
+      "schoolVariation": [
+        "Absent from the Qing placement chapter (WS2 L5–219) and from the W1 卷三 sections transcribed."
+      ],
+      "unresolved": [
+        "Origin of the year-based 天空 before T1/iztro: not found."
+      ],
+      "wave2": []
+    },
+    {
+      "id": "hualu",
+      "zh": "化祿",
+      "vi": "Hóa Lộc",
+      "runtimeName": "Hóa Lộc",
+      "depth": "full",
+      "kind": "transformation",
+      "aliases": [
+        {
+          "text": "祿 alone (ambiguous with 祿存)",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_tongyuan_E.txt:195 (AI)",
+              "excerpt": "科權祿合富貴雙全"
+            }
+          ],
+          "profile": "MING_W1_AI"
+        }
+      ],
+      "placement": [
+        {
+          "profile": "ALL",
+          "rule": "attaches to the palace of the stem-listed host star; table in TU_HOA_VARIANT_MATRIX",
+          "runtimeMatch": "same mechanism",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:58 (AI)",
+              "excerpt": "如甲生人廉貞化祿破軍化權武曲化科太陽化忌是也"
+            },
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L448–449 (p.14)",
+              "excerpt": "Sinh năm Đinh Mão an Hóa Lộc ở cung đã an Thái Âm"
+            }
+          ],
+          "witnessScope": "see TU_HOA_VARIANT_MATRIX"
+        }
+      ],
+      "relations": [
+        {
+          "relation": "科權祿夾 (夾貴)",
+          "definition": "化科, 化權, 化祿 flank 命; example 命子, 祿亥, 權丑",
+          "basis": "ATTESTED_EXAMPLE",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_tongyuan_H.txt:11 (AI)",
+              "excerpt": "科權祿夾為貴格〔如命安在子宮祿在亥權在丑宮為夾"
+            }
+          ],
+          "witnessBasis": "MING_W1_AI_ONLY"
+        },
+        {
+          "relation": "喜見祿存",
+          "definition": "Hóa Lộc likes meeting 祿存 (relation word 見 not defined further; 雙祿 lines under 祿存)",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing",
+          "semanticClarity": "PARTIAL",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:149 (AI)",
+              "excerpt": "化祿屬土喜見祿存"
+            }
+          ],
+          "witnessBasis": "MING_W1_AI_ONLY"
+        }
+      ],
+      "hostPalace": "身命 and 官祿 best (WS1:423).",
+      "brightness": "No 全書 table; chart phrases only; runtime row untraced. See BRIGHTNESS_PROVENANCE.",
+      "modifiers": [
+        {
+          "text": "福德之神",
+          "sources": [
+            {
+              "witness": "W2",
+              "profile": "QING_QUANSHU",
+              "locator": "W2:521",
+              "excerpt": "化祿星土，為福德之神"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        }
+      ],
+      "adverse": [
+        {
+          "text": "化祿 useless at 子午申酉",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_gusui_F.txt:70 (AI)",
+              "excerpt": "子午申酉宮雖化祿無用"
+            }
+          ],
+          "profile": "MING_W1_AI"
+        },
+        {
+          "text": "化祿 not to be stored in a tomb branch",
+          "sources": [
+            {
+              "witness": "WS1",
+              "profile": "QING_QUANSHU",
+              "locator": "WS1:593",
+              "excerpt": "化禄还为好，休向墓中藏。"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        }
+      ],
+      "exclusions": [],
+      "majorInteractions": [
+        "太陽 (活祿子午位遷移)",
+        "天同 (化祿為善 is a 化氣 word, not the stem Hóa; wave-2 lexical warning)"
+      ],
+      "schoolVariation": [
+        "Element: 全書 土; T1 Mộc đới Thổ (wave-2 TU_HOA E1)."
+      ],
+      "unresolved": [],
+      "wave2": [
+        "docs/knowledge/research/knowledge-wave-2/TU_HOA_RESEARCH.md §E"
+      ]
+    },
+    {
+      "id": "huaquan",
+      "zh": "化權",
+      "vi": "Hóa Quyền",
+      "runtimeName": "Hóa Quyền",
+      "depth": "brief",
+      "kind": "transformation",
+      "aliases": [],
+      "placement": [
+        {
+          "profile": "ALL",
+          "rule": "stem table",
+          "runtimeMatch": "see TU_HOA_VARIANT_MATRIX (辛 T1 variant)",
+          "sources": [],
+          "witnessScope": "see TU_HOA_VARIANT_MATRIX"
+        }
+      ],
+      "relations": [
+        {
+          "relation": "會 巨門/武曲",
+          "definition": "Hóa Quyền likes meeting 巨門 or 武曲",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing",
+          "semanticClarity": "PARTIAL",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:149 (AI)",
+              "excerpt": "化權屬木喜會巨門武曲"
+            }
+          ],
+          "witnessBasis": "MING_W1_AI_ONLY"
+        }
+      ],
+      "hostPalace": "身命.",
+      "brightness": "none in 全書; runtime row untraced.",
+      "modifiers": [],
+      "adverse": [],
+      "exclusions": [],
+      "majorInteractions": [
+        "巨門",
+        "武曲"
+      ],
+      "schoolVariation": [
+        "T1 辛 = Thiên Lương (text layer; HW-09)."
+      ],
+      "unresolved": [],
+      "wave2": []
+    },
+    {
+      "id": "huake",
+      "zh": "化科",
+      "vi": "Hóa Khoa",
+      "runtimeName": "Hóa Khoa",
+      "depth": "brief",
+      "kind": "transformation",
+      "aliases": [],
+      "placement": [
+        {
+          "profile": "ALL",
+          "rule": "stem table",
+          "runtimeMatch": "see TU_HOA_VARIANT_MATRIX (壬, 庚)",
+          "sources": [],
+          "witnessScope": "see TU_HOA_VARIANT_MATRIX"
+        }
+      ],
+      "relations": [
+        {
+          "relation": "會 魁鉞",
+          "definition": "Hóa Khoa likes 魁鉞",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing",
+          "semanticClarity": "PARTIAL",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:152 (AI)",
+              "excerpt": "化科屬水喜會魁鉞"
+            }
+          ],
+          "witnessBasis": "MING_W1_AI_ONLY"
+        },
+        {
+          "relation": "嫌 截路/旬空/天空",
+          "definition": "Hóa Khoa dislikes three kinds of 空",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "Qing",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W2",
+              "profile": "QING_QUANSHU",
+              "locator": "W2:536",
+              "excerpt": "但嫌截路空亡、旬空、亦畏忌天空"
+            }
+          ],
+          "witnessBasis": "NO_MING"
+        }
+      ],
+      "hostPalace": "身命.",
+      "brightness": "none in 全書; runtime row untraced.",
+      "modifiers": [],
+      "adverse": [],
+      "exclusions": [],
+      "majorInteractions": [],
+      "schoolVariation": [
+        "壬 化科 = 天府 (全書) vs 左輔 (T1/iztro/RT); 庚 化科 = 天同 (W1 only)."
+      ],
+      "unresolved": [],
+      "wave2": []
+    },
+    {
+      "id": "huaji",
+      "zh": "化忌",
+      "vi": "Hóa Kỵ",
+      "runtimeName": "Hóa Kỵ",
+      "depth": "full",
+      "kind": "transformation",
+      "aliases": [
+        {
+          "text": "計都星",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:152 (AI)",
+              "excerpt": "化忌屬水即計都星"
+            }
+          ],
+          "profile": "MING_W1_AI"
+        },
+        {
+          "text": "忌 alone = 化忌 or 陀羅 化氣 (clause-dependent)",
+          "sources": [
+            {
+              "witness": "WS1",
+              "profile": "QING_QUANSHU",
+              "locator": "WS1:448",
+              "excerpt": "陀化气曰忌"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        }
+      ],
+      "placement": [
+        {
+          "profile": "ALL",
+          "rule": "stem table",
+          "runtimeMatch": "see TU_HOA_VARIANT_MATRIX (庚 W1 天相)",
+          "sources": [],
+          "witnessScope": "see TU_HOA_VARIANT_MATRIX"
+        }
+      ],
+      "relations": [
+        {
+          "relation": "夾敗 with 化忌 in 命",
+          "definition": "命 has 化忌 and is flanked by one of the three 敗 pairs",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI, 2 reads)",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_shisi_A.txt:31 (AI)",
+              "excerpt": "命嫌化忌又兼此三夾者為之夾敗"
+            }
+          ],
+          "witnessBasis": "MING_W1_AI_ONLY"
+        },
+        {
+          "relation": "同宮 with 權祿 + 羊火鈴空",
+          "definition": "忌 sharing a palace with 權/祿 plus 殺",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "Qing",
+          "semanticClarity": "PARTIAL",
+          "sources": [
+            {
+              "witness": "W2",
+              "profile": "QING_QUANSHU",
+              "locator": "W2:546",
+              "excerpt": "權祿與忌同宮又兼羊火鈴空作事進退"
+            }
+          ],
+          "witnessBasis": "NO_MING"
+        }
+      ],
+      "hostPalace": "—",
+      "brightness": "Conflicting witnesses; runtime all-H row conflicts with T1, V1 and the 全書 chart (卯 得地). See BRIGHTNESS_PROVENANCE.",
+      "modifiers": [],
+      "adverse": [
+        {
+          "text": "日月 in a fallen palace with 化忌",
+          "sources": [
+            {
+              "witness": "W2",
+              "profile": "QING_QUANSHU",
+              "locator": "W2:546",
+              "excerpt": "若日月陷地化忌，主大兇"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        }
+      ],
+      "exclusions": [
+        {
+          "text": "exceptions: 太陽 寅–午, 太陰 酉–子, 天同 戌 for 丁, 巨門 辰 for 辛, 廉貞 亥, 水命人",
+          "sources": [
+            {
+              "witness": "W2",
+              "profile": "QING_QUANSHU",
+              "locator": "W2:546",
+              "excerpt": "若太陽在寅卯辰巳午化忌，太陰在酉戌亥子化忌為福論"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        },
+        {
+          "text": "忌星入廟反為佳",
+          "sources": [
+            {
+              "witness": "W2",
+              "profile": "QING_QUANSHU",
+              "locator": "W2:552",
+              "excerpt": "忌星入廟反為佳"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        }
+      ],
+      "majorInteractions": [
+        "太陽/太陰 (exceptions)",
+        "巨門",
+        "廉貞"
+      ],
+      "schoolVariation": [
+        "T1 đắc at the four tombs; V1 miếu Tý Hợi."
+      ],
+      "unresolved": [
+        "天同 戌 化忌 for 丁 and 巨門 辰 化忌 for 辛 are not computable from any stem table (wave-2 TU_HOA F6/F7)."
+      ],
+      "wave2": [
+        "docs/knowledge/research/knowledge-wave-2/TU_HOA_RESEARCH.md §E2"
+      ]
+    },
+    {
+      "id": "jielu",
+      "zh": "截路空亡",
+      "vi": "Triệt (Triệt Lộ Không Vong)",
+      "runtimeName": "isTriet marker",
+      "depth": "full",
+      "kind": "marker",
+      "aliases": [
+        {
+          "text": "截空 (WS3:7) — same referent not glossed",
+          "sources": [
+            {
+              "witness": "WS3",
+              "profile": "QING_QUANSHU",
+              "locator": "WS3:7",
+              "excerpt": "天空截空最紧"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        },
+        {
+          "text": "傍空 = the second branch of the pair (Ming note)",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_dingju_C.txt:76 (AI)",
+              "excerpt": "傍空在酉"
+            }
+          ],
+          "profile": "MING_W1_AI"
+        }
+      ],
+      "placement": [
+        {
+          "profile": "MING_W1_AI",
+          "rule": "year stem pairs: 甲己 申酉, 乙庚 午未, 丙辛 辰巳, 丁壬 寅卯, 戊癸 子丑",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:72–73 (AI)",
+              "excerpt": "甲[己/巳]申酉宮　乙庚午未宮"
+            }
+          ],
+          "witnessScope": "QUANSHU_MING_AND_QING"
+        },
+        {
+          "profile": "QING_QUANSHU",
+          "rule": "same",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L166",
+              "excerpt": "甲己申酉宫，乙庚午未宫，丙辛辰巳宫，丁壬寅卯宫，戊癸子丑宫。"
+            }
+          ],
+          "witnessScope": "QUANSHU_MING_AND_QING"
+        },
+        {
+          "profile": "T1_TANBIEN",
+          "rule": "same pairs, placed between the two palaces",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L550 (p.17)",
+              "excerpt": "Giáp Kỷ Thân - Dậu Đinh Nhâm Dần - Mão"
+            }
+          ],
+          "witnessScope": "T1_TANBIEN"
+        },
+        {
+          "profile": "RUNTIME",
+          "rule": "trietMap marks both palaces equally",
+          "runtimeMatch": "n/a",
+          "sources": [
+            {
+              "witness": "RT",
+              "profile": "RUNTIME",
+              "locator": "RT engine/tuviRules.mjs:263",
+              "excerpt": "const trietMap = { 0: [9, 10]"
+            }
+          ],
+          "note": "NEW: the runtime Triệt table is attested as the 全書 截路空亡 verse; wave 2 had matched it only by placement against a commentary example.",
+          "witnessScope": "RUNTIME"
+        }
+      ],
+      "relations": [
+        {
+          "relation": "正 / 傍 split",
+          "definition": "for 甲: 正截路空亡 at 申, 傍空 at 酉",
+          "basis": "ATTESTED_GLOSS",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) only",
+          "semanticClarity": "PARTIAL",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_dingju_C.txt:76 (AI)",
+              "excerpt": "假如甲生人正截路空亡在申傍空在酉"
+            }
+          ],
+          "note": "Only the 甲 case is given; for other stems the 正 member is not stated (the verse order would give 午 for 乙庚 and 辰 for 丙辛, but that is inference).",
+          "witnessBasis": "MING_W1_AI_ONLY"
+        },
+        {
+          "relation": "天馬/祿 meeting 截路空亡",
+          "definition": "adverse for 祿馬",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "WS3",
+              "profile": "QING_QUANSHU",
+              "locator": "WS3:601",
+              "excerpt": "忌见杀羊火截路空亡"
+            }
+          ],
+          "witnessBasis": "NO_MING"
+        },
+        {
+          "relation": "T1 án ngữ",
+          "definition": "Triệt \"guards\" both palaces of the pair; brightness reversal for 太陽 etc.",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "T1",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L1098 (p.35)",
+              "excerpt": "Miếu, vượng địa gặp Tuần, Triệt án ngữ bị che lấp ánh sáng"
+            }
+          ],
+          "witnessBasis": "NO_MING"
+        }
+      ],
+      "hostPalace": "both palaces of the pair (runtime, T1).",
+      "brightness": "n/a",
+      "modifiers": [],
+      "adverse": [],
+      "exclusions": [],
+      "majorInteractions": [
+        "太陽/太陰 (T1 reversal rule)"
+      ],
+      "schoolVariation": [
+        "正/傍 distinction (W1) vs equal marking (T1/runtime); wave-2 H-S4."
+      ],
+      "unresolved": [
+        "Whether 截空 (WS3:7) = 截路空亡."
+      ],
+      "wave2": [
+        "docs/knowledge/research/knowledge-wave-2/CODEX_ENGINEERING_HANDOFF.md H-S4"
+      ]
+    },
+    {
+      "id": "xunkong",
+      "zh": "旬中空亡 / 旬空",
+      "vi": "Tuần (Tuần Trung Không Vong)",
+      "runtimeName": "isTuan marker; catalog \"Tuần Không\"",
+      "depth": "full",
+      "kind": "marker",
+      "aliases": [
+        {
+          "text": "旬空",
+          "sources": [
+            {
+              "witness": "WS3",
+              "profile": "QING_QUANSHU",
+              "locator": "WS3:7",
+              "excerpt": "旬空次之"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        }
+      ],
+      "placement": [
+        {
+          "profile": "MING_W1_AI",
+          "rule": "by the decade (旬) of the year pillar: 甲子旬 戌亥 … 甲寅旬 子丑",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:75 (AI)",
+              "excerpt": "甲子旬中空戌亥　甲戌旬中空申酉"
+            }
+          ],
+          "witnessScope": "QUANSHU_MING_AND_QING"
+        },
+        {
+          "profile": "QING_QUANSHU",
+          "rule": "same",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L170",
+              "excerpt": "甲子旬中空戌亥，甲寅旬中空子丑"
+            }
+          ],
+          "witnessScope": "QUANSHU_MING_AND_QING"
+        },
+        {
+          "profile": "RUNTIME",
+          "rule": "two palaces before the decade start",
+          "runtimeMatch": "n/a",
+          "sources": [
+            {
+              "witness": "RT",
+              "profile": "RUNTIME",
+              "locator": "RT engine/tuviRules.mjs:261",
+              "excerpt": "boxes[fixChi(chiStartGiap - 1)].isTuan = true"
+            }
+          ],
+          "note": "NEW: the wave-2 gap \"no 全書 placement text for 旬空\" is closed by K:74–76 and WS2 L168–171.",
+          "witnessScope": "RUNTIME"
+        }
+      ],
+      "relations": [
+        {
+          "relation": "rank among 空",
+          "definition": "旬空 second to 天空 and 截空 for 祿馬",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI) + Qing",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "WS3",
+              "profile": "QING_QUANSHU",
+              "locator": "WS3:7",
+              "excerpt": "看身安命禄马不落空亡天空截空最紧，旬空次之。"
+            }
+          ],
+          "witnessBasis": "NO_MING"
+        }
+      ],
+      "hostPalace": "both palaces of the pair.",
+      "brightness": "n/a",
+      "modifiers": [],
+      "adverse": [],
+      "exclusions": [],
+      "majorInteractions": [],
+      "schoolVariation": [],
+      "unresolved": [],
+      "wave2": []
+    },
+    {
+      "id": "kongwang_class",
+      "zh": "空亡 (class word)",
+      "vi": "Không Vong (class)",
+      "runtimeName": "—",
+      "depth": "operand",
+      "kind": "operand-class",
+      "identityNote": "Not a star. Per-clause mapping only.",
+      "aliases": [],
+      "placement": [],
+      "relations": [
+        {
+          "relation": "class of 天空 / 截空 / 旬空",
+          "definition": "WS3:7 lists three kinds under 空亡",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "Qing + W1",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "WS3",
+              "profile": "QING_QUANSHU",
+              "locator": "WS3:7",
+              "excerpt": "不落空亡天空截空最紧"
+            }
+          ],
+          "note": "That 天空 here is the hour star is an inference (the only placed 天空 in the 全書); no gloss.",
+          "witnessBasis": "NO_MING"
+        },
+        {
+          "relation": "空亡 ≠ 地劫天空 in G:17",
+          "definition": "the same note names 空亡 (of 祿馬) and then 地劫天空 separately",
+          "basis": "ATTESTED_GLOSS",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI)",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_gusui_G.txt:17 (AI)",
+              "excerpt": "如祿馬臨敗絕空亡之地而太歲流年復會地劫天空"
+            }
+          ],
+          "note": "NEW clause-level evidence against a blanket 空亡 = 天空/地空 alias.",
+          "witnessBasis": "MING_W1_AI_ONLY"
+        },
+        {
+          "relation": "馬遇空亡 = 截路空亡",
+          "definition": "see 天馬",
+          "basis": "ATTESTED_GLOSS",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI)",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_dingju_C.txt:76 (AI)",
+              "excerpt": "正截路空亡在申"
+            }
+          ],
+          "witnessBasis": "MING_W1_AI_ONLY"
+        },
+        {
+          "relation": "命坐空亡 (生不逢時)",
+          "definition": "命 sits in 空亡 and meets 廉貞; referent unglossed",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "W1 (AI)",
+          "semanticClarity": "UNDEFINED",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_dingju_C.txt:52 (AI)",
+              "excerpt": "生不逢時〔命坐空亡逢廉貞是也〕"
+            }
+          ],
+          "witnessBasis": "MING_W1_AI_ONLY"
+        }
+      ],
+      "hostPalace": "—",
+      "brightness": "—",
+      "modifiers": [
+        {
+          "text": "五行 空: 金空則鳴, 火空則發 (elemental, not a star)",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_dingju_C.txt:88 (AI)",
+              "excerpt": "金空則鳴火空則發"
+            }
+          ],
+          "profile": "MING_W1_AI"
+        }
+      ],
+      "adverse": [],
+      "exclusions": [],
+      "majorInteractions": [],
+      "schoolVariation": [
+        "V1 glosses 空亡 as Thiên Không + Tuần + Triệt (wave-2 collation)."
+      ],
+      "unresolved": [
+        "命坐空亡 referent."
+      ],
+      "wave2": [
+        "docs/knowledge/research/knowledge-wave-2/OPERAND_TERMINOLOGY_COLLATION.md §空亡"
+      ]
+    },
+    {
+      "id": "tianxing",
+      "zh": "天刑",
+      "vi": "Thiên Hình",
+      "runtimeName": "Thiên Hình",
+      "depth": "brief",
+      "kind": "star",
+      "aliases": [
+        {
+          "text": "刑 (clause-dependent; 刑囚夾印 gloss uses 天刑)",
+          "sources": [
+            {
+              "witness": "WS1",
+              "profile": "QING_QUANSHU",
+              "locator": "WS1:835",
+              "excerpt": "天刑廉贞同临身命主武勇之人"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        }
+      ],
+      "placement": [
+        {
+          "profile": "QING_QUANSHU",
+          "rule": "month: 酉 = month 1, forward",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L109",
+              "excerpt": "天刑星从酉上起正月顺至本生月便安之"
+            }
+          ],
+          "witnessScope": "QING_WS2_ONLY"
+        }
+      ],
+      "relations": [
+        {
+          "relation": "同臨 with 廉貞 (刑囚夾印, 定貴局 gloss)",
+          "definition": "天刑 and 廉貞 together in 身命",
+          "basis": "ATTESTED_GLOSS",
+          "sourceBacked": true,
+          "sourceSupport": "Qing + W1 (AI)",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "WS1",
+              "profile": "QING_QUANSHU",
+              "locator": "WS1:835",
+              "excerpt": "刑囚夹印 天刑廉贞同临身命"
+            }
+          ],
+          "note": "The same print has an incompatible 羊貞夾 gloss (wave-2). Agent A: combo_48.",
+          "witnessBasis": "NO_MING"
+        },
+        {
+          "relation": "太陽 遇天刑",
+          "definition": "太陽 with 天刑 → military",
+          "basis": "ATTESTED_RULE",
+          "sourceBacked": true,
+          "sourceSupport": "Qing",
+          "semanticClarity": "PARTIAL",
+          "sources": [
+            {
+              "witness": "WS1",
+              "profile": "QING_QUANSHU",
+              "locator": "WS1:276",
+              "excerpt": "遇天刑為武"
+            }
+          ],
+          "witnessBasis": "NO_MING"
+        }
+      ],
+      "hostPalace": "身命.",
+      "brightness": "T1 đắc Dần Thân Mão Dậu; no 全書 table; no runtime mark.",
+      "modifiers": [],
+      "adverse": [],
+      "exclusions": [],
+      "majorInteractions": [
+        "廉貞",
+        "太陽"
+      ],
+      "schoolVariation": [],
+      "unresolved": [],
+      "wave2": []
+    },
+    {
+      "id": "dahao",
+      "zh": "大耗",
+      "vi": "Đại Hao",
+      "runtimeName": "Đại Hao",
+      "depth": "brief",
+      "kind": "star",
+      "aliases": [
+        {
+          "text": "天耗 in the WS2 博士 ring verse, at the 大耗 slot",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L100",
+              "excerpt": "天耗伏兵至宫府"
+            }
+          ],
+          "profile": "QING_QUANSHU"
+        }
+      ],
+      "placement": [
+        {
+          "profile": "QING_QUANSHU",
+          "rule": "博士 ring from 祿存, 10th; 陽男陰女 forward",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L102",
+              "excerpt": "阳男阴女顺推轮，阴男阳女逆流行"
+            }
+          ],
+          "witnessScope": "QING_WS2_ONLY"
+        }
+      ],
+      "relations": [],
+      "hostPalace": "—",
+      "brightness": "T1 đắc Dần Thân Mão Dậu (both Hao); no 全書 table.",
+      "modifiers": [
+        {
+          "text": "退祖",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:155 (AI)",
+              "excerpt": "大小耗屬火小耗錢財大耗退祖"
+            }
+          ],
+          "profile": "MING_W1_AI"
+        }
+      ],
+      "adverse": [],
+      "exclusions": [],
+      "majorInteractions": [],
+      "schoolVariation": [],
+      "unresolved": [
+        "耗 in combo_56 (B4D05)."
+      ],
+      "wave2": [
+        "docs/knowledge/research/knowledge-wave-2/OPERAND_TERMINOLOGY_COLLATION.md §耗"
+      ]
+    },
+    {
+      "id": "xiaohao",
+      "zh": "小耗",
+      "vi": "Tiểu Hao",
+      "runtimeName": "Tiểu Hao",
+      "depth": "brief",
+      "kind": "star",
+      "aliases": [],
+      "placement": [
+        {
+          "profile": "QING_QUANSHU",
+          "rule": "博士 ring, 4th",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L100",
+              "excerpt": "小耗将军及奏书"
+            }
+          ],
+          "witnessScope": "QING_WS2_ONLY"
+        }
+      ],
+      "relations": [],
+      "hostPalace": "—",
+      "brightness": "as 大耗",
+      "modifiers": [],
+      "adverse": [],
+      "exclusions": [],
+      "majorInteractions": [],
+      "schoolVariation": [],
+      "unresolved": [],
+      "wave2": []
+    },
+    {
+      "id": "tianshang",
+      "zh": "天傷",
+      "vi": "Thiên Thương",
+      "runtimeName": "Thiên Thương",
+      "depth": "brief",
+      "kind": "star",
+      "aliases": [],
+      "placement": [
+        {
+          "profile": "QING_QUANSHU",
+          "rule": "always in 奴僕",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L96",
+              "excerpt": "天伤安在奴仆宫，天使安在疾厄宫"
+            }
+          ],
+          "witnessScope": "QING_WS2_ONLY (Ming agrees on part: same (verse only))"
+        },
+        {
+          "profile": "MING_W1_AI",
+          "rule": "verse 命前六位是天傷 (the 奴僕 sentence continues on frame 77 L, not transcribed)",
+          "runtimeMatch": "same (verse only)",
+          "sources": [
+            {
+              "witness": "W1",
+              "profile": "MING_W1_AI",
+              "locator": "W1 w1_juan3_K.txt:65 (AI)",
+              "excerpt": "命前六位是天傷　命後六位天使當"
+            }
+          ],
+          "witnessScope": "QUANSHU_MING_AND_QING"
+        }
+      ],
+      "relations": [
+        {
+          "relation": "傷使夾 (of 身 or 歲限)",
+          "definition": "the palace between 天傷 and 天使 is 夾地; example 傷子, 使寅, 歲限丑",
+          "basis": "ATTESTED_EXAMPLE",
+          "sourceBacked": true,
+          "sourceSupport": "Qing",
+          "semanticClarity": "DEFINED",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L96",
+              "excerpt": "身与岁限夹在伤使中间，谓之加夹地"
+            },
+            {
+              "witness": "WS3",
+              "profile": "QING_QUANSHU",
+              "locator": "WS3:107",
+              "excerpt": "如天伤在子，天使在寅，岁限在丑宫，乃并夹也"
+            }
+          ],
+          "note": "DERIVED: 奴僕 = 命+5 and 疾厄 = 命+7 (branches), so they always flank 遷移 (命+6). Natally the 夾地 is always 遷移; a 限 entering 遷移 is 夾. Agent C.",
+          "witnessBasis": "NO_MING"
+        }
+      ],
+      "hostPalace": "奴僕 (fixed).",
+      "brightness": "—",
+      "modifiers": [],
+      "adverse": [],
+      "exclusions": [],
+      "majorInteractions": [],
+      "schoolVariation": [
+        "Âm nam/dương nữ swap is a variant in docs/tuvi/TU_VI_SCHOOL_VARIANTS.md; WS2 states no swap."
+      ],
+      "unresolved": [],
+      "wave2": []
+    },
+    {
+      "id": "tianshi",
+      "zh": "天使",
+      "vi": "Thiên Sứ",
+      "runtimeName": "Thiên Sứ",
+      "depth": "brief",
+      "kind": "star",
+      "aliases": [],
+      "placement": [
+        {
+          "profile": "QING_QUANSHU",
+          "rule": "always in 疾厄",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L96",
+              "excerpt": "天使安在疾厄宫"
+            }
+          ],
+          "witnessScope": "QING_WS2_ONLY"
+        }
+      ],
+      "relations": [],
+      "hostPalace": "疾厄 (fixed).",
+      "brightness": "—",
+      "modifiers": [],
+      "adverse": [],
+      "exclusions": [],
+      "majorInteractions": [],
+      "schoolVariation": [],
+      "unresolved": [],
+      "wave2": []
+    },
+    {
+      "id": "longchi",
+      "zh": "龍池",
+      "vi": "Long Trì",
+      "runtimeName": "Long Trì",
+      "depth": "brief",
+      "kind": "star",
+      "aliases": [],
+      "placement": [
+        {
+          "profile": "QING_QUANSHU",
+          "rule": "year branch: 辰 = 子, forward",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L120",
+              "excerpt": "龙池子顺辰"
+            }
+          ],
+          "witnessScope": "QING_WS2_ONLY"
+        }
+      ],
+      "relations": [],
+      "hostPalace": "—",
+      "brightness": "—",
+      "modifiers": [],
+      "adverse": [],
+      "exclusions": [],
+      "majorInteractions": [],
+      "schoolVariation": [
+        "Used only in formulaV1 QUAN_THAN_AUX (combo_59)."
+      ],
+      "unresolved": [
+        "No 全書 meaning text read."
+      ],
+      "wave2": []
+    },
+    {
+      "id": "fengge",
+      "zh": "鳳閣",
+      "vi": "Phượng Các",
+      "runtimeName": "Phượng Các",
+      "depth": "brief",
+      "kind": "star",
+      "aliases": [],
+      "placement": [
+        {
+          "profile": "QING_QUANSHU",
+          "rule": "year branch: 戌 = 子, backward",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "WS2",
+              "profile": "QING_QUANSHU",
+              "locator": "WS2 L120",
+              "excerpt": "凤阁子戌逆"
+            }
+          ],
+          "witnessScope": "QING_WS2_ONLY"
+        }
+      ],
+      "relations": [],
+      "hostPalace": "—",
+      "brightness": "—",
+      "modifiers": [],
+      "adverse": [],
+      "exclusions": [],
+      "majorInteractions": [],
+      "schoolVariation": [],
+      "unresolved": [],
+      "wave2": []
+    },
+    {
+      "id": "huagai",
+      "zh": "華蓋",
+      "vi": "Hoa Cái",
+      "runtimeName": "Hoa Cái",
+      "depth": "brief",
+      "kind": "star",
+      "identityNote": "Not placed in the Qing placement chapter (WS2 L5–219) nor in the W1 卷三 sections transcribed. 兩重華蓋 is a formation, not this star (wave-2).",
+      "aliases": [],
+      "placement": [
+        {
+          "profile": "IZTRO_MODERN",
+          "rule": "year-branch triad: 申子辰 辰, 巳酉丑 丑, 寅午戌 戌, 亥卯未 未",
+          "runtimeMatch": "same",
+          "sources": [
+            {
+              "witness": "IZM",
+              "profile": "IZTRO_MODERN",
+              "locator": "IZM fortune/modern-minor/review-context.txt:2595",
+              "excerpt": "子辰申年在辰，丑巳酉年在丑"
+            }
+          ],
+          "witnessScope": "IZTRO_MODERN"
+        },
+        {
+          "profile": "RUNTIME",
+          "rule": "same",
+          "runtimeMatch": "n/a",
+          "sources": [
+            {
+              "witness": "RT",
+              "profile": "RUNTIME",
+              "locator": "RT engine/tuviRules.mjs:208",
+              "excerpt": "addGood(hoaCai, \"Hoa Cái\")"
+            }
+          ],
+          "witnessScope": "RUNTIME"
+        }
+      ],
+      "relations": [],
+      "hostPalace": "—",
+      "brightness": "—",
+      "modifiers": [],
+      "adverse": [],
+      "exclusions": [],
+      "majorInteractions": [],
+      "schoolVariation": [],
+      "unresolved": [
+        "combo_51 operand has no 全書 star."
+      ],
+      "wave2": []
+    },
+    {
+      "id": "jiesha",
+      "zh": "劫殺",
+      "vi": "Kiếp Sát",
+      "runtimeName": "Kiếp Sát",
+      "depth": "brief",
+      "kind": "star",
+      "identityNote": "Keep apart from 地劫 (whose W2 epithet is 劫殺之神). Runtime/T1 natal star; the iztro doc has 劫煞 only as a flowing-year (將前) spirit.",
+      "aliases": [],
+      "placement": [
+        {
+          "profile": "RUNTIME",
+          "rule": "year-branch triad: 寅午戌 亥, 申子辰 巳, 巳酉丑 寅, 亥卯未 申",
+          "runtimeMatch": "n/a",
+          "sources": [
+            {
+              "witness": "RT",
+              "profile": "RUNTIME",
+              "locator": "RT engine/tuviRules.mjs:244",
+              "excerpt": "addBad(kiepSat, \"Kiếp Sát\")"
+            }
+          ],
+          "witnessScope": "RUNTIME"
+        }
+      ],
+      "relations": [],
+      "hostPalace": "—",
+      "brightness": "—",
+      "modifiers": [
+        {
+          "text": "T1: like Địa Kiếp, \"Địa Kiếp thứ hai\"",
+          "sources": [
+            {
+              "witness": "T1",
+              "profile": "T1_TANBIEN",
+              "locator": "T1 L1495 (p.46)",
+              "excerpt": "gọi là Địa Kiếp thứ hai."
+            }
+          ],
+          "profile": "T1_TANBIEN"
+        }
+      ],
+      "adverse": [],
+      "exclusions": [],
+      "majorInteractions": [],
+      "schoolVariation": [],
+      "unresolved": [
+        "WS1 擎羊逢劫殺 / 运限逢劫杀 referents (B4D06)."
+      ],
+      "wave2": []
+    }
+  ]
+}

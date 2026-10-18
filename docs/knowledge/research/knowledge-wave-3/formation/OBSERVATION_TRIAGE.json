@@ -1,0 +1,2817 @@
+{
+ "meta": {
+  "packet": "knowledge-wave-3 / Track A (formation)",
+  "baseline": "origin/main 788c4cb",
+  "status": "research only; no runtime authorization; expertVerified never set",
+  "locatorConventions": {
+   "WSn:line": "Wikisource Qing 全書 juan n line",
+   "W1 X:line": "knowledge-wave-2/w1-transcriptions/w1_*_X.txt line (AI read)",
+   "W1 X fNN R/L col c": "frame locator as recorded in wave-2 w1CommentaryEvidence (AI read)",
+   "T1 p.": "Tân Biên page",
+   "V1 p.": "Vũ Tài Lục page"
+  },
+  "evidenceClassSemantics": {
+   "title": "contract class of the catalog title against the witnesses (a name match is not a formula match)",
+   "runtimePredicate": "contract class of what the current default formulaV1 predicate (or, if DISABLED, the catalog condition) corresponds to: EXACT_NAMED = equals a configuration a witness defines under this name; SOURCE_VARIANT = equals one witness/profile while others differ; MODERN_CONVENTION_ONLY = only a modern profile; PARTIAL_CONDITION = covers part of a defined configuration; RELATED_DIFFERENT_SEMANTICS = a configuration attested under another name; NOT_FOUND / UNRESOLVED = disabled or undecidable"
+  },
+  "enumerations": {
+   "sourceSupport": [
+    "QING_AND_MING_AI_DEFINED",
+    "QING_DEFINED_MING_LINE",
+    "MING_AI_DEFINITION_QING_LINE_ONLY",
+    "QING_ONLY",
+    "QING_LINE_ONLY",
+    "RELATED_LINES_ONLY",
+    "VIETNAMESE_ONLY",
+    "NONE"
+   ],
+   "semanticClarity": [
+    "DEFINED",
+    "PARTLY_DEFINED",
+    "AMBIGUOUS",
+    "CONTRADICTORY",
+    "UNDEFINED"
+   ],
+   "predicateSpecPossible": [
+    "YES_SOURCE_SCOPED",
+    "PARTIAL",
+    "NO"
+   ]
+  },
+  "source": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md (167 bullets, ids in file order)",
+  "categories": [
+   "SOURCE_CONFIRMS_RUNTIME",
+   "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "RUNTIME_DEVIATES_FROM_ALL_SOURCES",
+   "CATALOG_TEXT_ONLY",
+   "STRUCTURAL",
+   "DUPLICATE_OF",
+   "ALREADY_HANDLED_BY_PR86",
+   "NEEDS_HUMAN_READING",
+   "UNRESOLVED"
+  ],
+  "categoryDefinitions": {
+   "SOURCE_CONFIRMS_RUNTIME": "the source evidence agrees with the runtime on the point raised",
+   "SOURCE_VARIANT_PROFILE_DIFFERENCE": "the runtime follows one witness or profile (T1, modern span) and another differs, or T1 was not checked; not a defect of the runtime profile as such",
+   "RUNTIME_DEVIATES_FROM_ALL_SOURCES": "no checked witness supports the runtime on this point, or the runtime omits a condition that its own cited profile states",
+   "CATALOG_TEXT_ONLY": "text, labels or metadata in combinations.json or formulaV1 (sourceRef, identityStatus, limitation) with no effect on which charts a formulaV1 predicate matches",
+   "STRUCTURAL": "derived from star-placement arithmetic",
+   "DUPLICATE_OF": "same point as another observation",
+   "ALREADY_HANDLED_BY_PR86": "verified or fixed by PR #86",
+   "NEEDS_HUMAN_READING": "resolution depends on a reading of a print or page",
+   "UNRESOLVED": "semantic question the sources leave open"
+  },
+  "flags": {
+   "UNSATISFIABLE_DEFAULT": "the formulaV1 default predicate matches no valid chart; set on the observation that concerns that predicate, independent of category"
+  },
+  "priorities": {
+   "P1": "changes which charts an executable formulaV1 default or ACTIVE predicate matches, if acted on",
+   "P2": "catalog text/labels, non-default variants, grades/modifiers, or DISABLED/INTERNAL formations",
+   "P3": "informational: agreements, invariants, naming"
+  },
+  "duplicates": "none found at observation level; overlaps listed separately"
+ },
+ "counts": {
+  "total": 167,
+  "byCategory": {
+   "RUNTIME_DEVIATES_FROM_ALL_SOURCES": 17,
+   "SOURCE_CONFIRMS_RUNTIME": 10,
+   "STRUCTURAL": 14,
+   "SOURCE_VARIANT_PROFILE_DIFFERENCE": 80,
+   "CATALOG_TEXT_ONLY": 33,
+   "ALREADY_HANDLED_BY_PR86": 4,
+   "NEEDS_HUMAN_READING": 4,
+   "UNRESOLVED": 5
+  },
+  "byPriority": {
+   "P1": 58,
+   "P3": 24,
+   "P2": 85
+  },
+  "byCategoryPriority": {
+   "RUNTIME_DEVIATES_FROM_ALL_SOURCES|P1": 5,
+   "SOURCE_CONFIRMS_RUNTIME|P3": 5,
+   "STRUCTURAL|P3": 7,
+   "SOURCE_VARIANT_PROFILE_DIFFERENCE|P2": 33,
+   "SOURCE_VARIANT_PROFILE_DIFFERENCE|P1": 45,
+   "CATALOG_TEXT_ONLY|P2": 27,
+   "ALREADY_HANDLED_BY_PR86|P3": 4,
+   "NEEDS_HUMAN_READING|P2": 2,
+   "CATALOG_TEXT_ONLY|P3": 6,
+   "RUNTIME_DEVIATES_FROM_ALL_SOURCES|P2": 12,
+   "STRUCTURAL|P2": 5,
+   "SOURCE_CONFIRMS_RUNTIME|P2": 4,
+   "UNRESOLVED|P2": 2,
+   "NEEDS_HUMAN_READING|P1": 2,
+   "STRUCTURAL|P1": 2,
+   "SOURCE_VARIANT_PROFILE_DIFFERENCE|P3": 2,
+   "SOURCE_CONFIRMS_RUNTIME|P1": 1,
+   "UNRESOLVED|P1": 3
+  },
+  "byKind": {
+   "MISSING_EXCLUSION": 9,
+   "GRADE_AS_NOTE": 1,
+   "INVARIANT": 12,
+   "IDENTITY": 16,
+   "MISSING_CONDITION": 17,
+   "MISSING_GRADE_OR_MODIFIER": 13,
+   "POLARITY": 3,
+   "CONDITION_CONFLICT": 29,
+   "MISSING_VARIANT": 9,
+   "OPERAND": 20,
+   "PROFILE_LABEL": 2,
+   "READING": 4,
+   "TEXT_CLAIM": 2,
+   "INAPPLICABLE": 1,
+   "DIRECTION": 1,
+   "RECORD_STATE": 1,
+   "NAME": 7,
+   "CROSS_FORMATION": 1,
+   "SCOPE": 1,
+   "MODERN_ALTERNATIVE": 1,
+   "NON_RESCUE": 1,
+   "RELATION": 8,
+   "STEM_REACH": 1,
+   "UNREACHABLE": 2,
+   "BRIGHTNESS": 2,
+   "QUANTIFIER": 1,
+   "TEXT": 2
+  },
+  "duplicates": 0
+ },
+ "overlaps": [
+  {
+   "a": "combo_22-o2",
+   "b": "combo_48-o1",
+   "why": "same 刑 gloss evidence (WS1:835), different catalog entries"
+  },
+  {
+   "a": "combo_53-o1",
+   "b": "combo_25-o1",
+   "why": "same source rule (祿逢沖破), two catalog entries with different unsupported conditions"
+  },
+  {
+   "a": "combo_52-o1",
+   "b": "combo_17-o1",
+   "why": "same verse 兩重天祿天馬 bears on both"
+  },
+  {
+   "a": "combo_13-o1",
+   "b": "combo_14-o1",
+   "why": "same soleMajor mechanism in the 108s profile"
+  },
+  {
+   "a": "combo_09-o2",
+   "b": "combo_10-o1",
+   "why": "same pattern: tan-bien label but Quan Lộc omitted"
+  },
+  {
+   "a": "combo_04-o3",
+   "b": "combo_58-o1",
+   "why": "both overlap PR #86 structural verification"
+  }
+ ],
+ "entries": [
+  {
+   "id": "combo_01-o1",
+   "formation": "combo_01",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:11",
+   "wave2Text": "The source sets an exclusion, 無殺湊 (no sát), in WS3:304 and T1 p.57. Neither runtime layer models it.",
+   "category": "RUNTIME_DEVIATES_FROM_ALL_SOURCES",
+   "kind": "MISSING_EXCLUSION",
+   "priority": "P1",
+   "disposition": "The cited tan-bien profile itself states vô Sát (T1 p.57), as do WS3:304 and W1. Add only after the 殺 operand set is fixed (Agent B).",
+   "evidence": [
+    "WS3:304",
+    "T1 p.57",
+    "W1 F f42 R"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_01-o2",
+   "formation": "combo_01",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:12",
+   "wave2Text": "The Giáp-year (六甲) condition is only a grade note in formulaV1. It is not a predicate.",
+   "category": "SOURCE_CONFIRMS_RUNTIME",
+   "kind": "GRADE_AS_NOTE",
+   "priority": "P3",
+   "disposition": "Every witness words 甲 as who enjoys the fortune (享福); keeping it as a grade note is consistent.",
+   "evidence": [
+    "WS3:304",
+    "T1 p.57",
+    "W1 F f42 R"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_01-o3",
+   "formation": "combo_01",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:13",
+   "wave2Text": "Derived: the Dần/Thân branch list repeats an invariant. Tử and Phủ share a palace only at Dần/Thân.",
+   "category": "STRUCTURAL",
+   "kind": "INVARIANT",
+   "priority": "P3",
+   "disposition": "Confirmed: Tử+Phủ share a palace only at Dần/Thân.",
+   "evidence": [
+    "counts.mjs geometry"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_02-o1",
+   "formation": "combo_02",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:19",
+   "wave2Text": "The Qing lines tie Tử Phủ Vũ to Tài/Điền and require Quyền + Lộc. The runtime has no Hóa requirement and anchors on Mệnh.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "IDENTITY",
+   "priority": "P2",
+   "disposition": "Runtime is self-labelled modern-structural; the Qing line is a different configuration (Tài/Điền + Quyền Lộc).",
+   "evidence": [
+    "WS3:307, 661"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_02-o2",
+   "formation": "combo_02",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:20",
+   "wave2Text": "No brightness condition in the runtime; T1 §17.4 requires miếu/vượng/đắc.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_CONDITION",
+   "priority": "P2",
+   "disposition": "T1 §17.4 brightness belongs to a star-group description, not a cách.",
+   "evidence": [
+    "T1 p.227"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_02-o3",
+   "formation": "combo_02",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:21",
+   "wave2Text": "No witness defines a four-star cách with Thiên Tướng.",
+   "category": "SOURCE_CONFIRMS_RUNTIME",
+   "kind": "IDENTITY",
+   "priority": "P3",
+   "disposition": "Agrees with the runtime limitation text (not a verified classical formula).",
+   "evidence": [
+    "formulaV1 row 2"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_03-o1",
+   "formation": "combo_03",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:27",
+   "wave2Text": "WS3:369 note limits it to Mệnh at Dần/Thân. The runtime has no branch condition. Derived from the star placement rules: the full four-star tam hợp also occurs with Mệnh at Tý, Ngọ, Thìn or Tuất (Tử Sửu gives Thân–Tý–Thìn; Tử Mão gives Dần–Ngọ–Tuất). Those Mệnh positions match the runtime but are outside the note.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_CONDITION",
+   "priority": "P1",
+   "disposition": "Ming (AI) and Qing restrict to Dần/Thân (方論/訣云寅申); T1 p.76 and the modern profile do not. Profile choice; hard-vs-soft reading open (HW3-A-09).",
+   "evidence": [
+    "WS3:369 note",
+    "W1 F f44 R",
+    "T1 p.76"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_03-o2",
+   "formation": "combo_03",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:28",
+   "wave2Text": "The note's grading (加吉不論; 凶殺空劫化忌 = 下格) is not modelled.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_GRADE_OR_MODIFIER",
+   "priority": "P2",
+   "disposition": "Grading attested in W1 and Qing; not in T1 p.76.",
+   "evidence": [
+    "WS3:369",
+    "W1 F f44 R"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_04-o1",
+   "formation": "combo_04",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:34",
+   "wave2Text": "W2:376 requires 入廟; the runtime has no brightness condition.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_CONDITION",
+   "priority": "P2",
+   "disposition": "入廟 is in one Qing verse (W2:376) for the heroic reading; the runtime is a structural recognizer.",
+   "evidence": [
+    "W2:376"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_04-o2",
+   "formation": "combo_04",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:35",
+   "wave2Text": "The runtime treats the group as a favourable formation. W2:145 uses 三方殺破狼 as an adverse factor in a limit context.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "POLARITY",
+   "priority": "P2",
+   "disposition": "formulaV1 grade note already says not a quý cách; only the catalog type cat_cach frames it as favourable. W1 commentaries treat Sát+Phá as adverse unless controlled.",
+   "evidence": [
+    "combinations.json type",
+    "W1 C f56 R col 4"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_04-o3",
+   "formation": "combo_04",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:36",
+   "wave2Text": "Derived (also in PR83): the three-star condition is redundant.",
+   "category": "ALREADY_HANDLED_BY_PR86",
+   "kind": "INVARIANT",
+   "priority": "P3",
+   "disposition": "PR #86 verified the redundancy (true in 36/144 cells, reproduced by counts.mjs).",
+   "evidence": [
+    "FORMATION_REMEDIATION.md"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_05-o1",
+   "formation": "combo_05",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:42",
+   "wave2Text": "combinations.json gives Sun at Tỵ/Ngọ and Moon at Dậu/Tý for Sửu/Mùi. For Mệnh Mùi, WS3:396 has Sun Mão and Moon Hợi, which the catalog does not list.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P2",
+   "disposition": "Catalog pairs: only Tỵ/Dậu is reachable (Sun+Moon index sum ≡ 2); Ngọ/Tý, Ngọ/Dậu, Tỵ/Tý never occur. Catalog also lacks the Mùi+Mão/Hợi line.",
+   "evidence": [
+    "counts.mjs",
+    "WS3:395–396"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_05-o2",
+   "formation": "combo_05",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:43",
+   "wave2Text": "The formulaV1 editorial pair (Sửu + Tỵ/Dậu; Mùi + Mão/Hợi) matches WS3:395–396 exactly for Mệnh. It is labelled an unauthenticated emendation, but a primary Qing transcription line supports it. The lines are unnamed, so the identity link is interpretive.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "IDENTITY",
+   "priority": "P1",
+   "disposition": "Sửu+Tỵ/Dậu now has a named Ming root (W1 F f43 L, AI), so the \"unauthenticated emendation\" label is outdated for Sửu. W1 F f44 R assigns Mùi+Mão/Hợi to 明珠出海, not 並明; T1 p.71 puts it under 並明. Keep both as profile-labelled readings.",
+   "evidence": [
+    "W1 F f43 L col 7",
+    "W1 F f44 R col 1",
+    "T1 p.71"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_05-o3",
+   "formation": "combo_05",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:44",
+   "wave2Text": "formulaV1 also accepts Quan Lộc. Only T1 states that; WS3:395–396 say 命/安命.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_CONDITION",
+   "priority": "P1",
+   "disposition": "Quan Lộc alternative is T1-only; consistent with the editorial T1 profile label.",
+   "evidence": [
+    "T1 §19.2.15"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_06-o1",
+   "formation": "combo_06",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:50",
+   "wave2Text": "The formulaV1 default profile (Moon at Tý in Mệnh/Quan) follows T1. WS1:824 places 月生滄海 in 田宅, and V1 p.142 agrees.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "IDENTITY",
+   "priority": "P1",
+   "disposition": "Default follows T1 (Moon Tý, Mệnh/Quan). WS1:824 and V1 put 月生滄海 in Điền Trạch.",
+   "evidence": [
+    "WS1:824",
+    "V1 p.142",
+    "T1 §19.2.12–13"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_06-o2",
+   "formation": "combo_06",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:51",
+   "wave2Text": "WS1 lists 明珠出海 (833) and 月生滄海 (824) as two distinct 貴局. Equating them, as T1 §19.2.12 does and the formulaV1 default follows, has no Qing support.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "IDENTITY",
+   "priority": "P1",
+   "disposition": "W1 F f44 R (AI) defines 明珠出海 = Mệnh Mùi + Nhật Mão + Nguyệt Hợi, matching b3-legacy and WS3:396 (V1, dependent, concurs). T1 merges two distinct 貴局.",
+   "evidence": [
+    "W1 F f44 R col 1",
+    "WS1:824, 833"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_06-o3",
+   "formation": "combo_06",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:52",
+   "wave2Text": "Derived: with Sun at Mão and Moon at Hợi, Tử Vi is at Ngọ and Mùi has no major star. The catalog's 'vô chính diệu' is implied, not an extra condition.",
+   "category": "STRUCTURAL",
+   "kind": "INVARIANT",
+   "priority": "P3",
+   "disposition": "Confirmed: Mùi is necessarily empty in that configuration.",
+   "evidence": [
+    "counts.mjs geometry"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_07-o1",
+   "formation": "combo_07",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:58",
+   "wave2Text": "WS3:493 and 496 state Dần/Thân explicitly. formulaV1 drops the branch and relies on the invariant. The result is equivalent, but the source states the branch.",
+   "category": "SOURCE_CONFIRMS_RUNTIME",
+   "kind": "INVARIANT",
+   "priority": "P3",
+   "disposition": "Equivalent: Cự+Nhật share a palace only at Dần/Thân.",
+   "evidence": [
+    "counts.mjs geometry"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_07-o2",
+   "formation": "combo_07",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:59",
+   "wave2Text": "WS3:492 and 494 attest a variant where Mệnh is opposite Cự Nhật (立命申 / 立命寅). Neither runtime layer models it.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_VARIANT",
+   "priority": "P2",
+   "disposition": "Opposite-palace variants attested in Qing and W1 (Tỵ Nhật + Hợi Cự top); not in the runtime.",
+   "evidence": [
+    "WS3:492–499",
+    "W1 F f43 R col 9"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_08-o1",
+   "formation": "combo_08",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:65",
+   "wave2Text": "The Mão branch comes from no witness. T1 p.94 gives the Tý/Ngọ axis.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P1",
+   "disposition": "Mão comes from the modern profile only; T1 p.94 defines the Tý/Ngọ axis; the Qing verse gives no palace.",
+   "evidence": [
+    "T1 p.94",
+    "WS3:349"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_08-o2",
+   "formation": "combo_08",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:66",
+   "wave2Text": "The runtime requires all four stars inside Mệnh. The sources say 會 (meet), and T1 uses xung chiếu.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P1",
+   "disposition": "All-in-palace is modern; 會 / T1 sitting+opposite differ.",
+   "evidence": [
+    "WS3:349",
+    "T1 p.94"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_08-o3",
+   "formation": "combo_08",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:67",
+   "wave2Text": "The catalog's required_stars lists Lộc Tồn only. formulaV1 accepts either Lộc.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "OPERAND",
+   "priority": "P2",
+   "disposition": "Catalog Lộc Tồn only (W2:388 names Lộc Tồn); formulaV1 either Lộc.",
+   "evidence": [
+    "W2:388"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_09-o1",
+   "formation": "combo_09",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:73",
+   "wave2Text": "The night-birth and 子生人 condition (WS3:390 note) is not modelled.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_CONDITION",
+   "priority": "P1",
+   "disposition": "夜生人合局 is definitional in W1 一十四等訣 (two AI reads) and WS3:390; T1 omits it.",
+   "evidence": [
+    "W1 frame 62 L",
+    "WS3:390"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_09-o2",
+   "formation": "combo_09",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:74",
+   "wave2Text": "formulaV1 profile is labelled tan-bien but omits T1's Quan Lộc alternative. The Mệnh-only predicate agrees with WS1:823.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "PROFILE_LABEL",
+   "priority": "P1",
+   "disposition": "Mệnh-only agrees with WS1:823 but not with the cited T1 profile (Quan Lộc).",
+   "evidence": [
+    "WS1:823",
+    "T1 §19.2.11"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_10-o1",
+   "formation": "combo_10",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:80",
+   "wave2Text": "WS1:822 and T1 §19.2.10 both extend it to Quan Lộc. The runtime is Mệnh-only.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_CONDITION",
+   "priority": "P1",
+   "disposition": "Quan Lộc is T1 and WS1:822 (日出扶桑, a separate entry); W1 日照雷門 commentary is Mệnh only. Runtime omits Quan despite the tan-bien label.",
+   "evidence": [
+    "WS1:822",
+    "T1 §19.2.10",
+    "W1 F f44 L"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_10-o2",
+   "formation": "combo_10",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:81",
+   "wave2Text": "The day-birth condition (WS3:377) is not modelled.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_CONDITION",
+   "priority": "P1",
+   "disposition": "Day birth: W1 一十四等訣 (two reads) and WS3:377; not T1.",
+   "evidence": [
+    "W1 frame 62 R",
+    "WS3:377"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_10-o3",
+   "formation": "combo_10",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:82",
+   "wave2Text": "WS3:377 also lists Thìn (and Tý). The runtime is Mão only.",
+   "category": "NEEDS_HUMAN_READING",
+   "kind": "READING",
+   "priority": "P2",
+   "disposition": "W1 F f44 L supports Mão only; WS3:377 子 conflicts with 陷子. Needs printed check of WS3:377.",
+   "evidence": [
+    "WS3:375, 377",
+    "HW-05"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_11-o1",
+   "formation": "combo_11",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:88",
+   "wave2Text": "formulaV1 drops Tý/Ngọ. WS3:513 (note included) and W2:357 include them in 七殺朝斗; the catalog keeps them.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P1",
+   "disposition": "All Chinese witnesses include Tý/Ngọ in 七殺朝斗; T1 names Tý/Ngọ ngưỡng đẩu. formulaV1 follows T1 naming.",
+   "evidence": [
+    "WS3:513",
+    "W2:357",
+    "W1 F f41 L",
+    "W1 G f49 R"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_11-o2",
+   "formation": "combo_11",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:89",
+   "wave2Text": "Derived: the Tử–Phủ opposite clause is redundant. Thất Sát always faces Thiên Phủ, and at Dần/Thân Thiên Phủ always shares with Tử Vi.",
+   "category": "STRUCTURAL",
+   "kind": "INVARIANT",
+   "priority": "P3",
+   "disposition": "Confirmed redundant at Dần/Thân.",
+   "evidence": [
+    "counts.mjs geometry"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_11-o3",
+   "formation": "combo_11",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:90",
+   "wave2Text": "The Quan Lộc alternative is T1-only.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P1",
+   "disposition": "Quan Lộc is T1-only and W1 G f49 R explicitly excludes 遷移/官祿 (AI).",
+   "evidence": [
+    "W1 G f49 R col 1"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_12-o1",
+   "formation": "combo_12",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:96",
+   "wave2Text": "The WS3:461 note ranks Thìn/Tuất (an opposite pair) above Sửu/Mùi. The catalog formula and the formulaV1 default profile cover Sửu/Mùi only; the 108s profile covers Thìn/Tuất only with Vũ seated.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P1",
+   "disposition": "W1 holds both readings (F f41 R same palace 丑未; G f50 L tombs incl. 辰戌); Qing ranks 辰戌 first; T1 Sửu/Mùi. Each runtime profile matches one reading.",
+   "evidence": [
+    "WS3:461",
+    "W1 F f41 R",
+    "W1 G f50 L"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_12-o2",
+   "formation": "combo_12",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:97",
+   "wave2Text": "The note's 守照 also allows Tham seated with Vũ aspecting at Thìn/Tuất. formulaV1's 108s profile requires Vũ in Mệnh.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_VARIANT",
+   "priority": "P2",
+   "disposition": "守照 with Tham seated at Thìn/Tuất not covered by either profile.",
+   "evidence": [
+    "WS3:461 note"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_12-o3",
+   "formation": "combo_12",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:98",
+   "wave2Text": "The late-blooming (after 30) and adverse body-palace lines are not modelled.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "TEXT_CLAIM",
+   "priority": "P3",
+   "disposition": "Late-blooming and body-palace lines are interpretation text, not predicate conditions.",
+   "evidence": [
+    "WS3:461, 464"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_13-o1",
+   "formation": "combo_13",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:104",
+   "wave2Text": "The formulaV1 soleMajor Tham clause excludes the Qing-attested pairs Tham+Tử at Mão/Dậu (W2:274) and Tham+Vũ at Sửu/Mùi with Hỏa (W2:278).",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P1",
+   "disposition": "soleMajor excludes Qing pairs (Tử+Tham Mão/Dậu; Vũ+Tham Sửu/Mùi with Hỏa) and T1 Tứ Mộ Sửu/Mùi cases; W1 ranks tombs then Mão.",
+   "evidence": [
+    "W2:274, 278",
+    "W1 F f43 R",
+    "T1"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_13-o2",
+   "formation": "combo_13",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:105",
+   "wave2Text": "WS1:665 attests 三合 aspect (火貴格). formulaV1 models only the opposite palace; the catalog says hội chiếu without brightness.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_VARIANT",
+   "priority": "P2",
+   "disposition": "火貴格 tam hợp form (WS1:665; W1 frame 64 R two reads) not modelled.",
+   "evidence": [
+    "WS1:665"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_13-o3",
+   "formation": "combo_13",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:106",
+   "wave2Text": "The 'both 廟旺' requirement (WS1:837) is not in formulaV1. The catalog puts đắc địa on Hỏa only.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_CONDITION",
+   "priority": "P1",
+   "disposition": "Both 廟旺 (WS1:837; W1 frame 72 R).",
+   "evidence": [
+    "WS1:837"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_13-o4",
+   "formation": "combo_13",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:107",
+   "wave2Text": "The no-凶殺 condition (WS1:667) is not modelled.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_EXCLUSION",
+   "priority": "P1",
+   "disposition": "No 凶殺 (WS1:667) / 加羊陀劫空不是 (W1 F f43 R). T1 status not checked.",
+   "evidence": [
+    "WS1:667",
+    "W1 F f43 R"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_14-o1",
+   "formation": "combo_14",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:113",
+   "wave2Text": "formulaV1's soleMajor Tham clause excludes the Tham+Vũ combination that W2:485 names as favourable.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P1",
+   "disposition": "soleMajor excludes Tham+Vũ named by W2:485.",
+   "evidence": [
+    "W2:485"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_14-o2",
+   "formation": "combo_14",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:114",
+   "wave2Text": "There is no branch preference in the runtime; the WS3:455 note prefers Thìn/Tuất, then Sửu/Mùi.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_GRADE_OR_MODIFIER",
+   "priority": "P2",
+   "disposition": "Branch preference is a grade; W1 adds 子 and ranks 子辰 best.",
+   "evidence": [
+    "WS3:455",
+    "W1 F f42 L"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_14-o3",
+   "formation": "combo_14",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:115",
+   "wave2Text": "Brightness on Linh (入廟) is not modelled in formulaV1.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_CONDITION",
+   "priority": "P2",
+   "disposition": "Linh 入廟 depends on the Linh brightness table (Agent B).",
+   "evidence": [
+    "W2:485"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_15-o1",
+   "formation": "combo_15",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:121",
+   "wave2Text": "The formulaV1 grade rule restricts the upgrade to Tý. No witness does; WS3:495 grades by year stem, not branch.",
+   "category": "RUNTIME_DEVIATES_FROM_ALL_SOURCES",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P2",
+   "disposition": "Grade rule restricts to Tý; no witness does.",
+   "evidence": [
+    "WS3:495",
+    "W1 G f50 R"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_15-o2",
+   "formation": "combo_15",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:122",
+   "wave2Text": "The grade rule omits Hóa Khoa, which WS1:663, WS3:495 and W2:292 all name.",
+   "category": "RUNTIME_DEVIATES_FROM_ALL_SOURCES",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P2",
+   "disposition": "Grade rule omits Hóa Khoa, named by every witness including W1.",
+   "evidence": [
+    "WS1:663",
+    "WS3:495",
+    "W2:292",
+    "W1 G f50 R"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_15-o3",
+   "formation": "combo_15",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:123",
+   "wave2Text": "The grade rule requires the transformation in the Mệnh palace. WS1:663 says 三方.",
+   "category": "RUNTIME_DEVIATES_FROM_ALL_SOURCES",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P2",
+   "disposition": "Grade rule wants the Hóa in Mệnh; WS1:663 and W1 (寅戌申辰 科祿合照) put it in the 三方.",
+   "evidence": [
+    "WS1:663",
+    "W1 G f50 R col 5"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_15-o4",
+   "formation": "combo_15",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:124",
+   "wave2Text": "The catalog makes Hóa Lộc mandatory; the base cách needs no Hóa (WS1:661, W2:292).",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P2",
+   "disposition": "Catalog makes Hóa Lộc mandatory; base needs no Hóa.",
+   "evidence": [
+    "WS1:661",
+    "W2:292"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_15-o5",
+   "formation": "combo_15",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:125",
+   "wave2Text": "The Bính/Mậu adverse condition (W2:292) is not modelled.",
+   "category": "RUNTIME_DEVIATES_FROM_ALL_SOURCES",
+   "kind": "MISSING_EXCLUSION",
+   "priority": "P2",
+   "disposition": "Bính/Mậu adverse (W2:292; W1 卷五 主困 vs Qing 主男, HW-05).",
+   "evidence": [
+    "W2:292",
+    "W1 卷五"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_16-o1",
+   "formation": "combo_16",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:131",
+   "wave2Text": "The WS3:607 note accepts Lộc Tồn for Lộc. The runtime requires Hóa Lộc.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "OPERAND",
+   "priority": "P1",
+   "disposition": "WS3:607 note accepts Lộc Tồn; W1 F f42 R speaks of 三化 (Hóa only). Profile choice.",
+   "evidence": [
+    "WS3:607",
+    "W1 F f42 R"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_16-o2",
+   "formation": "combo_16",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:132",
+   "wave2Text": "The 凶多 / Kỵ–Kình exclusions are not modelled.",
+   "category": "RUNTIME_DEVIATES_FROM_ALL_SOURCES",
+   "kind": "MISSING_EXCLUSION",
+   "priority": "P1",
+   "disposition": "T1 p.120 (the cited profile) states the Kỵ/Kình exclusion; WS3:607 凶多; W1 空劫羊陀.",
+   "evidence": [
+    "T1 p.120",
+    "WS3:607",
+    "W1 F f41 L"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_16-o3",
+   "formation": "combo_16",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:133",
+   "wave2Text": "The in-palace vs 三方 grading is not modelled.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P1",
+   "disposition": "W1 F f42 R (AI) requires one Hóa sitting in Mệnh and two in 財帛/官祿; tứ chính (Thiên Di) not named. A looser 科祿巡逢 sibling (F f45 R) includes 冲. More than grading.",
+   "evidence": [
+    "W1 F f42 R col 9",
+    "W1 F f45 R"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_17-o1",
+   "formation": "combo_17",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:139",
+   "wave2Text": "formulaV1 requires Mệnh to hold neither Lộc. Every witness (WS3:596, WS1:859, T1 p.107) has the pair IN Mệnh. The two are opposite semantics.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "IDENTITY",
+   "priority": "P1",
+   "disposition": "Not a bug in the modern profile: formulaV1 implements 雙祿朝垣 as the Sprint 9C modern span states it, which is the first clause of the Ming 合祿拱祿 commentary (AI). Every witness that states a palace for 雙祿/兩重 (WS3:596; W1 E:186, G:50; T1 p.107) has both Lộc in Mệnh; 雙祿重逢 (E:184) names no palace. The open issue is the title binding (HW3-A-01).",
+   "evidence": [
+    "WS3:596",
+    "W1 G:47, 50, 93–94",
+    "Sprint 9C song-loc-trieu-vien"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_17-o2",
+   "formation": "combo_17",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:140",
+   "wave2Text": "The catalog's hội chiếu is attested only loosely (拱祿, WS1:587), not for this pair.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "IDENTITY",
+   "priority": "P2",
+   "disposition": "The catalog hội chiếu has a Ming root under 合祿拱祿 (Tài/Quan, or Mệnh + Thiên Di), not under 雙祿.",
+   "evidence": [
+    "W1 G:94"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_17-o3",
+   "formation": "combo_17",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:141",
+   "wave2Text": "The 兩重華蓋 phá cách (both Lộc in Mệnh + Không Kiếp) is not modelled.",
+   "category": "STRUCTURAL",
+   "kind": "INAPPLICABLE",
+   "priority": "P2",
+   "disposition": "兩重華蓋 needs both Lộc in Mệnh, which the runtime split excludes: the phá cách cannot co-occur with the current predicate. It applies only to a classical in-Mệnh profile.",
+   "evidence": [
+    "WS1:859",
+    "counts.mjs"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_18-o1",
+   "formation": "combo_18",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:147",
+   "wave2Text": "The catalog is one-directional (Khoa in Mệnh, Lộc nhị hợp). formulaV1 and T1 are reciprocal.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "DIRECTION",
+   "priority": "P2",
+   "disposition": "W1 example is one-directional but does not exclude the reverse; formulaV1 follows T1 reciprocal.",
+   "evidence": [
+    "W1 F f42 L col 3",
+    "T1 §19.2.25"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_18-o2",
+   "formation": "combo_18",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:148",
+   "wave2Text": "combination-research.json still records ruleId null / NOT_IMPLEMENTED. formulaV1 has an ACTIVE row khoa_minh_loc_am, so that record is stale.",
+   "category": "ALREADY_HANDLED_BY_PR86",
+   "kind": "RECORD_STATE",
+   "priority": "P3",
+   "disposition": "PR #86 decided null ruleIds stay historical and noted combo18 has an active FormulaV1 id.",
+   "evidence": [
+    "FORMATION_REMEDIATION.md"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_19-o1",
+   "formation": "combo_19",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:154",
+   "wave2Text": "The formulaV1 default profile follows T1 (xung). The primary definition WS1:419 is same palace; that is only a secondary profile.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P1",
+   "disposition": "Default = T1 naming (xung). W1 C f55 L, WS1:419, V1 define 祿馬交馳 as same palace.",
+   "evidence": [
+    "WS1:419",
+    "W1 C f55 L col 5",
+    "T1 p.42"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_19-o2",
+   "formation": "combo_19",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:155",
+   "wave2Text": "Hóa Lộc is accepted in the runtime. WS1:419 and W2:516 name only Lộc Tồn.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "OPERAND",
+   "priority": "P2",
+   "disposition": "Default uses Lộc Tồn only; Hóa Lộc enters only in the non-default variants. Classical: Lộc Tồn only.",
+   "evidence": [
+    "formulaV1 row 19",
+    "WS1:419"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_19-o3",
+   "formation": "combo_19",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:156",
+   "wave2Text": "The exclusions (截路空亡, 殺羊火) are not modelled.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_EXCLUSION",
+   "priority": "P1",
+   "disposition": "殺羊火 截路空亡 (WS3:601; W2:516) and 加殺不是 (W1). T1 status not checked.",
+   "evidence": [
+    "WS3:601",
+    "W2:516",
+    "W1 F f43 R"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_20-o1",
+   "formation": "combo_20",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:162",
+   "wave2Text": "The source branches are Thân/Mùi; the catalog uses Dần/Thân. They overlap only at Thân.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P2",
+   "disposition": "Catalog Dần/Thân = modern span (108s/213 廉貞坐命寅申 對宮貪狼); classical Thân/Mùi (Qing, W1 卷五 E:53, T1). Disabled.",
+   "evidence": [
+    "WS3:476",
+    "W1 E:53",
+    "T1 p.61",
+    "Sprint 9C hung-tu-trieu-vien"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_20-o2",
+   "formation": "combo_20",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:163",
+   "wave2Text": "The 無殺 exclusion is absent from the catalog.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_EXCLUSION",
+   "priority": "P2",
+   "disposition": "無殺 is in every classical witness (WS3:476; W1 E:53; T1 p.61). The modern span has 三方四正無煞忌 only as a 貴格 grade condition. The 四殺 gloss belongs to a parallel verse (F:140).",
+   "evidence": [
+    "WS3:476",
+    "W1 E:53",
+    "T1 p.61",
+    "W1 F:140"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_20-o3",
+   "formation": "combo_20",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:164",
+   "wave2Text": "formulaV1 cites the name as 雄宿朝垣. The Qing note reads 雄宿朝元 (Vietnamese 'Triều Nguyên', not 'Triều Viên').",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "NAME",
+   "priority": "P2",
+   "disposition": "formulaV1 sourceRef 雄宿朝垣 is the modern 108s/213 title (sprint-9c-url-verification.json:163); Qing and W1 read 雄宿朝元. Record both names; neither is a misspelling of the other.",
+   "evidence": [
+    "WS3:476",
+    "W1 E:53",
+    "sprint-9c-url-verification.json:163"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_20-o4",
+   "formation": "combo_20",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:165",
+   "wave2Text": "Derived: Liêm at Mùi always shares the palace with Thất Sát. Liêm at Thân stands alone, with Tham Lang opposite.",
+   "category": "STRUCTURAL",
+   "kind": "CROSS_FORMATION",
+   "priority": "P2",
+   "disposition": "Confirmed; also: the Mùi seat is the 路上埋屍 configuration (combo_50), and Dần/Thân is the top 府相朝垣 configuration.",
+   "evidence": [
+    "counts.mjs geometry"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_21-o1",
+   "formation": "combo_21",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:171",
+   "wave2Text": "The source scopes it to a limit (限至). formulaV1 evaluates the natal Mệnh; the catalog allows both Mệnh and Hạn.",
+   "category": "SOURCE_CONFIRMS_RUNTIME",
+   "kind": "SCOPE",
+   "priority": "P2",
+   "disposition": "W1 G f48 R (AI) 坐命亦然 extends the pattern to natal Mệnh, supporting the catalog \"Mệnh hoặc Hạn\" and the natal evaluation.",
+   "evidence": [
+    "W1 G f48 R col 10"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_21-o2",
+   "formation": "combo_21",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:172",
+   "wave2Text": "The formulaV1 Thìn/Tuất, Vũ-sole-major and Tham-opposite conditions are not in WS1:583. The Thìn/Tuất limit appears only in the related Xương/Khúc line WS3:430 (different stars).",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P1",
+   "disposition": "Thìn/Tuất has a W1 root (G f48 R); Vũ-sole + Tham-opposite are invariants of Vũ at Thìn/Tuất, taken from the 天羅地網 verse (G f46 L).",
+   "evidence": [
+    "W1 G f48 R",
+    "W1 G f46 L",
+    "counts.mjs"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_22-o1",
+   "formation": "combo_22",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:178",
+   "wave2Text": "No primary or Vietnamese witness supports the runtime flank of Thiên Tướng by Kình/Thiên Hình and Hóa Kỵ.",
+   "category": "RUNTIME_DEVIATES_FROM_ALL_SOURCES",
+   "kind": "IDENTITY",
+   "priority": "P2",
+   "disposition": "No witness for 刑忌夾印; runtime already SCHOOL_GATED and not public.",
+   "evidence": [
+    "wave-2 delta combo_22"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_22-o2",
+   "formation": "combo_22",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:179",
+   "wave2Text": "The 全書 family itself reads 刑 two ways: 擎羊 in the WS3 L299 note, and 天刑 in the WS1 L835 definition of 刑囚夾印. The runtime's 'Kình (hoặc Thiên Hình)' merges the two.",
+   "category": "UNRESOLVED",
+   "kind": "OPERAND",
+   "priority": "P2",
+   "disposition": "刑 = 擎羊 or 天刑 per clause; merging is an operand-identity question for Agent B (H-S2).",
+   "evidence": [
+    "WS3:299",
+    "WS1:835"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_22-o3",
+   "formation": "combo_22",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:180",
+   "wave2Text": "formulaV1 school-kinh-da-flank (interpretation, standard Lộc Tồn table): Kình = Lộc Tồn+1 and Đà = Lộc Tồn−1, so this variant means 'Lộc Tồn sits with Thiên Tướng'. Hóa Kỵ is no longer part of it, so it is not a 刑忌 flank in any literal sense.",
+   "category": "STRUCTURAL",
+   "kind": "INVARIANT",
+   "priority": "P2",
+   "disposition": "Confirmed: a Kình/Đà flank is equivalent to Lộc Tồn in the flanked palace.",
+   "evidence": [
+    "counts.mjs"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_23-o1",
+   "formation": "combo_23",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:186",
+   "wave2Text": "No witness has the catalogue's Mệnh/Thân split (Không at Mệnh, Kiếp at Thân).",
+   "category": "RUNTIME_DEVIATES_FROM_ALL_SOURCES",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P2",
+   "disposition": "Mệnh/Thân split in no witness (catalog).",
+   "evidence": [
+    "WS1:584"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_23-o2",
+   "formation": "combo_23",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:187",
+   "wave2Text": "formulaV1 requires both Địa Không and Địa Kiếp. WS1 says only 空, and the neighbouring L576 keeps 天空 and 劫 apart.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "OPERAND",
+   "priority": "P1",
+   "disposition": "Default requires Kiếp; W1 G:77–78 (AI) has 天空 sitting alone, and WS1:576 / W1 G f47 R treat 劫 separately.",
+   "evidence": [
+    "W1 G:77–78",
+    "WS1:576"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_23-o3",
+   "formation": "combo_23",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:188",
+   "wave2Text": "The vô chính diệu requirement exists only in V1's gloss. The formulaV1 default does not use it; only the Tỵ/Hợi variant does.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_CONDITION",
+   "priority": "P1",
+   "disposition": "Superseded in part: VCD now has a Ming root (命宮不見正星, W1 G:77–78, AI), not only V1.",
+   "evidence": [
+    "W1 G:77–78"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_24-o1",
+   "formation": "combo_24",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:194",
+   "wave2Text": "formulaV1's second alternative (vô chính diệu Mệnh, Hóa Kỵ in the opposite palace) comes from 108s and is not in WS3/IZ3/T1/V1.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MODERN_ALTERNATIVE",
+   "priority": "P1",
+   "disposition": "Alternative 2 (VCD + Kỵ opposite) is 108s-only.",
+   "evidence": [
+    "WS3:547",
+    "T1 p.112",
+    "V1 p.50"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_24-o2",
+   "formation": "combo_24",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:195",
+   "wave2Text": "The WS3 note's extra clause (Lộc Tồn alone, without auspicious stars, is also unlucky) and the 命歲 scope are not modelled.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_GRADE_OR_MODIFIER",
+   "priority": "P2",
+   "disposition": "命歲 scope and the 單守祿存 clause; W1 adds the 祿在生旺 exception.",
+   "evidence": [
+    "WS3:547 note",
+    "W1 F f40 L"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_24-o3",
+   "formation": "combo_24",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:196",
+   "wave2Text": "Structural (interpretation): the note's example puts Lộc Tồn at Thân (a Canh year), which agrees with formulaV1's Lộc Tồn anchor.",
+   "category": "SOURCE_CONFIRMS_RUNTIME",
+   "kind": "INVARIANT",
+   "priority": "P3",
+   "disposition": "Example consistent with the Lộc Tồn anchor; PR #86 showed whole-formula non-equivalence.",
+   "evidence": [
+    "WS3:547",
+    "FORMATION_REMEDIATION.md"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_25-o1",
+   "formation": "combo_25",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:202",
+   "wave2Text": "The catalogue's list of breakers (Không, Kiếp, Kỵ, Tuần, Triệt) is not in any witness. Its required Hóa Kỵ is unsupported.",
+   "category": "RUNTIME_DEVIATES_FROM_ALL_SOURCES",
+   "kind": "OPERAND",
+   "priority": "P2",
+   "disposition": "Partly superseded: Hóa Kỵ is the attested breaker in W1 C:75 (AI). Không/Kiếp/Tuần/Triệt remain unattested. Disabled.",
+   "evidence": [
+    "W1 C:75"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_25-o2",
+   "formation": "combo_25",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:203",
+   "wave2Text": "The breaker list overlaps WS1 L853 祿逢兩殺, a separate formation in 定貧賤局.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "IDENTITY",
+   "priority": "P2",
+   "disposition": "The catalog breaker list overlaps 祿逢兩殺 (WS1:853), a separate formation.",
+   "evidence": [
+    "WS1:853"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_25-o3",
+   "formation": "combo_25",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:204",
+   "wave2Text": "T1's 'Phá xung chiếu' (a star) differs from the 全書's general use of 沖破 as a verb (interpretation). Read the 全書 way, the formulaV1 DISABLED reason (alias of 破 unresolved) may have no star to resolve.",
+   "category": "NEEDS_HUMAN_READING",
+   "kind": "READING",
+   "priority": "P2",
+   "disposition": "W1 C:75 reads 沖破 as a verb with 忌 as subject; if confirmed, the DISABLED reason (alias of 破) has no star to resolve.",
+   "evidence": [
+    "W1 C:75",
+    "HW3-A-07"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_26-o1",
+   "formation": "combo_26",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:210",
+   "wave2Text": "combinations.json requires Địa Không even though its formula text accepts Tuần/Triệt.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "OPERAND",
+   "priority": "P2",
+   "disposition": "required_stars Địa Không conflicts with the catalog text and W1 截路空亡.",
+   "evidence": [
+    "W1 C f55 R col 4"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_26-o2",
+   "formation": "combo_26",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:211",
+   "wave2Text": "The WS1 L854 note's 'Lộc does not rescue' clause is not modelled.",
+   "category": "SOURCE_CONFIRMS_RUNTIME",
+   "kind": "NON_RESCUE",
+   "priority": "P3",
+   "disposition": "\"Lộc does not rescue\" needs no modelling: the runtime has no Lộc rescue, so it already behaves as stated.",
+   "evidence": [
+    "WS1:854"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_26-o3",
+   "formation": "combo_26",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:212",
+   "wave2Text": "No primary witness supports the 108s variant's Địa Kiếp.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "OPERAND",
+   "priority": "P2",
+   "disposition": "108s Địa Kiếp variant has no primary witness.",
+   "evidence": [
+    "WS1:854",
+    "W1 C f55 R"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_26-o4",
+   "formation": "combo_26",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:213",
+   "wave2Text": "Interpretation: W2 L536 names 截路空亡 and 旬空 as terms separate from 天空, which is consistent with T1's Tuần/Triệt reading of 空亡. Not proof.",
+   "category": "SOURCE_CONFIRMS_RUNTIME",
+   "kind": "OPERAND",
+   "priority": "P2",
+   "disposition": "W1 C f55 R (AI) 空亡 = 截路空亡 supports the Triệt part of the default; Tuần is T1 only; 正/傍 not distinguished (H-S4).",
+   "evidence": [
+    "W1 C f55 R col 4"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_27-o1",
+   "formation": "combo_27",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:219",
+   "wave2Text": "combinations.json follows the three-star WS1/V1 layer. formulaV1 requires Đà La, which follows WS3/T1. The two runtime files encode different source layers.",
+   "category": "NEEDS_HUMAN_READING",
+   "kind": "READING",
+   "priority": "P1",
+   "disposition": "formulaV1 requires Đà (WS3/T1). Both Ming loci lack 陀: 骨髓賦 G f48 L (三星) and 卷五 E:91 (巨火擎羊防[?]逢惡限). Needs a human reading of E:91 before any profile is chosen.",
+   "evidence": [
+    "W1 E:91",
+    "W1 G f48 L",
+    "WS3:507"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_27-o2",
+   "formation": "combo_27",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:220",
+   "wave2Text": "No witness states a same-palace option; the catalogue offers 'đồng cung'.",
+   "category": "SOURCE_CONFIRMS_RUNTIME",
+   "kind": "RELATION",
+   "priority": "P2",
+   "disposition": "Superseded: W1 G f48 L 此三星坐守身命 is a sitting relation, supporting the catalog đồng cung (AI).",
+   "evidence": [
+    "W1 G f48 L col 2"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_27-o3",
+   "formation": "combo_27",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:221",
+   "wave2Text": "The 惡曜 condition (WS3) is only an incomplete modifier in formulaV1.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_GRADE_OR_MODIFIER",
+   "priority": "P2",
+   "disposition": "惡曜/惡殺 limit condition is an incomplete modifier.",
+   "evidence": [
+    "WS3:507",
+    "W1 G f48 L"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_28-o1",
+   "formation": "combo_28",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:227",
+   "wave2Text": "combinations.json matches only the WS1 L43 layer (no Kình/Đà). formulaV1 matches T1 (same palace), which is narrower than WS3's 遇.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P1",
+   "disposition": "Catalog = WS1/W1 太微賦 layer; formulaV1 = T1 same palace, narrower than WS3 遇.",
+   "evidence": [
+    "WS1:43",
+    "WS3:466",
+    "T1 p.84"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_28-o2",
+   "formation": "combo_28",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:228",
+   "wave2Text": "The WS3 note's 有吉曜則吉 mitigation is not modelled.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_GRADE_OR_MODIFIER",
+   "priority": "P2",
+   "disposition": "有吉曜則吉 mitigation.",
+   "evidence": [
+    "WS3:466 note"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_28-o3",
+   "formation": "combo_28",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:229",
+   "wave2Text": "Structural (interpretation, standard Lộc Tồn table): Kình can fall at Tý (Nhâm year) but never at Hợi, and Đà can fall at Hợi (Quý year) but never at Tý. So the formulaV1 same-palace rule fires only as Tham+Kình at Tý or Tham+Đà at Hợi.",
+   "category": "STRUCTURAL",
+   "kind": "INVARIANT",
+   "priority": "P1",
+   "disposition": "Confirmed: fires only Tham+Kình at Tý (Nhâm) or Tham+Đà at Hợi (Quý).",
+   "evidence": [
+    "counts.mjs"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_29-o1",
+   "formation": "combo_29",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:235",
+   "wave2Text": "combinations.json adds Thân, which no witness has. formulaV1 already narrows to Dần.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P2",
+   "disposition": "Thân unattested in the catalog (structurally possible for Tân).",
+   "evidence": [
+    "WS3:467",
+    "W1 卷五"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_29-o2",
+   "formation": "combo_29",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:236",
+   "wave2Text": "Both runtime files follow the WS3 L467 layer only. The WS1 太微賦/重補 layer (刑/天刑 + Tham, no branch) is not represented.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_VARIANT",
+   "priority": "P2",
+   "disposition": "WS1/W1 太微賦 刑遇貪狼 layer (no branch); 刑 identity (Agent B).",
+   "evidence": [
+    "WS1:43, 159",
+    "W1 G f6 L"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_29-o3",
+   "formation": "combo_29",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:237",
+   "wave2Text": "Structural (interpretation): Đà at Dần requires Lộc Tồn at Mão (an Ất year); Kình never falls at Dần.",
+   "category": "STRUCTURAL",
+   "kind": "INVARIANT",
+   "priority": "P3",
+   "disposition": "Confirmed; also Tham at Dần is always the sole major star.",
+   "evidence": [
+    "counts.mjs"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_30-o1",
+   "formation": "combo_30",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:243",
+   "wave2Text": "combinations.json omits 巨暗/Cự Môn.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "OPERAND",
+   "priority": "P2",
+   "disposition": "Catalog omits 巨暗.",
+   "evidence": [
+    "WS1:855"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_30-o2",
+   "formation": "combo_30",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:244",
+   "wave2Text": "formulaV1 requires only one luminary, with Cự in the same palace. WS1 L855 has both luminaries 反背 and no palace or same-palace condition.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P1",
+   "disposition": "UNSATISFIABLE DEFAULT. The formulaV1 default cannot fire: Sun+Cự share a palace only at Dần/Thân, and Moon+Cự never share a palace. The span itself is garbled (同宮或同宮可見). Independently of sources, the predicate is dead.",
+   "evidence": [
+    "counts.mjs reachability",
+    "Sprint 9C nhat-nguyet-tang-huy"
+   ],
+   "duplicateOf": null,
+   "flags": [
+    "UNSATISFIABLE_DEFAULT"
+   ]
+  },
+  {
+   "id": "combo_30-o3",
+   "formation": "combo_30",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:245",
+   "wave2Text": "The WS3 note's mitigation (出外離宗成家也吉) is not modelled.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_GRADE_OR_MODIFIER",
+   "priority": "P2",
+   "disposition": "出外離宗 mitigation (WS3:402); W1 rescue 三合吉化 不加殺.",
+   "evidence": [
+    "WS3:402",
+    "W1 G f51 R"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_31-o1",
+   "formation": "combo_31",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:251",
+   "wave2Text": "The catalogue title has 折齒 (tooth); every witness has 折翅/chiết sí (wing).",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "NAME",
+   "priority": "P2",
+   "disposition": "折齒 vs 折翅; disabled.",
+   "evidence": [
+    "WS1:576"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_31-o2",
+   "formation": "combo_31",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:252",
+   "wave2Text": "The runtime's Sát/Tướng and Hạn conditions are not in any witness. In the sources the phrase is a simile inside a verse, not a formation title.",
+   "category": "RUNTIME_DEVIATES_FROM_ALL_SOURCES",
+   "kind": "IDENTITY",
+   "priority": "P2",
+   "disposition": "Sát/Tướng and Hạn unattested; a simile, not a title.",
+   "evidence": [
+    "WS1:576",
+    "WS3:622",
+    "W1 G f47 R"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_32-o1",
+   "formation": "combo_32",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:258",
+   "wave2Text": "The 'borrow from Thiên Di' instruction is not in any Chinese witness here. WS3 L15 points to the 財官 palaces instead.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "TEXT_CLAIM",
+   "priority": "P2",
+   "disposition": "\"Borrow Thiên Di\" is catalog text only; WS3:15 points to 財官.",
+   "evidence": [
+    "WS3:15"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_32-o2",
+   "formation": "combo_32",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:259",
+   "wave2Text": "Rescue conditions (WS3 L15; T1 p.53 Tuần/Triệt + Thiên/Địa Không) are not modelled. The adoption and lifespan claims are text claims.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_GRADE_OR_MODIFIER",
+   "priority": "P2",
+   "disposition": "Rescue conditions (WS3:15; T1 p.53).",
+   "evidence": [
+    "WS3:15",
+    "T1 p.53"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_33-o1",
+   "formation": "combo_33",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:265",
+   "wave2Text": "combinations.json speaks of nhị hợp with the Tài/Quan palace and requires only Lộc Tồn. T1 needs both Lộc (Lộc Tồn and Hóa Lộc) and is anchored on Mệnh (or Quan); it never mentions Tài.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P2",
+   "disposition": "Catalog text (Tài/Quan, Lộc Tồn only) conflicts with T1 and W1 G f50 R; formulaV1 already follows them.",
+   "evidence": [
+    "W1 G f50 R col 7",
+    "T1 p.108"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_33-o2",
+   "formation": "combo_33",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:266",
+   "wave2Text": "The catalogue name 'Ám Lộc' truncates the paired title 明祿暗祿.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "NAME",
+   "priority": "P3",
+   "disposition": "Truncated paired title.",
+   "evidence": [
+    "WS1:594"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_33-o3",
+   "formation": "combo_33",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:267",
+   "wave2Text": "formulaV1 matches T1 p.108. T1 §19.2.26 drops the brightness requirement.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P1",
+   "disposition": "T1 p.108 (brightHost) vs §19.2.26 (none); W1 also has a 三合 definition (一十四等訣 A:67–68) besides 六合 (G f50 R).",
+   "evidence": [
+    "T1",
+    "W1 A:67–68"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_34-o1",
+   "formation": "combo_34",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:273",
+   "wave2Text": "The WS3 note's Mệnh Dần/Thân restriction and the 活祿 condition are not modelled.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_CONDITION",
+   "priority": "P1",
+   "disposition": "W1 F f43 L and WS3:305 note: Mệnh Dần/Thân with BOTH stars in tam hợp; T1 default differs.",
+   "evidence": [
+    "W1 F f43 L col 2",
+    "WS3:305"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_34-o2",
+   "formation": "combo_34",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:274",
+   "wave2Text": "WS1 L761's Tỵ stanza and stems 戊辛壬丙 are not modelled.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "IDENTITY",
+   "priority": "P3",
+   "disposition": "WS1:761 Tỵ stanza is a separate 得地 rhyme (W1).",
+   "evidence": [
+    "WS1:761"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_34-o3",
+   "formation": "combo_34",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:275",
+   "wave2Text": "combinations.json (both stars in tam hợp/xung) conflicts with T1 §19.2.2 (one star sits in Mệnh).",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P1",
+   "disposition": "Catalog = W1 (both in tam hợp); default = T1 §19.2.2 (one sits).",
+   "evidence": [
+    "W1 F f43 L",
+    "T1 §19.2.2"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_34-o4",
+   "formation": "combo_34",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:276",
+   "wave2Text": "Structural (interpretation): for Mệnh Tỵ with Thiên Tướng, Thiên Phủ falls in Sửu (tam hợp) but Tử Vi in Mão, so the WS1 L761 stanza cannot mean both stars in Mệnh's tam phương.",
+   "category": "STRUCTURAL",
+   "kind": "INVARIANT",
+   "priority": "P3",
+   "disposition": "Confirmed; Mệnh then holds Vũ+Tướng or Liêm.",
+   "evidence": [
+    "counts.mjs"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_35-o1",
+   "formation": "combo_35",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:282",
+   "wave2Text": "The title is not attested. combinations.json approximates 坐貴向貴.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "NAME",
+   "priority": "P3",
+   "disposition": "Title 天乙拱命 unattested.",
+   "evidence": [
+    "wave-2 delta combo_35"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_35-o2",
+   "formation": "combo_35",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:283",
+   "wave2Text": "formulaV1 widens to tam phương without the WS3 L571 grading (命身 best, 三方 second).",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P1",
+   "disposition": "W1 F f43 R (AI): 坐貴向貴 = Mệnh + opposite only; formulaV1 widened to tam phương.",
+   "evidence": [
+    "W1 F f43 R col 1"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_35-o3",
+   "formation": "combo_35",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:284",
+   "wave2Text": "Structural (interpretation, standard Khôi/Việt table): the pair is opposite only for Giáp/Mậu/Canh (Sửu–Mùi) and in tam hợp only for Ất/Kỷ (Tý–Thân) and Tân (Ngọ–Dần). For Bính/Đinh and Nhâm/Quý it is neither, so the formulaV1 predicate never fires for those stems.",
+   "category": "STRUCTURAL",
+   "kind": "STEM_REACH",
+   "priority": "P1",
+   "disposition": "Confirmed for the Qing WS2 table (QING_WS2_ONLY; equals the runtime, Agent B knob 「天魁/天鉞, 庚 stem」); T1 Canh Ngọ/Dần is the outlier.",
+   "evidence": [
+    "counts.mjs",
+    "SUPPORTING_STAR_INVENTORY"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_36-o1",
+   "formation": "combo_36",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:290",
+   "wave2Text": "Structural (interpretation, standard month placement): Tả and Hữu share a palace only at Mùi (month 4) and Sửu (month 10). The WS3 note's Thìn/Tuất cases for months 1 and 7 are cases where they stand opposite each other on the Thìn–Tuất axis, not together. The note never states the same-palace-in-Mệnh case the runtime encodes.",
+   "category": "STRUCTURAL",
+   "kind": "INVARIANT",
+   "priority": "P2",
+   "disposition": "Confirmed same palace only Sửu/Mùi. W1 F f45 R 辰戌丑未 二星坐守 shows the source tomb list is not a same-palace list.",
+   "evidence": [
+    "counts.mjs",
+    "W1 F f45 R"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_36-o2",
+   "formation": "combo_36",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:291",
+   "wave2Text": "T1's grade stars (Khoa, Quyền, Lộc) are not modelled (grade marked incomplete).",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_GRADE_OR_MODIFIER",
+   "priority": "P2",
+   "disposition": "T1 grade stars.",
+   "evidence": [
+    "T1 p.109"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_37-o1",
+   "formation": "combo_37",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:297",
+   "wave2Text": "combinations.json requires Hóa Khoa. Only the WS3/IZ3 文科 layer, as V1 glosses it, supports Khoa. WS1 文星 and T1 do not. formulaV1 drops Khoa entirely.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "OPERAND",
+   "priority": "P2",
+   "disposition": "Khoa: W1 F f45 R includes 科星 with 昌曲, so Khoa as an option has a Ming root; requiring it is catalog-only.",
+   "evidence": [
+    "W1 F f45 R col 11"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_37-o2",
+   "formation": "combo_37",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:298",
+   "wave2Text": "Runtime 'hội tụ tại Mệnh' (all in Mệnh) vs the sources' 拱/三方 (aspect).",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "RELATION",
+   "priority": "P2",
+   "disposition": "\"Hội tụ tại Mệnh\" is catalog text; formulaV1 already uses tam phương.",
+   "evidence": [
+    "WS3:412",
+    "W1 F f45 R"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_38-o1",
+   "formation": "combo_38",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:304",
+   "wave2Text": "combinations.json and the formulaV1 modern variant score the luminaries inside Mệnh at Sửu/Mùi as auspicious. WS3 L398/IZ3 L338 calls that adverse unless the three directions are auspicious, and V1 p.76 is negative too.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "POLARITY",
+   "priority": "P2",
+   "disposition": "The catalog and the non-default 108s variant score the same-palace-in-Mệnh case favourable; WS3:398 and W1 F f44 R call it adverse without 化吉 / 三方吉 (V1 p.76, dependent, concurs). Modern profile, but it carries the classical title.",
+   "evidence": [
+    "WS3:398",
+    "W1 F f44 R col 11",
+    "V1 p.76"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_38-o2",
+   "formation": "combo_38",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:305",
+   "wave2Text": "The formulaV1 default (opposite-palace, both orientations) covers WS3 L397 (Mệnh Sửu) and T1's mirror (Mệnh Mùi). The WS3 L398 'three directions without auspicious stars' condition is not modelled.",
+   "category": "SOURCE_CONFIRMS_RUNTIME",
+   "kind": "RELATION",
+   "priority": "P1",
+   "disposition": "Default Mệnh clauses match W1 F:91 (論對宮, both orientations; single AI read). Correction to wave 2: the WS3:398 三方無吉 condition belongs to the same-palace case, not to the opposite-palace default. Quan Lộc is T1-only; 丙辛 grade not modelled.",
+   "evidence": [
+    "W1 F:90–91",
+    "WS3:397–398"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_38-o3",
+   "formation": "combo_38",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:306",
+   "wave2Text": "T1's first clause (Nhật Tý / Nguyệt Hợi) is unreachable (per 9d) and has no Chinese parallel.",
+   "category": "STRUCTURAL",
+   "kind": "UNREACHABLE",
+   "priority": "P3",
+   "disposition": "Confirmed: Nhật Tý + Nguyệt Hợi violates the sum rule.",
+   "evidence": [
+    "counts.mjs"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_39-o1",
+   "formation": "combo_39",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:312",
+   "wave2Text": "The title is unattested; the Chinese name for the configuration is 梁居午位.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "NAME",
+   "priority": "P3",
+   "disposition": "Title unattested.",
+   "evidence": [
+    "WS1:565"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_39-o2",
+   "formation": "combo_39",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:313",
+   "wave2Text": "The stem qualifier 丁己癸 (WS3 note, T1) is not modelled.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_GRADE_OR_MODIFIER",
+   "priority": "P2",
+   "disposition": "Stem grading 丁 上 己 次 癸 富 (W1, AI) / 丁己癸 (WS3, T1).",
+   "evidence": [
+    "W1 F f45 R col 5",
+    "WS3:344"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_39-o3",
+   "formation": "combo_39",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:314",
+   "wave2Text": "combinations.json uses Ngọ only (matches WS1/WS3). formulaV1 uses Tí/Ngọ (follows 108s, and W2 L334 子午宮入廟). Neither uses the W2 verse's four branches.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P1",
+   "disposition": "Ngọ only in W1, WS1, WS3, T1; Tý added by the modern profile.",
+   "evidence": [
+    "W1 F f45 R",
+    "WS3:344",
+    "T1 p.94"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_40-o1",
+   "formation": "combo_40",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:320",
+   "wave2Text": "The 無殺 exclusion (WS3 L530, V1 p.40) and the stem lists are not modelled.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_EXCLUSION",
+   "priority": "P1",
+   "disposition": "無殺 in WS3/V1; W1 G f48 L gives 加吉星 only. T1 not checked.",
+   "evidence": [
+    "WS3:530",
+    "V1 p.40",
+    "W1 G f48 L"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_40-o2",
+   "formation": "combo_40",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:321",
+   "wave2Text": "Structural (interpretation): Phá Quân at Tý/Ngọ is always alone and always has Liêm Trinh + Thiên Tướng opposite, so formulaV1's extra clauses add no condition.",
+   "category": "STRUCTURAL",
+   "kind": "INVARIANT",
+   "priority": "P3",
+   "disposition": "Confirmed.",
+   "evidence": [
+    "counts.mjs"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_40-o3",
+   "formation": "combo_40",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:322",
+   "wave2Text": "The catalogue epithet 'Anh tinh' is unattested.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "NAME",
+   "priority": "P3",
+   "disposition": "Epithet 英星 unattested.",
+   "evidence": [
+    "W2:376"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_41-o1",
+   "formation": "combo_41",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:328",
+   "wave2Text": "combinations.json adds Ngọ and Sát/Tham. That mixes 擎羊入廟 with the separate Ngọ pattern 馬頭帶箭 (WS3 L358) and T1 p.97 (Sát, Kình at Ngọ). WS1 L830 explicitly separates 馬頭帶劍 from the Ngọ pattern.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "IDENTITY",
+   "priority": "P2",
+   "disposition": "Catalog mixes 擎羊入廟, the Ngọ 馬頭帶箭 pattern and T1 Ngọ Mã đầu đới kiếm; formulaV1 already separates them.",
+   "evidence": [
+    "WS1:830, 843",
+    "W1 C:39, 108–109"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_41-o2",
+   "formation": "combo_41",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:329",
+   "wave2Text": "WS1 L843 puts 遇吉 in the definition. formulaV1 treats it as grade only.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_CONDITION",
+   "priority": "P1",
+   "disposition": "遇吉 is in the 定貴局 definition (WS1:843); WS3:539 加吉萬論. Definitional vs grade is open.",
+   "evidence": [
+    "WS1:843",
+    "WS3:539"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_41-o3",
+   "formation": "combo_41",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:330",
+   "wave2Text": "Neither runtime file models 馬頭帶劍 (Mã + Kình) or 馬頭帶箭 (Ngọ, Đồng/Tham + Kình/Đà, stems).",
+   "category": "UNRESOLVED",
+   "kind": "IDENTITY",
+   "priority": "P2",
+   "disposition": "馬頭帶劍/箭 has three incompatible Ming definitions; structural results narrow them (馬+刃 same palace impossible; Ngọ form needs Bính/Mậu; 陀 cannot be at Ngọ). See HIGH_IMPACT_CONFLICTS.",
+   "evidence": [
+    "W1 G:79–80, 210",
+    "C:39, 108–109",
+    "D:88",
+    "E:132"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_42-o1",
+   "formation": "combo_42",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:336",
+   "wave2Text": "Runtime same-palace Vũ + Tướng vs the attested flank formations.",
+   "category": "RUNTIME_DEVIATES_FROM_ALL_SOURCES",
+   "kind": "IDENTITY",
+   "priority": "P2",
+   "disposition": "No witness has a same-palace 財印 formation; disabled.",
+   "evidence": [
+    "WS1:811, 827"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_42-o2",
+   "formation": "combo_42",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:337",
+   "wave2Text": "Structural (interpretation, standard major-star sequences): Thiên Tướng's neighbours are always Cự Môn and Thiên Lương, so the WS1 L811 flank by 武梁 is impossible as written. Thiên Lương and Thiên Tướng always sit in adjacent palaces, so they cannot both flank one palace (WS1 L827, V1 p.142). T1's Vũ + Tướng flank is possible (Tử Vi at Sửu, Tỵ, Mùi or Hợi). The texts are recorded, not corrected.",
+   "category": "STRUCTURAL",
+   "kind": "UNREACHABLE",
+   "priority": "P2",
+   "disposition": "Confirmed: Vũ never adjacent to Tướng; Lương always adjacent to Tướng; T1 flank reachable with Tử at Sửu/Tỵ/Mùi/Hợi.",
+   "evidence": [
+    "counts.mjs"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_43-o1",
+   "formation": "combo_43",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:343",
+   "wave2Text": "The catalog formula_text says only \"Tam hợp\", but positions include Xung chiếu and formulaV1 uses tam phương tứ chính. The source verb 朝 / triều / chiếu does not decide between these.",
+   "category": "SOURCE_CONFIRMS_RUNTIME",
+   "kind": "RELATION",
+   "priority": "P2",
+   "disposition": "W1 F f43 L (AI) counts 遷移 among the 三方 for Khoa–Quyền patterns, supporting the tứ chính in formulaV1.",
+   "evidence": [
+    "W1 F f43 L col 5"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_43-o2",
+   "formation": "combo_43",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:344",
+   "wave2Text": "The runtime does not model the WS3 note that adding Hóa Lộc is a better grade.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "OPERAND",
+   "priority": "P1",
+   "disposition": "W1 甲第登庸格 (two reads): 權星或祿來朝 — Lộc can stand in for Quyền; Qing note 或權或祿全更佳. Runtime requires Quyền.",
+   "evidence": [
+    "W1 frame 63 R",
+    "WS3:610"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_44-o1",
+   "formation": "combo_44",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:350",
+   "wave2Text": "The catalog requires Hỏa Tinh. No witness names Hỏa Tinh; WS3 names Kình and Đà.",
+   "category": "RUNTIME_DEVIATES_FROM_ALL_SOURCES",
+   "kind": "OPERAND",
+   "priority": "P2",
+   "disposition": "Hỏa Tinh in no witness; disabled.",
+   "evidence": [
+    "WS3:313"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_44-o2",
+   "formation": "combo_44",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:351",
+   "wave2Text": "The catalog omits the Quyền/Lộc (WS3) or Khoa/Quyền/Lộc (V1) requirement. Without it the \"雖獲吉\" (gains good fortune) half has no basis.",
+   "category": "RUNTIME_DEVIATES_FROM_ALL_SOURCES",
+   "kind": "MISSING_CONDITION",
+   "priority": "P2",
+   "disposition": "Quyền/Lộc requirement omitted by the catalog.",
+   "evidence": [
+    "WS3:313"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_44-o3",
+   "formation": "combo_44",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:352",
+   "wave2Text": "The formulaV1 note \"historical name not established\" is now outdated: 帝遇凶徒 is attested verbatim in WS1:45.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "NAME",
+   "priority": "P2",
+   "disposition": "\"Historical name not established\" is outdated: 帝遇凶徒 in WS1:45 and W1 G f6 L.",
+   "evidence": [
+    "WS1:45",
+    "W1 G f6 L col 8"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_45-o1",
+   "formation": "combo_45",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:358",
+   "wave2Text": "The source condition is 空亡 (the note says 逢空亡). The runtime does not test any Không star, and the catalog requires Hóa Kỵ instead.",
+   "category": "RUNTIME_DEVIATES_FROM_ALL_SOURCES",
+   "kind": "MISSING_CONDITION",
+   "priority": "P1",
+   "disposition": "The runtime cites \"source-wording\" but omits the source condition 逢空亡; 空亡 identity is Agent B.",
+   "evidence": [
+    "WS3:407 note"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_45-o2",
+   "formation": "combo_45",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:359",
+   "wave2Text": "The source note extends the rule to Mệnh (命宮亦然). The runtime checks Tật Ách only.",
+   "category": "RUNTIME_DEVIATES_FROM_ALL_SOURCES",
+   "kind": "MISSING_VARIANT",
+   "priority": "P1",
+   "disposition": "The only witness extends to Mệnh (命宮亦然).",
+   "evidence": [
+    "WS3:407 note"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_45-o3",
+   "formation": "combo_45",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:360",
+   "wave2Text": "formulaV1 requires both luminaries in the same palace (possible only at Sửu/Mùi). The verse does not require this.",
+   "category": "UNRESOLVED",
+   "kind": "RELATION",
+   "priority": "P1",
+   "disposition": "Whether 日月 means both luminaries together; punctuation open.",
+   "evidence": [
+    "WS3:407"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_46-o1",
+   "formation": "combo_46",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:366",
+   "wave2Text": "The catalog allows hội chiếu. The only defining line (共其度) is same-palace; formulaV1 already uses same palace only.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "RELATION",
+   "priority": "P2",
+   "disposition": "Catalog hội chiếu; formulaV1 already same palace.",
+   "evidence": [
+    "WS1:365"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_46-o2",
+   "formation": "combo_46",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:367",
+   "wave2Text": "The runtime does not model the WS1:367 aggravation (Ngọ/Tuất hãm with Kình/Đà).",
+   "category": "RUNTIME_DEVIATES_FROM_ALL_SOURCES",
+   "kind": "MISSING_GRADE_OR_MODIFIER",
+   "priority": "P2",
+   "disposition": "WS1:367 aggravation from the only defining witness.",
+   "evidence": [
+    "WS1:367"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_47-o1",
+   "formation": "combo_47",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:373",
+   "wave2Text": "The catalog says Thiên Cơ is hãm at Tỵ. T1 says vượng at Tỵ, and WS3:363 does not list Tỵ/Hợi as 陷.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "BRIGHTNESS",
+   "priority": "P2",
+   "disposition": "Catalog \"hãm at Tỵ\" has no witness (T1 vượng; WS3 silent) — Agent B brightness.",
+   "evidence": [
+    "T1 p.35",
+    "WS3:363"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_47-o2",
+   "formation": "combo_47",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:374",
+   "wave2Text": "formulaV1 adds no sát, but W2:147 makes the low reading depend on Cự/Kình/Đà/Hỏa/Linh/Kỵ.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_CONDITION",
+   "priority": "P1",
+   "disposition": "W2:147 low reading depends on sát; runtime unconditional. Profile modern-source.",
+   "evidence": [
+    "W2:147"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_47-o3",
+   "formation": "combo_47",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:375",
+   "wave2Text": "The source groups (巳酉丑亥 in W2; 巳 plus anomalous 酉 in WS3) are not the runtime pair Tỵ/Hợi.",
+   "category": "NEEDS_HUMAN_READING",
+   "kind": "READING",
+   "priority": "P1",
+   "disposition": "巳宮酉逢 (Qing) vs 巳宮酉宮逢 (W1 卷五, AI); neither supports Tỵ/Hợi.",
+   "evidence": [
+    "WS3:372",
+    "W1 卷五 frame 48 L"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_48-o1",
+   "formation": "combo_48",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:381",
+   "wave2Text": "WS1:835 reads 刑 as 天刑 and the relation as 同臨 (same palace). The runtime default uses Kình Dương and a flank.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "OPERAND",
+   "priority": "P1",
+   "disposition": "UNSATISFIABLE DEFAULT. Two formations under one name in the same print: 定貴局 天刑+廉貞 同臨 (noble) vs 太微賦註解 羊貞夾 (adverse). The default flank is structurally unsatisfiable (Liêm never adjacent to Thiên Tướng).",
+   "evidence": [
+    "WS1:835",
+    "W1 C:42, 110–111",
+    "counts.mjs"
+   ],
+   "duplicateOf": null,
+   "flags": [
+    "UNSATISFIABLE_DEFAULT"
+   ]
+  },
+  {
+   "id": "combo_48-o2",
+   "formation": "combo_48",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:382",
+   "wave2Text": "The catalog gives only an adverse reading. 定貴局 classifies the pattern as noble (martial).",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "POLARITY",
+   "priority": "P2",
+   "disposition": "Catalog adverse only; 定貴局 lists a noble form.",
+   "evidence": [
+    "WS1:835"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_49-o1",
+   "formation": "combo_49",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:388",
+   "wave2Text": "formulaV1 requires a Không/Kiếp group. WS1:247 defines 四殺 as 羊陀火鈴 only.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "OPERAND",
+   "priority": "P1",
+   "disposition": "Runtime follows the modern tuvisonkhiem span; WS3:302, W1 D:23 (AI) and WS1:247 give 四殺 = 羊陀火鈴 with 劫空 outside; T1 p.89 lists the four (Agent B: T1 rosters inconsistent, PROFILE_COMPATIBILITY knob 「四殺 roster」). Not a bug in the modern profile, but the SOURCE_SCOPED label hides that every non-modern witness disagrees.",
+   "evidence": [
+    "W1 D:23",
+    "WS1:247",
+    "T1 p.89",
+    "Sprint 9C cu-phung-tu-sat"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_49-o2",
+   "formation": "combo_49",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:389",
+   "wave2Text": "Neither the catalog nor formulaV1 tests the 陷 (hãm) condition.",
+   "category": "UNRESOLVED",
+   "kind": "BRIGHTNESS",
+   "priority": "P1",
+   "disposition": "Scope of 陷 (Cự fallen vs outcome); W1 G f46 R supports Cự fallen (interpretation).",
+   "evidence": [
+    "WS3:506",
+    "W1 G f46 R"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_49-o3",
+   "formation": "combo_49",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:390",
+   "wave2Text": "The catalog position \"Giáp\" is not in any witness.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "RELATION",
+   "priority": "P2",
+   "disposition": "Catalog position \"Giáp\" in no witness.",
+   "evidence": [
+    "WS3:506"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_49-o4",
+   "formation": "combo_49",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:391",
+   "wave2Text": "The catalog needs all four sát; formulaV1 needs one of each pair. The source says only 四殺.",
+   "category": "UNRESOLVED",
+   "kind": "QUANTIFIER",
+   "priority": "P1",
+   "disposition": "All four vs any; same palace vs tam phương — not stated by the source.",
+   "evidence": [
+    "WS3:506",
+    "T1 p.89"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_50-o1",
+   "formation": "combo_50",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:397",
+   "wave2Text": "The catalog requires Hóa Kỵ (and Kình/Đà in formula_text). In WS3 Hóa Kỵ is only an aggravation, and Kình/Đà appear nowhere.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "OPERAND",
+   "priority": "P2",
+   "disposition": "Catalog Hóa Kỵ + Kình/Đà; formulaV1 already omits them.",
+   "evidence": [
+    "WS3:515"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_50-o2",
+   "formation": "combo_50",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:398",
+   "wave2Text": "The runtime ignores the WS3 note's second route: Liêm meeting 耗 in Thiên Di.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_VARIANT",
+   "priority": "P2",
+   "disposition": "Second route (Liêm + 耗 in Thiên Di).",
+   "evidence": [
+    "WS3:515 note"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_51-o1",
+   "formation": "combo_51",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:404",
+   "wave2Text": "The catalog requires sát/Cô Quả. formulaV1 does not test them, and no historical witness supplies either.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "OPERAND",
+   "priority": "P2",
+   "disposition": "Catalog sát/Cô Quả unsupported; formulaV1 omits them.",
+   "evidence": [
+    "wave-2 delta combo_51"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_51-o2",
+   "formation": "combo_51",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:405",
+   "wave2Text": "formulaV1 is labelled SOURCE_SCOPED, but its only source is a modern website (Sprint 9).",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "PROFILE_LABEL",
+   "priority": "P2",
+   "disposition": "SOURCE_SCOPED label rests on a modern website.",
+   "evidence": [
+    "formulaV1 row 51"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_52-o1",
+   "formation": "combo_52",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:411",
+   "wave2Text": "The catalog reads 兩重 as two Thiên Mã with a sát. The sources read it as two Lộc (with one Mã) or as two Lộc meeting Không/Kiếp (華蓋). Kình Dương is not in any witness.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "IDENTITY",
+   "priority": "P2",
+   "disposition": "Catalog reading (two Mã + sát) unsupported; formulaV1 sourceRef already agrees with the sources (two Lộc + one Mã).",
+   "evidence": [
+    "WS1:578",
+    "W1 G:50"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_53-o1",
+   "formation": "combo_53",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:417",
+   "wave2Text": "The catalog condition (bright majors + Triệt/Địa Kiếp) is unrelated to the source condition (Lộc + xung phá).",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "IDENTITY",
+   "priority": "P2",
+   "disposition": "Catalog condition unrelated to the source; formulaV1 limitation already agrees. 吉處藏凶 is the outcome clause of combo_25, not a formation.",
+   "evidence": [
+    "WS1:22",
+    "W1 G:201",
+    "W1 C:75"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_54-o1",
+   "formation": "combo_54",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:423",
+   "wave2Text": "The catalog text (both stars in Tài/Quan facing Mệnh) follows WS3/V1. formulaV1 follows T1 (host at Mệnh or Quan Lộc). The two can disagree on the same chart.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P1",
+   "disposition": "Catalog = WS3/V1/W1 (both in tam hợp, four W1 loci); default = T1 host reading.",
+   "evidence": [
+    "W1 F f41 L, f43 L, f44 L",
+    "WS3:329",
+    "T1 §19.2.5"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_54-o2",
+   "formation": "combo_54",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:424",
+   "wave2Text": "Neither runtime models the WS3 Dần/Thân top grade.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_GRADE_OR_MODIFIER",
+   "priority": "P2",
+   "disposition": "Dần/Thân top grade (WS3; W1 一十四等訣).",
+   "evidence": [
+    "WS3:329",
+    "W1 frame 62 L"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_55-o1",
+   "formation": "combo_55",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:430",
+   "wave2Text": "The catalog excludes Tuần/Triệt/Không/Kiếp; no witness states this exclusion.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "MISSING_EXCLUSION",
+   "priority": "P2",
+   "disposition": "Catalog exclusion unattested.",
+   "evidence": [
+    "WS1:39",
+    "WS3:380"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_55-o2",
+   "formation": "combo_55",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:431",
+   "wave2Text": "The stem grade (庚辛丁己) is not modelled.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_GRADE_OR_MODIFIER",
+   "priority": "P2",
+   "disposition": "Stem grade.",
+   "evidence": [
+    "WS3:380",
+    "T1 p.70"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_56-o1",
+   "formation": "combo_56",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:437",
+   "wave2Text": "The Qing witness has 文耗 at 寅卯. The catalog has Song Hao at Mão/Dậu, which follows T1/V1.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "OPERAND",
+   "priority": "P2",
+   "disposition": "全書 文耗 at 寅卯 (W1 confirms) vs T1/V1 Song Hao Mão/Dậu; catalog required_stars/palaces still Song Hao Mão/Dậu; disabled.",
+   "evidence": [
+    "WS1:41",
+    "W1 G f6 L"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_56-o2",
+   "formation": "combo_56",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:438",
+   "wave2Text": "Tài Bạch is not attested.",
+   "category": "ALREADY_HANDLED_BY_PR86",
+   "kind": "TEXT",
+   "priority": "P3",
+   "disposition": "PR #86 replaced the formula_text; the current catalog no longer names Tài Bạch (wave 2 quoted the pre-PR #86 text).",
+   "evidence": [
+    "combinations.json",
+    "commit 7ee4f20"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_57-o1",
+   "formation": "combo_57",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:444",
+   "wave2Text": "The catalog text says \"nhị hợp/giáp\". 夾 in all witnesses means the adjacent palaces, not nhị hợp. formulaV1 already uses adjacent split flanks.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "RELATION",
+   "priority": "P3",
+   "disposition": "Catalog text \"nhị hợp/giáp\"; formulaV1 already adjacent flanks.",
+   "evidence": [
+    "WS3:620"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_58-o1",
+   "formation": "combo_58",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:450",
+   "wave2Text": "Structurally every Lộc Tồn Mệnh is flanked by Kình and Đà (PR83 TERMINOLOGY §4). The runtime fires for every Lộc Tồn Mệnh, and it lacks T1's \"Mệnh xấu xa\" qualifier.",
+   "category": "RUNTIME_DEVIATES_FROM_ALL_SOURCES",
+   "kind": "MISSING_CONDITION",
+   "priority": "P1",
+   "disposition": "PR #86 verified the flank-only predicate ≡ Lộc Tồn in Mệnh. Every witness adds a qualifier (W1 命化忌 as trigger in F f40 L and in 一十四等訣 A:31 命嫌化忌又兼此三夾; 祿存廟旺+吉 exception A:31–32; T1 Mệnh xấu xa); none treats every Lộc Tồn Mệnh as 夾敗.",
+   "evidence": [
+    "W1 F f40 L",
+    "W1 A:30–32",
+    "T1 p.112",
+    "FORMATION_REMEDIATION.md"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_59-o1",
+   "formation": "combo_59",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:456",
+   "wave2Text": "formulaV1 requires all eight auxiliaries (T1 §19.2.4). WS1:826 requires only Tả/Hữu with Tử in Mệnh.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P1",
+   "disposition": "formulaV1 = T1 §19.2.4 (eight auxiliaries); WS1:826 Tả/Hữu only; W1 C f56 R a fourth definition.",
+   "evidence": [
+    "WS1:826",
+    "T1 §19.2.4",
+    "W1 C f56 R"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_59-o2",
+   "formation": "combo_59",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:457",
+   "wave2Text": "The runtime ignores the WS3:331/T1 p.77 Phủ–Tướng–Lương definition.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_VARIANT",
+   "priority": "P2",
+   "disposition": "Phủ–Tướng–Lương definition (WS3:331; T1 p.77).",
+   "evidence": [
+    "WS3:331"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_59-o3",
+   "formation": "combo_59",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:458",
+   "wave2Text": "The catalog lists no Long/Phượng but formulaV1 requires them.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "OPERAND",
+   "priority": "P2",
+   "disposition": "Catalog lists no Long/Phượng; formulaV1 requires them.",
+   "evidence": [
+    "combinations.json"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_60-o1",
+   "formation": "combo_60",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:464",
+   "wave2Text": "The runtime treats Dậu the same as Mão. The Qing lists (失陷貧賤論, 失陷破格訣) and T1 p.89 downgrade Dậu.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P1",
+   "disposition": "Dậu: T1 p.88 includes it, T1 p.89 says not lasting, W1 F f42 L restricts to 卯, W1 G f50 L and two Qing lists call Dậu 陷.",
+   "evidence": [
+    "W1 F f42 L",
+    "W1 G f50 L",
+    "WS1:778, 802",
+    "T1 p.88–89"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_60-o2",
+   "formation": "combo_60",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:465",
+   "wave2Text": "The stem condition and the Giáp-year break are not modelled.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_EXCLUSION",
+   "priority": "P2",
+   "disposition": "Stem grading and the Giáp break.",
+   "evidence": [
+    "WS3:500 note"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_61-o1",
+   "formation": "combo_61",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:471",
+   "wave2Text": "The night-birth and Bính/Đinh qualifiers (WS3 note and verse) are not modelled.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_CONDITION",
+   "priority": "P1",
+   "disposition": "夜生人合局 (WS3 note) and Bính/Đinh (WS3; T1).",
+   "evidence": [
+    "WS3:386",
+    "T1 p.80"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_62-o1",
+   "formation": "combo_62",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:477",
+   "wave2Text": "formulaV1 requires Đồng at Mệnh. T1 also accepts Lương tọa thủ at Tỵ/Hợi (with Đồng opposite), which the runtime misses.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_VARIANT",
+   "priority": "P1",
+   "disposition": "T1 accepts Lương seated (Đồng opposite); runtime covers half.",
+   "evidence": [
+    "T1 p.94"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_62-o2",
+   "formation": "combo_62",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:478",
+   "wave2Text": "The catalog \"đồng cung\" option can never apply (PR83).",
+   "category": "ALREADY_HANDLED_BY_PR86",
+   "kind": "TEXT",
+   "priority": "P3",
+   "disposition": "PR #86 corrected the description; the legacy \"Đồng cung\" label is retained by PR #86 decision H-03.",
+   "evidence": [
+    "FORMATION_REMEDIATION.md"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_62-o3",
+   "formation": "combo_62",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:479",
+   "wave2Text": "The WS3 aggravation (Hình/Kỵ/sát) is not modelled.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_GRADE_OR_MODIFIER",
+   "priority": "P2",
+   "disposition": "刑忌殺 aggravation.",
+   "evidence": [
+    "WS3:345 note"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_63-o1",
+   "formation": "combo_63",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:485",
+   "wave2Text": "formulaV1 excludes Địa Không, but T1 p.119 counts Thiên and Địa Không.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "OPERAND",
+   "priority": "P2",
+   "disposition": "Địa Không excluded vs T1 counting it; identity open (Agent B, H-S3).",
+   "evidence": [
+    "T1 p.119"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_63-o2",
+   "formation": "combo_63",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:486",
+   "wave2Text": "The catalog lists Địa Không as required but its formula_text says 3 of 4. Catalog require_no_major_at_menh is false, which contradicts VCD.",
+   "category": "CATALOG_TEXT_ONLY",
+   "kind": "CONDITION_CONFLICT",
+   "priority": "P2",
+   "disposition": "Catalog internal inconsistency (required Địa Không; require_no_major false).",
+   "evidence": [
+    "combinations.json"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  },
+  {
+   "id": "combo_63-o3",
+   "formation": "combo_63",
+   "wave2Locator": "knowledge-wave-2/FORMATION_FORMULA_DISCREPANCIES.md:487",
+   "wave2Text": "V1 p.161 (Tam Không độc thủ: hard to keep wealth) and V1's all-three-in-Mệnh danger are not modelled.",
+   "category": "SOURCE_VARIANT_PROFILE_DIFFERENCE",
+   "kind": "MISSING_VARIANT",
+   "priority": "P3",
+   "disposition": "V1 readings not modelled.",
+   "evidence": [
+    "V1 p.151, 161"
+   ],
+   "duplicateOf": null,
+   "flags": []
+  }
+ ]
+}

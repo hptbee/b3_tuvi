@@ -1,0 +1,1698 @@
+{
+  "meta": {
+    "packet": "knowledge-wave-3 / supporting (Agent B)",
+    "status": "research matrix; no runtime switch; no profile chosen",
+    "profiles": {
+      "MING_W1_AI": "W1 Ming print 冊1 f76L c7–10, f77R c1–3, verse 安祿權科忌四星變化訣 〔論生年干挨次而化〕; AI transcription K, not human-verified",
+      "QING_WS2": "Wikisource 卷二 rev 1963110 (WS2), same Qing family as WS1/WS3/W2/IZ3; heading 论生年干 挟火而化",
+      "T1_TANBIEN": "T1 Tân Biên §8.23 p.13–14 (pypdf text layer)",
+      "IZTRO_DOC": "iztro doc page (zh_TW), self-labelled 南派四化 — modern",
+      "IZTRO_CODE": "iztro heavenlyStems mutagen arrays — modern; same profile as IZTRO_DOC, not independent",
+      "RUNTIME": "backend/src/data/tuHoaMap.json (keys 0–9 = 甲–癸)"
+    },
+    "independence": "IZTRO_DOC and IZTRO_CODE are one profile; QING_WS2 is one Qing family witness; MING_W1_AI is the only Ming witness and is AI-only. Agreement between W1 and WS2 is agreement of two editions, not two independent readings of one edition.",
+    "expansionNote": "One-character abbreviations (日, 月, 陰, 府, 弼 …) are expanded by convention; the 甲 row is glossed in both editions (K:58, WS2 L84)."
+  },
+  "rows": [
+    {
+      "stem": "甲",
+      "vi": "Giáp",
+      "profiles": {
+        "MING_W1_AI": {
+          "raw": "廉破武陽",
+          "stars": [
+            "Liêm Trinh",
+            "Phá Quân",
+            "Vũ Khúc",
+            "Thái Dương"
+          ],
+          "source": {
+            "witness": "W1",
+            "profile": "MING_W1_AI",
+            "locator": "W1 w1_juan3_K.txt:52 (AI)",
+            "excerpt": "甲廉破武陽為伴"
+          }
+        },
+        "QING_WS2": {
+          "raw": "廉破武陽",
+          "stars": [
+            "Liêm Trinh",
+            "Phá Quân",
+            "Vũ Khúc",
+            "Thái Dương"
+          ],
+          "source": {
+            "witness": "WS2",
+            "profile": "QING_QUANSHU",
+            "locator": "WS2 L78",
+            "excerpt": "甲廉破武阳为伴"
+          }
+        },
+        "T1_TANBIEN": {
+          "stars": [
+            "Liêm Trinh",
+            "Phá Quân",
+            "Vũ Khúc",
+            "Thái Dương"
+          ],
+          "source": {
+            "witness": "T1",
+            "profile": "T1_TANBIEN",
+            "locator": "T1 L438 (p.14)",
+            "excerpt": "Giáp Liêm Trinh Phá Quân Vũ Khúc Thái Dương"
+          }
+        },
+        "IZTRO_DOC": {
+          "raw": "廉破武陽",
+          "stars": [
+            "Liêm Trinh",
+            "Phá Quân",
+            "Vũ Khúc",
+            "Thái Dương"
+          ],
+          "source": {
+            "witness": "IZM",
+            "profile": "IZTRO_MODERN",
+            "locator": "IZM fortune/modern-minor/review-context.txt:2529",
+            "excerpt": "甲廉破武陽"
+          }
+        },
+        "IZTRO_CODE": {
+          "stars": [
+            "Liêm Trinh",
+            "Phá Quân",
+            "Vũ Khúc",
+            "Thái Dương"
+          ],
+          "source": {
+            "witness": "IZM",
+            "profile": "IZTRO_MODERN",
+            "locator": "IZC fortune/modern-decadal-mutagen/source-span.txt:35",
+            "excerpt": "mutagen: ["
+          }
+        },
+        "RUNTIME": {
+          "stars": [
+            "Liêm Trinh",
+            "Phá Quân",
+            "Vũ Khúc",
+            "Thái Dương"
+          ],
+          "source": {
+            "witness": "RT",
+            "profile": "RUNTIME",
+            "locator": "RT data/tuHoaMap.json:1",
+            "note": "key \"0\""
+          }
+        }
+      },
+      "cells": [
+        {
+          "slot": "祿",
+          "values": {
+            "MING_W1_AI": "Liêm Trinh",
+            "QING_WS2": "Liêm Trinh",
+            "T1_TANBIEN": "Liêm Trinh",
+            "IZTRO_DOC": "Liêm Trinh",
+            "IZTRO_CODE": "Liêm Trinh",
+            "RUNTIME": "Liêm Trinh"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "權",
+          "values": {
+            "MING_W1_AI": "Phá Quân",
+            "QING_WS2": "Phá Quân",
+            "T1_TANBIEN": "Phá Quân",
+            "IZTRO_DOC": "Phá Quân",
+            "IZTRO_CODE": "Phá Quân",
+            "RUNTIME": "Phá Quân"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "科",
+          "values": {
+            "MING_W1_AI": "Vũ Khúc",
+            "QING_WS2": "Vũ Khúc",
+            "T1_TANBIEN": "Vũ Khúc",
+            "IZTRO_DOC": "Vũ Khúc",
+            "IZTRO_CODE": "Vũ Khúc",
+            "RUNTIME": "Vũ Khúc"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "忌",
+          "values": {
+            "MING_W1_AI": "Thái Dương",
+            "QING_WS2": "Thái Dương",
+            "T1_TANBIEN": "Thái Dương",
+            "IZTRO_DOC": "Thái Dương",
+            "IZTRO_CODE": "Thái Dương",
+            "RUNTIME": "Thái Dương"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "stem": "乙",
+      "vi": "Ất",
+      "profiles": {
+        "MING_W1_AI": {
+          "raw": "機梁紫月",
+          "stars": [
+            "Thiên Cơ",
+            "Thiên Lương",
+            "Tử Vi",
+            "Thái Âm"
+          ],
+          "source": {
+            "witness": "W1",
+            "profile": "MING_W1_AI",
+            "locator": "W1 w1_juan3_K.txt:52 (AI)",
+            "excerpt": "乙機梁紫月交侵"
+          }
+        },
+        "QING_WS2": {
+          "raw": "機梁紫月",
+          "stars": [
+            "Thiên Cơ",
+            "Thiên Lương",
+            "Tử Vi",
+            "Thái Âm"
+          ],
+          "source": {
+            "witness": "WS2",
+            "profile": "QING_QUANSHU",
+            "locator": "WS2 L78",
+            "excerpt": "乙机梁紫月交侵"
+          }
+        },
+        "T1_TANBIEN": {
+          "stars": [
+            "Thiên Cơ",
+            "Thiên Lương",
+            "Tử Vi",
+            "Thái Âm"
+          ],
+          "source": {
+            "witness": "T1",
+            "profile": "T1_TANBIEN",
+            "locator": "T1 L439 (p.14)",
+            "excerpt": "Ất Thiên Cơ Thiên Lương Tử Vi Thái Âm"
+          }
+        },
+        "IZTRO_DOC": {
+          "raw": "機梁紫陰",
+          "stars": [
+            "Thiên Cơ",
+            "Thiên Lương",
+            "Tử Vi",
+            "Thái Âm"
+          ],
+          "source": {
+            "witness": "IZM",
+            "profile": "IZTRO_MODERN",
+            "locator": "IZM fortune/modern-minor/review-context.txt:2529",
+            "excerpt": "乙機梁紫陰"
+          }
+        },
+        "IZTRO_CODE": {
+          "stars": [
+            "Thiên Cơ",
+            "Thiên Lương",
+            "Tử Vi",
+            "Thái Âm"
+          ],
+          "source": {
+            "witness": "IZM",
+            "profile": "IZTRO_MODERN",
+            "locator": "IZC fortune/modern-decadal-mutagen/source-span.txt:41",
+            "excerpt": "mutagen: ["
+          }
+        },
+        "RUNTIME": {
+          "stars": [
+            "Thiên Cơ",
+            "Thiên Lương",
+            "Tử Vi",
+            "Thái Âm"
+          ],
+          "source": {
+            "witness": "RT",
+            "profile": "RUNTIME",
+            "locator": "RT data/tuHoaMap.json:1",
+            "note": "key \"1\""
+          }
+        }
+      },
+      "cells": [
+        {
+          "slot": "祿",
+          "values": {
+            "MING_W1_AI": "Thiên Cơ",
+            "QING_WS2": "Thiên Cơ",
+            "T1_TANBIEN": "Thiên Cơ",
+            "IZTRO_DOC": "Thiên Cơ",
+            "IZTRO_CODE": "Thiên Cơ",
+            "RUNTIME": "Thiên Cơ"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "權",
+          "values": {
+            "MING_W1_AI": "Thiên Lương",
+            "QING_WS2": "Thiên Lương",
+            "T1_TANBIEN": "Thiên Lương",
+            "IZTRO_DOC": "Thiên Lương",
+            "IZTRO_CODE": "Thiên Lương",
+            "RUNTIME": "Thiên Lương"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "科",
+          "values": {
+            "MING_W1_AI": "Tử Vi",
+            "QING_WS2": "Tử Vi",
+            "T1_TANBIEN": "Tử Vi",
+            "IZTRO_DOC": "Tử Vi",
+            "IZTRO_CODE": "Tử Vi",
+            "RUNTIME": "Tử Vi"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "忌",
+          "values": {
+            "MING_W1_AI": "Thái Âm",
+            "QING_WS2": "Thái Âm",
+            "T1_TANBIEN": "Thái Âm",
+            "IZTRO_DOC": "Thái Âm",
+            "IZTRO_CODE": "Thái Âm",
+            "RUNTIME": "Thái Âm"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "stem": "丙",
+      "vi": "Bính",
+      "profiles": {
+        "MING_W1_AI": {
+          "raw": "同機昌廉",
+          "stars": [
+            "Thiên Đồng",
+            "Thiên Cơ",
+            "Văn Xương",
+            "Liêm Trinh"
+          ],
+          "source": {
+            "witness": "W1",
+            "profile": "MING_W1_AI",
+            "locator": "W1 w1_juan3_K.txt:52 (AI)",
+            "excerpt": "丙同機昌廉貞位"
+          }
+        },
+        "QING_WS2": {
+          "raw": "同機昌廉",
+          "stars": [
+            "Thiên Đồng",
+            "Thiên Cơ",
+            "Văn Xương",
+            "Liêm Trinh"
+          ],
+          "source": {
+            "witness": "WS2",
+            "profile": "QING_QUANSHU",
+            "locator": "WS2 L78",
+            "excerpt": "丙同机昌廉贞位"
+          }
+        },
+        "T1_TANBIEN": {
+          "stars": [
+            "Thiên Đồng",
+            "Thiên Cơ",
+            "Văn Xương",
+            "Liêm Trinh"
+          ],
+          "source": {
+            "witness": "T1",
+            "profile": "T1_TANBIEN",
+            "locator": "T1 L440 (p.14)",
+            "excerpt": "Bính Thiên Đồng Thiên Cơ Văn Xương Liêm Trinh"
+          }
+        },
+        "IZTRO_DOC": {
+          "raw": "同機昌廉",
+          "stars": [
+            "Thiên Đồng",
+            "Thiên Cơ",
+            "Văn Xương",
+            "Liêm Trinh"
+          ],
+          "source": {
+            "witness": "IZM",
+            "profile": "IZTRO_MODERN",
+            "locator": "IZM fortune/modern-minor/review-context.txt:2530",
+            "excerpt": "丙同機昌廉"
+          }
+        },
+        "IZTRO_CODE": {
+          "stars": [
+            "Thiên Đồng",
+            "Thiên Cơ",
+            "Văn Xương",
+            "Liêm Trinh"
+          ],
+          "source": {
+            "witness": "IZM",
+            "profile": "IZTRO_MODERN",
+            "locator": "IZC fortune/modern-decadal-mutagen/source-span.txt:47",
+            "excerpt": "mutagen: ["
+          }
+        },
+        "RUNTIME": {
+          "stars": [
+            "Thiên Đồng",
+            "Thiên Cơ",
+            "Văn Xương",
+            "Liêm Trinh"
+          ],
+          "source": {
+            "witness": "RT",
+            "profile": "RUNTIME",
+            "locator": "RT data/tuHoaMap.json:1",
+            "note": "key \"2\""
+          }
+        }
+      },
+      "cells": [
+        {
+          "slot": "祿",
+          "values": {
+            "MING_W1_AI": "Thiên Đồng",
+            "QING_WS2": "Thiên Đồng",
+            "T1_TANBIEN": "Thiên Đồng",
+            "IZTRO_DOC": "Thiên Đồng",
+            "IZTRO_CODE": "Thiên Đồng",
+            "RUNTIME": "Thiên Đồng"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "權",
+          "values": {
+            "MING_W1_AI": "Thiên Cơ",
+            "QING_WS2": "Thiên Cơ",
+            "T1_TANBIEN": "Thiên Cơ",
+            "IZTRO_DOC": "Thiên Cơ",
+            "IZTRO_CODE": "Thiên Cơ",
+            "RUNTIME": "Thiên Cơ"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "科",
+          "values": {
+            "MING_W1_AI": "Văn Xương",
+            "QING_WS2": "Văn Xương",
+            "T1_TANBIEN": "Văn Xương",
+            "IZTRO_DOC": "Văn Xương",
+            "IZTRO_CODE": "Văn Xương",
+            "RUNTIME": "Văn Xương"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "忌",
+          "values": {
+            "MING_W1_AI": "Liêm Trinh",
+            "QING_WS2": "Liêm Trinh",
+            "T1_TANBIEN": "Liêm Trinh",
+            "IZTRO_DOC": "Liêm Trinh",
+            "IZTRO_CODE": "Liêm Trinh",
+            "RUNTIME": "Liêm Trinh"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "stem": "丁",
+      "vi": "Đinh",
+      "profiles": {
+        "MING_W1_AI": {
+          "raw": "月同機巨",
+          "stars": [
+            "Thái Âm",
+            "Thiên Đồng",
+            "Thiên Cơ",
+            "Cự Môn"
+          ],
+          "source": {
+            "witness": "W1",
+            "profile": "MING_W1_AI",
+            "locator": "W1 w1_juan3_K.txt:53 (AI)",
+            "excerpt": "丁月同機巨門尋"
+          }
+        },
+        "QING_WS2": {
+          "raw": "月同機巨",
+          "stars": [
+            "Thái Âm",
+            "Thiên Đồng",
+            "Thiên Cơ",
+            "Cự Môn"
+          ],
+          "source": {
+            "witness": "WS2",
+            "profile": "QING_QUANSHU",
+            "locator": "WS2 L78",
+            "excerpt": "丁月同机巨门寻"
+          }
+        },
+        "T1_TANBIEN": {
+          "stars": [
+            "Thái Âm",
+            "Thiên Đồng",
+            "Thiên Cơ",
+            "Cự Môn"
+          ],
+          "source": {
+            "witness": "T1",
+            "profile": "T1_TANBIEN",
+            "locator": "T1 L441 (p.14)",
+            "excerpt": "Đinh Thái Âm Thiên Đồng Thiên Cơ Cự Môn"
+          }
+        },
+        "IZTRO_DOC": {
+          "raw": "陰同機巨",
+          "stars": [
+            "Thái Âm",
+            "Thiên Đồng",
+            "Thiên Cơ",
+            "Cự Môn"
+          ],
+          "source": {
+            "witness": "IZM",
+            "profile": "IZTRO_MODERN",
+            "locator": "IZM fortune/modern-minor/review-context.txt:2530",
+            "excerpt": "丁陰同機巨"
+          }
+        },
+        "IZTRO_CODE": {
+          "stars": [
+            "Thái Âm",
+            "Thiên Đồng",
+            "Thiên Cơ",
+            "Cự Môn"
+          ],
+          "source": {
+            "witness": "IZM",
+            "profile": "IZTRO_MODERN",
+            "locator": "IZC fortune/modern-decadal-mutagen/source-span.txt:53",
+            "excerpt": "mutagen: ["
+          }
+        },
+        "RUNTIME": {
+          "stars": [
+            "Thái Âm",
+            "Thiên Đồng",
+            "Thiên Cơ",
+            "Cự Môn"
+          ],
+          "source": {
+            "witness": "RT",
+            "profile": "RUNTIME",
+            "locator": "RT data/tuHoaMap.json:1",
+            "note": "key \"3\""
+          }
+        }
+      },
+      "cells": [
+        {
+          "slot": "祿",
+          "values": {
+            "MING_W1_AI": "Thái Âm",
+            "QING_WS2": "Thái Âm",
+            "T1_TANBIEN": "Thái Âm",
+            "IZTRO_DOC": "Thái Âm",
+            "IZTRO_CODE": "Thái Âm",
+            "RUNTIME": "Thái Âm"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "權",
+          "values": {
+            "MING_W1_AI": "Thiên Đồng",
+            "QING_WS2": "Thiên Đồng",
+            "T1_TANBIEN": "Thiên Đồng",
+            "IZTRO_DOC": "Thiên Đồng",
+            "IZTRO_CODE": "Thiên Đồng",
+            "RUNTIME": "Thiên Đồng"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "科",
+          "values": {
+            "MING_W1_AI": "Thiên Cơ",
+            "QING_WS2": "Thiên Cơ",
+            "T1_TANBIEN": "Thiên Cơ",
+            "IZTRO_DOC": "Thiên Cơ",
+            "IZTRO_CODE": "Thiên Cơ",
+            "RUNTIME": "Thiên Cơ"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "忌",
+          "values": {
+            "MING_W1_AI": "Cự Môn",
+            "QING_WS2": "Cự Môn",
+            "T1_TANBIEN": "Cự Môn",
+            "IZTRO_DOC": "Cự Môn",
+            "IZTRO_CODE": "Cự Môn",
+            "RUNTIME": "Cự Môn"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "stem": "戊",
+      "vi": "Mậu",
+      "profiles": {
+        "MING_W1_AI": {
+          "raw": "貪月弼機",
+          "stars": [
+            "Tham Lang",
+            "Thái Âm",
+            "Hữu Bật",
+            "Thiên Cơ"
+          ],
+          "source": {
+            "witness": "W1",
+            "profile": "MING_W1_AI",
+            "locator": "W1 w1_juan3_K.txt:53 (AI)",
+            "excerpt": "戊貪月弼機為主"
+          }
+        },
+        "QING_WS2": {
+          "raw": "貪月弼機",
+          "stars": [
+            "Tham Lang",
+            "Thái Âm",
+            "Hữu Bật",
+            "Thiên Cơ"
+          ],
+          "source": {
+            "witness": "WS2",
+            "profile": "QING_QUANSHU",
+            "locator": "WS2 L80",
+            "excerpt": "戊贪月弼机为主"
+          }
+        },
+        "T1_TANBIEN": {
+          "stars": [
+            "Tham Lang",
+            "Thái Âm",
+            "Hữu Bật",
+            "Thiên Cơ"
+          ],
+          "source": {
+            "witness": "T1",
+            "profile": "T1_TANBIEN",
+            "locator": "T1 L442 (p.14)",
+            "excerpt": "Mậu Tham Lang Thái Âm Hữu Bật Thiên Cơ"
+          }
+        },
+        "IZTRO_DOC": {
+          "raw": "貪陰右機",
+          "stars": [
+            "Tham Lang",
+            "Thái Âm",
+            "Hữu Bật",
+            "Thiên Cơ"
+          ],
+          "source": {
+            "witness": "IZM",
+            "profile": "IZTRO_MODERN",
+            "locator": "IZM fortune/modern-minor/review-context.txt:2531",
+            "excerpt": "戊貪陰右機"
+          }
+        },
+        "IZTRO_CODE": {
+          "stars": [
+            "Tham Lang",
+            "Thái Âm",
+            "Hữu Bật",
+            "Thiên Cơ"
+          ],
+          "source": {
+            "witness": "IZM",
+            "profile": "IZTRO_MODERN",
+            "locator": "IZC fortune/modern-decadal-mutagen/source-span.txt:58",
+            "excerpt": "mutagen: ["
+          }
+        },
+        "RUNTIME": {
+          "stars": [
+            "Tham Lang",
+            "Thái Âm",
+            "Hữu Bật",
+            "Thiên Cơ"
+          ],
+          "source": {
+            "witness": "RT",
+            "profile": "RUNTIME",
+            "locator": "RT data/tuHoaMap.json:1",
+            "note": "key \"4\""
+          }
+        }
+      },
+      "cells": [
+        {
+          "slot": "祿",
+          "values": {
+            "MING_W1_AI": "Tham Lang",
+            "QING_WS2": "Tham Lang",
+            "T1_TANBIEN": "Tham Lang",
+            "IZTRO_DOC": "Tham Lang",
+            "IZTRO_CODE": "Tham Lang",
+            "RUNTIME": "Tham Lang"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "權",
+          "values": {
+            "MING_W1_AI": "Thái Âm",
+            "QING_WS2": "Thái Âm",
+            "T1_TANBIEN": "Thái Âm",
+            "IZTRO_DOC": "Thái Âm",
+            "IZTRO_CODE": "Thái Âm",
+            "RUNTIME": "Thái Âm"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "科",
+          "values": {
+            "MING_W1_AI": "Hữu Bật",
+            "QING_WS2": "Hữu Bật",
+            "T1_TANBIEN": "Hữu Bật",
+            "IZTRO_DOC": "Hữu Bật",
+            "IZTRO_CODE": "Hữu Bật",
+            "RUNTIME": "Hữu Bật"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "忌",
+          "values": {
+            "MING_W1_AI": "Thiên Cơ",
+            "QING_WS2": "Thiên Cơ",
+            "T1_TANBIEN": "Thiên Cơ",
+            "IZTRO_DOC": "Thiên Cơ",
+            "IZTRO_CODE": "Thiên Cơ",
+            "RUNTIME": "Thiên Cơ"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        }
+      ],
+      "flags": [
+        "W1 and WS2 print 弼 without 左/右; 弼 is the short form of 右弼 (左輔 is 輔). Expansion is light inference; T1, iztro and runtime say 右弼/Hữu Bật."
+      ]
+    },
+    {
+      "stem": "己",
+      "vi": "Kỷ",
+      "profiles": {
+        "MING_W1_AI": {
+          "raw": "武貪梁曲",
+          "stars": [
+            "Vũ Khúc",
+            "Tham Lang",
+            "Thiên Lương",
+            "Văn Khúc"
+          ],
+          "source": {
+            "witness": "W1",
+            "profile": "MING_W1_AI",
+            "locator": "W1 w1_juan3_K.txt:53 (AI)",
+            "excerpt": "[己/巳]武貪梁曲最平"
+          }
+        },
+        "QING_WS2": {
+          "raw": "武貪梁曲",
+          "stars": [
+            "Vũ Khúc",
+            "Tham Lang",
+            "Thiên Lương",
+            "Văn Khúc"
+          ],
+          "source": {
+            "witness": "WS2",
+            "profile": "QING_QUANSHU",
+            "locator": "WS2 L80",
+            "excerpt": "己武贪梁曲最平"
+          }
+        },
+        "T1_TANBIEN": {
+          "stars": [
+            "Vũ Khúc",
+            "Tham Lang",
+            "Thiên Lương",
+            "Văn Khúc"
+          ],
+          "source": {
+            "witness": "T1",
+            "profile": "T1_TANBIEN",
+            "locator": "T1 L443 (p.14)",
+            "excerpt": "Kỷ Vũ Khúc Tham Lang Thiên Lương Văn Khúc"
+          }
+        },
+        "IZTRO_DOC": {
+          "raw": "武貪梁曲",
+          "stars": [
+            "Vũ Khúc",
+            "Tham Lang",
+            "Thiên Lương",
+            "Văn Khúc"
+          ],
+          "source": {
+            "witness": "IZM",
+            "profile": "IZTRO_MODERN",
+            "locator": "IZM fortune/modern-minor/review-context.txt:2531",
+            "excerpt": "己武貪梁曲"
+          }
+        },
+        "IZTRO_CODE": {
+          "stars": [
+            "Vũ Khúc",
+            "Tham Lang",
+            "Thiên Lương",
+            "Văn Khúc"
+          ],
+          "source": {
+            "witness": "IZM",
+            "profile": "IZTRO_MODERN",
+            "locator": "IZC fortune/modern-decadal-mutagen/source-span.txt:63",
+            "excerpt": "mutagen: ["
+          }
+        },
+        "RUNTIME": {
+          "stars": [
+            "Vũ Khúc",
+            "Tham Lang",
+            "Thiên Lương",
+            "Văn Khúc"
+          ],
+          "source": {
+            "witness": "RT",
+            "profile": "RUNTIME",
+            "locator": "RT data/tuHoaMap.json:1",
+            "note": "key \"5\""
+          }
+        }
+      },
+      "cells": [
+        {
+          "slot": "祿",
+          "values": {
+            "MING_W1_AI": "Vũ Khúc",
+            "QING_WS2": "Vũ Khúc",
+            "T1_TANBIEN": "Vũ Khúc",
+            "IZTRO_DOC": "Vũ Khúc",
+            "IZTRO_CODE": "Vũ Khúc",
+            "RUNTIME": "Vũ Khúc"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "權",
+          "values": {
+            "MING_W1_AI": "Tham Lang",
+            "QING_WS2": "Tham Lang",
+            "T1_TANBIEN": "Tham Lang",
+            "IZTRO_DOC": "Tham Lang",
+            "IZTRO_CODE": "Tham Lang",
+            "RUNTIME": "Tham Lang"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "科",
+          "values": {
+            "MING_W1_AI": "Thiên Lương",
+            "QING_WS2": "Thiên Lương",
+            "T1_TANBIEN": "Thiên Lương",
+            "IZTRO_DOC": "Thiên Lương",
+            "IZTRO_CODE": "Thiên Lương",
+            "RUNTIME": "Thiên Lương"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "忌",
+          "values": {
+            "MING_W1_AI": "Văn Khúc",
+            "QING_WS2": "Văn Khúc",
+            "T1_TANBIEN": "Văn Khúc",
+            "IZTRO_DOC": "Văn Khúc",
+            "IZTRO_CODE": "Văn Khúc",
+            "RUNTIME": "Văn Khúc"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        }
+      ],
+      "flags": [
+        "MING_W1_AI: the stem glyph is printed [己/巳] (indistinguishable in this print); the row is read as 己 by verse order. Star cells are not affected."
+      ]
+    },
+    {
+      "stem": "庚",
+      "vi": "Canh",
+      "profiles": {
+        "MING_W1_AI": {
+          "raw": "日武同相",
+          "stars": [
+            "Thái Dương",
+            "Vũ Khúc",
+            "Thiên Đồng",
+            "Thiên Tướng"
+          ],
+          "source": {
+            "witness": "W1",
+            "profile": "MING_W1_AI",
+            "locator": "W1 w1_juan3_K.txt:54 (AI)",
+            "excerpt": "庚日武同相為首"
+          }
+        },
+        "QING_WS2": {
+          "raw": "日武陰同",
+          "stars": [
+            "Thái Dương",
+            "Vũ Khúc",
+            "Thái Âm",
+            "Thiên Đồng"
+          ],
+          "source": {
+            "witness": "WS2",
+            "profile": "QING_QUANSHU",
+            "locator": "WS2 L80",
+            "excerpt": "庚日武阴同为首"
+          }
+        },
+        "T1_TANBIEN": {
+          "stars": [
+            "Thái Dương",
+            "Vũ Khúc",
+            "Thái Âm",
+            "Thiên Đồng"
+          ],
+          "source": {
+            "witness": "T1",
+            "profile": "T1_TANBIEN",
+            "locator": "T1 L444 (p.14)",
+            "excerpt": "Canh Thái Dương Vũ Khúc Thái Âm Thiên Đồng"
+          }
+        },
+        "IZTRO_DOC": {
+          "raw": "陽武陰同",
+          "stars": [
+            "Thái Dương",
+            "Vũ Khúc",
+            "Thái Âm",
+            "Thiên Đồng"
+          ],
+          "source": {
+            "witness": "IZM",
+            "profile": "IZTRO_MODERN",
+            "locator": "IZM fortune/modern-minor/review-context.txt:2532",
+            "excerpt": "庚陽武陰同"
+          }
+        },
+        "IZTRO_CODE": {
+          "stars": [
+            "Thái Dương",
+            "Vũ Khúc",
+            "Thái Âm",
+            "Thiên Đồng"
+          ],
+          "source": {
+            "witness": "IZM",
+            "profile": "IZTRO_MODERN",
+            "locator": "IZC fortune/modern-decadal-mutagen/source-span.txt:69",
+            "excerpt": "mutagen: ["
+          }
+        },
+        "RUNTIME": {
+          "stars": [
+            "Thái Dương",
+            "Vũ Khúc",
+            "Thái Âm",
+            "Thiên Đồng"
+          ],
+          "source": {
+            "witness": "RT",
+            "profile": "RUNTIME",
+            "locator": "RT data/tuHoaMap.json:1",
+            "note": "key \"6\""
+          }
+        }
+      },
+      "cells": [
+        {
+          "slot": "祿",
+          "values": {
+            "MING_W1_AI": "Thái Dương",
+            "QING_WS2": "Thái Dương",
+            "T1_TANBIEN": "Thái Dương",
+            "IZTRO_DOC": "Thái Dương",
+            "IZTRO_CODE": "Thái Dương",
+            "RUNTIME": "Thái Dương"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "權",
+          "values": {
+            "MING_W1_AI": "Vũ Khúc",
+            "QING_WS2": "Vũ Khúc",
+            "T1_TANBIEN": "Vũ Khúc",
+            "IZTRO_DOC": "Vũ Khúc",
+            "IZTRO_CODE": "Vũ Khúc",
+            "RUNTIME": "Vũ Khúc"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "科",
+          "values": {
+            "MING_W1_AI": "Thiên Đồng",
+            "QING_WS2": "Thái Âm",
+            "T1_TANBIEN": "Thái Âm",
+            "IZTRO_DOC": "Thái Âm",
+            "IZTRO_CODE": "Thái Âm",
+            "RUNTIME": "Thái Âm"
+          },
+          "agreeAll": false,
+          "differFromRuntime": [
+            "MING_W1_AI"
+          ]
+        },
+        {
+          "slot": "忌",
+          "values": {
+            "MING_W1_AI": "Thiên Tướng",
+            "QING_WS2": "Thiên Đồng",
+            "T1_TANBIEN": "Thiên Đồng",
+            "IZTRO_DOC": "Thiên Đồng",
+            "IZTRO_CODE": "Thiên Đồng",
+            "RUNTIME": "Thiên Đồng"
+          },
+          "agreeAll": false,
+          "differFromRuntime": [
+            "MING_W1_AI"
+          ]
+        }
+      ],
+      "flags": [
+        "MING_W1_AI only: 日武同相 → 天同化科, 天相化忌. AI-read three times by one model family; not human-verified (HW-01). WS2 (Qing) reads 日武阴同 = T1 = iztro = runtime.",
+        "Indirect, weak: WS1:286 不宜六庚生人居酉地 (天同) and the Ming note W1-G:13 同梁化吉 for 甲庚 births; neither decides, because 甲 transforms neither 天同 nor 天梁 in any table, so 化吉 there is probably the generic outcome word (wave-2 lexical warning)."
+      ]
+    },
+    {
+      "stem": "辛",
+      "vi": "Tân",
+      "profiles": {
+        "MING_W1_AI": {
+          "raw": "巨陽曲昌",
+          "stars": [
+            "Cự Môn",
+            "Thái Dương",
+            "Văn Khúc",
+            "Văn Xương"
+          ],
+          "source": {
+            "witness": "W1",
+            "profile": "MING_W1_AI",
+            "locator": "W1 w1_juan3_K.txt:54 (AI)",
+            "excerpt": "辛巨陽曲昌至臨"
+          }
+        },
+        "QING_WS2": {
+          "raw": "巨陽曲昌",
+          "stars": [
+            "Cự Môn",
+            "Thái Dương",
+            "Văn Khúc",
+            "Văn Xương"
+          ],
+          "source": {
+            "witness": "WS2",
+            "profile": "QING_QUANSHU",
+            "locator": "WS2 L80",
+            "excerpt": "辛巨阳曲昌至临"
+          }
+        },
+        "T1_TANBIEN": {
+          "stars": [
+            "Cự Môn",
+            "Thiên Lương",
+            "Văn Khúc",
+            "Văn Xương"
+          ],
+          "source": {
+            "witness": "T1",
+            "profile": "T1_TANBIEN",
+            "locator": "T1 L445 (p.14)",
+            "excerpt": "Tân Cự Môn Thiên Lương Văn Khúc Văn Xương"
+          }
+        },
+        "IZTRO_DOC": {
+          "raw": "巨陽曲昌",
+          "stars": [
+            "Cự Môn",
+            "Thái Dương",
+            "Văn Khúc",
+            "Văn Xương"
+          ],
+          "source": {
+            "witness": "IZM",
+            "profile": "IZTRO_MODERN",
+            "locator": "IZM fortune/modern-minor/review-context.txt:2532",
+            "excerpt": "辛巨陽曲昌"
+          }
+        },
+        "IZTRO_CODE": {
+          "stars": [
+            "Cự Môn",
+            "Thái Dương",
+            "Văn Khúc",
+            "Văn Xương"
+          ],
+          "source": {
+            "witness": "IZM",
+            "profile": "IZTRO_MODERN",
+            "locator": "IZC fortune/modern-decadal-mutagen/source-span.txt:75",
+            "excerpt": "mutagen: ["
+          }
+        },
+        "RUNTIME": {
+          "stars": [
+            "Cự Môn",
+            "Thái Dương",
+            "Văn Khúc",
+            "Văn Xương"
+          ],
+          "source": {
+            "witness": "RT",
+            "profile": "RUNTIME",
+            "locator": "RT data/tuHoaMap.json:1",
+            "note": "key \"7\""
+          }
+        }
+      },
+      "cells": [
+        {
+          "slot": "祿",
+          "values": {
+            "MING_W1_AI": "Cự Môn",
+            "QING_WS2": "Cự Môn",
+            "T1_TANBIEN": "Cự Môn",
+            "IZTRO_DOC": "Cự Môn",
+            "IZTRO_CODE": "Cự Môn",
+            "RUNTIME": "Cự Môn"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "權",
+          "values": {
+            "MING_W1_AI": "Thái Dương",
+            "QING_WS2": "Thái Dương",
+            "T1_TANBIEN": "Thiên Lương",
+            "IZTRO_DOC": "Thái Dương",
+            "IZTRO_CODE": "Thái Dương",
+            "RUNTIME": "Thái Dương"
+          },
+          "agreeAll": false,
+          "differFromRuntime": [
+            "T1_TANBIEN"
+          ]
+        },
+        {
+          "slot": "科",
+          "values": {
+            "MING_W1_AI": "Văn Khúc",
+            "QING_WS2": "Văn Khúc",
+            "T1_TANBIEN": "Văn Khúc",
+            "IZTRO_DOC": "Văn Khúc",
+            "IZTRO_CODE": "Văn Khúc",
+            "RUNTIME": "Văn Khúc"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "忌",
+          "values": {
+            "MING_W1_AI": "Văn Xương",
+            "QING_WS2": "Văn Xương",
+            "T1_TANBIEN": "Văn Xương",
+            "IZTRO_DOC": "Văn Xương",
+            "IZTRO_CODE": "Văn Xương",
+            "RUNTIME": "Văn Xương"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        }
+      ],
+      "flags": [
+        "T1 text layer has Thiên Lương for 權 (every other profile 太陽). Probable T1 typo; page image unchecked (HW-09)."
+      ]
+    },
+    {
+      "stem": "壬",
+      "vi": "Nhâm",
+      "profiles": {
+        "MING_W1_AI": {
+          "raw": "梁紫府武",
+          "stars": [
+            "Thiên Lương",
+            "Tử Vi",
+            "Thiên Phủ",
+            "Vũ Khúc"
+          ],
+          "source": {
+            "witness": "W1",
+            "profile": "MING_W1_AI",
+            "locator": "W1 w1_juan3_K.txt:54 (AI)",
+            "excerpt": "壬梁紫府武宿是"
+          }
+        },
+        "QING_WS2": {
+          "raw": "梁紫府武",
+          "stars": [
+            "Thiên Lương",
+            "Tử Vi",
+            "Thiên Phủ",
+            "Vũ Khúc"
+          ],
+          "source": {
+            "witness": "WS2",
+            "profile": "QING_QUANSHU",
+            "locator": "WS2 L82",
+            "excerpt": "壬梁紫府武宿是"
+          }
+        },
+        "T1_TANBIEN": {
+          "stars": [
+            "Thiên Lương",
+            "Tử Vi",
+            "Tả Phù",
+            "Vũ Khúc"
+          ],
+          "source": {
+            "witness": "T1",
+            "profile": "T1_TANBIEN",
+            "locator": "T1 L446 (p.14)",
+            "excerpt": "Nhâm Thiên Lương Tử Vi Tả Phụ Vũ Khúc"
+          }
+        },
+        "IZTRO_DOC": {
+          "raw": "梁紫左武",
+          "stars": [
+            "Thiên Lương",
+            "Tử Vi",
+            "Tả Phù",
+            "Vũ Khúc"
+          ],
+          "source": {
+            "witness": "IZM",
+            "profile": "IZTRO_MODERN",
+            "locator": "IZM fortune/modern-minor/review-context.txt:2533",
+            "excerpt": "壬梁紫左武"
+          }
+        },
+        "IZTRO_CODE": {
+          "stars": [
+            "Thiên Lương",
+            "Tử Vi",
+            "Tả Phù",
+            "Vũ Khúc"
+          ],
+          "source": {
+            "witness": "IZM",
+            "profile": "IZTRO_MODERN",
+            "locator": "IZC fortune/modern-decadal-mutagen/source-span.txt:81",
+            "excerpt": "mutagen: ["
+          }
+        },
+        "RUNTIME": {
+          "stars": [
+            "Thiên Lương",
+            "Tử Vi",
+            "Tả Phù",
+            "Vũ Khúc"
+          ],
+          "source": {
+            "witness": "RT",
+            "profile": "RUNTIME",
+            "locator": "RT data/tuHoaMap.json:1",
+            "note": "key \"8\""
+          }
+        }
+      },
+      "cells": [
+        {
+          "slot": "祿",
+          "values": {
+            "MING_W1_AI": "Thiên Lương",
+            "QING_WS2": "Thiên Lương",
+            "T1_TANBIEN": "Thiên Lương",
+            "IZTRO_DOC": "Thiên Lương",
+            "IZTRO_CODE": "Thiên Lương",
+            "RUNTIME": "Thiên Lương"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "權",
+          "values": {
+            "MING_W1_AI": "Tử Vi",
+            "QING_WS2": "Tử Vi",
+            "T1_TANBIEN": "Tử Vi",
+            "IZTRO_DOC": "Tử Vi",
+            "IZTRO_CODE": "Tử Vi",
+            "RUNTIME": "Tử Vi"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "科",
+          "values": {
+            "MING_W1_AI": "Thiên Phủ",
+            "QING_WS2": "Thiên Phủ",
+            "T1_TANBIEN": "Tả Phù",
+            "IZTRO_DOC": "Tả Phù",
+            "IZTRO_CODE": "Tả Phù",
+            "RUNTIME": "Tả Phù"
+          },
+          "agreeAll": false,
+          "differFromRuntime": [
+            "MING_W1_AI",
+            "QING_WS2"
+          ]
+        },
+        {
+          "slot": "忌",
+          "values": {
+            "MING_W1_AI": "Vũ Khúc",
+            "QING_WS2": "Vũ Khúc",
+            "T1_TANBIEN": "Vũ Khúc",
+            "IZTRO_DOC": "Vũ Khúc",
+            "IZTRO_CODE": "Vũ Khúc",
+            "RUNTIME": "Vũ Khúc"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        }
+      ],
+      "flags": [
+        "Ming and Qing 全書 both read 府 (天府化科); T1, iztro and runtime have 左輔 (Tả Phụ / Tả Phù). Hypothesis only, not evidence: 府 fǔ and 輔 fǔ are homophones in Mandarin, so an aural or copying confusion in either direction is possible; no witness read says so."
+      ]
+    },
+    {
+      "stem": "癸",
+      "vi": "Quý",
+      "profiles": {
+        "MING_W1_AI": {
+          "raw": "破巨陰貪",
+          "stars": [
+            "Phá Quân",
+            "Cự Môn",
+            "Thái Âm",
+            "Tham Lang"
+          ],
+          "source": {
+            "witness": "W1",
+            "profile": "MING_W1_AI",
+            "locator": "W1 w1_juan3_K.txt:57 (AI)",
+            "excerpt": "癸破巨陰貪狼停"
+          }
+        },
+        "QING_WS2": {
+          "raw": "破巨陰貪",
+          "stars": [
+            "Phá Quân",
+            "Cự Môn",
+            "Thái Âm",
+            "Tham Lang"
+          ],
+          "source": {
+            "witness": "WS2",
+            "profile": "QING_QUANSHU",
+            "locator": "WS2 L82",
+            "excerpt": "癸破巨阴贪狼停"
+          }
+        },
+        "T1_TANBIEN": {
+          "stars": [
+            "Phá Quân",
+            "Cự Môn",
+            "Thái Âm",
+            "Tham Lang"
+          ],
+          "source": {
+            "witness": "T1",
+            "profile": "T1_TANBIEN",
+            "locator": "T1 L447 (p.14)",
+            "excerpt": "Qúy Phá Quân Cự Môn Thái Âm Tham Lang"
+          }
+        },
+        "IZTRO_DOC": {
+          "raw": "破巨陰貪",
+          "stars": [
+            "Phá Quân",
+            "Cự Môn",
+            "Thái Âm",
+            "Tham Lang"
+          ],
+          "source": {
+            "witness": "IZM",
+            "profile": "IZTRO_MODERN",
+            "locator": "IZM fortune/modern-minor/review-context.txt:2533",
+            "excerpt": "癸破巨陰貪"
+          }
+        },
+        "IZTRO_CODE": {
+          "stars": [
+            "Phá Quân",
+            "Cự Môn",
+            "Thái Âm",
+            "Tham Lang"
+          ],
+          "source": {
+            "witness": "IZM",
+            "profile": "IZTRO_MODERN",
+            "locator": "IZC fortune/modern-decadal-mutagen/source-span.txt:87",
+            "excerpt": "mutagen: ["
+          }
+        },
+        "RUNTIME": {
+          "stars": [
+            "Phá Quân",
+            "Cự Môn",
+            "Thái Âm",
+            "Tham Lang"
+          ],
+          "source": {
+            "witness": "RT",
+            "profile": "RUNTIME",
+            "locator": "RT data/tuHoaMap.json:1",
+            "note": "key \"9\""
+          }
+        }
+      },
+      "cells": [
+        {
+          "slot": "祿",
+          "values": {
+            "MING_W1_AI": "Phá Quân",
+            "QING_WS2": "Phá Quân",
+            "T1_TANBIEN": "Phá Quân",
+            "IZTRO_DOC": "Phá Quân",
+            "IZTRO_CODE": "Phá Quân",
+            "RUNTIME": "Phá Quân"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "權",
+          "values": {
+            "MING_W1_AI": "Cự Môn",
+            "QING_WS2": "Cự Môn",
+            "T1_TANBIEN": "Cự Môn",
+            "IZTRO_DOC": "Cự Môn",
+            "IZTRO_CODE": "Cự Môn",
+            "RUNTIME": "Cự Môn"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "科",
+          "values": {
+            "MING_W1_AI": "Thái Âm",
+            "QING_WS2": "Thái Âm",
+            "T1_TANBIEN": "Thái Âm",
+            "IZTRO_DOC": "Thái Âm",
+            "IZTRO_CODE": "Thái Âm",
+            "RUNTIME": "Thái Âm"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        },
+        {
+          "slot": "忌",
+          "values": {
+            "MING_W1_AI": "Tham Lang",
+            "QING_WS2": "Tham Lang",
+            "T1_TANBIEN": "Tham Lang",
+            "IZTRO_DOC": "Tham Lang",
+            "IZTRO_CODE": "Tham Lang",
+            "RUNTIME": "Tham Lang"
+          },
+          "agreeAll": true,
+          "differFromRuntime": []
+        }
+      ],
+      "flags": []
+    }
+  ],
+  "differingCells": [
+    {
+      "stem": "庚",
+      "slot": "科",
+      "values": {
+        "MING_W1_AI": "Thiên Đồng",
+        "QING_WS2": "Thái Âm",
+        "T1_TANBIEN": "Thái Âm",
+        "IZTRO_DOC": "Thái Âm",
+        "IZTRO_CODE": "Thái Âm",
+        "RUNTIME": "Thái Âm"
+      }
+    },
+    {
+      "stem": "庚",
+      "slot": "忌",
+      "values": {
+        "MING_W1_AI": "Thiên Tướng",
+        "QING_WS2": "Thiên Đồng",
+        "T1_TANBIEN": "Thiên Đồng",
+        "IZTRO_DOC": "Thiên Đồng",
+        "IZTRO_CODE": "Thiên Đồng",
+        "RUNTIME": "Thiên Đồng"
+      }
+    },
+    {
+      "stem": "辛",
+      "slot": "權",
+      "values": {
+        "MING_W1_AI": "Thái Dương",
+        "QING_WS2": "Thái Dương",
+        "T1_TANBIEN": "Thiên Lương",
+        "IZTRO_DOC": "Thái Dương",
+        "IZTRO_CODE": "Thái Dương",
+        "RUNTIME": "Thái Dương"
+      }
+    },
+    {
+      "stem": "壬",
+      "slot": "科",
+      "values": {
+        "MING_W1_AI": "Thiên Phủ",
+        "QING_WS2": "Thiên Phủ",
+        "T1_TANBIEN": "Tả Phù",
+        "IZTRO_DOC": "Tả Phù",
+        "IZTRO_CODE": "Tả Phù",
+        "RUNTIME": "Tả Phù"
+      }
+    }
+  ],
+  "pairwiseDifferences": {
+    "MING_W1_AI|QING_WS2": [
+      "庚科",
+      "庚忌"
+    ],
+    "MING_W1_AI|T1_TANBIEN": [
+      "庚科",
+      "庚忌",
+      "辛權",
+      "壬科"
+    ],
+    "MING_W1_AI|RUNTIME": [
+      "庚科",
+      "庚忌",
+      "壬科"
+    ],
+    "QING_WS2|T1_TANBIEN": [
+      "辛權",
+      "壬科"
+    ],
+    "QING_WS2|RUNTIME": [
+      "壬科"
+    ],
+    "IZTRO_DOC|MING_W1_AI": [
+      "庚科",
+      "庚忌",
+      "壬科"
+    ],
+    "IZTRO_DOC|QING_WS2": [
+      "壬科"
+    ],
+    "IZTRO_DOC|T1_TANBIEN": [
+      "辛權"
+    ],
+    "IZTRO_DOC|RUNTIME": [],
+    "IZTRO_CODE|MING_W1_AI": [
+      "庚科",
+      "庚忌",
+      "壬科"
+    ],
+    "IZTRO_CODE|QING_WS2": [
+      "壬科"
+    ],
+    "IZTRO_CODE|T1_TANBIEN": [
+      "辛權"
+    ],
+    "IZTRO_CODE|IZTRO_DOC": [],
+    "IZTRO_CODE|RUNTIME": [],
+    "RUNTIME|T1_TANBIEN": [
+      "辛權"
+    ]
+  },
+  "natalVsTemporal": [
+    {
+      "layer": "natal, birth-year stem",
+      "status": "all profiles",
+      "sources": [
+        {
+          "witness": "W1",
+          "profile": "MING_W1_AI",
+          "locator": "W1 w1_juan3_K.txt:51 (AI)",
+          "excerpt": "論生年干挨次而化"
+        },
+        {
+          "witness": "WS2",
+          "profile": "QING_QUANSHU",
+          "locator": "WS2 L76",
+          "excerpt": "论生年干"
+        },
+        {
+          "witness": "T1",
+          "profile": "T1_TANBIEN",
+          "locator": "T1 L432 (p.13)",
+          "excerpt": "Theo hàng Can của năm sinh an Tứ Hóa theo thứ tự: Lộc, Quyền, Khoa,"
+        }
+      ]
+    },
+    {
+      "layer": "decadal (大限 palace stem) 四化",
+      "status": "iztro modern only; runtime keeps it in the separate modern profile (wave-2 TU_HOA §B1; decision ACCEPTED_SOURCE_SCOPED_PROJECTION). No classical or T1 witness.",
+      "sources": [
+        {
+          "witness": "IZM",
+          "profile": "IZTRO_MODERN",
+          "locator": "IZC fortune/modern-decadal-mutagen/source-span.txt:1552",
+          "excerpt": "mutagen: getMutagensByHeavenlyStem(heavenlyStemOfDecade)"
+        }
+      ]
+    },
+    {
+      "layer": "annual / age (流年 stem) 四化",
+      "status": "iztro only; runtime tu_hoa_han blocked. No classical or T1 witness (wave-2 TU_HOA §C).",
+      "sources": [
+        {
+          "witness": "IZM",
+          "profile": "IZTRO_MODERN",
+          "locator": "IZC fortune/modern-decadal-mutagen/source-span.txt:1562",
+          "excerpt": "mutagen: getMutagensByHeavenlyStem(heavenlyStemOfAge)"
+        }
+      ]
+    },
+    {
+      "layer": "流祿 / 流羊 / 流陀 by 流年 stem",
+      "status": "全書 (Ming and Qing). A 祿存 transform, NOT 四化; worked example only (the 2026-10-14 fortune review judged it an example, not a rule).",
+      "sources": [
+        {
+          "witness": "W1",
+          "profile": "MING_W1_AI",
+          "locator": "W1 w1_juan3_K.txt:107 (AI)",
+          "excerpt": "流祿在午流羊在未"
+        },
+        {
+          "witness": "WS2",
+          "profile": "QING_QUANSHU",
+          "locator": "WS2 L217",
+          "excerpt": "安流禄流羊流陀诀 论流年太岁"
+        }
+      ]
+    },
+    {
+      "layer": "飛化 / 宮干四化 / 自化",
+      "status": "no witness read (wave-2 TU_HOA §D)",
+      "sources": []
+    }
+  ],
+  "calculationVsMeaning": {
+    "calculation": "The matrix above. Mechanism in every profile: the transformation attaches to the palace that holds the listed star (K:58; T1 L448–449; RT tuviRules.mjs:250–257).",
+    "meaning": "Interpretation of 化祿/權/科/忌 (W1 K:149, 152; W2:520–552; WS1:421–437; T1 §3.23–3.26) is written per transformation, not per stem, so it does not depend on the table — except clauses that presuppose a stem cell: 天同戌 化忌 丁人 and 巨門辰 化忌 辛人 (not computable under any table; wave-2 TU_HOA F6/F7), and 太陽在戌化科 (no table gives 太陽 化科; F3).",
+    "consequence": "Changing the table changes which star is transformed for 庚 (W1) and 壬 (全書), and therefore every formation or reading that tests 化科/化忌 on those hosts (combo_16, combo_18, combo_43 for 化科; combo_22/combo_24/combo_45/combo_50 for 化忌; formulaV1 Hình Kỵ Giáp Ấn note \"never assigns Hóa Kỵ to Thiên Tướng\", which holds for every profile except W1 庚)."
+  }
+}
