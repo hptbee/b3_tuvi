@@ -1,6 +1,6 @@
 # Knowledge projection contract
 
-Format `b3.research-projection/1`, built by `backend/src/knowledge/projection/buildProjection.js`. Architecture and storage rationale: [KNOWLEDGE_RUNTIME_ARCHITECTURE.md](KNOWLEDGE_RUNTIME_ARCHITECTURE.md).
+Default format `b3.research-projection/1`; opt-in V2 `b3.research-projection/2` adds only frozen Wave 3 formation evidence (§7). Built by `backend/src/knowledge/projection/buildProjection.js`. Architecture and storage rationale: [KNOWLEDGE_RUNTIME_ARCHITECTURE.md](KNOWLEDGE_RUNTIME_ARCHITECTURE.md).
 
 **Ingestion success is not release approval.** Every projected record is research-only unless the release evaluator allows a use. With the current repository policy it allows none publicly.
 
@@ -141,3 +141,54 @@ None of these grant release: record existence, `AI_ACCEPTED`, a located passage,
 - **New canonical batches:** no code change (see the architecture doc, §7).
 - **New packet type:** add `{ packetType, version, category, entry, ingest }` to `PACKET_REGISTRY`. The adapter must use `createReader` (path-safe), call `assertFrozen` for every frozen input, and fail closed on unknown versions. Add fixture tests for acceptance, rejection and leakage.
 - **Bump `b3.research-projection/1`** when a field's meaning changes. Adding a field with existing semantics does not require a bump.
+
+
+## 7. V2 Phase A — Wave 3 formation evidence
+
+V1 remains the default, with the same input read set, payload semantics and artifact path. `buildResearchProjection({ version: 2 })` selects `PACKET_REGISTRY_V2`, which appends exactly one adapter: `wave3-formation-evidence@1` (`b3.wave3-formation-evidence/1`). Unsupported projection/adapter/declared input schema versions fail closed. V2 keeps the original records, cells, claims, counts and release policy unchanged and adds `formationEvidence` plus its input manifest. The common artifact reader/validator supports both formats; V1 cannot carry a disguised V2 evidence section.
+
+### Explicit inputs and trust
+
+Only these three paths are read by the adapter, relative to the repository:
+
+- `docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json`
+- `docs/knowledge/research/knowledge-wave-3/formation/OBSERVATION_TRIAGE.json`
+- `docs/knowledge/research/knowledge-wave-3/formation/PREDICATE_SPECIFICATIONS.json`
+
+The registry entry is fixed, rather than taken from packet data. Each file uses `createReader`, the trusted research root, `assertFrozen` and LF-normalised hashes. Input path, hash, packet identity, recorded baseline, status and locator conventions accompany the section. The existing working-tree/self-attested versus base-anchored trust distinction still applies; a recomputable digest is not authentication. Base anchoring rejects a planted working-tree manifest as authority for modified packet bytes.
+
+There is no directory-wide Wave 2/3 ingestion. Wave 3.1, UI work and other source packets are not inputs. No new source registry, source profile or runtime rule is created.
+
+### Descriptive projection
+
+| Array | Retained fields and limitations |
+| --- | --- |
+| `formations` | Stable `combo_01`–`combo_63` identity, catalog name, title/runtime-predicate evidence classifications, source-support attribution and AI/dependency caveats, semantic clarity, separate profile comparisons, governing witness/locator/reference labels, W1 loci, semantic gaps, cross-domain dependencies, human-review requests, observation/proposal references and origin packet/entry |
+| `observations` | Stable observation ID, formation, category, kind, priority, duplicate target, flags, evidence labels, original Wave 2 locator, exact research disposition and origin packet/entry |
+| `proposals` | Proposal ID, primary formation ID, full original formation label, exact source-profile text, `PROPOSAL` status, `notRuntimeAuthorization: true`, explicit completeness or `null`, evidence labels, open questions, bounded note/profile/title/structural annotations and origin packet/entry |
+| `overlaps` | Observation endpoints and exact research explanation; not merged or automatically deduplicated |
+
+Three frozen proposal labels include parentheses after the primary ID. The adapter extracts only that explicit leading ID for the link and preserves the entire label as `formationLabel`; text such as “and combo_53 consequence clause” is not converted into another binding or formula.
+
+Evidence labels (for example `WS3:304`, `T1 p.57`, an upstream `ref`) are **opaque documentary locators**, not paths the adapter follows or authenticated source passages. This adapter validates packet-origin references and the internal formation/observation/proposal graph; it does not claim to verify the original books, upstream textual pointers, historical authorship or source independence. Unresolved source disagreements and AI transcription caveats remain research metadata.
+
+Predicate `conditions`, alternatives, operand structures, grades, reachability calculations and interpretive outcome wording are not imported. `bodyFieldsPresent` lists the source field names so omitted details remain discoverable; `executableConditions` is always `null`. Retained conflict annotations and dispositions are source-bound research commentary, not approved conclusions or executable grammar. Their exact source rows remain in the frozen packet.
+
+### Validation and isolation
+
+- Reject duplicate stable IDs and references, invalid formation identities, orphan/mismatched observation/proposal links, invalid duplicate/overlap endpoints, unknown evidence/triage classes, malformed or oversized metadata and mismatched source totals.
+- Preserve sorting by stable ID and deterministic overlap order; recompute separate formation-section counts. Canonical record/cell metrics are not inflated by these supplementary rows.
+- Revalidate the generated section's exact field allowlists, origin paths, input manifest, internal references, counts and proposal-only boundaries on artifact read/write. Forging executable/approval fields and recomputing the digest does not make an artifact valid.
+- Section boundaries are fixed: `usage: research_only`, `publicApiExposure: none`, `runtimeEligible: false`, `sourceReview: not_executed`. These are engineering isolation constraints, not newly granted research approvals. No release-policy grant is added.
+- `publicEligibleEntries` continues to return only its existing eligible record/claim categories; it never exposes formation evidence. No HTTP route consumes the projection. The existing fourteen internal claims and all public withholding remain unchanged.
+
+### Commands
+
+```sh
+npm run knowledge:project --prefix backend -- --version 2 --trust-base <commit>
+npm run knowledge:project:check --prefix backend -- --version 2 --trust-base <commit>
+```
+
+The V2 default output is the ignored `backend/data/knowledge/research-projection.v2.json`, separate from V1. Existing `--out`, `--repo-root`, deterministic checking, atomic writing and failure/drift preservation apply. No generated artifact is committed. A change of trust-base identifier changes the manifest/digest even when source content is identical.
+
+Tests use the existing Node runner: focused synthetic adapter/security checks and live frozen-corpus/CLI integration. Fixture classes are recorded in [TEST_FIXTURES.md](TEST_FIXTURES.md). No frontend/browser testing is required for this backend-only slice. This phase does not begin Sprint 3, formally review sources, implement formulas or authorize interpretation.

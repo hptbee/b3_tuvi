@@ -6,8 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { verifyInterpretationBinding } from '../interpretationBinding.js';
 import { createReader, DEFAULT_REPO_ROOT, loadFrozenTrust, lfDigest, assertFrozen, ProjectionError, RESEARCH_CI_CONFIG } from './researchInputs.js';
-import { PACKET_REGISTRY, RECOGNIZED_UNADAPTED, validateRegistry } from './packetRegistry.js';
-import { PROJECTION_FORMAT, countsOf, digestOf } from './projectionArtifact.js';
+import { PACKET_REGISTRY, PACKET_REGISTRY_V2, RECOGNIZED_UNADAPTED, validateRegistry } from './packetRegistry.js';
+import { PROJECTION_FORMAT, PROJECTION_FORMAT_V2, countsOf, digestOf } from './projectionArtifact.js';
 import { RELEASE_POLICY_VERSION } from './releasePolicy.js';
 
 export const BUILDER = Object.freeze({ name: 'b3-knowledge-projection', version: 1 });
@@ -61,13 +61,15 @@ function cellsOf(records) {
 }
 
 /**
- * @param {{ repoRoot?: string, registry?: object[], verifyBinding?: (claim) => {ok, reason?} }} [options]
+ * @param {{ repoRoot?: string, version?: 1 | 2, registry?: object[], verifyBinding?: (claim) => {ok, reason?} }} [options]
  * @returns {{ projection: object, reads: string[] }}
  */
 export function buildResearchProjection({
-    repoRoot = DEFAULT_REPO_ROOT, registry = PACKET_REGISTRY, verifyBinding = verifyInterpretationBinding,
+    repoRoot = DEFAULT_REPO_ROOT, version = 1, registry, verifyBinding = verifyInterpretationBinding,
     trustBase = process.env.RESEARCH_CI_BASE || null
 } = {}) {
+    if (![1, 2].includes(version)) throw new ProjectionError('UNSUPPORTED_SCHEMA', 'projection version must be 1 or 2');
+    registry ??= version === 2 ? PACKET_REGISTRY_V2 : PACKET_REGISTRY;
     const registryErrors = validateRegistry(registry);
     if (registryErrors.length) throw new ProjectionError('INVALID_REGISTRY', registryErrors.join('; '));
     const { config, bytes: configBytes } = loadConfig(repoRoot);
@@ -86,15 +88,19 @@ export function buildResearchProjection({
     // The claims registry must equal the research CI content pin, not merely carry any frozen-looking hash.
     if (claims.input.sha256 !== config.claimPins?.registry?.sha256LF) throw new ProjectionError('UNTRUSTED_MANIFEST', 'claims registry differs from the research CI sha256LF pin');
 
+    const formationPacket = byType['wave3-formation-evidence'];
+    if ((version === 2 && !formationPacket) || (version === 1 && formationPacket)) throw new ProjectionError('INVALID_REGISTRY', 'formation adapter requires projection V2');
+    const formationEvidence = formationPacket?.ingest({ reader, trust, entry: formationPacket.entry, version: formationPacket.version });
+
     const records = [...index.accepted].sort((a, b) => a.recordId.localeCompare(b.recordId));
     const rejected = [...index.rejected].sort((a, b) => `${a.file}\n${a.recordId}`.localeCompare(`${b.file}\n${b.recordId}`));
     const cells = cellsOf(records);
 
     const projection = {
-        formatVersion: PROJECTION_FORMAT,
+        formatVersion: version === 2 ? PROJECTION_FORMAT_V2 : PROJECTION_FORMAT,
         usage: 'research_only',
         publicApiExposure: 'none',
-        builder: { ...BUILDER },
+        builder: { ...BUILDER, version },
         releasePolicyVersion: RELEASE_POLICY_VERSION,
         inputs: {
             researchCiConfig: { path: RESEARCH_CI_CONFIG, sha256: lfDigest(configBytes) },
@@ -102,6 +108,7 @@ export function buildResearchProjection({
             index: index.input,
             recordFiles: index.recordFiles,
             claimsRegistry: claims.input,
+            ...(formationEvidence ? { formationEvidence: formationEvidence.inputs.map(({ path, sha256 }) => ({ path, sha256 })) } : {}),
             trust: trustMode
         },
         packets: {
@@ -113,7 +120,8 @@ export function buildResearchProjection({
         records,
         rejected,
         cells,
-        claims: claims.claims
+        claims: claims.claims,
+        ...(formationEvidence ? { formationEvidence } : {})
     };
     projection.contentDigest = digestOf(projection);
     return { projection, reads: [...reader.reads].sort() };

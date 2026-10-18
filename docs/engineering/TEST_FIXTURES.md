@@ -61,6 +61,9 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 
 ## Synthetic test case
 
+- `knowledgeProjectionV2.test.mjs`: synthetic Wave 3 metadata transformation, duplicate/reference/path/hash negatives, anchored-trust tampering and forged runtime/public proposal statuses.
+- `knowledgeProjectionV2.integration.test.mjs`: exact live frozen-packet fidelity plus synthetic CLI atomicity, V1 isolation and V2 drift/corruption checks; not independent historical or expert verification.
+
 - `apiErrors.test.mjs`: private-message error boundary and headers-sent forwarding; no domain/reference verification.
 
 - `numerologyApi.test.mjs`: real HTTP contract/validation/privacy and unchanged temp SQLite counts for the experimental calculator.

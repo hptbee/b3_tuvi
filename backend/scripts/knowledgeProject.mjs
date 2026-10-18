@@ -1,7 +1,7 @@
 // Build or verify the research-only knowledge projection.
 //   npm run knowledge:project --prefix backend          build, validate, write atomically
 //   npm run knowledge:project:check --prefix backend    rebuild twice in memory; compare with the artifact if present
-// Options: --out <file> (default backend/data/knowledge/research-projection.v1.json), --repo-root <dir> (tests),
+// Options: --version <1|2> (default 1; V2 adds only Wave 3 formation evidence), --out <file> (default backend/data/knowledge/research-projection.v1.json), --repo-root <dir> (tests),
 //          --trust-base <commit> (base-anchored trust like research CI; default RESEARCH_CI_BASE, else working-tree self-attested).
 // Never touches SQLite or any public meaning data. A failed build exits 1 and leaves the previous artifact untouched.
 import fs from 'node:fs';
@@ -22,14 +22,16 @@ function option(args, name) {
 }
 
 function summary(projection) {
-    return { formatVersion: projection.formatVersion, contentDigest: projection.contentDigest, trust: projection.inputs.trust, counts: projection.counts };
+    return { formatVersion: projection.formatVersion, contentDigest: projection.contentDigest, trust: projection.inputs.trust, counts: projection.counts, ...(projection.formationEvidence ? { formationEvidenceCounts: projection.formationEvidence.counts } : {}) };
 }
 
 export function run(args = process.argv.slice(2), log = console.log) {
-    const out = path.resolve(option(args, '--out') || DEFAULT_OUT);
+    const version = Number(option(args, '--version') || '1');
+    const out = path.resolve(option(args, '--out') || (version === 2 ? path.join(backendRoot, 'data', 'knowledge', 'research-projection.v2.json') : DEFAULT_OUT));
     const repoRoot = option(args, '--repo-root');
     const trustBase = option(args, '--trust-base');
     const build = () => buildResearchProjection({
+        version,
         ...(repoRoot ? { repoRoot: path.resolve(repoRoot) } : {}),
         ...(trustBase ? { trustBase } : {})
     }).projection;

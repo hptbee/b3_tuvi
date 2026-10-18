@@ -1,6 +1,6 @@
 # Knowledge integration status
 
-Base: `origin/main` 30c439a (after PRs #87 and #88). Figures come from `npm run knowledge:project:check --prefix backend` and the backend tests at the time of this change. Re-run the command for current values.
+V2 Phase A base: `origin/main` 8dee5df (PR #91 merged). Figures come from `npm run knowledge:project:check --prefix backend` and the backend tests at the time of this change. Re-run the command for current values.
 
 ## Research projection
 
@@ -30,8 +30,13 @@ Base: `origin/main` 30c439a (after PRs #87 and #88). Figures come from `npm run 
 | Wave 2 structured supplementary evidence (`FORMATION_EVIDENCE_DELTA`, `SUPPORTING_STAR_INVENTORY`, `OPERAND_TERMINOLOGY_COLLATION`, `BRIGHTNESS_SOURCE_MATRIX`, `TU_HOA_STEM_TABLE`, `GAP_CLOSURE_DELTA`) | Recognized, not ingested: needs an adapter |
 | Wave 2 source transcriptions (`w1-transcriptions/`) | Recognized, not ingested |
 | Wave 2 proposals (supporting-star coverage contract, temporal research) and engineering handoff | Recognized, not ingested (not data for runtime) |
-| Unfinished Wave 3 branches | Not read |
+| Frozen Wave 3 formation evidence | Opt-in V2: 63 formation identities, 167 observations, 45 research-only proposals, 6 overlap annotations; original predicates not imported |
+| Wave 3.1 and unfinished parallel work | Not read |
 | Dispositions (`evidence-integration/dispositions.json`), passages, formation research | Not ingested; governed by research CI |
+
+## V2 formation evidence boundaries
+
+V1 remains the default and does not read Wave 3 files. Opt-in `--version 2` reads exactly the three frozen formation files described in [the projection contract](KNOWLEDGE_PROJECTION_CONTRACT.md#7-v2-phase-a--wave-3-formation-evidence). The supplementary counts do not change canonical record/cell coverage or the fourteen internal claims. All 45 proposals retain proposal-only status; source profiles and unresolved annotations remain separate. No predicate body, runtime grant or public API consumer is introduced.
 
 ## Legacy meanings
 
@@ -59,3 +64,16 @@ Base: `origin/main` 30c439a (after PRs #87 and #88). Figures come from `npm run 
 2. **Adapters for Wave 2 artifacts:** a formation-evidence adapter (against the formation catalog), a supporting-star inventory adapter (needs the coverage-contract decision, Wave 2 H-S1), and brightness/Tứ Hóa variant tables (need profile decisions, H-B3/H-T1).
 3. **Structured conditions:** requires a research-defined condition grammar. Until then, conditions stay prose counts.
 4. **Naming decisions:** Thiên Diêu/Thiên Riêu, and the Thiên Lương / Tham Lang element versus colour question.
+
+## V2 Phase A verification
+
+Executed locally on Node 22 against the PR #91 baseline:
+
+- Focused V2 synthetic adapter/security and live-corpus/CLI integration checks passed, alongside existing V1 unit/live regressions. A separate comparison with the baseline builder confirmed byte-identical default V1 serialization.
+- Backend `npm run test:ci` passed, including unit/integration tests and coverage floors (94.67% lines / 89.89% branches). No release decision follows from coverage.
+- V2 build and `--check` with the explicit baseline commit produced identical content and a current artifact; the default V1 check remained separate. Generated files are ignored.
+- Research validator passed: 1,819 frozen files, 187 canonical records, 182 comparisons, zero problems. Frozen snapshot check reported zero additions/changes. All 62 focused research validator/integrity tests passed.
+- Documentation link tests/checker and `git diff --check` passed.
+- One independent, read-only engineering review found no confirmed blockers after checking input trust, graph/reference integrity, redigested escalation attempts, V1 compatibility, scope and implementation residue. It also ran the focused V2 unit/integration and V1 unit checks successfully. Source-book authentication and opaque upstream locator verification were outside this engineering review.
+
+No frontend/browser checks were needed or run for this backend-only adapter. No hosted Actions status is claimed.
