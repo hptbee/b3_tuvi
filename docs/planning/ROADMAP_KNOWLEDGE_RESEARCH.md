@@ -349,3 +349,13 @@ Retained-source recovery added fourteen contexts: all nine readable own palace e
 The archive catalog/IIIF host was denied by the current proxy: zero images read, zero printed findings integrated, no source-registry change. All fourteen current claim approvals remain unchanged and withheld. Five scopes were screened against fifty entry criteria; no eligible new candidate or independently justified fixture design was produced.
 
 Recommend [future verified Vietnamese comparison](../knowledge/research/knowledge-first-batch-36/NEXT_DECISION.md) only after separate authorization and actual passage/edition verification, with the [translator-versus-commentator interface](../knowledge/research/knowledge-first-batch-36/VIETNAMESE_HANDOFF.md). Print re-verification also needs a permitted archive session, not repeated denied requests. See [exact blockers](../knowledge/research/knowledge-first-batch-36/SEMANTIC_BLOCKERS.md) and [maturity](../knowledge/research/knowledge-first-batch-36/MATURITY_ASSESSMENT.md). No automatic Batch37, Source Review, engineering pilot or public release.
+
+## Research checkpoint — Batch 37
+
+[Packet](../knowledge/research/knowledge-first-batch-37/README.md): 187 records, 167/168 contextual, 1 locator-only. Two direct named-star QA contexts, with explicit joint/conditional limits, add 2 cells; Sát/Tài stays locator-only. Seven external searches were inaccessible, while native Git reproduced the existing QA pin. No new author, print witness, source approval or runtime/public permission change.
+
+## Post-Batch37 bounded decision
+
+Canonical union 167/168 is based on the unchanged record contract: Sát/Điền is a **joint 田宅、父母 QA context**, and Tham/Tật is the exact conditional QA clause. The immutable Juan2 classifications remain missing-own-entry/cohost-limited for all three original targets. No missing passage was rewritten. See [metric contract](../knowledge/research/knowledge-first-batch-37/COVERAGE_CONTRACT.md).
+
+Only Sát/Tài remains locator-only. Next exact research task: obtain an identifiable readable 七殺/財帛 governing passage with all cohost, branch/brightness, supporting/adverse and terminal qualifications. Do not reassign Vi/Vũ/Liêm cohost outcomes to Sát. Use the recorded acquisition routes only in a permitted environment; no unchanged denied retry or unfinished Claude intake. The two QA contexts still lack accepted predicate semantics and independent reachable fixture designs; formal review and engineering require separate authorization. Read [acceptance/action matrix](../knowledge/research/knowledge-first-batch-37/TARGET_ACCEPTANCE.md) and [handoff](../knowledge/research/knowledge-first-batch-37/HANDOFF.md).

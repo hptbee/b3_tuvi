@@ -1,0 +1,71 @@
+{
+  "attempts": [
+    {
+      "acquisitionId": "search-traditional",
+      "url": "https://www.bing.com/search?q=%E4%B8%83%E6%AE%BA%E5%AE%88%E8%B2%A1%E5%B8%9B+%E4%B8%83%E6%AE%BA%E5%AE%88%E7%94%B0%E5%AE%85+%E8%B2%AA%E7%8B%BC%E5%AE%88%E7%96%BE%E5%8E%84",
+      "actualAccess": "INACCESSIBLE",
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "passageRead": false
+    },
+    {
+      "acquisitionId": "search-simplified",
+      "url": "https://www.google.com/search?q=%E4%B8%83%E6%9D%80+%E8%B4%A2%E5%B8%9B%E5%AE%AB+%E7%94%B0%E5%AE%85%E5%AE%AB+%E8%B4%AA%E7%8B%BC+%E7%96%BE%E5%8E%84%E5%AE%AB",
+      "actualAccess": "INACCESSIBLE",
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "passageRead": false
+    },
+    {
+      "acquisitionId": "author-xuanmen-search",
+      "url": "https://www.xuanmen.com.cn/?s=%E4%B8%83%E6%9D%80+%E8%B4%A2%E5%B8%9B",
+      "actualAccess": "INACCESSIBLE",
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "passageRead": false
+    },
+    {
+      "acquisitionId": "author-xuanmen-http-search",
+      "url": "http://www.xuanmen.com.cn/?s=%E8%B4%AA%E7%8B%BC+%E7%96%BE%E5%8E%84",
+      "actualAccess": "INACCESSIBLE",
+      "error": "HTTP Error 403: Forbidden",
+      "passageRead": false
+    },
+    {
+      "acquisitionId": "zh-wikisource-search",
+      "url": "https://zh.wikisource.org/w/index.php?search=%E4%B8%83%E6%AE%BA+%E8%B2%A1%E5%B8%9B%E5%AE%AE&title=Special%3ASearch",
+      "actualAccess": "INACCESSIBLE",
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "passageRead": false
+    },
+    {
+      "acquisitionId": "institution-digital-ncl",
+      "url": "https://ncl.primo.exlibrisgroup.com/discovery/search?query=any%2Ccontains%2C%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8&vid=886NCL_INST%3A886NCL_INST",
+      "actualAccess": "INACCESSIBLE",
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "passageRead": false
+    },
+    {
+      "acquisitionId": "internet-archive-metadata",
+      "url": "https://archive.org/advancedsearch.php?q=title%3A%28%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%29&output=json&rows=5",
+      "actualAccess": "INACCESSIBLE",
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "passageRead": false
+    }
+  ],
+  "newExternalAuthoredPassagesRead": 0,
+  "newIndependentAuthoredWitnesses": 0,
+  "newHistoricalPrintsRead": 0,
+  "sameFamilyPinnedArtifactReacquired": 1,
+  "toolAvailability": "No callable web search/browser connector in this invocation; direct bounded public queries used. Native Git works, search/catalog/author sites did not.",
+  "requestsAreNotWitnesses": "Failed search queries identify no search results, work, edition or publisher. They are acquisition routes only, not bibliographic evidence.",
+  "archiveRetry": "No repeat of previously blocked Japanese archive routes.",
+  "closestAuthoredLead": {
+    "authorAsPreviouslyAttributed": "令东来",
+    "workAsPreviouslyReported": "紫微斗数命理学：天梁星 — author-published web extract",
+    "url": "https://www.xuanmen.com.cn/archives/154.html",
+    "existingRecordId": "KRB3-TA-LUONG-LDL",
+    "existingRecordFile": "docs/knowledge/research/knowledge-first-batch-3/knowledge-records.json",
+    "status": "INACCESSIBLE_FOR_NEW_TARGET_RESEARCH",
+    "relevance": "Prior bounded record discusses Thiên Lương, not any of the three target star/palace configurations. No new authored target wording was read.",
+    "editionPublisherYearVerifiedThisRun": false,
+    "upstreamQuotationDependency": "Prior record already distinguishes Quanshu/陸斌兆 quotations from original commentary. No independence or translation transfer to targets."
+  }
+}
