@@ -55,13 +55,6 @@ const BRIGHTNESS_LABEL = {
     H: 'Hãm'
 };
 
-/** Alias chính tả đã gặp trong dữ liệu. Không gộp sao khác nhau. */
-const NAME_ALIASES = {
-    'Hỏa tinh': 'Hỏa Tinh',
-    'Linh tinh': 'Linh Tinh',
-    'Tả Phụ': 'Tả Phù'
-};
-
 function slug(name) {
     const folded = name
         .replace(/[đĐ]/g, (char) => (char === 'Đ' ? 'D' : 'd'))
@@ -136,14 +129,13 @@ for (const item of pending) {
 export function resolveStar(rawName) {
     const raw = typeof rawName === 'string' ? rawName : (rawName?.name || '');
     const cleaned = cleanStarName(raw);
-    const aliased = NAME_ALIASES[cleaned] || cleaned;
     const brightness = brightnessOf(raw);
     const hasParen = /\([^)]*\)\s*$/.test(raw);
     let brightnessStatus = 'none';
     if (brightness) brightnessStatus = 'known';
     else if (hasParen) brightnessStatus = 'unparsed';
 
-    const entry = byName.get(aliased);
+    const entry = byName.get(cleaned);
     if (!entry) {
         return {
             status: 'unknown',

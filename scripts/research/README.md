@@ -1,7 +1,7 @@
 # Knowledge Research CI
 
 The `research` job in [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) runs on every push and pull request:
-1. `node --test scripts/research/validate-research.test.mjs scripts/research/audit-integrity.test.mjs`
+1. `node --test scripts/research/validate-research.test.mjs scripts/research/audit-integrity.test.mjs scripts/research/wave2-integrity.test.mjs`
 2. `node scripts/research/validate-research.mjs`
 3. `node scripts/research/freeze-research.mjs --check`
 
@@ -67,7 +67,7 @@ node scripts/research/replay-checkpoint.mjs docs/knowledge/research/knowledge-fi
   - Recommended: branch protection on `main` and a CODEOWNERS entry for `scripts/research/**`, `.github/**` and `docs/knowledge/interpretation-*`. These are repository settings and were not changed here.
 - `policyChanges` and `frozenOverrides` are declarations visible in the diff and the step summary. They are not cryptographic authorization.
 
-Tests (`node --test scripts/research/validate-research.test.mjs scripts/research/audit-integrity.test.mjs` plus audit integrity cases) cover:
+Tests (`node --test scripts/research/validate-research.test.mjs scripts/research/audit-integrity.test.mjs scripts/research/wave2-integrity.test.mjs` plus audit integrity cases) cover:
 - the real tree against the real base;
 - base-only trust (new `evidence.json` attack); unparseable base evidence; manifest additions, rewrites and removals; scope enforcement and coverage;
 - historical modification, deletion and CRLF tolerance;
@@ -116,3 +116,26 @@ register and 39-formation supplement. Its tests corrupt in-memory copies. Compat
 with provisional V1 and existing numeric bibliographic suffixes is explicit: a
 page/line/section suffix checks the containing file, not the source's historical
 meaning. Existing hashes still protect the exact artifact bytes.
+
+## Extending an existing historical packet
+
+A new manifest entry does not authorize new material inside a historical research
+group. New JSON, MJS, nested data, Markdown notes and renamed payloads are rejected
+there by the base-anchored extension guard. Use a separate versioned addendum at the
+research root with its own scope, validator and tests. This preserves old checkpoint
+semantics instead of rerunning their validators against a newer index.
+
+A documentation-only Markdown correction needs an exact `frozenOverrides` hash,
+reason and explicit review declaration under the existing protected policy contract.
+This is not authenticated approval, and it grants no source or interpretation
+permission. Non-Markdown evidence must use an addendum. Existing frozen files
+continue to use the original hash/override protections. See
+[the follow-up assessment](../../docs/engineering/quality/RESEARCH_CATALOG_FOLLOWUP.md).
+
+
+Merged Wave 2 is also checked read-only by `wave2-integrity.mjs` outside its frozen
+packet. JSON/link/identity/count checks do not approve source semantics. The static
+maturity report is checked against the frozen Batch37 index snapshot, so later
+canonical coverage growth does not invalidate historical reporting. The current
+canonical index still undergoes its separate deterministic rebuild and floor checks.
+No packet code is executed by this checker.

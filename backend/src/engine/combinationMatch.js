@@ -12,6 +12,7 @@ import { evaluateRule } from './ruleEngine.js';
 import { getStarById } from './starCatalog.js';
 import rulesV2 from '../data/rulesV2.json' with { type: 'json' };
 import { FORMULA_VERSION, formulaByName, resolveRuntime } from '../data/formulaV1.mjs';
+import { PUBLIC_COMBINATION_TEXT } from './combinationPublic.js';
 
 export const SUPPORTED_POSITIONS = new Set([
     'Đồng cung',
@@ -356,13 +357,8 @@ function gradeStatusFor(chart, resolved) {
 }
 
 function toMatchDto(combo, placement = [], evidence = null, meta = null) {
-    const lc = combo.logic_conditions || {};
     const type = combo.type;
     const status = meta?.verificationStatus || combo.verification_status || 'provisional';
-    const rawSummary = combo.interpretations?.[0]?.content || combo.description || '';
-    const summary = meta && meta.publicInterpretationAllowed === false
-        ? '[Không công bố luận giải] Khớp cấu trúc theo nguồn đã chọn.'
-        : rawSummary;
     const unverified = status !== 'matching_ok';
     return {
         _id: combo._id,
@@ -380,17 +376,13 @@ function toMatchDto(combo, placement = [], evidence = null, meta = null) {
             expertVerified: false
         } : {}),
         type,
-        description: combo.description,
-        formula_text: lc.formula_text || '',
-        summary: unverified ? `[Chưa xác thực] ${summary}` : summary,
-        tags: combo.tags || [],
+        ...PUBLIC_COMBINATION_TEXT,
+        interpretationReleased: false,
+        tags: [],
         verification_status: status,
         certainty: unverified ? 'unverified' : 'rule_match_only',
         placements: placement,
-        evidence,
-        disclaimer: type === 'hung_bai_cach'
-            ? (combo.disclaimer || HUNG_ABSOLUTE_DISCLAIMER)
-            : (combo.disclaimer || 'Khớp điều kiện sao đã khai báo. Không phải kết luận chắc chắn về cuộc đời.')
+        evidence
     };
 }
 
