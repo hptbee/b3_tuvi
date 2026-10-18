@@ -1,0 +1,318 @@
+{
+  "purpose": "Ten representative old/new semantic audits; supplements preserve originals,notexhaustivefreshtranslationofall109records",
+  "samples": [
+    {
+      "sampleId": "B20S01",
+      "topic": "CơQuan textual polarity",
+      "evidence": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 739,
+          "endLine": 739,
+          "sha256": "a6a9db731e2c666e49c900c3fe519839a4b04b62e62ea886361388dfb824599c",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-6/scan-collation.json",
+          "startLine": 230,
+          "endLine": 239,
+          "sha256": "f77fa4e10b47c860d7b2e974c19c5ebf0cad8cea51e6f549b5214370baba3999",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "completePassage": "FullQuan737–764retained; Q739 良巨/見 versus historicalS147 為良/不見.",
+      "operandsRelationsAndBeneficiary": "Cơhost/Quanexplicit;梁/Âm同;文曲會;巨in良巨not provenCựcohost.",
+      "brightnessBranchStem": "入廟/陷宮 explicit, noacceptedprofile. No branch/stem at target.",
+      "modifiersExceptionsGenericGroups": "Namedadverse four,missingnegative affectsclause;scope/punctuationunaccepted.",
+      "temporalTranslationLimits": "Natalpalace vs終鬥君764;S147boundedmanualnote notfreshimage/print.",
+      "sourceProvenance": "One pinnedQuanshu reproduction; historicalscan-note scopes explicitly labelled, no new original/authoredauthentication",
+      "authorship": "Traditional/modernattributions not certifiedauthorship; same-familycomparisonnotindependence",
+      "rights": "Existing boundedclassical references/originalnotes,notnewpublicreusepermission",
+      "reviewFinding": "Do not drop不orpatchQfromnote; await identifiedcompleteedition/gloss.",
+      "runtimeApproval": "not_requested",
+      "sourceReview": "not_executed",
+      "publicRelease": "withheld_closed"
+    },
+    {
+      "sampleId": "B20S02",
+      "topic": "Vi–Phá Phúc reciprocal",
+      "evidence": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 789,
+          "endLine": 816,
+          "sha256": "1ad123491278d5fcc8c568956085100468f59e45bc57035339586d3387bc5757",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "completePassage": "Completepalace includes790/805and815–816timeendings.",
+      "operandsRelationsAndBeneficiary": "OppositehostVi/Pháwithsame-palace同explicit;not twoindependentauthors.",
+      "brightnessBranchStem": "Noentrybranch/brightnessnormalization; noimportfromnatal367.",
+      "modifiersExceptionsGenericGroups": "790adverselistomits火;805has火. Vi-host不安versusPhá-host安樂 unresolved.",
+      "temporalTranslationLimits": "Historicaloutcomes,notmentalhealthfacts;nohostdominanceorpriority.",
+      "sourceProvenance": "One pinnedQuanshu reproduction; historicalscan-note scopes explicitly labelled, no new original/authoredauthentication",
+      "authorship": "Traditional/modernattributions not certifiedauthorship; same-familycomparisonnotindependence",
+      "rights": "Existing boundedclassical references/originalnotes,notnewpublicreusepermission",
+      "reviewFinding": "RetainB8D17;source-specifichost/adversescope needed.",
+      "runtimeApproval": "not_requested",
+      "sourceReview": "not_executed",
+      "publicRelease": "withheld_closed"
+    },
+    {
+      "sampleId": "B20S03",
+      "topic": "ThamĐiền terminal exception",
+      "evidence": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 775,
+          "endLine": 775,
+          "sha256": "e676d0836423a21b31f0f52de09b504d7e1a0c6a875a7abb00ca7aad3a4bff58",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 765,
+          "endLine": 788,
+          "sha256": "66c1a214119aab5b0228ef7cf74fe15f99fa7b01fd5ff0b8704de22aaf6dac83",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "completePassage": "Fullentry775includes但恐火焚屋宅; noearlycutafterfavorableacquisition.",
+      "operandsRelationsAndBeneficiary": "Liêm/Vi/Vũ同;見火鈴星 not automaticallysamepalaceorbothrequired.",
+      "brightnessBranchStem": "陷宮/廟旺explicit;scopeand也去中未自有置unresolved;nostem.",
+      "modifiersExceptionsGenericGroups": "FavorableHỏa/Linhwithfire-riskterminal;cannotgeneralizealwaysgood.",
+      "temporalTranslationLimits": "Property/fireclaimsarehistorical,notriskassessment. No agefor晚置.",
+      "sourceProvenance": "One pinnedQuanshu reproduction; historicalscan-note scopes explicitly labelled, no new original/authoredauthentication",
+      "authorship": "Traditional/modernattributions not certifiedauthorship; same-familycomparisonnotindependence",
+      "rights": "Existing boundedclassical references/originalnotes,notnewpublicreusepermission",
+      "reviewFinding": "Needidentifiedgloss/independentauthoredsameconfiguration,notcontentspreview.",
+      "runtimeApproval": "not_requested",
+      "sourceReview": "not_executed",
+      "publicRelease": "withheld_closed"
+    },
+    {
+      "sampleId": "B20S04",
+      "topic": "ĐồngMệnh branch/gender layers",
+      "evidence": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 200,
+          "endLine": 217,
+          "sha256": "1a2327d921b2a2ecf1138e23960cd0032987ed30e989e4ad95f34bc0dc0092d2",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-10/qa-dong-excerpt.txt",
+          "startLine": 1,
+          "endLine": 5,
+          "sha256": "2d169bd0599c11a6c2b4906a8ea6f99dbca061e72e02589c282c6fda543a2e8f",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "completePassage": "Full200–217includesprose,table,natalmale/femaleversesandlimitheadings.",
+      "operandsRelationsAndBeneficiary": "HostĐồng;written會/同scope notuniversalgeometricoperators.",
+      "brightnessBranchStem": "201Canh/Hợi versusQA5Canh/Dậu explicitlydifferent;B19D19open.",
+      "modifiersExceptionsGenericGroups": "Generic吉/殺,QA不怕with無破/會四殺andgenderexceptionsnotimmunity.",
+      "temporalTranslationLimits": "215–217temporal,notMệnh;gender/moralassertionsnotpersonalfacts.",
+      "sourceProvenance": "One pinnedQuanshu reproduction; historicalscan-note scopes explicitly labelled, no new original/authoredauthentication",
+      "authorship": "Traditional/modernattributions not certifiedauthorship; same-familycomparisonnotindependence",
+      "rights": "Existing boundedclassical references/originalnotes,notnewpublicreusepermission",
+      "reviewFinding": "Newdispositionpreventsbranchcorrection/default-profileleak;needexacteditionandlayergloss.",
+      "runtimeApproval": "not_requested",
+      "sourceReview": "not_executed",
+      "publicRelease": "withheld_closed"
+    },
+    {
+      "sampleId": "B20S05",
+      "topic": "ĐồngQuan grouping",
+      "evidence": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 743,
+          "endLine": 743,
+          "sha256": "3a8fdd4962ac33ecd5abec00257fbb8825104ff992c09c3c49b8793daac3d543",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 737,
+          "endLine": 764,
+          "sha256": "e036adb619841d719ea2aff35cb75880ae8b050e4aae7702924382383c0e9743",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "completePassage": "Whole743keeps太陽昌曲科權祿吉美天姿，同權貴太陰同，陷宮胥更論.",
+      "operandsRelationsAndBeneficiary": "No missing同inserted;Cự同clear,otheroperands/groupingunknown.",
+      "brightnessBranchStem": "入廟/陷宮source-specific,scopeacrosslatergroupsunaccepted.",
+      "modifiersExceptionsGenericGroups": "無羊陀火鈴explicitnegative;genericQA福cannoteraseit.",
+      "temporalTranslationLimits": "Historicalroles/notmoderncareeradvice;鬥君764notlatenatalage.",
+      "sourceProvenance": "One pinnedQuanshu reproduction; historicalscan-note scopes explicitly labelled, no new original/authoredauthentication",
+      "authorship": "Traditional/modernattributions not certifiedauthorship; same-familycomparisonnotindependence",
+      "rights": "Existing boundedclassical references/originalnotes,notnewpublicreusepermission",
+      "reviewFinding": "B19D20open;preciseprintedsegmentationandrole/gloss needed.",
+      "runtimeApproval": "not_requested",
+      "sourceReview": "not_executed",
+      "publicRelease": "withheld_closed"
+    },
+    {
+      "sampleId": "B20S06",
+      "topic": "ĐồngTử counts and preamble",
+      "evidence": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 600,
+          "endLine": 632,
+          "sha256": "62e3e8d293004ef7be24b576c1fffb71166d96fb0af0c6c408513b416dce0721",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "completePassage": "Completepreamble601–604andcontinuation610–611retained. Source610Âm同五人,not四五.",
+      "operandsRelationsAndBeneficiary": "Own/opposite/三方四正explicitpreamble;cohostscopekeptseparate.",
+      "brightnessBranchStem": "午/申/寅and廟旺/陷explicitbutbranchscope/reductionroundingunknown.",
+      "modifiersExceptionsGenericGroups": "吉/adversequalifiersretained;615reciprocal五人matchescountbutnotallconditions.",
+      "temporalTranslationLimits": "No verifiedfertility/sexoutcome;632temporal separate.",
+      "sourceProvenance": "One pinnedQuanshu reproduction; historicalscan-note scopes explicitly labelled, no new original/authoredauthentication",
+      "authorship": "Traditional/modernattributions not certifiedauthorship; same-familycomparisonnotindependence",
+      "rights": "Existing boundedclassical references/originalnotes,notnewpublicreusepermission",
+      "reviewFinding": "B19R01numericalparaphrasefixedandreviewed;scope/fixtureapprovalstillabsent.",
+      "runtimeApproval": "not_requested",
+      "sourceReview": "not_executed",
+      "publicRelease": "withheld_closed"
+    },
+    {
+      "sampleId": "B20S07",
+      "topic": "ĐồngTật additional predicates",
+      "evidence": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 663,
+          "endLine": 686,
+          "sha256": "5983082017347cc98238f468190117431f69e4818aac31ad739196496855534a",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "completePassage": "664MệnhthenTậtpreamble;669fullentry retained.",
+      "operandsRelationsAndBeneficiary": "Cự同;Âm同加羊火;Lương同加四殺 distinctinputs.",
+      "brightnessBranchStem": "入廟災少withsource brightness/preamble;nostem/branchattarget.",
+      "modifiersExceptionsGenericGroups": "Do notstrip加羊火/加四殺orcompareasidenticalcohostmedicalclaim.",
+      "temporalTranslationLimits": "Historicalmedicalvocabularynotmoderndiagnosis;686timeendingnotnataloperator.",
+      "sourceProvenance": "One pinnedQuanshu reproduction; historicalscan-note scopes explicitly labelled, no new original/authoredauthentication",
+      "authorship": "Traditional/modernattributions not certifiedauthorship; same-familycomparisonnotindependence",
+      "rights": "Existing boundedclassical references/originalnotes,notnewpublicreusepermission",
+      "reviewFinding": "Genericgroup/brightness/gloss needed;independentclinicalclaimnotmade.",
+      "runtimeApproval": "not_requested",
+      "sourceReview": "not_executed",
+      "publicRelease": "withheld_closed"
+    },
+    {
+      "sampleId": "B20S08",
+      "topic": "ĐồngĐiền exact adverse list",
+      "evidence": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 771,
+          "endLine": 771,
+          "sha256": "743f2b041a05596ad9ff7125da80d3a735161b164dca3e12d96cd77df70c7711",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 765,
+          "endLine": 788,
+          "sha256": "66c1a214119aab5b0228ef7cf74fe15f99fa7b01fd5ff0b8704de22aaf6dac83",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "completePassage": "Entire771including羊陀火鈴空忌全無,not空劫.",
+      "operandsRelationsAndBeneficiary": "Âm/Lương/Cựcohosts,自置and先退後進qualitativepropertyterms.",
+      "brightnessBranchStem": "入廟localÂmbranch;旺maydescribeacquisition,notacceptedstarbrightness.",
+      "modifiersExceptionsGenericGroups": "空and忌identities/host/quantifierunknown;nodropterminal全無.",
+      "temporalTranslationLimits": "先/後nonnumeric;788鬥君separate.",
+      "sourceProvenance": "One pinnedQuanshu reproduction; historicalscan-note scopes explicitly labelled, no new original/authoredauthentication",
+      "authorship": "Traditional/modernattributions not certifiedauthorship; same-familycomparisonnotindependence",
+      "rights": "Existing boundedclassical references/originalnotes,notnewpublicreusepermission",
+      "reviewFinding": "Retainlistdifferenceandunknownscope;noautomaticgenericroster.",
+      "runtimeApproval": "not_requested",
+      "sourceReview": "not_executed",
+      "publicRelease": "withheld_closed"
+    },
+    {
+      "sampleId": "B20S09",
+      "topic": "PhủPhuThê timing/beneficiary",
+      "evidence": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 584,
+          "endLine": 584,
+          "sha256": "bfbd111110e4565f2079795cdbc40ef46ad06c587ac7022f96a0c57081ac7c37",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 576,
+          "endLine": 599,
+          "sha256": "5a30d0702bae7452547d2f7f965ad9e8dc3b84b3a8b07753b9172563c7691a74",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-10/qa-phu-excerpt.txt",
+          "startLine": 1,
+          "endLine": 8,
+          "sha256": "d9a75d5a8a55834c9077b3807ef99b6838029ab32a322b3005ade503cf1a40d5",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "completePassage": "Full584andsurroundingpalace/QA,notunconditionalmitigationexcerpt.",
+      "operandsRelationsAndBeneficiary": "相生寵愛夫主貴 notanacceptedngũhànhoperator;explicitbeneficiaryneedsrole/gloss.",
+      "brightnessBranchStem": "Nobrightness/branch/stem/solehostexplicitat584.",
+      "modifiersExceptionsGenericGroups": "見sixnameswith遲娶免刑/晚娶得諧老;timingnotoptional.",
+      "temporalTranslationLimits": "Noagealgorithmorweddingadvice;QA諸宮皆吉notblanketoverride.",
+      "sourceProvenance": "One pinnedQuanshu reproduction; historicalscan-note scopes explicitly labelled, no new original/authoredauthentication",
+      "authorship": "Traditional/modernattributions not certifiedauthorship; same-familycomparisonnotindependence",
+      "rights": "Existing boundedclassical references/originalnotes,notnewpublicreusepermission",
+      "reviewFinding": "Needlate-marriageoperationaldefinition/exclusionsandindependentreachableexamples.",
+      "runtimeApproval": "not_requested",
+      "sourceReview": "not_executed",
+      "publicRelease": "withheld_closed"
+    },
+    {
+      "sampleId": "B20S10",
+      "topic": "PhủĐiền result versus brightness",
+      "evidence": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 773,
+          "endLine": 773,
+          "sha256": "c1dc2ef3b6ab47c6597544bd6eb420c5491689f6dad75be19d0cf69a6ca1f6cd",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "startLine": 765,
+          "endLine": 788,
+          "sha256": "66c1a214119aab5b0228ef7cf74fe15f99fa7b01fd5ff0b8704de22aaf6dac83",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-10/qa-phu-excerpt.txt",
+          "startLine": 1,
+          "endLine": 8,
+          "sha256": "d9a75d5a8a55834c9077b3807ef99b6838029ab32a322b3005ade503cf1a40d5",
+          "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+        }
+      ],
+      "completePassage": "Full773retains見羊陀火鈴空劫更少有成敗.",
+      "operandsRelationsAndBeneficiary": "Vi同and廉貞武曲同group;AND/ORnotaccepted;notmodernwealthprediction.",
+      "brightnessBranchStem": "守祖自置旺相maydescriberesult;nostem/branchstatement.",
+      "modifiersExceptionsGenericGroups": "GeneralmitigationQAwith不喜四殺/空亡limitscannotsupersedeterminal.",
+      "temporalTranslationLimits": "Noage/fortuneoperator,788timeendingdistinct;publisherpreviewnotcomparator.",
+      "sourceProvenance": "One pinnedQuanshu reproduction; historicalscan-note scopes explicitly labelled, no new original/authoredauthentication",
+      "authorship": "Traditional/modernattributions not certifiedauthorship; same-familycomparisonnotindependence",
+      "rights": "Existing boundedclassical references/originalnotes,notnewpublicreusepermission",
+      "reviewFinding": "Needgrouping/glossandexactauthoredcontext;scopeincomplete.",
+      "runtimeApproval": "not_requested",
+      "sourceReview": "not_executed",
+      "publicRelease": "withheld_closed"
+    }
+  ]
+}

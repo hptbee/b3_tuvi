@@ -1,0 +1,13 @@
+# Engineering readiness — read only
+
+Reuse existing conditionEval, sourcePalaceBinding, interpretationBinding and eligibility contracts. Source-palace binding checks pinnedsource/profile, decisions,actualreviewartifacts and source/context/predicate/wording/fixture digests. Eligibility independently requires source-reviewstatus, formula comparison where applicable, interpretationapproval, school/profilecompatibility, verifiedbinding and actually evaluated satisfiedconditions. Unknown/missing/inconsistent chart metadata is not satisfied. Research index and new packets are not runtime registries or automatic inputs.
+
+Current rule vocabulary includes same-palace, linked/giáp/split-palace, absence/sole-major and source-profile brightness conditions; vocabulary availability does not approve their meaning for new text. Existing14internalclaims remainAI_CROSS_REVIEWED/approvedmetadata,allreleasePermissionwithheld/expertVerifiedfalse. Prior647/1152applicability is recorded historical engineering evidence, not a fresh run or outcome validation.
+
+Overlap/conflict: pipeline retains supporting/contradictory evidence links and marks contradiction before eligible prose availability. Internal synthesis copies only verified approved wording and refuses explicit contradicts; it does not arbitrate host-specific Vi–Phá semantics. wholeChart topic aggregation propagates contradiction and requires eligible constituent statements, retains score:null/prose:null. This is bounded availability aggregation, not approved cross-palace prediction or universal priority.
+
+PublicInterpretationReleased/PublicInterpretationAllowed remain false in pipeline; HTTP analyze removes internalProse. Narrator retains guarded/fallback and withheld text behavior. Research cannot enable public/AI/fortune prose. Natal/time formulas,T030–T038andunapprovedT034remain untouched.
+
+Future separately authorized pilot: reuse only exact already-approved claims or newly formally accepted scope. Unit-first tests must cover independently justified positive/negative/boundary/profile cases, missing/malformed/conflicting metadata, operand exclusions, immutable evidence binding, privacy/HTTP contracts and public withholding. Integration protects module/HTTP contracts. Do not add browserE2E for domain/backend logic; full backendCI only with actual implementation. No new app tests run for this research-only inspection.
+
+New109researchrecords do not themselves support a new engineering pilot: zero qualified new source-reviewcandidates and no acceptednewfixture sets. An owner-authorizedpilotusingexisting14couldbe scoped later, but none is proposed as executable here. No AutoDev/formalapproval/implementation/deploy.
