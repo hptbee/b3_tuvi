@@ -1,0 +1,212 @@
+{
+  "scope": "Representative audit, not exhaustive historical source/translation certification",
+  "samples": [
+    {
+      "auditId": "A01",
+      "topic": "Liêm/Huynh terminal layer",
+      "location": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 559,
+        "endLine": 559,
+        "sha256": "396eac041916c3d2c8c0f6098c6bd36fe700c335ec85826f6fa7df180886133a",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "observation": "Full559keeps modern-style harmony sentence after discord. Textual layer not authenticated; modifiergroup/terminalpolarity not resolved.",
+      "disposition": "Preserve both, no unconditional harmony."
+    },
+    {
+      "auditId": "A02",
+      "topic": "Phủ/Tử translation regression",
+      "location": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 613,
+        "endLine": 613,
+        "sha256": "932603ddfb99780873eabd713541212a863030fbdac12bd8492c921c435338b7",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "observation": "止三人 means onlythree, not minusthree. Full601–604 and reciprocal605–606 modifiers differ.",
+      "disposition": "R22-01corrected and retained; no number arithmetic."
+    },
+    {
+      "auditId": "A03",
+      "topic": "Tướng/Tử continuation",
+      "location": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 618,
+        "endLine": 619,
+        "sha256": "7c6d4f932580646f6c526617e07951472993ac39d29c010fa9ab85d14c40a764",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "observation": "無羊陀火鈴同 and 有殺 separate;紫微同如昌曲左右 literal如 retained. 宜偏室生historicalsecondarywife/concubine.",
+      "disposition": "R23-01corrected; retain619, no spatial translation or fertilityclaim."
+    },
+    {
+      "auditId": "A04",
+      "topic": "Sát/Huynh branches",
+      "location": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 566,
+        "endLine": 566,
+        "sha256": "28a2c7682eb023c17792b449bb1a482c7c882960918965429eae7463f31df026",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "observation": "子午寅申方有三人,也不和,宜各人; no brightnessfromMệnh.",
+      "disposition": "Fourbranchesnotuniversal; unknown各人, no emendation."
+    },
+    {
+      "auditId": "A05",
+      "topic": "Cự/Tử apparent typo",
+      "location": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 617,
+        "endLine": 617,
+        "sha256": "991dce7f67bf6ce49045ed035adab12c251cddd6cdc76631ee77725e0636ac42",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "observation": "二入 literal,not silently二人;adverse羊陀火鈴 and空劫differentclauses.",
+      "disposition": "No fixture from plausible correction."
+    },
+    {
+      "auditId": "A06",
+      "topic": "Phá/Tử conditional exception",
+      "location": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 622,
+        "endLine": 622,
+        "sha256": "f6ff3920aa2072fa49848931a338b9de9689d890663e90bfc14e7ea22614675d",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "observation": "有製/無製 must remain; tail空劫火陀not火鈴.",
+      "disposition": "No universalstarrosterorbeneficscore."
+    },
+    {
+      "auditId": "A07",
+      "topic": "Đồng/Nô beneficiary",
+      "location": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 717,
+        "endLine": 717,
+        "sha256": "b800f8abe7e9756f534bdacfee7e7c5c41e47e751f87d2ecea41396d0763be90",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "observation": "旺相ambiguousresult/brightness;巨門lacks同;梁同助主endpoint.",
+      "disposition": "No namedbrightnessoperand or missingrelationinserted."
+    },
+    {
+      "auditId": "A08",
+      "topic": "Đồng/Phụ own vs cohost",
+      "location": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 825,
+        "endLine": 825,
+        "sha256": "3ec2b691c5b7748bca9da5b294e6a9c454f400f525253ed6387dd836a76627e5",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "observation": "獨守廟旺限定firstclause;four殺generic andsixnamedtaildistinct.",
+      "disposition": "Full818daynight/parentspreamble,notgenericimmune福."
+    },
+    {
+      "auditId": "A09",
+      "topic": "Sát/Tài exclusion",
+      "location": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 638,
+        "endLine": 642,
+        "sha256": "867c7e9261ade0b15d1be99ee9ac47dfbf7f79722962323c58df9e2037519cd3",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "observation": "639Vũcontinuation七殺同;642Liêmcontinuation七殺同, noSátownopening.",
+      "disposition": "KeepSát/Tài locator-only; no standalone promotion."
+    },
+    {
+      "auditId": "A10",
+      "topic": "Đồng/Quan743",
+      "location": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 743,
+        "endLine": 743,
+        "sha256": "3a8fdd4962ac33ecd5abec00257fbb8825104ff992c09c3c49b8793daac3d543",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "observation": "太陽昌曲科權祿…同權貴太陰同/胥更unresolved, preservedBatch21hypothesesnotaccepted.",
+      "disposition": "B19D20open, no alteredsource or runtime."
+    },
+    {
+      "auditId": "A11",
+      "topic": "Đồng branch variant",
+      "location": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 200,
+        "endLine": 217,
+        "sha256": "1a2327d921b2a2ecf1138e23960cd0032987ed30e989e4ad95f34bc0dc0092d2",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "observation": "201Canh/Hợi versus retainedQA5Canh/Dậu; natalprose/table/verse/limitsdifferentlayers.",
+      "disposition": "B19D19open, no correctedbrightnessorbranch."
+    },
+    {
+      "auditId": "A12",
+      "topic": "Vi–Phá reciprocal disputes",
+      "location": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 554,
+        "endLine": 567,
+        "sha256": "bf782aa7a3f9db324ae0b52168382594b00ad4935104704309cd141c1ceeb309",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "observation": "Vi554Phá同threevsPhá567Vi同two; otherpalacedisputes790/805,766/779stillopen.",
+      "disposition": "B8D15–17notresolved; newPháHuynhflaglinksoldquestion."
+    },
+    {
+      "auditId": "A13",
+      "topic": "Generic adverse groups",
+      "location": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 627,
+        "endLine": 631,
+        "sha256": "e160e9dfc7e84d9dfef3cb66ea984b2ae25eb7e8129a52766ea86241468180b2",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "observation": "耗殺忌/諸殺/空劫notuniversalset;KìnhĐà628oppositeendpoint/absence matters.",
+      "disposition": "Supportingdocumentationonly, no runtimeAND/OR."
+    },
+    {
+      "auditId": "A14",
+      "topic": "Complete child preamble",
+      "location": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "startLine": 600,
+        "endLine": 604,
+        "sha256": "20ea76db42c0c5ecc4f3fac683aceef6e9f29cbc902437908f2d0831001357f1",
+        "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+      },
+      "observation": "Own/opposite/three-sides-four-directions, daynight, group/sex clauses and無製化相生remain.",
+      "disposition": "No host-only fertilitytable or modern causal claims."
+    }
+  ],
+  "additionalRegressionSpans": [
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-10/qa-dong-excerpt.txt",
+      "startLine": 1,
+      "endLine": 5,
+      "sha256": "2d169bd0599c11a6c2b4906a8ea6f99dbca061e72e02589c282c6fda543a2e8f",
+      "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "startLine": 790,
+      "endLine": 805,
+      "sha256": "a72911472d41fcfd54ba9691d6f6b43d2cbee3cf8d4a53c7fa06bd7d56155ef3",
+      "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "startLine": 766,
+      "endLine": 779,
+      "sha256": "887555a5dc1170eb3f53e3d68cd979aeebf5ff585a29e02bea35f5c58b94d03a",
+      "hashMethod": "UTF8 lines joined LF, no trailing newline; one-based inclusive"
+    }
+  ],
+  "newDispositions": 0,
+  "inheritedOpenDispositions": 20
+}

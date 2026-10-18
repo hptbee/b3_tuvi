@@ -51,7 +51,7 @@ Do not create a competing “Master Plan V3”. Completed sprint **reports** liv
 
 Research priority and batch selection belong to the [knowledge research roadmap](planning/ROADMAP_KNOWLEDGE_RESEARCH.md). The two lists above retain detailed combination gaps, not a competing roadmap. Registered identities remain in [sources.json](knowledge/sources.json); the [dated source register](tuvi/TU_VI_SOURCE_REGISTRY.md) and [source coverage report](knowledge/SOURCE_COVERAGE_REPORT.md) retain their historical scope. New topic research reuses [knowledge/research/](knowledge/research/), existing passages, reviews and decisions.
 
-Latest bounded research: [Batch12 — conditional depth and review preparation](knowledge/research/knowledge-first-batch-12/README.md), after [Batch11](knowledge/research/knowledge-first-batch-11/README.md). The [cumulative index](knowledge/research/KNOWLEDGE_RECORD_INDEX.json) has85records/65contextual/103locator-only cells;41historical authored-compared cells,18open questions and no new approvals. Allseven formerly zero-cell stars now have two own contexts. [Preparation](knowledge/research/knowledge-first-batch-12/SOURCE_REVIEW_PREPARATION.md) selects no eligible candidate; [assessment](knowledge/research/knowledge-first-batch-12/READINESS_ASSESSMENT.md) and [Batch13handoff](knowledge/research/knowledge-first-batch-12/HANDOFF_BATCH_13.md) recommend research only.
+Latest research: [Batches22–24 final assessment](knowledge/research/knowledge-first-batch-24/MATURITY_ASSESSMENT.md), [supporting-star contexts](knowledge/research/knowledge-first-batch-24/SUPPORTING_STAR_CONTEXT.md) and [next-stage recommendation](knowledge/research/knowledge-first-batch-24/POST_BATCH_24_ROADMAP.md). The [canonical cumulative index](knowledge/research/KNOWLEDGE_RECORD_INDEX.json) now has133records/113contextual/55locator-only cells. The24new contexts are same-family research, not approved interpretations.41historicallyauthored-comparedcells,20open/0resolveddispositions and0eligiblecandidates remain;14existinginternalclaims publiclywithheld. Earlier checkpoints below are historical snapshots, not current totals.
 
 ## Thần Số Học domain
 
@@ -109,7 +109,7 @@ Details: [DOC_LINK_CHECKER.md](engineering/DOC_LINK_CHECKER.md). CI runs tests +
 
 [Modifier/relation/exception analysis](knowledge/research/knowledge-first-batch-16/README.md):20bounded documentation matrix topics and semantic audit, zero new indexed records.99records/79contextual/89locator-only unchanged. Distinguishes named/generic operands, host/beneficiary, missing relations, natal/temporal layers and terminal exclusions. No scoring, runtime rules or approval.
 
-## Knowledge-First Batch 17 — consolidated current checkpoint
+## Knowledge-First Batch 17 — historical consolidated checkpoint
 
 [Final maturity, readiness and next roadmap](knowledge/research/knowledge-first-batch-17/README.md): 99 records (92 star/palace and 7 non-cell), 79/168 contextual cells (47.02%), and 89 locator-only cells. The 41 historically authored-compared cells include partial and disputed scopes. All 18 dispositions remain open; none is resolved with evidence. No new independent author or original edition was authenticated.
 
@@ -123,7 +123,7 @@ All 168 cells have a non-exclusive research-depth assessment. The 20 methodology
 
 [Deep Đồng and Phủ contexts](knowledge/research/knowledge-first-batch-19/README.md): eight new Đồng cells and PhủĐiền/PhuThê, ten full standalone records with governing preambles/continuations and modifier analysis.109records/89contextual/79locator-only; Đồng9contexts,Phủ7. New comparisons are all same-family;41historicallyauthored-compared cells remain; two newly recorded Đồng questions bring open dispositions to20,0resolved. No source/runtime/public approval.
 
-## Knowledge-First Batch 20 — current consolidated checkpoint
+## Knowledge-First Batch 20 — historical consolidated checkpoint
 
 [Semantic completeness, maturity and next roadmap](knowledge/research/knowledge-first-batch-20/README.md): 109 records (102 star/palace and 7 non-cell), 89/168 contextual cells (52.98%), and 79 locator-only cells. Ten representative old/new cases were audited. There are 20 open dispositions (18 inherited plus 2 new Đồng questions), none resolved with evidence.
 
@@ -140,3 +140,7 @@ The 104 comparison objects remain distinct from the 41 historically authored-com
 ## Coverage expansion — Batch 23
 
 [Validated research checkpoint](knowledge/research/knowledge-first-batch-23/README.md): 127 records /107 contextual /61 locator-only; +10 complete contexts. Same-family comparison only; 20 open/0 resolved, no new approvals. Current coverage instruction defers independent source discovery without resolving its blockers.
+
+## Coverage expansion — Batch 24
+
+[Validated research checkpoint](knowledge/research/knowledge-first-batch-24/README.md): 133 records /113 contextual /55 locator-only; +6 complete contexts. Same-family comparison only; 20 open/0 resolved, no new approvals. Current coverage instruction defers independent source discovery without resolving its blockers.

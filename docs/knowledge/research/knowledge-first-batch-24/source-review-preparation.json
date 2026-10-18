@@ -1,0 +1,144 @@
+{
+  "status": "NO_ELIGIBLE_CANDIDATE",
+  "candidateCount": 0,
+  "proposedClaimId": null,
+  "newSourceApprovals": 0,
+  "activation": false,
+  "sourceReviewExecuted": false,
+  "screenedScopes": [
+    {
+      "scope": "Phủ/Huynh560: Vi同加左右昌曲, six-seven vs adverse two",
+      "eligible": false,
+      "reviewVerdict": null,
+      "entryCriteria": [
+        {
+          "criterion": 1,
+          "name": "Source identity",
+          "result": "PARTIAL",
+          "reason": "Exact pinned digital reproduction, underlying edition/print not authenticated."
+        },
+        {
+          "criterion": 2,
+          "name": "Complete governing passage",
+          "result": "MET_FOR_RESEARCH_ONLY",
+          "reason": "Full selected entry and palace preamble/ending retained with hashes."
+        },
+        {
+          "criterion": 3,
+          "name": "Star and palace operands",
+          "result": "MET_FOR_RESEARCH_ONLY",
+          "reason": "Host and target palace explicit; not every cohostgroup formalized."
+        },
+        {
+          "criterion": 4,
+          "name": "Relation endpoints",
+          "result": "NOT_MET",
+          "reason": "Written 同/加/見 and grouping/beneficiary scope not independently accepted."
+        },
+        {
+          "criterion": 5,
+          "name": "Modifiers",
+          "result": "NOT_MET",
+          "reason": "Brightness scope, generic groups and conjunction quantifiers not fully defined."
+        },
+        {
+          "criterion": 6,
+          "name": "Exclusions/contradictions",
+          "result": "NOT_MET",
+          "reason": "Adverse tail scope and reciprocal conditions differ; no exact accepted exclusion set."
+        },
+        {
+          "criterion": 7,
+          "name": "Source/profile compatibility",
+          "result": "NOT_MET",
+          "reason": "No approved binding for these new source-scoped predicates."
+        },
+        {
+          "criterion": 8,
+          "name": "Evidence and rights",
+          "result": "PARTIAL",
+          "reason": "Retained pin/spans reproducible; underlying classical/modern reproduction and public rights distinct."
+        },
+        {
+          "criterion": 9,
+          "name": "Independent reachable positive/negative/boundary designs",
+          "result": "NOT_MET",
+          "reason": "No independently justified reachable chart fixtures designed or expert verification claimed."
+        },
+        {
+          "criterion": 10,
+          "name": "No predicate-affecting ambiguity",
+          "result": "NOT_MET",
+          "reason": "Standalone research is useful, but grouping/scope/exception missingsemanticsremain."
+        }
+      ]
+    },
+    {
+      "scope": "Đồng/Phụ825: độc thủ miếu vượng vô hình, adverse/reciprocal scope",
+      "eligible": false,
+      "reviewVerdict": null,
+      "entryCriteria": [
+        {
+          "criterion": 1,
+          "name": "Source identity",
+          "result": "PARTIAL",
+          "reason": "Exact pinned digital reproduction, underlying edition/print not authenticated."
+        },
+        {
+          "criterion": 2,
+          "name": "Complete governing passage",
+          "result": "MET_FOR_RESEARCH_ONLY",
+          "reason": "Full selected entry and palace preamble/ending retained with hashes."
+        },
+        {
+          "criterion": 3,
+          "name": "Star and palace operands",
+          "result": "MET_FOR_RESEARCH_ONLY",
+          "reason": "Host and target palace explicit; not every cohostgroup formalized."
+        },
+        {
+          "criterion": 4,
+          "name": "Relation endpoints",
+          "result": "NOT_MET",
+          "reason": "Written 同/加/見 and grouping/beneficiary scope not independently accepted."
+        },
+        {
+          "criterion": 5,
+          "name": "Modifiers",
+          "result": "NOT_MET",
+          "reason": "Brightness scope, generic groups and conjunction quantifiers not fully defined."
+        },
+        {
+          "criterion": 6,
+          "name": "Exclusions/contradictions",
+          "result": "NOT_MET",
+          "reason": "Adverse tail scope and reciprocal conditions differ; no exact accepted exclusion set."
+        },
+        {
+          "criterion": 7,
+          "name": "Source/profile compatibility",
+          "result": "NOT_MET",
+          "reason": "No approved binding for these new source-scoped predicates."
+        },
+        {
+          "criterion": 8,
+          "name": "Evidence and rights",
+          "result": "PARTIAL",
+          "reason": "Retained pin/spans reproducible; underlying classical/modern reproduction and public rights distinct."
+        },
+        {
+          "criterion": 9,
+          "name": "Independent reachable positive/negative/boundary designs",
+          "result": "NOT_MET",
+          "reason": "No independently justified reachable chart fixtures designed or expert verification claimed."
+        },
+        {
+          "criterion": 10,
+          "name": "No predicate-affecting ambiguity",
+          "result": "NOT_MET",
+          "reason": "Standalone research is useful, but grouping/scope/exception missingsemanticsremain."
+        }
+      ]
+    }
+  ]
+}

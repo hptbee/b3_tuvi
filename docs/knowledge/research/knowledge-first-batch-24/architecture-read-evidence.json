@@ -1,0 +1,52 @@
+{
+  "scope": "Read-only current hash verification of existing Batch20 contracts, no runtime execution or edit",
+  "files": [
+    {
+      "file": "backend/src/engine/conditionEval.js",
+      "sha256LF": "bc353176087ab66dd9fa8f1367e17fc4e1d910b71faa2352956331367b7255f4"
+    },
+    {
+      "file": "backend/src/knowledge/sourcePalaceBinding.js",
+      "sha256LF": "34dc7d54996918227ba8ab1bb88ac4904be3fa9f3e4b104e563b0a685e343e31"
+    },
+    {
+      "file": "backend/src/knowledge/interpretationBinding.js",
+      "sha256LF": "e05f2f0aba0224e2dd47f3f0cddea4eecb55bacfcb39e4f88fc8930f1360d376"
+    },
+    {
+      "file": "backend/src/interpretation/eligibility.js",
+      "sha256LF": "911fba1cbbfa29f7edc017d358961e2b266fd2d01547743f9d29cc7d04762dbd"
+    },
+    {
+      "file": "backend/src/interpretation/pipeline.js",
+      "sha256LF": "645ca67aaa4aa2cff775948bfe17d21a32d84036cf345083b2f8834740ce8f20"
+    },
+    {
+      "file": "backend/src/interpretation/synthesis.js",
+      "sha256LF": "b26b4e9fc36317cde00a39f34ebff223d278542a6eb4b6f6c5c11095b2026fcb"
+    },
+    {
+      "file": "backend/src/interpretation/wholeChart.js",
+      "sha256LF": "73bcfeebffb1a9803dcba022ce78a83999ec0411954cdde8c0d71c990191fbe7"
+    },
+    {
+      "file": "backend/src/interpretation/analyze.js",
+      "sha256LF": "82ee058ef64c95bd02051c55a42b65636193b216d7d7649c86043a3656d2c3dc"
+    },
+    {
+      "file": "backend/src/ai/narrator.js",
+      "sha256LF": "0cd9055f2d1419cd7f40a59ea9c9e043d757cdbdd2c214126b9639ba470044ac"
+    },
+    {
+      "file": "docs/knowledge/interpretation-claims.json",
+      "sha256LF": "3b3f4587a8850c44b57953a783f404663bdd429aaa5fc75e518241e614ec4b7d"
+    }
+  ],
+  "counts": {
+    "claims": 14,
+    "AI_CROSS_REVIEWED": 14,
+    "approvedForInterpretation": 14,
+    "publiclyWithheld": 14,
+    "expertVerified": 0
+  }
+}

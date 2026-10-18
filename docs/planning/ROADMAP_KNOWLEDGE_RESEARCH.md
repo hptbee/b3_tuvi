@@ -277,3 +277,13 @@ The 104 comparison objects remain distinct from the 41 historically authored-com
 ## Coverage expansion — Batch 23
 
 [Validated research checkpoint](../knowledge/research/knowledge-first-batch-23/README.md): 127 records /107 contextual /61 locator-only; +10 complete contexts. Same-family comparison only; 20 open/0 resolved, no new approvals. Current coverage instruction defers independent source discovery without resolving its blockers.
+
+## Coverage expansion — Batch 24
+
+[Validated research checkpoint](../knowledge/research/knowledge-first-batch-24/README.md): 133 records /113 contextual /55 locator-only; +6 complete contexts. Same-family comparison only; 20 open/0 resolved, no new approvals. Current coverage instruction defers independent source discovery without resolving its blockers.
+
+## Batches22–24 final coverage and depth decision
+
+Current canonical index:133records (126star/palace+7non-cell),113/168contextual (67.26%),55locator-only. Huynh/Tử14each; eight supporting-star documentation findings add zero indexed records. New24comparisons allwithin-source, total128objects;41historicallyauthored-comparedcells includepartial/disputedscopes.20open/0resolved,0eligiblecandidates,133unreviewed/not-runtime-approvedrecords;14existinginternalclaims remain publiclywithheld.
+
+Read [final maturity](../knowledge/research/knowledge-first-batch-24/MATURITY_ASSESSMENT.md), [semantic audit](../knowledge/research/knowledge-first-batch-24/SEMANTIC_AUDIT.md), [readiness](../knowledge/research/knowledge-first-batch-24/SOURCE_REVIEW_READINESS.md) and [next roadmap](../knowledge/research/knowledge-first-batch-24/POST_BATCH_24_ROADMAP.md). Independent discovery was deliberately deferred for this run; no blocked route repeated. Recommended next primary direction is independent evidence acquisition when genuinely new lawful readable access exists, with remaining complete Mệnh/Phụ/Tật/Nô/Di coverage as secondary work. No automatic newbatch, sourceapproval, AutoDev or engineering authorization.
