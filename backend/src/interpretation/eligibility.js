@@ -110,6 +110,11 @@ function sourcePalaceConditions(claim, binding, chart, palace) {
     return evaluateCondition(claim.conditionTree, chart, { schoolId: chart.schoolId, profile: binding.sourceProfile });
 }
 
+/** Only an explicit owner_released value releases a claim; anything else (absent, unknown) is withheld. */
+export function releasePermissionOf(claim) {
+    return claim?.releasePermission === 'owner_released' ? 'owner_released' : 'withheld';
+}
+
 /**
  * Separate gates. Formula MATCH and AI formula review do not approve interpretation.
  * Public release stays withheld unless releasePermission is owner_released.
@@ -161,7 +166,7 @@ export function claimEligibility(claim, chart = {}, palace = null, runtime = {})
     if (claim?.breakingDependency === 'must_be_evaluated' && bound?.breakingStatus !== 'checked_clear' && bound?.breakingStatus !== 'checked_broken') {
         reasons.push('breaking_not_evaluated');
     }
-    const releasePermission = claim?.releasePermission === 'owner_released' ? 'owner_released' : 'withheld';
+    const releasePermission = releasePermissionOf(claim);
     const layers = {
         sourceReview,
         formulaComparison: claim?.formulaComparisonStatus === 'MATCH' ? 'match' : 'not_match',

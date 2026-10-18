@@ -16,6 +16,7 @@ Máy chủ API **Node.js** + **Express**, xử lý an sao và lưu dữ liệu t
 npm install
 npm run db:seed          # sao + cung (lần đầu)
 npm run db:combinations  # catalog cách cục (tùy chọn cho GET /api/combinations)
+npm run knowledge:project:check  # (tùy chọn) kiểm tra projection nghiên cứu, research-only
 npm run dev
 ```
 

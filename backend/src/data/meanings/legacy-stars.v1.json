@@ -1,0 +1,279 @@
+{
+  "schemaVersion": "b3.legacy-star-meanings/1",
+  "contentVersion": 1,
+  "contentOrigin": "legacy_application_seed",
+  "provenance": {
+    "extractedFrom": "backend/src/scripts/migrate.js",
+    "extractedFromGitBlob": "c7d7f37f226b93888ad08dcd0ff20e43dde0c1a0",
+    "baseCommit": "30c439a",
+    "historicalSourceReferences": "none_established"
+  },
+  "verification": {
+    "status": "legacy_unverified",
+    "expertVerified": false,
+    "sourceReview": "not_executed"
+  },
+  "release": {
+    "channel": "legacy_public_reference",
+    "note": "Served by the existing GET /api/meanings/* endpoints under the pre-existing compatibility policy. Not a research-approved or expert-verified interpretation."
+  },
+  "stars": [
+    {
+      "starId": "tu_vi",
+      "name": "Tử Vi",
+      "element": "Thổ",
+      "group": "chinh_tinh",
+      "basicMeaning": "Tử Vi là sao Đế Toà, tượng trưng cho uy quyền, cao quý, phúc lộc và tuổi thọ. Tính chất hóa giải hung ách rất tốt.",
+      "palaceMeanings": {
+        "menh": "Tử Vi thủ Mệnh là người có vẻ mặt hiền hòa, đoan chính, tính tình trung hậu, nghiêm trang. Có khả năng lãnh đạo, uy quyền và quý hiển.",
+        "phu_mau": "Cha mẹ có uy quyền, có danh chức. Trong gia đình cha mẹ là người nghiêm khắc nhưng thương con.",
+        "quan_loc": "Công danh hiển đạt, thường làm người đứng đầu, tài lãnh đạo bẩm sinh.",
+        "tai_bach": "Mưu cầu tiền bạc dễ dàng, tài khí dồi dào, có khả năng quản lý tài chính tốt.",
+        "tu_tuc": "Con cái hiếu thảo, giỏi giang, có chí làm ăn.",
+        "phu_the": "Vợ chồng có người làm quyền chức, tính tình có chút gia trưởng hoặc hay quán xuyến gia đình.",
+        "default": "Tử Vi là sao Đế Toà, tượng trưng cho uy quyền, cao quý, phúc lộc và tuổi thọ. Tính chất hóa giải hung ách rất tốt."
+      },
+      "rules": [
+        {
+          "condition": "Đắc Địa",
+          "description": "Phúc lộc vẹn toàn, uy quyền hiển đạt."
+        },
+        {
+          "condition": "Hãm Địa",
+          "description": "Dễ tự cao tự đại, khó hòa hợp với người khác."
+        }
+      ]
+    },
+    {
+      "starId": "thien_co",
+      "name": "Thiên Cơ",
+      "element": "Mộc",
+      "group": "chinh_tinh",
+      "basicMeaning": "Thiên Cơ là sao Thiện, chủ về huynh đệ, trí lực, mưu kế, sự khéo léo và tính hiền lành.",
+      "palaceMeanings": {
+        "menh": "Thiên Cơ thủ Mệnh là người mưu trí, khéo léo, đầu óc nhanh nhẹn, tính tình nhân từ. Làm việc có kế hoạch, nhưng hay suy nghĩ nhiều.",
+        "quan_loc": "Phù hợp với các ngành nghề cần đầu óc tính toán, mưu lược, tham mưu, giáo dục.",
+        "phu_the": "Người hôn phối thường khéo léo, có tài lẻ, tuy nhiên tình cảm đôi khi hay thay đổi.",
+        "default": "Thiên Cơ là sao Thiện, chủ về huynh đệ, trí lực, mưu kế, sự khéo léo và tính hiền lành."
+      },
+      "rules": []
+    },
+    {
+      "starId": "thai_duong",
+      "name": "Thái Dương",
+      "element": "Hỏa",
+      "group": "chinh_tinh",
+      "basicMeaning": "Thái Dương thuộc Hỏa, chủ về sự cao quý, quyền uy, nam giới (cha, chồng, con trai), tính quang minh, nóng nảy.",
+      "palaceMeanings": {
+        "menh": "Thái Dương là mặt trời. Người có Thái Dương thủ mệnh thường cương trực, nhân ái, có tính tự trọng cao, bộc trực.",
+        "quan_loc": "Quan Lộc rực rỡ, thích hợp với các việc hoạt động xã hội, chính trị, năng động.",
+        "tai_bach": "Kiếm tiền chân chính, quang minh chính đại. Ưa tiêu xài phóng khoáng.",
+        "default": "Thái Dương thuộc Hỏa, chủ về sự cao quý, quyền uy, nam giới (cha, chồng, con trai), tính quang minh, nóng nảy."
+      },
+      "rules": [
+        {
+          "condition": "Đắc Địa",
+          "description": "Miếu cung Dần-Mão-Thìn (ban ngày), huy hoàng rực rỡ."
+        },
+        {
+          "condition": "Hãm Địa",
+          "description": "Cung Thân-Dậu-Tuất (ban ngày), uy giảm sút, hay thất bại."
+        }
+      ]
+    },
+    {
+      "starId": "thai_am",
+      "name": "Thái Âm",
+      "element": "Thủy",
+      "group": "chinh_tinh",
+      "basicMeaning": "Thái Âm thuộc Thủy, chủ về sự phú túc, nữ giới (mẹ, vợ, con gái), điền sản, tiền bạc, êm dịu.",
+      "palaceMeanings": {
+        "menh": "Thái Âm là mặt trăng. Người có Thái Âm thì tính nhu hòa, lịch thiệp, yêu cái đẹp, lãng mạn, thiên về cảm xúc.",
+        "dien_trach": "Thái Âm là chủ Điền Trạch, đóng ở đây rất tốt, nhà cửa đẹp đẽ, điền sản dồi dào.",
+        "tai_bach": "Sao Thái Âm cũng là sao Tài Tinh, giỏi tích lũy, tiền bạc nhiều, thường có duyên với làm giàu.",
+        "default": "Thái Âm thuộc Thủy, chủ về sự phú túc, nữ giới (mẹ, vợ, con gái), điền sản, tiền bạc, êm dịu."
+      },
+      "rules": []
+    },
+    {
+      "starId": "vu_khuc",
+      "name": "Vũ Khúc",
+      "element": "Kim",
+      "group": "chinh_tinh",
+      "basicMeaning": "Vũ Khúc thuộc Kim, là Tài tinh và Cô tinh. Trí dũng song toàn, giỏi kinh doanh làm ăn nhưng hay cô độc, khắc lục thân.",
+      "palaceMeanings": {
+        "menh": "Vũ Khúc là sao Tài Tinh, cương nghị, quả quyết, có đầu óc kinh doanh nhưng đôi khi cô độc.",
+        "tai_bach": "Chủ đứng đầu về tài lộc, kiếm tiền giỏi, nhiều nguồn thu nhập, nhưng chi tiêu cũng quyết đoán.",
+        "default": "Vũ Khúc thuộc Kim, là Tài tinh và Cô tinh. Trí dũng song toàn, giỏi kinh doanh làm ăn nhưng hay cô độc, khắc lục thân."
+      },
+      "rules": []
+    },
+    {
+      "starId": "thien_dong",
+      "name": "Thiên Đồng",
+      "element": "Thủy",
+      "group": "chinh_tinh",
+      "basicMeaning": "Thiên Đồng thuộc Thủy, chủ về Phúc đức, sự diên thọ, tính tình trẻ trung, ôn hòa, hay thay đổi.",
+      "palaceMeanings": {
+        "menh": "Thiên Đồng là Phúc Tinh, tính tình ôn hòa, trẻ con, thích hưởng thụ, vui vẻ, có thiên lộc.",
+        "phuc_duc": "Được hưởng phúc lộc tự nhiên, họ hàng yên ấm, tuổi thọ cao.",
+        "default": "Thiên Đồng thuộc Thủy, chủ về Phúc đức, sự diên thọ, tính tình trẻ trung, ôn hòa, hay thay đổi."
+      },
+      "rules": []
+    },
+    {
+      "starId": "thien_phu",
+      "name": "Thiên Phủ",
+      "element": "Thổ",
+      "group": "chinh_tinh",
+      "basicMeaning": "Thiên Phủ thuộc Thổ, là Lộc khố (kho tiền), chủ về sự giàu có, ruộng đất, điền sản, tính tình cẩn trọng bao dung.",
+      "palaceMeanings": {
+        "menh": "Thiên Phủ là Lệnh Tinh, Kho Khố. Người có Thiên Phủ ôn hòa, điềm đạm, có tài quản lý, cầm chịch, thích giúp đỡ người khác.",
+        "tai_bach": "Như cái kho đầy tiền bạc, giữ tiền tốt, quản lý tài chính giỏi.",
+        "default": "Thiên Phủ thuộc Thổ, là Lộc khố (kho tiền), chủ về sự giàu có, ruộng đất, điền sản, tính tình cẩn trọng bao dung."
+      },
+      "rules": []
+    },
+    {
+      "starId": "liem_trinh",
+      "name": "Liêm Trinh",
+      "element": "Hỏa",
+      "group": "chinh_tinh",
+      "basicMeaning": "Liêm Trinh thuộc Hỏa, chủ về mưu lược, đào hoa, kiện tụng. Lúc tốt thì thanh liêm, mưu trí; lúc xấu thì hình ngục, họa hại.",
+      "palaceMeanings": {
+        "menh": "Liêm Trinh là Đào Hoa Tinh, Tù Tinh. Tính nóng nảy nhưng thẳng thắn, làm việc có nguyên tắc, nghiêm túc nhưng cũng lãng mạn ngầm.",
+        "quan_loc": "Rất hợp làm các công việc đòi hỏi kỷ luật, quân đội, công an hoặc công việc liên quan đến nghệ thuật, sáng tạo.",
+        "default": "Liêm Trinh thuộc Hỏa, chủ về mưu lược, đào hoa, kiện tụng. Lúc tốt thì thanh liêm, mưu trí; lúc xấu thì hình ngục, họa hại."
+      },
+      "rules": []
+    },
+    {
+      "starId": "tham_lang",
+      "name": "Tham Lang",
+      "element": "Mộc",
+      "group": "chinh_tinh",
+      "basicMeaning": "Tham Lang thuộc Mộc (Thủy), chủ về phúc họa, đào hoa, vật dục. Tính cách hay thay đổi, lanh lẹ, nhiều tham vọng.",
+      "palaceMeanings": {
+        "menh": "Tham Lang là Đại Đào Hoa, chủ về vật dục, tửu sắc, nhưng cũng giao thiệp rộng, thông minh, tài nghệ đa đoan.",
+        "default": "Tham Lang thuộc Mộc (Thủy), chủ về phúc họa, đào hoa, vật dục. Tính cách hay thay đổi, lanh lẹ, nhiều tham vọng."
+      },
+      "rules": []
+    },
+    {
+      "starId": "cu_mon",
+      "name": "Cự Môn",
+      "element": "Thủy",
+      "group": "chinh_tinh",
+      "basicMeaning": "Cự Môn thuộc Thủy, chủ về ngôn ngữ, thị phi, sự khó hiểu, ám muội nhưng cũng là sao trí tuệ, phân tích nhạy bén.",
+      "palaceMeanings": {
+        "menh": "Cự Môn là Ám Tinh, chủ thị phi miệng tiếng nhưng lại có tài ăn nói, biện luận sắc sảo, trí tuệ sâu sắc.",
+        "default": "Cự Môn thuộc Thủy, chủ về ngôn ngữ, thị phi, sự khó hiểu, ám muội nhưng cũng là sao trí tuệ, phân tích nhạy bén."
+      },
+      "rules": []
+    },
+    {
+      "starId": "thien_tuong",
+      "name": "Thiên Tướng",
+      "element": "Thủy",
+      "group": "chinh_tinh",
+      "basicMeaning": "Thiên Tướng thuộc Thủy, chủ về chức vị, áo gấm, sự trung hậu. Thích giúp đỡ người khác, có phẩm chất của một người phụ tá đắc lực.",
+      "palaceMeanings": {
+        "menh": "Thiên Tướng là Ấn Tinh. Tính tình nhân từ, trắc ẩn, hào hiệp, thích làm việc thiện, ăn mặc chải chuốt.",
+        "default": "Thiên Tướng thuộc Thủy, chủ về chức vị, áo gấm, sự trung hậu. Thích giúp đỡ người khác, có phẩm chất của một người phụ tá đắc lực."
+      },
+      "rules": []
+    },
+    {
+      "starId": "thien_luong",
+      "name": "Thiên Lương",
+      "element": "Thổ",
+      "group": "chinh_tinh",
+      "basicMeaning": "Thiên Lương thuộc Thổ, chủ về sự thọ, sự bảo bọc, giải tai ách. Có duyên với y lý, tôn giáo và sư phạm.",
+      "palaceMeanings": {
+        "menh": "Thiên Lương là Ấm Tinh, Thanh Tinh. Người có Thiên Lương tính tình hiền lành, từ bi, hay bao bọc người khác, phong thái người lớn tuổi.",
+        "default": "Thiên Lương thuộc Thổ, chủ về sự thọ, sự bảo bọc, giải tai ách. Có duyên với y lý, tôn giáo và sư phạm."
+      },
+      "rules": []
+    },
+    {
+      "starId": "that_sat",
+      "name": "Thất Sát",
+      "element": "Kim",
+      "group": "chinh_tinh",
+      "basicMeaning": "Thất Sát thuộc Kim, chủ về uy quyền, sát phạt, sự thành bại bất ngờ. Cương trường, dũng mãnh nhưng gặp nhiều chông gai.",
+      "palaceMeanings": {
+        "menh": "Thất Sát là Tướng Tinh, chủ uy quyền. Tính cách mạnh mẽ, cương quyết, có gan làm giàu, thích xông pha, không sợ hiểm nguy.",
+        "default": "Thất Sát thuộc Kim, chủ về uy quyền, sát phạt, sự thành bại bất ngờ. Cương trường, dũng mãnh nhưng gặp nhiều chông gai."
+      },
+      "rules": []
+    },
+    {
+      "starId": "pha_quan",
+      "name": "Phá Quân",
+      "element": "Thủy",
+      "group": "chinh_tinh",
+      "basicMeaning": "Phá Quân thuộc Thủy, chủ về sự tiên phong, hao tán, phu thê. Dám nghĩ dám làm, thích sự đổi mới, mang tính cách mạng.",
+      "palaceMeanings": {
+        "menh": "Phá Quân là Hao Tinh, chủ về sự phá cũ lập mới, phá hoại để xây dựng. Tính tình xốc nổi, liều lĩnh, ưa mạo hiểm.",
+        "default": "Phá Quân thuộc Thủy, chủ về sự tiên phong, hao tán, phu thê. Dám nghĩ dám làm, thích sự đổi mới, mang tính cách mạng."
+      },
+      "rules": []
+    },
+    {
+      "starId": "loc_ton",
+      "name": "Lộc Tồn",
+      "element": "Thổ",
+      "group": "phu_tinh",
+      "basicMeaning": "Lộc Tồn thuộc Thổ, chủ về sự phú quý, thọ, cẩn trọng, tích lũy. Thường được ban lộc do cơ duyên.",
+      "palaceMeanings": {
+        "menh": "Lộc Tồn thủ Mệnh là người kín đáo, biết giữ gìn của cải, cẩn thận. Thường có tuổi thọ cao và không lo thiếu tiền.",
+        "default": "Lộc Tồn thuộc Thổ, chủ về sự phú quý, thọ, cẩn trọng, tích lũy. Thường được ban lộc do cơ duyên."
+      },
+      "rules": []
+    },
+    {
+      "starId": "hoa_loc",
+      "name": "Hóa Lộc",
+      "element": "",
+      "group": "hoa_tinh",
+      "basicMeaning": "Hóa Lộc là sự sinh sôi, tiền bạc vượng phát, vui vẻ, tận hưởng. Ở cung nào thì mang lại tài lộc cho cung đó.",
+      "palaceMeanings": {
+        "default": "Hóa Lộc là sự sinh sôi, tiền bạc vượng phát, vui vẻ, tận hưởng. Ở cung nào thì mang lại tài lộc cho cung đó."
+      },
+      "rules": []
+    },
+    {
+      "starId": "hoa_quyen",
+      "name": "Hóa Quyền",
+      "element": "",
+      "group": "hoa_tinh",
+      "basicMeaning": "Hóa Quyền là sự lấn lướt, cố gắng vươn lên, quyền lực, uy thế. Ở cung nào thì có quyền quyết định, kiểm soát ở cung đó.",
+      "palaceMeanings": {
+        "default": "Hóa Quyền là sự lấn lướt, cố gắng vươn lên, quyền lực, uy thế."
+      },
+      "rules": []
+    },
+    {
+      "starId": "hoa_khoa",
+      "name": "Hóa Khoa",
+      "element": "",
+      "group": "hoa_tinh",
+      "basicMeaning": "Hóa Khoa là sự thanh danh, khoa bảng, thanh tao, khả năng giải tai ương (Đệ nhất giải thần).",
+      "palaceMeanings": {
+        "default": "Hóa Khoa là sự thanh danh, khoa bảng, khả năng giải tai ương (Đệ nhất giải thần). Mang lại danh tiếng và sự cứu giải."
+      },
+      "rules": []
+    },
+    {
+      "starId": "hoa_ky",
+      "name": "Hóa Kỵ",
+      "element": "",
+      "group": "hoa_tinh",
+      "basicMeaning": "Hóa Kỵ là sự trắc trở, đố kỵ, thị phi, rắc rối, ám muội. Đóng ở cung nào thì gây sóng gió, buồn phiền ở cung đó.",
+      "palaceMeanings": {
+        "default": "Hóa Kỵ là sự trắc trở, đố kỵ, thị phi, rắc rối, ám muội. Đóng ở cung nào thì gây sóng gió, buồn phiền ở cung đó."
+      },
+      "rules": []
+    }
+  ]
+}

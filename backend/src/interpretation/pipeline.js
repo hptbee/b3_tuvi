@@ -8,24 +8,12 @@ import { evaluateNormalizedFormulas } from '../engine/combinationMatch.js';
 import { buildEvidenceV3 } from '../engine/evidenceV3.js';
 import { branchIndexRelations } from '../engine/palaceRelation.js';
 import { validateKnowledgeBundle } from '../knowledge/validateKnowledge.js';
+import { PALACE_FUNCTION_ORDER } from '../engine/palaceCatalog.js';
 import { claimEligibility } from './eligibility.js';
 import { renderInternalProse } from './synthesis.js';
 import { contradictionResolution } from '../engine/contradiction.js';
 
-export const PALACE_FUNCTIONS = [
-    'menh',
-    'phu_mau',
-    'phuc_duc',
-    'dien_trach',
-    'quan_loc',
-    'no_boc',
-    'thien_di',
-    'tat_ach',
-    'tai_bach',
-    'tu_tuc',
-    'phu_the',
-    'huynh_de'
-];
+export const PALACE_FUNCTIONS = [...PALACE_FUNCTION_ORDER];
 
 export const CORE_PALACES = ['menh', 'phuc_duc', 'quan_loc', 'tai_bach'];
 

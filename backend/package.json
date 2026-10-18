@@ -14,7 +14,9 @@
     "test:coverage": "c8 node scripts/runTests.mjs all",
     "test:ci": "npm run test:coverage && node scripts/checkCoverageFloor.mjs",
     "db:seed": "node src/scripts/migrate.js",
-    "db:combinations": "node src/scripts/seedCombinations.js"
+    "db:combinations": "node src/scripts/seedCombinations.js",
+    "knowledge:project": "node scripts/knowledgeProject.mjs",
+    "knowledge:project:check": "node scripts/knowledgeProject.mjs --check"
   },
   "keywords": [],
   "author": "",
