@@ -1,0 +1,158 @@
+{
+  "scope": "Orthogonal read-only assessment, not current application test/approval execution",
+  "domains": [
+    {
+      "domain": "14 major stars /12palaces",
+      "calculationOrImplementation": "Existing natalcalculator untouched, not rerun here",
+      "researchDocumentation": "140contextual/28locator-only documentation",
+      "sourceReviewState": "160researchunreviewed; separate14internalclaims",
+      "runtimeState": "No new runtimeclaim; approved14unchanged",
+      "publicState": "Publicwithheld",
+      "basis": "Recordindex,25–27packets,interpretation-claims.json"
+    },
+    {
+      "domain": "Supporting stars",
+      "calculationOrImplementation": "Existingcatalog/placementsnotchanged/revalidated",
+      "researchDocumentation": "S24eightfindings plusB28thirteenboundedmethodfindings; no universalcatalog",
+      "sourceReviewState": "No new sourcereview",
+      "runtimeState": "No scoring/modifierrule",
+      "publicState": "Withheld",
+      "basis": "B24/B28evidence"
+    },
+    {
+      "domain": "Natal Tứ Hóa",
+      "calculationOrImplementation": "ExistingtuHoaMap/calculationunchanged",
+      "researchDocumentation": "B28fourtransformblocks, source-specificexceptions",
+      "sourceReviewState": "No newtableacceptance",
+      "runtimeState": "No new associationorinterpretation",
+      "publicState": "Withheld",
+      "basis": "tuHoaMap.json,Q2:520–552"
+    },
+    {
+      "domain": "Cách cục",
+      "calculationOrImplementation": "63FormulaV1structuralcatalogentries exist; not executed here",
+      "researchDocumentation": "B29sixpattern/grade/profilecomparisons",
+      "sourceReviewState": "Existingdecisionsretained; not all63approved interpretations",
+      "runtimeState": "Structuralmatch≠approvedwording",
+      "publicState": "No newrelease",
+      "basis": "formulaV1.mjs,combination-source-matrix.json"
+    },
+    {
+      "domain": "Thành cách /phá cách",
+      "calculationOrImplementation": "Currentgrade/completenessstates/conditionevaluatorread-only",
+      "researchDocumentation": "Sixnewcomparisons retainmissingbreaking/contraryconditions",
+      "sourceReviewState": "No newpredicate/exclusion approval",
+      "runtimeState": "No new universalSATlist/gradepromotion",
+      "publicState": "Withheld",
+      "basis": "B29FORMATION_RESEARCH,FormulaV1spec"
+    },
+    {
+      "domain": "Mệnh /Thân",
+      "calculationOrImplementation": "ExistingnatalMệnh/Thânmetadataunchanged",
+      "researchDocumentation": "NineMệnhcontextcells, explicitbody/lifelayers andB29relation",
+      "sourceReviewState": "No newwhole-chartpersonalprofileapproval",
+      "runtimeState": "Unknownrelationsnotfilled",
+      "publicState": "Withheld",
+      "basis": "B25Mệnhrecords,B29M06"
+    },
+    {
+      "domain": "Tam phương tứ chính /giáp",
+      "calculationOrImplementation": "Existinggeometricoperatorsread-only",
+      "researchDocumentation": "Childpreamble/opposite,Tật/Phụcrosspalace,temporal477giáp documented",
+      "sourceReviewState": "No universalrule/weightingapproval",
+      "runtimeState": "Existingoperatorcontractreusedonlyfutureauthorizedwork",
+      "publicState": "Withheld",
+      "basis": "conditionEval.js,B29relation-evidence.json"
+    },
+    {
+      "domain": "Contradictions",
+      "calculationOrImplementation": "Existingeligibility/bindingconstraintsunchanged",
+      "researchDocumentation": "20openquestions; no automaticreconciliation",
+      "sourceReviewState": "No newresolution",
+      "runtimeState": "Missing/ambiguousinputsabstain",
+      "publicState": "Withheld",
+      "basis": "dispositions.json,eligibility.js"
+    },
+    {
+      "domain": "Đại hạn classical",
+      "calculationOrImplementation": "timeEngineclassicaldai_hanBLOCKED_SOURCE; natallabelread-existing-only",
+      "researchDocumentation": "Missingstartage/yearsperpalace/yinyangdefinition retained",
+      "sourceReviewState": "No classicalfortuneapproval",
+      "runtimeState": "No newclassicalformula",
+      "publicState": "Withheld",
+      "basis": "timeEngine.js"
+    },
+    {
+      "domain": "Đại hạn modern explicit variants",
+      "calculationOrImplementation": "ExistingmodernMajorbranch/age,stem,andmutagenassociationprofilesimplemented; no rerun here",
+      "researchDocumentation": "SavedAI_ACCEPTEDdecisions source-comparative, not originalhistoryverified",
+      "sourceReviewState": "Namedmodernprofiledecisions preserved, distinct fromQ2",
+      "runtimeState": "Explicitprofile+nominalage+trustedmetadata/sourcebindingrequired",
+      "publicState": "publicFortunefalse /interpretationblocked",
+      "basis": "modernMajor.js;modern-decadal,modern-decadal-stem,modern-decadal-mutagen/decision.json"
+    },
+    {
+      "domain": "Tiểu hạn",
+      "calculationOrImplementation": "ExistingmodernMinorbranch/sex/explicitage1..120profile implemented; classicalgenericblocked",
+      "researchDocumentation": "Classicalmissingage_on_start_palace/step_size; currentmodernprojectionnotfullcalendar equivalence",
+      "sourceReviewState": "modern-minorAI_ACCEPTED; modern-minor-stemT034INCOMPLETE/unapproved",
+      "runtimeState": "No T034stemactivation; no classical/modern equivalence",
+      "publicState": "Withheld",
+      "basis": "modernMinor.js,timeEngine.js,modern-minor-stem/STATUS.md"
+    },
+    {
+      "domain": "Lưu niên",
+      "calculationOrImplementation": "Genericluu_nienblocked:no_approved_formula",
+      "researchDocumentation": "Source-yearmethodconditionsnotfullyaccepted",
+      "sourceReviewState": "No new approval",
+      "runtimeState": "No newannualfortuneexecution",
+      "publicState": "Withheld",
+      "basis": "timeEngine.js"
+    },
+    {
+      "domain": "Lưu tinh",
+      "calculationOrImplementation": "Genericluu_tinhblocked; currentThiênĐức/NguyệtĐứcbranchplacement exceptions exist",
+      "researchDocumentation": "LưuLộcexample-only,TangMônoppositeoffsetblocked",
+      "sourceReviewState": "No broadannualinterpretationapproval",
+      "runtimeState": "Branch-placement-only is notfortuneprose",
+      "publicState": "Withheld",
+      "basis": "timeEngine.js,thienDuc.js"
+    },
+    {
+      "domain": "Temporal transformations",
+      "calculationOrImplementation": "Generictu_hoa_hanblocked; modernMajoroptionalorderedassociationprofileseparate",
+      "researchDocumentation": "B28mixedprose/limits separated from natal; no full annualtables",
+      "sourceReviewState": "Existingmodern-decadal-mutagenAI_ACCEPTEDscopeonly",
+      "runtimeState": "No approvaltransfer toclassical/year/futureminor",
+      "publicState": "Withheld",
+      "basis": "modernMajor.js,timeEngine.js,mutagen/decision.json"
+    },
+    {
+      "domain": "Knowledge provenance",
+      "calculationOrImplementation": "Existingexactpin/span/decision/bindinghashcontractsunchanged",
+      "researchDocumentation": "Registry14sources/5editions, family/rights/authenticationlayersdistinct",
+      "sourceReviewState": "No newsourceidentityapproval",
+      "runtimeState": "No newresearch→approvedbinding",
+      "publicState": "No newrightsgrant",
+      "basis": "provenance-contract.json,sourcePalaceBinding.js,sources.json"
+    },
+    {
+      "domain": "Public narration",
+      "calculationOrImplementation": "Narrator/fallback/evaluationimplementationread-only",
+      "researchDocumentation": "Source-boundresearchnotpersonalpredictionvalidation",
+      "sourceReviewState": "Sourceapprovalcannotgrantpublicpermission",
+      "runtimeState": "Approvedwordingbinding+eligibilityneeded; no newAIgenerationactivation",
+      "publicState": "All14internalclaimswithheld",
+      "basis": "narrator.js,eligibility.js,synthesis.js"
+    },
+    {
+      "domain": "Production/release",
+      "calculationOrImplementation": "No deployment, applicationCI, security/performance/releaseaudit executed inthisresearchrun",
+      "researchDocumentation": "Researchvalidation/docintegrityonly",
+      "sourceReviewState": "No releasecertification",
+      "runtimeState": "ExistingAPI/privacy/source/exactwordinggatesnotchanged",
+      "publicState": "No ownerrelease/deploy",
+      "basis": "Currentresearch-onlyscope; engineeringfileshashpreserved"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# Post-Batch30 strategy — recommend B, no automatic execution
+
+Evidence:27newcontextsreach140/168,but20open/0resolvedquestions,41historicallyauthored-comparedcellsand0newreviewcandidatesunchanged;27newindexedcomparisonsallwithin-source. B28/B29findingsshowgroup,relation,tailandtemporalambiguitiesstillblockpreciseclaims. Moreelapsedbatchesdonotjustifyengineering.
+
+| Option | Benefit and objective entry | Objective exit / next bounded task | Dependencies, risks and decision |
+| --- | --- | --- | --- |
+| A major-starcoverage | Readablefullownentryinoneof28remainingcells,materialnewconditions | Completegoverningcontext+literalhash+unknowns+independentboundedreview; selectremainingMệnh/Di/Nô/Phụ/Tật,notduplicate14/14palaces | Somecellsabsent/cohostonly; coveragealonecannotresolveevidence. SECONDARY |
+| B independentsources | Newlawfulactuallyreadableidentifiededition/commentary,materiallydifferentaccessroute | OnefullQuan743page/gloss OR exactPhủPhuThêlatecondition/ThamĐiềnfireexceptionwitness; comparealloperands/qualifiers/exclusions/rights anddemonstrateonesupportedsemanticnarrowing | Printaccess/authorship/rights; mirror/embeddedquoteisnotnewauthor. PRIMARY |
+| C supporting/formations | ExplicitcompletecontextandboundedquestionfromB28/B29 | Oneexactgroup/geometry/exceptionquestionresolvedornarrowedwithdirectsourceevidence,notanewuniversalroster | Existing13/6/6findingsnotcompletesystem; parallelonlywhenindependentlyactionable |
+| D separatelyauthorizedpilot | Exactexistingapprovedclaimandscopeplusseparateengineeringauthorization | Usefulsmallinternalcapabilitywithunit/integration/source/privacy/regressionandactualreview; publicpermissionstillseparate | No newclaimeligible; donotimplementbecause30batcheselapsed. CONDITIONAL |
+
+## Ordered next work and gates
+
+1. Acquireanidentifiedcompleteedition/glossforoneexactblocker: B19D20fullQuan743syntaxfirst, orlate-marriagebeneficiary/fireterminalexceptionifbetteraccess. Defineexpectedartifactbeforerequest;neverretryidenticalblockedrouteormetadataleadastext. Preserve B19D19andVi–Phávariants.
+2. Scholarly/editionaudit: title/colophon/folio/source-image→transcriptionchain,Quanshu子60–1/15856,HàmSốV2179print,Wang898/909authorshipandCơLươngassistance. Preserveacceptedregistrydigitalflagswithoutpretendingoriginalprintauthentication.
+3. Formalsourcereviewpreparationonlyaftertencriteriapass: exactidentity/governingtext/operands/endpoints/modifiers/exclusions/profile/provenance-rights/independentreachablepositive-negative-boundaries/noaffectingambiguity. Actualnewreviewrequiresseparateauthorization,notAIconsensusinventedhere.
+4. Deterministicreadiness: reuseapprovedwording/binding/abstention/conflictcontracts; donotturnresearchdocmatrixintocode. UnknownAND/OR,brightness,tailorrolemeansnotready.
+5. Fortune/time: classicalmissingparametersseparatefromacceptedmodernbranch/stem/associationprojections; T034freshacceptedreviewneededbeforeanyminor-stemactivation; Lưuniên/Lưutinh/annualtransformsneedcompleteexactsourceprofiles.
+6. Narration/publicrelease: sourcedexactwording,appropriatepublicrights,existingowner/releasepermissionsandprivacy/API/reliability/operationalchecksrequired; researchcoverageorinternalreviewdoesnotreleasethese. No production-readinessclaimfromdocs-onlyvalidation.
+
+NoautomaticBatch31,AutoDev,formalapproval,pilot,mergeordeploy.

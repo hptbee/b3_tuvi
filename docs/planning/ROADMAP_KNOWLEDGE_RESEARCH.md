@@ -287,3 +287,31 @@ The 104 comparison objects remain distinct from the 41 historically authored-com
 Current canonical index:133records (126star/palace+7non-cell),113/168contextual (67.26%),55locator-only. Huynh/Tử14each; eight supporting-star documentation findings add zero indexed records. New24comparisons allwithin-source, total128objects;41historicallyauthored-comparedcells includepartial/disputedscopes.20open/0resolved,0eligiblecandidates,133unreviewed/not-runtime-approvedrecords;14existinginternalclaims remain publiclywithheld.
 
 Read [final maturity](../knowledge/research/knowledge-first-batch-24/MATURITY_ASSESSMENT.md), [semantic audit](../knowledge/research/knowledge-first-batch-24/SEMANTIC_AUDIT.md), [readiness](../knowledge/research/knowledge-first-batch-24/SOURCE_REVIEW_READINESS.md) and [next roadmap](../knowledge/research/knowledge-first-batch-24/POST_BATCH_24_ROADMAP.md). Independent discovery was deliberately deferred for this run; no blocked route repeated. Recommended next primary direction is independent evidence acquisition when genuinely new lawful readable access exists, with remaining complete Mệnh/Phụ/Tật/Nô/Di coverage as secondary work. No automatic newbatch, sourceapproval, AutoDev or engineering authorization.
+
+## Coverage expansion — Batch 25
+
+[Validated research checkpoint](../knowledge/research/knowledge-first-batch-25/README.md): 141 records /121 contextual /47 locator-only; +8 complete contexts. Same-family comparison only; 20 open/0 resolved, no new approvals. Current coverage instruction defers independent source discovery without resolving its blockers.
+
+## Coverage expansion — Batch 26
+
+[Validated research checkpoint](../knowledge/research/knowledge-first-batch-26/README.md): 150 records /130 contextual /38 locator-only; +9 complete contexts. Same-family comparison only; 20 open/0 resolved, no new approvals. Current coverage instruction defers independent source discovery without resolving its blockers.
+
+## Coverage expansion — Batch 27
+
+[Validated research checkpoint](../knowledge/research/knowledge-first-batch-27/README.md): 160 records /140 contextual /28 locator-only; +10 complete contexts. Same-family comparison only; 20 open/0 resolved, no new approvals. Current coverage instruction defers independent source discovery without resolving its blockers.
+
+## Coverage expansion — Batch 28
+
+[Validated research checkpoint](../knowledge/research/knowledge-first-batch-28/README.md): 160 records /140 contextual /28 locator-only; +0 complete contexts. Same-family comparison only; 20 open/0 resolved, no new approvals. Current coverage instruction defers independent source discovery without resolving its blockers.
+
+## Coverage expansion — Batch 29
+
+[Validated research checkpoint](../knowledge/research/knowledge-first-batch-29/README.md): 160 records /140 contextual /28 locator-only; +0 complete contexts. Same-family comparison only; 20 open/0 resolved, no new approvals. Current coverage instruction defers independent source discovery without resolving its blockers.
+
+## Coverage expansion — Batch 30
+
+[Validated research checkpoint](../knowledge/research/knowledge-first-batch-30/README.md): 160 records /140 contextual /28 locator-only; +0 complete contexts. Same-family comparison only; 20 open/0 resolved, no new approvals. Current coverage instruction defers independent source discovery without resolving its blockers.
+
+## Post-Batch30 current research state
+
+160records(153star/palace+7non-cell),140/168contextual(83.33%),28locator-only,155comparisonobjects;41historicallyauthored-comparedcellsincludepartial/disputedscopes.27newcontexts25–27,13methodfindings28and6formations/6relations29; no indexedaddition28–30.20open/0resolved,0eligiblecandidate,newindependentsource0.14existinginternalclaimsremainwithheld. Read [A–Fassessment](../knowledge/research/knowledge-first-batch-30/PER_STAR_PALACE_ASSESSMENT.md), [domainreadiness](../knowledge/research/knowledge-first-batch-30/DOMAIN_GAPS.md) and [nextroadmap](../knowledge/research/knowledge-first-batch-30/POST_BATCH_30_ROADMAP.md). RecommendB:newidentifiedreadableindependentevidencewithspecificentry/exitcriteria;A/Csecondary;Drequiresseparateauthorization/exactapprovedscope. NoautomaticBatch31,AutoDev,sourceapproval,merge/deploy.
