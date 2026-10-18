@@ -215,3 +215,7 @@ The 104 comparison objects remain distinct from the 41 historically authored-com
 ## Research checkpoint — Batch 37
 
 [Packet](knowledge/research/knowledge-first-batch-37/README.md): 187 records, 167/168 contextual, 1 locator-only. Two direct named-star QA contexts, with explicit joint/conditional limits, add 2 cells; Sát/Tài stays locator-only. Seven external searches were inaccessible, while native Git reproduced the existing QA pin. No new author, print witness, source approval or runtime/public permission change.
+
+## Research — Knowledge wave 2
+
+[Packet](knowledge/research/knowledge-wave-2/README.md): classical formation chapters were mapped in the Ming print (NAJ 子060-0001) and partly transcribed by AI (139 pages, not human-verified). All 63 formations were reassessed against Ming and Qing 全書 text: 56 now have a Chinese governing passage for the formation itself (60 counting related-pattern passages), 0 are expert-verified. The packet also adds a supporting-star inventory, a coverage proposal and dossiers; brightness, Tứ Hóa and temporal source matrices (Ming 庚 四化 variant; 壬 天府化科 in both Ming and Qing); and a delta for PR #83's 94 gaps. Research only; the packet validator is a Codex handoff.

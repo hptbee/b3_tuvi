@@ -108,3 +108,41 @@ The provenance note sits at the **end** of each file, so the line numbers cited 
 | NIT 8–10 | Non-repo paths; quote fidelity (W2:552, 兇, 挨次/挟火); count rules | Fixed; the comparison rule for ?, / and 閑 is stated and the pair counts recomputed |
 
 All dispositions remain open. No default brightness table is chosen. Tam Hợp, Tứ Hóa/Phi Tinh and Trung Châu are not merged.
+
+## Checkpoint 4 — gap delta, readiness, maturity
+
+### Checks
+
+| Check | Result |
+| --- | --- |
+| Documentation link check (`node scripts/check-doc-links.mjs`) | PASSED (623 markdown files) |
+| Research CI (`RESEARCH_CI_BASE=$(git rev-parse 81ac167) node scripts/research/validate-research.mjs`) | **FAIL, 1 problem:** `Research packet lacks validator: docs/knowledge/research/knowledge-wave-2`. Since PR #85, a new packet that contains JSON or MJS needs a root `validate*.mjs` and `*.test.mjs`. This wave may not implement validators, so the check is handed to Codex (CODEX_ENGINEERING_HANDOFF H-C1). CI was not weakened. |
+| Frozen manifest (`node scripts/research/freeze-research.mjs`) | Before: `--check` reported `wouldAdd: 35, changedExisting: 0`. The tool was run once in this commit and appended the packet's hashes to `scripts/research/frozen-research-manifest.json`. No existing entry, code or policy was changed. Disclosed here and in H-C2. |
+| `maturity-counts.mjs` | Runs from the repository root. Its output matches every scripted figure in FINAL_KNOWLEDGE_MATURITY.md. Figures marked † come from the file cited in the same row. |
+| Scope (`git diff 81ac167 --stat`) | Only files in this packet, `docs/README.md`, `docs/planning/ROADMAP_KNOWLEDGE_RESEARCH.md` and the frozen manifest |
+| `git diff --check` | clean |
+
+### Independent critique and handling
+
+| # | Finding | Handling |
+| --- | --- | --- |
+| M1 | 火貴格 was described as Ming-only, but WS1:665 has it | Removed from the HW-03 Ming-only list and the ROADMAP example list. HQ-09 now gives the 火貴格 locator in both WS1 and W1, and records that the combo_29 reading is unresolved (WS1:43 刑遇貪狼). |
+| M2 | FKA-MAJ-002/003 were labelled RESOLVED_BY_SOURCE_EVIDENCE because batch 37 filled the cells, which breaks the packet's own rule | Both are back to HUMAN_VERIFICATION_REQUIRED, with a coverageNote that attributes the batch-37 cells to that track. FINAL §G now reads RESOLVED 1, HUMAN 17. |
+| M3 | Handoff items repeated or contradicted PR #86 (null ruleIds, the combo_04 and combo_56/62 items, the combo_24 equivalence) | H-F2 and H-F4 were rewritten to state what PR #86 already did and to keep only what is new from wave 2. FKA-FOR-PAGE and FKA-SUP-003 were updated to match. |
+| M4 | H-C2 claimed the freeze was already applied | H-C2 now describes the freeze as the mechanical step in this commit, and says it does not make CI pass without H-C1 |
+| MINOR 1 | Wrong Sprint 9 revision IDs | Corrected. Batch 1 read revs 7913704/1963110/2268626; Sprint 9 used 全覽 oldid 850734. |
+| MINOR 2 | The 29,922-character count included headers, notes and blind read B | The script now reports both figures. 23,420 distinct transcribed characters is the headline figure; the all-content figure is labelled as such. |
+| MINOR 3 | "16 corrections" included two confirmations | Now "14 substantive corrections (16 entries, 2 of them confirmations)" |
+| MINOR 4 | FINAL §E said "not attested in any witness" | Now "any 全書 witness". T1's start age from the Cục is noted. |
+| MINOR 5 | `evidencePacket` cited the reverted `c18e4ce` | Now 80fbd84 / 6584135 / a7f33b7 |
+| MINOR 6 | "60 with a Chinese governing passage" counted 4 related-pattern cases | The strict figure is 56, and 60 is qualified, in FINAL §D and docs/README.md |
+| MINOR 7 | Readiness scored MET where the Ming side is an AI reading | Criteria 2, 4 and 10 are now PARTLY for the 壬, 庚 and đại hạn candidates. The totals are 0/5/2/3, 0/4/3/3 and 0/4/5/1. |
+| MINOR 8 | Copy-paste "卷之四 not read" text on B4D07/B5D11 | Replaced with "none; disposition unchanged" |
+| MINOR 9 | H-S5 and H-B2 disagreed on the Xương/Khúc hãm cells | H-S5 now matches H-B2 and `starStatus.json` |
+| NITs | The scope, gap IDs, quotes, script output, batch-37 attribution, readiness labels, Tứ Hóa readings, brightness locators, frame counts, hashes, star geometry and AI-status checks were confirmed | No change needed |
+
+### Repository incident
+
+Checkpoints 1–3 reached `main` through an editor sync while this branch tracked `origin/main`. On the owner's instruction they were removed with the normal revert commit `81ac167`, whose tree equals `cb499ce`. The branch was rebuilt on `81ac167` without an upstream (H-C3). No history was rewritten on `main`.
+
+All dispositions, the 14 approved internal claims, the 168-cell index and the runtime formation catalog are unchanged. No W1 reading is human-verified.

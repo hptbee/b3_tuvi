@@ -28,11 +28,11 @@ The 目錄 is on 冊1 frames 2 left to 5 right. It was read by AI, single pass.
 | 卷之一 | 太微賦, 形性賦, 星垣論, 斗數準繩, (續形性賦: in the 目錄, no body heading found), 斗數發微論, 重補斗數彀率, 增補太微賦, 諸星問答論 | 冊1 5–38 | 卷一 first half |
 | 卷之二 | 斗數骨髓賦註解, 女命骨髓賦註解, 太微賦註解, 補遺骨髓賦註解, **定富貴貧賤一十四等訣**, 定富貴貧賤十等論, 十二宮諸星得地合格訣 / 失陷破格訣, 十二宮諸星得地富貴論 / 失陷貧賤論, 定富局, 定貴局, 定貧賤局, 定雜局 | 冊1 39–73R | 卷一 second half (partly) |
 | 卷之三 | placement rules (安身命例 … 安大限訣, 安小限訣, 安流祿流羊流陀訣, 十二宮廟旺落陷圖 …) | 冊1 73L– | 卷二 opening and separate tables |
-| 卷之四 | 論兄弟訣 … 論父母訣 (palace-by-star) | 冊2 –28 | 卷二 palaces |
+| 卷之四 | 論兄弟訣 … 論父母訣 (palace-by-star) | 冊2 1–28 | 卷二 palaces |
 | 卷之五 | 譚星要論, 論人命入格, 論格星數高下 … 論大限十年禍福何如, 論二限太歲吉凶, 論行限分南北斗, 論流年太歲逢吉凶星殺 … 論諸星同位垣各司所宜分別富貴貧賤夭壽 | 冊2 29–64R (五卷終) | 卷三 |
 | 卷之六 / 卷之七 | 古今富貴貧賤夭壽命圖; 附批命活套 | (not read) | — |
 
-**Correction to PR #83.** FKA-SRC-004 said the Quanshu chapters outside juan 2 were "not in the corpus". Sprint 9 had already used WS1 and WS3 (rev 7913704 / 2268626) as leads (`B3_TUVI_SOURCE_DISCOVERY_39.json`, `B3_S9_ADJUDICATION_EVIDENCE_21.json`), and IZ3 was already in the repository. What was missing was a systematic, located reading for all 63 formations and any printed-witness check. That is this checkpoint.
+**Correction to PR #83.** FKA-SRC-004 said the Quanshu chapters outside juan 2 were "not in the corpus". In fact, Batch 1 had read selected passages of Wikisource 卷一/卷二/卷三 (rev 7913704 / 1963110 / 2268626; knowledge-first-batch-1/ACQUISITION.md). Sprint 9 had used the Wikisource 「全覽」 page (oldid 850734) as a lead source (`B3_TUVI_SOURCE_DISCOVERY_39.json`, `B3_S9_ADJUDICATION_EVIDENCE_21.json`). IZ3 was already in the repository. What was missing was a systematic, located reading for all 63 formations and any printed-witness check. That is this checkpoint.
 
 ## 3. Formation-defining sections, located and read
 
@@ -43,7 +43,7 @@ All W1 readings are **AI visual transcriptions from images, not human-verified**
 | 太微賦 | 冊1 5L–7L (卷之一 1–3) | one read (G) | WS1 太微賦 |
 | ○斗數骨髓賦註解 | 冊1 39L–52L (卷之二 1–14) | one read (F 39–45, G 46–52) | WS1 斗數骨髓賦: verse only; the **註解 commentary is absent from WS1** |
 | ○太微賦註解 | 冊1 55R–56 (卷之二 ≈16b–17) | one read (C) | absent from WS1 as a commented section |
-| ○定富貴貧賤一十四等訣 | 冊1 61R–67R (卷之二 22b–28) | **two independent blind reads (A, B); 95.3 % character agreement** | WS1 has only its second half, appended inside 女命骨髓賦 from 對面朝斗格 on. **論夾貴格, 論夾敗格, 日月並明格, 日照雷門, 月朗天門, 紫府加會格, 府相朝垣格, 仰面朝斗格, 甲第登庸格 and 暗祿格 are not in WS1.** |
+| ○定富貴貧賤一十四等訣 | 冊1 61R–67R (卷之二 22b–28) | **two independent blind reads (A, B); 95.3 % character agreement** | WS1 has only its second half, appended inside 女命骨髓賦 from 對面朝斗格 on. **As 一十四等訣 entries, 論夾貴格, 論夾敗格, 日月並明格, 日照雷門, 月朗天門, 紫府加會格, 府相朝垣格, 仰面朝斗格, 甲第登庸格 and 暗祿格 are not in WS1** (some of these names occur elsewhere in WS1/WS3). |
 | ○定富貴貧賤十等論 … 失陷貧賤論 | 冊1 67L–71R | 71R one read (C) | WS1 |
 | ○定富局, 定貴局, 定貧賤局, 定雜局 | 冊1 71L–73R (卷之二 33–34b) | one read (C) | WS1; wording near-identical, small variants (e.g. 入財官亦然 / 入財亦然) |
 | ○論諸星同位垣各司所宜分別富貴貧賤夭壽 | 冊2 45R–64R (卷之五 16b–) | one read (D, E, H) | WS3 / IZ3 論諸星同垣… |
