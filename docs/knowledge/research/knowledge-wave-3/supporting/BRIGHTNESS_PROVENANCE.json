@@ -1,0 +1,1392 @@
+{
+  "meta": {
+    "packet": "knowledge-wave-3 / supporting (Agent B)",
+    "status": "research observation; no default table chosen; no runtime change proposed here (see CODEX_PROPOSALS.md)",
+    "generatedBy": "scratch builder (bri.mjs); recount with supporting/counts.mjs",
+    "witnessNote": "W1 = Ming print, AI-read only. WQC/WS2/WS1/WS3/W2 = one Qing family. T1 separate Vietnamese profile; V1 dependent; H1 = Hàm Số excerpt (relays T1 for the 14 majors; its Hóa grades cite an unnamed book)."
+  },
+  "polarityRule": "Hard conflict = runtime +(M/V/Đ) vs witness − (陷 family, hãm, 忌星凶) or the reverse. 不得地, 利益, 平和, bình hòa and B never make a hard conflict. Text claims (無用, bất tắc) are counted separately as textConflict. Same crosswalk caveat as wave-2 §C: it is a finding aid, not an equation of grades.",
+  "provenanceLabel": {
+    "witness": "RT",
+    "profile": "RUNTIME",
+    "locator": "RT engine/tuviRules.mjs:28",
+    "excerpt": "Bảng 14 chính tinh theo Tử Vi Đẩu Số Toàn Thư (tách Miếu và Vượng).",
+    "finding": "The comment covers only the 14 major stars, but starStatus.json has 22 rows. The 14-star part equals T1 Tân Biên §3 cell for cell (independent re-parse below: 168/168), not a Chinese 全書 table (16 hard polarity conflicts WQC vs T1 per wave-2) and not V1 Vũ Tài Lục, whose Vietnamese title is also \"Tử Vi Đẩu Số Toàn Thư\" (3 hard conflicts, 58 label differences in 140 compared cells). The other 8 rows have no single source."
+  },
+  "majorTable": {
+    "verdict": "T1_EXACT",
+    "equalCells": 168,
+    "totalCells": 168,
+    "differingCells": [],
+    "method": "T1 §3 lines \"Miếu/Vượng/Đắc/Hãm địa\" and the two \"Bình hòa\" lines (Tử Vi L1032, Thiên Phủ L1120) parsed; T1 lists every one of the 12 branches for each of the 14 stars (Bình hòa only for Tử Vi and Thiên Phủ), so no cell had to be filled by assumption. The runtime equals T1 in all cells.",
+    "t1": {
+      "Tử Vi": {
+        "cells": {
+          "子": "B",
+          "丑": "Đ",
+          "寅": "M",
+          "卯": "B",
+          "辰": "V",
+          "巳": "M",
+          "午": "M",
+          "未": "Đ",
+          "申": "M",
+          "酉": "B",
+          "戌": "V",
+          "亥": "B"
+        },
+        "explicitBranches": 12,
+        "sourceLines": "T1 L1027–1032"
+      },
+      "Liêm Trinh": {
+        "cells": {
+          "子": "V",
+          "丑": "Đ",
+          "寅": "V",
+          "卯": "H",
+          "辰": "M",
+          "巳": "H",
+          "午": "V",
+          "未": "Đ",
+          "申": "V",
+          "酉": "H",
+          "戌": "M",
+          "亥": "H"
+        },
+        "explicitBranches": 12,
+        "sourceLines": "T1 L1051–1055"
+      },
+      "Thiên Đồng": {
+        "cells": {
+          "子": "V",
+          "丑": "H",
+          "寅": "M",
+          "卯": "Đ",
+          "辰": "H",
+          "巳": "Đ",
+          "午": "H",
+          "未": "H",
+          "申": "M",
+          "酉": "H",
+          "戌": "H",
+          "亥": "Đ"
+        },
+        "explicitBranches": 12,
+        "sourceLines": "T1 L1065–1069"
+      },
+      "Vũ Khúc": {
+        "cells": {
+          "子": "V",
+          "丑": "M",
+          "寅": "V",
+          "卯": "Đ",
+          "辰": "M",
+          "巳": "H",
+          "午": "V",
+          "未": "M",
+          "申": "V",
+          "酉": "Đ",
+          "戌": "M",
+          "亥": "H"
+        },
+        "explicitBranches": 12,
+        "sourceLines": "T1 L1073–1080"
+      },
+      "Thái Dương": {
+        "cells": {
+          "子": "H",
+          "丑": "Đ",
+          "寅": "V",
+          "卯": "V",
+          "辰": "V",
+          "巳": "M",
+          "午": "M",
+          "未": "Đ",
+          "申": "H",
+          "酉": "H",
+          "戌": "H",
+          "亥": "H"
+        },
+        "explicitBranches": 12,
+        "sourceLines": "T1 L1088–1093"
+      },
+      "Thiên Cơ": {
+        "cells": {
+          "子": "Đ",
+          "丑": "Đ",
+          "寅": "H",
+          "卯": "M",
+          "辰": "M",
+          "巳": "V",
+          "午": "Đ",
+          "未": "Đ",
+          "申": "V",
+          "酉": "M",
+          "戌": "M",
+          "亥": "H"
+        },
+        "explicitBranches": 12,
+        "sourceLines": "T1 L1105–1109"
+      },
+      "Thiên Phủ": {
+        "cells": {
+          "子": "M",
+          "丑": "B",
+          "寅": "M",
+          "卯": "B",
+          "辰": "V",
+          "巳": "Đ",
+          "午": "M",
+          "未": "Đ",
+          "申": "M",
+          "酉": "B",
+          "戌": "V",
+          "亥": "Đ"
+        },
+        "explicitBranches": 12,
+        "sourceLines": "T1 L1116–1120"
+      },
+      "Thái Âm": {
+        "cells": {
+          "子": "V",
+          "丑": "Đ",
+          "寅": "H",
+          "卯": "H",
+          "辰": "H",
+          "巳": "H",
+          "午": "H",
+          "未": "Đ",
+          "申": "V",
+          "酉": "M",
+          "戌": "M",
+          "亥": "M"
+        },
+        "explicitBranches": 12,
+        "sourceLines": "T1 L1129–1134"
+      },
+      "Tham Lang": {
+        "cells": {
+          "子": "H",
+          "丑": "M",
+          "寅": "Đ",
+          "卯": "H",
+          "辰": "V",
+          "巳": "H",
+          "午": "H",
+          "未": "M",
+          "申": "Đ",
+          "酉": "H",
+          "戌": "V",
+          "亥": "H"
+        },
+        "explicitBranches": 12,
+        "sourceLines": "T1 L1151–1155"
+      },
+      "Cự Môn": {
+        "cells": {
+          "子": "V",
+          "丑": "H",
+          "寅": "V",
+          "卯": "M",
+          "辰": "H",
+          "巳": "H",
+          "午": "V",
+          "未": "H",
+          "申": "Đ",
+          "酉": "M",
+          "戌": "H",
+          "亥": "Đ"
+        },
+        "explicitBranches": 12,
+        "sourceLines": "T1 L1160–1164"
+      },
+      "Thiên Tướng": {
+        "cells": {
+          "子": "V",
+          "丑": "Đ",
+          "寅": "M",
+          "卯": "H",
+          "辰": "V",
+          "巳": "Đ",
+          "午": "V",
+          "未": "Đ",
+          "申": "M",
+          "酉": "H",
+          "戌": "V",
+          "亥": "Đ"
+        },
+        "explicitBranches": 12,
+        "sourceLines": "T1 L1174–1179"
+      },
+      "Thiên Lương": {
+        "cells": {
+          "子": "V",
+          "丑": "Đ",
+          "寅": "V",
+          "卯": "V",
+          "辰": "M",
+          "巳": "H",
+          "午": "M",
+          "未": "Đ",
+          "申": "V",
+          "酉": "H",
+          "戌": "M",
+          "亥": "H"
+        },
+        "explicitBranches": 12,
+        "sourceLines": "T1 L1192–1197"
+      },
+      "Thất Sát": {
+        "cells": {
+          "子": "M",
+          "丑": "Đ",
+          "寅": "M",
+          "卯": "H",
+          "辰": "H",
+          "巳": "V",
+          "午": "M",
+          "未": "Đ",
+          "申": "M",
+          "酉": "H",
+          "戌": "H",
+          "亥": "V"
+        },
+        "explicitBranches": 12,
+        "sourceLines": "T1 L1201–1205"
+      },
+      "Phá Quân": {
+        "cells": {
+          "子": "M",
+          "丑": "V",
+          "寅": "H",
+          "卯": "H",
+          "辰": "Đ",
+          "巳": "H",
+          "午": "M",
+          "未": "V",
+          "申": "H",
+          "酉": "H",
+          "戌": "Đ",
+          "亥": "H"
+        },
+        "explicitBranches": 12,
+        "sourceLines": "T1 L1210–1214"
+      }
+    },
+    "otherComparisons": {
+      "V1": {
+        "compared": 140,
+        "exactLabel": 82,
+        "labelDiffer": 58,
+        "hard": [
+          "天機 丑 (V1 hãm / RT Đ)",
+          "天機 未 (V1 hãm / RT Đ)",
+          "貪狼 午 (V1 vượng / RT H)"
+        ],
+        "note": "single-label V1 cells only; wave-2 JSON data"
+      },
+      "QUANSHU": "RT inherits every T1 vs 全書 conflict: WQC vs T1 16 hard, W1C vs T1 13 hard (wave-2 §A.4)."
+    }
+  },
+  "supportingRows": [
+    {
+      "runtimeKey": "Văn Xương",
+      "zh": "文昌",
+      "witnesses": [
+        {
+          "key": "W1V",
+          "locator": "W1-卷五 D L154",
+          "cells": {
+            "丑": "廟",
+            "巳": "廟",
+            "酉": "廟",
+            "申": "地",
+            "子": "地",
+            "辰": "地",
+            "寅": "失陷",
+            "午": "失陷",
+            "戌": "失陷"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        },
+        {
+          "key": "W1C",
+          "locator": "W1-卷三圖 w1-transcriptions/w1_juan3_K.txt L187–192 (冊1 f88L 子–巳) + L196–201 (f89R 午–亥)",
+          "cells": {
+            "子": "得地",
+            "丑": "廟",
+            "寅": "落陷",
+            "卯": "旺",
+            "辰": "得地",
+            "巳": "廟",
+            "午": "落陷",
+            "未": "利益",
+            "申": "得地",
+            "酉": "廟",
+            "戌": "落陷",
+            "亥": "利益"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        },
+        {
+          "key": "WQC",
+          "locator": "WS2 L517–565 (十二宮廟旺 chart; each branch row printed, e.g. 子 = L519–521)",
+          "cells": {
+            "子": "得地",
+            "丑": "廟",
+            "寅": "落陷",
+            "卯": "利益",
+            "辰": "得地",
+            "巳": "廟",
+            "午": "落陷",
+            "未": "利益",
+            "申": "得地",
+            "酉": "廟",
+            "戌": "落陷",
+            "亥": "利益"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        },
+        {
+          "key": "WS3",
+          "locator": "WS3 L409 = IZ3 L349",
+          "cells": {
+            "巳": "廟",
+            "酉": "廟",
+            "丑": "廟",
+            "申": "地",
+            "子": "地",
+            "辰": "地",
+            "寅": "陷",
+            "午": "陷",
+            "戌": "陷"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        },
+        {
+          "key": "W2",
+          "locator": "W2 L389; W2 L390; W2 L391; W2 L392",
+          "cells": {
+            "寅": "得地",
+            "午": "得地",
+            "戌": "得地",
+            "申": "得地",
+            "子": "得地",
+            "辰": "得地",
+            "巳": "入廟",
+            "酉": "入廟",
+            "丑": "入廟",
+            "亥": "利益",
+            "卯": "利益",
+            "未": "利益"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        },
+        {
+          "key": "WS1",
+          "locator": "WS1 L360; WS1 L371",
+          "cells": {
+            "辰": "旺地",
+            "巳": "旺地;得地",
+            "午": "利",
+            "卯": "嫌",
+            "酉": "嫌;得地"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        },
+        {
+          "key": "T1",
+          "locator": "T1 L1241 (p.39)",
+          "cells": {
+            "辰": "đắc",
+            "戌": "đắc",
+            "丑": "đắc",
+            "未": "đắc",
+            "巳": "đắc",
+            "亥": "đắc"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        },
+        {
+          "key": "V1",
+          "locator": "V1 L1790–1791 (p.41)",
+          "cells": {
+            "巳": "miếu",
+            "酉": "miếu",
+            "丑": "miếu",
+            "申": "lợi",
+            "子": "lợi",
+            "辰": "lợi",
+            "亥": "lợi",
+            "卯": "lợi",
+            "未": "lợi",
+            "寅": "hãm",
+            "午": "hãm",
+            "戌": "hãm"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        }
+      ],
+      "runtime": {
+        "子": "Đ",
+        "丑": "H",
+        "寅": "H",
+        "卯": "Đ",
+        "辰": "Đ",
+        "巳": "H",
+        "午": "Đ",
+        "未": "H",
+        "申": "Đ",
+        "酉": "Đ",
+        "戌": "Đ",
+        "亥": "Đ"
+      },
+      "comparison": [
+        {
+          "witness": "W1V",
+          "compared": 9,
+          "agree": "子寅辰申酉",
+          "hardConflict": "丑巳午戌",
+          "textConflict": ""
+        },
+        {
+          "witness": "W1C",
+          "compared": 10,
+          "agree": "子寅卯辰申酉",
+          "hardConflict": "丑巳午戌",
+          "textConflict": ""
+        },
+        {
+          "witness": "WQC",
+          "compared": 9,
+          "agree": "子寅辰申酉",
+          "hardConflict": "丑巳午戌",
+          "textConflict": ""
+        },
+        {
+          "witness": "WS3",
+          "compared": 9,
+          "agree": "子寅辰申酉",
+          "hardConflict": "丑巳午戌",
+          "textConflict": ""
+        },
+        {
+          "witness": "W2",
+          "compared": 9,
+          "agree": "子辰午申酉戌",
+          "hardConflict": "丑寅巳",
+          "textConflict": ""
+        },
+        {
+          "witness": "WS1",
+          "compared": 3,
+          "agree": "辰",
+          "hardConflict": "卯巳",
+          "textConflict": ""
+        },
+        {
+          "witness": "T1",
+          "compared": 6,
+          "agree": "辰戌亥",
+          "hardConflict": "丑巳未",
+          "textConflict": ""
+        },
+        {
+          "witness": "V1",
+          "compared": 12,
+          "agree": "子寅卯辰申酉亥",
+          "hardConflict": "丑巳午未戌",
+          "textConflict": ""
+        }
+      ],
+      "runtimeCellsInConflict": "丑寅卯巳午未戌",
+      "verdict": "UNSOURCED_CONFLICTING",
+      "note": "Matches no witness. H at 丑 and 巳 contradicts every witness that grades them (all 全書 tables 廟; T1 đắc; V1 miếu). Wave 2 reported the T1 conflicts; the conflict with the 全書 tables is listed here per cell."
+    },
+    {
+      "runtimeKey": "Văn Khúc",
+      "zh": "文曲",
+      "witnesses": [
+        {
+          "key": "W1V",
+          "locator": "W1-卷五 D L161",
+          "cells": {
+            "子": "廟",
+            "辰": "廟",
+            "巳": "廟",
+            "酉": "廟",
+            "丑": "廟",
+            "亥": "旺",
+            "卯": "旺",
+            "未": "旺",
+            "午": "陷",
+            "戌": "陷"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        },
+        {
+          "key": "W1C",
+          "locator": "W1-卷三圖 w1-transcriptions/w1_juan3_K.txt L187–192 (冊1 f88L 子–巳) + L196–201 (f89R 午–亥)",
+          "cells": {
+            "子": "廟",
+            "丑": "廟",
+            "寅": "平和",
+            "卯": "利益",
+            "辰": "得地",
+            "巳": "廟",
+            "午": "落陷",
+            "未": "旺",
+            "申": "得地",
+            "酉": "廟",
+            "戌": "落陷",
+            "亥": "旺"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        },
+        {
+          "key": "WQC",
+          "locator": "WS2 L517–565 (十二宮廟旺 chart; each branch row printed, e.g. 子 = L519–521)",
+          "cells": {
+            "子": "得地",
+            "丑": "廟",
+            "寅": "平和",
+            "卯": "旺",
+            "辰": "得地",
+            "巳": "廟",
+            "午": "落陷",
+            "未": "旺",
+            "申": "得地",
+            "酉": "廟",
+            "戌": "落陷",
+            "亥": "旺"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        },
+        {
+          "key": "WS3",
+          "locator": "WS3 L416 = IZ3 L355",
+          "cells": {
+            "巳": "廟",
+            "酉": "廟",
+            "丑": "廟",
+            "申": "地",
+            "子": "地",
+            "辰": "地",
+            "寅": "陷",
+            "午": "陷",
+            "戌": "陷"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        },
+        {
+          "key": "W2",
+          "locator": "W2 L404; W2 L405; W2 L406; W2 L407",
+          "cells": {
+            "寅": "和平",
+            "午": "陷地",
+            "戌": "陷地",
+            "申": "得地",
+            "子": "得地",
+            "辰": "得地",
+            "巳": "入廟",
+            "酉": "入廟",
+            "丑": "入廟",
+            "亥": "旺地",
+            "卯": "旺地",
+            "未": "旺地"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        },
+        {
+          "key": "WS1",
+          "locator": "WS1 L367; WS1 L367; WS1 L371",
+          "cells": {
+            "午": "陷宮",
+            "戌": "陷宮",
+            "亥": "旺地",
+            "卯": "旺地",
+            "未": "旺地",
+            "巳": "得地",
+            "酉": "得地"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        },
+        {
+          "key": "T1",
+          "locator": "T1 L1241 (p.39)",
+          "cells": {
+            "辰": "đắc",
+            "戌": "đắc",
+            "丑": "đắc",
+            "未": "đắc",
+            "巳": "đắc",
+            "亥": "đắc"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        },
+        {
+          "key": "V1",
+          "locator": "V1 L1858–1859 (p.43)",
+          "cells": {
+            "子": "miếu",
+            "辰": "miếu",
+            "巳": "miếu",
+            "酉": "miếu",
+            "丑": "miếu",
+            "亥": "vượng",
+            "卯": "vượng",
+            "未": "vượng",
+            "午": "hãm",
+            "戌": "hãm"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        }
+      ],
+      "runtime": {
+        "子": "Đ",
+        "丑": "H",
+        "寅": "Đ",
+        "卯": "Đ",
+        "辰": "H",
+        "巳": "H",
+        "午": "H",
+        "未": "Đ",
+        "申": "Đ",
+        "酉": "Đ",
+        "戌": "Đ",
+        "亥": "H"
+      },
+      "comparison": [
+        {
+          "witness": "W1V",
+          "compared": 10,
+          "agree": "子卯午未酉",
+          "hardConflict": "丑辰巳戌亥",
+          "textConflict": ""
+        },
+        {
+          "witness": "W1C",
+          "compared": 10,
+          "agree": "子午未申酉",
+          "hardConflict": "丑辰巳戌亥",
+          "textConflict": ""
+        },
+        {
+          "witness": "WQC",
+          "compared": 11,
+          "agree": "子卯午未申酉",
+          "hardConflict": "丑辰巳戌亥",
+          "textConflict": ""
+        },
+        {
+          "witness": "WS3",
+          "compared": 9,
+          "agree": "子午申酉",
+          "hardConflict": "丑寅辰巳戌",
+          "textConflict": ""
+        },
+        {
+          "witness": "W2",
+          "compared": 11,
+          "agree": "子卯午未申酉",
+          "hardConflict": "丑辰巳戌亥",
+          "textConflict": ""
+        },
+        {
+          "witness": "WS1",
+          "compared": 7,
+          "agree": "卯午未酉",
+          "hardConflict": "巳戌亥",
+          "textConflict": ""
+        },
+        {
+          "witness": "T1",
+          "compared": 6,
+          "agree": "未戌",
+          "hardConflict": "丑辰巳亥",
+          "textConflict": ""
+        },
+        {
+          "witness": "V1",
+          "compared": 10,
+          "agree": "子卯午未酉",
+          "hardConflict": "丑辰巳戌亥",
+          "textConflict": ""
+        }
+      ],
+      "runtimeCellsInConflict": "丑寅辰巳戌亥",
+      "verdict": "UNSOURCED_CONFLICTING",
+      "note": "Matches no witness; H at 丑 辰 巳 亥 against 廟/得地/旺 in the 全書 tables and đắc in T1."
+    },
+    {
+      "runtimeKey": "Thiên Mã",
+      "zh": "天馬",
+      "witnesses": [
+        {
+          "key": "W1C",
+          "locator": "W1-卷三圖 w1-transcriptions/w1_juan3_K.txt L187–192 (冊1 f88L 子–巳) + L196–201 (f89R 午–亥)",
+          "cells": {
+            "寅": "廟"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        },
+        {
+          "key": "T1",
+          "locator": "T1 L1335 (p.42)",
+          "cells": {
+            "巳": "đắc",
+            "寅": "đắc"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        },
+        {
+          "key": "T1_TEXT",
+          "locator": "T1 L1358 (p.42)",
+          "cells": {
+            "亥": "bất tắc (text)"
+          },
+          "origin": "this packet",
+          "polarityOverride": {
+            "亥": "-text"
+          }
+        }
+      ],
+      "possible": "寅巳申亥",
+      "runtime": {
+        "寅": "Đ",
+        "巳": "Đ",
+        "申": "Đ",
+        "亥": "H"
+      },
+      "comparison": [
+        {
+          "witness": "W1C",
+          "compared": 1,
+          "agree": "寅",
+          "hardConflict": "",
+          "textConflict": ""
+        },
+        {
+          "witness": "T1",
+          "compared": 2,
+          "agree": "寅巳",
+          "hardConflict": "",
+          "textConflict": ""
+        },
+        {
+          "witness": "T1_TEXT",
+          "compared": 1,
+          "agree": "亥",
+          "hardConflict": "",
+          "textConflict": ""
+        }
+      ],
+      "runtimeCellsInConflict": "",
+      "runtimeCellsAtImpossibleBranches": "",
+      "verdict": "PARTIAL_T1",
+      "note": "寅/巳 Đ = T1 đắc; 亥 H has only a T1 prose basis (Cùng Đồ Mã); 申 Đ has no source found."
+    },
+    {
+      "runtimeKey": "Lộc Tồn",
+      "zh": "祿存",
+      "witnesses": [
+        {
+          "key": "W1V",
+          "locator": "W1-卷五 E L180",
+          "cells": {
+            "子": "入廟",
+            "丑": "入廟",
+            "寅": "入廟",
+            "卯": "入廟",
+            "辰": "入廟",
+            "巳": "入廟",
+            "午": "入廟",
+            "未": "入廟",
+            "申": "入廟",
+            "酉": "入廟",
+            "戌": "入廟",
+            "亥": "入廟"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        },
+        {
+          "key": "W1C",
+          "locator": "W1-卷三圖 w1-transcriptions/w1_juan3_K.txt L187–192 (冊1 f88L 子–巳) + L196–201 (f89R 午–亥)",
+          "cells": {
+            "子": "廟",
+            "寅": "廟(祿)/得地",
+            "卯": "廟",
+            "巳": "得地",
+            "午": "廟",
+            "亥": "得地"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        },
+        {
+          "key": "WQC",
+          "locator": "WS2 L517–565 (十二宮廟旺 chart; each branch row printed, e.g. 子 = L519–521)",
+          "cells": {
+            "子": "廟",
+            "寅": "廟",
+            "卯": "廟",
+            "巳": "廟",
+            "午": "廟",
+            "申": "廟",
+            "酉": "廟",
+            "亥": "廟"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        },
+        {
+          "key": "WS3",
+          "locator": "WS3 L589 = IZ3 L508",
+          "cells": {
+            "子": "入廟",
+            "丑": "入廟",
+            "寅": "入廟",
+            "卯": "入廟",
+            "辰": "入廟",
+            "巳": "入廟",
+            "午": "入廟",
+            "未": "入廟",
+            "申": "入廟",
+            "酉": "入廟",
+            "戌": "入廟",
+            "亥": "入廟"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        },
+        {
+          "key": "V1",
+          "locator": "V1 L2026 (p.47)",
+          "cells": {
+            "子": "miếu",
+            "丑": "miếu",
+            "寅": "miếu",
+            "卯": "miếu",
+            "辰": "miếu",
+            "巳": "miếu",
+            "午": "miếu",
+            "未": "miếu",
+            "申": "miếu",
+            "酉": "miếu",
+            "戌": "miếu",
+            "亥": "miếu"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        }
+      ],
+      "possible": "子寅卯巳午申酉亥",
+      "runtime": {
+        "子": "M",
+        "丑": "M",
+        "寅": "M",
+        "卯": "M",
+        "辰": "M",
+        "巳": "M",
+        "午": "M",
+        "未": "M",
+        "申": "M",
+        "酉": "M",
+        "戌": "M",
+        "亥": "M"
+      },
+      "comparison": [
+        {
+          "witness": "W1V",
+          "compared": 12,
+          "agree": "子丑寅卯辰巳午未申酉戌亥",
+          "hardConflict": "",
+          "textConflict": ""
+        },
+        {
+          "witness": "W1C",
+          "compared": 6,
+          "agree": "子寅卯巳午亥",
+          "hardConflict": "",
+          "textConflict": ""
+        },
+        {
+          "witness": "WQC",
+          "compared": 8,
+          "agree": "子寅卯巳午申酉亥",
+          "hardConflict": "",
+          "textConflict": ""
+        },
+        {
+          "witness": "WS3",
+          "compared": 12,
+          "agree": "子丑寅卯辰巳午未申酉戌亥",
+          "hardConflict": "",
+          "textConflict": ""
+        },
+        {
+          "witness": "V1",
+          "compared": 12,
+          "agree": "子丑寅卯辰巳午未申酉戌亥",
+          "hardConflict": "",
+          "textConflict": ""
+        }
+      ],
+      "runtimeCellsInConflict": "",
+      "runtimeCellsAtImpossibleBranches": "丑辰未戌",
+      "verdict": "GENERIC_STATEMENT",
+      "note": "All-M row = the 全書 statement 十二宮中皆入廟 (W1V, WS3) and V1; it also marks the 4 branches where 祿存 cannot stand. W1C grades 寅巳亥 得地, not 廟."
+    },
+    {
+      "runtimeKey": "Hóa Kỵ",
+      "zh": "化忌",
+      "witnesses": [
+        {
+          "key": "W1C",
+          "locator": "W1-卷三 祿權科忌圖 w1-transcriptions/w1_juan3_K.txt L170–181",
+          "cells": {
+            "申": "權忌不得地",
+            "酉": "權忌不得地",
+            "戌": "忌星重",
+            "亥": "忌星不宜",
+            "子": "忌星不凶",
+            "丑": "忌星不忌",
+            "寅": "忌星不宜",
+            "卯": "忌星得地",
+            "辰": "忌無用",
+            "巳": "忌星凶",
+            "午": "忌星凶",
+            "未": "忌無用"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        },
+        {
+          "key": "WQC",
+          "locator": "WS2 L489–513 禄权科忌图 (vertical cells; 巳午未申 L490–494, 辰/酉 L496–500, 卯/戌 L502–506, 寅丑子亥 L508–512)",
+          "cells": {
+            "巳": "忌星凶",
+            "午": "忌星凶",
+            "未": "忌无用",
+            "申": "权忌不得地",
+            "辰": "忌无用",
+            "酉": "权忌不得地",
+            "卯": "忌星得地",
+            "戌": "忌星重重",
+            "寅": "忌星不宜",
+            "丑": "忌星不忌",
+            "子": "忌星不凶",
+            "亥": "忌星不宜"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        },
+        {
+          "key": "T1",
+          "locator": "T1 L1297 (p.41)",
+          "cells": {
+            "辰": "đắc",
+            "戌": "đắc",
+            "丑": "đắc",
+            "未": "đắc"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        },
+        {
+          "key": "V1",
+          "locator": "V1 L2128–2129 (p.49)",
+          "cells": {
+            "子": "miếu",
+            "亥": "miếu",
+            "寅": "vượng",
+            "卯": "vượng",
+            "酉": "vượng",
+            "申": "vượng"
+          },
+          "origin": "wave-2 BRIGHTNESS_SOURCE_MATRIX.json"
+        }
+      ],
+      "runtime": {
+        "子": "H",
+        "丑": "H",
+        "寅": "H",
+        "卯": "H",
+        "辰": "H",
+        "巳": "H",
+        "午": "H",
+        "未": "H",
+        "申": "H",
+        "酉": "H",
+        "戌": "H",
+        "亥": "H"
+      },
+      "comparison": [
+        {
+          "witness": "W1C",
+          "compared": 3,
+          "agree": "巳午",
+          "hardConflict": "卯",
+          "textConflict": ""
+        },
+        {
+          "witness": "WQC",
+          "compared": 3,
+          "agree": "巳午",
+          "hardConflict": "卯",
+          "textConflict": ""
+        },
+        {
+          "witness": "T1",
+          "compared": 4,
+          "agree": "",
+          "hardConflict": "丑辰未戌",
+          "textConflict": ""
+        },
+        {
+          "witness": "V1",
+          "compared": 6,
+          "agree": "",
+          "hardConflict": "子寅卯申酉亥",
+          "textConflict": ""
+        }
+      ],
+      "runtimeCellsInConflict": "子丑寅卯辰未申酉戌亥",
+      "verdict": "UNSOURCED_CONFLICTING",
+      "note": "All-H row conflicts with T1 (đắc 辰戌丑未), V1 (miếu 子亥, vượng 寅卯申酉) and the 全書 chart (卯 忌星得地). Only 巳/午 (忌星凶) agree."
+    },
+    {
+      "runtimeKey": "Hóa Lộc",
+      "zh": "化祿",
+      "witnesses": [
+        {
+          "key": "W1F_TEXT",
+          "locator": "W1 w1_gusui_F.txt:70 (AI)",
+          "cells": {
+            "子": "無用 (text)",
+            "午": "無用 (text)",
+            "申": "無用 (text)",
+            "酉": "無用 (text)"
+          },
+          "origin": "this packet"
+        },
+        {
+          "key": "WS1_TEXT",
+          "locator": "WS1:593; W1-G f50R c3 note 辰戌丑未 (wave-2 TU_HOA E2-4)",
+          "cells": {
+            "辰": "無用 (text)",
+            "戌": "無用 (text)",
+            "丑": "無用 (text)",
+            "未": "無用 (text)"
+          },
+          "origin": "this packet"
+        },
+        {
+          "key": "WQC",
+          "locator": "WS2 L489–513 (禄权科忌图, branch labels printed): 申 科禄得地, 午 禄不得地, 子 禄权不得地",
+          "cells": {
+            "申": "得地",
+            "午": "不得地",
+            "子": "不得地"
+          },
+          "origin": "this packet"
+        },
+        {
+          "key": "V1",
+          "locator": "V1 L2087 (p.48) (phú nôm, not the 全書; V1 L2084 says the 全書 gives no 化 grades)",
+          "cells": {
+            "子": "tốt tươi",
+            "午": "tốt tươi",
+            "卯": "tốt tươi",
+            "酉": "tốt tươi"
+          },
+          "origin": "this packet"
+        },
+        {
+          "key": "H1",
+          "locator": "H1 hs.nfc.txt:6676–6678",
+          "cells": {
+            "辰": "vượng",
+            "戌": "vượng",
+            "丑": "vượng",
+            "未": "vượng",
+            "寅": "vượng",
+            "卯": "vượng",
+            "子": "hãm",
+            "午": "hãm",
+            "申": "hãm",
+            "酉": "hãm"
+          },
+          "origin": "this packet"
+        }
+      ],
+      "runtime": {
+        "子": "M",
+        "丑": "B",
+        "寅": "M",
+        "卯": "B",
+        "辰": "H",
+        "巳": "H",
+        "午": "H",
+        "未": "B",
+        "申": "M",
+        "酉": "H",
+        "戌": "M",
+        "亥": "V"
+      },
+      "comparison": [
+        {
+          "witness": "W1F_TEXT",
+          "compared": 4,
+          "agree": "午酉",
+          "hardConflict": "",
+          "textConflict": "子申"
+        },
+        {
+          "witness": "WS1_TEXT",
+          "compared": 4,
+          "agree": "辰",
+          "hardConflict": "",
+          "textConflict": "戌"
+        },
+        {
+          "witness": "WQC",
+          "compared": 1,
+          "agree": "申",
+          "hardConflict": "",
+          "textConflict": ""
+        },
+        {
+          "witness": "V1",
+          "compared": 4,
+          "agree": "子",
+          "hardConflict": "午酉",
+          "textConflict": ""
+        },
+        {
+          "witness": "H1",
+          "compared": 10,
+          "agree": "寅午酉戌",
+          "hardConflict": "子辰申",
+          "textConflict": ""
+        }
+      ],
+      "runtimeCellsInConflict": "子辰午申酉戌",
+      "verdict": "UNSOURCED_CONFLICTING",
+      "note": "NEW cell-level audit: conflicts with W1-F (子午申酉 無用) at 子 and 申, with the 墓 rule at 戌, with V1 at 午 and 酉, with H1 at 子 申 辰. No witness matches the row."
+    },
+    {
+      "runtimeKey": "Hóa Quyền",
+      "zh": "化權",
+      "witnesses": [
+        {
+          "key": "WQC",
+          "locator": "WS2 L489–513 (禄权科忌图, branch labels printed): 子 禄权不得地, 申/酉 权忌不得地",
+          "cells": {
+            "子": "不得地",
+            "申": "不得地",
+            "酉": "不得地"
+          },
+          "origin": "this packet"
+        },
+        {
+          "key": "V1",
+          "locator": "V1 L2090 (p.48) (phú nôm)",
+          "cells": {
+            "寅": "miếu",
+            "卯": "miếu",
+            "巳": "miếu",
+            "亥": "miếu"
+          },
+          "origin": "this packet"
+        },
+        {
+          "key": "H1",
+          "locator": "H1 hs.nfc.txt:6852–6860 (\"có sách ghi nhận\", unattributed)",
+          "cells": {
+            "辰": "đắc",
+            "戌": "đắc",
+            "丑": "đắc",
+            "未": "đắc",
+            "子": "hãm",
+            "午": "hãm",
+            "申": "hãm",
+            "酉": "hãm",
+            "亥": "hãm"
+          },
+          "origin": "this packet"
+        }
+      ],
+      "runtime": {
+        "子": "H",
+        "丑": "H",
+        "寅": "H",
+        "卯": "M",
+        "辰": "M",
+        "巳": "M",
+        "午": "H",
+        "未": "H",
+        "申": "M",
+        "酉": "M",
+        "戌": "V",
+        "亥": "B"
+      },
+      "comparison": [
+        {
+          "witness": "WQC",
+          "compared": 0,
+          "agree": "",
+          "hardConflict": "",
+          "textConflict": ""
+        },
+        {
+          "witness": "V1",
+          "compared": 4,
+          "agree": "卯巳",
+          "hardConflict": "寅",
+          "textConflict": ""
+        },
+        {
+          "witness": "H1",
+          "compared": 9,
+          "agree": "子辰午戌",
+          "hardConflict": "丑未申酉",
+          "textConflict": ""
+        }
+      ],
+      "runtimeCellsInConflict": "丑寅未申酉",
+      "verdict": "UNSOURCED_CONFLICTING",
+      "note": "NEW: conflicts with V1 at 寅 and H1 at 丑 未 申 酉."
+    },
+    {
+      "runtimeKey": "Hóa Khoa",
+      "zh": "化科",
+      "witnesses": [
+        {
+          "key": "WQC",
+          "locator": "WS2 L489–513 (禄权科忌图, branch labels printed): 午 科星得地, 申 科禄得地",
+          "cells": {
+            "午": "得地",
+            "申": "得地"
+          },
+          "origin": "this packet"
+        },
+        {
+          "key": "W1C",
+          "locator": "W1 w1_juan3_K.txt:171 (AI) (酉; WS2 prints 权忌不得地 here)",
+          "cells": {
+            "酉": "不得地"
+          },
+          "origin": "this packet"
+        },
+        {
+          "key": "V1",
+          "locator": "V1 L2093 (p.48) (phú nôm)",
+          "cells": {
+            "亥": "tốt (verse)",
+            "寅": "tốt (verse)",
+            "申": "tốt (verse)",
+            "巳": "tốt (verse)"
+          },
+          "origin": "this packet"
+        }
+      ],
+      "runtime": {
+        "子": "V",
+        "丑": "B",
+        "寅": "M",
+        "卯": "M",
+        "辰": "V",
+        "巳": "V",
+        "午": "M",
+        "未": "Đ",
+        "申": "B",
+        "酉": "V",
+        "戌": "V",
+        "亥": "B"
+      },
+      "comparison": [
+        {
+          "witness": "WQC",
+          "compared": 2,
+          "agree": "午",
+          "hardConflict": "",
+          "textConflict": ""
+        },
+        {
+          "witness": "W1C",
+          "compared": 0,
+          "agree": "",
+          "hardConflict": "",
+          "textConflict": ""
+        },
+        {
+          "witness": "V1",
+          "compared": 4,
+          "agree": "寅巳",
+          "hardConflict": "",
+          "textConflict": ""
+        }
+      ],
+      "runtimeCellsInConflict": "",
+      "verdict": "UNSOURCED_PARTIAL",
+      "note": "NEW: agrees with the 全書 chart at 午 (科星得地); no grade-word conflict, but 申 (科禄得地 in the chart, tốt in V1) is runtime B. No witness gives a 12-cell 化科 table."
+    }
+  ],
+  "omittedRows": {
+    "note": "Stars graded by some witness but carrying no runtime mark (observation only; no proposal to add marks).",
+    "rows": [
+      {
+        "star": "Kình Dương / Đà La",
+        "witnesses": "全書 tables (W1V, W1C, WQC, WS3, W2) and T1 (đắc 辰戌丑未)",
+        "locator": "wave-2 BRIGHTNESS_SOURCE_MATRIX.md §擎羊, §陀羅"
+      },
+      {
+        "star": "Hỏa Tinh / Linh Tinh",
+        "witnesses": "全書 tables and T1 (đắc Dần Mão Thìn Tỵ Ngọ)",
+        "locator": "wave-2 §火星, §鈴星"
+      },
+      {
+        "star": "Địa Không / Địa Kiếp",
+        "witnesses": "T1 only",
+        "witness": "T1",
+        "profile": "T1_TANBIEN",
+        "locator": "T1 L1266 (p.40)",
+        "excerpt": "Đắc địa: Dần, Thân, Tỵ, Hợi"
+      },
+      {
+        "star": "Đại Hao / Tiểu Hao",
+        "witnesses": "T1 only",
+        "witness": "T1",
+        "profile": "T1_TANBIEN",
+        "locator": "T1 L1314 (p.41)",
+        "excerpt": "Đắc địa: Dần, Thân, Mão, Dậu"
+      },
+      {
+        "star": "Tang Môn / Bạch Hổ",
+        "witnesses": "T1 only",
+        "witness": "T1",
+        "profile": "T1_TANBIEN",
+        "locator": "T1 L1317 (p.41)",
+        "excerpt": "Đắc địa: Dần, Thân, Mão, Dậu"
+      },
+      {
+        "star": "Thiên Khốc / Thiên Hư",
+        "witnesses": "T1 only",
+        "witness": "T1",
+        "profile": "T1_TANBIEN",
+        "locator": "T1 L1330 (p.42)",
+        "excerpt": "Đắc địa: Tý, Ngọ, Mão, Dậu, Sửu, Mùi"
+      },
+      {
+        "star": "Thiên Hình",
+        "witnesses": "T1 only",
+        "witness": "T1",
+        "profile": "T1_TANBIEN",
+        "locator": "T1 L1362 (p.42)",
+        "excerpt": "Đắc địa: Dần, Thân, Mão, Dậu"
+      },
+      {
+        "star": "Thiên Riêu",
+        "witnesses": "T1 only",
+        "witness": "T1",
+        "profile": "T1_TANBIEN",
+        "locator": "T1 L1377 (p.43)",
+        "excerpt": "Đắc địa: Dần, Mão, Dậu, Tuất"
+      }
+    ]
+  }
+}

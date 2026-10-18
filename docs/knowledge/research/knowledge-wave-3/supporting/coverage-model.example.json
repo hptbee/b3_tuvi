@@ -1,0 +1,255 @@
+{
+  "EXAMPLE_ONLY": true,
+  "notice": "ILLUSTRATIVE EXAMPLE of the proposed unit (COVERAGE_MODEL.md). Five rows chosen to exercise the fields. This is NOT an index, NOT a denominator, and NOT a schema; Codex owns any schema (wave-2 H-S1).",
+  "rows": [
+    {
+      "unitId": "EX-01",
+      "starIdentity": "tiankui+tianyue",
+      "relation": "夾",
+      "context": {
+        "palace": "命",
+        "branch": "辰 | 戌",
+        "stem": "壬癸 (辰) | 丙丁 (戌)",
+        "layer": "natal"
+      },
+      "sourceProfile": "MING_W1_AI + QING_QUANSHU",
+      "governingPassage": [
+        {
+          "witness": "W1",
+          "profile": "MING_W1_AI",
+          "locator": "W1 w1_tongyuan_E.txt:159 (AI)",
+          "excerpt": "魁鉞夾命為奇格〔如命安在辰宮魁在卯鉞在巳宮是也〕"
+        },
+        {
+          "witness": "WS3",
+          "profile": "QING_QUANSHU",
+          "locator": "WS3:570",
+          "excerpt": "魁钺夹命为奇格"
+        }
+      ],
+      "supportingPassage": [
+        {
+          "witness": "W1",
+          "profile": "MING_W1_AI",
+          "locator": "W1 w1_gusui_F.txt:30 (AI)",
+          "excerpt": "假如丙丁壬癸生人在辰戌安命魁鉞加夾"
+        }
+      ],
+      "placementBinding": {
+        "profileValue": "WS2 L52 pair verse",
+        "sensitiveKnobs": []
+      },
+      "requiredConditions": [
+        "魁 and 鉞 on the two sides of 命"
+      ],
+      "exclusions": [],
+      "outcomePolarity": "favourable (奇格)",
+      "structuralFeasibility": "FEASIBLE_ONLY_IF 命 = 辰 (壬癸) or 戌 (丙丁) — derived, every profile",
+      "unknownValues": [],
+      "reviewStatus": {
+        "W1": "AI_ONLY",
+        "Qing": "TRANSCRIPTION"
+      },
+      "level": "COMPARED",
+      "fieldsFromPassage": "5/5"
+    },
+    {
+      "unitId": "EX-02",
+      "starIdentity": "zuofu+youbi",
+      "relation": "同宮",
+      "context": {
+        "palace": "命",
+        "branch": "丑 (month 10) | 未 (month 4)",
+        "layer": "natal"
+      },
+      "sourceProfile": "MING_W1_AI (Qing note garbled)",
+      "governingPassage": [
+        {
+          "witness": "W1",
+          "profile": "MING_W1_AI",
+          "locator": "W1 w1_tongyuan_E.txt:170 (AI)",
+          "excerpt": "左右同宮披緋衣紫〔辰戌安命正月七月生者丑安命十[?]月生者未安命四月生者"
+        },
+        {
+          "witness": "WS3",
+          "profile": "QING_QUANSHU",
+          "locator": "WS3:582",
+          "excerpt": "丑宫安命。四月生者"
+        }
+      ],
+      "placementBinding": {
+        "profileValue": "WS2 L46 month rule (= T1 = runtime)",
+        "sensitiveKnobs": []
+      },
+      "requiredConditions": [
+        "左輔 and 右弼 in 命"
+      ],
+      "exclusions": [],
+      "outcomePolarity": "favourable",
+      "structuralFeasibility": "FEASIBLE_ONLY_IF 命 = 丑 (month 10) or 未 (month 4) — derived",
+      "unknownValues": [
+        "meaning of the 辰戌 正月七月 and 卯亥 六月十二月 cases inside a 同宮 note (they are not 同宮)",
+        "W1 十[?] digit"
+      ],
+      "reviewStatus": {
+        "W1": "AI_ONLY",
+        "Qing": "TRANSCRIPTION"
+      },
+      "level": "CONTEXTUAL (W1 only)",
+      "fieldsFromPassage": "4/5"
+    },
+    {
+      "unitId": "EX-03",
+      "starIdentity": "tiankong_hour+dijie",
+      "relation": "同宮 in 命 (生逢空 / 半天折翅)",
+      "context": {
+        "palace": "命",
+        "branch": "亥 (子 hour) | 巳 (午 hour)",
+        "layer": "natal"
+      },
+      "sourceProfile": "MING_W1_AI (note); QING verse only",
+      "governingPassage": [
+        {
+          "witness": "W1",
+          "profile": "MING_W1_AI",
+          "locator": "W1 w1_gusui_G.txt:39–40 (AI)",
+          "excerpt": "生逢空猶如半天折翅"
+        },
+        {
+          "witness": "W1",
+          "profile": "MING_W1_AI",
+          "locator": "W1 w1_gusui_G.txt:40 (AI)",
+          "excerpt": "如命在亥子時生人命在巳午時生人是也"
+        }
+      ],
+      "supportingPassage": [
+        {
+          "witness": "W1",
+          "profile": "MING_W1_AI",
+          "locator": "W1 w1_shisi_B.txt:15 (AI)",
+          "excerpt": "劫空俱在命"
+        },
+        {
+          "witness": "WS2",
+          "profile": "QING_QUANSHU",
+          "locator": "WS2 L90",
+          "excerpt": "如子时生者劫空俱在亥宫"
+        }
+      ],
+      "placementBinding": {
+        "profileValue": "天空地劫訣 (hour); runtime Địa Không/Địa Kiếp",
+        "sensitiveKnobs": [
+          "hour-placed 空 name"
+        ]
+      },
+      "requiredConditions": [
+        "天空 (= hour star) and 地劫 both in 命"
+      ],
+      "exclusions": [],
+      "outcomePolarity": "adverse",
+      "structuralFeasibility": "FEASIBLE_ONLY_IF 命 = 亥 with 子 hour, or 巳 with 午 hour",
+      "unknownValues": [
+        "whether the Qing verse 生逢天空 (WS1:576) intends the same two cases (no Qing note)"
+      ],
+      "reviewStatus": {
+        "W1": "AI_ONLY"
+      },
+      "level": "CONTEXTUAL (W1 only)",
+      "fieldsFromPassage": "5/5"
+    },
+    {
+      "unitId": "EX-04",
+      "starIdentity": "tianma",
+      "relation": "遇空亡",
+      "context": {
+        "palace": "命",
+        "branch": "申 (甲 正) | 酉 (甲 傍)",
+        "stem": "甲 example only",
+        "layer": "natal"
+      },
+      "sourceProfile": "MING_W1_AI",
+      "governingPassage": [
+        {
+          "witness": "W1",
+          "profile": "MING_W1_AI",
+          "locator": "W1 w1_dingju_C.txt:76 (AI)",
+          "excerpt": "馬遇空亡終身奔走〔假如甲生人正截路空亡在申傍空在酉"
+        }
+      ],
+      "counterProfile": [
+        {
+          "witness": "T1",
+          "profile": "T1_TANBIEN",
+          "locator": "T1 L1360 (p.42)",
+          "excerpt": "Tuần, Triệt án ngữ (Tử Mã"
+        }
+      ],
+      "placementBinding": {
+        "profileValue": "截路空亡訣 (WS2 L166)",
+        "sensitiveKnobs": [
+          "截路 正/傍"
+        ]
+      },
+      "requiredConditions": [
+        "天馬 in 命 at the 截路 palace"
+      ],
+      "exclusions": [],
+      "outcomePolarity": "adverse (終身奔走)",
+      "structuralFeasibility": "FEASIBLE for 甲 years: 天馬 at 申 needs a 寅午戌 branch (甲寅, 甲午, 甲戌)",
+      "unknownValues": [
+        "正/傍 member for the other four stem pairs",
+        "whether 傍空 also triggers"
+      ],
+      "reviewStatus": {
+        "W1": "AI_ONLY"
+      },
+      "level": "COMPARED (different semantics in T1)",
+      "fieldsFromPassage": "4/5"
+    },
+    {
+      "unitId": "EX-05",
+      "starIdentity": "huaji",
+      "relation": "brightness (palace grade)",
+      "context": {
+        "branch": "卯",
+        "layer": "natal"
+      },
+      "sourceProfile": "QING_QUANSHU (+ MING chart, ring-assigned)",
+      "governingPassage": [
+        {
+          "witness": "W1",
+          "profile": "MING_W1_AI",
+          "locator": "W1 w1_juan3_K.txt:177 (AI)",
+          "excerpt": "忌星得地"
+        }
+      ],
+      "supportingPassage": [
+        {
+          "witness": "WS2",
+          "profile": "QING_QUANSHU",
+          "locator": "WS2 L489–513 (禄权科忌图, 卯 cell, branch label printed)",
+          "excerpt": "忌星得地"
+        }
+      ],
+      "placementBinding": {
+        "profileValue": "n/a (grade)",
+        "sensitiveKnobs": []
+      },
+      "requiredConditions": [
+        "化忌 at 卯"
+      ],
+      "exclusions": [],
+      "outcomePolarity": "favourable grade",
+      "structuralFeasibility": "FEASIBLE",
+      "unknownValues": [
+        "how 得地 in this chart ranks against 廟/旺 (no gloss)"
+      ],
+      "reviewStatus": {
+        "W1": "AI_ONLY",
+        "Qing": "TRANSCRIPTION"
+      },
+      "level": "COMPARED; T1 = ABSENT_IN_PROFILE at 卯 (T1 §3.26 lists only 辰戌丑未)",
+      "fieldsFromPassage": "3/5"
+    }
+  ]
+}
