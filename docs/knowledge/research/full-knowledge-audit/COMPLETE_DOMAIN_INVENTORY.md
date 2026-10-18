@@ -38,11 +38,11 @@ Per-star coverage is 12/12 except **tham_lang 11/12** (missing Tật Ách) and *
 
 | Cell | W2 iztro juan 2 | W1 Ming print, NAJ 子060-0001 (AI read) | V1 Vũ Tài Lục | T1 Tân Biên (separate profile) |
 | --- | --- | --- | --- | --- |
-| Thất Sát × Tài Bạch | no own entry; 七殺同 cohost only (lines 639, 642) | no own entry, 冊2 frame 11 | no entry, p.80 section | own entry p.193 §12.13 |
-| Thất Sát × Điền Trạch | no own entry | no own entry, 冊2 frames 22–23 | no entry, p.88 section | own entry p.152–153 §7.13 |
+| Thất Sát × Tài Bạch | no own entry; 七殺同 cohost only (lines 639, 642) | no own entry, 冊2 frame 11 | no entry, p.80–81 section | own entry p.193 §12.13 |
+| Thất Sát × Điền Trạch | no own entry | no own entry, 冊2 frames 22–23 | no entry, p.88–89 section | own entry p.152–153 §7.13 |
 | Tham Lang × Tật Ách | no own entry; 貪狼同 cohost only (668, 670) | no own entry, 冊2 frame 13 | no entry, p.90 section | own entry p.183–184 §11.2.7 |
 
-The Quanshu tradition does not have these entries. W1 and W2 are independent witnesses of that tradition; V1 is a downstream translation of it. The coverage contract allows only a profile own entry to fill a cell, and forbids filling from a cohost mention. These cells therefore stay `LOCATOR_ONLY`. See [EVIDENCE_COMPLETION_LOG.md](EVIDENCE_COMPLETION_LOG.md#locator-only-cells).
+Neither W2 nor the W1 print has these entries (W1 by AI read, pending human confirmation). V1, a downstream translation, also lacks them, but it is not a confirming witness. Quanshu chapters outside juan 2 and other editions were not checked. The coverage contract allows only a profile own entry to fill a cell, and forbids filling from a cohost mention. These cells therefore stay `LOCATOR_ONLY`. See [EVIDENCE_COMPLETION_LOG.md](EVIDENCE_COMPLETION_LOG.md#locator-only-cells).
 
 ## 3. Supporting stars
 

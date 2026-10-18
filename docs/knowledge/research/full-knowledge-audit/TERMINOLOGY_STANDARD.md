@@ -103,14 +103,14 @@ These facts derive from the standard placement rings, which match the repository
 - `locMap.json`;
 - `bsArray.json`.
 
-They are arithmetic, not source claims. Codex confirms them against the engine (H-04).
+Indices here are 0-based with Tý = 0, so Phủ p = 4 − z. The engine is 1-based and computes the same placement as `fixChi(18 − tuViPos)`. These are arithmetic, not source claims. Codex confirms them against the engine (H-04).
 
 | Fact | Consequence for the research |
 | --- | --- |
 | The 24 possible same-palace pairs are: Tử+Phủ (Dần/Thân), Tử+Tham (Mão/Dậu), Tử+Tướng (Thìn/Tuất), Tử+Sát (Tỵ/Hợi), Tử+Phá (Sửu/Mùi), Cơ+Âm (Dần/Thân), Cơ+Cự (Mão/Dậu), Cơ+Lương (Thìn/Tuất), Dương+Âm (Sửu/Mùi), Dương+Cự (Dần/Thân), Dương+Lương (Mão/Dậu), Vũ+Phủ (Tý/Ngọ), Vũ+Tham (Sửu/Mùi), Vũ+Tướng (Dần/Thân), Vũ+Sát (Mão/Dậu), Vũ+Phá (Tỵ/Hợi), Đồng+Âm (Tý/Ngọ), Đồng+Cự (Sửu/Mùi), Đồng+Lương (Dần/Thân), Liêm+Phủ (Thìn/Tuất), Liêm+Tướng (Tý/Ngọ), Liêm+Sát (Sửu/Mùi), Liêm+Tham (Tỵ/Hợi), Liêm+Phá (Mão/Dậu) | Any other pair stated as đồng cung is a transcription, gloss or editorial problem. Examples: T1 p.88 "Cự, Cơ đồng cung" at Dần; W2 天機同 in 紫微 Phúc (B8D17). |
 | Thái Âm at Tý is always with Thiên Đồng | combo_61: the source "Thái Âm cư Tý" equals the runtime "Đồng + Âm tại Tý" |
 | Thiên Lương at Tỵ/Hợi always has Thiên Đồng in the opposite palace | combo_62: "Lương Tị Hợi" equals "Đồng–Lương xung chiếu" |
-| Thất Sát, Phá Quân and Tham Lang always stand in one tam hợp | combo_04: the runtime condition is always true |
+| Thất Sát, Phá Quân and Tham Lang always stand in one tam hợp | combo_04: requiring all three in Mệnh's tam hợp is redundant (any one implies the others); it is not always true |
 | Lộc Tồn by year stem: Giáp Dần, Ất Mão, Bính/Mậu Tỵ, Đinh/Kỷ Ngọ, Canh Thân, Tân Dậu, Nhâm Hợi, Quý Tý. Kình = Lộc + 1, Đà = Lộc − 1. | Kình is never at Dần, Tỵ, Thân or Hợi, and Đà is never at Tý, Mão, Ngọ or Dậu. **Kình–Đà giáp X ⇔ Lộc Tồn in X** (combo_24, combo_58). V1 no.98 "Kình Dương tại Dần" (combo_29) is impossible as written. |
 | Tiểu Hao and Đại Hao are 6 apart in the Bác Sĩ ring (`bsArray.json` indices 3 and 9) | "Song Hao Mão Dậu" means one Hao in each palace. They are never in the same palace (combo_56). |
 

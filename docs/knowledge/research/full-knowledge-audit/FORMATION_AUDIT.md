@@ -10,7 +10,7 @@ Machine-readable evidence: [formation-evidence-supplement.json](formation-eviden
 | --- | ---: |
 | Formations with `PASSAGE_NOT_LOCATED` at baseline | 39 |
 | Now with at least one located passage | **33** |
-| …of which with a T1 or W2 passage (defining or nearest) | 23 |
+| …of which not dependent-only: a T1 or W2 passage that defines the formation or is the nearest related one | 23 |
 | …of which the defining passage is in V1 only (dependent text) | 10 |
 | Still no passage in T1, V1 or W2 juan 2 | 6 |
 
@@ -37,6 +37,8 @@ Machine-readable evidence: [formation-evidence-supplement.json](formation-eviden
 
 Why so many passages were missed before: the earlier search covered only the extracted T1 Phú Giải spans. The definitions sit in the T1 Phân Cục catalogue (§19, p.229–233), other Phú Giải pages, and V1's numbered phú list (p.152–162) and Cách Cục list (p.141–143).
 
+**Meaning of COMPLETE_NOW / PASSAGE_LOCATED here:** the locating step is complete. It does not mean the formation matches the runtime or that its identity is settled. All 33 located entries have runtime differences listed for Codex, and the 16 classified CODEX_HANDOFF or EXPERT_VERIFICATION_REQUIRED also have open name, identity or source-condition questions.
+
 Located does not mean settled. Most located formations differ from the runtime formula in at least one condition (palace, relation, exclusion or extra star). Every difference is listed below for Codex. None is a correction of the runtime by this packet.
 
 ## 2. The 39 formations
@@ -54,7 +56,7 @@ Located does not mean settled. Most located formations differ from the runtime f
 | combo_17 | Song Lộc Triều Viên | NAME_OR_ALIAS_AMBIGUITY |  | CODEX_HANDOFF | T1 p.107; T1 p.107–108; V1 p.47 |
 | combo_20 | Hùng Tú Triều Viên | SOURCE_VARIANT |  | EXPERT_VERIFICATION_REQUIRED | V1 p.29; T1 p.61 |
 | combo_21 | Linh Xương Đà Vũ | DEPENDENT_SOURCE_ONLY | PARTIAL_SOURCE_DEFINITION | COMPLETE_NOW | V1 p.155 no.58 |
-| combo_22 | Hình Kỵ Giáp Ấn | CONDITION_AMBIGUITY |  | EXPERT_VERIFICATION_REQUIRED | T1 p.56; T1 p.111; p.230–231 §19.2.18 |
+| combo_22 | Hình Kỵ Giáp Ấn | CONDITION_AMBIGUITY |  | EXPERT_VERIFICATION_REQUIRED | T1 p.56; T1 p.111; p.230–231 §19.2.18; V1 p.142 |
 | combo_23 | Mệnh Lý Phùng Không | DEPENDENT_SOURCE_ONLY | CONDITION_AMBIGUITY | EXPERT_VERIFICATION_REQUIRED | V1 p.156 no.60 |
 | combo_24 | Kình Đà Hiệp Kỵ | EXACT_SOURCE_DEFINITION |  | COMPLETE_NOW | T1 p.112 Phú giải |
 | combo_29 | Phong Lưu Thái Trượng | DEPENDENT_SOURCE_ONLY | CONTRADICTORY_DEFINITIONS | EXPERT_VERIFICATION_REQUIRED | V1 p.33; V1 p.159 no.98 |
@@ -94,7 +96,7 @@ Located does not mean settled. Most located formations differ from the runtime f
 - T1 p.227 §17.4: "Thân: Sát, Phá, Liêm, Tham hội hợp" (paired with combo_02 in "phi thường cách"; T1 includes Liêm)
 - T1 p.97: "Sát, Phá, Tham tại Nữ Mệnh nhi ngộ Văn Xương" (a women's-chart phú with an extra condition)
 - V1 p.57; p.114: "Sát Phá Tham tối kị Triệt Tuần" (used as a known group in commentary and verse)
-- The three-star group is used as a known unit, but no source defines it as a formation with a result. Structurally Sát, Phá and Tham always stand in one tam hợp, so the runtime condition is always true and has no discriminating power.
+- The three-star group is used as a known unit, but no source defines it as a formation with a result. Structurally Sát, Phá and Tham always stand in one tam hợp. Requiring all three in Mệnh's tam hợp is therefore redundant: any one of them there implies the other two. It is not always true; it holds in about a quarter of charts.
 
 <a id="combo_08"></a>**combo_08 Dương Lương Xương Lộc**: NO_DIRECT_PASSAGE. Runtime: Dương, Lương, Xương, Lộc hội tụ tại Mão.
 - No passage in T1, V1 or W2 (juan 2). V1 p.41 has a Văn Xương verse ending "Truyền lô đệ nhất danh" without the four-star definition. The Chinese 陽梁昌祿 lists sit outside juan 2.
@@ -114,8 +116,8 @@ Located does not mean settled. Most located formations differ from the runtime f
 
 <a id="combo_14"></a>**combo_14 Linh Tham**: PARTIAL_SOURCE_DEFINITION. Runtime: Tham Lang với Linh Tinh đắc địa, đồng cung hoặc hội chiếu.
 - T1 p.84 Phú giải: "Tham, Linh tịnh thủ, tướng tướng chi danh" (Tham miếu/vượng with Linh đồng cung; military distinction)
-- V1 p.153 no.29; p.52; p.165 no.57: "Tham Linh tịnh thủ tướng tướng chi danh" (same phú; p.52 Hỏa-hãm verse "Tham Linh củng hội"; p.165 Tứ Mộ verse "Hỏa Linh Tham Vũ")
-- Located. The sources state đồng cung (tịnh thủ) with Tham miếu/vượng. The runtime also accepts hội chiếu and puts "đắc địa" on the pair, not on Tham alone.
+- V1 p.153 no.29; p.52; p.165 no.57: "Tham Linh tịnh thủ tướng tướng chi danh" (same phú; V1's explanation of no.29 places it at Tứ Mộ (Tham Lang, Linh Tinh đồng cung); p.52 Hỏa-hãm verse "Tham Linh củng hội"; p.165 Tứ Mộ verse "Hỏa Linh Tham Vũ")
+- Located. The sources state đồng cung (tịnh thủ) with Tham miếu/vượng, and V1's explanation adds Tứ Mộ. The runtime also accepts hội chiếu, has no palace condition, and puts "đắc địa" on the pair, not on Tham alone.
 
 <a id="combo_15"></a>**combo_15 Thạch Trung Ẩn Ngọc**: EXACT_SOURCE_DEFINITION. Runtime: Cự Môn tọa Mệnh Tý/Ngọ + Hóa Lộc (bắt buộc).
 - W2 derived-juan2.txt, 巨門 star prose: "身命居子午宮為石中隱玉格，更會科權祿" (Cự at Tý/Ngọ is the cách; Khoa/Quyền/Lộc are an added blessing)
@@ -135,9 +137,9 @@ Located does not mean settled. Most located formations differ from the runtime f
 - The pair is attested, but as thủ Mệnh / trùng phùng. The name "triều viên" and the runtime's hội chiếu condition are not attested.
 
 <a id="combo_20"></a>**combo_20 Hùng Tú Triều Viên**: SOURCE_VARIANT. Runtime: Liêm Trinh tọa Mệnh tại Dần/Thân.
-- V1 p.29: "Liêm Trinh Thân Dần cung vô sát, phú quí thanh dương" (Liêm at Thân/Dần without sát)
+- V1 p.29: "Liêm Trinh Thân Dần cung vô sát, phú quí thanh dương" (heading reads Thân Dần, but V1's own gloss directly after it says "ở cung Thân cung Mùi")
 - T1 p.61: "Liêm Trinh Thân, Mùi cung vô Sát" (the same phú with Mùi instead of Dần)
-- The name "Hùng Tú Triều Viên" is not attested in T1, V1 or W2. The nearest phú differs between witnesses (V1 Thân/Dần, T1 Thân/Mùi). The runtime takes the Dần/Thân reading and has no "vô sát" exclusion.
+- The name "Hùng Tú Triều Viên" is not attested in T1, V1 or W2. The nearest phú is internally inconsistent in V1: its heading says Thân Dần, its gloss says Thân Mùi. The V1 gloss agrees with T1 (Thân, Mùi). The runtime's Dần/Thân matches only the V1 heading, and it has no "vô sát" exclusion.
 
 <a id="combo_21"></a>**combo_21 Linh Xương Đà Vũ**: DEPENDENT_SOURCE_ONLY (content: PARTIAL_SOURCE_DEFINITION). Runtime: Linh, Xương, Đà, Vũ hội tụ tại Mệnh hoặc Hạn.
 - V1 p.155 no.58: "Linh, Xương, La Vũ hạn chí đầu hà" (a hạn (period) reaching Linh, Xương, Đà La, Vũ Khúc)
@@ -145,8 +147,9 @@ Located does not mean settled. Most located formations differ from the runtime f
 
 <a id="combo_22"></a>**combo_22 Hình Kỵ Giáp Ấn**: CONDITION_AMBIGUITY. Runtime: Thiên Tướng ở Mệnh bị Kình (hoặc Thiên Hình) và Hóa Kỵ giáp.
 - T1 p.56: "Tử Vi cư Ngọ, vô Hình Kỵ" (in this T1 gloss Hình = Kình and Kỵ = Đà (not Hóa Kỵ))
-- T1 p.111; p.230–231 §19.2.18: "Kình, Tù, Giáp, Ấn / Hình Tù Giáp Ấn" (the attested flank formation is Hình (Kình) + Tù (Liêm))
-- No defining passage for this name. T1 glosses "Hình Kỵ" as Kình and Đà elsewhere, so the runtime's Hóa Kỵ reading is not source-supported. If Hình = Kình and Kỵ = Đà, the flank is fixed by Lộc Tồn (see TERMINOLOGY_STANDARD §4).
+- T1 p.111; p.230–231 §19.2.18: "Kình, Tù, Giáp, Ấn / Hình Tù Giáp Ấn" (the attested flank formation is Hình (Kình in T1) + Tù (Liêm))
+- V1 p.142: "Hình tù hiệp ấn" (V1 glosses Hình here as Thiên Hình)
+- No defining passage for this name, and the meaning of "Hình" and "Kỵ" is unsettled. T1 p.56 glosses "Hình Kỵ" in a different phú as Kình and Đà. V1 p.142 glosses Hình in "Hình tù hiệp ấn" as Thiên Hình. No source supports either the runtime reading (Kình or Thiên Hình, plus Hóa Kỵ) or an alternative for this formation.
 
 <a id="combo_23"></a>**combo_23 Mệnh Lý Phùng Không**: DEPENDENT_SOURCE_ONLY (content: CONDITION_AMBIGUITY). Runtime: Địa Không/Tuần/Triệt ở Mệnh, Địa Kiếp ở Thân (hoặc ngược lại).
 - V1 p.156 no.60: "Không lý phùng Không bất phiêu lưu tức chủ tật khổ" (Mệnh vô chính diệu meeting Kiếp/Không/Tuần/Triệt)
@@ -237,7 +240,7 @@ Located does not mean settled. Most located formations differ from the runtime f
 <a id="combo_56"></a>**combo_56 Chúng Thủy Triều Đông**: PARTIAL_SOURCE_DEFINITION. Runtime: Mệnh/Tài có Đại Hao, Tiểu Hao tọa thủ tại Mão hoặc Dậu.
 - T1 p.123 Phú giải: "Song Hao Mão, Dậu, chủng thủy triều Đông" (Hao thủ Mệnh at Mão/Dậu; dislikes Hóa Lộc, likes Cự/Cơ)
 - V1 p.58; p.158 no.89: "Song Hao cư Mão Dậu chúng thủy triều đông" (one Hao in each of Mão and Dậu)
-- Located for Mệnh; Tài Bạch is not attested. V1 says the two Hao occupy Mão and Dậu, one each. If the runtime requires both Hao in the same palace, it can never fire. The T1 qualifiers (Hóa Lộc, Cự/Cơ) are not modelled.
+- Located for Mệnh; Tài Bạch is not attested. V1 says the two Hao occupy Mão and Dậu, one each. The catalogue text ("Đại Hao, Tiểu Hao tọa thủ tại Mão hoặc Dậu") could be read as both Hao in one palace, which never occurs. The executable formula is DISABLED (STAR_IDENTITY_UNRESOLVED, formulaV1.mjs). The T1 qualifiers (Hóa Lộc, Cự/Cơ) are not modelled.
 
 <a id="combo_57"></a>**combo_57 Không Kiếp Giáp Mệnh**: DEPENDENT_SOURCE_ONLY (content: EXACT_SOURCE_DEFINITION). Runtime: Mệnh bị Địa Không, Địa Kiếp giáp.
 - V1 p.155 no.46: "Không Kiếp giáp mệnh phi yểu tắc bần" (paired with "Nhật Nguyệt giáp mệnh")
@@ -260,7 +263,7 @@ Located does not mean settled. Most located formations differ from the runtime f
 
 <a id="combo_62"></a>**combo_62 Đồng Lương Tỵ Hợi**: DEPENDENT_SOURCE_ONLY (content: PARTIAL_SOURCE_DEFINITION). Runtime: Đồng + Lương hãm đồng cung hoặc xung chiếu tại Tỵ/Hợi.
 - V1 p.38; p.113; p.164 no.43: "Lương Tị Hợi …" (Lương at Tị/Hợi: men drift, women "đa dâm" (historical claim, not fact))
-- Only Lương at Tị/Hợi is attested. Thiên Đồng is then always in the opposite palace, so "xung chiếu" is structurally implied. Đồng and Lương never share a palace at Tỵ/Hợi (only at Dần/Thân), so the runtime's đồng cung branch can never fire.
+- Only Lương at Tị/Hợi is attested. Thiên Đồng is then always in the opposite palace, so "xung chiếu" is structurally implied. Đồng and Lương never share a palace at Tỵ/Hợi (only at Dần/Thân), so the "đồng cung" option in the catalogue text (combinations.json positions and formula_text) can never apply. The executable formula already uses Đồng at the target with Lương opposite.
 
 <a id="combo_63"></a>**combo_63 Mệnh VCD Đắc Tam Không**: SOURCE_VARIANT. Runtime: Mệnh vô chính diệu + 3 trong 4 Không.
 - T1 p.119 Phú giải: "Mệnh vô Chính diệu, hoan ngộ Tam Không, hựu Song Lộc" (Tuần, Triệt án ngữ and Thiên/Địa Không hội hợp; Song Lộc adds wealth)
@@ -286,9 +289,9 @@ V1 itself flags its "Kim du phò giá" gloss as wrong (p.142). Codex and the hum
 ## 4. Structural notes (DERIVED)
 
 These are from [TERMINOLOGY_STANDARD.md §4](TERMINOLOGY_STANDARD.md#4-structural-facts-used-in-this-audit):
-- combo_62: the runtime đồng cung branch can never fire.
-- combo_56: the two Hao are never in one palace.
-- combo_04: the condition is always true.
+- combo_62: the "đồng cung" option in the catalogue text can never apply. The executable formula already uses the opposite palace.
+- combo_56: the two Hao are never in one palace. The executable formula is disabled.
+- combo_04: the three-star condition is redundant. Any one of the three in Mệnh's tam hợp implies the other two.
 - combo_24 and combo_58: these equal Lộc Tồn positions.
 - combo_29: V1's Kình-at-Dần gloss is impossible.
 - combo_61: the Đồng requirement is implied.

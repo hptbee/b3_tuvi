@@ -103,7 +103,7 @@
      "gloss": "used as a known group in commentary and verse"
     }
    ],
-   "finding": "The three-star group is used as a known unit, but no source defines it as a formation with a result. Structurally Sát, Phá and Tham always stand in one tam hợp, so the runtime condition is always true and has no discriminating power."
+   "finding": "The three-star group is used as a known unit, but no source defines it as a formation with a result. Structurally Sát, Phá and Tham always stand in one tam hợp. Requiring all three in Mệnh's tam hợp is therefore redundant: any one of them there implies the other two. It is not always true; it holds in about a quarter of charts."
   },
   {
    "combinationId": "combo_08",
@@ -232,10 +232,10 @@
      "evidenceLevel": "DEPENDENT_TEXT",
      "locator": "p.153 no.29; p.52; p.165 no.57",
      "incipit": "Tham Linh tịnh thủ tướng tướng chi danh",
-     "gloss": "same phú; p.52 Hỏa-hãm verse \"Tham Linh củng hội\"; p.165 Tứ Mộ verse \"Hỏa Linh Tham Vũ\""
+     "gloss": "same phú; V1's explanation of no.29 places it at Tứ Mộ (Tham Lang, Linh Tinh đồng cung); p.52 Hỏa-hãm verse \"Tham Linh củng hội\"; p.165 Tứ Mộ verse \"Hỏa Linh Tham Vũ\""
     }
    ],
-   "finding": "Located. The sources state đồng cung (tịnh thủ) with Tham miếu/vượng. The runtime also accepts hội chiếu and puts \"đắc địa\" on the pair, not on Tham alone."
+   "finding": "Located. The sources state đồng cung (tịnh thủ) with Tham miếu/vượng, and V1's explanation adds Tứ Mộ. The runtime also accepts hội chiếu, has no palace condition, and puts \"đắc địa\" on the pair, not on Tham alone."
   },
   {
    "combinationId": "combo_15",
@@ -365,7 +365,7 @@
      "evidenceLevel": "DEPENDENT_TEXT",
      "locator": "p.29",
      "incipit": "Liêm Trinh Thân Dần cung vô sát, phú quí thanh dương",
-     "gloss": "Liêm at Thân/Dần without sát"
+     "gloss": "heading reads Thân Dần, but V1's own gloss directly after it says \"ở cung Thân cung Mùi\""
     },
     {
      "witness": "T1",
@@ -377,7 +377,7 @@
      "gloss": "the same phú with Mùi instead of Dần"
     }
    ],
-   "finding": "The name \"Hùng Tú Triều Viên\" is not attested in T1, V1 or W2. The nearest phú differs between witnesses (V1 Thân/Dần, T1 Thân/Mùi). The runtime takes the Dần/Thân reading and has no \"vô sát\" exclusion."
+   "finding": "The name \"Hùng Tú Triều Viên\" is not attested in T1, V1 or W2. The nearest phú is internally inconsistent in V1: its heading says Thân Dần, its gloss says Thân Mùi. The V1 gloss agrees with T1 (Thân, Mùi). The runtime's Dần/Thân matches only the V1 heading, and it has no \"vô sát\" exclusion."
   },
   {
    "combinationId": "combo_21",
@@ -427,10 +427,19 @@
      "evidenceLevel": "SOURCE_TEXT",
      "locator": "p.111; p.230–231 §19.2.18",
      "incipit": "Kình, Tù, Giáp, Ấn / Hình Tù Giáp Ấn",
-     "gloss": "the attested flank formation is Hình (Kình) + Tù (Liêm)"
+     "gloss": "the attested flank formation is Hình (Kình in T1) + Tù (Liêm)"
+    },
+    {
+     "witness": "V1",
+     "sourceId": "vu-tai-luc-toan-thu",
+     "editionId": null,
+     "evidenceLevel": "DEPENDENT_TEXT",
+     "locator": "p.142",
+     "incipit": "Hình tù hiệp ấn",
+     "gloss": "V1 glosses Hình here as Thiên Hình"
     }
    ],
-   "finding": "No defining passage for this name. T1 glosses \"Hình Kỵ\" as Kình and Đà elsewhere, so the runtime's Hóa Kỵ reading is not source-supported. If Hình = Kình and Kỵ = Đà, the flank is fixed by Lộc Tồn (see TERMINOLOGY_STANDARD §4)."
+   "finding": "No defining passage for this name, and the meaning of \"Hình\" and \"Kỵ\" is unsettled. T1 p.56 glosses \"Hình Kỵ\" in a different phú as Kình and Đà. V1 p.142 glosses Hình in \"Hình tù hiệp ấn\" as Thiên Hình. No source supports either the runtime reading (Kình or Thiên Hình, plus Hóa Kỵ) or an alternative for this formation."
   },
   {
    "combinationId": "combo_23",
@@ -950,7 +959,7 @@
      "gloss": "one Hao in each of Mão and Dậu"
     }
    ],
-   "finding": "Located for Mệnh; Tài Bạch is not attested. V1 says the two Hao occupy Mão and Dậu, one each. If the runtime requires both Hao in the same palace, it can never fire. The T1 qualifiers (Hóa Lộc, Cự/Cơ) are not modelled."
+   "finding": "Located for Mệnh; Tài Bạch is not attested. V1 says the two Hao occupy Mão and Dậu, one each. The catalogue text (\"Đại Hao, Tiểu Hao tọa thủ tại Mão hoặc Dậu\") could be read as both Hao in one palace, which never occurs. The executable formula is DISABLED (STAR_IDENTITY_UNRESOLVED, formulaV1.mjs). The T1 qualifiers (Hóa Lộc, Cự/Cơ) are not modelled."
   },
   {
    "combinationId": "combo_57",
@@ -1087,7 +1096,7 @@
      "gloss": "Lương at Tị/Hợi: men drift, women \"đa dâm\" (historical claim, not fact)"
     }
    ],
-   "finding": "Only Lương at Tị/Hợi is attested. Thiên Đồng is then always in the opposite palace, so \"xung chiếu\" is structurally implied. Đồng and Lương never share a palace at Tỵ/Hợi (only at Dần/Thân), so the runtime's đồng cung branch can never fire."
+   "finding": "Only Lương at Tị/Hợi is attested. Thiên Đồng is then always in the opposite palace, so \"xung chiếu\" is structurally implied. Đồng and Lương never share a palace at Tỵ/Hợi (only at Dần/Thân), so the \"đồng cung\" option in the catalogue text (combinations.json positions and formula_text) can never apply. The executable formula already uses Đồng at the target with Lương opposite."
   },
   {
    "combinationId": "combo_63",

@@ -55,7 +55,7 @@
    "Codex": 11
   },
   "byCompletionStatus": {
-   "ABSENCE_EVIDENCED_CELL_UNCHANGED": 3,
+   "NO_OWN_ENTRY_IN_W1_W2_CELL_UNCHANGED": 3,
    "OPEN": 13,
    "RECORDED_FOR_REVIEW": 2,
    "SCOPED": 3,
@@ -89,12 +89,12 @@
    "domain": "major-star-palace",
    "target": "that_sat × tai_bach",
    "description": "LOCATOR_ONLY cell (Batch 30 cell-maturity: \"never filled by a cohost mention\"). No contextual Quanshu-profile entry exists.",
-   "currentEvidence": "Absence confirmed in three witnesses. W1: 冊2 frame 11 (AI read): 天府→太陰→貪狼→巨門→天梁→天相→破軍; 七殺 only as cohost. W2: derived-juan2.txt 634–662: 七殺 only as 七殺同 cohost (639, 642). V1 (dependent translation): p.80 \"TỨ TÀI BẠCH CUNG\": no Thất Sát entry. T1 has a separate-profile own entry: p.193 §12.13 Thất Sát.",
+   "currentEvidence": "No own entry in W2 or in the W1 print (AI read, pending human confirmation HQ-03), nor in V1 (dependent translation, not a confirming witness). W1: 冊2 frame 11 (AI read; the section start on frame 10 was not read): 天府→太陰→貪狼→巨門→天梁→天相→破軍; 七殺 only as cohost. W2: derived-juan2.txt 634–662: 七殺 only as 七殺同 cohost (639, 642). V1: p.80–81 \"TỨ TÀI BẠCH CUNG\": no Thất Sát entry. T1 has a separate-profile own entry: p.193 §12.13 Thất Sát. Quanshu chapters outside juan 2 and other editions were not checked.",
    "locators": [
     "docs/knowledge/research/knowledge-first-batch-30/cell-maturity.json",
     "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
     "NAJ 內閣文庫 子060-0001 冊2 (W1)",
-    "V1 sha256 38ca2325… p.80",
+    "V1 sha256 38ca2325… p.80–81",
     "T1 = thai-thu-lang-tan-bien / tan-bien-retypeset-277-cover-1956 p.193 §12.13 Thất Sát"
    ],
    "severity": "MEDIUM",
@@ -106,19 +106,19 @@
    "relatedDecisions": [
     "EVIDENCE_COMPLETION_LOG.md#locator-only-cells"
    ],
-   "completionStatus": "ABSENCE_EVIDENCED_CELL_UNCHANGED"
+   "completionStatus": "NO_OWN_ENTRY_IN_W1_W2_CELL_UNCHANGED"
   },
   {
    "id": "FKA-MAJ-002",
    "domain": "major-star-palace",
    "target": "that_sat × dien_trach",
    "description": "LOCATOR_ONLY cell (Batch 30 cell-maturity: \"never filled by a cohost mention\"). No contextual Quanshu-profile entry exists.",
-   "currentEvidence": "Absence confirmed in three witnesses. W1: 冊2 frames 22–23 (AI read): 紫微→天機→太陽→武曲→天同→廉貞→天府→太陰→貪狼→巨門→天相→天梁→破軍; 七殺 only as 七殺同 under 武曲/廉貞. W2: no 七殺 own entry in the 田宅 section. V1 (dependent translation): p.88 \"CỬU ĐIỀN TRẠCH CUNG\": no Thất Sát entry. T1 has a separate-profile own entry: p.152–153 §7.13 Thất Sát.",
+   "currentEvidence": "No own entry in W2 or in the W1 print (AI read, pending human confirmation HQ-03), nor in V1 (dependent translation, not a confirming witness). W1: 冊2 frames 22–23 (AI read): 紫微→天機→太陽→武曲→天同→廉貞→天府→太陰→貪狼→巨門→天相→天梁→破軍; 七殺 only as 七殺同 under 武曲/廉貞. W2: no 七殺 own entry in the 田宅 section. V1: p.88–89 \"CỬU ĐIỀN TRẠCH CUNG\": no Thất Sát entry. T1 has a separate-profile own entry: p.152–153 §7.13 Thất Sát. Quanshu chapters outside juan 2 and other editions were not checked.",
    "locators": [
     "docs/knowledge/research/knowledge-first-batch-30/cell-maturity.json",
     "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
     "NAJ 內閣文庫 子060-0001 冊2 (W1)",
-    "V1 sha256 38ca2325… p.88",
+    "V1 sha256 38ca2325… p.88–89",
     "T1 = thai-thu-lang-tan-bien / tan-bien-retypeset-277-cover-1956 p.152–153 §7.13 Thất Sát"
    ],
    "severity": "MEDIUM",
@@ -130,14 +130,14 @@
    "relatedDecisions": [
     "EVIDENCE_COMPLETION_LOG.md#locator-only-cells"
    ],
-   "completionStatus": "ABSENCE_EVIDENCED_CELL_UNCHANGED"
+   "completionStatus": "NO_OWN_ENTRY_IN_W1_W2_CELL_UNCHANGED"
   },
   {
    "id": "FKA-MAJ-003",
    "domain": "major-star-palace",
    "target": "tham_lang × tat_ach",
    "description": "LOCATOR_ONLY cell (Batch 30 cell-maturity: \"never filled by a cohost mention\"). No contextual Quanshu-profile entry exists.",
-   "currentEvidence": "Absence confirmed in three witnesses. W1: 冊2 frame 13 (AI read): 天府→太陰→巨門→天相→七殺→破軍; 貪狼 only as 貪狼同 under 武曲/廉貞. W2: derived-juan2.txt 663–686: no 貪狼 own entry; 貪狼同 at 668, 670. V1 (dependent translation): p.90 \"THẬP TẬT ÁCH CUNG\": no Tham Lang entry. T1 has a separate-profile own entry: p.183–184 §11.2.7 Tham Lang.",
+   "currentEvidence": "No own entry in W2 or in the W1 print (AI read, pending human confirmation HQ-03), nor in V1 (dependent translation, not a confirming witness). W1: 冊2 frame 13 (AI read; the section start on frame 12 was not read): 天府→太陰→巨門→天相→七殺→破軍; 貪狼 only as 貪狼同 under 武曲/廉貞. W2: derived-juan2.txt 663–686: no 貪狼 own entry; 貪狼同 at 668, 670. V1: p.90 \"THẬP TẬT ÁCH CUNG\": no Tham Lang entry. T1 has a separate-profile own entry: p.183–184 §11.2.7 Tham Lang. Quanshu chapters outside juan 2 and other editions were not checked.",
    "locators": [
     "docs/knowledge/research/knowledge-first-batch-30/cell-maturity.json",
     "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
@@ -154,7 +154,7 @@
    "relatedDecisions": [
     "EVIDENCE_COMPLETION_LOG.md#locator-only-cells"
    ],
-   "completionStatus": "ABSENCE_EVIDENCED_CELL_UNCHANGED"
+   "completionStatus": "NO_OWN_ENTRY_IN_W1_W2_CELL_UNCHANGED"
   },
   {
    "id": "FKA-MAJ-004",
@@ -204,7 +204,7 @@
    "id": "FKA-MAJ-006",
    "domain": "major-star-palace",
    "target": "W1 財帛 entry order and wording (new observation)",
-   "description": "W1 冊2 frame 11 puts 天梁 before 天相 in 財帛 (W2 has 天相 first) and appears to read 發財不少 where W2 has 發財不多.",
+   "description": "W1 冊2 frame 11 puts 天梁 before 天相 in 財帛 (W2 has 天相 first). In the 天梁 entry it appears to read 勞心力 … 發財不少 where W2 has 勞心用力 … 發財不多.",
    "currentEvidence": "Single AI read in this audit.",
    "locators": [
     "NAJ 內閣文庫 子060-0001 冊2 frame 11",
@@ -294,13 +294,13 @@
     "formation-evidence-supplement.json#combo_02"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "CODEX_HANDOFF",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Codex",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "PARTIAL_SOURCE_DEFINITION",
    "contentClass": "PARTIAL_SOURCE_DEFINITION",
@@ -318,17 +318,17 @@
     "formation-evidence-supplement.json#combo_04"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "CODEX_HANDOFF",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Codex",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "PARTIAL_SOURCE_DEFINITION",
    "contentClass": "PARTIAL_SOURCE_DEFINITION",
-   "finding": "The three-star group is used as a known unit, but no source defines it as a formation with a result. Structurally Sát, Phá and Tham always stand in one tam hợp, so the runtime condition is always true and has no discriminating power.",
+   "finding": "The three-star group is used as a known unit, but no source defines it as a formation with a result. Structurally Sát, Phá and Tham always stand in one tam hợp. Requiring all three in Mệnh's tam hợp is therefore redundant: any one of them there implies the other two. It is not always true; it holds in about a quarter of charts.",
    "completionStatus": "PASSAGE_LOCATED_IDENTITY_OR_CONDITION_OPEN"
   },
   {
@@ -342,13 +342,13 @@
     "formation-evidence-supplement.json#combo_08"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "A defining passage in an identified edition (Quanshu formation chapters not in B3).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "RESEARCH_FURTHER",
    "nextAction": "Search Quanshu juan 1 (骨髓賦 / 格局 lists) and other identified editions (NEXT_RESEARCH_PRIORITIES R1).",
    "owner": "Claude",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "NO_DIRECT_PASSAGE",
    "contentClass": "NO_DIRECT_PASSAGE",
@@ -366,13 +366,13 @@
     "formation-evidence-supplement.json#combo_10"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "COMPLETE_NOW",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Claude",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "SOURCE_VARIANT",
    "contentClass": "SOURCE_VARIANT",
@@ -390,13 +390,13 @@
     "formation-evidence-supplement.json#combo_13"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "EXPERT_VERIFICATION_REQUIRED",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "human",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "CONTRADICTORY_DEFINITIONS",
    "contentClass": "CONTRADICTORY_DEFINITIONS",
@@ -408,23 +408,23 @@
    "domain": "formation",
    "target": "combo_14 Linh Tham",
    "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Tham Lang với Linh Tinh đắc địa, đồng cung hoặc hội chiếu.",
-   "currentEvidence": "T1 p.84 Phú giải: \"Tham, Linh tịnh thủ, tướng tướng chi danh\" (Tham miếu/vượng with Linh đồng cung; military distinction) | V1 p.153 no.29; p.52; p.165 no.57: \"Tham Linh tịnh thủ tướng tướng chi danh\" (same phú; p.52 Hỏa-hãm verse \"Tham Linh củng hội\"; p.165 Tứ Mộ verse \"Hỏa Linh Tham Vũ\")",
+   "currentEvidence": "T1 p.84 Phú giải: \"Tham, Linh tịnh thủ, tướng tướng chi danh\" (Tham miếu/vượng with Linh đồng cung; military distinction) | V1 p.153 no.29; p.52; p.165 no.57: \"Tham Linh tịnh thủ tướng tướng chi danh\" (same phú; V1's explanation of no.29 places it at Tứ Mộ (Tham Lang, Linh Tinh đồng cung); p.52 Hỏa-hãm verse \"Tham Linh củng hội\"; p.165 Tứ Mộ verse \"Hỏa Linh Tham Vũ\")",
    "locators": [
     "FORMATION_AUDIT.md#combo_14",
     "formation-evidence-supplement.json#combo_14"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "COMPLETE_NOW",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Claude",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "PARTIAL_SOURCE_DEFINITION",
    "contentClass": "PARTIAL_SOURCE_DEFINITION",
-   "finding": "Located. The sources state đồng cung (tịnh thủ) with Tham miếu/vượng. The runtime also accepts hội chiếu and puts \"đắc địa\" on the pair, not on Tham alone.",
+   "finding": "Located. The sources state đồng cung (tịnh thủ) with Tham miếu/vượng, and V1's explanation adds Tứ Mộ. The runtime also accepts hội chiếu, has no palace condition, and puts \"đắc địa\" on the pair, not on Tham alone.",
    "completionStatus": "PASSAGE_LOCATED"
   },
   {
@@ -438,13 +438,13 @@
     "formation-evidence-supplement.json#combo_15"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "COMPLETE_NOW",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Claude",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "EXACT_SOURCE_DEFINITION",
    "contentClass": "EXACT_SOURCE_DEFINITION",
@@ -462,13 +462,13 @@
     "formation-evidence-supplement.json#combo_16"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "COMPLETE_NOW",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Claude",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "NAME_OR_ALIAS_AMBIGUITY",
    "contentClass": "NAME_OR_ALIAS_AMBIGUITY",
@@ -486,13 +486,13 @@
     "formation-evidence-supplement.json#combo_17"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "CODEX_HANDOFF",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Codex",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "NAME_OR_ALIAS_AMBIGUITY",
    "contentClass": "NAME_OR_ALIAS_AMBIGUITY",
@@ -504,23 +504,23 @@
    "domain": "formation",
    "target": "combo_20 Hùng Tú Triều Viên",
    "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Liêm Trinh tọa Mệnh tại Dần/Thân.",
-   "currentEvidence": "V1 p.29: \"Liêm Trinh Thân Dần cung vô sát, phú quí thanh dương\" (Liêm at Thân/Dần without sát) | T1 p.61: \"Liêm Trinh Thân, Mùi cung vô Sát\" (the same phú with Mùi instead of Dần)",
+   "currentEvidence": "V1 p.29: \"Liêm Trinh Thân Dần cung vô sát, phú quí thanh dương\" (heading reads Thân Dần, but V1's own gloss directly after it says \"ở cung Thân cung Mùi\") | T1 p.61: \"Liêm Trinh Thân, Mùi cung vô Sát\" (the same phú with Mùi instead of Dần)",
    "locators": [
     "FORMATION_AUDIT.md#combo_20",
     "formation-evidence-supplement.json#combo_20"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "EXPERT_VERIFICATION_REQUIRED",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "human",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "SOURCE_VARIANT",
    "contentClass": "SOURCE_VARIANT",
-   "finding": "The name \"Hùng Tú Triều Viên\" is not attested in T1, V1 or W2. The nearest phú differs between witnesses (V1 Thân/Dần, T1 Thân/Mùi). The runtime takes the Dần/Thân reading and has no \"vô sát\" exclusion.",
+   "finding": "The name \"Hùng Tú Triều Viên\" is not attested in T1, V1 or W2. The nearest phú is internally inconsistent in V1: its heading says Thân Dần, its gloss says Thân Mùi. The V1 gloss agrees with T1 (Thân, Mùi). The runtime's Dần/Thân matches only the V1 heading, and it has no \"vô sát\" exclusion.",
    "completionStatus": "PASSAGE_LOCATED_IDENTITY_OR_CONDITION_OPEN"
   },
   {
@@ -534,13 +534,13 @@
     "formation-evidence-supplement.json#combo_21"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "COMPLETE_NOW",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Claude",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "DEPENDENT_SOURCE_ONLY",
    "contentClass": "PARTIAL_SOURCE_DEFINITION",
@@ -552,23 +552,23 @@
    "domain": "formation",
    "target": "combo_22 Hình Kỵ Giáp Ấn",
    "description": "combination-research.json records PASSAGE_NOT_LOCATED (SOURCE_INACCESSIBLE). Runtime formula: Thiên Tướng ở Mệnh bị Kình (hoặc Thiên Hình) và Hóa Kỵ giáp.",
-   "currentEvidence": "T1 p.56: \"Tử Vi cư Ngọ, vô Hình Kỵ\" (in this T1 gloss Hình = Kình and Kỵ = Đà (not Hóa Kỵ)) | T1 p.111; p.230–231 §19.2.18: \"Kình, Tù, Giáp, Ấn / Hình Tù Giáp Ấn\" (the attested flank formation is Hình (Kình) + Tù (Liêm))",
+   "currentEvidence": "T1 p.56: \"Tử Vi cư Ngọ, vô Hình Kỵ\" (in this T1 gloss Hình = Kình and Kỵ = Đà (not Hóa Kỵ)) | T1 p.111; p.230–231 §19.2.18: \"Kình, Tù, Giáp, Ấn / Hình Tù Giáp Ấn\" (the attested flank formation is Hình (Kình in T1) + Tù (Liêm)) | V1 p.142: \"Hình tù hiệp ấn\" (V1 glosses Hình here as Thiên Hình)",
    "locators": [
     "FORMATION_AUDIT.md#combo_22",
     "formation-evidence-supplement.json#combo_22"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "EXPERT_VERIFICATION_REQUIRED",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "human",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "CONDITION_AMBIGUITY",
    "contentClass": "CONDITION_AMBIGUITY",
-   "finding": "No defining passage for this name. T1 glosses \"Hình Kỵ\" as Kình and Đà elsewhere, so the runtime's Hóa Kỵ reading is not source-supported. If Hình = Kình and Kỵ = Đà, the flank is fixed by Lộc Tồn (see TERMINOLOGY_STANDARD §4).",
+   "finding": "No defining passage for this name, and the meaning of \"Hình\" and \"Kỵ\" is unsettled. T1 p.56 glosses \"Hình Kỵ\" in a different phú as Kình and Đà. V1 p.142 glosses Hình in \"Hình tù hiệp ấn\" as Thiên Hình. No source supports either the runtime reading (Kình or Thiên Hình, plus Hóa Kỵ) or an alternative for this formation.",
    "completionStatus": "PASSAGE_LOCATED_IDENTITY_OR_CONDITION_OPEN"
   },
   {
@@ -582,13 +582,13 @@
     "formation-evidence-supplement.json#combo_23"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "EXPERT_VERIFICATION_REQUIRED",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "human",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "DEPENDENT_SOURCE_ONLY",
    "contentClass": "CONDITION_AMBIGUITY",
@@ -606,13 +606,13 @@
     "formation-evidence-supplement.json#combo_24"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "COMPLETE_NOW",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Claude",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "EXACT_SOURCE_DEFINITION",
    "contentClass": "EXACT_SOURCE_DEFINITION",
@@ -630,13 +630,13 @@
     "formation-evidence-supplement.json#combo_29"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "EXPERT_VERIFICATION_REQUIRED",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "human",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "DEPENDENT_SOURCE_ONLY",
    "contentClass": "CONTRADICTORY_DEFINITIONS",
@@ -654,13 +654,13 @@
     "formation-evidence-supplement.json#combo_30"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "EXPERT_VERIFICATION_REQUIRED",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "human",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "SOURCE_VARIANT",
    "contentClass": "SOURCE_VARIANT",
@@ -678,13 +678,13 @@
     "formation-evidence-supplement.json#combo_31"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "CODEX_HANDOFF",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Codex",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "NAME_OR_ALIAS_AMBIGUITY",
    "contentClass": "NAME_OR_ALIAS_AMBIGUITY",
@@ -702,13 +702,13 @@
     "formation-evidence-supplement.json#combo_35"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "EXPERT_VERIFICATION_REQUIRED",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "human",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "UNVERIFIED_FORMATION_IDENTITY",
    "contentClass": "UNVERIFIED_FORMATION_IDENTITY",
@@ -726,13 +726,13 @@
     "formation-evidence-supplement.json#combo_37"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "COMPLETE_NOW",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Claude",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "SOURCE_VARIANT",
    "contentClass": "SOURCE_VARIANT",
@@ -750,13 +750,13 @@
     "formation-evidence-supplement.json#combo_39"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "EXPERT_VERIFICATION_REQUIRED",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "human",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "DEPENDENT_SOURCE_ONLY",
    "contentClass": "SOURCE_VARIANT",
@@ -774,13 +774,13 @@
     "formation-evidence-supplement.json#combo_40"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "COMPLETE_NOW",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Claude",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "DEPENDENT_SOURCE_ONLY",
    "contentClass": "NAME_OR_ALIAS_AMBIGUITY",
@@ -798,13 +798,13 @@
     "formation-evidence-supplement.json#combo_42"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "CODEX_HANDOFF",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Codex",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "UNVERIFIED_FORMATION_IDENTITY",
    "contentClass": "UNVERIFIED_FORMATION_IDENTITY",
@@ -822,13 +822,13 @@
     "formation-evidence-supplement.json#combo_43"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "COMPLETE_NOW",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Claude",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "DEPENDENT_SOURCE_ONLY",
    "contentClass": "NAME_OR_ALIAS_AMBIGUITY",
@@ -846,13 +846,13 @@
     "formation-evidence-supplement.json#combo_44"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "COMPLETE_NOW",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Claude",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "DEPENDENT_SOURCE_ONLY",
    "contentClass": "PARTIAL_SOURCE_DEFINITION",
@@ -870,13 +870,13 @@
     "formation-evidence-supplement.json#combo_45"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "A defining passage in an identified edition (Quanshu formation chapters not in B3).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "RESEARCH_FURTHER",
    "nextAction": "Search Quanshu juan 1 (骨髓賦 / 格局 lists) and other identified editions (NEXT_RESEARCH_PRIORITIES R1).",
    "owner": "Claude",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "NO_DIRECT_PASSAGE",
    "contentClass": "NO_DIRECT_PASSAGE",
@@ -894,13 +894,13 @@
     "formation-evidence-supplement.json#combo_46"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "A defining passage in an identified edition (Quanshu formation chapters not in B3).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "RESEARCH_FURTHER",
    "nextAction": "Search Quanshu juan 1 (骨髓賦 / 格局 lists) and other identified editions (NEXT_RESEARCH_PRIORITIES R1).",
    "owner": "Claude",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "NO_DIRECT_PASSAGE",
    "contentClass": "NO_DIRECT_PASSAGE",
@@ -918,13 +918,13 @@
     "formation-evidence-supplement.json#combo_47"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "A defining passage in an identified edition (Quanshu formation chapters not in B3).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "RESEARCH_FURTHER",
    "nextAction": "Search Quanshu juan 1 (骨髓賦 / 格局 lists) and other identified editions (NEXT_RESEARCH_PRIORITIES R1).",
    "owner": "Claude",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "NO_DIRECT_PASSAGE",
    "contentClass": "NO_DIRECT_PASSAGE",
@@ -942,13 +942,13 @@
     "formation-evidence-supplement.json#combo_49"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "COMPLETE_NOW",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Claude",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "EXACT_SOURCE_DEFINITION",
    "contentClass": "EXACT_SOURCE_DEFINITION",
@@ -966,13 +966,13 @@
     "formation-evidence-supplement.json#combo_50"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "COMPLETE_NOW",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Claude",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "PARTIAL_SOURCE_DEFINITION",
    "contentClass": "PARTIAL_SOURCE_DEFINITION",
@@ -990,13 +990,13 @@
     "formation-evidence-supplement.json#combo_51"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "A defining passage in an identified edition (Quanshu formation chapters not in B3).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "RESEARCH_FURTHER",
    "nextAction": "Search Quanshu juan 1 (骨髓賦 / 格局 lists) and other identified editions (NEXT_RESEARCH_PRIORITIES R1).",
    "owner": "Claude",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "NO_DIRECT_PASSAGE",
    "contentClass": "NO_DIRECT_PASSAGE",
@@ -1014,13 +1014,13 @@
     "formation-evidence-supplement.json#combo_52"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "CODEX_HANDOFF",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Codex",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "UNVERIFIED_FORMATION_IDENTITY",
    "contentClass": "UNVERIFIED_FORMATION_IDENTITY",
@@ -1038,13 +1038,13 @@
     "formation-evidence-supplement.json#combo_53"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "A defining passage in an identified edition (Quanshu formation chapters not in B3).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "RESEARCH_FURTHER",
    "nextAction": "Search Quanshu juan 1 (骨髓賦 / 格局 lists) and other identified editions (NEXT_RESEARCH_PRIORITIES R1).",
    "owner": "Claude",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "NO_DIRECT_PASSAGE",
    "contentClass": "NO_DIRECT_PASSAGE",
@@ -1062,17 +1062,17 @@
     "formation-evidence-supplement.json#combo_56"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "CODEX_HANDOFF",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Codex",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "PARTIAL_SOURCE_DEFINITION",
    "contentClass": "PARTIAL_SOURCE_DEFINITION",
-   "finding": "Located for Mệnh; Tài Bạch is not attested. V1 says the two Hao occupy Mão and Dậu, one each. If the runtime requires both Hao in the same palace, it can never fire. The T1 qualifiers (Hóa Lộc, Cự/Cơ) are not modelled.",
+   "finding": "Located for Mệnh; Tài Bạch is not attested. V1 says the two Hao occupy Mão and Dậu, one each. The catalogue text (\"Đại Hao, Tiểu Hao tọa thủ tại Mão hoặc Dậu\") could be read as both Hao in one palace, which never occurs. The executable formula is DISABLED (STAR_IDENTITY_UNRESOLVED, formulaV1.mjs). The T1 qualifiers (Hóa Lộc, Cự/Cơ) are not modelled.",
    "completionStatus": "PASSAGE_LOCATED_IDENTITY_OR_CONDITION_OPEN"
   },
   {
@@ -1086,13 +1086,13 @@
     "formation-evidence-supplement.json#combo_57"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "COMPLETE_NOW",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Claude",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "DEPENDENT_SOURCE_ONLY",
    "contentClass": "EXACT_SOURCE_DEFINITION",
@@ -1110,13 +1110,13 @@
     "formation-evidence-supplement.json#combo_58"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "COMPLETE_NOW",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Claude",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "DEPENDENT_SOURCE_ONLY",
    "contentClass": "EXACT_SOURCE_DEFINITION",
@@ -1134,13 +1134,13 @@
     "formation-evidence-supplement.json#combo_60"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "COMPLETE_NOW",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Claude",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "NAME_OR_ALIAS_AMBIGUITY",
    "contentClass": "NAME_OR_ALIAS_AMBIGUITY",
@@ -1158,13 +1158,13 @@
     "formation-evidence-supplement.json#combo_61"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "COMPLETE_NOW",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Claude",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "EXACT_SOURCE_DEFINITION",
    "contentClass": "EXACT_SOURCE_DEFINITION",
@@ -1182,17 +1182,17 @@
     "formation-evidence-supplement.json#combo_62"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "CODEX_HANDOFF",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Codex",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "DEPENDENT_SOURCE_ONLY",
    "contentClass": "PARTIAL_SOURCE_DEFINITION",
-   "finding": "Only Lương at Tị/Hợi is attested. Thiên Đồng is then always in the opposite palace, so \"xung chiếu\" is structurally implied. Đồng and Lương never share a palace at Tỵ/Hợi (only at Dần/Thân), so the runtime's đồng cung branch can never fire.",
+   "finding": "Only Lương at Tị/Hợi is attested. Thiên Đồng is then always in the opposite palace, so \"xung chiếu\" is structurally implied. Đồng and Lương never share a palace at Tỵ/Hợi (only at Dần/Thân), so the \"đồng cung\" option in the catalogue text (combinations.json positions and formula_text) can never apply. The executable formula already uses Đồng at the target with Lương opposite.",
    "completionStatus": "PASSAGE_LOCATED_IDENTITY_OR_CONDITION_OPEN"
   },
   {
@@ -1206,13 +1206,13 @@
     "formation-evidence-supplement.json#combo_63"
    ],
    "severity": "MEDIUM",
-   "missingEvidence": "A defining passage in an identified edition.",
+   "missingEvidence": "Resolution of the runtime differences and any name, identity or condition questions in the finding (Codex review; human where classified).",
    "dependency": "Full T1 text (hash-matched registry edition) and V1 are available locally.",
    "classification": "COMPLETE_NOW",
    "nextAction": "Codex: review the supplement and decide whether to update combination-research.json (decision/evidence fields) under the normal review process. Do not change runtime formulas without separate authorization.",
    "owner": "Claude",
    "relatedDecisions": [
-    "CODEX_ENGINEERING_HANDOFF.md#formations"
+    "CODEX_ENGINEERING_HANDOFF.md (H-02)"
    ],
    "formationAuditClass": "SOURCE_VARIANT",
    "contentClass": "SOURCE_VARIANT",

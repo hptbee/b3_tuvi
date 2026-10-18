@@ -353,3 +353,10 @@ Recommend [future verified Vietnamese comparison](../knowledge/research/knowledg
 ## Research checkpoint — Evidence integration (sequence 37)
 
 [Packet](../knowledge/research/evidence-integration/README.md): verified integration of the Claude Ming-print and Vietnamese-source packets. W1 and Batch 6's archive.org item are one copy and, by AI visual comparison, one digitization (historical IDs kept, corrections recorded as supersessions). Six dispositions gain observations (5 narrowing, 1 dependent-witness); all 20 remain open. The edition metadata is review-only because `sources.json` is runtime-read. All 14 claims are unchanged and withheld; six carry research-only variant notes and `phuc-co-cu` has a low-priority re-review note. Glyph readings remain AI-only: the next step is a human paleographic re-read of the regions listed in the packet.
+
+## Research audit — Full knowledge audit and standardization
+
+[Packet](../knowledge/research/full-knowledge-audit/KNOWLEDGE_AUDIT_REPORT.md): a domain-by-domain audit of major stars, supporting stars, formations, method, temporal knowledge, disputes, sources and terminology.
+- Searching the full hash-matched T1 edition, V1 and W2 located passages for 33 of 39 unlocated formations. 10 of these rest only on dependent V1 text, and all differ from the runtime formulas in some condition.
+- Proposals go to [Codex](../knowledge/research/full-knowledge-audit/CODEX_ENGINEERING_HANDOFF.md) and a [human expert queue](../knowledge/research/full-knowledge-audit/HUMAN_EXPERT_REVIEW_QUEUE.md).
+- Next: [research priorities](../knowledge/research/full-knowledge-audit/NEXT_RESEARCH_PRIORITIES.md), starting with the Quanshu formation chapters in W1 and a human paleographic read.

@@ -20,7 +20,7 @@ This log records every evidence action taken in this audit. Local reading copies
 | 2 | 24 decided formations | resolved each T1 locator on the hash-matched PDF text layer | all 24 resolve; formation names found on the cited Phú Giải pages | FKA-FOR-PAGE |
 | 3 | V1 Cách Cục list (p.141–143) | compared with T1 §19 | 7 variant notes for decided formations | FKA-FOR-VAR |
 | 4 | Three locator-only cells | W1 frames read; V1 and T1 sections located | see below | FKA-MAJ-001…003 |
-| 5 | W1 財帛 | entry order and wording compared with W2 | new variant (天梁/天相 order; 不少/不多) | FKA-MAJ-006 |
+| 5 | W1 財帛 | entry order and wording compared with W2 | new variants (天梁/天相 order; 勞心力/勞心用力; 不少/不多) | FKA-MAJ-006 |
 | 6 | Brightness disputes B4D03, B4D08, B10D18 | T1 §3 tables, H1 tables, V1 lists compared | H1 copies T1 §3.6 and §3.12; observations recorded, dispositions unchanged | FKA-DSP-* |
 | 7 | Placement arithmetic | rings checked against `tuviRing.json`, `phuRing.json`, `locMap.json`, `bsArray.json` (read-only) | 24 same-palace pairs; Kình/Đà/Lộc and Song Hao facts | FKA-SUP-003 |
 | 8 | Runtime formulas | read `combinations.json` (read-only) for comparison | mismatch list for Codex; runtime spelling "Tả Phù" | H-02, H-05 |
@@ -30,12 +30,14 @@ This log records every evidence action taken in this audit. Local reading copies
 
 | Cell | W1 (AI read) | W2 | V1 | T1 separate-profile own entry |
 | --- | --- | --- | --- | --- |
-| Thất Sát × Tài Bạch | 冊2 frame 11: 天府, 太陰, 貪狼, 巨門, 天梁, 天相, 破軍, then supporting stars; no 七殺 | 634–662: no own entry; 七殺同 at 639 (under 武曲), 642 (under 廉貞) | p.80 "Tứ Tài Bạch cung": no Thất Sát among its "Có sao …" entries | p.193 §12.13: entries by placement (Dần/Thân, Tý/Ngọ, Thìn/Tuất) and by cohost (Tử, Liêm, Vũ) |
-| Thất Sát × Điền Trạch | 冊2 frames 22–23 (〇十田宅): 紫微 … 破軍, then 文昌 …; no 七殺 own entry; 七殺同 under 武曲 and 廉貞 | 765–781: no own entry; 七殺同 at 770, 772 | p.88 "Cửu Điền Trạch cung": no Thất Sát | p.152–153 §7.13 |
+| Thất Sát × Tài Bạch | 冊2 frame 11: 天府, 太陰, 貪狼, 巨門, 天梁, 天相, 破軍, then supporting stars; no 七殺 | 634–662: no own entry; 七殺同 at 639 (under 武曲), 642 (under 廉貞) | p.80–81 "Tứ Tài Bạch cung": no Thất Sát among its "Có sao …" entries | p.193 §12.13: entries by placement (Dần/Thân, Tý/Ngọ, Thìn/Tuất) and by cohost (Tử, Liêm, Vũ) |
+| Thất Sát × Điền Trạch | 冊2 frames 22–23 (〇十田宅): 紫微 … 破軍, then 文昌 …; no 七殺 own entry; 七殺同 under 武曲 and 廉貞 | 765–788: no own entry; 七殺同 at 770, 772 | p.88–89 "Cửu Điền Trạch cung": no Thất Sát | p.152–153 §7.13 |
 | Tham Lang × Tật Ách | 冊2 frame 13: 太陽 … 天府, 太陰, 巨門, 天相, 七殺 …; no 貪狼 own entry; 貪狼同 under 武曲 and 廉貞 | 663–686: no own entry; 貪狼同 at 668, 670 | p.90 "Thập Tật Ách cung": no Tham Lang | p.183–184 §11.2.7 |
 
+Limits: frames 10 (start of 財帛) and 12 (start of 疾厄) were not read. The canonical slots for 七殺 and 貪狼 are on frames 11 and 13 and are empty there. Quanshu chapters outside juan 2 and other editions were not checked.
+
 Outcome:
-- **Absence is evidenced; cell state is unchanged** (`LOCATOR_ONLY`).
+- **No own entry in W2 or the W1 print (AI read); cell state is unchanged** (`LOCATOR_ONLY`).
 - The T1 entries are separate-profile supplements. They may not fill a Quanshu-profile cell (KNOWLEDGE_STANDARDIZATION S4).
 - Human confirmation of the W1 absence is HQ-03.
 

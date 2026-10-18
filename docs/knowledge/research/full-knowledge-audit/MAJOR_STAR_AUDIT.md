@@ -19,36 +19,36 @@ Source of counts: `KNOWLEDGE_RECORD_INDEX.json` metrics and Batch 36 `COVERAGE.m
 
 | Cell | Result |
 | --- | --- |
-| Thất Sát × Tài Bạch | No own entry in W1 (冊2 frame 11), W2 or V1 (p.80). The only Quanshu text is cohost: 七殺同白手生財成家 under 武曲 and 七殺同鬧中取 under 廉貞. T1 has its own entry (p.193 §12.13). |
-| Thất Sát × Điền Trạch | No own entry in W1 (冊2 frames 22–23), W2 or V1 (p.88). Cohost only: 七殺同心不欲 (武曲), 七殺同自置 (廉貞). T1 has its own entry (p.152–153 §7.13). |
+| Thất Sát × Tài Bạch | No own entry in W1 (冊2 frame 11), W2 or V1 (p.80–81). The only Quanshu text is cohost: 七殺同白手生財成家 under 武曲 and 七殺同鬧中取 under 廉貞. T1 has its own entry (p.193 §12.13). |
+| Thất Sát × Điền Trạch | No own entry in W1 (冊2 frames 22–23), W2 or V1 (p.88–89). Cohost only: 七殺同心不欲 (武曲), 七殺同自置 (廉貞). T1 has its own entry (p.152–153 §7.13). |
 | Tham Lang × Tật Ách | No own entry in W1 (冊2 frame 13), W2 or V1 (p.90). Cohost only: 貪狼同廟旺無疾… (武曲), 遇貪狼同陷地眼疾災多 (廉貞). T1 has its own entry (p.183–184 §11.2.7). |
 
 **Decision under the existing contract.** The cells stay `LOCATOR_ONLY`, for three reasons:
-- the absence is now evidenced across the tradition's available witnesses;
+- W2 and the W1 print (AI read, pending HQ-03) have no own entry, and V1 (dependent) has none either;
 - cohost lines may not fill a cell;
 - T1 is a separate profile.
 
 The T1 entries are recorded in [EVIDENCE_COMPLETION_LOG.md](EVIDENCE_COMPLETION_LOG.md#locator-only-cells) as separate-profile supplements, available if Codex or a reviewer ever opens a T1-profile coverage track.
 
-**What 100 % would require.** The Quanshu profile cannot reach 168/168 from these witnesses, because the text does not contain these entries. A claim of complete coverage would be false. The honest ceiling is "165 contextual + 3 evidenced absences".
+**What 100 % would require.** On the witnesses read, the Quanshu profile cannot reach 168/168, because they do not contain these entries. A claim of complete coverage would be false. Quanshu chapters outside juan 2 and other editions were not checked, so this is a ceiling for the available witnesses only.
 
 ## 3. Per-star notes
 
 | Star | Coverage | Notes from this audit |
 | --- | --- | --- |
-| Tử Vi, Thiên Cơ, Thái Dương, Vũ Khúc, Thiên Đồng, Liêm Trinh, Thiên Phủ, Thái Âm, Cự Môn, Thiên Tướng, Thiên Lương, Phá Quân | 12/12 | Brightness disputes: Thiên Lương (B4D03), Thiên Cơ (B4D08), Thái Âm (B10D18). H1's brightness tables relay T1 §3 (DISPUTE_RESOLUTION_AUDIT). |
-| Tham Lang | 11/12 | Tật Ách: evidenced absence |
-| Thất Sát | 10/12 | Tài Bạch and Điền Trạch: evidenced absences |
+| Tử Vi, Thiên Cơ, Thái Dương, Vũ Khúc, Thiên Đồng, Liêm Trinh, Thiên Phủ, Thái Âm, Cự Môn, Thiên Tướng, Thiên Lương, Phá Quân | 12/12 | Brightness disputes: Thiên Lương (B4D03), Thiên Cơ (B4D08), Thái Âm (B10D18). H1's brightness tables are identical to T1 §3, consistent with a relay (DISPUTE_RESOLUTION_AUDIT). |
+| Tham Lang | 11/12 | Tật Ách: no own entry in W1 (AI read) or W2 |
+| Thất Sát | 10/12 | Tài Bạch and Điền Trạch: no own entry in W1 (AI read) or W2 |
 
 ## 4. New W1 observation
 
-In 財帛 (冊2 frame 11), W1 orders 天梁 before 天相, the reverse of W2. W1 also appears to read 發財不少 where W2 reads 發財不多 (天梁 entry, 天機同 clause). This is a single AI read: FKA-MAJ-006, human check HQ-01. No record changes.
+In 財帛 (冊2 frame 11), W1 orders 天梁 before 天相, the reverse of W2. In the 天梁 entry, 天機同 clause, W1 also appears to read 勞心力 … 發財不少 where W2 reads 勞心用力 … 發財不多. This is a single AI read: FKA-MAJ-006, human check HQ-01. No record changes.
 
 ## 5. Brightness tables
 
 Three Vietnamese tables and the Quanshu's own statements give brightness:
 - T1 §3;
-- H1, which copies T1;
+- H1, whose tables are identical to T1's;
 - V1's star Q&A (p.26–58);
 - the Quanshu statements, scattered through juan 2.
 

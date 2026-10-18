@@ -32,7 +32,7 @@ Across the 33 formations located in this audit, the runtime formula departs from
 | Required star not in the source, or a different adverse set | combo_15 (Hóa Lộc mandatory), combo_37 (Hóa Khoa), combo_50 (Hóa Kỵ, Kình Đà), combo_44 (Kình + Hỏa vs Kình, Đà, Kỵ, Kiếp) |
 | Source exclusion or qualifier not modelled | combo_16 (Kỵ, Kình), combo_20 and combo_40 ("vô sát"), combo_56 (Hóa Lộc; Cự/Cơ) |
 | Scope differs | combo_21 (hạn → also Mệnh), combo_23 (Mệnh vô chính diệu not required), combo_56 (Tài Bạch not attested), combo_02 (brightness not required) |
-| Structurally impossible or always-true branch | combo_62 (đồng cung at Tỵ/Hợi), combo_04 (always true), combo_56 (if both Hao must share a palace) |
+| Structurally impossible or redundant condition | combo_62 (catalogue "đồng cung" at Tỵ/Hợi; the executable formula already uses the opposite palace), combo_04 (redundant three-star condition), combo_56 (catalogue text could read as both Hao in one palace; the executable formula is disabled) |
 | Name not attested, or attested only for a different formation | combo_17, combo_20, combo_31, combo_35, combo_40, combo_42, combo_43, combo_52, combo_60 |
 
 A formation can fall under several kinds.

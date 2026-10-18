@@ -23,10 +23,10 @@ Rules carried from PR #81 and kept:
 | # | Finding | Evidence | Effect |
 | --- | --- | --- | --- |
 | E1 | The full T1 edition is readable locally and hash-identical to the registry edition | sha256 match: `941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458` | 39 formation searches were re-run against the full text. 24 existing T1 locators were resolved to PDF pages (text layer). |
-| E2 | W1 confirms the absence of three own entries | 冊2 frames 11 (財帛), 13 (疾厄), 22–23 (田宅), AI read | The three locator-only cells are a property of the tradition, not a missed source. Human confirmation is required. |
+| E2 | W1 confirms the absence of three own entries | 冊2 frames 11 (財帛), 13 (疾厄), 22–23 (田宅), AI read | No own entry in W2 or the W1 print (AI read; the 財帛 and 疾厄 section starts on frames 10 and 12 were not read). Human confirmation is required. Other Quanshu chapters and editions were not checked. |
 | E3 | W1 財帛 order differs from W2 | frame 11: 天梁 before 天相; 發財不少 vs W2 不多 | New variant (FKA-MAJ-006); human read required |
 | E4 | V1 contains a whole "Cách Cục" list (p.141–143) parallel to T1 §19 (p.229–233) | the same eight bần tiện items appear in both, in a different order (the T1 item 19.3.4 "Tàng Hung" corresponds to V1 "tàng huy") | Two Vietnamese formation catalogues can be compared item by item. Disagreements are in FORMATION_AUDIT §3. |
-| E5 | T1 and V1 disagree on a Liêm Trinh phú branch | T1 p.61 "Thân, Mùi"; V1 p.29 "Thân Dần" | A variant for combo_20; expert or Chinese witness needed |
+| E5 | V1 is internally inconsistent on a Liêm Trinh phú branch | V1 p.29 heading "Thân Dần", but its own gloss says "Thân … Mùi"; T1 p.61 "Thân, Mùi" | The V1 gloss agrees with T1; only the V1 heading supports the runtime's Dần (combo_20). A Chinese witness is needed. |
 | E6 | T1 p.88 has a structurally impossible placement | "Cự, Cơ đồng cung" glossed at Dần (twice) | Recorded only; compare with T1 2012 / 2017 editions (registered but not read here) |
 | E7 | Quanshu juan 1 is absent from B3 | only juan 2 is transcribed | Most Chinese formation definitions are unreachable. This is the main blocker for "NO_DIRECT_PASSAGE" formations. |
 
