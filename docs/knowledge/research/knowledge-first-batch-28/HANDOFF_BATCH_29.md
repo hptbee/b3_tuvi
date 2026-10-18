@@ -1,0 +1,3 @@
+# Batch29 handoff
+
+Keep13boundedmethods docs-only/noindexedrecords. Read63formationcatalog/matrix/currentFormulaV1andbindingsreadonly; select representative exactsourcecorrespondences and incompatible/unresolvedbreakingpredicates. Use retainedJuan2/Q&A/Juan1evidence withoutnewdiscovery. Builddocumentationsynthesisrelationmatrix, notruntimeconfiguration.

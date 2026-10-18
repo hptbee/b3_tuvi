@@ -1,0 +1,5 @@
+# Exact relation and layer boundary
+
+Use the thirteen dossier rows and hashes, not a universal dictionary. 同/同垣/同宮 explicitly indicate co-presence only where written; 會/見/加 do not supply missing geometric endpoints or AND/OR. 三方/三合/拱照/對沖 retain source geometry; branch/stem tables are distinct textual layers. 夾身夾命477 is in the陀羅入限block; cannot be used alone to authorize natalgiáppredicates. 入廟/陷宮 are source words, not imported default tables. 四殺/空亡/空劫/耗忌 remain clause-specific with uncertain membership/quantifier. 旬空/截路空亡 do not independently establish allTuần/Triệtsemantics.
+
+Nataltransformation structure,yearstemassignment and interpretation are different contracts.523mentions十幹withoutatable;546hasindividualconditionalexceptionsbutnotacompletemapping. Prose521/528/546mixesMệnhThânand小限/大限/太歲; scope stays uncertain. No code/tables/fortune sourceprofilechanged, no approvaltransferfrommoderniztroprojection or14internalclaims. S24child/sibling/servantfindings remain separatecontext, not copied toMệnhasrules.
