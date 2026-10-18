@@ -315,3 +315,7 @@ Read [final maturity](../knowledge/research/knowledge-first-batch-24/MATURITY_AS
 ## Post-Batch30 current research state
 
 160records(153star/palace+7non-cell),140/168contextual(83.33%),28locator-only,155comparisonobjects;41historicallyauthored-comparedcellsincludepartial/disputedscopes.27newcontexts25–27,13methodfindings28and6formations/6relations29; no indexedaddition28–30.20open/0resolved,0eligiblecandidate,newindependentsource0.14existinginternalclaimsremainwithheld. Read [A–Fassessment](../knowledge/research/knowledge-first-batch-30/PER_STAR_PALACE_ASSESSMENT.md), [domainreadiness](../knowledge/research/knowledge-first-batch-30/DOMAIN_GAPS.md) and [nextroadmap](../knowledge/research/knowledge-first-batch-30/POST_BATCH_30_ROADMAP.md). RecommendB:newidentifiedreadableindependentevidencewithspecificentry/exitcriteria;A/Csecondary;Drequiresseparateauthorization/exactapprovedscope. NoautomaticBatch31,AutoDev,sourceapproval,merge/deploy.
+
+## Coverage expansion — Batch 31
+
+[Validated research checkpoint](../knowledge/research/knowledge-first-batch-31/README.md): 171 records /151 contextual /17 locator-only; +11 complete contexts. Same-family comparison only; 20 open/0 resolved, no new approvals. Current coverage instruction defers independent source discovery without resolving its blockers.

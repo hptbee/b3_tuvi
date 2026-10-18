@@ -1,0 +1,3 @@
+# Batch32 handoff
+
+Start from this validated commit. Canonicalindex maychangeonlyforvalidnewrecords; preflight32/33addsnone, so preserve31canonicalbytesandmakeexactsnapshotcopiesinstead of refreshingnewemptyrecordFiles/counters. Auditall63identitiesagainstliveFormulaV1/historicalmatrix/sourceevidence,then6–10boundedcaseswithactualnewsemanticpreflight. ReuseB28modifiers/B29sixrelations, do notcopyasaccepteduniversalrules. Do not read/edit/stageClaude reserved outputs.
