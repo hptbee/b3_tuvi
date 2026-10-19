@@ -85,8 +85,8 @@ The scratch text layers used only for the protected-run check are T1 `sv2/t1/tb_
 
 | File | sha256 (LF) |
 | --- | --- |
-| RIGHTS_MATRIX.json | `84fcc270e8222215fc0e20d669453f26c6265c978686f94149192c6f33a194d8` |
-| RIGHTS.md | `515babf3ec7a1652f8ff3eeabfbb03e1e28b624b57efa146b1fffa8c5a185320` |
+| RIGHTS_MATRIX.json | `144efdc1809b83f8d12f2530f82c304a0916105afa4d6914bfdbb01b0b1b1a4b` |
+| RIGHTS.md | `9edf2ffde2df955d91220954dab51a7fa35a40af0ef84bed679d72e56bc5ff77` |
 | README.md | not recorded (a file cannot contain its own hash) |
-| scratch `build_matrix.py` (not committed) | `834739b4cab0da9ff87ca9a9bf1d77b4122dd956a3483c7f4f159bf4fd7d766f` |
+| scratch `build_matrix.py` (not committed) | `53211fb2f6f081a24e3e6bd24d30323197e8cb8b8897f1ace1b815a5879221f8` |
 | scratch `txt.py` / `runcheck.py` (not committed) | `077545de…f040e` / `d6d52390…62d` |

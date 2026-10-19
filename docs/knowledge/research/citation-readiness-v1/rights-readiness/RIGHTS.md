@@ -11,18 +11,18 @@
    - H1 is a modern book.
 
    The age of the underlying 全書 says nothing about the modern layers built on it.
-3. **H1 is the only source with an observed term that restricts use.** The H1 text was captured from tuvi.xemtuong.net, and that site's `quydinh.php` page:
+3. **H1 has the most specific restrictive use term observed.** Other sources carry general reservation notices: "All rights reserved" in the docsach.edu.vn footer (V1 PDF host) and in the iztro documentation footer. The H1 text was captured from tuvi.xemtuong.net, and that site's `quydinh.php` page:
    - limits use to personal, non-commercial research;
    - forbids copying or distribution without written consent.
 
    The page footer, by contrast, asks reusers to credit the site when they republish. The two statements conflict. Crediting the site would not satisfy the consent clause either way, and the site has not been shown to hold any rights in Nguyễn Phát Lộc's text. These are today's terms; the terms in force when the text was captured are unknown.
-4. **The NAJ image reuse terms that criterion c8 needs are now evidenced.** The NAJ Digital Archive `secondary-use` page allows digitised images to be reproduced, modified and redistributed, for commercial or non-commercial use, with no application. It also makes three requests:
+4. **The NAJ image reuse terms, the NAJ-image part of criterion c8, are now evidenced.** The NAJ Digital Archive `secondary-use` page allows digitised images to be reproduced, modified and redistributed, for commercial or non-commercial use, with no application. It also makes three requests:
    - credit the source (simplest form: 国立公文書館所蔵);
    - mark modifications;
    - do not present modified data as made by NAJ.
 
    Catalogue metadata is CC0, and the item 子060-0001 is marked 公開. Recording these terms is still an owner act: `source-identity.json` says `imageReuseTermsChecked: false` and is frozen. Recording them does not make c8 MET and does not make any candidate eligible.
-5. **The Wikisource excerpts are licensed, with conditions.** The rendered footer of all three revisions shows CC BY-SA 4.0. The Wikimedia Terms of Use dual-license contributors' text under CC BY-SA and GFDL. They require attribution, by URL to the page and its history. They require share-alike for modified or added content. No public-domain template was found on any rendered page.
+5. **The Wikisource pages are offered under CC BY-SA 4.0, with conditions.** Some older edits may be under 3.0. Whether the transcription layer is copyrightable at all is undecided (an open legal question below). The rendered footer of all three revisions shows CC BY-SA 4.0. The Wikimedia Terms of Use dual-license contributors' text under CC BY-SA and GFDL. They require attribution, by URL to the page and its history. They require share-alike for modified or added content. No public-domain template was found on any rendered page.
    - Revisions 1963110 (2020) and 2268626 (2023-03) predate the Terms of 7 June 2023, so the version that applies to individual edits may be 3.0.
    - The v3 attribution line names the revisions and contributors but does not state the licence.
 6. **iztro**:
@@ -56,7 +56,7 @@
 
 - **Being accessible is not permission.** The T1, V1 and H1 files were served publicly, and that confers no right to reproduce them.
 - **Attribution alone does not authorise reuse.** For T1, V1 and H1 no licence was observed, so citing the source does not license the copy. Owner acceptance of the T1 PDF (`authenticated: true`) is a decision about the working text, not a rights clearance.
-- **Having the terms is not having c8.** NAJ's terms answer the c8 rights question. They do not authorise any release, and the Source Review candidates stay at 0 of 19 eligible.
+- **Having the terms is not having c8.** NAJ's terms answer only the NAJ-image part of c8. They leave open the parts of c8 that concern Wikisource, iztro and the uncommitted Qing lines. They do not authorise any release, and the Source Review candidates stay at 0 of 19 eligible.
 
 ## Recommended low-risk handling (owner to decide)
 

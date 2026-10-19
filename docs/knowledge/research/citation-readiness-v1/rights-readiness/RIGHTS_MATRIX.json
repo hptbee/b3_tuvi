@@ -23,6 +23,9 @@
   "website_contribution",
   "scanned_pdf",
   "image_copyright",
+  "modern_software",
+  "scanned_pdf_and_website_contribution",
+  "modern_transcription_and_website_contribution",
   "private_reading_vs_distribution"
  ],
  "entries": [
@@ -539,7 +542,7 @@
    "layerNote": "紫微斗數全書, traditionally attributed to 陳希夷; the 羅序 in 卷一 is dated 嘉靖庚戌 (1550). This layer is the classical text only.",
    "registeredEdition": "sourceId ziwei-quanshu-tradition (unverified_attribution; edition null)",
    "rightsHolder": "UNKNOWN",
-   "rightsHolderBasis": "No rights holder is identified for the classical work; none is expected for a 16th-century text, but this file draws no legal conclusion.",
+   "rightsHolderBasis": "No rights holder is identified for the classical work. Background only, not a finding: the 羅序 date (1550) suggests great age, but this file draws no public-domain or other legal conclusion.",
    "repoUse": "Basis for the Wikisource excerpts, iztro transcription and NAJ W1 images.",
    "primaryEvidence": [
     {
@@ -696,7 +699,7 @@
   {
    "entryId": "IZ-SOFTWARE",
    "sourceId": "iztro-modern-software",
-   "layer": "website_contribution",
+   "layer": "modern_software",
    "layerNote": "Modern software source file src/astro/palace.ts at commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb.",
    "registeredEdition": "editionId iztro-modern-2f00e2ab0c80; contentSha256 a9c6d844…5273",
    "rightsHolder": "'All Contributors' as stated in the MIT LICENSE at the pinned commit (stated, not individually verified).",
@@ -938,7 +941,7 @@
    "remainingDecisions": [
     {
      "by": "OWNER",
-     "decision": "Record the NAJ reuse terms (URL, retrieval date, sha256 ad98ef4a…dd1e) for criterion c8; source-identity.json still says imageReuseTermsChecked=false and is frozen, so recording needs an owner-authorised addendum. This does not by itself make c8 MET or any candidate eligible."
+     "decision": "Record the NAJ reuse terms (URL, retrieval date, sha256 ad98ef4a…dd1e) for the NAJ-image part of criterion c8 (Wikisource, iztro and uncommitted Qing lines remain separate parts); source-identity.json still says imageReuseTermsChecked=false and is frozen, so recording needs an owner-authorised addendum. This does not by itself make c8 MET or any candidate eligible."
     },
     {
      "by": "OWNER",
