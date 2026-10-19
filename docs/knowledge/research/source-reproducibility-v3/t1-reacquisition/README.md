@@ -11,7 +11,7 @@ Details are in [REACQUISITION.json](REACQUISITION.json). The PDF and text layer 
 | HTTP | 200, 0 redirects (`--max-redirs 0`), `application/pdf`, Content-Length 2202452, Last-Modified Mon, 14 Nov 2022 13:52:46 GMT, no ETag, Server LiteSpeed, IP 172.104.53.200 |
 | PDF sha256 vs pin | match (`941b1045…b4458`) |
 | Bytes / pages | 2,202,452 / 277 (pin: same) |
-| Text layer (pypdf 6.20.0) | `7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024` OK |
+| Text layer (pypdf 6.20.0) | `7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024` OK (sha256 of **CRLF** bytes, see below) |
 | 72 v2 T1 rows | hold by identity; no classification changes |
 | Spot check rows 1, 18, 36, 54, 72 | 5/5 hold (line hash or quote hash, frozen-matrix quote literal in cited line, page) |
 | Sweep, all 72 rows | 72/72: matrix quote is a literal substring of the cited line, and its hash equals the inventory `quoteSha256` |
@@ -21,8 +21,11 @@ Row 54 reproduces v2 anomaly SC-04. The cited p.136 is wrong: the layer and foli
 ## Limits
 
 - This was **one download** from **one network location**, the same machine as the v2 Lead. The host is a **third-party** WordPress uploads directory, not an author, publisher or library, and its distribution rights are unknown.
-- The **edition is still unauthenticated.** The file is an InDesign CC 2014 retypeset rebuild (CreationDate 2014-11-03) with a "SÀI GÒN - 1956" cover. It has not been collated against any printed edition.
+- **What "independently" means:** one fresh download of the served bytes, made from the **same machine and network** as the v2 Lead and Agent A. It is not an observation from another host, network or person.
+- **Two authentication fields:** `authenticated: true` (`sources.json:280`) means only that the project owner accepted this digital file as working text (scope `digital_file_accepted_as_working_text`, :283). `originalEditionAuthenticated: false` (`sources.json:289`) means the print edition is not authenticated. "Edition unauthenticated" here refers to the second field. Neither field changes.
+- The **edition is still unauthenticated** (`originalEditionAuthenticated=false`). The file is an InDesign CC 2014 retypeset rebuild (CreationDate 2014-11-03) with a "SÀI GÒN - 1956" cover. It has not been collated against any printed edition.
 - **Re-acquiring a file does not authenticate its source.** A hash match shows the same bytes are served. It does not establish authorship, edition, accuracy or rights. `SOURCE_VERIFIED` is not used.
+- **The text-layer pin is a CRLF hash.** `regenerate-t1-text-layer.py:28-30` normalises the pypdf text to LF, converts every LF to CRLF, UTF-8-encodes it and then hashes it. So `7f1b3195…b024` is the sha256 of CRLF bytes. The contract's LF-only convention covers committed files, not this out-of-repo layer.
 - The text-layer hash depends on pypdf 6.20.0. EXACT means a match against the layer, not the rendered glyphs; for example, row 54 contains a Cyrillic U+0422.
 
 ## Evidence receipt
@@ -62,3 +65,14 @@ python -I $D/scripts/spotcheck.py $D/dl/tanbien.pdf D:/Project/b3_tuvi 1,18,36,5
 | Tools | curl 8.10.1 (Schannel), Python 3.10.0, pypdf 6.20.0 |
 
 Outputs: `REACQUISITION.json` and this README. A method note covers the first pass: rebuilding rows 18 and 36 from batch-1 `quoteSpan` with `line.strip()` gave a hash mismatch. The error was in that reconstruction, not in the source. The direct literal check passes for both rows. See `REACQUISITION.json` `spotCheck.methodNote`.
+
+### Output hashes
+
+| Output | sha256 | Notes |
+| --- | --- | --- |
+| `t1-reacquisition/REACQUISITION.json` | `eff7455790e6dce4175af6769285b3afdc706460b7be4995f10a04c1f78a2805` | LF, committed form |
+| `t1-reacquisition/README.md` | not recorded | a file cannot contain its own hash; compute it from the committed blob |
+| scratch `spotcheck_out.json` | `f5b5e1c1bc9c7a5a6b972fb95b34de69c877d37e33a29db44a0898909cb0d785` | 5,224 bytes, CRLF raw, hashes and booleans only, not committed |
+| scratch `headers.txt` | `f504b24c4477837f274c7a551462f7e697e47302dc3f49c4775db5179292b706` | 513 bytes, raw HTTP headers |
+| scratch `curlw.txt` | `93075f703439da5c15606fe9950da385cf18a03bf98bd1df25fd3d06ecaa0512` | 172 bytes, curl `-w` output plus exit code |
+| scratch `dl/tanbien.pdf` | `941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458` | 2,202,452 bytes, not committed |

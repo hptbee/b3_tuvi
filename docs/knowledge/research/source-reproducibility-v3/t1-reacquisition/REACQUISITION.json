@@ -71,7 +71,9 @@
     "python": "3.10.0",
     "pypdf": "6.20.0",
     "pinnedTextSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
-    "match": true
+    "match": true,
+    "hashedByteForm": "CRLF",
+    "hashedByteFormNote": "The pin 7f1b3195...b024 is the sha256 of CRLF bytes, not LF bytes. regenerate-t1-text-layer.py:28-30 normalises the joined pypdf text to LF, converts every LF to CRLF, UTF-8-encodes the result and then hashes it (a legacy of the original Windows text-mode scratch copy). The LF-only rule in CONTRACT.md applies to committed repository files. It does not apply to this out-of-repo text-layer pin. The spot-check script uses the same CRLF conversion when it computes freshLayerSha256 and splits lines on LF."
   },
   "v2T1Rows": {
     "rowsInScope": 72,
@@ -86,21 +88,86 @@
       "scriptSha256": "71e6966332de5fc5972c1410a931dae3b095e2a28ae86596c9bb0327bb080630",
       "freshLayerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
       "rows": [
-        {"rowIndex": 1, "rowId": "menh:thai_duong#ev7", "batch": "t1-batch-1", "citedLine": 2467, "citedLineSha256Match": true, "matrixQuoteLiteralInCitedLine": true, "quoteSha256EqualsInventory": true, "pageFromFreshLayer": 70, "v2PageFromLayer": 70, "v2CitedPage": 70, "holds": true},
-        {"rowIndex": 18, "rowId": "quan_loc:thai_duong#ev7", "batch": "t1-batch-1", "citedLine": 5973, "citedLineSha256Match": true, "matrixQuoteLiteralInCitedLine": true, "quoteSha256EqualsInventory": true, "pageFromFreshLayer": 159, "v2PageFromLayer": 159, "v2CitedPage": 159, "holds": true},
-        {"rowIndex": 36, "rowId": "tai_bach:vu_khuc#ev9", "batch": "t1-batch-1", "citedLine": 7093, "citedLineSha256Match": true, "matrixQuoteLiteralInCitedLine": true, "quoteSha256EqualsInventory": true, "pageFromFreshLayer": 191, "v2PageFromLayer": 191, "v2CitedPage": 191, "holds": true},
-        {"rowIndex": 54, "rowId": "phuc_duc:that_sat#ev6", "batch": "t1-batch-2", "citedLine": 5126, "v2QuoteSha256Match": true, "matrixQuoteLiteralInCitedLine": true, "quoteSha256EqualsInventory": true, "pageFromFreshLayer": 137, "v2PageFromLayer": 137, "v2CitedPage": 136, "holds": true, "note": "This reproduces v2 anomaly SC-04: the matrix note says p.136, but the layer and folio give p.137. The line locator is correct. The quote contains U+0422 (Cyrillic) for Latin T, so it matches the text layer, not the printed glyph."},
-        {"rowIndex": 72, "rowId": "no_boc:tham_lang#ev1", "batch": "t1-batch-2", "citedLine": 6290, "v2QuoteSha256Match": true, "matrixQuoteLiteralInCitedLine": true, "quoteSha256EqualsInventory": true, "pageFromFreshLayer": 168, "v2PageFromLayer": 168, "v2CitedPage": 168, "holds": true}
+        {
+          "rowIndex": 1,
+          "rowId": "menh:thai_duong#ev7",
+          "batch": "t1-batch-1",
+          "citedLine": 2467,
+          "citedLineSha256Match": true,
+          "matrixQuoteLiteralInCitedLine": true,
+          "quoteSha256EqualsInventory": true,
+          "pageFromFreshLayer": 70,
+          "v2PageFromLayer": 70,
+          "v2CitedPage": 70,
+          "holds": true
+        },
+        {
+          "rowIndex": 18,
+          "rowId": "quan_loc:thai_duong#ev7",
+          "batch": "t1-batch-1",
+          "citedLine": 5973,
+          "citedLineSha256Match": true,
+          "matrixQuoteLiteralInCitedLine": true,
+          "quoteSha256EqualsInventory": true,
+          "pageFromFreshLayer": 159,
+          "v2PageFromLayer": 159,
+          "v2CitedPage": 159,
+          "holds": true
+        },
+        {
+          "rowIndex": 36,
+          "rowId": "tai_bach:vu_khuc#ev9",
+          "batch": "t1-batch-1",
+          "citedLine": 7093,
+          "citedLineSha256Match": true,
+          "matrixQuoteLiteralInCitedLine": true,
+          "quoteSha256EqualsInventory": true,
+          "pageFromFreshLayer": 191,
+          "v2PageFromLayer": 191,
+          "v2CitedPage": 191,
+          "holds": true
+        },
+        {
+          "rowIndex": 54,
+          "rowId": "phuc_duc:that_sat#ev6",
+          "batch": "t1-batch-2",
+          "citedLine": 5126,
+          "v2QuoteSha256Match": true,
+          "matrixQuoteLiteralInCitedLine": true,
+          "quoteSha256EqualsInventory": true,
+          "pageFromFreshLayer": 137,
+          "v2PageFromLayer": 137,
+          "v2CitedPage": 136,
+          "holds": true,
+          "note": "This reproduces v2 anomaly SC-04: the matrix note says p.136, but the layer and folio give p.137. The line locator is correct. The quote contains U+0422 (Cyrillic) for Latin T, so it matches the text layer, not the printed glyph."
+        },
+        {
+          "rowIndex": 72,
+          "rowId": "no_boc:tham_lang#ev1",
+          "batch": "t1-batch-2",
+          "citedLine": 6290,
+          "v2QuoteSha256Match": true,
+          "matrixQuoteLiteralInCitedLine": true,
+          "quoteSha256EqualsInventory": true,
+          "pageFromFreshLayer": 168,
+          "v2PageFromLayer": 168,
+          "v2CitedPage": 168,
+          "holds": true
+        }
       ],
       "spotCheckResult": "5/5 hold",
-      "all72Sweep": {"matrixQuoteLiteralInCitedLine": 72, "quoteSha256EqualsInventory": 72, "failures": []},
+      "all72Sweep": {
+        "matrixQuoteLiteralInCitedLine": 72,
+        "quoteSha256EqualsInventory": 72,
+        "failures": []
+      },
       "methodNote": "In a first pass, rows 18 and 36 were rebuilt from batch-1 quoteSpan prefixChars applied to line.strip(), and the rebuilt quotes did not match the inventory hash. That error was in Agent D's reconstruction: quoteSpan uses a different whitespace rule. It is not a source difference. The direct literal-substring test with the frozen-matrix quote passes for both rows. The cited-line sha256 also matches for both."
     }
   },
   "limits": [
     "One download, one attempt, from one network location and machine (the same machine as the v2 Lead and Agent A). The bytes came fresh from the network, but this is not an observation from another host or network.",
     "The host tuvithuchanh.com is a third-party WordPress uploads directory. It is not the author, a publisher or a library. Its right to distribute the file is unknown, and the file may change or disappear.",
-    "The edition is still unauthenticated. The file is an Adobe InDesign CC 2014 retypeset rebuild (CreationDate 2014-11-03) with the cover statement 'SÀI GÒN - 1956'. It has not been collated against any printed edition. originalEditionAuthenticated=false and textCollatedAgainstOriginal=false are unchanged.",
+    "The edition is still unauthenticated. This means originalEditionAuthenticated=false (sources.json:289) and textCollatedAgainstOriginal=false (:290). It is not a contradiction of authenticated=true (sources.json:280), which records only that the owner accepted the digital file as working text. The file is an Adobe InDesign CC 2014 retypeset rebuild (CreationDate 2014-11-03) with the cover statement 'SÀI GÒN - 1956'. It has not been collated against any printed edition.",
     "Re-acquiring the file does not authenticate the source. A hash match proves that the same bytes are served. It does not prove authorship, edition, accuracy or rights.",
     "The text-layer hash depends on pypdf 6.20.0. The text layer has extraction artifacts, including 26 Cyrillic look-alike letters, so EXACT means a match against the layer, not against rendered glyphs.",
     "TLS was checked by curl/Schannel defaults only. No certificate pinning or transparency check was done."
@@ -120,5 +187,46 @@
     "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json": "ab09e187796990ca0c5c3a12ab51ac1cfdd0aa20361dbea41bd76638188f1bee"
   },
   "containsT1Text": false,
-  "containsT1TextNote": "Only hashes, locators, booleans and bibliographic metadata. The PDF and the text layer stay in scratch."
+  "containsT1TextNote": "Only hashes, locators, booleans and bibliographic metadata. The PDF and the text layer stay in scratch.",
+  "independenceMeaning": "'Independently' here means one fresh download of the served bytes, separate from the earlier scratch copy. It was made from the same machine and network as the v2 Lead and Agent A. It is not an observation from another host, network or person.",
+  "authenticationFields": {
+    "authenticated": {
+      "value": true,
+      "at": "docs/knowledge/sources.json:280",
+      "reading": "The project owner accepted this digital file as working text (authenticationBasis project_owner :281, authenticatedAt 2026-10-12 :282, authenticationScope digital_file_accepted_as_working_text :283). It does not authenticate the edition."
+    },
+    "originalEditionAuthenticated": {
+      "value": false,
+      "at": "docs/knowledge/sources.json:289",
+      "reading": "The underlying print edition, including the 'SÀI GÒN - 1956' cover claim, has not been authenticated. 'Edition unauthenticated' in this packet refers to this field only."
+    },
+    "textCollatedAgainstOriginal": {
+      "value": false,
+      "at": "docs/knowledge/sources.json:290"
+    },
+    "effectOfThisPacket": "Neither field changes. A hash match confirms that the bytes are identical. It does not authenticate the edition."
+  },
+  "scratchOutputsSha256": {
+    "note": "Raw bytes as written in scratch; not committed. Python and curl on Windows wrote CRLF where noted.",
+    "spotcheck_out.json": {
+      "sha256": "f5b5e1c1bc9c7a5a6b972fb95b34de69c877d37e33a29db44a0898909cb0d785",
+      "bytes": 5224,
+      "lineEnding": "CRLF (python stdout redirect, Windows text mode)",
+      "content": "stdout of spotcheck.py, both passes: hashes and booleans only, no T1 text"
+    },
+    "headers.txt": {
+      "sha256": "f504b24c4477837f274c7a551462f7e697e47302dc3f49c4775db5179292b706",
+      "bytes": 513,
+      "lineEnding": "CRLF (raw HTTP headers)"
+    },
+    "curlw.txt": {
+      "sha256": "93075f703439da5c15606fe9950da385cf18a03bf98bd1df25fd3d06ecaa0512",
+      "bytes": 172
+    },
+    "dl/tanbien.pdf": {
+      "sha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "bytes": 2202452
+    }
+  },
+  "packetOutputsNote": "The sha256 of this file and of README.md are recorded in README.md's receipt, except README.md's own hash, which cannot be self-contained. Hash convention: LF bytes, equal to the committed blob."
 }
