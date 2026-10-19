@@ -1,0 +1,195 @@
+{
+  "meta": {
+    "agent": "B",
+    "scope": "T1 rows 1-36 (source-reproducibility-v1/SCRATCH_ROW_INVENTORY.json rows, witness === 'T1', file order)",
+    "textLayerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "pageModel": "pdf page = last '=====PAGE n=====' marker at or before the line; folio = the '-n-' line inside that page block",
+    "judgementStatus": "boundaryIssue labels, contextNote, meaningFlippedByBoundary and all gloss readings are AI judgements (Agent B); no human has reviewed them.",
+    "exactMeans": "EXACT = literal substring of the cited line in the pypdf 6.20.0 text layer (sha256 7f1b3195...); the rendered PDF page was not inspected.",
+    "quoteSpanMeans": "prefixChars/suffixChars = lengths of the whitespace-stripped cited-line text before/after the quote; quoteChars = quote length.",
+    "citedLineSha256Rule": "sha256 of the UTF-8 cited line after splitting the text layer on CRLF (or LF), with no trailing CR or LF; trailing spaces are kept.",
+    "caution": "A text match against a local copy that matches its pin is not authenticity, corroboration, interpretation, expert approval, runtime authorization or release permission. No T1 passage over 15 characters is stored; contextNote fragments are short tokens."
+  },
+  "rows": [
+    {
+      "rowIndex": 1,
+      "rowId": "menh:thai_duong#ev7",
+      "citedLine": 2467
+    },
+    {
+      "rowIndex": 2,
+      "rowId": "menh:thai_duong#ev8",
+      "citedLine": 2463
+    },
+    {
+      "rowIndex": 3,
+      "rowId": "menh:thai_am#ev5",
+      "citedLine": 2854
+    },
+    {
+      "rowIndex": 4,
+      "rowId": "menh:thai_am#ev7",
+      "citedLine": 2865
+    },
+    {
+      "rowIndex": 5,
+      "rowId": "menh:vu_khuc#ev3",
+      "citedLine": 2311
+    },
+    {
+      "rowIndex": 6,
+      "rowId": "menh:vu_khuc#ev4",
+      "citedLine": 2312
+    },
+    {
+      "rowIndex": 7,
+      "rowId": "menh:vu_khuc#ev8",
+      "citedLine": 2309
+    },
+    {
+      "rowIndex": 8,
+      "rowId": "menh:liem_trinh#ev2",
+      "citedLine": 2088
+    },
+    {
+      "rowIndex": 9,
+      "rowId": "menh:liem_trinh#ev4",
+      "citedLine": 2098
+    },
+    {
+      "rowIndex": 10,
+      "rowId": "menh:tham_lang#ev4",
+      "citedLine": 2954
+    },
+    {
+      "rowIndex": 11,
+      "rowId": "menh:cu_mon#ev2",
+      "citedLine": 3277
+    },
+    {
+      "rowIndex": 12,
+      "rowId": "menh:cu_mon#ev6",
+      "citedLine": 3173
+    },
+    {
+      "rowIndex": 13,
+      "rowId": "menh:that_sat#ev3",
+      "citedLine": 3492
+    },
+    {
+      "rowIndex": 14,
+      "rowId": "menh:that_sat#ev10",
+      "citedLine": 3530
+    },
+    {
+      "rowIndex": 15,
+      "rowId": "menh:pha_quan#ev7",
+      "citedLine": 3679
+    },
+    {
+      "rowIndex": 16,
+      "rowId": "menh:thien_dong#ev7",
+      "citedLine": 2195
+    },
+    {
+      "rowIndex": 17,
+      "rowId": "menh:thien_dong#ev8",
+      "citedLine": 2224
+    },
+    {
+      "rowIndex": 18,
+      "rowId": "quan_loc:thai_duong#ev7",
+      "citedLine": 5973
+    },
+    {
+      "rowIndex": 19,
+      "rowId": "quan_loc:thai_duong#ev8",
+      "citedLine": 5976
+    },
+    {
+      "rowIndex": 20,
+      "rowId": "quan_loc:liem_trinh#ev7",
+      "citedLine": 5937
+    },
+    {
+      "rowIndex": 21,
+      "rowId": "quan_loc:liem_trinh#ev8",
+      "citedLine": 5925
+    },
+    {
+      "rowIndex": 22,
+      "rowId": "quan_loc:vu_khuc#ev1",
+      "citedLine": 5968
+    },
+    {
+      "rowIndex": 23,
+      "rowId": "quan_loc:vu_khuc#ev2",
+      "citedLine": 5966
+    },
+    {
+      "rowIndex": 24,
+      "rowId": "quan_loc:vu_khuc#ev3",
+      "citedLine": 5964
+    },
+    {
+      "rowIndex": 25,
+      "rowId": "quan_loc:tham_lang#ev0",
+      "citedLine": 6046
+    },
+    {
+      "rowIndex": 26,
+      "rowId": "quan_loc:tham_lang#ev1",
+      "citedLine": 6048
+    },
+    {
+      "rowIndex": 27,
+      "rowId": "quan_loc:tham_lang#ev2",
+      "citedLine": 6042
+    },
+    {
+      "rowIndex": 28,
+      "rowId": "quan_loc:that_sat#ev0",
+      "citedLine": 6106
+    },
+    {
+      "rowIndex": 29,
+      "rowId": "quan_loc:that_sat#ev1",
+      "citedLine": 6109
+    },
+    {
+      "rowIndex": 30,
+      "rowId": "quan_loc:that_sat#ev2",
+      "citedLine": 6114
+    },
+    {
+      "rowIndex": 31,
+      "rowId": "quan_loc:pha_quan#ev5",
+      "citedLine": 6125
+    },
+    {
+      "rowIndex": 32,
+      "rowId": "quan_loc:pha_quan#ev6",
+      "citedLine": 6131
+    },
+    {
+      "rowIndex": 33,
+      "rowId": "tai_bach:vu_khuc#ev6",
+      "citedLine": 7092
+    },
+    {
+      "rowIndex": 34,
+      "rowId": "tai_bach:vu_khuc#ev7",
+      "citedLine": 7096
+    },
+    {
+      "rowIndex": 35,
+      "rowId": "tai_bach:vu_khuc#ev8",
+      "citedLine": 7094
+    },
+    {
+      "rowIndex": 36,
+      "rowId": "tai_bach:vu_khuc#ev9",
+      "citedLine": 7093
+    }
+  ]
+}

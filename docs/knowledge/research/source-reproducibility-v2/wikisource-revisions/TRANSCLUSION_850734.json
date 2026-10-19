@@ -1,0 +1,348 @@
+{
+  "packet": "source-reproducibility-v2",
+  "agent": "D",
+  "file": "TRANSCLUSION_850734.json",
+  "resolves": [
+    "V1 SC-07",
+    "HWSR-02"
+  ],
+  "request": {
+    "url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&revids=7913704|2268626|1963110|850734&rvslots=main&rvprop=content|sha1|timestamp|ids|size&format=json&formatversion=2",
+    "retrievedAt": "2026-10-19T04:57:10Z",
+    "httpStatus": 200
+  },
+  "revision": {
+    "page": "紫微斗數全書/全覽",
+    "revid": 850734,
+    "parentid": 0,
+    "timestamp": "2017-04-05T15:06:58Z",
+    "sizeBytes": 41,
+    "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+    "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb",
+    "wikitext": "{{../卷一}}\n{{../卷二}}\n{{../卷三}}",
+    "isPageCreation": true,
+    "isCurrentRevisionAtCheck": true,
+    "byteIdenticalToScratchCopy": true
+  },
+  "finding": "CONFIRMED: oldid 850734 contains no text. Its whole wikitext is three transclusions, {{../卷一}} {{../卷二}} {{../卷三}}. Viewing ?oldid=850734 expands each chapter at its CURRENT revision, because MediaWiki does not version transclusions, and the /zh-hant/ path also applies variant conversion. The pin fixes the transclusion list, not the chapter text.",
+  "whatSprint9CActuallyRead": "Sprint 9C retrieved the /zh-hant/ rendered page on 2026-10-13. The chapter revisions current at this check are 卷一 7913704 (2026-08-07), 卷二 1963110 (2020-09-04) and 卷三 2268626 (2023-03-15). All of them predate 2026-10-13 and were still current on 2026-10-19. By revision history, then, the 卷一 text expanded on 2026-10-13 was oldid 7913704, rendered through zh-hant conversion. This is an inference from revision timestamps, not an archived capture of the 2026-10-13 render.",
+  "renderedCheck": {
+    "url": "https://zh.wikisource.org/zh-hant/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD?oldid=850734",
+    "retrievedAt": "2026-10-19T05:00:50Z",
+    "sha256": "0f7bed43db5c8f16eebd306ae88be05b9762c213a3c5a492bca77799c1d66d1c",
+    "wgRevisionId": 850734,
+    "wgUserVariant": "zh-hant",
+    "allFiveSprint9CSpansPresent": true
+  },
+  "sprint9CBoundSpans": [
+    {
+      "slug": "de-ngo-hung-do",
+      "decisionFile": "docs/knowledge/research/sprint-9c/decisions/de-ngo-hung-do.json",
+      "decisionId": "de-ngo-hung-do-2026-10-13",
+      "decision": "AI_ACCEPTED",
+      "sourceDigest": "06ebecafaf87c38ad7b1cb093f3698700166ecaa5fb9485d4b2d35fdcc499d47",
+      "spanSha256": "06ebecafaf87c38ad7b1cb093f3698700166ecaa5fb9485d4b2d35fdcc499d47",
+      "digestReproducesFromReviewQuotation": true,
+      "reviewAEqualsReviewB": true,
+      "spanLiteralInRev7913704": false,
+      "rev7913704Lines": [],
+      "section": null,
+      "span": "祿居奴僕縱有官也奔馳，帝遇兇徒雖獲吉而無道。",
+      "spanLiteralInRenderedZhHant850734": true,
+      "classificationAgainstTextRevision": "SCRIPT_VARIANT",
+      "textRevision": "卷一 oldid 7913704, line 45",
+      "wikitextSentence": "祿居奴僕縱有官也奔馳，帝遇凶徒雖獲吉而無道。",
+      "wikitextSentenceSha256": "12343640cc414ffa906157233415f0d9d957ae8ce7498664f77372f4a0c7a14f",
+      "difference": "The span reads 帝遇兇徒; the wikitext at L45 reads 帝遇凶徒. The zh-hant language converter rewrites 凶徒 as 兇徒, and today's rendered page reproduces the span. So sourceDigest binds the rendered zh-hant text, not the stored wikitext. The sha256 of the wikitext sentence differs, and the digest reproduces from no versioned Wikisource revision; it does reproduce from the repository review quotation (review-a/review-b quotation).",
+      "classificationOfCitedPin": "SOURCE_REVISION_MISMATCH"
+    },
+    {
+      "slug": "lo-bang-mai-thi",
+      "decisionFile": "docs/knowledge/research/sprint-9c/decisions/lo-bang-mai-thi.json",
+      "decisionId": "lo-bang-mai-thi-2026-10-13",
+      "decision": "CONFLICT",
+      "sourceDigest": "34757c6d34d6bad5b7c3d3612951c8408d34bbde41e01654f8b2ce8dd6bac1bf",
+      "spanSha256": "34757c6d34d6bad5b7c3d3612951c8408d34bbde41e01654f8b2ce8dd6bac1bf",
+      "digestReproducesFromReviewQuotation": true,
+      "reviewAEqualsReviewB": true,
+      "spanLiteralInRev7913704": true,
+      "rev7913704Lines": [
+        44
+      ],
+      "section": "太微賦",
+      "span": "七殺廉貞同位，路上埋屍。破軍暗曜同鄉，水中作塚。",
+      "spanLiteralInRenderedZhHant850734": true,
+      "classificationAgainstTextRevision": "EXACT",
+      "textRevision": "卷一 oldid 7913704, line 44",
+      "classificationOfCitedPin": "SOURCE_REVISION_MISMATCH"
+    },
+    {
+      "slug": "cat-xu-tang-hung",
+      "decisionFile": "docs/knowledge/research/sprint-9c/decisions/cat-xu-tang-hung.json",
+      "decisionId": "cat-xu-tang-hung-2026-10-13",
+      "decision": "AI_ACCEPTED",
+      "sourceDigest": "a2c081961df8e1b841688678fbc48ffabd27236232a586371ead7385d3685ce9",
+      "spanSha256": "a2c081961df8e1b841688678fbc48ffabd27236232a586371ead7385d3685ce9",
+      "digestReproducesFromReviewQuotation": true,
+      "reviewAEqualsReviewB": true,
+      "spanLiteralInRev7913704": true,
+      "rev7913704Lines": [
+        22
+      ],
+      "section": "太微賦",
+      "span": "祿逢沖破，吉處藏凶。馬遇空亡，終身奔走。",
+      "spanLiteralInRenderedZhHant850734": true,
+      "classificationAgainstTextRevision": "EXACT",
+      "textRevision": "卷一 oldid 7913704, line 22",
+      "classificationOfCitedPin": "SOURCE_REVISION_MISMATCH"
+    },
+    {
+      "slug": "chung-thuy-trieu-dong",
+      "decisionFile": "docs/knowledge/research/sprint-9c/decisions/chung-thuy-trieu-dong.json",
+      "decisionId": "chung-thuy-trieu-dong-2026-10-13",
+      "decision": "AI_ACCEPTED",
+      "sourceDigest": "27703fe78603e6998e2b791aafab3cbe4bfdc3181f17847fcf0712fe1aa11d95",
+      "spanSha256": "27703fe78603e6998e2b791aafab3cbe4bfdc3181f17847fcf0712fe1aa11d95",
+      "digestReproducesFromReviewQuotation": true,
+      "reviewAEqualsReviewB": true,
+      "spanLiteralInRev7913704": true,
+      "rev7913704Lines": [
+        41
+      ],
+      "section": "太微賦",
+      "span": "紫微輔弼同宮，一呼百諾居上品。文耗居寅卯，謂之眾水朝東。",
+      "spanLiteralInRenderedZhHant850734": true,
+      "classificationAgainstTextRevision": "EXACT",
+      "textRevision": "卷一 oldid 7913704, line 41",
+      "classificationOfCitedPin": "SOURCE_REVISION_MISMATCH"
+    },
+    {
+      "slug": "thuy-trung-que-ngac",
+      "decisionFile": "docs/knowledge/research/sprint-9c/decisions/thuy-trung-que-ngac.json",
+      "decisionId": "thuy-trung-que-ngac-2026-10-13",
+      "decision": "AI_ACCEPTED",
+      "sourceDigest": "8a625e411c7edb8d407b15ccd2340c06e5498f49b4a8c42059f86473ebc9ff5a",
+      "spanSha256": "8a625e411c7edb8d407b15ccd2340c06e5498f49b4a8c42059f86473ebc9ff5a",
+      "digestReproducesFromReviewQuotation": true,
+      "reviewAEqualsReviewB": true,
+      "spanLiteralInRev7913704": true,
+      "rev7913704Lines": [
+        40
+      ],
+      "section": "太微賦",
+      "span": "太陰居子，號曰水澄桂萼，得清要之職，忠諫之材。",
+      "spanLiteralInRenderedZhHant850734": true,
+      "classificationAgainstTextRevision": "EXACT",
+      "textRevision": "卷一 oldid 7913704, line 40",
+      "classificationOfCitedPin": "SOURCE_REVISION_MISMATCH"
+    }
+  ],
+  "affectedCitations": {
+    "decisionFiles": {
+      "files": [
+        "docs/knowledge/research/sprint-9c/decisions/de-ngo-hung-do.json",
+        "docs/knowledge/research/sprint-9c/decisions/lo-bang-mai-thi.json",
+        "docs/knowledge/research/sprint-9c/decisions/cat-xu-tang-hung.json",
+        "docs/knowledge/research/sprint-9c/decisions/chung-thuy-trieu-dong.json",
+        "docs/knowledge/research/sprint-9c/decisions/thuy-trung-que-ngac.json"
+      ],
+      "fields": "editionId wikisource-zwds-oldid-850734; binding wikisource_transcription_oldid_850734; locator 1.taivi-phu"
+    },
+    "reviewArtifacts": "docs/knowledge/research/sprint-9c/reviews/<slug>/ prompt-v1-pass1.txt, prompt-v1.txt, prompt-v2.txt, review-a(-pass1).json, review-b(-pass1).json for the five slugs above. Header-only wikisourceOldid also appears in reviews/anh-tinh-nhap-mieu, ban-khong-chiet-xi and nhat-nguyet-tang-huy prompt-v1.txt; their spans come from other sources.",
+    "B3_S9_ADJUDICATION_EVIDENCE_21.json": {
+      "recordsCiting": 11,
+      "asSourceUrl": [
+        "Thạch Trung Ẩn Ngọc",
+        "Văn Tinh Củng Mệnh",
+        "Lộ Bàng Mai Thi"
+      ],
+      "asAdditionalUrl": [
+        "Nhật Nguyệt Tật Ách",
+        "Thiên Ất Củng Mệnh",
+        "Nhật Nguyệt Tịnh Minh",
+        "Cự Nhật Đồng Cung",
+        "Tham Vũ Đồng Hành",
+        "Mã Lạc Không Vong",
+        "Nhật Nguyệt Đồng Lâm",
+        "Nhật Lệ Trung Thiên"
+      ]
+    },
+    "sprint-9c-url-verification.json": {
+      "wikisourceOldid": 850734,
+      "identityNoteFragments": [
+        {
+          "combinationName": "Đế Ngộ Hung Đồ",
+          "packLeadStatus": "ORIGINAL_TEXT_LOCATED",
+          "identity": "UNRESOLVED_IDENTITY",
+          "fragments": [
+            {
+              "fragment": "帝遇兇徒",
+              "inRev7913704Wikitext": false,
+              "lines": []
+            },
+            {
+              "fragment": "帝遇凶徒",
+              "inRev7913704Wikitext": true,
+              "lines": [
+                45
+              ]
+            }
+          ]
+        },
+        {
+          "combinationName": "Lộ Bàng Mai Thi",
+          "packLeadStatus": "NAME_MISMATCH_REQUIRES_REVIEW",
+          "identity": "UNRESOLVED_IDENTITY",
+          "fragments": [
+            {
+              "fragment": "七殺廉貞同位，路上埋屍",
+              "inRev7913704Wikitext": true,
+              "lines": [
+                44
+              ]
+            }
+          ]
+        },
+        {
+          "combinationName": "Cát Xứ Tàng Hung",
+          "packLeadStatus": "ORIGINAL_TEXT_LOCATED",
+          "identity": "UNRESOLVED_IDENTITY",
+          "fragments": [
+            {
+              "fragment": "祿逢沖破，吉處藏凶",
+              "inRev7913704Wikitext": true,
+              "lines": [
+                22
+              ]
+            }
+          ]
+        },
+        {
+          "combinationName": "Chúng Thủy Triều Đông",
+          "packLeadStatus": "ORIGINAL_TEXT_LOCATED",
+          "identity": "UNRESOLVED_IDENTITY",
+          "fragments": [
+            {
+              "fragment": "文耗居寅卯，謂之眾水朝東",
+              "inRev7913704Wikitext": true,
+              "lines": [
+                41
+              ]
+            }
+          ]
+        },
+        {
+          "combinationName": "Thủy Trừng Quế Ngạc",
+          "packLeadStatus": "ORIGINAL_TEXT_LOCATED",
+          "identity": "UNRESOLVED_IDENTITY",
+          "fragments": [
+            {
+              "fragment": "太陰居子，號曰水澄桂萼",
+              "inRev7913704Wikitext": true,
+              "lines": [
+                40
+              ]
+            }
+          ]
+        }
+      ],
+      "note": "The identityNote for Đế Ngộ Hung Đồ says the transcription uses 帝遇兇徒. That is true of the zh-hant render and false of the stored wikitext, which reads 帝遇凶徒 (卷一 7913704 L45)."
+    },
+    "sprint-9c-search-exhaustion.json": "The Khúc Ám Đồng Cung observation calls oldid 850734 \"the whole book\"; it is a 41-byte transclusion list.",
+    "knowledge-wave-2": [
+      "FORMATION_EVIDENCE_DELTA.json sprint9Lead x4 (de-ngo-hung-do, cat-xu-tang-hung, chung-thuy-trieu-dong, thuy-trung-que-ngac)",
+      "FORMATION_REASSESSMENT.md:152",
+      "CLASSICAL_FORMATION_SOURCE_MAP.md:35",
+      "VALIDATION.md:133"
+    ],
+    "archive": [
+      "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md (13 occurrences)",
+      "docs/archive/prompts/B3_TUVI_S9C_CURSOR_EXECUTION_PROMPT.md:38",
+      "docs/archive/prompts/B3_TUVI_S9C_VERIFIED_SOURCE_REPORT.md:10",
+      "docs/archive/sprints/tuvi/sprint-9/SPRINT_9C_SOURCE_DISCOVERY_REPORT.md:12,89"
+    ],
+    "tests": [
+      "backend/test/sprint9cDiscovery.test.mjs:17 asserts verification.wikisourceOldid === 850734. It checks only the label, so its behaviour is unaffected."
+    ],
+    "occurrenceScan": {
+      "scope": "docs/, backend/src, backend/test (source-reproducibility-v2 excluded)",
+      "filesWith850734": 60,
+      "occurrences": 136,
+      "perFile": {
+        "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md": 13,
+        "docs/archive/prompts/B3_TUVI_S9C_CURSOR_EXECUTION_PROMPT.md": 1,
+        "docs/archive/prompts/B3_TUVI_S9C_VERIFIED_SOURCE_REPORT.md": 1,
+        "docs/archive/sprints/tuvi/sprint-9/SPRINT_9C_SOURCE_DISCOVERY_REPORT.md": 2,
+        "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json": 12,
+        "docs/knowledge/research/sprint-9c-search-exhaustion.json": 1,
+        "docs/knowledge/research/sprint-9c-url-verification.json": 6,
+        "docs/knowledge/research/knowledge-wave-2/CLASSICAL_FORMATION_SOURCE_MAP.md": 1,
+        "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json": 4,
+        "docs/knowledge/research/knowledge-wave-2/FORMATION_REASSESSMENT.md": 1,
+        "docs/knowledge/research/knowledge-wave-2/VALIDATION.md": 1,
+        "docs/knowledge/research/source-reproducibility-v1/HUMAN_VERIFICATION_REQUESTS.json": 2,
+        "docs/knowledge/research/source-reproducibility-v1/README.md": 3,
+        "docs/knowledge/research/source-reproducibility-v1/SELF_CRITIQUE.md": 1,
+        "docs/knowledge/research/source-reproducibility-v1/SOURCE_CORRECTIONS.json": 4,
+        "docs/knowledge/research/source-reproducibility-v1/SOURCE_REFERENCE_REGISTRY.json": 4,
+        "docs/knowledge/research/sprint-9c/decisions/cat-xu-tang-hung.json": 2,
+        "docs/knowledge/research/sprint-9c/decisions/chung-thuy-trieu-dong.json": 2,
+        "docs/knowledge/research/sprint-9c/decisions/de-ngo-hung-do.json": 2,
+        "docs/knowledge/research/sprint-9c/decisions/lo-bang-mai-thi.json": 2,
+        "docs/knowledge/research/sprint-9c/decisions/thuy-trung-que-ngac.json": 2,
+        "docs/knowledge/research/sprint-9c/reviews/anh-tinh-nhap-mieu/prompt-v1.txt": 1,
+        "docs/knowledge/research/sprint-9c/reviews/ban-khong-chiet-xi/prompt-v1.txt": 1,
+        "docs/knowledge/research/sprint-9c/reviews/cat-xu-tang-hung/prompt-v1-pass1.txt": 3,
+        "docs/knowledge/research/sprint-9c/reviews/cat-xu-tang-hung/prompt-v1.txt": 3,
+        "docs/knowledge/research/sprint-9c/reviews/cat-xu-tang-hung/prompt-v2.txt": 3,
+        "docs/knowledge/research/sprint-9c/reviews/cat-xu-tang-hung/review-a-pass1.json": 1,
+        "docs/knowledge/research/sprint-9c/reviews/cat-xu-tang-hung/review-a.json": 1,
+        "docs/knowledge/research/sprint-9c/reviews/cat-xu-tang-hung/review-b-pass1.json": 1,
+        "docs/knowledge/research/sprint-9c/reviews/cat-xu-tang-hung/review-b.json": 1,
+        "docs/knowledge/research/sprint-9c/reviews/chung-thuy-trieu-dong/prompt-v1-pass1.txt": 3,
+        "docs/knowledge/research/sprint-9c/reviews/chung-thuy-trieu-dong/prompt-v1.txt": 3,
+        "docs/knowledge/research/sprint-9c/reviews/chung-thuy-trieu-dong/prompt-v2.txt": 3,
+        "docs/knowledge/research/sprint-9c/reviews/chung-thuy-trieu-dong/review-a-pass1.json": 1,
+        "docs/knowledge/research/sprint-9c/reviews/chung-thuy-trieu-dong/review-a.json": 1,
+        "docs/knowledge/research/sprint-9c/reviews/chung-thuy-trieu-dong/review-b-pass1.json": 1,
+        "docs/knowledge/research/sprint-9c/reviews/chung-thuy-trieu-dong/review-b.json": 1,
+        "docs/knowledge/research/sprint-9c/reviews/de-ngo-hung-do/prompt-v1-pass1.txt": 3,
+        "docs/knowledge/research/sprint-9c/reviews/de-ngo-hung-do/prompt-v1.txt": 3,
+        "docs/knowledge/research/sprint-9c/reviews/de-ngo-hung-do/prompt-v2.txt": 3,
+        "docs/knowledge/research/sprint-9c/reviews/de-ngo-hung-do/review-a-pass1.json": 1,
+        "docs/knowledge/research/sprint-9c/reviews/de-ngo-hung-do/review-a.json": 1,
+        "docs/knowledge/research/sprint-9c/reviews/de-ngo-hung-do/review-b-pass1.json": 1,
+        "docs/knowledge/research/sprint-9c/reviews/de-ngo-hung-do/review-b.json": 1,
+        "docs/knowledge/research/sprint-9c/reviews/lo-bang-mai-thi/prompt-v1-pass1.txt": 3,
+        "docs/knowledge/research/sprint-9c/reviews/lo-bang-mai-thi/prompt-v1.txt": 3,
+        "docs/knowledge/research/sprint-9c/reviews/lo-bang-mai-thi/prompt-v2.txt": 3,
+        "docs/knowledge/research/sprint-9c/reviews/lo-bang-mai-thi/review-a-pass1.json": 1,
+        "docs/knowledge/research/sprint-9c/reviews/lo-bang-mai-thi/review-a.json": 1,
+        "docs/knowledge/research/sprint-9c/reviews/lo-bang-mai-thi/review-b-pass1.json": 1,
+        "docs/knowledge/research/sprint-9c/reviews/lo-bang-mai-thi/review-b.json": 1,
+        "docs/knowledge/research/sprint-9c/reviews/nhat-nguyet-tang-huy/prompt-v1.txt": 1,
+        "docs/knowledge/research/sprint-9c/reviews/thuy-trung-que-ngac/prompt-v1-pass1.txt": 3,
+        "docs/knowledge/research/sprint-9c/reviews/thuy-trung-que-ngac/prompt-v1.txt": 3,
+        "docs/knowledge/research/sprint-9c/reviews/thuy-trung-que-ngac/prompt-v2.txt": 3,
+        "docs/knowledge/research/sprint-9c/reviews/thuy-trung-que-ngac/review-a-pass1.json": 1,
+        "docs/knowledge/research/sprint-9c/reviews/thuy-trung-que-ngac/review-a.json": 1,
+        "docs/knowledge/research/sprint-9c/reviews/thuy-trung-que-ngac/review-b-pass1.json": 1,
+        "docs/knowledge/research/sprint-9c/reviews/thuy-trung-que-ngac/review-b.json": 1,
+        "backend/test/sprint9cDiscovery.test.mjs": 1
+      }
+    }
+  },
+  "proposedCorrection": {
+    "applied": false,
+    "frozenFilesTouched": false,
+    "text": "Treat editionId wikisource-zwds-oldid-850734 as a pin on page structure only. For text, cite 紫微斗數全書/卷一 oldid 7913704 at L22, L40, L41, L44 and L45, with wikitext sha256 9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a. For de-ngo-hung-do, record that the bound span is the zh-hant rendering (兇) of wikitext 凶. Its stored sourceDigest 06ebecaf... reproduces from no versioned Wikisource revision. It reproduces from the repository review quotation and from a live zh-hant render."
+  },
+  "counts": {
+    "sprint9CDecisionsAffected": 5,
+    "spansExactInWikitext": 4,
+    "spansScriptVariantInWikitext": 1,
+    "spansMissing": 0,
+    "citedPinClassification": "SOURCE_REVISION_MISMATCH (all 5)",
+    "b3S9RecordsCiting": 11
+  }
+}

@@ -1,0 +1,1483 @@
+{
+  "meta": {
+    "agent": "B",
+    "scope": "T1 rows 1-36 (source-reproducibility-v1/SCRATCH_ROW_INVENTORY.json rows, witness === 'T1', file order)",
+    "textLayerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "pageModel": "pdf page = last '=====PAGE n=====' marker at or before the line; folio = the '-n-' line inside that page block",
+    "judgementStatus": "boundaryIssue labels, contextNote, meaningFlippedByBoundary and all gloss readings are AI judgements (Agent B); no human has reviewed them.",
+    "exactMeans": "EXACT = literal substring of the cited line in the pypdf 6.20.0 text layer (sha256 7f1b3195...); the rendered PDF page was not inspected.",
+    "quoteSpanMeans": "prefixChars/suffixChars = lengths of the whitespace-stripped cited-line text before/after the quote; quoteChars = quote length.",
+    "citedLineSha256Rule": "sha256 of the UTF-8 cited line after splitting the text layer on CRLF (or LF), with no trailing CR or LF; trailing spaces are kept.",
+    "caution": "A text match against a local copy that matches its pin is not authenticity, corroboration, interpretation, expert approval, runtime authorization or release permission. No T1 passage over 15 characters is stored; contextNote fragments are short tokens."
+  },
+  "summary": {
+    "classification": {
+      "EXACT": 36
+    },
+    "boundaryIssue": {
+      "NONE": 25,
+      "QUALIFIER_IN_NEXT_LINE": 5,
+      "SENTENCE_CUT_BEFORE_PREDICATE": 1,
+      "CONDITION_IN_FOLLOWING_LINES": 2,
+      "GLOSS_ACROSS_PAGE_BREAK": 2,
+      "CUT_MID_CLAUSE": 1
+    },
+    "quoteHashMatches": 36,
+    "pageAgrees": 36,
+    "humanReviewRequired": [
+      1,
+      5,
+      10,
+      13,
+      16,
+      17,
+      18,
+      19,
+      22,
+      24,
+      29
+    ]
+  },
+  "records": [
+    {
+      "rowId": "menh:thai_duong#ev7",
+      "rowIndex": 1,
+      "citedLine": 2467,
+      "citedPage": 70,
+      "citedPrintedPage": 70,
+      "matrixNotePages": [
+        70
+      ],
+      "foundLine": 2467,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 70,
+      "folioFromLayer": [
+        70
+      ],
+      "folioLine": [
+        2440
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "0f99b1f24897a2b9c2c1c4f95562d8aee6bc797f2de7ad33e6e79839abbb595e",
+      "quoteSpan": {
+        "prefixChars": 0,
+        "quoteChars": 53,
+        "suffixChars": 0
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Verse line; L2468-2471 gloss it as persistent-at-first-then-lazy. Source spelling 'lấn' (expected lãn; Hán form 懶 is AI interpretation) is in the text layer and the quote alike; gloss confirms the lazy reading.",
+      "humanReviewRequired": true
+    },
+    {
+      "rowId": "menh:thai_duong#ev8",
+      "rowIndex": 2,
+      "citedLine": 2463,
+      "citedPage": 70,
+      "citedPrintedPage": 70,
+      "matrixNotePages": [
+        70
+      ],
+      "foundLine": 2463,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 70,
+      "folioFromLayer": [
+        70
+      ],
+      "folioLine": [
+        2440
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "8c86d3d7fc79ad27dcbdf9a15fef421b260f3ae65db5e82992bea5a2a7e0e123",
+      "quoteSpan": {
+        "prefixChars": 0,
+        "quoteChars": 48,
+        "suffixChars": 0
+      },
+      "boundaryIssue": "QUALIFIER_IN_NEXT_LINE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Gloss L2464 says Nhật at Tý is dim ('kém sáng sủa'); only Bính/Đinh get the good reading, others 'bất đắc chí' (L2466). Quote keeps the Bính, Đinh condition, so no flip, but a profile must not read it as Tý = bright. Matrix note confirmed: the same verse also appears under Thái Âm at L2865.",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "menh:thai_am#ev5",
+      "rowIndex": 3,
+      "citedLine": 2854,
+      "citedPage": 80,
+      "citedPrintedPage": 80,
+      "matrixNotePages": [
+        80
+      ],
+      "foundLine": 2854,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 80,
+      "folioFromLayer": [
+        80
+      ],
+      "folioLine": [
+        2849
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "30ea77f87074e6cd571ac9ee28bd8eb885a03bbc41ab706588c8532e640cc37e",
+      "quoteSpan": {
+        "prefixChars": 0,
+        "quoteChars": 62,
+        "suffixChars": 0
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Phú giải verse directly under heading L2853; gloss L2855-2859 is consistent (Hợi bright, great authority).",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "menh:thai_am#ev7",
+      "rowIndex": 4,
+      "citedLine": 2865,
+      "citedPage": 80,
+      "citedPrintedPage": 80,
+      "matrixNotePages": [
+        80
+      ],
+      "foundLine": 2865,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 80,
+      "folioFromLayer": [
+        80
+      ],
+      "folioLine": [
+        2849
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "8faed0c99855a912c4673afbce54f347c1f72771992d50490b6ef0056c4b53e7",
+      "quoteSpan": {
+        "prefixChars": 0,
+        "quoteChars": 45,
+        "suffixChars": 0
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Gloss L2866-2869 consistent; Bính Đinh 'hợp cách'. Same verse text as row 2 (L2463) but attached to Thái Âm here.",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "menh:vu_khuc#ev3",
+      "rowIndex": 5,
+      "citedLine": 2311,
+      "citedPage": 66,
+      "citedPrintedPage": 66,
+      "matrixNotePages": [
+        66
+      ],
+      "foundLine": 2311,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 66,
+      "folioFromLayer": [
+        66
+      ],
+      "folioLine": [
+        2274
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "f9f4bc8ab835af649b5ffacc703d9cce1237dccf3789d692b93c1673ccb3f706",
+      "quoteSpan": {
+        "prefixChars": 0,
+        "quoteChars": 36,
+        "suffixChars": 0
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Source-internal reading conflict confirmed: verse heading has 'Tý, Hợi' while gloss L2312 and L2318 read 'Tỵ, Hợi'. Quote faithfully reproduces the heading; which branch is intended needs a human reader.",
+      "humanReviewRequired": true
+    },
+    {
+      "rowId": "menh:vu_khuc#ev4",
+      "rowIndex": 6,
+      "citedLine": 2312,
+      "citedPage": 66,
+      "citedPrintedPage": 66,
+      "matrixNotePages": [],
+      "foundLine": 2312,
+      "otherLiteralHitLines": [
+        2318
+      ],
+      "pageFromLayer": 66,
+      "folioFromLayer": [
+        66
+      ],
+      "folioLine": [
+        2274
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "21ce9eda0151f3d8ee4ccf568b0b50f0693ee3b2379a9b2750f87782b471e8e7",
+      "quoteSpan": {
+        "prefixChars": 0,
+        "quoteChars": 53,
+        "suffixChars": 19
+      },
+      "boundaryIssue": "SENTENCE_CUT_BEFORE_PREDICATE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Quote stops before the predicate (person is greedy/dishonest, L2312-2313); it is the locative clause only. Literal string also recurs at L2318 (gloss of the next verse, PDF p.67), so the locator is unique only by line number. Matrix note carries no page.",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "menh:vu_khuc#ev8",
+      "rowIndex": 7,
+      "citedLine": 2309,
+      "citedPage": 66,
+      "citedPrintedPage": 66,
+      "matrixNotePages": [
+        66
+      ],
+      "foundLine": 2309,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 66,
+      "folioFromLayer": [
+        66
+      ],
+      "folioLine": [
+        2274
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "3e32284c3382e0aade6e54335e6756fcd6e110f754c4446396c5c705a6143a72",
+      "quoteSpan": {
+        "prefixChars": 0,
+        "quoteChars": 29,
+        "suffixChars": 0
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "L2310 gloss equates nhàn cung with hãm địa, as the matrix note says.",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "menh:liem_trinh#ev2",
+      "rowIndex": 8,
+      "citedLine": 2088,
+      "citedPage": 61,
+      "citedPrintedPage": 61,
+      "matrixNotePages": [
+        61
+      ],
+      "foundLine": 2088,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 61,
+      "folioFromLayer": [
+        61
+      ],
+      "folioLine": [
+        2065
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "8dad4b6a48bfbc35764d566744a2d19062639967b8386e2b880b4529ccc40539",
+      "quoteSpan": {
+        "prefixChars": 0,
+        "quoteChars": 70,
+        "suffixChars": 0
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Gloss L2089-2090: Thân/Mùi without Sát -> very rich and noble. Consistent.",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "menh:liem_trinh#ev4",
+      "rowIndex": 9,
+      "citedLine": 2098,
+      "citedPage": 61,
+      "citedPrintedPage": 61,
+      "matrixNotePages": [
+        61
+      ],
+      "foundLine": 2098,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 61,
+      "folioFromLayer": [
+        61
+      ],
+      "folioLine": [
+        2065
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "289602e34e1836459c02aad6184a0c8de7c0bc8bc58abf9e2ba2d01b81ff3c4b",
+      "quoteSpan": {
+        "prefixChars": 0,
+        "quoteChars": 53,
+        "suffixChars": 0
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Gloss L2099-2101: cannot pursue office; suited to craft/trade. Consistent.",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "menh:tham_lang#ev4",
+      "rowIndex": 10,
+      "citedLine": 2954,
+      "citedPage": 82,
+      "citedPrintedPage": 82,
+      "matrixNotePages": [
+        82
+      ],
+      "foundLine": 2954,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 82,
+      "folioFromLayer": [
+        82
+      ],
+      "folioLine": [
+        2926
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "e8431753004de4122cac7bf0cd387dec98e394b774352e8cddaaba63d68552b2",
+      "quoteSpan": {
+        "prefixChars": 0,
+        "quoteChars": 48,
+        "suffixChars": 0
+      },
+      "boundaryIssue": "CONDITION_IN_FOLLOWING_LINES",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Gloss L2955-2957 restricts the 'thief' reading to specific birth-year/branch pairings (e.g. Thân-Tý-Thìn years at Tý). Quote alone reads as unconditional for all four branches.",
+      "humanReviewRequired": true
+    },
+    {
+      "rowId": "menh:cu_mon#ev2",
+      "rowIndex": 11,
+      "citedLine": 3277,
+      "citedPage": 90,
+      "citedPrintedPage": 90,
+      "matrixNotePages": [
+        90
+      ],
+      "foundLine": 3277,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 90,
+      "folioFromLayer": [
+        90
+      ],
+      "folioLine": [
+        3259
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "44198fd8ca5da2162d22166cb7dbfea79dde181704d073414c1780a91858b5e2",
+      "quoteSpan": {
+        "prefixChars": 0,
+        "quoteChars": 69,
+        "suffixChars": 0
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Gloss L3278-3280 consistent (learned, virtuous, very rich). Preceding verse L3272 is a different Cự Môn Hợi/Tý + Lộc Tồn condition.",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "menh:cu_mon#ev6",
+      "rowIndex": 12,
+      "citedLine": 3173,
+      "citedPage": 87,
+      "citedPrintedPage": 87,
+      "matrixNotePages": [
+        87
+      ],
+      "foundLine": 3173,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 87,
+      "folioFromLayer": [
+        87
+      ],
+      "folioLine": [
+        3132
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "1b46cb1deec4bb0268e9f8e7069c88a5bb9e25fc3555877714e47531cf6214c6",
+      "quoteSpan": {
+        "prefixChars": 0,
+        "quoteChars": 64,
+        "suffixChars": 0
+      },
+      "boundaryIssue": "GLOSS_ACROSS_PAGE_BREAK",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Verse is the last line of PDF p.87; its gloss is on p.88 (L3177-3179) and names Tân only. The previous gloss (L3170-3172) names both Qúy and Tân; a reader taking context from p.87 alone could import Qúy.",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "menh:that_sat#ev3",
+      "rowIndex": 13,
+      "citedLine": 3492,
+      "citedPage": 95,
+      "citedPrintedPage": 95,
+      "matrixNotePages": [
+        95
+      ],
+      "foundLine": 3492,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 95,
+      "folioFromLayer": [
+        95
+      ],
+      "folioLine": [
+        3459
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "3d2804332fe20a49db0f4a11cdb7df61d41ae79850e2bd093e6f1c00d09a8ba3",
+      "quoteSpan": {
+        "prefixChars": 1,
+        "quoteChars": 40,
+        "suffixChars": 31
+      },
+      "boundaryIssue": "CONDITION_IN_FOLLOWING_LINES",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Quote omits the leading '+ ' bullet marker. The immediately following bullet (L3494-3496) says hãm at Mão/Dậu turns favourable for Ất and Tân births, so the negative reading is conditional, not uniform.",
+      "humanReviewRequired": true
+    },
+    {
+      "rowId": "menh:that_sat#ev10",
+      "rowIndex": 14,
+      "citedLine": 3530,
+      "citedPage": 96,
+      "citedPrintedPage": 96,
+      "matrixNotePages": [
+        96
+      ],
+      "foundLine": 3530,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 96,
+      "folioFromLayer": [
+        96
+      ],
+      "folioLine": [
+        3499
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "d80f82bc59dba778835abaf2d8092a2446cc5b1b792c3a9794617211bd0ae0fb",
+      "quoteSpan": {
+        "prefixChars": 0,
+        "quoteChars": 58,
+        "suffixChars": 0
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Gloss L3531-3533 consistent; it adds the triều đẩu / ngưỡng đẩu names for Dần-Thân / Tý-Ngọ.",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "menh:pha_quan#ev7",
+      "rowIndex": 15,
+      "citedLine": 3679,
+      "citedPage": 100,
+      "citedPrintedPage": 100,
+      "matrixNotePages": [
+        100
+      ],
+      "foundLine": 3679,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 100,
+      "folioFromLayer": [
+        100
+      ],
+      "folioLine": [
+        3669
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "aecbe22047e0a135162daacf47a61c4bbe8f1d759629e9448b47a46b43b60743",
+      "quoteSpan": {
+        "prefixChars": 0,
+        "quoteChars": 63,
+        "suffixChars": 4
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Quote is the gloss of verse L3678 (Phá Quân Tý Ngọ); cut before 'song toàn' (L3679-3680) without meaning change.",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "menh:thien_dong#ev7",
+      "rowIndex": 16,
+      "citedLine": 2195,
+      "citedPage": 64,
+      "citedPrintedPage": 64,
+      "matrixNotePages": [
+        64
+      ],
+      "foundLine": 2195,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 64,
+      "folioFromLayer": [
+        64
+      ],
+      "folioLine": [
+        2189
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "efbbfd9c5da565480a156edf1088fbc6ee3cad1c7f779c367f84095051d4e39a",
+      "quoteSpan": {
+        "prefixChars": 0,
+        "quoteChars": 65,
+        "suffixChars": 0
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Source spellings in verse: 'định nhân' where gloss L2196-2198 says tuổi Đinh; 'phản bội' (expected bối; Hán form 背 is AI interpretation). Gloss confirms the Đinh exception reading.",
+      "humanReviewRequired": true
+    },
+    {
+      "rowId": "menh:thien_dong#ev8",
+      "rowIndex": 17,
+      "citedLine": 2224,
+      "citedPage": 64,
+      "citedPrintedPage": 64,
+      "matrixNotePages": [
+        64
+      ],
+      "foundLine": 2224,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 64,
+      "folioFromLayer": [
+        64
+      ],
+      "folioLine": [
+        2189
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "cb406d89b3bb4b0076af323367a900f5bd8afd0607f20da39db76aac44f8f0b1",
+      "quoteSpan": {
+        "prefixChars": 0,
+        "quoteChars": 60,
+        "suffixChars": 0
+      },
+      "boundaryIssue": "GLOSS_ACROSS_PAGE_BREAK",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Verse has 'phải vi giai' (expected phản vi giai; Hán form 反為佳 is AI interpretation); gloss L2225-2228 confirms the Đinh 'turns good' reading and continues onto PDF p.65.",
+      "humanReviewRequired": true
+    },
+    {
+      "rowId": "quan_loc:thai_duong#ev7",
+      "rowIndex": 18,
+      "citedLine": 5973,
+      "citedPage": 159,
+      "citedPrintedPage": 159,
+      "matrixNotePages": [
+        159
+      ],
+      "foundLine": 5973,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 159,
+      "folioFromLayer": [
+        159
+      ],
+      "folioLine": [
+        5949
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "49ff62ffd8a9ac4b7e7090f7790ec9ae581493aff5bba7f3912978bf02128f6a",
+      "quoteSpan": {
+        "prefixChars": 1,
+        "quoteChars": 56,
+        "suffixChars": 0
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Section 8.5 lists 'Tý, Ngọ', 'Thìn', 'Tý' (again), 'Tuất, Hợi'; Tỵ never appears. T1 treats Nhật at Tý as hãm elsewhere (L2408), so either this line or row 19 likely carries a Tý/Tỵ confusion. Not resolvable from the text layer.",
+      "humanReviewRequired": true
+    },
+    {
+      "rowId": "quan_loc:thai_duong#ev8",
+      "rowIndex": 19,
+      "citedLine": 5976,
+      "citedPage": 159,
+      "citedPrintedPage": 159,
+      "matrixNotePages": [
+        159
+      ],
+      "foundLine": 5976,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 159,
+      "folioFromLayer": [
+        159
+      ],
+      "folioLine": [
+        5949
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "4cdbd380b7a63eb48bb7060d499d0a259d4c627de92f2f4cb6dcf6552b0d67d3",
+      "quoteSpan": {
+        "prefixChars": 1,
+        "quoteChars": 70,
+        "suffixChars": 0
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Matrix note confirmed: second 'Đơn thủ tại Tý' entry (L5976) after Thìn, reading differs from L5973; Tỵ absent from the section. Pair with row 18 for human reading. T1 lists Nhật hãm at Hợi, Tý at L2408.",
+      "humanReviewRequired": true
+    },
+    {
+      "rowId": "quan_loc:liem_trinh#ev7",
+      "rowIndex": 20,
+      "citedLine": 5937,
+      "citedPage": 158,
+      "citedPrintedPage": 158,
+      "matrixNotePages": [
+        158
+      ],
+      "foundLine": 5937,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 158,
+      "folioFromLayer": [
+        158
+      ],
+      "folioLine": [
+        5910
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "7d98a5495953048956668b0444116a4ce38808e46a784bf2aa2fb493fef7d993",
+      "quoteSpan": {
+        "prefixChars": 1,
+        "quoteChars": 43,
+        "suffixChars": 20
+      },
+      "boundaryIssue": "QUALIFIER_IN_NEXT_LINE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Quote ends at the first sentence; L5937-5938 continue with obstacles, calamities and 'hình ngục' (documented in the matrix note). Positive-sounding 'có võ chức' must be read with that.",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "quan_loc:liem_trinh#ev8",
+      "rowIndex": 21,
+      "citedLine": 5925,
+      "citedPage": 158,
+      "citedPrintedPage": 158,
+      "matrixNotePages": [
+        158
+      ],
+      "foundLine": 5925,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 158,
+      "folioFromLayer": [
+        158
+      ],
+      "folioLine": [
+        5910
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "ec848ad9a0a769ac017368962a0b1d8476f5360e98eb4d111aa79db09ee40ed1",
+      "quoteSpan": {
+        "prefixChars": 1,
+        "quoteChars": 54,
+        "suffixChars": 13
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "L5925 is an ordinary prose bullet (Quan lộc §8.2), not a verse. Source spelling 'hiến đạt' (expected hiển) is reproduced literally. Not flagged for human review: unlike rows 1/16/17 the misspelling sits in modern prose with an unambiguous reading and does not touch a branch, birth-year condition or exception. Omitted continuation (L5925-5926) only extends the positive reading.",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "quan_loc:vu_khuc#ev1",
+      "rowIndex": 22,
+      "citedLine": 5968,
+      "citedPage": 159,
+      "citedPrintedPage": 159,
+      "matrixNotePages": [
+        159
+      ],
+      "foundLine": 5968,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 159,
+      "folioFromLayer": [
+        159
+      ],
+      "folioLine": [
+        5949
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "37ac8ca3a55b0a5ca0e8b52f3fcef7793349e7306819dda904a8483fd87f242a",
+      "quoteSpan": {
+        "prefixChars": 1,
+        "quoteChars": 65,
+        "suffixChars": 0
+      },
+      "boundaryIssue": "QUALIFIER_IN_NEXT_LINE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Quote is cut mid-compound ('buôn' | 'bán.' on L5969). L5969 adds that any office is short-lived before returning to trade; the omission does not flip the trade reading but drops the office caveat. Omitted qualifier is not disclosed in the matrix note (R1 triage rule).",
+      "humanReviewRequired": true
+    },
+    {
+      "rowId": "quan_loc:vu_khuc#ev2",
+      "rowIndex": 23,
+      "citedLine": 5966,
+      "citedPage": 159,
+      "citedPrintedPage": 159,
+      "matrixNotePages": [
+        159
+      ],
+      "foundLine": 5966,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 159,
+      "folioFromLayer": [
+        159
+      ],
+      "folioLine": [
+        5949
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "9ad1236491b1ffb0ab767266e10688b03f566cb909cb8617d3b54b96de831c8c",
+      "quoteSpan": {
+        "prefixChars": 1,
+        "quoteChars": 60,
+        "suffixChars": 8
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Continuation L5966-5967 says trade succeeds; consistent with quote.",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "quan_loc:vu_khuc#ev3",
+      "rowIndex": 24,
+      "citedLine": 5964,
+      "citedPage": 159,
+      "citedPrintedPage": 159,
+      "matrixNotePages": [
+        159
+      ],
+      "foundLine": 5964,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 159,
+      "folioFromLayer": [
+        159
+      ],
+      "folioLine": [
+        5949
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "429654308883d074b86e0d90a874b3990b1c4146c0e58630c3e97fef534c447b",
+      "quoteSpan": {
+        "prefixChars": 1,
+        "quoteChars": 61,
+        "suffixChars": 10
+      },
+      "boundaryIssue": "QUALIFIER_IN_NEXT_LINE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Omits the rise-and-fall caveat (L5965), a stability caveat on the success reading. Omitted qualifier is not disclosed in the matrix note (R1 triage rule).",
+      "humanReviewRequired": true
+    },
+    {
+      "rowId": "quan_loc:tham_lang#ev0",
+      "rowIndex": 25,
+      "citedLine": 6046,
+      "citedPage": 161,
+      "citedPrintedPage": 161,
+      "matrixNotePages": [
+        161
+      ],
+      "foundLine": 6046,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 161,
+      "folioFromLayer": [
+        161
+      ],
+      "folioLine": [
+        6031
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "c9fbbfec94ff5e47f9df630c84a580e97e19da3bb72dd32155714148ce3ea40a",
+      "quoteSpan": {
+        "prefixChars": 1,
+        "quoteChars": 71,
+        "suffixChars": 0
+      },
+      "boundaryIssue": "CUT_MID_CLAUSE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Quote ends at 'là hạng'; the pejorative predicate 'tham quan ô lại' is on L6047 (documented in the matrix note). The quote by itself is grammatically incomplete.",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "quan_loc:tham_lang#ev1",
+      "rowIndex": 26,
+      "citedLine": 6048,
+      "citedPage": 161,
+      "citedPrintedPage": 161,
+      "matrixNotePages": [
+        161
+      ],
+      "foundLine": 6048,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 161,
+      "folioFromLayer": [
+        161
+      ],
+      "folioLine": [
+        6031
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "928774c6e7bbd13f8886b4f9141e3c7103d1801375e5e0646c403cb9a3fc6006",
+      "quoteSpan": {
+        "prefixChars": 1,
+        "quoteChars": 66,
+        "suffixChars": 0
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Full entry on one line.",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "quan_loc:tham_lang#ev2",
+      "rowIndex": 27,
+      "citedLine": 6042,
+      "citedPage": 161,
+      "citedPrintedPage": 161,
+      "matrixNotePages": [
+        161
+      ],
+      "foundLine": 6042,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 161,
+      "folioFromLayer": [
+        161
+      ],
+      "folioLine": [
+        6031
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "c6ab5631cc81d3b8f4cb7168963c364e2a283a0cb23a272f8bb863bde5868e4b",
+      "quoteSpan": {
+        "prefixChars": 1,
+        "quoteChars": 43,
+        "suffixChars": 24
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Omitted continuation (L6042-6043) adds that trade also succeeds; consistent.",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "quan_loc:that_sat#ev0",
+      "rowIndex": 28,
+      "citedLine": 6106,
+      "citedPage": 162,
+      "citedPrintedPage": 162,
+      "matrixNotePages": [
+        162
+      ],
+      "foundLine": 6106,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 162,
+      "folioFromLayer": [
+        162
+      ],
+      "folioLine": [
+        6073
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "44cf3f0077e8a88a0944c302d0f2e60ca6ec15b628cb6bcf8c6f712164c5eda4",
+      "quoteSpan": {
+        "prefixChars": 1,
+        "quoteChars": 39,
+        "suffixChars": 34
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Omitted continuation (L6106-6108) only extends the positive reading.",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "quan_loc:that_sat#ev1",
+      "rowIndex": 29,
+      "citedLine": 6109,
+      "citedPage": 162,
+      "citedPrintedPage": 162,
+      "matrixNotePages": [
+        162
+      ],
+      "foundLine": 6109,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 162,
+      "folioFromLayer": [
+        162
+      ],
+      "folioLine": [
+        6073
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "383078da9deab3362aec3b09ba398cfe091a95b38696f98a15515ceb1e3120b8",
+      "quoteSpan": {
+        "prefixChars": 1,
+        "quoteChars": 54,
+        "suffixChars": 13
+      },
+      "boundaryIssue": "QUALIFIER_IN_NEXT_LINE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Omits the 'less brilliant than above' qualifier (L6109-6110) and the obstacles sentence: the reading is weaker than Dần/Thân in T1. Omitted qualifier is not disclosed in the matrix note (R1 triage rule).",
+      "humanReviewRequired": true
+    },
+    {
+      "rowId": "quan_loc:that_sat#ev2",
+      "rowIndex": 30,
+      "citedLine": 6114,
+      "citedPage": 163,
+      "citedPrintedPage": 163,
+      "matrixNotePages": [
+        163
+      ],
+      "foundLine": 6114,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 163,
+      "folioFromLayer": [
+        163
+      ],
+      "folioLine": [
+        6112
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "283b6416dafba0cd36699aec0d76176d8a2be5c68bfc351b01cb11bb2f9d639d",
+      "quoteSpan": {
+        "prefixChars": 1,
+        "quoteChars": 69,
+        "suffixChars": 0
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "First content line of PDF p.163 after the folio and running head (L6112-6113). Cut 'lâu' | 'bền' across the line break, same meaning; L6115 continues negative.",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "quan_loc:pha_quan#ev5",
+      "rowIndex": 31,
+      "citedLine": 6125,
+      "citedPage": 163,
+      "citedPrintedPage": 163,
+      "matrixNotePages": [
+        163
+      ],
+      "foundLine": 6125,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 163,
+      "folioFromLayer": [
+        163
+      ],
+      "folioLine": [
+        6112
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "a1c15d9f6fcbc1e4b1cee73256b37f4f2deced6b1a17cacc3840794928095009",
+      "quoteSpan": {
+        "prefixChars": 1,
+        "quoteChars": 71,
+        "suffixChars": 0
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Continuation L6126 (wartime success, hard tasks) consistent.",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "quan_loc:pha_quan#ev6",
+      "rowIndex": 32,
+      "citedLine": 6131,
+      "citedPage": 163,
+      "citedPrintedPage": 163,
+      "matrixNotePages": [
+        163
+      ],
+      "foundLine": 6131,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 163,
+      "folioFromLayer": [
+        163
+      ],
+      "folioLine": [
+        6112
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "49fb325a8ca49d1f1358c5b8101655ca5b0fbb76a5d25454777ab50d47351362",
+      "quoteSpan": {
+        "prefixChars": 1,
+        "quoteChars": 60,
+        "suffixChars": 8
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Continuation L6131-6132 (wealth not lasting; suited to trade/craft) consistent.",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "tai_bach:vu_khuc#ev6",
+      "rowIndex": 33,
+      "citedLine": 7092,
+      "citedPage": 191,
+      "citedPrintedPage": 191,
+      "matrixNotePages": [
+        191
+      ],
+      "foundLine": 7092,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 191,
+      "folioFromLayer": [
+        191
+      ],
+      "folioLine": [
+        7079
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "d771c253d10a2ee5f488cf5aeaa2b2e6c4b4ed44fad9ff9dfa9a31966a21603c",
+      "quoteSpan": {
+        "prefixChars": 1,
+        "quoteChars": 45,
+        "suffixChars": 0
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Full entry on one line.",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "tai_bach:vu_khuc#ev7",
+      "rowIndex": 34,
+      "citedLine": 7096,
+      "citedPage": 191,
+      "citedPrintedPage": 191,
+      "matrixNotePages": [
+        191
+      ],
+      "foundLine": 7096,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 191,
+      "folioFromLayer": [
+        191
+      ],
+      "folioLine": [
+        7079
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "e61ebd7d995ba05ef402e85c05de7a97888bb8a807f3936187ac9af36ec3e719",
+      "quoteSpan": {
+        "prefixChars": 1,
+        "quoteChars": 65,
+        "suffixChars": 3
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Continuation (craft or trade advised) consistent.",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "tai_bach:vu_khuc#ev8",
+      "rowIndex": 35,
+      "citedLine": 7094,
+      "citedPage": 191,
+      "citedPrintedPage": 191,
+      "matrixNotePages": [
+        191
+      ],
+      "foundLine": 7094,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 191,
+      "folioFromLayer": [
+        191
+      ],
+      "folioLine": [
+        7079
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "ad4c897c0c797e7ec9cb5bce0a02a2468c9cb58dce48a2b915f4f084afe94f79",
+      "quoteSpan": {
+        "prefixChars": 1,
+        "quoteChars": 35,
+        "suffixChars": 38
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Omitted continuation (hard start, easier later) consistent with self-made reading.",
+      "humanReviewRequired": false
+    },
+    {
+      "rowId": "tai_bach:vu_khuc#ev9",
+      "rowIndex": 36,
+      "citedLine": 7093,
+      "citedPage": 191,
+      "citedPrintedPage": 191,
+      "matrixNotePages": [
+        191
+      ],
+      "foundLine": 7093,
+      "otherLiteralHitLines": [],
+      "pageFromLayer": 191,
+      "folioFromLayer": [
+        191
+      ],
+      "folioLine": [
+        7079
+      ],
+      "pageAgrees": true,
+      "classification": "EXACT",
+      "normalisation": {
+        "applied": [],
+        "literalSubstringOfCitedLine": true,
+        "nfcWhitespaceCollapsedMatch": true,
+        "quoteIsNFC": true,
+        "citedLineIsNFC": true,
+        "diff": null
+      },
+      "quoteHashMatches": true,
+      "citedLineSha256": "18f1189a4420d66c6a419c3b07d6aa9021ae3fd295b2d3a3ca9886cef185b17c",
+      "quoteSpan": {
+        "prefixChars": 1,
+        "quoteChars": 35,
+        "suffixChars": 27
+      },
+      "boundaryIssue": "NONE",
+      "meaningFlippedByBoundary": false,
+      "contextNote": "Omitted continuation (helped by noble persons) consistent.",
+      "humanReviewRequired": false
+    }
+  ]
+}

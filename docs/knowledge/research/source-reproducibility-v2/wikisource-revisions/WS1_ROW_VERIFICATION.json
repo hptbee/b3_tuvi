@@ -1,0 +1,200 @@
+{
+  "packet": "source-reproducibility-v2",
+  "agent": "D",
+  "file": "WS1_ROW_VERIFICATION.json",
+  "scope": "The 6 WS1 rows marked SCRATCH_ONLY_HASHED / REFETCH_WIKISOURCE_REVISION_NOT_REOBSERVED in source-reproducibility-v1/SCRATCH_ROW_INVENTORY.json (sha256 72a795a9478a345675af0901d350977224e25b50024e101c1b37414baa37b5f7)",
+  "method": "The inventory quote string is compared with line citedLine of the fetched oldid 7913704 wikitext (split on LF, 1-based), literally and after NFC plus removal of whitespace and punctuation.",
+  "caution": "EXACT is a text match against one digital transcription. It is not authenticity, corroboration, interpretation, expert approval, runtime authorization or release permission. Never SOURCE_VERIFIED.",
+  "counts": {
+    "EXACT": 6,
+    "SCRIPT_VARIANT": 0,
+    "MATERIAL_TEXT_DIFFERENCE": 0,
+    "SOURCE_REVISION_MISMATCH": 0,
+    "MISSING_SOURCE": 0,
+    "LOCATOR_ERROR": 0,
+    "rows": 6
+  },
+  "supplementary": {
+    "allWs1RowsChecked": 18,
+    "literalAtCitedLineInRev7913704": 18,
+    "note": "The other 12 WS1 rows, which V1 already reproduced in the repo, also hold literally at their cited lines in the fetched revision."
+  },
+  "rows": [
+    {
+      "rowId": "menh:vu_khuc#ev7",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "menh:vu_khuc",
+        "field": "comparisonEvidence[7]"
+      },
+      "citedLocator": "WS1:590",
+      "quote": "武曲闲宫多手艺",
+      "quoteSha256": "4cc7257913bf7eae7873b46e2d0930e6af3970ed9c80581dbd5f636f4e779923",
+      "quoteSha256Recomputed": "4cc7257913bf7eae7873b46e2d0930e6af3970ed9c80581dbd5f636f4e779923",
+      "revision": "紫微斗數全書/卷一 oldid 7913704 (wikitext sha256 9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a)",
+      "citedLineText": "武曲闲宫多手艺，贪狼陷地作屠人。",
+      "section": "斗数骨髓赋",
+      "literalAtCitedLine": true,
+      "normalizedAtCitedLine": true,
+      "literalHitLines": [
+        590
+      ],
+      "normalizedHitLines": [
+        590
+      ],
+      "literalInRenderedZhHant850734": false,
+      "classification": "EXACT",
+      "v1State": "SCRATCH_ONLY_HASHED",
+      "v1RecoveryPath": "REFETCH_WIKISOURCE_REVISION_NOT_REOBSERVED",
+      "proposedRecoveryPath": "WIKISOURCE_REVISION_REOBSERVED_BYTE_IDENTICAL (oldid 7913704 refetched 2026-10-19T04:57:10Z; content sha256 equals the scratch copy and the wave-2 record)",
+      "repoReproduction": "NONE (unchanged; no committed Qing copy carries this passage)",
+      "note": "The quote lies in the simplified-script part of 卷一 (斗数骨髓赋, after L363). The stored wikitext holds it exactly. The zh-hant rendered view reads 武曲閒宮多手藝 instead, which would be a SCRIPT_VARIANT under rendering. Cite the wikitext revision, not the rendered view."
+    },
+    {
+      "rowId": "menh:tham_lang#ev2",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "menh:tham_lang",
+        "field": "comparisonEvidence[2]"
+      },
+      "citedLocator": "WS1:50",
+      "quote": "貪會旺宮，終身鼠竊。",
+      "quoteSha256": "187a211b165b3537388c574b402f957882fd09192ca630613870f7b182e7060c",
+      "quoteSha256Recomputed": "187a211b165b3537388c574b402f957882fd09192ca630613870f7b182e7060c",
+      "revision": "紫微斗數全書/卷一 oldid 7913704 (wikitext sha256 9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a)",
+      "citedLineText": "耗居祿位，沿途乞食。貪會旺宮，終身鼠竊。",
+      "section": "太微賦",
+      "literalAtCitedLine": true,
+      "normalizedAtCitedLine": true,
+      "literalHitLines": [
+        50
+      ],
+      "normalizedHitLines": [
+        50,
+        163
+      ],
+      "literalInRenderedZhHant850734": true,
+      "classification": "EXACT",
+      "v1State": "SCRATCH_ONLY_HASHED",
+      "v1RecoveryPath": "REFETCH_WIKISOURCE_REVISION_NOT_REOBSERVED",
+      "proposedRecoveryPath": "WIKISOURCE_REVISION_REOBSERVED_BYTE_IDENTICAL (oldid 7913704 refetched 2026-10-19T04:57:10Z; content sha256 equals the scratch copy and the wave-2 record)",
+      "repoReproduction": "NONE (unchanged; no committed Qing copy carries this passage)"
+    },
+    {
+      "rowId": "quan_loc:thai_duong#ev0",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "quan_loc:thai_duong",
+        "field": "comparisonEvidence[0]"
+      },
+      "citedLocator": "WS1:47",
+      "quote": "太陽會文昌於官祿，皇殿朝班，富貴全美。",
+      "quoteSha256": "3ee709361cfb6d31085c0fef9a15b19a23d398d6b2dfeb8a7f56b0ab634ec6e9",
+      "quoteSha256Recomputed": "3ee709361cfb6d31085c0fef9a15b19a23d398d6b2dfeb8a7f56b0ab634ec6e9",
+      "revision": "紫微斗數全書/卷一 oldid 7913704 (wikitext sha256 9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a)",
+      "citedLineText": "太陽會文昌於官祿，皇殿朝班，富貴全美。",
+      "section": "太微賦",
+      "literalAtCitedLine": true,
+      "normalizedAtCitedLine": true,
+      "literalHitLines": [
+        47
+      ],
+      "normalizedHitLines": [
+        47
+      ],
+      "literalInRenderedZhHant850734": true,
+      "classification": "EXACT",
+      "v1State": "SCRATCH_ONLY_HASHED",
+      "v1RecoveryPath": "REFETCH_WIKISOURCE_REVISION_NOT_REOBSERVED",
+      "proposedRecoveryPath": "WIKISOURCE_REVISION_REOBSERVED_BYTE_IDENTICAL (oldid 7913704 refetched 2026-10-19T04:57:10Z; content sha256 equals the scratch copy and the wave-2 record)",
+      "repoReproduction": "NONE (unchanged; no committed Qing copy carries this passage)"
+    },
+    {
+      "rowId": "quan_loc:liem_trinh#ev0",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "quan_loc:liem_trinh",
+        "field": "comparisonEvidence[0]"
+      },
+      "citedLocator": "WS1:53",
+      "quote": "刑殺同廉貞於官祿，枷杻難逃",
+      "quoteSha256": "389a0f0d38812cff46f20efe4c6244cd0de02c86e75206bcab33abada28bd16a",
+      "quoteSha256Recomputed": "389a0f0d38812cff46f20efe4c6244cd0de02c86e75206bcab33abada28bd16a",
+      "revision": "紫微斗數全書/卷一 oldid 7913704 (wikitext sha256 9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a)",
+      "citedLineText": "刑殺同廉貞於官祿，枷杻難逃，官符加刑殺於遷移，離鄉遭配。",
+      "section": "太微賦",
+      "literalAtCitedLine": true,
+      "normalizedAtCitedLine": true,
+      "literalHitLines": [
+        53
+      ],
+      "normalizedHitLines": [
+        53
+      ],
+      "literalInRenderedZhHant850734": true,
+      "classification": "EXACT",
+      "v1State": "SCRATCH_ONLY_HASHED",
+      "v1RecoveryPath": "REFETCH_WIKISOURCE_REVISION_NOT_REOBSERVED",
+      "proposedRecoveryPath": "WIKISOURCE_REVISION_REOBSERVED_BYTE_IDENTICAL (oldid 7913704 refetched 2026-10-19T04:57:10Z; content sha256 equals the scratch copy and the wave-2 record)",
+      "repoReproduction": "NONE (unchanged; no committed Qing copy carries this passage)"
+    },
+    {
+      "rowId": "quan_loc:liem_trinh#ev5",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "quan_loc:liem_trinh",
+        "field": "comparisonEvidence[5]"
+      },
+      "citedLocator": "WS1:166",
+      "quote": "大耗會廉貞於官祿枷杻囚徒",
+      "quoteSha256": "7bb2cb0d8e42fba96c2a971419d91b4eab19f8362ae07aea15021da9bba91a64",
+      "quoteSha256Recomputed": "7bb2cb0d8e42fba96c2a971419d91b4eab19f8362ae07aea15021da9bba91a64",
+      "revision": "紫微斗數全書/卷一 oldid 7913704 (wikitext sha256 9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a)",
+      "citedLineText": "大耗會廉貞於官祿枷杻囚徒，官符會刑殺於遷移離鄉遠配。",
+      "section": "重補斗數彀率",
+      "literalAtCitedLine": true,
+      "normalizedAtCitedLine": true,
+      "literalHitLines": [
+        166
+      ],
+      "normalizedHitLines": [
+        166
+      ],
+      "literalInRenderedZhHant850734": true,
+      "classification": "EXACT",
+      "v1State": "SCRATCH_ONLY_HASHED",
+      "v1RecoveryPath": "REFETCH_WIKISOURCE_REVISION_NOT_REOBSERVED",
+      "proposedRecoveryPath": "WIKISOURCE_REVISION_REOBSERVED_BYTE_IDENTICAL (oldid 7913704 refetched 2026-10-19T04:57:10Z; content sha256 equals the scratch copy and the wave-2 record)",
+      "repoReproduction": "NONE (unchanged; no committed Qing copy carries this passage)"
+    },
+    {
+      "rowId": "quan_loc:pha_quan#ev3",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "quan_loc:pha_quan",
+        "field": "comparisonEvidence[3]"
+      },
+      "citedLocator": "WS1:50",
+      "quote": "耗居祿位，沿途乞食。",
+      "quoteSha256": "e5cb706f55f9b9c930aef40be6291bf1a5150dae78a4afc50ca782a830a04c3d",
+      "quoteSha256Recomputed": "e5cb706f55f9b9c930aef40be6291bf1a5150dae78a4afc50ca782a830a04c3d",
+      "revision": "紫微斗數全書/卷一 oldid 7913704 (wikitext sha256 9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a)",
+      "citedLineText": "耗居祿位，沿途乞食。貪會旺宮，終身鼠竊。",
+      "section": "太微賦",
+      "literalAtCitedLine": true,
+      "normalizedAtCitedLine": true,
+      "literalHitLines": [
+        50
+      ],
+      "normalizedHitLines": [
+        50
+      ],
+      "literalInRenderedZhHant850734": true,
+      "classification": "EXACT",
+      "v1State": "SCRATCH_ONLY_HASHED",
+      "v1RecoveryPath": "REFETCH_WIKISOURCE_REVISION_NOT_REOBSERVED",
+      "proposedRecoveryPath": "WIKISOURCE_REVISION_REOBSERVED_BYTE_IDENTICAL (oldid 7913704 refetched 2026-10-19T04:57:10Z; content sha256 equals the scratch copy and the wave-2 record)",
+      "repoReproduction": "NONE (unchanged; no committed Qing copy carries this passage)"
+    }
+  ]
+}
