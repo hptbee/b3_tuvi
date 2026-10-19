@@ -215,8 +215,8 @@
 
 /* ---------- Print: always the full traditional board on one A4 page ---------- */
 @media print {
-  /* numerology.css declares a later global @page (14mm), which wins; the board is sized to fit
-     one A4 page under either margin. A named page is avoided: Chrome then fragments the grid. */
+  /* Numerology mounts its own 14mm @page only while its route is rendered. A named page is
+     avoided here: Chrome then fragments the grid. */
   @page { size: A4 portrait; margin: 9mm; }
   .tuvi-chart { width: 100%; container-type: normal; }
   .tuvi-chart .chart-toolbar, .tuvi-chart .chart-reading-guide, .tuvi-chart .chart-legend, .tuvi-chart dialog { display: none !important; }

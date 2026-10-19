@@ -134,13 +134,13 @@
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ---------- Thần Số Học theme and legacy page shell (presentation unchanged) ---------- */
-.theme-numbers { --accent: #69518b; --accent-strong: #4f386e; --accent-soft: #ece4f3; --focus: #4f386e; --ink: #423155; --muted: #7c6d88; --line: #e5ddee; --line-strong: #c9b9d9; --bg: #faf8fc; --surface: #ffffff; --hover: rgb(105 81 139 / .08); }
+.theme-numbers { --accent: #69518b; --accent-strong: #4f386e; --accent-soft: #ece4f3; --focus: #4f386e; --ink: #423155; --muted: #6e5f7b; --line: #e5ddee; --line-strong: #c9b9d9; --bg: #faf8fc; --surface: #ffffff; --hover: rgb(105 81 139 / .08); }
 .numerology-page { position: relative; max-width: 950px; padding: 25px 0; }
 .numerology-page .section-kicker { color: #806699; }
 .coming-badge { display: inline-block; font-size: 11px; background: #ece4f3; border: 1px solid #ddd0e9; border-radius: 20px; padding: 7px 12px; margin: 20px 0; }
-.numerology-page h1 { font: 56px/1.15 Georgia, serif; letter-spacing: -1px; position: relative; z-index: 1; }
+.numerology-page h1 { font: 56px/1.15 var(--font-serif); letter-spacing: -1px; position: relative; z-index: 1; }
 .numerology-page > p { max-width: 470px; line-height: 1.9; font-size: 14px; margin-top: 25px; color: var(--muted); position: relative; z-index: 1; }
-.number-art { display: flex; justify-content: flex-end; gap: 24px; font: 125px Georgia, serif; color: #b29ac46b; margin: 25px 0; }
+.number-art { display: flex; justify-content: flex-end; gap: 24px; font: 125px var(--font-serif); color: #b29ac46b; margin: 25px 0; }
 .number-art span:nth-child(2) { transform: translateY(-20px); color: #8b6aa8; }
 
 /* ---------- Responsive ---------- */

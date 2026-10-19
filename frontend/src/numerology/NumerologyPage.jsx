@@ -7,6 +7,8 @@ import NumerologyAdvanced from './NumerologyAdvanced';
 import MetricMeaning from './MetricMeaning';
 import { unavailableMetricMessage } from './metricAvailability';
 
+const NUMEROLOGY_PRINT_PAGE = '@media print { @page { size: A4; margin: 14mm; } }';
+
 const LABELS = {
   lifePath: ['Đường đời', 'Từ tổng các chữ số trong ngày sinh.'],
   birthday: ['Ngày sinh', 'Từ số ngày bạn chào đời.'],
@@ -143,6 +145,8 @@ export default function NumerologyPage() {
   const resultInput = request.resultInput;
   const sameResultInput = resultInput && JSON.stringify(resultInput) === JSON.stringify(currentPayload);
   return <div className="numerology-page num-page">
+    {/* @page cannot be scoped by selector; mounting it here keeps the 14mm margin off the Tử Vi chart print (9mm). */}
+    <style>{NUMEROLOGY_PRINT_PAGE}</style>
     <section className="num-hero"><div>
       <div className="section-kicker">KHÔNG GIAN THẦN SỐ HỌC</div><span className="coming-badge">Bản thử nghiệm</span>
       <h1>Những con số.<br /><em>Một góc nhìn về bạn.</em></h1>
