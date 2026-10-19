@@ -10,6 +10,17 @@
   },
   "pageRule": "pageFromLayer = the last printed folio line \"-N-\" at or before the cited line; cross-checked against =====PAGE N===== markers. citedPage = first \"p.N\" in the matrix evidence note.",
   "copyright": "No T1 passage longer than 15 characters is stored. Quotes are represented by sha256 (NFC) only.",
+  "judgementStatus": "AI_JUDGEMENT_NO_HUMAN_REVIEW: every boundaryIssue label, contextNote and gloss/reading (for example the paraphrases of omitted clauses and the reading of slips such as tai/tại) is an AI judgement by Agent C. No human has reviewed any of them. humanReviewRequired marks rows where such review is advised; it is not a review result.",
+  "exactMeaning": "EXACT means the quote is a literal substring of the cited line in the pypdf 6.20.0 text layer (sha256 7f1b3195…). It is not a match against the rendered or printed PDF page; glyph artifacts such as U+0422 in row 54 show that the two can differ.",
+  "boundaryIssueVocabulary": [
+    "NONE",
+    "MINOR_TAIL_OMITTED",
+    "QUALIFIER_OMITTED",
+    "CONDITION_OMITTED",
+    "SEVERITY_OMITTED",
+    "LINE_BREAK_TRUNCATION",
+    "HEADING_ONLY"
+  ],
   "caution": "A text match is not authenticity, corroboration, interpretation, expert approval, runtime authorization or release permission.",
   "summary": {
     "rows": 36,
@@ -21,12 +32,13 @@
     "boundaryIssue": {
       "NONE": 7,
       "QUALIFIER_OMITTED": 5,
-      "MINOR_TAIL_OMITTED": 15,
+      "MINOR_TAIL_OMITTED": 13,
       "CONDITION_OMITTED": 5,
       "LINE_BREAK_TRUNCATION": 3,
+      "SEVERITY_OMITTED": 2,
       "HEADING_ONLY": 1
     },
-    "humanReviewRequired": 6,
+    "humanReviewRequired": 8,
     "nonUniqueQuoteRows": [
       53,
       56
@@ -77,7 +89,7 @@
       },
       "quoteSha256": "73497fcd34083c2d26706ed7b0a9df4a2c0c47bf72cb6157edb155aead1eae23",
       "quoteHashMatches": true,
-      "boundaryIssue": null,
+      "boundaryIssue": "NONE",
       "contextNote": "Whole bullet; neighbours are separate bullets.",
       "humanReviewRequired": false
     },
@@ -179,7 +191,7 @@
       },
       "quoteSha256": "51b1db3e466db4fb939e88e3bc78e9a42669806c033c3006061e8b48c4d255a2",
       "quoteHashMatches": true,
-      "boundaryIssue": null,
+      "boundaryIssue": "NONE",
       "contextNote": "Whole bullet.",
       "humanReviewRequired": false
     },
@@ -247,7 +259,7 @@
       },
       "quoteSha256": "a6069ae55980d23e715e7965fbf03730c59fe6497b0c11b2204ed202b1d6906e",
       "quoteHashMatches": true,
-      "boundaryIssue": null,
+      "boundaryIssue": "NONE",
       "contextNote": "Whole bullet.",
       "humanReviewRequired": false
     },
@@ -315,7 +327,7 @@
       },
       "quoteSha256": "2b188e98317396d0ce9fc6c1d7e54adafb8a76914504a0ced6b576f6b67b4ec9",
       "quoteHashMatches": true,
-      "boundaryIssue": null,
+      "boundaryIssue": "NONE",
       "contextNote": "Whole bullet.",
       "humanReviewRequired": false
     },
@@ -553,7 +565,7 @@
       },
       "quoteSha256": "31833efceda7c0e0cede81d7b014b957af10d6afaa9172413b3a2c84f12ae0cc",
       "quoteHashMatches": true,
-      "boundaryIssue": null,
+      "boundaryIssue": "NONE",
       "contextNote": "Whole first sentence; L4963 adds family prosperity, same polarity.",
       "humanReviewRequired": false
     },
@@ -693,9 +705,9 @@
       },
       "quoteSha256": "dddcae7dcee5b08fd49beb81fbae4c39ec6852aa64660ce20b8e0897c60ea082",
       "quoteHashMatches": true,
-      "boundaryIssue": "MINOR_TAIL_OMITTED",
-      "contextNote": "Omits advice to avoid places with weapons (L6658-6659); same polarity.",
-      "humanReviewRequired": false
+      "boundaryIssue": "SEVERITY_OMITTED",
+      "contextNote": "The quote stops at a comma. The bullet goes on to advise avoiding places with weapons (L6658-6659), then predicts death away from home, with the body temporarily buried until relatives come for it (L6659-6660). That is harsher than the quoted text and the omitted advice.",
+      "humanReviewRequired": true
     },
     {
       "rowId": "thien_di:that_sat#ev8",
@@ -763,9 +775,9 @@
       },
       "quoteSha256": "084be580209963405f9bd45cae80062121d6abbf5ace50cc01b4b97f0b14bf49",
       "quoteHashMatches": true,
-      "boundaryIssue": "MINOR_TAIL_OMITTED",
-      "contextNote": "Mirror of row 55 (Liêm Trinh section); omits advice; same polarity.",
-      "humanReviewRequired": false
+      "boundaryIssue": "SEVERITY_OMITTED",
+      "contextNote": "Mirror of row 55 (Liêm Trinh section). After the advice to avoid weapons, the bullet predicts death away from home, with the body temporarily buried until relatives come (L6522-6523). That is harsher than the quoted text.",
+      "humanReviewRequired": true
     },
     {
       "rowId": "thien_di:liem_trinh#ev5",
@@ -1001,7 +1013,7 @@
       },
       "quoteSha256": "4b15e89c7eff26d45b37011539b6ea8f0dd930a3e19e7752d66c2f807d2ad3ca",
       "quoteHashMatches": true,
-      "boundaryIssue": null,
+      "boundaryIssue": "NONE",
       "contextNote": "Whole bullet; the last text line of PDF page 208 (PAGE 209 marker at L7719).",
       "humanReviewRequired": false
     },
@@ -1171,7 +1183,7 @@
       },
       "quoteSha256": "56b084c331cd1ac8a9317dc2ec1a31f22520438f700359440c9274fd9e5d46ba",
       "quoteHashMatches": true,
-      "boundaryIssue": null,
+      "boundaryIssue": "NONE",
       "contextNote": "Whole bullet; L6870 is a separate bullet.",
       "humanReviewRequired": false
     },

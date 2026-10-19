@@ -4,6 +4,9 @@
     "scope": "T1 rows 1-36 (source-reproducibility-v1/SCRATCH_ROW_INVENTORY.json rows, witness === 'T1', file order)",
     "textLayerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
     "pageModel": "pdf page = last '=====PAGE n=====' marker at or before the line; folio = the '-n-' line inside that page block",
+    "judgementStatus": "boundaryIssue labels, contextNote, meaningFlippedByBoundary and all gloss readings are AI judgements (Agent B); no human has reviewed them.",
+    "exactMeans": "EXACT = literal substring of the cited line in the pypdf 6.20.0 text layer (sha256 7f1b3195...); the rendered PDF page was not inspected.",
+    "quoteSpanMeans": "prefixChars/suffixChars = lengths of the whitespace-stripped cited-line text before/after the quote; quoteChars = quote length.",
     "caution": "A text match against a local copy that matches its pin is not authenticity, corroboration, interpretation, expert approval, runtime authorization or release permission. No T1 passage over 15 characters is stored; contextNote fragments are short tokens."
   },
   "rows": [

@@ -23,7 +23,7 @@
   - Pages 1–3 and 276–277 have no folio. No page has a different folio or more than one folio.
   - The PDF has no `/PageLabels`.
   - Sprint 9 wrote "PDF index 229" for printed page 230. That is the 0-based index, so it agrees with this model.
-- **Rights:** this is a copyrighted modern book (`copyrightNotes`: "Không chép nguyên văn"). The host's right to distribute it is unknown. This folder contains no T1 text: only hashes and line or page numbers.
+- **Rights:** this is a copyrighted modern book (`copyrightNotes`: "Không chép nguyên văn"). The host's right to distribute it is unknown. This folder holds no T1 passage text, only hashes, line and page numbers and bibliographic metadata (title, author, cover statement).
 
 ## Files
 
@@ -68,5 +68,6 @@ The full list is in `T1_ACQUISITION.json` → `limitations`. The main ones:
 - The headers were observed once, from one network location.
 - The source is a third-party host that could change at any time.
 - The retypeset file is not evidence of the 1956 print.
-- The pypdf text layer can differ from the rendered glyphs.
+- The pypdf text layer can differ from the rendered glyphs: it contains 26 Cyrillic look-alike letters (L3949-L9655); per R1 only row 54 has one in its quote. EXACT means a match against the text layer.
+- The server Last-Modified date is not compared with the local PDF metadata, because the served file was not shown to be the same file.
 - If the scratch area is lost, the PDF cannot be recovered without the owner's permission to download it again.

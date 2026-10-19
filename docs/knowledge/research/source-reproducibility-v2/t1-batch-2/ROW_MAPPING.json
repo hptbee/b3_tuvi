@@ -10,6 +10,17 @@
   },
   "pageRule": "pageFromLayer = the last printed folio line \"-N-\" at or before the cited line; cross-checked against =====PAGE N===== markers. citedPage = first \"p.N\" in the matrix evidence note.",
   "copyright": "No T1 passage longer than 15 characters is stored. Quotes are represented by sha256 (NFC) only.",
+  "judgementStatus": "AI_JUDGEMENT_NO_HUMAN_REVIEW: every boundaryIssue label, contextNote and gloss/reading (for example the paraphrases of omitted clauses and the reading of slips such as tai/tại) is an AI judgement by Agent C. No human has reviewed any of them. humanReviewRequired marks rows where such review is advised; it is not a review result.",
+  "exactMeaning": "EXACT means the quote is a literal substring of the cited line in the pypdf 6.20.0 text layer (sha256 7f1b3195…). It is not a match against the rendered or printed PDF page; glyph artifacts such as U+0422 in row 54 show that the two can differ.",
+  "boundaryIssueVocabulary": [
+    "NONE",
+    "MINOR_TAIL_OMITTED",
+    "QUALIFIER_OMITTED",
+    "CONDITION_OMITTED",
+    "SEVERITY_OMITTED",
+    "LINE_BREAK_TRUNCATION",
+    "HEADING_ONLY"
+  ],
   "caution": "A text match is not authenticity, corroboration, interpretation, expert approval, runtime authorization or release permission.",
   "rows": [
     {

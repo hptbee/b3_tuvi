@@ -85,7 +85,7 @@
       "equal": true,
       "meaning": "Necessary but not sufficient for identity; no content hash of the served file was taken."
     },
-    "lastModifiedVsUploadPath": "Last-Modified 2022-11-14 is consistent with the /2022/11/ upload path. It is later than the PDF's internal CreationDate 2014-11-03, i.e. the upload is a re-hosting of an existing file."
+    "lastModifiedNote": "Server Last-Modified 2022-11-14 is consistent with the /2022/11/ upload path. It is NOT compared with the local PDF's internal CreationDate (2014-11-03), because the served file was not shown to equal the local copy."
   },
   "localCopy": {
     "pdf": {
@@ -130,7 +130,7 @@
   "licensingAndRights": {
     "sourcesJsonCopyrightNotes": "Không chép nguyên văn. (do not copy verbatim)",
     "assessment": "Copyrighted modern book (author's work, mid-20th century; retypeset digital file 2014). No license statement for redistribution was observed; only headers were read, the hosting page was not read. The third-party host's right to distribute is unknown.",
-    "repositoryPolicy": "No T1 text in the repository: only hashes, locators and line numbers. This packet contains no T1 text."
+    "repositoryPolicy": "No T1 passage text in the repository: only hashes, locators and line numbers. The only T1-derived strings are bibliographic metadata (title, author pen name, cover statement, PDF metadata fields)."
   },
   "limitations": [
     "Not an independent re-acquisition: the served bytes were not hashed.",
@@ -139,7 +139,9 @@
     "Retypeset InDesign 2014 file; the cover statement 'SÀI GÒN - 1956' does not prove a 1956 print source. Not collated against any printed edition.",
     "Text layer is a pypdf extraction, which can differ from rendered glyphs (Sprint 9 records a U+00FD vs U+1EF5 case on PDF page 230).",
     "Local copies live only in session scratch; if scratch is lost, re-acquisition requires owner permission to download.",
-    "Owner acceptance (authenticated=true) covers the digital file as working text only."
+    "Owner acceptance (authenticated=true) covers the digital file as working text only.",
+    "The text layer contains 26 Cyrillic look-alike letters (U+0400 block; re-counted by Agent A: 26, first L3949, last L9655, no Greek found) that are pypdf extraction artifacts. Per reviewer R1, only T1 row 54 has one inside its quote (not re-checked by Agent A). EXACT matches are matches against the text layer, not against the rendered glyphs."
   ],
-  "containsT1Text": false
+  "containsT1Text": false,
+  "containsT1TextNote": "No passage text; bibliographic metadata only."
 }

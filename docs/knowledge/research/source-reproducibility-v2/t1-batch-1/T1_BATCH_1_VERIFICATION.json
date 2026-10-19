@@ -4,6 +4,9 @@
     "scope": "T1 rows 1-36 (source-reproducibility-v1/SCRATCH_ROW_INVENTORY.json rows, witness === 'T1', file order)",
     "textLayerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
     "pageModel": "pdf page = last '=====PAGE n=====' marker at or before the line; folio = the '-n-' line inside that page block",
+    "judgementStatus": "boundaryIssue labels, contextNote, meaningFlippedByBoundary and all gloss readings are AI judgements (Agent B); no human has reviewed them.",
+    "exactMeans": "EXACT = literal substring of the cited line in the pypdf 6.20.0 text layer (sha256 7f1b3195...); the rendered PDF page was not inspected.",
+    "quoteSpanMeans": "prefixChars/suffixChars = lengths of the whitespace-stripped cited-line text before/after the quote; quoteChars = quote length.",
     "caution": "A text match against a local copy that matches its pin is not authenticity, corroboration, interpretation, expert approval, runtime authorization or release permission. No T1 passage over 15 characters is stored; contextNote fragments are short tokens."
   },
   "summary": {
@@ -11,10 +14,10 @@
       "EXACT": 36
     },
     "boundaryIssue": {
-      "NONE": 26,
+      "NONE": 25,
       "QUALIFIER_IN_NEXT_LINE": 5,
       "SENTENCE_CUT_BEFORE_PREDICATE": 1,
-      "CONDITION_IN_FOLLOWING_LINES": 1,
+      "CONDITION_IN_FOLLOWING_LINES": 2,
       "GLOSS_ACROSS_PAGE_BREAK": 2,
       "CUT_MID_CLAUSE": 1
     },
@@ -24,10 +27,14 @@
       1,
       5,
       10,
+      13,
       16,
       17,
       18,
-      19
+      19,
+      22,
+      24,
+      29
     ]
   },
   "records": [
@@ -68,7 +75,7 @@
       },
       "boundaryIssue": "NONE",
       "meaningFlippedByBoundary": false,
-      "contextNote": "Verse line; L2468-2471 gloss it as persistent-at-first-then-lazy. Source spelling 'lấn' (expected lãn 懶) is in the text layer and the quote alike; gloss confirms the lazy reading.",
+      "contextNote": "Verse line; L2468-2471 gloss it as persistent-at-first-then-lazy. Source spelling 'lấn' (expected lãn; Hán form 懶 is AI interpretation) is in the text layer and the quote alike; gloss confirms the lazy reading.",
       "humanReviewRequired": true
     },
     {
@@ -546,10 +553,10 @@
         "quoteChars": 40,
         "suffixChars": 31
       },
-      "boundaryIssue": "NONE",
+      "boundaryIssue": "CONDITION_IN_FOLLOWING_LINES",
       "meaningFlippedByBoundary": false,
-      "contextNote": "Quote omits the leading '+ ' bullet marker (prefix, not text). Separate bullet from the preceding miếu/vượng-with-bad-stars bullet; following text (L3492-3493) is consistently negative.",
-      "humanReviewRequired": false
+      "contextNote": "Quote omits the leading '+ ' bullet marker. The immediately following bullet (L3494-3496) says hãm at Mão/Dậu turns favourable for Ất and Tân births, so the negative reading is conditional, not uniform.",
+      "humanReviewRequired": true
     },
     {
       "rowId": "menh:that_sat#ev10",
@@ -668,7 +675,7 @@
       },
       "boundaryIssue": "NONE",
       "meaningFlippedByBoundary": false,
-      "contextNote": "Source spellings in verse: 'định nhân' where gloss L2196-2198 says tuổi Đinh; 'phản bội' (expected bối 背). Gloss confirms the Đinh exception reading.",
+      "contextNote": "Source spellings in verse: 'định nhân' where gloss L2196-2198 says tuổi Đinh; 'phản bội' (expected bối; Hán form 背 is AI interpretation). Gloss confirms the Đinh exception reading.",
       "humanReviewRequired": true
     },
     {
@@ -708,7 +715,7 @@
       },
       "boundaryIssue": "GLOSS_ACROSS_PAGE_BREAK",
       "meaningFlippedByBoundary": false,
-      "contextNote": "Verse has 'phải vi giai' (expected phản vi giai 反為佳); gloss L2225-2228 confirms the Đinh 'turns good' reading and continues onto PDF p.65.",
+      "contextNote": "Verse has 'phải vi giai' (expected phản vi giai; Hán form 反為佳 is AI interpretation); gloss L2225-2228 confirms the Đinh 'turns good' reading and continues onto PDF p.65.",
       "humanReviewRequired": true
     },
     {
@@ -748,7 +755,7 @@
       },
       "boundaryIssue": "NONE",
       "meaningFlippedByBoundary": false,
-      "contextNote": "Section 8.5 lists 'Tý, Ngọ', 'Thìn', 'Tý' (again), 'Tuất, Hợi'; Tỵ never appears. T1 treats Tý as hãm elsewhere, so either this line or row 19 likely carries a Tý/Tỵ confusion. Not resolvable from the text layer.",
+      "contextNote": "Section 8.5 lists 'Tý, Ngọ', 'Thìn', 'Tý' (again), 'Tuất, Hợi'; Tỵ never appears. T1 treats Nhật at Tý as hãm elsewhere (L2408), so either this line or row 19 likely carries a Tý/Tỵ confusion. Not resolvable from the text layer.",
       "humanReviewRequired": true
     },
     {
@@ -788,7 +795,7 @@
       },
       "boundaryIssue": "NONE",
       "meaningFlippedByBoundary": false,
-      "contextNote": "Matrix note confirmed: second 'Đơn thủ tại Tý' entry (L5976) after Thìn, reading differs from L5973; Tỵ absent from the section. Pair with row 18 for human reading.",
+      "contextNote": "Matrix note confirmed: second 'Đơn thủ tại Tý' entry (L5976) after Thìn, reading differs from L5973; Tỵ absent from the section. Pair with row 18 for human reading. T1 lists Nhật hãm at Hợi, Tý at L2408.",
       "humanReviewRequired": true
     },
     {
@@ -868,7 +875,7 @@
       },
       "boundaryIssue": "NONE",
       "meaningFlippedByBoundary": false,
-      "contextNote": "Source spelling 'hiến đạt' (expected hiển) reproduced literally. Omitted continuation (L5925-5926) only extends the positive reading.",
+      "contextNote": "L5925 is an ordinary prose bullet (Quan lộc §8.2), not a verse. Source spelling 'hiến đạt' (expected hiển) is reproduced literally. Not flagged for human review: unlike rows 1/16/17 the misspelling sits in modern prose with an unambiguous reading and does not touch a branch, birth-year condition or exception. Omitted continuation (L5925-5926) only extends the positive reading.",
       "humanReviewRequired": false
     },
     {
@@ -908,8 +915,8 @@
       },
       "boundaryIssue": "QUALIFIER_IN_NEXT_LINE",
       "meaningFlippedByBoundary": false,
-      "contextNote": "Quote is cut mid-compound ('buôn' | 'bán.' on L5969). L5969 adds that any office is short-lived before returning to trade; the omission does not flip the trade reading but drops the office caveat.",
-      "humanReviewRequired": false
+      "contextNote": "Quote is cut mid-compound ('buôn' | 'bán.' on L5969). L5969 adds that any office is short-lived before returning to trade; the omission does not flip the trade reading but drops the office caveat. Omitted qualifier is not disclosed in the matrix note (R1 triage rule).",
+      "humanReviewRequired": true
     },
     {
       "rowId": "quan_loc:vu_khuc#ev2",
@@ -988,8 +995,8 @@
       },
       "boundaryIssue": "QUALIFIER_IN_NEXT_LINE",
       "meaningFlippedByBoundary": false,
-      "contextNote": "Omits the rise-and-fall caveat (L5965), a stability caveat on the success reading.",
-      "humanReviewRequired": false
+      "contextNote": "Omits the rise-and-fall caveat (L5965), a stability caveat on the success reading. Omitted qualifier is not disclosed in the matrix note (R1 triage rule).",
+      "humanReviewRequired": true
     },
     {
       "rowId": "quan_loc:tham_lang#ev0",
@@ -1188,8 +1195,8 @@
       },
       "boundaryIssue": "QUALIFIER_IN_NEXT_LINE",
       "meaningFlippedByBoundary": false,
-      "contextNote": "Omits the 'less brilliant than above' qualifier (L6109-6110) and the obstacles sentence: the reading is weaker than Dần/Thân in T1.",
-      "humanReviewRequired": false
+      "contextNote": "Omits the 'less brilliant than above' qualifier (L6109-6110) and the obstacles sentence: the reading is weaker than Dần/Thân in T1. Omitted qualifier is not disclosed in the matrix note (R1 triage rule).",
+      "humanReviewRequired": true
     },
     {
       "rowId": "quan_loc:that_sat#ev2",
