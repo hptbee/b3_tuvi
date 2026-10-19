@@ -1019,13 +1019,13 @@
       "status": {
         "RESEARCH_COMPLETE": true,
         "SOURCE_VERIFIED": false,
-        "HUMAN_REVIEW_REQUIRED": false,
+        "HUMAN_REVIEW_REQUIRED": true,
         "ENGINEERING_READY": false,
         "RUNTIME_CHANGE_AUTHORIZED": "NO",
         "PUBLIC_RELEASE_ALLOWED": "NO"
       },
       "blockers": [
-        "Agent B: 空亡 identity"
+        "HW-dependency Agent B: 空亡 identity"
       ]
     },
     {
@@ -1463,7 +1463,7 @@
         }
       ],
       "knobs": [
-        "relation of 加 (同宮 vs 會)"
+        "relation of 加 (同宮 vs 會) - open"
       ],
       "exclusions": [
         "Implement as the QUANSHU_QING_W2 profile only; T1 rows are probably derived and add no independent weight.",
@@ -1476,7 +1476,7 @@
         "RESEARCH_COMPLETE": true,
         "SOURCE_VERIFIED": false,
         "HUMAN_REVIEW_REQUIRED": false,
-        "ENGINEERING_READY": true,
+        "ENGINEERING_READY": false,
         "RUNTIME_CHANGE_AUTHORIZED": "NO",
         "PUBLIC_RELEASE_ALLOWED": "NO"
       },

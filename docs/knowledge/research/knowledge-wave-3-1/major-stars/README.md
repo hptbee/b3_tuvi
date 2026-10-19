@@ -1,6 +1,6 @@
 # Wave 3.1 - Agent A: major-star semantic depth
 
-**Checkpoint: CP2 (fix round after critique_A), complete.** This packet follows `../integration/BASELINE_AND_CONTRACT.md`. It changes no canonical record and no runtime file, and it ran no git command. The canonical `comparedCellsIncludingDisputed` stays 41; this packet counts `packetComparedCells` separately.
+**Checkpoint: CP4 (audit fix round), complete.** This packet follows `../integration/BASELINE_AND_CONTRACT.md`. It changes no canonical record and no runtime file, and it ran no git command. The canonical `comparedCellsIncludingDisputed` stays 41; this packet counts `packetComparedCells` separately.
 
 | File | Content |
 | --- | --- |
@@ -11,14 +11,24 @@
 | [CODEX_PROPOSALS.md](CODEX_PROPOSALS.md) | CX31-A-01 … 06 |
 | [SELF_CRITIQUE.md](SELF_CRITIQUE.md) | the checks run, the CP2 response to each critique finding, the weak points, and the structural derivation |
 
+## Source availability
+
+111 of the 252 quote rows (all unique) cite files that exist only in the session scratch area, not in the repo. Wave 3 handled the same situation the same way (`knowledge-wave-3/supporting/README.md:17`). These files are:
+
+- WS1, the Wikisource Qing 卷一 (`w2src/ws1/紫微斗數全書_卷一.txt`);
+- WS3, the Wikisource Qing 卷三 (`w2src/ws1/紫微斗數全書_卷三.txt`);
+- T1, the Tân Biên 1956 pypdf text layer (`vn/tb/tb_pypdf.txt`).
+
+Those rows cannot be reproduced from the repo alone. The other quote rows can: W2, IZ3, the wave-2 W1 transcriptions and `backend/src/data/meanings/legacy-stars.v1.json` are all in the repo.
+
 ## Counts (from counts.mjs)
 
 - Cells investigated: **28** of the 126 under-compared cells.
 - `packetComparedCells` by result: **AGREE 4**, **CONDITIONAL 16**, **CONFLICT 8**, **GENERIC_ONLY 0**, **NO_SOURCE 0**. None of the 4 AGREE cells has independent corroboration.
-- Status labels, cells: RESEARCH_COMPLETE 28, SOURCE_VERIFIED 0, HUMAN_REVIEW_REQUIRED 18, ENGINEERING_READY 1, RUNTIME_CHANGE_AUTHORIZED 0, PUBLIC_RELEASE_ALLOWED 0.
-- Status labels, specs: 26 specs, of which 18 are HUMAN_REVIEW_REQUIRED and 1 is ENGINEERING_READY (CIS-A-25, W2 profile only).
+- Status labels, cells: RESEARCH_COMPLETE 28, SOURCE_VERIFIED 0, HUMAN_REVIEW_REQUIRED 19, ENGINEERING_READY 0, RUNTIME_CHANGE_AUTHORIZED 0, PUBLIC_RELEASE_ALLOWED 0.
+- Status labels, specs: 26 specs, of which 19 are HUMAN_REVIEW_REQUIRED and none is ENGINEERING_READY. CIS-A-25 was withdrawn in CP4 because its 加 (同宮 vs 會) knob is still open.
 - Brightness-dependent cells: 19.
-- Evidence rows: 75 exact Qing-family quotes, 48 AI-only W1 rows, 14 T1 quoted verses, 58 T1-authored rows.
+- Evidence rows: 196 (76 exact Qing-family quotes, 48 AI-only W1 rows, 14 T1 quoted verses, 58 T1-authored rows). Counting the 28 governing and 28 legacy quotes, there are 252 quote rows and 240 unique quotes (path + line + text).
 
 ## Selection
 
@@ -34,7 +44,7 @@ Every cell has a W2 governing passage that had no comparison before. Mệnh and 
 
 1. **The referent of 陷 is unresolved inside the 全書 (revised in CP2).** For 七殺 (WS3:511 无陷) and 武曲 (WS3:437 无失陷), the grade rows give no 陷. But W2 has its own 落閑 list (W2:58 七殺 辰亥; W2:60 武曲 申), and other passages use 陷 for 七殺 (W2:349, WS1:342, WS3:515 note, IZ3:99). So the W2 陷地 verses are **held**, not inert. T1 (= runtime) grades target different branches (七殺 卯酉辰戌; 武曲 巳亥). 辰 is contradictory inside W2 itself (W2:58 閑宮, W2:349 陷地, W2:352 入廟).
 2. **The 全書 layers differ in the modifiers required for a fatal 遷移 reading of 廉殺.** The W2 palace layer needs 羊陀 + 三方兇殺 (W2:693); otherwise it reads 廉殺 as 在外生財 / 廣招財 (W2:700, 693). The 同位垣 verse needs only 廉 破 殺 會 遷移 (IZ3:419; E:66 AI), and the 七殺 Q&A needs 囚耗 會 (WS1:342). 殺破狼 always form one 三合, so if 會 includes 三方, the verse condition is met even without 羊陀. T1 is adverse without a modifier.
-3. **天同戌 + 丁.** Ming 卷五 (AI) and T1 read 化忌, and the Qing copies read 為反背. A 丁 year stem makes 天同 化權, so 化忌 has no 丁 year-stem referent. It could still come from 庚 or from decadal or annual stems.
+3. **天同戌 + 丁.** Ming 卷五 (AI) and T1 read 化忌. The Qing family has both readings: 為反背 in 卷三 (WS3:360, IZ3:305) and 天同在戌化忌，丁生人遇吉 in the W2 化忌 prose (W2:546). A 丁 year stem makes 天同 化權, so 化忌 has no 丁 year-stem referent. It could still come from 庚 or from decadal or annual stems.
 4. **Text conflicts with T1 in 官祿/財帛.** Examples: 七殺 不宜文人 vs văn võ; 紫微貪狼 權貴 vs bình thường. 武貪 貪汙之官 vs commerce wealth was downgraded to a divergence on different axes.
 5. **Agreement without independence.** In 武曲 Tài Bạch and in 廉貞/貪狼 Phu Thê, the T1 co-host lists match W2 item by item. This looks derived from a 全書 palace text, so all 4 AGREE cells are marked independentCorroboration = false.
 6. **Edition variants (AI).** 破軍 陷 寅申 vs 卯酉; 天相廉貞擎羊 夾 vs 来; the note 文曲 vs 文昌; a Ming 卷五 palace tail that is absent from the Qing copies read.

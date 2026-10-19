@@ -407,6 +407,7 @@ Governing context: W2:201 「與天梁左右嘉會丙生人於巳亥酉宮安命
 | W1 | AI_ONLY_W1 | W1 D:86 (冊2 f48R c4, AI) | (廟)卯巳亥 (旺)子申 (陷)丑未酉午 | VARIANT | Ming 卷五 (AI): 酉 陷 |
 | W1 | AI_ONLY_W1 | W1 D:90 (冊2 f48R c8, AI) | 天同戌宮化忌丁人命遇反為佳 | VARIANT | Ming 卷五 (AI): 化忌 |
 | WS3 | EXACT_QUOTE | WS3:360 | 天同戌宫为反背丁人命遇反为佳 | VARIANT | Qing 卷三: 为反背 |
+| W2 | EXACT_QUOTE | W2:546 | 然天同在戌化忌，丁生人遇吉 | VARIANT | Qing W2 化忌 star prose: the Qing family also has the 化忌 reading |
 | W1 | AI_ONLY_W1 | W1 G:128 (冊1 f50L c4, AI) | 天同戌宮為反背丁人化吉主大貴 | CONTEXT | 骨髓賦 (Ming AI) = WS1:597 |
 | T1 | T1_QUOTED_VERSE | T1:2195 | Thiên Đồng, Tuất cung vi phản bội, định nhân hóa cát, chủ đại qúy | AGREE | T1 p.64 = 骨髓賦 wording |
 | T1 | T1_QUOTED_VERSE | T1:2224 | Thiên Đồng Tuất cung Hóa Kỵ, Đinh nhân Mệnh ngộ phải vi giai | VARIANT | T1 p.64 = the 化忌 wording of Ming D:90 |
@@ -414,7 +415,7 @@ Governing context: W2:201 「與天梁左右嘉會丙生人於巳亥酉宮安命
 **DIRECT_SOURCE_STATEMENT**
 
 - W2:201: 天同 with 天梁左右 嘉會, 丙 year, Mệnh at 巳亥酉 → 財官雙美; 午 陷.
-- The 戌 + 丁 verse reads 化忌 in Ming 卷五 (AI) and T1 L2224, but 為反背 in Qing 卷三 (WS3:360, IZ3:305).
+- The 戌 + 丁 verse reads 化忌 in Ming 卷五 (AI) and T1 L2224, and 為反背 in Qing 卷三 (WS3:360, IZ3:305); the Qing family also has 天同在戌化忌 丁生人遇吉 in the 化忌 prose (W2:546), so both readings are in the Qing family.
 
 **AI_INTERPRETATION** (researcher inference)
 
@@ -425,7 +426,7 @@ Conditions: *brightness*: 酉: 平和 (Qing) vs 陷 (Ming AI) vs hãm (T1); 午 
 
 Exceptions / phá cách: 戌 + 丁 (variant wording); 女命 巳亥 雖美而淫 (W2:201) - historical gendered claim, not for rendering.
 
-Profiles: Ming 化忌 wording; 酉 陷 (AI); Qing 為反背; 酉 平和; T1 both wordings (p.64); hãm 午酉辰戌丑未; modern not examined.
+Profiles: Ming 化忌 wording; 酉 陷 (AI); Qing 為反背 (卷三) and 化忌 (W2:546); 酉 平和; T1 both wordings (p.64); hãm 午酉辰戌丑未; modern not examined.
 
 Conflicts: 化忌 vs 為反背; 酉 grade.
 
@@ -536,7 +537,7 @@ Governing context: W2:741 「貪狼同為貪汙之官，破軍同軍旅內出身
 - 貪狼同: W2 gives a moral judgement on office (貪汙之官); T1 gives commercial wealth and a short-lived title. The two readings are on different axes (conduct in office vs income), so they are recorded as a divergence, not as opposite polarity.
 - W2:742 陷宮: no branch in the 全書 grade rows; 閑宮 申 (W2:60) is a 全書-internal candidate; T1 hãm 巳亥. Held.
 
-Conditions: *brightness*: 入廟 (W2:741); 陷宮 inert in 全書, 巳亥 in T1; *coLocatedMajors*: 貪狼, 破軍, 七殺 (W2:741-742); *supportingModifiers*: 昌曲左右 同宮; 科權祿 會 (W2:741); *adverseCombinations*: 陀鈴劫忌 (W2:742); *tamPhuongTuChinh*: 會 scope unspecified; *xungChieu*: not stated; *giap*: not stated.
+Conditions: *brightness*: 入廟 (W2:741); 陷宮 held in 全書 (grade rows none; 閑宮 申, W2:60), 巳亥 in T1; *coLocatedMajors*: 貪狼, 破軍, 七殺 (W2:741-742); *supportingModifiers*: 昌曲左右 同宮; 科權祿 會 (W2:741); *adverseCombinations*: 陀鈴劫忌 (W2:742); *tamPhuongTuChinh*: 會 scope unspecified; *xungChieu*: not stated; *giap*: not stated.
 
 Exceptions / phá cách: 常人發福 (W2:741): non-official reading.
 
@@ -690,7 +691,7 @@ Profiles: Ming E:17, H:59 (AI); Qing W2; IZ3; WS1:352; T1 p.191; modern not exam
 
 Legacy (legacy-stars.v1.json:106) 「Chủ đứng đầu về tài lộc, kiếm tiền giỏi, nhiều nguồn thu nhập」 → **LEGACY_FLATTENS_CONDITIONS**: matches W2:638 豐足 only; drops 破軍/空亡/羊陀火鈴 conditions.
 
-Status: RESEARCH_COMPLETE=yes, SOURCE_VERIFIED=no, HUMAN_REVIEW_REQUIRED=no, ENGINEERING_READY=no, RUNTIME_CHANGE_AUTHORIZED=NO, PUBLIC_RELEASE_ALLOWED=NO. Formations: combo_12. Unknowns: 空亡 identity (Agent B).
+Status: RESEARCH_COMPLETE=yes, SOURCE_VERIFIED=no, HUMAN_REVIEW_REQUIRED=yes, ENGINEERING_READY=no, RUNTIME_CHANGE_AUTHORIZED=NO, PUBLIC_RELEASE_ALLOWED=NO. Formations: combo_12. Unknowns: 空亡 identity (Agent B).
 
 ## tai_bach:thai_am (KRB10-TB-AM) - CONDITIONAL
 
@@ -833,7 +834,7 @@ Status: RESEARCH_COMPLETE=yes, SOURCE_VERIFIED=no, HUMAN_REVIEW_REQUIRED=yes, EN
 
 ## phuc_duc:that_sat (KRB15-PD-SAT) - CONDITIONAL
 
-Selected because: governing passage W2:803-804 with no comparison; Ming-only palace tail verse; an inert 陷地 clause.
+Selected because: governing passage W2:803-804 with no comparison; Ming-only palace tail verse; a held 陷地 clause (referent unresolved).
 
 Governing context: W2:803 「七殺入廟享福，陷地加羊陀火鈴勞心費力」 (Qing family, iztro pin).
 
@@ -977,7 +978,7 @@ Profiles: Ming no palace witness read; Qing W2:583; T1 p.208-209; modern not exa
 
 Legacy (legacy-stars.v1.json:146) 「Liêm Trinh thuộc Hỏa, chủ về mưu lược, đào hoa, kiện tụng.」 → **LEGACY_DEFAULT_ONLY**: no Phu Thê key.
 
-Status: RESEARCH_COMPLETE=yes, SOURCE_VERIFIED=no, HUMAN_REVIEW_REQUIRED=no, ENGINEERING_READY=yes, RUNTIME_CHANGE_AUTHORIZED=NO, PUBLIC_RELEASE_ALLOWED=NO. Unknowns: 加 relation for 羊陀火鈴.
+Status: RESEARCH_COMPLETE=yes, SOURCE_VERIFIED=no, HUMAN_REVIEW_REQUIRED=no, ENGINEERING_READY=no, RUNTIME_CHANGE_AUTHORIZED=NO, PUBLIC_RELEASE_ALLOWED=NO. Unknowns: 加 relation for 羊陀火鈴.
 
 ## phu_the:tham_lang (KRB27-PHU-THE-THAM-LANG) - AGREE
 

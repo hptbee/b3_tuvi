@@ -1798,6 +1798,18 @@
           "note": "Qing 卷三: 为反背"
         },
         {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 546,
+          "locator": "W2:546",
+          "exactQuote": "然天同在戌化忌，丁生人遇吉",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "VARIANT",
+          "note": "Qing W2 化忌 star prose: the Qing family also has the 化忌 reading"
+        },
+        {
           "witness": "W1",
           "family": "MING_PRINT_W1",
           "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
@@ -1837,7 +1849,7 @@
       "semanticInterpretation": {
         "DIRECT_SOURCE_STATEMENT": [
           "W2:201: 天同 with 天梁左右 嘉會, 丙 year, Mệnh at 巳亥酉 → 財官雙美; 午 陷.",
-          "The 戌 + 丁 verse reads 化忌 in Ming 卷五 (AI) and T1 L2224, but 為反背 in Qing 卷三 (WS3:360, IZ3:305)."
+          "The 戌 + 丁 verse reads 化忌 in Ming 卷五 (AI) and T1 L2224, and 為反背 in Qing 卷三 (WS3:360, IZ3:305); the Qing family also has 天同在戌化忌 丁生人遇吉 in the 化忌 prose (W2:546), so both readings are in the Qing family."
         ],
         "AI_INTERPRETATION": [
           "Under every Tứ Hóa table read (wave-3 TU_HOA_VARIANT_MATRIX.md:52-55), 丁 makes 天同 化權 and 巨門 化忌, so the 化忌 wording has no 丁 year-stem referent. 天同 化忌 can still arise natally for 庚 in the Qing table, and from decadal or annual stems, and T1 L2225-2227 reads it as Đồng and Kỵ in one palace for a Đinh native; so the wording is not impossible, only not explained by the 丁 year stem. 為反背 needs no such reading. T1 carrying the 化忌 wording is a second attestation of that wording, not an independent text.",
@@ -1859,7 +1871,7 @@
       ],
       "schoolProfile": {
         "ming": "化忌 wording; 酉 陷 (AI)",
-        "qing": "為反背; 酉 平和",
+        "qing": "為反背 (卷三) and 化忌 (W2:546); 酉 平和",
         "t1": "both wordings (p.64); hãm 午酉辰戌丑未",
         "modern": "not examined"
       },
@@ -2378,7 +2390,7 @@
         ]
       },
       "requiredConditions": {
-        "brightness": "入廟 (W2:741); 陷宮 inert in 全書, 巳亥 in T1",
+        "brightness": "入廟 (W2:741); 陷宮 held in 全書 (grade rows none; 閑宮 申, W2:60), 巳亥 in T1",
         "coLocatedMajors": "貪狼, 破軍, 七殺 (W2:741-742)",
         "supportingModifiers": "昌曲左右 同宮; 科權祿 會 (W2:741)",
         "adverseCombinations": "陀鈴劫忌 (W2:742)",
@@ -3082,7 +3094,7 @@
       "statusLabels": {
         "RESEARCH_COMPLETE": true,
         "SOURCE_VERIFIED": false,
-        "HUMAN_REVIEW_REQUIRED": false,
+        "HUMAN_REVIEW_REQUIRED": true,
         "ENGINEERING_READY": false,
         "RUNTIME_CHANGE_AUTHORIZED": "NO",
         "PUBLIC_RELEASE_ALLOWED": "NO"
@@ -3705,7 +3717,7 @@
       "selectionReasons": [
         "governing passage W2:803-804 with no comparison",
         "Ming-only palace tail verse",
-        "an inert 陷地 clause"
+        "a held 陷地 clause (referent unresolved)"
       ],
       "governingContext": {
         "witness": "W2",
@@ -4401,7 +4413,7 @@
         "RESEARCH_COMPLETE": true,
         "SOURCE_VERIFIED": false,
         "HUMAN_REVIEW_REQUIRED": false,
-        "ENGINEERING_READY": true,
+        "ENGINEERING_READY": false,
         "RUNTIME_CHANGE_AUTHORIZED": "NO",
         "PUBLIC_RELEASE_ALLOWED": "NO"
       },

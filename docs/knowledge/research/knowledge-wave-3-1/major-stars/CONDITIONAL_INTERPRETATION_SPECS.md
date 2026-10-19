@@ -6,7 +6,7 @@ Every spec is a **PROPOSAL** scoped to named profiles. None authorizes a runtime
 
 Profiles: QUANSHU_QING (Qing family where W2 and WS3 do not differ), QUANSHU_QING_W2 (W2 tables), QUANSHU_QING_WS3 (卷三 tables), QUANSHU_MING_W1_AI (Ming print, AI), ALL_QUANSHU (both editions), QUANSHU_TONGYUAN_VERSE (論諸星同位垣 verse layer: Ming 卷五 / Qing 卷三), QUANSHU_QING_PALACE (W2 palace text), QUANSHU_QING_QA (諸星問答), T1. "X+T1" means both say the same.
 
-ENGINEERING_READY: CIS-A-25 (1 of 26). The rule is in the JSON meta.
+ENGINEERING_READY:  (0 of 26). The rule is in the JSON meta.
 
 ## CIS-A-01 - 七殺 Mệnh: the 陷地 verse and the 朝斗 branch (menh:that_sat)
 
@@ -266,7 +266,7 @@ Knobs: 空亡 identity per clause (Agent B; wave-3 PROFILE_COMPATIBILITY knobs 9
 
 Exclusions: Text claims stay historical; no personalised outcome, health, gender or moral statement is rendered from them.
 
-Status: HUMAN_REVIEW_REQUIRED=no, ENGINEERING_READY=no, RUNTIME_CHANGE_AUTHORIZED=NO, PUBLIC_RELEASE_ALLOWED=NO. Blockers: Agent B: 空亡 identity.
+Status: HUMAN_REVIEW_REQUIRED=yes, ENGINEERING_READY=no, RUNTIME_CHANGE_AUTHORIZED=NO, PUBLIC_RELEASE_ALLOWED=NO. Blockers: HW-dependency Agent B: 空亡 identity.
 
 ## CIS-A-18 - 太陰 Tài Bạch (tai_bach:thai_am)
 
@@ -383,11 +383,11 @@ Status: HUMAN_REVIEW_REQUIRED=yes, ENGINEERING_READY=no, RUNTIME_CHANGE_AUTHORIZ
 | QUANSHU_QING+T1 | 廉貞 + 天府 同 | 諧老, strong temperaments | + | W2:583; T1 L7715 |
 | QUANSHU_QING | + 羊陀火鈴 (加) | 生離 | - | W2:583 |
 
-Knobs: relation of 加 (同宮 vs 會).
+Knobs: relation of 加 (同宮 vs 會) - open.
 
 Exclusions: Implement as the QUANSHU_QING_W2 profile only; T1 rows are probably derived and add no independent weight. Do not import 天相化廉貞之惡 (W2:219, 312) as a Phu Thê rule; T1 reads Tướng đồng cung adversely (T1 L7718). Text claims stay historical; no personalised outcome, health, gender or moral statement is rendered from them.
 
-Status: HUMAN_REVIEW_REQUIRED=no, ENGINEERING_READY=yes, RUNTIME_CHANGE_AUTHORIZED=NO, PUBLIC_RELEASE_ALLOWED=NO.
+Status: HUMAN_REVIEW_REQUIRED=no, ENGINEERING_READY=no, RUNTIME_CHANGE_AUTHORIZED=NO, PUBLIC_RELEASE_ALLOWED=NO.
 
 ## CIS-A-26 - 貪狼 Phu Thê (phu_the:tham_lang)
 
