@@ -25,7 +25,7 @@ The Lead wrote this summary of the reviewer's final report. Every finding went b
 - **V1-05:** ESC-A1-01 now cites the non-AI Qing witness WS2 L185-189 and corrects the table to 7 entries, not 8.
 - **V1-06:** E-A5-03 now states that K:67 is a transcriber note.
 - **V1-07:** A8's README now distinguishes what is firm from the committed span from what is not.
-- **V1-08:** A6's section naming is corrected; the 女命骨髓賦 poem closes at L637.
+- **V1-08:** A6's section naming is corrected; the 女命 poem closes at L637.
 - **V1-09:** TXV-03 cites T1 L4315 and L7318, with confidence split between placement and binding.
 - **V1-10:** E-A9-01 cites WS3 L96 as the Qing witness and IZ3 as a dependent copy.
 - **V1-11:** A6 no longer calls the two 卷一 statements "independent".
