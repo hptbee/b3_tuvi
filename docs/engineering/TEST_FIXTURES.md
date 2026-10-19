@@ -91,6 +91,9 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 
 Dữ liệu dựng trong test, database tạm, hoặc lỗi giả. Không dùng cho luận giải người dùng.
 
+- `conditionalFoundation.test.mjs`: synthetic chart/condition grammar and security mutations; canonical identities, bounded logic, missing facts and explicit profile selection do not establish historical source correctness.
+- `conditionalFoundation.integration.test.mjs`: synthetic trust/forgery boundaries plus current frozen research release-denial regressions and three reachable engine-chart identity observations; no new formula, source approval or expert-verified golden case.
+
 - `knowledgeProjection.test.mjs`: synthetic fixture research repositories (`fixtures/knowledgeProjectionRepo.mjs`) with a hand-written expected transformation; duplicate/unknown-source/schema/path-traversal/missing-file/untrusted-hash/index-mismatch rejection, profile separation, additive batches and deliberate permission-escalation attempts.
 - `knowledgeProjectCli.integration.test.mjs`: projection CLI against a synthetic repository; atomic publish, drift detection, and failed or corrupted builds leaving the previous artifact unchanged.
 - `sqlite.test.mjs`

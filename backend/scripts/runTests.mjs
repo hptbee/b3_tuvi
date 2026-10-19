@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export const unitTests = [
+    'test/conditionalFoundation.test.mjs',
     'test/legacyMeaningContent.test.mjs',
     'test/meaningV2.test.mjs',
     'test/knowledgeProjection.test.mjs',
@@ -79,6 +80,7 @@ export const unitTests = [
 ];
 
 export const integrationTests = [
+    'test/conditionalFoundation.integration.test.mjs',
     'test/sourcePalaceFoundationalApi.test.mjs',
     'test/sourcePalaceFamilyApi.test.mjs',
     'test/structuredAnalysisContract.integration.test.mjs',
