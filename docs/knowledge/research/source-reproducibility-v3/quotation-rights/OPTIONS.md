@@ -9,14 +9,15 @@ All figures come from `QUOTATION_INVENTORY.json`, and `counts.mjs` reproduces th
 | | T1 (Tân Biên) | V1 (Vũ Tài Lục) | H1 (Hàm Số web excerpt) | All |
 | --- | --- | --- | --- | --- |
 | Itemised occurrences | 988 | 849 | 145 | 1,982 |
-| Distinct texts | 585 | 446 | 86 | 1,111 |
+| Distinct texts (by coreSha256) | 585 | 446 | 86 | 1,111 |
+| Distinct texts (by exact NFC sha256) | 658 | 484 | 92 | 1,229 |
 | NFC code points, summed over occurrences | 41,076 | 31,622 | 5,407 | 78,105 |
 | Words, summed over occurrences | 8,702 | 6,931 | 1,175 | 16,808 |
 | Distinct source text reproduced (core characters) | 18,855 of 347,955 (5.42%) | 11,752 of 272,566 (4.31%) | 2,438 of 192,084 (1.27%) | |
 | …of which prose or verse (not term lists, not shared formula wording) | 14,297 (4.11%) | 9,150 (3.36%) | 841 (0.44%) | |
 | Occurrences over 15 NFC code points | 966 | 830 | 132 | 1,928 |
 
-The occurrences sit in 254 files across 53 packets of `docs/knowledge/research/`, excluding this wave. "Core characters" means letters and digits only. The H1 share is a share of the scratch web-excerpt page, not of the whole book.
+The occurrences sit in 254 files across 53 packets of `docs/knowledge/research/`, excluding this wave. "Core characters" means letters and digits only. "Distinct" counts by `coreSha256`, the hash of the letters and digits, lower-cased. Counted by exact NFC `sha256` instead, there are 1,229 distinct texts (T1 658, V1 484, H1 92). v2's 48 is a count by NFC sha256; on that subset both counts give 48. The H1 share is a share of the scratch web-excerpt page, not of the whole book.
 
 **What the text is used for** (rule-based AI classification, not human review):
 
@@ -78,7 +79,7 @@ The four options are not exclusive. For example, the owner could combine (d) for
 
 - **Files affected:** none of the 254 change. One possible step is an addendum, a new versioned packet, that records each source's attribution and the research purpose per `QR-` ID.
 - **Facts for the decision:**
-  - The text is already public in the repository's history.
+  - The text is already in Git history and merged PRs.
   - 1,340 occurrences are attributed in place, either structurally or nearby.
   - 399 name no source in their file. Most of these are term lists, relays and code literals.
   - The purposes are research: locator evidence, wording comparison, analysis.
@@ -108,7 +109,10 @@ The four options are not exclusive. For example, the owner could combine (d) for
 - **What it would take** (from the scripts/research README contract, read-only here):
   1. **C-1, the addendum packet.** A new versioned packet at the research root with README, `validate*.mjs` and `*.test.mjs`, frozen with `freeze-research.mjs`. For each replaced occurrence it records the `QR-` ID, file, path, range, sha256 and the source locator.
   2. **C-2, the rewrites.** Rewrite each affected frozen file. Each needs a `frozenOverrides` entry `{sha256, reason, authorizedBy}`, plus one `policyChanges` entry for the key `frozenOverrides`. D2 means the owner must explicitly authorise non-Markdown evidence edits (README:62, "Separate authorization first").
-  3. **C-3, the locator precision.** The inventory gives the scratch line and PDF page of each match's first window. A hash-only replacement that later agents can re-verify against the re-acquired PDF (Agent D, `t1-acquisition`) also needs the exact character offsets in the source line. v1 rows record the line only.
+  3. **C-3, the locator precision.** `sourceLocator` gives the scratch line and PDF page.
+     - For 1,539 occurrences the whole text occurs exactly in the source (`contiguousInSource: true`), and the line is the first exact match. In 256 of these the text occurs more than once (`exactMatchesInSource` > 1), so the line is only the first of several candidates.
+     - For 441 occurrences (`contiguousInSource: false`, basis `FIRST_OCCURRENCE_OF_FIRST_MATCHED_WINDOW`) the text is not one contiguous source passage. For 2 more there is no locator. In both cases the line is only a lead.
+     - A hash-only replacement that later agents can re-verify against the re-acquired PDF (Agent D, `t1-acquisition`) also needs the exact character offsets in the source line. v1 rows record the line only.
   4. **C-4, the placeholders.** Use a non-empty placeholder string, for example `"[withheld: QR-… sha256:…]"`, not `null`, so that D4 and D5 still pass.
   5. **C-5, the downstream fixes.** Owner or engineering work outside this research scope: D3 (backend projection trust ignores overrides), D6 (backend test binding), and D7/D8 (frozen v1/v2 recounts that would report the change).
 - **Scopes and size:**

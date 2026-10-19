@@ -29,7 +29,11 @@ This directory reviews where T1, V1 and H1 text is quoted in the committed resea
   - `RELAY_OF_ITEMISED_TEXT`: a further exact copy of an itemised text.
 - **Lengths:** `nfcCodePoints`, `coreChars` (letters and digits only), `words`.
 - **Hashes:** `sha256` of the NFC occurrence and `coreSha256`. `matchedCoreCharsInSource` and `shareOfSourceCore` give the amount.
-- **`sourceLocator`:** scratch line and PDF page of the first matched window, and whether the match is contiguous in the source.
+- **`sourceLocator`:**
+  - `contiguousInSource` is true when the whole occurrence core occurs exactly in the source core, found by exact search: 1,539 occurrences. 441 are false and 2 have no locator.
+  - `exactMatchesInSource` counts the exact matches. It is above 1 for 256 occurrences.
+  - `scratchLine` and `pdfPage` give the first exact match (`basis: FIRST_EXACT_MATCH_OF_WHOLE_CORE`). With no exact match, they give the first source occurrence of the first matched window (`FIRST_OCCURRENCE_OF_FIRST_MATCHED_WINDOW`), which is a lead only.
+  - No character offsets are recorded.
 - **Rule-based assessments** (AI, not human review):
   - `purpose`: LOCATOR_EVIDENCE, COMPARISON, ANALYSIS, PROJECT_WORDING, IDENTITY_LABEL, TEXT_FILE_CONTENT or CODE_OR_TEST_LITERAL;
   - `textKind`: PROSE_OR_VERSE, SHARED_WITH_OTHER_SOURCE or TERM_OR_NAME_SEQUENCE;
@@ -52,6 +56,8 @@ This directory reviews where T1, V1 and H1 text is quoted in the committed resea
 | V1 | 849 | 446 | 31,622 | 6,931 | 11,752 / 272,566 (4.31%) | 9,150 (3.36%) |
 | H1 | 145 | 86 | 5,407 | 1,175 | 2,438 / 192,084 (1.27%, of the web excerpt) | 841 (0.44%) |
 | **All** | **1,982** | **1,111** | **78,105** | **16,808** | | |
+
+"Distinct" counts by `coreSha256`, the hash of the letters and digits, lower-cased. Counted by exact NFC `sha256` instead, there are 1,229 distinct texts (T1 658, V1 484, H1 92). v2's 48 is a count by NFC sha256; on that subset both counts give 48. Both counts are in `totals`, and `distinctTextsExactNfc` is in each aggregate.
 
 **Largest packets** (by core characters summed over occurrences):
 
@@ -121,7 +127,7 @@ v2 reported 55 T1/V1 `excerpt` occurrences in the frozen `knowledge-wave-3/suppo
 
 The Markdown difference breaks down as SUPPORTING_STAR_SEMANTICS.md 57, PROFILE_COMPATIBILITY.md 12, BRIGHTNESS_PROVENANCE.md 10 and TU_HOA_VARIANT_MATRIX.md 1. v2 does not record its exact counting rule, so I could not find the cause of the difference.
 
-**OD-01 understates the issue.** It covers 55 of the 1,982 occurrences. The same kind of text is also quoted in Wave 2, the full-knowledge audit, Wave 3.1, evidence-integration, vietnamese-source-verification, sprint 9c and many batch packets.
+**OD-01 scope:** 55 of the 1,982 occurrences. The same kind of text is also quoted in Wave 2, the full-knowledge audit, Wave 3.1, evidence-integration, vietnamese-source-verification, sprint 9c and many batch packets.
 
 ## What the repository already says about T1/V1/H1 use
 
@@ -178,7 +184,9 @@ I ran one awareness scan with the raw detector: runs of 20 or more core characte
 5. **Leak check.** No itemised text, as a 16-code-point window or a 20-core window, may appear in this directory. Source titles and author names are blanked first.
 6. **Full re-detection,** with `B3_SCRATCH=<session scratch root>`. It checks the three text-layer hashes, re-runs the detector over the whole research tree, and requires the stored inventory (header aggregates and all rows) to equal the fresh result.
 
-Without the scratch text layers, short runs below the threshold cannot be re-derived. Checks 1 to 5 still run.
+Check 1 also recomputes `reconciliationWithV2` from the rows and the committed v2 rows.
+
+Without the scratch text layers, short runs below the threshold cannot be re-derived. Checks 1 to 5 still run. Changes to the source-dependent fields (`shareOfSourceCore`, `sourceLocator`, `alsoMatches`, `matchedCoreCharsInSource`, the coverage figures, and the `sources` hashes and sizes) are caught only with `B3_SCRATCH` set, by check 6.
 
 **Mutation test** (in memory, scratch `mutate.mjs`). Each mutation was detected:
 
@@ -186,13 +194,13 @@ Without the scratch text layers, short runs below the threshold cannot be re-der
 | --- | --- |
 | Drop a structured row | 9 |
 | Drop a relay row | 6 |
-| Wrong hash | 1 |
+| Wrong hash | 4 |
 | Wrong total | 1 |
 | Wrong range | 2 |
 
 ## Limits
 
-- **The detector is lexical.** A run is a sequence of 12-character windows found anywhere in the source layer, not necessarily contiguously; `contiguousInSource` records which.
+- **The detector is lexical.** A run is a sequence of 12-character windows found anywhere in the source layer, not necessarily contiguously. `contiguousInSource` records which, by exact search.
   - Paraphrases, translations and OCR-damaged quotations below the window size are not detected.
   - Generic phrasing of 12 or more letters can match by chance, which is why the 20-character threshold applies outside quotation contexts.
 - **Classification is rule-based.** `purpose`, `textKind`, `attribution`, `locatorPresent` and `necessity` come from keys, file names and nearby text.
@@ -231,7 +239,7 @@ sha256sum <inputs>                            # LF-normalised for repo files
 
 | sha256 | File |
 | --- | --- |
-| `398fc81ab58bca55c7656625e2b319a18d5a03369f63bca785c080916137c16f` | `build2.mjs` |
+| `5685cf0e7331895c1efaa2e8fb0ab9adb31ced9cfebd97f9cb548e2d9555859f` | `build2.mjs` |
 | `1104ad056359aa365b6acd8a3d784d7ebaea115ce40c5c62029d01dcfb737e50` | `scan.mjs` |
 | `3a065c903baf9fb5c95208a0ca9d9a66ce20915c3ee81c86f19c17f01db21ec6` | `mutate.mjs` |
 | `3b995f63066b69dd6742b93d98fb27d07fe1467833b315ba96a7913405ea317a` | `recon.mjs` |
@@ -266,6 +274,6 @@ The scanned research files are hashed one by one in `QUOTATION_INVENTORY.json` `
 
 | sha256 | File |
 | --- | --- |
-| `1e305d2a25f7c6cf2beac4081cbf9a474ee5d91ea5cc352f501a190d08c8c8ca` | `QUOTATION_INVENTORY.json` |
-| `d3a89631af933acc3e2ce449321f812c612d6e6538cdd434773e165120d3a37a` | `counts.mjs` |
-| `3aa24154c67b1a20300e4502245bca0aeb689c6059807041c09089c095c2ca23` | `OPTIONS.md` |
+| `e8de1b2132a29da22d80958b465deb66768618c0e250c029b9766811807b9e71` | `QUOTATION_INVENTORY.json` |
+| `677babc909d01e515a9b2340a59f5fb624af6f819129835b540d74c912100dfa` | `counts.mjs` |
+| `fb9aa0c11d89fa5bfdecf816329e20933a9eaac4b5f553c78e798623ea99ba6f` | `OPTIONS.md` |

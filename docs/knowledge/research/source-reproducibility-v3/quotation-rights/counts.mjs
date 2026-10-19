@@ -122,7 +122,7 @@ export function loadSources(scratchRoot) {
     });
     const first = new Map();
     for (let i = 0; i + K <= c.length; i++) { const g = c.slice(i, i + K).join(''); if (!first.has(g)) first.set(g, i); }
-    SD[k] = { sha256: sha(buf), bytes: buf.length, lines: lines.length, coreChars: c.length, nfcCodePointsExclPageMarkers: nfc, words: wordsN, first, lineOf, pageOf, hasPages: k !== 'H1' && pageOf.some((p) => p != null) };
+    SD[k] = { sha256: sha(buf), bytes: buf.length, lines: lines.length, coreChars: c.length, nfcCodePointsExclPageMarkers: nfc, words: wordsN, first, coreStr: c.join(''), lineOf, pageOf, hasPages: k !== 'H1' && pageOf.some((p) => p != null) };
   }
   return SD;
 }
@@ -151,8 +151,13 @@ export function detect(SD, repo = REPO) {
     const text = s.slice(a, b); const coreText = coreOf(text); const coreLen = coreText.length;
     const qctx = quoteKey ? 'QUOTE_FIELD' : u.kind === 'line' && quotedIn(s, a, b) ? 'QUOTED_IN_LINE' : 'NONE';
     const matchedCore = srcRuns.reduce((t, r) => t + r.coreLen, 0);
-    let srcPos = null; for (const r of srcRuns) { const p = SD[src].first.get(r.grams[0]); if (p != null) { srcPos = p; break; } }
-    const contiguous = srcRuns.length === 1 && srcRuns[0].grams.every((g, t) => SD[src].first.get(g) === SD[src].first.get(srcRuns[0].grams[0]) + t);
+    // Exact search of the whole occurrence core in the source core: contiguous iff found; locator = first exact match.
+    // Otherwise the locator falls back to the first source occurrence of the first matched window.
+    const SC = SD[src].coreStr; let exactPos = SC.indexOf(coreText); let exactMatches = 0;
+    for (let q = exactPos; q !== -1; q = SC.indexOf(coreText, q + 1)) exactMatches++;
+    let srcPos = exactPos !== -1 ? exactPos : null; const basis = exactPos !== -1 ? 'FIRST_EXACT_MATCH_OF_WHOLE_CORE' : 'FIRST_OCCURRENCE_OF_FIRST_MATCHED_WINDOW';
+    if (srcPos == null) for (const r of srcRuns) { const p = SD[src].first.get(r.grams[0]); if (p != null) { srcPos = p; break; } }
+    const contiguous = exactPos !== -1;
     const cov = []; for (const r of srcRuns) for (const g of r.grams) { const p = SD[src].first.get(g); if (p != null) cov.push(p); }
     const others = PRI.filter((k) => k !== src).map((k) => { const m = runs.filter((r) => r.src === k).reduce((t, r) => t + r.coreLen, 0); return m ? { source: k, matchedCoreChars: m } : null; }).filter(Boolean);
     const attribution = structSrc === src ? 'STRUCTURED_FIELD' : SRC_RX[src].test(ctxText) ? 'NAMED_IN_CONTEXT' : PRI.some((k) => k !== src && SRC_RX[k].test(ctxText)) ? 'OTHER_SOURCE_NAMED_IN_CONTEXT' : fileMentions[src] ? 'SOURCE_NAMED_ELSEWHERE_IN_FILE' : 'NONE';
@@ -183,7 +188,7 @@ export function detect(SD, repo = REPO) {
       nfcCodePoints: [...text].length, coreChars: coreLen, words: words(text), sha256: sha(text), coreSha256: sha(coreText),
       matchedCoreCharsInSource: detection === 'TEXT_RUN' ? coreLen : matchedCore,
       shareOfSourceCore: +(Math.min(coreLen, matchedCore || coreLen) / SD[src].coreChars).toFixed(7),
-      sourceLocator: srcPos != null ? { scratchLine: SD[src].lineOf[srcPos], pdfPage: SD[src].hasPages ? SD[src].pageOf[srcPos] : null, contiguousInSource: contiguous } : null,
+      sourceLocator: srcPos != null ? { scratchLine: SD[src].lineOf[srcPos], pdfPage: SD[src].hasPages ? SD[src].pageOf[srcPos] : null, contiguousInSource: contiguous, exactMatchesInSource: exactMatches, basis } : null,
       alsoMatches: others, textKind: multi ? 'SHARED_WITH_OTHER_SOURCE' : kind,
       quoteContext: qctx, purpose, attribution, locatorPresent, necessity,
       packetEvidenceLayer: parent && typeof parent.evidenceLayer === 'string' ? parent.evidenceLayer : null,
@@ -299,10 +304,22 @@ function dependentsOf(o, repo) {
   return depRows(repo).filter((r) => r.file === o.file && r.sha256 === o.sha256 && (!r.path || o.loc === `${r.path}.excerpt`)).map((r) => r.ref).sort();
 }
 
+// v2 reconciliation (OD-01): recomputable from the rows and the committed v2 rows; v2's 48 is distinct by NFC sha256.
+export function reconcileV2(occ, repo = REPO) {
+  const w3 = occ.filter((o) => o.file.startsWith('docs/knowledge/research/knowledge-wave-3/supporting/') && o.file.endsWith('.json') && o.fieldKey === 'excerpt' && ['T1', 'V1'].includes(o.source));
+  const v2 = JSON.parse(fs.readFileSync(path.join(repo, 'docs/knowledge/research/source-reproducibility-v2/supporting-scratch/SUPPORTING_SCRATCH_ROWS.json'), 'utf8')).rows.filter((r) => PRI.includes(r.scratchSource) && r.kind === 'QUOTE');
+  const mine = new Set(occ.map((o) => o.sha256));
+  return {
+    v2Claim: 'supporting-scratch/README.md:239 and HUMAN_VERIFICATION_QUEUE.md OD-01: 55 T1/V1 excerpt occurrences in the frozen knowledge-wave-3/supporting JSON, 48 distinct (by NFC sha256), all over 15 NFC code points',
+    v2QuoteRows: v2.length, v2QuoteRowsWhoseQuoteSha256IsAnInventoryOccurrence: v2.filter((r) => mine.has(r.quoteSha256)).length,
+    thisInventory: { excerptOccurrencesT1V1: w3.length, structured: w3.filter((o) => o.detection === 'STRUCTURED_SOURCE_FIELD').length, textRunOnly: w3.filter((o) => o.detection !== 'STRUCTURED_SOURCE_FIELD').map((o) => o.id), distinctBySha256: new Set(w3.map((o) => o.sha256)).size, distinctByCoreSha256: new Set(w3.map((o) => o.coreSha256)).size, over15NfcCodePoints: w3.filter((o) => o.nfcCodePoints > 15).length },
+  };
+}
+
 // ---------------------------------------------------------------- aggregates (recomputable without scratch, except source coverage)
 const FIELDS = [['byPurpose', 'purpose'], ['byTextKind', 'textKind'], ['byAttribution', 'attribution'], ['byNecessity', 'necessity'], ['byDetection', 'detection']];
 export function aggregate(list) {
-  const r = { occurrences: list.length, distinctTexts: new Set(list.map((o) => o.coreSha256)).size, nfcCodePoints: 0, coreChars: 0, words: 0, over15NfcCodePoints: 0 };
+  const r = { occurrences: list.length, distinctTexts: new Set(list.map((o) => o.coreSha256)).size, distinctTextsExactNfc: new Set(list.map((o) => o.sha256)).size, nfcCodePoints: 0, coreChars: 0, words: 0, over15NfcCodePoints: 0 };
   for (const [f] of FIELDS) r[f] = {};
   for (const o of list) { r.nfcCodePoints += o.nfcCodePoints; r.coreChars += o.coreChars; r.words += o.words; if (o.nfcCodePoints > 15) r.over15NfcCodePoints++; for (const [f, k] of FIELDS) r[f][o[k]] = (r[f][o[k]] || 0) + 1; }
   for (const [f] of FIELDS) r[f] = Object.fromEntries(Object.entries(r[f]).sort());
@@ -311,7 +328,7 @@ export function aggregate(list) {
   return r;
 }
 function fileAggregate(l) { const a = aggregate(l); return { occurrences: a.occurrences, distinctTexts: a.distinctTexts, nfcCodePoints: a.nfcCodePoints, coreChars: a.coreChars, words: a.words, bySource: a.bySource, byPurpose: a.byPurpose, largestId: a.largest[0].id, largestCoreChars: a.largest[0].coreChars }; }
-function totalsOf(occ, byFile, byPacket) { return { occurrences: occ.length, distinctTexts: new Set(occ.map((o) => o.coreSha256)).size, nfcCodePoints: occ.reduce((t, o) => t + o.nfcCodePoints, 0), coreChars: occ.reduce((t, o) => t + o.coreChars, 0), words: occ.reduce((t, o) => t + o.words, 0), bySource: Object.fromEntries(PRI.map((k) => [k, occ.filter((o) => o.source === k).length])), files: Object.keys(byFile).length, packets: Object.keys(byPacket).length }; }
+function totalsOf(occ, byFile, byPacket) { return { occurrences: occ.length, distinctTexts: new Set(occ.map((o) => o.coreSha256)).size, distinctTextsExactNfc: new Set(occ.map((o) => o.sha256)).size, distinctTextsExactNfcBySource: Object.fromEntries(PRI.map((k) => [k, new Set(occ.filter((o) => o.source === k).map((o) => o.sha256)).size])), nfcCodePoints: occ.reduce((t, o) => t + o.nfcCodePoints, 0), coreChars: occ.reduce((t, o) => t + o.coreChars, 0), words: occ.reduce((t, o) => t + o.words, 0), bySource: Object.fromEntries(PRI.map((k) => [k, occ.filter((o) => o.source === k).length])), files: Object.keys(byFile).length, packets: Object.keys(byPacket).length }; }
 const stripCov = (a) => { const { distinctSourceCoreCharsReproduced, shareOfSourceCoreReproduced, cumulativeCoreCharsAsShareOfSource, distinctSourceCoreCharsReproducedByTextKind, distinctSourceCoreCharsReproducedByPurpose, fileSha256Lf, ...rest } = a; return rest; };
 
 // ---------------------------------------------------------------- verification
@@ -329,6 +346,7 @@ export function verify(doc, { repo = REPO, scratchRoot = null } = {}) {
   if (!isDeepStrictEqual(Object.keys(byPacketR).sort(), Object.keys(doc.byPacket).sort())) P('byPacket keys differ'); else for (const k of Object.keys(byPacketR)) if (!isDeepStrictEqual(byPacketR[k], stripCov(doc.byPacket[k]))) P(`byPacket.${k} differs from a recount`);
   if (!isDeepStrictEqual(Object.keys(byFileR).sort(), Object.keys(doc.byFile).sort())) P('byFile keys differ'); else for (const k of Object.keys(byFileR)) if (!isDeepStrictEqual(byFileR[k], stripCov(doc.byFile[k]))) P(`byFile.${k} differs from a recount`);
   for (const o of occ) { const same = occ.filter((x) => x !== o && x.coreSha256 === o.coreSha256); if (o.duplicates.sameTextElsewhere !== same.length) P(`${o.id}: duplicate count differs`); }
+  if (!isDeepStrictEqual(reconcileV2(occ, repo), doc.reconciliationWithV2)) P('reconciliationWithV2 differs from a recount');
   for (const o of occ) if (!isDeepStrictEqual(o.dependents, dependentsOf(o, repo))) P(`${o.id}: dependents differ from the v1/v2 rows`);
   { const n = occ.reduce((t, o) => t + o.dependents.length, 0); if (n !== depRows(repo).length) P(`v1/v2 quote rows ${depRows(repo).length} vs rows matched to occurrences ${n}`); }
   // 2. every occurrence re-located in the repo and re-hashed
