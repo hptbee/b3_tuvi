@@ -387,3 +387,89 @@ Tests:
 - `backend/test/knowledgeProjectionV2Supporting.integration.test.mjs`: live frozen-packet fidelity (exact, or exact apart from withheld Han runs), the substring check for quotation leaks, V1/V2 isolation, the route/SQLite boundary and CLI isolation.
 
 None of this verifies the books, authenticates locators or chooses a runtime profile.
+
+
+## 9. Operational build, check and source-backed verification
+
+The CLI has a small strict parser: unknown/positional arguments, duplicates (including repeated booleans), missing values, unsupported versions and incompatible flags fail before writing. Supported value options are `--version`, `--out`, `--repo-root`, `--trust-base`; switches are `--supporting`, `--check`, `--verify-existing`. Versions are literal `1` or `2`. `--supporting` requires explicit `--version 2`; `--check` and `--verify-existing` are mutually exclusive. No new CLI framework is used.
+
+### Build and deterministic check
+
+```sh
+# V1 remains the default
+npm run knowledge:project --prefix backend
+npm run knowledge:project:check --prefix backend
+
+# Existing V2 Formation behavior
+npm run knowledge:project --prefix backend -- --version 2
+npm run knowledge:project:check --prefix backend -- --version 2
+
+# Explicit Phase B extension
+npm run knowledge:project --prefix backend -- --version 2 --supporting
+npm run knowledge:project:check --prefix backend -- --version 2 --supporting
+```
+
+Default ignored outputs remain separate:
+
+| Selection | Format | File under `backend/data/knowledge/` |
+| --- | --- | --- |
+| default / `--version 1` | `b3.research-projection/1` | `research-projection.v1.json` |
+| `--version 2` | `b3.research-projection/2` | `research-projection.v2.json` |
+| `--version 2 --supporting` | `b3.research-projection/2+supporting/1` | `research-projection.v2-supporting.json` |
+
+`--out <path>` is still supported. The supporting extension refuses conventional `research-projection.v<N>.json` names, case-insensitively, in CLI preflight and through the same guard in `writeProjectionAtomic`. Existing V1/V2 naming behavior remains compatible. Invalid arguments/output selections, failed builds or failed checks do not replace a previous valid artifact; atomic temp-file/fsync/rename behavior is retained.
+
+`--check` rebuilds twice and compares complete canonical serialized content with an existing structurally valid artifact. An absent artifact is still permitted and reported as `absent`. Its previous default trust behavior remains: `--trust-base`, otherwise `RESEARCH_CI_BASE`, otherwise working-tree self-attestation. Therefore a successful ordinary check is not strict provenance verification.
+
+### Strict existing-artifact verification
+
+Choose a full commit SHA through an independently trusted review/release process. The examples deliberately do not derive it automatically from `HEAD` or from the artifact. Replace `<APPROVED_FULL_COMMIT_SHA>` with the operator-selected lowercase 40-character commit SHA:
+
+```sh
+# Build with the same explicit anchor that verification will use
+npm run knowledge:project --prefix backend -- --version 2 --supporting --trust-base <APPROVED_FULL_COMMIT_SHA>
+
+# Read-only verification; the artifact must already exist
+npm run knowledge:project --prefix backend -- --version 2 --supporting --verify-existing --trust-base <APPROVED_FULL_COMMIT_SHA>
+
+# Equivalent verification for the other formats
+npm run knowledge:project --prefix backend -- --verify-existing --trust-base <APPROVED_FULL_COMMIT_SHA>
+npm run knowledge:project --prefix backend -- --version 2 --verify-existing --trust-base <APPROVED_FULL_COMMIT_SHA>
+```
+
+`verifyExistingProjection` implements this operation and returns a separate receipt:
+
+- Requires an explicit full SHA, not an environment-selected value, `HEAD`, a branch/tag, an abbreviation or a non-commit object. This syntax removes moving/ambiguous revision names; it does **not** certify approval of the commit.
+- Requires an existing artifact that passes the existing structural validator and has the format selected by the caller's version/extension flags.
+- Reads the selected commit from the specified repository, and requires current research CI configuration bytes (LF-normalised) to match that commit. The config controls input paths and pins, so it cannot silently redefine the selected trust boundary.
+- Invokes the existing builder with the explicit base, independently of any serialized trust label. Frozen-file trust uses the existing research CI helpers. A planted working-tree freeze manifest cannot substitute new source hashes for that base.
+- Validates two fresh builds and requires deterministic canonical content; compares the **whole** stored canonical serialization against the fresh result. Unsupported extra root/nested fields, altered evidence/provenance/profiles, forged release states and input-manifest differences cannot hide behind a recomputed checksum.
+- Never writes/replaces the artifact. Failure is nonzero; success reports `status: source_consistent`, the selected format/base, the content checksum and `publicReleaseAuthorized: false`. This receipt is not injected into the artifact.
+
+Exact comparison includes the original `inputs.trust.base` string. An artifact built with symbolic `HEAD` or another SHA will fail comparison even if its source content otherwise agrees; rebuild with the same explicit full SHA. There is no silent relabeling or migration.
+
+### Threat model and limits
+
+| Operation | Establishes | Does not establish |
+| --- | --- | --- |
+| Standalone structural validation | Schema/field/state/count/digest consistency | How an artifact was built or whether its wording/profile claims are true |
+| Deterministic rebuild/check | Consistency with the current builder and source inputs | External trust in those sources or the environment-selected base |
+| Strict source-backed verification | Complete content consistency with fresh builds using frozen-source trust/config relative to the explicit operator-selected commit | Cryptographic authenticity, commit approval, scholarly/expert verification, source independence or public-release permission |
+
+The canonical index remains mutable navigation and is validated against the frozen records by the existing builder. Strict verification does not assert historical index equality with the selected base, nor that every working-tree file equals the base. A local Git commit may itself be attacker-created. The operator must independently trust the selected commit, executing code and input workspace; the tool does not create a trust authority or verify signatures. A forged artifact identical to a genuine fresh build is indistinguishable as to history—acceptance proves consistency only.
+
+Redigested profile descriptions, build-time brightness cross-check labels and consistently modified input hashes can still pass standalone validation. The new verifier rejects them when they differ from the independently rebuilt source result. Merely changing a trust label is never accepted as evidence of origin. `publicEligibleEntries` remains compatible and exposes no supporting evidence; all research-only boundaries and existing withheld public permissions remain unchanged. No new route or meaning consumer is added.
+
+### Operational hardening validation receipt
+
+Baseline: `d6469efe7c72aacdb56e83fc6e05aeb42a0c4a9e` (PR #98 merged). Executed locally on Linux with Node 22:
+
+- Nine focused projection test files passed, including V1/V2/Supporting regressions, existing CLI atomicity tests and both new operational/trust suites. The new CLI suite covers three build/check/verify modes and 22 invalid argument cases; trust tests include coherent redigested artifacts accepted structurally but rejected against fresh sources.
+- `cd backend && npm run test:unit`, `npm run test:integration` and `npm run test:ci` passed. Coverage floors hold at 95.06% lines / 90.46% branches.
+- Research CI regression suite (`node --test scripts/research/validate-research.test.mjs scripts/research/audit-integrity.test.mjs scripts/research/wave2-integrity.test.mjs`), current-state validator and frozen integrity check passed: 62 tests, 1,872 frozen files, 187 records, 182 comparisons, zero problems; zero frozen additions/changes.
+- `npm run docs:links:test`, `npm run docs:links` and `git diff --check` passed.
+- Archived baseline-code comparisons confirmed byte-identical canonical output for all three formats under both working-tree and explicit-base trust. Actual counts remain 187 records, 167 contextual cells, 14 claims, 63 formations and 31 supporting identities (where present); no new generic hardcoded count policy was added.
+- All three live CLI formats were built to their distinct defaults, checked and strictly compared against the explicit baseline SHA. Generated artifacts remain ignored. This is a local consistency demonstration, not certification that the commit is externally trusted.
+- One independent focused security review found no confirmed blockers. It executed the two new test suites and inspected trust/digest limits, CLI parsing, canonical comparison, atomic path safety, compatibility and release boundaries. Its requested documentation of the mutable index and trusted-code assumptions is included above.
+
+Windows execution was not available. The known Windows/CRLF research fixture issue did not occur in these Linux runs; no hash or validator was changed to mask it. No frontend/browser checks were needed or run. No frozen research, release policy, meaning API, runtime table, profile, SQLite or public consumer changed. Hosted Actions status is unverified.

@@ -64,6 +64,9 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 
 ## Synthetic test case
 
+- `knowledgeProjectionTrust.test.mjs`: synthetic Git anchors, source/config integrity and adversarial redigested artifact comparisons; not proof that a commit or historical source is authentic.
+- `knowledgeProjectOperations.integration.test.mjs`: temporary CLI build/check/strict verification in all three formats, invalid argument/output handling, determinism and atomic failure preservation.
+
 - `knowledgeProjectionV2.test.mjs`: synthetic Wave 3 metadata transformation, duplicate/reference/path/hash negatives, anchored-trust tampering and forged runtime/public proposal statuses.
 - `knowledgeProjectionV2.integration.test.mjs`: exact live frozen-packet fidelity plus synthetic CLI atomicity, V1 isolation and V2 drift/corruption checks; not independent historical or expert verification.
 - `knowledgeProjectionV2Supporting.test.mjs`: synthetic supporting-packet structure, identity, profile, cross-check, trust and forged-artifact negatives.
