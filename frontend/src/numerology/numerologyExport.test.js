@@ -125,3 +125,40 @@ it('rejects unsupported versions, markup names and oversized files', () => {
   expect(parseNumerologyImport('{').ok).toBe(false);
   expect(parseNumerologyImport('x'.repeat(256 * 1024 + 1)).message).toMatch(/256 KB/);
 });
+
+it('preserves factual calculation policies, capabilities and warnings without sharing names', () => {
+  const metadata = {
+    ...result,
+    profile: { ...result.profile, status: 'experimental', sourceStatus: 'product_specification_only', locale: 'vi-VN',
+      lifePathMethod: 'all-date-digits', masterNumbers: [11, 22, 33], namePolicy: 'latin-vn-nfd-v1', yPolicy: 'consonant',
+      cyclePolicy: 'calendar-year-v1', birthGridPolicy: 'ddmmyyyy-zero-excluded-v1', pinnaclePolicy: 'component-reduce-root-age-v1',
+      capabilities: { core: 'available', meanings: 'withheld' } },
+    capabilities: { core: 'available', meanings: 'withheld' },
+    warnings: [{ code: 'Y_AS_CONSONANT', field: 'fullName' }]
+  };
+  const before = JSON.stringify(metadata);
+  const hidden = numerologyExportDocument(metadata, { birthDate, fullName: 'Nguyễn Văn An' });
+  for (const key of ['profile', 'capabilities', 'warnings', 'metrics', 'birthGrid', 'combinedChart', 'cycles', 'pinnacles']) {
+    expect(hidden[key]).toEqual(metadata[key]);
+  }
+  expect(hidden.nameChart).not.toHaveProperty('normalized');
+  expect(hidden.nameChart).not.toHaveProperty('letters');
+  expect(hidden.indicators.balance).not.toHaveProperty('initials');
+  expect(hidden.indicators.rationalThought).not.toHaveProperty('token');
+  expect(hidden).not.toHaveProperty('nameAnalysis');
+  expect(hidden.fullName).toBeNull();
+  expect(JSON.stringify(hidden)).not.toContain('Nguyễn Văn An');
+  hidden.profile.masterNumbers.push(44);
+  hidden.capabilities.core = 'unavailable';
+  hidden.warnings[0].code = 'changed';
+  expect(JSON.stringify(metadata)).toBe(before);
+  expect(parseNumerologyImport(JSON.stringify(hidden)).input).toEqual({ birthDate, targetDate: '2026-10-13' });
+});
+
+it.each([
+  { exportVersion: '2.0.0' }, { schemaVersion: '1.3.0' },
+  { profile: { id: 'pythagorean-vn-v1', version: '2.0.0' } }
+])('rejects unsupported future versions: %j', changed => {
+  const file = { ...numerologyExportDocument(result, { birthDate }), ...changed };
+  expect(parseNumerologyImport(JSON.stringify(file)).ok).toBe(false);
+});
