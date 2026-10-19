@@ -1,0 +1,1849 @@
+{
+ "packet": "source-reproducibility-v3/source-review-update",
+ "agent": "F",
+ "file": "CANDIDATE_REASSESSMENT.json",
+ "overall": "BLOCKED: 0 of 19 candidates can enter formal Source Review. No criterion score changes. v2 reproducibility evidence lifts part of the v1 reproducibility blocker for SR-C-03 and SR-C-08 (governing Qing rows re-fetchable from sha1-checked revisions); Agent E's pending excerpts would close that blocker but raise no score.",
+ "standard": "docs/knowledge/research/knowledge-first-batch-36/SOURCE_REVIEW_PREFLIGHT.md L13-22 (ten criteria); scoring rule W3-C strict S1-S6 (docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CRITERIA_REASSESSMENT.md §3)",
+ "inputs": {
+  "candidates": {
+   "path": "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json",
+   "sha256LF": "da04f42a33acd51e5707452193b8f4430c3403f7e3eb712c8400ec3ab16b164f"
+  },
+  "dossiers": {
+   "path": "docs/knowledge/research/knowledge-wave-3-1/source-review/SOURCE_REVIEW_DOSSIERS.json",
+   "sha256LF": "5fc0fd517bf3bbbca7739681965762b6fed579f0a9779efe3d0be0ff2cfe739b"
+  },
+  "v1Blockers": {
+   "path": "docs/knowledge/research/source-reproducibility-v1/SOURCE_REVIEW_BLOCKERS.json",
+   "sha256LF": "9686f80ea8515c3e920e7b398a9d8a433a63f9396b9c6228505135a71cd73d70"
+  },
+  "v2Final": {
+   "path": "docs/knowledge/research/source-reproducibility-v2/FINAL_ASSESSMENT.md",
+   "sha256LF": "906f1ae29321a2cf385511db0fe809c6c2177226be6d1e33afb490e412c5783f"
+  },
+  "v2Conflicts": {
+   "path": "docs/knowledge/research/source-reproducibility-v2/conflict-reassessment/CONFLICT_REASSESSMENT.json",
+   "sha256LF": "3e5e57ad5cca901903cabe5458e0b8213a9251efb59164b38458eb222790ea2f"
+  },
+  "v2Questions": {
+   "path": "docs/knowledge/research/source-reproducibility-v2/conflict-reassessment/HUMAN_ADJUDICATION_QUESTIONS.json",
+   "sha256LF": "d0086a7aabb9a99eb37618509ece765f068f24fbd92740ec1c7858a7c8852ad2"
+  },
+  "v2Queue": {
+   "path": "docs/knowledge/research/source-reproducibility-v2/HUMAN_VERIFICATION_QUEUE.md",
+   "sha256LF": "0eee7a9c49cf3f75cb26960bf9ce1b076322adc318b3086e3a13609120e4f3c5"
+  },
+  "standard": {
+   "path": "docs/knowledge/research/knowledge-first-batch-36/SOURCE_REVIEW_PREFLIGHT.md",
+   "sha256LF": "3b41774558a25c5a9091efeb6e9939433aa4711a675f9c8f629f88e1b54f27ca"
+  },
+  "strictRule": {
+   "path": "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CRITERIA_REASSESSMENT.md",
+   "sha256LF": "a17d4e13caa78ed63ae72f60160372f9bbb68e376f05491d79833ea50c54120f"
+  },
+  "contract": {
+   "path": "docs/knowledge/research/source-reproducibility-v3/CONTRACT.md",
+   "sha256LF": "6916650181ebd10e3328b1fcd85d1bcf7fbfbc42a65761e96743a51291672aa8"
+  }
+ },
+ "v2EvidenceConsidered": [
+  {
+   "item": "All 78 previously unchecked V1 rows EXACT against source copies (72 T1 against the hash-pinned local text layer, 6 WS1 against re-fetched 7913704)",
+   "criteriaItCouldTouch": [
+    2,
+    8
+   ],
+   "effect": "None on scores. These are Wave 3.1 major-stars quote rows (the 6 WS1 rows cite WS1:47, 50 (x2), 53, 166, 590), none of which is a governing row of the 19 candidates (their Qing WS1 rows are 39, 40, 834, 843); T1 is a modern profile witness, so its reproducibility does not settle any 全書 reading (S5)."
+  },
+  {
+   "item": "4 Wikisource revisions re-observed with matching MediaWiki sha1 (7913704, 1963110, 2268626, 850734)",
+   "criteriaItCouldTouch": [
+    1,
+    2,
+    8
+   ],
+   "effect": "Strengthens the provenance record for every Qing-scoped candidate. c1 stays PARTLY (pin exists, acceptance pending); c2 is limited by variants/rivals/AI-only readings; c8 needs NAJ reuse terms. 850734 pins no text (SC-07); no candidate cites it."
+  },
+  {
+   "item": "Governing Qing rows of SR-C-03 (WS2:82) and SR-C-08 (WS1:843) re-fetchable (CR-04)",
+   "criteriaItCouldTouch": [
+    2,
+    8
+   ],
+   "effect": "v1 blocker \"scratch-only\" becomes \"re-fetchable, not in repo\". No score change."
+  },
+  {
+   "item": "Agent E bounded Qing excerpts (owner decision 2, answers HWF-09)",
+   "criteriaItCouldTouch": [
+    2,
+    8
+   ],
+   "effect": "PENDING. Would make the excerpted governing rows repo-reproducible. Neither criterion reaches MET from this alone."
+  },
+  {
+   "item": "CR-05: B4D03, B4D08, B10D18 and 庚 reading questions declared ready (HWF-10..13)",
+   "criteriaItCouldTouch": [
+    2,
+    10
+   ],
+   "effect": "None until a human answers."
+  },
+  {
+   "item": "叠/迭 disputed pair (HV-05) in the 安天府星訣 verse cited by the Wave 3.1 common findings",
+   "criteriaItCouldTouch": [
+    3
+   ],
+   "effect": "Open and unscored; no current score rests on that character."
+  }
+ ],
+ "roles": {
+  "OWNER": "Project owner (phuongtung1003)",
+  "PANEL": "Formal Source Review panel (human reviewers named by the owner)",
+  "DESIGNER": "Independent example designer: a human who did not write the research packets, working from the source text and the accepted operands only",
+  "READER_MING": "Human reader of the Ming print NAJ 子060-0001 (classical Chinese, reads the image, not the AI transcription)",
+  "READER_QING": "Human reader of classical Chinese for the Qing 全書 grammar",
+  "LEAD": "v3 Lead (integration of Agent E excerpts into the addendum)"
+ },
+ "counts": {
+  "candidates": 19,
+  "eligible": 0,
+  "scoreChangesProposed": 0,
+  "c7NotMet": 19,
+  "c9NotMet": 19,
+  "anyCriterionMet": 0,
+  "pendingAgentETouches": 15,
+  "sourceVerified": 0
+ },
+ "candidates": [
+  {
+   "id": "combo_11",
+   "packId": "SR-C-04",
+   "title": "Thất Sát Triều Đẩu (Qing scope: 七殺 sitting Mệnh at 寅申子午)",
+   "domain": "formation",
+   "reassessedInWave31": false,
+   "currentScores": {
+    "1 source identity": "PARTLY",
+    "2 governing text": "PARTLY",
+    "3 operands": "NOT_MET",
+    "4 endpoints": "PARTLY",
+    "5 modifiers": "NOT_MET",
+    "6 exclusions": "NOT_MET",
+    "7 profile compatibility": "NOT_MET",
+    "8 provenance/rights": "PARTLY",
+    "9 independent designs": "NOT_MET",
+    "10 predicate-affecting ambiguity": "NOT_MET"
+   },
+   "currentTally": {
+    "MET": 0,
+    "PARTLY": 4,
+    "NOT_MET": 6,
+    "N_A": 0
+   },
+   "scoreSources": [
+    "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json (finalScores)"
+   ],
+   "governingQingWitnesses": [
+    "WS3 (卷三 oldid 2268626)",
+    "IZ3 L444 (repo)",
+    "W2:349/357 (repo)"
+   ],
+   "v2Effect": "WS3 revision 2268626 re-observed; governing Qing text already has an in-repo copy (IZ3 L444). The c2 PARTLY reason is the in-family variant 寅亥子午 (W2:349) vs 寅申子午 (WS3:513), which re-observation does not resolve.",
+   "proposedChanges": [],
+   "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
+   "pendingAgentE": {
+    "status": "PENDING (qing-excerpts/ empty when this file was built)",
+    "wouldAffect": "None expected: the governing line has an in-repo copy.",
+    "criteriaTouched": [],
+    "scoreChangeExpected": false
+   },
+   "frozenBlockers": [
+    "c1 PARTLY: ratification pending",
+    "c2 PARTLY: ratification pending",
+    "c3 NOT_MET: 亦要左右魁鉞昌曲 requirement or grade; 身 vs 命 (A PS-A-09 anchor THAN_OR_MENH, open)",
+    "c4 PARTLY: ratification pending",
+    "c5 NOT_MET: 丁己 (W2:349) attachment; brightness grade scale undefined (B)",
+    "c6 NOT_MET: generic 殺 in 加殺不是 may be wider than 四殺 (A cross-domain item 1: STILL_DEPENDENT)",
+    "c7 NOT_MET: no formal review decision for this scope",
+    "c8 PARTLY: archive reuse terms not verified (NAJ); bounded quotation only",
+    "c9 NOT_MET: no independent positive/negative/boundary design",
+    "c10 NOT_MET: items 3, 5, 6 above"
+   ],
+   "practicalBlockers": [
+    {
+     "criterion": 7,
+     "who": "PANEL",
+     "what": "Record a formal profile-compatibility decision for this exact scope (named profile, subject, wording). Reproducibility does not supply it (S6).",
+     "whoRole": "Formal Source Review panel (human reviewers named by the owner)"
+    },
+    {
+     "criterion": 9,
+     "who": "DESIGNER",
+     "what": "Write source-justified reachable positive, negative and boundary birth inputs after the operands are accepted; every current example is researcher-written (S6).",
+     "whoRole": "Independent example designer: a human who did not write the research packets, working from the source text and the accepted operands only"
+    },
+    {
+     "criterion": 8,
+     "who": "OWNER",
+     "what": "Inspect and record the NAJ (国立公文書館) image reuse terms for the Ming witness; Wikisource CC BY-SA is already known. Until then c8 stays PARTLY.",
+     "whoRole": "Project owner (phuongtung1003)"
+    },
+    {
+     "criterion": 3,
+     "who": "READER_QING",
+     "what": "Decide whether 亦要左右魁鉞昌曲 is a requirement or a grade, and whether the anchor is 身 or 命 (PS-A-09).",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    },
+    {
+     "criterion": 5,
+     "who": "READER_QING",
+     "what": "Decide the attachment of 丁己 (W2:349) and supply a source grade scale.",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    },
+    {
+     "criterion": 6,
+     "who": "READER_QING",
+     "what": "Decide whether 殺 in 加殺不是 is 四殺 or wider.",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    }
+   ],
+   "eligible": false,
+   "eligibilityCheck": "Not eligible: 10 criteria are not MET (c1, c2, c3, c4, c5, c6, c7, c8, c9, c10); c7 and c9 are NOT_MET."
+  },
+  {
+   "id": "combo_38",
+   "packId": null,
+   "title": "Nhật Nguyệt Đồng Lâm (Qing scope: Mệnh 丑, luminaries 未)",
+   "domain": "formation",
+   "reassessedInWave31": false,
+   "currentScores": {
+    "1 source identity": "PARTLY",
+    "2 governing text": "NOT_MET",
+    "3 operands": "NOT_MET",
+    "4 endpoints": "PARTLY",
+    "5 modifiers": "NOT_MET",
+    "6 exclusions": "NOT_MET",
+    "7 profile compatibility": "NOT_MET",
+    "8 provenance/rights": "PARTLY",
+    "9 independent designs": "NOT_MET",
+    "10 predicate-affecting ambiguity": "NOT_MET"
+   },
+   "currentTally": {
+    "MET": 0,
+    "PARTLY": 3,
+    "NOT_MET": 7,
+    "N_A": 0
+   },
+   "scoreSources": [
+    "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json (finalScores)"
+   ],
+   "governingQingWitnesses": [
+    "WS1:834"
+   ],
+   "v2Effect": "WS1 revision 7913704 re-observed. c2 is NOT_MET because 見前批注 at WS1:834 is filled only by the Ming AI reading W1 F:91 (S3); a re-fetchable Qing line does not fill it.",
+   "proposedChanges": [],
+   "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
+   "pendingAgentE": {
+    "status": "PENDING (qing-excerpts/ empty when this file was built)",
+    "wouldAffect": "If E includes WS1:834 the line becomes repo-reproducible; c2 stays NOT_MET until a human reads W1 F:91 on the image.",
+    "criteriaTouched": [
+     2,
+     8
+    ],
+    "scoreChangeExpected": false
+   },
+   "frozenBlockers": [
+    "c1 PARTLY: ratification pending",
+    "c2 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes",
+    "c3 NOT_MET: 丙辛 condition or grade (A: grade suggested, not settled)",
+    "c4 PARTLY: ratification pending",
+    "c5 NOT_MET: day/night qualifier: no witness defines day/night hours (TEMPORAL_MATRIX TC-51)",
+    "c6 NOT_MET: 吉 roster for 三方無吉 undefined",
+    "c7 NOT_MET: no formal review decision for this scope",
+    "c8 PARTLY: archive reuse terms not verified (NAJ); bounded quotation only",
+    "c9 NOT_MET: no independent positive/negative/boundary design",
+    "c10 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes"
+   ],
+   "practicalBlockers": [
+    {
+     "criterion": 7,
+     "who": "PANEL",
+     "what": "Record a formal profile-compatibility decision for this exact scope (named profile, subject, wording). Reproducibility does not supply it (S6).",
+     "whoRole": "Formal Source Review panel (human reviewers named by the owner)"
+    },
+    {
+     "criterion": 9,
+     "who": "DESIGNER",
+     "what": "Write source-justified reachable positive, negative and boundary birth inputs after the operands are accepted; every current example is researcher-written (S6).",
+     "whoRole": "Independent example designer: a human who did not write the research packets, working from the source text and the accepted operands only"
+    },
+    {
+     "criterion": 8,
+     "who": "OWNER",
+     "what": "Inspect and record the NAJ (国立公文書館) image reuse terms for the Ming witness; Wikisource CC BY-SA is already known. Until then c8 stays PARTLY.",
+     "whoRole": "Project owner (phuongtung1003)"
+    },
+    {
+     "criterion": 2,
+     "who": "READER_MING",
+     "what": "Read the Ming note at W1 F f91 on the NAJ image and report the 前批注 it refers to.",
+     "whoRole": "Human reader of the Ming print NAJ 子060-0001 (classical Chinese, reads the image, not the AI transcription)"
+    },
+    {
+     "criterion": 3,
+     "who": "READER_QING",
+     "what": "Decide whether 丙辛 is a condition or a grade.",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    },
+    {
+     "criterion": 5,
+     "who": "OWNER",
+     "what": "Define day/night hours (TC-51) as a profile decision, or exclude the qualifier from scope.",
+     "whoRole": "Project owner (phuongtung1003)"
+    },
+    {
+     "criterion": 6,
+     "who": "READER_QING",
+     "what": "Supply the 吉 roster for 三方無吉, or exclude it.",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    }
+   ],
+   "eligible": false,
+   "eligibilityCheck": "Not eligible: 10 criteria are not MET (c1, c2, c3, c4, c5, c6, c7, c8, c9, c10); c7 and c9 are NOT_MET."
+  },
+  {
+   "id": "combo_05",
+   "packId": null,
+   "title": "Nhật Nguyệt Tịnh Minh (Mệnh 丑, Sun 巳, Moon 酉)",
+   "domain": "formation",
+   "reassessedInWave31": false,
+   "currentScores": {
+    "1 source identity": "NOT_MET",
+    "2 governing text": "NOT_MET",
+    "3 operands": "NOT_MET",
+    "4 endpoints": "PARTLY",
+    "5 modifiers": "NOT_MET",
+    "6 exclusions": "NOT_MET",
+    "7 profile compatibility": "NOT_MET",
+    "8 provenance/rights": "PARTLY",
+    "9 independent designs": "NOT_MET",
+    "10 predicate-affecting ambiguity": "NOT_MET"
+   },
+   "currentTally": {
+    "MET": 0,
+    "PARTLY": 2,
+    "NOT_MET": 8,
+    "N_A": 0
+   },
+   "scoreSources": [
+    "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json (finalScores)"
+   ],
+   "governingQingWitnesses": [
+    "WS3:395"
+   ],
+   "v2Effect": "WS3 revision 2268626 re-observed. c1/c2 NOT_MET because the name 並明 attaches to WS3:395 only through Ming AI (W1 F f43L); unchanged.",
+   "proposedChanges": [],
+   "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
+   "pendingAgentE": {
+    "status": "PENDING (qing-excerpts/ empty when this file was built)",
+    "wouldAffect": "If E includes WS3:395 the line becomes repo-reproducible; c1/c2 unchanged.",
+    "criteriaTouched": [
+     2,
+     8
+    ],
+    "scoreChangeExpected": false
+   },
+   "frozenBlockers": [
+    "c1 NOT_MET: naming link Ming AI only",
+    "c2 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes",
+    "c3 NOT_MET: Mùi clause belongs to 明珠出海 in W1 (A PS-A-03 open question)",
+    "c4 PARTLY: ratification pending",
+    "c5 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes",
+    "c6 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes",
+    "c7 NOT_MET: no formal review decision for this scope",
+    "c8 PARTLY: archive reuse terms not verified (NAJ); bounded quotation only",
+    "c9 NOT_MET: no independent positive/negative/boundary design",
+    "c10 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes"
+   ],
+   "practicalBlockers": [
+    {
+     "criterion": 7,
+     "who": "PANEL",
+     "what": "Record a formal profile-compatibility decision for this exact scope (named profile, subject, wording). Reproducibility does not supply it (S6).",
+     "whoRole": "Formal Source Review panel (human reviewers named by the owner)"
+    },
+    {
+     "criterion": 9,
+     "who": "DESIGNER",
+     "what": "Write source-justified reachable positive, negative and boundary birth inputs after the operands are accepted; every current example is researcher-written (S6).",
+     "whoRole": "Independent example designer: a human who did not write the research packets, working from the source text and the accepted operands only"
+    },
+    {
+     "criterion": 8,
+     "who": "OWNER",
+     "what": "Inspect and record the NAJ (国立公文書館) image reuse terms for the Ming witness; Wikisource CC BY-SA is already known. Until then c8 stays PARTLY.",
+     "whoRole": "Project owner (phuongtung1003)"
+    },
+    {
+     "criterion": 1,
+     "who": "READER_MING",
+     "what": "Read W1 F f43L on the NAJ image to confirm the name 日月並明 heads this passage.",
+     "whoRole": "Human reader of the Ming print NAJ 子060-0001 (classical Chinese, reads the image, not the AI transcription)"
+    },
+    {
+     "criterion": 3,
+     "who": "READER_QING",
+     "what": "Decide whether the 未 clause belongs to 明珠出海 (PS-A-03).",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    }
+   ],
+   "eligible": false,
+   "eligibilityCheck": "Not eligible: 10 criteria are not MET (c1, c2, c3, c4, c5, c6, c7, c8, c9, c10); c7 and c9 are NOT_MET."
+  },
+  {
+   "id": "combo_54",
+   "packId": "SR-C-05",
+   "title": "Phủ Tướng Triều Viên (全書 三合 relation)",
+   "domain": "formation",
+   "reassessedInWave31": false,
+   "currentScores": {
+    "1 source identity": "PARTLY",
+    "2 governing text": "PARTLY",
+    "3 operands": "NOT_MET",
+    "4 endpoints": "PARTLY",
+    "5 modifiers": "NOT_MET",
+    "6 exclusions": "NOT_MET",
+    "7 profile compatibility": "NOT_MET",
+    "8 provenance/rights": "PARTLY",
+    "9 independent designs": "NOT_MET",
+    "10 predicate-affecting ambiguity": "NOT_MET"
+   },
+   "currentTally": {
+    "MET": 0,
+    "PARTLY": 4,
+    "NOT_MET": 6,
+    "N_A": 0
+   },
+   "scoreSources": [
+    "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json (finalScores)"
+   ],
+   "governingQingWitnesses": [
+    "WS3 (卷三 oldid 2268626)",
+    "IZ3 L277 (repo)"
+   ],
+   "v2Effect": "WS3 revision 2268626 re-observed; governing text already in repo (IZ3 L277). c2 PARTLY reason is the in-note variant IZ3 L277 vs W1-D L56; unchanged.",
+   "proposedChanges": [],
+   "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
+   "pendingAgentE": {
+    "status": "PENDING (qing-excerpts/ empty when this file was built)",
+    "wouldAffect": "None expected.",
+    "criteriaTouched": [],
+    "scoreChangeExpected": false
+   },
+   "frozenBlockers": [
+    "c1 PARTLY: ratification pending",
+    "c2 PARTLY: ratification pending",
+    "c3 NOT_MET: 甲 (A classes it as grade; source does not say); 身命 anchor (W1 三合照身命 vs A anchor MENH)",
+    "c4 PARTLY: ratification pending",
+    "c5 NOT_MET: 本宮吉多: no 吉 roster",
+    "c6 NOT_MET: generic 殺 (A item 1)",
+    "c7 NOT_MET: no formal review decision for this scope",
+    "c8 PARTLY: archive reuse terms not verified (NAJ); bounded quotation only",
+    "c9 NOT_MET: no independent positive/negative/boundary design",
+    "c10 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes"
+   ],
+   "practicalBlockers": [
+    {
+     "criterion": 7,
+     "who": "PANEL",
+     "what": "Record a formal profile-compatibility decision for this exact scope (named profile, subject, wording). Reproducibility does not supply it (S6).",
+     "whoRole": "Formal Source Review panel (human reviewers named by the owner)"
+    },
+    {
+     "criterion": 9,
+     "who": "DESIGNER",
+     "what": "Write source-justified reachable positive, negative and boundary birth inputs after the operands are accepted; every current example is researcher-written (S6).",
+     "whoRole": "Independent example designer: a human who did not write the research packets, working from the source text and the accepted operands only"
+    },
+    {
+     "criterion": 8,
+     "who": "OWNER",
+     "what": "Inspect and record the NAJ (国立公文書館) image reuse terms for the Ming witness; Wikisource CC BY-SA is already known. Until then c8 stays PARTLY.",
+     "whoRole": "Project owner (phuongtung1003)"
+    },
+    {
+     "criterion": 3,
+     "who": "READER_QING",
+     "what": "Decide whether 甲 is a grade or a condition, and whether the anchor is 身命 or 命.",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    },
+    {
+     "criterion": 5,
+     "who": "READER_QING",
+     "what": "Supply the 吉 roster for 本宮吉多.",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    },
+    {
+     "criterion": 6,
+     "who": "READER_QING",
+     "what": "Decide the scope of generic 殺.",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    }
+   ],
+   "eligible": false,
+   "eligibilityCheck": "Not eligible: 10 criteria are not MET (c1, c2, c3, c4, c5, c6, c7, c8, c9, c10); c7 and c9 are NOT_MET."
+  },
+  {
+   "id": "combo_41",
+   "packId": "SR-C-08",
+   "title": "Kình Dương Nhập Miếu (擎羊 sitting Mệnh at 辰戌丑未 遇吉)",
+   "domain": "formation",
+   "reassessedInWave31": true,
+   "currentScores": {
+    "1 source identity": "PARTLY",
+    "2 governing text": "PARTLY",
+    "3 operands": "NOT_MET",
+    "4 endpoints": "PARTLY",
+    "5 modifiers": "PARTLY",
+    "6 exclusions": "NOT_MET",
+    "7 profile compatibility": "NOT_MET",
+    "8 provenance/rights": "PARTLY",
+    "9 independent designs": "NOT_MET",
+    "10 predicate-affecting ambiguity": "NOT_MET"
+   },
+   "currentTally": {
+    "MET": 0,
+    "PARTLY": 5,
+    "NOT_MET": 5,
+    "N_A": 0
+   },
+   "scoreSources": [
+    "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json (finalScores)",
+    "docs/knowledge/research/knowledge-wave-3-1/source-review/SOURCE_REVIEW_DOSSIERS.json (wave31Score, identical)"
+   ],
+   "governingQingWitnesses": [
+    "WS1:843"
+   ],
+   "v2Effect": "v1 blocker \"Qing governing text only in scratch\" is partly lifted: WS1 l.843 is re-fetchable from 卷一 oldid 7913704, sha1-checked and byte-identical to the scratch copy (CR-04). The row is still not in the repo and carries the 戍/戌 slip (EC-05). No criterion score changes: c2 PARTLY (ratification) and c8 PARTLY (NAJ terms) do not depend on where the Qing row is stored.",
+   "proposedChanges": [],
+   "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
+   "pendingAgentE": {
+    "status": "PENDING (qing-excerpts/ empty when this file was built)",
+    "wouldAffect": "HWF-09 is answered by owner decision 2 (CONTRACT.md). When E commits WS1:843 with ±2 lines, revision and sha1, the reproducibility blocker closes. It supports c2 and the provenance half of c8; neither rises to MET (c2 still needs ratification and has the slip; c8 still needs NAJ terms).",
+    "criteriaTouched": [
+     2,
+     8
+    ],
+    "scoreChangeExpected": false
+   },
+   "frozenBlockers": [
+    "c1 PARTLY: ratification pending",
+    "c2 PARTLY: ratification pending",
+    "c3 NOT_MET: 遇吉 roster undefined",
+    "c4 PARTLY: ratification pending",
+    "c5 PARTLY: ratification pending",
+    "c6 NOT_MET: no exclusion stated (silence, rule S3)",
+    "c7 NOT_MET: no formal review decision for this scope",
+    "c8 PARTLY: archive reuse terms not verified (NAJ); bounded quotation only",
+    "c9 NOT_MET: no independent positive/negative/boundary design",
+    "c10 NOT_MET: 馬頭帶劍 definitions (HW3-A-04) bear on scope"
+   ],
+   "practicalBlockers": [
+    {
+     "criterion": 7,
+     "who": "PANEL",
+     "what": "Record a formal profile-compatibility decision for this exact scope (named profile, subject, wording). Reproducibility does not supply it (S6).",
+     "whoRole": "Formal Source Review panel (human reviewers named by the owner)"
+    },
+    {
+     "criterion": 9,
+     "who": "DESIGNER",
+     "what": "Write source-justified reachable positive, negative and boundary birth inputs after the operands are accepted; every current example is researcher-written (S6).",
+     "whoRole": "Independent example designer: a human who did not write the research packets, working from the source text and the accepted operands only"
+    },
+    {
+     "criterion": 8,
+     "who": "OWNER",
+     "what": "Inspect and record the NAJ (国立公文書館) image reuse terms for the Ming witness; Wikisource CC BY-SA is already known. Until then c8 stays PARTLY.",
+     "whoRole": "Project owner (phuongtung1003)"
+    },
+    {
+     "criterion": 3,
+     "who": "READER_QING",
+     "what": "Define the 遇吉 roster for this sub-scope.",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    },
+    {
+     "criterion": 6,
+     "who": "PANEL",
+     "what": "Rule whether source silence on exclusions is acceptable (S3 counts it NOT_MET).",
+     "whoRole": "Formal Source Review panel (human reviewers named by the owner)"
+    },
+    {
+     "criterion": 10,
+     "who": "READER_QING",
+     "what": "Settle 馬頭帶劍 definitions (HW3-A-04) and the 天馬 operand (HW31-B-01/02).",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    },
+    {
+     "criterion": null,
+     "who": "LEAD",
+     "what": "Integrate E's WS1:843 excerpt and record EC-05 (戍 for 戌) beside it.",
+     "whoRole": "v3 Lead (integration of Agent E excerpts into the addendum)"
+    }
+   ],
+   "eligible": false,
+   "eligibilityCheck": "Not eligible: 10 criteria are not MET (c1, c2, c3, c4, c5, c6, c7, c8, c9, c10); c7 and c9 are NOT_MET."
+  },
+  {
+   "id": "combo_48",
+   "packId": null,
+   "title": "Hình Tù Giáp Ấn",
+   "domain": "formation",
+   "reassessedInWave31": false,
+   "currentScores": {
+    "1 source identity": "PARTLY",
+    "2 governing text": "NOT_MET",
+    "3 operands": "NOT_MET",
+    "4 endpoints": "NOT_MET",
+    "5 modifiers": "NOT_MET",
+    "6 exclusions": "NOT_MET",
+    "7 profile compatibility": "NOT_MET",
+    "8 provenance/rights": "PARTLY",
+    "9 independent designs": "NOT_MET",
+    "10 predicate-affecting ambiguity": "NOT_MET"
+   },
+   "currentTally": {
+    "MET": 0,
+    "PARTLY": 2,
+    "NOT_MET": 8,
+    "N_A": 0
+   },
+   "scoreSources": [
+    "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json (finalScores)"
+   ],
+   "governingQingWitnesses": [
+    "Qing scope per SOURCE_REVIEW_READINESS"
+   ],
+   "v2Effect": "No v2 evidence touches this candidate. c4 NOT_MET (literal flank unsatisfiable, HW3-A-05) is structural.",
+   "proposedChanges": [],
+   "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
+   "pendingAgentE": {
+    "status": "PENDING (qing-excerpts/ empty when this file was built)",
+    "wouldAffect": "None expected.",
+    "criteriaTouched": [],
+    "scoreChangeExpected": false
+   },
+   "frozenBlockers": [
+    "c1 PARTLY: ratification pending",
+    "c2 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes",
+    "c3 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes",
+    "c4 NOT_MET: literal flank unsatisfiable (A HW3-A-05)",
+    "c5 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes",
+    "c6 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes",
+    "c7 NOT_MET: no formal review decision for this scope",
+    "c8 PARTLY: archive reuse terms not verified (NAJ); bounded quotation only",
+    "c9 NOT_MET: no independent positive/negative/boundary design",
+    "c10 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes"
+   ],
+   "practicalBlockers": [
+    {
+     "criterion": 7,
+     "who": "PANEL",
+     "what": "Record a formal profile-compatibility decision for this exact scope (named profile, subject, wording). Reproducibility does not supply it (S6).",
+     "whoRole": "Formal Source Review panel (human reviewers named by the owner)"
+    },
+    {
+     "criterion": 9,
+     "who": "DESIGNER",
+     "what": "Write source-justified reachable positive, negative and boundary birth inputs after the operands are accepted; every current example is researcher-written (S6).",
+     "whoRole": "Independent example designer: a human who did not write the research packets, working from the source text and the accepted operands only"
+    },
+    {
+     "criterion": 8,
+     "who": "OWNER",
+     "what": "Inspect and record the NAJ (国立公文書館) image reuse terms for the Ming witness; Wikisource CC BY-SA is already known. Until then c8 stays PARTLY.",
+     "whoRole": "Project owner (phuongtung1003)"
+    },
+    {
+     "criterion": 4,
+     "who": "READER_QING",
+     "what": "Answer HW3-A-05: is the flank meant literally (then the formation is unreachable) or under another reading?",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    }
+   ],
+   "eligible": false,
+   "eligibilityCheck": "Not eligible: 10 criteria are not MET (c1, c2, c3, c4, c5, c6, c7, c8, c9, c10); c7 and c9 are NOT_MET."
+  },
+  {
+   "id": "combo_07",
+   "packId": "SR-C-07",
+   "title": "Cự Nhật Đồng Cung (Qing: Mệnh 寅/申 same palace)",
+   "domain": "formation",
+   "reassessedInWave31": true,
+   "currentScores": {
+    "1 source identity": "PARTLY",
+    "2 governing text": "PARTLY",
+    "3 operands": "PARTLY",
+    "4 endpoints": "NOT_MET",
+    "5 modifiers": "PARTLY",
+    "6 exclusions": "NOT_MET",
+    "7 profile compatibility": "NOT_MET",
+    "8 provenance/rights": "PARTLY",
+    "9 independent designs": "NOT_MET",
+    "10 predicate-affecting ambiguity": "NOT_MET"
+   },
+   "currentTally": {
+    "MET": 0,
+    "PARTLY": 5,
+    "NOT_MET": 5,
+    "N_A": 0
+   },
+   "scoreSources": [
+    "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json (finalScores)",
+    "docs/knowledge/research/knowledge-wave-3-1/source-review/SOURCE_REVIEW_DOSSIERS.json (wave31Score, identical)"
+   ],
+   "governingQingWitnesses": [
+    "WS3 l.493/496",
+    "IZ3 L425/L428 (repo)",
+    "W2 L167 (repo)"
+   ],
+   "v2Effect": "WS3 revision 2268626 re-observed; governing text already in repo. v2 CR-05 records the 太陽-at-申 brightness dispute by profile; unchanged.",
+   "proposedChanges": [],
+   "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
+   "pendingAgentE": {
+    "status": "PENDING (qing-excerpts/ empty when this file was built)",
+    "wouldAffect": "None expected.",
+    "criteriaTouched": [],
+    "scoreChangeExpected": false
+   },
+   "frozenBlockers": [
+    "c1 PARTLY: ratification pending",
+    "c2 PARTLY: ratification pending",
+    "c3 PARTLY: ratification pending",
+    "c4 NOT_MET: same-palace vs opposite-palace clauses (IZ3 L424-428)",
+    "c5 PARTLY: ratification pending",
+    "c6 NOT_MET: W1 無劫空四殺 (AI); roster agreed by B for 四殺 only",
+    "c7 NOT_MET: no formal review decision for this scope",
+    "c8 PARTLY: archive reuse terms not verified (NAJ); bounded quotation only",
+    "c9 NOT_MET: no independent positive/negative/boundary design",
+    "c10 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes"
+   ],
+   "practicalBlockers": [
+    {
+     "criterion": 7,
+     "who": "PANEL",
+     "what": "Record a formal profile-compatibility decision for this exact scope (named profile, subject, wording). Reproducibility does not supply it (S6).",
+     "whoRole": "Formal Source Review panel (human reviewers named by the owner)"
+    },
+    {
+     "criterion": 9,
+     "who": "DESIGNER",
+     "what": "Write source-justified reachable positive, negative and boundary birth inputs after the operands are accepted; every current example is researcher-written (S6).",
+     "whoRole": "Independent example designer: a human who did not write the research packets, working from the source text and the accepted operands only"
+    },
+    {
+     "criterion": 8,
+     "who": "OWNER",
+     "what": "Inspect and record the NAJ (国立公文書館) image reuse terms for the Ming witness; Wikisource CC BY-SA is already known. Until then c8 stays PARTLY.",
+     "whoRole": "Project owner (phuongtung1003)"
+    },
+    {
+     "criterion": 4,
+     "who": "READER_QING",
+     "what": "Decide whether the same-palace, opposite-palace and 巳/亥 clauses (IZ3 L424-430) form one formation or several.",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    },
+    {
+     "criterion": 6,
+     "who": "READER_MING",
+     "what": "Read W1 F f43R (HW-04) on the image to confirm the 無劫空四殺 roster.",
+     "whoRole": "Human reader of the Ming print NAJ 子060-0001 (classical Chinese, reads the image, not the AI transcription)"
+    },
+    {
+     "criterion": 7,
+     "who": "OWNER",
+     "what": "Choose the brightness profile for 太陽 at 申 (HW-02) before the panel can rule c7.",
+     "whoRole": "Project owner (phuongtung1003)"
+    }
+   ],
+   "eligible": false,
+   "eligibilityCheck": "Not eligible: 10 criteria are not MET (c1, c2, c3, c4, c5, c6, c7, c8, c9, c10); c7 and c9 are NOT_MET."
+  },
+  {
+   "id": "combo_55",
+   "packId": null,
+   "title": "Nhật Lệ Trung Thiên (WS1:39, WS3:380)",
+   "domain": "formation",
+   "reassessedInWave31": false,
+   "currentScores": {
+    "1 source identity": "PARTLY",
+    "2 governing text": "PARTLY",
+    "3 operands": "NOT_MET",
+    "4 endpoints": "NOT_MET",
+    "5 modifiers": "NOT_MET",
+    "6 exclusions": "NOT_MET",
+    "7 profile compatibility": "NOT_MET",
+    "8 provenance/rights": "PARTLY",
+    "9 independent designs": "NOT_MET",
+    "10 predicate-affecting ambiguity": "NOT_MET"
+   },
+   "currentTally": {
+    "MET": 0,
+    "PARTLY": 3,
+    "NOT_MET": 7,
+    "N_A": 0
+   },
+   "scoreSources": [
+    "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json (finalScores)"
+   ],
+   "governingQingWitnesses": [
+    "WS1:39",
+    "WS3:380"
+   ],
+   "v2Effect": "WS1 7913704 and WS3 2268626 re-observed. Scores rest on operand/endpoint questions, not storage; unchanged.",
+   "proposedChanges": [],
+   "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
+   "pendingAgentE": {
+    "status": "PENDING (qing-excerpts/ empty when this file was built)",
+    "wouldAffect": "If E includes WS1:39/WS3:380 they become repo-reproducible; no score change.",
+    "criteriaTouched": [
+     2,
+     8
+    ],
+    "scoreChangeExpected": false
+   },
+   "frozenBlockers": [
+    "c1 PARTLY: ratification pending",
+    "c2 PARTLY: ratification pending",
+    "c3 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes",
+    "c4 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes",
+    "c5 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes",
+    "c6 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes",
+    "c7 NOT_MET: no formal review decision for this scope",
+    "c8 PARTLY: archive reuse terms not verified (NAJ); bounded quotation only",
+    "c9 NOT_MET: no independent positive/negative/boundary design",
+    "c10 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes"
+   ],
+   "practicalBlockers": [
+    {
+     "criterion": 7,
+     "who": "PANEL",
+     "what": "Record a formal profile-compatibility decision for this exact scope (named profile, subject, wording). Reproducibility does not supply it (S6).",
+     "whoRole": "Formal Source Review panel (human reviewers named by the owner)"
+    },
+    {
+     "criterion": 9,
+     "who": "DESIGNER",
+     "what": "Write source-justified reachable positive, negative and boundary birth inputs after the operands are accepted; every current example is researcher-written (S6).",
+     "whoRole": "Independent example designer: a human who did not write the research packets, working from the source text and the accepted operands only"
+    },
+    {
+     "criterion": 8,
+     "who": "OWNER",
+     "what": "Inspect and record the NAJ (国立公文書館) image reuse terms for the Ming witness; Wikisource CC BY-SA is already known. Until then c8 stays PARTLY.",
+     "whoRole": "Project owner (phuongtung1003)"
+    },
+    {
+     "criterion": 3,
+     "who": "READER_QING",
+     "what": "Resolve the operand and endpoint questions listed in SOURCE_REVIEW_READINESS for 日麗中天.",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    }
+   ],
+   "eligible": false,
+   "eligibilityCheck": "Not eligible: 10 criteria are not MET (c1, c2, c3, c4, c5, c6, c7, c8, c9, c10); c7 and c9 are NOT_MET."
+  },
+  {
+   "id": "combo_57",
+   "packId": "SR-C-06",
+   "title": "Không Kiếp Giáp Mệnh (Qing: WS3:620 = IZ3 L532)",
+   "domain": "formation",
+   "reassessedInWave31": true,
+   "currentScores": {
+    "1 source identity": "PARTLY",
+    "2 governing text": "PARTLY",
+    "3 operands": "NOT_MET",
+    "4 endpoints": "PARTLY",
+    "5 modifiers": "PARTLY",
+    "6 exclusions": "NOT_MET",
+    "7 profile compatibility": "NOT_MET",
+    "8 provenance/rights": "PARTLY",
+    "9 independent designs": "NOT_MET",
+    "10 predicate-affecting ambiguity": "NOT_MET"
+   },
+   "currentTally": {
+    "MET": 0,
+    "PARTLY": 5,
+    "NOT_MET": 5,
+    "N_A": 0
+   },
+   "scoreSources": [
+    "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json (finalScores)",
+    "docs/knowledge/research/knowledge-wave-3-1/source-review/SOURCE_REVIEW_DOSSIERS.json (wave31Score, identical)"
+   ],
+   "governingQingWitnesses": [
+    "WS3 rev 2268626 l.620",
+    "IZ3 L532 (repo)",
+    "WS2 l.88/90"
+   ],
+   "v2Effect": "WS3 2268626 and WS2 1963110 re-observed; IZ3 L532 is in repo. The 空-operand conflict (printed example vs placement rule) is in the text itself; unchanged.",
+   "proposedChanges": [],
+   "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
+   "pendingAgentE": {
+    "status": "PENDING (qing-excerpts/ empty when this file was built)",
+    "wouldAffect": "If E includes WS2 l.88/90 (placement) they become repo-reproducible; c3/c10 unchanged.",
+    "criteriaTouched": [
+     2,
+     8
+    ],
+    "scoreChangeExpected": false
+   },
+   "frozenBlockers": [
+    "c1 PARTLY: ratification pending",
+    "c2 PARTLY: ratification pending",
+    "c3 NOT_MET: 空 operand: the printed example conflicts with the placement rule (in-scope rival)",
+    "c4 PARTLY: ratification pending",
+    "c5 PARTLY: ratification pending",
+    "c6 NOT_MET: exceptions (羊陀空劫不並臨, 三方遇權祿) only in W1 F L39-40 (AI)",
+    "c7 NOT_MET: no formal review decision for this scope",
+    "c8 PARTLY: archive reuse terms not verified (NAJ); bounded quotation only",
+    "c9 NOT_MET: no independent positive/negative/boundary design",
+    "c10 NOT_MET: source example 命安在亥宮，劫在子宮，空在亥宮 contradicts the placement rule (A/B); precedence of exceptions"
+   ],
+   "practicalBlockers": [
+    {
+     "criterion": 7,
+     "who": "PANEL",
+     "what": "Record a formal profile-compatibility decision for this exact scope (named profile, subject, wording). Reproducibility does not supply it (S6).",
+     "whoRole": "Formal Source Review panel (human reviewers named by the owner)"
+    },
+    {
+     "criterion": 9,
+     "who": "DESIGNER",
+     "what": "Write source-justified reachable positive, negative and boundary birth inputs after the operands are accepted; every current example is researcher-written (S6).",
+     "whoRole": "Independent example designer: a human who did not write the research packets, working from the source text and the accepted operands only"
+    },
+    {
+     "criterion": 8,
+     "who": "OWNER",
+     "what": "Inspect and record the NAJ (国立公文書館) image reuse terms for the Ming witness; Wikisource CC BY-SA is already known. Until then c8 stays PARTLY.",
+     "whoRole": "Project owner (phuongtung1003)"
+    },
+    {
+     "criterion": 3,
+     "who": "READER_QING",
+     "what": "Rule which star/position 空 denotes given 命安在亥宮，劫在子宮，空在亥宮 (HW3-B-02).",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    },
+    {
+     "criterion": 6,
+     "who": "READER_MING",
+     "what": "Read W1 F f40L (HW-04) on the image for 羊陀空劫不並臨 / 三方遇權祿.",
+     "whoRole": "Human reader of the Ming print NAJ 子060-0001 (classical Chinese, reads the image, not the AI transcription)"
+    },
+    {
+     "criterion": 10,
+     "who": "READER_QING",
+     "what": "Rule exception precedence and the residual 夾忌 reading (HW31-C-08).",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    }
+   ],
+   "eligible": false,
+   "eligibilityCheck": "Not eligible: 10 criteria are not MET (c1, c2, c3, c4, c5, c6, c7, c8, c9, c10); c7 and c9 are NOT_MET."
+  },
+  {
+   "id": "combo_61",
+   "packId": null,
+   "title": "Thủy Trừng Quế Ngạc (WS1:40, WS3:386)",
+   "domain": "formation",
+   "reassessedInWave31": false,
+   "currentScores": {
+    "1 source identity": "PARTLY",
+    "2 governing text": "PARTLY",
+    "3 operands": "NOT_MET",
+    "4 endpoints": "N_A",
+    "5 modifiers": "NOT_MET",
+    "6 exclusions": "NOT_MET",
+    "7 profile compatibility": "NOT_MET",
+    "8 provenance/rights": "PARTLY",
+    "9 independent designs": "NOT_MET",
+    "10 predicate-affecting ambiguity": "NOT_MET"
+   },
+   "currentTally": {
+    "MET": 0,
+    "PARTLY": 3,
+    "NOT_MET": 6,
+    "N_A": 1
+   },
+   "scoreSources": [
+    "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json (finalScores)"
+   ],
+   "governingQingWitnesses": [
+    "WS1:40",
+    "WS3:386"
+   ],
+   "v2Effect": "WS1 7913704 and WS3 2268626 re-observed; unchanged.",
+   "proposedChanges": [],
+   "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
+   "pendingAgentE": {
+    "status": "PENDING (qing-excerpts/ empty when this file was built)",
+    "wouldAffect": "If E includes WS1:40/WS3:386 they become repo-reproducible; no score change.",
+    "criteriaTouched": [
+     2,
+     8
+    ],
+    "scoreChangeExpected": false
+   },
+   "frozenBlockers": [
+    "c1 PARTLY: ratification pending",
+    "c2 PARTLY: ratification pending",
+    "c3 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes",
+    "c5 NOT_MET: 夜生人合局: day/night hours undefined (TC-51)",
+    "c6 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes",
+    "c7 NOT_MET: no formal review decision for this scope",
+    "c8 PARTLY: archive reuse terms not verified (NAJ); bounded quotation only",
+    "c9 NOT_MET: no independent positive/negative/boundary design",
+    "c10 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes"
+   ],
+   "practicalBlockers": [
+    {
+     "criterion": 7,
+     "who": "PANEL",
+     "what": "Record a formal profile-compatibility decision for this exact scope (named profile, subject, wording). Reproducibility does not supply it (S6).",
+     "whoRole": "Formal Source Review panel (human reviewers named by the owner)"
+    },
+    {
+     "criterion": 9,
+     "who": "DESIGNER",
+     "what": "Write source-justified reachable positive, negative and boundary birth inputs after the operands are accepted; every current example is researcher-written (S6).",
+     "whoRole": "Independent example designer: a human who did not write the research packets, working from the source text and the accepted operands only"
+    },
+    {
+     "criterion": 8,
+     "who": "OWNER",
+     "what": "Inspect and record the NAJ (国立公文書館) image reuse terms for the Ming witness; Wikisource CC BY-SA is already known. Until then c8 stays PARTLY.",
+     "whoRole": "Project owner (phuongtung1003)"
+    },
+    {
+     "criterion": 5,
+     "who": "OWNER",
+     "what": "Define day/night hours for 夜生人合局 (TC-51) or exclude it.",
+     "whoRole": "Project owner (phuongtung1003)"
+    }
+   ],
+   "eligible": false,
+   "eligibilityCheck": "Not eligible: 9 criteria are not MET (c1, c2, c3, c5, c6, c7, c8, c9, c10); c7 and c9 are NOT_MET."
+  },
+  {
+   "id": "tuhoa_nham",
+   "packId": "SR-C-03",
+   "title": "Tứ Hóa 壬: 天府化科 (全書 row; Ming = Qing)",
+   "domain": "tu_hoa",
+   "reassessedInWave31": true,
+   "currentScores": {
+    "1 source identity": "PARTLY",
+    "2 governing text": "PARTLY",
+    "3 operands": "PARTLY",
+    "4 endpoints": "N_A",
+    "5 modifiers": "N_A",
+    "6 exclusions": "N_A",
+    "7 profile compatibility": "NOT_MET",
+    "8 provenance/rights": "PARTLY",
+    "9 independent designs": "NOT_MET",
+    "10 predicate-affecting ambiguity": "PARTLY"
+   },
+   "currentTally": {
+    "MET": 0,
+    "PARTLY": 5,
+    "NOT_MET": 2,
+    "N_A": 3
+   },
+   "scoreSources": [
+    "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json (finalScores)",
+    "docs/knowledge/research/knowledge-wave-3-1/source-review/SOURCE_REVIEW_DOSSIERS.json (wave31Score, identical)"
+   ],
+   "governingQingWitnesses": [
+    "WS2 l.76/80/82"
+   ],
+   "v2Effect": "v1 blocker partly lifted: WS2:82 is re-fetchable from 卷二 oldid 1963110 and is still the current revision (CR-04). Not in repo; W2 has no 四化 verse. No score change.",
+   "proposedChanges": [],
+   "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
+   "pendingAgentE": {
+    "status": "PENDING (qing-excerpts/ empty when this file was built)",
+    "wouldAffect": "HWF-09 is answered by owner decision 2. When E commits WS2:76-82 with revision and sha1, the reproducibility blocker closes; c2 and c8 stay PARTLY (ratification; NAJ terms). c10 stays PARTLY (Ming side AI-only, HW-01).",
+    "criteriaTouched": [
+     2,
+     8
+    ],
+    "scoreChangeExpected": false
+   },
+   "frozenBlockers": [
+    "c1 PARTLY: ratification pending",
+    "c2 PARTLY: ratification pending",
+    "c3 PARTLY: 府 = 天府 by inference (B: no other 府 star; no gloss)",
+    "c7 NOT_MET: no formal review decision for this scope",
+    "c8 PARTLY: archive reuse terms not verified (NAJ); bounded quotation only",
+    "c9 NOT_MET: no independent positive/negative/boundary design",
+    "c10 PARTLY: Ming side AI-only (HW-01)"
+   ],
+   "practicalBlockers": [
+    {
+     "criterion": 7,
+     "who": "PANEL",
+     "what": "Record a formal profile-compatibility decision for this exact scope (named profile, subject, wording). Reproducibility does not supply it (S6).",
+     "whoRole": "Formal Source Review panel (human reviewers named by the owner)"
+    },
+    {
+     "criterion": 9,
+     "who": "DESIGNER",
+     "what": "Write source-justified reachable positive, negative and boundary birth inputs after the operands are accepted; every current example is researcher-written (S6).",
+     "whoRole": "Independent example designer: a human who did not write the research packets, working from the source text and the accepted operands only"
+    },
+    {
+     "criterion": 8,
+     "who": "OWNER",
+     "what": "Inspect and record the NAJ (国立公文書館) image reuse terms for the Ming witness; Wikisource CC BY-SA is already known. Until then c8 stays PARTLY.",
+     "whoRole": "Project owner (phuongtung1003)"
+    },
+    {
+     "criterion": 7,
+     "who": "OWNER",
+     "what": "HW-10: decide whether a separately named QUANSHU_TU_HOA profile (壬 天府化科) may exist beside the 南派 runtime row (左輔).",
+     "whoRole": "Project owner (phuongtung1003)"
+    },
+    {
+     "criterion": 10,
+     "who": "READER_MING",
+     "what": "HW-01: read 冊1 f76L c10 on the image (府 or 輔).",
+     "whoRole": "Human reader of the Ming print NAJ 子060-0001 (classical Chinese, reads the image, not the AI transcription)"
+    },
+    {
+     "criterion": 3,
+     "who": "READER_QING",
+     "what": "Confirm 府 = 天府 with a gloss (today an inference: no other 府 star).",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    },
+    {
+     "criterion": null,
+     "who": "LEAD",
+     "what": "Integrate E's WS2:76-82 excerpt.",
+     "whoRole": "v3 Lead (integration of Agent E excerpts into the addendum)"
+    }
+   ],
+   "eligible": false,
+   "eligibilityCheck": "Not eligible: 7 criteria are not MET (c1, c2, c3, c7, c8, c9, c10); c7 and c9 are NOT_MET."
+  },
+  {
+   "id": "tuhoa_canh",
+   "packId": null,
+   "title": "Tứ Hóa 庚: 武同相 (Ming only)",
+   "domain": "tu_hoa",
+   "reassessedInWave31": false,
+   "currentScores": {
+    "1 source identity": "NOT_MET",
+    "2 governing text": "NOT_MET",
+    "3 operands": "PARTLY",
+    "4 endpoints": "N_A",
+    "5 modifiers": "N_A",
+    "6 exclusions": "N_A",
+    "7 profile compatibility": "NOT_MET",
+    "8 provenance/rights": "PARTLY",
+    "9 independent designs": "NOT_MET",
+    "10 predicate-affecting ambiguity": "NOT_MET"
+   },
+   "currentTally": {
+    "MET": 0,
+    "PARTLY": 2,
+    "NOT_MET": 5,
+    "N_A": 3
+   },
+   "scoreSources": [
+    "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json (finalScores)"
+   ],
+   "governingQingWitnesses": [
+    "WS2 L80 (rival 日武陰同)"
+   ],
+   "v2Effect": "WS2 1963110 re-observed, which pins the Qing rival reading; the decisive 庚 glyphs remain Ming AI-only (S3). Unchanged.",
+   "proposedChanges": [],
+   "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
+   "pendingAgentE": {
+    "status": "PENDING (qing-excerpts/ empty when this file was built)",
+    "wouldAffect": "If E includes WS2:80 the rival becomes repo-reproducible; c1/c2 stay NOT_MET.",
+    "criteriaTouched": [
+     2,
+     8
+    ],
+    "scoreChangeExpected": false
+   },
+   "frozenBlockers": [
+    "c1 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes",
+    "c2 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes",
+    "c3 PARTLY: ratification pending",
+    "c7 NOT_MET: no formal review decision for this scope",
+    "c8 PARTLY: archive reuse terms not verified (NAJ); bounded quotation only",
+    "c9 NOT_MET: no independent positive/negative/boundary design",
+    "c10 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes"
+   ],
+   "practicalBlockers": [
+    {
+     "criterion": 7,
+     "who": "PANEL",
+     "what": "Record a formal profile-compatibility decision for this exact scope (named profile, subject, wording). Reproducibility does not supply it (S6).",
+     "whoRole": "Formal Source Review panel (human reviewers named by the owner)"
+    },
+    {
+     "criterion": 9,
+     "who": "DESIGNER",
+     "what": "Write source-justified reachable positive, negative and boundary birth inputs after the operands are accepted; every current example is researcher-written (S6).",
+     "whoRole": "Independent example designer: a human who did not write the research packets, working from the source text and the accepted operands only"
+    },
+    {
+     "criterion": 8,
+     "who": "OWNER",
+     "what": "Inspect and record the NAJ (国立公文書館) image reuse terms for the Ming witness; Wikisource CC BY-SA is already known. Until then c8 stays PARTLY.",
+     "whoRole": "Project owner (phuongtung1003)"
+    },
+    {
+     "criterion": 2,
+     "who": "READER_MING",
+     "what": "HWF-13: read 冊1 f76L col 10 (同相 or 陰同) and 冊2 f44R cols 4-8 on the image.",
+     "whoRole": "Human reader of the Ming print NAJ 子060-0001 (classical Chinese, reads the image, not the AI transcription)"
+    }
+   ],
+   "eligible": false,
+   "eligibilityCheck": "Not eligible: 7 criteria are not MET (c1, c2, c3, c7, c8, c9, c10); c7 and c9 are NOT_MET."
+  },
+  {
+   "id": "B4D03",
+   "packId": null,
+   "title": "Brightness 天梁 申",
+   "domain": "brightness",
+   "reassessedInWave31": false,
+   "currentScores": {
+    "1 source identity": "PARTLY",
+    "2 governing text": "NOT_MET",
+    "3 operands": "PARTLY",
+    "4 endpoints": "N_A",
+    "5 modifiers": "NOT_MET",
+    "6 exclusions": "N_A",
+    "7 profile compatibility": "NOT_MET",
+    "8 provenance/rights": "PARTLY",
+    "9 independent designs": "NOT_MET",
+    "10 predicate-affecting ambiguity": "NOT_MET"
+   },
+   "currentTally": {
+    "MET": 0,
+    "PARTLY": 3,
+    "NOT_MET": 5,
+    "N_A": 2
+   },
+   "scoreSources": [
+    "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json (finalScores)"
+   ],
+   "governingQingWitnesses": [
+    "W2:338/341 (repo)",
+    "IZ3:288 (repo)",
+    "WQC WS2 L551-553"
+   ],
+   "v2Effect": "CR-05 marks the reading question ready (HWF-10). WS2 1963110 re-observed for WQC. The rival governing passage W2:341 keeps c2 NOT_MET (S3). T1 pole: 72 T1 major-star rows are EXACT against the pinned local text layer, which shows T1 reproduces, not that its table is a 全書 reading (S5).",
+   "proposedChanges": [],
+   "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
+   "pendingAgentE": {
+    "status": "PENDING (qing-excerpts/ empty when this file was built)",
+    "wouldAffect": "If E includes WS2 L551-553 (WQC), that layer becomes repo-reproducible; no score change.",
+    "criteriaTouched": [
+     2,
+     8
+    ],
+    "scoreChangeExpected": false
+   },
+   "frozenBlockers": [
+    "c1 PARTLY: ratification pending",
+    "c2 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes",
+    "c3 PARTLY: ratification pending",
+    "c5 NOT_MET: grade scale undefined; B gives no source definition",
+    "c7 NOT_MET: no formal review decision for this scope",
+    "c8 PARTLY: archive reuse terms not verified (NAJ); bounded quotation only",
+    "c9 NOT_MET: no independent positive/negative/boundary design",
+    "c10 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes"
+   ],
+   "practicalBlockers": [
+    {
+     "criterion": 7,
+     "who": "PANEL",
+     "what": "Record a formal profile-compatibility decision for this exact scope (named profile, subject, wording). Reproducibility does not supply it (S6).",
+     "whoRole": "Formal Source Review panel (human reviewers named by the owner)"
+    },
+    {
+     "criterion": 9,
+     "who": "DESIGNER",
+     "what": "Write source-justified reachable positive, negative and boundary birth inputs after the operands are accepted; every current example is researcher-written (S6).",
+     "whoRole": "Independent example designer: a human who did not write the research packets, working from the source text and the accepted operands only"
+    },
+    {
+     "criterion": 8,
+     "who": "OWNER",
+     "what": "Inspect and record the NAJ (国立公文書館) image reuse terms for the Ming witness; Wikisource CC BY-SA is already known. Until then c8 stays PARTLY.",
+     "whoRole": "Project owner (phuongtung1003)"
+    },
+    {
+     "criterion": 2,
+     "who": "READER_QING",
+     "what": "HWF-10: does W2:341 子午寅申為入廟 grade 天梁 at 申, or name the branches of a 機日昌 configuration?",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    },
+    {
+     "criterion": 5,
+     "who": "READER_QING",
+     "what": "Supply a source definition of the grade scale.",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    },
+    {
+     "criterion": 7,
+     "who": "OWNER",
+     "what": "HW-02: brightness profile policy (全書 vs T1).",
+     "whoRole": "Project owner (phuongtung1003)"
+    }
+   ],
+   "eligible": false,
+   "eligibilityCheck": "Not eligible: 8 criteria are not MET (c1, c2, c3, c5, c7, c8, c9, c10); c7 and c9 are NOT_MET."
+  },
+  {
+   "id": "B4D08",
+   "packId": null,
+   "title": "Brightness 天機",
+   "domain": "brightness",
+   "reassessedInWave31": false,
+   "currentScores": {
+    "1 source identity": "PARTLY",
+    "2 governing text": "NOT_MET",
+    "3 operands": "PARTLY",
+    "4 endpoints": "N_A",
+    "5 modifiers": "NOT_MET",
+    "6 exclusions": "N_A",
+    "7 profile compatibility": "NOT_MET",
+    "8 provenance/rights": "PARTLY",
+    "9 independent designs": "NOT_MET",
+    "10 predicate-affecting ambiguity": "NOT_MET"
+   },
+   "currentTally": {
+    "MET": 0,
+    "PARTLY": 3,
+    "NOT_MET": 5,
+    "N_A": 2
+   },
+   "scoreSources": [
+    "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json (finalScores)"
+   ],
+   "governingQingWitnesses": [
+    "W2:148-153 (repo)",
+    "IZ3:308 (repo)",
+    "WQC"
+   ],
+   "v2Effect": "CR-05: ready for HWF-11 (Ming cell reading); no default-table choice is asked. Unchanged.",
+   "proposedChanges": [],
+   "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
+   "pendingAgentE": {
+    "status": "PENDING (qing-excerpts/ empty when this file was built)",
+    "wouldAffect": "If E includes the WQC lines they become repo-reproducible; no score change.",
+    "criteriaTouched": [
+     2,
+     8
+    ],
+    "scoreChangeExpected": false
+   },
+   "frozenBlockers": [
+    "c1 PARTLY: ratification pending",
+    "c2 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes",
+    "c3 PARTLY: ratification pending",
+    "c5 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes",
+    "c7 NOT_MET: no formal review decision for this scope",
+    "c8 PARTLY: archive reuse terms not verified (NAJ); bounded quotation only",
+    "c9 NOT_MET: no independent positive/negative/boundary design",
+    "c10 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes"
+   ],
+   "practicalBlockers": [
+    {
+     "criterion": 7,
+     "who": "PANEL",
+     "what": "Record a formal profile-compatibility decision for this exact scope (named profile, subject, wording). Reproducibility does not supply it (S6).",
+     "whoRole": "Formal Source Review panel (human reviewers named by the owner)"
+    },
+    {
+     "criterion": 9,
+     "who": "DESIGNER",
+     "what": "Write source-justified reachable positive, negative and boundary birth inputs after the operands are accepted; every current example is researcher-written (S6).",
+     "whoRole": "Independent example designer: a human who did not write the research packets, working from the source text and the accepted operands only"
+    },
+    {
+     "criterion": 8,
+     "who": "OWNER",
+     "what": "Inspect and record the NAJ (国立公文書館) image reuse terms for the Ming witness; Wikisource CC BY-SA is already known. Until then c8 stays PARTLY.",
+     "whoRole": "Project owner (phuongtung1003)"
+    },
+    {
+     "criterion": 2,
+     "who": "READER_MING",
+     "what": "HWF-11: read 冊1 f89R at 酉 (廟 or 旺) and any 未 cell for 机.",
+     "whoRole": "Human reader of the Ming print NAJ 子060-0001 (classical Chinese, reads the image, not the AI transcription)"
+    },
+    {
+     "criterion": 7,
+     "who": "OWNER",
+     "what": "HW-02: brightness profile policy.",
+     "whoRole": "Project owner (phuongtung1003)"
+    }
+   ],
+   "eligible": false,
+   "eligibilityCheck": "Not eligible: 8 criteria are not MET (c1, c2, c3, c5, c7, c8, c9, c10); c7 and c9 are NOT_MET."
+  },
+  {
+   "id": "B10D18",
+   "packId": null,
+   "title": "Brightness 太陰 未",
+   "domain": "brightness",
+   "reassessedInWave31": false,
+   "currentScores": {
+    "1 source identity": "PARTLY",
+    "2 governing text": "NOT_MET",
+    "3 operands": "PARTLY",
+    "4 endpoints": "N_A",
+    "5 modifiers": "NOT_MET",
+    "6 exclusions": "N_A",
+    "7 profile compatibility": "NOT_MET",
+    "8 provenance/rights": "PARTLY",
+    "9 independent designs": "NOT_MET",
+    "10 predicate-affecting ambiguity": "NOT_MET"
+   },
+   "currentTally": {
+    "MET": 0,
+    "PARTLY": 3,
+    "NOT_MET": 5,
+    "N_A": 2
+   },
+   "scoreSources": [
+    "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json (finalScores)"
+   ],
+   "governingQingWitnesses": [
+    "W2:257 (repo)",
+    "QA:am:5 (repo)",
+    "WQC"
+   ],
+   "v2Effect": "CR-05 sets the question as HWF-12 (layer type). Unchanged.",
+   "proposedChanges": [],
+   "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
+   "pendingAgentE": {
+    "status": "PENDING (qing-excerpts/ empty when this file was built)",
+    "wouldAffect": "If E includes the WQC lines they become repo-reproducible; no score change.",
+    "criteriaTouched": [
+     2,
+     8
+    ],
+    "scoreChangeExpected": false
+   },
+   "frozenBlockers": [
+    "c1 PARTLY: ratification pending",
+    "c2 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes",
+    "c3 PARTLY: ratification pending",
+    "c5 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes",
+    "c7 NOT_MET: no formal review decision for this scope",
+    "c8 PARTLY: archive reuse terms not verified (NAJ); bounded quotation only",
+    "c9 NOT_MET: no independent positive/negative/boundary design",
+    "c10 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes"
+   ],
+   "practicalBlockers": [
+    {
+     "criterion": 7,
+     "who": "PANEL",
+     "what": "Record a formal profile-compatibility decision for this exact scope (named profile, subject, wording). Reproducibility does not supply it (S6).",
+     "whoRole": "Formal Source Review panel (human reviewers named by the owner)"
+    },
+    {
+     "criterion": 9,
+     "who": "DESIGNER",
+     "what": "Write source-justified reachable positive, negative and boundary birth inputs after the operands are accepted; every current example is researcher-written (S6).",
+     "whoRole": "Independent example designer: a human who did not write the research packets, working from the source text and the accepted operands only"
+    },
+    {
+     "criterion": 8,
+     "who": "OWNER",
+     "what": "Inspect and record the NAJ (国立公文書館) image reuse terms for the Ming witness; Wikisource CC BY-SA is already known. Until then c8 stays PARTLY.",
+     "whoRole": "Project owner (phuongtung1003)"
+    },
+    {
+     "criterion": 2,
+     "who": "READER_QING",
+     "what": "HWF-12: is 以卯辰巳午未為陷地 a branch grade comparable with W2:257, or a phase/反背 rule?",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    },
+    {
+     "criterion": 7,
+     "who": "OWNER",
+     "what": "HW-02: brightness profile policy.",
+     "whoRole": "Project owner (phuongtung1003)"
+    }
+   ],
+   "eligible": false,
+   "eligibilityCheck": "Not eligible: 8 criteria are not MET (c1, c2, c3, c5, c7, c8, c9, c10); c7 and c9 are NOT_MET."
+  },
+  {
+   "id": "dai_han_anchor",
+   "packId": "SR-C-01",
+   "title": "Đại hạn first palace (全書 adjacent-palace anchor, anchor only)",
+   "domain": "temporal",
+   "reassessedInWave31": false,
+   "currentScores": {
+    "1 source identity": "PARTLY",
+    "2 governing text": "PARTLY",
+    "3 operands": "NOT_MET",
+    "4 endpoints": "PARTLY",
+    "5 modifiers": "NOT_MET",
+    "6 exclusions": "NOT_MET",
+    "7 profile compatibility": "NOT_MET",
+    "8 provenance/rights": "PARTLY",
+    "9 independent designs": "NOT_MET",
+    "10 predicate-affecting ambiguity": "NOT_MET"
+   },
+   "currentTally": {
+    "MET": 0,
+    "PARTLY": 4,
+    "NOT_MET": 6,
+    "N_A": 0
+   },
+   "scoreSources": [
+    "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json (finalScores)"
+   ],
+   "governingQingWitnesses": [
+    "WS2 l.173-175",
+    "fortune/ziwei-quanshu-juan2-limits.txt L6-7 (repo, no revision pin)"
+   ],
+   "v2Effect": "WS2 1963110 re-observed. The repo excerpt is a zh-hant rendering without a revision pin (SC-06 analogue); v2 did not bind it to 1963110. Unchanged.",
+   "proposedChanges": [],
+   "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
+   "pendingAgentE": {
+    "status": "PENDING (qing-excerpts/ empty when this file was built)",
+    "wouldAffect": "Only if E's set includes WS2 l.173-175 does the pin gap close; otherwise it stays open. No score change either way.",
+    "criteriaTouched": [
+     2,
+     8
+    ],
+    "scoreChangeExpected": false
+   },
+   "frozenBlockers": [
+    "c1 PARTLY: ratification pending",
+    "c2 PARTLY: ratification pending",
+    "c3 NOT_MET: 陰陽 operand depends on the year boundary",
+    "c4 PARTLY: ratification pending",
+    "c5 NOT_MET: no start age or step",
+    "c6 NOT_MET: 童限 handover",
+    "c7 NOT_MET: no formal review decision for this scope",
+    "c8 PARTLY: archive reuse terms not verified (NAJ); bounded quotation only",
+    "c9 NOT_MET: no independent positive/negative/boundary design",
+    "c10 NOT_MET: start age, step, year boundary"
+   ],
+   "practicalBlockers": [
+    {
+     "criterion": 7,
+     "who": "PANEL",
+     "what": "Record a formal profile-compatibility decision for this exact scope (named profile, subject, wording). Reproducibility does not supply it (S6).",
+     "whoRole": "Formal Source Review panel (human reviewers named by the owner)"
+    },
+    {
+     "criterion": 9,
+     "who": "DESIGNER",
+     "what": "Write source-justified reachable positive, negative and boundary birth inputs after the operands are accepted; every current example is researcher-written (S6).",
+     "whoRole": "Independent example designer: a human who did not write the research packets, working from the source text and the accepted operands only"
+    },
+    {
+     "criterion": 8,
+     "who": "OWNER",
+     "what": "Inspect and record the NAJ (国立公文書館) image reuse terms for the Ming witness; Wikisource CC BY-SA is already known. Until then c8 stays PARTLY.",
+     "whoRole": "Project owner (phuongtung1003)"
+    },
+    {
+     "criterion": 3,
+     "who": "OWNER",
+     "what": "Fix the year boundary that decides the 陰陽 operand (profile decision).",
+     "whoRole": "Project owner (phuongtung1003)"
+    },
+    {
+     "criterion": 5,
+     "who": "READER_QING",
+     "what": "Show whether 全書 states a start age or step; if silent, the panel must scope them out.",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    },
+    {
+     "criterion": 6,
+     "who": "READER_QING",
+     "what": "Settle the 童限 handover.",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    }
+   ],
+   "eligible": false,
+   "eligibilityCheck": "Not eligible: 10 criteria are not MET (c1, c2, c3, c4, c5, c6, c7, c8, c9, c10); c7 and c9 are NOT_MET."
+  },
+  {
+   "id": "NC-01",
+   "packId": "SR-C-02",
+   "title": "Tiểu hạn anchor and direction (全書)",
+   "domain": "temporal",
+   "reassessedInWave31": true,
+   "currentScores": {
+    "1 source identity": "PARTLY",
+    "2 governing text": "PARTLY",
+    "3 operands": "PARTLY",
+    "4 endpoints": "PARTLY",
+    "5 modifiers": "NOT_MET",
+    "6 exclusions": "NOT_MET",
+    "7 profile compatibility": "NOT_MET",
+    "8 provenance/rights": "PARTLY",
+    "9 independent designs": "NOT_MET",
+    "10 predicate-affecting ambiguity": "NOT_MET"
+   },
+   "currentTally": {
+    "MET": 0,
+    "PARTLY": 5,
+    "NOT_MET": 5,
+    "N_A": 0
+   },
+   "scoreSources": [
+    "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json (finalScores)",
+    "docs/knowledge/research/knowledge-wave-3-1/source-review/SOURCE_REVIEW_DOSSIERS.json (wave31Score, identical)"
+   ],
+   "governingQingWitnesses": [
+    "WS2 l.177-179",
+    "fortune/ziwei-quanshu-juan2-limits.txt L9-10 (repo, no revision pin, SC-06)"
+   ],
+   "v2Effect": "WS2 1963110 re-observed; the repo excerpt is still unpinned (SC-06) and carries the 醜 rendering artefact (EC-07). Unchanged.",
+   "proposedChanges": [],
+   "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
+   "pendingAgentE": {
+    "status": "PENDING (qing-excerpts/ empty when this file was built)",
+    "wouldAffect": "Only if E's set includes WS2 l.177-179 does SC-06 close for the Qing row. No score change.",
+    "criteriaTouched": [
+     2,
+     8
+    ],
+    "scoreChangeExpected": false
+   },
+   "frozenBlockers": [
+    "c1 PARTLY: ratification pending",
+    "c2 PARTLY: ratification pending",
+    "c3 PARTLY: ratification pending",
+    "c4 PARTLY: ratification pending",
+    "c5 NOT_MET: age on the anchor and step",
+    "c6 NOT_MET: 童限 handover",
+    "c7 NOT_MET: no formal review decision",
+    "c8 PARTLY: rights bounded",
+    "c9 NOT_MET: no independent design",
+    "c10 NOT_MET: age on the anchor"
+   ],
+   "practicalBlockers": [
+    {
+     "criterion": 7,
+     "who": "PANEL",
+     "what": "Record a formal profile-compatibility decision for this exact scope (named profile, subject, wording). Reproducibility does not supply it (S6).",
+     "whoRole": "Formal Source Review panel (human reviewers named by the owner)"
+    },
+    {
+     "criterion": 9,
+     "who": "DESIGNER",
+     "what": "Write source-justified reachable positive, negative and boundary birth inputs after the operands are accepted; every current example is researcher-written (S6).",
+     "whoRole": "Independent example designer: a human who did not write the research packets, working from the source text and the accepted operands only"
+    },
+    {
+     "criterion": 8,
+     "who": "OWNER",
+     "what": "Inspect and record the NAJ (国立公文書館) image reuse terms for the Ming witness; Wikisource CC BY-SA is already known. Until then c8 stays PARTLY.",
+     "whoRole": "Project owner (phuongtung1003)"
+    },
+    {
+     "criterion": 5,
+     "who": "READER_QING",
+     "what": "HW3-C-06: age on the anchor and step (全書 is silent; T1/iztro use age 1).",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    },
+    {
+     "criterion": 6,
+     "who": "READER_QING",
+     "what": "Settle the 童限 handover.",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    }
+   ],
+   "eligible": false,
+   "eligibilityCheck": "Not eligible: 10 criteria are not MET (c1, c2, c3, c4, c5, c6, c7, c8, c9, c10); c7 and c9 are NOT_MET."
+  },
+  {
+   "id": "NC-02",
+   "packId": null,
+   "title": "斗君 anchor (全書: 正月 palace from the 流年太歲 palace)",
+   "domain": "temporal",
+   "reassessedInWave31": false,
+   "currentScores": {
+    "1 source identity": "PARTLY",
+    "2 governing text": "PARTLY",
+    "3 operands": "NOT_MET",
+    "4 endpoints": "PARTLY",
+    "5 modifiers": "NOT_MET",
+    "6 exclusions": "NOT_MET",
+    "7 profile compatibility": "NOT_MET",
+    "8 provenance/rights": "PARTLY",
+    "9 independent designs": "NOT_MET",
+    "10 predicate-affecting ambiguity": "NOT_MET"
+   },
+   "currentTally": {
+    "MET": 0,
+    "PARTLY": 4,
+    "NOT_MET": 6,
+    "N_A": 0
+   },
+   "scoreSources": [
+    "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json (finalScores)"
+   ],
+   "governingQingWitnesses": [
+    "WS2 (斗君 verse)"
+   ],
+   "v2Effect": "WS2 1963110 re-observed; unchanged. The T1 counter-readings (§8.35, §10.4) are T1-profile statements, not 全書 readings.",
+   "proposedChanges": [],
+   "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
+   "pendingAgentE": {
+    "status": "PENDING (qing-excerpts/ empty when this file was built)",
+    "wouldAffect": "If E includes the 斗君 lines they become repo-reproducible; no score change.",
+    "criteriaTouched": [
+     2,
+     8
+    ],
+    "scoreChangeExpected": false
+   },
+   "frozenBlockers": [
+    "c1 PARTLY: ratification pending",
+    "c2 PARTLY: ratification pending",
+    "c3 NOT_MET: leap-month birth month",
+    "c4 PARTLY: ratification pending",
+    "c5 NOT_MET: months after 正月",
+    "c6 NOT_MET: ratification pending",
+    "c7 NOT_MET: no formal review decision",
+    "c8 PARTLY: rights bounded",
+    "c9 NOT_MET: no independent design",
+    "c10 NOT_MET: leap month; later months; conflicts with T1 §8.35 Đẩu Quân (natal Thái Tuế, = runtime) and T1 §10.4 lưu nguyệt hạn (tiểu hạn palace)"
+   ],
+   "practicalBlockers": [
+    {
+     "criterion": 7,
+     "who": "PANEL",
+     "what": "Record a formal profile-compatibility decision for this exact scope (named profile, subject, wording). Reproducibility does not supply it (S6).",
+     "whoRole": "Formal Source Review panel (human reviewers named by the owner)"
+    },
+    {
+     "criterion": 9,
+     "who": "DESIGNER",
+     "what": "Write source-justified reachable positive, negative and boundary birth inputs after the operands are accepted; every current example is researcher-written (S6).",
+     "whoRole": "Independent example designer: a human who did not write the research packets, working from the source text and the accepted operands only"
+    },
+    {
+     "criterion": 8,
+     "who": "OWNER",
+     "what": "Inspect and record the NAJ (国立公文書館) image reuse terms for the Ming witness; Wikisource CC BY-SA is already known. Until then c8 stays PARTLY.",
+     "whoRole": "Project owner (phuongtung1003)"
+    },
+    {
+     "criterion": 3,
+     "who": "OWNER",
+     "what": "Leap-month rule for the birth month (profile decision).",
+     "whoRole": "Project owner (phuongtung1003)"
+    },
+    {
+     "criterion": 5,
+     "who": "READER_QING",
+     "what": "How months after 正月 proceed.",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    }
+   ],
+   "eligible": false,
+   "eligibilityCheck": "Not eligible: 10 criteria are not MET (c1, c2, c3, c4, c5, c6, c7, c8, c9, c10); c7 and c9 are NOT_MET."
+  },
+  {
+   "id": "NC-03",
+   "packId": null,
+   "title": "所忌訣 branch-only lines",
+   "domain": "temporal",
+   "reassessedInWave31": false,
+   "currentScores": {
+    "1 source identity": "PARTLY",
+    "2 governing text": "PARTLY",
+    "3 operands": "NOT_MET",
+    "4 endpoints": "PARTLY",
+    "5 modifiers": "NOT_MET",
+    "6 exclusions": "NOT_MET",
+    "7 profile compatibility": "NOT_MET",
+    "8 provenance/rights": "PARTLY",
+    "9 independent designs": "NOT_MET",
+    "10 predicate-affecting ambiguity": "NOT_MET"
+   },
+   "currentTally": {
+    "MET": 0,
+    "PARTLY": 4,
+    "NOT_MET": 6,
+    "N_A": 0
+   },
+   "scoreSources": [
+    "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json (finalScores)"
+   ],
+   "governingQingWitnesses": [
+    "WS2 (所忌訣)"
+   ],
+   "v2Effect": "WS2 1963110 re-observed; unchanged.",
+   "proposedChanges": [],
+   "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
+   "pendingAgentE": {
+    "status": "PENDING (qing-excerpts/ empty when this file was built)",
+    "wouldAffect": "If E includes the 所忌訣 lines they become repo-reproducible; no score change.",
+    "criteriaTouched": [
+     2,
+     8
+    ],
+    "scoreChangeExpected": false
+   },
+   "frozenBlockers": [
+    "c1 PARTLY: ratification pending",
+    "c2 PARTLY: ratification pending",
+    "c3 NOT_MET: 歲限 undefined (TC-50)",
+    "c4 PARTLY: ratification pending",
+    "c5 NOT_MET: ratification pending",
+    "c6 NOT_MET: ratification pending",
+    "c7 NOT_MET: no formal review decision",
+    "c8 PARTLY: rights bounded",
+    "c9 NOT_MET: no independent design",
+    "c10 NOT_MET: ratification pending"
+   ],
+   "practicalBlockers": [
+    {
+     "criterion": 7,
+     "who": "PANEL",
+     "what": "Record a formal profile-compatibility decision for this exact scope (named profile, subject, wording). Reproducibility does not supply it (S6).",
+     "whoRole": "Formal Source Review panel (human reviewers named by the owner)"
+    },
+    {
+     "criterion": 9,
+     "who": "DESIGNER",
+     "what": "Write source-justified reachable positive, negative and boundary birth inputs after the operands are accepted; every current example is researcher-written (S6).",
+     "whoRole": "Independent example designer: a human who did not write the research packets, working from the source text and the accepted operands only"
+    },
+    {
+     "criterion": 8,
+     "who": "OWNER",
+     "what": "Inspect and record the NAJ (国立公文書館) image reuse terms for the Ming witness; Wikisource CC BY-SA is already known. Until then c8 stays PARTLY.",
+     "whoRole": "Project owner (phuongtung1003)"
+    },
+    {
+     "criterion": 3,
+     "who": "READER_QING",
+     "what": "Define 歲限 (TC-50).",
+     "whoRole": "Human reader of classical Chinese for the Qing 全書 grammar"
+    }
+   ],
+   "eligible": false,
+   "eligibilityCheck": "Not eligible: 10 criteria are not MET (c1, c2, c3, c4, c5, c6, c7, c8, c9, c10); c7 and c9 are NOT_MET."
+  }
+ ]
+}
