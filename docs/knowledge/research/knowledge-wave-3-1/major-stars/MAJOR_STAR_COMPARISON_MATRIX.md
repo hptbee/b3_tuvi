@@ -7,9 +7,9 @@ Data: [MAJOR_STAR_COMPARISON_MATRIX.json](MAJOR_STAR_COMPARISON_MATRIX.json). Co
 | Result | Cells |
 | --- | ---: |
 | AGREE | 4 |
-| CONDITIONAL | 13 |
-| CONFLICT | 10 |
-| GENERIC_ONLY | 1 |
+| CONDITIONAL | 16 |
+| CONFLICT | 8 |
+| GENERIC_ONLY | 0 |
 | NO_SOURCE | 0 |
 
 Evidence layers: EXACT_QUOTE = Qing-family copy; AI_ONLY_W1 = Ming print, AI transcription (not human-verified); T1_QUOTED_VERSE = T1 quoting a classical verse (dependent); T1_AUTHORED = T1 palace prose (separate profile). WS1/WS3/IZ3/W2 are one family. Locators: W2 = derived-juan2.txt line; W1 X:n = wave-2 w1-transcriptions file X, line n; T1 Ln = tb_pypdf.txt line.
@@ -30,12 +30,12 @@ Evidence layers: EXACT_QUOTE = Qing-family copy; AI_ONLY_W1 = Ming print, AI tra
 | menh:thien_dong | KRB19-M-DONG | **CONDITIONAL** | yes | LEGACY_GENERIC_SUPPORTED | HW31-A-02 | CIS-A-09 |
 | quan_loc:thai_duong | KRB10-QL-DUONG | **CONDITIONAL** | yes | LEGACY_FLATTENS_CONDITIONS | HW31-A-04, HW31-A-05, HW31-A-06 | CIS-A-11 |
 | quan_loc:liem_trinh | KRB11-QL-LIEM | **CONFLICT** | no | LEGACY_PARTLY_SUPPORTED | HW31-A-04, HW31-A-08 | CIS-A-12 |
-| quan_loc:vu_khuc | KRB11-QL-VU | **CONFLICT** | yes | LEGACY_DEFAULT_ONLY | HW31-A-10 | CIS-A-15 |
+| quan_loc:vu_khuc | KRB11-QL-VU | **CONDITIONAL** | yes | LEGACY_DEFAULT_ONLY | HW31-A-10 | CIS-A-15 |
 | quan_loc:tham_lang | KRB11-QL-THAM | **CONFLICT** | yes | LEGACY_DEFAULT_ONLY | HW31-A-08 | CIS-A-14 |
 | quan_loc:that_sat | KRB12-QL-SAT | **CONFLICT** | yes | LEGACY_DEFAULT_ONLY | - | CIS-A-13 |
 | quan_loc:pha_quan | KRB12-QL-PHA | **CONDITIONAL** | yes | LEGACY_DEFAULT_ONLY | HW31-A-01, HW31-A-04, HW31-A-08 | CIS-A-16 |
 | tai_bach:vu_khuc | KRB11-TB-VU | **AGREE** | no | LEGACY_FLATTENS_CONDITIONS | - | CIS-A-17 |
-| tai_bach:thai_am | KRB10-TB-AM | **CONFLICT** | yes | LEGACY_FLATTENS_CONDITIONS | HW31-A-11 | CIS-A-18 |
+| tai_bach:thai_am | KRB10-TB-AM | **CONDITIONAL** | yes | LEGACY_FLATTENS_CONDITIONS | HW31-A-11 | CIS-A-18 |
 | tai_bach:thai_duong | KRB35-TAI-BACH-THAI-DUONG | **CONFLICT** | yes | LEGACY_UNSUPPORTED | - | CIS-A-19 |
 | tai_bach:tham_lang | KRB11-TB-THAM | **CONFLICT** | yes | LEGACY_DEFAULT_ONLY | - | CIS-A-20 |
 | phuc_duc:thien_dong | KRB10-PD-DONG | **CONFLICT** | no | LEGACY_MIXES_PROFILES | HW31-A-02 | CIS-A-21 |
@@ -45,7 +45,7 @@ Evidence layers: EXACT_QUOTE = Qing-family copy; AI_ONLY_W1 = Ming print, AI tra
 | phu_the:liem_trinh | KRB27-PHU-THE-LIEM-TRINH | **AGREE** | no | LEGACY_DEFAULT_ONLY | - | CIS-A-25 |
 | phu_the:tham_lang | KRB27-PHU-THE-THAM-LANG | **AGREE** | yes | LEGACY_DEFAULT_ONLY | - | CIS-A-26 |
 | tat_ach:that_sat | KRB31-TAT-ACH-THAT-SAT | **CONDITIONAL** | no | LEGACY_DEFAULT_ONLY | - | - |
-| no_boc:tham_lang | KRB35-NO-BOC-THAM-LANG | **GENERIC_ONLY** | no | LEGACY_DEFAULT_ONLY | - | - |
+| no_boc:tham_lang | KRB35-NO-BOC-THAM-LANG | **CONDITIONAL** | yes | LEGACY_DEFAULT_ONLY | - | - |
 
 ## menh:thai_duong (KRB25-MENH-THAI-DUONG) - CONDITIONAL
 
@@ -114,7 +114,7 @@ Governing context: W2:255 「子丑寅宮入廟，丁戊生人財官格。」 (Q
 **AI_INTERPRETATION** (researcher inference)
 
 - 寅 is graded four ways: W2:255 入廟, WS3:384 旺, Ming 卷五 陷 (AI), T1 hãm. W2:262 (寅上機…月逢 不豐隆) is closer to the 陷 reading than its own line 255. Researcher inference: the W2:255 寅 entry is internally doubtful; no edition judgement is made here.
-- 太陰 at 寅 is always with 天機 (derivation in SELF_CRITIQUE.md §3), so W2:262 is a 機陰同宮 clause.
+- 太陰 at 寅 is always with 天機 (derivation in SELF_CRITIQUE.md §4), so W2:262 is a 機陰同宮 clause.
 
 Conditions: *brightness*: branch grade per profile (寅 disputed four ways); *coLocatedMajors*: 天機 at 寅/申 (structural); 太陽 at 丑/未; 天同 at 子/午; *supportingModifiers*: 化權 (W2:261); 三方吉拱 (W2:265, 女命); *adverseCombinations*: 羊陀火鈴 (W2:254); 陷地 + 陀火 (W2:263); *tamPhuongTuChinh*: 三方 惡殺侵 (W2:266); *xungChieu*: not stated; *giap*: not stated.
 
@@ -142,6 +142,9 @@ Governing context: W2:183 「陷地巧藝之人及僧道」 (Qing family, iztro 
 | T1 | T1_QUOTED_VERSE | T1:2311 | Vũ, Phá, Tý, Hợi, tham lận bất lương | VARIANT | T1 p.66 heading reads Tý; the explanation on L2312 reads Tỵ, Hợi |
 | T1 | T1_AUTHORED | T1:2312 | Cung Mệnh an tại Tỵ, Hợi có Vũ, Phá tọa thủ đồng cung | CONTEXT |  |
 | W1 | AI_ONLY_W1 | W1 E:26 (冊2 f53L c3, AI) | 武曲之星為寡宿 | CONTEXT |  |
+| W2 | EXACT_QUOTE | W2:60 | 武曲在申為閑宮 | CONTEXT | W2 落閑 list: 全書-internal candidate referent |
+| WS1 | EXACT_QUOTE | WS1:590 | 武曲闲宫多手艺 | AGREE | 骨髓賦 (Qing): 閑宮 + 手藝 parallels W2:183 陷地巧藝 |
+| T1 | T1_QUOTED_VERSE | T1:2309 | Vũ Khúc nhàn cung đa thủ nghệ | AGREE | T1 p.66; L2310 glosses nhàn cung as hãm địa |
 
 **DIRECT_SOURCE_STATEMENT**
 
@@ -150,7 +153,7 @@ Governing context: W2:183 「陷地巧藝之人及僧道」 (Qing family, iztro 
 
 **AI_INTERPRETATION** (researcher inference)
 
-- Under any 全書 table the W2:183 陷地 clause has no branch to apply to. Under T1 (hãm 巳亥, i.e. 武破 同宮) it applies at 巳亥. The clause therefore exists only in a mixed profile. Researcher inference.
+- The 全書 grade rows give W2:183 陷地 no branch, but the 骨髓賦 parallel uses 閑宮 for the same 手藝 reading (WS1:590) and the W2 落閑 list names 申 (W2:60). So a 全書-internal referent (申 閑宮) is a candidate; T1 instead reads hãm 巳亥 (武破), via a gloss of nhàn cung as hãm (T1 L2310). The clause is held, not inert.
 - T1 L2311 "Tý" is probably a slip for "Tỵ" (L2312); to be checked on the page image.
 
 Conditions: *brightness*: 陷 has no 全書 referent; T1 hãm 巳亥; *coLocatedMajors*: 天府 子午, 七殺 卯酉, 天相 寅申, 破軍 巳亥, 貪狼 丑未 (W2:184-189); *supportingModifiers*: 昌曲 入廟 同行 (W2:183); 府相梁月祿馬 會 (W2:183); *adverseCombinations*: 廉貞破軍羊忌空劫 沖破 (W2:183); *tamPhuongTuChinh*: 會 scope unspecified; *xungChieu*: 沖破 = clash, scope unspecified; *giap*: not stated.
@@ -163,7 +166,7 @@ Conflicts: the existence of a 陷 branch is itself profile-dependent.
 
 Legacy (legacy-stars.v1.json:105) 「cương nghị, quả quyết, có đầu óc kinh doanh nhưng đôi khi cô độc」 → **LEGACY_GENERIC_SUPPORTED**: matches W2:183 性剛果決 and the 寡宿 line (E:26 AI / Qing 卷三), generic only.
 
-Status: RESEARCH_COMPLETE=yes, SOURCE_VERIFIED=no, HUMAN_REVIEW_REQUIRED=yes, ENGINEERING_READY=yes, RUNTIME_CHANGE_AUTHORIZED=NO, PUBLIC_RELEASE_ALLOWED=NO. Formations: combo_12, combo_21, combo_42. Unknowns: profile-mixing policy (HW31-A-10).
+Status: RESEARCH_COMPLETE=yes, SOURCE_VERIFIED=no, HUMAN_REVIEW_REQUIRED=yes, ENGINEERING_READY=no, RUNTIME_CHANGE_AUTHORIZED=NO, PUBLIC_RELEASE_ALLOWED=NO. Formations: combo_12, combo_21, combo_42. Unknowns: profile-mixing policy (HW31-A-10).
 
 ## menh:liem_trinh (KRB25-MENH-LIEM-TRINH) - AGREE
 
@@ -186,7 +189,7 @@ Governing context: W2:219 「巳亥陷宮棄祖孤單，巧藝僧道軍旅之流
 
 **AI_INTERPRETATION** (researcher inference)
 
-- Witnesses agree once the branch and 殺 conditions are kept. The 殺 operand (七殺, the 四殺 class, or 殺星 generally) is not glossed in these lines (HW31-A-08). T1 grades 卯酉 hãm where the 全書 grades 平和; this is not a hard polarity conflict under the wave-2 rule.
+- Witnesses agree once the branch and 殺 conditions are kept. The Ming and Qing copies are two editions of one work and T1 only quotes the verses, so this is not independent corroboration. The 殺 operand (七殺, the 四殺 class, or 殺星 generally) is not glossed in these lines (HW31-A-08). T1 grades 卯酉 hãm where the 全書 grades 平和; this is not a hard polarity conflict under the wave-2 rule.
 
 Conditions: *brightness*: 巳亥 陷 (all); 卯酉 平和 (全書) vs hãm (T1); *coLocatedMajors*: 天相 子午, 破軍 卯酉, 天府 辰戌, 七殺 丑未, 貪狼 巳亥 (W2:220-225); *supportingModifiers*: 府相左右科權祿存 (W2:219); *adverseCombinations*: 殺 (E:53, E:54); 貪破羊火忌 (W2:228); *tamPhuongTuChinh*: 三合吉拱 for 女命 (W2:219); *xungChieu*: 沖破 (W2:219); *giap*: not stated.
 
@@ -235,7 +238,7 @@ Conflicts: 子午 grade: 全書 旺 vs T1 hãm (hard conflict branches 子卯午
 
 Legacy (legacy-stars.v1.json:157) 「Tham Lang là Đại Đào Hoa, chủ về vật dục, tửu sắc」 → **LEGACY_GENERIC_SUPPORTED**: W2:272 化桃花殺…好賭博花酒; no branch split.
 
-Status: RESEARCH_COMPLETE=yes, SOURCE_VERIFIED=no, HUMAN_REVIEW_REQUIRED=no, ENGINEERING_READY=yes, RUNTIME_CHANGE_AUTHORIZED=NO, PUBLIC_RELEASE_ALLOWED=NO. Formations: combo_04, combo_12, combo_13, combo_14, combo_28, combo_29. Unknowns: birth-year triad gating in the E:32 note is not modelled.
+Status: RESEARCH_COMPLETE=yes, SOURCE_VERIFIED=no, HUMAN_REVIEW_REQUIRED=no, ENGINEERING_READY=no, RUNTIME_CHANGE_AUTHORIZED=NO, PUBLIC_RELEASE_ALLOWED=NO. Formations: combo_04, combo_12, combo_13, combo_14, combo_28, combo_29. Unknowns: the birth-year triad condition in the E:32 / WS3:458 note is now in CIS-A-04 but its scope (gate vs illustration) is unread.
 
 ## menh:cu_mon (KRB35-MENH-CU-MON) - CONDITIONAL
 
@@ -252,8 +255,8 @@ Governing context: W2:292 「身命居子午宮為石中隱玉格，更會科權
 | WS3 | EXACT_QUOTE | WS3:490 | 巨门 庙寅申卯酉 旺子午巳亥 陷辰戌 | VARIANT | Qing 卷三: 辰戌 陷 (W2 says 和平) |
 | W1 | AI_ONLY_W1 | W1 E:72 (冊2 f55L c2, AI) | （平）辰巳未戌 | VARIANT | Ming 卷五: 辰戌 and 巳 平 |
 | T1 | T1_QUOTED_VERSE | T1:3173 | Cự, Môn, Thìn, Tuất vi hãm địa, Tân nhân hóa cát, lộc tranh vinh | AGREE | T1 p.87: same 辛 exception |
-| W1 | AI_ONLY_W1 | W1 E:90 (冊2 f56R c8, AI) | 巨門四殺陷而凶 | AGREE |  |
-| WS3 | EXACT_QUOTE | WS3:506 | 巨门四杀陷而凶 | AGREE |  |
+| W1 | AI_ONLY_W1 | W1 E:90 (冊2 f56R c8, AI) | 巨門四殺陷而凶 | CONDITIONAL | Ming row (E:72) has no 巨門 陷, so 陷 has no grade referent in the Ming profile |
+| WS3 | EXACT_QUOTE | WS3:506 | 巨门四杀陷而凶 | AGREE | WS3 profile: 陷 = 辰戌 (WS3:490); W2 grades no 巨門 branch 陷 (W2:294-299) |
 
 **DIRECT_SOURCE_STATEMENT**
 
@@ -263,6 +266,7 @@ Governing context: W2:292 「身命居子午宮為石中隱玉格，更會科權
 **AI_INTERPRETATION** (researcher inference)
 
 - 辰戌 is 和平 (W2), 陷 (WS3), 平 (Ming AI) and hãm (T1); the 辛 exception survives in every profile, so it should be keyed on branch + stem, not on brightness. 巳 is 旺 (W2:297, WS3), 平 (Ming AI) and hãm (T1).
+- W2 (lowest grade 丑未 不得地) and the Ming row give 巨門 no 陷, so 巨門四殺陷而凶 has a grade referent only in the WS3 table. W2 and WS3 are the same family but are separate tables and must not be merged.
 
 Conditions: *brightness*: 辰戌 and 巳 disputed; *coLocatedMajors*: 天機 卯酉, 太陽 寅申, 天同 丑未 (W2:295-299); *supportingModifiers*: 科權祿 會 (W2:292); 左右祿存 (W2:292); *adverseCombinations*: 羊陀火鈴化忌 (W2:292); 四殺 = 羊陀火鈴 (wave-3 PROFILE_COMPATIBILITY knob 25); *tamPhuongTuChinh*: 三合化吉 (W2:301); *xungChieu*: not stated; *giap*: not stated.
 
@@ -274,7 +278,7 @@ Conflicts: 辰戌 grade W2 和平 vs WS3 陷 (same family); 巳 grade.
 
 Legacy (legacy-stars.v1.json:169) 「Cự Môn là Ám Tinh, chủ thị phi miệng tiếng nhưng lại có tài ăn nói」 → **LEGACY_GENERIC_SUPPORTED**: W2:292 化暗，主是非; tài ăn nói has no 全書 witness here.
 
-Status: RESEARCH_COMPLETE=yes, SOURCE_VERIFIED=no, HUMAN_REVIEW_REQUIRED=no, ENGINEERING_READY=yes, RUNTIME_CHANGE_AUTHORIZED=NO, PUBLIC_RELEASE_ALLOWED=NO. Formations: combo_07, combo_15, combo_27, combo_49, combo_60. Unknowns: 会 scope for 科權祿.
+Status: RESEARCH_COMPLETE=yes, SOURCE_VERIFIED=no, HUMAN_REVIEW_REQUIRED=no, ENGINEERING_READY=no, RUNTIME_CHANGE_AUTHORIZED=NO, PUBLIC_RELEASE_ALLOWED=NO. Formations: combo_07, combo_15, combo_27, combo_49, combo_60. Unknowns: 会 scope for 科權祿.
 
 ## menh:thien_tuong (KRB35-MENH-THIEN-TUONG) - CONDITIONAL
 
@@ -322,18 +326,23 @@ Governing context: W2:358 「殺居陷地不堪言，兇禍猶如伴虎眠」 (Q
 | W1 | AI_ONLY_W1 | W1 E:97 (冊2 f56L c3, AI) | （平）巳亥　（無）（陷） | CONTEXT | Ming 卷五: 無陷 |
 | W2 | EXACT_QUOTE | W2:352 | 辰戌宮入廟，加吉星財官格。 | CONFLICT | W2 grades 辰戌 入廟; T1 grades them hãm |
 | T1 | T1_AUTHORED | T1:3492 | Sát hãm địa là người hung bạo gian quyệt | CONFLICT | T1 p.95; T1 hãm = 卯酉辰戌 |
+| W2 | EXACT_QUOTE | W2:58 | 七殺在辰亥為閑宮 | CONTEXT | W2 落閑 list (W2:56-60): a 全書-internal candidate referent for 陷/閑 |
+| W2 | EXACT_QUOTE | W2:349 | 辰宮安命六庚生人吉利，羊陀火鈴沖會，又在陷地殘疾下局 | CONTEXT | W2 star prose puts 辰 next to 陷地, against W2:352 辰戌入廟 |
+| WS1 | EXACT_QUOTE | WS1:342 | 若臨陷弱之宮，為殘較減。 | CONTEXT | 七殺 Q&A uses 陷弱之宮 |
+| IZ3 | EXACT_QUOTE | IZ3:99 | 宮祿遷移七殺為陷 | CONTEXT | 卷三 女命 rule: a palace-based 陷 sense |
 | W2 | EXACT_QUOTE | W2:357 | 七殺寅申子午宮，四夷拱手服英雄 | AGREE |  |
 | W1 | AI_ONLY_W1 | W1 E:98 (冊2 f56L c4, AI) | 七殺寅申子午一生爵祿榮昌 | AGREE | note 為七殺朝斗格 |
 | T1 | T1_QUOTED_VERSE | T1:3530 | Thất Sát Dần, Thân, Tý, Ngọ nhất sinh tước lộc, vinh xương | AGREE | T1 p.96 |
 
 **DIRECT_SOURCE_STATEMENT**
 
-- W2:358 has an adverse 陷地 verse. Every 全書 grade list read gives 七殺 no 陷 (W2:350-355; WS3:511 无陷; Ming 卷五 AI 無陷).
-- T1 grades 卯酉辰戌 hãm and describes Sát hãm địa as adverse (p.95).
+- W2:358 has an adverse 陷地 verse. The 全書 grade rows give 七殺 no 陷 (W2:350-355; WS3:511 无陷; Ming 卷五 AI 無陷).
+- But the 全書 uses 陷 in other senses for 七殺: the 落閑 list (W2:58 辰亥), 辰宮…又在陷地 (W2:349), 陷弱之宮 (WS1:342), 若陷地加化忌 (WS3:515 note) and 宮祿遷移七殺為陷 (IZ3:99).
+- T1 grades 卯酉辰戌 hãm (p.95).
 
 **AI_INTERPRETATION** (researcher inference)
 
-- In the 全書 profile W2:358 has no referent and is inert; under T1 grades it fires at 卯酉辰戌. At 辰戌 the result flips: W2:352 入廟 加吉星 財官格 vs T1 hãm (adverse). This is a branch-scoped profile split, not a text disagreement about 陷.
+- The referent of 陷地 in W2:358 is unresolved inside the 全書 itself: the grade rows have none, while the 閑宮 list (辰亥) and other passages supply candidates. The clause is therefore held, not inert. 辰 is contradictory inside W2 (W2:58 閑宮, W2:349 陷地, W2:352 入廟). Under T1 grades the clause targets 卯酉辰戌 - a different set from the 閑宮 candidate. Wave-2 BRIGHTNESS_SOURCE_MATRIX.md:270 already lists these 閑 words.
 
 Conditions: *brightness*: 全書 no 陷; T1 hãm 卯酉辰戌; *coLocatedMajors*: 武曲 卯酉, 廉貞 丑未, 紫微 巳亥 (W2:350-355); *supportingModifiers*: 魁鉞左右文昌 會; 科祿 (W2:357); *adverseCombinations*: 殺強無製伏 (W2:358); 巨宿羊陀 照沖 at 閑宮 (W2:359); *tamPhuongTuChinh*: 會 scope unspecified; *xungChieu*: 照沖 (W2:359); *giap*: not stated.
 
@@ -345,7 +354,7 @@ Conflicts: 辰戌: 入廟 財官格 (W2:352) vs hãm (T1).
 
 Legacy (legacy-stars.v1.json:205) 「Thất Sát là Tướng Tinh, chủ uy quyền.」 → **LEGACY_GENERIC_SUPPORTED**: W2:349 南鬥將星; no branch split.
 
-Status: RESEARCH_COMPLETE=yes, SOURCE_VERIFIED=no, HUMAN_REVIEW_REQUIRED=yes, ENGINEERING_READY=yes, RUNTIME_CHANGE_AUTHORIZED=NO, PUBLIC_RELEASE_ALLOWED=NO. Formations: combo_04, combo_11, combo_50. Unknowns: profile-mixing policy (HW31-A-10).
+Status: RESEARCH_COMPLETE=yes, SOURCE_VERIFIED=no, HUMAN_REVIEW_REQUIRED=yes, ENGINEERING_READY=no, RUNTIME_CHANGE_AUTHORIZED=NO, PUBLIC_RELEASE_ALLOWED=NO. Formations: combo_04, combo_11, combo_50. Unknowns: referent of 陷地: grade row, 閑宮 list or clause sense (HW31-A-10).
 
 ## menh:pha_quan (KRB35-MENH-PHA-QUAN) - CONDITIONAL
 
@@ -409,7 +418,7 @@ Governing context: W2:201 「與天梁左右嘉會丙生人於巳亥酉宮安命
 
 **AI_INTERPRETATION** (researcher inference)
 
-- Under every Tứ Hóa table read (wave-3 TU_HOA_VARIANT_MATRIX.md:52-55), 丁 makes 天同 化權 and 巨門 化忌, so 天同化忌 cannot arise from a 丁 year stem. The 化忌 wording is therefore incoherent as a natal year-stem rule; 為反背 is coherent. T1 carrying the 化忌 wording is a second attestation of that wording, not an independent text.
+- Under every Tứ Hóa table read (wave-3 TU_HOA_VARIANT_MATRIX.md:52-55), 丁 makes 天同 化權 and 巨門 化忌, so the 化忌 wording has no 丁 year-stem referent. 天同 化忌 can still arise natally for 庚 in the Qing table, and from decadal or annual stems, and T1 L2225-2227 reads it as Đồng and Kỵ in one palace for a Đinh native; so the wording is not impossible, only not explained by the 丁 year stem. 為反背 needs no such reading. T1 carrying the 化忌 wording is a second attestation of that wording, not an independent text.
 - Ming 卷五 grades 酉 陷 (AI), as T1 does; the Qing family grades 酉 平和 and W2:201 names 酉 as a favourable Mệnh branch.
 
 Conditions: *brightness*: 酉: 平和 (Qing) vs 陷 (Ming AI) vs hãm (T1); 午 陷 (all); *coLocatedMajors*: 天梁 寅申, 巨門 丑未, 太陰 子午 (W2:202-207); *supportingModifiers*: 天梁左右 嘉會 (W2:201); 昌曲 (W2:213); *adverseCombinations*: 羊陀火鈴忌 沖合 at 亥 for 庚 (W2:201); 火鈴殺湊 at 閑宮 (W2:211); *tamPhuongTuChinh*: 嘉會 scope unspecified; *xungChieu*: 沖合 (W2:201); *giap*: not stated.
@@ -440,7 +449,7 @@ Governing context: W2:740 「太陽入廟文武為良，不見羊陀火鈴吉，
 | W1 | AI_ONLY_W1 | W1 C:35 (冊1 f72R c2, AI) | 日出扶桑〔日在卯守命是也守官祿宮亦然〕 | AGREE | Ming 定貴局 |
 | WS1 | EXACT_QUOTE | WS1:266 | 後化貴化祿，最宜在官祿宮。 | AGREE | 諸星問答 (same family) |
 | T1 | T1_AUTHORED | T1:5973 | Đơn thủ tại Tý, Ngọ: công danh sớm đạt, văn võ kiêm toàn | VARIANT | T1 p.159; Tý is T1 hãm |
-| T1 | T1_AUTHORED | T1:5976 | Đơn thủ tại Tý: công danh muộn màng, có tài ăn nói, văn chương lỗi lạc | CONFLICT | T1 p.159 lists Tý a second time with a different reading; Tỵ is never listed |
+| T1 | T1_AUTHORED | T1:5976 | Đơn thủ tại Tý: công danh muộn màng, có tài ăn nói, văn chương lỗi lạc | VARIANT | T1 p.159: defect inside T1 - Tý listed a second time with a different reading; Tỵ is never listed |
 
 **DIRECT_SOURCE_STATEMENT**
 
@@ -505,7 +514,7 @@ Legacy (legacy-stars.v1.json:145) 「Rất hợp làm các công việc đòi h�
 
 Status: RESEARCH_COMPLETE=yes, SOURCE_VERIFIED=no, HUMAN_REVIEW_REQUIRED=yes, ENGINEERING_READY=no, RUNTIME_CHANGE_AUTHORIZED=NO, PUBLIC_RELEASE_ALLOWED=NO. Unknowns: operand identity of 殺 and 大耗; relation 同/居/會.
 
-## quan_loc:vu_khuc (KRB11-QL-VU) - CONFLICT
+## quan_loc:vu_khuc (KRB11-QL-VU) - CONDITIONAL
 
 Selected because: governing passage W2:741-742 with no comparison; a 陷宮 clause with no 全書 referent.
 
@@ -513,8 +522,8 @@ Governing context: W2:741 「貪狼同為貪汙之官，破軍同軍旅內出身
 
 | Witness | Layer | Locator | Exact text | Relation | Note |
 | --- | --- | --- | --- | --- | --- |
-| W2 | EXACT_QUOTE | W2:742 | 陷宮及陀鈴劫忌功名無分 | CONTEXT | 武曲 has no 失陷 in 全書 lists (WS3:437) |
-| T1 | T1_AUTHORED | T1:5968 | Tham đồng cung: giàu có và thành công trong việc kinh doanh, buôn | CONFLICT | T1 p.159 |
+| W2 | EXACT_QUOTE | W2:742 | 陷宮及陀鈴劫忌功名無分 | CONTEXT | 武曲 has no 失陷 in the 全書 grade rows (WS3:437); W2:60 lists 申 as 閑宮 |
+| T1 | T1_AUTHORED | T1:5968 | Tham đồng cung: giàu có và thành công trong việc kinh doanh, buôn | VARIANT | T1 p.159: different axis from 貪汙之官 |
 | T1 | T1_AUTHORED | T1:5966 | Phá đồng cung: xuất thân bằng võ nghiệp, nhưng rất chật vật. | AGREE | T1 p.159 ≈ 軍旅內出身 |
 | T1 | T1_AUTHORED | T1:5964 | Sát đồng cung: võ nghiệp hiển đạt, thường trọng trấn ở nơi xa | AGREE | T1 p.159 ≈ 七殺同橫立功名 |
 
@@ -524,8 +533,8 @@ Governing context: W2:741 「貪狼同為貪汙之官，破軍同軍旅內出身
 
 **AI_INTERPRETATION** (researcher inference)
 
-- 貪狼同: W2 gives a moral judgement (貪汙之官); T1 gives commercial wealth and a short-lived title. Opposite polarity.
-- W2:742 陷宮 has no 全書 referent (武曲 无失陷); under T1 it applies at 巳亥 (武破).
+- 貪狼同: W2 gives a moral judgement on office (貪汙之官); T1 gives commercial wealth and a short-lived title. The two readings are on different axes (conduct in office vs income), so they are recorded as a divergence, not as opposite polarity.
+- W2:742 陷宮: no branch in the 全書 grade rows; 閑宮 申 (W2:60) is a 全書-internal candidate; T1 hãm 巳亥. Held.
 
 Conditions: *brightness*: 入廟 (W2:741); 陷宮 inert in 全書, 巳亥 in T1; *coLocatedMajors*: 貪狼, 破軍, 七殺 (W2:741-742); *supportingModifiers*: 昌曲左右 同宮; 科權祿 會 (W2:741); *adverseCombinations*: 陀鈴劫忌 (W2:742); *tamPhuongTuChinh*: 會 scope unspecified; *xungChieu*: not stated; *giap*: not stated.
 
@@ -533,7 +542,7 @@ Exceptions / phá cách: 常人發福 (W2:741): non-official reading.
 
 Profiles: Ming no palace-specific witness read (卷四 frames untranscribed); Qing W2:741-742; T1 p.159; modern not examined.
 
-Conflicts: 貪狼同: 貪汙之官 vs commerce wealth.
+Conflicts: 貪狼同: 貪汙之官 vs commerce wealth (different axes).
 
 Legacy (legacy-stars.v1.json:107) 「Vũ Khúc thuộc Kim, là Tài tinh và Cô tinh.」 → **LEGACY_DEFAULT_ONLY**: no Quan Lộc key; palace_meanings.default repeats basic_meaning.
 
@@ -618,14 +627,14 @@ Governing context: W2:754 「破軍廟旺武職軒勝，武曲同加權祿，文
 | W1 | AI_ONLY_W1 | W1 E:124 (冊2 f57L c6, AI) | 破耗羊鈴官祿位到處乞求 | CONFLICT | Ming 卷五: severity 乞求 vs W2 平常 |
 | W1 | AI_ONLY_W1 | W1 H:84 (冊2 f64R c2, AI) | 破耗羊陀官祿位到處乞求 | VARIANT | Ming tail reads 陀 where E:124 reads 鈴 |
 | IZ3 | EXACT_QUOTE | IZ3:465 | 破耗羊鈴官祿位到處乞求 | CONFLICT |  |
-| WS1 | EXACT_QUOTE | WS1:50 | 耗居祿位，沿途乞食。 | CONFLICT | 太微賦 |
+| WS1 | EXACT_QUOTE | WS1:50 | 耗居祿位，沿途乞食。 | CONTEXT | 太微賦: reading 祿位 as 官祿 is an inference (parallel to the 官祿位 verse); 祿位 could also mean the 祿存 palace |
 | WS1 | EXACT_QUOTE | WS1:352 | 故化氣曰耗 | CONTEXT | 耗 = 破軍 化氣 in the Q&A |
 | T1 | T1_AUTHORED | T1:6125 | Đơn thủ tại Tý, Ngọ: võ nghiệp hiển đạt, nhưng thăng giáng thất thường. | AGREE | T1 p.163 |
 | T1 | T1_AUTHORED | T1:6131 | Đơn thủ tại Dần, Thân: công danh trắc trở, chức vị nhỏ thấp. | CONDITIONAL | T1 p.163: 寅申 hãm in T1, 得地 in W2 |
 
 **DIRECT_SOURCE_STATEMENT**
 
-- W2:754: 廟旺 → 武職軒勝; with 羊陀火鈴 → 平常. 卷五 (Ming AI; IZ3/WS3): 破耗 + 羊鈴 in 官祿 → 到處乞求. 太微賦: 耗居祿位 → 沿途乞食.
+- W2:754: 廟旺 → 武職軒勝; with 羊陀火鈴 → 平常. 同位垣 verse (Ming 卷五 AI; Qing 卷三 IZ3/WS3): 破耗 + 羊鈴 in 官祿 → 到處乞求. 太微賦: 耗居祿位 → 沿途乞食.
 
 **AI_INTERPRETATION** (researcher inference)
 
@@ -657,7 +666,7 @@ Governing context: W2:639 「七殺同白手生財成家，貪狼同三十年後
 | IZ3 | EXACT_QUOTE | IZ3:562 | 武曲貪狼財宅橫發資財 忌空亡。 | AGREE |  |
 | W1 | AI_ONLY_W1 | W1 H:59 (冊2 f63R c2, AI) | 武曲太陰多居財賦之任〔不是武曲太陰同宮只取財帛 | AGREE | Ming note: 同宮 |
 | IZ3 | EXACT_QUOTE | IZ3:560 | 不是武曲太陰同限度，取財帛宮遇武曲或遇太陰星 | VARIANT | Qing note: 同限度 |
-| WS1 | EXACT_QUOTE | WS1:352 | 與武曲入財位則東傾西敗 | AGREE | 破軍 Q&A |
+| WS1 | EXACT_QUOTE | WS1:352 | 與武曲入財位則東傾西敗 | VARIANT | 破軍 Q&A: harsher than W2 先無後有 |
 | T1 | T1_AUTHORED | T1:7092 | Tham đồng cung: từ ngoài 30 trở đi, mới giàu. | AGREE | T1 p.191 |
 | T1 | T1_AUTHORED | T1:7096 | Phá đồng cung: tiền vào tay này sang tay kia, trước không sau có. | AGREE | T1 p.191 |
 | T1 | T1_AUTHORED | T1:7094 | Sát đồng cung: tay trắng lập nghiệp | AGREE | T1 p.191 |
@@ -670,7 +679,7 @@ Governing context: W2:639 「七殺同白手生財成家，貪狼同三十年後
 
 **AI_INTERPRETATION** (researcher inference)
 
-- This is the strongest agreement found: the T1-authored co-host list matches the W2 co-host list item by item, and the 卷五 verse repeats the 空亡 caution. 空亡 identity (旬空 / 截空 / 天空) is per clause and open (Agent B; wave-3 PROFILE_COMPATIBILITY knobs 9-12).
+- The T1 co-host list matches the W2 co-host list item by item (e.g. 三十年後 = từ ngoài 30). Such close matching suggests T1 drew on a 全書 palace text, so it is agreement with a probably dependent witness, not independent corroboration. The 同位垣 verse repeats the 空亡 caution (Ming AI; Qing). 空亡 identity (旬空 / 截空 / 天空) is per clause and open (Agent B; wave-3 PROFILE_COMPATIBILITY knobs 9-12).
 - Ming note 同宮 vs Qing 同限度: both say the two stars need not share a palace.
 
 Conditions: *brightness*: not stated in W2:638-639; *coLocatedMajors*: 破軍, 天相, 七殺, 貪狼 (W2:638-639; T1 p.191); *supportingModifiers*: 化吉 (W2:638); 遇貴 (W2:638); *adverseCombinations*: 羊陀火鈴 (W2:639); 空亡 (W2:639; E:17; IZ3:562); *tamPhuongTuChinh*: not stated; *xungChieu*: not stated; *giap*: not stated.
@@ -683,7 +692,7 @@ Legacy (legacy-stars.v1.json:106) 「Chủ đứng đầu về tài lộc, kiế
 
 Status: RESEARCH_COMPLETE=yes, SOURCE_VERIFIED=no, HUMAN_REVIEW_REQUIRED=no, ENGINEERING_READY=no, RUNTIME_CHANGE_AUTHORIZED=NO, PUBLIC_RELEASE_ALLOWED=NO. Formations: combo_12. Unknowns: 空亡 identity (Agent B).
 
-## tai_bach:thai_am (KRB10-TB-AM) - CONFLICT
+## tai_bach:thai_am (KRB10-TB-AM) - CONDITIONAL
 
 Selected because: governing passage W2:644 with no comparison; brightness hard conflict 寅未; legacy palace text exists.
 
@@ -693,7 +702,7 @@ Governing context: W2:644 「太陰入廟富足倉箱，陷宮成敗不聚，太
 | --- | --- | --- | --- | --- | --- |
 | T1 | T1_AUTHORED | T1:7126 | Đơn thủ tại Dậu, Tuất, Hợi: giàu có lớn, dễ kiếm tiền. | AGREE | T1 p.192 |
 | T1 | T1_AUTHORED | T1:7127 | Đơn thủ tại Mão, Thìn, Tỵ: vất vả mới kiếm được tiền | AGREE | T1 p.192 ≈ 陷宮 |
-| T1 | T1_AUTHORED | T1:7132 | Cơ đồng cung tại Dần: thành bại, thất thường, kiếm tiền khó khăn | CONFLICT | T1 p.192 vs W2 天機同 白手生財成家 |
+| T1 | T1_AUTHORED | T1:7132 | Cơ đồng cung tại Dần: thành bại, thất thường, kiếm tiền khó khăn | CONDITIONAL | T1 p.192 vs W2 天機同 白手生財成家; follows the 寅 grade dispute |
 | T1 | T1_AUTHORED | T1:7131 | Cơ đồng cung tại Thân: tay trắng lập nghiệp nhưng khá giả. | AGREE | T1 p.192 |
 | T1 | T1_AUTHORED | T1:7102 | Nguyệt đồng cung: trước ít sau nhiều | AGREE | T1 p.191 (under Thái Dương) ≈ 太陽同先少後多 |
 | W1 | AI_ONLY_W1 | W1 H:59 (冊2 f63R c2, AI) | 武曲太陰多居財賦之任 | AGREE |  |
@@ -706,7 +715,7 @@ Governing context: W2:644 「太陰入廟富足倉箱，陷宮成敗不聚，太
 
 **AI_INTERPRETATION** (researcher inference)
 
-- 天機同 occurs only at 寅/申 (structural, SELF_CRITIQUE §3). W2 gives one favourable reading for both; T1 splits them and is adverse at 寅. This matches the 寅 grade dispute (W2:255 入廟; T1 hãm).
+- 天機同 occurs only at 寅/申 (structural, SELF_CRITIQUE §4). W2 gives one favourable reading for both; T1 splits them and is adverse at 寅. The split follows the 寅 grade dispute (W2:255 入廟; T1 hãm), so under the packet rule this is CONDITIONAL (brightness-driven), not CONFLICT.
 
 Conditions: *brightness*: 入廟 / 陷宮 per profile; 寅 disputed; *coLocatedMajors*: 太陽 丑未, 天機 寅申, 天同 子午 (W2:644); *supportingModifiers*: 祿存 + 左右 (W2:644); *adverseCombinations*: not stated in W2:644; *tamPhuongTuChinh*: not stated; *xungChieu*: not stated; *giap*: not stated.
 
@@ -794,8 +803,8 @@ Governing context: W2:796 「天同快樂有福有壽，巨門同多憂少喜，
 
 | Witness | Layer | Locator | Exact text | Relation | Note |
 | --- | --- | --- | --- | --- | --- |
-| WS1 | EXACT_QUOTE | WS1:285 | 為福德宮之主宰 | AGREE | 諸星問答 |
-| W1 | AI_ONLY_W1 | W1 K:124 (冊1 f82L c9, AI) | 天同屬水金南斗化福為福德主 | AGREE | Ming 卷三 |
+| WS1 | EXACT_QUOTE | WS1:285 | 為福德宮之主宰 | CONTEXT | 諸星問答: a generic palace-ruler designation |
+| W1 | AI_ONLY_W1 | W1 K:124 (冊1 f82L c9, AI) | 天同屬水金南斗化福為福德主 | CONTEXT | Ming 卷三: generic palace-ruler designation |
 | T1 | T1_AUTHORED | T1:4951 | Đơn thủ tại Dậu: giảm thọ. | CONFLICT | T1 p.132 |
 | T1 | T1_AUTHORED | T1:4957 | Đơn thủ tại Tỵ, Hợi: suốt đời sung sướng, nhưng giảm thọ. | CONFLICT | T1 p.133 |
 | T1 | T1_AUTHORED | T1:4959 | Đơn thủ tại Thìn, Tuất, Cự đồng cung: giảm thọ, suốt đời vui ít buồn | AGREE | T1 p.133 ≈ 巨門同多憂少喜 |
@@ -845,10 +854,10 @@ Governing context: W2:803 「七殺入廟享福，陷地加羊陀火鈴勞心費
 
 **AI_INTERPRETATION** (researcher inference)
 
-- 陷地 has no 全書 referent for 七殺 (as in menh:that_sat); T1 activates it at 辰戌 where the 全書 grades 廟.
+- 陷地 for 七殺 has no branch in the 全書 grade rows but has 全書-internal candidates (閑宮 辰亥, W2:58; see menh:that_sat); T1 activates it at 辰戌 where the 全書 grade rows say 廟. Held.
 - The female clause is a historical text claim. This packet records it and excludes it from every interpretation spec.
 
-Conditions: *brightness*: 入廟 / 陷地 (inert in 全書); *coLocatedMajors*: 武曲, 廉貞, 紫微 (W2:803-804); *supportingModifiers*: not stated; *adverseCombinations*: 羊陀火鈴 (W2:803); *tamPhuongTuChinh*: not stated; *xungChieu*: not stated; *giap*: not stated.
+Conditions: *brightness*: 入廟 / 陷地 (referent held: grade row none, 閑宮 辰亥 candidate); *coLocatedMajors*: 武曲, 廉貞, 紫微 (W2:803-804); *supportingModifiers*: not stated; *adverseCombinations*: 羊陀火鈴 (W2:803); *tamPhuongTuChinh*: not stated; *xungChieu*: not stated; *giap*: not stated.
 
 Exceptions / phá cách: 紫微同 先勞後逸 (W2:804).
 
@@ -868,31 +877,33 @@ Governing context: W2:700 「七殺在外日多，在家日少，武曲同動中
 
 | Witness | Layer | Locator | Exact text | Relation | Note |
 | --- | --- | --- | --- | --- | --- |
+| W2 | EXACT_QUOTE | W2:693 | 加羊陀並三方有兇殺死於外道 | CONDITIONAL | the W2 palace layer also has a fatal branch (廉貞 entry), keyed on 羊陀 + 三方兇殺 |
+| W2 | EXACT_QUOTE | W2:700 | 加羊陀火鈴空劫又操心不寧或流蕩天涯 | CONDITIONAL | W2 七殺 entry: adverse but not fatal with 羊陀火鈴空劫 |
 | W1 | AI_ONLY_W1 | W1 E:66 (冊2 f55R c8, AI) | 廉貞破殺會遷移死于外道 | CONFLICT | Ming 卷五 廉貞 block |
 | IZ3 | EXACT_QUOTE | IZ3:419 | 廉貞殺破會遷移死於外道 | CONFLICT |  |
 | W1 | AI_ONLY_W1 | W1 H:76 (冊2 f63L c6, AI) | 廉貞破殺會遷移死于外道 | CONFLICT | Ming tail 遷移 subsection |
 | WS1 | EXACT_QUOTE | WS1:342 | 會囚耗於遷移，死於道路 | CONFLICT | 七殺 Q&A (囚 = 廉貞 化氣; 耗 = 破軍 化氣) |
-| WS3 | EXACT_QUOTE | WS3:515 | 七杀廉贞同位路上埋尸  观廉贞内注会耗于迁移亦然 | CONFLICT |  |
+| WS3 | EXACT_QUOTE | WS3:515 | 七杀廉贞同位路上埋尸  观廉贞内注会耗于迁移亦然 | CONTEXT | the main verse is not 遷移-specific; only the note extends it to 會耗 in 遷移 |
 | T1 | T1_AUTHORED | T1:6658 | Liêm đồng cung: hay gặp tai nạn ở giữa nơi đường xá | CONFLICT | T1 p.178 |
 | T1 | T1_AUTHORED | T1:6656 | Tử đồng cung: được nhiều người kính nể | AGREE | T1 p.178 ≈ 紫微同在外多遂誌 |
 | W1 | AI_ONLY_W1 | W1 G:88 (冊1 f49R c1, AI) | 若迁移官祿二宮不在此論 | CONTEXT | combo_11 not applied in 遷移 |
 
 **DIRECT_SOURCE_STATEMENT**
 
-- W2:700: 廉貞同 → 在外生財 (favourable).
-- Ming 卷五 (AI) and IZ3: 廉貞 破 殺 會 遷移 → 死於外道; WS1:342: 七殺 會 囚耗 in 遷移 → 死於道路; WS3:515 note: 會耗於遷移亦然. T1 p.178: Liêm đồng cung → road accidents.
+- W2:700: 廉貞同 → 在外生財; with 羊陀火鈴空劫 → 不寧 / 流蕩. W2:693 (廉貞 entry): 加羊陀並三方有兇殺 → 死於外道.
+- 同位垣 verse (Ming 卷五 AI; Qing 卷三 IZ3:419): 廉貞 破 殺 會 遷移 → 死於外道; WS1:342: 七殺 會 囚耗 in 遷移 → 死於道路; WS3:515 note: 會耗於遷移亦然. T1 p.178: Liêm đồng cung → road accidents.
 
 **AI_INTERPRETATION** (researcher inference)
 
-- 七殺, 破軍 and 貪狼 always occupy one 三合 triangle, and 廉殺 同宮 occurs only at 丑/未 (derivation SELF_CRITIQUE §3). So whenever 廉殺 sit in 遷移, 破軍 is in its 三方; if 會 includes 三方, the 卷五 / Q&A adverse verse always fires for exactly the configuration that W2:700 reads as favourable. This is a conflict between two 全書 layers, and T1 sides with the adverse layer. Researcher inference; the scope of 會 is the open point (HW31-A-09).
+- The layers differ in the modifiers they require for the fatal reading: the W2 palace layer needs 羊陀 plus 三方兇殺 (W2:693), the 同位垣 verse layer needs only 廉 破 殺 會 遷移 (IZ3:419; E:66 AI), the Q&A needs 囚耗 會 (WS1:342). 七殺, 破軍 and 貪狼 always occupy one 三合 and 廉殺 同宮 occurs only at 丑/未 (SELF_CRITIQUE §4), so if 會 includes 三方 the verse-layer condition is met by every 廉殺-in-遷移 chart, including charts without 羊陀 that W2:700 reads as 在外生財. T1 is adverse without a modifier. Researcher inference; scope of 會 open (HW31-A-09).
 
 Conditions: *brightness*: W2:700 none; T1 Thìn Tuất adverse; *coLocatedMajors*: 武曲 卯酉, 廉貞 丑未, 紫微 巳亥; *supportingModifiers*: not stated; *adverseCombinations*: 羊陀火鈴空劫 (W2:700); 破/耗 會 (卷五, Q&A); *tamPhuongTuChinh*: 會 = 三方? (decisive); *xungChieu*: not stated; *giap*: not stated.
 
 Exceptions / phá cách: combo_11 七殺朝斗 not in 遷移 (G:88 note, AI).
 
-Profiles: Ming 卷五 + tail adverse (AI); Qing W2:700 favourable vs IZ3:419 / WS1:342 / WS3:515 adverse; T1 adverse (p.178); modern not examined.
+Profiles: Ming 卷五 + tail adverse (AI); Qing W2 palace layer (fatal only with 羊陀 + 三方兇殺) vs IZ3:419 / WS1:342 (fatal on 破殺 / 囚耗 會); T1 adverse (p.178); modern not examined.
 
-Conflicts: W2:700 vs 卷五/Q&A; W2:700 vs T1.
+Conflicts: required modifiers: W2 羊陀 + 三方兇殺 vs 同位垣 verse 破殺 會 only; W2:700 廉貞同 在外生財 vs T1.
 
 Legacy (legacy-stars.v1.json:206) 「Thất Sát thuộc Kim, chủ về uy quyền, sát phạt, sự thành bại bất ngờ.」 → **LEGACY_DEFAULT_ONLY**: no Thiên Di key.
 
@@ -917,11 +928,11 @@ Governing context: W2:693 「廉貞出外通達近貴，在家日少，貪狼同
 **DIRECT_SOURCE_STATEMENT**
 
 - W2:693: 廉貞 in 遷移 → 通達近貴; 七殺同 → 廣招財; 貪狼同 → 鬧中立腳; 羊陀 + 三方兇殺 → 死於外道.
-- 卷五 (both editions): 廉貞 破 殺 會 遷移 → 死於外道. T1 p.174: Sát / Tham đồng cung adverse.
+- 同位垣 verse (Ming 卷五 AI; Qing 卷三 IZ3:419): 廉貞 破 殺 會 遷移 → 死於外道. T1 p.174: Sát / Tham đồng cung adverse.
 
 **AI_INTERPRETATION** (researcher inference)
 
-- W2 keys the fatal branch on 羊陀 + 三方兇殺; 卷五 keys it on 破殺 會 alone. With 七殺 in the palace 破軍 is always in 三方 (structural), so under the 卷五 layer every 廉殺 遷移 chart is adverse, while W2 needs 羊陀 as well. The two 全書 layers differ in the required modifiers.
+- W2 keys the fatal branch on 羊陀 + 三方兇殺; the 同位垣 verse (Ming 卷五 / Qing 卷三) keys it on 破殺 會 alone. With 七殺 in the palace 破軍 is always in 三方 (structural), so under the 卷五 layer every 廉殺 遷移 chart is adverse, while W2 needs 羊陀 as well. The two 全書 layers differ in the required modifiers.
 
 Conditions: *brightness*: not stated; *coLocatedMajors*: 貪狼 巳亥, 七殺 丑未, 天相 子午 (W2:693); *supportingModifiers*: not stated; *adverseCombinations*: 羊陀 + 三方兇殺 (W2); 破殺 會 (卷五); *tamPhuongTuChinh*: 三方 explicit in W2:693; *xungChieu*: not stated; *giap*: not stated.
 
@@ -955,6 +966,7 @@ Governing context: W2:583 「廉貞三度作新郎，即貪狼同愈克七殺同
 
 **AI_INTERPRETATION** (researcher inference)
 
+- W2 and T1 agree item by item; the closeness suggests T1 drew on the 全書 palace text, so this is agreement, not independent corroboration.
 - T1 reads Tướng đồng cung as adverse. The 全書 statement that 天相 neutralises 廉貞 (W2:219, W2:312) is generic star prose; it must not be turned into a favourable Phu Thê rule. GENERIC statement noted, not used.
 
 Conditions: *brightness*: not stated; *coLocatedMajors*: 貪狼, 七殺, 天府 (W2:583); *supportingModifiers*: not stated; *adverseCombinations*: 羊陀火鈴 → 生離 (W2:583); *tamPhuongTuChinh*: not stated; *xungChieu*: not stated; *giap*: not stated.
@@ -977,6 +989,7 @@ Governing context: W2:586 「貪狼男女不得美，三次作新郎，入廟宜
 | --- | --- | --- | --- | --- | --- |
 | W2 | EXACT_QUOTE | W2:586 | 紫微同年長方可對 | CONTEXT |  |
 | T1 | T1_AUTHORED | T1:7825 | Nên muộn lập gia đình để tránh những | AGREE | T1 p.211 under Thìn Tuất ≈ 入廟宜遲娶 |
+| T1 | T1_AUTHORED | T1:7828 | Nên muộn đường hôn phối | CONDITIONAL | T1 p.211 under Dần Thân (not 廟): the same advice outside 入廟 |
 | T1 | T1_AUTHORED | T1:7831 | Tử đồng cung: muộn lập gia đình mới mong được bách niên giai lao. | CONDITIONAL | T1 p.211: late marriage, not an older spouse |
 | T1 | T1_AUTHORED | T1:7834 | Liêm đồng cung: vợ chồng ở với nhau hay sinh tai họa | AGREE | T1 p.211 ≈ 廉貞同主克 |
 
@@ -987,7 +1000,8 @@ Governing context: W2:586 「貪狼男女不得美，三次作新郎，入廟宜
 
 **AI_INTERPRETATION** (researcher inference)
 
-- Agreement on direction. 紫微同: W2 conditions on an older spouse (年長), T1 on a late marriage; related but not the same condition.
+- Agreement on direction, with a probably dependent T1 (as phu_the:liem_trinh). 紫微同: W2 conditions on an older spouse (年長), T1 on a late marriage; related but not the same condition.
+- T1 advises late marriage at Thìn Tuất, Dần Thân and Tý Ngọ alike (L7824-7830), so its advice is not keyed to 入廟; the 全書 廟 set is 辰戌丑未 (WS3:453; W2:277-278).
 
 Conditions: *brightness*: 入廟 (辰戌丑未 全書; T1 miếu 丑未, vượng 辰戌); *coLocatedMajors*: 廉貞, 紫微 (W2:586); *supportingModifiers*: not stated; *adverseCombinations*: 羊陀火鈴 → 生離 (W2:586); *tamPhuongTuChinh*: not stated; *xungChieu*: not stated; *giap*: not stated.
 
@@ -995,7 +1009,7 @@ Profiles: Ming no palace witness read; Qing W2:586; T1 p.211; modern not examine
 
 Legacy (legacy-stars.v1.json:158) 「Tham Lang thuộc Mộc (Thủy), chủ về phúc họa, đào hoa, vật dục.」 → **LEGACY_DEFAULT_ONLY**: no Phu Thê key.
 
-Status: RESEARCH_COMPLETE=yes, SOURCE_VERIFIED=no, HUMAN_REVIEW_REQUIRED=no, ENGINEERING_READY=yes, RUNTIME_CHANGE_AUTHORIZED=NO, PUBLIC_RELEASE_ALLOWED=NO. Unknowns: T1 入廟 mapping (miếu vs vượng) for 辰戌.
+Status: RESEARCH_COMPLETE=yes, SOURCE_VERIFIED=no, HUMAN_REVIEW_REQUIRED=no, ENGINEERING_READY=no, RUNTIME_CHANGE_AUTHORIZED=NO, PUBLIC_RELEASE_ALLOWED=NO. Unknowns: whether W2 入廟宜遲娶 and the T1 branch-independent advice can share one predicate.
 
 ## tat_ach:that_sat (KRB31-TAT-ACH-THAT-SAT) - CONDITIONAL
 
@@ -1028,27 +1042,29 @@ Legacy (legacy-stars.v1.json:206) 「Thất Sát thuộc Kim, chủ về uy quy�
 
 Status: RESEARCH_COMPLETE=yes, SOURCE_VERIFIED=no, HUMAN_REVIEW_REQUIRED=no, ENGINEERING_READY=no, RUNTIME_CHANGE_AUTHORIZED=NO, PUBLIC_RELEASE_ALLOWED=NO.
 
-## no_boc:tham_lang (KRB35-NO-BOC-THAM-LANG) - GENERIC_ONLY
+## no_boc:tham_lang (KRB35-NO-BOC-THAM-LANG) - CONDITIONAL
 
-Selected because: control case: governing passage W2:721 with no star-specific comparison witness.
+Selected because: governing passage W2:721; first planned as a GENERIC_ONLY control, reclassified after the CP2 critique (WS1:311).
 
 Governing context: W2:721 「貪狼初難招敗主之奴，陷地全無」 (Qing family, iztro pin).
 
 | Witness | Layer | Locator | Exact text | Relation | Note |
 | --- | --- | --- | --- | --- | --- |
+| WS1 | EXACT_QUOTE | WS1:311 | 奴僕居於廟旺，必因奴僕所破。 | CONDITIONAL | 貪狼 Q&A (same family as W2): palace-specific; adverse at 廟旺 where W2:721 is adverse in general and empty at 陷 |
 | T1 | T1_AUTHORED | T1:6290 | 9.1. Kết hợp nhận định | GENERIC | T1 p.168: a Mệnh × Nô Bộc group matrix (Sát, Phá, Liêm, Tham as one group), not a star-in-palace statement |
 
 **DIRECT_SOURCE_STATEMENT**
 
-- W2:721 is the only star-specific statement found. No Ming frame, Qing Q&A clause or T1 star entry addresses 貪狼 in 奴僕.
+- W2:721: 初難招敗主之奴; 陷地全無; 廉貞同 少; 紫微同 + 羊陀火鈴空劫 難育.
+- WS1:311 (Q&A): 奴僕居於廟旺，必因奴僕所破.
 
 **AI_INTERPRETATION** (researcher inference)
 
-- T1 9.1 is a group reading conditioned on the Mệnh stars, a different method. It is not used as a comparison. GENERIC_ONLY; stop here.
+- Both statements are Qing family (W2 palace text and 諸星問答), so there is no independent corroboration. They agree on an adverse servant reading but WS1 keys it on 廟旺 while W2 is adverse generally and says 全無 at 陷. T1 9.1 is a group reading conditioned on the Mệnh stars and is not used.
 
 Conditions: *brightness*: 陷地 (W2:721); *coLocatedMajors*: 廉貞, 紫微 (W2:721); *supportingModifiers*: not stated; *adverseCombinations*: 羊陀火鈴空劫 (W2:721); *tamPhuongTuChinh*: not stated; *xungChieu*: not stated; *giap*: not stated.
 
-Profiles: Ming none read; Qing W2:721; T1 group matrix only; modern not examined.
+Profiles: Ming none read; Qing W2:721; WS1:311; T1 group matrix only; modern not examined.
 
 Legacy (legacy-stars.v1.json:158) 「Tham Lang thuộc Mộc (Thủy), chủ về phúc họa, đào hoa, vật dục.」 → **LEGACY_DEFAULT_ONLY**: no Nô Bộc key.
 

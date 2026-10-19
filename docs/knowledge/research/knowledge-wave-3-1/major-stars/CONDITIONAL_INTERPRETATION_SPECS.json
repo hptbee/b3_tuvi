@@ -4,9 +4,10 @@
     "agent": "A",
     "checkpoint": "CP-A-final",
     "contract": "docs/knowledge/research/knowledge-wave-3-1/integration/BASELINE_AND_CONTRACT.md",
+    "revision": "CP2 (fix round after critique_A): 閑宮 referent added, inert clauses held, independence recorded, reclassifications; see SELF_CRITIQUE.md",
     "countingRule": "packetComparedCells are counted only inside this packet and are never added to the canonical comparedCellsIncludingDisputed (41).",
     "comparisonResultVocabulary": {
-      "AGREE": "Witnesses from at least two families say the same thing under the same conditions.",
+      "AGREE": "Witnesses say the same thing under the same conditions. independentCorroboration states separately whether any agreeing witness is independent of the governing text family (in this packet: none).",
       "CONDITIONAL": "Witnesses agree once their conditions are kept apart, or the outcome changes only because a profile grades a branch differently (brightnessDependent), or a wording variant does not reverse polarity.",
       "CONFLICT": "At least one palace-specific text claim has opposite polarity between witnesses under a stated condition.",
       "GENERIC_ONLY": "Only the governing passage is palace-specific; other evidence is generic or a group/method-level statement. Stop there.",
@@ -16,7 +17,7 @@
       "EXACT_QUOTE": "exact text of a Qing-family copy (W2, WS1, WS3, IZ3; one family)",
       "AI_ONLY_W1": "Ming print NAJ 子060-0001, single-pass AI transcription; not human-verified",
       "T1_QUOTED_VERSE": "T1 Phú giải quoting a classical verse; not an independent judgement",
-      "T1_AUTHORED": "T1 palace-section prose; separate Vietnamese profile",
+      "T1_AUTHORED": "T1 palace-section prose; separate Vietnamese profile, but where it matches W2 item by item it is probably derived from a 全書 palace text and is not independent corroboration",
       "GENERIC": "group- or method-level statement"
     },
     "independence": "WS1/WS3/IZ3/W2 are one Qing family. W1 is a Ming edition of the same work (AI-only). T1 quoted verses depend on the 全書; only T1-authored palace prose is a separate profile. Repeated copies are not counted as independent witnesses.",
@@ -24,7 +25,7 @@
     "runtimeAuthorization": "NONE",
     "publicRelease": "NO",
     "expertVerified": false,
-    "specRule": "Every spec is a PROPOSAL scoped to named profiles. Clauses marked inert or held must not be evaluated. ENGINEERING_READY = clauses enumerated per profile, operands identified, cell result AGREE or CONDITIONAL, and no reading-level HW blocker (a policy-only blocker such as HW31-A-10 does not block, because the spec forbids mixing). It is never authorization."
+    "specRule": "Every spec is a PROPOSAL scoped to named profiles. Clauses marked held must not be evaluated. ENGINEERING_READY = clauses enumerated per profile, operands identified, cell result AGREE or CONDITIONAL, and no reading-level HW blocker (a policy-only blocker such as HW31-A-10 does not block, because the spec forbids mixing). It is never authorization."
   },
   "specs": [
     {
@@ -34,17 +35,17 @@
       "title": "七殺 Mệnh: the 陷地 verse and the 朝斗 branch",
       "clauses": [
         {
-          "profile": "QUANSHU_QING",
-          "when": "七殺 sits in Mệnh at any branch",
-          "claim": "W2:358 殺居陷地 has no referent: the profile grades no branch 陷 (W2:350-355; WS3:511 无陷)",
-          "polarity": "inert",
-          "src": "W2:358; WS3:511"
+          "profile": "QUANSHU_QING_W2",
+          "when": "七殺 sits in Mệnh at a 陷 branch",
+          "claim": "W2:358 殺居陷地: grade rows give no 陷 (W2:350-355; WS3:511 无陷); candidate referents 閑宮 辰亥 (W2:58), 辰 (W2:349) - hold",
+          "polarity": "held",
+          "src": "W2:358, 58, 349; WS3:511"
         },
         {
           "profile": "QUANSHU_MING_W1_AI",
           "when": "same",
-          "claim": "same: 卷五 row 無陷 (AI)",
-          "polarity": "inert",
+          "claim": "卷五 row 無陷 (AI); no Ming 閑 list read - hold",
+          "polarity": "held",
           "src": "W1 E:97"
         },
         {
@@ -62,19 +63,19 @@
           "src": "W2:357; W1 E:98 (AI); T1 L3530"
         },
         {
-          "profile": "QUANSHU_QING",
+          "profile": "QUANSHU_QING_W2",
           "when": "七殺 in Mệnh at 辰/戌 + 吉星",
-          "claim": "財官格",
-          "polarity": "+",
-          "src": "W2:352"
+          "claim": "財官格 (but W2:58 lists 辰 as 閑宮 and W2:349 calls 辰 陷地)",
+          "polarity": "held",
+          "src": "W2:352, 58, 349"
         }
       ],
       "knobs": [
-        "brightnessProfile: QUANSHU_QING (W2 branch lines / WS3 卷三 row) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus)",
+        "brightnessProfile: QUANSHU_QING_W2 (W2 branch lines) | QUANSHU_QING_WS3 (卷三 row; differs from W2 at e.g. 巨門 辰戌, 太陰 寅, 太陽 陷 set) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus); plus the W2 落閑 list (W2:56-60) as a candidate 陷/閑 referent",
         "relation scope of 會 for 魁鉞左右文昌 (W2:357)"
       ],
       "exclusions": [
-        "Never evaluate a 全書 text clause with T1 grades (or the reverse) unless a profile-mixing rule is approved (HW31-A-10).",
+        "Never evaluate a 全書 text clause with T1 grades (or the reverse), and never merge the W2 and WS3 tables, unless a rule is approved (HW31-A-10).",
         "Text claims stay historical; no personalised outcome, health, gender or moral statement is rendered from them."
       ],
       "notDerivedFrom": "No clause is derived from a generic star description; every clause cites a palace- or branch-scoped line.",
@@ -83,7 +84,7 @@
         "RESEARCH_COMPLETE": true,
         "SOURCE_VERIFIED": false,
         "HUMAN_REVIEW_REQUIRED": true,
-        "ENGINEERING_READY": true,
+        "ENGINEERING_READY": false,
         "RUNTIME_CHANGE_AUTHORIZED": "NO",
         "PUBLIC_RELEASE_ALLOWED": "NO"
       },
@@ -134,11 +135,11 @@
         }
       ],
       "knobs": [
-        "brightnessProfile: QUANSHU_QING (W2 branch lines / WS3 卷三 row) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus)",
+        "brightnessProfile: QUANSHU_QING_W2 (W2 branch lines) | QUANSHU_QING_WS3 (卷三 row; differs from W2 at e.g. 巨門 辰戌, 太陰 寅, 太陽 陷 set) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus); plus the W2 落閑 list (W2:56-60) as a candidate 陷/閑 referent",
         "殺 operand (HW31-A-08)"
       ],
       "exclusions": [
-        "Never evaluate a 全書 text clause with T1 grades (or the reverse) unless a profile-mixing rule is approved (HW31-A-10).",
+        "Never evaluate a 全書 text clause with T1 grades (or the reverse), and never merge the W2 and WS3 tables, unless a rule is approved (HW31-A-10).",
         "Text claims stay historical; no personalised outcome, health, gender or moral statement is rendered from them."
       ],
       "notDerivedFrom": "No clause is derived from a generic star description; every clause cites a palace- or branch-scoped line.",
@@ -162,11 +163,11 @@
       "title": "武曲 Mệnh: a 陷地 clause with no 全書 referent",
       "clauses": [
         {
-          "profile": "QUANSHU_QING",
-          "when": "武曲 in Mệnh at any branch",
-          "claim": "W2:183 陷地 clause inert (WS3:437 无失陷; W2:187 巳亥 和平)",
-          "polarity": "inert",
-          "src": "W2:183, 187; WS3:437"
+          "profile": "QUANSHU_QING_W2",
+          "when": "武曲 in Mệnh at a 陷/閑 branch",
+          "claim": "W2:183 陷地 巧藝: grade rows give no 陷 (WS3:437; W2:187); candidate referent 閑宮 申 (W2:60; WS1:590 武曲闲宫多手艺) - hold",
+          "polarity": "held",
+          "src": "W2:183, 60; WS1:590"
         },
         {
           "profile": "T1",
@@ -184,11 +185,11 @@
         }
       ],
       "knobs": [
-        "brightnessProfile: QUANSHU_QING (W2 branch lines / WS3 卷三 row) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus)",
+        "brightnessProfile: QUANSHU_QING_W2 (W2 branch lines) | QUANSHU_QING_WS3 (卷三 row; differs from W2 at e.g. 巨門 辰戌, 太陰 寅, 太陽 陷 set) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus); plus the W2 落閑 list (W2:56-60) as a candidate 陷/閑 referent",
         "relation scope of 沖破"
       ],
       "exclusions": [
-        "Never evaluate a 全書 text clause with T1 grades (or the reverse) unless a profile-mixing rule is approved (HW31-A-10).",
+        "Never evaluate a 全書 text clause with T1 grades (or the reverse), and never merge the W2 and WS3 tables, unless a rule is approved (HW31-A-10).",
         "Text claims stay historical; no personalised outcome, health, gender or moral statement is rendered from them."
       ],
       "notDerivedFrom": "No clause is derived from a generic star description; every clause cites a palace- or branch-scoped line.",
@@ -197,11 +198,12 @@
         "RESEARCH_COMPLETE": true,
         "SOURCE_VERIFIED": false,
         "HUMAN_REVIEW_REQUIRED": true,
-        "ENGINEERING_READY": true,
+        "ENGINEERING_READY": false,
         "RUNTIME_CHANGE_AUTHORIZED": "NO",
         "PUBLIC_RELEASE_ALLOWED": "NO"
       },
       "blockers": [
+        "HW31-A-07",
         "HW31-A-10"
       ]
     },
@@ -212,18 +214,25 @@
       "title": "貪狼 Mệnh: 子午卯酉 as a branch clause",
       "clauses": [
         {
-          "profile": "QUANSHU_QING",
-          "when": "貪狼 sits in Mệnh at 子/午/卯/酉",
-          "claim": "鼠竊 verse, keyed on branch (grade at 子午 is 旺)",
+          "profile": "QUANSHU_QING_WS3",
+          "when": "貪狼 sits in Mệnh at 子/午/卯/酉 AND the birth-year triad matches (申子辰 → 子, 寅午戌 → 午, 亥卯未 → 卯, 巳酉丑 → 酉)",
+          "claim": "鼠竊 verse, keyed on branch + birth-year triad (grade at 子午 is 旺)",
           "polarity": "-",
-          "src": "WS3:458; WS1:50; W2:273"
+          "src": "WS3:458 note; W2:273"
         },
         {
           "profile": "QUANSHU_MING_W1_AI",
-          "when": "same",
+          "when": "same, with the same triad note",
           "claim": "same verse (AI)",
           "polarity": "-",
-          "src": "W1 E:32; W1 G:223"
+          "src": "W1 E:32"
+        },
+        {
+          "profile": "QUANSHU_QING",
+          "when": "貪狼 會 旺宮 (太微賦; no branch or triad stated)",
+          "claim": "終身鼠竊",
+          "polarity": "-",
+          "src": "WS1:50; W1 G:223 (AI)"
         },
         {
           "profile": "T1",
@@ -234,19 +243,19 @@
         },
         {
           "profile": "ALL",
-          "when": "貪狼 in Mệnh at 辰戌丑未 (四墓) + 火星 拱會",
+          "when": "貪狼 in Mệnh at 辰戌丑未 (四墓) + 火星/鈴星 拱會",
           "claim": "四墓 favourable verse",
           "polarity": "+",
-          "src": "W2:280; WS3:455"
+          "src": "W2:280; WS3:455; W1 E:29 (AI)"
         }
       ],
       "knobs": [
-        "brightnessProfile: QUANSHU_QING (W2 branch lines / WS3 卷三 row) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus)",
-        "birth-year triad gating in the E:32 / WS3:458 note (not modelled)"
+        "brightnessProfile: QUANSHU_QING_W2 (W2 branch lines) | QUANSHU_QING_WS3 (卷三 row; differs from W2 at e.g. 巨門 辰戌, 太陰 寅, 太陽 陷 set) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus); plus the W2 落閑 list (W2:56-60) as a candidate 陷/閑 referent",
+        "whether the triad note is a gate or an illustration (unread)"
       ],
       "exclusions": [
         "Do not derive the 子午 verdict from brightness in the 全書 profile.",
-        "Never evaluate a 全書 text clause with T1 grades (or the reverse) unless a profile-mixing rule is approved (HW31-A-10).",
+        "Never evaluate a 全書 text clause with T1 grades (or the reverse), and never merge the W2 and WS3 tables, unless a rule is approved (HW31-A-10).",
         "Text claims stay historical; no personalised outcome, health, gender or moral statement is rendered from them."
       ],
       "notDerivedFrom": "No clause is derived from a generic star description; every clause cites a palace- or branch-scoped line.",
@@ -255,7 +264,7 @@
         "RESEARCH_COMPLETE": true,
         "SOURCE_VERIFIED": false,
         "HUMAN_REVIEW_REQUIRED": false,
-        "ENGINEERING_READY": true,
+        "ENGINEERING_READY": false,
         "RUNTIME_CHANGE_AUTHORIZED": "NO",
         "PUBLIC_RELEASE_ALLOWED": "NO"
       },
@@ -275,10 +284,17 @@
           "src": "W2:292; W1 E:77 (AI); WS3:495; T1 L3277"
         },
         {
-          "profile": "QUANSHU_QING",
+          "profile": "QUANSHU_QING_W2",
           "when": "巨門 in Mệnh at 辰/戌, year stem 癸 or 辛",
-          "claim": "主貴 (W2:298); 丁 → 困",
+          "claim": "主貴",
           "polarity": "+",
+          "src": "W2:298"
+        },
+        {
+          "profile": "QUANSHU_QING_W2",
+          "when": "巨門 in Mệnh at 辰/戌, year stem 丁",
+          "claim": "困",
+          "polarity": "-",
           "src": "W2:298"
         },
         {
@@ -289,21 +305,35 @@
           "src": "T1 L3171, L3173"
         },
         {
-          "profile": "ALL",
-          "when": "巨門 + 四殺 (全書 roster 羊陀火鈴)",
+          "profile": "QUANSHU_QING_WS3",
+          "when": "巨門 at a WS3 陷 branch (辰戌) + 四殺 (羊陀火鈴)",
           "claim": "陷而凶",
           "polarity": "-",
-          "src": "W1 E:90 (AI); WS3:506"
+          "src": "WS3:506, 490"
+        },
+        {
+          "profile": "QUANSHU_QING_W2",
+          "when": "巨門 + 四殺 at a 陷 branch",
+          "claim": "W2 grades no 巨門 branch 陷 (lowest 丑未 不得地, W2:294-299) - hold",
+          "polarity": "held",
+          "src": "W2:294-299"
+        },
+        {
+          "profile": "QUANSHU_MING_W1_AI",
+          "when": "same",
+          "claim": "Ming row (E:72) has no 巨門 陷 - hold",
+          "polarity": "held",
+          "src": "W1 E:72, E:90"
         }
       ],
       "knobs": [
-        "brightnessProfile: QUANSHU_QING (W2 branch lines / WS3 卷三 row) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus)",
+        "brightnessProfile: QUANSHU_QING_W2 (W2 branch lines) | QUANSHU_QING_WS3 (卷三 row; differs from W2 at e.g. 巨門 辰戌, 太陰 寅, 太陽 陷 set) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus); plus the W2 落閑 list (W2:56-60) as a candidate 陷/閑 referent",
         "四殺 roster (wave-3 PROFILE_COMPATIBILITY knob 25)",
         "會 scope for 科權祿"
       ],
       "exclusions": [
         "Key the 辰戌 exception on branch + stem, not on the disputed grade.",
-        "Never evaluate a 全書 text clause with T1 grades (or the reverse) unless a profile-mixing rule is approved (HW31-A-10).",
+        "Never evaluate a 全書 text clause with T1 grades (or the reverse), and never merge the W2 and WS3 tables, unless a rule is approved (HW31-A-10).",
         "Text claims stay historical; no personalised outcome, health, gender or moral statement is rendered from them."
       ],
       "notDerivedFrom": "No clause is derived from a generic star description; every clause cites a palace- or branch-scoped line.",
@@ -312,7 +342,7 @@
         "RESEARCH_COMPLETE": true,
         "SOURCE_VERIFIED": false,
         "HUMAN_REVIEW_REQUIRED": false,
-        "ENGINEERING_READY": true,
+        "ENGINEERING_READY": false,
         "RUNTIME_CHANGE_AUTHORIZED": "NO",
         "PUBLIC_RELEASE_ALLOWED": "NO"
       },
@@ -354,12 +384,12 @@
         }
       ],
       "knobs": [
-        "brightnessProfile: QUANSHU_QING (W2 branch lines / WS3 卷三 row) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus)",
+        "brightnessProfile: QUANSHU_QING_W2 (W2 branch lines) | QUANSHU_QING_WS3 (卷三 row; differs from W2 at e.g. 巨門 辰戌, 太陰 寅, 太陽 陷 set) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus); plus the W2 落閑 list (W2:56-60) as a candidate 陷/閑 referent",
         "day/night rule (W2:164) and its precedence over the branch grade"
       ],
       "exclusions": [
         "Do not use T1 L2463 (太陰居子 verse under Thái Dương) as a Thái Dương rule.",
-        "Never evaluate a 全書 text clause with T1 grades (or the reverse) unless a profile-mixing rule is approved (HW31-A-10).",
+        "Never evaluate a 全書 text clause with T1 grades (or the reverse), and never merge the W2 and WS3 tables, unless a rule is approved (HW31-A-10).",
         "Text claims stay historical; no personalised outcome, health, gender or moral statement is rendered from them."
       ],
       "notDerivedFrom": "No clause is derived from a generic star description; every clause cites a palace- or branch-scoped line.",
@@ -412,10 +442,10 @@
         }
       ],
       "knobs": [
-        "brightnessProfile: QUANSHU_QING (W2 branch lines / WS3 卷三 row) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus)"
+        "brightnessProfile: QUANSHU_QING_W2 (W2 branch lines) | QUANSHU_QING_WS3 (卷三 row; differs from W2 at e.g. 巨門 辰戌, 太陰 寅, 太陽 陷 set) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus); plus the W2 落閑 list (W2:56-60) as a candidate 陷/閑 referent"
       ],
       "exclusions": [
-        "Never evaluate a 全書 text clause with T1 grades (or the reverse) unless a profile-mixing rule is approved (HW31-A-10).",
+        "Never evaluate a 全書 text clause with T1 grades (or the reverse), and never merge the W2 and WS3 tables, unless a rule is approved (HW31-A-10).",
         "Text claims stay historical; no personalised outcome, health, gender or moral statement is rendered from them."
       ],
       "notDerivedFrom": "No clause is derived from a generic star description; every clause cites a palace- or branch-scoped line.",
@@ -497,7 +527,7 @@
         {
           "profile": "QUANSHU_MING_W1_AI",
           "when": "same, wording 化忌",
-          "claim": "hold: 丁 gives 天同 化權 in every table read, so a 丁 化忌 reading has no referent",
+          "claim": "hold: 丁 gives 天同 化權 in every table read, so the 化忌 wording has no 丁 year-stem referent (天同 化忌 can come from 庚 or from decadal/annual stems)",
           "polarity": "held",
           "src": "W1 D:90; TU_HOA_VARIANT_MATRIX.md:52-55"
         },
@@ -510,7 +540,7 @@
         }
       ],
       "knobs": [
-        "brightnessProfile: QUANSHU_QING (W2 branch lines / WS3 卷三 row) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus)",
+        "brightnessProfile: QUANSHU_QING_W2 (W2 branch lines) | QUANSHU_QING_WS3 (卷三 row; differs from W2 at e.g. 巨門 辰戌, 太陰 寅, 太陽 陷 set) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus); plus the W2 落閑 list (W2:56-60) as a candidate 陷/閑 referent",
         "Tứ Hóa table (Agent B)"
       ],
       "exclusions": [
@@ -615,11 +645,11 @@
         }
       ],
       "knobs": [
-        "brightnessProfile: QUANSHU_QING (W2 branch lines / WS3 卷三 row) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus)",
+        "brightnessProfile: QUANSHU_QING_W2 (W2 branch lines) | QUANSHU_QING_WS3 (卷三 row; differs from W2 at e.g. 巨門 辰戌, 太陰 寅, 太陽 陷 set) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus); plus the W2 落閑 list (W2:56-60) as a candidate 陷/閑 referent",
         "relation of 羊陀火鈴 (同宮 vs 會)"
       ],
       "exclusions": [
-        "Never evaluate a 全書 text clause with T1 grades (or the reverse) unless a profile-mixing rule is approved (HW31-A-10).",
+        "Never evaluate a 全書 text clause with T1 grades (or the reverse), and never merge the W2 and WS3 tables, unless a rule is approved (HW31-A-10).",
         "Text claims stay historical; no personalised outcome, health, gender or moral statement is rendered from them."
       ],
       "notDerivedFrom": "No clause is derived from a generic star description; every clause cites a palace- or branch-scoped line.",
@@ -691,7 +721,7 @@
         "relation 同 / 居 / 會"
       ],
       "exclusions": [
-        "Never evaluate a 全書 text clause with T1 grades (or the reverse) unless a profile-mixing rule is approved (HW31-A-10).",
+        "Never evaluate a 全書 text clause with T1 grades (or the reverse), and never merge the W2 and WS3 tables, unless a rule is approved (HW31-A-10).",
         "Text claims stay historical; no personalised outcome, health, gender or moral statement is rendered from them."
       ],
       "notDerivedFrom": "No clause is derived from a generic star description; every clause cites a palace- or branch-scoped line.",
@@ -737,11 +767,11 @@
         }
       ],
       "knobs": [
-        "brightnessProfile: QUANSHU_QING (W2 branch lines / WS3 卷三 row) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus)"
+        "brightnessProfile: QUANSHU_QING_W2 (W2 branch lines) | QUANSHU_QING_WS3 (卷三 row; differs from W2 at e.g. 巨門 辰戌, 太陰 寅, 太陽 陷 set) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus); plus the W2 落閑 list (W2:56-60) as a candidate 陷/閑 referent"
       ],
       "exclusions": [
         "Do not apply combo_11 七殺朝斗 when 七殺 is in 官祿 or 遷移 (W1 G:88 note, AI).",
-        "Never evaluate a 全書 text clause with T1 grades (or the reverse) unless a profile-mixing rule is approved (HW31-A-10).",
+        "Never evaluate a 全書 text clause with T1 grades (or the reverse), and never merge the W2 and WS3 tables, unless a rule is approved (HW31-A-10).",
         "Text claims stay historical; no personalised outcome, health, gender or moral statement is rendered from them."
       ],
       "notDerivedFrom": "No clause is derived from a generic star description; every clause cites a palace- or branch-scoped line.",
@@ -799,11 +829,11 @@
         }
       ],
       "knobs": [
-        "brightnessProfile: QUANSHU_QING (W2 branch lines / WS3 卷三 row) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus)",
+        "brightnessProfile: QUANSHU_QING_W2 (W2 branch lines) | QUANSHU_QING_WS3 (卷三 row; differs from W2 at e.g. 巨門 辰戌, 太陰 寅, 太陽 陷 set) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus); plus the W2 落閑 list (W2:56-60) as a candidate 陷/閑 referent",
         "破耗 operand for E:124 (HW31-A-08)"
       ],
       "exclusions": [
-        "Never evaluate a 全書 text clause with T1 grades (or the reverse) unless a profile-mixing rule is approved (HW31-A-10).",
+        "Never evaluate a 全書 text clause with T1 grades (or the reverse), and never merge the W2 and WS3 tables, unless a rule is approved (HW31-A-10).",
         "Text claims stay historical; no personalised outcome, health, gender or moral statement is rendered from them."
       ],
       "notDerivedFrom": "No clause is derived from a generic star description; every clause cites a palace- or branch-scoped line.",
@@ -848,18 +878,18 @@
           "src": "T1 L5968"
         },
         {
-          "profile": "QUANSHU_QING",
+          "profile": "QUANSHU_QING_W2",
           "when": "武曲 in 官祿 陷宮",
-          "claim": "inert: no 陷 branch (WS3:437)",
-          "polarity": "inert",
-          "src": "W2:742"
+          "claim": "hold: no 陷 in the grade rows (WS3:437); candidate 閑宮 申 (W2:60)",
+          "polarity": "held",
+          "src": "W2:742, 60"
         }
       ],
       "knobs": [
-        "brightnessProfile: QUANSHU_QING (W2 branch lines / WS3 卷三 row) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus)"
+        "brightnessProfile: QUANSHU_QING_W2 (W2 branch lines) | QUANSHU_QING_WS3 (卷三 row; differs from W2 at e.g. 巨門 辰戌, 太陰 寅, 太陽 陷 set) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus); plus the W2 落閑 list (W2:56-60) as a candidate 陷/閑 referent"
       ],
       "exclusions": [
-        "Never evaluate a 全書 text clause with T1 grades (or the reverse) unless a profile-mixing rule is approved (HW31-A-10).",
+        "Never evaluate a 全書 text clause with T1 grades (or the reverse), and never merge the W2 and WS3 tables, unless a rule is approved (HW31-A-10).",
         "Text claims stay historical; no personalised outcome, health, gender or moral statement is rendered from them."
       ],
       "notDerivedFrom": "No clause is derived from a generic star description; every clause cites a palace- or branch-scoped line.",
@@ -912,12 +942,12 @@
         }
       ],
       "knobs": [
-        "brightnessProfile: QUANSHU_QING (W2 branch lines / WS3 卷三 row) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus)",
+        "brightnessProfile: QUANSHU_QING_W2 (W2 branch lines) | QUANSHU_QING_WS3 (卷三 row; differs from W2 at e.g. 巨門 辰戌, 太陰 寅, 太陽 陷 set) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus); plus the W2 落閑 list (W2:56-60) as a candidate 陷/閑 referent",
         "耗 operand (HW31-A-08)"
       ],
       "exclusions": [
         "Do not stack W2:754 平常 and 卷五 乞求 for the same configuration until the operand is fixed.",
-        "Never evaluate a 全書 text clause with T1 grades (or the reverse) unless a profile-mixing rule is approved (HW31-A-10).",
+        "Never evaluate a 全書 text clause with T1 grades (or the reverse), and never merge the W2 and WS3 tables, unless a rule is approved (HW31-A-10).",
         "Text claims stay historical; no personalised outcome, health, gender or moral statement is rendered from them."
       ],
       "notDerivedFrom": "No clause is derived from a generic star description; every clause cites a palace- or branch-scoped line.",
@@ -1034,10 +1064,10 @@
         }
       ],
       "knobs": [
-        "brightnessProfile: QUANSHU_QING (W2 branch lines / WS3 卷三 row) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus)"
+        "brightnessProfile: QUANSHU_QING_W2 (W2 branch lines) | QUANSHU_QING_WS3 (卷三 row; differs from W2 at e.g. 巨門 辰戌, 太陰 寅, 太陽 陷 set) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus); plus the W2 落閑 list (W2:56-60) as a candidate 陷/閑 referent"
       ],
       "exclusions": [
-        "Never evaluate a 全書 text clause with T1 grades (or the reverse) unless a profile-mixing rule is approved (HW31-A-10).",
+        "Never evaluate a 全書 text clause with T1 grades (or the reverse), and never merge the W2 and WS3 tables, unless a rule is approved (HW31-A-10).",
         "Text claims stay historical; no personalised outcome, health, gender or moral statement is rendered from them."
       ],
       "notDerivedFrom": "No clause is derived from a generic star description; every clause cites a palace- or branch-scoped line.",
@@ -1090,11 +1120,11 @@
         }
       ],
       "knobs": [
-        "brightnessProfile: QUANSHU_QING (W2 branch lines / WS3 卷三 row) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus)",
+        "brightnessProfile: QUANSHU_QING_W2 (W2 branch lines) | QUANSHU_QING_WS3 (卷三 row; differs from W2 at e.g. 巨門 辰戌, 太陰 寅, 太陽 陷 set) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus); plus the W2 落閑 list (W2:56-60) as a candidate 陷/閑 referent",
         "layer precedence: palace text vs 諸星問答"
       ],
       "exclusions": [
-        "Never evaluate a 全書 text clause with T1 grades (or the reverse) unless a profile-mixing rule is approved (HW31-A-10).",
+        "Never evaluate a 全書 text clause with T1 grades (or the reverse), and never merge the W2 and WS3 tables, unless a rule is approved (HW31-A-10).",
         "Text claims stay historical; no personalised outcome, health, gender or moral statement is rendered from them."
       ],
       "notDerivedFrom": "No clause is derived from a generic star description; every clause cites a palace- or branch-scoped line.",
@@ -1152,10 +1182,10 @@
         }
       ],
       "knobs": [
-        "brightnessProfile: QUANSHU_QING (W2 branch lines / WS3 卷三 row) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus)"
+        "brightnessProfile: QUANSHU_QING_W2 (W2 branch lines) | QUANSHU_QING_WS3 (卷三 row; differs from W2 at e.g. 巨門 辰戌, 太陰 寅, 太陽 陷 set) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus); plus the W2 落閑 list (W2:56-60) as a candidate 陷/閑 referent"
       ],
       "exclusions": [
-        "Never evaluate a 全書 text clause with T1 grades (or the reverse) unless a profile-mixing rule is approved (HW31-A-10).",
+        "Never evaluate a 全書 text clause with T1 grades (or the reverse), and never merge the W2 and WS3 tables, unless a rule is approved (HW31-A-10).",
         "Text claims stay historical; no personalised outcome, health, gender or moral statement is rendered from them."
       ],
       "notDerivedFrom": "No clause is derived from a generic star description; every clause cites a palace- or branch-scoped line.",
@@ -1233,11 +1263,11 @@
           "src": "W2:803"
         },
         {
-          "profile": "QUANSHU_QING",
+          "profile": "QUANSHU_QING_W2",
           "when": "七殺 in 福德, 陷地 + 羊陀火鈴",
-          "claim": "inert in 全書 (no 陷 branch)",
-          "polarity": "inert",
-          "src": "W2:803; WS3:511"
+          "claim": "hold: no 陷 in the grade rows; candidate 閑宮 辰亥 (W2:58)",
+          "polarity": "held",
+          "src": "W2:803, 58; WS3:511"
         },
         {
           "profile": "T1",
@@ -1248,11 +1278,11 @@
         }
       ],
       "knobs": [
-        "brightnessProfile: QUANSHU_QING (W2 branch lines / WS3 卷三 row) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus)"
+        "brightnessProfile: QUANSHU_QING_W2 (W2 branch lines) | QUANSHU_QING_WS3 (卷三 row; differs from W2 at e.g. 巨門 辰戌, 太陰 寅, 太陽 陷 set) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus); plus the W2 落閑 list (W2:56-60) as a candidate 陷/閑 referent"
       ],
       "exclusions": [
         "EXCLUDED: the female 單居福德 clause (W2:804; W1 E:113, H:71; IZ3:99). It is recorded as historical text and never enters a predicate or a rendered meaning.",
-        "Never evaluate a 全書 text clause with T1 grades (or the reverse) unless a profile-mixing rule is approved (HW31-A-10).",
+        "Never evaluate a 全書 text clause with T1 grades (or the reverse), and never merge the W2 and WS3 tables, unless a rule is approved (HW31-A-10).",
         "Text claims stay historical; no personalised outcome, health, gender or moral statement is rendered from them."
       ],
       "notDerivedFrom": "No clause is derived from a generic star description; every clause cites a palace- or branch-scoped line.",
@@ -1283,7 +1313,21 @@
           "src": "W2:700"
         },
         {
-          "profile": "QUANSHU_JUAN5",
+          "profile": "QUANSHU_QING_PALACE",
+          "when": "七殺 in 遷移 + 羊陀火鈴空劫",
+          "claim": "不寧 / 流蕩天涯",
+          "polarity": "-",
+          "src": "W2:700"
+        },
+        {
+          "profile": "QUANSHU_QING_PALACE",
+          "when": "廉貞 in 遷移 + 羊陀 + 三方兇殺",
+          "claim": "死於外道",
+          "polarity": "-",
+          "src": "W2:693"
+        },
+        {
+          "profile": "QUANSHU_TONGYUAN_VERSE",
           "when": "廉貞 + 破 + 殺 會 遷移",
           "claim": "死於外道",
           "polarity": "-",
@@ -1341,7 +1385,7 @@
           "src": "W2:693"
         },
         {
-          "profile": "QUANSHU_JUAN5",
+          "profile": "QUANSHU_TONGYUAN_VERSE",
           "when": "廉貞 + 破 + 殺 會 遷移",
           "claim": "死於外道",
           "polarity": "-",
@@ -1422,6 +1466,7 @@
         "relation of 加 (同宮 vs 會)"
       ],
       "exclusions": [
+        "Implement as the QUANSHU_QING_W2 profile only; T1 rows are probably derived and add no independent weight.",
         "Do not import 天相化廉貞之惡 (W2:219, 312) as a Phu Thê rule; T1 reads Tướng đồng cung adversely (T1 L7718).",
         "Text claims stay historical; no personalised outcome, health, gender or moral statement is rendered from them."
       ],
@@ -1444,11 +1489,18 @@
       "title": "貪狼 Phu Thê",
       "clauses": [
         {
-          "profile": "QUANSHU_QING+T1",
-          "when": "貪狼 in 夫妻 at a 廟 branch (辰戌; 丑未 in the 全書)",
-          "claim": "marry late",
+          "profile": "QUANSHU_QING_W2",
+          "when": "貪狼 in 夫妻 at a 廟 branch (辰戌丑未: WS3:453; W2:277-278)",
+          "claim": "入廟宜遲娶",
           "polarity": "0",
-          "src": "W2:586; T1 L7825"
+          "src": "W2:586"
+        },
+        {
+          "profile": "T1",
+          "when": "Tham single at Thìn Tuất, Dần Thân or Tý Ngọ",
+          "claim": "marry late (not keyed to brightness)",
+          "polarity": "0",
+          "src": "T1 L7825, L7828, L7830"
         },
         {
           "profile": "QUANSHU_QING+T1",
@@ -1473,9 +1525,10 @@
         }
       ],
       "knobs": [
-        "brightnessProfile: QUANSHU_QING (W2 branch lines / WS3 卷三 row) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus)"
+        "brightnessProfile: QUANSHU_QING_W2 (W2 branch lines) | QUANSHU_QING_WS3 (卷三 row; differs from W2 at e.g. 巨門 辰戌, 太陰 寅, 太陽 陷 set) | QUANSHU_MING_W1_AI (卷五 row, AI) | T1 (§3 = runtime starStatus); plus the W2 落閑 list (W2:56-60) as a candidate 陷/閑 referent"
       ],
       "exclusions": [
+        "T1 rows are probably derived from a 全書 text; they are not independent corroboration.",
         "Text claims stay historical; no personalised outcome, health, gender or moral statement is rendered from them."
       ],
       "notDerivedFrom": "No clause is derived from a generic star description; every clause cites a palace- or branch-scoped line.",
@@ -1484,7 +1537,7 @@
         "RESEARCH_COMPLETE": true,
         "SOURCE_VERIFIED": false,
         "HUMAN_REVIEW_REQUIRED": false,
-        "ENGINEERING_READY": true,
+        "ENGINEERING_READY": false,
         "RUNTIME_CHANGE_AUTHORIZED": "NO",
         "PUBLIC_RELEASE_ALLOWED": "NO"
       },
