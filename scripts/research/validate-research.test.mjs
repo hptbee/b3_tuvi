@@ -28,6 +28,20 @@ const clone = (x) => structuredClone(x);
 const nonEmptyOnDisk = fs.readdirSync(R).map((d) => `${R}/${d}/knowledge-records.json`).filter((f) => fs.existsSync(f) && read(f).records.length);
 const H = (s) => bufferHashes(Buffer.from(s))[0];
 
+test('Git trust reader returns complete synthetic inventory blobs above 1 MiB', () => {
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'research-large-blob-'));
+  try {
+    const content=Buffer.from('SYNTHETIC-NOT-SOURCE-TEXT\n'.repeat(100000));
+    fs.writeFileSync(path.join(root,'inventory.json'),content);
+    const git=args=>execFileSync('git',args,{cwd:root,stdio:'pipe'});
+    git(['init','-q']);git(['add','inventory.json']);
+    git(['-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','synthetic inventory']);
+    const actual=makeGit(root).show('HEAD','inventory.json');
+    assert.ok(actual.equals(content));
+    assert.equal(makeGit(root).show('HEAD','absent.json'),null);
+  } finally { fs.rmSync(root,{recursive:true,force:true}); }
+});
+
 // Fake git: `files` maps path -> content at the base commit.
 const fakeGit = (files, extra = {}) => ({
   lsTree: (_sha, prefixes) => Object.keys(files).filter((f) => prefixes.some((p) => f === p || f.startsWith(`${p}/`))),
@@ -346,7 +360,12 @@ test('real base-anchored CLI rejects manifest-blessed in-place evidence that bas
     fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,1)+'\n');
     const script=path.join(fixture,'scripts/research/validate-research.mjs');
     fs.copyFileSync('scripts/research/wave2-integrity.mjs',path.join(fixture,'scripts/research/wave2-integrity.mjs'));
-    fs.writeFileSync(script,execFileSync('git',['show',`${baseline}:scripts/research/validate-research.mjs`]));
+    const baselineCode=execFileSync('git',['show',`${baseline}:scripts/research/validate-research.mjs`],{encoding:'utf8'});
+    // Only lift the historical fixture's Git I/O buffer for the 2.49 MB V3 inventory.
+    // Preserve its old policy behavior and the before/after bypass assertions below.
+    const ioOptions="{ cwd, stdio: 'pipe' }";
+    assert.equal(baselineCode.split(ioOptions).length,2,'historical Git blob read is the only adjusted call');
+    fs.writeFileSync(script,baselineCode.replace(ioOptions,"{ cwd, stdio: 'pipe', maxBuffer: 16 * 1024 * 1024 }"));
     const run=()=>spawnSync(process.execPath,[script],{cwd:fixture,env:{...process.env,RESEARCH_CI_BASE:baseline},encoding:'utf8'});
     const before=run();assert.equal(before.status,0,before.stderr);
     // The baseline accepted the in-place extension without validating batch 37 as a packet. Other new

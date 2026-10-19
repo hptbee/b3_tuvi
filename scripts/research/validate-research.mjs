@@ -49,7 +49,8 @@ export function makeGit(cwd = process.cwd()) {
     show: (sha, p) => {
       const exists = run(['ls-tree', '--name-only', sha, '--', p]).trim();
       if (!exists) return null;
-      return execFileSync('git', ['cat-file', 'blob', `${sha}:${p}`], { cwd, stdio: 'pipe' });
+      // V3 quotation inventory exceeds Node's default 1 MiB child-process buffer. Keep a bounded full-blob read.
+      return execFileSync('git', ['cat-file', 'blob', `${sha}:${p}`], { cwd, stdio: 'pipe', maxBuffer: 16 * 1024 * 1024 });
     },
   };
 }

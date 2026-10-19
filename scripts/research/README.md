@@ -1,5 +1,10 @@
 # Knowledge Research CI
 
+Read-only citation migration diagnostics are available through
+`node scripts/research/citation-remediation/plan.mjs --dry-run`.
+See the [engineering plan and trust/compatibility limits](../../docs/engineering/CITATION_REMEDIATION_PLAN.md).
+This command neither replaces quotations nor authorizes frozen overrides.
+
 The `research` job in [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) runs on every push and pull request:
 1. `node --test scripts/research/validate-research.test.mjs scripts/research/audit-integrity.test.mjs scripts/research/wave2-integrity.test.mjs`
 2. `node scripts/research/validate-research.mjs`
