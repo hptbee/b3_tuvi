@@ -1,6 +1,6 @@
 # Knowledge projection contract
 
-Default format `b3.research-projection/1`; opt-in V2 `b3.research-projection/2` adds only frozen Wave 3 formation evidence (§7). Built by `backend/src/knowledge/projection/buildProjection.js`. Architecture and storage rationale: [KNOWLEDGE_RUNTIME_ARCHITECTURE.md](KNOWLEDGE_RUNTIME_ARCHITECTURE.md).
+Default format `b3.research-projection/1`; opt-in V2 `b3.research-projection/2` adds only frozen Wave 3 formation evidence (§7); the opt-in V2 extension `b3.research-projection/2+supporting/1` adds frozen Wave 3 supporting-star, brightness and Tứ Hóa evidence (§8). Built by `backend/src/knowledge/projection/buildProjection.js`. Architecture and storage rationale: [KNOWLEDGE_RUNTIME_ARCHITECTURE.md](KNOWLEDGE_RUNTIME_ARCHITECTURE.md).
 
 **Ingestion success is not release approval.** Every projected record is research-only unless the release evaluator allows a use. With the current repository policy it allows none publicly.
 
@@ -192,3 +192,147 @@ npm run knowledge:project:check --prefix backend -- --version 2 --trust-base <co
 The V2 default output is the ignored `backend/data/knowledge/research-projection.v2.json`, separate from V1. Existing `--out`, `--repo-root`, deterministic checking, atomic writing and failure/drift preservation apply. No generated artifact is committed. A change of trust-base identifier changes the manifest/digest even when source content is identical.
 
 Tests use the existing Node runner: focused synthetic adapter/security checks and live frozen-corpus/CLI integration. Fixture classes are recorded in [TEST_FIXTURES.md](TEST_FIXTURES.md). No frontend/browser testing is required for this backend-only slice. This phase does not begin Sprint 3, formally review sources, implement formulas or authorize interpretation.
+
+## 8. V2 Phase B: supporting-evidence extension
+
+`buildResearchProjection({ version: 2, withSupportingEvidence: true })` selects `PACKET_REGISTRY_V2_SUPPORTING`: the V2 registry plus exactly three adapters. The result has format `b3.research-projection/2+supporting/1`. It is everything a V2 build contains, byte for byte, plus `supportingEvidence`, `inputs.supportingEvidence` and three `packets.ingested` rows. The two Wave 2 cross-check files leave `recognizedNotIngested`.
+
+The defaults don't change. `version: 1` and `version: 2` read the same files and produce the same bytes as before. `version: 3` is still `UNSUPPORTED_SCHEMA`, and so is the flag combined with `version: 1` or given a non-boolean value. A V1 or V2 artifact that carries any supporting field fails validation. Readers older than this extension reject its format identifier.
+
+The CLI (`knowledgeProject.mjs`) has no flag for the extension, so only the API builds it (see [KNOWLEDGE_PROJECTION_V2_PHASE_B.md](KNOWLEDGE_PROJECTION_V2_PHASE_B.md)). `writeProjectionAtomic` refuses to write any format other than N to a file named `research-projection.v<N>.json`, which protects the V1 and V2 artifacts.
+
+### Inputs (fixed, frozen, LF-hashed)
+
+| Packet type@version | Adapter | Primary input | Cross-check input |
+| --- | --- | --- | --- |
+| `wave3-supporting-star-evidence@1` | `b3.wave3-supporting-star-evidence/1` | `knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json` | `knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.json` |
+| `wave3-brightness-provenance@1` | `b3.wave3-brightness-provenance/1` | `knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json` | `knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.json` |
+| `wave3-tu-hoa-variants@1` | `b3.wave3-tu-hoa-variants/1` | `knowledge-wave-3/supporting/TU_HOA_VARIANT_MATRIX.json` | `knowledge-wave-2/TU_HOA_STEM_TABLE.json` |
+
+Paths are relative to `docs/knowledge/research/`, and each entry is fixed in code. Every file goes through `createReader` and `assertFrozen`, which checks it against `scripts/research/frozen-research-manifest.json` or a base commit. A declared `schemaVersion`, `version` or `formatVersion` is `UNSUPPORTED_SCHEMA`.
+
+`knowledge-wave-2/SUPPORTING_STAR_INVENTORY.json` stays recognized-not-ingested. The Wave 3 rows cite it only through `.md` locators, so it has no stable join key.
+
+### Section shape
+
+`supportingEvidence` has `{ stars, brightness, tuHoa }`. Each section carries:
+
+- `adapterVersion`;
+- `inputs[]`, each `{ path, sha256, role: primary | cross_check, metadata: { packet, status } }`;
+- `limitations[]`, which holds the packet's own caveats about AI-only and family-dependent witnesses;
+- `counts`;
+- these boundary constants:
+
+| Field | Value |
+| --- | --- |
+| `usage` | `research_only` |
+| `publicApiExposure` | `none` |
+| `runtimeEligible` | `false` |
+| `formulaAuthorization` | `false` |
+| `expertVerified` | `false` |
+| `publicContent` | `false` |
+| `sourceReview` | `not_executed` |
+| `profileSelection` | `none` |
+
+These constants are engineering isolation, not research approval. No release-policy grant is added.
+
+Every source reference is projected as `{ witness, profile, locator, note }`. The recorded `excerpt`, a source quotation, is never copied.
+
+The witness→profile pairs must match the packet's own labels:
+
+| Witness | Profile |
+| --- | --- |
+| `W1` | `MING_W1_AI` |
+| `WS1`, `WS2`, `WS3`, `W2` | `QING_QUANSHU` |
+| `T1` | `T1_TANBIEN` |
+| `IZM` | `IZTRO_MODERN` |
+| `RT` | `RUNTIME` |
+| `V1` | `V1_DEPENDENT` |
+
+An unknown witness, or a mismatched pair, fails closed.
+
+**`stars.supportingStars[]`** (sorted by stable `starId`)
+
+| Field | Content and checks |
+| --- | --- |
+| `zh`, `vi`, `runtimeName`, `depth`, `kind`, `identityNote` | Verbatim |
+| `pairWith` | Verbatim; must reference another record |
+| `aliases[]` | `{ text, profile, sources }` |
+| `placement[]` | `{ profile, rule, runtimeMatch, witnessScope, note, sources }`. A non-`ALL` profile must equal every source profile |
+| `relations[]` | `{ relation, definition, basis, sourceBacked, sourceSupport, semanticClarity, witnessBasis, note, sources, executableConditions: null }`. `sourceBacked` must equal `basis !== DERIVED`; `witnessBasis` is recomputed from the sources |
+| `brightnessNote`, `schoolVariation`, `unresolved`, `wave2Locators` | Kept |
+| `interpretiveContent` | `unstructured_source_prose_not_projected`: counts and locators only for modifiers, adverse and exclusions; counts only for `majorInteractions` and `hostPalace` |
+
+**Identity rule.** The hour-placed `tiankong_hour` and year-placed `tiankong_year` records stay separate, with their recorded labels. The adapter creates no runtime star ID, alias merge or 天空→地空 mapping, and an extra identity field is rejected.
+
+**`stars.profileKnobs[]`** (in packet order, unique `knob`)
+
+| Field | Content and checks |
+| --- | --- |
+| `values` | Exactly `{ QUANSHU_PER_SCOPE, T1, IZTRO, RUNTIME }` |
+| `status` | `SHARED`, `CONFLICT`, `PARTIAL`, `TEMPORAL_KEYING` or `NAME_ONLY`. A packet legend that declares any other status fails |
+| `witnessScope`, `dependentAgent`, `sources` | Kept |
+| `consequence` | Research commentary, not a conclusion |
+| `legends` | Status, witness scope, mixing rules, runtime composition |
+
+**`brightness`**
+
+| Field | Content and checks |
+| --- | --- |
+| `polarityRule`, `provenanceLabel` | Kept |
+| `majorTable` | Verdict, equal/total/differing cells and the T1 letter cells per major star. The equal + differing and per-star branch counts are checked |
+| `supportingRows[]` | Each witness's original labels (`cells`, `polarityOverride`); the recorded runtime cells, conflict sets and verdict (`UNSOURCED_CONFLICTING`, `PARTIAL_T1`, `GENERIC_STATEMENT` or `UNSOURCED_PARTIAL`); `comparison[]`, which must reference the witnesses in order |
+| `conflictSplitTotals` | Recomputed from the rows |
+| `omittedRows[]` | Kept |
+| `openQuestions[]` | Currently the 反背 question, with its `OPEN` disposition and findings. Its lists and table sets are named in `fieldsNotProjected` |
+
+A witness whose `origin` is the Wave 2 matrix must exist there with identical cells and locator (`wave2Check: matches_wave2`); otherwise the build fails. `runtimeWave2Check` records whether the Wave 2 `RT` column agrees. It is recorded, not enforced.
+
+**`tuHoa`**
+
+| Field | Content and checks |
+| --- | --- |
+| `profiles[]` | The six fixed profiles in order, each with its source profile. No default is chosen |
+| `stems[]` | 甲–癸 in order. Per profile: `raw` (original abbreviated value), four stars and the source. The cells, with `agreeAll` and `differFromRuntime` recomputed; flags; `wave2Comparison` (equal or differs for T1 stars, runtime stars and the Ming and Qing verse, plus the Wave 2 agreement text) |
+| `differingCells`, `pairwiseDifferences`, `layers` | All 15 pairs, recomputed |
+| `calculationVsMeaning` | Not projected |
+
+A difference from Wave 2 is recorded rather than resolved. For example, Wave 3 spells 壬 T1 as Tả Phù, while Wave 2 keeps the printed Tả Phụ.
+
+### Validation and failure codes
+
+Ingest rejects the following with `INVALID_SUPPORTING_EVIDENCE`:
+
+- unknown packet fields, at both row and source level;
+- duplicate stable IDs, knobs, rows or witnesses;
+- broken pair references;
+- unknown classifications or statuses;
+- profile mismatches;
+- recorded comparisons that disagree with recomputation;
+- missing or differing Wave 2 citations;
+- invalid branches;
+- oversized text.
+
+The other codes:
+
+| Code | Cause |
+| --- | --- |
+| `UNTRUSTED_FILE` | Modified bytes |
+| `MISSING_FILE` | A missing input |
+| `INVALID_JSON` | An input that is not valid JSON |
+| `UNSAFE_PATH` | A changed registry entry |
+| `UNSUPPORTED_SCHEMA` | A changed adapter version |
+| `INVALID_REGISTRY` | A partial or misplaced registry |
+
+`validateProjection` re-runs every section check on read and write. It also checks the input manifest, the three packet rows and the format/section pairing. A forged boundary, permission, identity, profile, order, count, cross-check state or executable field fails validation even after the digest is recomputed.
+
+`contentDigest` remains an unkeyed SHA-256. It detects accidental change, **not** authorship: anyone can recompute it.
+
+`inputs.trust.mode: base_anchored` is a self-declared label inside the artifact, **not** proof of how the artifact was built. Only a fresh base-anchored build from repository inputs establishes it. `publicEligibleEntries` never returns supporting evidence, whatever the label says.
+
+Tests:
+
+- `backend/test/knowledgeProjectionV2Supporting.test.mjs`: synthetic fixtures, with 41 source mutations and 38 forged artifacts.
+- `backend/test/knowledgeProjectionV2Supporting.integration.test.mjs`: live frozen-packet fidelity, V1/V2 isolation, the route/SQLite boundary and CLI isolation.
+
+None of this verifies the books, authenticates locators or chooses a runtime profile.
