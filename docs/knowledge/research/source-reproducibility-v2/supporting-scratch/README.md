@@ -2,6 +2,8 @@
 
 Research verification only. This directory inventories every scratch-dependent quotation, cell set and locator claim in the frozen Wave 3 supporting packet (`docs/knowledge/research/knowledge-wave-3/supporting/`). Its README:17 already discloses that the packet's evidence paths include Qing WS1/WS2/WS3 and the T1/V1/H1 text copies in the session scratch area. Nothing in the packet, the projection adapters or `backend/` was changed.
 
+**Reference axis.** Every row carries `referenceAxis: REPO_COPY`: its state is measured against repository copies. MISSING_SOURCE means "no repo copy", not "no source". 166 of the 167 excerpts are present on their cited lines in the session scratch, and the 167th is in its cited grid cell.
+
 A text match here means only that the text can be reproduced. It is not authenticity, corroboration, interpretation, expert approval, runtime authorization or release permission. No row is `SOURCE_VERIFIED`.
 
 ## Files
@@ -9,7 +11,7 @@ A text match here means only that the text can be reproduced. It is not authenti
 | File | Content |
 | --- | --- |
 | [SUPPORTING_SCRATCH_ROWS.json](SUPPORTING_SCRATCH_ROWS.json) | 274 rows, one per line under `rows`. Header: scope, state vocabulary, normalisation, character-pair classes, scratch sources with their sha256, the repo copies and the cross-edition repo witnesses with their sha256, exclusions, and the stored `counts` |
-| [counts.mjs](counts.mjs) | Read-only recount. It recomputes `counts` from the rows. It re-walks the frozen packet and checks that every scratch source object has a row with the same quote or cell hash. It re-hashes the repo copies, re-finds each recorded EXACT/SCRIPT_VARIANT match at its repo line, and checks that no T1/V1/H1 run of 16 or more characters occurs in this directory. With `B3_SCRATCH=<scratch root>` it also re-hashes the scratch sources and re-finds each excerpt on its cited scratch lines. It exits 1 on any disagreement |
+| [counts.mjs](counts.mjs) | Read-only recount. It recomputes `counts` from the rows. It re-walks the frozen packet and checks that every scratch source object has a row with the same quote or cell hash. It re-hashes the repo copies. It re-finds the recorded repo match for 31 of the 52 EXACT/SCRIPT_VARIANT rows, namely the quotations of 6 or more core characters; it does not re-derive the 7 cell sets, 11 prose locators or 3 short quotations, whose targets are scratch lines. It also checks that no T1/V1/H1 run of 16 or more characters occurs in this directory. With `B3_SCRATCH=<scratch root>` it also re-hashes the scratch sources and re-finds each excerpt on its cited scratch lines. It exits 1 on any disagreement |
 
 ## What a row records
 
@@ -36,16 +38,18 @@ The packet has 218 source objects that depend on scratch (167 quotations and 51 
 
 | Kind | Rows | EXACT | SCRIPT_VARIANT | MATERIAL_TEXT_DIFFERENCE | MISSING_SOURCE |
 | --- | --- | --- | --- | --- | --- |
-| QUOTE | 167 | 5 | 29 | 1 | 132 |
+| QUOTE | 167 | 5 | 29 | 0 | 132 |
 | CELL_SET | 51 | 1 | 6 | 0 | 44 |
 | PROSE_LOCATOR | 48 | 0 | 11 | 1 | 36 |
 | MD_ONLY_LOCATOR | 8 | 0 | 0 | 0 | 8 |
-| **Total** | **274** | **6** | **46** | **2** | **220** |
+| **Total** | **274** | **6** | **46** | **1** | **220** |
+
+One further QUOTE row (WS3:546) is `HUMAN_REVIEW_REQUIRED`. Its only non-script pair, 迭>叠, is a `DISPUTED_PAIR` by the Lead's ruling (see Other findings 3).
 
 | Witness (scratch file) | Rows | EXACT | SCRIPT_VARIANT | MATERIAL | MISSING | Repo copy used |
 | --- | --- | --- | --- | --- | --- | --- |
 | WS2 (Qing 卷二, incl. WQC charts) | 96 | 0 | 3 | 0 | 93 | WS2 annual-stars zh-hant excerpt (no revision pin) |
-| WS3 (Qing 卷三) | 40 | 2 | 37 | 1 | 0 | IZ3 `derived-juan3.txt` |
+| WS3 (Qing 卷三) | 40 | 2 | 37 | 0 (+1 HUMAN_REVIEW_REQUIRED) | 0 | IZ3 `derived-juan3.txt` |
 | WS1 (Qing 卷一) | 40 | 2 | 6 | 1 | 31 | iztro Q&A excerpts |
 | T1 (Tân Biên) | 84 | 2 | 0 | 0 | 82 | canonical span `passages/loc-ma-giao-tri/span.txt` |
 | V1 (Vũ Tài Lục) | 12 | 0 | 0 | 0 | 12 | none (copyright) |
@@ -90,7 +94,7 @@ The 9 re-derived sets are the five WQC sets rebuilt from the WS2 十二宮廟旺
 - 23 cite the Ming print (AI) and the Qing family, which are two editions of one work and not independent readings;
 - 27 sit beside a different profile (T1, iztro or runtime), which is not corroboration of one text.
 
-Among the WS2 rows, 22 carry `QING_WS2_ONLY` scope.
+22 rows carry the exact scope `QING_WS2_ONLY` (20 WS2, 2 T1); see finding 2.
 
 **Cross-edition Ming text in the repo.** 71 rows have one: 8 EXACT, 45 SCRIPT_VARIANT and 18 MATERIAL_TEXT_DIFFERENCE. All of it is AI-read.
 
@@ -123,7 +127,7 @@ Among the WS2 rows, 22 carry `QING_WS2_ONLY` scope.
 - The V1 alias row (L2348) is MISSING_SOURCE.
 - The V1 p.16 claim ("全書 has Thiên Không + Địa Kiếp") is a page-only locator.
 
-So the identity split stays as Wave 3 stated it. Its Qing half can now be reproduced from the repo only through W2 and IZ3. **Next:** retain a bounded public-domain excerpt of WS2 L86–90 under a re-observed oldid (Agent D), plus HW3-B-02 and HW3-B-09.
+So the identity split stays as Wave 3 stated it. Its Qing half can now be reproduced from the repo only through W2 and IZ3. **Next:** retain a bounded public-domain excerpt of WS2 L86–90 under oldid 1963110, which Agent D has re-observed byte-identical; plus HW3-B-02 and HW3-B-09.
 
 ### 2. Placement sources (WS2 L36–219)
 
@@ -137,9 +141,9 @@ Line by line, the chapter has 90 lines of at least 6 core characters:
 | Textual difference | 1 | WS2 L199 月上起时 vs W2 日上起時 |
 | No copy | 72 | — |
 
-Every star-placement verse (昌曲, 輔弼, 魁鉞, 天馬, 祿存, 羊陀, 火鈴, 四化, 天空地劫, 傷使, the 博士 ring and later) is among the 72 lines with no repo copy.
+Every star-placement verse (昌曲, 輔弼, 魁鉞, 天馬, 祿存, 羊陀, 火鈴, 四化, 天空地劫, 傷使, the 博士 ring and later) is among the 72 lines with no same-family repo copy. The iztro doc `fortune/modern-minor/review-context.txt` (IZM) carries zh-hant renderings of WS2 L74 (火鈴) and L155 (解神). This audit does not count IZM as a copy: it is a modern doc page, not a pinned 全書 transcription. The rows affected are `SEM:$.stars[11]` (L74), `PRF:$.knobs[6]` and `PRF:$.knobs[16]`.
 
-**Ming cross-edition text** exists for 44 of the 83 rows: `w1_juan3_K.txt` 26, Wave 3.1 `w1_frames_75_76R_B.txt` 12, `temporal/w1_juan3_f79_C.txt` 4. The comparison recovers the Wave 3.1 differences automatically:
+**Ming cross-edition text** exists for 44 of the 83 rows: `w1_juan3_K.txt` 27, Wave 3.1 `w1_frames_75_76R_B.txt` 13, `temporal/w1_juan3_f79_C.txt` 4. The comparison recovers the Wave 3.1 differences automatically:
 
 - 丙丁 猪狗 vs 猪鷄;
 - 六辛 虎马 vs 馬虎;
@@ -148,7 +152,32 @@ Every star-placement verse (昌曲, 輔弼, 魁鉞, 天馬, 祿存, 羊陀, 火�
 - WS2 壬癸**免**蛇 (a Qing typo for 兔);
 - 居亥 vs 在亥.
 
-**The scope labels are stale.** The 22 `QING_WS2_ONLY` rows were written before Wave 3.1 transcribed frames 75–76R. These rows include 昌曲, 輔弼, 天馬, 祿存 and knobs 0, 1, 2 and 4. They now have Ming AI text in the repo. The packet is frozen, so the labels stay as written. **Next:** the Lead or Agent F should record this.
+**Scope labels after Wave 3.1.** 22 rows carry the exact scope `QING_WS2_ONLY`: 20 WS2 rows and 2 T1 rows. Two more carry a qualified form, "QING_WS2_ONLY (Ming agrees on part …)", and are not counted below: 祿存 `SEM:$.stars[6]` (frames 75–76R, MATERIAL) and 天傷 `SEM:$.stars[25]` (none). **11 of the 22 now have Ming AI text in the repo, 9 of them via frames 75–76R.** The packet is frozen, so the labels stay as written; the Lead or Agent F should record the change.
+
+| Row | Locator | Ming cross-edition |
+| --- | --- | --- |
+| SEM:$.stars[0].placement[0].sources[0] 左輔 | WS2 L46 | frames 75–76R:26 MATERIAL |
+| SEM:$.stars[1].placement[0].sources[0] 右弼 | WS2 L46 | frames 75–76R:26 SCRIPT_VARIANT |
+| SEM:$.stars[2].placement[0].sources[0] 文昌 | WS2 L38 | frames 75–76R:17 SCRIPT_VARIANT |
+| SEM:$.stars[4].placement[0].sources[0] 天魁 | WS2 L52 | frames 75–76R:32–33 MATERIAL |
+| SEM:$.stars[7].placement[0].sources[0] 天馬 | WS2 L58 | frames 75–76R:38–39 MATERIAL |
+| PRF:$.knobs[0].sources[0] | WS2 L38 | frames 75–76R:17 SCRIPT_VARIANT |
+| PRF:$.knobs[1].sources[0] | WS2 L46 | frames 75–76R:26 SCRIPT_VARIANT |
+| PRF:$.knobs[2].sources[0] | WS2 L52 | frames 75–76R:32 EXACT |
+| PRF:$.knobs[4].sources[0] | WS2 L52 | frames 75–76R:32 MATERIAL |
+| SEM:$.stars[11].placement[0].sources[0] 鈴星 (火鈴) | WS2 L74 | w1_juan3_K.txt:49 EXACT (predates Wave 3.1) |
+| SEM:$.stars[26].placement[0].sources[0] 天使 | WS2 L96 | w1_juan3_K.txt:67 SCRIPT_VARIANT (predates Wave 3.1) |
+| SEM:$.stars[3].placement[0].sources[0] 文曲 | WS2 L38 | none |
+| SEM:$.stars[22].placement[0].sources[0] 天刑 | WS2 L109 | none |
+| SEM:$.stars[23].placement[0].sources[0] 大耗 | WS2 L102 | none |
+| SEM:$.stars[24].placement[0].sources[0] 小耗 | WS2 L100 | none |
+| SEM:$.stars[27].placement[0].sources[0] 龍池 | WS2 L120 | none |
+| SEM:$.stars[28].placement[0].sources[0] 鳳閣 | WS2 L120 | none |
+| PRF:$.knobs[2].sources[1] | T1 L356 | none (T1 row) |
+| PRF:$.knobs[13].sources[0] 長生 ring | WS2 L130 | none |
+| PRF:$.knobs[13].sources[1] | T1 L296 | none (T1 row) |
+| PRF:$.knobs[14].sources[0] 博士 ring | WS2 L102 | none |
+| PRF:$.knobs[15].sources[0] 台輔/封誥 | WS2 L128 | none |
 
 ### 3. Brightness conflicts
 
@@ -180,10 +209,7 @@ The 四化訣 verse (WS2 L76–84) has no repo copy, which matches the V1 regist
 
 ### 5. Same-family vs independent witnesses
 
-**IZ3, W2, the iztro Q&A and the zh-hant WS2 excerpts are one digital family with WS1/WS2/WS3.** Shared slips show this:
-
-- WS3:546 歲迭羊陀 vs IZ3 歲叠羊陀: here the Ming E:136 (AI) agrees with WS3, so IZ3 is the outlier;
-- the V1 finding EC-02 (幅德).
+**IZ3, W2, the iztro Q&A and the zh-hant WS2 excerpts are one digital family with WS1/WS2/WS3.** The V1 finding EC-02 (幅德, a slip that WS3 and IZ3 share) shows this.
 
 The 46 SCRIPT_VARIANT and 6 EXACT rows are reproducibility, not corroboration.
 
@@ -193,8 +219,8 @@ The 46 SCRIPT_VARIANT and 6 EXACT rows are reproducibility, not corroboration.
 | --- | --- |
 | Quotations | 54 |
 | Cell sets | 21 |
-| Prose locators | 7 |
-| Markdown locators | 2 |
+| Prose locators | 5 |
+| Markdown locators | 4 |
 
 H1 relays T1 for the 14 majors.
 
@@ -208,15 +234,15 @@ H1 relays T1 for the 14 majors.
 
    They are EXACT against the canonical retained span `docs/knowledge/passages/loc-ma-giao-tri/span.txt`, line 1. The span is registered in `combination-passages.json` (claim-loc-ma-giao-tri, pdfPage 42, PDF sha256 941b1045…).
 
-   The V1 registry says T1 has no in-repo copies. That is true of the book, but not of this one span. **Agents B/C should know.**
-2. **The frozen packet itself contains copyrighted text.** All 55 of its T1/V1 excerpts are longer than 15 characters. The V2 rule (no T1 passage over 15 characters) did not exist when the packet was frozen.
-   - This directory withholds all of them. Labels that repeat them are replaced by a hash.
-   - **The Lead must decide** whether the frozen packet needs a redaction proposal.
-3. **Textual differences between scratch and repo copies:**
-   - WS3:546 迭 vs IZ3 叠;
-   - WS1:385 希夷先生**答**曰 vs iztro 希夷先生曰 (frame wording only).
-
-   Both are MATERIAL_TEXT_DIFFERENCE and HUMAN_REVIEW_REQUIRED.
+   The V1 registry says T1 has no in-repo copies. That is true of the book. The repo does hold 24 canonical T1 spans (all listed in `repoCopies`), and only this one matches any row here. **Agents B/C should know.**
+2. **The frozen packet itself contains copyrighted text.** This is a finding for an owner decision. No frozen file was edited.
+   - The packet JSON has 55 T1/V1 `excerpt` occurrences, 48 of them distinct. All 55 exceed 15 NFC code points; 50 still do once spaces and punctuation are removed.
+   - The packet's Markdown relays the same text: 61 hits of a 16-character excerpt prefix across 4 files (BRIGHTNESS_PROVENANCE.md, PROFILE_COMPATIBILITY.md, SUPPORTING_STAR_SEMANTICS.md, TU_HOA_VARIANT_MATRIX.md).
+   - Wave 2 also relays T1/V1 text: `knowledge-wave-2/SUPPORTING_STAR_INVENTORY.json` (11 distinct excerpts) and `OPERAND_TERMINOLOGY_COLLATION.json` / `.md` (3 each).
+   - The V2 rule (no T1 passage over 15 characters) did not exist when the packet was frozen. This directory withholds all of the text, and labels that repeat it are replaced by a hash.
+3. **Differences between scratch and repo copies:**
+   - WS3:546 歲迭羊陀 vs IZ3 歲叠羊陀. 迭 ("alternate") and 叠 ("pile up") are different words, and Agent D treats the pair as script. By the Lead's ruling the pair is `DISPUTED_PAIR`: it is classed neither SCRIPT nor MATERIAL, and the row's state is HUMAN_REVIEW_REQUIRED. The Ming E:136 (AI) reads 迭 like WS3.
+   - WS1:385 希夷先生**答**曰 vs iztro 希夷先生曰 (frame wording only): MATERIAL_TEXT_DIFFERENCE, HUMAN_REVIEW_REQUIRED.
 4. **Residual cell differences**, each explained in the row's `auditNote`:
    - T1 L1358 and V1 L2128–2129: the cited range is one line short (the values sit on L1359 and L2130);
    - H1 prints "Hàm Địa", which the packet reads as hãm;
@@ -233,9 +259,9 @@ H1 relays T1 for the 14 majors.
   - targets under 6 characters fall back to the cited scratch line.
 
   A different threshold could move a borderline row between MATERIAL and MISSING. The full-line target fallback finds only same-line text.
-- **Pair classes (`pairClasses`) are AI judgements.** 戍>戌, 免>兔, 迭>叠 and 狗>鷄 are classed TEXTUAL. The scripts treat over-conversions (丑>醜, 斗>鬥, 咸>鹹) and variant forms as SCRIPT.
+- **Pair classes (`pairClasses`) are AI judgements.** 戍>戌, 免>兔 and 狗>鷄 are classed TEXTUAL; 迭>叠 is DISPUTED_PAIR. The scripts treat over-conversions (丑>醜, 斗>鬥, 咸>鹹) and variant forms as SCRIPT.
 - **Prose coverage.** Prose claims without a line or page locator (for example "T1 寅/午") are not separate rows. Neither are Markdown mentions whose line a JSON row already cites. Brightness `comparison` summaries (39) are derived from the cell sets and excluded. Source objects for repo witnesses are out of scope: W1 110, IZM 43, W2 26, RT 25, W1V 5, W1C 8, W1F_TEXT 1.
-- **Nothing was re-acquired.** No network request was made, and the T1 PDF was not re-downloaded. The scratch area may disappear. If it does, every MISSING_SOURCE row depends on re-acquisition: Wikisource oldids (Agent D) for WS1/WS2, or the owner's permission to re-download the PDF for T1.
+- **Nothing was re-acquired.** No network request was made, and the T1 PDF was not re-downloaded. The scratch area may disappear. If it does, every MISSING_SOURCE row depends on re-acquisition: for WS1/WS2, the Wikisource oldids 7913704 and 1963110, which Agent D has now re-observed byte-identical (`../wikisource-revisions/`); for T1, the owner's permission to re-download the PDF.
 
 ## Evidence receipt
 
@@ -253,11 +279,11 @@ sha256sum <inputs>
 
 | File | sha256 |
 | --- | --- |
-| build.mjs | `f9ef2c358e11307fe49879b6b95f920a39bfc0d2125786836bccd495df4c02df` |
+| build.mjs | `e48eb0c8a3e46fccaa9aec32769101a469f8346fa442604bc0a5c226046e95ee` |
 | lib.mjs | `060566ca3f42cba741f30250411534b9f1db5f315dedab5968e304660a371fab` |
 | grid.mjs | `3ad0276c61663285d3512c761146789d70ae4c68a789edcfee7f302f358d4bd5` |
 | cells.mjs | `6c65bcb157c12cfd3a86dace999a4a1d380cd7650ba8109d6ab4d212ec2b34ad` |
-| pairs.json (also embedded as `pairClasses`) | `8520f48dbc1e4f11f8e729990d4b800295369e335e2a962c00758cb92688b37c` |
+| pairs.json (also embedded as `pairClasses`) | `94aa8edf41672bfd93261386376194c4f03e9421aea777b20360d4b38fd387a4` |
 
 **Frozen inputs.** Read-only; under `docs/knowledge/research/`.
 
@@ -284,9 +310,9 @@ The repo copies and cross-edition witnesses are listed with their sha256 in the 
 | Source | Path | sha256 |
 | --- | --- | --- |
 | WS1 | `w2src/ws1/紫微斗數全書_卷一.txt` | `9beb8038…594818a` (= registry) |
-| WS2 | `dl/ws2.txt` | `1e255c6a…31cb72` (= registry) |
+| WS2 | `dl/ws2.txt` | `1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72` (= registry) |
 | WS3 | `w2src/ws1/紫微斗數全書_卷三.txt` | `ed327a68…f389b03b` (= registry) |
-| T1 | `sv2/t1/tb_pypdf_regenerated.txt` | `7f1b3195…f1c024` (= registry; = `vn/tb/tb_pypdf.txt`) |
+| T1 | `sv2/t1/tb_pypdf_regenerated.txt` | `7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024` (= registry; = `vn/tb/tb_pypdf.txt`) |
 | V1 | `vn/vtl/vtl.u.txt` | `afb95d13…3855512d52` (container `vn/vtl/vtl.pdf` `38ca2325…122641b`) |
 | H1 | `vn/hs.nfc.txt` | `52c2ebd1…0ca0ff` (container `vn/hs.html` `341752de…e78a85`) |
 

@@ -33,7 +33,8 @@ const c = {
 };
 for (const k of Object.keys(c)) same(`counts.${k}`, c[k], doc.counts[k]);
 if (new Set(rows.map((r) => r.rowId)).size !== rows.length) problems.push('duplicate rowId');
-const STATES = ['EXACT', 'SCRIPT_VARIANT', 'MATERIAL_TEXT_DIFFERENCE', 'MISSING_SOURCE'];
+const STATES = ['EXACT', 'SCRIPT_VARIANT', 'HUMAN_REVIEW_REQUIRED', 'MATERIAL_TEXT_DIFFERENCE', 'MISSING_SOURCE'];
+for (const r of rows) if (r.referenceAxis !== 'REPO_COPY') problems.push(`${r.rowId}: referenceAxis`);
 for (const r of rows) if (!STATES.includes(r.repoReproducibility.state)) problems.push(`${r.rowId}: state ${r.repoReproducibility.state}`);
 
 // 2. completeness and anchoring against the frozen packet (re-walk its JSON)
