@@ -1,0 +1,3030 @@
+{
+ "packet": "citation-readiness-v1",
+ "file": "SOURCE_REVIEW_READINESS_MATRIX.json",
+ "builtBy": "build-matrices.mjs",
+ "source": "source-review-readiness/READINESS.json",
+ "rule": "Gate states copied from the frozen records via C3; no score or gate changed. Eligibility 0/19 unless an actual recorded human process changes it.",
+ "rows": [
+  {
+   "id": "combo_11",
+   "packId": "SR-C-04",
+   "title": "Thất Sát Triều Đẩu (Qing scope: 七殺 sitting Mệnh at 寅申子午)",
+   "eligible": false,
+   "releaseAuthorized": "NO",
+   "gates": {
+    "c1": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c2": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING then PANEL"
+    },
+    "c3": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c4": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c5": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c6": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c7": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL (after OWNER where a profile policy is open)"
+    },
+    "c8": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": true,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER"
+    },
+    "c9": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "DESIGNER"
+    },
+    "c10": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING then PANEL"
+    }
+   },
+   "unmetGates": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+   ]
+  },
+  {
+   "id": "combo_38",
+   "packId": null,
+   "title": "Nhật Nguyệt Đồng Lâm (Qing scope: Mệnh 丑, luminaries 未)",
+   "eligible": false,
+   "releaseAuthorized": "NO",
+   "gates": {
+    "c1": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c2": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_MING"
+    },
+    "c3": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c4": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c5": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER"
+    },
+    "c6": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c7": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL (after OWNER where a profile policy is open)"
+    },
+    "c8": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": true,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER"
+    },
+    "c9": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "DESIGNER"
+    },
+    "c10": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING then PANEL"
+    }
+   },
+   "unmetGates": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+   ]
+  },
+  {
+   "id": "combo_05",
+   "packId": null,
+   "title": "Nhật Nguyệt Tịnh Minh (Mệnh 丑, Sun 巳, Moon 酉)",
+   "eligible": false,
+   "releaseAuthorized": "NO",
+   "gates": {
+    "c1": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_MING"
+    },
+    "c2": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_MING then PANEL"
+    },
+    "c3": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c4": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c5": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c6": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c7": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL (after OWNER where a profile policy is open)"
+    },
+    "c8": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": true,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER"
+    },
+    "c9": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "DESIGNER"
+    },
+    "c10": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING then PANEL"
+    }
+   },
+   "unmetGates": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+   ]
+  },
+  {
+   "id": "combo_54",
+   "packId": "SR-C-05",
+   "title": "Phủ Tướng Triều Viên (全書 三合 relation)",
+   "eligible": false,
+   "releaseAuthorized": "NO",
+   "gates": {
+    "c1": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c2": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c3": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c4": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c5": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c6": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c7": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL (after OWNER where a profile policy is open)"
+    },
+    "c8": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": true,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER"
+    },
+    "c9": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "DESIGNER"
+    },
+    "c10": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING then PANEL"
+    }
+   },
+   "unmetGates": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+   ]
+  },
+  {
+   "id": "combo_41",
+   "packId": "SR-C-08",
+   "title": "Kình Dương Nhập Miếu (擎羊 sitting Mệnh at 辰戌丑未 遇吉)",
+   "eligible": false,
+   "releaseAuthorized": "NO",
+   "gates": {
+    "c1": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c2": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c3": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c4": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c5": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c6": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c7": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL (after OWNER where a profile policy is open)"
+    },
+    "c8": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": true,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER"
+    },
+    "c9": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "DESIGNER"
+    },
+    "c10": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING then PANEL"
+    }
+   },
+   "unmetGates": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+   ]
+  },
+  {
+   "id": "combo_48",
+   "packId": null,
+   "title": "Hình Tù Giáp Ấn",
+   "eligible": false,
+   "releaseAuthorized": "NO",
+   "gates": {
+    "c1": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c2": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER then READER_QING"
+    },
+    "c3": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c4": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c5": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c6": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c7": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL (after OWNER where a profile policy is open)"
+    },
+    "c8": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": true,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER"
+    },
+    "c9": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "DESIGNER"
+    },
+    "c10": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING then PANEL"
+    }
+   },
+   "unmetGates": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+   ]
+  },
+  {
+   "id": "combo_07",
+   "packId": "SR-C-07",
+   "title": "Cự Nhật Đồng Cung (Qing: Mệnh 寅/申 same palace)",
+   "eligible": false,
+   "releaseAuthorized": "NO",
+   "gates": {
+    "c1": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c2": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c3": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c4": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c5": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER then READER_QING"
+    },
+    "c6": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_MING"
+    },
+    "c7": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL (after OWNER where a profile policy is open)"
+    },
+    "c8": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": true,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER"
+    },
+    "c9": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "DESIGNER"
+    },
+    "c10": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING then PANEL"
+    }
+   },
+   "unmetGates": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+   ]
+  },
+  {
+   "id": "combo_55",
+   "packId": null,
+   "title": "Nhật Lệ Trung Thiên (WS1:39, WS3:380)",
+   "eligible": false,
+   "releaseAuthorized": "NO",
+   "gates": {
+    "c1": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c2": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c3": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c4": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c5": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c6": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c7": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL (after OWNER where a profile policy is open)"
+    },
+    "c8": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": true,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER"
+    },
+    "c9": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "DESIGNER"
+    },
+    "c10": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING then PANEL"
+    }
+   },
+   "unmetGates": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+   ]
+  },
+  {
+   "id": "combo_57",
+   "packId": "SR-C-06",
+   "title": "Không Kiếp Giáp Mệnh (Qing: WS3:620 = IZ3 L532)",
+   "eligible": false,
+   "releaseAuthorized": "NO",
+   "gates": {
+    "c1": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c2": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_MING then PANEL"
+    },
+    "c3": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c4": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c5": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c6": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_MING then READER_QING"
+    },
+    "c7": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL (after OWNER where a profile policy is open)"
+    },
+    "c8": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": true,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER"
+    },
+    "c9": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "DESIGNER"
+    },
+    "c10": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING then PANEL"
+    }
+   },
+   "unmetGates": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+   ]
+  },
+  {
+   "id": "combo_61",
+   "packId": null,
+   "title": "Thủy Trừng Quế Ngạc (WS1:40, WS3:386)",
+   "eligible": false,
+   "releaseAuthorized": "NO",
+   "gates": {
+    "c1": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c2": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c3": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c4": {
+     "recorded": "N_A",
+     "unmet": false,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": null
+    },
+    "c5": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER"
+    },
+    "c6": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c7": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL (after OWNER where a profile policy is open)"
+    },
+    "c8": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": true,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER"
+    },
+    "c9": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "DESIGNER"
+    },
+    "c10": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING then PANEL"
+    }
+   },
+   "unmetGates": [
+    "c1",
+    "c2",
+    "c3",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+   ]
+  },
+  {
+   "id": "tuhoa_nham",
+   "packId": "SR-C-03",
+   "title": "Tứ Hóa 壬: 天府化科 (全書 row; Ming = Qing)",
+   "eligible": false,
+   "releaseAuthorized": "NO",
+   "gates": {
+    "c1": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c2": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c3": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c4": {
+     "recorded": "N_A",
+     "unmet": false,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": null
+    },
+    "c5": {
+     "recorded": "N_A",
+     "unmet": false,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": null
+    },
+    "c6": {
+     "recorded": "N_A",
+     "unmet": false,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": null
+    },
+    "c7": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL (after OWNER where a profile policy is open)"
+    },
+    "c8": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": true,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER"
+    },
+    "c9": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "DESIGNER"
+    },
+    "c10": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_MING then PANEL"
+    }
+   },
+   "unmetGates": [
+    "c1",
+    "c2",
+    "c3",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+   ]
+  },
+  {
+   "id": "tuhoa_canh",
+   "packId": null,
+   "title": "Tứ Hóa 庚: 武同相 (Ming only)",
+   "eligible": false,
+   "releaseAuthorized": "NO",
+   "gates": {
+    "c1": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_MING"
+    },
+    "c2": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_MING then PANEL"
+    },
+    "c3": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c4": {
+     "recorded": "N_A",
+     "unmet": false,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": null
+    },
+    "c5": {
+     "recorded": "N_A",
+     "unmet": false,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": null
+    },
+    "c6": {
+     "recorded": "N_A",
+     "unmet": false,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": null
+    },
+    "c7": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL (after OWNER where a profile policy is open)"
+    },
+    "c8": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": true,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER"
+    },
+    "c9": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "DESIGNER"
+    },
+    "c10": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_MING then PANEL"
+    }
+   },
+   "unmetGates": [
+    "c1",
+    "c2",
+    "c3",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+   ]
+  },
+  {
+   "id": "B4D03",
+   "packId": null,
+   "title": "Brightness 天梁 申",
+   "eligible": false,
+   "releaseAuthorized": "NO",
+   "gates": {
+    "c1": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c2": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c3": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c4": {
+     "recorded": "N_A",
+     "unmet": false,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": null
+    },
+    "c5": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c6": {
+     "recorded": "N_A",
+     "unmet": false,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": null
+    },
+    "c7": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL (after OWNER where a profile policy is open)"
+    },
+    "c8": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": true,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER"
+    },
+    "c9": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "DESIGNER"
+    },
+    "c10": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING then PANEL"
+    }
+   },
+   "unmetGates": [
+    "c1",
+    "c2",
+    "c3",
+    "c5",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+   ]
+  },
+  {
+   "id": "B4D08",
+   "packId": null,
+   "title": "Brightness 天機",
+   "eligible": false,
+   "releaseAuthorized": "NO",
+   "gates": {
+    "c1": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c2": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_MING then PANEL"
+    },
+    "c3": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c4": {
+     "recorded": "N_A",
+     "unmet": false,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": null
+    },
+    "c5": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c6": {
+     "recorded": "N_A",
+     "unmet": false,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": null
+    },
+    "c7": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL (after OWNER where a profile policy is open)"
+    },
+    "c8": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": true,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER"
+    },
+    "c9": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "DESIGNER"
+    },
+    "c10": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_MING then PANEL"
+    }
+   },
+   "unmetGates": [
+    "c1",
+    "c2",
+    "c3",
+    "c5",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+   ]
+  },
+  {
+   "id": "B10D18",
+   "packId": null,
+   "title": "Brightness 太陰 未",
+   "eligible": false,
+   "releaseAuthorized": "NO",
+   "gates": {
+    "c1": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c2": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_MING / READER_QING"
+    },
+    "c3": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c4": {
+     "recorded": "N_A",
+     "unmet": false,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": null
+    },
+    "c5": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c6": {
+     "recorded": "N_A",
+     "unmet": false,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": null
+    },
+    "c7": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL (after OWNER where a profile policy is open)"
+    },
+    "c8": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": true,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER"
+    },
+    "c9": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "DESIGNER"
+    },
+    "c10": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING then PANEL"
+    }
+   },
+   "unmetGates": [
+    "c1",
+    "c2",
+    "c3",
+    "c5",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+   ]
+  },
+  {
+   "id": "dai_han_anchor",
+   "packId": "SR-C-01",
+   "title": "Đại hạn first palace (全書 adjacent-palace anchor, anchor only)",
+   "eligible": false,
+   "releaseAuthorized": "NO",
+   "gates": {
+    "c1": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c2": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c3": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER"
+    },
+    "c4": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c5": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING then PANEL"
+    },
+    "c6": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c7": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL (after OWNER where a profile policy is open)"
+    },
+    "c8": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": true,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER"
+    },
+    "c9": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "DESIGNER"
+    },
+    "c10": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER + READER_QING then PANEL"
+    }
+   },
+   "unmetGates": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+   ]
+  },
+  {
+   "id": "NC-01",
+   "packId": "SR-C-02",
+   "title": "Tiểu hạn anchor and direction (全書)",
+   "eligible": false,
+   "releaseAuthorized": "NO",
+   "gates": {
+    "c1": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c2": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c3": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c4": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c5": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING or PANEL"
+    },
+    "c6": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING or PANEL"
+    },
+    "c7": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL (after OWNER where a profile policy is open)"
+    },
+    "c8": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": true,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER"
+    },
+    "c9": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "DESIGNER"
+    },
+    "c10": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    }
+   },
+   "unmetGates": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+   ]
+  },
+  {
+   "id": "NC-02",
+   "packId": null,
+   "title": "斗君 anchor (全書: 正月 palace from the 流年太歲 palace)",
+   "eligible": false,
+   "releaseAuthorized": "NO",
+   "gates": {
+    "c1": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c2": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "LEAD then PANEL"
+    },
+    "c3": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER"
+    },
+    "c4": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c5": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c6": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c7": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL (after OWNER where a profile policy is open)"
+    },
+    "c8": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": true,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER"
+    },
+    "c9": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "DESIGNER"
+    },
+    "c10": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER + READER_QING then PANEL"
+    }
+   },
+   "unmetGates": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+   ]
+  },
+  {
+   "id": "NC-03",
+   "packId": null,
+   "title": "所忌訣 branch-only lines",
+   "eligible": false,
+   "releaseAuthorized": "NO",
+   "gates": {
+    "c1": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c2": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "LEAD then READER_QING"
+    },
+    "c3": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c4": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL"
+    },
+    "c5": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c6": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING"
+    },
+    "c7": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "PANEL (after OWNER where a profile policy is open)"
+    },
+    "c8": {
+     "recorded": "PARTLY",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": true,
+      "HUMAN_REVIEW_NEEDED": false,
+      "OWNER_DECISION_NEEDED": true,
+      "RIGHTS_UNCERTAIN": true,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "OWNER"
+    },
+    "c9": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "DESIGNER"
+    },
+    "c10": {
+     "recorded": "NOT_MET",
+     "unmet": true,
+     "states": {
+      "EVIDENCE_AVAILABLE": false,
+      "HUMAN_REVIEW_NEEDED": true,
+      "OWNER_DECISION_NEEDED": false,
+      "RIGHTS_UNCERTAIN": false,
+      "ENGINEERING_READY": false,
+      "RELEASE_AUTHORIZED": false
+     },
+     "who": "READER_QING then PANEL"
+    }
+   },
+   "unmetGates": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+   ]
+  }
+ ],
+ "groups": {
+  "closestToReviewable": {
+   "ids": [
+    "tuhoa_nham",
+    "NC-01",
+    "dai_han_anchor",
+    "combo_57",
+    "combo_07",
+    "combo_41"
+   ],
+   "rule": "Frozen rank share (NOT_MET outside c7/c9) ascending, then: all Qing governing lines committed from a pinned revision, no structural unreachability, fewest open human readings. Closeness is not eligibility.",
+   "notes": {
+    "tuhoa_nham": "rank share 0; only c7/c9 NOT_MET; WS2:76 and :82 committed; one Ming cell (HW-01) and one owner policy (HW-10).",
+    "NC-01": "rank share 0.375; WS2:177-179 committed; no cross-witness conflict on anchors; remaining NOT_MET items (c5/c6/c10) concern ages and would be excluded if the PANEL scopes ages out.",
+    "dai_han_anchor": "rank share 0.5; WS2:173-175 committed; shares SR-WS2-173-179 with NC-01; needs two owner decisions (HW3-C-03, HW3-C-10).",
+    "combo_57": "rank share 0.375 but an in-text contradiction on the 空 operand and AI-only exceptions.",
+    "combo_07": "rank share 0.375 but c4 (one formation or several) and a brightness profile decision; 3 Qing governing lines uncommitted.",
+    "combo_41": "rank share 0.375 but no unconditional positive is possible until the 吉 roster exists."
+   }
+  },
+  "highImpactUnresolvedConflicts": {
+   "ids": [
+    "tuhoa_nham",
+    "tuhoa_canh",
+    "B4D03",
+    "B4D08",
+    "B10D18",
+    "dai_han_anchor",
+    "NC-02",
+    "combo_57",
+    "combo_48",
+    "combo_11",
+    "combo_07",
+    "combo_05",
+    "combo_38"
+   ],
+   "rule": "At least one recorded conflict that changes predicate truth or the runtime-visible result (HIGH in sourceConflicts)."
+  },
+  "blockedMainlyByHumanDecisions": {
+   "ids": [
+    "tuhoa_nham",
+    "NC-01",
+    "dai_han_anchor",
+    "NC-02",
+    "combo_41",
+    "B4D03",
+    "B4D08",
+    "combo_07"
+   ],
+   "rule": "Text needed for the scope is in repo or pinned; the remaining blockers are owner policy, panel rulings or a single human reading."
+  },
+  "blockedByIncompleteEvidence": {
+   "ids": [
+    "combo_05",
+    "combo_38",
+    "combo_48",
+    "tuhoa_canh",
+    "B10D18",
+    "combo_55",
+    "combo_61",
+    "combo_11",
+    "combo_54",
+    "combo_57",
+    "NC-03"
+   ],
+   "rule": "A governing element exists only as Ming AI reading, a witness is missing, a locator has no line, a term is undefined, or the positive may be structurally unreachable."
+  },
+  "blockedByUsagePermissions": {
+   "ids": [
+    "combo_11",
+    "combo_38",
+    "combo_05",
+    "combo_54",
+    "combo_41",
+    "combo_48",
+    "combo_07",
+    "combo_55",
+    "combo_57",
+    "combo_61",
+    "tuhoa_nham",
+    "tuhoa_canh",
+    "B4D03",
+    "B4D08",
+    "B10D18",
+    "dai_han_anchor",
+    "NC-01",
+    "NC-02",
+    "NC-03"
+   ],
+   "rule": "c8 is PARTLY for all 19: the NAJ, Wikisource and iztro terms are EVIDENCE_AVAILABLE (AI-observed by C2: EV-NAJ-SECONDARY-USE, EV-WS1/2/3-RENDER, EV-IZTRO-LICENSE) but not owner-recorded (OD-5). No candidate is blocked by rights alone; rights matter most where the Ming witness carries the decisive reading.",
+   "mingDecisive": [
+    "tuhoa_canh",
+    "combo_05",
+    "combo_38",
+    "tuhoa_nham",
+    "combo_57",
+    "combo_07",
+    "B4D08",
+    "B10D18"
+   ],
+   "uncommittedQingGoverningLines": [
+    "combo_11",
+    "combo_38",
+    "combo_05",
+    "combo_54",
+    "combo_41",
+    "combo_48",
+    "combo_07",
+    "combo_55",
+    "combo_57",
+    "combo_61"
+   ]
+  },
+  "proposedNextBatch": {
+   "ids": [
+    "tuhoa_nham",
+    "NC-01"
+   ],
+   "optionalThird": "dai_han_anchor",
+   "selectionRule": "Not a minimality claim. Rule: candidates whose every listed Qing governing line is committed (re-derived), with no structural unreachability and a reachable researcher proposal set, taken in frozen rank-share order (tuhoa_nham 0, NC-01 0.375); dai_han_anchor (0.5) is next under the same rule. A one-candidate batch would be smaller, and the batch does not minimise unmet gates.",
+   "disclosures": [
+    "Unmet gates: NC-01 10, tuhoa_nham 7, tuhoa_canh 7, B4D03/B4D08/B10D18 8 each.",
+    "tuhoa_nham has a HIGH conflict (the 化科 palace differs in 91.7% of 壬 inputs) and is Ming-decisive (HW-01).",
+    "tuhoa_nham c2 act ratifies WS2:76-84, but only 76 and 82 are its listed governing lines; of 77-84, lines 78, 80 and 84 are committed through other ranges and 77, 79, 81, 83 are not committed.",
+    "NC-01 c5/c6/c10 concern ages; they would be excluded only if the PANEL scopes ages out."
+   ],
+   "reason": "Both have every listed Qing governing line committed from the sha1-checked WS2 1963110 revision and no structural unreachability; their researcher examples are reachable over the full input space (tuhoa_nham) or abstract over every branch and sex (NC-01). One PANEL session, one DESIGNER, one READER_MING item (HW-01), one READER_QING gloss or answer and two OWNER acts (HW-10, OD-5) cover both.",
+   "requiredActs": [
+    {
+     "who": "OWNER",
+     "act": "HW-10 Tứ Hóa profile policy (tuhoa_nham); OD-5 record the reuse terms (both)"
+    },
+    {
+     "who": "READER_MING",
+     "act": "HW-01: 冊1 f76L c10 (tuhoa_nham)"
+    },
+    {
+     "who": "READER_QING",
+     "act": "府 = 天府 gloss (tuhoa_nham); HW3-C-06 or confirm silence (NC-01)"
+    },
+    {
+     "who": "PANEL",
+     "act": "ratify PARTLY items; c7 decisions; decide whether to scope ages out of NC-01"
+    },
+    {
+     "who": "DESIGNER",
+     "act": "independent positive/negative/boundary cases for both (c9)"
+    }
+   ],
+   "notAnEligibilityClaim": true
+  }
+ },
+ "counts": {
+  "candidates": 19,
+  "eligible": 0,
+  "gates": 190,
+  "byRecorded": {
+   "NOT_MET": 108,
+   "N_A": 13,
+   "PARTLY": 69
+  },
+  "unmet": 177,
+  "c7NotMet": 19,
+  "c9NotMet": 19
+ }
+}

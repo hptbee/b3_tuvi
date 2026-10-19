@@ -1,0 +1,893 @@
+{
+  "packet": "citation-readiness-v1",
+  "worker": "B2",
+  "file": "TEXTUAL_CONFLICTS.json",
+  "revision": "R1 fixes applied (headline wording, test-gate relabel, TC-03 locators, quotation rule)",
+  "caution": "AI research only. No reading is chosen as canonical, and none is chosen by frequency. A text match or a derivation argument is not authenticity, corroboration, interpretation, expert approval, runtime authorization or release permission. Nothing is SOURCE_VERIFIED. No AI review is human review. RELEASE_AUTHORIZED = NO for every item.",
+  "quotationRule": "Per CONTRACT.md and the Lead ruling: Qing text appears only as already committed in source-reproducibility-v3/qing-excerpts/, cited by line. Every other Qing passage (in Wikisource revisions, iztro pages, repo copies or W1 transcriptions) is given only as a locator plus the sha256 of the cited line (see lineHashes). The only Han text outside the committed excerpts is (a) the single disputed characters themselves, (b) two-character star names or disputed term forms needed to name the difference, and (c) bibliographic titles. No T1, V1 or H1 text appears.",
+  "lineHashConvention": "sha256 over the UTF-8 bytes of one line: the file is split on LF after CRLF->LF, 1-based, with no line terminator included. Wikisource lines are from the stored wikitext files whose whole-file sha256 equals the v2 values (WS1 9beb8038…, WS2 1e255c6a…, WS3 ed327a68…). Computed by <scratch>/cr/B2/linehash.py.",
+  "lineHashes": {
+    "WS1": {
+      "45": "12343640cc414ffa906157233415f0d9d957ae8ce7498664f77372f4a0c7a14f",
+      "52": "66cc0adfa76f3cffa3d2711811d37b6c85b816f46065bfe6106fdd5a2b062537",
+      "123": "ebd31f6360cb8979bb14bcb4eefa8900b1c2cb0edc6b81671265be5845fa7476",
+      "218": "a4e934f40992e29d6160ec366717801a868b54d807547101bf7ead070736212a",
+      "222": "b2a92f1439b8eb77a05dc0ef2e8cd4e4ed164e850591dffbe38f2860ef3746d4",
+      "267": "efec0742d9a19ff92857dc548405ac0ba5eea842bbeb6c3b73b68a2b052be311",
+      "301": "efc5ac25743061e585dbceb1bf36b424da93fd92ab52c58bba4b48b3f5bc8840",
+      "311": "cdd798e363320f20be58c9e4d487b52e1310c95cefd1a5dd12ee295dce33a18f",
+      "342": "25f16540c3acf028deb2ac126d006f4f55f9f10f87f06f468ff43dff77343032",
+      "352": "ef00964e8f8bbb0c0ad274df2a6f41265d9f9c4ebdb243045e7f9f6b905e2245",
+      "385": "3d42120319afbac312900da55704a3db46b98fa284171507186a250d98724289",
+      "396": "853343f0e27d542af505bb9a09763a1f14c773b8527d3a4c488614104c3f604d",
+      "858": "a86d8d724b7fc275ff9d4f7c24d4ea4f303e816559b8e55b8a6d237f8dc7f4a0"
+    },
+    "WS2": {
+      "88": "40c390a27cbde965488d51a5e437bd45f67dee5625f69da0863c36683f2290a4",
+      "1199": "06d8d5887af43c9e5edbcdc7039ea6653bcfba73a826d6fe3d84248e22a149e4",
+      "1205": "9e9a6e807349c7c5c94682ed28a9d5d2ae8b04b5bb3bc344ee2ca287e64de725",
+      "1207": "3d5f5c0f3711f1912a34587c0a087f35837ec26b2b24c43f9664e10ab840b65f",
+      "1209": "20ed5aa5f4347e853e95c8ee5c5e37c1185d5abc46be1dfdbe15f8a1b485cb43",
+      "1213": "044854a4992b92f94988261968caff9ba9db0fcfaf5dcd5c4c2a48b0c193df66"
+    },
+    "WS3": {
+      "123": "c1479b87947172d9e5f8d8bf37f9080e5c39705b8b711d447f3ae4fb55f4e572",
+      "124": "6bd2be3835665cba23dbf6b88965c108e170001cda266d3632bc0e366a20ad6f",
+      "128": "721f844f718d559e1a412d921bec97ecfffd0ef0dedac16edb5d5f38654fe224",
+      "429": "4993861f90c81fd26073815bf61486d2c390f8a7d46f95bba7e53a3b1b92d9b0",
+      "453": "0a0c10c386a51c9c905925f4d3a153f1e1b0bbdd1947dc99a0efd80f3c325367",
+      "458": "c7778d4f5b26488819b37cf8c664518fa7cee2a85ce805b492c6c45548beef17",
+      "460": "50eb90a4e23dcec1f59e4cbf8781cef6f9f3f1c0f44be9e4fda473e82974604c",
+      "546": "58cfa788c10dccac31aafa9151edd3514d413b76740695088adb5a68ad06ae01",
+      "633": "70d30dd8276fa2afb7b72d72ef13798dea7ca4b22eb835630e314ac2c0b29a15"
+    },
+    "IZ3": {
+      "154": "27252f216ccd6204ec95fc8a6e0ef63945a787c965945154ac25c0a9562be7c8",
+      "155": "6f1adecb99d87b207d9887f699b4576db64eee40e42b5412a8d3285ece3068f5",
+      "161": "2d30afae5e1c44b47533c8d775ac51e4464a194e5260b9d7ff132e5b717f7598",
+      "365": "9a715a22993b3bafd779a797413570932dd82181d7d6f11e8964e2566f39f441",
+      "387": "111fd2cdaa3a957f1e090d6a2c05101e4b206012568c3000184b237b0ffbf6c7",
+      "392": "e9fe644726509020e264ac6c46adeefde95851e52a71e0763ab7ee44ae923e28",
+      "394": "5eff6172aa56d9f9725db507280c6fa0c6e1e70594a9a136e738f080ad881028",
+      "475": "e476d2b85439e49604e2ff7984bd1909c6715aef615763becf5a6fe755e63c0e",
+      "541": "f32639da4f34a52e05f9e263b881576b10b8bb070ee8569cd41b64e61906ab49"
+    },
+    "W2": {
+      "92": "e038d04f1fc57b029c760f14467876d20ad640e2ade83a44a04953b4a7ca2638",
+      "505": "ea29e8c0b0435f9a36e12d56ba9e7c7ccdf5e4e5df0cdcaa14445908e8504c0e",
+      "506": "445497f69094bd719106a26f5d53794a34698908b4ae050debb64a2d144e9bb7",
+      "508": "443720c8bc636668355e055faecfa63f82643bfe5adbd833d3f36a53acf3eefc",
+      "509": "278c78fd761b9047d031f210d9a86b9a7f089cef2725af74cbfcb15bbc8566d7",
+      "510": "f8117c176024b7f849afef063ed3afe39517c30f5235c5e695c3143f08b440e0",
+      "511": "57e1d4916daf3e19d61352fbb862b340bbfaf70cef57d92ad602838ee17e6e95",
+      "512": "b449d5c4846d51f5609864f9d958877167d9f43ef4cdd7dd698a437de40869c1"
+    },
+    "qa-ziwei": {
+      "3": "1961cd786f1a4c9967e5ae8ad819aaf4f3b2248636f1f4a443cdb54c33472da4"
+    },
+    "qa-tham_lang": {
+      "3": "0d956238f3eac86d75be27a6bfe9a8cab4bd80d766318b9a467d80af8d1579ab"
+    },
+    "qa-that_sat": {
+      "3": "27e1c9b3b3562251197db8c6cf286a24a59da9ef76ed7bdf2ebd375b8f874ecc"
+    },
+    "qa-duong": {
+      "5": "d0a192ae2b91ac22f6089df81ad13fa2e546037c41c3d639893da671d10ab6d8"
+    },
+    "qa-phu": {
+      "7": "8b06f0d4b0b774fb2bd7be86847916d9af3d4796ead7af1de46f8d5115375ed1"
+    },
+    "qa-pha_quan": {
+      "3": "8f838d87697c45b0ce84e5761b5b79dfd27e5312cbcaa86079fa11c2c3aea8a2"
+    },
+    "W1-I": {
+      "166": "91bfb5b49b17ab5b1ca379913f2320195c7d1edd8f0f73f12c87d68c8d578a45",
+      "169": "d688f36bbba24ae845bb40a795da0747830832b2caa8f539bc14b7a8a9aefc03",
+      "178": "946bbaa88c362de0d89429fe9e2b68813ef2ed993772a526c6a3e688a15b0894"
+    },
+    "W1-E": {
+      "32": "57ff227fbe3f0e9ce7236984c227390c507de228ad99fac42d47509237c09390",
+      "136": "da890e64adfee59b09c78e74b9e1d6a49015afb817570937e83ef173d2d76877",
+      "137": "2f1c3a038c1d31f6c0865b5e5e40d2a6160baa5d096d2eeee98df0121654982f"
+    },
+    "W1-D": {
+      "173": "e4e6b3048e05dccde471fb30b68c29179411e75576c64941dd59eef289bef739"
+    },
+    "W1-F": {
+      "168": "32d57b1f0573ae2c3b283150e9b5eb451bd3bb52188d00b8bd795ff3ace8772c"
+    },
+    "W1-shisiA": {
+      "17": "7a4b8ede3771c69da16c170e411bcbab81721c1e5637d14162e17825ad6079a5"
+    },
+    "W1-shisiB": {
+      "14": "7643fb7fd47bc7a3607c87745fe756b540101db44111edffe4de5939162cbd9f"
+    },
+    "W1-H": {
+      "30": "1ab002c00c1f7c3548d0f2eff35cbb8b2abd3afef1429325e0282f2debbf4e88"
+    },
+    "W1-G": {
+      "217": "4edb80fa2912643a93ca57b9b674202f2423511c4e1859fd55512279bfdd04aa",
+      "218": "4968553a46599839a12f22bf6b7318cf804e8790985ec00fae68c754303d8e77"
+    },
+    "W1-C": {
+      "55": "b7c9c537f662160e565ce5a8adc202d674190b181663385d86f4087e21e76a69"
+    },
+    "W1-K": {
+      "61": "9caf0a826eaa941ed578f69c4bc491248bdeaaa5d8efb56d40d572d73edbd523"
+    },
+    "_files": {
+      "WS1": "<scratch>/sv2/D/net/rev7913704.wikitext",
+      "WS2": "<scratch>/sv2/D/net/rev1963110.wikitext",
+      "WS3": "<scratch>/sv2/D/net/rev2268626.wikitext",
+      "IZ3": "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "W2": "juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "qa-*": "knowledge-first-batch-N/qa-*-excerpt.txt",
+      "W1-I": "knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+      "W1-E": "w1_tongyuan_E.txt",
+      "W1-D": "w1_tongyuan_D.txt",
+      "W1-F": "w1_gusui_F.txt",
+      "W1-shisiA": "w1_shisi_A.txt",
+      "W1-shisiB": "w1_shisi_B.txt",
+      "W1-H": "w1_tongyuan_H.txt",
+      "W1-G": "w1_gusui_G.txt",
+      "W1-C": "w1_dingju_C.txt",
+      "W1-K": "w1_juan3_K.txt"
+    }
+  },
+  "classificationVocabulary": {
+    "DIFFERENT_EDITION": "The witnesses are different print editions (here: Ming W1 vs the Qing text family).",
+    "DIFFERENT_COPY_FAMILY": "The witnesses are different digital transmissions of one Qing text: family A = zh.wikisource 紫微斗數全書 卷一/二/三 stored wikitext; family B = iztro docs (zh_CN and zh_TW pages of one commit, and the repo copies extracted from zh_TW).",
+    "SIMPLIFIED_TRADITIONAL_CONVERSION": "The evidence is consistent with the difference arising in a script conversion (iztro zh_CN/zh_TW pair, or the Wikisource zh-hant render).",
+    "TYPOGRAPHICAL_ERROR": "A slip in one witness; the slip form gives no sense in context.",
+    "DIFFERENT_TECHNICAL_TERM": "The witnesses use different names for what other evidence identifies as the same technical object.",
+    "GENUINE_CONTRADICTION": "The witnesses make incompatible claims about the same object.",
+    "UNKNOWN_PROVENANCE": "The evidence read does not show where the difference arose."
+  },
+  "labelVocabulary": {
+    "NEW": "Not recorded in v1, v2 or v3.",
+    "CONFIRMS_V3": "Recorded in v2/v3 (or v1); this packet adds no new evidence that changes it.",
+    "EXTENDS_V3": "Recorded in v2/v3 (or v1); this packet adds evidence, a count correction or a provenance finding."
+  },
+  "independenceModel": {
+    "familyA": "zh.wikisource stored wikitext 卷一 7913704 (sha1 b13e1db3…), 卷二 1963110 (sha1 0e567caa…), 卷三 2268626 (sha1 c66d7a54…). The zh-hant render is derived from it at view time.",
+    "familyB": "iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb: zh_CN and zh_TW pages, and the repo copies IZ3 (derived-juan3.txt), W2 (derived-juan2.txt) and the 14 qa-*-excerpt.txt files, which are extractions of zh_TW. The zh_CN and zh_TW pages are one text in two scripts (see converterProfile); none of these is independent of the others.",
+    "familyAvsB": "Partly dependent. v2 recorded a shared slip (EC-02) that points to a common digital ancestor. Agreement of A and B is reproducibility, not corroboration.",
+    "ming": "W1 = Ming print, NAJ 內閣文庫 子060-0001. A different edition, so independent of A and B at edition level, but every W1 reading in the repo is a single-pass AI visual transcription, not human-checked.",
+    "rule": "A zh_TW reading that differs from the zh_CN page of the same commit at the same aligned position is not an independent reading. This is a derivation argument, not a frequency count."
+  },
+  "newNetworkEvidence": [
+    {
+      "url": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/docs/learn/ancientBook-2.html",
+      "retrievedAt": "2026-10-19T09:15:28Z",
+      "http": 200,
+      "bytes": 130937,
+      "sha256": "da55244c3fe30c0294247f326649c51c52833aa6e751310ca507c13d9bbbb745",
+      "gitBlobComputed": "7b528cd7d2958c1f3e6b15b2f0cb76cd2c822b06",
+      "matchesRecordedTree": "fortune/modern-minor-stem/upstream-tree.json:1715-1719 (sha 7b528cd7…, size 130937)",
+      "keptAt": "<scratch>/cr/B2/net/zh_CN_ancientBook-2.html (not committed)"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/docs/learn/ancientBook-3.html",
+      "retrievedAt": "2026-10-19T09:15:29Z",
+      "http": 200,
+      "bytes": 83685,
+      "sha256": "782134b8f8a602053089611450cb0a9acf3a1966837e3abd0d2364865a07e6f9",
+      "gitBlobComputed": "c367d53e61387ecb09c40a8e0d5ff15a8f1164dd",
+      "matchesRecordedTree": "fortune/modern-minor-stem/upstream-tree.json:1723-1727 (sha c367d53e…, size 83685)",
+      "keptAt": "<scratch>/cr/B2/net/zh_CN_ancientBook-3.html (not committed)"
+    }
+  ],
+  "converterProfile": {
+    "finding": "Consistent with converter substitution. Reviewer R1's positional alignment of the iztro zh_CN and zh_TW pages (relayed by the Lead) confirms 凶->兇 at 289/289 aligned positions, 迭->叠 at 10/10 and 凋->雕 at 1/1, with equal Han lengths and a deterministic character map that has no multi-target characters. That rules out a separately edited zh_TW base text.",
+    "notEstablished": "The conversion tool and the direction of conversion are not confirmed. This packet does not say which page was converted from which, or by what.",
+    "b2OwnCheck": "B2's own comparison counted characters per page only (<scratch>/cr/B2/q3_out.json): the zh_TW forms 兇/叠/雕 occur in no zh_CN page and in no Wikisource revision. A totals-only count does not show position; R1's alignment is the evidence relied on.",
+    "aligned": {
+      "凶->兇": 289,
+      "迭->叠": 10,
+      "凋->雕": 1,
+      "source": "R1 positional alignment"
+    }
+  },
+  "conflicts": [
+    {
+      "id": "TC-01",
+      "priority": 1,
+      "label": "CONFIRMS_V3",
+      "subject": "諸兇 vs 諸吉 in the 紫微 answer of the 卷一 Q&A",
+      "classification": "DIFFERENT_COPY_FAMILY",
+      "classificationNote": "As v3 found: both iztro pages (zh_TW and zh_CN) read the 凶-type character, so the divergence is not a script-conversion effect and not a B3 transcription error. 兇/凶 inside family B is script only (TC-02).",
+      "sourceA": {
+        "witness": "WS1 卷一 oldid 7913704",
+        "locator": "WS1 L222",
+        "reads": "諸吉",
+        "family": "A"
+      },
+      "sourceB": {
+        "witness": "iztro 2f00e2ab zh_TW ancientBook-qa.html (blob a0f07762…) and zh_CN ancientBook-qa.html (blob 2687e546…); repo copy qa-ziwei-excerpt.txt:3",
+        "locator": "qa-ziwei L3",
+        "reads": "諸兇 (zh_TW) / 诸凶 (zh_CN)",
+        "family": "B"
+      },
+      "independence": "A and B are partly dependent copy families. zh_TW, zh_CN and the repo excerpt are one witness.",
+      "minimalDifference": "吉 | 兇 (one character after 諸). The bounded context is recorded in v3 ZHU_XIONG_ZHU_JI.json and is not repeated here.",
+      "contextualMeaning": "The clause is a second alternative condition after a condition on the sha stars, with an adverse consequence. Under 凶 it is a second adverse condition; under 吉 it is concessive. v3's researcher inference leans to 凶 on grammar; that is not a decision.",
+      "affected": {
+        "direct": [
+          "LEGACY_MEANING_AUDIT.json TV-06 (:300, :309)"
+        ],
+        "indirect": [
+          "LEGACY_MEANING_AUDIT.json TV-09 (:386, :396)"
+        ],
+        "locatorOnly": [
+          "TV-01 (:151)",
+          "TV-05 (:270)",
+          "TV-24 (:797, :802)",
+          "LEGACY_MEANING_AUDIT.md :74/:80/:84/:85/:88/:103",
+          "SELF_CRITIQUE.md:21",
+          "HUMAN_REVIEW_REQUESTS.md:8 (HW31-C-02)",
+          "knowledge-first-batch-9 KRB9-METHOD-VI-PHA-SCOPE (range L1-5)"
+        ],
+        "label": [
+          "v2 SUPPORTING_SCRATCH_ROWS.json:354-358 (registered as a copy of WS1)"
+        ],
+        "classificationChangeExpected": false,
+        "source": "v3 ZHU_XIONG_ZHU_JI.json affectedCitations; re-checked by the record scan (<scratch>/cr/B2/recs_out.json), which finds only KRB9-METHOD-VI-PHA-SCOPE among knowledge records"
+      },
+      "runtime": "No backend/src rule or phrase cites this clause (grep: 0 hits). TV-06 audits a served legacy statement (backend/src/data/meanings/legacy-stars.v1.json:26), release gate WITHHELD.",
+      "newEvidenceThisPacket": "None that changes v3. The repo W1 AI transcriptions were searched for this answer: 0 hits, so the repo has no Ming reading of it.",
+      "evidenceGaps": [
+        "No print or image witness of this answer has been read.",
+        "The W1 frame for the answer is an estimate (v3)."
+      ],
+      "humanQuestion": "HQ-B-01 (v3) stands unchanged.",
+      "status": "HUMAN_REVIEW_NEEDED",
+      "releaseAuthorized": "NO"
+    },
+    {
+      "id": "TC-02",
+      "priority": 2,
+      "label": "EXTENDS_V3",
+      "subject": "兇 vs 凶 (general, and the de-ngo-hung-do span)",
+      "classification": "SIMPLIFIED_TRADITIONAL_CONVERSION",
+      "classificationNote": "Consistent with conversion in two places: (a) the iztro zh_CN/zh_TW pair, where R1's alignment shows 凶->兇 at 289/289 positions; (b) the Wikisource zh-hant render, which shows 兇 where the stored wikitext WS1 L45 has 凶 (v2 TRANSCLUSION_850734.json; v3 REPIN_MAP.json:1974-1989, :2958-2994).",
+      "sourceA": {
+        "witness": "WS1 卷一 oldid 7913704 stored wikitext",
+        "locator": "WS1 L45",
+        "reads": "凶",
+        "family": "A"
+      },
+      "sourceB": {
+        "witness": "Sprint 9C de-ngo-hung-do span (sourceDigest 06ebecaf…) and the zh-hant render of 全覽?oldid=850734",
+        "reads": "兇",
+        "family": "A (render-time conversion of the same wikitext)"
+      },
+      "sourceC": {
+        "witness": "W1 Ming AI transcription",
+        "locator": "W1-G L217-218 (knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt)",
+        "reads": "凶",
+        "family": "Ming edition, AI-read"
+      },
+      "independence": "A and B are one witness (B is A converted at render time). C is an independent edition but AI-read.",
+      "minimalDifference": "兇 | 凶 (one character).",
+      "contextualMeaning": "None for interpretation. The two forms name the same word in this phrase; in 吉凶-type phrases 兇 is an over-mapping that does not change the sense.",
+      "affected": {
+        "deNgoHungDo": "17 occurrences carrying the span are REPIN_SCRIPT_VARIANT (v3 REPIN_MAP). The reconciliation is kept: AI_ACCEPTED with formulaComparison CONFLICT follows the documented rule (v3 STATUS_CONSISTENCY_AUDIT.json, 63/63 replays). Nothing here contradicts it.",
+        "general": "Every repo copy extracted from iztro zh_TW (IZ3, W2, the Q&A excerpts) writes 兇 where the zh_CN page and family A write 凶. v2 already classes the pair as script.",
+        "classificationChangeExpected": false
+      },
+      "testGate": "TEST-GATE HAZARD, not a runtime risk. backend/src/knowledge/sprint9cBaseline.js:50 keys the obligation aphorism_only on the literal 兇-form phrase, and :90-91 matches by plain substring. sprint9cObligationIds is called only from backend/test/sprint9cDiscovery.test.mjs (grep over backend, scripts, frontend). If a later citation replacement changed the span text to the wikitext 凶 form, that test's derived obligations and the span's sha256 (sourceDigest) would change. No replacement is made or proposed here.",
+      "runtime": "None.",
+      "newEvidenceThisPacket": "The Ming AI transcription (W1-G L217) reads 凶, agreeing with the stored wikitext; the 兇 in the span comes from the render only.",
+      "evidenceGaps": [
+        "W1-G is AI-read, not human-checked."
+      ],
+      "humanQuestion": "HQ-B2-02.",
+      "status": "OWNER_DECISION_NEEDED",
+      "releaseAuthorized": "NO"
+    },
+    {
+      "id": "TC-03",
+      "priority": 3,
+      "label": "EXTENDS_V3",
+      "subject": "叠 vs 迭 in the 羊陀 doubling term (迭並 / 叠並) and related",
+      "classification": "SIMPLIFIED_TRADITIONAL_CONVERSION",
+      "classificationNote": "The Lead's v2 ruling stands: 迭 and 叠 are different words, so this is not a harmless script pair. The new evidence is consistent with converter substitution: R1's positional alignment shows iztro zh_CN 迭 aligned to zh_TW 叠 at all 10 positions (卷三 6, Q&A 4). Family A and the Ming W1 transcriptions read 迭 at every counterpart. Among witnesses not taken from iztro zh_TW, none reads 叠. This is a derivation argument, not a frequency count, and it does not decide the reading.",
+      "sourceA": {
+        "witness": "WS3 卷三 oldid 2268626",
+        "locator": "WS3 L123, L124, L128, L429, L546 (×2)",
+        "reads": "迭",
+        "family": "A"
+      },
+      "sourceA_QA": {
+        "witness": "WS1 卷一 oldid 7913704 (family-A counterparts of the Q&A excerpts)",
+        "locator": "WS1 L311 (counterpart of qa-tham_lang L3) and WS1 L342 ×2 (counterpart of qa-that_sat L3)",
+        "reads": "迭並",
+        "family": "A"
+      },
+      "sourceB": {
+        "witness": "iztro zh_TW ancientBook-3.html -> repo derived-juan3.txt",
+        "locator": "IZ3 L154, L155, L161, L365, L475 (×2)",
+        "reads": "叠",
+        "family": "B (zh_TW)"
+      },
+      "sourceB_QA": {
+        "witness": "iztro Q&A zh_TW -> repo excerpts",
+        "locator": "qa-tham_lang L3 (×1), qa-that_sat L3 (×2)",
+        "reads": "叠並",
+        "family": "B (zh_TW)"
+      },
+      "sourceB0": {
+        "witness": "iztro zh_CN ancientBook-3.html (blob c367d53e…) and ancientBook-qa.html (blob 2687e546…)",
+        "reads": "迭 at all aligned positions",
+        "family": "B (zh_CN)"
+      },
+      "sourceMing": {
+        "witness": "W1 Ming AI transcriptions",
+        "locator": "W1-I L166, L169, L178; W1-E L136-137; W1-D L173; W1-F L168; W1-shisiA L17; W1-shisiB L14",
+        "reads": "迭 in every instance"
+      },
+      "notACounterpart": "WS1 L396 (committed in v3 qing-excerpts/excerpts/ws1-7913704.txt:10) reads 更迭相守. 更迭 is a different word from the doubling term; it is one of the 10 aligned 迭->叠 positions in the converter profile but is not evidence for HQ-B2-03(b).",
+      "independence": "IZ3, the Q&A excerpts and iztro zh_TW are one witness with iztro zh_CN. iztro and Wikisource are partly dependent copy families. W1 is a separate edition (AI-read).",
+      "minimalDifference": "叠 | 迭 (one character). Context by locator and line hash only.",
+      "contextualMeaning": "The text defines the term itself (IZ3 L155 / WS3 L124): a natal 擎羊 that clashes with 命 is met again in the flowing year by 流羊 and 流陀. 迭 ('again, in turn') and 叠 ('stacked, overlapping') both describe that doubling here, so the defined conditions do not depend on the character. Quotation fidelity does: a quote from IZ3 or the Q&A excerpts carries the zh_TW character.",
+      "affected": {
+        "quotesOrLabels": [
+          "knowledge-wave-3/temporal/TEMPORAL_MATRIX.json:1052-1053 and .md:89 (TI-13 yang_da_die_bing): excerpt from IZ3 L155 with 叠; the rule text uses 疊並",
+          "knowledge-wave-3/temporal/NATAL_TEMPORAL_INTERACTION.md:35, :49 (NT-09): label 疊並",
+          "knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json:1598, :1609 and .md:340: WS3:546 quote with 迭 (v2 HUMAN_REVIEW_REQUIRED row)",
+          "knowledge-first-batch-37/knowledge-records.json:304 and DOSSIER.md:62 (KRB37-TAT-ACH-THAM-LANG): boundary note naming the qa-tham_lang L3 clause with 叠 as excluded; its family-A counterpart is WS1 L311 (迭)"
+        ],
+        "rangeOnlyRecords": [
+          "KRB11-QL-THAM",
+          "KRB11-TB-THAM",
+          "KRB14-DT-THAM",
+          "KRB14-PD-THAM",
+          "KRB12-QL-SAT",
+          "KRB12-DI-SAT",
+          "KRB15-NB-SAT",
+          "KRB15-PD-SAT",
+          "KRB37-DIEN-TRACH-THAT-SAT (counterpart WS1 L342)",
+          "KRB37-TAT-ACH-THAM-LANG (counterpart WS1 L311)"
+        ],
+        "wave31LocatorOnly": [
+          "TL-01",
+          "TL-06",
+          "TS-01",
+          "TS-04",
+          "TS-05 (LEGACY_MEANING_AUDIT.json; these cite qa-tham_lang:3 / qa-that_sat:3 for other content)"
+        ],
+        "wave2": [
+          "TEMPORAL_INTERPRETATION_RESEARCH.md:76, :122, :154 (W1 迭)",
+          "SUPPORTING_STAR_DOSSIERS.md:114-116, :797 (WS3 迭)",
+          "TU_HOA_RESEARCH.md:86"
+        ],
+        "classificationChangeExpected": false
+      },
+      "newSubFinding": "NEW: Wave 3 writes the term as 疊並 (TI-13 rule, NT-09). 疊 occurs in no witness read: 0 times in WS1/WS2/WS3, in the iztro zh_CN pages and in IZ3/W2 (q3_out.json); the W1 AI transcriptions and WS1 L311/L342 read 迭. The label is the Wave 3 author's normalisation.",
+      "runtime": "None. No 流羊/流陀 or doubling-term logic in backend/src (grep Lưu Kình|Lưu Đà|流羊|yang_da: 0 hits outside the projection ID list).",
+      "evidenceGaps": [
+        "W1 readings are AI-read.",
+        "The conversion tool and direction are not confirmed (converterProfile.notEstablished)."
+      ],
+      "humanQuestion": "HQ-B2-03.",
+      "status": "HUMAN_REVIEW_NEEDED",
+      "releaseAuthorized": "NO"
+    },
+    {
+      "id": "TC-04",
+      "priority": 4,
+      "label": "EXTENDS_V3",
+      "subject": "地空 (W2) vs 天空 (WS2) in the 卷二 entry on the hour-placed 空 star",
+      "classification": "DIFFERENT_COPY_FAMILY",
+      "secondaryClassification": "DIFFERENT_TECHNICAL_TERM",
+      "classificationNote": "Both iztro pages read 地空 at every position where W2 does (the zh_CN page, blob 7b528cd7…, included), so the term is not a script-conversion effect. Family A reads 天空 at all of them. Wave 3 (X-02, CP-B4) and Wave 3.1 (T08) identify the 全書 天空 as the hour-placed star that the runtime and T1 call Địa Không, so the two names refer to one object. This is a naming difference between copy families, not a placement contradiction.",
+      "countCorrection": "v2 recorded the pair ×4. The entry has 5 one-to-one substitutions plus one W2-only heading: W2 L506/WS2 L1199, W2 L508/WS2 L1205, W2 L509/WS2 L1207, W2 L510/WS2 L1209, W2 L512/WS2 L1213; the heading at W2 L505 has no WS2 counterpart. No WS2 line contains 地空 (grep count 0). The v2 aligner probably missed L506 because it sits next to the inserted heading (inference).",
+      "internalInconsistencyOfB": "W2 keeps 天空 at L506 (a second occurrence in that line), L511, L536, L642 and L92. The renaming in family B is partial.",
+      "sourceA": {
+        "witness": "WS2 卷二 oldid 1963110 (sha1 0e567caa…)",
+        "locator": "WS2 L1199, L1205, L1207, L1209, L1213",
+        "reads": "天空 (5×)",
+        "family": "A",
+        "committed": "Not in v3 qing-excerpts; locator and line hash only."
+      },
+      "sourceB": {
+        "witness": "iztro zh_TW ancientBook-2 -> repo derived-juan2.txt",
+        "locator": "W2 L505 (heading), L506, L508, L509, L510, L512",
+        "reads": "地空 (6×)",
+        "family": "B"
+      },
+      "sourceB0": {
+        "witness": "iztro zh_CN docs/learn/ancientBook-2.html (blob 7b528cd7…)",
+        "reads": "地空 at the same 6 positions (heading included)"
+      },
+      "sourceMing": "None. The Ming 卷二 palace text is not transcribed (Wave 3 SELF_CRITIQUE.md:52).",
+      "independence": "W2 and both iztro pages are one witness. WS2 is family A, partly dependent on B.",
+      "minimalDifference": "地 | 天 (first character of the star name).",
+      "contextualMeaning": "One star, the hour-placed 空. Read with the family-A name 天空, a name-based mapping could bind these clauses to the runtime Thiên Không (Thái Tuế + 1), which is the wrong star. With W2's 地空, the name happens to match the runtime Địa Không.",
+      "affected": {
+        "attribution": [
+          "knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json:2261-2275 (tiankong_hour alias described as the W2 entry heading, locator W2:505) and .md:32, :464: the heading is iztro's; inside the entry W2 reads 地空 5 times and 天空 twice",
+          "SUPPORTING_STAR_SEMANTICS.json:2444, :2462-2467 and .md:485, :488 (host palace / adverse condition, W2:509): family A reads 天空 at WS2 L1207",
+          "knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.md:43 (knob 9: W2/iztro 地空 as a name of the hour star): holds for family B only",
+          "knowledge-wave-2/OPERAND_TERMINOLOGY_COLLATION.md:106 asked whether the base texts differ at W2:509 or V1 normalised. Family A reads 天空 at WS2 L1207, so the base texts do differ, and family A agrees with V1's naming. :146 and :157 cite W2:506 as 地空.",
+          "knowledge-wave-2/SUPPORTING_STAR_INVENTORY.md:98; SUPPORTING_STAR_DOSSIERS.md (W2:506-511 cites)"
+        ],
+        "notAffected": "No knowledge record (knowledge-first-batch-*) cites derived-juan2.txt L505-512 (record scan). The identity finding (X-02, T08) does not change; this item adds 5 family-A instances where the hour-star entry is named 天空.",
+        "classificationChangeExpected": false
+      },
+      "runtime": "backend/src/engine/tuviRules.mjs:164 places Địa Không (hour star); :226 places Thiên Không at Thái Tuế + 1. backend/src/knowledge/projection/wave3Supporting.js:64, :244 keeps tiankong_hour and tiankong_year distinct. A future predicate that maps a 全書 clause by name must use the identity IDs, not the string 天空 (Wave 3 CP-B4, HW3-B-09). No current runtime rule maps these clauses.",
+      "evidenceGaps": [
+        "No Ming witness for this entry.",
+        "WS2 L1199-1213 exists only in scratch and is not committed."
+      ],
+      "humanQuestion": "HQ-B2-04.",
+      "status": "HUMAN_REVIEW_NEEDED",
+      "releaseAuthorized": "NO"
+    },
+    {
+      "id": "TC-05",
+      "priority": 4,
+      "label": "CONFIRMS_V3",
+      "subject": "天空 identity across profiles (tiankong_hour vs tiankong_year)",
+      "classification": "DIFFERENT_TECHNICAL_TERM",
+      "classificationNote": "One name, two objects in different profiles. In the 全書 (WS2 L86-90, committed in v3 qing-excerpts/excerpts/ws2-1963110.txt:30-35; W1 K:60-63, AI), 天空 is the hour star. In T1/iztro/runtime the year-placed star is Thiên Không. It is a profile-level collision, not a disagreement between copies of one text.",
+      "sourceA": {
+        "witness": "WS2 L86-90 (committed excerpt); W1-K L61 (AI)",
+        "reads": "天空 placed by birth hour"
+      },
+      "sourceB": {
+        "witness": "T1 placement rule (hash-only in repo; not reproduced) and runtime tuviRules.mjs:226",
+        "reads": "Thiên Không at Thái Tuế + 1"
+      },
+      "independence": "Different profiles; the question is not which copy is right.",
+      "minimalDifference": "Same name 天空, different placement rule.",
+      "contextualMeaning": "See Wave 3 SUPPORTING_STAR_SEMANTICS.md:458-521 and Wave 3.1 CONFLICT_DOSSIER.json T08.",
+      "affected": {
+        "ids": [
+          "Wave 3 X-02, CP-B4, HW3-B-02, HW3-B-09",
+          "combo_23, combo_31, combo_57, combo_63 (CROSS_DOMAIN_CONFLICT_REGISTER.md:46)",
+          "Wave 3.1 T08"
+        ],
+        "classificationChangeExpected": false
+      },
+      "runtime": "As TC-04. The Sprint 9C obligation thien_khong_aspect (sprint9cBaseline.js) belongs to the Vietnamese passage menh-vcd-dac-tam-khong, not to a 全書 clause.",
+      "newEvidenceThisPacket": "TC-04 adds 5 family-A uses of 天空 for the hour-star entry. No contrary evidence.",
+      "evidenceGaps": [
+        "HW3-B-02 (human check of W1 K:61) is still open."
+      ],
+      "humanQuestion": "No new question; HW3-B-02 and HW3-B-09 stand.",
+      "status": "HUMAN_REVIEW_NEEDED",
+      "releaseAuthorized": "NO"
+    },
+    {
+      "id": "TC-06",
+      "priority": 5,
+      "label": "EXTENDS_V3",
+      "subject": "狼 vs 狠 in 貪狼 (卷三)",
+      "classification": "TYPOGRAPHICAL_ERROR",
+      "classificationNote": "A family-A slip. WS3 writes 狠 for the second character of 貪狼 three times; both iztro pages (IZ3 and zh_CN) and W1-E L32 (AI) write 狼. The slip form is not a star name.",
+      "sourceA": {
+        "witness": "WS3 卷三 oldid 2268626",
+        "locator": "WS3 L453, L458, L460",
+        "reads": "狠"
+      },
+      "sourceB": {
+        "witness": "IZ3 L387, L392, L394; iztro zh_CN ancientBook-3 (blob c367d53e…) at the same positions",
+        "reads": "狼"
+      },
+      "sourceMing": {
+        "witness": "W1-E L32 (AI)",
+        "reads": "狼 (the WS3 L458 clause)"
+      },
+      "independence": "IZ3/iztro is one witness; WS3 is family A; W1 is a separate edition (AI-read).",
+      "minimalDifference": "狼 | 狠 (one character).",
+      "contextualMeaning": "The star 貪狼 at 子午卯酉. The slip carries no alternative meaning.",
+      "affected": {
+        "quotes": [
+          "knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.md:215 and .json menh:tham_lang comparisonEvidence[1] (WS3:458 exact quote with 狠; v1 SOURCE_CORRECTIONS.json SC-02 already proposes a note)"
+        ],
+        "locatorOnly": [
+          "CONDITIONAL_INTERPRETATION_SPECS.md:61, :396 (WS3:453, :458)",
+          "CODEX_PROPOSALS.md:8 (CX31-A-02)",
+          "SELF_CRITIQUE.md:25",
+          "knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md (WS3 L453)"
+        ],
+        "classificationChangeExpected": false
+      },
+      "newEvidenceThisPacket": "iztro zh_CN reads 狼 at all 3 positions. v1 counted the slip once, v2 three times.",
+      "runtime": "None.",
+      "evidenceGaps": [],
+      "humanQuestion": "Low priority: confirm the slip and the SC-02 note.",
+      "status": "EVIDENCE_AVAILABLE",
+      "releaseAuthorized": "NO"
+    },
+    {
+      "id": "TC-07",
+      "priority": 6,
+      "label": "EXTENDS_V3",
+      "subject": "雕 vs 凋 (卷三, pine-and-cypress image)",
+      "classification": "SIMPLIFIED_TRADITIONAL_CONVERSION",
+      "classificationNote": "v2 classed this as a minor textual variant. The evidence is consistent with converter substitution: R1's alignment shows zh_CN 凋 aligned to zh_TW 雕 (1/1). WS3 L633 and W1-H L30 (AI) read 凋. Tool and direction not confirmed.",
+      "sourceA": {
+        "witness": "WS3",
+        "locator": "WS3 L633",
+        "reads": "凋"
+      },
+      "sourceB": {
+        "witness": "IZ3",
+        "locator": "IZ3 L541",
+        "reads": "雕"
+      },
+      "sourceB0": {
+        "witness": "iztro zh_CN ancientBook-3",
+        "reads": "凋"
+      },
+      "sourceMing": {
+        "witness": "W1-H L30 (AI)",
+        "reads": "凋"
+      },
+      "independence": "As TC-03.",
+      "minimalDifference": "雕 | 凋 (one character).",
+      "contextualMeaning": "凋 'wither' (evergreens that do not wither) vs 雕 'carve'. The zh_TW character changes the sense.",
+      "affected": {
+        "ids": [],
+        "note": "No record, claim or Wave 3/3.1 file cites IZ3 L541 or WS3 L633 (grep).",
+        "classificationChangeExpected": false
+      },
+      "runtime": "None.",
+      "evidenceGaps": [
+        "W1 AI-read.",
+        "Tool and direction of conversion not confirmed."
+      ],
+      "humanQuestion": "Low priority: covered by HQ-B2-03(a).",
+      "status": "EVIDENCE_AVAILABLE",
+      "releaseAuthorized": "NO"
+    },
+    {
+      "id": "TC-08",
+      "priority": 7,
+      "label": "CONFIRMS_V3",
+      "subject": "鉞 vs 鉺 (WS1 L267)",
+      "classification": "TYPOGRAPHICAL_ERROR",
+      "classificationNote": "A family-A slip: 鉺 is not a star. WS1 itself writes 魁鉞 at L31, L180, L226, L246 and L347; both iztro pages read 鉞/钺 at this position.",
+      "sourceA": {
+        "witness": "WS1",
+        "locator": "WS1 L267",
+        "reads": "鉺"
+      },
+      "sourceB": {
+        "witness": "qa-duong-excerpt.txt; iztro Q&A zh_TW/zh_CN",
+        "locator": "qa-duong L5",
+        "reads": "鉞 / 钺"
+      },
+      "independence": "As TC-01.",
+      "minimalDifference": "鉞 | 鉺 (one character).",
+      "contextualMeaning": "The star pair 天魁/天鉞 aspecting. No alternative sense.",
+      "affected": {
+        "rangeOnlyRecords": [
+          "KRB10-QL-DUONG"
+        ],
+        "wave31LocatorOnly": [
+          "TD-06",
+          "TD-09",
+          "TD-09b (qa-duong:5; the cited content is traits, not this clause)"
+        ],
+        "classificationChangeExpected": false
+      },
+      "runtime": "None.",
+      "evidenceGaps": [],
+      "humanQuestion": "None needed.",
+      "status": "EVIDENCE_AVAILABLE",
+      "releaseAuthorized": "NO"
+    },
+    {
+      "id": "TC-09",
+      "priority": 7,
+      "label": "EXTENDS_V3",
+      "subject": "傾 vs 頃 (WS1 L301)",
+      "classification": "TYPOGRAPHICAL_ERROR",
+      "classificationNote": "A family-B slip present in both iztro pages (zh_CN 倾, zh_TW 傾); WS1 reads 頃.",
+      "sourceA": {
+        "witness": "WS1",
+        "locator": "WS1 L301",
+        "reads": "頃"
+      },
+      "sourceB": {
+        "witness": "qa-phu-excerpt.txt; iztro Q&A zh_TW/zh_CN",
+        "locator": "qa-phu L7",
+        "reads": "傾 / 倾"
+      },
+      "independence": "As TC-01.",
+      "minimalDifference": "傾 | 頃 (one character).",
+      "contextualMeaning": "With 頃 the clause gives a land measure (a wealth-in-fields image for 天府); with 傾 ('collapse') it gives no sense.",
+      "affected": {
+        "rangeOnlyRecords": [
+          "KRB10-QL-PHU",
+          "KRB10-NB-PHU-DEPTH",
+          "KRB19-DT-PHU",
+          "KRB19-PT-PHU"
+        ],
+        "wave31LocatorOnly": [
+          "TP-02",
+          "TP-07 (qa-phu:7; cited content is other labels)"
+        ],
+        "note": "KRB19-DT-PHU (Điền Trạch) is the record most likely to draw on a land image; it quotes nothing.",
+        "classificationChangeExpected": false
+      },
+      "runtime": "None.",
+      "evidenceGaps": [],
+      "humanQuestion": "None needed.",
+      "status": "EVIDENCE_AVAILABLE",
+      "releaseAuthorized": "NO"
+    },
+    {
+      "id": "TC-10",
+      "priority": 7,
+      "label": "EXTENDS_V3",
+      "subject": "贏 vs 羸 (WS1 L352)",
+      "classification": "TYPOGRAPHICAL_ERROR",
+      "classificationNote": "A family-B slip present in both iztro pages (zh_CN 赢, zh_TW 贏); WS1 reads 羸 here and at L52 and L123.",
+      "sourceA": {
+        "witness": "WS1",
+        "locator": "WS1 L352 (also L52, L123)",
+        "reads": "羸"
+      },
+      "sourceB": {
+        "witness": "qa-pojun-excerpt.txt = qa-pha_quan-excerpt.txt (same sha256); iztro Q&A zh_TW/zh_CN",
+        "locator": "qa-pha_quan L3",
+        "reads": "贏 / 赢"
+      },
+      "independence": "As TC-01. The two repo files are byte-identical copies.",
+      "minimalDifference": "贏 | 羸 (one character).",
+      "contextualMeaning": "With 羸 the clause names an emaciating illness (in 疾厄); 贏 ('win') gives no sense.",
+      "affected": {
+        "rangeOnlyRecords": [
+          "KRB9-METHOD-VI-PHA-SCOPE",
+          "KRB12-QL-PHA",
+          "KRB12-TB-PHA",
+          "KRB15-DT-PHA",
+          "KRB15-PD-PHA"
+        ],
+        "note": "None is a Tật Ách record; none quotes the word.",
+        "classificationChangeExpected": false
+      },
+      "runtime": "None.",
+      "evidenceGaps": [],
+      "humanQuestion": "None needed.",
+      "status": "EVIDENCE_AVAILABLE",
+      "releaseAuthorized": "NO"
+    },
+    {
+      "id": "TC-11",
+      "priority": 8,
+      "label": "EXTENDS_V3",
+      "subject": "Omitted 內 (WS1 L218)",
+      "classification": "DIFFERENT_COPY_FAMILY",
+      "classificationNote": "v3 noted the omission in iztro zh_TW. The zh_CN page also lacks it, so it is common to family B. Which family is right is not known.",
+      "sourceA": {
+        "witness": "WS1",
+        "locator": "WS1 L218",
+        "reads": "內 present"
+      },
+      "sourceB": {
+        "witness": "qa-ziwei-excerpt.txt; iztro Q&A zh_TW/zh_CN",
+        "locator": "qa-ziwei L3",
+        "reads": "內 absent"
+      },
+      "independence": "As TC-01.",
+      "minimalDifference": "內 present | absent.",
+      "contextualMeaning": "Minor ('within the years' vs 'in the years'). No condition changes.",
+      "affected": {
+        "ids": [
+          "KRB9-METHOD-VI-PHA-SCOPE (range only)"
+        ],
+        "classificationChangeExpected": false
+      },
+      "runtime": "None.",
+      "evidenceGaps": [
+        "No print witness read."
+      ],
+      "humanQuestion": "None needed.",
+      "status": "EVIDENCE_AVAILABLE",
+      "releaseAuthorized": "NO"
+    },
+    {
+      "id": "TC-12",
+      "priority": 8,
+      "label": "CONFIRMS_V3",
+      "subject": "吉 vs 言 in a Ming gloss on the 君子 condition (WS1 L858 vs W1-C L55)",
+      "classification": "UNKNOWN_PROVENANCE",
+      "classificationNote": "Ming W1 (AI) reads 吉; WS1 L858 (simplified part) reads 言 at the same point. Different editions; the two characters are graphically close, so a slip on either side is possible. Recorded in v3 as context for TC-01.",
+      "sourceA": {
+        "witness": "WS1",
+        "locator": "WS1 L858",
+        "reads": "言"
+      },
+      "sourceB": {
+        "witness": "knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt (AI)",
+        "locator": "W1-C L55",
+        "reads": "吉"
+      },
+      "independence": "Different editions; W1 AI-read.",
+      "minimalDifference": "吉 | 言 (one character).",
+      "contextualMeaning": "Under 吉 the gloss combines the sha stars with auspicious stars in the condition, which bears on TC-01; under 言 it does not.",
+      "affected": {
+        "ids": [
+          "TC-01 inference only"
+        ],
+        "classificationChangeExpected": false
+      },
+      "runtime": "None.",
+      "evidenceGaps": [
+        "W1 AI-read; no human check."
+      ],
+      "humanQuestion": "Could be read together with HQ-B-01 in the same witness.",
+      "status": "HUMAN_REVIEW_NEEDED",
+      "releaseAuthorized": "NO"
+    },
+    {
+      "id": "TC-13",
+      "priority": 9,
+      "label": "CONFIRMS_V3",
+      "subject": "向 vs 回 in the 天空 placement verse (WS2 L88 vs W1 K:61)",
+      "classification": "DIFFERENT_EDITION",
+      "classificationNote": "Wave 3.1 T08 re-read the image (回). Both give the same counting direction.",
+      "sourceA": {
+        "witness": "WS2 (committed in v3 qing-excerpts/excerpts/ws2-1963110.txt, range 86-90)",
+        "locator": "WS2 L88",
+        "reads": "逆向"
+      },
+      "sourceB": {
+        "witness": "w1_juan3_K.txt (AI; image re-read in Wave 3.1 CONFLICT_DOSSIER.json T08)",
+        "locator": "W1-K L61",
+        "reads": "回"
+      },
+      "independence": "Different editions.",
+      "minimalDifference": "向 | 回.",
+      "contextualMeaning": "No change to the rule.",
+      "affected": {
+        "ids": [
+          "T08",
+          "HW3-B-02"
+        ],
+        "classificationChangeExpected": false
+      },
+      "runtime": "None.",
+      "evidenceGaps": [],
+      "humanQuestion": "None beyond HW3-B-02.",
+      "status": "EVIDENCE_AVAILABLE",
+      "releaseAuthorized": "NO"
+    },
+    {
+      "id": "TC-14",
+      "priority": 9,
+      "label": "CONFIRMS_V3",
+      "subject": "答 present vs absent in the Q&A frame wording",
+      "classification": "DIFFERENT_COPY_FAMILY",
+      "classificationNote": "v2 recorded WS1:385 with 答 against iztro without it; the iztro zh_CN page also lacks it. Family A itself varies (with 答 at L381, L385, L396 and 12 more lines; without it at L233, L252 and 11 more).",
+      "sourceA": {
+        "witness": "WS1",
+        "locator": "WS1 L385 (and L396, committed in v3 qing-excerpts ws1-7913704.txt:10)",
+        "reads": "答 present"
+      },
+      "sourceB": {
+        "witness": "iztro Q&A zh_TW/zh_CN",
+        "reads": "答 absent"
+      },
+      "independence": "As TC-01.",
+      "minimalDifference": "答 present | absent.",
+      "contextualMeaning": "Frame wording only.",
+      "affected": {
+        "ids": [
+          "v2 SUPPORTING_SCRATCH_ROWS.json row SEM:$.stars[1].majorInteractions[0]#WS1:385"
+        ],
+        "classificationChangeExpected": false
+      },
+      "runtime": "None.",
+      "evidenceGaps": [],
+      "humanQuestion": "None needed.",
+      "status": "EVIDENCE_AVAILABLE",
+      "releaseAuthorized": "NO"
+    },
+    {
+      "id": "TC-15",
+      "priority": 10,
+      "label": "CONFIRMS_V3",
+      "subject": "The 18 Ming-vs-Qing MATERIAL_TEXT_DIFFERENCE rows in v2 supporting-scratch",
+      "classification": "UNKNOWN_PROVENANCE",
+      "classificationNote": "Carried over, not re-examined. v2 supporting-scratch/README.md:99 counts 18 rows whose Ming (AI-read) text differs materially from the Qing text; their pair classes are at SUPPORTING_SCRATCH_ROWS.json:21-143 (pairClasses).",
+      "sourceA": {
+        "witness": "Qing family A/B rows",
+        "locator": "SUPPORTING_SCRATCH_ROWS.json"
+      },
+      "sourceB": {
+        "witness": "W1 AI transcriptions",
+        "locator": "SUPPORTING_SCRATCH_ROWS.json"
+      },
+      "independence": "Different editions; W1 AI-read.",
+      "minimalDifference": "Per row in v2.",
+      "contextualMeaning": "Not assessed.",
+      "affected": {
+        "ids": [
+          "v2 SUPPORTING_SCRATCH_ROWS.json"
+        ],
+        "classificationChangeExpected": null
+      },
+      "runtime": "Not assessed.",
+      "evidenceGaps": [
+        "Not examined in this packet."
+      ],
+      "humanQuestion": "None raised; the group is UNKNOWN / INCOMPLETE for this packet.",
+      "status": "UNKNOWN / INCOMPLETE",
+      "releaseAuthorized": "NO"
+    }
+  ],
+  "notConflicts": [
+    "W2 vs WS2 日>月 and 夫>三: alignment artefacts next to unaligned spans (v2 REVISION_EVIDENCE.json:334). Not re-examined.",
+    "於/于, 後/后, 著/着 and the other pairs v2 lists as script: not textual."
+  ],
+  "humanQuestions": [
+    {
+      "id": "HQ-B-01",
+      "origin": "v3, unchanged",
+      "items": [
+        "TC-01",
+        "TC-12"
+      ]
+    },
+    {
+      "id": "HQ-B2-02",
+      "kind": "owner decision",
+      "items": [
+        "TC-02"
+      ],
+      "question": "For any future re-pin of de-ngo-hung-do: keep the 兇-form span with the wikitext 凶 recorded as a script variant (as REPIN_MAP does now), or first make the sprint9cDiscovery test gate tolerate a folded 兇=凶 phrase match before any span text changes?"
+    },
+    {
+      "id": "HQ-B2-03",
+      "kind": "human reading + labelling",
+      "items": [
+        "TC-03",
+        "TC-07"
+      ],
+      "question": "(a) Accept that 叠 (and 雕) in IZ3 and the iztro Q&A copies are consistent with converter substitution for 迭 (and 凋), so quotes from those copies need a note? (b) Should research labels for the doubling term follow the witnesses, which read 迭並/迭并 (WS1 L311, L342 ×2; WS3) or 迭併 (W1), rather than the unattested 疊並?"
+    },
+    {
+      "id": "HQ-B2-04",
+      "kind": "human reading + citation policy",
+      "items": [
+        "TC-04"
+      ],
+      "question": "Accept that 地空 in W2 L505-512 is iztro's wording (in both of its pages), so a 全書-profile quote of this entry should cite WS2 L1199-1213 (天空) or note that W2 reads 地空? The mapping to runtime Địa Không stays with HW3-B-02 / HW3-B-09."
+    }
+  ],
+  "summary": {
+    "conflicts": 15,
+    "byLabel": {
+      "NEW": 0,
+      "CONFIRMS_V3": 7,
+      "EXTENDS_V3": 8
+    },
+    "newSubFindings": 1,
+    "byClassification": {
+      "DIFFERENT_COPY_FAMILY": 4,
+      "SIMPLIFIED_TRADITIONAL_CONVERSION": 3,
+      "TYPOGRAPHICAL_ERROR": 4,
+      "DIFFERENT_TECHNICAL_TERM": 1,
+      "DIFFERENT_EDITION": 1,
+      "UNKNOWN_PROVENANCE": 2,
+      "GENUINE_CONTRADICTION": 0
+    },
+    "byStatus": {
+      "HUMAN_REVIEW_NEEDED": 5,
+      "OWNER_DECISION_NEEDED": 1,
+      "EVIDENCE_AVAILABLE": 8,
+      "UNKNOWN / INCOMPLETE": 1
+    },
+    "runtimeRisks": 0,
+    "testGateHazards": 1,
+    "classificationChangesExpected": 0,
+    "canonicalReadingsChosen": 0,
+    "releaseAuthorized": "NO"
+  }
+}
