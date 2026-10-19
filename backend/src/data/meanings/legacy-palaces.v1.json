@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "b3.legacy-palace-meanings/1",
+  "contentVersion": 1,
+  "contentOrigin": "legacy_application_seed",
+  "provenance": {
+    "extractedFrom": "backend/src/scripts/migrate.js",
+    "extractedFromGitBlob": "c7d7f37f226b93888ad08dcd0ff20e43dde0c1a0",
+    "baseCommit": "30c439a",
+    "historicalSourceReferences": "none_established"
+  },
+  "verification": {
+    "status": "legacy_unverified",
+    "expertVerified": false,
+    "sourceReview": "not_executed"
+  },
+  "release": {
+    "channel": "legacy_public_reference",
+    "note": "Served by the existing GET /api/meanings/* endpoints under the pre-existing compatibility policy. Not a research-approved or expert-verified interpretation."
+  },
+  "palaces": [
+    {
+      "palaceId": "menh",
+      "palaceName": "MỆNH",
+      "shortName": "Cung Mệnh",
+      "coreMeaning": "Cung Mệnh là cung quan trọng nhất trong lá số Tử Vi, là cơ sở để xem xét bản mệnh, tính cách, tướng mạo, cũng như mức độ phú quý, bần tiện, thọ yểu của đương số.",
+      "lifeAspect": [
+        "bản thân",
+        "tính cách",
+        "tướng mạo"
+      ],
+      "keywords": [
+        "mệnh",
+        "bản mệnh",
+        "tính cách"
+      ]
+    },
+    {
+      "palaceId": "phu_mau",
+      "palaceName": "PHỤ MẪU",
+      "shortName": "Cung Phụ Mẫu",
+      "coreMeaning": "Xem về cha mẹ, sự thọ yểu của cha mẹ, sự hòa hợp hay xung khắc giữa đương số và cha mẹ.",
+      "lifeAspect": [
+        "gia đình"
+      ],
+      "keywords": [
+        "cha mẹ",
+        "phụ mẫu"
+      ]
+    },
+    {
+      "palaceId": "phuc_duc",
+      "palaceName": "PHÚC ĐỨC",
+      "shortName": "Cung Phúc Đức",
+      "coreMeaning": "Xem về phúc phận, thọ mạng, họ hàng nội ngoại, sự phù hộ của tổ tiên. Đây là cung ảnh hưởng đến toàn bộ lá số.",
+      "lifeAspect": [
+        "phúc phận",
+        "tổ tiên"
+      ],
+      "keywords": [
+        "phúc đức",
+        "thọ mạng",
+        "tổ tiên"
+      ]
+    },
+    {
+      "palaceId": "dien_trach",
+      "palaceName": "ĐIỀN TRẠCH",
+      "shortName": "Cung Điền Trạch",
+      "coreMeaning": "Xem về nhà cửa, đất đai, bất động sản, sự kế thừa sản nghiệp và tình trạng nơi ở.",
+      "lifeAspect": [
+        "tài sản",
+        "nhà cửa"
+      ],
+      "keywords": [
+        "điền trạch",
+        "nhà",
+        "đất"
+      ]
+    },
+    {
+      "palaceId": "quan_loc",
+      "palaceName": "QUAN LỘC",
+      "shortName": "Cung Quan Lộc",
+      "coreMeaning": "Xem về công danh, sự nghiệp, học hành, thi cử, bằng cấp, nghề nghiệp phù hợp và uy quyền trong xã hội.",
+      "lifeAspect": [
+        "sự nghiệp",
+        "học vấn"
+      ],
+      "keywords": [
+        "quan lộc",
+        "sự nghiệp",
+        "công danh",
+        "học hành"
+      ]
+    },
+    {
+      "palaceId": "no_boc",
+      "palaceName": "NÔ BỘC",
+      "shortName": "Cung Nô Bộc",
+      "coreMeaning": "Xem về bạn bè, đồng nghiệp, người giúp việc, cấp dưới, những người giao tiếp ngoài xã hội. Sự giúp đỡ hay phản trắc của họ.",
+      "lifeAspect": [
+        "xã hội",
+        "bạn bè"
+      ],
+      "keywords": [
+        "nô bộc",
+        "bạn bè",
+        "đồng nghiệp"
+      ]
+    },
+    {
+      "palaceId": "thien_di",
+      "palaceName": "THIÊN DI",
+      "shortName": "Cung Thiên Di",
+      "coreMeaning": "Xem về môi trường xã hội, khả năng giao tiếp, những điều gặp phải khi rời quê hương đi làm ăn xa hoặc xuất ngoại.",
+      "lifeAspect": [
+        "di chuyển",
+        "xã hội"
+      ],
+      "keywords": [
+        "thiên di",
+        "xuất ngoại",
+        "di chuyển"
+      ]
+    },
+    {
+      "palaceId": "tat_ach",
+      "palaceName": "TẬT ÁCH",
+      "shortName": "Cung Tật Ách",
+      "coreMeaning": "Xem về tình trạng sức khỏe, bệnh tật, cũng như những tai ương, ách nạn có thể gặp phải trong đời.",
+      "lifeAspect": [
+        "sức khỏe",
+        "tai nạn"
+      ],
+      "keywords": [
+        "tật ách",
+        "sức khỏe",
+        "bệnh tật"
+      ]
+    },
+    {
+      "palaceId": "tai_bach",
+      "palaceName": "TÀI BẠCH",
+      "shortName": "Cung Tài Bạch",
+      "coreMeaning": "Xem về năng lực kiếm tiền, khả năng giữ tiền, nguồn tài chính, phương thức làm giàu và mức độ giàu nghèo.",
+      "lifeAspect": [
+        "tài chính",
+        "tiền bạc"
+      ],
+      "keywords": [
+        "tài bạch",
+        "tiền bạc",
+        "kiếm tiền",
+        "tài chính"
+      ]
+    },
+    {
+      "palaceId": "tu_tuc",
+      "palaceName": "TỬ TỨC",
+      "shortName": "Cung Tử Tức",
+      "coreMeaning": "Xem về con cái, số lượng con, giới tính (nam nữ), sự hiếu thuận, thành đạt của con cái, và quan hệ giữa đương số với con cái.",
+      "lifeAspect": [
+        "con cái",
+        "gia đình"
+      ],
+      "keywords": [
+        "tử tức",
+        "con cái"
+      ]
+    },
+    {
+      "palaceId": "phu_the",
+      "palaceName": "PHU THÊ",
+      "shortName": "Cung Phu Thê",
+      "coreMeaning": "Xem về tính cách, đạo đức, xuất thân của người hôn phối, cũng như hạnh phúc gia đình, sự viên mãn hay gãy đổ trong hôn nhân.",
+      "lifeAspect": [
+        "hôn nhân",
+        "tình cảm"
+      ],
+      "keywords": [
+        "phu thê",
+        "hôn nhân",
+        "vợ chồng",
+        "tình yêu"
+      ]
+    },
+    {
+      "palaceId": "huynh_de",
+      "palaceName": "HUYNH ĐỆ",
+      "shortName": "Cung Huynh Đệ",
+      "coreMeaning": "Xem về anh chị em ruột thịt, số lượng anh chị em, sự hòa thuận, giúp đỡ hay xung khắc lẫn nhau.",
+      "lifeAspect": [
+        "gia đình"
+      ],
+      "keywords": [
+        "huynh đệ",
+        "anh em",
+        "chị em"
+      ]
+    },
+    {
+      "palaceId": "than",
+      "palaceName": "THÂN",
+      "shortName": "Cung Thân",
+      "coreMeaning": "Cung Thân là cung chỉ hậu vận (thường sau 30 tuổi), đánh giá những gì đương số đạt được thông qua nỗ lực bản thân.",
+      "lifeAspect": [
+        "hậu vận",
+        "bản thân"
+      ],
+      "keywords": [
+        "thân",
+        "hậu vận",
+        "nỗ lực"
+      ]
+    }
+  ]
+}

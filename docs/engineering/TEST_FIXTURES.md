@@ -52,10 +52,17 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 - `sourcePalaceFoundationalApi.test.mjs`: real HTTP replay of the 112 source-comparative fixtures through production frontend validators; internal wording/public prose/AI/fortune withholding, no-store, private-name/log boundaries and zero temporary SQLite writes. Invalid bodies are synthetic; HTTP acceptance is an engineering regression, not source approval.
 - `sourcePalaceInterpretation.test.mjs`: real solar inputs exercise reviewed source-palace predicates and withheld public prose; engineering witnesses, not historical life-outcome goldens.
 - `combinationRoute.integration.test.mjs`
+- `legacyMeaningSeed.test.mjs`: `npm run db:seed` on fresh and existing temporary SQLite files reproduces the exact row digest of the pre-refactor `migrate.js` seed (commit 30c439a); idempotency, preserved user rows, injected-failure rollback and invalid-content rejection are synthetic engineering checks. Legacy text is not source-verified.
+- `meaningRouteCompat.integration.test.mjs`: real HTTP star/palace meaning responses compared with the pre-refactor route logic over the seeded legacy content (case, overlay, whitespace and unknown-input variants); compatibility regression, not interpretation approval.
+- `legacyMeaningContent.test.mjs`: legacy content schema, catalog-backed star/palace identities (shared palace IDs, research IDs resolvable, no invented aliases) and synthetic negative documents; engineering regression only.
+- `knowledgeProjectionLive.test.mjs`: deterministic research projection over the repository's actual frozen records, counts derived from the canonical index, provenance/profile/conflict retention, declared-input reads only, and zero public release for records and the 14 withheld claims; ingestion is not release approval.
 - `chartGenerate.test.mjs`
 - `httpApi.test.mjs`
 
 ## Synthetic test case
+
+- `knowledgeProjectionV2.test.mjs`: synthetic Wave 3 metadata transformation, duplicate/reference/path/hash negatives, anchored-trust tampering and forged runtime/public proposal statuses.
+- `knowledgeProjectionV2.integration.test.mjs`: exact live frozen-packet fidelity plus synthetic CLI atomicity, V1 isolation and V2 drift/corruption checks; not independent historical or expert verification.
 
 - `apiErrors.test.mjs`: private-message error boundary and headers-sent forwarding; no domain/reference verification.
 
@@ -76,6 +83,8 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 
 Dữ liệu dựng trong test, database tạm, hoặc lỗi giả. Không dùng cho luận giải người dùng.
 
+- `knowledgeProjection.test.mjs`: synthetic fixture research repositories (`fixtures/knowledgeProjectionRepo.mjs`) with a hand-written expected transformation; duplicate/unknown-source/schema/path-traversal/missing-file/untrusted-hash/index-mismatch rejection, profile separation, additive batches and deliberate permission-escalation attempts.
+- `knowledgeProjectCli.integration.test.mjs`: projection CLI against a synthetic repository; atomic publish, drift detection, and failed or corrupted builds leaving the previous artifact unchanged.
 - `sqlite.test.mjs`
 - `knowledgePrototype.test.mjs`
 - `knowledgeQuery.test.mjs`

@@ -1,5 +1,6 @@
 import { canTransition, validateProvenance } from './provenance.js';
 import { getStarById } from '../engine/starCatalog.js';
+import { PALACE_FUNCTION_ORDER } from '../engine/palaceCatalog.js';
 import { DEFAULT_SCHOOL } from '../engine/schoolProfile.js';
 import schoolsDoc from '../../../docs/knowledge/schools.json' with { type: 'json' };
 
@@ -17,20 +18,7 @@ export const CLAIM_TYPES = new Set([
 
 export const SUPPORT_TYPES = new Set(['states', 'paraphrase', 'conflicts', 'comments']);
 
-export const PALACE_FUNCTION_IDS = new Set([
-    'menh',
-    'phu_mau',
-    'phuc_duc',
-    'dien_trach',
-    'quan_loc',
-    'no_boc',
-    'thien_di',
-    'tat_ach',
-    'tai_bach',
-    'tu_tuc',
-    'phu_the',
-    'huynh_de'
-]);
+export const PALACE_FUNCTION_IDS = new Set(PALACE_FUNCTION_ORDER);
 
 export const FORMULA_COMPARISON = new Set(['CONFLICT', 'PARTIAL', 'NOT_IMPLEMENTED', 'MATCH']);
 export const VARIANT_TYPES = new Set(['calculation', 'rule', 'interpretation']);

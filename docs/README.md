@@ -33,6 +33,9 @@ Do not create a competing “Master Plan V3”. Completed sprint **reports** liv
 | [CHART_DOMAIN_MODEL.md](architecture/CHART_DOMAIN_MODEL.md) | Normalized chart model |
 | [AI_CONTEXT.md](engineering/AI_CONTEXT.md) | File map for developers and agents |
 | [TEST_FIXTURES.md](engineering/TEST_FIXTURES.md) | Backend test fixture classification |
+| [KNOWLEDGE_RUNTIME_ARCHITECTURE.md](engineering/KNOWLEDGE_RUNTIME_ARCHITECTURE.md) | Research → runtime layers, data-source audit, legacy seed migration, storage decision |
+| [KNOWLEDGE_PROJECTION_CONTRACT.md](engineering/KNOWLEDGE_PROJECTION_CONTRACT.md) | Research projection input/output contract and fail-closed release policy |
+| [KNOWLEDGE_INTEGRATION_STATUS.md](engineering/KNOWLEDGE_INTEGRATION_STATUS.md) | Ingested, staged, rejected and release-eligible counts |
 | [quality/](engineering/quality/) | Test strategy, coverage baselines, release readiness notes |
 | [CHANGELOG.md](CHANGELOG.md) | Product changelog |
 

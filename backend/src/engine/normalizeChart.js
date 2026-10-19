@@ -1,23 +1,11 @@
 import { DIA_CHI, CUC_SO_MAP } from './constants.js';
 import { resolveStar } from './starCatalog.js';
+import { FUNCTION_ID_BY_CHART_LABEL } from './palaceCatalog.js';
 import tuHoaMap from '../data/tuHoaMap.json' with { type: 'json' };
 
 const HOA_ORDER = ['Hóa Lộc', 'Hóa Quyền', 'Hóa Khoa', 'Hóa Kỵ'];
 
-export const FUNCTION_BY_LABEL = Object.freeze({
-    'MỆNH': 'menh',
-    'PHỤ MẪU': 'phu_mau',
-    'PHÚC ĐỨC': 'phuc_duc',
-    'ĐIỀN TRẠCH': 'dien_trach',
-    'QUAN LỘC': 'quan_loc',
-    'NÔ BỘC': 'no_boc',
-    'THIÊN DI': 'thien_di',
-    'TẬT ÁCH': 'tat_ach',
-    'TÀI BẠCH': 'tai_bach',
-    'TỬ TỨC': 'tu_tuc',
-    'PHU THÊ': 'phu_the',
-    'HUYNH ĐỆ': 'huynh_de'
-});
+export const FUNCTION_BY_LABEL = FUNCTION_ID_BY_CHART_LABEL;
 
 const CUC_NUMBER_BY_NAME = Object.fromEntries(
     Object.entries(CUC_SO_MAP).map(([number, name]) => [name, Number(number)])

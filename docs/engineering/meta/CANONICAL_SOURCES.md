@@ -14,6 +14,9 @@ Planning precedence updated 2026-10-17: Knowledge-First Research Strategy is the
 | Normalized chart model | [architecture/CHART_DOMAIN_MODEL.md](../../architecture/CHART_DOMAIN_MODEL.md) | |
 | Agent / contributor rules | [engineering/AGENT_ENGINEERING.md](../AGENT_ENGINEERING.md), [engineering/CONTRIBUTING.md](../CONTRIBUTING.md) | |
 | Backend test fixtures | [engineering/TEST_FIXTURES.md](../TEST_FIXTURES.md) | Enforced by `fixtureClasses.test.mjs` |
+| Legacy star/palace meaning content | `backend/src/data/meanings/legacy-stars.v1.json`, `legacy-palaces.v1.json` | Seeded by `npm run db:seed`; legacy, unverified, no historical source |
+| Star and palace identity | `backend/src/engine/starCatalog.js`, `backend/src/engine/palaceCatalog.js` | Research `starId`/`palaceId` use the same IDs |
+| Research projection (research-only) | [engineering/KNOWLEDGE_PROJECTION_CONTRACT.md](../KNOWLEDGE_PROJECTION_CONTRACT.md) | Generated, gitignored; not a public data source |
 | Tử Vi domain terms | [tuvi/DOMAIN_KNOWLEDGE.md](../../tuvi/DOMAIN_KNOWLEDGE.md) | |
 | Source / provenance policy | [tuvi/KNOWLEDGE_CLAIM_MODEL.md](../../tuvi/KNOWLEDGE_CLAIM_MODEL.md), [knowledge/provenance-contract.json](../../knowledge/provenance-contract.json) | |
 | Runtime knowledge registry | [knowledge/sources.json](../../knowledge/sources.json), [knowledge/combination-source-matrix.json](../../knowledge/combination-source-matrix.json) | Imported by backend |

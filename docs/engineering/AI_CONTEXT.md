@@ -20,7 +20,9 @@ Tài liệu này được thiết kế để cung cấp cho mô hình AI (như C
 | Cấu hình thuật ngữ | `backend/src/engine/constants.js` |
 | API lập lá số | `backend/src/routes/chartRoutes.js` |
 | SQLite | `backend/src/db/sqlite.js`, `backend/src/db/repositories.js`, `docs/archive/specs/SQLITE_MIGRATION_VERIFICATION.md` |
-| Ý nghĩa sao / cung | bảng `stars`, `palaces` sau `npm run db:seed` |
+| Ý nghĩa sao / cung (legacy) | `backend/src/data/meanings/legacy-*.v1.json` → `backend/src/db/legacyMeaningSeed.js` → bảng `stars`, `palaces` sau `npm run db:seed` |
+| Định danh cung | `backend/src/engine/palaceCatalog.js` (palaceId, nhãn lá số, lớp phủ Thân) |
+| Projection nghiên cứu (research-only) | `backend/src/knowledge/projection/`, `npm run knowledge:project`, [KNOWLEDGE_PROJECTION_CONTRACT.md](KNOWLEDGE_PROJECTION_CONTRACT.md) |
 | Cách cục | `backend/src/engine/combinationMatch.js`, `backend/src/data/combinations.json`, `backend/src/routes/combinationRoutes.js` |
 | Model lá số chuẩn hóa | `backend/src/engine/normalizeChart.js`, `backend/src/engine/starCatalog.js`, `docs/architecture/CHART_DOMAIN_MODEL.md` |
 | Quan hệ cung | `backend/src/engine/palaceRelation.js`, `backend/src/engine/chartQuery.js`, `docs/tuvi/PALACE_RELATIONSHIPS.md` |
