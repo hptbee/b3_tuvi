@@ -49,6 +49,10 @@
     "wave2Readiness": {
       "path": "knowledge-wave-2/SOURCE_REVIEW_READINESS.md",
       "sha256LF": "a766d2711ecd10e81837b0ea6b4c3c98c0a74ac02f928b031ebbf3ca3c586e69"
+    },
+    "c2Rights": {
+      "path": "citation-readiness-v1/rights-readiness/RIGHTS_MATRIX.json",
+      "sha256LF": "144efdc1809b83f8d12f2530f82c304a0916105afa4d6914bfdbb01b0b1b1a4b"
     }
   },
   "roles": {
@@ -247,10 +251,10 @@
         "OWNER/PANEL: T1 vs 全書 profile split"
       ],
       "rightsGaps": [
-        "NAJ 子060-0001 image reuse terms: UNKNOWN (not inspected; OD-5). NAJ images are not copied.",
-        "Wikisource revisions: no licence or public-domain template observed in the stored wikitext; rendered footers not viewed. Status UNKNOWN for these revisions (v3 F practicalBlockers say \"CC BY-SA already known\"; LICENSE_AND_ATTRIBUTION.md records it only as general Wikimedia background).",
+        "NAJ 子060-0001 image reuse terms: EVIDENCE_AVAILABLE (AI-observed by C2, EV-NAJ-SECONDARY-USE, 2026-10-19); not owner-recorded (OD-5). NAJ images are not copied.",
+        "Wikisource revisions: EVIDENCE_AVAILABLE (AI-observed by C2, EV-WS1-RENDER / EV-WS2-RENDER / EV-WS3-RENDER): site-wide CC BY-SA 4.0 footer, no public-domain template; edits of 2020 and 2023 may fall under 3.0. When v3 was written the footer had not been observed (LICENSE_AND_ATTRIBUTION.md facts 2-3), so the v3 F statement that CC BY-SA was already known was unsupported at that time. Not owner-recorded.",
         "Committing the uncommitted Qing governing lines would need a new owner decision (OD-4 covers other rows; HWF-09 covered the trimmed set).",
-        "iztro repo copies: upstream reuse terms are not recorded in the inputs (UNKNOWN).",
+        "iztro repo copies: EVIDENCE_AVAILABLE (AI-observed by C2, EV-IZTRO-LICENSE: MIT LICENSE at pin 2f00e2ab); sources.json L248/L267 record the MIT notice and that the footer separately states all rights reserved (conflict unresolved). Not owner-recorded.",
         "Any expanded or public use requires permission (criterion 8 wording)."
       ],
       "recordedGates": {
@@ -377,7 +381,7 @@
           ],
           "work": {
             "who": "OWNER",
-            "act": "Inspect and record the NAJ 子060-0001 image reuse terms (v3 OD-5). Also: the Wikisource licence was not observed on the pinned revisions (LICENSE_AND_ATTRIBUTION.md facts 2-3); observing the rendered footers is an owner option. Any expanded/public use needs permission. No legal conclusion is made here."
+            "act": "Record the reuse terms as owner (v3 OD-5). C2 has AI-observed the NAJ 子060-0001 secondary-use terms (EV-NAJ-SECONDARY-USE, 2026-10-19; rights-readiness/RIGHTS_MATRIX.json entry NAJ-IMAGES) and the Wikisource rendered footers (EV-WS1-RENDER, EV-WS2-RENDER, EV-WS3-RENDER: site-wide CC BY-SA 4.0 footer; revisions 1963110 (2020) and 2268626 (2023) predate the June 2023 Terms and may fall under 3.0). These are EVIDENCE_AVAILABLE, not owner-recorded, so c8 stays PARTLY. Any expanded/public use needs permission. No legal conclusion is made here."
           }
         },
         "c9": {
@@ -556,10 +560,10 @@
         "PANEL: decision for the 全書 scope"
       ],
       "rightsGaps": [
-        "NAJ 子060-0001 image reuse terms: UNKNOWN (not inspected; OD-5). NAJ images are not copied.",
-        "Wikisource revisions: no licence or public-domain template observed in the stored wikitext; rendered footers not viewed. Status UNKNOWN for these revisions (v3 F practicalBlockers say \"CC BY-SA already known\"; LICENSE_AND_ATTRIBUTION.md records it only as general Wikimedia background).",
+        "NAJ 子060-0001 image reuse terms: EVIDENCE_AVAILABLE (AI-observed by C2, EV-NAJ-SECONDARY-USE, 2026-10-19); not owner-recorded (OD-5). NAJ images are not copied.",
+        "Wikisource revisions: EVIDENCE_AVAILABLE (AI-observed by C2, EV-WS1-RENDER / EV-WS2-RENDER / EV-WS3-RENDER): site-wide CC BY-SA 4.0 footer, no public-domain template; edits of 2020 and 2023 may fall under 3.0. When v3 was written the footer had not been observed (LICENSE_AND_ATTRIBUTION.md facts 2-3), so the v3 F statement that CC BY-SA was already known was unsupported at that time. Not owner-recorded.",
         "Committing the uncommitted Qing governing lines would need a new owner decision (OD-4 covers other rows; HWF-09 covered the trimmed set).",
-        "iztro repo copies: upstream reuse terms are not recorded in the inputs (UNKNOWN).",
+        "iztro repo copies: EVIDENCE_AVAILABLE (AI-observed by C2, EV-IZTRO-LICENSE: MIT LICENSE at pin 2f00e2ab); sources.json L248/L267 record the MIT notice and that the footer separately states all rights reserved (conflict unresolved). Not owner-recorded.",
         "Any expanded or public use requires permission (criterion 8 wording)."
       ],
       "recordedGates": {
@@ -686,7 +690,7 @@
           ],
           "work": {
             "who": "OWNER",
-            "act": "Inspect and record the NAJ 子060-0001 image reuse terms (v3 OD-5). Also: the Wikisource licence was not observed on the pinned revisions (LICENSE_AND_ATTRIBUTION.md facts 2-3); observing the rendered footers is an owner option. Any expanded/public use needs permission. No legal conclusion is made here."
+            "act": "Record the reuse terms as owner (v3 OD-5). C2 has AI-observed the NAJ 子060-0001 secondary-use terms (EV-NAJ-SECONDARY-USE, 2026-10-19; rights-readiness/RIGHTS_MATRIX.json entry NAJ-IMAGES) and the Wikisource rendered footers (EV-WS1-RENDER, EV-WS2-RENDER, EV-WS3-RENDER: site-wide CC BY-SA 4.0 footer; revisions 1963110 (2020) and 2268626 (2023) predate the June 2023 Terms and may fall under 3.0). These are EVIDENCE_AVAILABLE, not owner-recorded, so c8 stays PARTLY. Any expanded/public use needs permission. No legal conclusion is made here."
           }
         },
         "c9": {
@@ -845,8 +849,8 @@
         "PANEL: decision for the 全書 scope"
       ],
       "rightsGaps": [
-        "NAJ 子060-0001 image reuse terms: UNKNOWN (not inspected; OD-5). NAJ images are not copied.",
-        "Wikisource revisions: no licence or public-domain template observed in the stored wikitext; rendered footers not viewed. Status UNKNOWN for these revisions (v3 F practicalBlockers say \"CC BY-SA already known\"; LICENSE_AND_ATTRIBUTION.md records it only as general Wikimedia background).",
+        "NAJ 子060-0001 image reuse terms: EVIDENCE_AVAILABLE (AI-observed by C2, EV-NAJ-SECONDARY-USE, 2026-10-19); not owner-recorded (OD-5). NAJ images are not copied.",
+        "Wikisource revisions: EVIDENCE_AVAILABLE (AI-observed by C2, EV-WS1-RENDER / EV-WS2-RENDER / EV-WS3-RENDER): site-wide CC BY-SA 4.0 footer, no public-domain template; edits of 2020 and 2023 may fall under 3.0. When v3 was written the footer had not been observed (LICENSE_AND_ATTRIBUTION.md facts 2-3), so the v3 F statement that CC BY-SA was already known was unsupported at that time. Not owner-recorded.",
         "Committing the uncommitted Qing governing lines would need a new owner decision (OD-4 covers other rows; HWF-09 covered the trimmed set).",
         "Any expanded or public use requires permission (criterion 8 wording)."
       ],
@@ -971,7 +975,7 @@
           ],
           "work": {
             "who": "OWNER",
-            "act": "Inspect and record the NAJ 子060-0001 image reuse terms (v3 OD-5). Also: the Wikisource licence was not observed on the pinned revisions (LICENSE_AND_ATTRIBUTION.md facts 2-3); observing the rendered footers is an owner option. Any expanded/public use needs permission. No legal conclusion is made here."
+            "act": "Record the reuse terms as owner (v3 OD-5). C2 has AI-observed the NAJ 子060-0001 secondary-use terms (EV-NAJ-SECONDARY-USE, 2026-10-19; rights-readiness/RIGHTS_MATRIX.json entry NAJ-IMAGES) and the Wikisource rendered footers (EV-WS1-RENDER, EV-WS2-RENDER, EV-WS3-RENDER: site-wide CC BY-SA 4.0 footer; revisions 1963110 (2020) and 2268626 (2023) predate the June 2023 Terms and may fall under 3.0). These are EVIDENCE_AVAILABLE, not owner-recorded, so c8 stays PARTLY. Any expanded/public use needs permission. No legal conclusion is made here."
           }
         },
         "c9": {
@@ -1162,10 +1166,10 @@
         "PANEL: decision for the 全書 relation"
       ],
       "rightsGaps": [
-        "NAJ 子060-0001 image reuse terms: UNKNOWN (not inspected; OD-5). NAJ images are not copied.",
-        "Wikisource revisions: no licence or public-domain template observed in the stored wikitext; rendered footers not viewed. Status UNKNOWN for these revisions (v3 F practicalBlockers say \"CC BY-SA already known\"; LICENSE_AND_ATTRIBUTION.md records it only as general Wikimedia background).",
+        "NAJ 子060-0001 image reuse terms: EVIDENCE_AVAILABLE (AI-observed by C2, EV-NAJ-SECONDARY-USE, 2026-10-19); not owner-recorded (OD-5). NAJ images are not copied.",
+        "Wikisource revisions: EVIDENCE_AVAILABLE (AI-observed by C2, EV-WS1-RENDER / EV-WS2-RENDER / EV-WS3-RENDER): site-wide CC BY-SA 4.0 footer, no public-domain template; edits of 2020 and 2023 may fall under 3.0. When v3 was written the footer had not been observed (LICENSE_AND_ATTRIBUTION.md facts 2-3), so the v3 F statement that CC BY-SA was already known was unsupported at that time. Not owner-recorded.",
         "Committing the uncommitted Qing governing lines would need a new owner decision (OD-4 covers other rows; HWF-09 covered the trimmed set).",
-        "iztro repo copies: upstream reuse terms are not recorded in the inputs (UNKNOWN).",
+        "iztro repo copies: EVIDENCE_AVAILABLE (AI-observed by C2, EV-IZTRO-LICENSE: MIT LICENSE at pin 2f00e2ab); sources.json L248/L267 record the MIT notice and that the footer separately states all rights reserved (conflict unresolved). Not owner-recorded.",
         "Any expanded or public use requires permission (criterion 8 wording)."
       ],
       "recordedGates": {
@@ -1292,7 +1296,7 @@
           ],
           "work": {
             "who": "OWNER",
-            "act": "Inspect and record the NAJ 子060-0001 image reuse terms (v3 OD-5). Also: the Wikisource licence was not observed on the pinned revisions (LICENSE_AND_ATTRIBUTION.md facts 2-3); observing the rendered footers is an owner option. Any expanded/public use needs permission. No legal conclusion is made here."
+            "act": "Record the reuse terms as owner (v3 OD-5). C2 has AI-observed the NAJ 子060-0001 secondary-use terms (EV-NAJ-SECONDARY-USE, 2026-10-19; rights-readiness/RIGHTS_MATRIX.json entry NAJ-IMAGES) and the Wikisource rendered footers (EV-WS1-RENDER, EV-WS2-RENDER, EV-WS3-RENDER: site-wide CC BY-SA 4.0 footer; revisions 1963110 (2020) and 2268626 (2023) predate the June 2023 Terms and may fall under 3.0). These are EVIDENCE_AVAILABLE, not owner-recorded, so c8 stays PARTLY. Any expanded/public use needs permission. No legal conclusion is made here."
           }
         },
         "c9": {
@@ -1510,8 +1514,8 @@
         "OWNER: whether the school variant (schools.json:75) is in scope"
       ],
       "rightsGaps": [
-        "NAJ 子060-0001 image reuse terms: UNKNOWN (not inspected; OD-5). NAJ images are not copied.",
-        "Wikisource revisions: no licence or public-domain template observed in the stored wikitext; rendered footers not viewed. Status UNKNOWN for these revisions (v3 F practicalBlockers say \"CC BY-SA already known\"; LICENSE_AND_ATTRIBUTION.md records it only as general Wikimedia background).",
+        "NAJ 子060-0001 image reuse terms: EVIDENCE_AVAILABLE (AI-observed by C2, EV-NAJ-SECONDARY-USE, 2026-10-19); not owner-recorded (OD-5). NAJ images are not copied.",
+        "Wikisource revisions: EVIDENCE_AVAILABLE (AI-observed by C2, EV-WS1-RENDER / EV-WS2-RENDER / EV-WS3-RENDER): site-wide CC BY-SA 4.0 footer, no public-domain template; edits of 2020 and 2023 may fall under 3.0. When v3 was written the footer had not been observed (LICENSE_AND_ATTRIBUTION.md facts 2-3), so the v3 F statement that CC BY-SA was already known was unsupported at that time. Not owner-recorded.",
         "Committing the uncommitted Qing governing lines would need a new owner decision (OD-4 covers other rows; HWF-09 covered the trimmed set).",
         "Any expanded or public use requires permission (criterion 8 wording)."
       ],
@@ -1640,7 +1644,7 @@
           ],
           "work": {
             "who": "OWNER",
-            "act": "Inspect and record the NAJ 子060-0001 image reuse terms (v3 OD-5). Also: the Wikisource licence was not observed on the pinned revisions (LICENSE_AND_ATTRIBUTION.md facts 2-3); observing the rendered footers is an owner option. Any expanded/public use needs permission. No legal conclusion is made here."
+            "act": "Record the reuse terms as owner (v3 OD-5). C2 has AI-observed the NAJ 子060-0001 secondary-use terms (EV-NAJ-SECONDARY-USE, 2026-10-19; rights-readiness/RIGHTS_MATRIX.json entry NAJ-IMAGES) and the Wikisource rendered footers (EV-WS1-RENDER, EV-WS2-RENDER, EV-WS3-RENDER: site-wide CC BY-SA 4.0 footer; revisions 1963110 (2020) and 2268626 (2023) predate the June 2023 Terms and may fall under 3.0). These are EVIDENCE_AVAILABLE, not owner-recorded, so c8 stays PARTLY. Any expanded/public use needs permission. No legal conclusion is made here."
           }
         },
         "c9": {
@@ -1820,8 +1824,8 @@
         "PANEL: decision (existing CONFLICT)"
       ],
       "rightsGaps": [
-        "NAJ 子060-0001 image reuse terms: UNKNOWN (not inspected; OD-5). NAJ images are not copied.",
-        "Wikisource revisions: no licence or public-domain template observed in the stored wikitext; rendered footers not viewed. Status UNKNOWN for these revisions (v3 F practicalBlockers say \"CC BY-SA already known\"; LICENSE_AND_ATTRIBUTION.md records it only as general Wikimedia background).",
+        "NAJ 子060-0001 image reuse terms: EVIDENCE_AVAILABLE (AI-observed by C2, EV-NAJ-SECONDARY-USE, 2026-10-19); not owner-recorded (OD-5). NAJ images are not copied.",
+        "Wikisource revisions: EVIDENCE_AVAILABLE (AI-observed by C2, EV-WS1-RENDER / EV-WS2-RENDER / EV-WS3-RENDER): site-wide CC BY-SA 4.0 footer, no public-domain template; edits of 2020 and 2023 may fall under 3.0. When v3 was written the footer had not been observed (LICENSE_AND_ATTRIBUTION.md facts 2-3), so the v3 F statement that CC BY-SA was already known was unsupported at that time. Not owner-recorded.",
         "Committing the uncommitted Qing governing lines would need a new owner decision (OD-4 covers other rows; HWF-09 covered the trimmed set).",
         "Any expanded or public use requires permission (criterion 8 wording)."
       ],
@@ -1948,7 +1952,7 @@
           ],
           "work": {
             "who": "OWNER",
-            "act": "Inspect and record the NAJ 子060-0001 image reuse terms (v3 OD-5). Also: the Wikisource licence was not observed on the pinned revisions (LICENSE_AND_ATTRIBUTION.md facts 2-3); observing the rendered footers is an owner option. Any expanded/public use needs permission. No legal conclusion is made here."
+            "act": "Record the reuse terms as owner (v3 OD-5). C2 has AI-observed the NAJ 子060-0001 secondary-use terms (EV-NAJ-SECONDARY-USE, 2026-10-19; rights-readiness/RIGHTS_MATRIX.json entry NAJ-IMAGES) and the Wikisource rendered footers (EV-WS1-RENDER, EV-WS2-RENDER, EV-WS3-RENDER: site-wide CC BY-SA 4.0 footer; revisions 1963110 (2020) and 2268626 (2023) predate the June 2023 Terms and may fall under 3.0). These are EVIDENCE_AVAILABLE, not owner-recorded, so c8 stays PARTLY. Any expanded/public use needs permission. No legal conclusion is made here."
           }
         },
         "c9": {
@@ -2184,10 +2188,10 @@
         "PANEL: decision for the 全書 scope"
       ],
       "rightsGaps": [
-        "NAJ 子060-0001 image reuse terms: UNKNOWN (not inspected; OD-5). NAJ images are not copied.",
-        "Wikisource revisions: no licence or public-domain template observed in the stored wikitext; rendered footers not viewed. Status UNKNOWN for these revisions (v3 F practicalBlockers say \"CC BY-SA already known\"; LICENSE_AND_ATTRIBUTION.md records it only as general Wikimedia background).",
+        "NAJ 子060-0001 image reuse terms: EVIDENCE_AVAILABLE (AI-observed by C2, EV-NAJ-SECONDARY-USE, 2026-10-19); not owner-recorded (OD-5). NAJ images are not copied.",
+        "Wikisource revisions: EVIDENCE_AVAILABLE (AI-observed by C2, EV-WS1-RENDER / EV-WS2-RENDER / EV-WS3-RENDER): site-wide CC BY-SA 4.0 footer, no public-domain template; edits of 2020 and 2023 may fall under 3.0. When v3 was written the footer had not been observed (LICENSE_AND_ATTRIBUTION.md facts 2-3), so the v3 F statement that CC BY-SA was already known was unsupported at that time. Not owner-recorded.",
         "Committing the uncommitted Qing governing lines would need a new owner decision (OD-4 covers other rows; HWF-09 covered the trimmed set).",
-        "iztro repo copies: upstream reuse terms are not recorded in the inputs (UNKNOWN).",
+        "iztro repo copies: EVIDENCE_AVAILABLE (AI-observed by C2, EV-IZTRO-LICENSE: MIT LICENSE at pin 2f00e2ab); sources.json L248/L267 record the MIT notice and that the footer separately states all rights reserved (conflict unresolved). Not owner-recorded.",
         "Any expanded or public use requires permission (criterion 8 wording)."
       ],
       "recordedGates": {
@@ -2316,7 +2320,7 @@
           ],
           "work": {
             "who": "OWNER",
-            "act": "Inspect and record the NAJ 子060-0001 image reuse terms (v3 OD-5). Also: the Wikisource licence was not observed on the pinned revisions (LICENSE_AND_ATTRIBUTION.md facts 2-3); observing the rendered footers is an owner option. Any expanded/public use needs permission. No legal conclusion is made here."
+            "act": "Record the reuse terms as owner (v3 OD-5). C2 has AI-observed the NAJ 子060-0001 secondary-use terms (EV-NAJ-SECONDARY-USE, 2026-10-19; rights-readiness/RIGHTS_MATRIX.json entry NAJ-IMAGES) and the Wikisource rendered footers (EV-WS1-RENDER, EV-WS2-RENDER, EV-WS3-RENDER: site-wide CC BY-SA 4.0 footer; revisions 1963110 (2020) and 2268626 (2023) predate the June 2023 Terms and may fall under 3.0). These are EVIDENCE_AVAILABLE, not owner-recorded, so c8 stays PARTLY. Any expanded/public use needs permission. No legal conclusion is made here."
           }
         },
         "c9": {
@@ -2483,8 +2487,8 @@
         "PANEL: decision for the 全書 scope"
       ],
       "rightsGaps": [
-        "NAJ 子060-0001 image reuse terms: UNKNOWN (not inspected; OD-5). NAJ images are not copied.",
-        "Wikisource revisions: no licence or public-domain template observed in the stored wikitext; rendered footers not viewed. Status UNKNOWN for these revisions (v3 F practicalBlockers say \"CC BY-SA already known\"; LICENSE_AND_ATTRIBUTION.md records it only as general Wikimedia background).",
+        "NAJ 子060-0001 image reuse terms: EVIDENCE_AVAILABLE (AI-observed by C2, EV-NAJ-SECONDARY-USE, 2026-10-19); not owner-recorded (OD-5). NAJ images are not copied.",
+        "Wikisource revisions: EVIDENCE_AVAILABLE (AI-observed by C2, EV-WS1-RENDER / EV-WS2-RENDER / EV-WS3-RENDER): site-wide CC BY-SA 4.0 footer, no public-domain template; edits of 2020 and 2023 may fall under 3.0. When v3 was written the footer had not been observed (LICENSE_AND_ATTRIBUTION.md facts 2-3), so the v3 F statement that CC BY-SA was already known was unsupported at that time. Not owner-recorded.",
         "Committing the uncommitted Qing governing lines would need a new owner decision (OD-4 covers other rows; HWF-09 covered the trimmed set).",
         "Any expanded or public use requires permission (criterion 8 wording)."
       ],
@@ -2610,7 +2614,7 @@
           ],
           "work": {
             "who": "OWNER",
-            "act": "Inspect and record the NAJ 子060-0001 image reuse terms (v3 OD-5). Also: the Wikisource licence was not observed on the pinned revisions (LICENSE_AND_ATTRIBUTION.md facts 2-3); observing the rendered footers is an owner option. Any expanded/public use needs permission. No legal conclusion is made here."
+            "act": "Record the reuse terms as owner (v3 OD-5). C2 has AI-observed the NAJ 子060-0001 secondary-use terms (EV-NAJ-SECONDARY-USE, 2026-10-19; rights-readiness/RIGHTS_MATRIX.json entry NAJ-IMAGES) and the Wikisource rendered footers (EV-WS1-RENDER, EV-WS2-RENDER, EV-WS3-RENDER: site-wide CC BY-SA 4.0 footer; revisions 1963110 (2020) and 2268626 (2023) predate the June 2023 Terms and may fall under 3.0). These are EVIDENCE_AVAILABLE, not owner-recorded, so c8 stays PARTLY. Any expanded/public use needs permission. No legal conclusion is made here."
           }
         },
         "c9": {
@@ -2868,10 +2872,10 @@
         "PANEL: decision for the 全書 scope"
       ],
       "rightsGaps": [
-        "NAJ 子060-0001 image reuse terms: UNKNOWN (not inspected; OD-5). NAJ images are not copied.",
-        "Wikisource revisions: no licence or public-domain template observed in the stored wikitext; rendered footers not viewed. Status UNKNOWN for these revisions (v3 F practicalBlockers say \"CC BY-SA already known\"; LICENSE_AND_ATTRIBUTION.md records it only as general Wikimedia background).",
+        "NAJ 子060-0001 image reuse terms: EVIDENCE_AVAILABLE (AI-observed by C2, EV-NAJ-SECONDARY-USE, 2026-10-19); not owner-recorded (OD-5). NAJ images are not copied.",
+        "Wikisource revisions: EVIDENCE_AVAILABLE (AI-observed by C2, EV-WS1-RENDER / EV-WS2-RENDER / EV-WS3-RENDER): site-wide CC BY-SA 4.0 footer, no public-domain template; edits of 2020 and 2023 may fall under 3.0. When v3 was written the footer had not been observed (LICENSE_AND_ATTRIBUTION.md facts 2-3), so the v3 F statement that CC BY-SA was already known was unsupported at that time. Not owner-recorded.",
         "Committing the uncommitted Qing governing lines would need a new owner decision (OD-4 covers other rows; HWF-09 covered the trimmed set).",
-        "iztro repo copies: upstream reuse terms are not recorded in the inputs (UNKNOWN).",
+        "iztro repo copies: EVIDENCE_AVAILABLE (AI-observed by C2, EV-IZTRO-LICENSE: MIT LICENSE at pin 2f00e2ab); sources.json L248/L267 record the MIT notice and that the footer separately states all rights reserved (conflict unresolved). Not owner-recorded.",
         "Any expanded or public use requires permission (criterion 8 wording)."
       ],
       "recordedGates": {
@@ -2998,7 +3002,7 @@
           ],
           "work": {
             "who": "OWNER",
-            "act": "Inspect and record the NAJ 子060-0001 image reuse terms (v3 OD-5). Also: the Wikisource licence was not observed on the pinned revisions (LICENSE_AND_ATTRIBUTION.md facts 2-3); observing the rendered footers is an owner option. Any expanded/public use needs permission. No legal conclusion is made here."
+            "act": "Record the reuse terms as owner (v3 OD-5). C2 has AI-observed the NAJ 子060-0001 secondary-use terms (EV-NAJ-SECONDARY-USE, 2026-10-19; rights-readiness/RIGHTS_MATRIX.json entry NAJ-IMAGES) and the Wikisource rendered footers (EV-WS1-RENDER, EV-WS2-RENDER, EV-WS3-RENDER: site-wide CC BY-SA 4.0 footer; revisions 1963110 (2020) and 2268626 (2023) predate the June 2023 Terms and may fall under 3.0). These are EVIDENCE_AVAILABLE, not owner-recorded, so c8 stays PARTLY. Any expanded/public use needs permission. No legal conclusion is made here."
           }
         },
         "c9": {
@@ -3161,8 +3165,8 @@
         "PANEL: decision for the 全書 scope"
       ],
       "rightsGaps": [
-        "NAJ 子060-0001 image reuse terms: UNKNOWN (not inspected; OD-5). NAJ images are not copied.",
-        "Wikisource revisions: no licence or public-domain template observed in the stored wikitext; rendered footers not viewed. Status UNKNOWN for these revisions (v3 F practicalBlockers say \"CC BY-SA already known\"; LICENSE_AND_ATTRIBUTION.md records it only as general Wikimedia background).",
+        "NAJ 子060-0001 image reuse terms: EVIDENCE_AVAILABLE (AI-observed by C2, EV-NAJ-SECONDARY-USE, 2026-10-19); not owner-recorded (OD-5). NAJ images are not copied.",
+        "Wikisource revisions: EVIDENCE_AVAILABLE (AI-observed by C2, EV-WS1-RENDER / EV-WS2-RENDER / EV-WS3-RENDER): site-wide CC BY-SA 4.0 footer, no public-domain template; edits of 2020 and 2023 may fall under 3.0. When v3 was written the footer had not been observed (LICENSE_AND_ATTRIBUTION.md facts 2-3), so the v3 F statement that CC BY-SA was already known was unsupported at that time. Not owner-recorded.",
         "Committing the uncommitted Qing governing lines would need a new owner decision (OD-4 covers other rows; HWF-09 covered the trimmed set).",
         "Any expanded or public use requires permission (criterion 8 wording)."
       ],
@@ -3285,7 +3289,7 @@
           ],
           "work": {
             "who": "OWNER",
-            "act": "Inspect and record the NAJ 子060-0001 image reuse terms (v3 OD-5). Also: the Wikisource licence was not observed on the pinned revisions (LICENSE_AND_ATTRIBUTION.md facts 2-3); observing the rendered footers is an owner option. Any expanded/public use needs permission. No legal conclusion is made here."
+            "act": "Record the reuse terms as owner (v3 OD-5). C2 has AI-observed the NAJ 子060-0001 secondary-use terms (EV-NAJ-SECONDARY-USE, 2026-10-19; rights-readiness/RIGHTS_MATRIX.json entry NAJ-IMAGES) and the Wikisource rendered footers (EV-WS1-RENDER, EV-WS2-RENDER, EV-WS3-RENDER: site-wide CC BY-SA 4.0 footer; revisions 1963110 (2020) and 2268626 (2023) predate the June 2023 Terms and may fall under 3.0). These are EVIDENCE_AVAILABLE, not owner-recorded, so c8 stays PARTLY. Any expanded/public use needs permission. No legal conclusion is made here."
           }
         },
         "c9": {
@@ -3491,8 +3495,8 @@
         "ENGINEERING (separate authorization): no profile selector exists in tuHoaMap.json"
       ],
       "rightsGaps": [
-        "NAJ 子060-0001 image reuse terms: UNKNOWN (not inspected; OD-5). NAJ images are not copied.",
-        "Wikisource revisions: no licence or public-domain template observed in the stored wikitext; rendered footers not viewed. Status UNKNOWN for these revisions (v3 F practicalBlockers say \"CC BY-SA already known\"; LICENSE_AND_ATTRIBUTION.md records it only as general Wikimedia background).",
+        "NAJ 子060-0001 image reuse terms: EVIDENCE_AVAILABLE (AI-observed by C2, EV-NAJ-SECONDARY-USE, 2026-10-19); not owner-recorded (OD-5). NAJ images are not copied.",
+        "Wikisource revisions: EVIDENCE_AVAILABLE (AI-observed by C2, EV-WS1-RENDER / EV-WS2-RENDER / EV-WS3-RENDER): site-wide CC BY-SA 4.0 footer, no public-domain template; edits of 2020 and 2023 may fall under 3.0. When v3 was written the footer had not been observed (LICENSE_AND_ATTRIBUTION.md facts 2-3), so the v3 F statement that CC BY-SA was already known was unsupported at that time. Not owner-recorded.",
         "Any expanded or public use requires permission (criterion 8 wording)."
       ],
       "recordedGates": {
@@ -3604,7 +3608,7 @@
           ],
           "work": {
             "who": "OWNER",
-            "act": "Inspect and record the NAJ 子060-0001 image reuse terms (v3 OD-5). Also: the Wikisource licence was not observed on the pinned revisions (LICENSE_AND_ATTRIBUTION.md facts 2-3); observing the rendered footers is an owner option. Any expanded/public use needs permission. No legal conclusion is made here."
+            "act": "Record the reuse terms as owner (v3 OD-5). C2 has AI-observed the NAJ 子060-0001 secondary-use terms (EV-NAJ-SECONDARY-USE, 2026-10-19; rights-readiness/RIGHTS_MATRIX.json entry NAJ-IMAGES) and the Wikisource rendered footers (EV-WS1-RENDER, EV-WS2-RENDER, EV-WS3-RENDER: site-wide CC BY-SA 4.0 footer; revisions 1963110 (2020) and 2268626 (2023) predate the June 2023 Terms and may fall under 3.0). These are EVIDENCE_AVAILABLE, not owner-recorded, so c8 stays PARTLY. Any expanded/public use needs permission. No legal conclusion is made here."
           }
         },
         "c9": {
@@ -3755,8 +3759,8 @@
         "PANEL: decision"
       ],
       "rightsGaps": [
-        "NAJ 子060-0001 image reuse terms: UNKNOWN (not inspected; OD-5). NAJ images are not copied.",
-        "Wikisource revisions: no licence or public-domain template observed in the stored wikitext; rendered footers not viewed. Status UNKNOWN for these revisions (v3 F practicalBlockers say \"CC BY-SA already known\"; LICENSE_AND_ATTRIBUTION.md records it only as general Wikimedia background).",
+        "NAJ 子060-0001 image reuse terms: EVIDENCE_AVAILABLE (AI-observed by C2, EV-NAJ-SECONDARY-USE, 2026-10-19); not owner-recorded (OD-5). NAJ images are not copied.",
+        "Wikisource revisions: EVIDENCE_AVAILABLE (AI-observed by C2, EV-WS1-RENDER / EV-WS2-RENDER / EV-WS3-RENDER): site-wide CC BY-SA 4.0 footer, no public-domain template; edits of 2020 and 2023 may fall under 3.0. When v3 was written the footer had not been observed (LICENSE_AND_ATTRIBUTION.md facts 2-3), so the v3 F statement that CC BY-SA was already known was unsupported at that time. Not owner-recorded.",
         "Any expanded or public use requires permission (criterion 8 wording)."
       ],
       "recordedGates": {
@@ -3866,7 +3870,7 @@
           ],
           "work": {
             "who": "OWNER",
-            "act": "Inspect and record the NAJ 子060-0001 image reuse terms (v3 OD-5). Also: the Wikisource licence was not observed on the pinned revisions (LICENSE_AND_ATTRIBUTION.md facts 2-3); observing the rendered footers is an owner option. Any expanded/public use needs permission. No legal conclusion is made here."
+            "act": "Record the reuse terms as owner (v3 OD-5). C2 has AI-observed the NAJ 子060-0001 secondary-use terms (EV-NAJ-SECONDARY-USE, 2026-10-19; rights-readiness/RIGHTS_MATRIX.json entry NAJ-IMAGES) and the Wikisource rendered footers (EV-WS1-RENDER, EV-WS2-RENDER, EV-WS3-RENDER: site-wide CC BY-SA 4.0 footer; revisions 1963110 (2020) and 2268626 (2023) predate the June 2023 Terms and may fall under 3.0). These are EVIDENCE_AVAILABLE, not owner-recorded, so c8 stays PARTLY. Any expanded/public use needs permission. No legal conclusion is made here."
           }
         },
         "c9": {
@@ -4032,9 +4036,9 @@
         "PANEL: decision (HQ-08)"
       ],
       "rightsGaps": [
-        "NAJ 子060-0001 image reuse terms: UNKNOWN (not inspected; OD-5). NAJ images are not copied.",
-        "Wikisource revisions: no licence or public-domain template observed in the stored wikitext; rendered footers not viewed. Status UNKNOWN for these revisions (v3 F practicalBlockers say \"CC BY-SA already known\"; LICENSE_AND_ATTRIBUTION.md records it only as general Wikimedia background).",
-        "iztro repo copies: upstream reuse terms are not recorded in the inputs (UNKNOWN).",
+        "NAJ 子060-0001 image reuse terms: EVIDENCE_AVAILABLE (AI-observed by C2, EV-NAJ-SECONDARY-USE, 2026-10-19); not owner-recorded (OD-5). NAJ images are not copied.",
+        "Wikisource revisions: EVIDENCE_AVAILABLE (AI-observed by C2, EV-WS1-RENDER / EV-WS2-RENDER / EV-WS3-RENDER): site-wide CC BY-SA 4.0 footer, no public-domain template; edits of 2020 and 2023 may fall under 3.0. When v3 was written the footer had not been observed (LICENSE_AND_ATTRIBUTION.md facts 2-3), so the v3 F statement that CC BY-SA was already known was unsupported at that time. Not owner-recorded.",
+        "iztro repo copies: EVIDENCE_AVAILABLE (AI-observed by C2, EV-IZTRO-LICENSE: MIT LICENSE at pin 2f00e2ab); sources.json L248/L267 record the MIT notice and that the footer separately states all rights reserved (conflict unresolved). Not owner-recorded.",
         "Any expanded or public use requires permission (criterion 8 wording)."
       ],
       "recordedGates": {
@@ -4150,7 +4154,7 @@
           ],
           "work": {
             "who": "OWNER",
-            "act": "Inspect and record the NAJ 子060-0001 image reuse terms (v3 OD-5). Also: the Wikisource licence was not observed on the pinned revisions (LICENSE_AND_ATTRIBUTION.md facts 2-3); observing the rendered footers is an owner option. Any expanded/public use needs permission. No legal conclusion is made here."
+            "act": "Record the reuse terms as owner (v3 OD-5). C2 has AI-observed the NAJ 子060-0001 secondary-use terms (EV-NAJ-SECONDARY-USE, 2026-10-19; rights-readiness/RIGHTS_MATRIX.json entry NAJ-IMAGES) and the Wikisource rendered footers (EV-WS1-RENDER, EV-WS2-RENDER, EV-WS3-RENDER: site-wide CC BY-SA 4.0 footer; revisions 1963110 (2020) and 2268626 (2023) predate the June 2023 Terms and may fall under 3.0). These are EVIDENCE_AVAILABLE, not owner-recorded, so c8 stays PARTLY. Any expanded/public use needs permission. No legal conclusion is made here."
           }
         },
         "c9": {
@@ -4300,9 +4304,9 @@
         "PANEL: decision"
       ],
       "rightsGaps": [
-        "NAJ 子060-0001 image reuse terms: UNKNOWN (not inspected; OD-5). NAJ images are not copied.",
-        "Wikisource revisions: no licence or public-domain template observed in the stored wikitext; rendered footers not viewed. Status UNKNOWN for these revisions (v3 F practicalBlockers say \"CC BY-SA already known\"; LICENSE_AND_ATTRIBUTION.md records it only as general Wikimedia background).",
-        "iztro repo copies: upstream reuse terms are not recorded in the inputs (UNKNOWN).",
+        "NAJ 子060-0001 image reuse terms: EVIDENCE_AVAILABLE (AI-observed by C2, EV-NAJ-SECONDARY-USE, 2026-10-19); not owner-recorded (OD-5). NAJ images are not copied.",
+        "Wikisource revisions: EVIDENCE_AVAILABLE (AI-observed by C2, EV-WS1-RENDER / EV-WS2-RENDER / EV-WS3-RENDER): site-wide CC BY-SA 4.0 footer, no public-domain template; edits of 2020 and 2023 may fall under 3.0. When v3 was written the footer had not been observed (LICENSE_AND_ATTRIBUTION.md facts 2-3), so the v3 F statement that CC BY-SA was already known was unsupported at that time. Not owner-recorded.",
+        "iztro repo copies: EVIDENCE_AVAILABLE (AI-observed by C2, EV-IZTRO-LICENSE: MIT LICENSE at pin 2f00e2ab); sources.json L248/L267 record the MIT notice and that the footer separately states all rights reserved (conflict unresolved). Not owner-recorded.",
         "Any expanded or public use requires permission (criterion 8 wording)."
       ],
       "recordedGates": {
@@ -4418,7 +4422,7 @@
           ],
           "work": {
             "who": "OWNER",
-            "act": "Inspect and record the NAJ 子060-0001 image reuse terms (v3 OD-5). Also: the Wikisource licence was not observed on the pinned revisions (LICENSE_AND_ATTRIBUTION.md facts 2-3); observing the rendered footers is an owner option. Any expanded/public use needs permission. No legal conclusion is made here."
+            "act": "Record the reuse terms as owner (v3 OD-5). C2 has AI-observed the NAJ 子060-0001 secondary-use terms (EV-NAJ-SECONDARY-USE, 2026-10-19; rights-readiness/RIGHTS_MATRIX.json entry NAJ-IMAGES) and the Wikisource rendered footers (EV-WS1-RENDER, EV-WS2-RENDER, EV-WS3-RENDER: site-wide CC BY-SA 4.0 footer; revisions 1963110 (2020) and 2268626 (2023) predate the June 2023 Terms and may fall under 3.0). These are EVIDENCE_AVAILABLE, not owner-recorded, so c8 stays PARTLY. Any expanded/public use needs permission. No legal conclusion is made here."
           }
         },
         "c9": {
@@ -4569,9 +4573,9 @@
         "PANEL: decision"
       ],
       "rightsGaps": [
-        "NAJ 子060-0001 image reuse terms: UNKNOWN (not inspected; OD-5). NAJ images are not copied.",
-        "Wikisource revisions: no licence or public-domain template observed in the stored wikitext; rendered footers not viewed. Status UNKNOWN for these revisions (v3 F practicalBlockers say \"CC BY-SA already known\"; LICENSE_AND_ATTRIBUTION.md records it only as general Wikimedia background).",
-        "iztro repo copies: upstream reuse terms are not recorded in the inputs (UNKNOWN).",
+        "NAJ 子060-0001 image reuse terms: EVIDENCE_AVAILABLE (AI-observed by C2, EV-NAJ-SECONDARY-USE, 2026-10-19); not owner-recorded (OD-5). NAJ images are not copied.",
+        "Wikisource revisions: EVIDENCE_AVAILABLE (AI-observed by C2, EV-WS1-RENDER / EV-WS2-RENDER / EV-WS3-RENDER): site-wide CC BY-SA 4.0 footer, no public-domain template; edits of 2020 and 2023 may fall under 3.0. When v3 was written the footer had not been observed (LICENSE_AND_ATTRIBUTION.md facts 2-3), so the v3 F statement that CC BY-SA was already known was unsupported at that time. Not owner-recorded.",
+        "iztro repo copies: EVIDENCE_AVAILABLE (AI-observed by C2, EV-IZTRO-LICENSE: MIT LICENSE at pin 2f00e2ab); sources.json L248/L267 record the MIT notice and that the footer separately states all rights reserved (conflict unresolved). Not owner-recorded.",
         "Any expanded or public use requires permission (criterion 8 wording)."
       ],
       "recordedGates": {
@@ -4687,7 +4691,7 @@
           ],
           "work": {
             "who": "OWNER",
-            "act": "Inspect and record the NAJ 子060-0001 image reuse terms (v3 OD-5). Also: the Wikisource licence was not observed on the pinned revisions (LICENSE_AND_ATTRIBUTION.md facts 2-3); observing the rendered footers is an owner option. Any expanded/public use needs permission. No legal conclusion is made here."
+            "act": "Record the reuse terms as owner (v3 OD-5). C2 has AI-observed the NAJ 子060-0001 secondary-use terms (EV-NAJ-SECONDARY-USE, 2026-10-19; rights-readiness/RIGHTS_MATRIX.json entry NAJ-IMAGES) and the Wikisource rendered footers (EV-WS1-RENDER, EV-WS2-RENDER, EV-WS3-RENDER: site-wide CC BY-SA 4.0 footer; revisions 1963110 (2020) and 2268626 (2023) predate the June 2023 Terms and may fall under 3.0). These are EVIDENCE_AVAILABLE, not owner-recorded, so c8 stays PARTLY. Any expanded/public use needs permission. No legal conclusion is made here."
           }
         },
         "c9": {
@@ -4866,8 +4870,8 @@
         "PANEL: separate profile id for the classical anchor"
       ],
       "rightsGaps": [
-        "NAJ 子060-0001 image reuse terms: UNKNOWN (not inspected; OD-5). NAJ images are not copied.",
-        "Wikisource revisions: no licence or public-domain template observed in the stored wikitext; rendered footers not viewed. Status UNKNOWN for these revisions (v3 F practicalBlockers say \"CC BY-SA already known\"; LICENSE_AND_ATTRIBUTION.md records it only as general Wikimedia background).",
+        "NAJ 子060-0001 image reuse terms: EVIDENCE_AVAILABLE (AI-observed by C2, EV-NAJ-SECONDARY-USE, 2026-10-19); not owner-recorded (OD-5). NAJ images are not copied.",
+        "Wikisource revisions: EVIDENCE_AVAILABLE (AI-observed by C2, EV-WS1-RENDER / EV-WS2-RENDER / EV-WS3-RENDER): site-wide CC BY-SA 4.0 footer, no public-domain template; edits of 2020 and 2023 may fall under 3.0. When v3 was written the footer had not been observed (LICENSE_AND_ATTRIBUTION.md facts 2-3), so the v3 F statement that CC BY-SA was already known was unsupported at that time. Not owner-recorded.",
         "Any expanded or public use requires permission (criterion 8 wording)."
       ],
       "recordedGates": {
@@ -4995,7 +4999,7 @@
           ],
           "work": {
             "who": "OWNER",
-            "act": "Inspect and record the NAJ 子060-0001 image reuse terms (v3 OD-5). Also: the Wikisource licence was not observed on the pinned revisions (LICENSE_AND_ATTRIBUTION.md facts 2-3); observing the rendered footers is an owner option. Any expanded/public use needs permission. No legal conclusion is made here."
+            "act": "Record the reuse terms as owner (v3 OD-5). C2 has AI-observed the NAJ 子060-0001 secondary-use terms (EV-NAJ-SECONDARY-USE, 2026-10-19; rights-readiness/RIGHTS_MATRIX.json entry NAJ-IMAGES) and the Wikisource rendered footers (EV-WS1-RENDER, EV-WS2-RENDER, EV-WS3-RENDER: site-wide CC BY-SA 4.0 footer; revisions 1963110 (2020) and 2268626 (2023) predate the June 2023 Terms and may fall under 3.0). These are EVIDENCE_AVAILABLE, not owner-recorded, so c8 stays PARTLY. Any expanded/public use needs permission. No legal conclusion is made here."
           }
         },
         "c9": {
@@ -5177,8 +5181,8 @@
         "OWNER: age-on-anchor convention if ages are ever in scope"
       ],
       "rightsGaps": [
-        "NAJ 子060-0001 image reuse terms: UNKNOWN (not inspected; OD-5). NAJ images are not copied.",
-        "Wikisource revisions: no licence or public-domain template observed in the stored wikitext; rendered footers not viewed. Status UNKNOWN for these revisions (v3 F practicalBlockers say \"CC BY-SA already known\"; LICENSE_AND_ATTRIBUTION.md records it only as general Wikimedia background).",
+        "NAJ 子060-0001 image reuse terms: EVIDENCE_AVAILABLE (AI-observed by C2, EV-NAJ-SECONDARY-USE, 2026-10-19); not owner-recorded (OD-5). NAJ images are not copied.",
+        "Wikisource revisions: EVIDENCE_AVAILABLE (AI-observed by C2, EV-WS1-RENDER / EV-WS2-RENDER / EV-WS3-RENDER): site-wide CC BY-SA 4.0 footer, no public-domain template; edits of 2020 and 2023 may fall under 3.0. When v3 was written the footer had not been observed (LICENSE_AND_ATTRIBUTION.md facts 2-3), so the v3 F statement that CC BY-SA was already known was unsupported at that time. Not owner-recorded.",
         "Any expanded or public use requires permission (criterion 8 wording)."
       ],
       "recordedGates": {
@@ -5306,7 +5310,7 @@
           ],
           "work": {
             "who": "OWNER",
-            "act": "Inspect and record the NAJ 子060-0001 image reuse terms (v3 OD-5). Also: the Wikisource licence was not observed on the pinned revisions (LICENSE_AND_ATTRIBUTION.md facts 2-3); observing the rendered footers is an owner option. Any expanded/public use needs permission. No legal conclusion is made here."
+            "act": "Record the reuse terms as owner (v3 OD-5). C2 has AI-observed the NAJ 子060-0001 secondary-use terms (EV-NAJ-SECONDARY-USE, 2026-10-19; rights-readiness/RIGHTS_MATRIX.json entry NAJ-IMAGES) and the Wikisource rendered footers (EV-WS1-RENDER, EV-WS2-RENDER, EV-WS3-RENDER: site-wide CC BY-SA 4.0 footer; revisions 1963110 (2020) and 2268626 (2023) predate the June 2023 Terms and may fall under 3.0). These are EVIDENCE_AVAILABLE, not owner-recorded, so c8 stays PARTLY. Any expanded/public use needs permission. No legal conclusion is made here."
           }
         },
         "c9": {
@@ -5452,8 +5456,8 @@
         "PANEL: decision"
       ],
       "rightsGaps": [
-        "NAJ 子060-0001 image reuse terms: UNKNOWN (not inspected; OD-5). NAJ images are not copied.",
-        "Wikisource revisions: no licence or public-domain template observed in the stored wikitext; rendered footers not viewed. Status UNKNOWN for these revisions (v3 F practicalBlockers say \"CC BY-SA already known\"; LICENSE_AND_ATTRIBUTION.md records it only as general Wikimedia background).",
+        "NAJ 子060-0001 image reuse terms: EVIDENCE_AVAILABLE (AI-observed by C2, EV-NAJ-SECONDARY-USE, 2026-10-19); not owner-recorded (OD-5). NAJ images are not copied.",
+        "Wikisource revisions: EVIDENCE_AVAILABLE (AI-observed by C2, EV-WS1-RENDER / EV-WS2-RENDER / EV-WS3-RENDER): site-wide CC BY-SA 4.0 footer, no public-domain template; edits of 2020 and 2023 may fall under 3.0. When v3 was written the footer had not been observed (LICENSE_AND_ATTRIBUTION.md facts 2-3), so the v3 F statement that CC BY-SA was already known was unsupported at that time. Not owner-recorded.",
         "Any expanded or public use requires permission (criterion 8 wording)."
       ],
       "recordedGates": {
@@ -5581,7 +5585,7 @@
           ],
           "work": {
             "who": "OWNER",
-            "act": "Inspect and record the NAJ 子060-0001 image reuse terms (v3 OD-5). Also: the Wikisource licence was not observed on the pinned revisions (LICENSE_AND_ATTRIBUTION.md facts 2-3); observing the rendered footers is an owner option. Any expanded/public use needs permission. No legal conclusion is made here."
+            "act": "Record the reuse terms as owner (v3 OD-5). C2 has AI-observed the NAJ 子060-0001 secondary-use terms (EV-NAJ-SECONDARY-USE, 2026-10-19; rights-readiness/RIGHTS_MATRIX.json entry NAJ-IMAGES) and the Wikisource rendered footers (EV-WS1-RENDER, EV-WS2-RENDER, EV-WS3-RENDER: site-wide CC BY-SA 4.0 footer; revisions 1963110 (2020) and 2268626 (2023) predate the June 2023 Terms and may fall under 3.0). These are EVIDENCE_AVAILABLE, not owner-recorded, so c8 stays PARTLY. Any expanded/public use needs permission. No legal conclusion is made here."
           }
         },
         "c9": {
@@ -5713,8 +5717,8 @@
         "PANEL: decision"
       ],
       "rightsGaps": [
-        "NAJ 子060-0001 image reuse terms: UNKNOWN (not inspected; OD-5). NAJ images are not copied.",
-        "Wikisource revisions: no licence or public-domain template observed in the stored wikitext; rendered footers not viewed. Status UNKNOWN for these revisions (v3 F practicalBlockers say \"CC BY-SA already known\"; LICENSE_AND_ATTRIBUTION.md records it only as general Wikimedia background).",
+        "NAJ 子060-0001 image reuse terms: EVIDENCE_AVAILABLE (AI-observed by C2, EV-NAJ-SECONDARY-USE, 2026-10-19); not owner-recorded (OD-5). NAJ images are not copied.",
+        "Wikisource revisions: EVIDENCE_AVAILABLE (AI-observed by C2, EV-WS1-RENDER / EV-WS2-RENDER / EV-WS3-RENDER): site-wide CC BY-SA 4.0 footer, no public-domain template; edits of 2020 and 2023 may fall under 3.0. When v3 was written the footer had not been observed (LICENSE_AND_ATTRIBUTION.md facts 2-3), so the v3 F statement that CC BY-SA was already known was unsupported at that time. Not owner-recorded.",
         "Any expanded or public use requires permission (criterion 8 wording)."
       ],
       "recordedGates": {
@@ -5840,7 +5844,7 @@
           ],
           "work": {
             "who": "OWNER",
-            "act": "Inspect and record the NAJ 子060-0001 image reuse terms (v3 OD-5). Also: the Wikisource licence was not observed on the pinned revisions (LICENSE_AND_ATTRIBUTION.md facts 2-3); observing the rendered footers is an owner option. Any expanded/public use needs permission. No legal conclusion is made here."
+            "act": "Record the reuse terms as owner (v3 OD-5). C2 has AI-observed the NAJ 子060-0001 secondary-use terms (EV-NAJ-SECONDARY-USE, 2026-10-19; rights-readiness/RIGHTS_MATRIX.json entry NAJ-IMAGES) and the Wikisource rendered footers (EV-WS1-RENDER, EV-WS2-RENDER, EV-WS3-RENDER: site-wide CC BY-SA 4.0 footer; revisions 1963110 (2020) and 2268626 (2023) predate the June 2023 Terms and may fall under 3.0). These are EVIDENCE_AVAILABLE, not owner-recorded, so c8 stays PARTLY. Any expanded/public use needs permission. No legal conclusion is made here."
           }
         },
         "c9": {
@@ -5899,7 +5903,7 @@
       "rule": "Frozen rank share (NOT_MET outside c7/c9) ascending, then: all Qing governing lines committed from a pinned revision, no structural unreachability, fewest open human readings. Closeness is not eligibility.",
       "notes": {
         "tuhoa_nham": "rank share 0; only c7/c9 NOT_MET; WS2:76 and :82 committed; one Ming cell (HW-01) and one owner policy (HW-10).",
-        "NC-01": "rank share 0.375; WS2:177-179 committed; no cross-witness conflict on anchors; remaining NOT_MET items (c5/c6/c10) all concern ages, which the scope already excludes, so a panel scoping ruling could address them.",
+        "NC-01": "rank share 0.375; WS2:177-179 committed; no cross-witness conflict on anchors; remaining NOT_MET items (c5/c6/c10) concern ages and would be excluded if the PANEL scopes ages out.",
         "dai_han_anchor": "rank share 0.5; WS2:173-175 committed; shares SR-WS2-173-179 with NC-01; needs two owner decisions (HW3-C-03, HW3-C-10).",
         "combo_57": "rank share 0.375 but an in-text contradiction on the 空 operand and AI-only exceptions.",
         "combo_07": "rank share 0.375 but c4 (one formation or several) and a brightness profile decision; 3 Qing governing lines uncommitted.",
@@ -5975,7 +5979,7 @@
         "NC-02",
         "NC-03"
       ],
-      "rule": "c8 is PARTLY for all 19: NAJ reuse terms UNKNOWN (OD-5). Wikisource licence not observed on the pinned revisions. No candidate is blocked by rights alone; rights are decisive where the Ming witness carries the decisive reading.",
+      "rule": "c8 is PARTLY for all 19: the NAJ, Wikisource and iztro terms are EVIDENCE_AVAILABLE (AI-observed by C2: EV-NAJ-SECONDARY-USE, EV-WS1/2/3-RENDER, EV-IZTRO-LICENSE) but not owner-recorded (OD-5). No candidate is blocked by rights alone; rights matter most where the Ming witness carries the decisive reading.",
       "mingDecisive": [
         "tuhoa_canh",
         "combo_05",
@@ -5999,17 +6003,24 @@
         "combo_61"
       ]
     },
-    "smallestFeasibleNextBatch": {
+    "proposedNextBatch": {
       "ids": [
         "tuhoa_nham",
         "NC-01"
       ],
       "optionalThird": "dai_han_anchor",
-      "reason": "Both have every Qing governing line committed from the sha1-checked WS2 1963110 revision; neither has structural unreachability; their researcher examples are reachable over the full input space (tuhoa_nham) or abstract over every branch and sex (NC-01), so a DESIGNER can work from a defined operand set. tuhoa_nham has only c7/c9 NOT_MET; NC-01 has no cross-witness conflict on anchors and its other NOT_MET items concern ages, which its scope already excludes. One PANEL session, one DESIGNER, one READER_MING item (HW-01), one READER_QING gloss and two OWNER acts (HW-10, OD-5) cover both. dai_han_anchor shares the committed range and the designer work but adds two owner decisions (HW3-C-03, HW3-C-10).",
+      "selectionRule": "Not a minimality claim. Rule: candidates whose every listed Qing governing line is committed (re-derived), with no structural unreachability and a reachable researcher proposal set, taken in frozen rank-share order (tuhoa_nham 0, NC-01 0.375); dai_han_anchor (0.5) is next under the same rule. A one-candidate batch would be smaller, and the batch does not minimise unmet gates.",
+      "disclosures": [
+        "Unmet gates: NC-01 10, tuhoa_nham 7, tuhoa_canh 7, B4D03/B4D08/B10D18 8 each.",
+        "tuhoa_nham has a HIGH conflict (the 化科 palace differs in 91.7% of 壬 inputs) and is Ming-decisive (HW-01).",
+        "tuhoa_nham c2 act ratifies WS2:76-84, but only 76 and 82 are its listed governing lines; of 77-84, lines 78, 80 and 84 are committed through other ranges and 77, 79, 81, 83 are not committed.",
+        "NC-01 c5/c6/c10 concern ages; they would be excluded only if the PANEL scopes ages out."
+      ],
+      "reason": "Both have every listed Qing governing line committed from the sha1-checked WS2 1963110 revision and no structural unreachability; their researcher examples are reachable over the full input space (tuhoa_nham) or abstract over every branch and sex (NC-01). One PANEL session, one DESIGNER, one READER_MING item (HW-01), one READER_QING gloss or answer and two OWNER acts (HW-10, OD-5) cover both.",
       "requiredActs": [
         {
           "who": "OWNER",
-          "act": "HW-10 Tứ Hóa profile policy (tuhoa_nham); OD-5 NAJ reuse terms (both)"
+          "act": "HW-10 Tứ Hóa profile policy (tuhoa_nham); OD-5 record the reuse terms (both)"
         },
         {
           "who": "READER_MING",
@@ -6021,7 +6032,7 @@
         },
         {
           "who": "PANEL",
-          "act": "ratify PARTLY items; c7 decisions; scope ages out of NC-01 if accepted"
+          "act": "ratify PARTLY items; c7 decisions; decide whether to scope ages out of NC-01"
         },
         {
           "who": "DESIGNER",

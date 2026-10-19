@@ -15,15 +15,16 @@ This directory follows [CONTRACT.md](../CONTRACT.md). Agent C3 ran no git comman
 - **Gates:** 177 of 190 are unmet and 13 are N_A. None is MET.
 - **c7, c9 and c8:** c7 and c9 are NOT_MET for all 19, and c8 is PARTLY for all 19.
 - **Qing governing lines:** 10 of 25 are committed. This was re-derived from the `EXCERPT_INDEX.json` ranges, and it agrees with v3 for all 25 lines.
-- **Smallest next batch for actual human review:** tuhoa_nham and NC-01, with dai_han_anchor as an optional third. The reasons are in READINESS.md §Groupings 6.
+- **Proposed next batch for actual human review:** tuhoa_nham and NC-01, with dai_han_anchor as an optional third. This is not a minimality claim; the selection rule and disclosures are in READINESS.md §Groupings 6.
 
 ## Findings
 
 These findings are recorded here only. They are not applied to frozen files.
 
-1. **Wikisource licence.** v3 F says "Wikisource CC BY-SA is already known". The v3 licence file says no licence template was observed on the pinned revisions and that CC BY-SA is general background only. This packet records the status as UNKNOWN.
+1. **Rights evidence.** The NAJ, Wikisource and iztro terms have been AI-observed by C2 (EV-NAJ-SECONDARY-USE, EV-WS1/2/3-RENDER, EV-IZTRO-LICENSE), so each is EVIDENCE_AVAILABLE. None is owner-recorded, so c8 stays PARTLY.
+   - When v3 was written, its statement that "Wikisource CC BY-SA is already known" was unsupported; the v3 licence file records that the footer was unobserved.
+   - C2 has since observed a site-wide CC BY-SA 4.0 footer. Edits from 2020 and 2023 may fall under 3.0.
 2. **NC-02 and NC-03 locators.** Neither has a line-level governing locator. A 斗君 heading sits inside the committed WS2 range 139–155, at WS2 145 and 147, but no record binds NC-02 to those lines.
-3. **iztro upstream reuse terms.** They are not recorded in the inputs.
 
 ## Evidence receipt
 
@@ -35,7 +36,7 @@ node docs/knowledge/research/citation-readiness-v1/source-review-readiness/count
 tr -d '\r' < <file> | sha256sum                  # input hashes (LF content)
 ```
 
-The builder is scratch only: `build-readiness.mjs` has sha256 `bc64483c94f48a1395e869829064eb42538dee5d7b1a6374338e28ac5e8f31f1`.
+The builder is scratch only: `build-readiness.mjs` has sha256 `9d995fb8f06b4d835090aa1a8a12df7a36235782630d5d72169ff3c1d7334486`.
 
 **Inputs.** Paths are relative to `docs/knowledge/research/`, and each hash is a sha256 over the LF content. All the files are LF already. The hashes for the candidates, dossiers, v1 blockers, standard and excerpt index equal the values that v3 F recorded.
 
@@ -52,16 +53,17 @@ The builder is scratch only: `build-readiness.mjs` has sha256 `bc64483c94f48a139
 | source-reproducibility-v3/qing-excerpts/LICENSE_AND_ATTRIBUTION.md | `6456a01482f38b4d846476cd5da90b22899bd55c3981e8542358679bccfe0aff` |
 | source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md | `71ae50394f57c41cbe774df2402b3d55b545f95e53ac56c486684e31d17df8c7` |
 | knowledge-wave-2/SOURCE_REVIEW_READINESS.md | `a766d2711ecd10e81837b0ea6b4c3c98c0a74ac02f928b031ebbf3ca3c586e69` |
+| citation-readiness-v1/rights-readiness/RIGHTS_MATRIX.json (C2) | `144efdc1809b83f8d12f2530f82c304a0916105afa4d6914bfdbb01b0b1b1a4b` |
 
-`counts.mjs` fails if any input hash changes, the contract's included. If the Lead edits CONTRACT.md, the input hash has to be refreshed.
+`counts.mjs` fails if any input hash changes, including CONTRACT.md and the C2 RIGHTS_MATRIX.json. If either is edited, its input hash has to be refreshed.
 
 **Outputs:**
 
 | File | sha256 |
 | --- | --- |
-| READINESS.json | `55bb3b5082118dd51e79494e87f09ea87375fbd048e8be08f2b6162de0e38c00` |
-| READINESS.md | `b92aef5d63ea799b12e97d1366077ae7a852269ce54043f871fefe0ab110f22f` |
-| counts.mjs | `eb597e8d81446c8e37e1f7833ee44a37d38d0e1d4ff4e879384cadcfdb5f12e8` |
+| READINESS.json | `af49bfac9fb1eac3460672a6ba50c32315217b651c455e7b28d08942f422bc90` |
+| READINESS.md | `59f26acb27b63816e547b33c3864dc3d852d95de0d6c17db9c3a8da51f88d4ae` |
+| counts.mjs | `4c7a5e33beaaa83d06e3cd0de08cf45bf099e68227263ac19e207be9cb2881a1` |
 
 README.md is not hashed, because it contains this table.
 

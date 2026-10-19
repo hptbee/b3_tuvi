@@ -83,9 +83,13 @@ Eleven candidates have no proposals at all. Where proposals exist, they show wha
 
 ### c8: source and image rights (19 of 19 PARTLY)
 
-- **NAJ 子060-0001 image reuse terms: UNKNOWN.** They were never inspected (v3 OD-5), and no NAJ image is copied.
-- **Wikisource licence: UNKNOWN for these revisions.** The v3 F `practicalBlockers` say "Wikisource CC BY-SA is already known". But `qing-excerpts/LICENSE_AND_ATTRIBUTION.md` facts 2–3 record that no licence or public-domain template appears in the stored wikitext, that the rendered footers were not viewed, and that CC BY-SA is general Wikimedia background only. This file therefore records the status as UNKNOWN. Observing the footers is an OWNER option.
-- **iztro upstream reuse terms: not recorded in the inputs (UNKNOWN).** This affects the IZ3, W2 and IZQA copies.
+c8 stays PARTLY for every candidate. C2 has since AI-observed all three sets of terms (`rights-readiness/RIGHTS_MATRIX.json`, 2026-10-19), so each is EVIDENCE_AVAILABLE. None has been recorded by the owner (v3 OD-5).
+
+- **NAJ 子060-0001 secondary-use terms: EVIDENCE_AVAILABLE** (EV-NAJ-SECONDARY-USE, entry NAJ-IMAGES). They are AI-observed, not owner-recorded, and no NAJ image is copied.
+- **Wikisource: EVIDENCE_AVAILABLE** (EV-WS1-RENDER, EV-WS2-RENDER, EV-WS3-RENDER). The rendered revisions carry a site-wide CC BY-SA 4.0 footer and no public-domain template. Revisions 1963110 (2020) and 2268626 (2023) predate the June 2023 Terms and may fall under 3.0.
+  - When v3 was written, its statement that "Wikisource CC BY-SA is already known" was unsupported. `qing-excerpts/LICENSE_AND_ATTRIBUTION.md` facts 2–3 record that the footers had not been viewed.
+  - C2 has observed them since.
+- **iztro: EVIDENCE_AVAILABLE** (EV-IZTRO-LICENSE: MIT LICENSE at pin 2f00e2ab). `sources.json` L248 and L267 record the MIT notice and that the footer separately says all rights are reserved. That conflict is unresolved, and it affects the IZ3, W2 and IZQA copies.
 - **Uncommitted Qing governing lines: 15.** Committing them would need a new OWNER decision. OD-4 covers other rows, and HWF-09 covered only the trimmed set.
 
 No legal conclusion is made here.
@@ -94,7 +98,7 @@ No legal conclusion is made here.
 
 1. **Closest to reviewable** (closeness is not eligibility):
    - **tuhoa_nham.** Only c7 and c9 are NOT_MET. Both governing lines are committed. It needs one Ming cell (HW-01) and one owner policy (HW-10).
-   - **NC-01.** Its governing lines are committed, and no witness conflicts on the anchors. Its NOT_MET items c5, c6 and c10 all concern ages, which its scope already excludes.
+   - **NC-01.** Its governing lines are committed, and no witness conflicts on the anchors. Its NOT_MET items c5, c6 and c10 all concern ages; they would be excluded if the PANEL scopes ages out.
    - **dai_han_anchor.** It shares the committed range with NC-01 but needs two owner decisions.
    - **combo_57, combo_07, combo_41.** Their rank share is 0.375, but each has a heavier open item: an in-text 空 contradiction (combo_57); the question of one formation or several, plus brightness (combo_07); and no 吉 roster (combo_41).
 2. **High-impact unresolved source conflicts:**
@@ -119,8 +123,13 @@ No legal conclusion is made here.
    - Operand questions answered only by AI commentary: combo_11, combo_54, combo_57.
    - No line-level locator: NC-02, NC-03 (and the WQC cells of B4D08 and B10D18).
 5. **Blocked by usage permissions.** All 19 candidates are affected through c8, but no candidate is blocked by rights alone. Rights become decisive where the Ming witness carries the decisive reading: tuhoa_canh, combo_05, combo_38, tuhoa_nham, combo_57, combo_07, B4D08 and B10D18. Ten candidates also have uncommitted Qing governing lines.
-6. **Smallest feasible next batch: tuhoa_nham and NC-01** (dai_han_anchor is an optional third).
-   - **Why these two:** every Qing governing line of both is committed from the sha1-checked WS2 1963110 revision, neither has structural unreachability, and their operand sets are small and defined.
+6. **Proposed next batch: tuhoa_nham and NC-01** (dai_han_anchor is an optional third). This is not a minimality claim: a one-candidate batch would be smaller, and the pair does not minimise unmet gates.
+   - **Selection rule:** take the candidates whose every listed Qing governing line is committed (re-derived), with no structural unreachability and a reachable researcher proposal set, in frozen rank-share order. That gives tuhoa_nham (0) and NC-01 (0.375). dai_han_anchor (0.5) comes next under the same rule.
+   - **Disclosures:**
+     - Unmet gates are 10 for NC-01, 7 for tuhoa_nham, 7 for tuhoa_canh, and 8 each for B4D03, B4D08 and B10D18.
+     - tuhoa_nham has a HIGH conflict (the 化科 palace differs in 91.7% of 壬 inputs) and is Ming-decisive (HW-01).
+     - tuhoa_nham's c2 act ratifies WS2:76–84, but only 76 and 82 are its listed governing lines. Of lines 77–84, lines 78, 80 and 84 are committed through other ranges, and lines 77, 79, 81 and 83 are not committed.
+     - NC-01's c5, c6 and c10 would be excluded only if the PANEL scopes ages out.
    - **What it takes:** one PANEL session, one DESIGNER, one READER_MING item (HW-01), one READER_QING gloss (府 = 天府) or answer (HW3-C-06), and two OWNER acts (HW-10 and OD-5).
    - **Adding dai_han_anchor:** it reuses the same committed range and the same designer work, but adds HW3-C-03 and HW3-C-10.
 

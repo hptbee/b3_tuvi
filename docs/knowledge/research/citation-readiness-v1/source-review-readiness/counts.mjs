@@ -17,6 +17,7 @@ const ok = (cond, msg) => { if (!cond) problems.push(msg); };
 
 const R = JSON.parse(fs.readFileSync(path.join(HERE, 'READINESS.json'), 'utf8'));
 const MD = fs.readFileSync(path.join(HERE, 'READINESS.md'), 'utf8');
+const OUT0 = JSON.stringify(R) + MD + fs.readFileSync(path.join(HERE, 'README.md'), 'utf8');
 
 // 1. input hashes
 for (const [k, v] of Object.entries(R.inputs)) ok(sha(rd(v.path)) === v.sha256LF, `input hash changed: ${k}`);
@@ -109,9 +110,14 @@ ok(calc.eligible === 0 && calc.anyCriterionMet === 0 && calc.unmetGates + calc.n
 // 6. groups reference real ids; next batch is a subset of the closest group
 const ids = new Set(R.candidates.map((c) => c.id));
 for (const [g, v] of Object.entries(R.groups)) for (const id of v.ids) ok(ids.has(id), `group ${g}: unknown ${id}`);
+for (const c of R.candidates) {
+  ok(/EV-NAJ-SECONDARY-USE/.test(c.gates.c8.work.act) && /EV-WS1-RENDER/.test(c.gates.c8.work.act) && c.gates.c8.states.includes('EVIDENCE_AVAILABLE') && c.gates.c8.recorded === 'PARTLY', `${c.id}: c8 must cite C2 evidence and stay PARTLY`);
+}
+ok(!/never inspected/.test(OUT0), 'stale rights wording');
+ok(typeof R.groups.proposedNextBatch.selectionRule === 'string' && R.groups.proposedNextBatch.disclosures.length > 0, 'next batch needs rule and disclosures');
 ok(R.groups.blockedByUsagePermissions.ids.length === 19, 'permissions group must cover all 19 (c8 PARTLY)');
-ok(R.groups.smallestFeasibleNextBatch.ids.every((id) => R.groups.closestToReviewable.ids.includes(id)), 'next batch not in closest group');
-ok(R.groups.smallestFeasibleNextBatch.ids.every((id) => byId[id].governingQingLinesV3.every((g) => g.rederivedCommitted)), 'next batch has an uncommitted governing line');
+ok(R.groups.proposedNextBatch.ids.every((id) => R.groups.closestToReviewable.ids.includes(id)), 'next batch not in closest group');
+ok(R.groups.proposedNextBatch.ids.every((id) => byId[id].governingQingLinesV3.every((g) => g.rederivedCommitted)), 'next batch has an uncommitted governing line');
 const unc = R.candidates.filter((c) => c.governingPassages.some((p) => p.availability === 'PINNED_REVISION_REFETCHABLE_NOT_IN_REPO')).map((c) => c.id);
 ok(JSON.stringify(unc) === JSON.stringify(R.groups.blockedByUsagePermissions.uncommittedQingGoverningLines), 'uncommitted list');
 
