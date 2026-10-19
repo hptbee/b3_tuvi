@@ -9,7 +9,7 @@ Data: [CONFLICT_REASSESSMENT.json](CONFLICT_REASSESSMENT.json). Questions: [HUMA
 | Item | Assessment | Ready for a human |
 | --- | --- | --- |
 | CR-01 R10 (TD-08, TD-09, TA-07, TA-08) | OPEN. Both positions hold at their own unit. TA-07's cited W2:74 does not support it, and no in-repo locator states 太陰 = moon verbatim (QA:am:3 only implies it). TD-08 has a clause-scope question at W2:164. | yes: HWF-01, 02, 03 |
-| CR-02 陷 vs 閑宮 | OPEN. The 全書 evidence supports 閑 as an adverse, not-strong category. It does not support 閑 = 陷, and it does not support the W2 list as the referent of verse 閑宮 for other stars. | yes: HWF-04, 05, 06 |
+| CR-02 陷 vs 閑宮 | OPEN. The 全書 evidence supports 閑 as an adverse, not-strong category. It does not establish 閑 = 陷 (IZ3:158 and the shared outcomes point that way), and it does not support the W2 list as the referent of verse 閑宮 for other stars. | yes: HWF-04, 05, 06 |
 | CR-03 SC-04, SC-05 | Both confirmed. Each correction misses occurrences, listed below. | yes: HWF-07, 08 |
 | CR-04 SR-C-03, SR-C-08 | Both Qing governing rows are scratch-only (WS2:82; WS1:843). If the scratch is lost, only Ming AI rows remain. | yes: HWF-09 |
 | CR-05 B4D03, B4D08, B10D18, 庚 | All OPEN. The 全書 poles survive scratch loss. The T1 poles do not. | yes: HWF-10 to 13 |
@@ -19,7 +19,7 @@ Data: [CONFLICT_REASSESSMENT.json](CONFLICT_REASSESSMENT.json). Questions: [HUMA
 
 1. **The 閑 list against W2's own grade rows.** None of the 15 list cells is graded 陷. Six are 得地, three 和平 and three ungraded. The other three contradict the list: 入廟 for 貪狼 辰 (W2:277) and 七殺 辰 (W2:352), and 旺地 for 紫微 亥 (W2:132). Wave 2 had recorded only 七殺 辰.
 2. **The list against the Ming chart (AI).** The chart has 平和 for 7 of the 15 cells and 落陷 for none. A naive hypergeometric test gives about P≈0.0006 for this much 平和. That figure is researcher inference over AI-read cells.
-3. **A Ming gloss that departs from the list.** The Ming 骨髓賦註解 (G:104, f49L c5, AI) places 武曲閑宮 at 巳亥, not at the list's 申. The Qing verse at WS1:590 (scratch) has no gloss. T1 also places the verse at Tỵ/Hợi.
+3. **A Ming gloss that departs from the list.** The Ming 骨髓賦註解 (G:104, f49L c5, AI) places 武曲閑宮 at 巳亥, not at the list's 申. The Qing verse at WS1:590 has no gloss. T1 is inconsistent: its verse line L2311 reads Tý, Hợi, while only its gloss lines L2312 and L2318 read Tỵ, Hợi (t1-batch-1 row 5, which needs a human reader).
 4. **Shared outcomes.** 閑宮 and 陷地 carry the same consequence for 武曲 (巧藝) and for 貪狼 (屠人).
 5. **閑宮 for stars outside the list.** The verses use 閑宮 for 天同, 廉貞, 擎羊, 火鈴 and 忌星. IZ3:158 calls 擎羊 at 卯酉 閑宮, and W2:455 grades those cells 陷.
 6. **SC-04 misses two places.**
@@ -30,7 +30,7 @@ Data: [CONFLICT_REASSESSMENT.json](CONFLICT_REASSESSMENT.json). Questions: [HUMA
 
 ## Evidence receipt
 
-**Rules followed.** No git commands were run. Files were written only to this directory and to `<scratch>/sv2/F/`. No network access was used. Agents B, C and D's outputs were not read. A directory listing showed `t1-batch-2/`, and one grep line from it appeared incidentally; it was not used.
+**Rules followed.** No git commands were run. Files were written only to this directory and to `<scratch>/sv2/F/`. No network access was used. In round 1, Agents B, C and D's outputs were not read; round 2 is described below. A directory listing showed `t1-batch-2/`, and one grep line from it appeared incidentally; it was not used.
 
 **Commands run (Git Bash; Python run with `-I`):**
 
@@ -78,12 +78,27 @@ Data: [CONFLICT_REASSESSMENT.json](CONFLICT_REASSESSMENT.json). Questions: [HUMA
 | knowledge-wave-2/w1-transcriptions/w1_juan5b_J.txt | 977254af62570984acae0a38ef3078d650956e452b4d575a4700dc78f5f01a47 |
 | knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt | c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a |
 | fortune/modern-minor/review-context.txt | 084984efdc46adbc115fc35707f80d1dfd28d114ac26645f3c8dd561f1b1cf09 |
-| evidence-integration/dispositions.json | 6dd9b1b7101a9f966d568fc00bd01a771f7d97f5fbf9fe444cb7d8401ea1fd08 |
-| backend/src/data/meanings/legacy-stars.v1.json (read only) | 31585f16182a305a97f56f36dc39b4e59b8f42759a2966fc1e46ee756d8b39f1 |
+| evidence-integration/dispositions.json (LF-normalized) | 28b3bf2a21607220c246bd488b7fdb1824e9357c99c55321887b1dd02b172cf2 |
+| backend/src/data/meanings/legacy-stars.v1.json (read only, LF-normalized) | 2cdcd9f61d4bcfa9b3ac53bd817fa37f7e5a50796f181409a38c3f2798a651be |
 | scratch w2src/ws1/紫微斗數全書_卷一.txt (WS1) | 9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a |
 | scratch w2src/ws1/紫微斗數全書_卷三.txt (WS3) | ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b |
 | scratch dl/ws2.txt (WS2) | 1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72 |
 
+**Hash scope.** Two inputs, dispositions.json and legacy-stars.v1.json, are stored with CRLF line endings in the Windows working tree (core.autocrlf=true). For those two files the sha256 above is over the LF-normalized content, which equals the committed git blob, and reproduces from git and on Linux. The working-tree CRLF bytes hash differently (6dd9b1b7… and 31585f16…). All other inputs contain no CR, so their hashes are over the file bytes as stored.
+
 All three scratch hashes match the values in V1. The T1 text layer was used only through the CONTRACT CP0 pin (`7f1b3195…`).
 
 **Outputs:** `CONFLICT_REASSESSMENT.json`, `HUMAN_ADJUDICATION_QUESTIONS.json` and `README.md` in this directory. Scratch helpers `kw.py` and `chart.py` are in `<scratch>/sv2/F/`.
+
+## Round 2 (Lead instructions after Agent D, reviewers R1 and R2)
+
+No adjudication outcome changed; every item stays OPEN.
+
+- **Agent D** (`wikisource-revisions/`, commit 00b025f; README.md sha256 `61a364db8e90cdc351a50e5ee03887cc1c8b0da482e707ad3dadf21d4444ebbf`, REVISION_EVIDENCE.json sha256 `6c260d503222fa850dd8a79b108a0c2bc1fab920f1b094e71bc001b44eae1646`). Revisions 7913704 (卷一) and 1963110 (卷二) match their MediaWiki sha1, are byte-identical to the scratch copies and are current. All 18 WS1 rows are EXACT, including WS1:590. So WS2:80/82 and WS1:843 now rest on pinned, re-fetchable revisions. They are **still not committed in the repository**. CR-04 location strings, ifScratchLost and remainingUncertainty were updated. HWF-09 now asks only the bounded-excerpt question, because HWSR-01 is done. The CR-05 ifScratchLost texts for WQC and WS2:80 were updated to match.
+- **T1 rows.** The Lead reports that all 72 rows are EXACT against the hash-pinned text layer and that row 54 is on p.137. The CR-02, CR-03, CR-05 and CR-06 dependencies are marked PASSED. For row 5 only, `t1-batch-1/README.md` (sha256 `97c07a552ad6695856cea89a9ee4a691e96f49bb67e19290447876db39776a12`) and `T1_BATCH_1_VERIFICATION.json` (sha256 `b650eb5fb787235f131917631589d5b924b60e08a740942c73ca94c4e2247f9f`) were read.
+- **R2 MAJOR 2.** The T1 verse line L2311 reads Tý, Hợi, and only the gloss L2312/L2318 reads Tỵ, Hợi. The "coincides with (d)" claim is now qualified in CR-02, NO-03, HWF-06 and observation 3.
+- **R2 MAJOR 4.** The hashes for the two CRLF files are now LF-normalized; see Hash scope.
+- **R2 MINOR 7.** The WS2 hash abbreviation now reads `1e255c6a…a38cbb72`. All abbreviated hashes in the JSON now keep at least 7 trailing characters.
+- **R1 minor 4.** I1 now says "No 全書 witness read glosses 閑 as 陷", noting the T1 gloss. The README now says "does not establish 閑 = 陷".
+- **R1 NIT.** Reading K:103's leading 戌為閑宮 as 天相's entry is now labelled an inference from W2:58 (CR-02 sharedFacts, NO-06).
+- The script used was `<scratch>/sv2/F/patch.py`, followed by two small in-place string replacements. Both JSON files were re-validated with `json.load`.

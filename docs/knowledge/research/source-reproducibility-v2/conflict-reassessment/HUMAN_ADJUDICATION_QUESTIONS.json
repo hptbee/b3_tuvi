@@ -14,34 +14,65 @@
       "id": "HWF-01",
       "item": "CR-01",
       "kind": "STANDARD_OWNER",
-      "links": ["HWSR-08", "HW31-C-06", "R10"],
+      "links": [
+        "HWSR-08",
+        "HW31-C-06",
+        "R10"
+      ],
       "question": "For legacy meaning classes, is the unit of judgement (a) the single attribute, (b) the whole palace entry, or (c) both, recorded side by side as an attribute class plus an entry flag ENTRY_OMITS_ADVERSE_BRANCH?",
-      "evidence": ["W2:164", "W2:254", "QA:duong:5", "QA:duong:7", "QA:duong:13-15", "QA:am:3", "legacy-stars.v1.json:68, :91"],
+      "evidence": [
+        "W2:164",
+        "W2:254",
+        "QA:duong:5",
+        "QA:duong:7",
+        "QA:duong:13-15",
+        "QA:am:3",
+        "legacy-stars.v1.json:68, :91"
+      ],
       "readyForHumanAdjudication": "yes"
     },
     {
       "id": "HWF-02",
       "item": "CR-01",
       "kind": "STANDARD_OWNER",
-      "links": ["R10", "TA-07"],
+      "links": [
+        "R10",
+        "TA-07"
+      ],
       "question": "W2:74 does not state that 太陰 is the moon, and no in-repo locator states it verbatim. Should TA-07 (a) stay SOURCE_SUPPORTED with a replacement locator that implies it (QA:am:3 與日為配 / 上弦下弦, or the short name 月 in W2:265), (b) be treated as a lexical convention that needs no source locator, or (c) be reclassed until a locator that states it is cited?",
-      "evidence": ["W2:74", "QA:am:3", "W2:265", "w1_juan3_K.txt chart key 月(太陰)"],
+      "evidence": [
+        "W2:74",
+        "QA:am:3",
+        "W2:265",
+        "w1_juan3_K.txt chart key 月(太陰)"
+      ],
       "readyForHumanAdjudication": "yes"
     },
     {
       "id": "HWF-03",
       "item": "CR-01",
       "kind": "DOMAIN_READING",
-      "links": ["TD-08"],
+      "links": [
+        "TD-08"
+      ],
       "question": "In W2:164 (太陽入廟形貌堂堂，雄壯面方圓滿，夜生陷日生廟旺，心慈面紫色，好濟施), is 心慈…好濟施 within the scope of 太陽入廟, or is it a general description of the star?",
-      "evidence": ["W2:164", "QA:duong:7"],
+      "evidence": [
+        "W2:164",
+        "QA:duong:7"
+      ],
       "readyForHumanAdjudication": "yes"
     },
     {
       "id": "HWF-04",
       "item": "CR-02",
       "kind": "DOMAIN_READING",
-      "links": ["HW31-A-10", "HW31-B-06", "HW31-C-12", "HW3-B-12", "R1"],
+      "links": [
+        "HW31-A-10",
+        "HW31-B-06",
+        "HW31-C-12",
+        "HW3-B-12",
+        "R1"
+      ],
       "question": "In 全書 clauses, does 閑宮 / 落閑 mean (i) only the W2:56-60 list cells, (ii) a general not-strong grade distinct from 陷 (closer to 平和/得地), (iii) the same as 陷/陷地, or (iv) different things in different layers? At the three cells where the list contradicts the W2 grade rows (貪狼 辰 入廟 W2:277, 七殺 辰 入廟 W2:352, 紫微 亥 旺地 W2:132), which governs a 閑-keyed clause?",
       "evidence": [
         "W2:56-60, :132, :151, :186, :187, :229, :275, :277, :316, :335, :352, :355, :373, :455, :552",
@@ -58,7 +89,9 @@
       "id": "HWF-05",
       "item": "CR-02",
       "kind": "HUMAN_READING",
-      "links": ["HW31-A-10"],
+      "links": [
+        "HW31-A-10"
+      ],
       "question": "Read the Ming print (NAJ 子060-0001) and report what is printed at: 冊1 f49L cols 4-5 (verse 武曲閑宮多手藝貪狼陷地作屠人 and its small-character gloss, AI-read as 武曲巳亥宮守命加殺者手藝安身…); 冊1 f65R col 2 (閑宮貪狼何生業); 冊2 f36L cols 1-2 (…卯酉遇擎羊為閑宮…); 冊1 f81L and f82R cols 1-3 (the whole 定十二宮星辰落閑宮 list, including the untranscribed head).",
       "readyForHumanAdjudication": "yes"
     },
@@ -66,8 +99,10 @@
       "id": "HWF-06",
       "item": "CR-02",
       "kind": "DOMAIN_READING",
-      "links": ["HW31-A-10"],
-      "question": "For the 陷地 verses of 七殺 (W2:349, :358) and 武曲 (W2:183), which referent applies: (a) the grade rows (no 陷), (b) the W2 閑 list (七殺 辰亥, 武曲 申), (c) a clause sense such as 陷弱之宮, (d) T1 hãm, or (e) the Ming commentary placement for 武曲 at 巳亥 (G:104, AI)? Note that (e) coincides with (d) for 武曲.",
+      "links": [
+        "HW31-A-10"
+      ],
+      "question": "For the 陷地 verses of 七殺 (W2:349, :358) and 武曲 (W2:183), which referent applies: (a) the grade rows (no 陷), (b) the W2 閑 list (七殺 辰亥, 武曲 申), (c) a clause sense such as 陷弱之宮, (d) T1 hãm, or (e) the Ming commentary placement for 武曲 at 巳亥 (G:104, AI)? Note that (e) matches (d) for 武曲 and matches the T1 gloss (L2312, L2318), but not the T1 verse line L2311, which reads Tý, Hợi (t1-batch-1 row 5, which needs a human reader).",
       "prerequisite": "HWF-04, HWF-05",
       "readyForHumanAdjudication": "yes"
     },
@@ -75,7 +110,10 @@
       "id": "HWF-07",
       "item": "CR-03",
       "kind": "LEAD_RECORDING",
-      "links": ["SC-04", "HWSR-05"],
+      "links": [
+        "SC-04",
+        "HWSR-05"
+      ],
       "question": "Should SC-04 also cover MAJOR_STAR_COMPARISON_MATRIX.md:849 (same wrong p.136) and note that the female-clause absence claim (JSON:3822, md:854, 'T1 p.136') covers a section running L5116-L5137 across pp.136-137?",
       "readyForHumanAdjudication": "yes"
     },
@@ -83,7 +121,9 @@
       "id": "HWF-08",
       "item": "CR-03",
       "kind": "LEAD_RECORDING",
-      "links": ["SC-05"],
+      "links": [
+        "SC-05"
+      ],
       "question": "Should SC-05 also cover EXAMPLE_PROPOSALS.json:561, :577, :593, :609, example-builder.mjs:103 and reachability-algebra.mjs:10, which carry the same 'W1-K L10' locator?",
       "readyForHumanAdjudication": "yes"
     },
@@ -91,15 +131,24 @@
       "id": "HWF-09",
       "item": "CR-04",
       "kind": "OWNER_DECISION",
-      "links": ["HWSR-01", "HWSR-03", "HWSR-04", "SR-C-03", "SR-C-08"],
-      "question": "Will the owner approve a bounded retained excerpt (HWSR-03 for WS1:843 定貴局; HWSR-04 for WS2:76-82 四化訣) or the revision re-observation (HWSR-01)? If neither is approved, should SR-C-03 and SR-C-08 record their Qing governing rows as MISSING_SOURCE on scratch loss, leaving only the Ming AI rows (K:54, C:48)?",
-      "readyForHumanAdjudication": "yes"
+      "links": [
+        "HWSR-03",
+        "HWSR-04",
+        "SR-C-03",
+        "SR-C-08"
+      ],
+      "question": "Will the owner approve committing bounded retained excerpts to the repository: WS1:843 (定貴局, 卷一 oldid 7913704, HWSR-03) and WS2:76-82 (四化訣, 卷二 oldid 1963110, HWSR-04)? Both revisions are already re-fetched and sha1-checked (Agent D), so only the retention question remains.",
+      "readyForHumanAdjudication": "yes",
+      "note": "Narrowed in round 2: HWSR-01 is done."
     },
     {
       "id": "HWF-10",
       "item": "CR-05 B4D03",
       "kind": "DOMAIN_READING",
-      "links": ["B4D03", "HW-02"],
+      "links": [
+        "B4D03",
+        "HW-02"
+      ],
       "question": "Does W2:341 天梁星宿壽星逢，機日文昌左右同，子午寅申為入廟 grade 天梁 as 入廟 at 申 (against W2:338 申宮陷地 and IZ3:288 陷申巳亥), or does 子午寅申 name the branches where the 機日昌 configuration counts as 入廟?",
       "readyForHumanAdjudication": "yes"
     },
@@ -107,7 +156,10 @@
       "id": "HWF-11",
       "item": "CR-05 B4D08",
       "kind": "HUMAN_READING",
-      "links": ["B4D08", "HW-02"],
+      "links": [
+        "B4D08",
+        "HW-02"
+      ],
       "question": "In the Ming 十二宮廟旺 chart (冊1 f89R), is 天機 (机) printed under 廟 or 旺 at 酉, and does any 未 cell contain 机?",
       "note": "No default-table question is asked; profile choice stays HW-02.",
       "readyForHumanAdjudication": "yes"
@@ -116,7 +168,11 @@
       "id": "HWF-12",
       "item": "CR-05 B10D18",
       "kind": "DOMAIN_READING",
-      "links": ["B10D18", "HW31-B-07", "HW3-B-12"],
+      "links": [
+        "B10D18",
+        "HW31-B-07",
+        "HW3-B-12"
+      ],
       "question": "Is the Q&A list 以卯辰巳午未為陷地 (QA:am:5) a branch grade comparable with W2:257 未申宮利益, or a coarse rule of another kind (the 上弦/下弦 phase rule of QA:am:3, or the 反背 list of the Ming C:83 note)?",
       "readyForHumanAdjudication": "yes"
     },
@@ -124,7 +180,11 @@
       "id": "HWF-13",
       "item": "CR-05 庚",
       "kind": "HUMAN_READING",
-      "links": ["HW-01", "HW31-B-03", "R4"],
+      "links": [
+        "HW-01",
+        "HW31-B-03",
+        "R4"
+      ],
       "question": "Read 冊1 f76L col 10: is the 庚 row printed 日武同相 or 日武陰同? Then read 冊2 f44R cols 4-8 (戌 list): is it 天同庚? If the first is 同相 and the second is 天同庚, is 同相 best treated as a print variant of this edition?",
       "readyForHumanAdjudication": "yes"
     }
