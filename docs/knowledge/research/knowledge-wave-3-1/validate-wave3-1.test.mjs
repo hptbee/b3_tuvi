@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { DIR, validateWave31, checkFiles, checkStatuses, checkMajorStars, checkConflicts, checkSourceReview, checkIndexInvariant, underComparedCells } from './validate-wave3-1.mjs';
+import { DIR, validateWave31, checkFiles, checkStatuses, checkMajorStars, checkConflicts, checkSourceReview, checkIndexInvariant, checkFinalFigures, underComparedCells } from './validate-wave3-1.mjs';
 
 const J = (f) => JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
 const clone = (x) => JSON.parse(JSON.stringify(x));
@@ -25,8 +25,8 @@ test('files: CR, invalid JSON, expertVerified and validator names inside tracks 
 });
 
 test('status labels: verification, runtime authorization and release must stay NO', () => {
-  assert.deepEqual(checkStatuses('x', { SOURCE_VERIFIED: false, RUNTIME_CHANGE_AUTHORIZED: 'NO', PUBLIC_RELEASE_ALLOWED: 'NO' }), []);
-  assert.equal(checkStatuses('x', { SOURCE_VERIFIED: 'YES', RUNTIME_CHANGE_AUTHORIZED: true, PUBLIC_RELEASE_ALLOWED: 'YES' }).length, 3);
+  assert.deepEqual(checkStatuses('x', { RESEARCH_COMPLETE: true, SOURCE_VERIFIED: false, HUMAN_REVIEW_REQUIRED: true, ENGINEERING_READY: false, RUNTIME_CHANGE_AUTHORIZED: 'NO', PUBLIC_RELEASE_ALLOWED: 'NO' }), []);
+  assert.equal(checkStatuses('x', { RESEARCH_COMPLETE: true, SOURCE_VERIFIED: 'YES', HUMAN_REVIEW_REQUIRED: true, ENGINEERING_READY: false, RUNTIME_CHANGE_AUTHORIZED: true, PUBLIC_RELEASE_ALLOWED: 'YES' }).length, 3);
   assert.equal(checkStatuses('x', undefined).length, 1);
 });
 
@@ -63,4 +63,23 @@ test('source review: class drift, missing locators, unblocked dossiers and engin
 test('index invariant: no canonical record or compared cell is added', () => {
   assert.deepEqual(checkIndexInvariant(index.metrics), []);
   assert.equal(checkIndexInvariant({ ...index.metrics, comparedCellsIncludingDisputed: 42 }).length, 1);
+});
+
+test('status labels: all six must be present', () => {
+  const p = checkStatuses('x', { SOURCE_VERIFIED: false, RUNTIME_CHANGE_AUTHORIZED: 'NO', PUBLIC_RELEASE_ALLOWED: 'NO' }).join('\n');
+  for (const k of ['RESEARCH_COMPLETE', 'HUMAN_REVIEW_REQUIRED', 'ENGINEERING_READY']) assert.match(p, new RegExp(`missing status label ${k}`));
+});
+
+test('legacy audit: removed, served and SOURCE_SUPPORTED-with-conditions drift fail', () => {
+  const a = clone(J('source-review/LEGACY_MEANING_AUDIT.json'));
+  a.totals.historicalRemovedStatements += 1; a.totals.servedByApiOnly.SOURCE_SUPPORTED += 1;
+  const st = a.stars.flatMap((s) => s.statements).find((x) => x.storeStatus !== 'REMOVED' && x.classification === 'SOURCE_SUPPORTED');
+  st.missingConditions = ['invented condition'];
+  const p = checkSourceReview(a, J('source-review/SOURCE_REVIEW_DOSSIERS.json'), J('source-review/EXAMPLE_PROPOSALS.json')).join('\n');
+  for (const re of [/historicalRemovedStatements/, /servedByApiOnly/, /SOURCE_SUPPORTED but lists missing conditions/]) assert.match(p, re);
+});
+
+test('final assessment: changed headline figures fail', () => {
+  assert.deepEqual(checkFinalFigures('28 cells: 4 AGREE', { cells: '28 cells: 4 AGREE' }), []);
+  assert.equal(checkFinalFigures('29 cells: 4 AGREE', { cells: '28 cells: 4 AGREE' }).length, 1);
 });

@@ -18,10 +18,10 @@ The six statuses are kept separate. **None** of the deliverables below has SOURC
 
 | Deliverable | RESEARCH COMPLETE | SOURCE VERIFIED | HUMAN REVIEW REQUIRED | ENGINEERING READY | RUNTIME CHANGE AUTHORIZED | PUBLIC RELEASE ALLOWED |
 | --- | --- | --- | --- | --- | --- | --- |
-| Major-star cells (28) | 28 | 0 | 18 | 1 | 0 | 0 |
-| Conditional interpretation specs (26) | 26 | 0 | 18 | 1 (CIS-A-25, W2 school only) | 0 | 0 |
+| Major-star cells (28) | 28 | 0 | 19 | 0 | 0 | 0 |
+| Conditional interpretation specs (26) | 26 | 0 | 19 | 0 (CIS-A-25 withdrawn after the audit, because its 加 knob is still open) | 0 | 0 |
 | Conflict topics (10) | 10 | 0 | 10 | 2 (only for flagging the combo_30/48 defaults and adding a regression) | 0 | 0 |
-| Legacy meaning audit (14 stars, 178 statements) | yes | no | yes (12 requests) | proposals only (W31-L*) | no | no (unchanged) |
+| Legacy meaning audit (14 stars, 178 statements) | yes | no | yes (11 active requests) | no (handoff W31-L* are proposals) | no | no (unchanged) |
 | Source Review candidates (19) | yes | no | yes | no | no | no; 0 eligible |
 
 ## 1. Major-star semantic depth
@@ -44,7 +44,9 @@ The packet counts are reported separately from canonical coverage. They are not 
 - **W2 and T1 conflict for 官祿/財帛.**
 - **天同戌 + 丁** has no 丁 year-stem referent for 化忌.
 
-There are 195 evidence rows, of which 48 are AI-only Ming readings. All 240 quotes were matched against their sources by the critic.
+There are 195 evidence rows, of which 48 are AI-only Ming readings. The quote rows contain 240 unique quotes. A critic matched them against their sources.
+
+111 quote rows cite WS1/WS3/T1 copies that exist only in the session scratch area, so they cannot be reproduced from the repository. The 140 rows that cite repository files match their lines exactly (`major-stars/README.md`).
 
 ## 2. High-impact source conflicts
 
@@ -53,7 +55,7 @@ Of the 10 topics, 5 are new and 5 confirm earlier waves.
 - **combo_30.** The default can never fire. The encoding is faithful to the retained span, and that span's rule is itself impossible. Whether the web page also reads that way is AI-indicated only, so HW3-A-12 stays open.
 - **combo_48.** The default can never fire. A second AI reading of the image gives 羊貞夾. Its loose reading would co-fire with combo_58, for the Mệnh anchor only.
 - **combo_20/50.** Narrowed. Liêm and Sát share a palace only at 丑/未, and no table grades either star 陷 there.
-- **庚 Tứ Hóa.** The Ming 卷五 lists pair 庚 with 天同. That agrees with the runtime and the Qing table, and contradicts the Ming 四化訣 row.
+- **庚 Tứ Hóa.** In the Ming 卷五 化凶 year lists (AI reading), the one clean pairing is the 戌 list (J:178), which pairs 庚 with 天同. The other loci are confounded. This agrees with the runtime and the Qing table, and contradicts the Ming 四化訣 row 日武同相.
 - **Ming frames 75–76R** are newly transcribed (AI-only). They give the 魁鉞 丙丁 pair as 亥/酉, which matches the runtime.
 - **Confirmed from earlier waves:** combo_41, combo_49, combo_53, 天空, and the brightness disputes.
 
@@ -64,9 +66,9 @@ All 14 major stars and 178 current statements were classified:
 | Classification | Statements |
 | --- | ---: |
 | SOURCE_SUPPORTED | 69 |
-| SOURCE_SUPPORTED_WITH_CONDITIONS | 41 |
+| SOURCE_SUPPORTED_WITH_CONDITIONS | 40 |
 | LEGACY_UNATTRIBUTED | 31 |
-| INSUFFICIENT_EVIDENCE | 28 |
+| INSUFFICIENT_EVIDENCE | 29 |
 | HUMAN_REVIEW_REQUIRED | 7 |
 | SCHOOL_SPECIFIC | 2 |
 | CONTRADICTED | 0 |
@@ -75,7 +77,9 @@ All 14 major stars and 178 current statements were classified:
 
 **The fallback.** 139 of 168 cells receive generic star text framed as a palace reading ("Tại cung X: …"). 138 of those cells have a palace-specific canonical record.
 
-**"0 contradicted" depends on C's class rules R1–R4.** Those rules need human ratification (HW31-C-06). After a critic BLOCKER, C read the 諸星問答論 excerpts already in the repository. The Phase-1 headline ("giải ách belongs to Thiên Phủ") was withdrawn, and 23 statements changed class.
+**"0 contradicted" depends on C's class rules R1–R4.** Those rules need human ratification (HW31-C-06). After a critic BLOCKER, C read the 諸星問答論 excerpts already in the repository. The Phase-1 headline ("giải ách belongs to Thiên Phủ") was withdrawn. Against Phase 1, 19 statements were reclassified and 2 were split.
+
+A and C disagree on four Mệnh statements (TD-08/09, TA-07/08). A judges the entry as a whole and finds the legacy text flattens its conditions; C judges single attributes and finds them supported. The disagreement stays open (reconciliation R10).
 
 Proposals only: the meaning contract (`source-review/MEANING_CONTRACT_PROPOSAL.md`) and the handoff W31-L1…L6. No content was replaced or published.
 
@@ -116,7 +120,15 @@ Proposals only: the meaning contract (`source-review/MEANING_CONTRACT_PROPOSAL.m
 
 ## 7. Engineering handoff
 
-There is one deduplicated handoff with 15 items: [CODEX_HANDOFF.md](CODEX_HANDOFF.md). Three of them need separate authorization: W31-F1 (only if the default is replaced), W31-L1 and W31-L2.
+There is one deduplicated handoff with 15 items: [CODEX_HANDOFF.md](CODEX_HANDOFF.md).
+
+These need separate authorization:
+
+- W31-F1;
+- W31-L1, L2, L3 and L4;
+- W31-M1, M2 and M3, if a meaning layer is built.
+
+W31-L6 also needs a frozen-file override.
 
 ## 8. Validation
 

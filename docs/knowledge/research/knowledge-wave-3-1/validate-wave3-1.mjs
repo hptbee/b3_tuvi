@@ -4,12 +4,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { spawnSync } from 'node:child_process';
 
 export const DIR = 'docs/knowledge/research/knowledge-wave-3-1';
 export const REQUIRED = ['README.md', 'integration/BASELINE_AND_CONTRACT.md', 'integration/FINAL_ASSESSMENT.md',
   'major-stars/README.md', 'major-stars/MAJOR_STAR_COMPARISON_MATRIX.json', 'major-stars/CONDITIONAL_INTERPRETATION_SPECS.json',
   'source-conflicts/README.md', 'source-conflicts/CONFLICT_DOSSIER.json',
   'source-review/README.md', 'source-review/LEGACY_MEANING_AUDIT.json', 'source-review/SOURCE_REVIEW_DOSSIERS.json', 'source-review/EXAMPLE_PROPOSALS.json'];
+export const LABELS = ['RESEARCH_COMPLETE', 'SOURCE_VERIFIED', 'HUMAN_REVIEW_REQUIRED', 'ENGINEERING_READY', 'RUNTIME_CHANGE_AUTHORIZED', 'PUBLIC_RELEASE_ALLOWED'];
 export const RESULTS = new Set(['AGREE', 'CONDITIONAL', 'CONFLICT', 'GENERIC_ONLY', 'NO_SOURCE']);
 export const CLASSES = new Set(['SOURCE_SUPPORTED', 'SOURCE_SUPPORTED_WITH_CONDITIONS', 'SCHOOL_SPECIFIC', 'LEGACY_UNATTRIBUTED', 'CONTRADICTED', 'INSUFFICIENT_EVIDENCE', 'HUMAN_REVIEW_REQUIRED']);
 const tally = (arr, f) => arr.reduce((a, x) => ((a[f(x)] = (a[f(x)] || 0) + 1), a), {});
@@ -40,6 +42,7 @@ export function checkFiles(dir, files) {
 export function checkStatuses(where, st) {
   const p = [];
   if (!st) return [`${where}: missing status labels`];
+  for (const k of LABELS) if (!(k in st)) p.push(`${where}: missing status label ${k}`);
   if (!no(st.SOURCE_VERIFIED)) p.push(`${where}: SOURCE_VERIFIED must be NO`);
   if (!no(st.RUNTIME_CHANGE_AUTHORIZED)) p.push(`${where}: RUNTIME_CHANGE_AUTHORIZED must be NO`);
   if (!no(st.PUBLIC_RELEASE_ALLOWED)) p.push(`${where}: PUBLIC_RELEASE_ALLOWED must be NO`);
@@ -79,6 +82,11 @@ export function checkSourceReview(audit, dossiers, examples) {
   const current = audit.stars.flatMap((s) => s.statements).filter((x) => x.storeStatus !== 'REMOVED');
   if (audit.stars.length !== 14) p.push(`legacy audit: expected 14 major stars, got ${audit.stars.length}`);
   if (current.length !== audit.totals.statements) p.push('legacy audit: statement total differs from statements');
+  const all = audit.stars.flatMap((s) => s.statements);
+  if (all.filter((x) => x.storeStatus === 'REMOVED').length !== audit.totals.historicalRemovedStatements) p.push('legacy audit: historicalRemovedStatements differs from REMOVED statements');
+  const served = current.filter((x) => x.apiExposure === 'SERVED_BY_API');
+  if (!same(tally(served, (x) => x.classification), audit.totals.servedByApiOnly)) p.push('legacy audit: servedByApiOnly differs from SERVED_BY_API statements');
+  for (const x of current) if (x.classification === 'SOURCE_SUPPORTED' && (x.missingConditions || []).length) p.push(`legacy audit: ${x.statementId} is SOURCE_SUPPORTED but lists missing conditions`);
   if (!same(tally(current, (x) => x.classification), audit.totals.byClassification)) p.push('legacy audit: byClassification differs from statements');
   for (const x of current) {
     if (!CLASSES.has(x.classification)) p.push(`legacy audit: ${x.statementId} invalid class ${x.classification}`);
@@ -97,6 +105,11 @@ export function checkSourceReview(audit, dossiers, examples) {
   return p;
 }
 
+// Key figures stated in FINAL_ASSESSMENT.md must match the data.
+export function checkFinalFigures(text, figures) {
+  return Object.entries(figures).filter(([, v]) => !text.includes(v)).map(([k, v]) => `FINAL_ASSESSMENT: missing or changed figure ${k} (expected text "${v}")`);
+}
+
 export function checkIndexInvariant(metrics) {
   const want = { persistedRecords: 187, contextualCells: 167, locatedOnlyCells: 1, indexedCells: 168, comparedCellsIncludingDisputed: 41 };
   return Object.entries(want).filter(([k, v]) => metrics[k] !== v).map(([k, v]) => `index metric ${k} is ${metrics[k]}, expected ${v} (this packet adds no canonical records)`);
@@ -111,11 +124,19 @@ export function validateWave31(dir = DIR) {
   const problems = checkFiles(dir, listFiles(dir));
   if (problems.some((x) => x.startsWith('missing') || x.startsWith('invalid JSON'))) return problems;
   const idxPath = 'docs/knowledge/research/KNOWLEDGE_RECORD_INDEX.json';
-  const index = fs.existsSync(idxPath) ? JSON.parse(fs.readFileSync(idxPath, 'utf8')) : null;
+  if (!fs.existsSync(idxPath)) return [...problems, `canonical index not found: ${idxPath}`];
+  const index = JSON.parse(fs.readFileSync(idxPath, 'utf8'));
   problems.push(...checkMajorStars(J('major-stars/MAJOR_STAR_COMPARISON_MATRIX.json'), J('major-stars/CONDITIONAL_INTERPRETATION_SPECS.json'), index && underComparedCells(index)));
   problems.push(...checkConflicts(J('source-conflicts/CONFLICT_DOSSIER.json')));
   problems.push(...checkSourceReview(J('source-review/LEGACY_MEANING_AUDIT.json'), J('source-review/SOURCE_REVIEW_DOSSIERS.json'), J('source-review/EXAMPLE_PROPOSALS.json')));
-  if (index) problems.push(...checkIndexInvariant(index.metrics));
+  problems.push(...checkIndexInvariant(index.metrics));
+  const m = J('major-stars/MAJOR_STAR_COMPARISON_MATRIX.json'), a = J('source-review/LEGACY_MEANING_AUDIT.json'), r = m.summary.packetComparedCellsByResult;
+  problems.push(...checkFinalFigures(fs.readFileSync(path.join(dir, 'integration/FINAL_ASSESSMENT.md'), 'utf8'), {
+    cells: `${m.cells.length} cells: ${r.AGREE || 0} AGREE, ${r.CONDITIONAL || 0} CONDITIONAL, ${r.CONFLICT || 0} CONFLICT`,
+    statements: `${a.totals.statements} current statements`, canonical: `${index.metrics.comparedCellsIncludingDisputed}, unchanged`,
+  }));
+  const builder = path.join(dir, 'source-review/example-builder.mjs');
+  if (fs.existsSync(builder)) { const run = spawnSync(process.execPath, [builder, '--check'], { encoding: 'utf8' }); if (run.status !== 0) problems.push(`example-builder --check failed: ${(run.stderr || run.stdout).slice(0, 300)}`); }
   return problems;
 }
 
