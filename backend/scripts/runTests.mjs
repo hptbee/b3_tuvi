@@ -6,6 +6,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export const unitTests = [
     'test/legacyMeaningContent.test.mjs',
+    'test/meaningV2.test.mjs',
     'test/knowledgeProjection.test.mjs',
     'test/knowledgeProjectionV2.test.mjs',
     'test/knowledgeProjectionLive.test.mjs',
@@ -89,6 +90,7 @@ export const integrationTests = [
     'test/sqlite.test.mjs',
     'test/legacyMeaningSeed.test.mjs',
     'test/meaningRouteCompat.integration.test.mjs',
+    'test/meaningV2.integration.test.mjs',
     'test/knowledgeProjectCli.integration.test.mjs',
     'test/knowledgeProjectionV2.integration.test.mjs',
     'test/knowledgePrototype.test.mjs',

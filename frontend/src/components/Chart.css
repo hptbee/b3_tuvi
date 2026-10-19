@@ -200,6 +200,9 @@
 .tuvi-chart .star-modal-content .close-btn:hover { background: var(--hover); color: var(--ink); }
 .tuvi-chart .star-modal-content .chart-reference-note { margin-bottom: var(--space-5); padding: var(--space-3) var(--space-4); border-left: 3px solid var(--brass); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--brass-soft); font-size: var(--text-meta); line-height: 1.55; color: var(--ink-soft); }
 .tuvi-chart .star-meaning-body { max-width: var(--reading-max); font-size: var(--text-body); line-height: 1.75; white-space: pre-line; overflow-wrap: anywhere; }
+.tuvi-chart .meaning-scope-heading { margin: 0 0 var(--space-3); font-family: var(--font-serif); font-size: var(--text-h3); color: var(--ink); overflow-wrap: anywhere; }
+.tuvi-chart .meaning-scope-note { margin-bottom: var(--space-4); color: var(--ink-soft); }
+.tuvi-chart .meaning-verification { margin-bottom: var(--space-4); padding-bottom: var(--space-3); border-bottom: var(--border); font-family: var(--font-sans); font-size: var(--text-meta); line-height: 1.6; color: var(--muted); }
 .tuvi-chart .palace-meaning-item + .palace-meaning-item { margin-top: var(--space-5); padding-top: var(--space-5); border-top: var(--border); }
 .tuvi-chart .palace-meaning-item h4 { margin-bottom: var(--space-2); font-size: var(--text-body); font-weight: 600; color: var(--accent-strong); }
 .tuvi-chart .star-modal-content button:not(.close-btn) { min-height: var(--target-min); margin-top: var(--space-3); padding: 0 var(--space-4); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font-weight: 500; cursor: pointer; }

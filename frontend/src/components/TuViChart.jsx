@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import PalaceBox from './PalaceBox';
 import CenterInfo from './CenterInfo';
 import { API_BASE } from '../apiBase';
+import { validMeaningResponse } from '../utils/meaningResponse';
 import './Chart.css';
 
 function TuViChart({ lunarInfo, tuviInfo, userInfo }) {
@@ -39,14 +40,12 @@ function TuViChart({ lunarInfo, tuviInfo, userInfo }) {
         setLookup({ ...intent, status: 'loading', data: null });
         try {
             const url = kind === 'star'
-                ? `${API_BASE}/api/meanings/star/${encodeURIComponent(starName)}?palace=${encodeURIComponent(cungName)}`
-                : `${API_BASE}/api/meanings/palace/${encodeURIComponent(cungName)}`;
+                ? `${API_BASE}/api/meanings/v2/star/${encodeURIComponent(starName)}?palace=${encodeURIComponent(cungName)}`
+                : `${API_BASE}/api/meanings/v2/palace/${encodeURIComponent(cungName)}`;
             const response = await fetch(url, { signal: next.signal, cache: 'no-store' });
             if (!response.ok) throw new Error('Meaning unavailable');
             const data = await response.json();
-            const valid = kind === 'star'
-                ? typeof data?.text === 'string' && data.text.length <= 50_000
-                : Array.isArray(data) && data.length <= 32 && data.every(item => typeof item?.title === 'string' && typeof item?.desc === 'string' && item.title.length <= 200 && item.desc.length <= 50_000);
+            const valid = validMeaningResponse(data, intent);
             if (!valid) throw new Error('Invalid meaning response');
             if (next.signal.aborted || id !== sequence.current) return;
             setLookup({ ...intent, status: 'ready', data });
@@ -118,12 +117,20 @@ function TuViChart({ lunarInfo, tuviInfo, userInfo }) {
                 }}>
                     <button type="button" className="close-btn" aria-label="Đóng thông tin" onClick={closeInfo}>×</button>
                     <h2 id={headingId} ref={heading} tabIndex={-1}>{current.kind === 'star' ? `Sao ${current.starName}` : current.cungName}</h2>
-                    {current.kind === 'star' && <p className="cung-subtitle">Tại cung <strong>{current.cungName}</strong></p>}
-                    <p className="chart-reference-note">Thông tin tra cứu chung từ tài liệu truyền thống, không phải luận giải cá nhân đã được xác minh. Vị trí trên lá số không xác nhận các nhận định trong tài liệu.</p>
+                    {current.kind === 'star' && <p className="cung-subtitle">Cung đang chọn trên lá số: <strong>{current.cungName}</strong></p>}
+                    <p className="chart-reference-note">Thông tin tra cứu chung, không phải luận giải cá nhân hay dự đoán đã được xác minh. Vị trí trên lá số không xác nhận các nhận định trong tài liệu.</p>
                     {current.status === 'loading' && <p role="status">Đang tải thông tin…</p>}
                     {current.status === 'error' && <div><p role="alert">Không tải được thông tin. Vui lòng thử lại.</p><button type="button" onClick={() => { heading.current?.focus(); loadInfo(current, false); }}>Thử lại</button></div>}
                     {current.status === 'ready' && <div className="star-meaning-body">
-                        {current.kind === 'star' ? <p>{current.data.text || 'Chưa có nội dung tra cứu.'}</p> : current.data.length === 0 ? <p>Chưa có nội dung tra cứu.</p> : current.data.map((item, index) => <div key={index} className="palace-meaning-item"><h4>{item.title}</h4><p>{item.desc}</p></div>)}
+                        {current.kind === 'star' ? <>
+                            <h3 className="meaning-scope-heading">{current.data.meta.kind === 'PALACE_SPECIFIC_MEANING' ? `Ý nghĩa sao tại cung ${current.data.meta.resolvedPalace}` : current.data.meta.kind === 'GENERAL_STAR_MEANING' ? 'Ý nghĩa chung của sao' : 'Chưa có nội dung tra cứu'}</h3>
+                            {current.data.meta.kind === 'GENERAL_STAR_MEANING' && <p className="meaning-scope-note">Nội dung chung về sao, không dành riêng cho cung đang chọn. Chưa có mục ý nghĩa sao tại cung này.</p>}
+                            {current.data.meta.kind === 'UNAVAILABLE' ? <p>Chưa có nội dung tra cứu phù hợp trong tài liệu tham khảo hiện có.</p> : <><p className="meaning-verification">Nội dung tham khảo — chưa được xác minh nguồn độc lập</p><p>{current.data.text}</p></>}
+                        </> : <>
+                            <h3 className="meaning-scope-heading">Thông tin tham khảo về cung</h3>
+                            {current.data.items.map((item, index) => <section key={index} className="palace-meaning-item"><h4>{item.title}</h4>{item.meta.kind === 'UNAVAILABLE' ? <p>Chưa có nội dung tra cứu phù hợp trong tài liệu tham khảo hiện có.</p> : <><p className="meaning-verification">Nội dung tham khảo — chưa được xác minh nguồn độc lập</p><p>{item.text}</p></>}</section>)}
+                        </>}
+
                     </div>}
                 </dialog>
             )}
