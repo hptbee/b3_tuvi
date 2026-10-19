@@ -129,7 +129,8 @@ Khóa tính chất: không nâng nguồn từ test pass, catalog không thành p
   - the recommended Tứ Hóa profile equals the runtime table, and the alternatives are kept separate;
   - the brightness display scale is the runtime scale;
   - it pins which `DEFAULT_SCHOOL` keys actually change a chart;
-  - unresolved operands stay unsupported.
+  - unresolved operands stay unsupported, even inside OR;
+  - a **characterization** pin of the current combo_15 grade rule (36 met inputs). This pins today's behaviour only and is not a source reading.
 
   None of this is source approval.
 - `sourceHygiene.test.mjs`
