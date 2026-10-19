@@ -14,8 +14,8 @@ Data: [ADJUDICATION_QUESTIONS.json](ADJUDICATION_QUESTIONS.json). One table per 
 | [SA-08](#sa-08) | Brightness conditions: 天機 Ming chart cells (B4D08) | HWF-11, B4D08 | HUMAN_REVIEW_NEEDED | NO | MARK_ONLY |
 | [SA-09](#sa-09) | Brightness conditions: 太陰 at 未 and whether a 陷地 list is a grade or a 反背 / phase rule (B10D18) | HWF-12, B10D18 | HUMAN_REVIEW_NEEDED | NO | MARK_ONLY |
 | [SA-10](#sa-10) | Brightness conditions: 太陰 at 寅 (W2 internal dispute; Ming–Qing polarity) | HW31-A-11 | HUMAN_REVIEW_NEEDED | NO | MARK_ONLY |
-| [SA-11](#sa-11) | Brightness conditions: day/night birth and its precedence over the branch grade | HW3-C-11 | HUMAN_REVIEW_NEEDED | NO | REACHABLE_WITHOUT_CONDITION |
-| [SA-12](#sa-12) | Tứ Hóa 庚: Ming 四化訣 row vs Ming 卷五 lists | HWF-13, HW-01, HW31-B-03, R4 | HUMAN_REVIEW_NEEDED | NO | YES_IF_TABLE_CHANGED |
+| [SA-11](#sa-11) | Brightness conditions: day/night birth and its precedence over the branch grade | HW3-C-11 | HUMAN_REVIEW_NEEDED | NO | NO_BIRTH_TIME_OPERAND |
+| [SA-12](#sa-12) | Tứ Hóa 庚: Ming 四化訣 row vs Ming 卷五 lists | HWF-13, HW-01, HW31-B-03, R4 | HUMAN_REVIEW_NEEDED | NO | CONSUMERS_CHANGE_IF_TABLE_CHANGED |
 | [SA-13](#sa-13) | Tứ Hóa 辛: T1 text-layer 化權 cell | HW-09 | HUMAN_REVIEW_NEEDED | NO | NO_RUNTIME_CHANGE |
 | [SA-14](#sa-14) | Tứ Hóa 壬: 全書 天府化科 vs T1/iztro/runtime 左輔 | T07 (壬 half) | OWNER_DECISION_NEEDED | NO | YES |
 | [SA-15](#sa-15) | Source-specific exceptions that presuppose a Tứ Hóa cell no table provides | HW31-A-02(b), R5 | HUMAN_REVIEW_NEEDED | NO | NO |
@@ -24,7 +24,10 @@ Data: [ADJUDICATION_QUESTIONS.json](ADJUDICATION_QUESTIONS.json). One table per 
 | [SA-18](#sa-18) | Conditional specs blocked by unresolved operands: 殺 / 刑殺 / 羊殺 / 大耗 / 破耗 / 四殺 | HW31-A-08, HW3-A-06 (quantifier part) | HUMAN_REVIEW_NEEDED | NO | YES (runtime set differs) |
 | [SA-19](#sa-19) | Conditional specs blocked by unresolved operands: 遷移 modifier layers and the scope of 會 | HW31-A-09, R6 | HUMAN_REVIEW_NEEDED | NO | NOT_MODELLED |
 | [SA-20](#sa-20) | Conditional specs blocked by unresolved operands: combo_30 日月藏輝 (反背 list, 巨暗, 逢) | HW31-B-04, HW3-A-12, HW3-B-12 | OWNER_DECISION_NEEDED | NO | NEVER_FIRES |
-| [SA-21](#sa-21) | Conditional specs blocked by unresolved operands: 天空 / 空亡 identity | HW3-B-02, R2 | HUMAN_REVIEW_NEEDED | NO | OPERAND_DEPENDENT |
+| [SA-21](#sa-21) | Conditional specs blocked by unresolved operands: 天空 / 空亡 identity | HW3-B-02, HW3-B-09, R2 | HUMAN_REVIEW_NEEDED | NO | OPERAND_DEPENDENT |
+| [SA-22](#sa-22) | Source-specific exceptions: scope of the Thạch Trung Ẩn Ngọc base/advanced ("two-tier") claim | B1 R850734-002, B1 R850734-004, B1 R850734-020 | HUMAN_REVIEW_NEEDED | NO | YES (base and grade encoded) |
+| [SA-23](#sa-23) | Source-specific exceptions: Nhật Lệ Trung Thiên base/grade split and the stem conditions at 卷三 L380 | B1 R850734-013, B1 R850734-029 | HUMAN_REVIEW_NEEDED | NO | YES (no stem condition) |
+| [SA-24](#sa-24) | Source-specific exceptions: Thủy Trừng Quế Ngạc "needs only" scope and 卷三 L386 (stem and night-birth note) | B1 R850734-014, B1 R850734-030, B1 R850734-035 | HUMAN_REVIEW_NEEDED | NO | YES (no stem or birth-time condition) |
 
 ## SA-01
 
@@ -80,7 +83,7 @@ Data: [ADJUDICATION_QUESTIONS.json](ADJUDICATION_QUESTIONS.json). One table per 
 - Minimum human question: In 全書 clauses, is 閑宮 (i) only the W2:56-60 list cells, (ii) a not-strong grade distinct from 陷, (iii) the same as 陷, or (iv) layer-dependent; and at 貪狼辰, 七殺辰 and 紫微亥, does the list or the grade row govern a 閑-keyed clause?
 - Prerequisites: HWF-05.
 - Executable: NO. No definition of 閑 exists that a predicate could test; even reading (i) gives cells only for eight stars and nothing for verse uses of unlisted stars.
-- Formula reachability: NOT_MODELLED. formulaV1.mjs has no 閑 grade. Its only brightness gate is BRIGHT = M/V/Đ (formulaV1.mjs:8) read from starStatus.json (T1 profile) in combo_54 (hostAspect, :17-25, :1127-1145) and combo_59 (Tử Vi, :1204-1224). starStatus.json grades 紫微 子 B, 辰 V, 亥 B; 七殺 辰 H, 亥 V; 武曲 申 V. The legacy Tử Vi Hãm Địa rule (TV-24, legacy-stars.v1.json:42-43) is NOT_SERVED_BY_API.
+- Formula reachability: NOT_MODELLED. formulaV1.mjs has no 閑 grade. Its only brightness gate is BRIGHT = M/V/Đ (formulaV1.mjs:8) read from starStatus.json (T1 profile) in combo_34 (hostAspect, :773-776), combo_54 (hostAspect, :17-25, :1127-1145) and combo_59 (Tử Vi, :1204-1224). starStatus.json grades 紫微 子 B, 辰 V, 亥 B; 七殺 辰 H, 亥 V; 武曲 申 V. The legacy Tử Vi Hãm Địa rule (TV-24, legacy-stars.v1.json:42-43) is NOT_SERVED_BY_API.
 
 | Outcome | Would technically permit | Would not permit |
 | --- | --- | --- |
@@ -116,10 +119,10 @@ Data: [ADJUDICATION_QUESTIONS.json](ADJUDICATION_QUESTIONS.json). One table per 
 
 **Brightness conditions: may a clause from one profile be evaluated with another profile's grades?**
 
-- Existing IDs merged: HW31-C-12(b). Linked: HQ-08, HW-02, HW-10, HW31-A-10, CP-B1 (BRIGHTNESS_PROVENANCE), PROFILE_COMPATIBILITY knob "Brightness (14 majors)".
+- Existing IDs merged: HW31-C-12(b). Linked: HQ-08 (STRICT option), HW-02, HW-10, HW31-A-10, CP-B1 (BRIGHTNESS_PROVENANCE), PROFILE_COMPATIBILITY knob "Brightness (14 majors)".
 - Minimum human question: May a clause sourced to one profile be evaluated with brightness grades from another profile, and if so under which labelling or cell restriction?
 - Executable: NO. A policy question. No predicate is proposed.
-- Formula reachability: PARTLY. formulaV1 reads brightness only through BRIGHT = M/V/Đ (formulaV1.mjs:8) in combo_54 and combo_59, both defaultProfile tan-bien, so they are T1 clauses on a T1 table (consistent binding). starStatus.json marks are also shown in chart output (BRIGHTNESS_PROVENANCE §2, tuviRules.mjs:114-116). The legacy rules column (TD-15, TD-17, TV-23, TV-24) is NOT_SERVED_BY_API.
+- Formula reachability: PARTLY. formulaV1 reads brightness only through BRIGHT = M/V/Đ (formulaV1.mjs:8) in combo_34, combo_54 and combo_59, all defaultProfile tan-bien, so they are T1 clauses on a T1 table (consistent binding). starStatus.json marks are also shown in chart output (BRIGHTNESS_PROVENANCE §2, tuviRules.mjs:114-116). The legacy rules column (TD-15, TD-17, TV-23, TV-24) is NOT_SERVED_BY_API.
 
 | Outcome | Would technically permit | Would not permit |
 | --- | --- | --- |
@@ -197,10 +200,10 @@ Data: [ADJUDICATION_QUESTIONS.json](ADJUDICATION_QUESTIONS.json). One table per 
 
 **Brightness conditions: day/night birth and its precedence over the branch grade**
 
-- Existing IDs merged: HW3-C-11. Linked: TD-16, CIS-A-06, PS-A-07, PS-A-42, HWF-03.
+- Existing IDs merged: HW3-C-11. Linked: TD-16, CIS-A-06, PS-A-07, PS-A-42, HWF-03, SA-24.
 - Minimum human question: Which hours count as day and night birth for these clauses, and does the day/night condition replace, combine with, or stand apart from the branch grade?
 - Executable: NO. Birth-hour boundary undefined.
-- Formula reachability: REACHABLE_WITHOUT_CONDITION. formulaV1 combo_09 nguyet_lang_thien_mon (tan-bien, formulaV1.mjs:236-250) and combo_61 thuy_trung_que_ngac (classical, :1242-1256) test branch + 太陰 only; they fire for day births too, while the 全書 specs PS-A-07 and PS-A-42 carry birthTime NIGHT. The legacy "(ban ngày)" qualifier (TD-16) is NOT_SERVED_BY_API.
+- Formula reachability: NO_BIRTH_TIME_OPERAND. formulaV1 combo_09 nguyet_lang_thien_mon (tan-bien, formulaV1.mjs:235-250) and combo_61 thuy_trung_que_ngac (classical, :1241-1256) test branch + 太陰 only. The proposals PS-A-07 and PS-A-42 carry NIGHT from the 全書 notes (W1 一十四等訣; WS3:386); for PS-A-42 the scope of the WS3 note is open (SA-24), and WS1:40 itself has no night condition. The legacy "(ban ngày)" qualifier (TD-16) is NOT_SERVED_BY_API.
 
 | Outcome | Would technically permit | Would not permit |
 | --- | --- | --- |
@@ -217,7 +220,7 @@ Data: [ADJUDICATION_QUESTIONS.json](ADJUDICATION_QUESTIONS.json). One table per 
 - Minimum human question: If the print reads 同相 at f76L c10 and 天同庚 in the 戌 list, is 同相 a print variant of this edition rather than the table its 卷五 compiler used?
 - Prerequisites: HWF-13 reading.
 - Executable: NO. A table cell question. No table change is authorized; the default table is HW-10 and not asked.
-- Formula reachability: YES_IF_TABLE_CHANGED. tuHoaMap.json key "6" = Thái Dương, Vũ Khúc, Thái Âm, Thiên Đồng (= 陰同). formulaV1 combo_22 school variant hinh_ky_tuong_hoa_ky is marked unsupported because the table never assigns Hóa Kỵ to Thiên Tướng (formulaV1.mjs:529-538); under the Ming row it would become reachable for 庚 births. 化科 consumers combo_16, combo_18, combo_43 would move from 太陰 to 天同 for 庚.
+- Formula reachability: CONSUMERS_CHANGE_IF_TABLE_CHANGED. tuHoaMap.json key "6" = Thái Dương, Vũ Khúc, Thái Âm, Thiên Đồng (= 陰同). 化科 consumers combo_16, combo_18, combo_43 would move from 太陰 to 天同 for 庚 under a Ming row. combo_22 would not become reachable by a table change alone: its school-tuong-hoa-ky variant is marked unsupported (formulaV1.mjs:529-538), resolveRuntime returns evaluable false for unsupported variants (:1327-1334), and combo_22 has defaultProfile null (:520). Under a Ming row only the stated reason for unsupported would no longer hold.
 
 | Outcome | Would technically permit | Would not permit |
 | --- | --- | --- |
@@ -359,7 +362,7 @@ Data: [ADJUDICATION_QUESTIONS.json](ADJUDICATION_QUESTIONS.json). One table per 
 
 **Conditional specs blocked by unresolved operands: 天空 / 空亡 identity**
 
-- Existing IDs merged: HW3-B-02, R2. Linked: PROFILE_COMPATIBILITY knobs 9-12, CIS-A-17, PS-A-18, PS-A-39, SR-C-06, T08.
+- Existing IDs merged: HW3-B-02, HW3-B-09, R2. Linked: PROFILE_COMPATIBILITY knobs 9-12, CIS-A-17, PS-A-18, PS-A-39, SR-C-06, T08.
 - Minimum human question: For each 全書 clause naming 天空 or 空亡, which star or void does it denote?
 - Prerequisites: HW3-B-02.
 - Executable: NO. Operand identity per clause undefined.
@@ -370,6 +373,54 @@ Data: [ADJUDICATION_QUESTIONS.json](ADJUDICATION_QUESTIONS.json). One table per 
 | Hour star | Mapping 全書 天空 clauses to runtime Địa Không in specs. | Using Thiên Không for them. |
 | Year star | Mapping to Thiên Không, labelled iztro/T1 profile. | Calling it the 全書 operand. |
 | 空亡 per clause | Per-clause operand fields (Tuần / Triệt / 天空). | A global substitution. |
+
+## SA-22
+
+**Source-specific exceptions: scope of the Thạch Trung Ẩn Ngọc base/advanced ("two-tier") claim**
+
+- Existing IDs merged: B1 R850734-002, B1 R850734-004, B1 R850734-020. Linked: combo_15, SA-18, OD-1.
+- Minimum human question: Does the Thạch Trung base/advanced reading survive 卷一 L594, 卷二 L843 and 卷三 L495, and is the 卷二 condition an exclusion or a grade?
+- Executable: NO. A record-scope question. The 卷二 negative condition would also need the 殺 roster (SA-18), since the runtime SAT set has seven members.
+- Formula reachability: YES (base and grade encoded). combo_15 thach_trung_an_ngoc (toan-thu, ACTIVE, formulaV1.mjs:369-394): base 巨門 Mệnh 子/午; grade rule 子 only, absence of SAT (7 members) in tam phương, plus Hóa Lộc/Hóa Quyền/Lộc Tồn. No stem condition is encoded.
+
+| Outcome | Would technically permit | Would not permit |
+| --- | --- | --- |
+| Two-tier framing survives | Recording B1 occurrences -002/-004/-020 as context-checked with no scope change. | Rewriting the frozen record. |
+| Narrowed: L843 is an exclusion | An addendum noting a negative condition on the base form; a later spec would need the 殺 roster. | Changing combo_15 here. |
+| Narrowed: L843 is a grade | An addendum adding it to the grade tier. | Same. |
+| Layered | Scoping the record's claim to 卷一 and listing 卷二/卷三 as other layers. | Merging the layers. |
+| No decision | B1 entries stay CONTEXT_REVIEW_REQUIRED. | — |
+
+## SA-23
+
+**Source-specific exceptions: Nhật Lệ Trung Thiên base/grade split and the stem conditions at 卷三 L380**
+
+- Existing IDs merged: B1 R850734-013, B1 R850734-029. Linked: combo_55, SA-06.
+- Minimum human question: Should the stem-conditioned formulation at 卷三 L380 be part of the Nhật Lệ base/grade split, or recorded as a separate layer?
+- Executable: NO. Record-scope question; any stem-gated variant would be a new proposal.
+- Formula reachability: YES (no stem condition). combo_55 nhat_le_trung_thien (modern-108s, ACTIVE, formulaV1.mjs:1146-1161): 太陽 same palace, Mệnh 午; grade note says brightness and supporting stars are grade.
+
+| Outcome | Would technically permit | Would not permit |
+| --- | --- | --- |
+| Grade detail | Adding the stems to the record's grade tier in an addendum. | A stem gate on combo_55. |
+| Separate 卷三 condition | A separate 卷三-layer proposal with a stem condition. | Activating it. |
+| Out of scope | Recording the record as 卷一-scoped; B1 occurrences closed as context-checked. | — |
+
+## SA-24
+
+**Source-specific exceptions: Thủy Trừng Quế Ngạc "needs only" scope and 卷三 L386 (stem and night-birth note)**
+
+- Existing IDs merged: B1 R850734-014, B1 R850734-030, B1 R850734-035. Linked: SA-11, combo_61, PS-A-42, HW3-C-11.
+- Minimum human question: Is 卷三 L386 (stems and night-birth note) a condition of the formation, a grade note, or a separate formulation that the "needs only" records must mention?
+- Executable: NO. Scope of the note open; night boundary undefined (SA-11).
+- Formula reachability: YES (no stem or birth-time condition). combo_61 thuy_trung_que_ngac (classical, VARIANT, formulaV1.mjs:1241-1256): 太陰 same palace, Mệnh 子.
+
+| Outcome | Would technically permit | Would not permit |
+| --- | --- | --- |
+| "Needs only" holds (卷一-scoped) | Keeping the wording with an explicit 卷一 scope; PS-A-42 NIGHT stays tied to the 卷三 layer only. | Adding a night gate to combo_61. |
+| Third definition to mention | An addendum naming 卷三 L386 as a further definition. | Rewriting the frozen record. |
+| Condition of the formation | A proposal with stem and night conditions, executable only after SA-11. | Activation. |
+| Grade note | Recording stems/night as grade detail. | Treating them as required. |
 
 ## Conditional specs and their blockers
 

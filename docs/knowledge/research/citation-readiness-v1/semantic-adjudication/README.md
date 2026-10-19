@@ -6,18 +6,24 @@ Data: [ADJUDICATION_QUESTIONS.json](ADJUDICATION_QUESTIONS.json). Tables: [DECIS
 
 ## Result
 
-There are 21 adjudication records, SA-01 to SA-21.
+There are 24 adjudication records, SA-01 to SA-24 (round 2 added SA-22 to SA-24).
 
 - 5 need an owner or standard decision (`OWNER_DECISION_NEEDED`): SA-01, SA-03, SA-06, SA-14 and SA-20.
-- 16 need a domain or reading judgement (`HUMAN_REVIEW_NEEDED`).
-- 17 records restate or merge existing question IDs.
-- 4 records add a question where no ID asked it:
-  - SA-06: the cross-profile brightness binding rule. Every CIS spec assumes this rule but no ID asks for it.
-  - SA-14: semantic binding for 壬 化科.
-  - SA-16: precedence of the 巨門 辰戌 stem exception.
-  - SA-17: scope of the 貪狼 triad note.
-- The records reference 100 existing IDs. The `mergeMap` shows, for each one, which record it is merged into and which records link to it. No existing ID is merged into two records. HW3-A-06 is split by part: its 陷-scope part goes to SA-16 and its quantifier part to SA-18.
+- 19 need a domain or reading judgement (`HUMAN_REVIEW_NEEDED`).
+- **Novelty.**
+  - 20 records restate or merge existing IDs. This includes SA-22 to SA-24, which merge the CONTEXT_REVIEW_REQUIRED questions that B1 routed to B3.
+  - 2 are new: SA-14 (semantic binding for 壬 化科) and SA-17 (scope of the 貪狼 triad note).
+  - 2 are partially new:
+    - SA-06 (cross-profile brightness binding) merges HW31-C-12(b), and its STRICT option corresponds to HQ-08.
+    - SA-16 (巨門 辰戌) merges the 陷-scope part of HW3-A-06; only the stem-exception precedence is new.
+- **References.**
+  - The records reference **48 distinct existing question IDs**: earlier-queue IDs HWF-, HWSR-, HW31-, HW3-, HW-, HQ-, R<n> and OD-, with qualifiers such as "(a)" stripped. They are listed in `existingQuestionIds`.
+  - They also cite **8 B1 occurrence IDs**: R850734-002, -004, -013, -014, -020, -029, -030 and -035.
+  - The other 61 `mergeMap` keys are not counted as questions. They are this packet's own SA IDs, spec IDs, dispute and dossier IDs, and descriptive references.
+  - No existing ID is merged into two records. HW3-A-06 is split by part: its 陷-scope part goes to SA-16 and its quantifier part to SA-18.
 - All 26 conditional interpretation specs (CIS-A-01 to CIS-A-26) are inventoried with their blockers. 9 brightness- or operand-related predicate specs (PS-A-*) are linked.
+
+**Scheduling.** The Wave 3.1 queue (`knowledge-wave-3-1/integration/HUMAN_REVIEW_QUEUE.md:23`) schedules HW31-A-10 = HW31-B-06 = HW31-C-12 as one question. SA-04, SA-05 and SA-06 carry those IDs, so they must be scheduled together, with HWF-05 read first. SA-11 and SA-24 should also be scheduled together.
 
 | Priority topic | Records |
 | --- | --- |
@@ -26,18 +32,24 @@ There are 21 adjudication records, SA-01 to SA-21.
 | Brightness conditions | SA-06 (profile binding), SA-08 (天機), SA-09 (太陰 未 / 反背), SA-10 (太陰 寅), SA-11 (day/night) |
 | Tứ Hóa 庚 / 辛 / 壬 | SA-12, SA-13 and SA-14 |
 | Branch-specific interpretation vs brightness | SA-07 (天梁 申), SA-16 (巨門 辰戌) and SA-17 (貪狼 子午卯酉) |
-| Source-specific exceptions | SA-15 (clauses that presuppose a Tứ Hóa cell no table gives: F3, F6, F7) and SA-16 |
+| Source-specific exceptions | SA-15 (clauses that presuppose a Tứ Hóa cell no table gives: F3, F6, F7), SA-16, and B1's routed scope questions: SA-22 (Thạch Trung: 卷一 L594, 卷二 L843, 卷三 L495), SA-23 (Nhật Lệ: 卷三 L380) and SA-24 (Thủy Trừng "needs only": 卷三 L386; linked to SA-11 and combo_61) |
 | Conditional specs blocked by unresolved operands | SA-18 (殺 family), SA-19 (遷移 layers and the scope of 會), SA-20 (combo_30), SA-21 (天空 / 空亡), plus `conditionalSpecInventory` |
 
 ## Observations from the read-only runtime
 
 These are engineering observations, not findings about the sources.
 
-1. **Where formulaV1 reads brightness.** It reads brightness only through `BRIGHT` = M/V/Đ (formulaV1.mjs:8), in combo_54 and combo_59. Both are `tan-bien` profile, so they are T1 clauses evaluated on the T1 table (`starStatus.json`). No formula has a 閑 grade.
-2. **combo_09 and combo_61 have no birth-time condition.** They fire for day births too (formulaV1.mjs:235-250, :1241-1256). The 全書 specs PS-A-07 and PS-A-42 require a night birth (SA-11).
+1. **Where formulaV1 reads brightness.** It reads brightness only through `BRIGHT` = M/V/Đ (formulaV1.mjs:8), in three formulas: combo_34 (hostAspect, :773-776), combo_54 and combo_59. All three are `tan-bien` profile, so they are T1 clauses evaluated on the T1 table (`starStatus.json`). No formula has a 閑 grade.
+2. **combo_09 (tan-bien) and combo_61 (classical) have no birth-time operand** (formulaV1.mjs:235-250, :1241-1256). The proposals PS-A-07 and PS-A-42 carry NIGHT from the 全書 notes. PS-A-42 carries it from the WS3:386 note, and that note's scope is open (SA-24). WS1:40 itself has no night condition. The night condition is not treated as settled (SA-11).
 3. **combo_49 has no brightness gate** (formulaV1.mjs:1052-1071). The 全書 clause it parallels has an open 陷 scope (SA-16).
-4. **The runtime Tứ Hóa table.** `tuHoaMap.json` keys 6/7/8 (庚/辛/壬) hold the iztro rows. A Ming 庚 row would make the combo_22 school variant reachable. That variant is now marked `unsupported` because no table assigns Hóa Kỵ to Thiên Tướng (formulaV1.mjs:529-538). On 壬 charts, the 化科 consumers combo_16, 18 and 43 follow 左輔.
-5. **Nothing in the 閑 / 陷地 family reaches users today.**
+4. **The runtime Tứ Hóa table.** `tuHoaMap.json` keys 6/7/8 (庚/辛/壬) hold the iztro rows. On 壬 charts, the 化科 consumers combo_16, 18 and 43 follow 左輔, and a Ming 庚 row would move 庚 化科 to 天同. A Ming 庚 row would **not** by itself make combo_22 reachable:
+   - its school-tuong-hoa-ky variant is `unsupported` (formulaV1.mjs:529-538);
+   - `resolveRuntime` returns not evaluable for unsupported variants (:1327-1334);
+   - combo_22 has `defaultProfile` null (:520).
+
+   Only the stated reason for `unsupported` would stop holding.
+5. **combo_15, combo_55 and combo_61 encode none of the further in-book conditions that B1 found** (SA-22, SA-23, SA-24): the 卷二 L843 negative condition, and the 卷三 stem and night notes.
+6. **Nothing in the 閑 / 陷地 family reaches users today.**
    - The dependent CIS clauses are held.
    - combo_50 is `INTERNAL_ONLY` and adds no 陷 or 化忌.
    - combo_20 is `DISABLED`.
@@ -58,7 +70,7 @@ Established counts carried over in CONTRACT.md were not recomputed and are uncha
 - No git commands were run.
 - Files were written only to this directory and to the scratch directory `<scratch>/cr/B3/`.
 - No network access was used.
-- No other worker's output was read.
+- In round 1, no other worker's output was read. In round 2, at the Lead's instruction, B1's `repin-adjudication/ADJUDICATION.md` and `REPIN_ADJUDICATION.json` were read, for their CONTEXT_REVIEW_REQUIRED entries only.
 
 **Commands (Git Bash):**
 
@@ -66,7 +78,7 @@ Established counts carried over in CONTRACT.md were not recomputed and are uncha
 - `node -e` field extraction from the JSON inputs: CONFLICT_REASSESSMENT items, CIS specs, CONFLICT_DOSSIER T01/T06/T07/T09, PREDICATE_SPECIFICATIONS, LEGACY_MEANING_AUDIT statements, PROFILE_COMPATIBILITY knobs and the starStatus rows.
 - `grep -n` over formulaV1.mjs for `catalogIndex`, `BRIGHT`, `SAT` and row boundaries.
 - `tr -d '\r' | sha256sum` for the hashes.
-- `node <scratch>/cr/B3/build.mjs <this dir>` writes both data files. It reports these counts: 21 questions, 4 new, 5 owner, 16 human, 26 CIS, 9 PS and 100 referenced IDs.
+- `node <scratch>/cr/B3/build.mjs <this dir>` writes both data files. After round 2 it reports these counts: 24 questions, of which 2 are new and 2 partially new; 5 owner and 19 human; 26 CIS and 9 PS; 48 distinct existing question IDs and 8 B1 occurrence IDs. Round 2 was applied with `<scratch>/cr/B3/patch1.mjs`, and the round 1 builder is kept as `build.v1.mjs`.
 
 **Inputs (sha256).** Each hash is taken over the LF-normalized content. For the two files marked CRLF, the working-tree bytes hash differently because of core.autocrlf; the raw-byte hash is also given for those. `legacy-stars.v1.json` was not opened. Its statements are cited through LEGACY_MEANING_AUDIT.json.
 
@@ -98,6 +110,9 @@ Established counts carried over in CONTRACT.md were not recomputed and are uncha
 | knowledge-wave-2/TU_HOA_RESEARCH.md | 36b4a8e51e653b3a65198a34fda2e433b52ebbffab02bd5e627830bb45268488 | rows F3, F6 and F7 only |
 | full-knowledge-audit/HUMAN_EXPERT_REVIEW_QUEUE.md | 2f5dc2b1fe81fc841e1b7dcbab6e590e7ab41e36c5df03c094266f863c1ce124 | HQ IDs |
 | source-reproducibility-v1/HUMAN_VERIFICATION_REQUESTS.json | 7480fa01e7010c2a84fbb4e1255e5f492630554b79f2664b8f88894b741202e1 | HWSR-08 |
+| citation-readiness-v1/repin-adjudication/ADJUDICATION.md | 1583912d774dd7bbf2720b7b0a65fdd8e3c4e0f2d5890cf722d1e5583ebff72c | round 2, as read |
+| citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json | fcb956ef8438b1a2e1be207c9f2886ee15dd722354b09cce5dd251bd710cf410 | round 2, as read; CONTEXT_REVIEW_REQUIRED entries |
+| knowledge-wave-3/integration/HUMAN_REVIEW_QUEUE.md | 255801df3b046909b5a6603865d05c456066a8ae4b01ad8dbd3c749c9571ec58 | round 2; HW3-B-09 at :50 |
 | source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md | 71ae50394f57c41cbe774df2402b3d55b545f95e53ac56c486684e31d17df8c7 | HWF-09 status |
 | source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt | 82af8a3840e2b0dab93b8faff58ac9ce40afe64691bfdcf6887ca624dd1fe7f3 | line map only |
 | source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt | e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875 | line map only |
