@@ -1,0 +1,26 @@
+# Human review requests — Track C (HW31-C)
+
+Phase 2 revision. Priority 1 is the highest. Each request names its locator and the decision options. Nothing in this packet assumes an answer. Abbreviations: Q = Juan2 iztro transcription (`juan2-palace/foundational-single-star-packet/derived-juan2.txt`); QA = 諸星問答論 excerpts of the same pin (`knowledge-first-batch-9..12/qa-*-excerpt.txt`).
+
+| ID | Pri | Question | Reviewer | Locators | Options / effect |
+| --- | --- | --- | --- | --- | --- |
+| HW31-C-01 | 1 | May the `legacy_public_reference` channel keep serving, inside a user's chart, statements classified LEGACY_UNATTRIBUTED or INSUFFICIENT_EVIDENCE, and the TRAIT, RELATIVE and HEALTH kinds? | owner / policy | `backend/src/data/meanings/legacy-stars.v1.json:16-19`; LEGACY_MEANING_AUDIT.json `totals`, `publicVsPersonal` | (a) unchanged; (b) withhold some kinds or classes; (c) label them only. Nothing changes without a decision. |
+| HW31-C-02 | 3 | **Rewritten in Phase 2.** The Phase 1 premise was wrong: 解厄 is stated for 紫微 (QA ziwei:3, :5), 天府 (Q:237; QA phu:5) and 貪狼 (QA tham_lang:3, :5). The remaining question: for a star-level legacy statement such as "giải ách", which layer governs, the Q&A star-level statement or the Q prose, which limits it with sát branches (Q:137, :139)? | domain | audit TV-05, TV-06; rule R3 | Confirm rule R3 (any unconditional layer → SOURCE_SUPPORTED, other layers noted), or require the most restrictive layer. The second option would move TV-05, TD-04, TD-08, TD-09, TA-06, TA-08, DG-03 and VK-11 to WITH_CONDITIONS, and would align C with A's LEGACY_FLATTENS_CONDITIONS on menh:thai_duong and menh:thai_am. |
+| HW31-C-03 | 2 | Does 多學少精 / 與人寡合 (Q:292), with 疑是多非，進退兩難 (QA cu_mon:5), contradict "trí tuệ, phân tích nhạy bén" and "trí tuệ sâu sắc"? | domain / classical Chinese | audit CM-05, CM-09 | CONTRADICTED / INSUFFICIENT_EVIDENCE |
+| HW31-C-04 | 3 | Is Thất Sát "thuộc Kim" a school convention for 火金? QA that_sat:3 has 屬火、金 and 其威作金之靈. | domain / Vietnamese print | audit TS-01; Q:79, :349 | SCHOOL_SPECIFIC (with locator) / INSUFFICIENT_EVIDENCE |
+| HW31-C-05 | 3 | The prose 作事進退沈吟 (Q:349) and QA that_sat:5 守身命作事進退 stand against the female verse 作事果斷 (Q:361). Which governs "cương quyết"? | classical Chinese | audit TS-09 | per-layer classification |
+| HW31-C-06 | 2 | **Rewritten in Phase 2.** Confirm the uniform rules R1–R4. They removed every Phase 1 CONTRADICTED: TV-06 and TA-12 → WITH_CONDITIONS (R1); TD-15 → INSUFFICIENT_EVIDENCE (R2); TV-24 → human review. | standard owner | LEGACY_MEANING_AUDIT.json `phase2.classificationRules` | adopt / amend. Counts would be recomputed by the audit builder. |
+| HW31-C-07 | 2 | **Rewritten in Phase 2.** Page check of the Vietnamese star chapters (T1 and V1) for labels still unattributed after the Q&A layer: giải tai ách and y lý (Thiên Lương), Thanh Tinh, Đại Đào Hoa, the Thái Âm "con gái" and Thái Dương "con trai" family symbols. Also: are 天機 and 天梁 Q&A excerpts retrievable from the same pin? None are retained in the repository. Lộc khố / Kho khố are now answered by QA phu:5, :7. Cô tinh rests on A's AI-only W1 E:26 (寡宿). | Vietnamese print; classical Chinese for W1 E:26 | audit TG-04, TG-06, TG-09, TL-06, TA-04, TD-05b, VK-03; MAJOR_STAR_COMPARISON_MATRIX.json:454 | Each label found → SCHOOL_SPECIFIC or SOURCE_SUPPORTED with locator. Nothing is reclassified without the page. |
+| HW31-C-08 | 3 | Residual reading of 夾忌亦兇 (IZ3 L532). IZ3 L476 and Wave 3 NATAL_TEMPORAL_INTERACTION.md:64 read 夾忌 as 忌 inside the flanked palace; IZ3 L547 lists 夾忌 beside flanking pairs. Confirm the L476 reading. | classical Chinese | `juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:476, :532, :547`; EXAMPLE_PROPOSALS SR-C-06 B2 | confirm → B2 is aggravated; reject → B2 is UNDETERMINED |
+| HW31-C-09 | — | **Withdrawn in Phase 2.** The combo_57 c5 downgrade proposal was withdrawn because of the precedents in HW31-C-08. | — | SOURCE_REVIEW_DOSSIERS.json `SR-C-06.withdrawnProposals` | none |
+| HW31-C-10 | 1 | Name an independent designer, someone who is not Agent C, for criterion-9 designs of the five shortlisted candidates. They may use or replace EXAMPLE_PROPOSALS.json. Counts are reproducible with `example-builder.mjs --check`. | owner | SOURCE_REVIEW_DOSSIERS.md | Without one, c9 stays NOT_MET permanently. |
+| HW31-C-11 | 3 | Confirm that 安天府星訣 states the 紫微/天府 mirror (丑卯…同位在寅申). This corrects `evidence-integration/STRUCTURAL_PLACEMENT_VERIFICATION.md:12`. | classical Chinese | `fortune/modern-minor/review-context.txt:2463-2468` | confirm → the Lead records the correction (C edits no earlier packet) |
+| HW31-C-12 | 2 | Profile decision for the brightness `rules`. (a) Does the 全書 weak grade 閑宮 (Q:57 紫微在子辰亥為閑宮; B: W2:56–60) count as Tử Vi "Hãm Địa"? (b) Label the Thái Dương rules T1, or treat them as legacy-only? This connects to A's HW31-A-10 (what 陷 refers to). | domain lead / policy | audit TV-23, TV-24, TD-15, TD-17; BRIGHTNESS_SOURCE_MATRIX.md:124-126, :198-207 | (a) yes → TV-24 SCHOOL_SPECIFIC for the 全書; no → CONTRADICTED. (b) label / leave. |
+
+Dependencies on earlier requests (not duplicated):
+
+- TD-16 "(ban ngày)" → HW3-C-11 (day/night hours).
+- Tứ Hóa 壬 → HW-10 and HW-01.
+- The 天空 operand → HW3-B-02.
+- combo_41 天馬 operand → HW31-B-01/02.
+- 陷 referent → HW31-A-10.
