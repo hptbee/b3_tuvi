@@ -1,0 +1,3212 @@
+{
+  "packet": "citation-readiness-v1",
+  "agent": "B3",
+  "file": "semantic-adjudication/ADJUDICATION_QUESTIONS.json",
+  "contract": "docs/knowledge/research/citation-readiness-v1/CONTRACT.md",
+  "baseline": "origin/main 426a680 (PR #101 included)",
+  "rules": [
+    "No outcome is selected. Each decision table lists outcomes and what each would technically permit.",
+    "No condition is inferred from literary prose. Conditions are only those stated in a cited clause or note.",
+    "閑宮 and 陷 are never treated as equivalent here; equivalence appears only as one possible human answer (SA-04 iii).",
+    "No default profile is chosen. HQ-08, HW-02 (profile part) and HW-10 are not asked.",
+    "No proposal becomes an executable predicate. \"Structurally specifiable\" describes operands, not activation.",
+    "Every record links existing IDs (HWF-*, HW31-*, HW3-*, HW-*, HQ-*, R*). Where existing questions are the same they are merged into one record; new questions are flagged newQuestion true.",
+    "No T1, V1 or H1 passage is reproduced (locators only). Qing text is cited by locator; Chinese appears only as star names, branch names and single grade terms."
+  ],
+  "statusVocabulary": [
+    "EVIDENCE_AVAILABLE",
+    "HUMAN_REVIEW_NEEDED",
+    "OWNER_DECISION_NEEDED",
+    "RIGHTS_UNCERTAIN",
+    "ENGINEERING_READY",
+    "RELEASE_AUTHORIZED"
+  ],
+  "statuses": {
+    "ENGINEERING_READY": "NO",
+    "RELEASE_AUTHORIZED": "NO",
+    "SOURCE_VERIFIED": "not used",
+    "humanAnswer": "none recorded"
+  },
+  "locatorKey": {
+    "W2": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+    "IZ3": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+    "QA:duong / QA:am": "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt, qa-am-excerpt.txt",
+    "W1 letters (A, B, C, D, E, F, G, H, I, J, K)": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/ (Ming print NAJ 子060-0001, single-model AI transcription, not human-verified)",
+    "ws1-7913704.txt / ws2-1963110.txt": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ (committed bounded Qing excerpts; WS2 L80 = ws2 :25, WS2 L82 = ws2 :27, WS1:855 = ws1 :50, WS1:843 = ws1 :48)",
+    "WS1_WS3_other": "Wikisource 卷一 oldid 7913704 / 卷三 lines not in the v3 excerpts; cited by line only",
+    "T1": "Tân Biên text-layer line numbers (scratch PDF, hash-pinned); locators only, no text",
+    "runtime": {
+      "starStatus": "backend/src/data/starStatus.json",
+      "tuHoaMap": "backend/src/data/tuHoaMap.json",
+      "formula": "backend/src/data/formulaV1.mjs"
+    }
+  },
+  "counts": {
+    "questions": 21,
+    "newQuestions": 4,
+    "ownerDecisionNeeded": 5,
+    "humanReviewNeeded": 16,
+    "conditionalSpecsInventoried": 26,
+    "conditionalSpecsWithAnyBlockerOrOpenOperand": 26,
+    "predicateSpecsLinked": 9,
+    "existingIdsReferenced": 100
+  },
+  "questions": [
+    {
+      "questionId": "SA-01",
+      "topic": "R10: whole-entry vs attribute-level support",
+      "existingIds": [
+        "HWF-01",
+        "HWSR-08",
+        "HW31-C-06",
+        "R10"
+      ],
+      "relatedIds": [
+        "HW31-C-02",
+        "R9",
+        "CR-01",
+        "HW31-C-01"
+      ],
+      "mergeNote": "HWF-01, HWSR-08 and the unit part of HW31-C-06 ask the same thing (unit of judgement). HW31-C-02 asks a neighbouring rule (most restrictive layer vs R3) and is linked, not merged.",
+      "newQuestion": false,
+      "kind": "STANDARD_OWNER",
+      "status": "OWNER_DECISION_NEEDED",
+      "exactIssue": "Track C classes TD-08 and TD-09 (legacy-stars.v1.json:68, Thái Dương Mệnh) and TA-07 and TA-08 (:91, Thái Âm Mệnh) SOURCE_SUPPORTED per attribute under rule R3. Track A classes both entries LEGACY_FLATTENS_CONDITIONS because each entry omits the 陷/brightness branch carried in the same source passage. The texts are not in dispute; the unit of judgement is.",
+      "positions": [
+        {
+          "id": "A",
+          "label": "Judge the palace entry (LEGACY_FLATTENS_CONDITIONS)",
+          "heldBy": "Track A (major-stars)",
+          "evidenceFor": [
+            "W2:164 (陷 branch in the same passage as the 太陽 trait)",
+            "W2:254 (陷 branch in the same line as the 太陰 trait)",
+            "QA:duong:13-15 (brightness-conditioned temperament statements)",
+            "MAJOR_STAR_COMPARISON_MATRIX.json:41 (menh:thai_duong), :268 (menh:thai_am)"
+          ],
+          "evidenceAgainst": [
+            "CR-01: none of the four disputed words is itself stated under a 陷 condition in any in-repo source read",
+            "The omitted branches are outcome clauses, except QA:duong:13-15, which does not touch the four attributes"
+          ]
+        },
+        {
+          "id": "C",
+          "label": "Judge each attribute (SOURCE_SUPPORTED under R3)",
+          "heldBy": "Track C (source-review)",
+          "evidenceFor": [
+            "QA:duong:7 (TD-08; only condition is the 身命 seat)",
+            "QA:duong:5 (TD-09; unconditioned)",
+            "W2:254 and QA:am:3 (TA-08; unconditioned in their clause)",
+            "LEGACY_MEANING_AUDIT.json phase2.classificationRules.R3"
+          ],
+          "evidenceAgainst": [
+            "TA-07: cited W2:74 does not state the attribute (CR-01; see SA-03)",
+            "TD-08: clause scope of W2:164 is open (SA-02)",
+            "TD-09: the lexical mapping is researcher inference (audit literalSubstring false)",
+            "R3 is unratified (HW31-C-06; R9 NEEDS_HUMAN_RATIFICATION)"
+          ]
+        },
+        {
+          "id": "P",
+          "label": "Record both side by side: attribute class plus entry flag ENTRY_OMITS_ADVERSE_BRANCH",
+          "heldBy": "Proposal only (source-reproducibility-v1/R10_REEXAMINATION.json:44; HWF-01 option c)",
+          "evidenceFor": [
+            "CR-01 assessment: both positions are correct at their own unit for TD-08, TD-09, TA-08"
+          ],
+          "evidenceAgainst": [
+            "Not ratified; adds a schema field the audit builder does not have"
+          ]
+        }
+      ],
+      "sourceProfile": "Qing family only, one iztro pin (W2 = derived-juan2.txt; QA:duong, QA:am excerpts). Agreement among them is not corroboration. T1 rows on these cells are context only (CR-06 matrix row 1).",
+      "chartContext": "Mệnh hosts 太陽 or 太陰. The omitted branches are keyed on brightness (太陽 陷 set; 太陰 陷 at 卯辰巳 in W2:254/256) and, for 太陽, on day/night birth (SA-11).",
+      "ruleExecutable": {
+        "value": "NO",
+        "why": "A classification-standard question, not a predicate. Even an entry flag would need a brightness profile (SA-06) and a day/night definition (SA-11) before any chart-level use."
+      },
+      "formulaReachable": {
+        "value": "NOT_A_FORMULA",
+        "evidence": "The two entries are SERVED_BY_API (LEGACY_MEANING_AUDIT.json apiExposure for TD-08/TD-09/TA-07/TA-08) on every chart with that star in Mệnh, independent of brightness. formulaV1.mjs has no rule over these entries."
+      },
+      "missingOperandsOrDefinitions": [
+        "A ratified unit of judgement",
+        "Ratified class rules R1-R4 (HW31-C-06)",
+        "Clause scope at W2:164 (SA-02)",
+        "Locator policy for lexical identities (SA-03)"
+      ],
+      "userVisibleImpact": "A user whose 太陽 or 太陰 Mệnh sits at an adverse branch under any profile reads only the favourable entry text. The class label does not change what is served; serving is HW31-C-01.",
+      "minimumHumanQuestion": "Is the unit of legacy-meaning classification the single attribute, the whole palace entry, or both recorded side by side?",
+      "prerequisites": [],
+      "decisionTable": [
+        {
+          "outcome": "(a) Attribute only",
+          "permits": "Keeping TD-08, TD-09 and TA-08 SOURCE_SUPPORTED (TA-07 still subject to SA-03); recording R10 as answered at attribute level.",
+          "doesNotPermit": "Any edit of legacy-stars.v1.json or change to what the API serves."
+        },
+        {
+          "outcome": "(b) Entry only",
+          "permits": "Reclassing the two entries (:68, :91) as flattening conditions and recomputing audit totals with the audit builder.",
+          "doesNotPermit": "Withholding or rewriting served text (HW31-C-01 governs that)."
+        },
+        {
+          "outcome": "(c) Both side by side",
+          "permits": "Adding an entry-level flag ENTRY_OMITS_ADVERSE_BRANCH to the audit schema while attribute classes stay; R10 closes as two labels.",
+          "doesNotPermit": "Using the flag as a runtime predicate; the flag records an omission, not a chart condition."
+        },
+        {
+          "outcome": "(d) No decision",
+          "permits": "Nothing; R10 stays OPEN and both labels stay in their tracks.",
+          "doesNotPermit": "Reporting \"0 contradicted\" or SOURCE_SUPPORTED as settled."
+        }
+      ],
+      "statuses": {
+        "status": "OWNER_DECISION_NEEDED",
+        "ENGINEERING_READY": "NO",
+        "RELEASE_AUTHORIZED": "NO"
+      },
+      "decisionTableRef": "DECISION_TABLES.md#sa-01"
+    },
+    {
+      "questionId": "SA-02",
+      "topic": "R10 sub-question: clause scope of the 太陽 trait in W2:164",
+      "existingIds": [
+        "HWF-03"
+      ],
+      "relatedIds": [
+        "TD-08",
+        "SA-01"
+      ],
+      "newQuestion": false,
+      "kind": "DOMAIN_READING",
+      "status": "HUMAN_REVIEW_NEEDED",
+      "exactIssue": "W2:164 opens with a 入廟 description, inserts a day/night parenthetical, then gives the trait words cited for TD-08. Whether the trait falls inside the 入廟 scope decides whether the W2 layer conditions TD-08.",
+      "positions": [
+        {
+          "id": "IN_SCOPE",
+          "label": "Trait is part of the 入廟 description",
+          "evidenceFor": [
+            "W2:164 sentence order (CR-01 position C evidenceAgainst)"
+          ],
+          "evidenceAgainst": [
+            "QA:duong:7 states the trait without 入廟"
+          ]
+        },
+        {
+          "id": "GENERAL",
+          "label": "Trait is a general description of the star",
+          "evidenceFor": [
+            "QA:duong:7 (verse layer states it unconditioned)"
+          ],
+          "evidenceAgainst": [
+            "No in-repo commentary reads W2:164 this way"
+          ]
+        }
+      ],
+      "sourceProfile": "Qing W2 and QA:duong, one iztro pin.",
+      "chartContext": "太陽 in Mệnh; brightness and day/night as in SA-01.",
+      "ruleExecutable": {
+        "value": "NO",
+        "why": "Reading question."
+      },
+      "formulaReachable": {
+        "value": "NOT_A_FORMULA",
+        "evidence": "Affects only the TD-08 class."
+      },
+      "missingOperandsOrDefinitions": [],
+      "userVisibleImpact": "None directly; changes the support basis of one served attribute.",
+      "minimumHumanQuestion": "In W2:164, is the trait clause within the scope of 太陽入廟?",
+      "prerequisites": [],
+      "decisionTable": [
+        {
+          "outcome": "In scope",
+          "permits": "Recording W2:164 as a 入廟-conditioned layer; under R3 TD-08 stays SOURCE_SUPPORTED via QA:duong:7; under the HW31-C-02 most-restrictive rule it becomes WITH_CONDITIONS.",
+          "doesNotPermit": "Treating QA:duong:7 as conditioned."
+        },
+        {
+          "outcome": "General description",
+          "permits": "Citing W2:164 as a second unconditioned layer for TD-08.",
+          "doesNotPermit": "Changing the entry-level finding of SA-01 (the 陷 branch is still omitted)."
+        },
+        {
+          "outcome": "Undeterminable",
+          "permits": "Citing only QA:duong:7 for TD-08.",
+          "doesNotPermit": "Citing W2:164 as unconditioned support."
+        }
+      ],
+      "statuses": {
+        "status": "HUMAN_REVIEW_NEEDED",
+        "ENGINEERING_READY": "NO",
+        "RELEASE_AUTHORIZED": "NO"
+      },
+      "decisionTableRef": "DECISION_TABLES.md#sa-02"
+    },
+    {
+      "questionId": "SA-03",
+      "topic": "R10 sub-question: TA-07 lexical identity without a stating locator",
+      "existingIds": [
+        "HWF-02"
+      ],
+      "relatedIds": [
+        "TA-07",
+        "R10"
+      ],
+      "newQuestion": false,
+      "kind": "STANDARD_OWNER",
+      "status": "OWNER_DECISION_NEEDED",
+      "exactIssue": "TA-07 (\"Thái Âm là mặt trăng\") cites W2:74, which does not state it. No in-repo locator states 太陰 = moon verbatim; QA:am:3 and the short name 月 (W2:265; Ming chart key, w1_juan3_K.txt) only imply it.",
+      "positions": [
+        {
+          "id": "REPLACE_LOCATOR",
+          "label": "Keep SOURCE_SUPPORTED with an implying locator",
+          "evidenceFor": [
+            "QA:am:3",
+            "W2:265",
+            "w1_juan3_K.txt chart key (AI)"
+          ],
+          "evidenceAgainst": [
+            "QA:am:3 calls 太陰 the essence of water, not of the moon (CR-01 NO-09)"
+          ]
+        },
+        {
+          "id": "CONVENTION",
+          "label": "Lexical convention needing no source locator",
+          "evidenceFor": [
+            "Content kind STAR_SYMBOLISM"
+          ],
+          "evidenceAgainst": [
+            "Audit rules require a locator for SOURCE_SUPPORTED"
+          ]
+        },
+        {
+          "id": "RECLASS",
+          "label": "Reclass until a stating locator is cited",
+          "evidenceFor": [
+            "V1 finding locatorSupportsAttribute false"
+          ],
+          "evidenceAgainst": [
+            "The identity is uncontroversial in the tradition (researcher observation, not evidence)"
+          ]
+        }
+      ],
+      "sourceProfile": "Qing W2 and QA:am; Ming chart (AI).",
+      "chartContext": "Any chart with 太陰 in Mệnh.",
+      "ruleExecutable": {
+        "value": "NO",
+        "why": "Locator policy question."
+      },
+      "formulaReachable": {
+        "value": "NOT_A_FORMULA",
+        "evidence": "TA-07 is SERVED_BY_API."
+      },
+      "missingOperandsOrDefinitions": [
+        "A locator policy for lexical identities"
+      ],
+      "userVisibleImpact": "None on text; changes the support class of one served label.",
+      "minimumHumanQuestion": "May a lexical identity stay SOURCE_SUPPORTED with a locator that implies but does not state it?",
+      "prerequisites": [],
+      "decisionTable": [
+        {
+          "outcome": "Yes, with a replacement locator",
+          "permits": "Replacing W2:74 with QA:am:3 or W2:265 in a new record (frozen records are not edited).",
+          "doesNotPermit": "Claiming the replacement states the identity verbatim."
+        },
+        {
+          "outcome": "Convention class",
+          "permits": "A lexical-convention label with no source locator.",
+          "doesNotPermit": "SOURCE_SUPPORTED wording."
+        },
+        {
+          "outcome": "No",
+          "permits": "Reclassing TA-07 to INSUFFICIENT_EVIDENCE in a new audit run.",
+          "doesNotPermit": "Changing served text."
+        }
+      ],
+      "statuses": {
+        "status": "OWNER_DECISION_NEEDED",
+        "ENGINEERING_READY": "NO",
+        "RELEASE_AUTHORIZED": "NO"
+      },
+      "decisionTableRef": "DECISION_TABLES.md#sa-03"
+    },
+    {
+      "questionId": "SA-04",
+      "topic": "陷 vs 閑宮: what 閑宮 / 落閑 means in 全書 clauses",
+      "existingIds": [
+        "HWF-04",
+        "HW31-C-12(a)",
+        "R1"
+      ],
+      "relatedIds": [
+        "HWF-05",
+        "HW31-A-10",
+        "HW31-B-06",
+        "HW3-B-12",
+        "CR-02",
+        "TV-24"
+      ],
+      "mergeNote": "HW31-C-12(a) (does 閑宮 count as Tử Vi Hãm Địa) is HWF-04 applied to 紫微; merged. HWF-05 is the paleographic prerequisite and stays separate. The 陷地 referent of specific verses is SA-05.",
+      "newQuestion": false,
+      "kind": "DOMAIN_READING",
+      "status": "HUMAN_REVIEW_NEEDED",
+      "exactIssue": "W2:56-60 lists 15 star × branch cells as 閑 for eight stars. 閑宮 also occurs in verses for stars not on the list. The research may not treat 閑 as 陷. A human must say what 閑 denotes and which source governs at three cells where the list contradicts the W2 grade rows.",
+      "positions": [
+        {
+          "id": "I1",
+          "label": "閑 is an adverse grade usable as a referent of 陷-keyed clauses",
+          "evidenceFor": [
+            "W2:53-60 placement beside the 弱強 rule; Ming K:30 heading (AI)",
+            "Every 落閑宮 verse is adverse (W2:156, :211, :228, :342, :359, :459, :491)",
+            "Collocations W2:229, W2:552 pair 落陷 with 閑宮",
+            "Shared outcomes: 武曲 (W2:183 vs WS1:590, Wikisource 卷一 oldid 7913704, not in the v3 excerpts; G:103 AI), 貪狼 (A:110, B:106 AI)",
+            "IZ3:158 (= Ming I:175 AI) calls 擎羊 卯酉 閑宮 where W2:455 grades 陷",
+            "T1 gloss at T1:2310 (modern, dependent)"
+          ],
+          "evidenceAgainst": [
+            "CR-02 count: 0 of 15 list cells graded 陷 in W2 (6 得地, 3 和平, 2 入廟, 1 旺地, 3 ungraded)",
+            "Ming chart K:187-201 (AI): 0 落陷, 7 平和 among the 15 cells",
+            "G:104 (AI) glosses 武曲閑宮 as 巳亥, not the list cell 申",
+            "No 全書 witness read glosses 閑 as 陷"
+          ]
+        },
+        {
+          "id": "I2",
+          "label": "閑 is a separate not-strong category, distinct from 陷",
+          "evidenceFor": [
+            "The two counts above",
+            "G:104 pairs a 和平 referent (武曲 閑) with a 陷 referent (貪狼 陷) in one couplet",
+            "W2:229 reads as two conditions"
+          ],
+          "evidenceAgainst": [
+            "IZ3:158 / W2:455",
+            "Shared outcomes",
+            "2 入廟 and 1 旺地 list cells are not idle under any reading"
+          ]
+        },
+        {
+          "id": "I3",
+          "label": "List and verse term are different layers; no single referent",
+          "evidenceFor": [
+            "Verse use for unlisted stars (天同, 廉貞, 擎羊, 火鈴, 忌星)",
+            "G:104 departs from the list",
+            "List vs grade rows at 3 cells"
+          ],
+          "evidenceAgainst": [
+            "The list sits in the grading block in both editions"
+          ]
+        }
+      ],
+      "conflictCells": [
+        "貪狼 辰: list 閑 vs W2:277 入廟",
+        "七殺 辰: list 閑 vs W2:352 入廟 (and W2:349 calls 辰 陷地)",
+        "紫微 亥: list 閑 vs W2:132 旺地"
+      ],
+      "sourceProfile": "Qing family (W2, IZ3, WS1) one family; Ming list tail K:103-105, Ming chart, G, A/B, I are one print read by one AI model family; T1 modern and possibly dependent. The Ming list head (冊1 f81L) is untranscribed.",
+      "chartContext": "Cells: 紫微 子辰亥, 貪狼 寅辰, 天相 辰戌, 七殺 辰亥, 天梁 巳酉, 天機 巳, 破軍 巳申, 武曲 申. Verse uses for unlisted stars have no cell list.",
+      "ruleExecutable": {
+        "value": "NO",
+        "why": "No definition of 閑 exists that a predicate could test; even reading (i) gives cells only for eight stars and nothing for verse uses of unlisted stars."
+      },
+      "formulaReachable": {
+        "value": "NOT_MODELLED",
+        "evidence": "formulaV1.mjs has no 閑 grade. Its only brightness gate is BRIGHT = M/V/Đ (formulaV1.mjs:8) read from starStatus.json (T1 profile) in combo_54 (hostAspect, :17-25, :1127-1145) and combo_59 (Tử Vi, :1204-1224). starStatus.json grades 紫微 子 B, 辰 V, 亥 B; 七殺 辰 H, 亥 V; 武曲 申 V. The legacy Tử Vi Hãm Địa rule (TV-24, legacy-stars.v1.json:42-43) is NOT_SERVED_BY_API."
+      },
+      "missingOperandsOrDefinitions": [
+        "A definition of 閑 / 閑宮 / 落閑",
+        "Human reading of the Ming frames (HWF-05), including the untranscribed list head",
+        "A rule for the three conflict cells"
+      ],
+      "userVisibleImpact": "None today: dependent clauses are held and the legacy rule is not served. The answer decides whether 七殺/武曲 陷地 verses and the Tử Vi Hãm Địa rule have any 全書 referent.",
+      "minimumHumanQuestion": "In 全書 clauses, is 閑宮 (i) only the W2:56-60 list cells, (ii) a not-strong grade distinct from 陷, (iii) the same as 陷, or (iv) layer-dependent; and at 貪狼辰, 七殺辰 and 紫微亥, does the list or the grade row govern a 閑-keyed clause?",
+      "prerequisites": [
+        "HWF-05"
+      ],
+      "decisionTable": [
+        {
+          "outcome": "(i) List cells only",
+          "permits": "A 閑 label on the 15 list cells for the eight list stars, as its own label (not 陷). Verse 閑宮 for unlisted stars stays undefined. TV-24 still needs a separate yes/no on whether this label counts as Hãm Địa.",
+          "doesNotPermit": "Satisfying a 陷-keyed clause with a 閑 cell."
+        },
+        {
+          "outcome": "(ii) Distinct not-strong grade",
+          "permits": "A distinct grade token 閑 in a 全書 profile, usable only by clauses that name 閑. TV-24 maps to CONTRADICTED under the HW31-C-12 option list.",
+          "doesNotPermit": "Using 閑 cells as 陷 referents (SA-05 options b would be closed)."
+        },
+        {
+          "outcome": "(iii) Same as 陷",
+          "permits": "閑 cells satisfying 陷-keyed clauses inside a 全書 profile only; 七殺 辰亥 and 武曲 申 become candidate referents for SA-05; TV-24 maps to SCHOOL_SPECIFIC. Requires the conflict-cell sub-decision.",
+          "doesNotPermit": "Evaluating with T1 grades (SA-06) or treating the equivalence as source-stated."
+        },
+        {
+          "outcome": "(iv) Layer-dependent",
+          "permits": "Per-layer definitions; each clause would carry a layer tag before any spec.",
+          "doesNotPermit": "A single global 閑 predicate."
+        },
+        {
+          "outcome": "Conflict cells: list governs",
+          "permits": "閑 at 貪狼辰, 七殺辰, 紫微亥 for 閑-keyed clauses.",
+          "doesNotPermit": "Changing the W2 grade rows."
+        },
+        {
+          "outcome": "Conflict cells: grade row governs",
+          "permits": "Excluding those three cells from any 閑 set.",
+          "doesNotPermit": "Dropping them from the list record."
+        },
+        {
+          "outcome": "No decision",
+          "permits": "Held clauses stay held (CIS-A-01, 03, 15, 22).",
+          "doesNotPermit": "Any 閑- or 陷-keyed predicate for these stars."
+        }
+      ],
+      "statuses": {
+        "status": "HUMAN_REVIEW_NEEDED",
+        "ENGINEERING_READY": "NO",
+        "RELEASE_AUTHORIZED": "NO"
+      },
+      "decisionTableRef": "DECISION_TABLES.md#sa-04"
+    },
+    {
+      "questionId": "SA-05",
+      "topic": "陷地 referent where the 全書 grade rows have no 陷 (七殺, 武曲, 廉殺 seat)",
+      "existingIds": [
+        "HWF-06",
+        "HW31-A-10",
+        "HW31-B-06"
+      ],
+      "relatedIds": [
+        "HW3-A-02",
+        "R1",
+        "T06",
+        "SA-04",
+        "HW31-A-07"
+      ],
+      "mergeNote": "HWF-06 restates HW31-A-10. HW31-B-06 asks the same referent question for the combo_20/50 note; the integration queue already schedules them as one decision. HW3-A-02 option (c) depends on the outcome and is linked.",
+      "newQuestion": false,
+      "kind": "DOMAIN_READING",
+      "status": "HUMAN_REVIEW_NEEDED",
+      "exactIssue": "Clauses keyed on 陷地 exist for 七殺 (W2:358, W2:349, W2:803) and 武曲 (W2:183, W2:742), and the 路上埋屍 note (WS3:515; W1 E:100 AI) adds 陷地 as an aggravator at the 廉貞+七殺 seat. The grade rows read give no 陷 for 七殺 or 武曲 (WS3:511, WS3:437; W2:350-355, :187), and 廉殺 meet only at 丑未, where every table read is non-陷 (T06).",
+      "positions": [
+        {
+          "id": "a",
+          "label": "Grade rows (no 陷): clauses inert",
+          "evidenceFor": [
+            "WS3:511, WS3:437, W2:350-355, W2:187"
+          ],
+          "evidenceAgainst": [
+            "The verses exist in both editions; inert reading leaves them meaningless"
+          ]
+        },
+        {
+          "id": "b",
+          "label": "W2 閑 list (七殺 辰亥, 武曲 申)",
+          "evidenceFor": [
+            "W2:58, W2:60",
+            "Outcome parallels (CR-02 NO-04)"
+          ],
+          "evidenceAgainst": [
+            "Depends on SA-04 = (iii)",
+            "七殺 辰 is also 入廟 (W2:352)"
+          ]
+        },
+        {
+          "id": "c",
+          "label": "A non-branch clause sense (HW31-A-10 option c)",
+          "evidenceFor": [
+            "WS1:342, IZ3:99, W2:349 generic uses (HW31-A-10)"
+          ],
+          "evidenceAgainst": [
+            "No branch set; not testable"
+          ]
+        },
+        {
+          "id": "d",
+          "label": "T1 hãm (七殺 卯酉辰戌, 武曲 巳亥)",
+          "evidenceFor": [
+            "T1 L3492; T1 L2259, L2312 (locators only)"
+          ],
+          "evidenceAgainst": [
+            "Cross-profile evaluation is excluded unless approved (SA-06)",
+            "T1 verse line L2311 differs from its gloss (t1-batch-1 row 5)"
+          ]
+        },
+        {
+          "id": "e",
+          "label": "Ming commentary placement for 武曲 at 巳亥",
+          "evidenceFor": [
+            "G:104 (AI)"
+          ],
+          "evidenceAgainst": [
+            "AI-only until HWF-05; 武曲 only"
+          ]
+        }
+      ],
+      "combo2050Options": [
+        "(a) the seat grade of 廉/殺: structurally inert (T06)",
+        "(b) another star or palace, e.g. the 遷移 clause",
+        "(c) a generic phrase"
+      ],
+      "sourceProfile": "Qing W2/WS3/IZ3/WS1 one family; Ming AI; T1 modern, possibly dependent on a commented 全書.",
+      "chartContext": "七殺 or 武曲 in Mệnh, 官祿 or 福德 (cells menh:that_sat, menh:vu_khuc, quan_loc:vu_khuc, phuc_duc:that_sat); 廉貞+七殺 in Mệnh at 丑/未 for combo_20/50.",
+      "ruleExecutable": {
+        "value": "NO",
+        "why": "No referent is defined. Under (a) or (c) there is nothing to test; under (b), (d) or (e) a branch set exists but needs SA-04 or SA-06 first."
+      },
+      "formulaReachable": {
+        "value": "NOT_REACHABLE_IN_RUNTIME",
+        "evidence": "CIS-A-01, 03, 15 and 22 hold these clauses (runtimeAuthorization NONE). formulaV1 combo_50 lo_bang_mai_thi is INTERNAL_ONLY, publicEligible false, same-palace only, and adds no 化忌 or 陷 (formulaV1.mjs:1072-1089). combo_20 hung_tu_trieu_vien is DISABLED (:480-490). Under the runtime T1 table starStatus.json gives 七殺 H at 卯辰酉戌 and 武曲 H at 巳亥, so a T1-graded evaluation would be reachable, but these are 全書 clauses."
+      },
+      "missingOperandsOrDefinitions": [
+        "A referent for 陷地 per clause",
+        "SA-04 outcome",
+        "HWF-05 reading",
+        "For combo_20/50 (b): the named star or palace"
+      ],
+      "userVisibleImpact": "None today (held). If a referent is chosen, it decides adverse readings for 七殺/武曲 in Mệnh, 官祿 and 福德, and whether 路上埋屍 is aggravated at 丑未 by anything other than 化忌.",
+      "minimumHumanQuestion": "For the 七殺 and 武曲 陷地 verses and the 路上埋屍 note, which referent of 陷地 applies: grade rows, the 閑 list, a non-branch clause sense, T1 hãm, or the Ming 巳亥 gloss (武曲 only)?",
+      "prerequisites": [
+        "SA-04",
+        "HWF-05"
+      ],
+      "decisionTable": [
+        {
+          "outcome": "(a) Grade rows",
+          "permits": "Recording these clauses as structurally unreachable in a 全書 profile.",
+          "doesNotPermit": "Any adverse reading from them."
+        },
+        {
+          "outcome": "(b) 閑 list",
+          "permits": "Referents 七殺 辰亥 and 武曲 申, only if SA-04 permits 閑 to satisfy 陷-keyed clauses, and subject to the 七殺 辰 conflict cell.",
+          "doesNotPermit": "Extending the list to unlisted stars."
+        },
+        {
+          "outcome": "(c) Clause sense",
+          "permits": "Keeping the text as historical, non-executable.",
+          "doesNotPermit": "A branch predicate."
+        },
+        {
+          "outcome": "(d) T1 hãm",
+          "permits": "Cross-profile evaluation only if SA-06 allows it, labelled as T1-graded: 七殺 卯辰酉戌, 武曲 巳亥.",
+          "doesNotPermit": "Calling the result a 全書 reading."
+        },
+        {
+          "outcome": "(e) Ming gloss 巳亥 (武曲)",
+          "permits": "A 武曲-only referent, AI-only until HWF-05 is read.",
+          "doesNotPermit": "Applying it to 七殺."
+        },
+        {
+          "outcome": "combo_20/50 (a) or (c)",
+          "permits": "Treating the aggravator as 化忌 only (丙 years for 廉貞), which favours HW3-A-02 (c).",
+          "doesNotPermit": "An unconditional adverse 路上埋屍 reading at 未."
+        },
+        {
+          "outcome": "combo_20/50 (b)",
+          "permits": "Nothing until the other star or palace is named.",
+          "doesNotPermit": "Guessing the operand."
+        }
+      ],
+      "statuses": {
+        "status": "HUMAN_REVIEW_NEEDED",
+        "ENGINEERING_READY": "NO",
+        "RELEASE_AUTHORIZED": "NO"
+      },
+      "decisionTableRef": "DECISION_TABLES.md#sa-05"
+    },
+    {
+      "questionId": "SA-06",
+      "topic": "Brightness conditions: may a clause from one profile be evaluated with another profile's grades?",
+      "existingIds": [
+        "HW31-C-12(b)"
+      ],
+      "relatedIds": [
+        "HQ-08",
+        "HW-02",
+        "HW-10",
+        "HW31-A-10",
+        "CP-B1 (BRIGHTNESS_PROVENANCE)",
+        "PROFILE_COMPATIBILITY knob \"Brightness (14 majors)\""
+      ],
+      "mergeNote": "This is not the default-profile question (HQ-08, HW-10), which is deliberately not asked. Every CIS spec carries the exclusion \"never evaluate a 全書 clause with T1 grades, or merge W2 and WS3, unless a rule is approved (HW31-A-10)\"; no question ID asks for that rule on its own. HW31-C-12(b) (label the legacy Thái Dương rules T1 or legacy-only) is the same binding question applied to the legacy rules column and is merged.",
+      "newQuestion": true,
+      "kind": "STANDARD_OWNER",
+      "status": "OWNER_DECISION_NEEDED",
+      "exactIssue": "The runtime brightness table equals T1 §3 in 168 of 168 major-star cells (BRIGHTNESS_PROVENANCE §1) but tuviRules.mjs:28 labels it 全書 (§2). 全書 clauses are keyed on 全書 grades, which disagree with T1 (16 hard polarity conflicts against the Qing chart) and among themselves (W2 vs WS3 vs Ming). Without a binding rule, no 全書 brightness-keyed clause can be evaluated by the runtime.",
+      "positions": [
+        {
+          "id": "STRICT",
+          "label": "Bind each clause to its own profile's table",
+          "evidenceFor": [
+            "CIS specs exclusions (all 26)",
+            "PROFILE_COMPATIBILITY summary: biggest practical risk is evaluating a 全書 clause with runtime values on a CONFLICT knob"
+          ],
+          "evidenceAgainst": [
+            "No 全書 table exists in the runtime, so all 全書 brightness clauses stay unevaluable"
+          ]
+        },
+        {
+          "id": "COMPOSITE",
+          "label": "Allow mixing with labels",
+          "evidenceFor": [
+            "The runtime is already a composite (PROFILE_COMPATIBILITY runtimeComposition)"
+          ],
+          "evidenceAgainst": [
+            "Mixing silently changes outcomes at disputed cells (B4D03, B4D08, B10D18, 太陰 寅)"
+          ]
+        },
+        {
+          "id": "POLARITY_AGREE",
+          "label": "Allow only cells where both profiles have the same polarity",
+          "evidenceFor": [
+            "BRIGHTNESS_PROVENANCE polarity rule (:7)"
+          ],
+          "evidenceAgainst": [
+            "Needs a cell-level crosswalk that is a research tool, not a claim that grade words mean the same thing"
+          ]
+        }
+      ],
+      "sourceProfile": "All: 全書 (Ming AI; Qing W2, WS3, WQC as separate tables), T1, iztro, runtime (= T1 for brightness).",
+      "chartContext": "Every brightness-keyed clause in CIS-A-01…26 and PS-A specs with a grade condition.",
+      "ruleExecutable": {
+        "value": "NO",
+        "why": "A policy question. No predicate is proposed."
+      },
+      "formulaReachable": {
+        "value": "PARTLY",
+        "evidence": "formulaV1 reads brightness only through BRIGHT = M/V/Đ (formulaV1.mjs:8) in combo_54 and combo_59, both defaultProfile tan-bien, so they are T1 clauses on a T1 table (consistent binding). starStatus.json marks are also shown in chart output (BRIGHTNESS_PROVENANCE §2, tuviRules.mjs:114-116). The legacy rules column (TD-15, TD-17, TV-23, TV-24) is NOT_SERVED_BY_API."
+      },
+      "missingOperandsOrDefinitions": [
+        "A binding rule",
+        "If W2 and WS3 stay separate, which 全書 table a given clause binds to"
+      ],
+      "userVisibleImpact": "Decides whether held 全書 brightness clauses can ever reach users, and how a chart mark labelled 全書 but sourced from T1 should be described.",
+      "minimumHumanQuestion": "May a clause sourced to one profile be evaluated with brightness grades from another profile, and if so under which labelling or cell restriction?",
+      "prerequisites": [],
+      "decisionTable": [
+        {
+          "outcome": "Strict binding",
+          "permits": "Evaluating 全書 clauses only against a 全書 table; recording them as unevaluable in the current runtime; relabelling the runtime table as T1 (CP-B1) as a separate engineering decision.",
+          "doesNotPermit": "Choosing which 全書 table, or a default profile."
+        },
+        {
+          "outcome": "Mixing with labels",
+          "permits": "Evaluating a 全書 clause with T1 grades if the output names both profiles.",
+          "doesNotPermit": "Presenting the result as a 全書 reading."
+        },
+        {
+          "outcome": "Polarity-agreeing cells only",
+          "permits": "Cross-profile evaluation at cells where both profiles share polarity; disputed cells return no match.",
+          "doesNotPermit": "Treating 閑, 平和, 不得地 or 利益 as either polarity (BRIGHTNESS_PROVENANCE :7)."
+        },
+        {
+          "outcome": "HW31-C-12(b): label legacy rules T1",
+          "permits": "Tagging TD-15/TD-17 as T1-profile statements in the audit.",
+          "doesNotPermit": "Serving the rules column."
+        },
+        {
+          "outcome": "No decision",
+          "permits": "Every brightness-keyed 全書 clause stays held.",
+          "doesNotPermit": "Any cross-profile evaluation."
+        }
+      ],
+      "statuses": {
+        "status": "OWNER_DECISION_NEEDED",
+        "ENGINEERING_READY": "NO",
+        "RELEASE_AUTHORIZED": "NO"
+      },
+      "decisionTableRef": "DECISION_TABLES.md#sa-06"
+    },
+    {
+      "questionId": "SA-07",
+      "topic": "Branch-specific interpretation vs brightness: 天梁 at 申 (B4D03)",
+      "existingIds": [
+        "HWF-10",
+        "B4D03"
+      ],
+      "relatedIds": [
+        "HW-02",
+        "HQ-08",
+        "CR-05"
+      ],
+      "newQuestion": false,
+      "kind": "DOMAIN_READING",
+      "status": "HUMAN_REVIEW_NEEDED",
+      "exactIssue": "Every 全書 grade layer read gives 陷 for 天梁 at 申 (W2:338, IZ3:288; Ming D:71 and K:198 AI; WQC in the v3 ws2 excerpt block L517-565). A 全書 verse (W2:341) names 申 among branches that count as 入廟 together with 機日昌. T1 and the runtime grade 申 vượng.",
+      "positions": [
+        {
+          "id": "GRADE",
+          "label": "W2:341 grades 天梁 入廟 at 申",
+          "evidenceFor": [
+            "W2:341 wording"
+          ],
+          "evidenceAgainst": [
+            "Every 全書 table says 陷 at 申"
+          ]
+        },
+        {
+          "id": "FORMATION",
+          "label": "W2:341 names the branches where the 機日昌 configuration counts as 入廟",
+          "evidenceFor": [
+            "The verse names companion stars in the same line"
+          ],
+          "evidenceAgainst": [
+            "The relation (同宮 / 會) is not stated"
+          ]
+        }
+      ],
+      "sourceProfile": "全書 Qing (W2, IZ3, WQC) and Ming (AI); T1 (scratch PDF, hash-pinned) and runtime on the other pole. V1 L3027 translates W2:341 and is not independent.",
+      "chartContext": "天梁 at 申 (in Mệnh or any palace for the grade mark).",
+      "ruleExecutable": {
+        "value": "NO",
+        "why": "Under FORMATION a predicate would need the 機日昌 relation, which is unstated."
+      },
+      "formulaReachable": {
+        "value": "MARK_ONLY",
+        "evidence": "starStatus.json 天梁 申 = V (T1). No formulaV1 rule tests 天梁 brightness; combo_39 tho_tinh_nhap_mieu tests 子午 only (formulaV1.mjs:869-885)."
+      },
+      "missingOperandsOrDefinitions": [
+        "Relation of 機日昌 to 天梁 in W2:341"
+      ],
+      "userVisibleImpact": "The chart mark for 天梁 at 申 (vượng in runtime) has no 全書 support under either reading of W2:341 as a grade table.",
+      "minimumHumanQuestion": "Does W2:341 grade 天梁 入廟 at 申, or name the branches where the 機日昌 configuration counts as 入廟?",
+      "prerequisites": [],
+      "decisionTable": [
+        {
+          "outcome": "Grade",
+          "permits": "Recording a 全書-internal conflict at 申 (table 陷 vs verse 入廟).",
+          "doesNotPermit": "Choosing either pole as default (HQ-08)."
+        },
+        {
+          "outcome": "Formation branches",
+          "permits": "Recording the 全書 as uniformly 陷 at 申; the runtime vượng becomes a pure T1 profile difference; a formation spec would first need the relation operand.",
+          "doesNotPermit": "Writing that formation spec now."
+        },
+        {
+          "outcome": "Undeterminable",
+          "permits": "Keeping B4D03 OPEN as is.",
+          "doesNotPermit": "Narrowing B4D03."
+        }
+      ],
+      "statuses": {
+        "status": "HUMAN_REVIEW_NEEDED",
+        "ENGINEERING_READY": "NO",
+        "RELEASE_AUTHORIZED": "NO"
+      },
+      "decisionTableRef": "DECISION_TABLES.md#sa-07"
+    },
+    {
+      "questionId": "SA-08",
+      "topic": "Brightness conditions: 天機 Ming chart cells (B4D08)",
+      "existingIds": [
+        "HWF-11",
+        "B4D08"
+      ],
+      "relatedIds": [
+        "HW-02",
+        "HQ-08"
+      ],
+      "newQuestion": false,
+      "kind": "HUMAN_READING",
+      "status": "HUMAN_REVIEW_NEEDED",
+      "exactIssue": "The 全書 family agrees on 天機 polarity (子午 favourable, 丑未 陷; W2:148-153, IZ3:308, Ming D:96 and K:187-201 AI). T1 differs (子午丑未 đắc, 寅亥 hãm; runtime = T1). Inside the Ming chart, 酉 is read 廟 (Qing 旺) and no 未 cell contains 机 (AI).",
+      "positions": [
+        {
+          "id": "全書",
+          "label": "全書 grades",
+          "evidenceFor": [
+            "W2:148-153",
+            "IZ3:308",
+            "D:96, K:187-201 (AI)"
+          ],
+          "evidenceAgainst": [
+            "Only the T1 profile"
+          ]
+        },
+        {
+          "id": "T1",
+          "label": "T1 grades (= runtime)",
+          "evidenceFor": [
+            "T1 L1105-1109 (locator only)",
+            "starStatus.json"
+          ],
+          "evidenceAgainst": [
+            "Every Chinese layer"
+          ]
+        }
+      ],
+      "sourceProfile": "全書 (Ming AI, Qing) vs T1. H1 copies T1.",
+      "chartContext": "天機 at 丑, 未 (hard polarity conflict), 酉 (grade word), 寅/亥.",
+      "ruleExecutable": {
+        "value": "NO",
+        "why": "Reading question; the semantic decision (profile) is HQ-08 and is not asked."
+      },
+      "formulaReachable": {
+        "value": "MARK_ONLY",
+        "evidence": "starStatus.json 天機: 丑 Đ, 未 Đ, 酉 M, 寅 H, 亥 H. No formulaV1 rule tests 天機 brightness."
+      },
+      "missingOperandsOrDefinitions": [],
+      "userVisibleImpact": "Chart marks at 丑/未 are favourable in runtime and 陷 in every 全書 layer.",
+      "minimumHumanQuestion": "In the Ming 十二宮廟旺 chart (冊1 f89R), is 机 under 廟 or 旺 at 酉, and does any 未 cell contain 机?",
+      "prerequisites": [],
+      "decisionTable": [
+        {
+          "outcome": "酉 廟",
+          "permits": "Recording a same-polarity grade-word difference Ming vs Qing (not a hard conflict, R2).",
+          "doesNotPermit": "Any polarity claim."
+        },
+        {
+          "outcome": "酉 旺",
+          "permits": "Recording Ming = Qing at 酉.",
+          "doesNotPermit": "—"
+        },
+        {
+          "outcome": "机 found in a 未 cell",
+          "permits": "Filling the Ming 未 cell with the grade printed.",
+          "doesNotPermit": "Changing the 全書-vs-T1 polarity finding at 丑未 unless the grade differs."
+        },
+        {
+          "outcome": "Illegible",
+          "permits": "Keeping the cells AI-only.",
+          "doesNotPermit": "—"
+        }
+      ],
+      "statuses": {
+        "status": "HUMAN_REVIEW_NEEDED",
+        "ENGINEERING_READY": "NO",
+        "RELEASE_AUTHORIZED": "NO"
+      },
+      "decisionTableRef": "DECISION_TABLES.md#sa-08"
+    },
+    {
+      "questionId": "SA-09",
+      "topic": "Brightness conditions: 太陰 at 未 and whether a 陷地 list is a grade or a 反背 / phase rule (B10D18)",
+      "existingIds": [
+        "HWF-12",
+        "B10D18"
+      ],
+      "relatedIds": [
+        "HW31-B-07",
+        "HW3-B-12",
+        "SA-20"
+      ],
+      "mergeNote": "HW31-B-07 is the paleographic prerequisite (Ming C:83 list and the unlocated Ming Q&A frame). HW3-B-12 asks which 反背 list governs combo_30 and is handled with SA-20; the 反背-vs-陷 part is the same question and is asked here once.",
+      "newQuestion": false,
+      "kind": "DOMAIN_READING",
+      "status": "HUMAN_REVIEW_NEEDED",
+      "exactIssue": "At 未, the grade line W2:257, the Ming chart K:197 (AI), the Qing chart (不得地) and T1 are non-陷. Two list layers give 卯辰巳午未 as negative for 太陰: the Q&A (QA:am:5 = WS1:307) and the Ming 反背 note C:83 (AI). QA:am:3 and C:83 tie the moon's weakness to 上弦/下弦.",
+      "positions": [
+        {
+          "id": "GRADE",
+          "label": "The Q&A list is a branch grade comparable with W2:257",
+          "evidenceFor": [
+            "Wording 陷地 in QA:am:5"
+          ],
+          "evidenceAgainst": [
+            "No grade table or line in either edition grades 未 陷; IZ3:327 and D:120 are silent on 未"
+          ]
+        },
+        {
+          "id": "PHASE_OR_FANBEI",
+          "label": "A coarse rule of another kind (phase or 反背)",
+          "evidenceFor": [
+            "QA:am:3 上弦/下弦",
+            "C:83 (AI) labels the same set 反背"
+          ],
+          "evidenceAgainst": [
+            "QA:am:5 uses the word 陷地"
+          ]
+        }
+      ],
+      "sourceProfile": "QA:am:5 and W2:257 are one Qing pin. C:83 and K:197 are one Ming print (AI). T1 đắc is scratch-dependent.",
+      "chartContext": "太陰 at 未 (also 午, 巳 etc. in the list).",
+      "ruleExecutable": {
+        "value": "NO",
+        "why": "If 反背 is a separate category, a predicate needs a chosen 反背 list (HW3-B-12: L1, L2, L3 differ)."
+      },
+      "formulaReachable": {
+        "value": "MARK_ONLY",
+        "evidence": "starStatus.json 太陰 未 = Đ. combo_30's Moon clause is unsatisfiable under every reading (T01; formulaV1.mjs:687-716), so no formula outcome changes."
+      },
+      "missingOperandsOrDefinitions": [
+        "Whether 反背 = 陷",
+        "Which 反背 list (HW3-B-12)",
+        "Ming Q&A transcription (frame not located)"
+      ],
+      "userVisibleImpact": "The 未 chart mark; any future 全書 太陰 clause keyed on 陷.",
+      "minimumHumanQuestion": "Is the Q&A list of 太陰 陷地 branches a branch grade comparable with W2:257, or a phase / 反背 rule of another kind?",
+      "prerequisites": [
+        "HW31-B-07"
+      ],
+      "decisionTable": [
+        {
+          "outcome": "Branch grade",
+          "permits": "Recording a 全書-internal conflict at 未 (list 陷 vs grade line 利益 / chart 得地).",
+          "doesNotPermit": "Choosing a pole."
+        },
+        {
+          "outcome": "Phase / 反背 rule",
+          "permits": "A separate 反背 category for clauses that name 反背, once a list is chosen (HW3-B-12).",
+          "doesNotPermit": "Using it to satisfy 陷-keyed clauses."
+        },
+        {
+          "outcome": "Human states 反背 = 陷",
+          "permits": "陷-keyed 全書 clauses could take the list as referent inside a 全書 profile.",
+          "doesNotPermit": "Applying it under T1."
+        },
+        {
+          "outcome": "Undeterminable",
+          "permits": "B10D18 stays OPEN.",
+          "doesNotPermit": "—"
+        }
+      ],
+      "statuses": {
+        "status": "HUMAN_REVIEW_NEEDED",
+        "ENGINEERING_READY": "NO",
+        "RELEASE_AUTHORIZED": "NO"
+      },
+      "decisionTableRef": "DECISION_TABLES.md#sa-09"
+    },
+    {
+      "questionId": "SA-10",
+      "topic": "Brightness conditions: 太陰 at 寅 (W2 internal dispute; Ming–Qing polarity)",
+      "existingIds": [
+        "HW31-A-11"
+      ],
+      "relatedIds": [
+        "HW-02",
+        "CIS-A-07",
+        "CIS-A-18"
+      ],
+      "newQuestion": false,
+      "kind": "DOMAIN_READING",
+      "status": "HUMAN_REVIEW_NEEDED",
+      "exactIssue": "W2:255 grades 太陰 寅 入廟; the W2 verse W2:262 treats 寅 as weak; WS3:384 旺; Ming 卷五 D:120 and the Ming chart read 陷 (AI); T1 hãm; runtime H.",
+      "positions": [
+        {
+          "id": "FAVOURABLE",
+          "label": "寅 favourable (Qing tables)",
+          "evidenceFor": [
+            "W2:255",
+            "WS3:384"
+          ],
+          "evidenceAgainst": [
+            "W2:262 inside the same packet"
+          ]
+        },
+        {
+          "id": "ADVERSE",
+          "label": "寅 陷",
+          "evidenceFor": [
+            "D:120, K chart (AI)",
+            "T1 (locator only)"
+          ],
+          "evidenceAgainst": [
+            "Ming AI-only"
+          ]
+        }
+      ],
+      "sourceProfile": "Qing W2/WS3; Ming AI; T1; runtime = T1.",
+      "chartContext": "太陰 at 寅, always with 天機.",
+      "ruleExecutable": {
+        "value": "NO",
+        "why": "CIS-A-07 holds the 寅 clause."
+      },
+      "formulaReachable": {
+        "value": "MARK_ONLY",
+        "evidence": "starStatus.json 太陰 寅 = H. No formulaV1 rule tests 太陰 brightness."
+      },
+      "missingOperandsOrDefinitions": [
+        "Ming row reading (paleographic part of HW31-A-11)"
+      ],
+      "userVisibleImpact": "Chart mark and any held 太陰 寅 clause (CIS-A-07, CIS-A-18).",
+      "minimumHumanQuestion": "Is the W2:255 寅 entry a copying problem, and does the Ming 卷五 row print 陷 at 寅?",
+      "prerequisites": [],
+      "decisionTable": [
+        {
+          "outcome": "W2:255 is a copy problem",
+          "permits": "Recording the Qing side as WS3 旺 only; W2 is internally consistent with its verse.",
+          "doesNotPermit": "Editing W2."
+        },
+        {
+          "outcome": "Not a copy problem",
+          "permits": "Recording W2 as internally inconsistent at 寅.",
+          "doesNotPermit": "—"
+        },
+        {
+          "outcome": "Ming prints 陷",
+          "permits": "Recording a cross-edition polarity conflict at 寅.",
+          "doesNotPermit": "Choosing a pole."
+        },
+        {
+          "outcome": "Ming prints otherwise",
+          "permits": "Correcting the Ming AI cell in a new record.",
+          "doesNotPermit": "—"
+        }
+      ],
+      "statuses": {
+        "status": "HUMAN_REVIEW_NEEDED",
+        "ENGINEERING_READY": "NO",
+        "RELEASE_AUTHORIZED": "NO"
+      },
+      "decisionTableRef": "DECISION_TABLES.md#sa-10"
+    },
+    {
+      "questionId": "SA-11",
+      "topic": "Brightness conditions: day/night birth and its precedence over the branch grade",
+      "existingIds": [
+        "HW3-C-11"
+      ],
+      "relatedIds": [
+        "TD-16",
+        "CIS-A-06",
+        "PS-A-07",
+        "PS-A-42",
+        "HWF-03"
+      ],
+      "mergeNote": "CIS-A-06 knob \"day/night rule and its precedence over the branch grade\" has no own ID; its first half is HW3-C-11. The precedence half is added here as part of the same question.",
+      "newQuestion": false,
+      "kind": "DOMAIN_READING",
+      "status": "HUMAN_REVIEW_NEEDED",
+      "exactIssue": "W2:164 carries a day/night parenthetical for 太陽; Ming and Qing notes mark 太陰 亥/子 formations as fitting night births. No hour boundary is defined, and the relation between a day/night condition and the branch grade is unspecified.",
+      "positions": [
+        {
+          "id": "a",
+          "label": "A sourced hour list exists in an unread witness",
+          "evidenceFor": [
+            "HW3-C-11 option (a)"
+          ],
+          "evidenceAgainst": [
+            "None located"
+          ]
+        },
+        {
+          "id": "b",
+          "label": "Adopt a named convention",
+          "evidenceFor": [
+            "HW3-C-11 option (b)"
+          ],
+          "evidenceAgainst": [
+            "The 六陽時/六陰時 split must not be used as a substitute (HW3-C-11)"
+          ]
+        },
+        {
+          "id": "c",
+          "label": "Such clauses stay unevaluable",
+          "evidenceFor": [
+            "HW3-C-11 option (c)"
+          ],
+          "evidenceAgainst": [
+            "—"
+          ]
+        }
+      ],
+      "precedenceOptions": [
+        "day/night replaces the branch grade",
+        "both must hold",
+        "independent conditions on separate clauses"
+      ],
+      "sourceProfile": "全書 (W2:164; W1 一十四等訣 A:44-49 AI; WS3:386 note); T1 for combo_61.",
+      "chartContext": "太陽 in Mệnh (CIS-A-06); 太陰 at 亥 (PS-A-07, combo_09) and 子 (PS-A-42, combo_61).",
+      "ruleExecutable": {
+        "value": "NO",
+        "why": "Birth-hour boundary undefined."
+      },
+      "formulaReachable": {
+        "value": "REACHABLE_WITHOUT_CONDITION",
+        "evidence": "formulaV1 combo_09 nguyet_lang_thien_mon (tan-bien, formulaV1.mjs:236-250) and combo_61 thuy_trung_que_ngac (classical, :1242-1256) test branch + 太陰 only; they fire for day births too, while the 全書 specs PS-A-07 and PS-A-42 carry birthTime NIGHT. The legacy \"(ban ngày)\" qualifier (TD-16) is NOT_SERVED_BY_API."
+      },
+      "missingOperandsOrDefinitions": [
+        "Day/night hour boundary",
+        "Precedence rule against the branch grade"
+      ],
+      "userVisibleImpact": "combo_09 and combo_61 can be shown on day-born charts where the 全書 form would not apply.",
+      "minimumHumanQuestion": "Which hours count as day and night birth for these clauses, and does the day/night condition replace, combine with, or stand apart from the branch grade?",
+      "prerequisites": [],
+      "decisionTable": [
+        {
+          "outcome": "(a) Sourced list found",
+          "permits": "A birthTime operand with that source's list, inside that profile.",
+          "doesNotPermit": "Using it for other profiles."
+        },
+        {
+          "outcome": "(b) Named convention",
+          "permits": "A labelled B3 convention as an operand.",
+          "doesNotPermit": "Labelling it as source-stated; using 六陽時/六陰時."
+        },
+        {
+          "outcome": "(c) Unevaluable",
+          "permits": "Recording night-keyed specs as non-executable; noting that combo_09/61 runtime forms are not the 全書 forms.",
+          "doesNotPermit": "Adding a night gate to combo_09/61."
+        },
+        {
+          "outcome": "Precedence: replaces / combines / separate",
+          "permits": "Encoding the 太陽 day/night clause accordingly once a boundary exists.",
+          "doesNotPermit": "Inferring precedence from W2:164 prose."
+        }
+      ],
+      "statuses": {
+        "status": "HUMAN_REVIEW_NEEDED",
+        "ENGINEERING_READY": "NO",
+        "RELEASE_AUTHORIZED": "NO"
+      },
+      "decisionTableRef": "DECISION_TABLES.md#sa-11"
+    },
+    {
+      "questionId": "SA-12",
+      "topic": "Tứ Hóa 庚: Ming 四化訣 row vs Ming 卷五 lists",
+      "existingIds": [
+        "HWF-13",
+        "HW-01",
+        "HW31-B-03",
+        "R4"
+      ],
+      "relatedIds": [
+        "T07",
+        "HW-10",
+        "HW-11",
+        "CR-05"
+      ],
+      "newQuestion": false,
+      "kind": "HUMAN_READING + DOMAIN_READING",
+      "status": "HUMAN_REVIEW_NEEDED",
+      "exactIssue": "The Ming 四化訣 row (K:54, 冊1 f76L c10, AI) reads 庚 = 日武同相 (化科 天同, 化忌 天相). The Qing row (v3 ws2-1963110.txt:25 = WS2 L80), T1 L444, iztro and the runtime read 日武陰同. The Ming 卷五 戌 化凶 list (J:177-181, AI) pairs 天同 with 庚, which only the 陰同 table explains; the Qing 戌 list (IZ3:237) agrees.",
+      "positions": [
+        {
+          "id": "同相",
+          "label": "Ming row as read",
+          "evidenceFor": [
+            "K:54 (four AI reads, one model family)"
+          ],
+          "evidenceAgainst": [
+            "J:178 single clean 戌 pair 天同庚 (AI)",
+            "IZ3:237"
+          ]
+        },
+        {
+          "id": "陰同",
+          "label": "Qing row = T1 = iztro = runtime",
+          "evidenceFor": [
+            "v3 ws2-1963110.txt:25",
+            "IZ3:237",
+            "J:177-181 (AI)"
+          ],
+          "evidenceAgainst": [
+            "The Ming row as read"
+          ]
+        }
+      ],
+      "sourceProfile": "Ming W1 (AI) vs Qing WS2/IZ3. T1 and iztro are modern and probably downstream; they do not decide what the Ming print says.",
+      "chartContext": "庚 year births (natal Tứ Hóa).",
+      "ruleExecutable": {
+        "value": "NO",
+        "why": "A table cell question. No table change is authorized; the default table is HW-10 and not asked."
+      },
+      "formulaReachable": {
+        "value": "YES_IF_TABLE_CHANGED",
+        "evidence": "tuHoaMap.json key \"6\" = Thái Dương, Vũ Khúc, Thái Âm, Thiên Đồng (= 陰同). formulaV1 combo_22 school variant hinh_ky_tuong_hoa_ky is marked unsupported because the table never assigns Hóa Kỵ to Thiên Tướng (formulaV1.mjs:529-538); under the Ming row it would become reachable for 庚 births. 化科 consumers combo_16, combo_18, combo_43 would move from 太陰 to 天同 for 庚."
+      },
+      "missingOperandsOrDefinitions": [
+        "Human read of f76L c10 and 冊2 f44R cols 4-8 (HWF-13)"
+      ],
+      "userVisibleImpact": "Under a Ming-W1 profile, 化科 and 化忌 placement changes on every 庚-year chart. Under the runtime, nothing changes.",
+      "minimumHumanQuestion": "If the print reads 同相 at f76L c10 and 天同庚 in the 戌 list, is 同相 a print variant of this edition rather than the table its 卷五 compiler used?",
+      "prerequisites": [
+        "HWF-13 reading"
+      ],
+      "decisionTable": [
+        {
+          "outcome": "Reads 同相 + 天同庚; judged a print variant",
+          "permits": "A MING_W1 column labelled \"print variant, inconsistent with own 卷五\".",
+          "doesNotPermit": "Changing tuHoaMap.json or choosing a default (HW-10)."
+        },
+        {
+          "outcome": "Reads 同相 + 天同庚; judged the edition's table",
+          "permits": "Recording the Ming print as internally inconsistent with no preferred row.",
+          "doesNotPermit": "Same."
+        },
+        {
+          "outcome": "Reads 陰同",
+          "permits": "Recording the AI read as a misreading after Lead recording; the 庚 variant disappears from the matrix.",
+          "doesNotPermit": "—"
+        },
+        {
+          "outcome": "Reads 同相, list not 天同庚",
+          "permits": "Recording a consistent Ming edition variant.",
+          "doesNotPermit": "Changing the runtime."
+        },
+        {
+          "outcome": "Illegible",
+          "permits": "Keeping the cell AI-only (HW-11 would test it).",
+          "doesNotPermit": "—"
+        }
+      ],
+      "statuses": {
+        "status": "HUMAN_REVIEW_NEEDED",
+        "ENGINEERING_READY": "NO",
+        "RELEASE_AUTHORIZED": "NO"
+      },
+      "decisionTableRef": "DECISION_TABLES.md#sa-12"
+    },
+    {
+      "questionId": "SA-13",
+      "topic": "Tứ Hóa 辛: T1 text-layer 化權 cell",
+      "existingIds": [
+        "HW-09"
+      ],
+      "relatedIds": [
+        "TU_HOA_VARIANT_MATRIX 辛權",
+        "SA-15 (F7)"
+      ],
+      "newQuestion": false,
+      "kind": "HUMAN_READING",
+      "status": "HUMAN_REVIEW_NEEDED",
+      "exactIssue": "Only the T1 text layer differs at 辛: its 化權 cell names 天梁 where every other profile names 太陽 (T1 L445, p.14; locator only). The page image is unchecked.",
+      "positions": [
+        {
+          "id": "EXTRACTION",
+          "label": "Text-layer error",
+          "evidenceFor": [
+            "All other profiles agree"
+          ],
+          "evidenceAgainst": [
+            "Unchecked"
+          ]
+        },
+        {
+          "id": "PRINTED",
+          "label": "Printed T1 variant",
+          "evidenceFor": [
+            "Text layer"
+          ],
+          "evidenceAgainst": [
+            "No other witness"
+          ]
+        }
+      ],
+      "sourceProfile": "T1 vs 全書/iztro/runtime.",
+      "chartContext": "辛 year births.",
+      "ruleExecutable": {
+        "value": "NO",
+        "why": "Reading question."
+      },
+      "formulaReachable": {
+        "value": "NO_RUNTIME_CHANGE",
+        "evidence": "tuHoaMap.json key \"7\" = Cự Môn, Thái Dương, Văn Khúc, Văn Xương (= 全書 = iztro). No outcome changes the runtime unless a T1-only Tứ Hóa profile is adopted (HW-10)."
+      },
+      "missingOperandsOrDefinitions": [],
+      "userVisibleImpact": "None under the runtime.",
+      "minimumHumanQuestion": "Does T1 p.14 print 天梁 or 太陽 as the 辛 化權 star, and if 天梁, is it a printing error?",
+      "prerequisites": [],
+      "decisionTable": [
+        {
+          "outcome": "Prints 太陽",
+          "permits": "Recording the cell as a text-layer error; all profiles agree at 辛.",
+          "doesNotPermit": "—"
+        },
+        {
+          "outcome": "Prints 天梁; printing error",
+          "permits": "Recording a T1 erratum.",
+          "doesNotPermit": "A T1 profile cell."
+        },
+        {
+          "outcome": "Prints 天梁; T1 profile cell",
+          "permits": "A T1 column value distinct from the runtime.",
+          "doesNotPermit": "Changing the runtime."
+        }
+      ],
+      "statuses": {
+        "status": "HUMAN_REVIEW_NEEDED",
+        "ENGINEERING_READY": "NO",
+        "RELEASE_AUTHORIZED": "NO"
+      },
+      "decisionTableRef": "DECISION_TABLES.md#sa-13"
+    },
+    {
+      "questionId": "SA-14",
+      "topic": "Tứ Hóa 壬: 全書 天府化科 vs T1/iztro/runtime 左輔",
+      "existingIds": [
+        "T07 (壬 half)"
+      ],
+      "relatedIds": [
+        "SR-C-03",
+        "HWSR-04",
+        "HWF-09",
+        "HW-10",
+        "HW-01",
+        "PROFILE_COMPATIBILITY knob \"Tứ Hóa table\""
+      ],
+      "mergeNote": "HWF-09 (retention) was answered in source-reproducibility-v3: the Qing row is now committed at qing-excerpts/excerpts/ws2-1963110.txt:27. The remaining question is semantic binding, which T07 records as SOURCE_PROFILE_DIFFERENCE without an ID; it is recorded here. Choosing the default table remains HW-10 and is not asked.",
+      "newQuestion": true,
+      "kind": "STANDARD_OWNER",
+      "status": "OWNER_DECISION_NEEDED",
+      "exactIssue": "Both 全書 editions read 府 for 壬 化科 (ws2-1963110.txt:27; K:54 AI). T1 L446, iztro (self-labelled 南派) and the runtime read 左輔. The homophone hypothesis (府/輔) is not evidence.",
+      "positions": [
+        {
+          "id": "全書",
+          "label": "天府 化科",
+          "evidenceFor": [
+            "ws2-1963110.txt:27",
+            "K:54 (AI)"
+          ],
+          "evidenceAgainst": [
+            "卷五 lists give no clean 壬 test (J:132, J:164)"
+          ]
+        },
+        {
+          "id": "MODERN",
+          "label": "左輔 化科",
+          "evidenceFor": [
+            "T1 L446 (locator only)",
+            "review-context.txt:2533 (南派)",
+            "tuHoaMap.json key \"8\""
+          ],
+          "evidenceAgainst": [
+            "A different profile, not evidence about the 全書"
+          ]
+        }
+      ],
+      "sourceProfile": "全書 (Qing committed excerpt; Ming AI) vs T1/iztro/runtime.",
+      "chartContext": "壬 year births; any clause testing 化科 on 天府 or 左輔.",
+      "ruleExecutable": {
+        "value": "NO",
+        "why": "Binding question; no table change."
+      },
+      "formulaReachable": {
+        "value": "YES",
+        "evidence": "tuHoaMap.json key \"8\" = Thiên Lương, Tử Vi, Tả Phù, Vũ Khúc. combo_16 tam_ky_gia_hoi, combo_18 khoa_minh_loc_am and combo_43 giap_de_dang_khoa read Hóa Khoa (formulaV1.mjs:395-409, :425-443, :937-955), so on 壬 charts they follow 左輔."
+      },
+      "missingOperandsOrDefinitions": [
+        "A binding rule for 全書 clauses that test 化科 (shares SA-06 logic)"
+      ],
+      "userVisibleImpact": "壬-year charts show 化科 on 左輔. A 全書-sourced reading of 化科 on 天府 cannot fire for 壬 births under the runtime.",
+      "minimumHumanQuestion": "For 全書-sourced clauses that test 化科 on 壬 births, is 化科 carried by 天府 (the 全書 row) or by the runtime table's 左輔?",
+      "prerequisites": [],
+      "decisionTable": [
+        {
+          "outcome": "Source-scoped: 天府 for 全書 clauses",
+          "permits": "Evaluating those clauses with the 全書 row inside a 全書 profile only; runtime marks unchanged.",
+          "doesNotPermit": "Changing tuHoaMap.json."
+        },
+        {
+          "outcome": "Runtime table for all",
+          "permits": "Evaluating 全書 clauses with 左輔, labelled as a profile substitution.",
+          "doesNotPermit": "Calling the output a 全書 reading."
+        },
+        {
+          "outcome": "Emend one side",
+          "permits": "Nothing without a witness that states the emendation.",
+          "doesNotPermit": "Using the homophone hypothesis."
+        },
+        {
+          "outcome": "No decision",
+          "permits": "SR-C-03 stays BLOCKED on this point.",
+          "doesNotPermit": "—"
+        }
+      ],
+      "statuses": {
+        "status": "OWNER_DECISION_NEEDED",
+        "ENGINEERING_READY": "NO",
+        "RELEASE_AUTHORIZED": "NO"
+      },
+      "decisionTableRef": "DECISION_TABLES.md#sa-14"
+    },
+    {
+      "questionId": "SA-15",
+      "topic": "Source-specific exceptions that presuppose a Tứ Hóa cell no table provides",
+      "existingIds": [
+        "HW31-A-02(b)",
+        "R5"
+      ],
+      "relatedIds": [
+        "CIS-A-09",
+        "CIS-A-21",
+        "CIS-A-05",
+        "TU_HOA F3, F6, F7",
+        "SA-16"
+      ],
+      "mergeNote": "HW31-A-02(b) asks how to read the 天同戌 丁 化忌 line if printed; R5 agreed the narrowed wording. F3 (太陽戌 化科) and F7 (巨門辰 化忌 辛) have the same structure and no own ID; they are added here as one class question.",
+      "newQuestion": false,
+      "kind": "DOMAIN_READING",
+      "status": "HUMAN_REVIEW_NEEDED",
+      "exactIssue": "Three clauses presuppose a stem cell that no table read provides: 天同 at 戌 with 化忌 for 丁 births (Ming D:90 AI, W2:546; 丁 gives 天同 化權), 巨門 at 辰 with 化忌 for 辛 births (WS3:502, W1 E f56R AI; 辛 gives 巨門 化祿), and 太陽 at 戌 with 化科 (WS3:613; W1 F f41L AI; no table gives 太陽 化科).",
+      "positions": [
+        {
+          "id": "GENERIC",
+          "label": "化忌/化科 used loosely as an outcome word",
+          "evidenceFor": [
+            "Wave-2 lexical warning; W1-G:13 analogue (TU_HOA_VARIANT_MATRIX §1)"
+          ],
+          "evidenceAgainst": [
+            "The clauses name a specific 化"
+          ]
+        },
+        {
+          "id": "NON_NATAL",
+          "label": "The 化 is decadal/annual, not natal",
+          "evidenceFor": [
+            "天同 化忌 can come from decadal/annual stems (CIS-A-09)"
+          ],
+          "evidenceAgainst": [
+            "The clauses name the birth stem"
+          ]
+        },
+        {
+          "id": "VARIANT",
+          "label": "Print/copy variant",
+          "evidenceFor": [
+            "F6: WS3:360 and WS1:597 read 反背 / 化吉 instead of 化忌",
+            "F7: WS1:598 reads 化吉"
+          ],
+          "evidenceAgainst": [
+            "F3 has no variant"
+          ]
+        },
+        {
+          "id": "NOT_COMPUTABLE",
+          "label": "Record as not computable",
+          "evidenceFor": [
+            "TU_HOA_VARIANT_MATRIX §5"
+          ],
+          "evidenceAgainst": [
+            "—"
+          ]
+        }
+      ],
+      "sourceProfile": "全書 Ming (AI) and Qing; T1 and V1 carry parallels (locators only).",
+      "chartContext": "天同 Mệnh 戌 + 丁; 巨門 Mệnh 辰 + 辛; 太陽 戌 + 化科.",
+      "ruleExecutable": {
+        "value": "NO",
+        "why": "Not computable under any table as worded."
+      },
+      "formulaReachable": {
+        "value": "NO",
+        "evidence": "No formulaV1 rule encodes these clauses; tuHoaMap.json gives 丁 天同 化權, 辛 巨門 化祿, and no 太陽 化科."
+      },
+      "missingOperandsOrDefinitions": [
+        "Sense of 化忌/化科 in these clauses"
+      ],
+      "userVisibleImpact": "None today; prevents re-keying the clauses to a computable condition without a decision.",
+      "minimumHumanQuestion": "In clauses that name a 化 the birth stem cannot produce, is the 化 word a generic outcome, a non-natal transformation, or a textual variant?",
+      "prerequisites": [
+        "HW31-A-02 paleographic part for F6"
+      ],
+      "decisionTable": [
+        {
+          "outcome": "Generic outcome word",
+          "permits": "Re-keying the clause on branch + stem only (e.g. 天同戌 + 丁), as the Qing 反背/化吉 wording already does.",
+          "doesNotPermit": "Testing a natal 化忌/化科 cell."
+        },
+        {
+          "outcome": "Non-natal 化",
+          "permits": "Nothing natal; the clause becomes temporal and waits on the temporal profile (HQ-02).",
+          "doesNotPermit": "Natal evaluation."
+        },
+        {
+          "outcome": "Textual variant",
+          "permits": "Recording the Qing wording as the computable form and the Ming wording as a variant.",
+          "doesNotPermit": "Emending the Ming record."
+        },
+        {
+          "outcome": "Not computable",
+          "permits": "Recording the three clauses as held permanently.",
+          "doesNotPermit": "Any predicate."
+        }
+      ],
+      "statuses": {
+        "status": "HUMAN_REVIEW_NEEDED",
+        "ENGINEERING_READY": "NO",
+        "RELEASE_AUTHORIZED": "NO"
+      },
+      "decisionTableRef": "DECISION_TABLES.md#sa-15"
+    },
+    {
+      "questionId": "SA-16",
+      "topic": "Branch-specific interpretation vs brightness: 巨門 at 辰戌 (grade, stem exception, 四殺 clause)",
+      "existingIds": [
+        "HW3-A-06 (陷 scope part)"
+      ],
+      "relatedIds": [
+        "CIS-A-05",
+        "PS-A-36",
+        "combo_49",
+        "SA-15 (F7)",
+        "SA-18",
+        "PROFILE_COMPATIBILITY knob \"四殺 roster\""
+      ],
+      "mergeNote": "HW3-A-06 asks whether 陷 in the 四殺 clause is 巨門's own grade or the outcome. The precedence between the stem exception (W2:298) and the WS3:506 adverse clause has no ID and is added as a sub-question.",
+      "newQuestion": true,
+      "kind": "DOMAIN_READING",
+      "status": "HUMAN_REVIEW_NEEDED",
+      "exactIssue": "WS3 grades 巨門 陷 at 辰戌 and gives an adverse clause for 巨門 + 四殺 at a 陷 branch (WS3:506, :490). W2 grades no 巨門 branch 陷 (lowest 丑未 不得地, W2:294-299) and gives a stem exception at 辰戌: 癸/辛 favourable, 丁 adverse (W2:298). The Ming row has no 巨門 陷 (E:72 AI). T1 and the runtime grade 辰戌 hãm.",
+      "positions": [
+        {
+          "id": "OWN_GRADE",
+          "label": "陷 is 巨門's own grade at its seat",
+          "evidenceFor": [
+            "WS3:506 with WS3 grade row"
+          ],
+          "evidenceAgainst": [
+            "W2 and Ming have no 巨門 陷, so the clause is inert there"
+          ]
+        },
+        {
+          "id": "OUTCOME",
+          "label": "陷 describes the outcome",
+          "evidenceFor": [
+            "HW3-A-06 option"
+          ],
+          "evidenceAgainst": [
+            "—"
+          ]
+        }
+      ],
+      "precedenceOptions": [
+        "stem exception overrides the 四殺 clause",
+        "both apply",
+        "unresolved"
+      ],
+      "sourceProfile": "WS3 and W2 as separate Qing tables (CIS-A-05 knob); Ming AI; T1.",
+      "chartContext": "巨門 in Mệnh at 辰/戌, year stem 辛, 癸 or 丁, with or without 羊陀火鈴.",
+      "ruleExecutable": {
+        "value": "PARTLY",
+        "why": "The stem exception names branch + stem only (structurally specifiable). The 四殺 clause needs the 陷 scope, a profile table (SA-06) and the 四殺 roster (SA-18). No predicate is proposed here."
+      },
+      "formulaReachable": {
+        "value": "REACHABLE_WITHOUT_GRADE",
+        "evidence": "formulaV1 combo_49 cu_phung_tu_sat (VARIANT, sprint9c-span, formulaV1.mjs:1052-1071) has no brightness gate and fires at any 巨門 Mệnh branch with the three groups. starStatus.json 巨門: 丑 H, 辰 H, 巳 H, 未 H, 戌 H. combo_15 thach_trung_an_ngoc tests 子午 only (:370-394)."
+      },
+      "missingOperandsOrDefinitions": [
+        "陷 scope (HW3-A-06)",
+        "四殺 roster and quantifier (SA-18; HW3-A-06)",
+        "Precedence rule"
+      ],
+      "userVisibleImpact": "combo_49 may be shown regardless of 巨門 brightness; a 全書 reading would restrict it differently per table.",
+      "minimumHumanQuestion": "In the 巨門 四殺 clause, is 陷 巨門's own grade at its seat or the outcome, and does the 辰戌 stem exception override that clause?",
+      "prerequisites": [
+        "SA-18"
+      ],
+      "decisionTable": [
+        {
+          "outcome": "Own grade",
+          "permits": "A 陷 gate bound to one profile table: WS3 辰戌; W2 none (inert); T1 丑辰巳未戌 only under SA-06 mixing.",
+          "doesNotPermit": "Adding a gate to combo_49 in this packet."
+        },
+        {
+          "outcome": "Outcome",
+          "permits": "Recording the clause with no brightness gate (as the current combo_49 default already is).",
+          "doesNotPermit": "—"
+        },
+        {
+          "outcome": "Exception overrides",
+          "permits": "辛/癸 at 辰戌 excluded from the adverse clause.",
+          "doesNotPermit": "Inferring 化祿 as the exception's condition (it names the stem only)."
+        },
+        {
+          "outcome": "Both apply",
+          "permits": "Two opposite-polarity readings on the same chart, needing a display policy (cf. HW31-B-05).",
+          "doesNotPermit": "—"
+        }
+      ],
+      "statuses": {
+        "status": "HUMAN_REVIEW_NEEDED",
+        "ENGINEERING_READY": "NO",
+        "RELEASE_AUTHORIZED": "NO"
+      },
+      "decisionTableRef": "DECISION_TABLES.md#sa-16"
+    },
+    {
+      "questionId": "SA-17",
+      "topic": "Branch-specific interpretation vs brightness: 貪狼 子午卯酉 with the birth-year triad note",
+      "existingIds": [],
+      "relatedIds": [
+        "CIS-A-04",
+        "SELF_CRITIQUE M4 (major-stars)"
+      ],
+      "mergeNote": "No existing ID. CIS-A-04 lists \"whether the triad note is a gate or an illustration (unread)\" as a knob and SELF_CRITIQUE M4 keeps ENGINEERING_READY no until the note's scope is read.",
+      "newQuestion": true,
+      "kind": "DOMAIN_READING",
+      "status": "HUMAN_REVIEW_NEEDED",
+      "exactIssue": "An adverse verse keys 貪狼 in Mệnh at 子午卯酉; the WS3:458 note and Ming E:32 note (AI) attach a birth-year triad (申子辰 → 子, 寅午戌 → 午, 亥卯未 → 卯, 巳酉丑 → 酉). The 全書 grade at 子午 is 旺, so the verse is branch-keyed against a favourable grade. The 太微賦 parallel (WS1:50; G:223 AI) names no branch or triad.",
+      "positions": [
+        {
+          "id": "GATE",
+          "label": "The triad is a required condition",
+          "evidenceFor": [
+            "The note sits under the verse in both editions"
+          ],
+          "evidenceAgainst": [
+            "The parallel 太微賦 line has no triad"
+          ]
+        },
+        {
+          "id": "ILLUSTRATION",
+          "label": "The triad illustrates, the verse keys on branch alone",
+          "evidenceFor": [
+            "WS1:50 parallel"
+          ],
+          "evidenceAgainst": [
+            "—"
+          ]
+        }
+      ],
+      "sourceProfile": "Qing WS3 and Ming E (AI); T1 quotes the verse and grades these branches hãm (locator T1 L2954).",
+      "chartContext": "貪狼 in Mệnh at 子/午/卯/酉; birth-year branch.",
+      "ruleExecutable": {
+        "value": "STRUCTURALLY_SPECIFIABLE_UNDER_EITHER",
+        "why": "Branch and year-branch triad are defined operands. Not activated; held until the scope is read."
+      },
+      "formulaReachable": {
+        "value": "NOT_MODELLED",
+        "evidence": "No formulaV1 rule. starStatus.json 貪狼: 子 H, 午 H, 卯 H, 酉 H (T1), so under T1 grade and branch coincide; under 全書 they diverge at 子午."
+      },
+      "missingOperandsOrDefinitions": [
+        "Scope of the triad note"
+      ],
+      "userVisibleImpact": "None today.",
+      "minimumHumanQuestion": "Is the birth-year triad note under the 貪狼 子午卯酉 verse a required condition or an illustration?",
+      "prerequisites": [],
+      "decisionTable": [
+        {
+          "outcome": "Gate",
+          "permits": "A spec with branch AND matching triad, inside the 全書 profile.",
+          "doesNotPermit": "Applying it to the 太微賦 line."
+        },
+        {
+          "outcome": "Illustration",
+          "permits": "A branch-only spec, recorded as overriding the favourable 子午 grade.",
+          "doesNotPermit": "Reading the grade as adverse."
+        },
+        {
+          "outcome": "Undeterminable",
+          "permits": "CIS-A-04 stays held.",
+          "doesNotPermit": "—"
+        }
+      ],
+      "statuses": {
+        "status": "HUMAN_REVIEW_NEEDED",
+        "ENGINEERING_READY": "NO",
+        "RELEASE_AUTHORIZED": "NO"
+      },
+      "decisionTableRef": "DECISION_TABLES.md#sa-17"
+    },
+    {
+      "questionId": "SA-18",
+      "topic": "Conditional specs blocked by unresolved operands: 殺 / 刑殺 / 羊殺 / 大耗 / 破耗 / 四殺",
+      "existingIds": [
+        "HW31-A-08",
+        "HW3-A-06 (quantifier part)"
+      ],
+      "relatedIds": [
+        "PROFILE_COMPATIBILITY knob \"四殺 roster\"",
+        "CIS-A-02, 05, 08, 12, 14, 16",
+        "PS-A-01",
+        "PS-A-17",
+        "PS-A-36"
+      ],
+      "newQuestion": false,
+      "kind": "DOMAIN_READING",
+      "status": "HUMAN_REVIEW_NEEDED",
+      "exactIssue": "Specs use 殺 (無殺, 加殺), 刑殺, 羊殺, 大耗 and 破耗 without a defined roster. The 全書 卷五 notes gloss 四殺 as 羊陀火鈴 (WS3:302; W1 D:23 AI). The runtime SAT set has seven members, adding 地空, 地劫 and 化忌.",
+      "positions": [
+        {
+          "id": "七殺",
+          "label": "殺 = 七殺",
+          "evidenceFor": [
+            "HW31-A-08 option"
+          ],
+          "evidenceAgainst": [
+            "—"
+          ]
+        },
+        {
+          "id": "四殺",
+          "label": "殺 = 羊陀火鈴",
+          "evidenceFor": [
+            "WS3:302",
+            "D:23 (AI)",
+            "F:140 gloss of a parallel verse (AI; applying it elsewhere is inference)"
+          ],
+          "evidenceAgainst": [
+            "—"
+          ]
+        },
+        {
+          "id": "殺星",
+          "label": "殺 = 殺星 in general",
+          "evidenceFor": [
+            "HW31-A-08 option"
+          ],
+          "evidenceAgainst": [
+            "No roster"
+          ]
+        }
+      ],
+      "sourceProfile": "全書 (Ming AI, Qing); T1 has two 四殺 rosters (PROFILE_COMPATIBILITY knob 25).",
+      "chartContext": "廉貞 申未 無殺 (combo_20), 卯酉 加殺; 官祿 clauses for 廉貞, 貪狼, 破軍; 巨門 四殺.",
+      "ruleExecutable": {
+        "value": "NO",
+        "why": "Operand roster undefined."
+      },
+      "formulaReachable": {
+        "value": "YES (runtime set differs)",
+        "evidence": "formulaV1.mjs:10 SAT = Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, Hóa Kỵ; used as exclusions in the grade rules of combo_15 (:384) and combo_37 (:832). combo_49 uses three groups including 空劫 (:1066-1068)."
+      },
+      "missingOperandsOrDefinitions": [
+        "Roster per term: 殺, 刑殺, 羊殺, 大耗, 破耗",
+        "Quantifier and relation for 四殺 (HW3-A-06)"
+      ],
+      "userVisibleImpact": "Grades of combo_15 and combo_37 already use a wider set than the 全書 四殺; held specs cannot be evaluated.",
+      "minimumHumanQuestion": "In these verses, which stars does each of 殺, 刑殺, 羊殺, 大耗 and 破耗 denote?",
+      "prerequisites": [],
+      "decisionTable": [
+        {
+          "outcome": "殺 = 七殺",
+          "permits": "Specs with 七殺 as the operand (e.g. 廉貞 無殺 = no 七殺).",
+          "doesNotPermit": "Changing formulaV1 SAT."
+        },
+        {
+          "outcome": "殺 = 羊陀火鈴",
+          "permits": "A 全書 四殺 roster of four, distinct from the runtime seven.",
+          "doesNotPermit": "Same."
+        },
+        {
+          "outcome": "殺 = 殺星 in general",
+          "permits": "Nothing until a roster is named.",
+          "doesNotPermit": "—"
+        },
+        {
+          "outcome": "Per-term answers for 刑殺 / 羊殺 / 大耗 / 破耗",
+          "permits": "Unblocking CIS-A-12, 14, 16 operand fields.",
+          "doesNotPermit": "Activating them."
+        }
+      ],
+      "statuses": {
+        "status": "HUMAN_REVIEW_NEEDED",
+        "ENGINEERING_READY": "NO",
+        "RELEASE_AUTHORIZED": "NO"
+      },
+      "decisionTableRef": "DECISION_TABLES.md#sa-18"
+    },
+    {
+      "questionId": "SA-19",
+      "topic": "Conditional specs blocked by unresolved operands: 遷移 modifier layers and the scope of 會",
+      "existingIds": [
+        "HW31-A-09",
+        "R6"
+      ],
+      "relatedIds": [
+        "CIS-A-23",
+        "CIS-A-24"
+      ],
+      "newQuestion": false,
+      "kind": "DOMAIN_READING",
+      "status": "HUMAN_REVIEW_NEEDED",
+      "exactIssue": "For a fatal 遷移 reading of 廉貞/七殺 the palace text requires 羊陀 + 三方兇殺 (W2:693) and otherwise reads 廉殺 favourably (W2:700, :693); the 同位垣 verse requires only 廉 破 殺 會 (IZ3:419; E:66, H:76 AI); the Q&A requires 囚耗 會 (WS1:342). 七殺, 破軍 and 貪狼 always form one 三合.",
+      "positions": [
+        {
+          "id": "PALACE",
+          "label": "Palace text governs",
+          "evidenceFor": [
+            "W2:693, :700"
+          ],
+          "evidenceAgainst": [
+            "Other layers"
+          ]
+        },
+        {
+          "id": "VERSE",
+          "label": "同位垣 verse governs",
+          "evidenceFor": [
+            "IZ3:419; E:66, H:76 (AI)"
+          ],
+          "evidenceAgainst": [
+            "If 會 includes 三方 the condition is always met structurally"
+          ]
+        },
+        {
+          "id": "QA",
+          "label": "Q&A governs",
+          "evidenceFor": [
+            "WS1:342"
+          ],
+          "evidenceAgainst": [
+            "—"
+          ]
+        }
+      ],
+      "sourceProfile": "Qing palace text, Qing/Ming verse (Ming AI), Qing Q&A.",
+      "chartContext": "廉貞 and/or 七殺 in 遷移.",
+      "ruleExecutable": {
+        "value": "NO",
+        "why": "Layer precedence and 會 scope undefined."
+      },
+      "formulaReachable": {
+        "value": "NOT_MODELLED",
+        "evidence": "No formulaV1 rule for 遷移 廉殺. formulaV1 policy elsewhere excludes death interpretation (e.g. combo_50 limitation, formulaV1.mjs:1083)."
+      },
+      "missingOperandsOrDefinitions": [
+        "Scope of 會 (三方 or not)",
+        "Layer precedence"
+      ],
+      "userVisibleImpact": "None today (held).",
+      "minimumHumanQuestion": "Does 會 include the 三方 here, and which layer's modifier set governs the 遷移 reading?",
+      "prerequisites": [],
+      "decisionTable": [
+        {
+          "outcome": "會 includes 三方",
+          "permits": "Recording the verse condition as structurally always met when the three stars are present, so only the palace-text modifiers discriminate.",
+          "doesNotPermit": "Any death interpretation."
+        },
+        {
+          "outcome": "會 excludes 三方",
+          "permits": "A narrower relation in the verse spec.",
+          "doesNotPermit": "Same."
+        },
+        {
+          "outcome": "Layer precedence chosen",
+          "permits": "Specs carrying only that layer's modifiers, labelled by layer.",
+          "doesNotPermit": "Merging layers."
+        }
+      ],
+      "statuses": {
+        "status": "HUMAN_REVIEW_NEEDED",
+        "ENGINEERING_READY": "NO",
+        "RELEASE_AUTHORIZED": "NO"
+      },
+      "decisionTableRef": "DECISION_TABLES.md#sa-19"
+    },
+    {
+      "questionId": "SA-20",
+      "topic": "Conditional specs blocked by unresolved operands: combo_30 日月藏輝 (反背 list, 巨暗, 逢)",
+      "existingIds": [
+        "HW31-B-04",
+        "HW3-A-12",
+        "HW3-B-12"
+      ],
+      "relatedIds": [
+        "T01",
+        "PS-A-24",
+        "SA-09"
+      ],
+      "newQuestion": false,
+      "kind": "STANDARD_OWNER + DOMAIN_READING",
+      "status": "OWNER_DECISION_NEEDED",
+      "exactIssue": "The formulaV1 default for combo_30 can never match (0/144 cells; T01). The 全書 definition is 反背 + 巨暗 with no Mệnh branch (W1 C:53 AI; WS1:855 = v3 ws1-7913704.txt:50). Three Ming 反背 lists differ (HW3-B-12). 巨暗 and the 逢 relation are undefined.",
+      "positions": [
+        {
+          "id": "a",
+          "label": "Keep the modern profile, recorded as unsatisfiable",
+          "evidenceFor": [
+            "HW31-B-04 (a)"
+          ],
+          "evidenceAgainst": [
+            "Never fires"
+          ]
+        },
+        {
+          "id": "b",
+          "label": "Sun-only widened reading",
+          "evidenceFor": [
+            "Reachable 1/144 or 2/144 (T01)"
+          ],
+          "evidenceAgainst": [
+            "Not stated by the source"
+          ]
+        },
+        {
+          "id": "c",
+          "label": "全書 反背 + 巨暗",
+          "evidenceFor": [
+            "C:53 (AI); WS1:855"
+          ],
+          "evidenceAgainst": [
+            "Needs HW3-B-12 and a 巨暗 definition"
+          ]
+        },
+        {
+          "id": "d",
+          "label": "Former chart-wide rule (both luminaries hãm)",
+          "evidenceFor": [
+            "prompt-v1.txt:17"
+          ],
+          "evidenceAgainst": [
+            "A different predicate"
+          ]
+        }
+      ],
+      "sourceProfile": "Modern article (Sprint 9C span; live page AI-indicated only) vs 全書.",
+      "chartContext": "Chart-wide (全書) or Mệnh-seated luminary (modern).",
+      "ruleExecutable": {
+        "value": "NO",
+        "why": "Default unsatisfiable; replacements need operands."
+      },
+      "formulaReachable": {
+        "value": "NEVER_FIRES",
+        "evidence": "formulaV1.mjs:686-716 default sprint9c-span requires 太陽 + 巨門 or 太陰 + 巨門 in Mệnh at listed branches; 太陰 and 巨門 are always two palaces apart."
+      },
+      "missingOperandsOrDefinitions": [
+        "反背 list (L1, L2, L3)",
+        "巨暗 definition",
+        "逢 relation",
+        "Human check of the live page (HW3-A-12)"
+      ],
+      "userVisibleImpact": "combo_30 is never shown.",
+      "minimumHumanQuestion": "Is a never-firing default acceptable for combo_30, and if not, which reading governs?",
+      "prerequisites": [
+        "HW3-A-12",
+        "HW3-B-12 reading"
+      ],
+      "decisionTable": [
+        {
+          "outcome": "(a)",
+          "permits": "Flagging the default unsatisfiable and adding a reachability regression (T01 ENGINEERING_READY scope).",
+          "doesNotPermit": "A replacement predicate."
+        },
+        {
+          "outcome": "(b)",
+          "permits": "A labelled widened modern variant (Sun Hợi, or Sun Hợi/Tý).",
+          "doesNotPermit": "Reviving the Moon clause."
+        },
+        {
+          "outcome": "(c)",
+          "permits": "A 全書-profile spec once a 反背 list and 巨暗 are defined.",
+          "doesNotPermit": "Using T1 hãm as 反背 (SA-09)."
+        },
+        {
+          "outcome": "(d)",
+          "permits": "Restoring a chart-wide variant under its own label.",
+          "doesNotPermit": "Calling it the source definition."
+        }
+      ],
+      "statuses": {
+        "status": "OWNER_DECISION_NEEDED",
+        "ENGINEERING_READY": "NO",
+        "RELEASE_AUTHORIZED": "NO"
+      },
+      "decisionTableRef": "DECISION_TABLES.md#sa-20"
+    },
+    {
+      "questionId": "SA-21",
+      "topic": "Conditional specs blocked by unresolved operands: 天空 / 空亡 identity",
+      "existingIds": [
+        "HW3-B-02",
+        "R2"
+      ],
+      "relatedIds": [
+        "PROFILE_COMPATIBILITY knobs 9-12",
+        "CIS-A-17",
+        "PS-A-18",
+        "PS-A-39",
+        "SR-C-06",
+        "T08"
+      ],
+      "newQuestion": false,
+      "kind": "HUMAN_READING + DOMAIN_READING",
+      "status": "HUMAN_REVIEW_NEEDED",
+      "exactIssue": "In the 全書 the hour-placed star is called 天空 (= runtime Địa Không; W1 K:61 AI; WS2 L88-90 in v3 ws2 excerpt). The runtime Thiên Không is year-placed (T1/iztro). 空亡 in clauses may mean Tuần, Triệt (截路) or the 天空 star.",
+      "positions": [
+        {
+          "id": "HOUR",
+          "label": "天空 = hour star (Địa Không)",
+          "evidenceFor": [
+            "K:61 (AI)",
+            "WS2 L88-90"
+          ],
+          "evidenceAgainst": [
+            "Ming half pending HW3-B-02"
+          ]
+        },
+        {
+          "id": "YEAR",
+          "label": "天空 = year star (Thiên Không)",
+          "evidenceFor": [
+            "iztro 安天空訣 (R2)"
+          ],
+          "evidenceAgainst": [
+            "Absent from the 全書 placement chapter"
+          ]
+        }
+      ],
+      "sourceProfile": "全書 vs T1/iztro/runtime.",
+      "chartContext": "Clauses naming 天空 or 空亡; SR-C-06 S1/B1.",
+      "ruleExecutable": {
+        "value": "NO",
+        "why": "Operand identity per clause undefined."
+      },
+      "formulaReachable": {
+        "value": "OPERAND_DEPENDENT",
+        "evidence": "SR-C-06 S1/B1 reachable only under the year-star reading (2,900 / 145 inputs; R2). formulaV1 combo_23 and combo_57 use Địa Không; combo_63 uses Thiên Không and does not count Địa Không (formulaV1.mjs:1277-1297)."
+      },
+      "missingOperandsOrDefinitions": [
+        "Ming reading (HW3-B-02)",
+        "空亡 identity per clause"
+      ],
+      "userVisibleImpact": "Which charts receive 空-keyed readings.",
+      "minimumHumanQuestion": "For each 全書 clause naming 天空 or 空亡, which star or void does it denote?",
+      "prerequisites": [
+        "HW3-B-02"
+      ],
+      "decisionTable": [
+        {
+          "outcome": "Hour star",
+          "permits": "Mapping 全書 天空 clauses to runtime Địa Không in specs.",
+          "doesNotPermit": "Using Thiên Không for them."
+        },
+        {
+          "outcome": "Year star",
+          "permits": "Mapping to Thiên Không, labelled iztro/T1 profile.",
+          "doesNotPermit": "Calling it the 全書 operand."
+        },
+        {
+          "outcome": "空亡 per clause",
+          "permits": "Per-clause operand fields (Tuần / Triệt / 天空).",
+          "doesNotPermit": "A global substitution."
+        }
+      ],
+      "statuses": {
+        "status": "HUMAN_REVIEW_NEEDED",
+        "ENGINEERING_READY": "NO",
+        "RELEASE_AUTHORIZED": "NO"
+      },
+      "decisionTableRef": "DECISION_TABLES.md#sa-21"
+    }
+  ],
+  "conditionalSpecInventory": [
+    {
+      "specId": "CIS-A-01",
+      "cellId": "menh:that_sat",
+      "existingBlockers": [
+        "HW31-A-10"
+      ],
+      "questionIds": [
+        "SA-05",
+        "SA-04",
+        "SA-06"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "陷地 referent",
+        "brightness profile",
+        "relation scope of 會 for the 朝斗 verse (no existing ID)"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-02",
+      "cellId": "menh:pha_quan",
+      "existingBlockers": [
+        "HW31-A-01"
+      ],
+      "questionIds": [
+        "SA-18",
+        "SA-06"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "Ming 破軍 grade row reading",
+        "殺 operand"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-03",
+      "cellId": "menh:vu_khuc",
+      "existingBlockers": [
+        "HW31-A-07",
+        "HW31-A-10"
+      ],
+      "questionIds": [
+        "SA-05",
+        "SA-04",
+        "SA-06"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "陷/閑 referent",
+        "relation scope of 沖破 (no existing ID)"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-04",
+      "cellId": "menh:tham_lang",
+      "existingBlockers": [],
+      "questionIds": [
+        "SA-17",
+        "SA-06"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "triad note scope"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-05",
+      "cellId": "menh:cu_mon",
+      "existingBlockers": [],
+      "questionIds": [
+        "SA-16",
+        "SA-18",
+        "SA-15",
+        "SA-06"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "陷 scope",
+        "四殺 roster",
+        "會 scope for 科權祿 (no existing ID)"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-06",
+      "cellId": "menh:thai_duong",
+      "existingBlockers": [
+        "HW31-A-07"
+      ],
+      "questionIds": [
+        "SA-11",
+        "SA-06",
+        "SA-01"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "day/night boundary and precedence"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-07",
+      "cellId": "menh:thai_am",
+      "existingBlockers": [
+        "HW31-A-11"
+      ],
+      "questionIds": [
+        "SA-10",
+        "SA-11",
+        "SA-06"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "寅 grade",
+        "night condition at 子"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-08",
+      "cellId": "menh:liem_trinh",
+      "existingBlockers": [
+        "HW31-A-08"
+      ],
+      "questionIds": [
+        "SA-18",
+        "SA-05"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "殺 operand",
+        "combo_20 branch identity"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-09",
+      "cellId": "menh:thien_dong",
+      "existingBlockers": [
+        "HW31-A-02"
+      ],
+      "questionIds": [
+        "SA-15",
+        "SA-12",
+        "SA-14",
+        "SA-06"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "丁 化忌 wording",
+        "Tứ Hóa table"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-10",
+      "cellId": "menh:thien_tuong",
+      "existingBlockers": [
+        "HW31-A-03"
+      ],
+      "questionIds": [],
+      "unresolvedOperandsOrDefinitions": [
+        "夾 vs 来 (paleographic; also HW31-B-05)"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-11",
+      "cellId": "quan_loc:thai_duong",
+      "existingBlockers": [
+        "HW31-A-05",
+        "HW31-A-06"
+      ],
+      "questionIds": [
+        "SA-06"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "relation of 羊陀火鈴 (同宮 vs 會; no existing ID)"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-12",
+      "cellId": "quan_loc:liem_trinh",
+      "existingBlockers": [
+        "HW31-A-08"
+      ],
+      "questionIds": [
+        "SA-18"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "殺 / 刑 / 大耗 operands",
+        "同 / 居 / 會 relation"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-13",
+      "cellId": "quan_loc:that_sat",
+      "existingBlockers": [],
+      "questionIds": [
+        "SA-06"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "W2 includes 辰戌 among 廟旺 where T1 grades hãm: profile binding only"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-14",
+      "cellId": "quan_loc:tham_lang",
+      "existingBlockers": [
+        "HW31-A-08"
+      ],
+      "questionIds": [
+        "SA-18",
+        "SA-06"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "破耗 operand"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-15",
+      "cellId": "quan_loc:vu_khuc",
+      "existingBlockers": [
+        "HW31-A-10"
+      ],
+      "questionIds": [
+        "SA-05",
+        "SA-04"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "陷宮 referent"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-16",
+      "cellId": "quan_loc:pha_quan",
+      "existingBlockers": [
+        "HW31-A-01",
+        "HW31-A-08"
+      ],
+      "questionIds": [
+        "SA-18",
+        "SA-06"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "耗 operand"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-17",
+      "cellId": "tai_bach:vu_khuc",
+      "existingBlockers": [
+        "T08 (空亡 identity)"
+      ],
+      "questionIds": [
+        "SA-21"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "空亡 identity per clause"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-18",
+      "cellId": "tai_bach:thai_am",
+      "existingBlockers": [
+        "HW31-A-11"
+      ],
+      "questionIds": [
+        "SA-10",
+        "SA-06"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "寅 grade"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-19",
+      "cellId": "tai_bach:thai_duong",
+      "existingBlockers": [],
+      "questionIds": [
+        "SA-06"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "layer precedence palace text vs 諸星問答 (no existing ID)"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-20",
+      "cellId": "tai_bach:tham_lang",
+      "existingBlockers": [],
+      "questionIds": [
+        "SA-06"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "brightness profile only"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-21",
+      "cellId": "phuc_duc:thien_dong",
+      "existingBlockers": [
+        "HW31-A-02"
+      ],
+      "questionIds": [
+        "SA-15"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "天同 陷 list reading"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-22",
+      "cellId": "phuc_duc:that_sat",
+      "existingBlockers": [
+        "HW31-A-10",
+        "HW31-A-04"
+      ],
+      "questionIds": [
+        "SA-05",
+        "SA-04"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "陷地 referent"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-23",
+      "cellId": "thien_di:that_sat",
+      "existingBlockers": [
+        "HW31-A-09"
+      ],
+      "questionIds": [
+        "SA-19"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "layer precedence",
+        "會 scope"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-24",
+      "cellId": "thien_di:liem_trinh",
+      "existingBlockers": [
+        "HW31-A-09"
+      ],
+      "questionIds": [
+        "SA-19"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "layer precedence"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-25",
+      "cellId": "phu_the:liem_trinh",
+      "existingBlockers": [],
+      "questionIds": [],
+      "unresolvedOperandsOrDefinitions": [
+        "relation of 加 (同宮 vs 會; no existing ID)"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    },
+    {
+      "specId": "CIS-A-26",
+      "cellId": "phu_the:tham_lang",
+      "existingBlockers": [],
+      "questionIds": [
+        "SA-06"
+      ],
+      "unresolvedOperandsOrDefinitions": [
+        "brightness profile only"
+      ],
+      "kind": "PROPOSAL",
+      "runtimeAuthorization": "NONE"
+    }
+  ],
+  "predicateSpecLinks": [
+    {
+      "specId": "PS-A-07",
+      "formation": "combo_09",
+      "questionIds": [
+        "SA-11"
+      ],
+      "blockedBy": "birthTime NIGHT undefined",
+      "status": "PROPOSAL",
+      "notRuntimeAuthorization": true
+    },
+    {
+      "specId": "PS-A-13",
+      "formation": "combo_16",
+      "questionIds": [
+        "SA-12",
+        "SA-14"
+      ],
+      "blockedBy": "Hóa Khoa host differs by Tứ Hóa table for 庚/壬",
+      "status": "PROPOSAL",
+      "notRuntimeAuthorization": true
+    },
+    {
+      "specId": "PS-A-17",
+      "formation": "combo_20",
+      "questionIds": [
+        "SA-18",
+        "SA-05"
+      ],
+      "blockedBy": "殺 exclusion operand",
+      "status": "PROPOSAL",
+      "notRuntimeAuthorization": true
+    },
+    {
+      "specId": "PS-A-18",
+      "formation": "combo_23",
+      "questionIds": [
+        "SA-21"
+      ],
+      "blockedBy": "天空 operand",
+      "status": "PROPOSAL",
+      "notRuntimeAuthorization": true
+    },
+    {
+      "specId": "PS-A-24",
+      "formation": "combo_30",
+      "questionIds": [
+        "SA-20",
+        "SA-09"
+      ],
+      "blockedBy": "反背 list, 巨暗, 逢",
+      "status": "PROPOSAL",
+      "notRuntimeAuthorization": true
+    },
+    {
+      "specId": "PS-A-36",
+      "formation": "combo_49",
+      "questionIds": [
+        "SA-16",
+        "SA-18"
+      ],
+      "blockedBy": "陷 scope; 四殺 quantifier and relation",
+      "status": "PROPOSAL",
+      "notRuntimeAuthorization": true
+    },
+    {
+      "specId": "PS-A-39",
+      "formation": "combo_57",
+      "questionIds": [
+        "SA-21"
+      ],
+      "blockedBy": "空 operand",
+      "status": "PROPOSAL",
+      "notRuntimeAuthorization": true
+    },
+    {
+      "specId": "PS-A-42",
+      "formation": "combo_61",
+      "questionIds": [
+        "SA-11"
+      ],
+      "blockedBy": "birthTime NIGHT undefined",
+      "status": "PROPOSAL",
+      "notRuntimeAuthorization": true
+    },
+    {
+      "specId": "PS-A-45",
+      "formation": "combo_50",
+      "questionIds": [
+        "SA-05"
+      ],
+      "blockedBy": "陷地 + 化忌 aggravator referent",
+      "status": "PROPOSAL",
+      "notRuntimeAuthorization": true
+    }
+  ],
+  "mergeMap": {
+    "HWF-01": {
+      "mergedInto": [
+        "SA-01"
+      ],
+      "linkedFrom": []
+    },
+    "HWSR-08": {
+      "mergedInto": [
+        "SA-01"
+      ],
+      "linkedFrom": []
+    },
+    "HW31-C-06": {
+      "mergedInto": [
+        "SA-01"
+      ],
+      "linkedFrom": []
+    },
+    "R10": {
+      "mergedInto": [
+        "SA-01"
+      ],
+      "linkedFrom": [
+        "SA-03"
+      ]
+    },
+    "HW31-C-02": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-01"
+      ]
+    },
+    "R9": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-01"
+      ]
+    },
+    "CR-01": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-01"
+      ]
+    },
+    "HW31-C-01": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-01"
+      ]
+    },
+    "HWF-03": {
+      "mergedInto": [
+        "SA-02"
+      ],
+      "linkedFrom": [
+        "SA-11"
+      ]
+    },
+    "TD-08": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-02"
+      ]
+    },
+    "SA-01": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-02"
+      ]
+    },
+    "HWF-02": {
+      "mergedInto": [
+        "SA-03"
+      ],
+      "linkedFrom": []
+    },
+    "TA-07": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-03"
+      ]
+    },
+    "HWF-04": {
+      "mergedInto": [
+        "SA-04"
+      ],
+      "linkedFrom": []
+    },
+    "HW31-C-12(a)": {
+      "mergedInto": [
+        "SA-04"
+      ],
+      "linkedFrom": []
+    },
+    "R1": {
+      "mergedInto": [
+        "SA-04"
+      ],
+      "linkedFrom": [
+        "SA-05"
+      ]
+    },
+    "HWF-05": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-04"
+      ]
+    },
+    "HW31-A-10": {
+      "mergedInto": [
+        "SA-05"
+      ],
+      "linkedFrom": [
+        "SA-04",
+        "SA-06"
+      ]
+    },
+    "HW31-B-06": {
+      "mergedInto": [
+        "SA-05"
+      ],
+      "linkedFrom": [
+        "SA-04"
+      ]
+    },
+    "HW3-B-12": {
+      "mergedInto": [
+        "SA-20"
+      ],
+      "linkedFrom": [
+        "SA-04",
+        "SA-09"
+      ]
+    },
+    "CR-02": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-04"
+      ]
+    },
+    "TV-24": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-04"
+      ]
+    },
+    "HWF-06": {
+      "mergedInto": [
+        "SA-05"
+      ],
+      "linkedFrom": []
+    },
+    "HW3-A-02": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-05"
+      ]
+    },
+    "T06": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-05"
+      ]
+    },
+    "SA-04": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-05"
+      ]
+    },
+    "HW31-A-07": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-05"
+      ]
+    },
+    "HW31-C-12(b)": {
+      "mergedInto": [
+        "SA-06"
+      ],
+      "linkedFrom": []
+    },
+    "HQ-08": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-06",
+        "SA-07",
+        "SA-08"
+      ]
+    },
+    "HW-02": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-06",
+        "SA-07",
+        "SA-08",
+        "SA-10"
+      ]
+    },
+    "HW-10": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-06",
+        "SA-12",
+        "SA-14"
+      ]
+    },
+    "CP-B1 (BRIGHTNESS_PROVENANCE)": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-06"
+      ]
+    },
+    "PROFILE_COMPATIBILITY knob \"Brightness (14 majors)\"": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-06"
+      ]
+    },
+    "HWF-10": {
+      "mergedInto": [
+        "SA-07"
+      ],
+      "linkedFrom": []
+    },
+    "B4D03": {
+      "mergedInto": [
+        "SA-07"
+      ],
+      "linkedFrom": []
+    },
+    "CR-05": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-07",
+        "SA-12"
+      ]
+    },
+    "HWF-11": {
+      "mergedInto": [
+        "SA-08"
+      ],
+      "linkedFrom": []
+    },
+    "B4D08": {
+      "mergedInto": [
+        "SA-08"
+      ],
+      "linkedFrom": []
+    },
+    "HWF-12": {
+      "mergedInto": [
+        "SA-09"
+      ],
+      "linkedFrom": []
+    },
+    "B10D18": {
+      "mergedInto": [
+        "SA-09"
+      ],
+      "linkedFrom": []
+    },
+    "HW31-B-07": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-09"
+      ]
+    },
+    "SA-20": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-09"
+      ]
+    },
+    "HW31-A-11": {
+      "mergedInto": [
+        "SA-10"
+      ],
+      "linkedFrom": []
+    },
+    "CIS-A-07": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-10"
+      ]
+    },
+    "CIS-A-18": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-10"
+      ]
+    },
+    "HW3-C-11": {
+      "mergedInto": [
+        "SA-11"
+      ],
+      "linkedFrom": []
+    },
+    "TD-16": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-11"
+      ]
+    },
+    "CIS-A-06": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-11"
+      ]
+    },
+    "PS-A-07": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-11"
+      ]
+    },
+    "PS-A-42": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-11"
+      ]
+    },
+    "HWF-13": {
+      "mergedInto": [
+        "SA-12"
+      ],
+      "linkedFrom": []
+    },
+    "HW-01": {
+      "mergedInto": [
+        "SA-12"
+      ],
+      "linkedFrom": [
+        "SA-14"
+      ]
+    },
+    "HW31-B-03": {
+      "mergedInto": [
+        "SA-12"
+      ],
+      "linkedFrom": []
+    },
+    "R4": {
+      "mergedInto": [
+        "SA-12"
+      ],
+      "linkedFrom": []
+    },
+    "T07": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-12"
+      ]
+    },
+    "HW-11": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-12"
+      ]
+    },
+    "HW-09": {
+      "mergedInto": [
+        "SA-13"
+      ],
+      "linkedFrom": []
+    },
+    "TU_HOA_VARIANT_MATRIX 辛權": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-13"
+      ]
+    },
+    "SA-15 (F7)": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-13",
+        "SA-16"
+      ]
+    },
+    "T07 (壬 half)": {
+      "mergedInto": [
+        "SA-14"
+      ],
+      "linkedFrom": []
+    },
+    "SR-C-03": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-14"
+      ]
+    },
+    "HWSR-04": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-14"
+      ]
+    },
+    "HWF-09": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-14"
+      ]
+    },
+    "PROFILE_COMPATIBILITY knob \"Tứ Hóa table\"": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-14"
+      ]
+    },
+    "HW31-A-02(b)": {
+      "mergedInto": [
+        "SA-15"
+      ],
+      "linkedFrom": []
+    },
+    "R5": {
+      "mergedInto": [
+        "SA-15"
+      ],
+      "linkedFrom": []
+    },
+    "CIS-A-09": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-15"
+      ]
+    },
+    "CIS-A-21": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-15"
+      ]
+    },
+    "CIS-A-05": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-15",
+        "SA-16"
+      ]
+    },
+    "TU_HOA F3, F6, F7": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-15"
+      ]
+    },
+    "SA-16": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-15"
+      ]
+    },
+    "HW3-A-06 (陷 scope part)": {
+      "mergedInto": [
+        "SA-16"
+      ],
+      "linkedFrom": []
+    },
+    "PS-A-36": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-16",
+        "SA-18"
+      ]
+    },
+    "combo_49": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-16"
+      ]
+    },
+    "SA-18": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-16"
+      ]
+    },
+    "PROFILE_COMPATIBILITY knob \"四殺 roster\"": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-16",
+        "SA-18"
+      ]
+    },
+    "CIS-A-04": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-17"
+      ]
+    },
+    "SELF_CRITIQUE M4 (major-stars)": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-17"
+      ]
+    },
+    "HW31-A-08": {
+      "mergedInto": [
+        "SA-18"
+      ],
+      "linkedFrom": []
+    },
+    "HW3-A-06 (quantifier part)": {
+      "mergedInto": [
+        "SA-18"
+      ],
+      "linkedFrom": []
+    },
+    "CIS-A-02, 05, 08, 12, 14, 16": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-18"
+      ]
+    },
+    "PS-A-01": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-18"
+      ]
+    },
+    "PS-A-17": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-18"
+      ]
+    },
+    "HW31-A-09": {
+      "mergedInto": [
+        "SA-19"
+      ],
+      "linkedFrom": []
+    },
+    "R6": {
+      "mergedInto": [
+        "SA-19"
+      ],
+      "linkedFrom": []
+    },
+    "CIS-A-23": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-19"
+      ]
+    },
+    "CIS-A-24": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-19"
+      ]
+    },
+    "HW31-B-04": {
+      "mergedInto": [
+        "SA-20"
+      ],
+      "linkedFrom": []
+    },
+    "HW3-A-12": {
+      "mergedInto": [
+        "SA-20"
+      ],
+      "linkedFrom": []
+    },
+    "T01": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-20"
+      ]
+    },
+    "PS-A-24": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-20"
+      ]
+    },
+    "SA-09": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-20"
+      ]
+    },
+    "HW3-B-02": {
+      "mergedInto": [
+        "SA-21"
+      ],
+      "linkedFrom": []
+    },
+    "R2": {
+      "mergedInto": [
+        "SA-21"
+      ],
+      "linkedFrom": []
+    },
+    "PROFILE_COMPATIBILITY knobs 9-12": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-21"
+      ]
+    },
+    "CIS-A-17": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-21"
+      ]
+    },
+    "PS-A-18": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-21"
+      ]
+    },
+    "PS-A-39": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-21"
+      ]
+    },
+    "SR-C-06": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-21"
+      ]
+    },
+    "T08": {
+      "mergedInto": [],
+      "linkedFrom": [
+        "SA-21"
+      ]
+    }
+  },
+  "notAsked": [
+    "Which brightness or Tứ Hóa profile B3 uses by default (HQ-08, HW-02 profile part, HW-10).",
+    "Whether any served legacy text is withheld or rewritten (HW31-C-01).",
+    "Paleographic readings themselves (HWF-05, HWF-11, HWF-13, HW31-A-01/03/04/05/06, HW31-B-07): they are prerequisites, listed but not restated."
+  ]
+}
