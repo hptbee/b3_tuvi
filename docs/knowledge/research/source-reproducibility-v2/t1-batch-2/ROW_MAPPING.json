@@ -1,0 +1,340 @@
+{
+  "packet": "source-reproducibility-v2",
+  "agent": "C",
+  "scope": "T1 rows 37-72",
+  "rowOrderRule": "SCRATCH_ROW_INVENTORY.json rows filtered witness === \"T1\", file order, 1-based",
+  "inputs": {
+    "docs/knowledge/research/source-reproducibility-v1/SCRATCH_ROW_INVENTORY.json": "72a795a9478a345675af0901d350977224e25b50024e101c1b37414baa37b5f7",
+    "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json": "ab09e187796990ca0c5c3a12ab51ac1cfdd0aa20361dbea41bd76638188f1bee",
+    "<scratch>/sv2/t1/tb_pypdf_regenerated.txt": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024"
+  },
+  "pageRule": "pageFromLayer = the last printed folio line \"-N-\" at or before the cited line; cross-checked against =====PAGE N===== markers. citedPage = first \"p.N\" in the matrix evidence note.",
+  "copyright": "No T1 passage longer than 15 characters is stored. Quotes are represented by sha256 (NFC) only.",
+  "caution": "A text match is not authenticity, corroboration, interpretation, expert approval, runtime authorization or release permission.",
+  "rows": [
+    {
+      "rowIndex": 37,
+      "rowId": "tai_bach:thai_am#ev0",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "tai_bach:thai_am",
+        "field": "comparisonEvidence[0]"
+      }
+    },
+    {
+      "rowIndex": 38,
+      "rowId": "tai_bach:thai_am#ev1",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "tai_bach:thai_am",
+        "field": "comparisonEvidence[1]"
+      }
+    },
+    {
+      "rowIndex": 39,
+      "rowId": "tai_bach:thai_am#ev2",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "tai_bach:thai_am",
+        "field": "comparisonEvidence[2]"
+      }
+    },
+    {
+      "rowIndex": 40,
+      "rowId": "tai_bach:thai_am#ev3",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "tai_bach:thai_am",
+        "field": "comparisonEvidence[3]"
+      }
+    },
+    {
+      "rowIndex": 41,
+      "rowId": "tai_bach:thai_am#ev4",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "tai_bach:thai_am",
+        "field": "comparisonEvidence[4]"
+      }
+    },
+    {
+      "rowIndex": 42,
+      "rowId": "tai_bach:thai_duong#ev2",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "tai_bach:thai_duong",
+        "field": "comparisonEvidence[2]"
+      }
+    },
+    {
+      "rowIndex": 43,
+      "rowId": "tai_bach:thai_duong#ev3",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "tai_bach:thai_duong",
+        "field": "comparisonEvidence[3]"
+      }
+    },
+    {
+      "rowIndex": 44,
+      "rowId": "tai_bach:tham_lang#ev0",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "tai_bach:tham_lang",
+        "field": "comparisonEvidence[0]"
+      }
+    },
+    {
+      "rowIndex": 45,
+      "rowId": "tai_bach:tham_lang#ev1",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "tai_bach:tham_lang",
+        "field": "comparisonEvidence[1]"
+      }
+    },
+    {
+      "rowIndex": 46,
+      "rowId": "tai_bach:tham_lang#ev2",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "tai_bach:tham_lang",
+        "field": "comparisonEvidence[2]"
+      }
+    },
+    {
+      "rowIndex": 47,
+      "rowId": "tai_bach:tham_lang#ev3",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "tai_bach:tham_lang",
+        "field": "comparisonEvidence[3]"
+      }
+    },
+    {
+      "rowIndex": 48,
+      "rowId": "phuc_duc:thien_dong#ev2",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "phuc_duc:thien_dong",
+        "field": "comparisonEvidence[2]"
+      }
+    },
+    {
+      "rowIndex": 49,
+      "rowId": "phuc_duc:thien_dong#ev3",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "phuc_duc:thien_dong",
+        "field": "comparisonEvidence[3]"
+      }
+    },
+    {
+      "rowIndex": 50,
+      "rowId": "phuc_duc:thien_dong#ev4",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "phuc_duc:thien_dong",
+        "field": "comparisonEvidence[4]"
+      }
+    },
+    {
+      "rowIndex": 51,
+      "rowId": "phuc_duc:thien_dong#ev5",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "phuc_duc:thien_dong",
+        "field": "comparisonEvidence[5]"
+      }
+    },
+    {
+      "rowIndex": 52,
+      "rowId": "phuc_duc:thien_dong#ev6",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "phuc_duc:thien_dong",
+        "field": "comparisonEvidence[6]"
+      }
+    },
+    {
+      "rowIndex": 53,
+      "rowId": "phuc_duc:that_sat#ev5",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "phuc_duc:that_sat",
+        "field": "comparisonEvidence[5]"
+      }
+    },
+    {
+      "rowIndex": 54,
+      "rowId": "phuc_duc:that_sat#ev6",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "phuc_duc:that_sat",
+        "field": "comparisonEvidence[6]"
+      }
+    },
+    {
+      "rowIndex": 55,
+      "rowId": "thien_di:that_sat#ev7",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "thien_di:that_sat",
+        "field": "comparisonEvidence[7]"
+      }
+    },
+    {
+      "rowIndex": 56,
+      "rowId": "thien_di:that_sat#ev8",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "thien_di:that_sat",
+        "field": "comparisonEvidence[8]"
+      }
+    },
+    {
+      "rowIndex": 57,
+      "rowId": "thien_di:liem_trinh#ev4",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "thien_di:liem_trinh",
+        "field": "comparisonEvidence[4]"
+      }
+    },
+    {
+      "rowIndex": 58,
+      "rowId": "thien_di:liem_trinh#ev5",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "thien_di:liem_trinh",
+        "field": "comparisonEvidence[5]"
+      }
+    },
+    {
+      "rowIndex": 59,
+      "rowId": "thien_di:liem_trinh#ev6",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "thien_di:liem_trinh",
+        "field": "comparisonEvidence[6]"
+      }
+    },
+    {
+      "rowIndex": 60,
+      "rowId": "phu_the:liem_trinh#ev1",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "phu_the:liem_trinh",
+        "field": "comparisonEvidence[1]"
+      }
+    },
+    {
+      "rowIndex": 61,
+      "rowId": "phu_the:liem_trinh#ev2",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "phu_the:liem_trinh",
+        "field": "comparisonEvidence[2]"
+      }
+    },
+    {
+      "rowIndex": 62,
+      "rowId": "phu_the:liem_trinh#ev3",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "phu_the:liem_trinh",
+        "field": "comparisonEvidence[3]"
+      }
+    },
+    {
+      "rowIndex": 63,
+      "rowId": "phu_the:liem_trinh#ev4",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "phu_the:liem_trinh",
+        "field": "comparisonEvidence[4]"
+      }
+    },
+    {
+      "rowIndex": 64,
+      "rowId": "phu_the:liem_trinh#ev5",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "phu_the:liem_trinh",
+        "field": "comparisonEvidence[5]"
+      }
+    },
+    {
+      "rowIndex": 65,
+      "rowId": "phu_the:tham_lang#ev1",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "phu_the:tham_lang",
+        "field": "comparisonEvidence[1]"
+      }
+    },
+    {
+      "rowIndex": 66,
+      "rowId": "phu_the:tham_lang#ev2",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "phu_the:tham_lang",
+        "field": "comparisonEvidence[2]"
+      }
+    },
+    {
+      "rowIndex": 67,
+      "rowId": "phu_the:tham_lang#ev3",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "phu_the:tham_lang",
+        "field": "comparisonEvidence[3]"
+      }
+    },
+    {
+      "rowIndex": 68,
+      "rowId": "phu_the:tham_lang#ev4",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "phu_the:tham_lang",
+        "field": "comparisonEvidence[4]"
+      }
+    },
+    {
+      "rowIndex": 69,
+      "rowId": "tat_ach:that_sat#ev1",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "tat_ach:that_sat",
+        "field": "comparisonEvidence[1]"
+      }
+    },
+    {
+      "rowIndex": 70,
+      "rowId": "tat_ach:that_sat#ev2",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "tat_ach:that_sat",
+        "field": "comparisonEvidence[2]"
+      }
+    },
+    {
+      "rowIndex": 71,
+      "rowId": "tat_ach:that_sat#ev3",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "tat_ach:that_sat",
+        "field": "comparisonEvidence[3]"
+      }
+    },
+    {
+      "rowIndex": 72,
+      "rowId": "no_boc:tham_lang#ev1",
+      "matrixRef": {
+        "file": "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json",
+        "cellId": "no_boc:tham_lang",
+        "field": "comparisonEvidence[1]"
+      }
+    }
+  ]
+}
