@@ -23,6 +23,8 @@ The classification, hashes and page/folio fields are mechanical.
 
 In `quoteSpan`, `prefixChars` and `suffixChars` are the lengths of the cited-line text before and after the quote, with whitespace stripped. `quoteChars` is the length of the quote.
 
+`citedLineSha256` is the sha256 of the UTF-8 cited line after splitting the text layer on CRLF (or LF), with no trailing CR or LF. Trailing spaces are kept. This matches Agent A's CRLF-split convention. An earlier version hashed the line with its trailing CR (reviewer R2, MINOR 8). That has been corrected and all 36 values were recomputed.
+
 ## Counts
 
 | Classification | Rows |
@@ -84,7 +86,7 @@ Inputs (sha256):
 | `<scratch>/sv2/t1/tb_pypdf_regenerated.txt` | `7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024` (equals the CP0 pin) |
 | `source-reproducibility-v1/SCRATCH_ROW_INVENTORY.json` | `72a795a9478a345675af0901d350977224e25b50024e101c1b37414baa37b5f7` |
 | `knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json` | `ab09e187796990ca0c5c3a12ab51ac1cfdd0aa20361dbea41bd76638188f1bee` |
-| `analyze.py` | `6f26d44b00c28795b2c362ab2398e668346c4735cbb9fe89808ab33832af3946` |
+| `analyze.py` | `9296ec9381c0029174d34cd3b07d1fb751d7cfe3816e1ae37f46894041976f0b` |
 
 The AI-authored boundary and context annotations are in `<scratch>/sv2/B/annot.json`, revised after reviewer R1.
 
@@ -92,8 +94,8 @@ The AI-authored boundary and context annotations are in `<scratch>/sv2/B/annot.j
 
 | File | sha256 |
 | --- | --- |
-| `build.py` | `816121b018caef35f5c54877c3f3df5e58883b40f4a3d5b79797435ca7a98dcf` |
+| `build.py` | `4f111389d82d1bf56082b737c255adcab24ef517756229381aafa8cb65c88670` |
 | `annot.json` | `29efd1ee136ba7744625bbfa0dc6aaac51f020ebc0ea8bf09e8456bc587feb48` |
 | `check.py` | `b53c7de711bd1b8785018d9a510bef98ce789b9628dcf435b565d725c08d69f8` |
-| `ROW_MAPPING.json` | `04dbab06134bc59d87543392cb948bb933b29dd41f3f9ef93742cc1371b8d646` |
-| `T1_BATCH_1_VERIFICATION.json` | `b650eb5fb787235f131917631589d5b924b60e08a740942c73ca94c4e2247f9f` |
+| `ROW_MAPPING.json` | `e66c2246fd1aa5e83f22102cc5b5f00008fe76baee7681951d1a176eea0a6b90` |
+| `T1_BATCH_1_VERIFICATION.json` | `931e51f8dfa117540527542b7a1f0b430e4e89559fb65bdafe5248a64558f8f6` |

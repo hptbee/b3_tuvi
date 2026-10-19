@@ -7,6 +7,7 @@
     "judgementStatus": "boundaryIssue labels, contextNote, meaningFlippedByBoundary and all gloss readings are AI judgements (Agent B); no human has reviewed them.",
     "exactMeans": "EXACT = literal substring of the cited line in the pypdf 6.20.0 text layer (sha256 7f1b3195...); the rendered PDF page was not inspected.",
     "quoteSpanMeans": "prefixChars/suffixChars = lengths of the whitespace-stripped cited-line text before/after the quote; quoteChars = quote length.",
+    "citedLineSha256Rule": "sha256 of the UTF-8 cited line after splitting the text layer on CRLF (or LF), with no trailing CR or LF; trailing spaces are kept.",
     "caution": "A text match against a local copy that matches its pin is not authenticity, corroboration, interpretation, expert approval, runtime authorization or release permission. No T1 passage over 15 characters is stored; contextNote fragments are short tokens."
   },
   "summary": {
@@ -67,7 +68,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "6895b6e7344529b5cc414914fe527ed77381a15febbd1965e2a19bf4d7dd0405",
+      "citedLineSha256": "0f99b1f24897a2b9c2c1c4f95562d8aee6bc797f2de7ad33e6e79839abbb595e",
       "quoteSpan": {
         "prefixChars": 0,
         "quoteChars": 53,
@@ -107,7 +108,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "768eafb95c955a39979effb4dc9e76648702d758184fcb71842b465f929903a1",
+      "citedLineSha256": "8c86d3d7fc79ad27dcbdf9a15fef421b260f3ae65db5e82992bea5a2a7e0e123",
       "quoteSpan": {
         "prefixChars": 0,
         "quoteChars": 48,
@@ -147,7 +148,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "3ba9e1ba8dd2052939bb98b214abab0a880045adaada2ebbc2da036f0e3442ef",
+      "citedLineSha256": "30ea77f87074e6cd571ac9ee28bd8eb885a03bbc41ab706588c8532e640cc37e",
       "quoteSpan": {
         "prefixChars": 0,
         "quoteChars": 62,
@@ -187,7 +188,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "564b60301eaeb8c7f54de25705c57d22971b1071dd3f6665257af454167263b3",
+      "citedLineSha256": "8faed0c99855a912c4673afbce54f347c1f72771992d50490b6ef0056c4b53e7",
       "quoteSpan": {
         "prefixChars": 0,
         "quoteChars": 45,
@@ -227,7 +228,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "9740dd02b345301e19c8d0da58ea97737280e6cb4e4affce63b61b4f11c4ad3b",
+      "citedLineSha256": "f9f4bc8ab835af649b5ffacc703d9cce1237dccf3789d692b93c1673ccb3f706",
       "quoteSpan": {
         "prefixChars": 0,
         "quoteChars": 36,
@@ -267,7 +268,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "589ba43b5a5ee6ac8c698b7a9c53d0e75d977631b3198fa7e98a7577d8e2cc6b",
+      "citedLineSha256": "21ce9eda0151f3d8ee4ccf568b0b50f0693ee3b2379a9b2750f87782b471e8e7",
       "quoteSpan": {
         "prefixChars": 0,
         "quoteChars": 53,
@@ -307,7 +308,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "d1a05315c416a3ba91a22766d6a04371062a3d75077b3da43e6360f038d09171",
+      "citedLineSha256": "3e32284c3382e0aade6e54335e6756fcd6e110f754c4446396c5c705a6143a72",
       "quoteSpan": {
         "prefixChars": 0,
         "quoteChars": 29,
@@ -347,7 +348,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "362fd01a0a2c7ac674e3f9a43f641fd4438bef714b8a4900417b878bfba92e98",
+      "citedLineSha256": "8dad4b6a48bfbc35764d566744a2d19062639967b8386e2b880b4529ccc40539",
       "quoteSpan": {
         "prefixChars": 0,
         "quoteChars": 70,
@@ -387,7 +388,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "3db1170644b6e302c06630c0a7419566ff9de1d4a790bbb512a4ff75afb22a98",
+      "citedLineSha256": "289602e34e1836459c02aad6184a0c8de7c0bc8bc58abf9e2ba2d01b81ff3c4b",
       "quoteSpan": {
         "prefixChars": 0,
         "quoteChars": 53,
@@ -427,7 +428,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "ac7488d1c243cca6b59157a8c6de3469f56c78a0c8b16bddcc1ef6315b72d4bc",
+      "citedLineSha256": "e8431753004de4122cac7bf0cd387dec98e394b774352e8cddaaba63d68552b2",
       "quoteSpan": {
         "prefixChars": 0,
         "quoteChars": 48,
@@ -467,7 +468,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "dc0fd554c3b7211c9bdb34026988572e48ca32a0b4763c124530a299cde3d8b9",
+      "citedLineSha256": "44198fd8ca5da2162d22166cb7dbfea79dde181704d073414c1780a91858b5e2",
       "quoteSpan": {
         "prefixChars": 0,
         "quoteChars": 69,
@@ -507,7 +508,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "b4418f63b4d58444863333ff1f095e98ad34420f41ac07cb7e2ebdb6ff3a090f",
+      "citedLineSha256": "1b46cb1deec4bb0268e9f8e7069c88a5bb9e25fc3555877714e47531cf6214c6",
       "quoteSpan": {
         "prefixChars": 0,
         "quoteChars": 64,
@@ -547,7 +548,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "042d5abdd8c11f7724d72e063c0b9822fbd1ca515daaf42266123e1902248fb0",
+      "citedLineSha256": "3d2804332fe20a49db0f4a11cdb7df61d41ae79850e2bd093e6f1c00d09a8ba3",
       "quoteSpan": {
         "prefixChars": 1,
         "quoteChars": 40,
@@ -587,7 +588,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "c1b7afd8dd8f5f627cad1dc31a364d553a513fb755ca001723e046ec40188af8",
+      "citedLineSha256": "d80f82bc59dba778835abaf2d8092a2446cc5b1b792c3a9794617211bd0ae0fb",
       "quoteSpan": {
         "prefixChars": 0,
         "quoteChars": 58,
@@ -627,7 +628,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "625c6dc3822be00805473044b2f667ab5d6835e31c8d18fa01d5c783ac006a65",
+      "citedLineSha256": "aecbe22047e0a135162daacf47a61c4bbe8f1d759629e9448b47a46b43b60743",
       "quoteSpan": {
         "prefixChars": 0,
         "quoteChars": 63,
@@ -667,7 +668,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "55084b36d801bf6796ad2964708ad711246a9c3d7a607eb9fb52fe4c619de678",
+      "citedLineSha256": "efbbfd9c5da565480a156edf1088fbc6ee3cad1c7f779c367f84095051d4e39a",
       "quoteSpan": {
         "prefixChars": 0,
         "quoteChars": 65,
@@ -707,7 +708,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "4418f315b3f62a1388d5ef40296111dfda4bdbc481b07af133327e67595e9e03",
+      "citedLineSha256": "cb406d89b3bb4b0076af323367a900f5bd8afd0607f20da39db76aac44f8f0b1",
       "quoteSpan": {
         "prefixChars": 0,
         "quoteChars": 60,
@@ -747,7 +748,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "f1d44d489431bcc4609563f1a8c6e59272ff55b9819dc6c7e998460aacbb863f",
+      "citedLineSha256": "49ff62ffd8a9ac4b7e7090f7790ec9ae581493aff5bba7f3912978bf02128f6a",
       "quoteSpan": {
         "prefixChars": 1,
         "quoteChars": 56,
@@ -787,7 +788,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "1093325665dd6f5b1a4adcdcea54dd47ba574d08dc9a6e33d758990f0e8b0449",
+      "citedLineSha256": "4cdbd380b7a63eb48bb7060d499d0a259d4c627de92f2f4cb6dcf6552b0d67d3",
       "quoteSpan": {
         "prefixChars": 1,
         "quoteChars": 70,
@@ -827,7 +828,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "78415d7f37c1cdb55b6cd155b51f3f6c2a575a6aa30017694ec06894fa93aa92",
+      "citedLineSha256": "7d98a5495953048956668b0444116a4ce38808e46a784bf2aa2fb493fef7d993",
       "quoteSpan": {
         "prefixChars": 1,
         "quoteChars": 43,
@@ -867,7 +868,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "2f70b258b594fd72ab19f92a3ab03ff64fcc8b51717d95a5028419a9b01d09a3",
+      "citedLineSha256": "ec848ad9a0a769ac017368962a0b1d8476f5360e98eb4d111aa79db09ee40ed1",
       "quoteSpan": {
         "prefixChars": 1,
         "quoteChars": 54,
@@ -907,7 +908,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "c2b009c1279708a6479172eb85b3e9a6a9e803861891fdbed583a176e773a4c0",
+      "citedLineSha256": "37ac8ca3a55b0a5ca0e8b52f3fcef7793349e7306819dda904a8483fd87f242a",
       "quoteSpan": {
         "prefixChars": 1,
         "quoteChars": 65,
@@ -947,7 +948,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "122fc635c38c52fcc6a592517ce4b258dc7c08b8d603eda98b716a7d9e098c05",
+      "citedLineSha256": "9ad1236491b1ffb0ab767266e10688b03f566cb909cb8617d3b54b96de831c8c",
       "quoteSpan": {
         "prefixChars": 1,
         "quoteChars": 60,
@@ -987,7 +988,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "b36a2868f8c193522da78385d1e2ca347ffd0386b8d16bbb3cf8b25287f66fe2",
+      "citedLineSha256": "429654308883d074b86e0d90a874b3990b1c4146c0e58630c3e97fef534c447b",
       "quoteSpan": {
         "prefixChars": 1,
         "quoteChars": 61,
@@ -1027,7 +1028,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "62213b2ee526871b564f9f490aa07072103252e455ab00244313ec8e6fd4df76",
+      "citedLineSha256": "c9fbbfec94ff5e47f9df630c84a580e97e19da3bb72dd32155714148ce3ea40a",
       "quoteSpan": {
         "prefixChars": 1,
         "quoteChars": 71,
@@ -1067,7 +1068,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "cd619bb8ef8dd5851ad06690efb91c28989d8d7b774b3b82443cf3c8e238b132",
+      "citedLineSha256": "928774c6e7bbd13f8886b4f9141e3c7103d1801375e5e0646c403cb9a3fc6006",
       "quoteSpan": {
         "prefixChars": 1,
         "quoteChars": 66,
@@ -1107,7 +1108,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "2bdf48aa3d90a061667667755397de1a072048f329564ed8bd0c21651ce7da9c",
+      "citedLineSha256": "c6ab5631cc81d3b8f4cb7168963c364e2a283a0cb23a272f8bb863bde5868e4b",
       "quoteSpan": {
         "prefixChars": 1,
         "quoteChars": 43,
@@ -1147,7 +1148,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "70a66716d0b0f9c9b7bd644c79db7136ceee62abc6aac3692c2bb5b10064301b",
+      "citedLineSha256": "44cf3f0077e8a88a0944c302d0f2e60ca6ec15b628cb6bcf8c6f712164c5eda4",
       "quoteSpan": {
         "prefixChars": 1,
         "quoteChars": 39,
@@ -1187,7 +1188,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "36af3ef7c4bbedfd5ab3e564c7ad25e7156113c9e30b20af950996d07043e626",
+      "citedLineSha256": "383078da9deab3362aec3b09ba398cfe091a95b38696f98a15515ceb1e3120b8",
       "quoteSpan": {
         "prefixChars": 1,
         "quoteChars": 54,
@@ -1227,7 +1228,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "8ef65cd4b34ff5fe5fe886ae9ab73edd5e99cd4f57e996ede0f04d4172f7043a",
+      "citedLineSha256": "283b6416dafba0cd36699aec0d76176d8a2be5c68bfc351b01cb11bb2f9d639d",
       "quoteSpan": {
         "prefixChars": 1,
         "quoteChars": 69,
@@ -1267,7 +1268,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "d66a14f348d4721a5a6919b17912bb5b339a429f1caf1eebd59d20d0e835961c",
+      "citedLineSha256": "a1c15d9f6fcbc1e4b1cee73256b37f4f2deced6b1a17cacc3840794928095009",
       "quoteSpan": {
         "prefixChars": 1,
         "quoteChars": 71,
@@ -1307,7 +1308,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "74788d3647a999f2a6fe27fceb2a8c01f2e02f7197d786316cf4937f4dba0691",
+      "citedLineSha256": "49fb325a8ca49d1f1358c5b8101655ca5b0fbb76a5d25454777ab50d47351362",
       "quoteSpan": {
         "prefixChars": 1,
         "quoteChars": 60,
@@ -1347,7 +1348,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "6efbb45f35b0a095c8f379acebb8e76b0b5da87c32d8545df377bd14ad5f1dfe",
+      "citedLineSha256": "d771c253d10a2ee5f488cf5aeaa2b2e6c4b4ed44fad9ff9dfa9a31966a21603c",
       "quoteSpan": {
         "prefixChars": 1,
         "quoteChars": 45,
@@ -1387,7 +1388,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "0c1dc47f319d106ba5513b3e1086c1489a5bc7c92b03d8f0bdba98c3cb96af69",
+      "citedLineSha256": "e61ebd7d995ba05ef402e85c05de7a97888bb8a807f3936187ac9af36ec3e719",
       "quoteSpan": {
         "prefixChars": 1,
         "quoteChars": 65,
@@ -1427,7 +1428,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "0640203921003d2be4da50b976823c826a2f2ac9271ecc58dce13867ba3d9f4a",
+      "citedLineSha256": "ad4c897c0c797e7ec9cb5bce0a02a2468c9cb58dce48a2b915f4f084afe94f79",
       "quoteSpan": {
         "prefixChars": 1,
         "quoteChars": 35,
@@ -1467,7 +1468,7 @@
         "diff": null
       },
       "quoteHashMatches": true,
-      "citedLineSha256": "bdb6c96204530a7d05af2f7fe3d1b34fcb9ef81c98b7b220364e2f593d7c7dfe",
+      "citedLineSha256": "18f1189a4420d66c6a419c3b07d6aa9021ae3fd295b2d3a3ca9886cef185b17c",
       "quoteSpan": {
         "prefixChars": 1,
         "quoteChars": 35,

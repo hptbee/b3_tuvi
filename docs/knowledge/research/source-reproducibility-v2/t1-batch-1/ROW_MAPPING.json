@@ -7,6 +7,7 @@
     "judgementStatus": "boundaryIssue labels, contextNote, meaningFlippedByBoundary and all gloss readings are AI judgements (Agent B); no human has reviewed them.",
     "exactMeans": "EXACT = literal substring of the cited line in the pypdf 6.20.0 text layer (sha256 7f1b3195...); the rendered PDF page was not inspected.",
     "quoteSpanMeans": "prefixChars/suffixChars = lengths of the whitespace-stripped cited-line text before/after the quote; quoteChars = quote length.",
+    "citedLineSha256Rule": "sha256 of the UTF-8 cited line after splitting the text layer on CRLF (or LF), with no trailing CR or LF; trailing spaces are kept.",
     "caution": "A text match against a local copy that matches its pin is not authenticity, corroboration, interpretation, expert approval, runtime authorization or release permission. No T1 passage over 15 characters is stored; contextNote fragments are short tokens."
   },
   "rows": [

@@ -66,7 +66,7 @@ python -I <scratch>/sv2/C/build.py    # writes both JSON files; asserts the text
 | --- | --- |
 | `docs/knowledge/research/source-reproducibility-v1/SCRATCH_ROW_INVENTORY.json` | `72a795a9478a345675af0901d350977224e25b50024e101c1b37414baa37b5f7` |
 | `docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json` | `ab09e187796990ca0c5c3a12ab51ac1cfdd0aa20361dbea41bd76638188f1bee` |
-| `<scratch>/sv2/t1/tb_pypdf_regenerated.txt` (10413 CRLF lines, 277 PAGE markers, 272 folios) | `7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024` |
+| `<scratch>/sv2/t1/tb_pypdf_regenerated.txt` (10414 physical lines: 10413 CRLF-terminated, the last unterminated; 277 PAGE markers, 272 folios) | `7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024` |
 
 **Outputs:** `ROW_MAPPING.json`, `T1_BATCH_2_VERIFICATION.json` and `README.md`, all in this directory.
 

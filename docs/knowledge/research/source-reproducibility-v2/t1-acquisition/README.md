@@ -57,8 +57,8 @@ The commands were run in `D:\Project\b3_tuvi`. `<scratch>` is `C:\Users\NCPC\App
    - `python -I <scratch>/sv2/A/emit.py <pages.json> PAGE_MODEL.json`. The script's sha256 is `d79a615a…f314`.
    - Result: 277 pages, 272 with folio equal to the PDF page, 5 with no folio, 0 that differ. Spot check: page 137 has its marker on L5120 and the folio on L5121.
 8. Input records, with the sha256 they had when read:
-   - `docs/knowledge/sources.json`: `8cd06939ff006bb8945df4c26a101df275b7187eb459bfd0ecbf7b6283a79237`
-   - `source-reproducibility-v1/SOURCE_REFERENCE_REGISTRY.json`: `bacf26d893ffe361d43102cb4fc3482f53870bbd29a524899cc492285942d658`
+   - `docs/knowledge/sources.json`: `15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671`. This is the sha256 of the LF-normalized content (CRLF to LF), which is the committed blob form. The CRLF working-tree bytes hash to `8cd06939ff006bb8945df4c26a101df275b7187eb459bfd0ecbf7b6283a79237`.
+   - `source-reproducibility-v1/SOURCE_REFERENCE_REGISTRY.json`: `bacf26d893ffe361d43102cb4fc3482f53870bbd29a524899cc492285942d658`. The working-tree file is already LF, so its bytes and LF-normalized content hash the same.
 
 ## Limitations
 
