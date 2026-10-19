@@ -22,7 +22,7 @@ For the 37 flagged entries:
 
 - **Textual-match confidence:** 33 HIGH and 4 MEDIUM. The MEDIUM ones are the 4-character spans in Nhật Lệ and Thủy Trừng.
 - **Uniquely determined:** 36 of 37. The exception is 文曲.
-- **Human adjudication still necessary:** 12.
+- **Human adjudication still necessary:** 12. On the other 25, `false` is scoped by `humanAdjudicationScope`: it holds only beyond OD-1, means no open textual, attribution or claim question, and is not approval.
 - **Claim support:** 25 SUPPORTED, 10 PARTIALLY_SUPPORTED and 2 NOT_ASSESSABLE.
 
 Separately, applying any locator to a frozen record is an owner decision, OD-1, for every entry.
@@ -41,10 +41,13 @@ The check re-hashed the four revisions and the zh-hant render; all match v2 `REV
 1. **4-character spans are not unique in the witness the citer read.**
    - R850734-013/-029 and -014/-030 each have a single literal match in the stored wikitext, but appear twice in the zh-hant render (卷一 plus converted 卷三 L380/L386).
    - Both are resolved by proof:
-     - P1: only 卷一 L39 holds both the span and the Nhật Lệ pattern name.
+     - P1: the record's 太微賦 attribution (卷一 L10–L62) alone excludes 卷三 L380; independently, only 卷一 L39 holds both the span and the Nhật Lệ pattern name.
      - P2: the Thủy Trừng pattern name occurs only on 卷一 L40.
 2. **Same-book formulations bear on claims; the locators stand.** These three groups are marked CONTEXT_REVIEW_REQUIRED for semantic adjudication:
-   - **Thạch Trung.** Its "two-tier" claim rests on 卷一 L661/L663. Proof P3 finds further formulations at 卷一 L594, 卷二 L843 (a negative condition) and 卷三 L495 (stem grades).
+   - **Thạch Trung.** Its "two-tier" claim rests on 卷一 L661/L663. Proof P3 finds three more formulations:
+     - 卷一 L594 supports it (Lộc as enhancement);
+     - 卷二 L843 supports the upgrade tier (Khoa/Quyền/Lộc), widens the seat to Thân/Mệnh, and adds a conflicting negative outcome;
+     - 卷三 L495 conflicts with the split by putting Khoa/Quyền/Lộc inside the pattern statement, and adds stem grades.
    - **Thủy Trừng.** It says "only requires" and "two source-level definitions", but 卷三 L386 adds stem and night-birth conditions.
    - **Nhật Lệ.** Its base/grade split leaves out the stem conditions at 卷三 L380.
 3. **Lộ Bàng and Mã Lạc are resolved.**
@@ -57,7 +60,7 @@ The check re-hashed the four revisions and the zh-hant render; all match v2 `REV
    - For de-ngo-hung-do, REPIN_MAP `matchedText` drops the final 。 in 15 spans. The full counterpart hashes to v2 `wikitextSentenceSha256` `12343640…`.
 5. **Cự Nhật (R850734-009/-025).** The phrase is uniquely at 卷一 L557. The record attributes it to the 108s finding, though, and names Wikisource only as additionalUrl. This is SOURCE_ATTRIBUTION_UNCERTAIN.
 6. **url-verification:406 (R850734-054).** The note is true of the render and false of the stored wikitext. Which witness layer it describes is a HUMAN_DECISION_REQUIRED item, linked to HQ-B-02 and OD-3. The phrase also ends mid-clause.
-7. **文曲 (R850734-052).** It occurs on 64 lines: 27 in 卷一, 29 in 卷二 and 8 in 卷三. Five lines also contain 巨門 (P4): 卷一 L102, L306, L352, L365 and 卷二 L187.
+7. **文曲 (R850734-052).** It occurs on 64 lines: 27 in 卷一, 29 in 卷二 and 8 in 卷三. Five lines also contain 巨門 (P4): 卷一 L102, L306, L352, L365 and 卷二 L187. P4 misses abbreviations (昌曲; 巨 or 暗, e.g. 卷二 L1522). Widened, over-inclusive searches give 54 lines for 曲 with 巨 (P4b) and 10 for 曲 with 暗 (P4c).
    - The presence claim holds.
    - "That occurrence" cannot be identified.
    - Recommendation: cite the three chapter revisions without a line.
@@ -70,5 +73,5 @@ The check re-hashed the four revisions and the zh-hant render; all match v2 `REV
 - **Thạch Trung, Thủy Trừng, Nhật Lệ.** Do the 卷一/卷二/卷三 formulations change the records' scope claims? This is semantic, for worker B3.
 - **Cự Nhật.** Was the phrase read from Wikisource or from 108s?
 - **Witness layer.** Should identity notes and digests describe the stored wikitext or the zh-hant render?
-- **文曲.** Which line was examined, and does any of the five 巨門 co-occurrence lines state Khúc Ám?
+- **文曲.** Which line was examined, and does any P4 line, or any widened P4b/P4c candidate, state Khúc Ám?
 - **OD-1.** Should the re-pin be applied as an addendum or as overrides to the frozen records?

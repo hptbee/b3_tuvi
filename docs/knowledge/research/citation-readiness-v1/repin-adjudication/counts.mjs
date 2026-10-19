@@ -46,12 +46,13 @@ for (const e of A) {
   if (r.humanReviewRequired) {
     const v = e.review;
     if (!v) { err(`${e.occurrenceId}: flagged entry lacks review`); continue; }
-    for (const k of ['witnessIdentity', 'recordClaimParaphrase', 'supportingEvidence', 'conflictingEvidence', 'textualMatchConfidence', 'confidenceBasis', 'uniquelyDetermined', 'claimSupported', 'claimSupportedBasis', 'humanAdjudicationStillNecessary', 'recommendedNextAction']) {
+    for (const k of ['witnessIdentity', 'recordClaimParaphrase', 'supportingEvidence', 'conflictingEvidence', 'textualMatchConfidence', 'confidenceBasis', 'uniquelyDetermined', 'claimSupported', 'claimSupportedBasis', 'humanAdjudicationStillNecessary', 'humanAdjudicationScope', 'recommendedNextAction']) {
       if (!(k in v)) err(`${e.occurrenceId}: review.${k} missing`);
     }
     if (!['HIGH', 'MEDIUM', 'LOW'].includes(v.textualMatchConfidence)) err(`${e.occurrenceId}: bad confidence`);
     if (v.uniquelyDetermined && !v.resolutionProof) err(`${e.occurrenceId}: uniquelyDetermined without proof`);
     if (v.humanAdjudicationStillNecessary !== e.status.includes('HUMAN_REVIEW_NEEDED')) err(`${e.occurrenceId}: HUMAN_REVIEW_NEEDED status disagrees`);
+    if (!/OD-1/.test(v.humanAdjudicationScope || '') || !/NOT approval/.test(v.humanAdjudicationScope || '')) err(`${e.occurrenceId}: humanAdjudicationScope must qualify the flag as beyond OD-1 and not approval`);
     if (!/no human review/i.test(v.reviewer)) err(`${e.occurrenceId}: reviewer must state no human review`);
   } else if (e.review) err(`${e.occurrenceId}: unflagged entry has a review block`);
 }

@@ -11,7 +11,7 @@ It is an AI review only, and **no human review has taken place**. Nothing in it 
 
 | File | Content |
 | --- | --- |
-| `REPIN_ADJUDICATION.json` | All 137 entries. Each has its mechanical re-check, `locatorFinding`, `triageLabel`, `status` and `releaseAuthorized: NO`. The 37 flagged entries also carry a full `review` block: witness identity, claim paraphrase, supporting and conflicting evidence, confidence and its basis, `uniquelyDetermined` with proof, `claimSupported`, `humanAdjudicationStillNecessary` and next action. It also has `counts`, `resolutionProofs` (P1–P5) and `sectionHeadings`. |
+| `REPIN_ADJUDICATION.json` | All 137 entries. Each has its mechanical re-check, `locatorFinding`, `triageLabel`, `status` and `releaseAuthorized: NO`. The 37 flagged entries also carry a full `review` block: witness identity, claim paraphrase, supporting and conflicting evidence, confidence and its basis, `uniquelyDetermined` with proof, `claimSupported`, `humanAdjudicationStillNecessary` with `humanAdjudicationScope` (beyond OD-1 only; `false` is not approval) and next action. It also has `counts`, `resolutionProofs` (P1–P5, with P4b/P4c) and `sectionHeadings`. |
 | `ADJUDICATION.md` | Concise assessment and open human questions. |
 | `counts.mjs` | Read-only re-check, described under "What counts.mjs checks" below. |
 
@@ -43,7 +43,7 @@ No passage text appears in this folder. Spans are identified by REPIN_MAP occurr
    - **Failures.** 0, apart from 1 file-hash drift (`scripts/research/frozen-research-manifest.json`).
 2. `python -I -X utf8 <scratch>/cr/B1/build.py <repo> <scratch> <scratch>/cr/B1/check_out.json REPIN_ADJUDICATION.json` wrote the JSON.
 3. `node counts.mjs` gave exit 0 and `errors: []`.
-4. `B3_SCRATCH=<scratch> node counts.mjs` gave exit 0: `spanChecks: 111`, `proofChecks: 8`, `errors: []`.
+4. `B3_SCRATCH=<scratch> node counts.mjs` gave exit 0: `spanChecks: 111`, `proofChecks: 10`, `errors: []`.
 5. **Negative controls.** `python -I -X utf8 <scratch>/cr/B1/neg.py` built copies under `<scratch>/cr/B1/neg/`, each with one change, then ran `counts.mjs` with `B3_SCRATCH` on each. Each control exited 1 with the expected error:
 
 | Control | Change | Result |
@@ -84,7 +84,8 @@ All values are sha256 over LF content. Wikitexts are hashed as raw bytes, the co
 | File | sha256 |
 | --- | --- |
 | `cr/B1/check.py` | `9e988010f23a39e3fe85275cbfcc8102368260babe3b88a312cc505dc7a2a767` |
-| `cr/B1/build.py` | `ea1303f681eee364ba4c28d7f9c2b3fd02942efc872c70a2a2039fefb92a3bed` |
+| `cr/B1/build.py` | `fe42c9e25e55d3fc98bdac0cb9e4f23f3ef84a2786d38901e081045372395d7c` |
+| `cr/B1/patch_r1.py`, `cr/B1/patch_md.py` (R1 fixes) | `e31c53c7358548d4ef7577d4f123a3d733731da2ae3e13c048151549d7e4d76b`, `b2d56a38e56d18dd88a6e32b23c439c080a1c15b78fad00af62052cb1d7716b7` |
 | `cr/B1/neg.py` | `55669749c2203d74990e27987c7905410b5c4a7e3afb4fe69664f47592f884b3` |
 | `cr/B1/check_out.json` | `33b9e32d6e74a68e1d56873dd9cfeda7e5b7fe117f604fba71c5b39620a21912` |
 
@@ -92,9 +93,21 @@ All values are sha256 over LF content. Wikitexts are hashed as raw bytes, the co
 
 | Output | sha256 |
 | --- | --- |
-| `REPIN_ADJUDICATION.json` | `7891c5820d7f0071d7132e7535fdb477380e2ccdbdc6c2ddb1ad097fe85a91a3` |
-| `ADJUDICATION.md` | `14d4f06a1e6928d6fa520d947908c6f42343b79a388981aa70c1e32eea6f83aa` |
-| `counts.mjs` | `a1a81fccdbf1819f3c027df10ab4fa810297cd26e2c8083e562cbb8064760c84` |
+| `REPIN_ADJUDICATION.json` | `fcb956ef8438b1a2e1be207c9f2886ee15dd722354b09cce5dd251bd710cf410` |
+| `ADJUDICATION.md` | `1583912d774dd7bbf2720b7b0a65fdd8e3c4e0f2d5890cf722d1e5583ebff72c` |
+| `counts.mjs` | `e7dd95ce3e0d0ec352252b6d0c651a5b2754323ce47913b0ca5e6b87bbbe578b` |
+
+## Revision after reviewer R1
+
+Reviewer R1 (an AI reviewer, not a human) raised one MINOR item and four NITs. All five were applied, with no change to any label or count:
+
+- The Thạch Trung entries now say what each extra line does: support, widen or conflict.
+- A `humanAdjudicationScope` field qualifies `humanAdjudicationStillNecessary`: it holds beyond OD-1 only and is not approval.
+- The P4 limitation is stated, and the widened proofs P4b and P4c are added.
+- R850734-107/108/109 now have their own paraphrase.
+- P1 now cites the 太微賦 section attribution.
+
+Both counts.mjs modes and the five negative controls were re-run.
 
 ## Limits
 

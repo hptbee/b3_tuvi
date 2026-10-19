@@ -443,7 +443,7 @@
      "Section attributions (卷一; 太微賦; 'same section') agree with the heading structure."
     ],
     "conflictingEvidence": [
-     "Pattern-name search (folded) finds further in-book formulations of 石中隱玉 at 卷一 L594, 卷二 L843 (adds a negative condition (meeting Kình Dương, Đà La, Hỏa Tinh, Linh Tinh or Hóa Kỵ)) and 卷三 L495 (adds birth-year-stem grades); the bullet's basic/advanced framing does not account for them.",
+     "Pattern-name search (proof P3) finds three further in-book formulations; what each does to the basic/advanced reading: 卷一 L594 (斗數骨髓賦) SUPPORTS it (Cự Môn at Tý/Ngọ as the pattern, Lộc as enhancement); 卷二 L843 SUPPORTS the upgrade tier (meeting Khoa/Quyền/Lộc gives lasting fortune), WIDENS the seat from Mệnh to Thân/Mệnh, and adds a CONFLICTING negative outcome when Kình Dương/Đà La/Hỏa/Linh/Hóa Kỵ meet; 卷三 L495 CONFLICTS with the two-tier split by placing Khoa/Quyền/Lộc inside the pattern statement itself, and adds birth-year-stem grades.",
      "Spans 4-5 have folded, unpunctuated parallels at 卷三 L515 / L603 (section 論諸星同垣…, different witness position)."
     ],
     "textualMatchConfidence": "HIGH",
@@ -451,8 +451,9 @@
     "uniquelyDetermined": true,
     "resolutionProof": "Spans 4-5: the cited forms carry the full-width comma, which only the 卷一 lines have (卷三 L515/L603 have none, also in the render: render count 1). Spans 6-7 have no folded match elsewhere.",
     "claimSupported": "PARTIALLY_SUPPORTED",
-    "claimSupportedBasis": "The excerpts are present (locators reproducible). The Thạch Trung interpretive framing is built on L661/L663 only; other in-book formulations add conditions.",
+    "claimSupportedBasis": "The excerpts are present (locators reproducible). The Thạch Trung framing is built on L661/L663 only; 卷一 L594 and 卷二 L843 support the upgrade tier (L843 widening the seat to Thân/Mệnh and adding a negative outcome), while 卷三 L495 folds Khoa/Quyền/Lộc into the pattern itself.",
     "humanAdjudicationStillNecessary": true,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": "Should the Thạch Trung basic/advanced reading consider 卷一 L594, 卷二 L843 and 卷三 L495? (semantic, not locator)",
     "recommendedNextAction": "Locators can be recorded in an addendum as 卷一 7913704 L661/L661/L657/L44/L22/L39/L40 (script-variant for the first three). Route the Thạch Trung context question to semantic adjudication (B3). OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -611,15 +612,16 @@
     ],
     "conflictingEvidence": [
      "Span 2 starts mid-clause: it omits the adverb immediately before it on L663 (boundary MID_CLAUSE). Not a misquotation, but the quoted span is not the full clause.",
-     "Further in-book formulations of 石中隱玉: 卷一 L594 (斗數骨髓賦), 卷二 L843 (adds a negative condition (meeting Kình Dương, Đà La, Hỏa Tinh, Linh Tinh or Hóa Kỵ)), 卷三 L495 (adds birth-year-stem grades). The 'two-tier' claim rests on L661/L663 only."
+     "Pattern-name search (proof P3) finds three further in-book formulations; what each does to the basic/advanced reading: 卷一 L594 (斗數骨髓賦) SUPPORTS it (Cự Môn at Tý/Ngọ as the pattern, Lộc as enhancement); 卷二 L843 SUPPORTS the upgrade tier (meeting Khoa/Quyền/Lộc gives lasting fortune), WIDENS the seat from Mệnh to Thân/Mệnh, and adds a CONFLICTING negative outcome when Kình Dương/Đà La/Hỏa/Linh/Hóa Kỵ meet; 卷三 L495 CONFLICTS with the two-tier split by placing Khoa/Quyền/Lộc inside the pattern statement itself, and adds birth-year-stem grades. The record's 'two-tier' claim rests on L661/L663 only."
     ],
     "textualMatchConfidence": "HIGH",
     "confidenceBasis": "Unique folded matches; differences are listed converter pairs; render reproduces the cited traditional form exactly once.",
     "uniquelyDetermined": true,
     "resolutionProof": "Folded hit count 1 for each span across 卷一/卷二/卷三; table-independent near-match search finds no other window.",
     "claimSupported": "PARTIALLY_SUPPORTED",
-    "claimSupportedBasis": "Textual claims (heading, section, following poem) are supported. The 'two-tier' interpretation is not established by the locator and ignores three other in-book formulations.",
+    "claimSupportedBasis": "Textual claims (heading, section, following poem) are supported. Of the three other in-book formulations, L594 and L843 support the upgrade tier (L843 widens the seat and adds a negative outcome) and L495 conflicts with the split; the record considers none of them.",
     "humanAdjudicationStillNecessary": true,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": "Does the two-tier reading survive 卷一 L594, 卷二 L843 and 卷三 L495? (semantic)",
     "recommendedNextAction": "Record 卷一 7913704 L661 and L663 as script-variant locators in an addendum; send the interpretation question to semantic adjudication. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -780,6 +782,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "The paraphrased content of L659 and the 朝命 title wording are present. The 朝命/拱命 alias question is semantic and not decided here.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Record 卷一 7913704 L657 as a script-variant locator in an addendum. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -871,6 +874,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "The sentence is present in 太微賦 and lacks branch and 化忌 conditions; the in-book note at 卷三 L515 is consistent with the record's tagging.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Record 卷一 7913704 L44 as the locator in an addendum; optionally note 卷三 2268626 L515 as an in-book parallel with commentary. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -1000,6 +1004,7 @@
     "claimSupported": "NOT_ASSESSABLE",
     "claimSupportedBasis": "Whether the record cites Wikisource for this phrase cannot be determined from the record; the branch claim is not addressed by the phrase.",
     "humanAdjudicationStillNecessary": true,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": "Was the phrase taken from Wikisource or from 108s? If from 108s, the Wikisource locator is a corroborating parallel, not the cited witness.",
     "recommendedNextAction": "Do not attach the locator as the record's citation until attribution is decided; it may be recorded as 'phrase also present at 卷一 7913704 L557 (script variant)'. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -1137,6 +1142,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "Aphorism present in 太微賦; it states no same-palace predicate, as the record says.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Record 卷一 7913704 L22 in an addendum; optionally note 卷三 2268626 L603 as parallel. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -1270,10 +1276,11 @@
     "textualMatchConfidence": "MEDIUM",
     "confidenceBasis": "Literal match is unique in the stored wikitext, but the span is 4 characters and is not unique in the render the citer read; resolution depends on context.",
     "uniquelyDetermined": true,
-    "resolutionProof": "Conjunction: only 卷一 L39 contains both the span and the pattern name (pattern name lines: 卷一 L39, L276; span lines folded: 卷一 L39, 卷三 L380); L39 is in 太微賦, which the record names.",
+    "resolutionProof": "Two independent grounds. (1) Section attribution alone: the record names 太微賦, which spans 卷一 L10-L62 (sectionHeadings.taiweiFu); 卷三 L380 lies in another chapter and section, so it is excluded. (2) Conjunction (proof P1): only 卷一 L39 contains both the span and the pattern name (pattern-name lines 卷一 L39, L276; folded span lines 卷一 L39, 卷三 L380).",
     "claimSupported": "PARTIALLY_SUPPORTED",
     "claimSupportedBasis": "The statement '太微賦 states the condition' is supported; the base/quý-grade split omits an in-book formulation with stem conditions.",
     "humanAdjudicationStillNecessary": true,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": "Should the stem-conditioned formulation at 卷三 L380 be considered in the base/grade split? (semantic)",
     "recommendedNextAction": "Record 卷一 7913704 L39 with the resolution proof; send the 卷三 L380 context question to semantic adjudication. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -1377,6 +1384,7 @@
     "claimSupported": "PARTIALLY_SUPPORTED",
     "claimSupportedBasis": "True of the 太微賦 aphorism at L40; the exclusivity claim ('only', 'two definitions') is contradicted in scope by 卷三 L386.",
     "humanAdjudicationStillNecessary": true,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": "Is 卷三 L386 a third definition that the record must mention? (semantic)",
     "recommendedNextAction": "Record 卷一 7913704 L40 with the resolution proof; route the exclusivity question to semantic adjudication. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -1674,15 +1682,16 @@
     ],
     "conflictingEvidence": [
      "Span 2 starts mid-clause: it omits the adverb immediately before it on L663 (boundary MID_CLAUSE). Not a misquotation, but the quoted span is not the full clause.",
-     "Further in-book formulations of 石中隱玉: 卷一 L594 (斗數骨髓賦), 卷二 L843 (adds a negative condition (meeting Kình Dương, Đà La, Hỏa Tinh, Linh Tinh or Hóa Kỵ)), 卷三 L495 (adds birth-year-stem grades). The 'two-tier' claim rests on L661/L663 only."
+     "Pattern-name search (proof P3) finds three further in-book formulations; what each does to the basic/advanced reading: 卷一 L594 (斗數骨髓賦) SUPPORTS it (Cự Môn at Tý/Ngọ as the pattern, Lộc as enhancement); 卷二 L843 SUPPORTS the upgrade tier (meeting Khoa/Quyền/Lộc gives lasting fortune), WIDENS the seat from Mệnh to Thân/Mệnh, and adds a CONFLICTING negative outcome when Kình Dương/Đà La/Hỏa/Linh/Hóa Kỵ meet; 卷三 L495 CONFLICTS with the two-tier split by placing Khoa/Quyền/Lộc inside the pattern statement itself, and adds birth-year-stem grades. The record's 'two-tier' claim rests on L661/L663 only."
     ],
     "textualMatchConfidence": "HIGH",
     "confidenceBasis": "Unique folded matches; differences are listed converter pairs; render reproduces the cited traditional form exactly once.",
     "uniquelyDetermined": true,
     "resolutionProof": "Folded hit count 1 for each span across 卷一/卷二/卷三; table-independent near-match search finds no other window.",
     "claimSupported": "PARTIALLY_SUPPORTED",
-    "claimSupportedBasis": "Textual claims (heading, section, following poem) are supported. The 'two-tier' interpretation is not established by the locator and ignores three other in-book formulations.",
+    "claimSupportedBasis": "Textual claims (heading, section, following poem) are supported. Of the three other in-book formulations, L594 and L843 support the upgrade tier (L843 widens the seat and adds a negative outcome) and L495 conflicts with the split; the record considers none of them.",
     "humanAdjudicationStillNecessary": true,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": "Does the two-tier reading survive 卷一 L594, 卷二 L843 and 卷三 L495? (semantic)",
     "recommendedNextAction": "Record 卷一 7913704 L661 and L663 as script-variant locators in an addendum; send the interpretation question to semantic adjudication. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -1843,6 +1852,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "The paraphrased content of L659 and the 朝命 title wording are present. The 朝命/拱命 alias question is semantic and not decided here.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Record 卷一 7913704 L657 as a script-variant locator in an addendum. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -1934,6 +1944,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "The sentence is present in 太微賦 and lacks branch and 化忌 conditions; the in-book note at 卷三 L515 is consistent with the record's tagging.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Record 卷一 7913704 L44 as the locator in an addendum; optionally note 卷三 2268626 L515 as an in-book parallel with commentary. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -2063,6 +2074,7 @@
     "claimSupported": "NOT_ASSESSABLE",
     "claimSupportedBasis": "Whether the record cites Wikisource for this phrase cannot be determined from the record; the branch claim is not addressed by the phrase.",
     "humanAdjudicationStillNecessary": true,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": "Was the phrase taken from Wikisource or from 108s? If from 108s, the Wikisource locator is a corroborating parallel, not the cited witness.",
     "recommendedNextAction": "Do not attach the locator as the record's citation until attribution is decided; it may be recorded as 'phrase also present at 卷一 7913704 L557 (script variant)'. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -2200,6 +2212,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "Aphorism present in 太微賦; it states no same-palace predicate, as the record says.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Record 卷一 7913704 L22 in an addendum; optionally note 卷三 2268626 L603 as parallel. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -2333,10 +2346,11 @@
     "textualMatchConfidence": "MEDIUM",
     "confidenceBasis": "Literal match is unique in the stored wikitext, but the span is 4 characters and is not unique in the render the citer read; resolution depends on context.",
     "uniquelyDetermined": true,
-    "resolutionProof": "Conjunction: only 卷一 L39 contains both the span and the pattern name (pattern name lines: 卷一 L39, L276; span lines folded: 卷一 L39, 卷三 L380); L39 is in 太微賦, which the record names.",
+    "resolutionProof": "Two independent grounds. (1) Section attribution alone: the record names 太微賦, which spans 卷一 L10-L62 (sectionHeadings.taiweiFu); 卷三 L380 lies in another chapter and section, so it is excluded. (2) Conjunction (proof P1): only 卷一 L39 contains both the span and the pattern name (pattern-name lines 卷一 L39, L276; folded span lines 卷一 L39, 卷三 L380).",
     "claimSupported": "PARTIALLY_SUPPORTED",
     "claimSupportedBasis": "The statement '太微賦 states the condition' is supported; the base/quý-grade split omits an in-book formulation with stem conditions.",
     "humanAdjudicationStillNecessary": true,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": "Should the stem-conditioned formulation at 卷三 L380 be considered in the base/grade split? (semantic)",
     "recommendedNextAction": "Record 卷一 7913704 L39 with the resolution proof; send the 卷三 L380 context question to semantic adjudication. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -2440,6 +2454,7 @@
     "claimSupported": "PARTIALLY_SUPPORTED",
     "claimSupportedBasis": "True of the 太微賦 aphorism at L40; the exclusivity claim ('only', 'two definitions') is contradicted in scope by 卷三 L386.",
     "humanAdjudicationStillNecessary": true,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": "Is 卷三 L386 a third definition that the record must mention? (semantic)",
     "recommendedNextAction": "Record 卷一 7913704 L40 with the resolution proof; route the exclusivity question to semantic adjudication. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -2574,6 +2589,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "The bound sentence is in 太微賦 at L45 (script variant). Status semantics are B3/HQ-B-02 scope.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Record 卷一 7913704 L45 as script-variant locator in an addendum; keep the digest convention (render-bound) explicit. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -2808,6 +2824,7 @@
     "claimSupported": "PARTIALLY_SUPPORTED",
     "claimSupportedBasis": "Locator and sentence supported; the 'needs only' scope is open because of 卷三 L386.",
     "humanAdjudicationStillNecessary": true,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": "Same as supplementalWarnings[0]: is 卷三 L386 a further definition? (semantic)",
     "recommendedNextAction": "Record 卷一 7913704 L40 in an addendum; route the scope question with R850734-014/-030. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -3451,7 +3468,7 @@
     ],
     "conflictingEvidence": [
      "'That occurrence' (singular) cannot be identified among 64 lines.",
-     "5 lines contain 文曲 together with 巨門 (folded; proof P4): 卷一 L102, L306, L352, L365; 卷二 L187. Whether any states the Khúc Ám formation is a semantic question.",
+     "5 lines contain 文曲 together with 巨門 (folded; proof P4): 卷一 L102, L306, L352, L365; 卷二 L187. P4 misses abbreviations (昌曲 for 文曲; 巨 or 暗 for 巨門, e.g. 卷二 L1522). Widened, over-inclusive searches (曲 also matches 武曲 etc.): 曲 with 巨 on 54 lines (P4b), 曲 with 暗 on 10 lines (P4c); the precise set needs semantic reading. Whether any states the Khúc Ám formation is a semantic question.",
      "Render count is 65; the extra occurrence in the HTML was not traced (render is not a pin)."
     ],
     "textualMatchConfidence": "HIGH",
@@ -3461,8 +3478,9 @@
     "claimSupported": "PARTIALLY_SUPPORTED",
     "claimSupportedBasis": "Presence supported; the negative statement about 'that occurrence' is not checkable without knowing which line was read.",
     "humanAdjudicationStillNecessary": true,
-    "openHumanQuestion": "Which line was examined, and do the 5 co-occurrence lines state the formation?",
-    "recommendedNextAction": "Re-cite the presence claim as the three chapter revisions (卷一 7913704, 卷二 1963110, 卷三 2268626) without a line; send the 5 co-occurrence lines to semantic adjudication. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
+    "openHumanQuestion": "Which line was examined, and does any P4 line, or any widened P4b/P4c candidate, state the formation?",
+    "recommendedNextAction": "Re-cite the presence claim as the three chapter revisions (卷一 7913704, 卷二 1963110, 卷三 2268626) without a line; send the P4 lines and the widened P4b/P4c candidates to semantic adjudication. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
    "locatorFinding": null,
    "triageLabel": "MULTIPLE_POSSIBLE_LOCATORS",
@@ -3588,6 +3606,7 @@
     "claimSupported": "PARTIALLY_SUPPORTED",
     "claimSupportedBasis": "True of the zh-hant render; false of the stored wikitext of 卷一 7913704.",
     "humanAdjudicationStillNecessary": true,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": "Which layer should identity notes describe: the stored wikitext (凶) or the zh-hant render (兇)? Any correction of the note is an owner decision.",
     "recommendedNextAction": "Owner/reviewer decides the witness-layer convention; an addendum can record both facts. Do not rewrite the note. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -3680,6 +3699,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "Supported at 卷一 7913704 L44.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Record 卷一 7913704 L44 in an addendum. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -4290,6 +4310,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "Sentence present at L45 (script variant); verdict semantics out of scope.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Record 卷一 7913704 L45 (script variant) in an addendum, keeping the render-bound digest convention explicit. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -4388,6 +4409,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "Sentence present at L45 (script variant); verdict semantics out of scope.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Record 卷一 7913704 L45 (script variant) in an addendum, keeping the render-bound digest convention explicit. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -6700,6 +6722,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "Identity of the sentence only; prompts make no interpretive claim.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Addendum locator 卷一 7913704 L45 (script variant); prompts stay frozen. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -6793,6 +6816,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "Identity of the sentence only; prompts make no interpretive claim.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Addendum locator 卷一 7913704 L45 (script variant); prompts stay frozen. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -6886,6 +6910,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "Identity of the sentence only; prompts make no interpretive claim.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Addendum locator 卷一 7913704 L45 (script variant); prompts stay frozen. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -6979,6 +7004,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "Identity of the sentence only; prompts make no interpretive claim.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Addendum locator 卷一 7913704 L45 (script variant); prompts stay frozen. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -7072,6 +7098,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "Identity of the sentence only; prompts make no interpretive claim.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Addendum locator 卷一 7913704 L45 (script variant); prompts stay frozen. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -7165,6 +7192,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "Identity of the sentence only; prompts make no interpretive claim.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Addendum locator 卷一 7913704 L45 (script variant); prompts stay frozen. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -7258,6 +7286,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "Identity of the sentence only; prompts make no interpretive claim.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Addendum locator 卷一 7913704 L45 (script variant); prompts stay frozen. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -7351,6 +7380,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "Identity of the sentence only; prompts make no interpretive claim.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Addendum locator 卷一 7913704 L45 (script variant); prompts stay frozen. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -7444,6 +7474,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "Identity of the sentence only; prompts make no interpretive claim.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Addendum locator 卷一 7913704 L45 (script variant); prompts stay frozen. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -7519,10 +7550,10 @@
    },
    "review": {
     "reviewer": "AI agent B1 (no human review has taken place)",
-    "witnessIdentity": "Sprint 9C review record for de-ngo-hung-do ($.editionId); span is the review's quotation field.",
-    "recordClaimParaphrase": "Review quotes the 太微賦 sentence (pass1 review-a quotes the second clause only) under edition oldid 850734.",
+    "witnessIdentity": "Sprint 9C pass-1 review A for de-ngo-hung-do ($.editionId); span is the review's quotation field.",
+    "recordClaimParaphrase": "Pass-1 review A quotes only the second clause of the 太微賦 sentence under edition oldid 850734.",
     "supportingEvidence": [
-     "Quotation present in the review file; differs from 卷一 L45 only by 兇/凶; render count 1.",
+     "Quotation present in the review file; it is the second clause of 卷一 L45 and differs only by 兇/凶; render count 1.",
      "Span line lies under the level-3 heading at 卷一 L10 (太微賦; next level-3 heading L62)."
     ],
     "conflictingEvidence": [
@@ -7535,6 +7566,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "Identity of the quotation only.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Addendum locator 卷一 7913704 L45 (script variant); reviews stay frozen. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -7613,9 +7645,9 @@
    "review": {
     "reviewer": "AI agent B1 (no human review has taken place)",
     "witnessIdentity": "Sprint 9C review record for de-ngo-hung-do ($.editionId); span is the review's quotation field.",
-    "recordClaimParaphrase": "Review quotes the 太微賦 sentence (pass1 review-a quotes the second clause only) under edition oldid 850734.",
+    "recordClaimParaphrase": "Review quotes the full 太微賦 sentence (both clauses, with the final 。) under edition oldid 850734.",
     "supportingEvidence": [
-     "Quotation present in the review file; differs from 卷一 L45 only by 兇/凶; render count 1.",
+     "Quotation present in the review file; equals 卷一 L45 except 兇/凶 (its full counterpart hashes to v2 wikitextSentenceSha256); render count 1.",
      "Span line lies under the level-3 heading at 卷一 L10 (太微賦; next level-3 heading L62)."
     ],
     "conflictingEvidence": [
@@ -7628,6 +7660,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "Identity of the quotation only.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Addendum locator 卷一 7913704 L45 (script variant); reviews stay frozen. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -7706,9 +7739,9 @@
    "review": {
     "reviewer": "AI agent B1 (no human review has taken place)",
     "witnessIdentity": "Sprint 9C review record for de-ngo-hung-do ($.editionId); span is the review's quotation field.",
-    "recordClaimParaphrase": "Review quotes the 太微賦 sentence (pass1 review-a quotes the second clause only) under edition oldid 850734.",
+    "recordClaimParaphrase": "Review quotes the full 太微賦 sentence (both clauses, with the final 。) under edition oldid 850734.",
     "supportingEvidence": [
-     "Quotation present in the review file; differs from 卷一 L45 only by 兇/凶; render count 1.",
+     "Quotation present in the review file; equals 卷一 L45 except 兇/凶 (its full counterpart hashes to v2 wikitextSentenceSha256); render count 1.",
      "Span line lies under the level-3 heading at 卷一 L10 (太微賦; next level-3 heading L62)."
     ],
     "conflictingEvidence": [
@@ -7721,6 +7754,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "Identity of the quotation only.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Addendum locator 卷一 7913704 L45 (script variant); reviews stay frozen. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -7799,9 +7833,9 @@
    "review": {
     "reviewer": "AI agent B1 (no human review has taken place)",
     "witnessIdentity": "Sprint 9C review record for de-ngo-hung-do ($.editionId); span is the review's quotation field.",
-    "recordClaimParaphrase": "Review quotes the 太微賦 sentence (pass1 review-a quotes the second clause only) under edition oldid 850734.",
+    "recordClaimParaphrase": "Review quotes the full 太微賦 sentence (both clauses, with the final 。) under edition oldid 850734.",
     "supportingEvidence": [
-     "Quotation present in the review file; differs from 卷一 L45 only by 兇/凶; render count 1.",
+     "Quotation present in the review file; equals 卷一 L45 except 兇/凶 (its full counterpart hashes to v2 wikitextSentenceSha256); render count 1.",
      "Span line lies under the level-3 heading at 卷一 L10 (太微賦; next level-3 heading L62)."
     ],
     "conflictingEvidence": [
@@ -7814,6 +7848,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "Identity of the quotation only.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Addendum locator 卷一 7913704 L45 (script variant); reviews stay frozen. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -8542,6 +8577,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "Identity of the quotation only.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Addendum locator 卷一 7913704 L44; reviews stay frozen. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -8702,6 +8738,7 @@
     "claimSupported": "SUPPORTED",
     "claimSupportedBasis": "Identity of the quotation only.",
     "humanAdjudicationStillNecessary": false,
+    "humanAdjudicationScope": "Beyond OD-1 only. false means no open textual, attribution or claim question remains; it is NOT approval. Applying any re-pin to frozen records is an owner decision (OD-1) for every entry.",
     "openHumanQuestion": null,
     "recommendedNextAction": "Addendum locator 卷一 7913704 L44; reviews stay frozen. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record."
    },
@@ -9868,7 +9905,7 @@
    "lines": [
     "卷一:L39"
    ],
-   "note": "Only line with span and name: resolves to 卷一 L39."
+   "note": "Only line with span and name: resolves to 卷一 L39. Independently, the record's 太微賦 attribution (sectionHeadings.taiweiFu, 卷一 L10-L62) alone excludes 卷三 L380."
   },
   {
    "id": "P2-thuy-trung-span",
@@ -9994,7 +10031,141 @@
     "卷一:L365",
     "卷二:L187"
    ],
-   "note": "Lines with the star name together with 巨門."
+   "note": "Lines with 文曲 together with 巨門 (full names only; misses abbreviations such as 昌曲, 巨, 暗; see P4b/P4c)."
+  },
+  {
+   "id": "P4b-qu-ju-widened",
+   "appliesTo": [
+    "R850734-052"
+   ],
+   "tokens": [
+    {
+     "ref": {
+      "occurrenceId": "R850734-052",
+      "spanIndex": 0,
+      "field": "text",
+      "start": 1,
+      "end": 2
+     },
+     "sha256": "ea91843a706bdf72a31b9139c8e9451bb488c0381773692a1c4b7ecd1d239321",
+     "length": 1
+    },
+    {
+     "ref": {
+      "occurrenceId": "R850734-002",
+      "spanIndex": 1,
+      "field": "text",
+      "start": 5,
+      "end": 6
+     },
+     "sha256": "45b73496a3dfcd80906f08babbcc19a3c27c67f4631ffb4a47bf50796e9d9a41",
+     "length": 1
+    }
+   ],
+   "mode": "folded",
+   "conjunction": true,
+   "lines": [
+    "卷一:L102",
+    "卷一:L105",
+    "卷一:L106",
+    "卷一:L234",
+    "卷一:L267",
+    "卷一:L290",
+    "卷一:L298",
+    "卷一:L306",
+    "卷一:L311",
+    "卷一:L331",
+    "卷一:L332",
+    "卷一:L352",
+    "卷一:L365",
+    "卷一:L730",
+    "卷一:L759",
+    "卷一:L764",
+    "卷一:L786",
+    "卷二:L80",
+    "卷二:L187",
+    "卷二:L260",
+    "卷二:L519",
+    "卷二:L527",
+    "卷二:L531",
+    "卷二:L535",
+    "卷二:L539",
+    "卷二:L547",
+    "卷二:L555",
+    "卷二:L559",
+    "卷二:L563",
+    "卷二:L571",
+    "卷二:L1250",
+    "卷二:L1331",
+    "卷二:L1413",
+    "卷二:L1418",
+    "卷二:L1470",
+    "卷二:L1473",
+    "卷二:L1475",
+    "卷二:L1522",
+    "卷二:L1526",
+    "卷三:L161",
+    "卷三:L173",
+    "卷三:L185",
+    "卷三:L205",
+    "卷三:L221",
+    "卷三:L233",
+    "卷三:L245",
+    "卷三:L257",
+    "卷三:L269",
+    "卷三:L273",
+    "卷三:L277",
+    "卷三:L281",
+    "卷三:L309",
+    "卷三:L332",
+    "卷三:L442"
+   ],
+   "note": "Widened, over-inclusive: any 曲 with any 巨 (catches 昌曲 and bare 巨; also 武曲 etc.)."
+  },
+  {
+   "id": "P4c-qu-an-widened",
+   "appliesTo": [
+    "R850734-052"
+   ],
+   "tokens": [
+    {
+     "ref": {
+      "occurrenceId": "R850734-052",
+      "spanIndex": 0,
+      "field": "text",
+      "start": 1,
+      "end": 2
+     },
+     "sha256": "ea91843a706bdf72a31b9139c8e9451bb488c0381773692a1c4b7ecd1d239321",
+     "length": 1
+    },
+    {
+     "ref": {
+      "occurrenceId": "R850734-065",
+      "spanIndex": 0,
+      "field": "text",
+      "start": 14,
+      "end": 15
+     },
+     "sha256": "140ede26426df0505039b3d0dddb8c4a8ef9ac70a3fb1abef4a7c929ed8f08be",
+     "length": 1
+    }
+   ],
+   "mode": "folded",
+   "conjunction": true,
+   "lines": [
+    "卷一:L81",
+    "卷一:L267",
+    "卷一:L311",
+    "卷一:L331",
+    "卷一:L332",
+    "卷一:L448",
+    "卷二:L1103",
+    "卷二:L1129",
+    "卷二:L1445",
+    "卷三:L584"
+   ],
+   "note": "Widened, over-inclusive: any 曲 with 暗."
   },
   {
    "id": "P5-wenqu-all",
