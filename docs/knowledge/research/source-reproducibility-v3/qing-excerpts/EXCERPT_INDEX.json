@@ -83,6 +83,10 @@
      "sha256": "1a3aba5aa5dc0218c8790303a939a05e0d52153da2b891bf559a7a156ace5ed0"
     },
     {
+     "lines": "843-843",
+     "sha256": "7000b003e5a5d4a9a361ab2c29d6e6e2b3a30086b50d87596a906fb59c7df295"
+    },
+    {
      "lines": "855-855",
      "sha256": "d739c6ffb871f74b993ae36a5883cebf438c8533b3f3639390355cb9385f3401"
     }
@@ -231,7 +235,8 @@
  },
  "wqcNote": "WQC cells are excerptable as text lines: both WS2 charts are fixed-width text grids inside <nowiki> (禄权科忌图 L489–513, 十二宮廟旺 L517–565). A cell is not one contiguous string, so counts.mjs re-derives cells from the committed lines: the 廟旺 chart by grade column and three-line branch block, the 禄权科忌图 by reading each cell vertically (columns right to left, top to bottom).",
  "sourceReviewRanges": [
-  {"id":"SR-WS2-173-179","candidates":["SR-C-01","SR-C-02"],"purpose":"pinned replacement for the unpinned WS2 limits excerpt: SR-C-01 rests on limits L6-7 (= WS2 173–175); SR-C-02 rests on limits L9-10 (= WS2 177–179, v1 correction SC-06); one range covers both. Lead request relayed from Agent F","revision":{"witness":"WS2","pageTitle":"紫微斗數全書/卷二","revid":1963110,"sha1":"0e567caa9f0f1235b9b06a172d9b8b23a8b5b400"},"lines":[173,179],"excerptFile":"excerpts/ws2-1963110.txt","excerptFileLines":[78,84],"citedLinesSha256":"ed499990689854aa9630541fdbda3ba3cafe314950da346b08c8dc89bf76b17f"}
+  {"id":"SR-WS2-173-179","candidates":["SR-C-01","SR-C-02"],"purpose":"pinned replacement for the unpinned WS2 limits excerpt: SR-C-01 rests on limits L6-7 (= WS2 173–175); SR-C-02 rests on limits L9-10 (= WS2 177–179, v1 correction SC-06); one range covers both. Lead request relayed from Agent F","revision":{"witness":"WS2","pageTitle":"紫微斗數全書/卷二","revid":1963110,"sha1":"0e567caa9f0f1235b9b06a172d9b8b23a8b5b400"},"lines":[173,179],"excerptFile":"excerpts/ws2-1963110.txt","excerptFileLines":[78,84],"citedLinesSha256":"ed499990689854aa9630541fdbda3ba3cafe314950da346b08c8dc89bf76b17f"},
+  {"id":"SR-WS1-843","candidates":["SR-C-08"],"purpose":"governing Qing line for SR-C-08 (combo_41; 定貴局); Lead request","revision":{"witness":"WS1","pageTitle":"紫微斗數全書/卷一","revid":7913704,"sha1":"b13e1db340af484c5d740ddd6f47d9dc0cdae206"},"lines":[843,843],"excerptFile":"excerpts/ws1-7913704.txt","excerptFileLines":[48,48],"citedLinesSha256":"7000b003e5a5d4a9a361ab2c29d6e6e2b3a30086b50d87596a906fb59c7df295"}
  ],
  "flagsOver12Lines": [
   {"file":"excerpts/ws1-7913704.txt","lines":"421-437","length":17,"rowsCiting":1,"citingKinds":{"PROSE_LOCATOR":1},"reason":"the cited range itself is 17 lines and the citing rows cite it as one unit, so it cannot be split; it is cited only by locator-only rows, whose prose claims are not checked here (only the lines are reproduced)"},
@@ -261,12 +266,12 @@
   },
   "files": {
    "excerpts/ws1-7913704.txt": {
-    "ranges": 16,
-    "linesCommitted": 32,
-    "distinctSourceLines": 32,
-    "charsWholeFile": 2963,
-    "wikitextCharsNoLF": 1733,
-    "bytes": 6343,
+    "ranges": 17,
+    "linesCommitted": 33,
+    "distinctSourceLines": 33,
+    "charsWholeFile": 3055,
+    "wikitextCharsNoLF": 1749,
+    "bytes": 6465,
     "rangesOver12Lines": [
      "421-437"
     ]
@@ -461,7 +466,7 @@
   {"rowId":"BRI:$.supportingRows[6].witnesses[2]","kind":"CELL_SET","witness":"H1","scratchSource":"H1","citedLocator":"H1 hs.nfc.txt:6852–6860 (\"có sách ghi nhận\", unattributed)","v2State":"MISSING_SOURCE","quoteSha256":null,"excerpted":false,"reason":"MODERN_EDITION_NOT_COMMITTED: T1/V1/H1 text is never committed (v3 owner decision 2); hash-only","afterState":"MISSING_SOURCE"},
   {"rowId":"BRI:$.supportingRows[7].witnesses[0]","kind":"CELL_SET","witness":"WQC","scratchSource":"WS2","citedLocator":"WS2 L489–513 (禄权科忌图, branch labels printed): 午 科星得地, 申 科禄得地","v2State":"MISSING_SOURCE","quoteSha256":null,"excerpted":true,"revision":{"witness":"WS2","pageTitle":"紫微斗數全書/卷二","revid":1963110,"sha1":"0e567caa9f0f1235b9b06a172d9b8b23a8b5b400"},"cited":[{"lines":[489,513],"excerptFile":"excerpts/ws2-1963110.txt","excerptFileLines":[86,110]}],"citedLinesSha256":"cc896d9c427f81e492330f3b99f4d41e22038f43a9848ba02bbd285b20c4513f","citedLinesSha256MatchesV2":true,"classification":"EXACT","basis":"each branch cell, read vertically from the committed grid lines, contains the row's grade text","afterState":"EXACT"},
   {"rowId":"BRI:$.supportingRows[7].witnesses[2]","kind":"CELL_SET","witness":"V1","scratchSource":"V1","citedLocator":"V1 L2093 (p.48) (phú nôm)","v2State":"MISSING_SOURCE","quoteSha256":null,"excerpted":false,"reason":"MODERN_EDITION_NOT_COMMITTED: T1/V1/H1 text is never committed (v3 owner decision 2); hash-only","afterState":"MISSING_SOURCE"},
-  {"rowId":"BRI:$.luminaryFanbei.definitionOf藏輝[1]","kind":"QUOTE","witness":"WS1","scratchSource":"WS1","citedLocator":"WS1:855","v2State":"MISSING_SOURCE","quoteSha256":"d739c6ffb871f74b993ae36a5883cebf438c8533b3f3639390355cb9385f3401","excerpted":true,"revision":{"witness":"WS1","pageTitle":"紫微斗數全書/卷一","revid":7913704,"sha1":"b13e1db340af484c5d740ddd6f47d9dc0cdae206"},"cited":[{"lines":[855,855],"excerptFile":"excerpts/ws1-7913704.txt","excerptFileLines":[48,48]}],"citedLinesSha256":"d739c6ffb871f74b993ae36a5883cebf438c8533b3f3639390355cb9385f3401","citedLinesSha256MatchesV2":true,"classification":"EXACT","basis":"quote, normalised, is a substring of the cited lines","afterState":"EXACT"},
+  {"rowId":"BRI:$.luminaryFanbei.definitionOf藏輝[1]","kind":"QUOTE","witness":"WS1","scratchSource":"WS1","citedLocator":"WS1:855","v2State":"MISSING_SOURCE","quoteSha256":"d739c6ffb871f74b993ae36a5883cebf438c8533b3f3639390355cb9385f3401","excerpted":true,"revision":{"witness":"WS1","pageTitle":"紫微斗數全書/卷一","revid":7913704,"sha1":"b13e1db340af484c5d740ddd6f47d9dc0cdae206"},"cited":[{"lines":[855,855],"excerptFile":"excerpts/ws1-7913704.txt","excerptFileLines":[50,50]}],"citedLinesSha256":"d739c6ffb871f74b993ae36a5883cebf438c8533b3f3639390355cb9385f3401","citedLinesSha256MatchesV2":true,"classification":"EXACT","basis":"quote, normalised, is a substring of the cited lines","afterState":"EXACT"},
   {"rowId":"BRI:$.luminaryFanbei.lists[0].qing#WS1:600","kind":"PROSE_LOCATOR","witness":"WS1","scratchSource":"WS1","citedLocator":"WS1:600","v2State":"MISSING_SOURCE","quoteSha256":null,"excerpted":true,"revision":{"witness":"WS1","pageTitle":"紫微斗數全書/卷一","revid":7913704,"sha1":"b13e1db340af484c5d740ddd6f47d9dc0cdae206"},"cited":[{"lines":[600,600],"excerptFile":"excerpts/ws1-7913704.txt","excerptFileLines":[44,44]}],"citedLinesSha256":"176635009f6c8f6c9c4634a6401c30757e925cd54bf0ccf7d7731d67a64ced1f","citedLinesSha256MatchesV2":true,"classification":"EXACT","basis":"locator only: the committed cited lines are byte-identical to the scratch lines v2 hashed (citedLinesSha256); the prose claim itself is not a quotation and its interpretation is not checked","afterState":"EXACT"},
   {"rowId":"BRI:$.luminaryFanbei.lists[1].qing#WS1:25","kind":"PROSE_LOCATOR","witness":"WS1","scratchSource":"WS1","citedLocator":"WS1:25","v2State":"MISSING_SOURCE","quoteSha256":null,"excerpted":true,"revision":{"witness":"WS1","pageTitle":"紫微斗數全書/卷一","revid":7913704,"sha1":"b13e1db340af484c5d740ddd6f47d9dc0cdae206"},"cited":[{"lines":[25,25],"excerptFile":"excerpts/ws1-7913704.txt","excerptFileLines":[2,2]}],"citedLinesSha256":"802580962929d3819df90b62f4cf96f2aefa082a4251637d3f2585871718a7d8","citedLinesSha256MatchesV2":true,"classification":"EXACT","basis":"locator only: the committed cited lines are byte-identical to the scratch lines v2 hashed (citedLinesSha256); the prose claim itself is not a quotation and its interpretation is not checked","afterState":"EXACT"},
   {"rowId":"BRI:$.luminaryFanbei.lists[2].section#WS3:402","kind":"PROSE_LOCATOR","witness":"WS3","scratchSource":"WS3","citedLocator":"WS3:402","v2State":"SCRIPT_VARIANT","quoteSha256":null,"excerpted":false,"reason":"OUT_OF_OWNER_SCOPE: the row already has a v2 repo copy (SCRIPT_VARIANT); the owner approved excerpts only for rows with no repo copy, so it stays at its v2 state. Owner option: extend the excerpt scope to variant-only rows","afterState":"SCRIPT_VARIANT"},

@@ -24,6 +24,7 @@ export const SCOPE_STATES = ['MISSING_SOURCE']; // owner decision: only Qing row
 // Extra ranges requested by the Lead for Source Review (not supporting-row citations); same context rule.
 export const SOURCE_REVIEW_RANGES = [
   { id: 'SR-WS2-173-179', candidates: ['SR-C-01', 'SR-C-02'], witness: 'WS2', lines: [173, 179], purpose: 'pinned replacement for the unpinned WS2 limits excerpt: SR-C-01 rests on limits L6-7 (= WS2 173–175); SR-C-02 rests on limits L9-10 (= WS2 177–179, v1 correction SC-06); one range covers both. Lead request relayed from Agent F' },
+  { id: 'SR-WS1-843', candidates: ['SR-C-08'], witness: 'WS1', lines: [843, 843], purpose: 'governing Qing line for SR-C-08 (combo_41; 定貴局); Lead request' },
 ];
 export const SECTION_LEVEL_LINES = 60; // a locator-only row citing one range longer than this is a section, not a passage
 const RANK = { EXACT: 0, SCRIPT_VARIANT: 1, HUMAN_REVIEW_REQUIRED: 2, MATERIAL_TEXT_DIFFERENCE: 3, MISSING_SOURCE: 4 };

@@ -35,6 +35,8 @@ A match against a committed excerpt shows only that the cited wikitext can be re
 
 The range is recorded under `sourceReviewRanges` as id `SR-WS2-173-179`. It sits at excerpt file lines 78–84, with `citedLinesSha256` `ed499990689854aa9630541fdbda3ba3cafe314950da346b08c8dc89bf76b17f`. Whether it closes SR-C-01/02 is for Agent F and the Lead to judge.
 
+A second Source Review range was added at the Lead's request: **WS1 L843**, the governing Qing line for **SR-C-08** (combo_41; 定貴局). It is recorded as `SR-WS1-843`, has no context lines, and sits at excerpt file line 48. Its `citedLinesSha256` is `7000b003e5a5d4a9a361ab2c29d6e6e2b3a30086b50d87596a906fb59c7df295`.
+
 ## What counts.mjs checks
 
 counts.mjs writes nothing and exits 1 on any disagreement. It checks:
@@ -67,7 +69,7 @@ With `B3_SCRATCH=<session scratch root>` set, it also re-hashes `sv2/D/net/rev<i
   - Each cites 184 or 215 lines, which is a whole section rather than a bounded passage.
   - They stay `MISSING_SOURCE`, although 57/184 and 59/215 of their lines are committed for other rows.
   - Owner option: commit the full range, or re-cite the claims to specific lines.
-- **Hashes.** All 121 cited-line hashes equal the v2 scratch hashes. All 165 committed lines equal the revision lines.
+- **Hashes.** All 121 cited-line hashes equal the v2 scratch hashes. All 166 committed lines equal the revision lines.
 
 **Left out by scope (owner option).** 52 Qing rows already have a v2 repo copy:
 
@@ -128,11 +130,11 @@ Two character counts are given:
 
 | File | Ranges | Lines committed / revision lines | chars (whole file) | chars (wikitext only, no LF) | Bytes |
 | --- | --- | --- | --- | --- | --- |
-| ws1-7913704.txt | 16 | 32 / 874 | 2,963 | 1,733 | 6,343 |
+| ws1-7913704.txt | 17 | 33 / 874 | 3,055 | 1,749 | 6,465 |
 | ws2-1963110.txt | 27 | 133 / 1,661 | 8,112 | 5,986 | 11,364 |
 | ws3-2268626.txt | — | 0 / 671 (file removed) | 0 | 0 | 0 |
 
-That totals 11,075 characters for the whole files and 7,719 for the wikitext alone.
+That totals 11,167 characters for the whole files and 7,735 for the wikitext alone.
 
 Four ranges exceed 12 lines. Each is a single cited range that its rows cite as one unit, so it cannot be split. They are listed under `flagsOver12Lines`:
 
@@ -152,7 +154,7 @@ Four ranges exceed 12 lines. Each is a single cited range that its rows cite as 
   - All match REVISION_EVIDENCE.json.
 - **Build.** `node <scratch>/sv3/E/build.mjs` is a scratch builder and is not committed. It imports the range, scope and classification functions from counts.mjs and writes only into this directory.
 - **Recount.** `node docs/knowledge/research/source-reproducibility-v3/qing-excerpts/counts.mjs` gives OK, exit 0.
-- **Recount against scratch.** `B3_SCRATCH=<session scratch> node …/counts.mjs` gives OK, exit 0, with 165 scratch lines compared.
+- **Recount against scratch.** `B3_SCRATCH=<session scratch> node …/counts.mjs` gives OK, exit 0, with 166 scratch lines compared.
 - **Negative test.** Altering one character of a committed line makes counts.mjs exit 1 ("committed range contents differ"). After the file is restored, it reports OK.
 
 **Inputs**
@@ -166,8 +168,8 @@ Four ranges exceed 12 lines. Each is a single cited range that its rows cite as 
 
 | Output | sha256 |
 | --- | --- |
-| `excerpts/ws1-7913704.txt` | `dc696e97494d927991dc00cff17a443547c9000fc6e3f43b4b51593370a28f7b` |
+| `excerpts/ws1-7913704.txt` | `82af8a3840e2b0dab93b8faff58ac9ce40afe64691bfdcf6887ca624dd1fe7f3` |
 | `excerpts/ws2-1963110.txt` | `e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875` |
-| `EXCERPT_INDEX.json` | `ca64267443cf4f13da3c48ad1085532bcb1a1d920972a270e8ecaede094876c5` |
-| `counts.mjs` | `11d07ed06b7e3800271e072d3423e197f7f0b85022fd480423cb131fb1130b0b` |
-| `LICENSE_AND_ATTRIBUTION.md` | `1374e537da3daba521e47ee69e3d6c87d3c1e2b178b10db88a5546f0ee2a001e` |
+| `EXCERPT_INDEX.json` | `f9a2f776180bd9abf2b9acd6e15af31fcf12c22ef33c370151aad72c65a16443` |
+| `counts.mjs` | `4da933eb95b5f82207db7ce84d5f59f196e6b2552e57167558b029ef23f544ae` |
+| `LICENSE_AND_ATTRIBUTION.md` | `6456a01482f38b4d846476cd5da90b22899bd55c3981e8542358679bccfe0aff` |
