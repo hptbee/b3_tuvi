@@ -286,8 +286,8 @@ export default function StructuredAnalysis({ userInfo }) {
   const minorPlacement = current.body?.time?.capabilities?.tieu_han_modern;
 
   return (
-    <section className="evidence-panel" aria-labelledby="evidence-heading">
-      <div className="evidence-header">
+    <section className="panel evidence-panel" aria-labelledby="evidence-heading">
+      <div className="panel-header evidence-header">
         <h2 id="evidence-heading" ref={heading} tabIndex={-1}>Trạng thái chứng cứ</h2>
         <p>Không phải luận giải đã duyệt. Không có lời luận và không có điểm cuộc đời.</p>
         <p>Chọn một cung để xem sao và quan hệ trên lá số. Thông tin nguồn và công cụ đối chiếu nằm ở phần chi tiết.</p>
@@ -297,7 +297,7 @@ export default function StructuredAnalysis({ userInfo }) {
         {current.status === 'error' && (
           <>
             <p role="alert">{current.error}</p>
-            <button type="button" ref={retryButton} onClick={retry}>Thử lại chứng cứ</button>
+            <button type="button" className="secondary-button" ref={retryButton} onClick={retry}>Thử lại chứng cứ</button>
           </>
         )}
         {current.status === 'ready' && statements.length === 0 && <p>Phản hồi không có cung.</p>}

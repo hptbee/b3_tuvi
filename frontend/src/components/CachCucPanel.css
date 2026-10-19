@@ -1,13 +1,45 @@
-.cach-cuc-panel .cach-cuc-card { cursor: default; min-width: 0; overflow-wrap: anywhere; }
-.cach-cuc-panel .cach-cuc-toggle { display: flex; width: 100%; min-height: 44px; padding: 4px 0; border: 0; background: transparent; text-align: left; font: inherit; cursor: pointer; }
-.cach-cuc-panel .cach-cuc-toggle:focus-visible, .cach-cuc-panel .cach-cuc-retry:focus-visible { outline: 3px solid var(--accent, #265542); outline-offset: 3px; }
+/* Formation (Cách cục) panel. Shell comes from the shared .panel primitive in App.css.
+   --tone / --tone-soft are set per formation type in CachCucPanel.jsx. */
+.cach-cuc-title-icon { font-size: 1.25rem; color: var(--accent); }
+
+.cach-cuc-boundary { margin: var(--space-5) var(--space-6) 0; padding: var(--space-3) var(--space-4); border-left: 3px solid var(--brass); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--brass-soft); color: var(--ink-soft); font-size: var(--text-meta); line-height: 1.6; max-width: var(--reading-max); }
+
+.cach-cuc-loading, .cach-cuc-empty { padding: var(--space-5) var(--space-6); color: var(--muted); font-size: var(--text-small); }
+.spinner { display: inline-block; animation: spin 1s linear infinite; }
+.cach-cuc-error { padding-bottom: var(--space-5); }
+.cach-cuc-error .cach-cuc-empty { color: var(--danger); }
+.cach-cuc-retry { min-height: var(--target-min); margin: 0 var(--space-6); padding: 0 var(--space-4); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font-weight: 500; cursor: pointer; }
+.cach-cuc-retry:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+.cach-cuc-summary-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: var(--space-5) var(--space-6) 0; }
+.summary-badge { display: inline-flex; align-items: center; gap: var(--space-1); padding: 2px var(--space-3); border-radius: var(--radius-pill); background: var(--tone-soft); color: var(--tone); font-size: var(--text-label); font-weight: 500; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 25%, transparent); }
+.summary-total { margin-left: auto; font-size: var(--text-meta); color: var(--muted); }
+
+.cach-cuc-group { padding: var(--space-5) var(--space-6); }
+.cach-cuc-group + .cach-cuc-group { border-top: var(--border); }
+.cach-cuc-panel .group-label { margin-bottom: var(--space-3); font-size: var(--text-meta); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--tone); }
+.cach-cuc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: var(--space-3); }
+
+.cach-cuc-card { min-width: 0; padding: var(--space-2) var(--space-4) var(--space-4); border: var(--border); border-left: 3px solid var(--tone); border-radius: var(--radius-sm); background: var(--surface); overflow-wrap: anywhere; transition: border-color .15s ease, background-color .15s ease; }
+.cach-cuc-card:hover { border-color: color-mix(in srgb, var(--tone) 45%, var(--line)); }
+.cach-cuc-card.expanded { background: color-mix(in srgb, var(--tone-soft) 55%, var(--surface)); }
+.cach-cuc-toggle { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: var(--target-min); padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; color: var(--tone); }
+.card-icon { flex-shrink: 0; font-size: var(--text-meta); }
+.card-name { flex: 1; font-size: var(--text-body); font-weight: 600; }
+.card-arrow { flex-shrink: 0; font-size: .625rem; color: var(--muted); }
+.card-desc { font-size: var(--text-meta); line-height: 1.55; color: var(--ink-soft); }
+.card-status { margin-top: var(--space-1); color: var(--muted); }
+.card-disclaimer { margin-top: var(--space-2); }
+.cach-cuc-panel .card-detail { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px dashed var(--line-strong); font-size: var(--text-meta); line-height: 1.6; }
 .cach-cuc-panel .card-detail[hidden] { display: none; }
-.cach-cuc-panel .cach-cuc-retry { min-height: 44px; margin: 0 18px 18px; padding: 10px 14px; color: var(--ink, #213b32); background: var(--surface, #faf9f5); border: 1px solid var(--line, #e4e7dd); border-radius: 6px; cursor: pointer; }
-@media (max-width: 520px) { .cach-cuc-panel .cach-cuc-grid { grid-template-columns: minmax(0, 1fr); } }
-.cach-cuc-panel .cach-cuc-boundary { margin: 18px; padding: 14px 16px; border-left: 3px solid var(--accent, #265542); border-radius: 0 10px 10px 0; background: var(--surface, #faf9f5); color: var(--ink, #213b32); font-size: 14px; line-height: 1.65; }
-.cach-cuc-panel .cach-cuc-subtitle { line-height: 1.6; }
-.cach-cuc-panel .cach-cuc-card { border-width: 1px; border-radius: 14px; box-shadow: none; }
-.cach-cuc-panel .card-status { font-size: 13px; line-height: 1.6; color: #4e5149; }
-.cach-cuc-panel .card-detail { margin-top: 12px; padding-top: 14px; border-top: 1px solid #d7d9d0; line-height: 1.65; }
-.cach-cuc-panel .cach-cuc-empty { line-height: 1.65; }
-.cach-cuc-panel .card-name { flex: 1; padding-right: 8px; }
+.card-formula, .card-meaning { display: flex; flex-direction: column; gap: 2px; color: var(--ink-soft); }
+.formula-label { font-weight: 600; color: var(--ink); }
+.card-tags { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.tag { padding: 0 var(--space-2); border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent); border-radius: var(--radius-pill); color: var(--tone); font-size: var(--text-micro); }
+
+@media (max-width: 600px) {
+  .cach-cuc-boundary, .cach-cuc-summary-bar { margin-left: var(--space-4); margin-right: var(--space-4); }
+  .cach-cuc-group, .cach-cuc-loading, .cach-cuc-empty { padding-left: var(--space-4); padding-right: var(--space-4); }
+  .cach-cuc-retry { margin: 0 var(--space-4); }
+  .summary-total { margin-left: 0; width: 100%; }
+}

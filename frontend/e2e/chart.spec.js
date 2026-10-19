@@ -113,3 +113,14 @@ test('mobile navigation separates the disciplines without page overflow', async 
   await expect(page.locator('.center-info')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('skip link appears on keyboard focus and jumps past the chart to Cách cục', async ({ page }) => {
+  await page.goto('/la-so?day=15&month=6&year=1990&hour=8&gender=1');
+  await page.getByRole('button', { name: 'Tải JSON' }).focus();
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: 'Bỏ qua lá số' });
+  await expect(skip).toBeFocused();
+  expect(await skip.evaluate(link => link.getBoundingClientRect().width)).toBeGreaterThan(40);
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Cách cục' })).toBeFocused();
+});

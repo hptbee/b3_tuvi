@@ -11,6 +11,11 @@ const chartPalette = {
     '#757575': '#555b64'
 };
 const chartStarColor = star => chartPalette[getStarColor(star)] || getStarColor(star);
+// Typesets a trailing brightness marker such as "(M)" more quietly; the text itself is unchanged.
+const starLabel = star => {
+    const match = /^(.*\S)(\s+\([^()]+\))$/.exec(star);
+    return match ? <>{match[1]}<span className="star-brightness">{match[2]}</span></> : star;
+};
 
 function PalaceBox({ data, position, onStarClick, onPalaceClick, selected = false, selectedStar, focused = false }) {
     if (!data) return <div className={`palace-box empty pos-${position}`} />;
@@ -25,7 +30,7 @@ function PalaceBox({ data, position, onStarClick, onPalaceClick, selected = fals
             style={{ color: chartStarColor(star) }}
             onClick={() => onStarClick?.(star, cungName)}
         >
-            {star}
+            {starLabel(star)}
         </button>
     );
 

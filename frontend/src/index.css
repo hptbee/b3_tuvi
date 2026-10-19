@@ -1,4 +1,121 @@
-/* Cleared to prevent conflicts with App.css */
+/*
+ * Foundation layer: self-hosted fonts, design tokens, reset and base typography.
+ * Component files consume these tokens; they should not introduce new font
+ * families, raw palette values or one-off type sizes.
+ * Token reference: docs/engineering/quality/TUVI_VISUAL_DESIGN_AUDIT.md#design-system
+ */
+
+/* Be Vietnam Pro (UI/body) and Lora (editorial headings) both ship complete
+   precomposed Vietnamese glyphs. Georgia/Times split stacked diacritics (ố, ồ, ế)
+   on Windows, which is why neither is used as a fallback for headings. */
+@import '@fontsource/be-vietnam-pro/vietnamese-400.css';
+@import '@fontsource/be-vietnam-pro/latin-400.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-500.css';
+@import '@fontsource/be-vietnam-pro/latin-500.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-600.css';
+@import '@fontsource/be-vietnam-pro/latin-600.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-700.css';
+@import '@fontsource/be-vietnam-pro/latin-700.css';
+@import '@fontsource-variable/lora/wght.css';
+@import '@fontsource-variable/lora/wght-italic.css';
+
+:root {
+  /* Typefaces */
+  --font-sans: 'Be Vietnam Pro', 'Segoe UI', 'Noto Sans', system-ui, sans-serif;
+  --font-serif: 'Lora Variable', 'Noto Serif', 'Times New Roman', serif;
+
+  /* Type scale: one size per role. Fluid only where headings need it. */
+  --text-display: clamp(2.5rem, 1.75rem + 3vw, 4rem);
+  --text-h1: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  --text-h2: clamp(1.5rem, 1.3rem + .8vw, 2rem);
+  --text-h3: 1.25rem;
+  --text-lead: 1.0625rem;
+  --text-body: 1rem;
+  --text-small: .9375rem;
+  --text-meta: .875rem;
+  --text-label: .8125rem;
+  --text-micro: .75rem;
+  --leading-tight: 1.2;
+  --leading-snug: 1.4;
+  --leading-body: 1.65;
+  --tracking-kicker: .12em;
+
+  /* Palette: rice paper, ink, pine-jade accent and a cinnabar seal used sparingly. */
+  --bg: #f6f2e9;
+  --surface: #fffdf8;
+  --surface-sunken: #f3efe4;
+  --ink: #1d2a24;
+  --ink-soft: #3f4c45;
+  --muted: #5b6660;
+  --line: #e0d8c7;
+  --line-strong: #958870; /* ≥3:1 on --surface: the only boundary of form controls */
+  --accent: #2c5a46;
+  --accent-strong: #1f4535;
+  --accent-soft: #e3ebe1;
+  --on-accent: #ffffff;
+  --seal: #9b3426;
+  --brass: #7a5a14;
+  --brass-soft: #f5edd8;
+  --plum: #6a3f78;
+  --plum-soft: #f2eaf5;
+  --focus: #1f4535;
+  --danger: #9b3426;
+  --danger-soft: #fbefec;
+  --hover: rgb(44 90 70 / .08);
+  --selected: #e7eee4;
+
+  /* Spacing (4px base) */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Shape and depth */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --border: 1px solid var(--line);
+  --shadow-sm: 0 1px 2px rgb(29 42 36 / .06);
+  --shadow-md: 0 12px 32px -12px rgb(29 42 36 / .18);
+  --shadow-lg: 0 24px 64px -16px rgb(29 42 36 / .32);
+
+  /* Layout */
+  --content-max: 1240px;
+  --reading-max: 68ch;
+  --gutter: clamp(1rem, .5rem + 2.5vw, 2.5rem);
+  --control-height: 48px;
+  --target-min: 44px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
-  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4 { font-weight: 600; line-height: var(--leading-tight); text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+img, svg { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--accent-soft); color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

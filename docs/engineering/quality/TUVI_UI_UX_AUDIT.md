@@ -4,7 +4,7 @@
 
 Baseline: `30c439a` (PR #88 merged). Audited journeys: `/` birth entry → `/la-so`, twelve-palace exploration, star/palace reference lookup, formation matching, structured evidence, print and JSON export. Numerology and calculation/research contracts are excluded.
 
-The design direction is a calm paper chart with restrained green accents, readable type and progressive disclosure. Preserve the traditional arrangement and all returned chart data. Reference descriptions must be labeled as general historical material; structural matches never grant interpretation permission.
+The design direction is a calm paper chart with restrained green accents, readable type and progressive disclosure. Typography, colour tokens, CSS ownership and the chart's visual system are defined in [TUVI_VISUAL_DESIGN_AUDIT](TUVI_VISUAL_DESIGN_AUDIT.md). Preserve the traditional arrangement and all returned chart data. Reference descriptions must be labeled as general historical material; structural matches never grant interpretation permission.
 
 ## Findings and implementation priorities
 
