@@ -64,6 +64,8 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 
 ## Synthetic test case
 
+- `apiPrivacy.integration.test.mjs`: synthetic private error/path/header inputs and real HTTP/cache/envelope engineering regressions in temporary SQLite; no domain or expert goldens.
+
 - `knowledgeProjectionTrust.test.mjs`: synthetic Git anchors, source/config integrity and adversarial redigested artifact comparisons; not proof that a commit or historical source is authentic.
 - `knowledgeProjectOperations.integration.test.mjs`: temporary CLI build/check/strict verification in all three formats, invalid argument/output handling, determinism and atomic failure preservation.
 

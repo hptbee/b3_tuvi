@@ -57,6 +57,8 @@ export function numerologyErrorHandler(error, req, res, next) {
         status = 415; code = 'UNSUPPORTED_CHARSET'; message = 'Bảng mã dữ liệu không được hỗ trợ.';
     } else if (error.type === 'encoding.unsupported') {
         status = 415; code = 'UNSUPPORTED_ENCODING'; message = 'Kiểu mã hóa dữ liệu không được hỗ trợ.';
+    } else if (error instanceof URIError && error.status === 400) {
+        status = 400; code = 'INVALID_PATH'; message = 'Đường dẫn không hợp lệ.';
     } else if (req.body === undefined && error.status === 400 && error.expose === true
         && (['Z_DATA_ERROR', 'Z_BUF_ERROR', 'Z_NEED_DICT'].includes(error.code) || /^ERR__ERROR_FORMAT_[A-Z0-9_]+$/.test(error.code))
         && ['gzip', 'deflate', 'br'].includes((req.get('content-encoding') || '').toLowerCase())) {

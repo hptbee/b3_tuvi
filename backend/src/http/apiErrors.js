@@ -1,6 +1,12 @@
 // Keep parser and routing failures out of Express's HTML/stack-trace fallback.
 export function apiErrorHandler(error, req, res, next) {
-    if (res.headersSent) return next(error);
+    if (res.headersSent) {
+        // Express must finish/close an already-started response, but its default logger
+        // must not receive an exception whose stack/message may contain request data.
+        const safe = new Error('API response failed');
+        safe.stack = safe.message;
+        return next(safe);
+    }
     let status = 500;
     let code = 'INTERNAL_ERROR';
     let message = 'Chưa xử lý được yêu cầu. Vui lòng thử lại.';

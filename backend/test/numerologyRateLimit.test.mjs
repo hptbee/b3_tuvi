@@ -159,7 +159,7 @@ try {
     });
     assert.equal(chart.status, 200);
     assert.equal(logs.some(line => line.includes('429') || line.includes('Nguyễn') || line.includes('1990')), false);
-    assert.ok(logs.some(line => line === 'GET /api/numerology/meanings/lifePath/4'));
+    assert.ok(logs.some(line => line === 'GET /api/numerology/meanings/:metricId/:value'));
 } finally {
     console.log = original;
     await new Promise(resolve => server.close(resolve));

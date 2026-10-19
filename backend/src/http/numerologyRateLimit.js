@@ -1,4 +1,5 @@
 import { timingSafeEqual } from 'node:crypto';
+import { requestLogLine } from './requestLog.js';
 
 const DEFAULT_LIMIT = 120;
 const DEFAULT_WINDOW_MS = 60_000;
@@ -63,8 +64,7 @@ export function createNumerologyRateLimit({
         if (bucket.count <= safeLimit) return next();
         const retryAfter = Math.max(1, Math.ceil((bucket.resetAt - time) / 1000));
         res.set('Retry-After', String(retryAfter));
-        const loggedPath = String(req.originalUrl || req.url || '').split('?')[0];
-        console.log(`${req.method} ${loggedPath}`);
+        console.log(requestLogLine(req));
         return res.status(429).json({
             ok: false,
             error: {
