@@ -38,7 +38,7 @@ No topic reaches SOURCE_VERIFIED. RUNTIME_CHANGE_AUTHORIZED and PUBLIC_RELEASE_A
 Positions are recorded in CONFLICT_DOSSIER.md § "Inputs from Agent A":
 
 - brightness positions: QUALIFY;
-- 七殺/武曲 陷地 verses inert under 全書 grades: AGREE;
+- 七殺/武曲 陷地 verses inert under 全書 grades: QUALIFY (revised in CP3; 閑宮 is a 全書-internal candidate referent);
 - 天同戌 + 丁 化忌 vs 為反背: QUALIFY (already wave-2 F6; W2:546 also reads 化忌);
 - 廉殺 in 遷移: QUALIFY (candidate under T06; adjudication stays with A).
 

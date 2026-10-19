@@ -330,7 +330,7 @@
         "combo_20",
         "combo_50"
       ],
-      "newVsWave3": "NEW: 路上埋屍 (Liêm + Sát) occurs only at Sửu/Mùi, and at both seats Liêm and Sát are non-陷 in every table read, so the note's aggravator 陷地 cannot be met by the two stars' own grades. CONFIRMS: the Mùi overlap (W3 §2).",
+      "newVsWave3": "NEW: 路上埋屍 (Liêm + Sát) occurs only at Sửu/Mùi, and at both seats Liêm and Sát are non-陷 in every table read, so the note's aggravator 陷地 cannot be met by the two stars' own branch grades (陷 in any table, or 閑 in the W2 閑宮 list; CP3). CONFIRMS: the Mùi overlap (W3 §2).",
       "evidence": [
         {
           "layer": "exact quotation (Qing)",
@@ -351,18 +351,23 @@
           "layer": "brightness tables (wave 2)",
           "ref": "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md:342-350, 668-676",
           "text": "廉貞 丑/未: 利 (W1V, WS3), 利益 (W1C, WQC, W2), đắc (T1, H1), bình thường (V1); 七殺 丑/未: 廟 (W1V, WQC, WS3, W2; W1C 丑 廟, 未 blank), đắc (T1, H1), bình thường (V1). None is 陷."
+        },
+        {
+          "layer": "exact quotation (Qing, W2 family)",
+          "ref": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:56-60, 229",
+          "text": "定十二宮星辰落閑: 紫微子辰亥, 貪狼寅辰, 天相辰戌, 七殺辰亥, 天梁巳酉, 天機巳, 破軍巳申, 武曲申 為閑宮; 廉貞落陷入閑宮 (L229)"
         }
       ],
       "editionComparison": "Ming (AI) and Qing agree on both verses and on the 陷地加化忌 aggravator.",
       "contradiction": "At Mùi one chart satisfies a favourable verse (雄宿朝元, 無殺) and an adverse one (路上埋屍).",
       "textualFacts": [
         "路上埋屍's note makes 陷地 + 化忌 the aggravating condition.",
-        "No table read grades Liêm or Sát 陷 at Sửu or Mùi."
+        "No grade table read grades Liêm or Sát 陷 at Sửu or Mùi, and the W2 閑宮 list (W2:56-60), treated here as a possible weak grade, places neither star at 丑/未 (七殺 閑 is 辰亥; 廉貞 is not in the list)."
       ],
       "structuralDeductions": [
         "Liêm and Sát share a palace only at Sửu or Mùi.",
         "Liêm at Thân sits without Sát, with Tham Lang opposite; Liêm at Mùi always has Sát.",
-        "Combined with the tables: the 陷地 aggravator of 路上埋屍 can never be met by Liêm or Sát at their joint seat; it must refer to another star or palace (for example the 遷移 clause) or be inert there. 化忌 on Liêm needs a Bính year."
+        "Combined with the tables and the 閑宮 list: the 陷地 aggravator of 路上埋屍 can never be met by a branch grade (陷 or 閑) of Liêm or Sát at their joint seat. Generic 陷 senses for 七殺 (W2:349, WS1:342, IZ3:99, the WS3:515 note) name no 丑/未 branch as far as read, so they do not reopen the seat. The aggravator must refer to another star or palace, to a non-branch sense, or be inert there. 化忌 on Liêm needs a Bính year."
       ],
       "cause": {
         "defect": "NONE",
@@ -644,8 +649,8 @@
       {
         "id": "A-IN-2",
         "topic": "W2 陷地 verses for 七殺 and 武曲 have no 全書 table referent and fire only under T1/runtime grades",
-        "position": "AGREE",
-        "note": "Consistent with T06 and T09 and of the same type as T06: WS3:511 (七殺 无陷) and WS3:437 (武曲 无失陷) leave a 全書 陷 clause inert unless T1 grades are used; profile mixing is a policy question (A HW31-A-10; A CX31-A-01).",
+        "position": "QUALIFY",
+        "note": "Revised in CP3 (was AGREE). \"Inert\" is not established: W2 has its own 閑宮 list (W2:56-60: 七殺在辰亥為閑宮, 武曲在申為閑宮), W2:229 couples 落陷 with 閑宮, and W2:349, the WS3:515 note, WS1:342 and IZ3:99 give 七殺 a 陷 sense (wave-2 BRIGHTNESS_SOURCE_MATRIX.md:270, :691). Position: the finding holds only with 閑宮 recorded as a 全書-internal candidate referent (a weak grade) for a 陷地 clause. Profile mixing remains a policy question (A HW31-A-10).",
         "affects": [
           "T06",
           "T09"

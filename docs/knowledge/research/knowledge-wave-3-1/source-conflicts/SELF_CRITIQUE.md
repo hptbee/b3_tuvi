@@ -75,3 +75,12 @@ Two are now covered:
 - **B10D18 cells.** An extra re-read of f88 L checked 太陰寅 (落陷) and 破軍寅 (得地).
 
 The PR #85/#86/#88 check was not repeated. CX-B31-01 … 04 touch only C-A1, CP-B3 and the Tứ Hóa provenance, none of which PR #86 FORMATION_REMEDIATION covers (Wave 3 C-A1 already lists what PR #86 handled).
+
+## CP3 correction (Lead, 2026-10-19)
+
+My CP2 AGREE on Agent A's "七殺/武曲 陷地 verses are inert under 全書 grades" was premature. It ignored the W2 閑宮 list (W2:56-60; W2:229 落陷入閑宮) and the generic 陷 senses for 七殺 (W2:349, WS1:342, IZ3:99, the WS3:515 note), all listed in wave-2 BRIGHTNESS_SOURCE_MATRIX.md:270/:691.
+
+- The position is now QUALIFY.
+- T06 made the same "no 陷 branch in the 全書" assumption. I re-checked it with 閑宮 treated as a weak grade, and it still holds: 七殺 is 閑 only at 辰亥, and 廉貞 is not in the list.
+- T06 now states this explicitly and records that the generic 陷 senses name no 丑/未 branch as far as read.
+- No other topic relies on "no 陷 branch": T09 makes no such claim, and T01/T02 are placement-only.

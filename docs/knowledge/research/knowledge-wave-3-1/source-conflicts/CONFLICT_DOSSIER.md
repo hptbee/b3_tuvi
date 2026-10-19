@@ -145,9 +145,9 @@ Impact ranking (field `priority`): T01, T02, T07 and T10 are priority 1. T03, T0
 **New deduction.**
 
 - 七殺廉貞同位 occurs only at Sửu or Mùi.
-- At both seats, every table read grades Liêm 利/利益 (全書), đắc (T1, H1) or bình thường (V1), and Sát 廟 (全書), đắc (T1, H1) or bình thường (V1). None grades either star 陷.
+- At both seats, every table read grades Liêm 利/利益 (全書), đắc (T1, H1) or bình thường (V1), and Sát 廟 (全書), đắc (T1, H1) or bình thường (V1). None grades either star 陷. The W2 閑宮 list (`juan2-palace/foundational-single-star-packet/derived-juan2.txt:56-60`; W2:229 couples 落陷 with 閑宮), treated as a possible weak grade, does not place either star at 丑/未 (七殺 閑 is 辰亥; 廉貞 is absent). Generic 陷 senses for 七殺 (W2:349, WS1:342, IZ3:99, the WS3:515 note) name no 丑/未 branch as far as read.
   - Sources: wave-2 `BRIGHTNESS_SOURCE_MATRIX.md:342-350, 668-676`.
-- So the aggravator in the 路上埋屍 note, 若陷地加化忌尤凶 (WS3:515; W1 E:100, AI), can never be met by the two stars' own grades at their joint seat.
+- So the aggravator in the 路上埋屍 note, 若陷地加化忌尤凶 (WS3:515; W1 E:100, AI), can never be met by a branch grade (陷 or 閑) of the two stars at their joint seat.
 - 化忌 on Liêm needs a Bính year.
 
 **Effect on HW3-A-02.** The finding supports reading (c), in which both verses apply and other stars set the polarity. It does not decide that reading.
@@ -240,6 +240,6 @@ Source: `../major-stars/` (commit a604c83). Cited, not copied. Machine-readable 
 | Input | Position | Note | Affects |
 | --- | --- | --- | --- |
 | Brightness positions A depends on: 太陰寅, 太陽申, 七殺, 破軍寅申, 貪狼, 巨門, 天同酉 | QUALIFY | B fixes no default table. The per-profile grades are the wave-2 matrix (`knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md`). A Wave 3.1 AI re-read agrees with the wave-2 W1C cells on several points: 太陰寅 落陷 and 破軍寅 得地 (冊1 f88 L); 太陽申 得地, no 破軍 at 申, no 七殺 at 未, 巨門未 平和, 貪狼 申 平和 / 酉 利益 / 亥 落陷, and 天同酉 平和 (f89 R). It is the same model family, so not independent. 太陰寅 stays four-way disputed (A `HUMAN_REVIEW_REQUESTS.md` HW31-A-11). | T09 |
-| W2 陷地 verses for 七殺 and 武曲 are inert under 全書 grades (A `CONDITIONAL_INTERPRETATION_SPECS.md` CIS-A-01, CIS-A-03) | AGREE | Consistent with T09. It is the same kind of finding as T06 (a 陷-keyed rider with no 陷 branch in any 全書 table). Profile mixing is a policy question (A HW31-A-10). | T06, T09 |
+| W2 陷地 verses for 七殺 and 武曲 are inert under 全書 grades (A `CONDITIONAL_INTERPRETATION_SPECS.md` CIS-A-01, CIS-A-03) | QUALIFY (revised in CP3 from AGREE) | "Inert" is not established. W2 has its own 閑宮 list (七殺 辰亥, 武曲 申; W2:56-60), and W2:229 couples 落陷 with 閑宮. W2:349, WS1:342, IZ3:99 and the WS3:515 note give 七殺 a 陷 sense (wave-2 `BRIGHTNESS_SOURCE_MATRIX.md:270`, `:691`). The finding holds only with 閑宮 as a 全書-internal candidate referent, i.e. a weak grade. T06 was re-checked against 閑宮 and still holds, because neither star is 閑 at 丑/未. Profile mixing is a policy question (A HW31-A-10). | T06, T09 | T06, T09 |
 | 天同戌 + 丁: 化忌 (Ming D:90, AI; T1) vs 為反背 (WS3:360; WS1:597) | QUALIFY | Already recorded as wave-2 `TU_HOA_RESEARCH.md:188` (F6). F6 also lists W2:546 「天同在戌化忌」, so the Qing family itself carries both wordings: this is not a clean Ming-vs-Qing split. Under every table read, 丁 gives 天同 化權 and 巨門 化忌, and 天同/巨門 share a palace only at 丑/未. The 化忌 wording is therefore not computable under any table, and T07's 庚 question does not touch it. Status: transcription or lexical item, UNRESOLVED; the human check is A HW31-A-02(b). | T07 |
 | 廉殺 in 遷移: W2:700/693 favourable vs IZ3:419, W1 E:66 (AI), WS1:342 adverse | QUALIFY | Recorded as a candidate within T06's scope. It rests on the same invariant (廉殺 同宮 only at 丑/未) and the same note family (WS3:515 …會耗於遷移亦然). B adds only that no table grades Liêm or Sát 陷 at 丑/未, so a 陷-keyed rider cannot settle it. The adjudication stays A's (HW31-A-09). | T06 |
