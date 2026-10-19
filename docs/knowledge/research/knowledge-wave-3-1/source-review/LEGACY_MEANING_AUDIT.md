@@ -7,7 +7,7 @@ Data: [LEGACY_MEANING_AUDIT.json](LEGACY_MEANING_AUDIT.json), with 178 current s
 ## What was read
 
 - The current store: `backend/src/data/meanings/legacy-stars.v1.json`. Its header (lines 1–19) records provenance `historicalSourceReferences: none_established` at line 9, `verification.status: legacy_unverified` at line 12 and `release.channel: legacy_public_reference` at line 17. The store is validated by `backend/src/db/legacyMeaningContent.js:36-78` and seeded by `backend/src/db/legacyMeaningSeed.js:45-65` through `npm run db:seed` (`backend/package.json:16`, `backend/src/scripts/migrate.js:17`).
-- Every current statement carries its JSON key and line (`currentLocation`). All 178 current statements are contained in the file: 177 by automatic fragment match and TG-05 by hand. 173 are literal substrings once the audit label prefixes (nam giới: / nữ giới:) are removed. TC-06, TD-09, TD-17, DG-04 and TG-05 are spliced or paraphrased labels, checked by hand. The text is unchanged from the pre-c687009 migrate.js.
+- Every current statement carries its JSON key and line (`currentLocation`). All 178 current statements are contained in the file: 177 by automatic fragment match and TG-05 by hand. 168 are literal substrings once the audit label prefixes (nam giới: / nữ giới:) are removed. The 6 rules statements are composite (condition + ": " + description). The others are spliced or paraphrased (TC-06, TD-09, DG-04, TG-05), checked by hand. The text is unchanged from the pre-c687009 migrate.js.
 - Two stores were removed by c687009: `backend/src/scripts/seed.js` and the orphan `backend/src/data/stars.json`. The 16 statements that existed only in seed.js are kept as `storeStatus: REMOVED` and are left out of the current counts.
 - The SQLite schema `backend/src/db/sqlite.js:27-37` and the repository `backend/src/db/repositories.js:8-41`.
 - The API `backend/src/routes/meaningRoutes.js:20-55` and its only caller, `frontend/src/components/TuViChart.jsx:41-43`.
@@ -21,11 +21,11 @@ Data: [LEGACY_MEANING_AUDIT.json](LEGACY_MEANING_AUDIT.json), with 178 current s
 | Classification | Current statements | Served by the API | Historical (seed.js, removed) |
 | --- | ---: | ---: | ---: |
 | SOURCE_SUPPORTED | 69 | 69 | 0 |
-| SOURCE_SUPPORTED_WITH_CONDITIONS | 41 | 40 | 7 |
+| SOURCE_SUPPORTED_WITH_CONDITIONS | 40 | 39 | 7 |
 | SCHOOL_SPECIFIC | 2 | 0 | 0 |
 | LEGACY_UNATTRIBUTED | 31 | 31 | 8 |
 | CONTRADICTED | 0 | 0 | 0 |
-| INSUFFICIENT_EVIDENCE | 28 | 27 | 1 |
+| INSUFFICIENT_EVIDENCE | 29 | 28 | 1 |
 | HUMAN_REVIEW_REQUIRED | 7 | 5 | 0 |
 | **Total** | **178** | **172** | **16** |
 
@@ -39,14 +39,14 @@ Source support and release permission are kept apart. Every statement carries `r
 
 ## Phase 2 changes
 
-23 statements changed class and 2 were added by splitting (TD-05b, TD-09b). Every changed statement keeps `phase1Classification`. The classification rules applied uniformly in Phase 2:
+19 statements were reclassified and 2 were added by splitting (TD-05b, TD-09b). Every changed statement keeps `phase1Classification`. The classification rules applied uniformly in Phase 2:
 
 - **R1.** An unconditional favourable legacy claim whose opposite appears only in a named conditional branch of the same entry is SOURCE_SUPPORTED_WITH_CONDITIONS. CONTRADICTED is reserved for an unconditional opposite or an unreachable condition.
 - **R2.** Brightness grades follow the Wave 3 polarity rule (BRIGHTNESS_PROVENANCE.md:7). A same-polarity grade mismatch (miếu vs vượng) is INSUFFICIENT_EVIDENCE, a profile-matching set is SCHOOL_SPECIFIC, and only a cross-polarity mismatch can be CONTRADICTED.
 - **R3.** If any retained layer of the same pin (prose, verse or Q&A) states an attribute without a condition, the class is SOURCE_SUPPORTED; conditions in other layers are noted.
 - **R4.** If the core label is attested but a legacy qualifier (Đại, bất ngờ) is not, the class is INSUFFICIENT_EVIDENCE.
 
-Changed: TV-05 SOURCE_SUPPORTED_WITH_CONDITIONS → SOURCE_SUPPORTED; TV-06 CONTRADICTED → SOURCE_SUPPORTED_WITH_CONDITIONS; TV-24 CONTRADICTED → HUMAN_REVIEW_REQUIRED; TD-04 SOURCE_SUPPORTED_WITH_CONDITIONS → SOURCE_SUPPORTED; TD-05 LEGACY_UNATTRIBUTED → SOURCE_SUPPORTED_WITH_CONDITIONS; TD-08 SOURCE_SUPPORTED_WITH_CONDITIONS → SOURCE_SUPPORTED; TD-09 LEGACY_UNATTRIBUTED → SOURCE_SUPPORTED; TD-15 CONTRADICTED → INSUFFICIENT_EVIDENCE; TA-06 SOURCE_SUPPORTED_WITH_CONDITIONS → SOURCE_SUPPORTED; TA-12 CONTRADICTED → SOURCE_SUPPORTED_WITH_CONDITIONS; VK-03 INSUFFICIENT_EVIDENCE → HUMAN_REVIEW_REQUIRED; VK-11 SOURCE_SUPPORTED → SOURCE_SUPPORTED_WITH_CONDITIONS; DG-03 SOURCE_SUPPORTED_WITH_CONDITIONS → SOURCE_SUPPORTED; TP-02 LEGACY_UNATTRIBUTED → SOURCE_SUPPORTED; TP-07 LEGACY_UNATTRIBUTED → SOURCE_SUPPORTED; TL-06 SOURCE_SUPPORTED → INSUFFICIENT_EVIDENCE; CM-02 INSUFFICIENT_EVIDENCE → SOURCE_SUPPORTED; TT-05 LEGACY_UNATTRIBUTED → INSUFFICIENT_EVIDENCE; TT-06 INSUFFICIENT_EVIDENCE → SOURCE_SUPPORTED; TT-08 LEGACY_UNATTRIBUTED → SOURCE_SUPPORTED; TS-04 LEGACY_UNATTRIBUTED → INSUFFICIENT_EVIDENCE.
+Changed: TV-05 SOURCE_SUPPORTED_WITH_CONDITIONS → SOURCE_SUPPORTED; TV-06 CONTRADICTED → SOURCE_SUPPORTED_WITH_CONDITIONS; TV-24 CONTRADICTED → HUMAN_REVIEW_REQUIRED; TD-04 SOURCE_SUPPORTED_WITH_CONDITIONS → SOURCE_SUPPORTED; TD-05 LEGACY_UNATTRIBUTED → SOURCE_SUPPORTED_WITH_CONDITIONS; TD-08 SOURCE_SUPPORTED_WITH_CONDITIONS → SOURCE_SUPPORTED; TD-09 LEGACY_UNATTRIBUTED → SOURCE_SUPPORTED; TD-15 CONTRADICTED → INSUFFICIENT_EVIDENCE; TA-06 SOURCE_SUPPORTED_WITH_CONDITIONS → SOURCE_SUPPORTED; TA-12 CONTRADICTED → SOURCE_SUPPORTED_WITH_CONDITIONS; VK-03 INSUFFICIENT_EVIDENCE → HUMAN_REVIEW_REQUIRED; DG-03 SOURCE_SUPPORTED_WITH_CONDITIONS → SOURCE_SUPPORTED; TP-02 LEGACY_UNATTRIBUTED → SOURCE_SUPPORTED; TP-07 LEGACY_UNATTRIBUTED → SOURCE_SUPPORTED; TL-06 SOURCE_SUPPORTED → INSUFFICIENT_EVIDENCE; TT-05 LEGACY_UNATTRIBUTED → INSUFFICIENT_EVIDENCE; TT-06 INSUFFICIENT_EVIDENCE → SOURCE_SUPPORTED; TT-08 LEGACY_UNATTRIBUTED → SOURCE_SUPPORTED; TS-04 LEGACY_UNATTRIBUTED → INSUFFICIENT_EVIDENCE.
 
 ## API behaviour (runtime engineering observations, current tree)
 
@@ -82,7 +82,7 @@ Specific palace entries in the current file: Mệnh, Phụ Mẫu, Quan Lộc, T�
 | TV-03 | stars[0].basicMeaning (:26) | cao quý, phúc lộc | SOURCE_SUPPORTED_WITH_CONDITIONS | Q:127; Q:136; KRB3-M-ZIWEI; QA ziwei:5 | 三合嘉會 roster; 入廟; 左右 present; not 破軍 đồng cung — 巨富大貴 only with 府相左右日月昌曲 三合嘉會; 不入廟無左右為孤君; 與破軍同為胥吏. Q&A widens it: without 府相左右昌曲 亦主巨富; 縱有四殺沖破亦作中局; but 遇破軍辰戌丑未 adverse. |
 | TV-04 | stars[0].basicMeaning (:26) | và tuổi thọ | INSUFFICIENT_EVIDENCE | Q:66; Q:127; Q:137; Q:68; Q:78 | Q does not give 壽 to 紫微; its only 壽 remark is adverse (二殺逢之壽不長, Q:137). The 壽星 labels belong to 祿存 (Q:68) and 天梁 (Q:78). |
 | TV-05 | stars[0].basicMeaning (:26) | Tính chất hóa giải hung ách | SOURCE_SUPPORTED | Q:127; Q:665; Q:237; QA ziwei:3; QA ziwei:5 | Q:127 製七殺降火鈴 and Q:665 紫微災少 (Tật Ách only). Q:237 gives 能解一切災厄 to 天府, not 紫微. Phase 2: the Q&A layer states it at star level (諸宮降福能消百惡; 在諸宮能降福消災，解諸星之惡). The Phase 1 headline that 解厄 "belongs to Thiên Phủ" was wrong: Q:237 / QA:phu:5 give it to 天府 as well, and QA:tham_lang:3 to 貪狼. |
-| TV-06 | stars[0].basicMeaning (:26) | "rất tốt" (unconditional strength of the neutralising effect) | SOURCE_SUPPORTED_WITH_CONDITIONS | Q:137; Q:139; Q:634; IC:34; QA ziwei:3; QA ziwei:5 | no 諸殺 đồng cung / 二殺; not 陷 (QA:ziwei:3 陷又化兇甚兇) — Same witness gives adverse outcomes when 羊陀火鈴 or 二殺 meet 紫微 (Q:137, Q:139) and 不旺 at Tài Bạch (Q:634); the approved claim at IC:34 forbids using the opening sufficiency clause as the palace conclusion. Researcher inference: the unconditional intensifier is contradicted, the narrower 製 clause is not. Phase 2 (consistency rule R1): an unconditional favourable claim that the source limits by named adverse branches is WITH_CONDITIONS, not CONTRADICTED (cf. TV-15). QA:ziwei:5 縱有四殺沖破亦作中局 supports strength; QA:ziwei:3 更與諸殺同宮…君子在野 and Q:137/139 bound it. |
+| TV-06 | stars[0].basicMeaning (:26) | "rất tốt" (unconditional strength of the neutralising effect) | SOURCE_SUPPORTED_WITH_CONDITIONS | Q:137; Q:139; Q:634; IC:34; QA ziwei:3; QA ziwei:5 | no 諸殺 đồng cung / 二殺; not 陷 (QA:ziwei:3 陷又化兇甚兇) — Phase 2 (R1; the Phase 1 note calling the intensifier contradicted is withdrawn): an unconditional favourable claim that the source limits by named adverse branches is WITH_CONDITIONS, not CONTRADICTED (cf. TV-15). QA:ziwei:5 縱有四殺沖破亦作中局 supports strength; QA:ziwei:3 更與諸殺同宮…君子在野 and Q:137/139 bound it. |
 | TV-07 | stars[0].palaceMeanings.menh (:28) | người có vẻ mặt hiền hòa, đoan chính | INSUFFICIENT_EVIDENCE | Q:127 | Q:127 gives a different physiognomy (面紫色或白青，腰背肥滿). Appearance claims about the user are excluded by the record exclusions. |
 | TV-08 | stars[0].palaceMeanings.menh (:28) | tính tình trung hậu, nghiêm trang | SOURCE_SUPPORTED | Q:127; KRB3-M-ZIWEI | 為人忠厚老成，謙恭耿直: textually unconditional within the Mệnh prose. Source support is not release permission. |
 | TV-09 | stars[0].palaceMeanings.menh (:28) | Có khả năng lãnh đạo, uy quyền và quý hiển | SOURCE_SUPPORTED_WITH_CONDITIONS | Q:127; Q:136; Q:137; Q:138; Q:139; KRB3-M-ZIWEI; QA ziwei:3; QA ziwei:5 | assistant stars in 三合; no 破軍/貪狼 branch; no 羊陀火鈴/二殺 — Favourable only with 三合嘉會 / 相佐宮中會; 辰戌遇破軍 富而不貴; 卯酉遇貪狼 為臣失義; sát group adverse. |
@@ -99,8 +99,8 @@ Specific palace entries in the current file: Mệnh, Phụ Mẫu, Quan Lộc, T�
 | TV-20 | stars[0].palaceMeanings.phu_the (:33) | Vợ chồng có người làm quyền chức | LEGACY_UNATTRIBUTED | Q:577; KRB6-PT-ZIWEI | Entry: 晚聘諧老性剛 and cohost branches. |
 | TV-21 | stars[0].palaceMeanings.phu_the (:33) | tính tình có chút gia trưởng | SOURCE_SUPPORTED | Q:577 | 性剛 in the opening clause; the reading "gia trưởng" (domineering) is a paraphrase. |
 | TV-22 | stars[0].palaceMeanings.phu_the (:33) | hoặc hay quán xuyến gia đình | LEGACY_UNATTRIBUTED | Q:577 | Missing from legacy: 晚聘, 破軍同刑克, 加羊陀火鈴亦刑, 貪狼同有吉星免刑. |
-| TV-23 | stars[0].rules[0] (:36) | Đắc Địa: Phúc lộc vẹn toàn, uy quyền hiển đạt | SCHOOL_SPECIFIC | Q:128; Q:133; Q:134; BM:124; BM:125 | Not served by the API. "Đắc địa" resolves to different branches per profile (T1/H1 Sửu, Mùi; Q 辰戌得地) and Q still conditions each row on birth stems. |
-| TV-24 | stars[0].rules[1] (:36) | Hãm Địa: Dễ tự cao tự đại, khó hòa hợp với người khác | HUMAN_REVIEW_REQUIRED | BM:125; BM:126; Q:128; Q:134; Q:57; QA ziwei:3 | Not served by the API. The condition is unreachable: no witness gives 紫微 a 陷/hãm branch (V1 "không có hãm địa", T1/H1 bình hòa at Hợi Tý Mão Dậu, Q rows 128–134 have no 陷). Phase 2: T1/H1/V1 have no hãm for 紫微, but the 全書 gives a weak grade 閑宮 at 子辰亥 (Q:57; B: W2:56-60 is a 全書-internal weak grade) and the Q&A speaks of 陷又化兇. Whether 閑宮 counts as "Hãm Địa" is a domain decision (HW31-C-12). Phase 1 CONTRADICTED withdrawn. |
+| TV-23 | stars[0].rules[0] (:38-39) | Đắc Địa: Phúc lộc vẹn toàn, uy quyền hiển đạt | SCHOOL_SPECIFIC | Q:128; Q:133; Q:134; BM:124; BM:125 | Not served by the API. "Đắc địa" resolves to different branches per profile (T1/H1 Sửu, Mùi; Q 辰戌得地) and Q still conditions each row on birth stems. |
+| TV-24 | stars[0].rules[1] (:42-43) | Hãm Địa: Dễ tự cao tự đại, khó hòa hợp với người khác | HUMAN_REVIEW_REQUIRED | BM:125; BM:126; Q:128; Q:134; Q:57; QA ziwei:3 | Not served by the API. Phase 2: T1/H1/V1 have no hãm for 紫微, but the 全書 gives a weak grade 閑宮 at 子辰亥 (Q:57; B: W2:56-60 is a 全書-internal weak grade) and the Q&A speaks of 陷又化兇. Whether 閑宮 counts as "Hãm Địa" is a domain decision (HW31-C-12). Phase 1 CONTRADICTED withdrawn. |
 | TV-S1 | REMOVED (seed.js palace_meanings.Phúc Đức) | Được hưởng phúc thọ | SOURCE_SUPPORTED_WITH_CONDITIONS | Q:790; KRB8-PD-ZIWEI | not 破軍 đồng cung; no 羊陀鈴空劫 — 福厚享福安樂 with 破軍同不安 and sát 福薄; 壽 is not in Q:790; B8D17 records the 790/805 tension. |
 | TV-S2 | REMOVED (seed.js palace_meanings.Phúc Đức) | họ hàng có người làm quan, có địa vị trong xã hội | LEGACY_UNATTRIBUTED | Q:790 |  |
 | TV-S3 | REMOVED (seed.js palace_meanings.Điền Trạch) | Nhà cửa cao rộng, có của chìm | LEGACY_UNATTRIBUTED | Q:766 |  |
@@ -147,23 +147,23 @@ Specific palace entries in the current file: Mệnh, Quan Lộc, Tài Bạch. Pa
 | TD-01 | stars[2].basicMeaning (:66) | Thái Dương thuộc Hỏa | SOURCE_SUPPORTED | Q:69; Q:164; QA duong:3 |  |
 | TD-02 | stars[2].basicMeaning (:66) | chủ về sự cao quý | SOURCE_SUPPORTED | Q:69; Q:164; QA duong:3 | 化貴. |
 | TD-03 | stars[2].basicMeaning (:66) | quyền uy | SOURCE_SUPPORTED_WITH_CONDITIONS | Q:69; Q:164 | 廟旺; named assistants — 為官祿主; 財官昭著 needs 左右昌曲魁鉞太陰祿存 守照官祿; 陷地雖化權祿也兇. |
-| TD-04 | stars[2].basicMeaning (:66) | nam giới: cha | SOURCE_SUPPORTED | Q:818; KRB2-PM-ZIWEI; QA duong:3; QA duong:17 | Phụ Mẫu scope; day/night birth (HW3-C-11) — 以太陽星為父 is a Phụ Mẫu-palace preamble, with day/night birth and 陷 rules. Phase 2: 男作父星 / 此星男得之為父星 is star-level. |
+| TD-04 | stars[2].basicMeaning (:66) | nam giới: cha | SOURCE_SUPPORTED | Q:818; KRB2-PM-ZIWEI; QA duong:3; QA duong:17 | 以太陽星為父 is a Phụ Mẫu-palace preamble, with day/night birth and 陷 rules. Phase 2 (R3): 男作父星 / 此星男得之為父星 is star-level. The Phụ Mẫu preamble (Q:818) adds palace-scoped day/night and 陷 rules, recorded here rather than as missing conditions. |
 | TD-05 | stars[2].basicMeaning (:66) | nam giới: chồng | SOURCE_SUPPORTED_WITH_CONDITIONS | Q:164; Q:176; Q:178; QA duong:3; QA duong:17 | female chart — Phase 2: 女為夫主 / 女得之為夫星 — the husband reading holds for a female chart. |
 | TD-05b | stars[2].basicMeaning (:66) | nam giới: con trai | LEGACY_UNATTRIBUTED | Q:164; QA duong:3 | Split from TD-05 in Phase 2. QA:duong:3 has 男女宮…主生貴子 (children palace), not a son symbol. |
 | TD-06 | stars[2].basicMeaning (:66) | tính quang minh, nóng nảy | LEGACY_UNATTRIBUTED | Q:164; QA duong:5; QA duong:7 | Q:164 traits are 心慈, 好濟施 under 入廟. Q&A traits: 忠鯁，不較是非; 慈愛量寬大. No 光明 or hot-temper attribute. |
 | TD-07 | stars[2].palaceMeanings.menh (:68) | Thái Dương là mặt trời | SOURCE_SUPPORTED | Q:69 | Lexical. |
-| TD-08 | stars[2].palaceMeanings.menh (:68) | nhân ái | SOURCE_SUPPORTED | Q:164; KRB25-MENH-THAI-DUONG; QA duong:7 | 入廟; day birth — 心慈…好濟施 under 入廟; 夜生陷日生廟旺. Phase 2 (rule R3): the verse 若居身命位…慈愛量寬大 states it without 入廟; Q:164 is the conditioned layer. |
-| TD-09 | stars[2].palaceMeanings.menh (:68) | cương trực, bộc trực | SOURCE_SUPPORTED | Q:164; QA duong:5 | Missing: 陷地雖化權祿也兇, 出外離祖可吉, Kình/Đà xung phá. Phase 2: 主人忠鯁 (loyal and upright). |
+| TD-08 | stars[2].palaceMeanings.menh (:68) | nhân ái | SOURCE_SUPPORTED | Q:164; KRB25-MENH-THAI-DUONG; QA duong:7 | 心慈…好濟施 under 入廟; 夜生陷日生廟旺. Phase 2 (R3): the verse 若居身命位…稟性最聰明，慈愛量寬大 (QA:duong:7) states the trait without 入廟; Q:164 is the 入廟-conditioned layer and is noted, not counted as a missing condition. Disagreement with Agent A recorded: A classes the menh:thai_duong entry LEGACY_FLATTENS_CONDITIONS (A-matrix:41) because the entry omits the 陷/反背 branch. C classifies the attribute, not the entry; the omitted adverse branch is recorded at TD-09b and in the entry note. A is right about the entry and C keeps SS for the attribute. |
+| TD-09 | stars[2].palaceMeanings.menh (:68) | cương trực, bộc trực | SOURCE_SUPPORTED | Q:164; QA duong:5; A-matrix:41 (menh:thai_duong) | Missing: 陷地雖化權祿也兇, 出外離祖可吉, Kình/Đà xung phá. Phase 2 (R3): 守人身命，主人忠鯁 is unconditional at star level. Disagreement with Agent A recorded (A: LEGACY_FLATTENS_CONDITIONS for the entry, A-matrix:41): the flattening is real for the entry, which omits 陷地雖化權祿也兇 (Q:164), but not for this attribute. |
 | TD-09b | stars[2].palaceMeanings.menh (:68) | có tính tự trọng cao | LEGACY_UNATTRIBUTED | Q:164; QA duong:5 | Split from TD-09 in Phase 2. |
 | TD-10 | stars[2].palaceMeanings.quan_loc (:69) | Quan Lộc rực rỡ | SOURCE_SUPPORTED_WITH_CONDITIONS | Q:740; KRB10-QL-DUONG | 入廟; no 羊陀火鈴 — 入廟文武為良，不見羊陀火鈴吉. |
 | TD-11 | stars[2].palaceMeanings.quan_loc (:69) | thích hợp với các việc hoạt động xã hội, chính trị, năng động | INSUFFICIENT_EVIDENCE | Q:740; KRB10-QL-DUONG | 文武 offices; KRB10-QL-DUONG: no equivalence between 一品/三品 and modern outcomes. |
 | TD-12 | REMOVED (seed.js palace_meanings.Quan Lộc) | Dễ đạt được vị trí cao | SOURCE_SUPPORTED_WITH_CONDITIONS | Q:740 | 左右昌曲魁鉞; 科祿權 — 定居一品之貴 needs 左右昌曲魁鉞同 and 科祿權 (grammar of 更君 unresolved). |
 | TD-13 | stars[2].palaceMeanings.tai_bach (:70) | Kiếm tiền chân chính, quang minh chính đại | LEGACY_UNATTRIBUTED | Q:637; KRB35-TAI-BACH-THAI-DUONG; A-matrix:3260 (tai_bach:thai_duong) | Entry is 入廟豐足 / 陷宮勞碌不遂; no moral claim. Agent A independently found no witness for either clause (LEGACY_UNSUPPORTED). |
 | TD-14 | stars[2].palaceMeanings.tai_bach (:70) | Ưa tiêu xài phóng khoáng | LEGACY_UNATTRIBUTED | Q:637; A-matrix:3260 (tai_bach:thai_duong) | Missing condition: the 陷宮 adverse branch is absent from the legacy text. |
-| TD-15 | stars[2].rules[0] (:73) | Miếu cung Dần-Mão-Thìn | INSUFFICIENT_EVIDENCE | BM:198; BM:200; BM:202; BM:204; BM:205; BM:206; docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.md:7 | Not served by the API. No witness grades Dần and Thìn as miếu: T1/H1 vượng; Q/W2 旺; only 卯 is 廟/miếu (W1, W2, V1); the WS1 terms are positional. The rule is contradicted at Dần and Thìn, not at Mão. Phase 2 (rule R2): miếu vs 旺/vượng is a same-polarity grade mismatch, not a hard conflict under the Wave 3 polarity rule; the miếu label at Dần/Thìn is simply unattested. Phase 1 CONTRADICTED withdrawn. |
-| TD-16 | stars[2].rules[0..1] (:73) | "(ban ngày)" attached to both brightness rules | HUMAN_REVIEW_REQUIRED | Q:164; Q:818 | Day/night birth matters in Q (夜生陷日生廟旺) but no hour boundary is defined (Wave 3 HW3-C-11). |
-| TD-17 | stars[2].rules[1] (:73) | Hãm: cung Thân-Dậu-Tuất | SCHOOL_SPECIFIC | BM:204; BM:205; BM:224; BM:202; BM:216 | Matches T1/H1 (hãm Thân Dậu Tuất Hợi Tý) but omits Hợi and Tý; Q/W2 give 申得地, 酉和平. |
-| TD-18 | stars[2].rules[1] (:73) | uy giảm sút, hay thất bại | SOURCE_SUPPORTED_WITH_CONDITIONS | Q:164 | 陷 (profile-dependent) — 陷地雖化權祿也兇，官祿亦不顯…成敗不一. |
+| TD-15 | stars[2].rules[0] (:75-76) | Miếu cung Dần-Mão-Thìn | INSUFFICIENT_EVIDENCE | BM:198; BM:200; BM:202; BM:204; BM:205; BM:206; docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.md:7 | Not served by the API. No witness grades Dần or Thìn as miếu (T1/H1 vượng; Q/W2 旺); only 卯 is 廟/miếu (W1, W2, V1). Phase 2 (rule R2): miếu vs 旺/vượng is a same-polarity grade mismatch, not a hard conflict under the Wave 3 polarity rule; the miếu label at Dần/Thìn is simply unattested. Phase 1 CONTRADICTED withdrawn. |
+| TD-16 | stars[2].rules[0..1] (:75-80) | "(ban ngày)" attached to both brightness rules | HUMAN_REVIEW_REQUIRED | Q:164; Q:818 | Day/night birth matters in Q (夜生陷日生廟旺) but no hour boundary is defined (Wave 3 HW3-C-11). |
+| TD-17 | stars[2].rules[1] (:79-80) | Hãm: cung Thân-Dậu-Tuất | SCHOOL_SPECIFIC | BM:204; BM:205; BM:224; BM:202; BM:216 | Matches T1/H1 (hãm Thân Dậu Tuất Hợi Tý) but omits Hợi and Tý; Q/W2 give 申得地, 酉和平. |
+| TD-18 | stars[2].rules[1] (:79-80) | uy giảm sút, hay thất bại | SOURCE_SUPPORTED_WITH_CONDITIONS | Q:164 | 陷 (profile-dependent) — 陷地雖化權祿也兇，官祿亦不顯…成敗不一. |
 
 ### Thái Âm (`backend/src/data/meanings/legacy-stars.v1.json:85`)
 
@@ -178,9 +178,9 @@ Specific palace entries in the current file: Mệnh, Điền Trạch, Tài Bạc
 | TA-03 | stars[3].basicMeaning (:89) | nữ giới: mẹ, vợ | SOURCE_SUPPORTED | Q:254; Q:818; QA am:3; QA am:5 | 為母宿，又為妻星. |
 | TA-04 | stars[3].basicMeaning (:89) | nữ giới: con gái | LEGACY_UNATTRIBUTED | Q:254 |  |
 | TA-05 | stars[3].basicMeaning (:89) | điền sản, tiền bạc | SOURCE_SUPPORTED | Q:74; Q:254 | 為財帛田宅主. |
-| TA-06 | stars[3].basicMeaning (:89) | êm dịu | SOURCE_SUPPORTED | Q:254; QA am:3 | Mệnh scope — 心性溫和 is said of 太陰居命. Phase 2 (rule R3): the Q&A states 稟性也端雅純祥 at star level (cf. DG-05). |
-| TA-07 | stars[3].palaceMeanings.menh (:91) | Thái Âm là mặt trăng | SOURCE_SUPPORTED | Q:74 | Lexical. |
-| TA-08 | stars[3].palaceMeanings.menh (:91) | tính nhu hòa | SOURCE_SUPPORTED | Q:254; KRB25-MENH-THAI-AM | 心性溫和. |
+| TA-06 | stars[3].basicMeaning (:89) | êm dịu | SOURCE_SUPPORTED | Q:254; QA am:3 | 心性溫和 is said of 太陰居命. Phase 2 (R3): the Q&A states 其稟性也端雅純祥 at star level (cf. DG-05); the Mệnh-scoped Q:254 is noted only. |
+| TA-07 | stars[3].palaceMeanings.menh (:91) | Thái Âm là mặt trăng | SOURCE_SUPPORTED | Q:74; A-matrix:268 (menh:thai_am) | Lexical. Disagreement with Agent A recorded: A classes the menh:thai_am entry LEGACY_FLATTENS_CONDITIONS (A-matrix:268) because it omits the 陷 branch. TA-07 is a lexical label (太陰 = moon) and has no condition to flatten; SS is kept. |
+| TA-08 | stars[3].palaceMeanings.menh (:91) | tính nhu hòa | SOURCE_SUPPORTED | Q:254; KRB25-MENH-THAI-AM; A-matrix:268 (menh:thai_am) | 心性溫和. Disagreement with Agent A recorded: A judges the whole entry (no 陷 branch; A-matrix:268). The attribute 心性溫和 (Q:254) and 稟性端雅純祥 (QA:am:3) is stated without a condition, so SS is kept for the attribute. The omitted adverse branch (陷地化吉科權祿反以兇論) is recorded at TA-09. |
 | TA-09 | stars[3].palaceMeanings.menh (:91) | lịch thiệp, yêu cái đẹp, lãng mạn, thiên về cảm xúc | INSUFFICIENT_EVIDENCE | Q:254; QA am:3 | Nearest: 花酒文章 (flowers, wine, literature). Missing: 陷地化吉科權祿反以兇論; 羊陀火鈴 adverse. |
 | TA-10 | stars[3].palaceMeanings.dien_trach (:92) | Thái Âm là chủ Điền Trạch | SOURCE_SUPPORTED | Q:74; Q:254 |  |
 | TA-11 | stars[3].palaceMeanings.dien_trach (:92) | điền sản dồi dào | SOURCE_SUPPORTED_WITH_CONDITIONS | Q:774; KRB3-DT-AM | 入廟 — 入廟田多. |
@@ -193,7 +193,7 @@ Specific palace entries in the current file: Mệnh, Điền Trạch, Tài Bạc
 
 "Cô tinh" rests only on Agent A's AI-only Ming reading 武曲之星為寡宿 (W1 E:26), so it is HUMAN_REVIEW_REQUIRED. "khắc lục thân" generalises conditional branches (Q:183 female 陷地值殺; qa-vu_khuc:5 遇羊陀則孤克). The Tài Bạch label is now WITH_CONDITIONS (Q:638).
 
-Specific palace entries in the current file: Mệnh, Tài Bạch. Palaces served by fallback: 10. Canonical records for this star: 12. Current counts: SOURCE_SUPPORTED 4, SOURCE_SUPPORTED_WITH_CONDITIONS 5, LEGACY_UNATTRIBUTED 1, INSUFFICIENT_EVIDENCE 2, HUMAN_REVIEW_REQUIRED 1.
+Specific palace entries in the current file: Mệnh, Tài Bạch. Palaces served by fallback: 10. Canonical records for this star: 12. Current counts: SOURCE_SUPPORTED 5, SOURCE_SUPPORTED_WITH_CONDITIONS 4, LEGACY_UNATTRIBUTED 1, INSUFFICIENT_EVIDENCE 2, HUMAN_REVIEW_REQUIRED 1.
 
 | ID | Current key (line) | Legacy statement | Classification | Locators | Missing conditions / note |
 | --- | --- | --- | --- | --- | --- |
@@ -207,7 +207,7 @@ Specific palace entries in the current file: Mệnh, Tài Bạch. Palaces served
 | VK-08 | stars[4].palaceMeanings.menh (:105) | cương nghị, quả quyết | SOURCE_SUPPORTED | Q:183; QA vu_khuc:3; QA vu_khuc:5 | 性剛果決. |
 | VK-09 | stars[4].palaceMeanings.menh (:105) | có đầu óc kinh doanh | INSUFFICIENT_EVIDENCE | Q:183 | As VK-05. |
 | VK-10 | stars[4].palaceMeanings.menh (:105) | nhưng đôi khi cô độc | SOURCE_SUPPORTED_WITH_CONDITIONS | Q:183; A-matrix:454 (menh:vu_khuc) | female chart; 陷地; sát present — As VK-06. |
-| VK-11 | stars[4].palaceMeanings.tai_bach (:106) | Chủ đứng đầu về tài lộc | SOURCE_SUPPORTED_WITH_CONDITIONS | Q:72; Q:638; QA vu_khuc:3 | 化吉 — 為財帛主. Phase 2: the Tài Bạch entry adds 化吉 / 無吉加鬧中進財 / 破軍同 conditions (Q:638). |
+| VK-11 | stars[4].palaceMeanings.tai_bach (:106) | Chủ đứng đầu về tài lộc | SOURCE_SUPPORTED | Q:72; Q:638; QA vu_khuc:3 | 為財帛主. CP4 (R3): "Chủ đứng đầu về tài lộc" is the star-level label 為財帛主 (Q:72) / 乃財帛宮主 (QA:vu_khuc:3), stated without a condition. The Tài Bạch outcome conditions in Q:638 belong to VK-12 (kiếm tiền giỏi), not to this label. |
 | VK-12 | stars[4].palaceMeanings.tai_bach (:106) | kiếm tiền giỏi | SOURCE_SUPPORTED_WITH_CONDITIONS | Q:638; Q:639; KRB11-TB-VU | 化吉; no 羊陀火鈴; no 空亡 — 化吉有巨萬家資; 無吉加鬧中進財; 加羊陀火鈴不聚，極怕空亡. |
 | VK-13 | stars[4].palaceMeanings.tai_bach (:106) | nhiều nguồn thu nhập, nhưng chi tiêu cũng quyết đoán | LEGACY_UNATTRIBUTED | Q:638; Q:639 |  |
 | VK-14 | REMOVED (seed.js palace_meanings.Tài Bạch) | dám làm dám chịu | LEGACY_UNATTRIBUTED | Q:638 |  |
@@ -222,7 +222,7 @@ Specific palace entries in the current file: Mệnh, Phúc Đức. Palaces serve
 | --- | --- | --- | --- | --- | --- |
 | DG-01 | stars[5].basicMeaning (:116) | Thiên Đồng thuộc Thủy | SOURCE_SUPPORTED | Q:201; Q:70; KRB10-PD-DONG | Prose Q:201 天同水; the table Q:70 has 水金 (KRB10-PD-DONG keeps this as a terminology layer). |
 | DG-02 | stars[5].basicMeaning (:116) | chủ về Phúc đức | SOURCE_SUPPORTED | Q:70; Q:201 | 化福為福德主. |
-| DG-03 | stars[5].basicMeaning (:116) | sự diên thọ | SOURCE_SUPPORTED | Q:209; Q:796; QA dong:5 | verse/palace scope — Natal verse 福祿悠悠壽更長 and Phúc Đức 有福有壽. Phase 2: 南鬥益算保生之星 is star-level. |
+| DG-03 | stars[5].basicMeaning (:116) | sự diên thọ | SOURCE_SUPPORTED | Q:209; Q:796; QA dong:5 | Natal verse 福祿悠悠壽更長 and Phúc Đức 有福有壽. Phase 2 (R3): 南鬥益算保生之星 is star-level; the verse/palace layers (Q:209, Q:796) are noted only. |
 | DG-04 | stars[5].basicMeaning (:116) | tính tình trẻ trung, hay thay đổi | LEGACY_UNATTRIBUTED | Q:201 |  |
 | DG-05 | stars[5].basicMeaning (:116) | ôn hòa | SOURCE_SUPPORTED | Q:209; QA dong:5 | 性溫良. |
 | DG-06 | stars[5].palaceMeanings.menh (:118) | Thiên Đồng là Phúc Tinh | SOURCE_SUPPORTED | Q:70; Q:201 |  |
@@ -300,12 +300,12 @@ Specific palace entries in the current file: Mệnh. Palaces served by fallback:
 
 The symbolism is supported, including speech as a domain (招口舌之非). The Q&A gives 屬水、金. The positive intellect claims sit against 多學少精, 疑是多非 and 進退兩難, and are sent to human review.
 
-Specific palace entries in the current file: Mệnh. Palaces served by fallback: 11. Canonical records for this star: 12. Current counts: SOURCE_SUPPORTED 6, LEGACY_UNATTRIBUTED 1, HUMAN_REVIEW_REQUIRED 2.
+Specific palace entries in the current file: Mệnh. Palaces served by fallback: 11. Canonical records for this star: 12. Current counts: SOURCE_SUPPORTED 5, LEGACY_UNATTRIBUTED 1, INSUFFICIENT_EVIDENCE 1, HUMAN_REVIEW_REQUIRED 2.
 
 | ID | Current key (line) | Legacy statement | Classification | Locators | Missing conditions / note |
 | --- | --- | --- | --- | --- | --- |
 | CM-01 | stars[9].basicMeaning (:167) | Cự Môn thuộc Thủy | SOURCE_SUPPORTED | Q:76; Q:292; QA cu_mon:3 | The Q&A has 屬水、金 (cf. DG-01). |
-| CM-02 | stars[9].basicMeaning (:167) | chủ về ngôn ngữ | SOURCE_SUPPORTED | Q:76; Q:302; QA cu_mon:3 | Q has 主是非; mouth appears only as 唇齒有傷 (Q:302). Phase 2: 在身命一生招口舌之非 attests speech as the domain (as disputes). |
+| CM-02 | stars[9].basicMeaning (:167) | chủ về ngôn ngữ | INSUFFICIENT_EVIDENCE | Q:76; Q:302; QA cu_mon:3 | Q has 主是非; mouth appears only as 唇齒有傷 (Q:302). CP4: reconsidered. QA:cu_mon:3 在身命一生招口舌之非 is limited to 身命 and concerns verbal disputes, not speech or language in general, so the Phase 1 class INSUFFICIENT_EVIDENCE stands. |
 | CM-03 | stars[9].basicMeaning (:167) | thị phi | SOURCE_SUPPORTED | Q:76; Q:292 |  |
 | CM-04 | stars[9].basicMeaning (:167) | sự khó hiểu, ám muội | SOURCE_SUPPORTED | Q:76; Q:292 | 化暗. |
 | CM-05 | stars[9].basicMeaning (:167) | nhưng cũng là sao trí tuệ, phân tích nhạy bén | HUMAN_REVIEW_REQUIRED | Q:292; QA cu_mon:5 | The only intellect remark is 多學少精 (broad learning, little mastery). Whether that contradicts the statement needs a domain judgement (HW31-C-03). The Q&A adds 疑是多非，進退兩難. |

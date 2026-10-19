@@ -23,8 +23,8 @@ The proposal reuses these mechanisms. It adds no new release vocabulary, because
 
 | # | Gap | Evidence |
 | --- | --- | --- |
-| G1 | Provenance and verification exist only per file. No entry or statement records whether a source supports it, contradicts it or is silent (LEGACY_MEANING_AUDIT, after Phase 2: 31 LEGACY_UNATTRIBUTED, 28 INSUFFICIENT_EVIDENCE and 7 HUMAN_REVIEW_REQUIRED among 178 current statements; 0 CONTRADICTED after the uniform rules R1–R4). | `legacy-stars.v1.json:5-15` |
-| G2 | Entries cannot express conditions. 41 statements are SOURCE_SUPPORTED_WITH_CONDITIONS, but the omitted conditions (brightness, co-host, sát, sex, palace scope) have no field. | `legacyMeaningContent.js:20` (STAR_KEYS) |
+| G1 | Provenance and verification exist only per file. No entry or statement records whether a source supports it, contradicts it or is silent (LEGACY_MEANING_AUDIT, after Phase 2: 31 LEGACY_UNATTRIBUTED, 29 INSUFFICIENT_EVIDENCE and 7 HUMAN_REVIEW_REQUIRED among 178 current statements; 0 CONTRADICTED after the uniform rules R1–R4). | `legacy-stars.v1.json:5-15` |
+| G2 | Entries cannot express conditions. 40 statements are SOURCE_SUPPORTED_WITH_CONDITIONS, but the omitted conditions (brightness, co-host, sát, sex, palace scope) have no field. | `legacyMeaningContent.js:20` (STAR_KEYS) |
 | G3 | The default text is served as a palace reading ("Tại cung X: …") for 139 of 168 cells, although a palace-specific canonical record exists for 138 of them. | `backend/src/routes/meaningRoutes.js:45-48` |
 | G4 | The API response is `{text}` only. Header metadata (contentVersion, verification, channel) never reaches the client. | `meaningRoutes.js:42, 47` |
 | G5 | The 6 statements in `rules` (brightness descriptions and one outcome clause) are SCHOOL_SPECIFIC, INSUFFICIENT_EVIDENCE, HUMAN_REVIEW_REQUIRED or WITH_CONDITIONS, and have no profile identity. They are stored but not served. | `legacy-stars.v1.json:36, 73`; audit TV-23, TV-24, TD-15–TD-18 |

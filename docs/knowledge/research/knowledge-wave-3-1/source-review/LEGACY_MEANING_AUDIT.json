@@ -54,7 +54,7 @@
       "majors": 14,
       "palaceSpecificEntries": 29,
       "defaultEqualsBasic": "14 of 14",
-      "textCheck": "All 178 current statements are contained in the file: 177 by automatic fragment match and TG-05 by hand. 173 are literal substrings once the audit label prefixes (nam giới: / nữ giới:) are removed. TC-06, TD-09, TD-17, DG-04 and TG-05 are spliced or paraphrased labels, checked by hand. The text is unchanged from the pre-c687009 migrate.js.",
+      "textCheck": "All 178 current statements are contained in the file: 177 by automatic fragment match and TG-05 by hand. 168 are literal substrings once the audit label prefixes (nam giới: / nữ giới:) are removed. The 6 rules statements are composite (condition + \": \" + description). The others are spliced or paraphrased (TC-06, TD-09, DG-04, TG-05), checked by hand. The text is unchanged from the pre-c687009 migrate.js.",
       "validation": "backend/src/db/legacyMeaningContent.js:36-46 (header must keep none_established / legacy_unverified / legacy_public_reference), :48-78 (star schema; palace keys must be palaceCatalog function ids)"
     },
     {
@@ -306,7 +306,7 @@
             "no 諸殺 đồng cung / 二殺",
             "not 陷 (QA:ziwei:3 陷又化兇甚兇)"
           ],
-          "note": "Same witness gives adverse outcomes when 羊陀火鈴 or 二殺 meet 紫微 (Q:137, Q:139) and 不旺 at Tài Bạch (Q:634); the approved claim at IC:34 forbids using the opening sufficiency clause as the palace conclusion. Researcher inference: the unconditional intensifier is contradicted, the narrower 製 clause is not. Phase 2 (consistency rule R1): an unconditional favourable claim that the source limits by named adverse branches is WITH_CONDITIONS, not CONTRADICTED (cf. TV-15). QA:ziwei:5 縱有四殺沖破亦作中局 supports strength; QA:ziwei:3 更與諸殺同宮…君子在野 and Q:137/139 bound it.",
+          "note": "Phase 2 (R1; the Phase 1 note calling the intensifier contradicted is withdrawn): an unconditional favourable claim that the source limits by named adverse branches is WITH_CONDITIONS, not CONTRADICTED (cf. TV-15). QA:ziwei:5 縱有四殺沖破亦作中局 supports strength; QA:ziwei:3 更與諸殺同宮…君子在野 and Q:137/139 bound it.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
@@ -749,10 +749,11 @@
           "field": "rules[0] (Đắc Địa)",
           "storeStatus": "PRESENT",
           "currentLocation": {
-            "path": "backend/src/data/meanings/legacy-stars.v1.json:36",
+            "path": "backend/src/data/meanings/legacy-stars.v1.json:38-39",
             "jsonKey": "stars[0].rules[0]",
             "textUnchanged": true,
-            "literalSubstring": true
+            "literalSubstring": false,
+            "textForm": "composite: condition + \": \" + description; not a literal substring"
           },
           "originalStore": "backend/src/scripts/migrate.js:27 (pre-c687009 location)",
           "legacyText": "Đắc Địa: Phúc lộc vẹn toàn, uy quyền hiển đạt",
@@ -778,10 +779,11 @@
           "field": "rules[1] (Hãm Địa)",
           "storeStatus": "PRESENT",
           "currentLocation": {
-            "path": "backend/src/data/meanings/legacy-stars.v1.json:36",
+            "path": "backend/src/data/meanings/legacy-stars.v1.json:42-43",
             "jsonKey": "stars[0].rules[1]",
             "textUnchanged": true,
-            "literalSubstring": true
+            "literalSubstring": false,
+            "textForm": "composite: condition + \": \" + description; not a literal substring"
           },
           "originalStore": "backend/src/scripts/migrate.js:27 (pre-c687009 location)",
           "legacyText": "Hãm Địa: Dễ tự cao tự đại, khó hòa hợp với người khác",
@@ -797,7 +799,7 @@
           "contentKind": "BRIGHTNESS_RULE",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "Not served by the API. The condition is unreachable: no witness gives 紫微 a 陷/hãm branch (V1 \"không có hãm địa\", T1/H1 bình hòa at Hợi Tý Mão Dậu, Q rows 128–134 have no 陷). Phase 2: T1/H1/V1 have no hãm for 紫微, but the 全書 gives a weak grade 閑宮 at 子辰亥 (Q:57; B: W2:56-60 is a 全書-internal weak grade) and the Q&A speaks of 陷又化兇. Whether 閑宮 counts as \"Hãm Địa\" is a domain decision (HW31-C-12). Phase 1 CONTRADICTED withdrawn.",
+          "note": "Not served by the API. Phase 2: T1/H1/V1 have no hãm for 紫微, but the 全書 gives a weak grade 閑宮 at 子辰亥 (Q:57; B: W2:56-60 is a 全書-internal weak grade) and the Q&A speaks of 陷又化兇. Whether 閑宮 counts as \"Hãm Địa\" is a domain decision (HW31-C-12). Phase 1 CONTRADICTED withdrawn.",
           "apiExposure": "NOT_SERVED_BY_API (rules column is never read by meaningRoutes.js)",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
@@ -1778,11 +1780,8 @@
           ],
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
-          "missingConditions": [
-            "Phụ Mẫu scope",
-            "day/night birth (HW3-C-11)"
-          ],
-          "note": "以太陽星為父 is a Phụ Mẫu-palace preamble, with day/night birth and 陷 rules. Phase 2: 男作父星 / 此星男得之為父星 is star-level.",
+          "missingConditions": [],
+          "note": "以太陽星為父 is a Phụ Mẫu-palace preamble, with day/night birth and 陷 rules. Phase 2 (R3): 男作父星 / 此星男得之為父星 is star-level. The Phụ Mẫu preamble (Q:818) adds palace-scoped day/night and 陷 rules, recorded here rather than as missing conditions.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
@@ -1917,11 +1916,8 @@
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
-          "missingConditions": [
-            "入廟",
-            "day birth"
-          ],
-          "note": "心慈…好濟施 under 入廟; 夜生陷日生廟旺. Phase 2 (rule R3): the verse 若居身命位…慈愛量寬大 states it without 入廟; Q:164 is the conditioned layer.",
+          "missingConditions": [],
+          "note": "心慈…好濟施 under 入廟; 夜生陷日生廟旺. Phase 2 (R3): the verse 若居身命位…稟性最聰明，慈愛量寬大 (QA:duong:7) states the trait without 入廟; Q:164 is the 入廟-conditioned layer and is noted, not counted as a missing condition. Disagreement with Agent A recorded: A classes the menh:thai_duong entry LEGACY_FLATTENS_CONDITIONS (A-matrix:41) because the entry omits the 陷/反背 branch. C classifies the attribute, not the entry; the omitted adverse branch is recorded at TD-09b and in the entry note. A is right about the entry and C keeps SS for the attribute.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
@@ -1942,12 +1938,13 @@
           "classification": "SOURCE_SUPPORTED",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:164",
-            "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt:5"
+            "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt:5",
+            "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json:41 (menh:thai_duong)"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "Missing: 陷地雖化權祿也兇, 出外離祖可吉, Kình/Đà xung phá. Phase 2: 主人忠鯁 (loyal and upright).",
+          "note": "Missing: 陷地雖化權祿也兇, 出外離祖可吉, Kình/Đà xung phá. Phase 2 (R3): 守人身命，主人忠鯁 is unconditional at star level. Disagreement with Agent A recorded (A: LEGACY_FLATTENS_CONDITIONS for the entry, A-matrix:41): the flattening is real for the entry, which omits 陷地雖化權祿也兇 (Q:164), but not for this attribute.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
@@ -2115,10 +2112,11 @@
           "field": "rules[0] (Đắc Địa)",
           "storeStatus": "PRESENT",
           "currentLocation": {
-            "path": "backend/src/data/meanings/legacy-stars.v1.json:73",
+            "path": "backend/src/data/meanings/legacy-stars.v1.json:75-76",
             "jsonKey": "stars[2].rules[0]",
             "textUnchanged": true,
-            "literalSubstring": true
+            "literalSubstring": false,
+            "textForm": "composite: condition + \": \" + description; not a literal substring"
           },
           "originalStore": "backend/src/scripts/migrate.js:48 (pre-c687009 location)",
           "legacyText": "Miếu cung Dần-Mão-Thìn",
@@ -2135,7 +2133,7 @@
           "contentKind": "BRIGHTNESS_RULE",
           "evidenceLayer": "wave-2 brightness matrix (T1/H1/V1/W-witness readings) + researcher inference",
           "missingConditions": [],
-          "note": "Not served by the API. No witness grades Dần and Thìn as miếu: T1/H1 vượng; Q/W2 旺; only 卯 is 廟/miếu (W1, W2, V1); the WS1 terms are positional. The rule is contradicted at Dần and Thìn, not at Mão. Phase 2 (rule R2): miếu vs 旺/vượng is a same-polarity grade mismatch, not a hard conflict under the Wave 3 polarity rule; the miếu label at Dần/Thìn is simply unattested. Phase 1 CONTRADICTED withdrawn.",
+          "note": "Not served by the API. No witness grades Dần or Thìn as miếu (T1/H1 vượng; Q/W2 旺); only 卯 is 廟/miếu (W1, W2, V1). Phase 2 (rule R2): miếu vs 旺/vượng is a same-polarity grade mismatch, not a hard conflict under the Wave 3 polarity rule; the miếu label at Dần/Thìn is simply unattested. Phase 1 CONTRADICTED withdrawn.",
           "apiExposure": "NOT_SERVED_BY_API (rules column is never read by meaningRoutes.js)",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
@@ -2146,10 +2144,11 @@
           "field": "rules[0]/[1] qualifier",
           "storeStatus": "PRESENT",
           "currentLocation": {
-            "path": "backend/src/data/meanings/legacy-stars.v1.json:73",
+            "path": "backend/src/data/meanings/legacy-stars.v1.json:75-80",
             "jsonKey": "stars[2].rules[0..1]",
             "textUnchanged": true,
-            "literalSubstring": true
+            "literalSubstring": false,
+            "textForm": "composite: condition + \": \" + description; not a literal substring"
           },
           "originalStore": "backend/src/scripts/migrate.js:48 (pre-c687009 location)",
           "legacyText": "\"(ban ngày)\" attached to both brightness rules",
@@ -2172,10 +2171,11 @@
           "field": "rules[1] (Hãm Địa)",
           "storeStatus": "PRESENT",
           "currentLocation": {
-            "path": "backend/src/data/meanings/legacy-stars.v1.json:73",
+            "path": "backend/src/data/meanings/legacy-stars.v1.json:79-80",
             "jsonKey": "stars[2].rules[1]",
             "textUnchanged": true,
-            "literalSubstring": false
+            "literalSubstring": false,
+            "textForm": "composite: condition + \": \" + description; not a literal substring"
           },
           "originalStore": "backend/src/scripts/migrate.js:48 (pre-c687009 location)",
           "legacyText": "Hãm: cung Thân-Dậu-Tuất",
@@ -2201,10 +2201,11 @@
           "field": "rules[1] (Hãm Địa)",
           "storeStatus": "PRESENT",
           "currentLocation": {
-            "path": "backend/src/data/meanings/legacy-stars.v1.json:73",
+            "path": "backend/src/data/meanings/legacy-stars.v1.json:79-80",
             "jsonKey": "stars[2].rules[1]",
             "textUnchanged": true,
-            "literalSubstring": true
+            "literalSubstring": false,
+            "textForm": "composite: condition + \": \" + description; not a literal substring"
           },
           "originalStore": "backend/src/scripts/migrate.js:48 (pre-c687009 location)",
           "legacyText": "uy giảm sút, hay thất bại",
@@ -2524,10 +2525,8 @@
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
-          "missingConditions": [
-            "Mệnh scope"
-          ],
-          "note": "心性溫和 is said of 太陰居命. Phase 2 (rule R3): the Q&A states 稟性也端雅純祥 at star level (cf. DG-05).",
+          "missingConditions": [],
+          "note": "心性溫和 is said of 太陰居命. Phase 2 (R3): the Q&A states 其稟性也端雅純祥 at star level (cf. DG-05); the Mệnh-scoped Q:254 is noted only.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
@@ -2547,12 +2546,13 @@
           "legacyText": "Thái Âm là mặt trăng",
           "classification": "SOURCE_SUPPORTED",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:74"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:74",
+            "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json:268 (menh:thai_am)"
           ],
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "Lexical.",
+          "note": "Lexical. Disagreement with Agent A recorded: A classes the menh:thai_am entry LEGACY_FLATTENS_CONDITIONS (A-matrix:268) because it omits the 陷 branch. TA-07 is a lexical label (太陰 = moon) and has no condition to flatten; SS is kept.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
@@ -2573,12 +2573,13 @@
           "classification": "SOURCE_SUPPORTED",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:254",
-            "docs/knowledge/research/knowledge-first-batch-25/knowledge-records.json:617 (KRB25-MENH-THAI-AM)"
+            "docs/knowledge/research/knowledge-first-batch-25/knowledge-records.json:617 (KRB25-MENH-THAI-AM)",
+            "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json:268 (menh:thai_am)"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "心性溫和.",
+          "note": "心性溫和. Disagreement with Agent A recorded: A judges the whole entry (no 陷 branch; A-matrix:268). The attribute 心性溫和 (Q:254) and 稟性端雅純祥 (QA:am:3) is stated without a condition, so SS is kept for the attribute. The omitted adverse branch (陷地化吉科權祿反以兇論) is recorded at TA-09.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
@@ -3205,7 +3206,7 @@
         {
           "statementId": "VK-11",
           "phase1Classification": "SOURCE_SUPPORTED",
-          "changedInPhase2": true,
+          "changedInPhase2": false,
           "field": "palace_meanings.Tài Bạch",
           "storeStatus": "PRESENT",
           "currentLocation": {
@@ -3216,7 +3217,7 @@
           },
           "originalStore": "backend/src/scripts/migrate.js:65 (pre-c687009 location)",
           "legacyText": "Chủ đứng đầu về tài lộc",
-          "classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "classification": "SOURCE_SUPPORTED",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:72",
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:638",
@@ -3224,10 +3225,8 @@
           ],
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
-          "missingConditions": [
-            "化吉"
-          ],
-          "note": "為財帛主. Phase 2: the Tài Bạch entry adds 化吉 / 無吉加鬧中進財 / 破軍同 conditions (Q:638).",
+          "missingConditions": [],
+          "note": "為財帛主. CP4 (R3): \"Chủ đứng đầu về tài lộc\" is the star-level label 為財帛主 (Q:72) / 乃財帛宮主 (QA:vu_khuc:3), stated without a condition. The Tài Bạch outcome conditions in Q:638 belong to VK-12 (kiếm tiền giỏi), not to this label.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
@@ -3310,8 +3309,8 @@
         }
       ],
       "counts": {
-        "SOURCE_SUPPORTED": 4,
-        "SOURCE_SUPPORTED_WITH_CONDITIONS": 5,
+        "SOURCE_SUPPORTED": 5,
+        "SOURCE_SUPPORTED_WITH_CONDITIONS": 4,
         "SCHOOL_SPECIFIC": 0,
         "LEGACY_UNATTRIBUTED": 1,
         "CONTRADICTED": 0,
@@ -3547,10 +3546,8 @@
           ],
           "contentKind": "LIFE_OUTCOME",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
-          "missingConditions": [
-            "verse/palace scope"
-          ],
-          "note": "Natal verse 福祿悠悠壽更長 and Phúc Đức 有福有壽. Phase 2: 南鬥益算保生之星 is star-level.",
+          "missingConditions": [],
+          "note": "Natal verse 福祿悠悠壽更長 and Phúc Đức 有福有壽. Phase 2 (R3): 南鬥益算保生之星 is star-level; the verse/palace layers (Q:209, Q:796) are noted only.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
@@ -5471,7 +5468,7 @@
         {
           "statementId": "CM-02",
           "phase1Classification": "INSUFFICIENT_EVIDENCE",
-          "changedInPhase2": true,
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
@@ -5482,7 +5479,7 @@
           },
           "originalStore": "backend/src/scripts/migrate.js:106 (pre-c687009 location)",
           "legacyText": "chủ về ngôn ngữ",
-          "classification": "SOURCE_SUPPORTED",
+          "classification": "INSUFFICIENT_EVIDENCE",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:76",
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:302",
@@ -5491,7 +5488,7 @@
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "Q has 主是非; mouth appears only as 唇齒有傷 (Q:302). Phase 2: 在身命一生招口舌之非 attests speech as the domain (as disputes).",
+          "note": "Q has 主是非; mouth appears only as 唇齒有傷 (Q:302). CP4: reconsidered. QA:cu_mon:3 在身命一生招口舌之非 is limited to 身命 and concerns verbal disputes, not speech or language in general, so the Phase 1 class INSUFFICIENT_EVIDENCE stands.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
@@ -5679,12 +5676,12 @@
         }
       ],
       "counts": {
-        "SOURCE_SUPPORTED": 6,
+        "SOURCE_SUPPORTED": 5,
         "SOURCE_SUPPORTED_WITH_CONDITIONS": 0,
         "SCHOOL_SPECIFIC": 0,
         "LEGACY_UNATTRIBUTED": 1,
         "CONTRADICTED": 0,
-        "INSUFFICIENT_EVIDENCE": 0,
+        "INSUFFICIENT_EVIDENCE": 1,
         "HUMAN_REVIEW_REQUIRED": 2
       },
       "fallback": [
@@ -7580,20 +7577,20 @@
     "statements": 178,
     "byClassification": {
       "SOURCE_SUPPORTED": 69,
-      "SOURCE_SUPPORTED_WITH_CONDITIONS": 41,
+      "SOURCE_SUPPORTED_WITH_CONDITIONS": 40,
       "SCHOOL_SPECIFIC": 2,
       "LEGACY_UNATTRIBUTED": 31,
       "CONTRADICTED": 0,
-      "INSUFFICIENT_EVIDENCE": 28,
+      "INSUFFICIENT_EVIDENCE": 29,
       "HUMAN_REVIEW_REQUIRED": 7
     },
     "servedByApiOnly": {
       "SOURCE_SUPPORTED": 69,
-      "SOURCE_SUPPORTED_WITH_CONDITIONS": 40,
+      "SOURCE_SUPPORTED_WITH_CONDITIONS": 39,
       "SCHOOL_SPECIFIC": 0,
       "LEGACY_UNATTRIBUTED": 31,
       "CONTRADICTED": 0,
-      "INSUFFICIENT_EVIDENCE": 27,
+      "INSUFFICIENT_EVIDENCE": 28,
       "HUMAN_REVIEW_REQUIRED": 5
     },
     "byContentKind": {
@@ -7606,8 +7603,8 @@
     },
     "historicalRemovedStatements": 16,
     "rulesStatementsNotServed": 6,
-    "changedInPhase2": 23,
-    "addedInPhase2": 2,
+    "reclassifiedInPhase2": 19,
+    "splitAdditionsInPhase2": 2,
     "historicalByClassification": {
       "SOURCE_SUPPORTED": 0,
       "SOURCE_SUPPORTED_WITH_CONDITIONS": 7,

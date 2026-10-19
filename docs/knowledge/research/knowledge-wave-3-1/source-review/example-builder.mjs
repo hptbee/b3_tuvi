@@ -28,7 +28,7 @@ function add(pack, id, type, spec, pred, expected, derivation, sourceRule, keys,
     birthInput: r.first ? desc(r.first.i) : null,
     derivedChart: r.first ? trace(r.first.c, keys) : null,
     expected, derivationFromSourceRule: derivation, sourceRule,
-    reachability: r.n > 0 ? `REACHABLE: ${r.n} of ${TOTAL} lunar inputs (60 years × 12 months × days 1–29 × 12 hours) satisfy the specification` : notes.operandDependent ? `UNREACHABLE under the 地空 (亥 − hour) operand only: 0 of ${TOTAL}; reachable under the year-branch 天空 (HW3-B-02)` : `UNREACHABLE: 0 of ${TOTAL} inputs; structural`,
+    reachability: r.n > 0 ? (notes.operandDependent ? `REACHABLE under the hour (地空) operand: ${r.n} of ${TOTAL}; under the year-branch 天空: ${notes.alternativeOperand.reachableCount} (HW3-B-02)` : `REACHABLE: ${r.n} of ${TOTAL} lunar inputs (60 years × 12 months × days 1–29 × 12 hours) satisfy the specification`) : notes.operandDependent ? `UNREACHABLE under the 地空 (亥 − hour) operand only: 0 of ${TOTAL}; reachable under the year-branch 天空 (HW3-B-02)` : `UNREACHABLE: 0 of ${TOTAL} inputs; structural`,
     reachableCount: r.n, engineUsed: false, golden: false, criterion9Status: 'NOT_A_CRITERION_9_DESIGN (researcher-written; needs an independent designer)', ...notes });
 }
 const noSha = (c) => !c.inMenh.some((s) => SHA.includes(s));
@@ -69,11 +69,11 @@ const R57 = 'IZ3 derived-juan3.txt L532 劫空夾命為敗局; placement W1-K L6
 const flank = (c) => { const p = c.menhIdx; const n = [B[m(p - 1)], B[m(p + 1)]]; return c.pos.地劫 !== c.pos.天空 && n.includes(c.pos.地劫) && n.includes(c.pos.天空); };
 for (const [id, mb, hr] of [['P1', '亥', '丑'], ['P2', '亥', '亥'], ['P3', '巳', '巳'], ['P4', '巳', '未']])
   add('SR-C-06', id, 'positive', `命 ${mb}, ${hr} hour`, (c) => c.menh === mb && c.hour === hr && flank(c),
-    'flank present: formation (敗局) under the QING clause, with 空 read as the hour star', 'L532 夾命 = the two palaces adjacent to 命 hold 劫 and 空', R57, ['地劫', '天空'], { altOperand: true });
+    'flank present: formation (敗局) under the QING clause, with 空 read as the hour star (地空). Under the year-branch 天空 the same (命, hour) pair flanks only when 天空 falls on the second neighbour', 'L532 夾命 = the two palaces adjacent to 命 hold 劫 and 空', R57, ['地劫', '天空'], { altOperand: true, operandDependent: true });
 add('SR-C-06', 'N1', 'negative', '命 亥, 子 hour (劫 and 空 both at 亥, inside 命)', (c) => c.menh === '亥' && c.hour === '子',
-  'NOT a flank: both stars sit in 命 (W1-K L62 如子時生者劫空俱在亥宮)', 'sitting ≠ flanking', R57, ['地劫', '天空']);
+  'NOT a flank under the hour (地空) operand: both stars sit in 命 (W1-K L62 如子時生者劫空俱在亥宮). Under the year-branch 天空 the stars separate and the rationale does not apply', 'sitting ≠ flanking', R57, ['地劫', '天空'], { altOperand: true, operandDependent: true });
 add('SR-C-06', 'N2', 'negative', '命 巳, 午 hour (both stars at 巳, inside 命)', (c) => c.menh === '巳' && c.hour === '午',
-  'NOT a flank (W1-K L63 午時生者劫空俱在巳)', 'sitting ≠ flanking', R57, ['地劫', '天空']);
+  'NOT a flank under the hour (地空) operand (W1-K L63 午時生者劫空俱在巳). Under the year-branch 天空 the rationale does not apply', 'sitting ≠ flanking', R57, ['地劫', '天空'], { altOperand: true, operandDependent: true });
 add('SR-C-06', 'S1', 'negative', 'flank around any 命 other than 巳/亥', (c) => flank(c) && !['巳', '亥'].includes(c.menh),
   'no chart exists UNDER THE 地空 (亥 − hour) OPERAND ONLY (HW3-B-02)', '劫 + 空 ≡ 22 ≡ 10 (mod 12) for every hour when 空 = 亥 − hour, and the flank needs 2·命 ≡ 10: 命 at 巳 or 亥 only', R57, [], { altOperand: true, operandDependent: true });
 add('SR-C-06', 'B1', 'boundary', 'the printed example 命 亥, 劫 子, 空 亥', (c) => c.menh === '亥' && c.pos.地劫 === '子' && c.pos.天空 === '亥',
@@ -129,7 +129,7 @@ const out = {
     selfChecks: checks, engineUsed: false, goldenCases: 0,
     limits: ['Displayed birth inputs avoid the 子 hour where possible, because the 子-hour day-change variant (docs/knowledge/schools.json calc-ty-hour-next-day) would change the day and so the 紫微 position.', 'Placement verses come from one iztro documentation page (W2 lineage); they are not an independent classical witness.', 'The 紫微 borrow rule is standard practice; only its day-1 anchors are verse-checked.', '火鈴 counting direction follows the page example (both forward); other schools differ, so no example depends on 火鈴 except as an exclusion filter.', 'Leap-month and 子-hour day-change conventions are profile variants (docs/knowledge/schools.json) and are avoided, not resolved.', 'A researcher-written example is never a criterion-9 design.'] },
   examples: ex,
-  counts: { examples: ex.length, byType: ex.reduce((a, e) => { const k = e.type.split(' ')[0]; a[k] = (a[k] || 0) + 1; return a; }, {}), reachable: ex.filter((e) => e.reachableCount > 0 || (e.reachableCount === null && e.reachability.startsWith('REACHABLE'))).length, structuralNegatives: ex.filter((e) => e.reachableCount === 0 && !e.operandDependent).length, operandDependentUnreachable: ex.filter((e) => e.reachableCount === 0 && e.operandDependent).length }
+  counts: { examples: ex.length, byType: ex.reduce((a, e) => { const k = e.type.split(' ')[0]; a[k] = (a[k] || 0) + 1; return a; }, {}), reachable: ex.filter((e) => e.reachableCount > 0 || (e.reachableCount === null && e.reachability.startsWith('REACHABLE'))).length, structuralNegatives: ex.filter((e) => e.reachableCount === 0 && !e.operandDependent).length, operandDependentUnreachable: ex.filter((e) => e.reachableCount === 0 && e.operandDependent).length, operandDependentTotal: ex.filter((e) => e.operandDependent).length }
 };
 const FILE = path.join(HERE, 'EXAMPLE_PROPOSALS.json');
 if (CHECK) { const old = JSON.parse(fs.readFileSync(FILE, 'utf8')); const diff = ex.filter((e) => { const o = old.examples.find((x) => x.packId === e.packId && x.exampleId === e.exampleId); return !o || o.reachableCount !== e.reachableCount || (o.alternativeOperand?.reachableCount ?? null) !== (e.alternativeOperand?.reachableCount ?? null); }); console.log(diff.length ? 'MISMATCH ' + diff.map((e) => e.packId + ' ' + e.exampleId).join(', ') : 'counts reproduce (' + ex.length + ' examples)'); process.exitCode = diff.length ? 1 : 0; } else fs.writeFileSync(FILE, JSON.stringify(out, null, 2) + '\n');

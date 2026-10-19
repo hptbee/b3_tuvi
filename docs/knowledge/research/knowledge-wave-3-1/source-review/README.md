@@ -21,6 +21,7 @@ Agent C. Phases 1 and 2 are done. This track wrote only to this directory and ra
 | CP2 | Source Review: 5 dossiers, 37 example proposals | DONE (all BLOCKED) |
 | CP3 | Human review requests, Codex proposals, self-critique | DONE |
 | CP4 | Phase 2 fix round: critic findings (13 of 13 handled; 2 accepted only in part, see SELF_CRITIQUE.md), sync with B and A | DONE |
+| CP4-audit | Final fix round: R1–R4 applied evenly (VK-11 → SS, CM-02 back to INSUFFICIENT_EVIDENCE, no SS with missing conditions), A disagreements noted, SR-C-06 positives and sitting negatives marked operand-dependent, rule line ranges | DONE |
 
 Status vocabulary for the whole track:
 
@@ -52,7 +53,7 @@ Run from the repository root:
 
 ## Headline numbers (Phase 2)
 
-- **Current statements (178).** SOURCE_SUPPORTED 69, SOURCE_SUPPORTED_WITH_CONDITIONS 41, SCHOOL_SPECIFIC 2, LEGACY_UNATTRIBUTED 31, CONTRADICTED 0, INSUFFICIENT_EVIDENCE 28, HUMAN_REVIEW_REQUIRED 7. 172 of them are served by the API; the 6 `rules` statements are not. 23 statements changed class and 2 were added by splitting.
+- **Current statements (178).** SOURCE_SUPPORTED 69, SOURCE_SUPPORTED_WITH_CONDITIONS 40, SCHOOL_SPECIFIC 2, LEGACY_UNATTRIBUTED 31, CONTRADICTED 0, INSUFFICIENT_EVIDENCE 29, HUMAN_REVIEW_REQUIRED 7. 172 of them are served by the API; the 6 `rules` statements are not. Against Phase 1: 19 reclassified plus 2 split additions (after the CP4 audit reverted VK-11 and CM-02).
 - **Fallback.** 139 of 168 cells get "Tại cung X: <basicMeaning>" (`backend/src/routes/meaningRoutes.js:45-48`). For 138 of those cells a palace-specific canonical record exists.
 - **Source Review.** 0 of 19 candidates are eligible. The 5 reassessed are all BLOCKED and final after sync. No score was raised or lowered; the Phase 1 downgrade proposal was withdrawn.
 
@@ -68,7 +69,8 @@ Phase 1 marked four dossiers PRELIMINARY_AWAITING_SYNC. After Phase 2, none is.
   - 天馬 pending note on combo_41.
   - 魁鉞 丙丁 = 亥/酉 (bears on the 吉 roster only).
   - 閑宮 is a 全書-internal weak grade. This moved TV-24 to human review (HW31-C-12).
-- **A (applied).**
+- **A (applied; one recorded disagreement).** A classes the menh:thai_duong and menh:thai_am entries LEGACY_FLATTENS_CONDITIONS (A-matrix:41, :268). C keeps TD-08, TD-09, TA-07 and TA-08 as SOURCE_SUPPORTED, because C classifies attributes, not entries: each attribute is stated without a condition in at least one layer (R3), and the omitted adverse branches are recorded on TD-09b and TA-09. The notes on those statements record the disagreement.
+- **A (other items).**
   - A's matrix gives a locator for VK-03: W1 E:26 寡宿. It is AI-only, so VK-03 is HUMAN_REVIEW_REQUIRED.
   - DG-12 and DG-13 now cite A's T1 lines.
   - TD-13 and TD-14: A independently finds no support.

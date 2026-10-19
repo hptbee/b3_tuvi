@@ -251,14 +251,15 @@
       "specification": "命 亥, 丑 hour",
       "birthInput": "甲子 year, lunar month 11, day 1, 丑 hour (non-leap month)",
       "derivedChart": "安命: 寅 + (month−1) − hour = 亥; 命 pillar 乙亥 (定寅首訣) → 納音 火 → 局 6; 紫微(day 1, 局 6) = 酉; 地劫 子, 天空 戌; stars in 命 亥: 天相 鈴星",
-      "expected": "flank present: formation (敗局) under the QING clause, with 空 read as the hour star",
+      "expected": "flank present: formation (敗局) under the QING clause, with 空 read as the hour star (地空). Under the year-branch 天空 the same (命, hour) pair flanks only when 天空 falls on the second neighbour",
       "derivationFromSourceRule": "L532 夾命 = the two palaces adjacent to 命 hold 劫 and 空",
       "sourceRule": "IZ3 derived-juan3.txt L532 劫空夾命為敗局; placement W1-K L60-63 (AI) = review-context.txt L2504 (劫 = 亥 + hour forward, 空 = 亥 − hour)",
-      "reachability": "REACHABLE: 1740 of 250560 lunar inputs (60 years × 12 months × days 1–29 × 12 hours) satisfy the specification",
+      "reachability": "REACHABLE under the hour (地空) operand: 1740 of 250560; under the year-branch 天空: 145 (HW3-B-02)",
       "reachableCount": 1740,
       "engineUsed": false,
       "golden": false,
       "criterion9Status": "NOT_A_CRITERION_9_DESIGN (researcher-written; needs an independent designer)",
+      "operandDependent": true,
       "alternativeOperand": {
         "operand": "天空 = year branch + 1 (iztro 安天空訣, review-context.txt:2571-2572)",
         "reachableCount": 145,
@@ -272,14 +273,15 @@
       "specification": "命 亥, 亥 hour",
       "birthInput": "甲子 year, lunar month 9, day 1, 亥 hour (non-leap month)",
       "derivedChart": "安命: 寅 + (month−1) − hour = 亥; 命 pillar 乙亥 (定寅首訣) → 納音 火 → 局 6; 紫微(day 1, 局 6) = 酉; 地劫 戌, 天空 子; stars in 命 亥: 天相 文昌",
-      "expected": "flank present: formation (敗局) under the QING clause, with 空 read as the hour star",
+      "expected": "flank present: formation (敗局) under the QING clause, with 空 read as the hour star (地空). Under the year-branch 天空 the same (命, hour) pair flanks only when 天空 falls on the second neighbour",
       "derivationFromSourceRule": "L532 夾命 = the two palaces adjacent to 命 hold 劫 and 空",
       "sourceRule": "IZ3 derived-juan3.txt L532 劫空夾命為敗局; placement W1-K L60-63 (AI) = review-context.txt L2504 (劫 = 亥 + hour forward, 空 = 亥 − hour)",
-      "reachability": "REACHABLE: 1740 of 250560 lunar inputs (60 years × 12 months × days 1–29 × 12 hours) satisfy the specification",
+      "reachability": "REACHABLE under the hour (地空) operand: 1740 of 250560; under the year-branch 天空: 145 (HW3-B-02)",
       "reachableCount": 1740,
       "engineUsed": false,
       "golden": false,
       "criterion9Status": "NOT_A_CRITERION_9_DESIGN (researcher-written; needs an independent designer)",
+      "operandDependent": true,
       "alternativeOperand": {
         "operand": "天空 = year branch + 1 (iztro 安天空訣, review-context.txt:2571-2572)",
         "reachableCount": 145,
@@ -293,14 +295,15 @@
       "specification": "命 巳, 巳 hour",
       "birthInput": "甲子 year, lunar month 9, day 1, 巳 hour (non-leap month)",
       "derivedChart": "安命: 寅 + (month−1) − hour = 巳; 命 pillar 己巳 (定寅首訣) → 納音 木 → 局 3; 紫微(day 1, 局 3) = 辰; 地劫 辰, 天空 午; stars in 命 巳: 天梁 文昌",
-      "expected": "flank present: formation (敗局) under the QING clause, with 空 read as the hour star",
+      "expected": "flank present: formation (敗局) under the QING clause, with 空 read as the hour star (地空). Under the year-branch 天空 the same (命, hour) pair flanks only when 天空 falls on the second neighbour",
       "derivationFromSourceRule": "L532 夾命 = the two palaces adjacent to 命 hold 劫 and 空",
       "sourceRule": "IZ3 derived-juan3.txt L532 劫空夾命為敗局; placement W1-K L60-63 (AI) = review-context.txt L2504 (劫 = 亥 + hour forward, 空 = 亥 − hour)",
-      "reachability": "REACHABLE: 1740 of 250560 lunar inputs (60 years × 12 months × days 1–29 × 12 hours) satisfy the specification",
+      "reachability": "REACHABLE under the hour (地空) operand: 1740 of 250560; under the year-branch 天空: 145 (HW3-B-02)",
       "reachableCount": 1740,
       "engineUsed": false,
       "golden": false,
       "criterion9Status": "NOT_A_CRITERION_9_DESIGN (researcher-written; needs an independent designer)",
+      "operandDependent": true,
       "alternativeOperand": {
         "operand": "天空 = year branch + 1 (iztro 安天空訣, review-context.txt:2571-2572)",
         "reachableCount": 145,
@@ -314,14 +317,15 @@
       "specification": "命 巳, 未 hour",
       "birthInput": "甲子 year, lunar month 11, day 1, 未 hour (non-leap month)",
       "derivedChart": "安命: 寅 + (month−1) − hour = 巳; 命 pillar 己巳 (定寅首訣) → 納音 木 → 局 3; 紫微(day 1, 局 3) = 辰; 地劫 午, 天空 辰; stars in 命 巳: 天梁 鈴星",
-      "expected": "flank present: formation (敗局) under the QING clause, with 空 read as the hour star",
+      "expected": "flank present: formation (敗局) under the QING clause, with 空 read as the hour star (地空). Under the year-branch 天空 the same (命, hour) pair flanks only when 天空 falls on the second neighbour",
       "derivationFromSourceRule": "L532 夾命 = the two palaces adjacent to 命 hold 劫 and 空",
       "sourceRule": "IZ3 derived-juan3.txt L532 劫空夾命為敗局; placement W1-K L60-63 (AI) = review-context.txt L2504 (劫 = 亥 + hour forward, 空 = 亥 − hour)",
-      "reachability": "REACHABLE: 1740 of 250560 lunar inputs (60 years × 12 months × days 1–29 × 12 hours) satisfy the specification",
+      "reachability": "REACHABLE under the hour (地空) operand: 1740 of 250560; under the year-branch 天空: 145 (HW3-B-02)",
       "reachableCount": 1740,
       "engineUsed": false,
       "golden": false,
       "criterion9Status": "NOT_A_CRITERION_9_DESIGN (researcher-written; needs an independent designer)",
+      "operandDependent": true,
       "alternativeOperand": {
         "operand": "天空 = year branch + 1 (iztro 安天空訣, review-context.txt:2571-2572)",
         "reachableCount": 145,
@@ -335,14 +339,20 @@
       "specification": "命 亥, 子 hour (劫 and 空 both at 亥, inside 命)",
       "birthInput": "甲子 year, lunar month 10, day 1, 子 hour (non-leap month)",
       "derivedChart": "安命: 寅 + (month−1) − hour = 亥; 命 pillar 乙亥 (定寅首訣) → 納音 火 → 局 6; 紫微(day 1, 局 6) = 酉; 地劫 亥, 天空 亥; stars in 命 亥: 天相 地劫 天空",
-      "expected": "NOT a flank: both stars sit in 命 (W1-K L62 如子時生者劫空俱在亥宮)",
+      "expected": "NOT a flank under the hour (地空) operand: both stars sit in 命 (W1-K L62 如子時生者劫空俱在亥宮). Under the year-branch 天空 the stars separate and the rationale does not apply",
       "derivationFromSourceRule": "sitting ≠ flanking",
       "sourceRule": "IZ3 derived-juan3.txt L532 劫空夾命為敗局; placement W1-K L60-63 (AI) = review-context.txt L2504 (劫 = 亥 + hour forward, 空 = 亥 − hour)",
-      "reachability": "REACHABLE: 1740 of 250560 lunar inputs (60 years × 12 months × days 1–29 × 12 hours) satisfy the specification",
+      "reachability": "REACHABLE under the hour (地空) operand: 1740 of 250560; under the year-branch 天空: 1740 (HW3-B-02)",
       "reachableCount": 1740,
       "engineUsed": false,
       "golden": false,
-      "criterion9Status": "NOT_A_CRITERION_9_DESIGN (researcher-written; needs an independent designer)"
+      "criterion9Status": "NOT_A_CRITERION_9_DESIGN (researcher-written; needs an independent designer)",
+      "operandDependent": true,
+      "alternativeOperand": {
+        "operand": "天空 = year branch + 1 (iztro 安天空訣, review-context.txt:2571-2572)",
+        "reachableCount": 1740,
+        "note": "Which operand IZ3 L532 means is open (HW3-B-02). B (Wave 3.1): the 全書 天空 is the hour star (= runtime Địa Không); the Ming half is pending."
+      }
     },
     {
       "packId": "SR-C-06",
@@ -351,14 +361,20 @@
       "specification": "命 巳, 午 hour (both stars at 巳, inside 命)",
       "birthInput": "甲子 year, lunar month 10, day 1, 午 hour (non-leap month)",
       "derivedChart": "安命: 寅 + (month−1) − hour = 巳; 命 pillar 己巳 (定寅首訣) → 納音 木 → 局 3; 紫微(day 1, 局 3) = 辰; 地劫 巳, 天空 巳; stars in 命 巳: 天梁 地劫 天空",
-      "expected": "NOT a flank (W1-K L63 午時生者劫空俱在巳)",
+      "expected": "NOT a flank under the hour (地空) operand (W1-K L63 午時生者劫空俱在巳). Under the year-branch 天空 the rationale does not apply",
       "derivationFromSourceRule": "sitting ≠ flanking",
       "sourceRule": "IZ3 derived-juan3.txt L532 劫空夾命為敗局; placement W1-K L60-63 (AI) = review-context.txt L2504 (劫 = 亥 + hour forward, 空 = 亥 − hour)",
-      "reachability": "REACHABLE: 1740 of 250560 lunar inputs (60 years × 12 months × days 1–29 × 12 hours) satisfy the specification",
+      "reachability": "REACHABLE under the hour (地空) operand: 1740 of 250560; under the year-branch 天空: 1740 (HW3-B-02)",
       "reachableCount": 1740,
       "engineUsed": false,
       "golden": false,
-      "criterion9Status": "NOT_A_CRITERION_9_DESIGN (researcher-written; needs an independent designer)"
+      "criterion9Status": "NOT_A_CRITERION_9_DESIGN (researcher-written; needs an independent designer)",
+      "operandDependent": true,
+      "alternativeOperand": {
+        "operand": "天空 = year branch + 1 (iztro 安天空訣, review-context.txt:2571-2572)",
+        "reachableCount": 1740,
+        "note": "Which operand IZ3 L532 means is open (HW3-B-02). B (Wave 3.1): the 全書 天空 is the hour star (= runtime Địa Không); the Ming half is pending."
+      }
     },
     {
       "packId": "SR-C-06",
@@ -741,6 +757,7 @@
     },
     "reachable": 32,
     "structuralNegatives": 2,
-    "operandDependentUnreachable": 2
+    "operandDependentUnreachable": 2,
+    "operandDependentTotal": 8
   }
 }
