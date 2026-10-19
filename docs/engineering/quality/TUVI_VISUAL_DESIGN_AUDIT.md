@@ -142,9 +142,9 @@ Three reviewers that did not make the implementation decisions critiqued the ren
 
 ## Remaining limitations
 
-- Numerology headings still use Georgia (Numerology styling is out of scope) and show the same detached diacritics on Windows; the fix is to switch `numerology.css` to `var(--font-serif)`.
+- Resolved in a follow-up: Numerology headings now use `var(--font-serif)` (Lora) instead of Georgia.
 - Formation cards display API text that is partly English ("Formation identity; catalog interpretation is withheld."); changing it belongs to the API/content layer.
 - Verified in Chromium on Windows only; Safari/Firefox rendering and real-device touch were not tested. `color-mix()`, container queries and `text-wrap` require 2023+ browsers; older browsers fall back to slightly less refined colours and wrapping but keep the layout.
-- `numerology.css` sets a global `@page` margin of 14mm that also applies to the Tử Vi print; the chart fits one A4 page regardless, and scoping that rule belongs to Numerology.
+- Resolved in a follow-up: the Numerology 14mm `@page` is rendered by `NumerologyPage` only while its route is mounted, so the Tử Vi print keeps 9mm.
 - Keyboard users tab through every star in the full chart; a skip link or roving focus is a separate behavioural change.
 - Visual QA is screenshot review plus DOM measurements, not a WCAG certification.
