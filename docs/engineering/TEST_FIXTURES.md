@@ -64,6 +64,10 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 
 ## Synthetic test case
 
+- `numerologyRateCapacity.integration.test.mjs`: production limiter/numerology router over loopback HTTP with synthetic proxy identities and injected clocks, expiry/capacity/header/privacy regressions; no user SQLite or production endpoint.
+
+- `numerologyRateStorage.test.mjs`: synthetic clock/capacity/proxy inputs, independent fixed-window model and deterministic entry-visit bounds; single-process engineering assertions, not production throughput or domain goldens.
+
 - `apiPrivacy.integration.test.mjs`: synthetic private error/path/header inputs and real HTTP/cache/envelope engineering regressions in temporary SQLite; no domain or expert goldens.
 
 - `knowledgeProjectionTrust.test.mjs`: synthetic Git anchors, source/config integrity and adversarial redigested artifact comparisons; not proof that a commit or historical source is authentic.
