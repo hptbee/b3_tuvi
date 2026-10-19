@@ -30,7 +30,7 @@ No release gate, `RECORD_GRANTS`, `publicRelease` or Source Review score was tou
 
 - **Backend suite** (`cd backend && npm run test:ci`): passes, re-run after merging `origin/main` `c32cac1`.
   - Coverage floor holds at lines 95.29% and branches 90.99%.
-  - The new module has 100% coverage. The final result is in [VALIDATION.md](VALIDATION.md).
+  - The new module has 100% line coverage and 95.65% branch coverage. The final result is in [VALIDATION.md](VALIDATION.md).
 - **Chart output:** no change.
   - The recommended Tứ Hóa table equals the runtime table cell for cell.
   - The descriptive profile keys change 0 charts across all 60 stem/branch pairs, ordinary and leap months (pinned).
