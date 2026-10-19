@@ -21,16 +21,18 @@ The current scores are read from the frozen Wave 3 `finalScores`. For the 5 Wave
 
 The v2 evidence was weighed one item at a time, and none of it raises a score.
 
-- **The 78 rows that are now EXACT.** These are Wave 3.1 major-stars quote rows. The six WS1 rows cite WS1:47, 50 (twice), 53, 166 and 590. None of them is a governing row of the 19 candidates, whose Qing WS1 rows are 39, 40, 834 and 843. The T1 rows show that the modern T1 profile reproduces; they do not settle any 全書 reading. Rule S5 applies.
+- **The 78 rows that are now EXACT.** These are Wave 3.1 major-stars quote rows. The six WS1 rows cite WS1:47, 50 (twice), 53, 166 and 590. None of them is a governing row of the 19 candidates. Every Qing governing line the frozen packets cite is listed per candidate in `agentEExcerpts.governingQingLines`, 25 lines in all. The WS1 lines among them are 35, 39, 40, 542, 557, 834, 835 and 843. combo_48 has WS1:35 and :835, from `knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json:7717`. The T1 rows show that the modern T1 profile reproduces; they do not settle any 全書 reading. Rule S5 applies.
 - **The 4 re-observed Wikisource revisions.** They strengthen provenance, but no score moves:
   - c1 stays PARTLY: the pin exists, but acceptance is pending.
   - c2 is limited by variants, rival passages or AI-only readings. Where the text is stored does not change that.
   - c8 MET also needs the NAJ reuse terms.
 - **SR-C-03 (WS2:82) and SR-C-08 (WS1:843).** The v1 blocker "scratch-only" becomes "re-fetchable, not in the repository".
-- **Agent E's excerpts (PENDING).** `qing-excerpts/` was empty when this file was built. Owner decision 2 answers HWF-09.
-  - **Effect when the excerpts land.** The reproducibility blocker on SR-C-03 and SR-C-08 closes. The excerpts touch c2 and c8, but neither criterion reaches MET.
-  - **SR-C-01/SR-C-02.** The unpinned limits excerpt (SC-06) closes only if Agent E's set includes WS2 l.173–179.
-  - **Coverage of the 19.** The excerpts could touch 15 of the 19 candidates. combo_11, combo_54, combo_07 and combo_48 already have in-repo copies or no Qing gap.
+- **Agent E's excerpts (resolved).** The excerpts are in `qing-excerpts/`. Owner decision 2 answers HWF-09. This update is built against `EXCERPT_INDEX.json` sha256 `f9a2f776…6443`, the final trimmed index that commits cited lines only. `counts.mjs` re-derives every committed/not-committed flag from the current index and fails if E changes it again. Of the 25 lines, 10 are committed. What closes:
+  - **SR-C-01 (dai_han_anchor).** WS2 173–175 is committed under `SR-WS2-173-179` (卷二 1963110). The candidate no longer depends on the unpinned repo copy. SC-06 is not this candidate's correction.
+  - **SR-C-02 (NC-01).** SC-06 applies to SR-C-02 only. It closes for reproducibility: WS2 177–179 is committed under the same entry. EC-07 concerns the old repo copy only.
+  - **SR-C-03 (tuhoa_nham).** The v1 reproducibility blocker closes: WS2:76 (the heading) and WS2:82 (the 壬 row) are committed.
+  - **SR-C-08 (combo_41).** The v1 scratch blocker closes: WS1:843 (定貴局) is committed as `SR-WS1-843` (卷一 7913704, excerpt file line 48). The 戍/戌 slip (EC-05) stays recorded. WS3:539 is also cited in the source identity, and it is not committed.
+  - **Score effect.** The closures touch c2 and c8, but no score rises. c2 is still limited by ratification, variants, rival passages or AI-only readings. c8 MET still needs the NAJ reuse terms. Every WS3 line is uncommitted after the trim.
 - **Criteria 7 and 9.** Reproducibility cannot meet either criterion. c7 needs a panel decision and c9 needs an independent human designer.
 
 For each candidate, `practicalBlockers` names a role and an act. The roles are:
@@ -80,12 +82,14 @@ B3_SCRATCH=<scratch> node docs/knowledge/research/source-reproducibility-v3/sour
 sha256sum <inputs and outputs>
 ```
 
-Here `<scratch>` is the session scratchpad. The builders are scratch only: `build-registry.mjs` `348b03c8…d9cf` and `build-candidates.mjs` `333848be…265c`.
+Here `<scratch>` is the session scratchpad. The builders are scratch only: `build-registry.mjs` `348b03c8…d9cf` and `build-candidates.mjs` `afe7d266…7785`.
 
 **Inputs** (sha256 of the LF content; the full values are in each JSON `inputs` block):
 
 | Input | sha256 |
 | --- | --- |
+| source-reproducibility-v3/qing-excerpts/EXCERPT_INDEX.json (Agent E, final) | `f9a2f776…6443` |
+| knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json | full value in the JSON `inputs` block |
 | knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json | `da04f42a…b164f` |
 | knowledge-wave-3-1/source-review/SOURCE_REVIEW_DOSSIERS.json | `5fc0fd51…e739b` |
 | source-reproducibility-v1/SOURCE_REVIEW_BLOCKERS.json | `9686f80e…d73d70` |
@@ -103,9 +107,9 @@ Here `<scratch>` is the session scratchpad. The builders are scratch only: `buil
 
 | File | sha256 |
 | --- | --- |
-| CANDIDATE_REASSESSMENT.json | `79564a19…f239` |
+| CANDIDATE_REASSESSMENT.json | `b7e2c87c…181c` |
 | COPYRIGHTED_ROW_REGISTRY.json | `27789e54…9891` |
-| counts.mjs | `cf6afc30…265c` |
+| counts.mjs | `0da8cef3…954e` |
 
 `counts.mjs` is read-only. It checks:
 

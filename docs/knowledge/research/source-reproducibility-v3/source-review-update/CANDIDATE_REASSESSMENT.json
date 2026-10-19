@@ -2,7 +2,7 @@
  "packet": "source-reproducibility-v3/source-review-update",
  "agent": "F",
  "file": "CANDIDATE_REASSESSMENT.json",
- "overall": "BLOCKED: 0 of 19 candidates can enter formal Source Review. No criterion score changes. v2 reproducibility evidence lifts part of the v1 reproducibility blocker for SR-C-03 and SR-C-08 (governing Qing rows re-fetchable from sha1-checked revisions); Agent E's pending excerpts would close that blocker but raise no score.",
+ "overall": "BLOCKED: 0 of 19 candidates can enter formal Source Review. No criterion score changes. v2 reproducibility evidence lifts part of the v1 reproducibility blocker for SR-C-03 and SR-C-08 (governing Qing rows re-fetchable from sha1-checked revisions); Agent E's excerpts (resolved below per candidate) raise no score.",
  "standard": "docs/knowledge/research/knowledge-first-batch-36/SOURCE_REVIEW_PREFLIGHT.md L13-22 (ten criteria); scoring rule W3-C strict S1-S6 (docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CRITERIA_REASSESSMENT.md §3)",
  "inputs": {
   "candidates": {
@@ -44,6 +44,14 @@
   "contract": {
    "path": "docs/knowledge/research/source-reproducibility-v3/CONTRACT.md",
    "sha256LF": "6916650181ebd10e3328b1fcd85d1bcf7fbfbc42a65761e96743a51291672aa8"
+  },
+  "agentEIndex": {
+   "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/EXCERPT_INDEX.json",
+   "sha256LF": "f9a2f776180bd9abf2b9acd6e15af31fcf12c22ef33c370151aad72c65a16443"
+  },
+  "combo48Lines": {
+   "path": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+   "sha256LF": "e0f928d1c75869e444f5150bfb893e61c19068e65a78cd930631e34025fd4790"
   }
  },
  "v2EvidenceConsidered": [
@@ -53,7 +61,7 @@
     2,
     8
    ],
-   "effect": "None on scores. These are Wave 3.1 major-stars quote rows (the 6 WS1 rows cite WS1:47, 50 (x2), 53, 166, 590), none of which is a governing row of the 19 candidates (their Qing WS1 rows are 39, 40, 834, 843); T1 is a modern profile witness, so its reproducibility does not settle any 全書 reading (S5)."
+   "effect": "None on scores. These are Wave 3.1 major-stars quote rows (the 6 WS1 rows cite WS1:47, 50 (x2), 53, 166, 590), none of which is a governing row of the 19 candidates (their Qing WS1 governing rows are 35, 39, 40, 542, 557, 834, 835 and 843); T1 is a modern profile witness, so its reproducibility does not settle any 全書 reading (S5)."
   },
   {
    "item": "4 Wikisource revisions re-observed with matching MediaWiki sha1 (7913704, 1963110, 2268626, 850734)",
@@ -78,7 +86,7 @@
     2,
     8
    ],
-   "effect": "PENDING. Would make the excerpted governing rows repo-reproducible. Neither criterion reaches MET from this alone."
+   "effect": "RESOLVED per candidate in agentEExcerpts against the index as built. Committed lines become repo-reproducible; neither c2 nor c8 reaches MET from this alone."
   },
   {
    "item": "CR-05: B4D03, B4D08, B10D18 and 庚 reading questions declared ready (HWF-10..13)",
@@ -111,7 +119,9 @@
   "c7NotMet": 19,
   "c9NotMet": 19,
   "anyCriterionMet": 0,
-  "pendingAgentETouches": 15,
+  "agentEExcerptsTouch": 8,
+  "governingQingLinesCommitted": 10,
+  "governingQingLinesListed": 25,
   "sourceVerified": 0
  },
  "candidates": [
@@ -150,11 +160,19 @@
    "v2Effect": "WS3 revision 2268626 re-observed; governing Qing text already has an in-repo copy (IZ3 L444). The c2 PARTLY reason is the in-family variant 寅亥子午 (W2:349) vs 寅申子午 (WS3:513), which re-observation does not resolve.",
    "proposedChanges": [],
    "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
-   "pendingAgentE": {
-    "status": "PENDING (qing-excerpts/ empty when this file was built)",
-    "wouldAffect": "None expected: the governing line has an in-repo copy.",
+   "agentEExcerpts": {
+    "status": "RESOLVED against qing-excerpts/EXCERPT_INDEX.json as built (sha256 in inputs.agentEIndex)",
+    "governingQingLines": [
+     {
+      "line": "WS3:513",
+      "committed": false
+     }
+    ],
+    "allGoverningQingLinesCommitted": false,
+    "closes": "Not all Qing governing lines are committed; see governingQingLines.",
     "criteriaTouched": [],
-    "scoreChangeExpected": false
+    "scoreChange": false,
+    "why": "c2 stays limited by ratification, variants, rivals or AI-only readings; c8 MET still needs the NAJ reuse terms. Storage in the repo meets neither definition."
    },
    "frozenBlockers": [
     "c1 PARTLY: ratification pending",
@@ -242,14 +260,19 @@
    "v2Effect": "WS1 revision 7913704 re-observed. c2 is NOT_MET because 見前批注 at WS1:834 is filled only by the Ming AI reading W1 F:91 (S3); a re-fetchable Qing line does not fill it.",
    "proposedChanges": [],
    "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
-   "pendingAgentE": {
-    "status": "PENDING (qing-excerpts/ empty when this file was built)",
-    "wouldAffect": "If E includes WS1:834 the line becomes repo-reproducible; c2 stays NOT_MET until a human reads W1 F:91 on the image.",
-    "criteriaTouched": [
-     2,
-     8
+   "agentEExcerpts": {
+    "status": "RESOLVED against qing-excerpts/EXCERPT_INDEX.json as built (sha256 in inputs.agentEIndex)",
+    "governingQingLines": [
+     {
+      "line": "WS1:834",
+      "committed": false
+     }
     ],
-    "scoreChangeExpected": false
+    "allGoverningQingLinesCommitted": false,
+    "closes": "Not all Qing governing lines are committed; see governingQingLines.",
+    "criteriaTouched": [],
+    "scoreChange": false,
+    "why": "c2 stays limited by ratification, variants, rivals or AI-only readings; c8 MET still needs the NAJ reuse terms. Storage in the repo meets neither definition."
    },
    "frozenBlockers": [
     "c1 PARTLY: ratification pending",
@@ -343,14 +366,19 @@
    "v2Effect": "WS3 revision 2268626 re-observed. c1/c2 NOT_MET because the name 並明 attaches to WS3:395 only through Ming AI (W1 F f43L); unchanged.",
    "proposedChanges": [],
    "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
-   "pendingAgentE": {
-    "status": "PENDING (qing-excerpts/ empty when this file was built)",
-    "wouldAffect": "If E includes WS3:395 the line becomes repo-reproducible; c1/c2 unchanged.",
-    "criteriaTouched": [
-     2,
-     8
+   "agentEExcerpts": {
+    "status": "RESOLVED against qing-excerpts/EXCERPT_INDEX.json as built (sha256 in inputs.agentEIndex)",
+    "governingQingLines": [
+     {
+      "line": "WS3:395",
+      "committed": false
+     }
     ],
-    "scoreChangeExpected": false
+    "allGoverningQingLinesCommitted": false,
+    "closes": "Not all Qing governing lines are committed; see governingQingLines.",
+    "criteriaTouched": [],
+    "scoreChange": false,
+    "why": "c2 stays limited by ratification, variants, rivals or AI-only readings; c8 MET still needs the NAJ reuse terms. Storage in the repo meets neither definition."
    },
    "frozenBlockers": [
     "c1 NOT_MET: naming link Ming AI only",
@@ -433,11 +461,19 @@
    "v2Effect": "WS3 revision 2268626 re-observed; governing text already in repo (IZ3 L277). c2 PARTLY reason is the in-note variant IZ3 L277 vs W1-D L56; unchanged.",
    "proposedChanges": [],
    "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
-   "pendingAgentE": {
-    "status": "PENDING (qing-excerpts/ empty when this file was built)",
-    "wouldAffect": "None expected.",
+   "agentEExcerpts": {
+    "status": "RESOLVED against qing-excerpts/EXCERPT_INDEX.json as built (sha256 in inputs.agentEIndex)",
+    "governingQingLines": [
+     {
+      "line": "WS3:329",
+      "committed": false
+     }
+    ],
+    "allGoverningQingLinesCommitted": false,
+    "closes": "Not all Qing governing lines are committed; see governingQingLines.",
     "criteriaTouched": [],
-    "scoreChangeExpected": false
+    "scoreChange": false,
+    "why": "c2 stays limited by ratification, variants, rivals or AI-only readings; c8 MET still needs the NAJ reuse terms. Storage in the repo meets neither definition."
    },
    "frozenBlockers": [
     "c1 PARTLY: ratification pending",
@@ -526,14 +562,30 @@
    "v2Effect": "v1 blocker \"Qing governing text only in scratch\" is partly lifted: WS1 l.843 is re-fetchable from 卷一 oldid 7913704, sha1-checked and byte-identical to the scratch copy (CR-04). The row is still not in the repo and carries the 戍/戌 slip (EC-05). No criterion score changes: c2 PARTLY (ratification) and c8 PARTLY (NAJ terms) do not depend on where the Qing row is stored.",
    "proposedChanges": [],
    "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
-   "pendingAgentE": {
-    "status": "PENDING (qing-excerpts/ empty when this file was built)",
-    "wouldAffect": "HWF-09 is answered by owner decision 2 (CONTRACT.md). When E commits WS1:843 with ±2 lines, revision and sha1, the reproducibility blocker closes. It supports c2 and the provenance half of c8; neither rises to MET (c2 still needs ratification and has the slip; c8 still needs NAJ terms).",
+   "agentEExcerpts": {
+    "status": "RESOLVED against qing-excerpts/EXCERPT_INDEX.json as built (sha256 in inputs.agentEIndex)",
+    "governingQingLines": [
+     {
+      "line": "WS1:843",
+      "committed": true,
+      "excerptRanges": [
+       "843-843"
+      ],
+      "revid": 7913704
+     },
+     {
+      "line": "WS3:539",
+      "committed": false
+     }
+    ],
+    "allGoverningQingLinesCommitted": false,
+    "closes": "v1 reproducibility blocker closes: WS1:843 (定貴局) committed from 卷一 7913704; EC-05 (戍 for 戌) stays recorded.",
     "criteriaTouched": [
      2,
      8
     ],
-    "scoreChangeExpected": false
+    "scoreChange": false,
+    "why": "c2 stays limited by ratification, variants, rivals or AI-only readings; c8 MET still needs the NAJ reuse terms. Storage in the repo meets neither definition."
    },
    "frozenBlockers": [
     "c1 PARTLY: ratification pending",
@@ -627,11 +679,30 @@
    "v2Effect": "No v2 evidence touches this candidate. c4 NOT_MET (literal flank unsatisfiable, HW3-A-05) is structural.",
    "proposedChanges": [],
    "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
-   "pendingAgentE": {
-    "status": "PENDING (qing-excerpts/ empty when this file was built)",
-    "wouldAffect": "None expected.",
-    "criteriaTouched": [],
-    "scoreChangeExpected": false
+   "agentEExcerpts": {
+    "status": "RESOLVED against qing-excerpts/EXCERPT_INDEX.json as built (sha256 in inputs.agentEIndex)",
+    "governingQingLines": [
+     {
+      "line": "WS1:35",
+      "committed": false
+     },
+     {
+      "line": "WS1:835",
+      "committed": true,
+      "excerptRanges": [
+       "835-835"
+      ],
+      "revid": 7913704
+     }
+    ],
+    "allGoverningQingLinesCommitted": false,
+    "closes": "Not all Qing governing lines are committed; see governingQingLines.",
+    "criteriaTouched": [
+     2,
+     8
+    ],
+    "scoreChange": false,
+    "why": "c2 stays limited by ratification, variants, rivals or AI-only readings; c8 MET still needs the NAJ reuse terms. Storage in the repo meets neither definition."
    },
    "frozenBlockers": [
     "c1 PARTLY: ratification pending",
@@ -710,11 +781,27 @@
    "v2Effect": "WS3 revision 2268626 re-observed; governing text already in repo. v2 CR-05 records the 太陽-at-申 brightness dispute by profile; unchanged.",
    "proposedChanges": [],
    "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
-   "pendingAgentE": {
-    "status": "PENDING (qing-excerpts/ empty when this file was built)",
-    "wouldAffect": "None expected.",
+   "agentEExcerpts": {
+    "status": "RESOLVED against qing-excerpts/EXCERPT_INDEX.json as built (sha256 in inputs.agentEIndex)",
+    "governingQingLines": [
+     {
+      "line": "WS3:493",
+      "committed": false
+     },
+     {
+      "line": "WS3:496",
+      "committed": false
+     },
+     {
+      "line": "WS1:557",
+      "committed": false
+     }
+    ],
+    "allGoverningQingLinesCommitted": false,
+    "closes": "Not all Qing governing lines are committed; see governingQingLines.",
     "criteriaTouched": [],
-    "scoreChangeExpected": false
+    "scoreChange": false,
+    "why": "c2 stays limited by ratification, variants, rivals or AI-only readings; c8 MET still needs the NAJ reuse terms. Storage in the repo meets neither definition."
    },
    "frozenBlockers": [
     "c1 PARTLY: ratification pending",
@@ -803,14 +890,23 @@
    "v2Effect": "WS1 7913704 and WS3 2268626 re-observed. Scores rest on operand/endpoint questions, not storage; unchanged.",
    "proposedChanges": [],
    "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
-   "pendingAgentE": {
-    "status": "PENDING (qing-excerpts/ empty when this file was built)",
-    "wouldAffect": "If E includes WS1:39/WS3:380 they become repo-reproducible; no score change.",
-    "criteriaTouched": [
-     2,
-     8
+   "agentEExcerpts": {
+    "status": "RESOLVED against qing-excerpts/EXCERPT_INDEX.json as built (sha256 in inputs.agentEIndex)",
+    "governingQingLines": [
+     {
+      "line": "WS1:39",
+      "committed": false
+     },
+     {
+      "line": "WS3:380",
+      "committed": false
+     }
     ],
-    "scoreChangeExpected": false
+    "allGoverningQingLinesCommitted": false,
+    "closes": "Not all Qing governing lines are committed; see governingQingLines.",
+    "criteriaTouched": [],
+    "scoreChange": false,
+    "why": "c2 stays limited by ratification, variants, rivals or AI-only readings; c8 MET still needs the NAJ reuse terms. Storage in the repo meets neither definition."
    },
    "frozenBlockers": [
     "c1 PARTLY: ratification pending",
@@ -889,14 +985,42 @@
    "v2Effect": "WS3 2268626 and WS2 1963110 re-observed; IZ3 L532 is in repo. The 空-operand conflict (printed example vs placement rule) is in the text itself; unchanged.",
    "proposedChanges": [],
    "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
-   "pendingAgentE": {
-    "status": "PENDING (qing-excerpts/ empty when this file was built)",
-    "wouldAffect": "If E includes WS2 l.88/90 (placement) they become repo-reproducible; c3/c10 unchanged.",
+   "agentEExcerpts": {
+    "status": "RESOLVED against qing-excerpts/EXCERPT_INDEX.json as built (sha256 in inputs.agentEIndex)",
+    "governingQingLines": [
+     {
+      "line": "WS3:620",
+      "committed": false
+     },
+     {
+      "line": "WS2:88",
+      "committed": true,
+      "excerptRanges": [
+       "86-90"
+      ],
+      "revid": 1963110
+     },
+     {
+      "line": "WS2:90",
+      "committed": true,
+      "excerptRanges": [
+       "86-90"
+      ],
+      "revid": 1963110
+     },
+     {
+      "line": "WS1:542",
+      "committed": false
+     }
+    ],
+    "allGoverningQingLinesCommitted": false,
+    "closes": "Not all Qing governing lines are committed; see governingQingLines.",
     "criteriaTouched": [
      2,
      8
     ],
-    "scoreChangeExpected": false
+    "scoreChange": false,
+    "why": "c2 stays limited by ratification, variants, rivals or AI-only readings; c8 MET still needs the NAJ reuse terms. Storage in the repo meets neither definition."
    },
    "frozenBlockers": [
     "c1 PARTLY: ratification pending",
@@ -985,14 +1109,23 @@
    "v2Effect": "WS1 7913704 and WS3 2268626 re-observed; unchanged.",
    "proposedChanges": [],
    "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
-   "pendingAgentE": {
-    "status": "PENDING (qing-excerpts/ empty when this file was built)",
-    "wouldAffect": "If E includes WS1:40/WS3:386 they become repo-reproducible; no score change.",
-    "criteriaTouched": [
-     2,
-     8
+   "agentEExcerpts": {
+    "status": "RESOLVED against qing-excerpts/EXCERPT_INDEX.json as built (sha256 in inputs.agentEIndex)",
+    "governingQingLines": [
+     {
+      "line": "WS1:40",
+      "committed": false
+     },
+     {
+      "line": "WS3:386",
+      "committed": false
+     }
     ],
-    "scoreChangeExpected": false
+    "allGoverningQingLinesCommitted": false,
+    "closes": "Not all Qing governing lines are committed; see governingQingLines.",
+    "criteriaTouched": [],
+    "scoreChange": false,
+    "why": "c2 stays limited by ratification, variants, rivals or AI-only readings; c8 MET still needs the NAJ reuse terms. Storage in the repo meets neither definition."
    },
    "frozenBlockers": [
     "c1 PARTLY: ratification pending",
@@ -1068,14 +1201,34 @@
    "v2Effect": "v1 blocker partly lifted: WS2:82 is re-fetchable from 卷二 oldid 1963110 and is still the current revision (CR-04). Not in repo; W2 has no 四化 verse. No score change.",
    "proposedChanges": [],
    "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
-   "pendingAgentE": {
-    "status": "PENDING (qing-excerpts/ empty when this file was built)",
-    "wouldAffect": "HWF-09 is answered by owner decision 2. When E commits WS2:76-82 with revision and sha1, the reproducibility blocker closes; c2 and c8 stay PARTLY (ratification; NAJ terms). c10 stays PARTLY (Ming side AI-only, HW-01).",
+   "agentEExcerpts": {
+    "status": "RESOLVED against qing-excerpts/EXCERPT_INDEX.json as built (sha256 in inputs.agentEIndex)",
+    "governingQingLines": [
+     {
+      "line": "WS2:76",
+      "committed": true,
+      "excerptRanges": [
+       "76-76"
+      ],
+      "revid": 1963110
+     },
+     {
+      "line": "WS2:82",
+      "committed": true,
+      "excerptRanges": [
+       "82-82"
+      ],
+      "revid": 1963110
+     }
+    ],
+    "allGoverningQingLinesCommitted": true,
+    "closes": "v1 reproducibility blocker closes: WS2:76 (heading) and WS2:82 (壬梁紫府武) are committed from 卷二 1963110 (HWF-09, owner decision 2).",
     "criteriaTouched": [
      2,
      8
     ],
-    "scoreChangeExpected": false
+    "scoreChange": false,
+    "why": "c2 stays limited by ratification, variants, rivals or AI-only readings; c8 MET still needs the NAJ reuse terms. Storage in the repo meets neither definition."
    },
    "frozenBlockers": [
     "c1 PARTLY: ratification pending",
@@ -1166,14 +1319,26 @@
    "v2Effect": "WS2 1963110 re-observed, which pins the Qing rival reading; the decisive 庚 glyphs remain Ming AI-only (S3). Unchanged.",
    "proposedChanges": [],
    "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
-   "pendingAgentE": {
-    "status": "PENDING (qing-excerpts/ empty when this file was built)",
-    "wouldAffect": "If E includes WS2:80 the rival becomes repo-reproducible; c1/c2 stay NOT_MET.",
+   "agentEExcerpts": {
+    "status": "RESOLVED against qing-excerpts/EXCERPT_INDEX.json as built (sha256 in inputs.agentEIndex)",
+    "governingQingLines": [
+     {
+      "line": "WS2:80",
+      "committed": true,
+      "excerptRanges": [
+       "80-80"
+      ],
+      "revid": 1963110
+     }
+    ],
+    "allGoverningQingLinesCommitted": true,
+    "closes": "Every Qing governing line is now repo-reproducible from a pinned, sha1-checked revision.",
     "criteriaTouched": [
      2,
      8
     ],
-    "scoreChangeExpected": false
+    "scoreChange": false,
+    "why": "c2 stays limited by ratification, variants, rivals or AI-only readings; c8 MET still needs the NAJ reuse terms. Storage in the repo meets neither definition."
    },
    "frozenBlockers": [
     "c1 NOT_MET: see SOURCE_REVIEW_READINESS and Phase 1 notes",
@@ -1248,14 +1413,26 @@
    "v2Effect": "CR-05 marks the reading question ready (HWF-10). WS2 1963110 re-observed for WQC. The rival governing passage W2:341 keeps c2 NOT_MET (S3). T1 pole: 72 T1 major-star rows are EXACT against the pinned local text layer, which shows T1 reproduces, not that its table is a 全書 reading (S5).",
    "proposedChanges": [],
    "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
-   "pendingAgentE": {
-    "status": "PENDING (qing-excerpts/ empty when this file was built)",
-    "wouldAffect": "If E includes WS2 L551-553 (WQC), that layer becomes repo-reproducible; no score change.",
+   "agentEExcerpts": {
+    "status": "RESOLVED against qing-excerpts/EXCERPT_INDEX.json as built (sha256 in inputs.agentEIndex)",
+    "governingQingLines": [
+     {
+      "line": "WS2:551-553",
+      "committed": true,
+      "excerptRanges": [
+       "517-565"
+      ],
+      "revid": 1963110
+     }
+    ],
+    "allGoverningQingLinesCommitted": true,
+    "closes": "Every Qing governing line is now repo-reproducible from a pinned, sha1-checked revision.",
     "criteriaTouched": [
      2,
      8
     ],
-    "scoreChangeExpected": false
+    "scoreChange": false,
+    "why": "c2 stays limited by ratification, variants, rivals or AI-only readings; c8 MET still needs the NAJ reuse terms. Storage in the repo meets neither definition."
    },
    "frozenBlockers": [
     "c1 PARTLY: ratification pending",
@@ -1343,14 +1520,14 @@
    "v2Effect": "CR-05: ready for HWF-11 (Ming cell reading); no default-table choice is asked. Unchanged.",
    "proposedChanges": [],
    "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
-   "pendingAgentE": {
-    "status": "PENDING (qing-excerpts/ empty when this file was built)",
-    "wouldAffect": "If E includes the WQC lines they become repo-reproducible; no score change.",
-    "criteriaTouched": [
-     2,
-     8
-    ],
-    "scoreChangeExpected": false
+   "agentEExcerpts": {
+    "status": "RESOLVED against qing-excerpts/EXCERPT_INDEX.json as built (sha256 in inputs.agentEIndex)",
+    "governingQingLines": [],
+    "allGoverningQingLinesCommitted": null,
+    "closes": "Nothing to close: no Qing governing line outside repo copies.",
+    "criteriaTouched": [],
+    "scoreChange": false,
+    "why": "c2 stays limited by ratification, variants, rivals or AI-only readings; c8 MET still needs the NAJ reuse terms. Storage in the repo meets neither definition."
    },
    "frozenBlockers": [
     "c1 PARTLY: ratification pending",
@@ -1432,14 +1609,14 @@
    "v2Effect": "CR-05 sets the question as HWF-12 (layer type). Unchanged.",
    "proposedChanges": [],
    "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
-   "pendingAgentE": {
-    "status": "PENDING (qing-excerpts/ empty when this file was built)",
-    "wouldAffect": "If E includes the WQC lines they become repo-reproducible; no score change.",
-    "criteriaTouched": [
-     2,
-     8
-    ],
-    "scoreChangeExpected": false
+   "agentEExcerpts": {
+    "status": "RESOLVED against qing-excerpts/EXCERPT_INDEX.json as built (sha256 in inputs.agentEIndex)",
+    "governingQingLines": [],
+    "allGoverningQingLinesCommitted": null,
+    "closes": "Nothing to close: no Qing governing line outside repo copies.",
+    "criteriaTouched": [],
+    "scoreChange": false,
+    "why": "c2 stays limited by ratification, variants, rivals or AI-only readings; c8 MET still needs the NAJ reuse terms. Storage in the repo meets neither definition."
    },
    "frozenBlockers": [
     "c1 PARTLY: ratification pending",
@@ -1520,14 +1697,26 @@
    "v2Effect": "WS2 1963110 re-observed. The repo excerpt is a zh-hant rendering without a revision pin (SC-06 analogue); v2 did not bind it to 1963110. Unchanged.",
    "proposedChanges": [],
    "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
-   "pendingAgentE": {
-    "status": "PENDING (qing-excerpts/ empty when this file was built)",
-    "wouldAffect": "Only if E's set includes WS2 l.173-175 does the pin gap close; otherwise it stays open. No score change either way.",
+   "agentEExcerpts": {
+    "status": "RESOLVED against qing-excerpts/EXCERPT_INDEX.json as built (sha256 in inputs.agentEIndex)",
+    "governingQingLines": [
+     {
+      "line": "WS2:173-175",
+      "committed": true,
+      "excerptRanges": [
+       "173-179"
+      ],
+      "revid": 1963110
+     }
+    ],
+    "allGoverningQingLinesCommitted": true,
+    "closes": "SR-C-01 rests on WS2 173-175, now committed under SR-WS2-173-179 (卷二 1963110, sha1-checked). The repo copy fortune/ziwei-quanshu-juan2-limits.txt L6-7 no longer needs to be relied on unpinned. SC-06 applies to SR-C-02 only (WS2 177-179), not to this candidate.",
     "criteriaTouched": [
      2,
      8
     ],
-    "scoreChangeExpected": false
+    "scoreChange": false,
+    "why": "c2 stays limited by ratification, variants, rivals or AI-only readings; c8 MET still needs the NAJ reuse terms. Storage in the repo meets neither definition."
    },
    "frozenBlockers": [
     "c1 PARTLY: ratification pending",
@@ -1617,14 +1806,26 @@
    "v2Effect": "WS2 1963110 re-observed; the repo excerpt is still unpinned (SC-06) and carries the 醜 rendering artefact (EC-07). Unchanged.",
    "proposedChanges": [],
    "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
-   "pendingAgentE": {
-    "status": "PENDING (qing-excerpts/ empty when this file was built)",
-    "wouldAffect": "Only if E's set includes WS2 l.177-179 does SC-06 close for the Qing row. No score change.",
+   "agentEExcerpts": {
+    "status": "RESOLVED against qing-excerpts/EXCERPT_INDEX.json as built (sha256 in inputs.agentEIndex)",
+    "governingQingLines": [
+     {
+      "line": "WS2:177-179",
+      "committed": true,
+      "excerptRanges": [
+       "173-179"
+      ],
+      "revid": 1963110
+     }
+    ],
+    "allGoverningQingLinesCommitted": true,
+    "closes": "SC-06 (v1 correction for SR-C-02, \"WS2 limits L9-10\" unpinned) closes for reproducibility: WS2 177-179 is committed under SR-WS2-173-179 from 卷二 1963110, sha1-checked. EC-07 (醜 rendering artefact) concerns the old repo copy only.",
     "criteriaTouched": [
      2,
      8
     ],
-    "scoreChangeExpected": false
+    "scoreChange": false,
+    "why": "c2 stays limited by ratification, variants, rivals or AI-only readings; c8 MET still needs the NAJ reuse terms. Storage in the repo meets neither definition."
    },
    "frozenBlockers": [
     "c1 PARTLY: ratification pending",
@@ -1706,14 +1907,14 @@
    "v2Effect": "WS2 1963110 re-observed; unchanged. The T1 counter-readings (§8.35, §10.4) are T1-profile statements, not 全書 readings.",
    "proposedChanges": [],
    "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
-   "pendingAgentE": {
-    "status": "PENDING (qing-excerpts/ empty when this file was built)",
-    "wouldAffect": "If E includes the 斗君 lines they become repo-reproducible; no score change.",
-    "criteriaTouched": [
-     2,
-     8
-    ],
-    "scoreChangeExpected": false
+   "agentEExcerpts": {
+    "status": "RESOLVED against qing-excerpts/EXCERPT_INDEX.json as built (sha256 in inputs.agentEIndex)",
+    "governingQingLines": [],
+    "allGoverningQingLinesCommitted": null,
+    "closes": "Nothing to close: no Qing governing line outside repo copies.",
+    "criteriaTouched": [],
+    "scoreChange": false,
+    "why": "c2 stays limited by ratification, variants, rivals or AI-only readings; c8 MET still needs the NAJ reuse terms. Storage in the repo meets neither definition."
    },
    "frozenBlockers": [
     "c1 PARTLY: ratification pending",
@@ -1795,14 +1996,14 @@
    "v2Effect": "WS2 1963110 re-observed; unchanged.",
    "proposedChanges": [],
    "proposedChangesNote": "No change proposed. v2 adds reproducibility (re-observed revisions, EXACT matches against pinned copies). Under S5 a re-read of the same witness raises no score; c7 and c9 cannot rise without a review decision and an independent design (S6); c8 MET also needs the NAJ reuse terms; c2 PARTLY/NOT_MET reasons here are variants, rivals or AI-only readings, which storage does not resolve.",
-   "pendingAgentE": {
-    "status": "PENDING (qing-excerpts/ empty when this file was built)",
-    "wouldAffect": "If E includes the 所忌訣 lines they become repo-reproducible; no score change.",
-    "criteriaTouched": [
-     2,
-     8
-    ],
-    "scoreChangeExpected": false
+   "agentEExcerpts": {
+    "status": "RESOLVED against qing-excerpts/EXCERPT_INDEX.json as built (sha256 in inputs.agentEIndex)",
+    "governingQingLines": [],
+    "allGoverningQingLinesCommitted": null,
+    "closes": "Nothing to close: no Qing governing line outside repo copies.",
+    "criteriaTouched": [],
+    "scoreChange": false,
+    "why": "c2 stays limited by ratification, variants, rivals or AI-only readings; c8 MET still needs the NAJ reuse terms. Storage in the repo meets neither definition."
    },
    "frozenBlockers": [
     "c1 PARTLY: ratification pending",

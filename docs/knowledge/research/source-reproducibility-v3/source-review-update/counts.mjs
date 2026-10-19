@@ -37,6 +37,17 @@ for (const c of CA.candidates) {
   for (const p of c.practicalBlockers) if (!CA.roles[p.who]) problems.push(`${c.id}: unknown role ${p.who}`);
   for (const n of [7, 9]) if (Object.values(c.currentScores)[n - 1] !== 'MET' && !c.practicalBlockers.some((p) => p.criterion === n)) problems.push(`${c.id}: c${n} open without a practical blocker`);
 }
+// re-derive Agent E coverage from the current excerpt index
+const eix = read(CA.inputs.agentEIndex.path);
+const ranges = {};
+for (const [w, v] of Object.entries(eix.revisions || {})) ranges[w] = (v.ranges || []).map((r) => String(r.lines).split("-").map(Number)).map(([x, y]) => [x, y ?? x]);
+for (const x of eix.sourceReviewRanges || []) (ranges[x.revision.witness] ??= []).push(x.lines);
+for (const c of CA.candidates) for (const l of c.agentEExcerpts.governingQingLines) {
+  const m = l.line.match(/^(WS[123]):(\d+)(?:-(\d+))?$/); const a = +m[2], z = +(m[3] ?? m[2]);
+  let hit = true;
+  for (let n = a; n <= z; n++) if (!(ranges[m[1]] || []).some(([x, y]) => x <= n && n <= y)) hit = false;
+  if (hit !== l.committed) problems.push(`${c.id} ${l.line}: committed ${l.committed} but index says ${hit}`);
+}
 const ca = {
   candidates: CA.candidates.length,
   eligible: CA.candidates.filter((c) => c.eligible).length,
@@ -44,7 +55,9 @@ const ca = {
   c7NotMet: CA.candidates.filter((c) => c.currentScores['7 profile compatibility'] === 'NOT_MET').length,
   c9NotMet: CA.candidates.filter((c) => c.currentScores['9 independent designs'] === 'NOT_MET').length,
   anyCriterionMet: CA.candidates.filter((c) => Object.values(c.currentScores).includes('MET')).length,
-  pendingAgentETouches: CA.candidates.filter((c) => c.pendingAgentE.criteriaTouched.length).length,
+  agentEExcerptsTouch: CA.candidates.filter((c) => c.agentEExcerpts.criteriaTouched.length).length,
+  governingQingLinesCommitted: CA.candidates.flatMap((c) => c.agentEExcerpts.governingQingLines).filter((l) => l.committed).length,
+  governingQingLinesListed: CA.candidates.flatMap((c) => c.agentEExcerpts.governingQingLines).length,
   sourceVerified: 0,
 };
 same('CANDIDATE_REASSESSMENT.counts', ca, CA.counts);
