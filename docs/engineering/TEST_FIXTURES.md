@@ -91,6 +91,9 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 
 Dữ liệu dựng trong test, database tạm, hoặc lỗi giả. Không dùng cho luận giải người dùng.
 
+- `timeContext.test.mjs`: engineering calendar/range regressions, synthetic strict-input/privacy/identity mutations and no age derivation; boundary facts come from the existing converter contract, not expert-verified fortune goldens.
+- `timeContext.integration.test.mjs`: engineering parity with existing major/minor capabilities over their current source-comparative natal fixtures, unchanged public response/label checks and synthetic convention blockers; no new formula or approval.
+
 - `conditionalFoundation.test.mjs`: synthetic chart/condition grammar and security mutations; canonical identities, bounded logic, missing facts and explicit profile selection do not establish historical source correctness.
 - `conditionalFoundation.integration.test.mjs`: synthetic trust/forgery boundaries plus current frozen research release-denial regressions and three reachable engine-chart identity observations; no new formula, source approval or expert-verified golden case.
 
