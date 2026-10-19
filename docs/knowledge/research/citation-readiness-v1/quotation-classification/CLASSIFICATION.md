@@ -17,7 +17,7 @@ The unit throughout is the **occurrence**, as the v3 inventory defines it (`sour
 | Locator + hash would preserve the evidence | `locatorPlusHashPreserves` | §4 |
 | Exact text needed for a variant comparison | `exactTextForCollation` | necessity is WORDING_COMPARED…, and no v1/v2 row already holds the hash |
 | Shorter safe span | `shorterSpan` | a length bound only; no offsets were chosen (§4) |
-| Character offsets missing | `sourceOffsets` | `MISSING`, or the v2 file that records the source-line offset |
+| Character offsets missing | `sourceOffsets` | `MISSING`, or the v2 file and field that record an offset, with that file's own convention (§4) |
 | In a frozen projection input | `inFrozenProjectionInput` | §3, D3 |
 | Replacement breaks a prior research check | `replacementBreaksPriorCheck` plus `dependentChecks` | always true (D1 and V3_QR_COUNTS_RELOCATE apply to every row) |
 
@@ -57,14 +57,14 @@ The **first matching rule wins**. `counts.mjs` re-implements the ladder separate
 
 ### Why the rules are ordered this way
 
-- **R1 comes first.** A name or term sequence is not a passage, so no remediation is proposed and nothing is blocked. Whether such sequences need any action is the rights review's question (C2), not a classification fact. R1 also catches 24 term-only v2 excerpts that have dependent v2 rows; those rows keep their hash either way.
+- **R1 comes first.** A name or term sequence is not a passage, so no remediation is proposed. That does not mean nothing would block a change: the engineering bindings still apply per row. 308 occurrences sit under D3, D6 or the S9C bindings (D3 211, D6 70, S9C 27; the three file sets are disjoint). Only 140 of them are ENGINEERING_BLOCKED; the other 168 are R1 RETAIN (D3 142, D6 14, S9C 12). Of the 27 `sprint9cDiscovery.test.mjs` rows, 15 are ENGINEERING_BLOCKED and 12 are RETAIN. These blockers are listed in each row's `blockers` and `dependentChecks`, so a later decision to act on a term row still sees them. Whether such sequences need any action is the rights review's question (C2), not a classification fact. R1 also catches 24 term-only v2 excerpts that have dependent v2 rows; those rows keep their hash either way.
 - **R2 comes before every actionable strategy.** If any byte of the file changes, a check outside the research scope fails. Projection trust ignores `frozenOverrides`, a backend test binds the supplement by sha256, and the sprint-9c backend test binds both the span digest and the requirement that the quotation lies inside the span. Research tooling cannot act on these rows until a backend change is authorised. `strategyIfUnblocked` records what the rest of the ladder would give: LOCATOR_AND_HASH 83, HUMAN_EDITORIAL_REVIEW 40, CANONICAL_REFERENCE 16, MINIMAL_EXCERPT 1.
 - **R3 and R4 cover rows a tool should not decide.** These are code literals, a text with no locator, and project wording that reuses source wording. Rewording project text is an editorial act, not a substitution.
-- **R5 comes before R6.** The 72 `MAJOR_STAR_COMPARISON_MATRIX.json` `comparisonEvidence[].exactQuote` rows sit in a "matrix" file, so the inventory marks them WORDING_COMPARED. But v1 already stores their hash, and v2 `t1-batch-1` and `t1-batch-2` already store their source-line offset. They are the only 72 occurrences with recorded source offsets. Their comparison is cross-language agreement with a governing Qing text (`relationToGoverning`), not same-language wording collation, so locator + hash + offset preserves them. The one other R5 row is a v2 excerpt in `knowledge-wave-3/supporting/coverage-model.example.json`.
+- **R5 comes before R6.** The 72 `MAJOR_STAR_COMPARISON_MATRIX.json` `comparisonEvidence[].exactQuote` rows sit in a "matrix" file, so the inventory marks them WORDING_COMPARED. But v1 already stores their hash, and v2 `t1-batch-1` and `t1-batch-2` already record an offset of the quote in its cited line, under two different conventions (§4). They are the only 72 occurrences with any recorded source offset. Their comparison is cross-language agreement with a governing Qing text (`relationToGoverning`), not same-language wording collation, so locator + hash + offset preserves them. The one other R5 row is a v2 excerpt in `knowledge-wave-3/supporting/coverage-model.example.json`.
 - **R6 comes before R7.** A comparison row needs its own compared text (or a hash plus a diff of at most 15 characters, the v2 convention), even when the same text is quoted elsewhere. R6 inherits the inventory's file-name-based comparison rule, so each R6 row carries HUMAN_REVIEW to confirm that wording, rather than meaning, is what is compared.
 - **R7 comes before R8 to R10.** When a text is itemised more than once, one copy (the canonical representative) keeps the anchor, and every other copy can point to it by `QR-` id and locator.
   - The canonical representative is chosen by: has a v1/v2 dependent row, then STRUCTURED_SOURCE_FIELD, then contiguous in the source, then a locator in place, then attribution strength, then file, loc and range start.
-  - 51 occurrences are copies of an approved claim span (`approvedSpanCopyOf`, 21 spans). In R7 these point to the span, not to a research copy. For 24 such rows the occurrence is also its group's canonical representative.
+  - 51 occurrences are copies of an approved claim span (`approvedSpanCopyOf`, 21 spans). Only 38 of them are R7; the other 13 matched an earlier rule (R1 7, R4 2, R6 2, R3 1, R2 1). For the 38 R7 rows the reference target is the span, not a research copy. 32 of the 51 are their group's canonical representative, and 24 of those are R7 (self-canonical, so the span is their only reference target).
   - Of the 389 R7 targets, 114 are canonical copies inside ENGINEERING_BLOCKED files. The reference still works, because the canonical text stays where it is.
 - **R8.** The text is not one contiguous source passage: it is joined fragments, an ellipsis or an OCR divergence. A hash of the repo text matches no source span, so locator + hash cannot be re-verified. A human must set the boundaries.
 - **R9 and R10.** These follow the inventory's necessity assessment. The 40-code-point split in R10 is the same threshold OPTIONS.md (b) uses for its prose scope. Below it, shortening gains little over locator + hash.
@@ -77,7 +77,7 @@ The inventory's `dependents` (127 rows: 72 v1, 55 v2) are matched by location. F
 | --- | --- | --- | --- |
 | `source-reproducibility-v1/SCRATCH_ROW_INVENTORY.json` | 72 | TEXT_RECOUNT | D7: `counts.mjs` reports "matrix quote changed" |
 | `source-reproducibility-v2/SOURCE_REPRODUCIBILITY_MATRIX.json` | 72 | HASH_ONLY | survives |
-| `source-reproducibility-v2/t1-batch-1` (rows 1–36), `t1-batch-2` (rows 37–72) | 36 + 36 | HASH_AND_SOURCE_OFFSET | survives; these are the only recorded source offsets |
+| `source-reproducibility-v2/t1-batch-1` (rows 1–36), `t1-batch-2` (rows 37–72) | 36 + 36 | HASH_AND_SOURCE_OFFSET | survives; these are the only recorded source offsets (conventions differ, §4) |
 | `source-reproducibility-v2/supporting-scratch/SUPPORTING_SCRATCH_ROWS.json` | 55 | TEXT_RECOUNT | D8: the excerpt-vs-`quoteSha256` comparison fails (with `null` it is skipped silently) |
 | `source-reproducibility-v2/SUPPORTING_SCRATCH_INVENTORY.json` | 55 | HASH_ONLY | survives |
 | `source-reproducibility-v3/qing-excerpts/EXCERPT_INDEX.json` | 55 | HASH_ONLY | survives (`counts.mjs:265` hashes v2 `quote`, which is null for T1/V1/H1) |
@@ -145,7 +145,10 @@ Every v2 row hash and the v1 hash for each dependent were checked against the oc
   | ALREADY_WITHIN_15 | 44 | |
 
   Choosing *which* span carries the argument is an editorial decision, so `offsets` is always null. This is a length bound, not a finding that any span is legally safe.
-- **`sourceOffsets`:** MISSING 1,910; RECORDED 72 (the v1 T1 rows, through v2 t1-batch-1 `quoteSpan` and t1-batch-2 `quoteOffsetInLine`). The repo-side offsets (`range`) are present for every row.
+- **`sourceOffsets`:** MISSING 1,910; RECORDED 72 (the v1 T1 rows). The two recording files use different conventions, and neither is a plain character offset into the raw source line that can be used without stating its convention:
+  - t1-batch-1 (rows 1–36) `quoteSpan.prefixChars`: the length of the **whitespace-stripped** cited-line text before the quote (its `meta.quoteSpanMeans`).
+  - t1-batch-2 (rows 37–72) `normalisation.quoteOffsetInLine`: an offset in the **unstripped** cited line, recorded beside `lineLength`. t1-batch-2 does not state the unit or base.
+  - Migration tooling must convert both to one stated convention before relying on them. The repo-side offsets (`range`, UTF-16 in the NFC string) are present for every row.
 
 ## 5. Blockers
 

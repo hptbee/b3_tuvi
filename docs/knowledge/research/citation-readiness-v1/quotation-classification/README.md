@@ -34,9 +34,10 @@ Units are occurrences, as defined by the inventory.
 **Findings beyond the inventory:**
 
 - **The inventory's `dependents` (127) covers only the v1 and v2 rows that recount text.** The same rows are also carried, by hash only, in v2 `SOURCE_REPRODUCIBILITY_MATRIX.json` (72), `SUPPORTING_SCRATCH_INVENTORY.json` (55), `t1-batch-1` and `t1-batch-2` (36 + 36), v3 `qing-excerpts/EXCERPT_INDEX.json` (55) and v3 `COPYRIGHTED_ROW_REGISTRY.json` (53). All of these survive a locator + hash replacement. The two v2 rows missing from the registry are outside its MISSING_SOURCE scope.
-- **Source-line character offsets already exist for the 72 v1 T1 rows.** They are recorded in v2 `t1-batch-1` `quoteSpan` and `t1-batch-2` `quoteOffsetInLine`. They are missing for the other 1,910 occurrences.
+- **Offsets of the quote in its cited line are recorded only for the 72 v1 T1 rows, under two conventions.** t1-batch-1 `quoteSpan.prefixChars` is measured in the whitespace-stripped line. t1-batch-2 `quoteOffsetInLine` is in the unstripped line, and its unit and base are not stated. See CLASSIFICATION.md §4. Offsets are missing for the other 1,910 occurrences.
+- **The engineering bindings cover 308 occurrences** (D3 211, D6 70, S9C 27). 140 of them are ENGINEERING_BLOCKED and 168 are RETAIN under R1, with their blockers kept on each row.
 - **A further engineering binding is not listed in OPTIONS.md D1–D10.** `backend/test/sprint9cDiscovery.test.mjs` binds `sprint-9c/passages/<slug>.txt` by digest, and it requires each review's `$.quotation` to lie inside that span (`crossReview.js` `spanContains`). This affects 27 occurrences.
-- **51 occurrences are copies of approved claim spans** in `docs/knowledge/passages/*/span.txt` (21 spans).
+- **51 occurrences are copies of approved claim spans** in `docs/knowledge/passages/*/span.txt` (21 spans). 38 of them are R7, and 32 are canonical (24 of those are self-canonical R7).
 - **The inventory and its links were re-checked** wherever the matrix relies on them, and all agree: every occurrence was re-hashed in place, every dependent row hash was compared with the occurrence hash, and the 27 projection inputs and 211 occurrences in them were reproduced.
 
 ## Evidence receipt
@@ -72,7 +73,7 @@ sha256sum <files>                  # LF content
 
 | sha256 | File |
 | --- | --- |
-| `c6f44e32eaec2452724070983063e4a4b5d8d5aadf8a2472a96d241d77d90e6a` | `build.mjs` |
+| `5d3124e1685058ec525434bd3a555158daa0849db1c5481762a70fc5a2347dae` | `build.mjs` |
 | `9443cf163a28478e5a75c64642944ac9f567c4d2e517969877cae2ee2f7c15f6` | `mutate.mjs` |
 | `3ff541e7f8263f41cc13c611868c80c9da04ac8d9f01c8d9c4b8d7b94b0779da` | `refs.mjs` |
 | `9c27bb1003a16cba68fbc9be2449935c330aa2757d632f2efdbaee4f6c1adf2f` | `refs2.mjs` |
@@ -121,6 +122,6 @@ Approved-span containment also read `docs/knowledge/passages/*/span.txt` (23 fil
 
 | sha256 | File |
 | --- | --- |
-| `64a448b9a88731b38963751a5f225f64af6294a2068e632337d6ef933aa5a827` | `REMEDIATION_MATRIX.json` |
+| `dd10ac4b87d4fd1218384a4ed796bdcb2d663f9cefb8405cc9df382c55e38921` | `REMEDIATION_MATRIX.json` |
 | `ad6ed726e115b69a626372c78a5a45d503df36e43d84a722d97f8baff71e2275` | `counts.mjs` |
-| `ef1dccfd50b2829a8cec0f969c27e58c366dc544b1f21e3f1e37f6616725f5e9` | `CLASSIFICATION.md` |
+| `c09151b202c9189043efb06ab7b6490321ec0c5c77e757a0d109d95d29a9e5fc` | `CLASSIFICATION.md` |
