@@ -1,0 +1,102 @@
+{
+  "packet": "source-reproducibility-v1",
+  "input": "docs/knowledge/research/knowledge-wave-3-1/source-review/SOURCE_REVIEW_DOSSIERS.json (5 reassessed candidates; the other 14 stay BLOCKED as in Wave 3)",
+  "overall": "BLOCKED: 0 of 19 candidates can enter formal Source Review. Source reproducibility adds no new eligible candidate; it adds a reproducibility blocker to SR-C-03 and SR-C-08.",
+  "candidates": [
+    {
+      "packId": "SR-C-03",
+      "candidateRef": "tuhoa_nham",
+      "title": "Tứ Hóa 壬 row: 天府化科",
+      "governingTextReproducibility": {
+        "qing": "WS2:82 — scratch only (SRC-WS2, sha 1e255c6a…, oldid 1963110 asserted, sha not previously recorded). W2 (iztro 卷二) lacks the verse.",
+        "ming": "w1_juan3_K.txt:54 (AI) in repo; dossier locator \"W1-K L10\" is wrong (SC-05)."
+      },
+      "practicalBlockers": [
+        "c7 profile compatibility: no formal review decision for any scope",
+        "c9 independent designs: every example is researcher-written",
+        "HW-10: no Tứ Hóa profile decision (全書 壬 天府 vs runtime/南派 左輔)",
+        "HW-01: Ming f76L c10 needs a human reading",
+        "reproducibility: the Qing governing row exists only in scratch; retain a bounded excerpt or re-observe oldid 1963110 (HWSR-01, HWSR-04)"
+      ],
+      "newFromThisPacket": [
+        "SC-05",
+        "EC-06",
+        "WS2 sha recorded"
+      ]
+    },
+    {
+      "packId": "SR-C-06",
+      "candidateRef": "combo_57",
+      "title": "Không Kiếp Giáp Mệnh (Qing scope)",
+      "governingTextReproducibility": {
+        "qing": "IZ3 L476/L532/L547 — in repo",
+        "ming": "W1-K L60-63 and W1 F L39-40 (AI) — in repo, locators correct"
+      },
+      "practicalBlockers": [
+        "c7 profile compatibility: no formal review decision for any scope",
+        "c9 independent designs: every example is researcher-written",
+        "c3: the 空 operand — the printed example 命安在亥宮，劫在子宮，空在亥宮 (IZ3:532) contradicts the placement rule; HW3-B-02 (Ming half)",
+        "c6: the exceptions 羊陀空劫不並臨 / 三方遇權祿 exist only in W1 F:39 (AI); HW-04",
+        "c10: precedence of exceptions; HW31-C-08"
+      ],
+      "newFromThisPacket": []
+    },
+    {
+      "packId": "SR-C-02",
+      "candidateRef": "NC-01",
+      "title": "Tiểu hạn anchor and direction",
+      "governingTextReproducibility": {
+        "qing": "fortune/ziwei-quanshu-juan2-limits.txt:9-10 — in repo but NOT revision-pinned (SC-06); 醜 rendering artefact (EC-07)",
+        "ming": "W1-K L83-85 (AI) — in repo, locator correct"
+      },
+      "practicalBlockers": [
+        "c7 profile compatibility: no formal review decision for any scope",
+        "c9 independent designs: every example is researcher-written",
+        "c5/c10: age on the anchor and step (HW3-C-06)",
+        "c6: 童限 handover",
+        "reproducibility: pin the Qing excerpt to an oldid (HWSR-01)"
+      ],
+      "newFromThisPacket": [
+        "SC-06",
+        "EC-07"
+      ]
+    },
+    {
+      "packId": "SR-C-07",
+      "candidateRef": "combo_07",
+      "title": "Cự Nhật Đồng Cung (Qing scope)",
+      "governingTextReproducibility": {
+        "qing": "IZ3 L424-431 and W2 L167 — in repo",
+        "ming": "W1-F L106-108 (AI) — in repo"
+      },
+      "practicalBlockers": [
+        "c7 profile compatibility: no formal review decision for any scope",
+        "c9 independent designs: every example is researcher-written",
+        "c4: one formation or several (same palace / opposite / 巳亥), IZ3 L424-430",
+        "c6: W1 無劫空四殺 roster (AI); HW-04",
+        "brightness of 太陽 at 申 differs by profile (W2:167 得地 vs T1/runtime)"
+      ],
+      "newFromThisPacket": []
+    },
+    {
+      "packId": "SR-C-08",
+      "candidateRef": "combo_41",
+      "title": "Kình Dương Nhập Miếu — WS1 定貴局 sub-scope",
+      "governingTextReproducibility": {
+        "qing": "WS1:843 — scratch only (SRC-WS1); reads 辰戍 (slip, EC-05); no Qing copy of 定貴局 in repo",
+        "ming": "w1_dingju_C.txt:48 (AI) reads 擎羊入廟〔辰戌丑未守命遇吉是也〕"
+      },
+      "practicalBlockers": [
+        "c7 profile compatibility: no formal review decision for any scope",
+        "c9 independent designs: every example is researcher-written",
+        "c3: 遇吉 roster undefined",
+        "c6: no exclusion stated",
+        "c10: 馬頭帶劍 definitions (HW3-A-04); 天馬 operand (HW31-B-01/02)",
+        "reproducibility: the Qing governing text exists only in scratch and carries a branch slip; retain a bounded 卷一 excerpt under the iztro pin or re-observe oldid 7913704 (HWSR-01, HWSR-03)"
+      ],
+      "newFromThisPacket": [
+        "EC-05"
+      ]
+    }
+  ]
+}

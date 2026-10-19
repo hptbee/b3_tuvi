@@ -1,0 +1,213 @@
+{
+  "packet": "source-reproducibility-v1",
+  "rule": "Disagreements between two copies of one family (or a Ming check where it decides a slip). Ming W1 readings are AI-only. Nothing here edits a frozen file.",
+  "comparisons": [
+    {
+      "id": "EC-01",
+      "rows": [
+        "menh:tham_lang#ev1"
+      ],
+      "family": "QING_QUANSHU",
+      "witnesses": [
+        {
+          "w": "WS3",
+          "loc": "WS3:458",
+          "reads": "贪狠子午卯酉"
+        },
+        {
+          "w": "IZ3",
+          "loc": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:392",
+          "reads": "貪狼子午卯酉"
+        },
+        {
+          "w": "W1 (AI)",
+          "loc": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:32",
+          "reads": "貪狼子午卯酉"
+        }
+      ],
+      "difference": "狠 vs 狼",
+      "judgement": "WS3 slip (AI judgement): the star is 貪狼; IZ3 and the Ming print read 狼.",
+      "impact": "Text search for 貪狼 misses the WS3 row; meaning unchanged.",
+      "correction": "SC-02"
+    },
+    {
+      "id": "EC-02",
+      "rows": [
+        "phuc_duc:that_sat#ev2"
+      ],
+      "family": "QING_QUANSHU",
+      "witnesses": [
+        {
+          "w": "WS3",
+          "loc": "WS3:526",
+          "reads": "七杀单居幅德"
+        },
+        {
+          "w": "IZ3",
+          "loc": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:457",
+          "reads": "七殺單居幅德"
+        },
+        {
+          "w": "W1 (AI)",
+          "loc": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:113",
+          "reads": "七殺單居福德"
+        }
+      ],
+      "difference": "幅德 (both Qing digital copies) vs 福德 (Ming, AI)",
+      "judgement": "A slip shared by WS3 and IZ3. The palace is 福德. The shared slip is evidence that the two Qing digital copies share an ancestor, so they are not independent.",
+      "impact": "Palace name in a quoted row; meaning unchanged once read as 福德.",
+      "correction": "SC-03"
+    },
+    {
+      "id": "EC-03",
+      "rows": [
+        "no_boc:tham_lang#ev0"
+      ],
+      "family": "QING_QUANSHU",
+      "witnesses": [
+        {
+          "w": "WS1",
+          "loc": "WS1:311",
+          "reads": "奴僕居於廟旺，必因奴僕所破。"
+        },
+        {
+          "w": "iztro Q&A",
+          "loc": "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt:3",
+          "reads": "奴仆…奴仆"
+        }
+      ],
+      "difference": "僕 vs 仆 (twice)",
+      "judgement": "Script only: iztro zh_TW left the simplified 仆 unconverted.",
+      "impact": "none"
+    },
+    {
+      "id": "EC-04",
+      "rows": [
+        "menh:thai_duong#ev4",
+        "menh:thai_am#ev2",
+        "menh:vu_khuc#ev1",
+        "menh:cu_mon#ev4",
+        "menh:that_sat#ev0",
+        "menh:pha_quan#ev2",
+        "menh:thien_dong#ev1"
+      ],
+      "family": "QING_QUANSHU",
+      "witnesses": [
+        {
+          "w": "WS3",
+          "reads": "star name and grades on one line, e.g. WS3:375 太阳 庙卯 旺寅辰巳午 陷子"
+        },
+        {
+          "w": "IZ3",
+          "reads": "star name on its own line, grades on the next, e.g. derived-juan3.txt:318-319"
+        }
+      ],
+      "difference": "layout and script only; every branch and grade agrees",
+      "judgement": "The seven 卷三 grade rows are reproducible from IZ3 two-line spans. A locator that cites IZ3 should cite the grade line (the second line).",
+      "impact": "none on content"
+    },
+    {
+      "id": "EC-05",
+      "rows": [],
+      "usedBy": "SR-C-08 (combo_41)",
+      "family": "QING_QUANSHU vs MING",
+      "witnesses": [
+        {
+          "w": "WS1",
+          "loc": "WS1:843 (scratch)",
+          "reads": "羊刃入庙 辰戍丑未守命遇吉是也。"
+        },
+        {
+          "w": "W1 (AI)",
+          "loc": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:48",
+          "reads": "擎羊入廟〔辰戌丑未守命遇吉是也〕"
+        }
+      ],
+      "difference": "羊刃 vs 擎羊 (name variant); 戍 vs 戌 (WS1 slip)",
+      "judgement": "The branch is 戌. 羊刃 for 擎羊 is a known name variant, not a different star. No Qing copy of 定貴局 is in the repository.",
+      "impact": "SR-C-08 governing text is scratch-only and carries a branch slip."
+    },
+    {
+      "id": "EC-06",
+      "rows": [],
+      "usedBy": "SR-C-03 (tuhoa_nham)",
+      "family": "QING_QUANSHU vs MING",
+      "witnesses": [
+        {
+          "w": "WS2",
+          "loc": "WS2:76 (scratch dl/ws2.txt)",
+          "reads": "安禄权科忌四星变化诀 论生年干 挟火而化"
+        },
+        {
+          "w": "W1 (AI)",
+          "loc": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:51",
+          "reads": "○安祿權科忌四星變化訣〔論生年干挨次而化〕"
+        }
+      ],
+      "difference": "挟火 vs 挨次",
+      "judgement": "The Qing digital copy has 挟火 where the Ming print (AI) has 挨次 (\"in order\"). 挨次 fits the context; 挟火 looks like a transcription slip. The 壬 row itself (壬梁紫府武) agrees in both.",
+      "impact": "Heading note only; the 壬 row is unaffected."
+    },
+    {
+      "id": "EC-07",
+      "rows": [],
+      "usedBy": "SR-C-02 (NC-01)",
+      "family": "QING_QUANSHU",
+      "witnesses": [
+        {
+          "w": "WS2 limits excerpt",
+          "loc": "docs/knowledge/research/fortune/ziwei-quanshu-juan2-limits.txt:10",
+          "reads": "巳酉醜人起未宮"
+        },
+        {
+          "w": "WS2",
+          "loc": "WS2:179 (scratch dl/ws2.txt, 安小限诀)",
+          "reads": "巳酉丑人起未宫"
+        }
+      ],
+      "difference": "醜 vs 丑",
+      "judgement": "zh-hant rendering over-conversion of the branch 丑 in the retained excerpt.",
+      "impact": "A predicate parser keyed on 丑 would miss 醜; the meaning is not in doubt."
+    },
+    {
+      "id": "EC-08",
+      "rows": [
+        "menh:tham_lang#ev2",
+        "quan_loc:pha_quan#ev3"
+      ],
+      "family": "QING_QUANSHU (inside WS1)",
+      "witnesses": [
+        {
+          "w": "WS1",
+          "loc": "WS1:50 (太微賦)",
+          "reads": "耗居祿位，沿途乞食。貪會旺宮，終身鼠竊。"
+        },
+        {
+          "w": "WS1",
+          "loc": "WS1:163 (重補斗數彀率)",
+          "reads": "耗居敗地沿途丐求，貪會旺宮終身鼠竊。"
+        }
+      ],
+      "difference": "The 貪 clause recurs verbatim; the 耗 clause differs (祿位/乞食 vs 敗地/丐求).",
+      "judgement": "Both matrix locators (WS1:50) are correct. The 貪 clause has two in-file attestations; they are one text repeating itself, not two witnesses.",
+      "impact": "none"
+    },
+    {
+      "id": "EC-09",
+      "rows": [
+        "phuc_duc:that_sat#ev6"
+      ],
+      "family": "T1",
+      "witnesses": [
+        {
+          "w": "T1 text layer",
+          "loc": "T1:5126",
+          "reads": "Cyrillic Т (U+0422) in \"Тhìn\""
+        }
+      ],
+      "difference": "text-layer glyph substitution",
+      "judgement": "Already noted in the matrix. Any exact-string search for Thìn misses this row.",
+      "impact": "search only"
+    }
+  ]
+}

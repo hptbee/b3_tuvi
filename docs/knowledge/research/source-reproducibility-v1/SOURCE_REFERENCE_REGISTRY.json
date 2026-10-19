@@ -1,0 +1,302 @@
+{
+  "packet": "source-reproducibility-v1",
+  "purpose": "Identity, edition, revision/URL, sha256, origin and in-repo relation of every scratch source used by the 111 rows, plus the in-repo copies they were matched against.",
+  "scratchRoot": "<session scratch> = C:/Users/NCPC/AppData/Local/Temp/claude/D--Project-b3-tuvi/291a8a8d-767b-4a38-b536-843048b9d2f3/scratchpad (session-local; may disappear)",
+  "hashRule": "sha256 of the file bytes as found on 2026-10-19 (scratch) or as committed (repo). counts.mjs recomputes repo hashes always and scratch hashes when the scratch file is present.",
+  "caution": "Every entry is a digital transmission. None authenticates an edition; nothing here is SOURCE_VERIFIED or human-verified.",
+  "sources": [
+    {
+      "id": "SRC-WS1",
+      "label": "WS1",
+      "family": "QING_QUANSHU",
+      "identity": "Wikisource 《紫微斗數全書》/卷一, raw wikitext",
+      "edition": "Qing 全書 digital transcription on Wikisource; print edition not identified; mostly traditional script, but the 斗数骨髓赋 section (file L530 onward) is simplified",
+      "revision": {
+        "oldid": 7913704,
+        "url": "https://zh.wikisource.org/w/index.php?title=紫微斗數全書/卷一&oldid=7913704",
+        "bindingStatus": "ASSERTED_IN_REPO_NOT_REOBSERVED",
+        "assertedAt": [
+          "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json (witnesses.WS1: revision + sha256)",
+          "docs/knowledge/research/knowledge-wave-3/integration/BASELINE_AND_CONTRACT.md:34",
+          "docs/knowledge/research/knowledge-first-batch-1/ACQUISITION.md:9"
+        ],
+        "note": "The fetch tool (<session scratch>/tools/wsfetch.mjs) requested the CURRENT revision through the MediaWiki API and printed revid only to the console. The wave-2 builder recorded 7913704 with this exact sha256. This session made no network request, so the revid-to-bytes binding is not re-observed (HWSR-01)."
+      },
+      "scratchCopy": {
+        "path": "<session scratch>/w2src/ws1/紫微斗數全書_卷一.txt",
+        "exists": true,
+        "sha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a",
+        "bytes": 67698,
+        "lines": 873,
+        "fetched": "2026-10-18T18:56+07:00 (file mtime)",
+        "format": "MediaWiki API rvslots=main content, written unmodified"
+      },
+      "shaMatchesRepoRecord": true,
+      "inRepoCopies": [
+        "SRC-IZQA covers the 諸星問答論 rows (12 of 18 WS1 rows)",
+        "SRC-IZ1F (juan1 斗數發微論 excerpt) covers none of the 111 rows"
+      ],
+      "notInRepo": "太微賦 (L10-61), 重補斗數彀率 (L151-174), 斗数骨髓赋 (L530+), 定贵局 (L819+) have no Qing copy in the repository",
+      "relation": "Same Qing family as IZ3, W2 and the iztro Q&A. iztro splits 卷一 into ancientBook-1 and ancientBook-qa; matches are reproducibility, not corroboration."
+    },
+    {
+      "id": "SRC-WS3",
+      "label": "WS3",
+      "family": "QING_QUANSHU",
+      "identity": "Wikisource 《紫微斗數全書》/卷三, raw wikitext (simplified script)",
+      "edition": "Qing 全書 digital transcription on Wikisource; print edition not identified",
+      "revision": {
+        "oldid": 2268626,
+        "url": "https://zh.wikisource.org/w/index.php?title=紫微斗數全書/卷三&oldid=2268626",
+        "bindingStatus": "ASSERTED_IN_REPO_NOT_REOBSERVED",
+        "assertedAt": [
+          "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json (witnesses.WS3)",
+          "docs/knowledge/research/knowledge-wave-3/integration/BASELINE_AND_CONTRACT.md:34"
+        ],
+        "note": "Same fetch path and caveat as SRC-WS1 (HWSR-01)."
+      },
+      "scratchCopy": {
+        "path": "<session scratch>/w2src/ws1/紫微斗數全書_卷三.txt (note: in the ws1 directory)",
+        "exists": true,
+        "sha256": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b",
+        "bytes": 36720,
+        "lines": 670,
+        "fetched": "2026-10-18T18:56+07:00 (file mtime)",
+        "format": "MediaWiki API content, unmodified"
+      },
+      "shaMatchesRepoRecord": true,
+      "inRepoCopies": [
+        "SRC-IZ3 carries all 21 WS3 rows (script differences; one textual difference, EC-01)"
+      ],
+      "relation": "Same chapter and family as IZ3. EC-02 (幅德 shared by both) indicates a common digital ancestor; the two are not independent."
+    },
+    {
+      "id": "SRC-WS2",
+      "label": "WS2",
+      "family": "QING_QUANSHU",
+      "identity": "Wikisource 《紫微斗數全書》/卷二, raw wikitext (simplified script)",
+      "edition": "Qing 全書 digital transcription on Wikisource",
+      "usedBy": "none of the 111 rows; SR-C-03 cites WS2 l.82 (安祿權科忌四星變化訣)",
+      "revision": {
+        "oldid": 1963110,
+        "url": "https://zh.wikisource.org/w/index.php?title=紫微斗數全書/卷二&oldid=1963110",
+        "bindingStatus": "ASSERTED_IN_REPO_NOT_REOBSERVED",
+        "assertedAt": [
+          "docs/knowledge/research/knowledge-first-batch-1/ACQUISITION.md:9",
+          "docs/knowledge/research/knowledge-first-batch-2/evidence.json:65"
+        ]
+      },
+      "scratchCopy": {
+        "path": "<session scratch>/dl/ws2.txt (byte-identical: <session scratch>/w2src/ws2/紫微斗數全書_卷二.txt)",
+        "exists": true,
+        "sha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+        "bytes": 106736,
+        "lines": 1660,
+        "fetched": "2026-10-18T14:17+07:00 (file mtime)"
+      },
+      "shaMatchesRepoRecord": null,
+      "shaNote": "No repository file records this sha256; this registry is the first record. Its binding to oldid 1963110 is not established.",
+      "inRepoCopies": [
+        "SRC-W2 (iztro ancientBook-2) for the palace sections; it lacks the 四化訣 verse at WS2 L76-82",
+        "docs/knowledge/research/fortune/ziwei-quanshu-juan2-limits.txt (SRC-WS2-LIMITS) for 安大限/安小限 only"
+      ]
+    },
+    {
+      "id": "SRC-WS2-LIMITS",
+      "label": "WS2 limits excerpt",
+      "family": "QING_QUANSHU",
+      "identity": "docs/knowledge/research/fortune/ziwei-quanshu-juan2-limits.txt — 10-line retained excerpt of Wikisource 卷二 (zh-hant rendering)",
+      "revision": {
+        "oldid": null,
+        "url": "https://zh.wikisource.org/zh-hant/紫微斗數全書/卷二",
+        "retrieved": "2026-10-14 (file header)",
+        "bindingStatus": "NO_REVISION_PIN"
+      },
+      "repoCopy": {
+        "path": "docs/knowledge/research/fortune/ziwei-quanshu-juan2-limits.txt"
+      },
+      "usedBy": "SR-C-02 (WS2 limits L9-10)",
+      "note": "zh-hant rendering artefact at L10: 巳酉醜 for 巳酉丑 (EC-07)."
+    },
+    {
+      "id": "SRC-WS-QUANLAN",
+      "label": "全覽",
+      "family": "QING_QUANSHU",
+      "identity": "Wikisource 《紫微斗數全書》/全覽",
+      "scratchCopy": {
+        "path": "<session scratch>/w2src/ws2/紫微斗數全書_全覽.txt",
+        "exists": true,
+        "sha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb",
+        "bytes": 41,
+        "content": "three transclusions {{../卷一}} {{../卷二}} {{../卷三}}"
+      },
+      "revision": {
+        "oldid": 850734,
+        "citedIn": "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json (Sprint 9 lead URLs)",
+        "bindingStatus": "PIN_MAY_NOT_FREEZE_TEXT"
+      },
+      "note": "The current 全覽 page is only a transclusion list. If revision 850734 was also a transclusion list, ?oldid=850734 renders the chapter pages as they are now, so it does not pin any text. Revision 850734 was not inspected here (HWSR-02)."
+    },
+    {
+      "id": "SRC-DZ",
+      "label": "DZ",
+      "family": "DAOZANG (different work)",
+      "identity": "Wikisource 《紫微斗數》 (萬曆續道藏 DZ1485)",
+      "usedBy": "none of the 111 rows; listed because it sits in the same scratch directory",
+      "revision": {
+        "oldid": 8061095,
+        "bindingStatus": "ASSERTED_IN_REPO_NOT_REOBSERVED",
+        "assertedAt": [
+          "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json (witnesses.DZ)"
+        ]
+      },
+      "scratchCopy": {
+        "path": "<session scratch>/w2src/ws1/紫微斗數.txt",
+        "exists": true,
+        "sha256": "2dab1f903b28302f3c136dd112d20c0724ec078e6f2e02369770e4000aa48cef",
+        "bytes": 100188
+      },
+      "shaMatchesRepoRecord": true
+    },
+    {
+      "id": "SRC-T1-PDF",
+      "label": "T1 (PDF)",
+      "family": "T1_TAN_BIEN",
+      "identity": "Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang), retypeset PDF, 277 pages; editionId tan-bien-retypeset-277-cover-1956",
+      "edition": "InDesign 2014 rebuild; cover says Sài Gòn 1956; print year not proven (docs/knowledge/sources.json thai-thu-lang-tan-bien verificationNotes)",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf (docs/archive/sprints/tuvi/sprint-9/SPRINT_9_ADJUDICATION_MATRIX.md:102)",
+      "scratchCopy": {
+        "path": "<session scratch>/vn/tb/tanbien.pdf",
+        "exists": true,
+        "sha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+        "bytes": 2202452,
+        "pages": 277
+      },
+      "shaMatchesRepoRecord": true,
+      "repoRecords": [
+        "docs/knowledge/combination-passages.json fileSha256",
+        "docs/knowledge/decisions/*.json fileSha256",
+        "docs/knowledge/sources.json (thai-thu-lang-tan-bien)"
+      ],
+      "rights": "Copyrighted modern book. sources.json copyrightNotes: Không chép nguyên văn. No T1 text is added by this packet."
+    },
+    {
+      "id": "SRC-T1-TEXT",
+      "label": "T1",
+      "family": "T1_TAN_BIEN",
+      "identity": "pypdf text layer of SRC-T1-PDF, one =====PAGE n===== marker per page",
+      "scratchCopy": {
+        "path": "<session scratch>/vn/tb/tb_pypdf.txt",
+        "exists": true,
+        "sha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+        "bytes": 656856,
+        "lines": 10413,
+        "lineEnding": "CRLF",
+        "fetched": "2026-10-18T15:10+07:00 (file mtime)"
+      },
+      "regeneration": {
+        "status": "REGENERATED_BYTE_IDENTICAL_IN_THIS_SESSION",
+        "tool": "regenerate-t1-text-layer.py (this packet)",
+        "environment": "Python 3.10.0, pypdf 6.20.0, Windows text mode (LF -> CRLF)",
+        "recipe": "join over pages of \"=====PAGE {i+1}=====\\n\" + page.extract_text(), pages separated by \"\\n\", no trailing newline",
+        "result": "sha256 7f1b3195… reproduced from the PDF with sha256 941b1045…"
+      },
+      "pageRule": "Marker n is the 1-based PDF page; the printed folio equals n where checked (PDF page 137 begins \"-137-\", L5121).",
+      "otherExtraction": {
+        "path": "<session scratch>/vn/tb/tb.txt",
+        "sha256": "63f030a7197cdb1008cf0d8b880e589475ee7b738c74a10f02cff460db22ee5c",
+        "usedBy": "none of the 111 rows"
+      },
+      "inRepoCopies": []
+    },
+    {
+      "id": "SRC-IZ3",
+      "label": "IZ3",
+      "family": "QING_QUANSHU",
+      "inRepo": true,
+      "identity": "iztro docs zh_TW ancientBook-3.html (紫微鬥數全書 卷三), pin 2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+      "repoCopy": {
+        "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+        "sha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+        "raw": "raw-juan3.html sha256 3b85b99796ee0dbf0f6285bd5c60f7b590e8d124fa52fe229413309dd495245c",
+        "identityFile": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/source-identity.json"
+      },
+      "relation": "Traditional-script copy of the same chapter as WS3 (zh_TW conversion; over-converts 斗 -> 鬥). Shares the WS3 slip 幅德 (EC-02)."
+    },
+    {
+      "id": "SRC-IZQA",
+      "label": "iztro Q&A",
+      "family": "QING_QUANSHU",
+      "inRepo": true,
+      "identity": "iztro docs zh_TW ancientBook-qa.html (諸星問答論), git blob a0f07762f10dd291aa6f049f841a1c0c937e1adb, upstream sha256 4dd127acf974b07c4c74c7fe6720575ed046a9fd24e5c163f0fc74ecf2d2846a, pin 2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+      "repoCopies": [
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-9/qa-pojun-excerpt.txt",
+          "sha256": "de853cc8621e137722d9368a027d36b0075cad5a2e0b990b06503619a66841d7",
+          "note": "byte-identical to knowledge-first-batch-12/qa-pha_quan-excerpt.txt"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt",
+          "sha256": "f296cf3d4f1d0258b93fd173d4c303b33809157b5d4cf3a8a1bc31b07f65ddf2"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-10/qa-dong-excerpt.txt",
+          "sha256": "79c0d0694cd73316e8b9b17fc97c2c2832a23816386b05b1d87d0bc42cf4dbca"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-11/qa-liem_trinh-excerpt.txt",
+          "sha256": "a1f7d6123d4f72973ca9d0974ff3370757d8319620c2d0fa2123473b48fbcf6f"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt",
+          "sha256": "cbfdd890129bf32c0ba913c44eae34a657824f0354efbf5774ca233589f7e52d"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+          "sha256": "cba30372363c78feb47803cfb042e16906e0c492dc331e610c61ec6b18241ae6"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-12/qa-thien_tuong-excerpt.txt",
+          "sha256": "55a8b55dec7c4d3702dba7cc40a03a114a284e90e96bfb465f97d27384946abf"
+        }
+      ],
+      "provenance": "docs/knowledge/research/knowledge-first-batch-9/source-observations.json and the batch 10-12 source-observations.json files",
+      "relation": "Same Qing family as WS1 諸星問答論. Not independent."
+    },
+    {
+      "id": "SRC-IZ1F",
+      "label": "iztro 卷一 excerpt",
+      "family": "QING_QUANSHU",
+      "inRepo": true,
+      "identity": "iztro ancientBook-1.html blob 982752a5822c3ff3c7df2d243f1f39d7febe4d5e (upstream sha256 d64cdcb94df822867e2f0900faa57c4edde646b64496cded0fbd5b4764827c09), 斗數發微論 lines 171-191 only",
+      "repoCopy": {
+        "path": "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt"
+      },
+      "usedBy": "none of the 111 rows (checked); it shows that a bounded 卷一 excerpt can be retained under the existing pin (relevant to HWSR-03)"
+    },
+    {
+      "id": "SRC-W2",
+      "label": "W2",
+      "family": "QING_QUANSHU",
+      "inRepo": true,
+      "identity": "iztro ancientBook-2.html (卷二), pin 2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+      "repoCopy": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "sha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "identityFile": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/source-identity.json"
+      },
+      "usedBy": "searched for every WS1/WS3 row; no row matched (卷二 does not carry these 卷一/卷三 passages)"
+    },
+    {
+      "id": "SRC-W1",
+      "label": "W1",
+      "family": "MING_PRINT_W1",
+      "inRepo": true,
+      "identity": "Ming print 《新鍥希夷陳先生紫微斗數全書》, National Archives of Japan 內閣文庫 子060-0001; single-pass AI transcriptions",
+      "repoCopy": {
+        "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/"
+      },
+      "relation": "A different edition of the same work. Used here only as a cross-edition check (EC-01, EC-02, EC-05, EC-06). AI-only; never human verification."
+    }
+  ]
+}

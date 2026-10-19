@@ -1,0 +1,44 @@
+{
+  "packet": "source-reproducibility-v1",
+  "item": "R10 (knowledge-wave-3-1/integration/CROSS_DOMAIN_RECONCILIATION.md:16)",
+  "positions": {
+    "A": "menh:thai_duong and menh:thai_am legacy entries (backend/src/data/meanings/legacy-stars.v1.json:68, :91) are LEGACY_FLATTENS_CONDITIONS: each entry drops the 陷/反背 branch",
+    "C": "TD-08, TD-09, TA-07, TA-08 stay SOURCE_SUPPORTED under rule R3 because each single attribute is supported without a condition"
+  },
+  "evidenceReproducibility": "Every locator both sides use is in the repository (W2 derived-juan2.txt; iztro Q&A excerpts). R10 does not depend on any scratch-only row.",
+  "evidenceChecks": [
+    {
+      "statement": "TD-08 nhân ái",
+      "locator": "knowledge-first-batch-10/qa-duong-excerpt.txt:7",
+      "reads": "若居身命位，稟性最聰明，慈愛量寬大",
+      "finding": "Unconditioned at the attribute (only 居身命位). C is right at attribute level."
+    },
+    {
+      "statement": "TD-08 nhân ái (conditioned layer)",
+      "locator": "juan2-palace/foundational-single-star-packet/derived-juan2.txt:164",
+      "reads": "太陽入廟形貌堂堂…心慈面紫色，好濟施 … 陷地雖化權祿也兇",
+      "finding": "The W2 layer ties 心慈 to the 入廟 description and carries the 陷 branch the entry omits. A is right at entry level."
+    },
+    {
+      "statement": "TD-09 cương trực / bộc trực",
+      "locator": "knowledge-first-batch-10/qa-duong-excerpt.txt:5",
+      "reads": "守人身命，主人忠鯁，不較是非",
+      "finding": "Unconditioned. But the same excerpt (L13-15) has temperament-adjacent statements that ARE brightness-conditioned: 在未申為偏垣，作事先勤後惰; 在戌亥子為失輝 … 與人寡合招非. So the sources do condition some character statements on brightness, though not 忠鯁 itself."
+    },
+    {
+      "statement": "TA-07 Thái Âm là mặt trăng",
+      "locator": "derived-juan2.txt:74",
+      "reads": "太陰屬水…",
+      "finding": "Lexical; no condition can be flattened. Neither side disputes this attribute."
+    },
+    {
+      "statement": "TA-08 tính nhu hòa",
+      "locator": "derived-juan2.txt:254; knowledge-first-batch-10/qa-am-excerpt.txt:3",
+      "reads": "太陰居命面方圓，心性溫和 / 其稟性也端雅純祥",
+      "finding": "Unconditioned at the attribute. The same W2 line has 陷地化吉科權祿，反以兇論 for outcomes, which the entry omits (A at entry level)."
+    }
+  ],
+  "outcome": "OPEN",
+  "reason": "The re-examined evidence confirms both positions at their own unit: every disputed attribute has an unconditioned source statement, and every entry omits an adverse brightness branch present in the same passages. The disagreement is about the unit of judgement (attribute vs entry), which is a classification rule (R3, HW31-C-06), not a fact the sources can decide. The one new observation (QA:duong L13-15 conditions some temperament statements on brightness) weakens a blanket \"traits are unconditioned\" reading but does not touch the four disputed attributes.",
+  "proposalForHumanRatification": "Record two labels side by side instead of choosing: an attribute class (C) and an entry-level flag ENTRY_OMITS_ADVERSE_BRANCH (A). This is a proposal only; it does not close R10 (HWSR-08 → HW31-C-06)."
+}

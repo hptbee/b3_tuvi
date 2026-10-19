@@ -1,0 +1,83 @@
+{
+  "packet": "source-reproducibility-v1",
+  "rule": "Requests for a human (or for an owner-approved acquisition step). Nothing here has been human-verified; AI readings are labelled AI.",
+  "requests": [
+    {
+      "id": "HWSR-01",
+      "kind": "ACQUISITION_CHECK",
+      "ask": "Fetch raw wikitext of 紫微斗數全書/卷一 oldid 7913704, /卷三 oldid 2268626 and /卷二 oldid 1963110 (MediaWiki API, rvslots=main) and compare sha256 with 9beb8038…, ed327a68… and 1e255c6a…",
+      "why": "The revid-to-bytes binding is asserted in wave-2 files but was never shown; this session made no network request. A match turns the 6 scratch-only WS1 rows into revision-pinned rows that survive scratch loss.",
+      "rows": 6,
+      "blocks": [
+        "SR-C-03",
+        "SR-C-08"
+      ]
+    },
+    {
+      "id": "HWSR-02",
+      "kind": "ACQUISITION_CHECK",
+      "ask": "Open 紫微斗數全書/全覽 at oldid 850734 and report whether its wikitext is only transclusions ({{../卷一}} …).",
+      "why": "If so, Sprint 9 citations of ?oldid=850734 pin no text (SC-07).",
+      "rows": 0
+    },
+    {
+      "id": "HWSR-03",
+      "kind": "OWNER_DECISION",
+      "ask": "Approve retaining bounded 卷一 excerpts under the existing iztro pin 2f00e2ab (ancientBook-1.html): 太微賦 lines for WS1:47/50/53, 重補斗數彀率 WS1:166, 斗数骨髓赋 WS1:590 and 定貴局 WS1:843.",
+      "why": "These six rows and SR-C-08 have no in-repo Qing copy. Batch 9 already retained a bounded ancientBook-1 excerpt under the same pin (SRC-IZ1F).",
+      "rows": 6,
+      "blocks": [
+        "SR-C-08"
+      ]
+    },
+    {
+      "id": "HWSR-04",
+      "kind": "OWNER_DECISION",
+      "ask": "Approve retaining the 安祿權科忌四星變化訣 lines (WS2:76-82 or the iztro ancientBook-2 equivalent if present at the pin) as a bounded excerpt.",
+      "why": "SR-C-03 governing Qing row is scratch-only.",
+      "rows": 0,
+      "blocks": [
+        "SR-C-03"
+      ]
+    },
+    {
+      "id": "HWSR-05",
+      "kind": "HUMAN_READING",
+      "ask": "On the T1 PDF (sha256 941b1045…), confirm that printed page 137 carries the Thìn/Tuất line quoted at T1:5126, and that pages 70, 66, 159 and 191 match the matrix notes.",
+      "why": "SC-04 page correction; spot-check of the page rule (marker n = printed folio n).",
+      "rows": 72
+    },
+    {
+      "id": "HWSR-06",
+      "kind": "HUMAN_READING",
+      "ask": "Confirm 貪狼 (not 貪狠) at the Ming 卷五 冊2 f53L c9 and 福德 (not 幅德) at 冊2 f57R c7.",
+      "why": "EC-01/EC-02 rest on AI readings of W1 plus the IZ3 copy; the Qing slips are clear, but the Ming side is AI-only.",
+      "rows": 2
+    },
+    {
+      "id": "HWSR-07",
+      "kind": "HUMAN_READING",
+      "ask": "Confirm 挨次 (not 挟火) in the Ming heading 安祿權科忌四星變化訣 (冊1 f76L c7) and 辰戌 in 定貴局 擎羊入廟 (W1 dingju_C L48 frame).",
+      "why": "EC-05/EC-06; both bear on Source Review candidates.",
+      "rows": 0,
+      "blocks": [
+        "SR-C-03",
+        "SR-C-08"
+      ]
+    },
+    {
+      "id": "HWSR-08",
+      "kind": "STANDARD_OWNER",
+      "ask": "Decide the unit of judgement for legacy-meaning classes (attribute vs entry), or adopt the two-label proposal in R10_REEXAMINATION.json.",
+      "why": "R10 stays OPEN; this is HW31-C-06 restated with the re-examined evidence.",
+      "rows": 0
+    },
+    {
+      "id": "HWSR-09",
+      "kind": "SCOPE",
+      "ask": "Decide whether the Wave 3 supporting packet (knowledge-wave-3/supporting/*.json: 36 WS1 and 35 WS3 locator mentions, plus T1/V1/H1 rows) gets the same inventory.",
+      "why": "Its README:17 has the same scratch dependency; this packet inventoried only the 111 Wave 3.1 rows.",
+      "rows": null
+    }
+  ]
+}
