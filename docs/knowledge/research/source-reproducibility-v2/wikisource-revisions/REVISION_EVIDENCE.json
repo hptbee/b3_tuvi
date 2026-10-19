@@ -1,0 +1,661 @@
+{
+  "packet": "source-reproducibility-v2",
+  "agent": "D",
+  "file": "REVISION_EVIDENCE.json",
+  "caution": "A byte match between a fetched revision and a scratch copy shows that the scratch copy is the stored wikitext of that revision. It authenticates no print edition. Nothing here is SOURCE_VERIFIED.",
+  "requests": [
+    {
+      "n": 1,
+      "url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&revids=7913704|2268626|1963110|850734&rvslots=main&rvprop=content|sha1|timestamp|ids|size&format=json&formatversion=2",
+      "retrievedAt": "2026-10-19T04:57:10Z",
+      "httpStatus": 200,
+      "purpose": "content and metadata of the four revisions",
+      "responseFileSha256": "be2493b81c980b37702f8cdf718dedef2724525419a97fd845a8bd21d479c1db"
+    },
+    {
+      "n": 2,
+      "url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&titles=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80|%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C|%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%89|%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD&rvprop=ids|timestamp|sha1|size&format=json&formatversion=2",
+      "decodedTitles": "紫微斗數全書/卷一|卷二|卷三|全覽",
+      "retrievedAt": "2026-10-19T04:57:42Z",
+      "httpStatus": 200,
+      "purpose": "current revision of each page",
+      "responseFileSha256": "9be3e743d9ecb31c3a3053732f95f8bfdae06b4b3f3322ff773d131c1722109b"
+    },
+    {
+      "n": 3,
+      "url": "https://zh.wikisource.org/zh-hant/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD?oldid=850734",
+      "retrievedAt": "2026-10-19T05:00:50Z",
+      "httpStatus": 200,
+      "purpose": "the rendered zh-hant view that Sprint 9C cited (task 4)",
+      "responseFileSha256": "0f7bed43db5c8f16eebd306ae88be05b9762c213a3c5a492bca77799c1d66d1c"
+    }
+  ],
+  "blockedOrFailed": [],
+  "retries": 0,
+  "revisions": [
+    {
+      "sourceRegistryId": "SRC-WS1",
+      "pageTitle": "紫微斗數全書/卷一",
+      "pageId": 342316,
+      "revid": 7913704,
+      "parentid": 2665454,
+      "timestamp": "2026-08-07T05:47:26Z",
+      "sizeBytes": 67698,
+      "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+      "sha1OfFetchedContent": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+      "sha1Matches": true,
+      "contentModel": "wikitext",
+      "contentFormat": "text/x-wiki",
+      "format": "WIKITEXT (stored main-slot source; no language-variant conversion; no transclusion expansion)",
+      "fetchedBytes": 67698,
+      "fetchedLines": 874,
+      "fetchedSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a",
+      "scratchCopy": {
+        "path": "<session scratch>/w2src/ws1/紫微斗數全書_卷一.txt",
+        "registrySha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a",
+        "sha256NowOnDisk": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a",
+        "byteIdenticalToFetched": true
+      },
+      "registryBindingStatusBefore": "ASSERTED_IN_REPO_NOT_REOBSERVED",
+      "bindingStatusNow": "REOBSERVED_BYTE_IDENTICAL",
+      "isCurrentRevisionAtCheck": true,
+      "currentRevisionCheck": {
+        "revid": 7913704,
+        "timestamp": "2026-08-07T05:47:26Z",
+        "sha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+        "retrievedAt": "2026-10-19T04:57:42Z"
+      },
+      "request": {
+        "url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&revids=7913704|2268626|1963110|850734&rvslots=main&rvprop=content|sha1|timestamp|ids|size&format=json&formatversion=2",
+        "method": "GET",
+        "retrievedAt": "2026-10-19T04:57:10Z",
+        "httpStatus": 200,
+        "responseFileSha256": "be2493b81c980b37702f8cdf718dedef2724525419a97fd845a8bd21d479c1db",
+        "responseBytes": 215711
+      }
+    },
+    {
+      "sourceRegistryId": "SRC-WS2",
+      "pageTitle": "紫微斗數全書/卷二",
+      "pageId": 342317,
+      "revid": 1963110,
+      "parentid": 1958547,
+      "timestamp": "2020-09-04T14:06:27Z",
+      "sizeBytes": 106736,
+      "mediawikiSha1": "0e567caa9f0f1235b9b06a172d9b8b23a8b5b400",
+      "sha1OfFetchedContent": "0e567caa9f0f1235b9b06a172d9b8b23a8b5b400",
+      "sha1Matches": true,
+      "contentModel": "wikitext",
+      "contentFormat": "text/x-wiki",
+      "format": "WIKITEXT (stored main-slot source; no language-variant conversion; no transclusion expansion)",
+      "fetchedBytes": 106736,
+      "fetchedLines": 1661,
+      "fetchedSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+      "scratchCopy": {
+        "path": "<session scratch>/w2src/ws2/紫微斗數全書_卷二.txt",
+        "registrySha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+        "sha256NowOnDisk": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+        "byteIdenticalToFetched": true,
+        "alsoByteIdentical": "<session scratch>/dl/ws2.txt"
+      },
+      "registryBindingStatusBefore": "ASSERTED_IN_REPO_NOT_REOBSERVED",
+      "bindingStatusNow": "REOBSERVED_BYTE_IDENTICAL",
+      "isCurrentRevisionAtCheck": true,
+      "currentRevisionCheck": {
+        "revid": 1963110,
+        "timestamp": "2020-09-04T14:06:27Z",
+        "sha1": "0e567caa9f0f1235b9b06a172d9b8b23a8b5b400",
+        "retrievedAt": "2026-10-19T04:57:42Z"
+      },
+      "request": {
+        "url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&revids=7913704|2268626|1963110|850734&rvslots=main&rvprop=content|sha1|timestamp|ids|size&format=json&formatversion=2",
+        "method": "GET",
+        "retrievedAt": "2026-10-19T04:57:10Z",
+        "httpStatus": 200,
+        "responseFileSha256": "be2493b81c980b37702f8cdf718dedef2724525419a97fd845a8bd21d479c1db",
+        "responseBytes": 215711
+      },
+      "note": "First observation binding sha256 1e255c6a... to oldid 1963110 (V1 shaNote: binding not established)."
+    },
+    {
+      "sourceRegistryId": "SRC-WS3",
+      "pageTitle": "紫微斗數全書/卷三",
+      "pageId": 342318,
+      "revid": 2268626,
+      "parentid": 2184808,
+      "timestamp": "2023-03-15T10:18:42Z",
+      "sizeBytes": 36720,
+      "mediawikiSha1": "c66d7a54e31beb557e106c27f4a3d5d93cd7371f",
+      "sha1OfFetchedContent": "c66d7a54e31beb557e106c27f4a3d5d93cd7371f",
+      "sha1Matches": true,
+      "contentModel": "wikitext",
+      "contentFormat": "text/x-wiki",
+      "format": "WIKITEXT (stored main-slot source; no language-variant conversion; no transclusion expansion)",
+      "fetchedBytes": 36720,
+      "fetchedLines": 671,
+      "fetchedSha256": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b",
+      "scratchCopy": {
+        "path": "<session scratch>/w2src/ws1/紫微斗數全書_卷三.txt",
+        "registrySha256": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b",
+        "sha256NowOnDisk": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b",
+        "byteIdenticalToFetched": true
+      },
+      "registryBindingStatusBefore": "ASSERTED_IN_REPO_NOT_REOBSERVED",
+      "bindingStatusNow": "REOBSERVED_BYTE_IDENTICAL",
+      "isCurrentRevisionAtCheck": true,
+      "currentRevisionCheck": {
+        "revid": 2268626,
+        "timestamp": "2023-03-15T10:18:42Z",
+        "sha1": "c66d7a54e31beb557e106c27f4a3d5d93cd7371f",
+        "retrievedAt": "2026-10-19T04:57:42Z"
+      },
+      "request": {
+        "url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&revids=7913704|2268626|1963110|850734&rvslots=main&rvprop=content|sha1|timestamp|ids|size&format=json&formatversion=2",
+        "method": "GET",
+        "retrievedAt": "2026-10-19T04:57:10Z",
+        "httpStatus": 200,
+        "responseFileSha256": "be2493b81c980b37702f8cdf718dedef2724525419a97fd845a8bd21d479c1db",
+        "responseBytes": 215711
+      }
+    },
+    {
+      "sourceRegistryId": "SRC-WS-QUANLAN",
+      "pageTitle": "紫微斗數全書/全覽",
+      "pageId": 342319,
+      "revid": 850734,
+      "parentid": 0,
+      "timestamp": "2017-04-05T15:06:58Z",
+      "sizeBytes": 41,
+      "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+      "sha1OfFetchedContent": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+      "sha1Matches": true,
+      "contentModel": "wikitext",
+      "contentFormat": "text/x-wiki",
+      "format": "WIKITEXT (stored main-slot source; no language-variant conversion; no transclusion expansion)",
+      "fetchedBytes": 41,
+      "fetchedLines": 3,
+      "fetchedSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb",
+      "scratchCopy": {
+        "path": "<session scratch>/w2src/ws2/紫微斗數全書_全覽.txt",
+        "registrySha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb",
+        "sha256NowOnDisk": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb",
+        "byteIdenticalToFetched": true
+      },
+      "registryBindingStatusBefore": "PIN_MAY_NOT_FREEZE_TEXT",
+      "bindingStatusNow": "REOBSERVED_BYTE_IDENTICAL",
+      "isCurrentRevisionAtCheck": true,
+      "currentRevisionCheck": {
+        "revid": 850734,
+        "timestamp": "2017-04-05T15:06:58Z",
+        "sha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+        "retrievedAt": "2026-10-19T04:57:42Z"
+      },
+      "request": {
+        "url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&revids=7913704|2268626|1963110|850734&rvslots=main&rvprop=content|sha1|timestamp|ids|size&format=json&formatversion=2",
+        "method": "GET",
+        "retrievedAt": "2026-10-19T04:57:10Z",
+        "httpStatus": 200,
+        "responseFileSha256": "be2493b81c980b37702f8cdf718dedef2724525419a97fd845a8bd21d479c1db",
+        "responseBytes": 215711
+      }
+    }
+  ],
+  "renderedView850734": {
+    "url": "https://zh.wikisource.org/zh-hant/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%85%A8%E8%A6%BD?oldid=850734",
+    "decodedUrl": "https://zh.wikisource.org/zh-hant/紫微斗數全書/全覽?oldid=850734",
+    "retrievedAt": "2026-10-19T05:00:50Z",
+    "httpStatus": 200,
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 372737,
+    "sha256": "0f7bed43db5c8f16eebd306ae88be05b9762c213a3c5a492bca77799c1d66d1c",
+    "format": "RENDERED_HTML (zh-hant language variant; transclusions expanded at render time)",
+    "pageConfig": {
+      "wgRevisionId": 850734,
+      "wgCurRevisionId": 850734,
+      "wgUserVariant": "zh-hant"
+    },
+    "note": "Kept only in agent scratch (sv2/D/net/). The render depends on the current revisions of the transcluded chapters and on the zh-hant conversion tables, so its sha256 is not stable evidence of a text pin."
+  },
+  "derivativeCopyComparison": {
+    "rule": "All copies below are digital transmissions of one Qing 紫微斗數全書 family. They are derivative copies, not independent witnesses; agreement is reproducibility, not corroboration. Comparison uses Han characters only (NFC; wiki markup, punctuation and whitespace removed), difflib SequenceMatcher(autojunk=False). Splitting substitution pairs into script and textual uses a heuristic (GB2312 encodability) plus manual reading. It is an AI judgement and has not been verified by a human.",
+    "comparisons": [
+      {
+        "id": "DC-IZ3-WS3",
+        "repoCopy": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+        "repoSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+        "revision": "紫微斗數全書/卷三 oldid 2268626",
+        "stats": {
+          "repoHanChars": 10826,
+          "revHanChars": 10669,
+          "equalChars": 8076,
+          "oneToOneSubstitutions": 2577,
+          "distinctPairs": 282,
+          "unalignedRepoChars": 173,
+          "unalignedRevChars": 16
+        },
+        "topScriptPairs(repo>rev)": [
+          "宮>宫:189",
+          "殺>杀:113",
+          "兇>凶:112",
+          "為>为:105",
+          "祿>禄:104",
+          "財>财:104",
+          "歲>岁:85",
+          "廟>庙:72",
+          "貴>贵:59",
+          "貪>贪:56",
+          "論>论:55",
+          "陰>阴:51"
+        ],
+        "nonScriptCandidates(repo>rev)": {
+          "於>于": {
+            "count": 21,
+            "context(repo | rev)": "田宅疾厄已錄於後又看父 | 田宅疾厄已录于后又看父"
+          },
+          "後>后": {
+            "count": 16,
+            "context(repo | rev)": "宅疾厄已錄於後又看父母 | 宅疾厄已录于后又看父母"
+          },
+          "狼>狠": {
+            "count": 3,
+            "context(repo | rev)": "主刑克生離貪狼廟辰戌丑 | 主刑克生离贪狠庙辰戌丑"
+          },
+          "雕>凋": {
+            "count": 1,
+            "context(repo | rev)": "松柏清秀以難雕身命官有 | 松柏清秀以难凋身命官有"
+          }
+        },
+        "reading": "IZ3 is a zh_TW conversion of the same simplified chapter. 於>于 and 後>后 are script merges. 狼>狠 occurs 3 times; it is the known WS3 slip EC-01, which V1 counted once (at one row). 雕>凋 is a variant-character difference (TEXTUAL, minor). The unaligned repo characters are iztro page chrome. The shared slip 幅德 (EC-02) points to a common digital ancestor."
+      },
+      {
+        "id": "DC-W2-WS2",
+        "repoCopy": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "repoSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "revision": "紫微斗數全書/卷二 oldid 1963110",
+        "stats": {
+          "repoHanChars": 21655,
+          "revHanChars": 25445,
+          "equalChars": 16132,
+          "oneToOneSubstitutions": 5107,
+          "distinctPairs": 351,
+          "unalignedRepoChars": 416,
+          "unalignedRevChars": 4206
+        },
+        "topScriptPairs(repo>rev)": [
+          "宮>宫:278",
+          "鈴>铃:228",
+          "財>财:204",
+          "廟>庙:192",
+          "殺>杀:168",
+          "為>为:161",
+          "貴>贵:144",
+          "祿>禄:132",
+          "無>无:131",
+          "兇>凶:131",
+          "會>会:98",
+          "與>与:85"
+        ],
+        "nonScriptCandidates(repo>rev)": {
+          "日>月": {
+            "count": 1,
+            "context(repo | rev)": "生月月上起日日上起時逆 | 生月月上起日月上起时逆"
+          },
+          "於>于": {
+            "count": 6,
+            "context(repo | rev)": "化之機次看落於何宮如廉 | 化之机次看落于何宫如廉"
+          },
+          "後>后": {
+            "count": 35,
+            "context(repo | rev)": "生人不貴先大後小有始無 | 生人不贵先大后小有始无"
+          },
+          "著>着": {
+            "count": 1,
+            "context(repo | rev)": "合照管教富貴著霞裳文昌 | 合照管教富贵着霞裳文昌"
+          },
+          "地>天": {
+            "count": 4,
+            "context(repo | rev)": "可為偏房妓婢地空入命吉 | 可为偏房妓婢天空入命吉"
+          },
+          "夫>三": {
+            "count": 1,
+            "context(repo | rev)": "主有兄弟爭鬥夫妻宮紫微 | 主有兄弟争斗三妻妾紫微"
+          }
+        },
+        "reading": "W2 lacks about 4.2k revision characters, among them the 四化訣 verse at WS2 L76-82 that V1 already noted, and it carries iztro headings. 地空>天空 occurs 4 times: a TEXTUAL star-name difference (W2 reads 地空 where WS2 reads 天空). Any 地空/天空 citation from either copy needs human review first. 日>月 and 夫>三 sit next to unaligned spans; they are alignment artefacts, not confirmed substitutions. 後>后, 於>于 and 著>着 are script."
+      },
+      {
+        "id": "DC-IZQA-WS1",
+        "repoCopies": "docs/knowledge/research/knowledge-first-batch-9..12/qa-*-excerpt.txt (14 files)",
+        "revision": "紫微斗數全書/卷一 oldid 7913704 (諸星問答論)",
+        "perFile": [
+          {
+            "repo": "docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt",
+            "repoSha256": "d1ff5b49e6eb8730c2f4a5d52485ca05e0b6c1674b47ef3e59cfc738abf94efb",
+            "repoHanChars": 393,
+            "equalChars": 389,
+            "oneToOneSubstitutions": 4,
+            "pairs": [
+              "鹹>咸:1",
+              "兇>凶:1",
+              "製>制:1",
+              "吊>弔:1"
+            ],
+            "otherOps": []
+          },
+          {
+            "repo": "docs/knowledge/research/knowledge-first-batch-10/qa-dong-excerpt.txt",
+            "repoSha256": "79c0d0694cd73316e8b9b17fc97c2c2832a23816386b05b1d87d0bc42cf4dbca",
+            "repoHanChars": 225,
+            "equalChars": 220,
+            "oneToOneSubstitutions": 5,
+            "pairs": [
+              "兇>凶:2",
+              "雲>云:1",
+              "鬥>斗:1",
+              "誌>志:1"
+            ],
+            "otherOps": []
+          },
+          {
+            "repo": "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt",
+            "repoSha256": "f296cf3d4f1d0258b93fd173d4c303b33809157b5d4cf3a8a1bc31b07f65ddf2",
+            "repoHanChars": 774,
+            "equalChars": 771,
+            "oneToOneSubstitutions": 3,
+            "pairs": [
+              "克>剋:1",
+              "歷>曆:1",
+              "鉞>鉺:1"
+            ],
+            "otherOps": []
+          },
+          {
+            "repo": "docs/knowledge/research/knowledge-first-batch-10/qa-phu-excerpt.txt",
+            "repoSha256": "ab1809a869bc0f5b4e477a67a4e282add27a9f78cf2507e10df8d1acd2a47cbe",
+            "repoHanChars": 305,
+            "equalChars": 296,
+            "oneToOneSubstitutions": 9,
+            "pairs": [
+              "鬥>斗:4",
+              "製>制:1",
+              "秘>祕:1",
+              "雲>云:1",
+              "仆>僕:1",
+              "傾>頃:1"
+            ],
+            "otherOps": []
+          },
+          {
+            "repo": "docs/knowledge/research/knowledge-first-batch-11/qa-cu_mon-excerpt.txt",
+            "repoSha256": "4c503875b071325bc67685b88b38bc166796b03c5456542060d4b1bbb0c2716c",
+            "repoHanChars": 326,
+            "equalChars": 319,
+            "oneToOneSubstitutions": 7,
+            "pairs": [
+              "兇>凶:2",
+              "製>制:2",
+              "鬥>斗:1",
+              "仆>僕:1",
+              "裏>里:1"
+            ],
+            "otherOps": []
+          },
+          {
+            "repo": "docs/knowledge/research/knowledge-first-batch-11/qa-liem_trinh-excerpt.txt",
+            "repoSha256": "a1f7d6123d4f72973ca9d0974ff3370757d8319620c2d0fa2123473b48fbcf6f",
+            "repoHanChars": 249,
+            "equalChars": 245,
+            "oneToOneSubstitutions": 4,
+            "pairs": [
+              "鬥>斗:2",
+              "製>制:1",
+              "兇>凶:1"
+            ],
+            "otherOps": []
+          },
+          {
+            "repo": "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt",
+            "repoSha256": "cbfdd890129bf32c0ba913c44eae34a657824f0354efbf5774ca233589f7e52d",
+            "repoHanChars": 625,
+            "equalChars": 615,
+            "oneToOneSubstitutions": 10,
+            "pairs": [
+              "鬥>斗:2",
+              "兇>凶:2",
+              "製>制:2",
+              "仆>僕:2",
+              "雲>云:1",
+              "叠>迭:1"
+            ],
+            "otherOps": []
+          },
+          {
+            "repo": "docs/knowledge/research/knowledge-first-batch-11/qa-vu_khuc-excerpt.txt",
+            "repoSha256": "24208b1dd0e89e506a59d963979569def85c81e04b96c59ae98517ff52ead2f0",
+            "repoHanChars": 353,
+            "equalChars": 350,
+            "oneToOneSubstitutions": 3,
+            "pairs": [
+              "鬥>斗:1",
+              "兇>凶:1",
+              "製>制:1"
+            ],
+            "otherOps": []
+          },
+          {
+            "repo": "docs/knowledge/research/knowledge-first-batch-12/qa-pha_quan-excerpt.txt",
+            "repoSha256": "de853cc8621e137722d9368a027d36b0075cad5a2e0b990b06503619a66841d7",
+            "repoHanChars": 416,
+            "equalChars": 409,
+            "oneToOneSubstitutions": 7,
+            "pairs": [
+              "仆>僕:2",
+              "兇>凶:2",
+              "鬥>斗:1",
+              "製>制:1",
+              "贏>羸:1"
+            ],
+            "otherOps": []
+          },
+          {
+            "repo": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+            "repoSha256": "cba30372363c78feb47803cfb042e16906e0c492dc331e610c61ec6b18241ae6",
+            "repoHanChars": 544,
+            "equalChars": 527,
+            "oneToOneSubstitutions": 17,
+            "pairs": [
+              "鬥>斗:5",
+              "製>制:3",
+              "兇>凶:3",
+              "叠>迭:2",
+              "秘>祕:1",
+              "雲>云:1",
+              "沈>沉:1",
+              "誌>志:1"
+            ],
+            "otherOps": []
+          },
+          {
+            "repo": "docs/knowledge/research/knowledge-first-batch-12/qa-thien_tuong-excerpt.txt",
+            "repoSha256": "55a8b55dec7c4d3702dba7cc40a03a114a284e90e96bfb465f97d27384946abf",
+            "repoHanChars": 314,
+            "equalChars": 309,
+            "oneToOneSubstitutions": 5,
+            "pairs": [
+              "鬥>斗:2",
+              "誌>志:2",
+              "谷>穀:1"
+            ],
+            "otherOps": []
+          },
+          {
+            "repo": "docs/knowledge/research/knowledge-first-batch-9/qa-assistants-excerpt.txt",
+            "repoSha256": "e86b5411a65688e22d39d9a81d92a7427b081ba9f12899f3eb6c33f6d1247661",
+            "repoHanChars": 256,
+            "equalChars": 189,
+            "oneToOneSubstitutions": 67,
+            "pairs": [
+              "輔>辅:5",
+              "沖>冲:5",
+              "為>为:4",
+              "閑>闲:3",
+              "無>无:3",
+              "問>问:2",
+              "極>极:2",
+              "宮>宫:2",
+              "祿>禄:2",
+              "貴>贵:2",
+              "賢>贤:2",
+              "斷>断:2",
+              "雙>双:2",
+              "賤>贱:2",
+              "與>与:2",
+              "諸>诸:1",
+              "風>风:1",
+              "權>权:1",
+              "雖>虽:1",
+              "溫>温:1",
+              "曉>晓:1",
+              "贈>赠:1",
+              "財>财:1",
+              "誌>志:1",
+              "縱>纵:1",
+              "殺>杀:1",
+              "屬>属:1",
+              "見>见:1",
+              "須>须:1",
+              "論>论:1",
+              "貞>贞:1",
+              "並>并:1",
+              "惡>恶:1",
+              "鉗>钳:1",
+              "側>侧:1",
+              "門>门:1",
+              "決>决:1",
+              "兩>两:1",
+              "處>处:1",
+              "傷>伤:1",
+              "盜>盗:1",
+              "賊>贼:1"
+            ],
+            "otherOps": [
+              [
+                "insert",
+                "",
+                "答"
+              ],
+              [
+                "insert",
+                "",
+                "答"
+              ]
+            ]
+          },
+          {
+            "repo": "docs/knowledge/research/knowledge-first-batch-9/qa-pojun-excerpt.txt",
+            "repoSha256": "de853cc8621e137722d9368a027d36b0075cad5a2e0b990b06503619a66841d7",
+            "repoHanChars": 416,
+            "equalChars": 409,
+            "oneToOneSubstitutions": 7,
+            "pairs": [
+              "仆>僕:2",
+              "兇>凶:2",
+              "鬥>斗:1",
+              "製>制:1",
+              "贏>羸:1"
+            ],
+            "otherOps": []
+          },
+          {
+            "repo": "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt",
+            "repoSha256": "a527e1ee5669a11444a2ea11b3cf9f4e1913de3a8b961ab98d422195e6d03867",
+            "repoHanChars": 558,
+            "equalChars": 544,
+            "oneToOneSubstitutions": 11,
+            "pairs": [
+              "兇>凶:7",
+              "兇>吉:1",
+              "仆>僕:1",
+              "鹹>咸:1",
+              "製>制:1"
+            ],
+            "otherOps": [
+              [
+                "insert",
+                "",
+                "內"
+              ],
+              [
+                "insert",
+                "",
+                "太陰"
+              ],
+              [
+                "delete",
+                "太陰",
+                ""
+              ],
+              [
+                "insert",
+                "",
+                "男女"
+              ],
+              [
+                "delete",
+                "在",
+                ""
+              ],
+              [
+                "insert",
+                "",
+                "在"
+              ]
+            ]
+          }
+        ],
+        "textualDifferences": [
+          {
+            "repo": "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt",
+            "repoReads": "或諸兇合照",
+            "rev7913704Line": 222,
+            "revReads": "或諸吉合照",
+            "class": "MATERIAL_TEXT_DIFFERENCE",
+            "note": "Opposite polarity (兇 vs 吉). Not one of the 111 rows. Any Tử Vi Q&A citation resting on this clause from either copy needs human review."
+          },
+          {
+            "repo": "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt",
+            "repoReads": "魁鉞",
+            "rev7913704Line": 267,
+            "revReads": "魁鉺",
+            "class": "MATERIAL_TEXT_DIFFERENCE",
+            "note": "WS1 slip: 鉺 is not a star, and the iztro copy reads 鉞 (Thiên Việt)."
+          },
+          {
+            "repo": "docs/knowledge/research/knowledge-first-batch-10/qa-phu-excerpt.txt",
+            "repoReads": "萬傾",
+            "rev7913704Line": 301,
+            "revReads": "萬頃",
+            "class": "MATERIAL_TEXT_DIFFERENCE",
+            "note": "iztro slip 傾 for 頃; the meaning is unchanged once read as 頃."
+          },
+          {
+            "repo": "docs/knowledge/research/knowledge-first-batch-9/qa-pojun-excerpt.txt (= knowledge-first-batch-12/qa-pha_quan-excerpt.txt)",
+            "repoReads": "尪贏",
+            "rev7913704Line": 352,
+            "revReads": "尪羸",
+            "class": "MATERIAL_TEXT_DIFFERENCE",
+            "note": "iztro slip 贏 for 羸; the meaning is unchanged once read as 羸."
+          }
+        ],
+        "reading": "Every other pair is a script pair: 兇/凶, 製/制, 鬥>斗 over-conversion, 仆/僕, 雲/云, 誌/志, 叠/迭, 秘/祕, 沈/沉, 谷/穀, 鹹/咸, 克/剋, 歷/曆, 吊/弔, 裏/里. The rest is simplified residue in the assistants excerpt, because WS1 is simplified from L363 on. The insert/delete operations in qa-ziwei (內, 太陰, 男女, 在) are small ordering or omission differences inside the excerpt."
+      }
+    ]
+  },
+  "summary": {
+    "revisionsRequested": 4,
+    "revisionsFetched": 4,
+    "sha1MatchesMediaWiki": 4,
+    "byteIdenticalToScratch": 4,
+    "allCurrentAtCheck": true
+  }
+}
