@@ -1,0 +1,4628 @@
+{
+  "meta": {
+    "packet": "knowledge-wave-3-1/major-stars",
+    "agent": "A",
+    "checkpoint": "CP-A-final",
+    "contract": "docs/knowledge/research/knowledge-wave-3-1/integration/BASELINE_AND_CONTRACT.md",
+    "countingRule": "packetComparedCells are counted only inside this packet and are never added to the canonical comparedCellsIncludingDisputed (41).",
+    "comparisonResultVocabulary": {
+      "AGREE": "Witnesses from at least two families say the same thing under the same conditions.",
+      "CONDITIONAL": "Witnesses agree once their conditions are kept apart, or the outcome changes only because a profile grades a branch differently (brightnessDependent), or a wording variant does not reverse polarity.",
+      "CONFLICT": "At least one palace-specific text claim has opposite polarity between witnesses under a stated condition.",
+      "GENERIC_ONLY": "Only the governing passage is palace-specific; other evidence is generic or a group/method-level statement. Stop there.",
+      "NO_SOURCE": "No comparison witness found."
+    },
+    "evidenceLayers": {
+      "EXACT_QUOTE": "exact text of a Qing-family copy (W2, WS1, WS3, IZ3; one family)",
+      "AI_ONLY_W1": "Ming print NAJ 子060-0001, single-pass AI transcription; not human-verified",
+      "T1_QUOTED_VERSE": "T1 Phú giải quoting a classical verse; not an independent judgement",
+      "T1_AUTHORED": "T1 palace-section prose; separate Vietnamese profile",
+      "GENERIC": "group- or method-level statement"
+    },
+    "independence": "WS1/WS3/IZ3/W2 are one Qing family. W1 is a Ming edition of the same work (AI-only). T1 quoted verses depend on the 全書; only T1-authored palace prose is a separate profile. Repeated copies are not counted as independent witnesses.",
+    "inputsNote": "The Lead file under_compared_cells.txt contained 126 lines reading \"undefined:undefined\"; the 126 cells were re-derived from KNOWLEDGE_RECORD_INDEX.json cells[] (researchStatesObserved without COMPARED/CONFLICTING).",
+    "runtimeAuthorization": "NONE",
+    "publicRelease": "NO",
+    "expertVerified": false
+  },
+  "summary": {
+    "cellsInvestigated": 28,
+    "packetComparedCellsByResult": {
+      "AGREE": 4,
+      "CONDITIONAL": 13,
+      "CONFLICT": 10,
+      "GENERIC_ONLY": 1,
+      "NO_SOURCE": 0
+    }
+  },
+  "cells": [
+    {
+      "cellId": "menh:thai_duong",
+      "starId": "thai_duong",
+      "palaceFunctionId": "menh",
+      "recordId": "KRB25-MENH-THAI-DUONG",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:163-181 with no comparison",
+        "formations combo_05/06/07/10/30/38/55",
+        "brightness hard conflict 丑申 (wave-2 matrix)"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 164,
+        "locator": "W2:164",
+        "exactQuote": "廟旺終身富貴，陷地雖化權祿也兇，官祿亦不顯，先勤終懶",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 164,
+          "locator": "W2:164",
+          "exactQuote": "夜生陷日生廟旺",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT",
+          "note": "day/night birth is a second brightness condition in the same prose"
+        },
+        {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 167,
+          "locator": "W2:167",
+          "exactQuote": "寅宮旺申宮得地與巨門同度，丁己甲庚生人財官格。",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT",
+          "note": "Qing W2 branch line: 申 = 得地, not 陷"
+        },
+        {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 174,
+          "locator": "W2:174",
+          "exactQuote": "失陷太陽居反背，化忌逢之多蹇昧",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "line": 109,
+          "locator": "W1 D:109 (冊2 f49R c3, AI)",
+          "exactQuote": "(廟)卯午 (旺)寅辰巳 (陷)戌亥子丑",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "VARIANT",
+          "note": "Ming 卷五 grade row: 陷 = 戌亥子丑"
+        },
+        {
+          "witness": "WS3",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷三.txt (Wikisource Qing 卷三)",
+          "line": 375,
+          "locator": "WS3:375",
+          "exactQuote": "太阳 庙卯 旺寅辰巳午 陷子",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "VARIANT",
+          "note": "Qing 卷三 grade row: 陷 = 子 only"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "line": 114,
+          "locator": "W1 D:114 (冊2 f49R c8, AI)",
+          "exactQuote": "日落未申在命位為人先勤後懶",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "AGREE"
+        },
+        {
+          "witness": "WS3",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷三.txt (Wikisource Qing 卷三)",
+          "line": 379,
+          "locator": "WS3:379",
+          "exactQuote": "日落未申在命位为人先勤后懒",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "same family as W2"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 2467,
+          "locator": "T1:2467",
+          "exactQuote": "Nhật tại Mùi, Thân, Mệnh vị, vi nhân tiên cần hậu lấn",
+          "evidenceLayer": "T1_QUOTED_VERSE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.70 Phú giải: a quotation of the same verse, not an independent judgement"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 2463,
+          "locator": "T1:2463",
+          "exactQuote": "Thái Dương cư Tý, Bính, Đinh phú qúy trung lương",
+          "evidenceLayer": "T1_QUOTED_VERSE",
+          "aiOnly": false,
+          "relationToGoverning": "VARIANT",
+          "note": "T1 p.70 attaches the 太陰居子 verse to Thái Dương as well (T1 L2865 has it under Thái Âm)"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "line": 121,
+          "locator": "W1 D:121 (冊2 f49L c3, AI)",
+          "exactQuote": "太陰居子丙丁富貴忠良",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "CONTEXT",
+          "note": "Ming: the verse belongs to 太陰"
+        },
+        {
+          "witness": "WS3",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷三.txt (Wikisource Qing 卷三)",
+          "line": 386,
+          "locator": "WS3:386",
+          "exactQuote": "太阴居子丙丁富贵忠良",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT",
+          "note": "Qing: the verse belongs to 太陰"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:164 rates 廟旺 as lifelong 富貴 and 陷地 as 兇 even with 化權祿; the same line also keys brightness to day/night birth (夜生陷日生廟旺).",
+          "The 日落未申 verse (先勤後懶) is in Ming 卷五 (AI, D:114), Qing 卷三 (WS3:379) and T1 p.70 (quoted)."
+        ],
+        "AI_INTERPRETATION": [
+          "Which branches count as 陷 is profile-dependent: W2 branch lines give 子/亥/戌/丑 as 陷 (W2:165,168,169,170), WS3:375 gives only 子, Ming 卷五 (AI) gives 戌亥子丑, T1 hãm = 申酉戌亥子. At 申 the 全書 reads 得地 + 財官格 (W2:167) while T1 grades hãm, so the W2:164 adverse clause reaches 申 only under T1 grades.",
+          "T1 L2463 applies 太陰居子丙丁 to Thái Dương; no 全書 witness read does. Researcher inference: a T1 transfer, not a second source for a Thái Dương rule."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "branch grade (profile table) AND day/night birth (W2:164); W2 table lines 165-170",
+        "coLocatedMajors": "巨門 at 寅/申 (W2:167); 太陰 at 丑/未 (W2:170); 天梁 at 卯/酉",
+        "supportingModifiers": "左右昌曲魁鉞太陰祿存 守照官祿 (W2:164); 權祿, 魁昌左右 (W2:172)",
+        "adverseCombinations": "羊陀沖破 + 陷 (W2:164); 化忌 + 反背 (W2:174)",
+        "tamPhuongTuChinh": "守照 relation scope not defined (W2:164)",
+        "xungChieu": "not stated for Mệnh in W2; 反背 pairs are a combo_30 matter",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [
+        "W2:164 出外離祖可吉 (陷 branch softened)",
+        "stem exceptions W2:165-170 (e.g. 卯 六庚 第一廟所)"
+      ],
+      "schoolProfile": {
+        "ming": "卷五 table 陷 戌亥子丑 (AI); 日落未申 verse",
+        "qing": "W2 lines 165-170 / WS3:375 陷子",
+        "t1": "hãm 申酉戌亥子; verse quoted p.70; 太陰居子 verse transferred",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [
+        "申: Qing 得地 財官格 (W2:167) vs T1 hãm (wave-2 BRIGHTNESS_SOURCE_MATRIX 太陽 hard 丑申)",
+        "T1 L2463 attribution vs Ming D:121 / WS3:386"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 68,
+        "exactQuote": "cương trực, nhân ái, có tính tự trọng cao, bộc trực",
+        "result": "LEGACY_FLATTENS_CONDITIONS",
+        "note": "nhân ái loosely matches W2:164 心慈…好濟施; no 陷/反背 branch and no day/night condition",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "CONDITIONAL",
+      "brightnessDependent": true,
+      "formationRefs": [
+        "combo_05",
+        "combo_06",
+        "combo_07",
+        "combo_10",
+        "combo_30",
+        "combo_38",
+        "combo_55"
+      ],
+      "humanReviewRefs": [
+        "HW31-A-07"
+      ],
+      "specIds": [
+        "CIS-A-06"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": true,
+        "ENGINEERING_READY": false,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "whether T1 p.70 image shows the L2463 heading as printed (HW31-A-07)",
+        "Ming 卷五 grade row is AI-only"
+      ]
+    },
+    {
+      "cellId": "menh:thai_am",
+      "starId": "thai_am",
+      "palaceFunctionId": "menh",
+      "recordId": "KRB25-MENH-THAI-AM",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:253-270 with no comparison",
+        "formations combo_05/06/09/61",
+        "brightness hard conflict 寅未"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 255,
+        "locator": "W2:255",
+        "exactQuote": "子丑寅宮入廟，丁戊生人財官格。",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 254,
+          "locator": "W2:254",
+          "exactQuote": "陷地化吉科權祿，反以兇論，出外離祖則吉",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT"
+        },
+        {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 262,
+          "locator": "W2:262",
+          "exactQuote": "寅上機昌曲月逢，縱然吉拱不豐隆",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "the W2 verse treats 太陰 at 寅 as weak although W2:255 calls 寅 入廟"
+        },
+        {
+          "witness": "WS3",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷三.txt (Wikisource Qing 卷三)",
+          "line": 384,
+          "locator": "WS3:384",
+          "exactQuote": "太阴 庙亥子丑 旺寅酉戌 陷卯辰巳",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "VARIANT",
+          "note": "Qing 卷三: 寅 旺"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "line": 120,
+          "locator": "W1 D:120 (冊2 f49L c2, AI)",
+          "exactQuote": "(廟)亥子丑 (旺)酉戌 (陷)午寅辰巳卯",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "VARIANT",
+          "note": "Ming 卷五: 寅 陷"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "line": 125,
+          "locator": "W1 D:125 (冊2 f49L c7, AI)",
+          "exactQuote": "月朗天門於亥地登雲職掌大權",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "AGREE"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 2854,
+          "locator": "T1:2854",
+          "exactQuote": "Nguyệt lãng Thiên môn ư Hợi địa đăng vân chấp chưởng đại quyền",
+          "evidenceLayer": "T1_QUOTED_VERSE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.80"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "line": 121,
+          "locator": "W1 D:121 (冊2 f49L c3, AI)",
+          "exactQuote": "太陰居子丙丁富貴忠良",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "AGREE"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 2865,
+          "locator": "T1:2865",
+          "exactQuote": "Thái Âm cư Tý, Bính, Đinh phú qúy trung lương",
+          "evidenceLayer": "T1_QUOTED_VERSE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.80"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:255 lists 子丑寅 as 入廟; W2:256 lists 卯辰巳 as 陷地; W2:254 says 陷地 even with 化吉 科權祿 is read as 兇.",
+          "月朗天門 (亥) and 太陰居子 丙丁 appear in Ming 卷五 (AI), the Qing family and T1 (quoted)."
+        ],
+        "AI_INTERPRETATION": [
+          "寅 is graded four ways: W2:255 入廟, WS3:384 旺, Ming 卷五 陷 (AI), T1 hãm. W2:262 (寅上機…月逢 不豐隆) is closer to the 陷 reading than its own line 255. Researcher inference: the W2:255 寅 entry is internally doubtful; no edition judgement is made here.",
+          "太陰 at 寅 is always with 天機 (derivation in SELF_CRITIQUE.md §3), so W2:262 is a 機陰同宮 clause."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "branch grade per profile (寅 disputed four ways)",
+        "coLocatedMajors": "天機 at 寅/申 (structural); 太陽 at 丑/未; 天同 at 子/午",
+        "supportingModifiers": "化權 (W2:261); 三方吉拱 (W2:265, 女命)",
+        "adverseCombinations": "羊陀火鈴 (W2:254); 陷地 + 陀火 (W2:263)",
+        "tamPhuongTuChinh": "三方 惡殺侵 (W2:266)",
+        "xungChieu": "not stated",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [
+        "陷地 出外離祖則吉 (W2:254)",
+        "stem exceptions W2:254-258"
+      ],
+      "schoolProfile": {
+        "ming": "卷五 陷 午寅辰巳卯 (AI)",
+        "qing": "W2 子丑寅 入廟; WS3 寅 旺",
+        "t1": "hãm 寅卯辰巳午",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [
+        "寅 grade four ways",
+        "W2:255 vs W2:262 inside one witness"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 91,
+        "exactQuote": "tính nhu hòa, lịch thiệp, yêu cái đẹp, lãng mạn, thiên về cảm xúc",
+        "result": "LEGACY_FLATTENS_CONDITIONS",
+        "note": "nhu hòa ≈ W2:254 心性溫和; no 陷 branch",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "CONDITIONAL",
+      "brightnessDependent": true,
+      "formationRefs": [
+        "combo_05",
+        "combo_06",
+        "combo_09",
+        "combo_61"
+      ],
+      "humanReviewRefs": [
+        "HW31-A-11"
+      ],
+      "specIds": [
+        "CIS-A-07"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": true,
+        "ENGINEERING_READY": false,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "the printed 寅 grade in each edition (brightness is Agent B scope)"
+      ]
+    },
+    {
+      "cellId": "menh:vu_khuc",
+      "starId": "vu_khuc",
+      "palaceFunctionId": "menh",
+      "recordId": "KRB25-MENH-VU-KHUC",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:182-199 with no comparison",
+        "formations combo_12/21/42",
+        "a 陷地 clause with no 全書 referent"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 183,
+        "locator": "W2:183",
+        "exactQuote": "陷地巧藝之人及僧道",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 187,
+          "locator": "W2:187",
+          "exactQuote": "巳亥宮和平，與破軍同度",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT",
+          "note": "the W2 branch lines grade no branch 陷"
+        },
+        {
+          "witness": "WS3",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷三.txt (Wikisource Qing 卷三)",
+          "line": 437,
+          "locator": "WS3:437",
+          "exactQuote": "武曲 庙辰戌丑未 旺子午 平巳亥 无失陷",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT",
+          "note": "Qing 卷三 states 无失陷"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "line": 182,
+          "locator": "W1 D:182 (冊2 f52L c10, AI)",
+          "exactQuote": "(平)巳亥 (無失陷)",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "AGREE",
+          "note": "Ming 卷五 also 無失陷"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 2311,
+          "locator": "T1:2311",
+          "exactQuote": "Vũ, Phá, Tý, Hợi, tham lận bất lương",
+          "evidenceLayer": "T1_QUOTED_VERSE",
+          "aiOnly": false,
+          "relationToGoverning": "VARIANT",
+          "note": "T1 p.66 heading reads Tý; the explanation on L2312 reads Tỵ, Hợi"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 2312,
+          "locator": "T1:2312",
+          "exactQuote": "Cung Mệnh an tại Tỵ, Hợi có Vũ, Phá tọa thủ đồng cung",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "line": 26,
+          "locator": "W1 E:26 (冊2 f53L c3, AI)",
+          "exactQuote": "武曲之星為寡宿",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "CONTEXT"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:183 gives a 陷地 branch (巧藝, 僧道; worse with 廉貞破軍羊忌空劫).",
+          "WS3:437 and Ming 卷五 (AI) both say 武曲 has no 失陷 branch; the W2 branch lines (184-189) grade none 陷."
+        ],
+        "AI_INTERPRETATION": [
+          "Under any 全書 table the W2:183 陷地 clause has no branch to apply to. Under T1 (hãm 巳亥, i.e. 武破 同宮) it applies at 巳亥. The clause therefore exists only in a mixed profile. Researcher inference.",
+          "T1 L2311 \"Tý\" is probably a slip for \"Tỵ\" (L2312); to be checked on the page image."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "陷 has no 全書 referent; T1 hãm 巳亥",
+        "coLocatedMajors": "天府 子午, 七殺 卯酉, 天相 寅申, 破軍 巳亥, 貪狼 丑未 (W2:184-189)",
+        "supportingModifiers": "昌曲 入廟 同行 (W2:183); 府相梁月祿馬 會 (W2:183)",
+        "adverseCombinations": "廉貞破軍羊忌空劫 沖破 (W2:183)",
+        "tamPhuongTuChinh": "會 scope unspecified",
+        "xungChieu": "沖破 = clash, scope unspecified",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [
+        "甲己生人福厚 (W2:183)",
+        "stem lines W2:184-189"
+      ],
+      "schoolProfile": {
+        "ming": "無失陷 (AI)",
+        "qing": "无失陷 (WS3:437); W2 grades 巳亥 和平",
+        "t1": "hãm 巳亥",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [
+        "the existence of a 陷 branch is itself profile-dependent"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 105,
+        "exactQuote": "cương nghị, quả quyết, có đầu óc kinh doanh nhưng đôi khi cô độc",
+        "result": "LEGACY_GENERIC_SUPPORTED",
+        "note": "matches W2:183 性剛果決 and the 寡宿 line (E:26 AI / Qing 卷三), generic only",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "CONDITIONAL",
+      "brightnessDependent": true,
+      "formationRefs": [
+        "combo_12",
+        "combo_21",
+        "combo_42"
+      ],
+      "humanReviewRefs": [
+        "HW31-A-07",
+        "HW31-A-10"
+      ],
+      "specIds": [
+        "CIS-A-03"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": true,
+        "ENGINEERING_READY": true,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "profile-mixing policy (HW31-A-10)"
+      ]
+    },
+    {
+      "cellId": "menh:liem_trinh",
+      "starId": "liem_trinh",
+      "palaceFunctionId": "menh",
+      "recordId": "KRB25-MENH-LIEM-TRINH",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:218-235",
+        "formations combo_20 (SOURCE_VARIANT), combo_48, combo_50"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 219,
+        "locator": "W2:219",
+        "exactQuote": "巳亥陷宮棄祖孤單，巧藝僧道軍旅之流",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "line": 53,
+          "locator": "W1 E:53 (冊2 f54L c7, AI)",
+          "exactQuote": "廉貞申未宮無殺富貴聲揚播遠名",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "AGREE",
+          "note": "note: 雄宿朝元格加殺平常"
+        },
+        {
+          "witness": "WS3",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷三.txt (Wikisource Qing 卷三)",
+          "line": 476,
+          "locator": "WS3:476",
+          "exactQuote": "廉贞申未宫无杀富贵声扬播远名",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 2088,
+          "locator": "T1:2088",
+          "exactQuote": "Liêm Trinh Thân, Mùi cung vô Sát, phú qúy thanh dương phiêu viên danh.",
+          "evidenceLayer": "T1_QUOTED_VERSE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.61"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "line": 54,
+          "locator": "W1 E:54 (冊2 f54L c8, AI)",
+          "exactQuote": "廉貞卯酉宮加殺公胥無[向/面]官人",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "AGREE"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 2098,
+          "locator": "T1:2098",
+          "exactQuote": "Liêm Trinh Mão Dậu gia Sát công tư vô diện quan nhân.",
+          "evidenceLayer": "T1_QUOTED_VERSE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.61"
+        },
+        {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 228,
+          "locator": "W2:228",
+          "exactQuote": "廉貞坐命落閑宮，貪破羊火忌相逢",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "申未 無殺 → 富貴 (Ming AI, Qing, T1 quoted). 卯酉 加殺 → 公胥 (same three). W2:219 makes 巳亥 the 陷 branch."
+        ],
+        "AI_INTERPRETATION": [
+          "Witnesses agree once the branch and 殺 conditions are kept. The 殺 operand (七殺, the 四殺 class, or 殺星 generally) is not glossed in these lines (HW31-A-08). T1 grades 卯酉 hãm where the 全書 grades 平和; this is not a hard polarity conflict under the wave-2 rule."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "巳亥 陷 (all); 卯酉 平和 (全書) vs hãm (T1)",
+        "coLocatedMajors": "天相 子午, 破軍 卯酉, 天府 辰戌, 七殺 丑未, 貪狼 巳亥 (W2:220-225)",
+        "supportingModifiers": "府相左右科權祿存 (W2:219)",
+        "adverseCombinations": "殺 (E:53, E:54); 貪破羊火忌 (W2:228)",
+        "tamPhuongTuChinh": "三合吉拱 for 女命 (W2:219)",
+        "xungChieu": "沖破 (W2:219)",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [
+        "W2:219 此星最喜天相同宮能化其惡",
+        "stem lines W2:219-225"
+      ],
+      "schoolProfile": {
+        "ming": "E:53/E:54 (AI)",
+        "qing": "WS3:476; W2:219",
+        "t1": "p.61 quotes both verses",
+        "modern": "combo_20 modern 寅申 + 貪 opposite (wave-3 FORMATION_ADJUDICATION combo_20)"
+      },
+      "conflictingEvidence": [
+        "combo_20 branch identity 申未 vs modern 寅申 (wave 3, not repeated)"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 144,
+        "exactQuote": "Liêm Trinh là Đào Hoa Tinh, Tù Tinh.",
+        "result": "LEGACY_PARTLY_SUPPORTED",
+        "note": "W2:219 化次桃花殺、囚星; the rest (lãng mạn ngầm…) has no witness",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "AGREE",
+      "brightnessDependent": false,
+      "formationRefs": [
+        "combo_20",
+        "combo_48",
+        "combo_50"
+      ],
+      "humanReviewRefs": [
+        "HW31-A-08"
+      ],
+      "specIds": [
+        "CIS-A-08"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": true,
+        "ENGINEERING_READY": false,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "殺 operand identity"
+      ]
+    },
+    {
+      "cellId": "menh:tham_lang",
+      "starId": "tham_lang",
+      "palaceFunctionId": "menh",
+      "recordId": "KRB35-MENH-THAM-LANG",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:271-290",
+        "formations combo_04/12/13/14/28/29",
+        "brightness hard conflict 子卯午"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 273,
+        "locator": "W2:273",
+        "exactQuote": "子午宮旺地，丁己生人福厚",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "line": 32,
+          "locator": "W1 E:32 (冊2 f53L c9, AI)",
+          "exactQuote": "貪狼子午卯酉鼠竊狗偷之輩終身不能有為",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "AGREE"
+        },
+        {
+          "witness": "WS3",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷三.txt (Wikisource Qing 卷三)",
+          "line": 458,
+          "locator": "WS3:458",
+          "exactQuote": "贪狠子午卯酉鼠窃狗偷之辈终身不能有为",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE"
+        },
+        {
+          "witness": "WS1",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷一.txt (Wikisource Qing 卷一)",
+          "line": 50,
+          "locator": "WS1:50",
+          "exactQuote": "貪會旺宮，終身鼠竊。",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "太微賦: the adverse reading is tied to 旺宮 explicitly"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "line": 223,
+          "locator": "W1 G:223 (冊1 f7R c2, AI)",
+          "exactQuote": "貪會旺宮終",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "AGREE",
+          "note": "Ming 太微賦 (AI)"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 2954,
+          "locator": "T1:2954",
+          "exactQuote": "Tham Lang, Tý, Ngọ, Mão, Dậu, thử thiết cầu thân",
+          "evidenceLayer": "T1_QUOTED_VERSE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.82"
+        },
+        {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 285,
+          "locator": "W2:285",
+          "exactQuote": "貪狼陷地女非祥",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "line": 28,
+          "locator": "W1 E:28 (冊2 f53L c5, AI)",
+          "exactQuote": "（旺）子午　（陷）巳亥",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "CONTEXT",
+          "note": "Ming 卷五 grade row"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "The 子午卯酉 鼠竊 verse is in Ming 卷五 (AI), Qing 卷三 and T1 (quoted). 太微賦 ties 鼠竊 to 旺宮 (WS1:50; Ming AI G:223).",
+          "The 全書 grades 子午 旺 and 陷 = 巳亥 only (W2:273, 276; WS3:453; E:28 AI)."
+        ],
+        "AI_INTERPRETATION": [
+          "In the 全書 the adverse 子午卯酉 reading is a branch clause, not a brightness consequence: it applies at 旺 branches. T1 folds it into brightness (hãm 子午卯酉巳亥), so under T1 every 陷-keyed clause (e.g. W2:285 女命) also reaches 子午卯酉. Researcher inference."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "全書 陷 巳亥; T1 hãm 子午卯酉巳亥",
+        "coLocatedMajors": "紫微 卯酉, 廉貞 巳亥, 武曲 丑未 (W2:274-278)",
+        "supportingModifiers": "火星 拱會 (W2:280); 左右, 科權祿 (W2:282)",
+        "adverseCombinations": "擎羊, 陀殺 (W2:281); 陷地 加羊陀化忌 (W2:272)",
+        "tamPhuongTuChinh": "拱會 scope unspecified",
+        "xungChieu": "not stated",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [
+        "四墓 廟旺 (W2:280, 282)",
+        "note to E:32: 申子辰人命坐子… (birth-year triad gating, Ming AI = WS3:458)"
+      ],
+      "schoolProfile": {
+        "ming": "branch verse + 旺子午",
+        "qing": "same",
+        "t1": "hãm 子午卯酉巳亥 + verse",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [
+        "子午 grade: 全書 旺 vs T1 hãm (hard conflict branches 子卯午)"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 157,
+        "exactQuote": "Tham Lang là Đại Đào Hoa, chủ về vật dục, tửu sắc",
+        "result": "LEGACY_GENERIC_SUPPORTED",
+        "note": "W2:272 化桃花殺…好賭博花酒; no branch split",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "CONDITIONAL",
+      "brightnessDependent": true,
+      "formationRefs": [
+        "combo_04",
+        "combo_12",
+        "combo_13",
+        "combo_14",
+        "combo_28",
+        "combo_29"
+      ],
+      "humanReviewRefs": [],
+      "specIds": [
+        "CIS-A-04"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": false,
+        "ENGINEERING_READY": true,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "birth-year triad gating in the E:32 note is not modelled"
+      ]
+    },
+    {
+      "cellId": "menh:cu_mon",
+      "starId": "cu_mon",
+      "palaceFunctionId": "menh",
+      "recordId": "KRB35-MENH-CU-MON",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:291-310",
+        "formations combo_07/15/27/49/60",
+        "brightness hard conflict 丑巳"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 292,
+        "locator": "W2:292",
+        "exactQuote": "身命居子午宮為石中隱玉格，更會科權祿，終身福厚",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "line": 77,
+          "locator": "W1 E:77 (冊2 f55L c7, AI)",
+          "exactQuote": "巨門子午科權祿石中隱玉福興隆",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "AGREE"
+        },
+        {
+          "witness": "WS3",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷三.txt (Wikisource Qing 卷三)",
+          "line": 495,
+          "locator": "WS3:495",
+          "exactQuote": "巨门子午科权禄石中隐玉福兴隆",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 3277,
+          "locator": "T1:3277",
+          "exactQuote": "Cự Môn Tý, Ngọ, Khoa, Quyền Lộc, thạch trung cẩn ngọc, phúc hưng long",
+          "evidenceLayer": "T1_QUOTED_VERSE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.90"
+        },
+        {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 298,
+          "locator": "W2:298",
+          "exactQuote": "辰戌宮和平，癸辛生人主貴，丁生人困。",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT"
+        },
+        {
+          "witness": "WS3",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷三.txt (Wikisource Qing 卷三)",
+          "line": 490,
+          "locator": "WS3:490",
+          "exactQuote": "巨门 庙寅申卯酉 旺子午巳亥 陷辰戌",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "VARIANT",
+          "note": "Qing 卷三: 辰戌 陷 (W2 says 和平)"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "line": 72,
+          "locator": "W1 E:72 (冊2 f55L c2, AI)",
+          "exactQuote": "（平）辰巳未戌",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "VARIANT",
+          "note": "Ming 卷五: 辰戌 and 巳 平"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 3173,
+          "locator": "T1:3173",
+          "exactQuote": "Cự, Môn, Thìn, Tuất vi hãm địa, Tân nhân hóa cát, lộc tranh vinh",
+          "evidenceLayer": "T1_QUOTED_VERSE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.87: same 辛 exception"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "line": 90,
+          "locator": "W1 E:90 (冊2 f56R c8, AI)",
+          "exactQuote": "巨門四殺陷而凶",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "AGREE"
+        },
+        {
+          "witness": "WS3",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷三.txt (Wikisource Qing 卷三)",
+          "line": 506,
+          "locator": "WS3:506",
+          "exactQuote": "巨门四杀陷而凶",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "石中隱玉: 巨門 at 子午 + 科權祿 (W2:292; Ming AI E:77; WS3:495; T1 p.90).",
+          "辰戌: favourable for 癸辛 (W2:298) / 辛 (T1 p.87) regardless of the grade label."
+        ],
+        "AI_INTERPRETATION": [
+          "辰戌 is 和平 (W2), 陷 (WS3), 平 (Ming AI) and hãm (T1); the 辛 exception survives in every profile, so it should be keyed on branch + stem, not on brightness. 巳 is 旺 (W2:297, WS3), 平 (Ming AI) and hãm (T1)."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "辰戌 and 巳 disputed",
+        "coLocatedMajors": "天機 卯酉, 太陽 寅申, 天同 丑未 (W2:295-299)",
+        "supportingModifiers": "科權祿 會 (W2:292); 左右祿存 (W2:292)",
+        "adverseCombinations": "羊陀火鈴化忌 (W2:292); 四殺 = 羊陀火鈴 (wave-3 PROFILE_COMPATIBILITY knob 25)",
+        "tamPhuongTuChinh": "三合化吉 (W2:301)",
+        "xungChieu": "not stated",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [
+        "六甲 at 卯 with 擎羊 破局 (W2:292)",
+        "丙戊 at 子午 孤寡夭折 (W2:292)"
+      ],
+      "schoolProfile": {
+        "ming": "E:72/E:77/E:90 (AI)",
+        "qing": "W2 + WS3 (they differ at 辰戌)",
+        "t1": "p.87, p.90 quoted; hãm 辰戌丑未巳",
+        "modern": "combo_15 formulaV1 grade rule (wave-3 C-A7)"
+      },
+      "conflictingEvidence": [
+        "辰戌 grade W2 和平 vs WS3 陷 (same family)",
+        "巳 grade"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 169,
+        "exactQuote": "Cự Môn là Ám Tinh, chủ thị phi miệng tiếng nhưng lại có tài ăn nói",
+        "result": "LEGACY_GENERIC_SUPPORTED",
+        "note": "W2:292 化暗，主是非; tài ăn nói has no 全書 witness here",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "CONDITIONAL",
+      "brightnessDependent": true,
+      "formationRefs": [
+        "combo_07",
+        "combo_15",
+        "combo_27",
+        "combo_49",
+        "combo_60"
+      ],
+      "humanReviewRefs": [],
+      "specIds": [
+        "CIS-A-05"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": false,
+        "ENGINEERING_READY": true,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "会 scope for 科權祿"
+      ]
+    },
+    {
+      "cellId": "menh:thien_tuong",
+      "starId": "thien_tuong",
+      "palaceFunctionId": "menh",
+      "recordId": "KRB35-MENH-THIEN-TUONG",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:311-330",
+        "formations combo_22/48/54 (夾 vs 來 variant)"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 312,
+        "locator": "W2:312",
+        "exactQuote": "紫府左右昌曲日月嘉會，財官雙美，位至三公。",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 312,
+          "locator": "W2:312",
+          "exactQuote": "天相又能化廉貞之惡",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "line": 64,
+          "locator": "W1 D:64 (冊2 f47R c6, AI)",
+          "exactQuote": "天相廉貞擎羊夾多招刑杖難逃",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "VARIANT",
+          "note": "Ming: 夾 (flank)"
+        },
+        {
+          "witness": "WS3",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷三.txt (Wikisource Qing 卷三)",
+          "line": 337,
+          "locator": "WS3:337",
+          "exactQuote": "天相廉贞擎羊来多招刑杖难逃",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "VARIANT",
+          "note": "Qing: 来 (meet)"
+        },
+        {
+          "witness": "WS1",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷一.txt (Wikisource Qing 卷一)",
+          "line": 321,
+          "locator": "WS1:321",
+          "exactQuote": "見人難，有惻隱之心",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT",
+          "note": "諸星問答 (same family as W2)"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:312: 紫府左右昌曲日月 嘉會 → 財官雙美; 武破羊陀 同行 → 巧藝; 天相 化廉貞之惡.",
+          "The adverse 廉貞+擎羊 verse reads 夾 in Ming 卷五 (AI) and 来 in Qing 卷三."
+        ],
+        "AI_INTERPRETATION": [
+          "夾 makes it a flank formation (combo_48 reading b); 来 makes it a meeting. The predicate differs, so the two editions cannot share one rule (HW31-A-03)."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "no hard conflict (wave-2)",
+        "coLocatedMajors": "廉貞 子午, 紫微 辰戌, 武曲 寅申 (W2:314-318)",
+        "supportingModifiers": "紫府左右昌曲日月 嘉會 (W2:312)",
+        "adverseCombinations": "武破羊陀 同行; + 火鈴巨機 傷刑 (W2:312); 廉貞擎羊 夾/来",
+        "tamPhuongTuChinh": "三合相逢 (W2:321)",
+        "xungChieu": "not stated",
+        "giap": "Ming 夾 (AI)"
+      },
+      "exceptionsAndPhaCach": [
+        "化廉貞之惡 (W2:312) is generic, not a Mệnh-branch rule"
+      ],
+      "schoolProfile": {
+        "ming": "夾 (AI)",
+        "qing": "来",
+        "t1": "not compared for this verse",
+        "modern": "combo_48 modern same-palace reading (wave 3)"
+      },
+      "conflictingEvidence": [
+        "夾 vs 来"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 181,
+        "exactQuote": "Tính tình nhân từ, trắc ẩn, hào hiệp, thích làm việc thiện",
+        "result": "LEGACY_GENERIC_SUPPORTED",
+        "note": "WS1:321 惻隱之心 (Q&A, same family)",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "CONDITIONAL",
+      "brightnessDependent": false,
+      "formationRefs": [
+        "combo_22",
+        "combo_48",
+        "combo_54"
+      ],
+      "humanReviewRefs": [
+        "HW31-A-03"
+      ],
+      "specIds": [
+        "CIS-A-10"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": true,
+        "ENGINEERING_READY": false,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "the printed character at D:64 (HW31-A-03)"
+      ]
+    },
+    {
+      "cellId": "menh:that_sat",
+      "starId": "that_sat",
+      "palaceFunctionId": "menh",
+      "recordId": "KRB35-MENH-THAT-SAT",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:348-365",
+        "formation combo_11",
+        "brightness hard conflict 卯辰酉戌"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 358,
+        "locator": "W2:358",
+        "exactQuote": "殺居陷地不堪言，兇禍猶如伴虎眠",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "WS3",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷三.txt (Wikisource Qing 卷三)",
+          "line": 511,
+          "locator": "WS3:511",
+          "exactQuote": "七杀 庙辰戌丑未寅申 旺子午卯酉 平巳亥 无陷",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT",
+          "note": "Qing 卷三: 无陷"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "line": 97,
+          "locator": "W1 E:97 (冊2 f56L c3, AI)",
+          "exactQuote": "（平）巳亥　（無）（陷）",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "CONTEXT",
+          "note": "Ming 卷五: 無陷"
+        },
+        {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 352,
+          "locator": "W2:352",
+          "exactQuote": "辰戌宮入廟，加吉星財官格。",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "W2 grades 辰戌 入廟; T1 grades them hãm"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 3492,
+          "locator": "T1:3492",
+          "exactQuote": "Sát hãm địa là người hung bạo gian quyệt",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "T1 p.95; T1 hãm = 卯酉辰戌"
+        },
+        {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 357,
+          "locator": "W2:357",
+          "exactQuote": "七殺寅申子午宮，四夷拱手服英雄",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "line": 98,
+          "locator": "W1 E:98 (冊2 f56L c4, AI)",
+          "exactQuote": "七殺寅申子午一生爵祿榮昌",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "AGREE",
+          "note": "note 為七殺朝斗格"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 3530,
+          "locator": "T1:3530",
+          "exactQuote": "Thất Sát Dần, Thân, Tý, Ngọ nhất sinh tước lộc, vinh xương",
+          "evidenceLayer": "T1_QUOTED_VERSE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.96"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:358 has an adverse 陷地 verse. Every 全書 grade list read gives 七殺 no 陷 (W2:350-355; WS3:511 无陷; Ming 卷五 AI 無陷).",
+          "T1 grades 卯酉辰戌 hãm and describes Sát hãm địa as adverse (p.95)."
+        ],
+        "AI_INTERPRETATION": [
+          "In the 全書 profile W2:358 has no referent and is inert; under T1 grades it fires at 卯酉辰戌. At 辰戌 the result flips: W2:352 入廟 加吉星 財官格 vs T1 hãm (adverse). This is a branch-scoped profile split, not a text disagreement about 陷."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "全書 no 陷; T1 hãm 卯酉辰戌",
+        "coLocatedMajors": "武曲 卯酉, 廉貞 丑未, 紫微 巳亥 (W2:350-355)",
+        "supportingModifiers": "魁鉞左右文昌 會; 科祿 (W2:357)",
+        "adverseCombinations": "殺強無製伏 (W2:358); 巨宿羊陀 照沖 at 閑宮 (W2:359)",
+        "tamPhuongTuChinh": "會 scope unspecified",
+        "xungChieu": "照沖 (W2:359)",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [
+        "遇帝為權 / 紫微 (W2:349)",
+        "閑宮 ≠ 陷 (record KRB35 uncertainty)"
+      ],
+      "schoolProfile": {
+        "ming": "無陷 (AI)",
+        "qing": "無陷",
+        "t1": "hãm 卯酉辰戌",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [
+        "辰戌: 入廟 財官格 (W2:352) vs hãm (T1)"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 205,
+        "exactQuote": "Thất Sát là Tướng Tinh, chủ uy quyền.",
+        "result": "LEGACY_GENERIC_SUPPORTED",
+        "note": "W2:349 南鬥將星; no branch split",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "CONDITIONAL",
+      "brightnessDependent": true,
+      "formationRefs": [
+        "combo_04",
+        "combo_11",
+        "combo_50"
+      ],
+      "humanReviewRefs": [
+        "HW31-A-10"
+      ],
+      "specIds": [
+        "CIS-A-01"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": true,
+        "ENGINEERING_READY": true,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "profile-mixing policy (HW31-A-10)"
+      ]
+    },
+    {
+      "cellId": "menh:pha_quan",
+      "starId": "pha_quan",
+      "palaceFunctionId": "menh",
+      "recordId": "KRB35-MENH-PHA-QUAN",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:366-386",
+        "formation combo_40",
+        "brightness hard conflict 寅申"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 378,
+        "locator": "W2:378",
+        "exactQuote": "若還陷地仍加殺，破祖離宗出遠鄉",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 370,
+          "locator": "W2:370",
+          "exactQuote": "卯酉宮陷地與廉貞同度",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT"
+        },
+        {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 373,
+          "locator": "W2:373",
+          "exactQuote": "寅申宮得地，甲庚丁己生人財官格。",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "vs T1 hãm 寅申"
+        },
+        {
+          "witness": "WS3",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷三.txt (Wikisource Qing 卷三)",
+          "line": 528,
+          "locator": "WS3:528",
+          "exactQuote": "破军 庙子午 旺辰戌丑未 陷卯酉",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "Qing 卷三 陷 = 卯酉"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "line": 116,
+          "locator": "W1 E:116 (冊2 f57R c10, AI)",
+          "exactQuote": "（廟）子午　（旺）辰戌丑未　（陷）寅申",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "VARIANT",
+          "note": "Ming 卷五 (AI): 陷 = 寅申"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "line": 119,
+          "locator": "W1 E:119 (冊2 f57L c1, AI)",
+          "exactQuote": "破軍子午宮無殺官資清顯至三公",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "AGREE"
+        },
+        {
+          "witness": "WS3",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷三.txt (Wikisource Qing 卷三)",
+          "line": 530,
+          "locator": "WS3:530",
+          "exactQuote": "破军子午宫无杀官资清显至三公",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "line": 81,
+          "locator": "W1 G:81 (冊1 f48L c7, AI)",
+          "exactQuote": "子午破軍加官進祿",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "AGREE",
+          "note": "骨髓賦"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 3679,
+          "locator": "T1:3679",
+          "exactQuote": "Cung Mệnh an tại Tý, Ngọ có Phá tọa thủ, tất được hưởng phú qúy",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.100"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "子午 無殺 → 三公 (W2:367; Ming AI E:119, G:81; WS3:530; T1 p.100).",
+          "W2:378: 陷地 + 殺 → 破祖離宗."
+        ],
+        "AI_INTERPRETATION": [
+          "The 陷 set is {卯酉} in W2/WS3 and in the Ming chart (W1C, wave-2 matrix), {寅申} in the Ming 卷五 row as AI-read, and {卯酉寅申巳亥} in T1. At 寅申 the result flips: W2:373 得地 財官格 vs T1 hãm. The Ming 卷五 reading may be an AI misread (HW31-A-01)."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "陷 set by profile (see interp)",
+        "coLocatedMajors": "廉貞 卯酉, 紫微 丑未, 武曲 巳亥 (W2:370-374)",
+        "supportingModifiers": "化祿科權 (W2:378); 文昌 左右 at 子午 (W2:377)",
+        "adverseCombinations": "陷地 + 殺 (W2:378); 廉貞火羊陀 (W2:379)",
+        "tamPhuongTuChinh": "not stated",
+        "xungChieu": "not stated",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [
+        "丙戊 at 子午 孤單殘疾 (W2:367)",
+        "紫微 同垣或對居 for 丙戊 at 辰戌丑未 (W2:367)"
+      ],
+      "schoolProfile": {
+        "ming": "卷五 陷 寅申 (AI); chart 卯落陷",
+        "qing": "陷 卯酉",
+        "t1": "hãm 卯酉寅申巳亥",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [
+        "寅申: 得地 財官格 (W2:373) vs hãm (T1)",
+        "Ming 卷五 row vs Ming chart (AI)"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 217,
+        "exactQuote": "Phá Quân là Hao Tinh, chủ về sự phá cũ lập mới",
+        "result": "LEGACY_GENERIC_SUPPORTED",
+        "note": "W2:367 化耗星; phá cũ lập mới has no witness",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "CONDITIONAL",
+      "brightnessDependent": true,
+      "formationRefs": [
+        "combo_04",
+        "combo_40"
+      ],
+      "humanReviewRefs": [
+        "HW31-A-01"
+      ],
+      "specIds": [
+        "CIS-A-02"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": true,
+        "ENGINEERING_READY": false,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "Ming 卷五 grade row (HW31-A-01)"
+      ]
+    },
+    {
+      "cellId": "menh:thien_dong",
+      "starId": "thien_dong",
+      "palaceFunctionId": "menh",
+      "recordId": "KRB19-M-DONG",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:200-217",
+        "formations combo_03/62",
+        "a 戌 + 丁 exception with an edition variant and a Tứ Hóa dependency"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 201,
+        "locator": "W2:201",
+        "exactQuote": "與天梁左右嘉會丙生人於巳亥酉宮安命，財官雙美",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 203,
+          "locator": "W2:203",
+          "exactQuote": "卯酉宮和平",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT"
+        },
+        {
+          "witness": "WS3",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷三.txt (Wikisource Qing 卷三)",
+          "line": 355,
+          "locator": "WS3:355",
+          "exactQuote": "天同 庙巳亥 旺子申 陷午",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "line": 86,
+          "locator": "W1 D:86 (冊2 f48R c4, AI)",
+          "exactQuote": "(廟)卯巳亥 (旺)子申 (陷)丑未酉午",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "VARIANT",
+          "note": "Ming 卷五 (AI): 酉 陷"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "line": 90,
+          "locator": "W1 D:90 (冊2 f48R c8, AI)",
+          "exactQuote": "天同戌宮化忌丁人命遇反為佳",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "VARIANT",
+          "note": "Ming 卷五 (AI): 化忌"
+        },
+        {
+          "witness": "WS3",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷三.txt (Wikisource Qing 卷三)",
+          "line": 360,
+          "locator": "WS3:360",
+          "exactQuote": "天同戌宫为反背丁人命遇反为佳",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "VARIANT",
+          "note": "Qing 卷三: 为反背"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "line": 128,
+          "locator": "W1 G:128 (冊1 f50L c4, AI)",
+          "exactQuote": "天同戌宮為反背丁人化吉主大貴",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "CONTEXT",
+          "note": "骨髓賦 (Ming AI) = WS1:597"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 2195,
+          "locator": "T1:2195",
+          "exactQuote": "Thiên Đồng, Tuất cung vi phản bội, định nhân hóa cát, chủ đại qúy",
+          "evidenceLayer": "T1_QUOTED_VERSE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.64 = 骨髓賦 wording"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 2224,
+          "locator": "T1:2224",
+          "exactQuote": "Thiên Đồng Tuất cung Hóa Kỵ, Đinh nhân Mệnh ngộ phải vi giai",
+          "evidenceLayer": "T1_QUOTED_VERSE",
+          "aiOnly": false,
+          "relationToGoverning": "VARIANT",
+          "note": "T1 p.64 = the 化忌 wording of Ming D:90"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:201: 天同 with 天梁左右 嘉會, 丙 year, Mệnh at 巳亥酉 → 財官雙美; 午 陷.",
+          "The 戌 + 丁 verse reads 化忌 in Ming 卷五 (AI) and T1 L2224, but 為反背 in Qing 卷三 (WS3:360, IZ3:305)."
+        ],
+        "AI_INTERPRETATION": [
+          "Under every Tứ Hóa table read (wave-3 TU_HOA_VARIANT_MATRIX.md:52-55), 丁 makes 天同 化權 and 巨門 化忌, so 天同化忌 cannot arise from a 丁 year stem. The 化忌 wording is therefore incoherent as a natal year-stem rule; 為反背 is coherent. T1 carrying the 化忌 wording is a second attestation of that wording, not an independent text.",
+          "Ming 卷五 grades 酉 陷 (AI), as T1 does; the Qing family grades 酉 平和 and W2:201 names 酉 as a favourable Mệnh branch."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "酉: 平和 (Qing) vs 陷 (Ming AI) vs hãm (T1); 午 陷 (all)",
+        "coLocatedMajors": "天梁 寅申, 巨門 丑未, 太陰 子午 (W2:202-207)",
+        "supportingModifiers": "天梁左右 嘉會 (W2:201); 昌曲 (W2:213)",
+        "adverseCombinations": "羊陀火鈴忌 沖合 at 亥 for 庚 (W2:201); 火鈴殺湊 at 閑宮 (W2:211)",
+        "tamPhuongTuChinh": "嘉會 scope unspecified",
+        "xungChieu": "沖合 (W2:201)",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [
+        "戌 + 丁 (variant wording)",
+        "女命 巳亥 雖美而淫 (W2:201) - historical gendered claim, not for rendering"
+      ],
+      "schoolProfile": {
+        "ming": "化忌 wording; 酉 陷 (AI)",
+        "qing": "為反背; 酉 平和",
+        "t1": "both wordings (p.64); hãm 午酉辰戌丑未",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [
+        "化忌 vs 為反背",
+        "酉 grade"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 118,
+        "exactQuote": "Thiên Đồng là Phúc Tinh, tính tình ôn hòa, trẻ con, thích hưởng thụ",
+        "result": "LEGACY_GENERIC_SUPPORTED",
+        "note": "W2:201 化福 / 仁慈耿直; trẻ con has no witness",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "CONDITIONAL",
+      "brightnessDependent": true,
+      "formationRefs": [
+        "combo_03",
+        "combo_62"
+      ],
+      "humanReviewRefs": [
+        "HW31-A-02"
+      ],
+      "specIds": [
+        "CIS-A-09"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": true,
+        "ENGINEERING_READY": false,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "the printed character at D:90 (HW31-A-02); Tứ Hóa is Agent B scope"
+      ]
+    },
+    {
+      "cellId": "quan_loc:thai_duong",
+      "starId": "thai_duong",
+      "palaceFunctionId": "quan_loc",
+      "recordId": "KRB10-QL-DUONG",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:740 with no comparison",
+        "formations combo_10 (日出扶桑 官祿 note)",
+        "a Ming-only palace tail",
+        "legacy palace text exists"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 740,
+        "locator": "W2:740",
+        "exactQuote": "太陽入廟文武為良，不見羊陀火鈴吉，太陰同貴顯",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "WS1",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷一.txt (Wikisource Qing 卷一)",
+          "line": 47,
+          "locator": "WS1:47",
+          "exactQuote": "太陽會文昌於官祿，皇殿朝班，富貴全美。",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "太微賦"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "line": 219,
+          "locator": "W1 G:219 (冊1 f6L c10, AI)",
+          "exactQuote": "太陽會文昌於官祿皇殿朝班富貴全美",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "AGREE",
+          "note": "Ming 太微賦"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "line": 112,
+          "locator": "W1 D:112 (冊2 f49R c6, AI)",
+          "exactQuote": "太陽文昌于官祿皇殿朝班〔文曲同亦然〕",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "VARIANT",
+          "note": "Ming 卷五 note: 文曲"
+        },
+        {
+          "witness": "WS3",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷三.txt (Wikisource Qing 卷三)",
+          "line": 378,
+          "locator": "WS3:378",
+          "exactQuote": "太阳文昌在官禄皇殿朝班  文昌同亦然。",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "VARIANT",
+          "note": "Qing note repeats 文昌, which adds nothing"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+          "line": 80,
+          "locator": "W1 H:80 (冊2 f63L c10, AI)",
+          "exactQuote": "太陽文曲昌於官祿皇殿朝班",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "VARIANT",
+          "note": "Ming 卷五 palace tail; no counterpart in WS3/IZ3 (both end at 財福)"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "line": 35,
+          "locator": "W1 C:35 (冊1 f72R c2, AI)",
+          "exactQuote": "日出扶桑〔日在卯守命是也守官祿宮亦然〕",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "AGREE",
+          "note": "Ming 定貴局"
+        },
+        {
+          "witness": "WS1",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷一.txt (Wikisource Qing 卷一)",
+          "line": 266,
+          "locator": "WS1:266",
+          "exactQuote": "後化貴化祿，最宜在官祿宮。",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "諸星問答 (same family)"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 5973,
+          "locator": "T1:5973",
+          "exactQuote": "Đơn thủ tại Tý, Ngọ: công danh sớm đạt, văn võ kiêm toàn",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "VARIANT",
+          "note": "T1 p.159; Tý is T1 hãm"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 5976,
+          "locator": "T1:5976",
+          "exactQuote": "Đơn thủ tại Tý: công danh muộn màng, có tài ăn nói, văn chương lỗi lạc",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "T1 p.159 lists Tý a second time with a different reading; Tỵ is never listed"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:740: 入廟 → 文武為良; good only without 羊陀火鈴; 太陰同 → 貴顯; 左右昌曲魁鉞 + 科祿權 → 一品.",
+          "太陽 + 文昌 in 官祿 → 皇殿朝班 (太微賦 WS1:47, Ming AI G:219; 卷五 WS3:378 / Ming AI D:112)."
+        ],
+        "AI_INTERPRETATION": [
+          "The 卷五 note reads 文曲同亦然 in Ming (AI) and 文昌同亦然 in Qing; only the Ming reading adds information, and the Ming palace tail H:80 also pairs 文曲/文昌. Researcher inference: the Qing note is a copy slip (HW31-A-05).",
+          "T1 p.159 lists Tý twice with opposite readings and omits Tỵ. One of the two Tý is probably Tỵ (HW31-A-06)."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "入廟 required (W2:740); T1 splits by branch",
+        "coLocatedMajors": "太陰 (W2:740); 巨門 寅申, 天梁 卯酉 (T1 p.159)",
+        "supportingModifiers": "文昌 (or 文曲, Ming note) 會/同; 左右昌曲魁鉞 + 科祿權 (W2:740)",
+        "adverseCombinations": "羊陀火鈴 (relation not stated, W2:740)",
+        "tamPhuongTuChinh": "會 scope unspecified",
+        "xungChieu": "not stated",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [
+        "T1: Nguyệt đồng cung needs Tuần/Triệt (p.160) - T1-only"
+      ],
+      "schoolProfile": {
+        "ming": "太微賦 + 卷五 (AI), 文曲 note; 日出扶桑 官祿",
+        "qing": "W2:740; WS1:47; WS3:378",
+        "t1": "branch list p.159 (internally defective)",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [
+        "T1 p.159 Tý twice",
+        "Ming 文曲 vs Qing 文昌 note"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 69,
+        "exactQuote": "Quan Lộc rực rỡ, thích hợp với các việc hoạt động xã hội, chính trị, năng động.",
+        "result": "LEGACY_FLATTENS_CONDITIONS",
+        "note": "no 入廟 or 羊陀火鈴 condition; chính trị / xã hội has no witness",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "CONDITIONAL",
+      "brightnessDependent": true,
+      "formationRefs": [
+        "combo_10"
+      ],
+      "humanReviewRefs": [
+        "HW31-A-04",
+        "HW31-A-05",
+        "HW31-A-06"
+      ],
+      "specIds": [
+        "CIS-A-11"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": true,
+        "ENGINEERING_READY": false,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "T1 p.159 image; Ming 卷五 note character"
+      ]
+    },
+    {
+      "cellId": "quan_loc:liem_trinh",
+      "starId": "liem_trinh",
+      "palaceFunctionId": "quan_loc",
+      "recordId": "KRB11-QL-LIEM",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:744 with no comparison",
+        "adverse 官祿 formation verse in 太微賦 and 卷五",
+        "legacy palace text exists"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 744,
+        "locator": "W2:744",
+        "exactQuote": "廉貞入廟武職權貴不耐久，貪狼同鬧中權貴",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "WS1",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷一.txt (Wikisource Qing 卷一)",
+          "line": 53,
+          "locator": "WS1:53",
+          "exactQuote": "刑殺同廉貞於官祿，枷杻難逃",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONDITIONAL",
+          "note": "太微賦"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "line": 226,
+          "locator": "W1 G:226 (冊1 f7R c5, AI)",
+          "exactQuote": "刑殺同廉貞於官祿枷杻難逃",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "CONDITIONAL",
+          "note": "Ming 太微賦"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "line": 67,
+          "locator": "W1 E:67 (冊2 f55R c9, AI)",
+          "exactQuote": "廉貞羊殺居官祿枷杻難逃",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "CONDITIONAL",
+          "note": "Ming 卷五"
+        },
+        {
+          "witness": "WS3",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷三.txt (Wikisource Qing 卷三)",
+          "line": 487,
+          "locator": "WS3:487",
+          "exactQuote": "廉贞羊杀居官禄加纽难逃",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONDITIONAL",
+          "note": "Qing 卷三 (加纽 for 枷杻)"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+          "line": 83,
+          "locator": "W1 H:83 (冊2 f64R c1, AI)",
+          "exactQuote": "廉貞羊殺於官祿枷杻難逃",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "CONDITIONAL",
+          "note": "Ming palace tail"
+        },
+        {
+          "witness": "WS1",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷一.txt (Wikisource Qing 卷一)",
+          "line": 166,
+          "locator": "WS1:166",
+          "exactQuote": "大耗會廉貞於官祿枷杻囚徒",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONDITIONAL",
+          "note": "重補斗數彀率: a third operand (大耗)"
+        },
+        {
+          "witness": "WS1",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷一.txt (Wikisource Qing 卷一)",
+          "line": 290,
+          "locator": "WS1:290",
+          "exactQuote": "在官祿有威權",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "諸星問答"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 5937,
+          "locator": "T1:5937",
+          "exactQuote": "Tham đồng cung: có võ chức, nhưng nhỏ thấp.",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "T1 p.158; continues: hình ngục"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 5925,
+          "locator": "T1:5925",
+          "exactQuote": "Đơn thủ tại Dần, Thân: võ nghiệp hiến đạt, có uy quyền",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.158"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:744 and WS1:290: 廉貞 in 官祿 gives 武職 / 威權 (入廟).",
+          "Adverse: 廉貞 in 官祿 with 刑殺 (太微賦), 羊殺 (卷五, both editions) or 大耗 (彀率) → 枷杻.",
+          "W2: 貪狼同 → 鬧中權貴. T1 p.158: Tham đồng cung → small military post, obstacles, hình ngục."
+        ],
+        "AI_INTERPRETATION": [
+          "The three adverse operands differ (刑殺 / 羊殺 / 大耗). If 刑 = 擎羊 as glossed in 紫微居午無刑忌 (W1 D:18 note 刑乃擎羊也, AI; wave-3 supporting/README.md:73), 刑殺 and 羊殺 coincide; 殺 is still unglossed (HW31-A-08).",
+          "貪狼同: W2 favourable vs T1 adverse - a text conflict, not a brightness effect (廉貪 sit at 巳亥, 陷 in every profile)."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "入廟 (W2:744); 巳亥 陷 for 廉貪 (all profiles)",
+        "coLocatedMajors": "貪狼, 七殺, 天相, 天府 (W2:744)",
+        "supportingModifiers": "紫微 會三方 → 文職 (W2:744)",
+        "adverseCombinations": "羊+殺 / 刑殺 / 大耗 (relation 同 / 居 / 會)",
+        "tamPhuongTuChinh": "紫微會三方 (W2:744)",
+        "xungChieu": "not stated",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [
+        "不耐久 (W2:744): favourable but not lasting"
+      ],
+      "schoolProfile": {
+        "ming": "太微賦 + 卷五 + tail (AI)",
+        "qing": "W2:744; WS1:53/166/290; WS3:487",
+        "t1": "p.158 branch/co-host list",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [
+        "貪狼同: W2 鬧中權貴 vs T1 hình ngục"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 145,
+        "exactQuote": "Rất hợp làm các công việc đòi hỏi kỷ luật, quân đội, công an",
+        "result": "LEGACY_PARTLY_SUPPORTED",
+        "note": "quân đội ≈ 武職; no adverse 羊殺/刑殺 branch; nghệ thuật, sáng tạo has no witness",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "CONFLICT",
+      "brightnessDependent": false,
+      "formationRefs": [],
+      "humanReviewRefs": [
+        "HW31-A-04",
+        "HW31-A-08"
+      ],
+      "specIds": [
+        "CIS-A-12"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": true,
+        "ENGINEERING_READY": false,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "operand identity of 殺 and 大耗; relation 同/居/會"
+      ]
+    },
+    {
+      "cellId": "quan_loc:vu_khuc",
+      "starId": "vu_khuc",
+      "palaceFunctionId": "quan_loc",
+      "recordId": "KRB11-QL-VU",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:741-742 with no comparison",
+        "a 陷宮 clause with no 全書 referent"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 741,
+        "locator": "W2:741",
+        "exactQuote": "貪狼同為貪汙之官，破軍同軍旅內出身",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 742,
+          "locator": "W2:742",
+          "exactQuote": "陷宮及陀鈴劫忌功名無分",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT",
+          "note": "武曲 has no 失陷 in 全書 lists (WS3:437)"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 5968,
+          "locator": "T1:5968",
+          "exactQuote": "Tham đồng cung: giàu có và thành công trong việc kinh doanh, buôn",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "T1 p.159"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 5966,
+          "locator": "T1:5966",
+          "exactQuote": "Phá đồng cung: xuất thân bằng võ nghiệp, nhưng rất chật vật.",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.159 ≈ 軍旅內出身"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 5964,
+          "locator": "T1:5964",
+          "exactQuote": "Sát đồng cung: võ nghiệp hiển đạt, thường trọng trấn ở nơi xa",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.159 ≈ 七殺同橫立功名"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:741-742: 入廟 + 昌曲左右 同宮 → 武職崢嶸; 會科權祿 → 財富之官; 貪狼同 → 貪汙之官; 破軍同 → 軍旅; 七殺同 → 橫立功名; 陷宮 + 陀鈴劫忌 → 功名無分."
+        ],
+        "AI_INTERPRETATION": [
+          "貪狼同: W2 gives a moral judgement (貪汙之官); T1 gives commercial wealth and a short-lived title. Opposite polarity.",
+          "W2:742 陷宮 has no 全書 referent (武曲 无失陷); under T1 it applies at 巳亥 (武破)."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "入廟 (W2:741); 陷宮 inert in 全書, 巳亥 in T1",
+        "coLocatedMajors": "貪狼, 破軍, 七殺 (W2:741-742)",
+        "supportingModifiers": "昌曲左右 同宮; 科權祿 會 (W2:741)",
+        "adverseCombinations": "陀鈴劫忌 (W2:742)",
+        "tamPhuongTuChinh": "會 scope unspecified",
+        "xungChieu": "not stated",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [
+        "常人發福 (W2:741): non-official reading"
+      ],
+      "schoolProfile": {
+        "ming": "no palace-specific witness read (卷四 frames untranscribed)",
+        "qing": "W2:741-742",
+        "t1": "p.159",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [
+        "貪狼同: 貪汙之官 vs commerce wealth"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 107,
+        "exactQuote": "Vũ Khúc thuộc Kim, là Tài tinh và Cô tinh.",
+        "result": "LEGACY_DEFAULT_ONLY",
+        "note": "no Quan Lộc key; palace_meanings.default repeats basic_meaning",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "CONFLICT",
+      "brightnessDependent": true,
+      "formationRefs": [],
+      "humanReviewRefs": [
+        "HW31-A-10"
+      ],
+      "specIds": [
+        "CIS-A-15"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": true,
+        "ENGINEERING_READY": false,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "Ming 卷四 palace frame not transcribed"
+      ]
+    },
+    {
+      "cellId": "quan_loc:tham_lang",
+      "starId": "tham_lang",
+      "palaceFunctionId": "quan_loc",
+      "recordId": "KRB11-QL-THAM",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:747 with no comparison",
+        "brightness hard conflict 子卯午",
+        "破耗羊鈴 官祿 verse"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 747,
+        "locator": "W2:747",
+        "exactQuote": "貪狼入廟遇火鈴武職掌大權，紫微同文武之職權貴非小，陷宮貪汙之官",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 6046,
+          "locator": "T1:6046",
+          "exactQuote": "Đơn thủ tại Tý, Ngọ: chức vị nhỏ thấp, thăng giáng thất thường, là hạng",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "T1 p.161; continues: tham quan ô lại"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 6048,
+          "locator": "T1:6048",
+          "exactQuote": "Tử đồng cung: bình thường. Nếu công danh rực rỡ, tất sinh tai họa.",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "T1 p.161"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 6042,
+          "locator": "T1:6042",
+          "exactQuote": "Đơn thủ tại Thìn, Tuất: võ nghiệp hiển đạt.",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.161"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "line": 124,
+          "locator": "W1 E:124 (冊2 f57L c6, AI)",
+          "exactQuote": "破耗羊鈴官祿位到處乞求〔又貪狼在子午卯酉者看貪狼內註〕",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "CONTEXT"
+        },
+        {
+          "witness": "WS3",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷三.txt (Wikisource Qing 卷三)",
+          "line": 535,
+          "locator": "WS3:535",
+          "exactQuote": "破耗羊铃官禄位到处乞求  又贪狼在子午卯酉者，看贪狼内注。",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:747: 入廟 + 火鈴 → 武職掌大權; 紫微同 → 權貴非小; 陷宮 → 貪汙之官; 羊陀空劫 → 平常.",
+          "T1 p.161: Tý Ngọ → tham quan ô lại; Tử đồng cung → bình thường, tai họa if prominent; Thìn Tuất → võ nghiệp."
+        ],
+        "AI_INTERPRETATION": [
+          "The 貪汙 branch lands on 巳亥 in the 全書 (陷 = 巳亥) and on Tý Ngọ in T1. 紫微同 (卯酉) is favourable in W2 and adverse in T1 - a text conflict. The 卷五 note links the 子午卯酉 鼠竊 rule (menh:tham_lang) to the 官祿 乞求 verse."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "入廟; 陷 = 巳亥 (全書) vs 子午卯酉巳亥 (T1)",
+        "coLocatedMajors": "紫微 卯酉 (W2:747)",
+        "supportingModifiers": "火鈴 遇 (W2:747)",
+        "adverseCombinations": "羊陀空劫 (W2:747); 破耗羊鈴 (E:124/WS3:535)",
+        "tamPhuongTuChinh": "not stated",
+        "xungChieu": "not stated",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [],
+      "schoolProfile": {
+        "ming": "E:124 (AI)",
+        "qing": "W2:747; WS3:535",
+        "t1": "p.161",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [
+        "紫微同: 權貴非小 vs bình thường / tai họa",
+        "貪汙 branch location"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 158,
+        "exactQuote": "Tham Lang thuộc Mộc (Thủy), chủ về phúc họa, đào hoa, vật dục.",
+        "result": "LEGACY_DEFAULT_ONLY",
+        "note": "no Quan Lộc key",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "CONFLICT",
+      "brightnessDependent": true,
+      "formationRefs": [
+        "combo_13"
+      ],
+      "humanReviewRefs": [
+        "HW31-A-08"
+      ],
+      "specIds": [
+        "CIS-A-14"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": true,
+        "ENGINEERING_READY": false,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "破耗 operand"
+      ]
+    },
+    {
+      "cellId": "quan_loc:that_sat",
+      "starId": "that_sat",
+      "palaceFunctionId": "quan_loc",
+      "recordId": "KRB12-QL-SAT",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:753 with no comparison",
+        "combo_11 exclusion note",
+        "brightness hard conflict 辰戌"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 753,
+        "locator": "W2:753",
+        "exactQuote": "七殺廟旺武職崢嶸權貴非小，不宜文人",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 6106,
+          "locator": "T1:6106",
+          "exactQuote": "Đơn thủ tại Dần, Thân: văn võ kiêm toàn",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "T1 p.162"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 6109,
+          "locator": "T1:6109",
+          "exactQuote": "Đơn thủ tại Tý, Ngọ: văn chức hay võ chức đều hiển đạt",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "T1 p.162"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 6114,
+          "locator": "T1:6114",
+          "exactQuote": "Đơn thủ tại Thìn, Tuất: xuất thân bằng võ nghiệp nhưng chẳng được lâu",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "T1 p.163: 辰戌 hãm in T1, 廟 in 全書"
+        },
+        {
+          "witness": "WS1",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷一.txt (Wikisource Qing 卷一)",
+          "line": 342,
+          "locator": "WS1:342",
+          "exactQuote": "在官祿得地，化禍為祥。",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "諸星問答"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "line": 88,
+          "locator": "W1 G:88 (冊1 f49R c1, AI)",
+          "exactQuote": "若迁移官祿二宮不在此論",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "CONTEXT",
+          "note": "骨髓賦 note: 朝斗/仰斗 does not apply in 遷移/官祿"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:753: 廟旺 → 武職崢嶸, 不宜文人; 武曲同 → 權貴; 廉貞同 → 功名顯達. WS1:342: 得地 → 化禍為祥.",
+          "T1 p.162-163: Dần Thân and Tý Ngọ → civil or military office; Thìn Tuất → military but not lasting, with danger."
+        ],
+        "AI_INTERPRETATION": [
+          "不宜文人 vs văn võ kiêm toàn is a text conflict. At 辰戌 the 全書 grades 廟 (W2:352, WS3:511) so W2:753 applies favourably, while T1 grades hãm and reads adverse. The Ming 骨髓賦 note (AI) bars the 朝斗 formation in 官祿."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "廟旺 (W2:753); 辰戌 disputed",
+        "coLocatedMajors": "武曲, 廉貞 (W2:753); 紫微 (T1)",
+        "supportingModifiers": "not stated",
+        "adverseCombinations": "not stated in W2:753",
+        "tamPhuongTuChinh": "not stated",
+        "xungChieu": "not stated",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [
+        "combo_11 七殺朝斗 excluded in 官祿 (G:88 note, AI)"
+      ],
+      "schoolProfile": {
+        "ming": "G:88 note (AI)",
+        "qing": "W2:753; WS1:342",
+        "t1": "p.162-163",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [
+        "不宜文人 vs văn võ",
+        "辰戌 polarity"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 206,
+        "exactQuote": "Thất Sát thuộc Kim, chủ về uy quyền, sát phạt, sự thành bại bất ngờ.",
+        "result": "LEGACY_DEFAULT_ONLY",
+        "note": "no Quan Lộc key",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "CONFLICT",
+      "brightnessDependent": true,
+      "formationRefs": [
+        "combo_11"
+      ],
+      "humanReviewRefs": [],
+      "specIds": [
+        "CIS-A-13"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": false,
+        "ENGINEERING_READY": false,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "T1 civil-office reading has no 全書 witness"
+      ]
+    },
+    {
+      "cellId": "quan_loc:pha_quan",
+      "starId": "pha_quan",
+      "palaceFunctionId": "quan_loc",
+      "recordId": "KRB12-QL-PHA",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:754 with no comparison",
+        "破耗 verses (太微賦, 卷五, tail)",
+        "brightness hard conflict 寅申"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 754,
+        "locator": "W2:754",
+        "exactQuote": "破軍廟旺武職軒勝，武曲同加權祿，文昌文曲顯達，加羊陀火鈴平常",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "line": 124,
+          "locator": "W1 E:124 (冊2 f57L c6, AI)",
+          "exactQuote": "破耗羊鈴官祿位到處乞求",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "CONFLICT",
+          "note": "Ming 卷五: severity 乞求 vs W2 平常"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+          "line": 84,
+          "locator": "W1 H:84 (冊2 f64R c2, AI)",
+          "exactQuote": "破耗羊陀官祿位到處乞求",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "VARIANT",
+          "note": "Ming tail reads 陀 where E:124 reads 鈴"
+        },
+        {
+          "witness": "IZ3",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "line": 465,
+          "locator": "IZ3:465",
+          "exactQuote": "破耗羊鈴官祿位到處乞求",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT"
+        },
+        {
+          "witness": "WS1",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷一.txt (Wikisource Qing 卷一)",
+          "line": 50,
+          "locator": "WS1:50",
+          "exactQuote": "耗居祿位，沿途乞食。",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "太微賦"
+        },
+        {
+          "witness": "WS1",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷一.txt (Wikisource Qing 卷一)",
+          "line": 352,
+          "locator": "WS1:352",
+          "exactQuote": "故化氣曰耗",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT",
+          "note": "耗 = 破軍 化氣 in the Q&A"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 6125,
+          "locator": "T1:6125",
+          "exactQuote": "Đơn thủ tại Tý, Ngọ: võ nghiệp hiển đạt, nhưng thăng giáng thất thường.",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.163"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 6131,
+          "locator": "T1:6131",
+          "exactQuote": "Đơn thủ tại Dần, Thân: công danh trắc trở, chức vị nhỏ thấp.",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONDITIONAL",
+          "note": "T1 p.163: 寅申 hãm in T1, 得地 in W2"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:754: 廟旺 → 武職軒勝; with 羊陀火鈴 → 平常. 卷五 (Ming AI; IZ3/WS3): 破耗 + 羊鈴 in 官祿 → 到處乞求. 太微賦: 耗居祿位 → 沿途乞食."
+        ],
+        "AI_INTERPRETATION": [
+          "If 耗 = 破軍 (WS1:352), the 卷五 verse covers the same configuration as W2:754 加羊陀火鈴 but with a far harsher outcome (乞求 vs 平常). If 破耗 = 破軍 + 大耗, the configurations differ. Operand identity is open (HW31-A-08).",
+          "Ming E:124 and H:84 differ (鈴/陀) inside the AI transcriptions; the tail has no Qing counterpart."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "廟旺 (W2); 寅申 得地 (W2) vs hãm (T1) vs 陷 (Ming 卷五 AI)",
+        "coLocatedMajors": "武曲, 紫微, 廉貞 (W2:754)",
+        "supportingModifiers": "權祿; 文昌文曲 (W2:754)",
+        "adverseCombinations": "羊陀火鈴 (W2) / 羊鈴 or 羊陀 (卷五) / 耗 居 (太微賦)",
+        "tamPhuongTuChinh": "not stated",
+        "xungChieu": "not stated",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [
+        "廉貞同: 文人不耐久, 胥吏最美 (W2:754)"
+      ],
+      "schoolProfile": {
+        "ming": "E:124 / H:84 (AI)",
+        "qing": "W2:754; IZ3:465; WS1:50",
+        "t1": "p.163",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [
+        "severity 平常 vs 乞求",
+        "鈴 vs 陀 inside W1"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 218,
+        "exactQuote": "Phá Quân thuộc Thủy, chủ về sự tiên phong, hao tán, phu thê.",
+        "result": "LEGACY_DEFAULT_ONLY",
+        "note": "no Quan Lộc key",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "CONDITIONAL",
+      "brightnessDependent": true,
+      "formationRefs": [],
+      "humanReviewRefs": [
+        "HW31-A-01",
+        "HW31-A-04",
+        "HW31-A-08"
+      ],
+      "specIds": [
+        "CIS-A-16"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": true,
+        "ENGINEERING_READY": false,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "耗 operand; tail readings"
+      ]
+    },
+    {
+      "cellId": "tai_bach:vu_khuc",
+      "starId": "vu_khuc",
+      "palaceFunctionId": "tai_bach",
+      "recordId": "KRB11-TB-VU",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:638-639 with no comparison",
+        "Ming and Qing 財宅 verses",
+        "legacy palace text exists"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 639,
+        "locator": "W2:639",
+        "exactQuote": "七殺同白手生財成家，貪狼同三十年後方發財，加羊陀火鈴不聚極怕空亡。",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 638,
+          "locator": "W2:638",
+          "exactQuote": "破軍同東來西去先無後有，天相同財帛豐盈",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "line": 17,
+          "locator": "W1 E:17 (冊2 f53R c6, AI)",
+          "exactQuote": "武曲貪狼財宅位橫發資財〔最忌空亡〕",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "AGREE"
+        },
+        {
+          "witness": "IZ3",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "line": 562,
+          "locator": "IZ3:562",
+          "exactQuote": "武曲貪狼財宅橫發資財 忌空亡。",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+          "line": 59,
+          "locator": "W1 H:59 (冊2 f63R c2, AI)",
+          "exactQuote": "武曲太陰多居財賦之任〔不是武曲太陰同宮只取財帛",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "AGREE",
+          "note": "Ming note: 同宮"
+        },
+        {
+          "witness": "IZ3",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "line": 560,
+          "locator": "IZ3:560",
+          "exactQuote": "不是武曲太陰同限度，取財帛宮遇武曲或遇太陰星",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "VARIANT",
+          "note": "Qing note: 同限度"
+        },
+        {
+          "witness": "WS1",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷一.txt (Wikisource Qing 卷一)",
+          "line": 352,
+          "locator": "WS1:352",
+          "exactQuote": "與武曲入財位則東傾西敗",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "破軍 Q&A"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 7092,
+          "locator": "T1:7092",
+          "exactQuote": "Tham đồng cung: từ ngoài 30 trở đi, mới giàu.",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.191"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 7096,
+          "locator": "T1:7096",
+          "exactQuote": "Phá đồng cung: tiền vào tay này sang tay kia, trước không sau có.",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.191"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 7094,
+          "locator": "T1:7094",
+          "exactQuote": "Sát đồng cung: tay trắng lập nghiệp",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.191"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 7093,
+          "locator": "T1:7093",
+          "exactQuote": "Tướng đồng cung: của cải chồng chất",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.191"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:638-639 co-host table: 破軍 東來西去先無後有; 天相 豐盈; 七殺 白手; 貪狼 三十年後; 羊陀火鈴 不聚; 極怕空亡.",
+          "T1 p.191 gives the same four co-host readings. Ming 卷五 (AI) and IZ3: 武貪 財宅 橫發, 忌空亡."
+        ],
+        "AI_INTERPRETATION": [
+          "This is the strongest agreement found: the T1-authored co-host list matches the W2 co-host list item by item, and the 卷五 verse repeats the 空亡 caution. 空亡 identity (旬空 / 截空 / 天空) is per clause and open (Agent B; wave-3 PROFILE_COMPATIBILITY knobs 9-12).",
+          "Ming note 同宮 vs Qing 同限度: both say the two stars need not share a palace."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "not stated in W2:638-639",
+        "coLocatedMajors": "破軍, 天相, 七殺, 貪狼 (W2:638-639; T1 p.191)",
+        "supportingModifiers": "化吉 (W2:638); 遇貴 (W2:638)",
+        "adverseCombinations": "羊陀火鈴 (W2:639); 空亡 (W2:639; E:17; IZ3:562)",
+        "tamPhuongTuChinh": "not stated",
+        "xungChieu": "not stated",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [
+        "無吉 → 鬧中進財 (W2:638)"
+      ],
+      "schoolProfile": {
+        "ming": "E:17, H:59 (AI)",
+        "qing": "W2; IZ3; WS1:352",
+        "t1": "p.191",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 106,
+        "exactQuote": "Chủ đứng đầu về tài lộc, kiếm tiền giỏi, nhiều nguồn thu nhập",
+        "result": "LEGACY_FLATTENS_CONDITIONS",
+        "note": "matches W2:638 豐足 only; drops 破軍/空亡/羊陀火鈴 conditions",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "AGREE",
+      "brightnessDependent": false,
+      "formationRefs": [
+        "combo_12"
+      ],
+      "humanReviewRefs": [],
+      "specIds": [
+        "CIS-A-17"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": false,
+        "ENGINEERING_READY": false,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "空亡 identity (Agent B)"
+      ]
+    },
+    {
+      "cellId": "tai_bach:thai_am",
+      "starId": "thai_am",
+      "palaceFunctionId": "tai_bach",
+      "recordId": "KRB10-TB-AM",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:644 with no comparison",
+        "brightness hard conflict 寅未",
+        "legacy palace text exists"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 644,
+        "locator": "W2:644",
+        "exactQuote": "太陰入廟富足倉箱，陷宮成敗不聚，太陽同先少後多，天機同白手生財成家",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 7126,
+          "locator": "T1:7126",
+          "exactQuote": "Đơn thủ tại Dậu, Tuất, Hợi: giàu có lớn, dễ kiếm tiền.",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.192"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 7127,
+          "locator": "T1:7127",
+          "exactQuote": "Đơn thủ tại Mão, Thìn, Tỵ: vất vả mới kiếm được tiền",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.192 ≈ 陷宮"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 7132,
+          "locator": "T1:7132",
+          "exactQuote": "Cơ đồng cung tại Dần: thành bại, thất thường, kiếm tiền khó khăn",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "T1 p.192 vs W2 天機同 白手生財成家"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 7131,
+          "locator": "T1:7131",
+          "exactQuote": "Cơ đồng cung tại Thân: tay trắng lập nghiệp nhưng khá giả.",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.192"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 7102,
+          "locator": "T1:7102",
+          "exactQuote": "Nguyệt đồng cung: trước ít sau nhiều",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.191 (under Thái Dương) ≈ 太陽同先少後多"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+          "line": 59,
+          "locator": "W1 H:59 (冊2 f63R c2, AI)",
+          "exactQuote": "武曲太陰多居財賦之任",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "AGREE"
+        },
+        {
+          "witness": "IZ3",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "line": 560,
+          "locator": "IZ3:560",
+          "exactQuote": "武曲太陰多居財賦之任",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:644: 入廟 富足; 陷宮 成敗不聚; 太陽同 先少後多; 天機同 白手成家; 天同同 財旺; 祿存兼左右 大富.",
+          "T1 p.192: bright single branches rich; Mão Thìn Tỵ hard; Cơ at Dần unstable, Cơ at Thân self-made."
+        ],
+        "AI_INTERPRETATION": [
+          "天機同 occurs only at 寅/申 (structural, SELF_CRITIQUE §3). W2 gives one favourable reading for both; T1 splits them and is adverse at 寅. This matches the 寅 grade dispute (W2:255 入廟; T1 hãm)."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "入廟 / 陷宮 per profile; 寅 disputed",
+        "coLocatedMajors": "太陽 丑未, 天機 寅申, 天同 子午 (W2:644)",
+        "supportingModifiers": "祿存 + 左右 (W2:644)",
+        "adverseCombinations": "not stated in W2:644",
+        "tamPhuongTuChinh": "not stated",
+        "xungChieu": "not stated",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [],
+      "schoolProfile": {
+        "ming": "H:59 (AI)",
+        "qing": "W2:644; IZ3:560",
+        "t1": "p.191-192",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [
+        "天機同 at 寅"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 93,
+        "exactQuote": "Sao Thái Âm cũng là sao Tài Tinh, giỏi tích lũy, tiền bạc nhiều",
+        "result": "LEGACY_FLATTENS_CONDITIONS",
+        "note": "drops 陷宮成敗不聚",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "CONFLICT",
+      "brightnessDependent": true,
+      "formationRefs": [],
+      "humanReviewRefs": [
+        "HW31-A-11"
+      ],
+      "specIds": [
+        "CIS-A-18"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": true,
+        "ENGINEERING_READY": false,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "寅 grade (Agent B)"
+      ]
+    },
+    {
+      "cellId": "tai_bach:thai_duong",
+      "starId": "thai_duong",
+      "palaceFunctionId": "tai_bach",
+      "recordId": "KRB35-TAI-BACH-THAI-DUONG",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:637 with no comparison",
+        "brightness hard conflict 申",
+        "legacy palace text exists"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 637,
+        "locator": "W2:637",
+        "exactQuote": "太陽入廟豐足，陷宮勞碌不遂",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 637,
+          "locator": "W2:637",
+          "exactQuote": "巨門同早年成敗中未充盈",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT"
+        },
+        {
+          "witness": "WS1",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷一.txt (Wikisource Qing 卷一)",
+          "line": 266,
+          "locator": "WS1:266",
+          "exactQuote": "若財帛宮於旺地，會吉相助，不怕巨門纏，其富貴綿遠矣！",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "諸星問答: 巨門 does no harm when 旺 + 吉"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 7099,
+          "locator": "T1:7099",
+          "exactQuote": "Tọa thủ từ Dần đến Ngọ: giàu có lớn, dễ kiếm tiền.",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "T1 p.191: covers 寅 (日巨 同宮)"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 7100,
+          "locator": "T1:7100",
+          "exactQuote": "Tọa thủ từ Thân đến Tý: vất vả mới kiếm được tiền",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONDITIONAL",
+          "note": "T1 p.191: covers 申 (得地 in 全書)"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:637: 入廟 豐足; 陷宮 勞碌; 太陰同 + 左右吉星 發財; 祿存同 大富; 巨門同 早年成敗.",
+          "WS1:266: in 財帛 at 旺地 with 吉, 巨門 does no harm.",
+          "T1 p.191: 寅-午 rich; 申-子 hard."
+        ],
+        "AI_INTERPRETATION": [
+          "巨門同 (寅/申, structural): W2 早年成敗; WS1:266 (same family) harmless if 旺 + 吉; T1 rich at 寅 and hard at 申. The 全書 grades 寅 旺 and 申 得地, so T1 agrees with WS1 at 寅 and is harsher than both at 申."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "入廟 / 陷宮; 申 disputed",
+        "coLocatedMajors": "太陰 丑未, 巨門 寅申 (W2:637)",
+        "supportingModifiers": "左右吉星; 祿存 (W2:637); 會吉 (WS1:266)",
+        "adverseCombinations": "空劫 (WS1:266 若旺相無空劫)",
+        "tamPhuongTuChinh": "not stated",
+        "xungChieu": "not stated",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [],
+      "schoolProfile": {
+        "ming": "no palace witness read",
+        "qing": "W2:637 vs WS1:266 (same family, different layer)",
+        "t1": "p.191",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [
+        "巨門同: W2 vs WS1:266 vs T1"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 70,
+        "exactQuote": "Kiếm tiền chân chính, quang minh chính đại. Ưa tiêu xài phóng khoáng.",
+        "result": "LEGACY_UNSUPPORTED",
+        "note": "no witness read supports either clause",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "CONFLICT",
+      "brightnessDependent": true,
+      "formationRefs": [],
+      "humanReviewRefs": [],
+      "specIds": [
+        "CIS-A-19"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": false,
+        "ENGINEERING_READY": false,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "layer precedence W2 palace text vs Q&A"
+      ]
+    },
+    {
+      "cellId": "tai_bach:tham_lang",
+      "starId": "tham_lang",
+      "palaceFunctionId": "tai_bach",
+      "recordId": "KRB11-TB-THAM",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:645 with no comparison",
+        "brightness hard conflict 子卯午"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 645,
+        "locator": "W2:645",
+        "exactQuote": "貪狼廟旺橫發，陷地貧窮，紫微同守現成，家計自後更豐盈",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 7137,
+          "locator": "T1:7137",
+          "exactQuote": "Đơn thủ tại Tý, Ngọ: hoang phí, chơi bời nên hao tán, suốt đời túng thiếu.",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "T1 p.192: 子午 旺 in 全書"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 7139,
+          "locator": "T1:7139",
+          "exactQuote": "Tử đồng cung: bình thường, được hưởng của hương hỏa để lại, nhưng về",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "T1 p.192; continues: sau cũng suy kém"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 7141,
+          "locator": "T1:7141",
+          "exactQuote": "Liêm đồng cung: túng thiếu, suốt đời khổ sở vì tiền.",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.192 ≈ 陷地貧窮 (廉貪 巳亥)"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 7135,
+          "locator": "T1:7135",
+          "exactQuote": "Đơn thủ tai Thìn, Tuất: hoạnh phái tiền tài",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.192 ≈ 廟旺橫發"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "line": 17,
+          "locator": "W1 E:17 (冊2 f53R c6, AI)",
+          "exactQuote": "武曲貪狼財宅位橫發資財",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "AGREE"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:645: 廟旺 橫發; 陷地 貧窮; 紫微同 現成, later more; 火星 → 30 years of ups and downs, then 橫發.",
+          "T1 p.192: Thìn Tuất 橫發; Tý Ngọ wasteful, poor; Tử đồng cung declines later; Liêm đồng cung poor."
+        ],
+        "AI_INTERPRETATION": [
+          "子午: 全書 旺 → 橫發 (廟旺 clause) vs T1 túng thiếu - opposite. 紫微同 (卯酉): later prosperity (W2) vs later decline (T1) - opposite."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "廟旺 / 陷 per profile; 子午 disputed",
+        "coLocatedMajors": "紫微 卯酉; 廉貞 巳亥; 武曲 丑未",
+        "supportingModifiers": "火星 見 (W2:645)",
+        "adverseCombinations": "not stated",
+        "tamPhuongTuChinh": "not stated",
+        "xungChieu": "not stated",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [
+        "火星: 三十年前成敗，三十年後橫發 (W2:645)"
+      ],
+      "schoolProfile": {
+        "ming": "E:17 (AI, 武貪 only)",
+        "qing": "W2:645",
+        "t1": "p.192",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [
+        "子午",
+        "紫微同"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 158,
+        "exactQuote": "Tham Lang thuộc Mộc (Thủy), chủ về phúc họa, đào hoa, vật dục.",
+        "result": "LEGACY_DEFAULT_ONLY",
+        "note": "no Tài Bạch key",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "CONFLICT",
+      "brightnessDependent": true,
+      "formationRefs": [
+        "combo_12",
+        "combo_13"
+      ],
+      "humanReviewRefs": [],
+      "specIds": [
+        "CIS-A-20"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": false,
+        "ENGINEERING_READY": false,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": []
+    },
+    {
+      "cellId": "phuc_duc:thien_dong",
+      "starId": "thien_dong",
+      "palaceFunctionId": "phuc_duc",
+      "recordId": "KRB10-PD-DONG",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:796 with no comparison",
+        "legacy palace text exists",
+        "palace-ruler statements in three witnesses"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 796,
+        "locator": "W2:796",
+        "exactQuote": "天同快樂有福有壽，巨門同多憂少喜，太陰同享福，天梁同清閑快樂。",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "WS1",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷一.txt (Wikisource Qing 卷一)",
+          "line": 285,
+          "locator": "WS1:285",
+          "exactQuote": "為福德宮之主宰",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "諸星問答"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+          "line": 124,
+          "locator": "W1 K:124 (冊1 f82L c9, AI)",
+          "exactQuote": "天同屬水金南斗化福為福德主",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "AGREE",
+          "note": "Ming 卷三"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 4951,
+          "locator": "T1:4951",
+          "exactQuote": "Đơn thủ tại Dậu: giảm thọ.",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "T1 p.132"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 4957,
+          "locator": "T1:4957",
+          "exactQuote": "Đơn thủ tại Tỵ, Hợi: suốt đời sung sướng, nhưng giảm thọ.",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "T1 p.133"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 4959,
+          "locator": "T1:4959",
+          "exactQuote": "Đơn thủ tại Thìn, Tuất, Cự đồng cung: giảm thọ, suốt đời vui ít buồn",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.133 ≈ 巨門同多憂少喜"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 4962,
+          "locator": "T1:4962",
+          "exactQuote": "Lương đồng cung: suốt đời thanh nhàn, được hưởng phúc sống lâu.",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.133 ≈ 清閑快樂"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 4966,
+          "locator": "T1:4966",
+          "exactQuote": "Nguyệt đồng cung tại Ngọ: giảm thọ.",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "T1 p.133 vs 太陰同享福"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:796: 天同 in 福德 → 快樂有福有壽, without a branch condition; co-host readings for 巨門/太陰/天梁.",
+          "天同 as 福德 主 in the Q&A (WS1:285) and in Ming 卷三 (AI K:124).",
+          "T1 p.132-133 splits by branch: Dậu, Tỵ Hợi, Nguyệt at Ngọ → giảm thọ; adds kin (họ hàng) readings."
+        ],
+        "AI_INTERPRETATION": [
+          "W2 has no branch split; T1 contradicts it at several branches (not only hãm ones: Tỵ Hợi are đắc in T1). T1 also reads Phúc Đức as lineage, a T1 profile feature; the 全書 palace text has no kin clause."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "not stated in W2:796; T1 branch-split",
+        "coLocatedMajors": "巨門, 太陰, 天梁 (W2:796)",
+        "supportingModifiers": "not stated",
+        "adverseCombinations": "not stated in W2:796",
+        "tamPhuongTuChinh": "not stated",
+        "xungChieu": "not stated",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [],
+      "schoolProfile": {
+        "ming": "K:124 (AI) ruler statement only",
+        "qing": "W2:796; WS1:285",
+        "t1": "p.132-133 branch list + kin",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [
+        "T1 giảm thọ branches vs W2 有福有壽"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 119,
+        "exactQuote": "Được hưởng phúc lộc tự nhiên, họ hàng yên ấm, tuổi thọ cao.",
+        "result": "LEGACY_MIXES_PROFILES",
+        "note": "unconditional W2 reading plus the T1 kin frame, without T1 branch exceptions",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "CONFLICT",
+      "brightnessDependent": false,
+      "formationRefs": [],
+      "humanReviewRefs": [
+        "HW31-A-02"
+      ],
+      "specIds": [
+        "CIS-A-21"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": true,
+        "ENGINEERING_READY": false,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "Ming 卷四 福德 frame not transcribed"
+      ]
+    },
+    {
+      "cellId": "phuc_duc:that_sat",
+      "starId": "that_sat",
+      "palaceFunctionId": "phuc_duc",
+      "recordId": "KRB15-PD-SAT",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:803-804 with no comparison",
+        "Ming-only palace tail verse",
+        "an inert 陷地 clause"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 803,
+        "locator": "W2:803",
+        "exactQuote": "七殺入廟享福，陷地加羊陀火鈴勞心費力",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 804,
+          "locator": "W2:804",
+          "exactQuote": "女人單居福德，則必為娼婢。",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT",
+          "note": "historical gendered claim; excluded from any rendering"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "line": 113,
+          "locator": "W1 E:113 (冊2 f57R c7, AI)",
+          "exactQuote": "七殺單居福德女人切忌賤無疑",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "AGREE",
+          "note": "Ming 卷五 七殺 block"
+        },
+        {
+          "witness": "WS3",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷三.txt (Wikisource Qing 卷三)",
+          "line": 526,
+          "locator": "WS3:526",
+          "exactQuote": "七杀单居幅德女人切忌贱无疑",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+          "line": 71,
+          "locator": "W1 H:71 (冊2 f63L c1, AI)",
+          "exactQuote": "七殺單居福德女人娼妓無疑",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "VARIANT",
+          "note": "Ming tail 福德 subsection; no Qing counterpart"
+        },
+        {
+          "witness": "IZ3",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "line": 99,
+          "locator": "IZ3:99",
+          "exactQuote": "若七殺單居福德必為娼婢",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "卷五 女命 rule (Qing)"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 5117,
+          "locator": "T1:5117",
+          "exactQuote": "Đơn thủ tại Dần, Thân: được hưởng phúc",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.136"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 5126,
+          "locator": "T1:5126",
+          "exactQuote": "Đơn thủ tại Тhìn, Tuất: bạc phúc nên giảm thọ.",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONDITIONAL",
+          "note": "T1 p.136: Thìn Tuất hãm in T1, 廟 in 全書 (text layer prints a Cyrillic Т)"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:803: 入廟 享福; 陷地 + 羊陀火鈴 勞心費力; co-host lines for 武曲/廉貞/紫微.",
+          "A female 單居福德 clause is in W2:804, Ming 卷五 (AI, twice with different wording) and IZ3:99. T1 p.136 has no such clause."
+        ],
+        "AI_INTERPRETATION": [
+          "陷地 has no 全書 referent for 七殺 (as in menh:that_sat); T1 activates it at 辰戌 where the 全書 grades 廟.",
+          "The female clause is a historical text claim. This packet records it and excludes it from every interpretation spec."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "入廟 / 陷地 (inert in 全書)",
+        "coLocatedMajors": "武曲, 廉貞, 紫微 (W2:803-804)",
+        "supportingModifiers": "not stated",
+        "adverseCombinations": "羊陀火鈴 (W2:803)",
+        "tamPhuongTuChinh": "not stated",
+        "xungChieu": "not stated",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [
+        "紫微同 先勞後逸 (W2:804)"
+      ],
+      "schoolProfile": {
+        "ming": "E:113, H:71 (AI)",
+        "qing": "W2:803-804; WS3:526; IZ3:99",
+        "t1": "p.136-137, no female clause",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [
+        "Ming E:113 vs H:71 wording",
+        "辰戌 polarity"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 206,
+        "exactQuote": "Thất Sát thuộc Kim, chủ về uy quyền, sát phạt, sự thành bại bất ngờ.",
+        "result": "LEGACY_DEFAULT_ONLY",
+        "note": "no Phúc Đức key",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "CONDITIONAL",
+      "brightnessDependent": true,
+      "formationRefs": [],
+      "humanReviewRefs": [
+        "HW31-A-04",
+        "HW31-A-10"
+      ],
+      "specIds": [
+        "CIS-A-22"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": true,
+        "ENGINEERING_READY": false,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "Ming tail wording (HW31-A-04)"
+      ]
+    },
+    {
+      "cellId": "thien_di:that_sat",
+      "starId": "that_sat",
+      "palaceFunctionId": "thien_di",
+      "recordId": "KRB12-DI-SAT",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:700 with no comparison",
+        "intra-全書 layer conflict",
+        "combo_11 exclusion note",
+        "combo_50 related"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 700,
+        "locator": "W2:700",
+        "exactQuote": "七殺在外日多，在家日少，武曲同動中則吉，廉貞同在外生財",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "line": 66,
+          "locator": "W1 E:66 (冊2 f55R c8, AI)",
+          "exactQuote": "廉貞破殺會遷移死于外道",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "CONFLICT",
+          "note": "Ming 卷五 廉貞 block"
+        },
+        {
+          "witness": "IZ3",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "line": 419,
+          "locator": "IZ3:419",
+          "exactQuote": "廉貞殺破會遷移死於外道",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+          "line": 76,
+          "locator": "W1 H:76 (冊2 f63L c6, AI)",
+          "exactQuote": "廉貞破殺會遷移死于外道",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "CONFLICT",
+          "note": "Ming tail 遷移 subsection"
+        },
+        {
+          "witness": "WS1",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷一.txt (Wikisource Qing 卷一)",
+          "line": 342,
+          "locator": "WS1:342",
+          "exactQuote": "會囚耗於遷移，死於道路",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "七殺 Q&A (囚 = 廉貞 化氣; 耗 = 破軍 化氣)"
+        },
+        {
+          "witness": "WS3",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷三.txt (Wikisource Qing 卷三)",
+          "line": 515,
+          "locator": "WS3:515",
+          "exactQuote": "七杀廉贞同位路上埋尸  观廉贞内注会耗于迁移亦然",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 6658,
+          "locator": "T1:6658",
+          "exactQuote": "Liêm đồng cung: hay gặp tai nạn ở giữa nơi đường xá",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "T1 p.178"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 6656,
+          "locator": "T1:6656",
+          "exactQuote": "Tử đồng cung: được nhiều người kính nể",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.178 ≈ 紫微同在外多遂誌"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "line": 88,
+          "locator": "W1 G:88 (冊1 f49R c1, AI)",
+          "exactQuote": "若迁移官祿二宮不在此論",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "CONTEXT",
+          "note": "combo_11 not applied in 遷移"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:700: 廉貞同 → 在外生財 (favourable).",
+          "Ming 卷五 (AI) and IZ3: 廉貞 破 殺 會 遷移 → 死於外道; WS1:342: 七殺 會 囚耗 in 遷移 → 死於道路; WS3:515 note: 會耗於遷移亦然. T1 p.178: Liêm đồng cung → road accidents."
+        ],
+        "AI_INTERPRETATION": [
+          "七殺, 破軍 and 貪狼 always occupy one 三合 triangle, and 廉殺 同宮 occurs only at 丑/未 (derivation SELF_CRITIQUE §3). So whenever 廉殺 sit in 遷移, 破軍 is in its 三方; if 會 includes 三方, the 卷五 / Q&A adverse verse always fires for exactly the configuration that W2:700 reads as favourable. This is a conflict between two 全書 layers, and T1 sides with the adverse layer. Researcher inference; the scope of 會 is the open point (HW31-A-09)."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "W2:700 none; T1 Thìn Tuất adverse",
+        "coLocatedMajors": "武曲 卯酉, 廉貞 丑未, 紫微 巳亥",
+        "supportingModifiers": "not stated",
+        "adverseCombinations": "羊陀火鈴空劫 (W2:700); 破/耗 會 (卷五, Q&A)",
+        "tamPhuongTuChinh": "會 = 三方? (decisive)",
+        "xungChieu": "not stated",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [
+        "combo_11 七殺朝斗 not in 遷移 (G:88 note, AI)"
+      ],
+      "schoolProfile": {
+        "ming": "卷五 + tail adverse (AI)",
+        "qing": "W2:700 favourable vs IZ3:419 / WS1:342 / WS3:515 adverse",
+        "t1": "adverse (p.178)",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [
+        "W2:700 vs 卷五/Q&A",
+        "W2:700 vs T1"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 206,
+        "exactQuote": "Thất Sát thuộc Kim, chủ về uy quyền, sát phạt, sự thành bại bất ngờ.",
+        "result": "LEGACY_DEFAULT_ONLY",
+        "note": "no Thiên Di key",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "CONFLICT",
+      "brightnessDependent": false,
+      "formationRefs": [
+        "combo_11",
+        "combo_50"
+      ],
+      "humanReviewRefs": [
+        "HW31-A-04",
+        "HW31-A-09"
+      ],
+      "specIds": [
+        "CIS-A-23"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": true,
+        "ENGINEERING_READY": false,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "會 scope; layer precedence"
+      ]
+    },
+    {
+      "cellId": "thien_di:liem_trinh",
+      "starId": "liem_trinh",
+      "palaceFunctionId": "thien_di",
+      "recordId": "KRB31-THIEN-DI-LIEM-TRINH",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:693 with no comparison",
+        "same layer conflict as thien_di:that_sat"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 693,
+        "locator": "W2:693",
+        "exactQuote": "廉貞出外通達近貴，在家日少，貪狼同鬧中立腳，七殺同在外廣招財",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 693,
+          "locator": "W2:693",
+          "exactQuote": "加羊陀並三方有兇殺死於外道",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONDITIONAL",
+          "note": "W2 itself has a 死於外道 branch, keyed on 羊陀 + 三方兇殺"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "line": 66,
+          "locator": "W1 E:66 (冊2 f55R c8, AI)",
+          "exactQuote": "廉貞破殺會遷移死于外道",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "CONFLICT"
+        },
+        {
+          "witness": "IZ3",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "line": 419,
+          "locator": "IZ3:419",
+          "exactQuote": "廉貞殺破會遷移死於外道",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT"
+        },
+        {
+          "witness": "W1",
+          "family": "MING_PRINT_W1",
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "line": 56,
+          "locator": "W1 E:56 (冊2 f54L c10, AI)",
+          "exactQuote": "廉貞貪殺破軍逢武曲遷移作貝戎〔恐是文曲〕",
+          "evidenceLayer": "AI_ONLY_W1",
+          "aiOnly": true,
+          "relationToGoverning": "CONTEXT",
+          "note": "貝戎 = 賊 (split character); note doubts 武曲"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 6521,
+          "locator": "T1:6521",
+          "exactQuote": "Sát đồng cung: hay gặp tai nạn ở giữa nơi đường xá",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "T1 p.174"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 6524,
+          "locator": "T1:6524",
+          "exactQuote": "Tham đồng cung: ra ngoài tất bít lợi, hay gặp những tai ương bất kỳ",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONFLICT",
+          "note": "T1 p.174 vs 貪狼同鬧中立腳"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 6513,
+          "locator": "T1:6513",
+          "exactQuote": "Đơn thủ tại Dần, Thân: luôn luôn gập qúy nhân",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.174 ≈ 出外通達近貴"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:693: 廉貞 in 遷移 → 通達近貴; 七殺同 → 廣招財; 貪狼同 → 鬧中立腳; 羊陀 + 三方兇殺 → 死於外道.",
+          "卷五 (both editions): 廉貞 破 殺 會 遷移 → 死於外道. T1 p.174: Sát / Tham đồng cung adverse."
+        ],
+        "AI_INTERPRETATION": [
+          "W2 keys the fatal branch on 羊陀 + 三方兇殺; 卷五 keys it on 破殺 會 alone. With 七殺 in the palace 破軍 is always in 三方 (structural), so under the 卷五 layer every 廉殺 遷移 chart is adverse, while W2 needs 羊陀 as well. The two 全書 layers differ in the required modifiers."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "not stated",
+        "coLocatedMajors": "貪狼 巳亥, 七殺 丑未, 天相 子午 (W2:693)",
+        "supportingModifiers": "not stated",
+        "adverseCombinations": "羊陀 + 三方兇殺 (W2); 破殺 會 (卷五)",
+        "tamPhuongTuChinh": "三方 explicit in W2:693",
+        "xungChieu": "not stated",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [],
+      "schoolProfile": {
+        "ming": "E:66, H:76 (AI)",
+        "qing": "W2:693 vs IZ3:419",
+        "t1": "p.174",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [
+        "七殺同: 廣招財 vs 死於外道 / tai nạn",
+        "貪狼同: 鬧中立腳 vs bất lợi"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 146,
+        "exactQuote": "Liêm Trinh thuộc Hỏa, chủ về mưu lược, đào hoa, kiện tụng.",
+        "result": "LEGACY_DEFAULT_ONLY",
+        "note": "no Thiên Di key",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "CONFLICT",
+      "brightnessDependent": false,
+      "formationRefs": [
+        "combo_50"
+      ],
+      "humanReviewRefs": [
+        "HW31-A-04",
+        "HW31-A-09"
+      ],
+      "specIds": [
+        "CIS-A-24"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": true,
+        "ENGINEERING_READY": false,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "會 scope; layer precedence"
+      ]
+    },
+    {
+      "cellId": "phu_the:liem_trinh",
+      "starId": "liem_trinh",
+      "palaceFunctionId": "phu_the",
+      "recordId": "KRB27-PHU-THE-LIEM-TRINH",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:583 with no comparison",
+        "a generic-to-palace transfer trap (天相化廉貞之惡)"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 583,
+        "locator": "W2:583",
+        "exactQuote": "廉貞三度作新郎，即貪狼同愈克七殺同亦刑",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 583,
+          "locator": "W2:583",
+          "exactQuote": "府諧老性剛者無克",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 7713,
+          "locator": "T1:7713",
+          "exactQuote": "Đơn thủ tại Dần, Thân: ba lần lập gia đình",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.208 ≈ 三度作新郎"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 7715,
+          "locator": "T1:7715",
+          "exactQuote": "Phủ đồng cung: nên muộn lập gia đình. Vợ chồng tính cương cường",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.208; continues: bạc đầu ≈ 府諧老性剛"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 7722,
+          "locator": "T1:7722",
+          "exactQuote": "Sát đồng cung: hình khắc hay sinh ly",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.209"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 7725,
+          "locator": "T1:7725",
+          "exactQuote": "Tham đồng cung: vợ chồng ở với nhau hay sinh tai họa",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.209"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 7718,
+          "locator": "T1:7718",
+          "exactQuote": "Tướng đồng cung: vợ chồng bất hòa, nếu không tử biệt cũng sinh ly.",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT",
+          "note": "T1 p.208; W2:583 has no 天相 clause"
+        },
+        {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 219,
+          "locator": "W2:219",
+          "exactQuote": "此星最喜天相同宮能化其惡",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT",
+          "note": "generic star prose, not a Phu Thê rule"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:583 and T1 p.208-209 agree on 三度 (single), 貪狼同 克, 七殺同 刑, 天府同 諧老 with strong temperaments, 羊陀火鈴 生離."
+        ],
+        "AI_INTERPRETATION": [
+          "T1 reads Tướng đồng cung as adverse. The 全書 statement that 天相 neutralises 廉貞 (W2:219, W2:312) is generic star prose; it must not be turned into a favourable Phu Thê rule. GENERIC statement noted, not used."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "not stated",
+        "coLocatedMajors": "貪狼, 七殺, 天府 (W2:583)",
+        "supportingModifiers": "not stated",
+        "adverseCombinations": "羊陀火鈴 → 生離 (W2:583)",
+        "tamPhuongTuChinh": "not stated",
+        "xungChieu": "not stated",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [
+        "府 同: 諧老 (W2:583)"
+      ],
+      "schoolProfile": {
+        "ming": "no palace witness read",
+        "qing": "W2:583",
+        "t1": "p.208-209",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 146,
+        "exactQuote": "Liêm Trinh thuộc Hỏa, chủ về mưu lược, đào hoa, kiện tụng.",
+        "result": "LEGACY_DEFAULT_ONLY",
+        "note": "no Phu Thê key",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "AGREE",
+      "brightnessDependent": false,
+      "formationRefs": [],
+      "humanReviewRefs": [],
+      "specIds": [
+        "CIS-A-25"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": false,
+        "ENGINEERING_READY": true,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "加 relation for 羊陀火鈴"
+      ]
+    },
+    {
+      "cellId": "phu_the:tham_lang",
+      "starId": "tham_lang",
+      "palaceFunctionId": "phu_the",
+      "recordId": "KRB27-PHU-THE-THAM-LANG",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:586 with no comparison"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 586,
+        "locator": "W2:586",
+        "exactQuote": "貪狼男女不得美，三次作新郎，入廟宜遲娶，廉貞同主克",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "W2",
+          "family": "QING_QUANSHU",
+          "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+          "line": 586,
+          "locator": "W2:586",
+          "exactQuote": "紫微同年長方可對",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "CONTEXT"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 7825,
+          "locator": "T1:7825",
+          "exactQuote": "Nên muộn lập gia đình để tránh những",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.211 under Thìn Tuất ≈ 入廟宜遲娶"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 7831,
+          "locator": "T1:7831",
+          "exactQuote": "Tử đồng cung: muộn lập gia đình mới mong được bách niên giai lao.",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONDITIONAL",
+          "note": "T1 p.211: late marriage, not an older spouse"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 7834,
+          "locator": "T1:7834",
+          "exactQuote": "Liêm đồng cung: vợ chồng ở với nhau hay sinh tai họa",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.211 ≈ 廉貞同主克"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:586: 入廟 → marry late; 廉貞同 → 克; 羊陀火鈴 → 生離; 紫微同 → spouse older.",
+          "T1 p.211: Thìn Tuất (廟 in both) → marry late; Liêm → harm; Tử → marry late."
+        ],
+        "AI_INTERPRETATION": [
+          "Agreement on direction. 紫微同: W2 conditions on an older spouse (年長), T1 on a late marriage; related but not the same condition."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "入廟 (辰戌丑未 全書; T1 miếu 丑未, vượng 辰戌)",
+        "coLocatedMajors": "廉貞, 紫微 (W2:586)",
+        "supportingModifiers": "not stated",
+        "adverseCombinations": "羊陀火鈴 → 生離 (W2:586)",
+        "tamPhuongTuChinh": "not stated",
+        "xungChieu": "not stated",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [],
+      "schoolProfile": {
+        "ming": "no palace witness read",
+        "qing": "W2:586",
+        "t1": "p.211",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 158,
+        "exactQuote": "Tham Lang thuộc Mộc (Thủy), chủ về phúc họa, đào hoa, vật dục.",
+        "result": "LEGACY_DEFAULT_ONLY",
+        "note": "no Phu Thê key",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "AGREE",
+      "brightnessDependent": true,
+      "formationRefs": [],
+      "humanReviewRefs": [],
+      "specIds": [
+        "CIS-A-26"
+      ],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": false,
+        "ENGINEERING_READY": true,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "T1 入廟 mapping (miếu vs vượng) for 辰戌"
+      ]
+    },
+    {
+      "cellId": "tat_ach:that_sat",
+      "starId": "that_sat",
+      "palaceFunctionId": "tat_ach",
+      "recordId": "KRB31-TAT-ACH-THAT-SAT",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "governing passage W2:676 with no comparison",
+        "palace-specific Q&A clause"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 676,
+        "locator": "W2:676",
+        "exactQuote": "七殺幼年多災，長主痔疾，武曲同加四殺手足傷殘",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "WS1",
+          "family": "QING_QUANSHU",
+          "path": "session scratch w2src/ws1/紫微斗數全書_卷一.txt (Wikisource Qing 卷一)",
+          "line": 342,
+          "locator": "WS1:342",
+          "exactQuote": "逢刑忌殺於遷移、疾厄，終身殘疾",
+          "evidenceLayer": "EXACT_QUOTE",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "七殺 Q&A (same family)"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 6869,
+          "locator": "T1:6869",
+          "exactQuote": "Mặt có vết, lúc ít tuổi sức khỏe rất kém.",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.184 ≈ 幼年多災"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 6870,
+          "locator": "T1:6870",
+          "exactQuote": "Vũ đồng cung: bộ máy tiêu hóa bị hư hại, thường mắc bệnh trĩ.",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "CONDITIONAL",
+          "note": "T1 p.184: 痔 is tied to Vũ đồng cung, not to 七殺 alone"
+        },
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 6873,
+          "locator": "T1:6873",
+          "exactQuote": "Sát tinh: chân tay có tỳ vết",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "AGREE",
+          "note": "T1 p.184 ≈ 加擎羊四肢有傷殘"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:676 and T1 p.184 agree on early-life illness and limb injury with 殺 modifiers. They place 痔 differently (七殺 alone vs with 武曲)."
+        ],
+        "AI_INTERPRETATION": [
+          "All of this is historical health text. The packet compares wording only; no spec is proposed, because a rendered health statement would be a personalised prediction (contract: no fortune predictions)."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "not stated",
+        "coLocatedMajors": "武曲, 廉貞 (W2:676)",
+        "supportingModifiers": "not stated",
+        "adverseCombinations": "四殺 (W2:676; roster knob 25); 擎羊; 刑忌殺 (WS1:342)",
+        "tamPhuongTuChinh": "not stated",
+        "xungChieu": "not stated",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [],
+      "schoolProfile": {
+        "ming": "no palace witness read",
+        "qing": "W2:676; WS1:342",
+        "t1": "p.184",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [
+        "痔 attribution"
+      ],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 206,
+        "exactQuote": "Thất Sát thuộc Kim, chủ về uy quyền, sát phạt, sự thành bại bất ngờ.",
+        "result": "LEGACY_DEFAULT_ONLY",
+        "note": "no Tật Ách key",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "CONDITIONAL",
+      "brightnessDependent": false,
+      "formationRefs": [],
+      "humanReviewRefs": [],
+      "specIds": [],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": false,
+        "ENGINEERING_READY": false,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": []
+    },
+    {
+      "cellId": "no_boc:tham_lang",
+      "starId": "tham_lang",
+      "palaceFunctionId": "no_boc",
+      "recordId": "KRB35-NO-BOC-THAM-LANG",
+      "canonicalResearchStatus": "CONTEXT_MAPPED (unchanged; this packet does not edit the canonical index)",
+      "selectionReasons": [
+        "control case: governing passage W2:721 with no star-specific comparison witness"
+      ],
+      "governingContext": {
+        "witness": "W2",
+        "family": "QING_QUANSHU",
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "line": 721,
+        "locator": "W2:721",
+        "exactQuote": "貪狼初難招敗主之奴，陷地全無",
+        "evidenceLayer": "EXACT_QUOTE",
+        "aiOnly": false,
+        "relationToGoverning": "GOVERNING",
+        "edition": "iztro reproduction of the Qing 全書, pin iztro-juan2-2f00e2ab0c80 (record sourceReferences); not an authenticated print"
+      },
+      "comparisonEvidence": [
+        {
+          "witness": "T1",
+          "family": "T1_TAN_BIEN",
+          "path": "session scratch vn/tb/tb_pypdf.txt (Tân Biên 1956, pypdf text layer)",
+          "line": 6290,
+          "locator": "T1:6290",
+          "exactQuote": "9.1. Kết hợp nhận định",
+          "evidenceLayer": "T1_AUTHORED",
+          "aiOnly": false,
+          "relationToGoverning": "GENERIC",
+          "note": "T1 p.168: a Mệnh × Nô Bộc group matrix (Sát, Phá, Liêm, Tham as one group), not a star-in-palace statement"
+        }
+      ],
+      "semanticInterpretation": {
+        "DIRECT_SOURCE_STATEMENT": [
+          "W2:721 is the only star-specific statement found. No Ming frame, Qing Q&A clause or T1 star entry addresses 貪狼 in 奴僕."
+        ],
+        "AI_INTERPRETATION": [
+          "T1 9.1 is a group reading conditioned on the Mệnh stars, a different method. It is not used as a comparison. GENERIC_ONLY; stop here."
+        ]
+      },
+      "requiredConditions": {
+        "brightness": "陷地 (W2:721)",
+        "coLocatedMajors": "廉貞, 紫微 (W2:721)",
+        "supportingModifiers": "not stated",
+        "adverseCombinations": "羊陀火鈴空劫 (W2:721)",
+        "tamPhuongTuChinh": "not stated",
+        "xungChieu": "not stated",
+        "giap": "not stated"
+      },
+      "exceptionsAndPhaCach": [],
+      "schoolProfile": {
+        "ming": "none read",
+        "qing": "W2:721",
+        "t1": "group matrix only",
+        "modern": "not examined"
+      },
+      "conflictingEvidence": [],
+      "legacyComparison": {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "origin": "content extracted from backend/src/scripts/migrate.js (file provenance.extractedFromGitBlob c7d7f37); migrate.js now only calls src/db/legacyMeaningSeed.js",
+        "line": 158,
+        "exactQuote": "Tham Lang thuộc Mộc (Thủy), chủ về phúc họa, đào hoa, vật dục.",
+        "result": "LEGACY_DEFAULT_ONLY",
+        "note": "no Nô Bộc key",
+        "scopeNote": "Read-only comparison with the seed text. Whether the API serves palace_meanings.default for this palace is Agent C scope."
+      },
+      "comparisonResult": "GENERIC_ONLY",
+      "brightnessDependent": false,
+      "formationRefs": [],
+      "humanReviewRefs": [],
+      "specIds": [],
+      "statusLabels": {
+        "RESEARCH_COMPLETE": true,
+        "SOURCE_VERIFIED": false,
+        "HUMAN_REVIEW_REQUIRED": false,
+        "ENGINEERING_READY": false,
+        "RUNTIME_CHANGE_AUTHORIZED": "NO",
+        "PUBLIC_RELEASE_ALLOWED": "NO"
+      },
+      "remainingUnknowns": [
+        "Ming 卷四 奴僕 frame"
+      ]
+    }
+  ]
+}

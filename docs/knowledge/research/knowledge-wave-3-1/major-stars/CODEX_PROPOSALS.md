@@ -1,0 +1,12 @@
+# Codex proposals (Agent A, Wave 3.1)
+
+These are proposals only. Nothing here is authorized (RUNTIME_CHANGE_AUTHORIZED = NO). Wave-3 items C-A1…C-A10, CP-B1…CP-B9, CX3-C-01…07 and PR #85/#86/#88 are not repeated; where an item touches one, the relation is stated.
+
+| ID | Status vs earlier work | Item | Evidence | Proposal |
+| --- | --- | --- | --- | --- |
+| CX31-A-01 | **new** | A brightness-keyed text clause depends on which grade table evaluates it. Some 全書 陷 clauses have no referent in any 全書 table (七殺, 武曲) and only fire under T1 grades, which are the runtime `starStatus.json` grades (wave-3 BRIGHTNESS_PROVENANCE §1). | MAJOR_STAR_COMPARISON_MATRIX menh:that_sat, menh:vu_khuc, quan_loc:vu_khuc, phuc_duc:that_sat; WS3:511, WS3:437 | If brightness-conditioned meaning text is ever built, bind each clause to the grade table of its own profile, as a field of the clause, and do not reuse the runtime grades for a 全書 clause. This complements CP-B1 (provenance label), which is about the table, not about clause binding. |
+| CX31-A-02 | **new** | Branch clauses must not be modelled as brightness. The 全書 reads 貪狼 子午卯酉 as 鼠竊 although it grades 子午 旺 (WS3:453, 458; WS1:50); 巨門 辰戌 has a 辛/癸 exception whatever the grade. | CIS-A-04, CIS-A-05 | Model these as branch (+ stem) predicates. |
+| CX31-A-03 | **new** (schema) | The 26 specs share one shape: profile, when, claim, polarity (+, −, 0, mixed, inert, held), source locator, knobs, exclusions. | CONDITIONAL_INTERPRETATION_SPECS.json | If a meaning layer is authorized later, use this shape so that inert and held clauses are explicit and cannot be evaluated by accident. |
+| CX31-A-04 | **new** (test aid) | The 遷移 layer conflict (HW31-A-09) rests on two placement invariants: 殺破狼 always in one 三合, and 廉殺 同宮 only at 丑/未. | SELF_CRITIQUE.md §3 | Add a read-only assertion of both invariants to an existing placement test when the owner next touches it. No engine change. |
+| CX31-A-05 | **dependency on Agent C** | Legacy palace texts flatten conditions or carry content no witness supports; 12 of the 28 cells only have the `default` text. | matrix `legacyComparison` (now in `backend/src/data/meanings/legacy-stars.v1.json`) | Agent C owns the legacy audit and the API fallback question; this packet supplies per-cell comparisons only. |
+| CX31-A-06 | **no new item** | This packet has JSON and `counts.mjs` (not a validator). | wave-3 C-A10 / CP-B9 | The Lead decides validator coverage. |
