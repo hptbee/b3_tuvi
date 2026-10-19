@@ -42,3 +42,36 @@ An adversarial pass over this packet. Each weakness says whether it was fixed or
 - **It proposed no replacement predicate for combo_30 or combo_48.**
 - **It did not raise any Source Review criterion.**
 - **It did not re-adjudicate what Wave 3 settled.** combo_41, combo_49, combo_53 and 天空 are marked CONFIRMATION.
+
+## CP2 fix round (critic findings, 2026-10-19)
+
+All twelve findings were accepted; none was rejected. The critic found no BLOCKER and independently confirmed the algebra and the 75 L 魁鉞 reading.
+
+| # | Finding | Action |
+| --- | --- | --- |
+| MAJOR 1 | HW3-A-12 declared answered on an AI-summarised fetch | Withdrawn. HW3-A-12 stays OPEN everywhere (dossier T01, HW31-B-04, README, CX-B31-01). The page is "AI-indicated"; the structural result rests only on the retained span. |
+| MAJOR 2 | CX-B31-05 duplicated W3 C-A1 | Deleted. Its regression values are folded into CX-B31-01/02 as refinements of C-A1. |
+| MAJOR 3 | 76 R column numbering | 76 R renumbered to 10 columns: cols 3–4 are full-size prose, not a 〔 〕 note, and the 羊陀 verse is col 10. The 75 R ink block is now col 6, so 75 R also has 10 columns. Locators were updated in HW31-B-02 and the JSON. |
+| MINOR 4 | 75 R ink block and wording differences hidden | The ink block is recorded where WS2 L38's fourth hemistich would stand: the Ming verse has no visible 文曲 direction line. All wording differences are listed (此定/此是; 從宮/從戌宮; 如人生子時; 多/俱). |
+| MINOR 5 | T07 statistics one-sided | Added 35/95 under the Ming table. "Built from" is now "enriched in". Four of the five 天同+庚 loci are marked weak; the argument rests on the clean 戌 list. |
+| MINOR 6 | combo_58 overlap | Qualified as "Mệnh anchor only" (combo_48 also anchors Quan Lộc; combo_58 is Mệnh-only). |
+| MINOR 7 | Defect class undefined | Defined in JSON `meta.causeDefinitions`, with subtype SOURCE_FAITHFUL. The name is kept because the Lead's brief prescribes it. |
+| MINOR 8 | NEW overstated | T01 relabelled as mainly a confirmation of W3 §8. T10's 丙丁 result is labelled a confirmation of the W3 inference; only the Ming verse witness is new. |
+| MINOR 9 | ENGINEERING_READY scope inconsistent | One scope for T01 and T02: flag, regression, and limitation/sourceRef text. |
+| NIT 10 | Knob scopes | Knobs 4 and 6 are recorded as MIXED, knobs 1, 2, 3 and 5 as QING_WS2_ONLY. |
+| NIT 11 | Missing grades | V1 bình thường and H1 đắc added in T06; none is 陷. |
+| NIT 12 | Glyph forms | C:75 now reads 沖; WS1:436 is quoted in its printed simplified form (单). |
+
+**Residual limits.** The critic did not complete four checks:
+
+- the duplicate check against PR #85/#86/#88;
+- the live jollen page;
+- the ruleEngine `giap` semantics;
+- B10D18 cells beyond f89 R.
+
+Two are now covered:
+
+- **ruleEngine `giap` semantics.** The structural impossibility of combo_48 does not depend on them: no `anchor_flanks` semantics can place Liêm beside Tướng.
+- **B10D18 cells.** An extra re-read of f88 L checked 太陰寅 (落陷) and 破軍寅 (得地).
+
+The PR #85/#86/#88 check was not repeated. CX-B31-01 … 04 touch only C-A1, CP-B3 and the Tứ Hóa provenance, none of which PR #86 FORMATION_REMEDIATION covers (Wave 3 C-A1 already lists what PR #86 handled).
