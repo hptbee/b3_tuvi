@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Reviewer | V2 |
-| Model | `claude-opus-5-5`, effort high (requested and configured). The model id is self-reported. |
+| Model | `claude-opus-5-5`, effort high (requested and configured; the effort actually used is UNKNOWN). The model id is self-reported. |
 | Scope | A1, A4, A5, A9, A10 and A11, and the E1 rulings. Ruling on ESC-A8-02. |
 | Mode | Read-only, no git |
 

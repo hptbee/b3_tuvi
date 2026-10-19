@@ -36,7 +36,11 @@ Không được trộn hai cột “mặc định” và “dị bản” trong 
 - `backend/test/vnEditorialRecommendation.test.mjs` khóa chặt điều này.
 - Muốn biến một khóa thành tùy chọn thật thì cần một PR engine riêng.
 
-Với Khôi Việt can Canh và Lưu Hà, Tân Biên (T1 §8.10, §8.31) cũng khác engine. Chi tiết trong `docs/knowledge/research/vietnamese-editorial-adjudication-v1/escalations/`.
+Với Khôi Việt can Canh và Lưu Hà, Tân Biên (T1 §8.10, §8.31) cũng khác engine.
+- Khôi Việt can Canh: giá trị engine (Sửu/Mùi) trùng Toàn Thư (bản Thanh, cùng bản Minh do AI đọc). Tân Biên là ngoại lệ.
+- Chủ Mệnh: Toàn Thư tính theo cung Mệnh (`menhChi`), còn engine mặc định tính theo chi năm. Cả hai thuyết đều được ghi nhận.
+
+Chi tiết trong `docs/knowledge/research/vietnamese-editorial-adjudication-v1/escalations/`.
 
 ## Ngoài phạm vi P0
 

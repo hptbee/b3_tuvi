@@ -70,16 +70,16 @@ Model id the worker runs as, quoted from its own system prompt (self-reported): 
 | Path | sha256 |
 | --- | --- |
 | docs/knowledge/research/vietnamese-editorial-adjudication-v1/CONTRACT.md | 896ec94adfa7f8224405ee9a51f01d474c2c10ca63d3030aed73b84d5d0204a0 |
-| …/a1-vn-practice/DECISIONS.json | bd7d86f51f8a1d8d7fee7da95476ecd88e5deda4924fd1b5b82dbf1eb858b1fb |
-| …/a2-tuhoa/DECISIONS.json | 3f31e58a879893f41e425796662f57f515c143cdc8d100042002cfb4a8b0ec14 |
+| …/a1-vn-practice/DECISIONS.json | bd7d86f51f8a1d8d7fee7da95476ecd88e5deda4924fd1b5b82dbf1eb858b1fb (read before the fix round; current LF sha256 = 286f451d269bffce215baa425969c5cd11e33c2566f0d7a6dc98190f4484ea82) |
+| …/a2-tuhoa/DECISIONS.json | 3f31e58a879893f41e425796662f57f515c143cdc8d100042002cfb4a8b0ec14 (read before the fix round; current LF sha256 = 5f48fe14cb915c69b6fb25cf17163695ccbb3a5bba674919dc24e45774bd783c) |
 | …/a2-tuhoa/PROFILE_ALTERNATIVES.json | e66f9ba3ca6d82ff0bac93410d5ac0ef6b8b01f0ff7ef5aa57d969e8bd6669ed |
-| …/a3-brightness/DECISIONS.json | 4478d2a6024ad8bb4fbb4a7cbeb03730a4bdc9789abce52d09918ede742fd4ec |
-| …/a3-brightness/OPERAND_SUPPORT.json | 4bf509f9d871611f695f0a05bd0aab654ca3fd668bc75825f0b31ef0f05925f6 |
-| …/a4-r10/DECISIONS.json | f01a957a4dd30d835361e5e176b33948e1877c84fe386e2bc26a887185c06f3c |
-| …/a6-citations/DECISIONS.json | 9d75fca1ffa1eb6dd6b093713aabbc4ede346a44e6603710ec3b23459cfc2bee |
+| …/a3-brightness/DECISIONS.json | 4478d2a6024ad8bb4fbb4a7cbeb03730a4bdc9789abce52d09918ede742fd4ec (read before the fix round; current LF sha256 = e9c06cf22a3d415ce0bf33a08dbd63496ab192ad98bde7219e5f609133826eb7) |
+| …/a3-brightness/OPERAND_SUPPORT.json | 4bf509f9d871611f695f0a05bd0aab654ca3fd668bc75825f0b31ef0f05925f6 (read before the fix round; current LF sha256 = 17b681c5436901f04c144a13bb42ffacdb5241693feea6d70e3435e302c6c11a) |
+| …/a4-r10/DECISIONS.json | f01a957a4dd30d835361e5e176b33948e1877c84fe386e2bc26a887185c06f3c (read before the fix round; current LF sha256 = 11fee70ed683ec4e66262ddacc9be557a392766aca2c4ab9176ac04ff89539c5) |
+| …/a6-citations/DECISIONS.json | 9d75fca1ffa1eb6dd6b093713aabbc4ede346a44e6603710ec3b23459cfc2bee (read before the fix round; current LF sha256 = fa1e7afe569202ff6cc2f2a8b1f1800e6a9477c6fe78524ac9a7db3818236538) |
 | …/a6-citations/ESCALATIONS.json | 6067ca1e314cb2eb98d7f5be0a54ee378ddfc0094b2698c100a2530076f730a0 |
 | …/a6-citations/REPRODUCTION.json | b395f3033c7ca8d1fcb0397e77806ac74f9b583226e141dea78802705ce73889 |
-| …/a7-variants/DECISIONS.json | 72f3159b3bb41799e431a055eb5477490507267e51a424409d976f9247e04ff3 |
+| …/a7-variants/DECISIONS.json | 72f3159b3bb41799e431a055eb5477490507267e51a424409d976f9247e04ff3 (read before the fix round; current LF sha256 = 0af14ffc450037c6ae180aa23e8686bbcab26bdbd338bb536cfa3940d9949352) |
 | docs/knowledge/research/knowledge-wave-3-1/major-stars/CONDITIONAL_INTERPRETATION_SPECS.json | c52040cf2e941108563ed3d1fede44697c789b5597255488f7822fcb0ce882c7 |
 | docs/knowledge/research/source-reproducibility-v3/repin-850734/REPIN_MAP.json | 6382fd1a520398aea48127045a9903750f8ec2d2b7b11edc39a6bc58c6019035 |
 | docs/engineering/SPRINT_3B_CONDITIONAL_FOUNDATION.md | cfc2ce47d25a02ef9bb821d1b58decee2a1260b57ea6703e25dd5a59110b49b4 |

@@ -43,6 +43,7 @@ It does **not** cover:
 - **`P-VN-EDITORIAL` is a labelled editorial synthesis.** It is not the table of any single Vietnamese print.
 - **The chart impact assumes uniform weighting** over days 1900–2099 and over the 12 hour branches. Formula-level impact was not executed.
 - **No runtime file, code or frozen packet was edited.** No git command was run. `implementationPermittedNow` is `SEPARATE_PR_REQUIRED` for any table change. Source-labelled metadata may only be `INTERNAL_OPT_IN_ONLY`.
+- **State scope (V4-10 fix).** Records A2-CELL-TAN-QUYEN, SA-13, SA-15 and HW-11 have a non-null `selected` and also an unresolved or insufficient-evidence state. Each now carries `statesScope`, which maps every state to `HISTORICAL_READING` or `VN_PRODUCT_CONVENTION`. `counts.mjs` enforces this for any such record.
 - **States describe AI research only.** Nothing is SOURCE_VERIFIED, HUMAN_VERIFIED, EXPERT_APPROVED or RELEASE_AUTHORIZED. c7 and c9 stay NOT_MET. Every disposition has `humanGateUnchanged: true`.
 
 ## Drift guard (counts.mjs)
@@ -142,10 +143,10 @@ All commands were read-only, apart from writing the six files in this directory 
 
 | sha256 | File |
 | --- | --- |
-| 3f31e58a879893f41e425796662f57f515c143cdc8d100042002cfb4a8b0ec14 | DECISIONS.json |
+| 5f48fe14cb915c69b6fb25cf17163695ccbb3a5bba674919dc24e45774bd783c | DECISIONS.json |
 | e66f9ba3ca6d82ff0bac93410d5ac0ef6b8b01f0ff7ef5aa57d969e8bd6669ed | PROFILE_ALTERNATIVES.json |
 | 9e48eb9b326b229fae34830d98ad7147267acdc384a8b937fa1e0e198d7c51c5 | ESCALATIONS.json |
-| c1034949f635ed8809bf2d0b0f316859a584a7bb173b9d2509e7371f36c2610e | counts.mjs |
+| 2f76a7578fde0b3b52cafb408272987dbe41e927982e29d9faf472d51fcdd32c | counts.mjs |
 | e45328d1decc797d5e50b3625b8aa67d9ceaa52382fe1ecbdd76127a19828c0a | TUHOA_RESOLUTION.md |
 
 README.md is not hashed here, because it would contain its own hash.

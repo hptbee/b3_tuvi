@@ -133,7 +133,7 @@ All paths are under `docs/knowledge/research/` unless they start with `backend/`
 
 | File | sha256 |
 | --- | --- |
-| vietnamese-editorial-adjudication-v1/CONTRACT.md | `c3a1826e26bc8ca0674df38f155ec23240fe66e8359768790463d397d8691036` |
+| vietnamese-editorial-adjudication-v1/CONTRACT.md | `896ec94adfa7f8224405ee9a51f01d474c2c10ca63d3030aed73b84d5d0204a0` |
 | vietnamese-editorial-adjudication-v1/BACKLOG_ASSIGNMENT.json | `7d1bee83c53b16ed1e1f4ae218a6cc6c7851cf5d942f9e680f85f6ad1e7e7dad` |
 | human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json | `77f1e3cc31dbabcf720a6fb685167b137e021493a25900187653c4f0db0c63e2` |
 | human-review-preparation-v1/textual-variant-adjudication/README.md | `af8defe4e96b7b53ffeaefdb19f05454a6f8875fb9ab53338490c33c13482c7a` |

@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Reviewer | V1 |
-| Model | `claude-opus-5-5`, effort high (requested and configured). The model id is self-reported from the system prompt. |
+| Model | `claude-opus-5-5`, effort high (requested and configured; the effort actually used is UNKNOWN). The model id is self-reported from the system prompt. |
 | Scope | A2, A3, A6 and A7, and the escalation rulings that turn on textual readings. Ruling on ESC-A8-01. |
 | Mode | Read-only, no git |
 

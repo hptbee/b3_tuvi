@@ -14,7 +14,7 @@ Báo cáo này viết cho kỹ sư phần mềm không chuyên Tử Vi.
 - Các trường phái khác vẫn để ngoài, không làm mặc định: Trung Châu, Thiên Lương, Phi Tinh.
 - Các khác biệt của chúng hoặc chỉ có nguồn thứ cấp, hoặc đổi vị trí sao. Đổi sang chúng sẽ phá tính nhất quán của lá số hiện có.
 
-**Bảng Tứ Hóa: giữ bảng hiện tại.** Bảng này theo Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang), sách Việt Nam phổ biến nhất trong repo. Có một ngoại lệ:
+**Bảng Tứ Hóa: giữ bảng hiện tại.** Bảng này theo Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang), chứng bản tiếng Việt duy nhất trong repo có bảng Tứ Hóa. Có một ngoại lệ:
 - Ô Tân – Hóa Quyền lấy Thái Dương, theo mọi chứng bản khác.
 - Riêng bản PDF Tân Biên 2014 in Thiên Lương ở ô này.
 - Vì vậy bảng là một **tổng hợp biên tập có ghi rõ**, không phải bản sao nguyên một sách.
@@ -31,7 +31,7 @@ Báo cáo này viết cho kỹ sư phần mềm không chuyên Tử Vi.
 ## 2. Vì sao phù hợp với người dùng Việt?
 
 - **Nhất quán với lá số người dùng đã quen.** Mọi khuyến nghị giữ nguyên kết quả hiện tại: đo được 0 thay đổi lá số và 0 thay đổi công thức.
-- **Bám Tân Biên ở những chỗ Tân Biên rõ ràng.** Tân Biên là sách Việt được dùng rộng rãi. Chỗ nó khác mọi chứng bản khác (như ô Tân – Hóa Quyền) thì ghi rõ là lựa chọn biên tập.
+- **Bám Tân Biên ở những chỗ Tân Biên rõ ràng.** Tân Biên là chứng bản tiếng Việt chính trong repo. Mức độ phổ biến của nó chưa được đo. Chỗ nó khác mọi chứng bản khác (như ô Tân – Hóa Quyền) thì ghi rõ là lựa chọn biên tập.
 - **Thuật ngữ thống nhất.** 12 cung viết hoa đầu chữ. Thân là "Thân cư …", không phải cung thứ 13. Văn phong theo điều kiện, ví dụ "Theo [nguồn], khi … thì thường được luận là …".
 - **Không phán đoán tuyệt đối.** Không dùng "chắc chắn", không đưa ra lời khuyên sức khỏe hay tài chính.
 

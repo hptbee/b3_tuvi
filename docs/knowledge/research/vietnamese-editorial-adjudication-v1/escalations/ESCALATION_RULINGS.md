@@ -4,7 +4,7 @@ Machine-readable twin: [ESCALATION_RULINGS.json](ESCALATION_RULINGS.json). Locat
 
 These rulings describe AI research only. Nothing here is human or expert verification. Every human gate is unchanged. The engine is not changed. T1 is cited by text-layer line number only, and Chinese is cited only as short terms.
 
-Revision r2 applies the Lead's bounded review fixes: V1-01/V2-01, V2-02, V1-10, V2-04, V2-05/V1-05, V1-06 and V4-01.
+Revision r2 applies the Lead's bounded review fixes: V1-01/V2-01, V2-02, V1-10, V2-04, V2-05/V1-05, V1-06 and V4-01. A follow-up applies V4-08 (protected-text run removed from the JSON), F03 (A8 states aligned with the reviewers) and F04 (receipt freshness notes).
 
 | Id | Worker | Ruling (short) | States | Confidence | Agrees |
 | --- | --- | --- | --- | --- | --- |
@@ -101,6 +101,6 @@ E1 did not adjudicate these. The summaries are recorded from the Lead's routing 
 | Id | Ruled by | Ruling (recorded) | States | Implementation |
 | --- | --- | --- | --- | --- |
 | ESC-A8-01 | V1 | The combo_15 grade rule is a B3 engineering predicate, and its 108s source was never captured. Product text must never cite 卷一 L663 for it. Which reading the product follows is an owner decision. No runtime change. | UNRESOLVED_CONFLICT | SEPARATE_PR_REQUIRED |
-| ESC-A8-02 | V2 | The TXV-03 link is coherent with KNOWLEDGE_PROJECTION_CONTRACT.md:291 only as: use the frozen tiankong_hour record's recorded runtimeName; add no alias to the runtime dia_khong; an executable binding is a reviewed code change. | AI_RECOMMENDED_FOR_VN_PROFILE (framing) | SEPARATE_PR_REQUIRED |
+| ESC-A8-02 | V2 | The TXV-03 link is coherent with KNOWLEDGE_PROJECTION_CONTRACT.md:291 only as: use the frozen tiankong_hour record's recorded runtimeName; add no alias to the runtime dia_khong; an executable binding is a reviewed code change. | AI_RECOMMENDED_FOR_VN_PROFILE (framing; the executable link is a separate PR, not a policy change) | SEPARATE_PR_REQUIRED |
 | ESC-A8-03 | V3 | A real defect: the marker ids tuan/triet are accepted but the flags are dropped, giving a wrong MATCH/NO_MATCH. Fix it in a separate small internal PR at contract.js by rejecting the marker category. | ENGINEERING_SAFE_TO_PREPARE | SEPARATE_PR_REQUIRED |
-| ESC-A8-04 | V3 | There is no second Hóa view in chart facts. Source-scoped Hóa clauses stay unresolved:tu_hoa. Any future tu_hoa_profile operand needs a policy change. | REQUIRES_POLICY_CHANGE, UNRESOLVED_CONFLICT | NONE |
+| ESC-A8-04 | V3 | There is no second Hóa view in chart facts. Source-scoped Hóa clauses stay unresolved:tu_hoa. Any future tu_hoa_profile operand needs a policy change. | AI_SELECTED_PROVISIONAL (no second Hóa view), REQUIRES_POLICY_CHANGE (future operand) | NONE |

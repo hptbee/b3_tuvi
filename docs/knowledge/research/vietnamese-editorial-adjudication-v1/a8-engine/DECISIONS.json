@@ -261,11 +261,10 @@
    "compatibilityStrategy": "Keep both ids; keep row 63 on thien_khong and non-public.",
    "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
    "states": [
-    "REQUIRES_POLICY_CHANGE",
     "AI_RECOMMENDED_FOR_VN_PROFILE"
    ],
    "escalation": "ESC-A8-02",
-   "statesScope": "AI_RECOMMENDED_FOR_VN_PROFILE applies to the framing only; the executable binding is REQUIRES_POLICY_CHANGE / SEPARATE_PR_REQUIRED.",
+   "statesScope": "Applies to the framing only. V2 ruled it is not a policy change; the executable link is SEPARATE_PR_REQUIRED.",
    "rulingNote": "ESC-A8-02 ruled by V2 (escalations/ESCALATION_RULINGS.json (E1; rulings by Opus reviewers V1-V3 as relayed by the Lead))."
   },
   {
@@ -459,7 +458,8 @@
    "implementationPermittedNow": "NONE",
    "states": [
     "INSUFFICIENT_EVIDENCE"
-   ]
+   ],
+   "statesScope": "INSUFFICIENT_EVIDENCE applies only to whether any client renders gradeStatus; the code facts recorded in selected are read directly from the repository."
   }
  ],
  "dispositions": []

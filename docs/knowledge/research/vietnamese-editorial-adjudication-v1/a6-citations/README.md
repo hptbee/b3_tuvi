@@ -103,7 +103,7 @@ No network requests were made. Node v22.23.2 was used.
    - Generator sha256: `2c71a487e3084aecf0467e53f10ae77b1fa4063e8edf9e95965a4ddec0e3780c`.
 3. **Built DECISIONS.json and ESCALATIONS.json:** `node <scratch>/a6/build-decisions.mjs <a6-citations>`.
    - Result: `records 11 dispositions 13`.
-   - Generator sha256 (after the Lead review fixes): `def9b820de58577caea984b5ba1b6da7e61589c74458b7740d5497696d9d48ad`.
+   - Generator sha256 (after the Lead review fixes): `4855a80575dd30b9bfabbb70a8a3d272438e15c88ff162403c3729da0424fb96`.
 4. **Ran this folder's check, default mode:** `node counts.mjs` gave exit 0 with `spanChecks 19`, `passageWindows 38` and `errors []`.
 5. **Ran it in scratch mode:** `B3_SCRATCH=<earlier session scratch> node counts.mjs` gave exit 0 with `scratchChecks 87` (this includes the T1 hashes and the T1 leak check), `passageWindows 260` and `errors []`.
 6. **Ran negative controls** on mirror copies under `<scratch>/a6/neg2/`; they were re-run after the Lead review fixes:
@@ -117,6 +117,7 @@ No network requests were made. Node v22.23.2 was used.
    | n4 | `SOURCE_VERIFIED` added to a state list | exit 1 |
    | n5 | a CR added to the .md | exit 1 |
    | n6 | `statesScope` removed from the G5 record | exit 1 |
+   | n7 | the old stock phrase appended to the .md (scratch mode, punctuation-insensitive T1 guard) | exit 1 |
 
 ### Inputs
 
@@ -171,6 +172,10 @@ Applied after the Lead's review. No locator changed.
   - The strongest counterarguments are rewritten around the T1 evidence.
 - **V1-08.** L657, L661 and L663 are identified as 論…格 entries under the L618 wiki heading. The poem closes at L637. The printed structure is marked for a human check.
 - **V1-11.** "Two independent 卷一 statements" now reads "two 卷一 statements of the same compilation".
+- **F01.** The SA-22 VN draft used a stock phrase that matches a 16-character T1 run once punctuation is ignored. A6 reworded it in its own words, naming the three stars by star name (Hóa Khoa, Hóa Quyền, Hóa Lộc), in both DECISIONS.json and CITATION_RESOLUTIONS.md.
+  - Scratch-mode `counts.mjs` now also runs a punctuation-insensitive T1 window check: letters and digits only, lower case, 16 code points.
+  - Windows lying inside the four catalog formation names are exempt, because those names are identifiers.
+  - Re-run: default exit 0; scratch exit 0 with `scratchChecks 87` and `errors []`.
 - **V4-10.** `statesScope` was added to record A6-R850734-G5-LOCATOR and to dispositions 009, 025 and 052. `counts.mjs` enforces it.
 
 ### Outputs
@@ -179,11 +184,11 @@ All values are sha256 over LF content. README.md is not listed because it holds 
 
 | Output | sha256 |
 | --- | --- |
-| `DECISIONS.json` | `fa1e7afe569202ff6cc2f2a8b1f1800e6a9477c6fe78524ac9a7db3818236538` |
+| `DECISIONS.json` | `f78053b5d24433044489eeda4a67907b0864a01e9daa338e6d9a1addbb84ee3b` |
 | `REPRODUCTION.json` | `b395f3033c7ca8d1fcb0397e77806ac74f9b583226e141dea78802705ce73889` |
 | `ESCALATIONS.json` | `6067ca1e314cb2eb98d7f5be0a54ee378ddfc0094b2698c100a2530076f730a0` |
-| `CITATION_RESOLUTIONS.md` | `34be81d5890f8c01f640eeba180ffa82704b6731c39f34229760c2e6e152d42f` |
-| `counts.mjs` | `45f39b8e2f4c38fd959fadd21355d21c72edd8bf1b30b45df8b9405cff41d94b` |
+| `CITATION_RESOLUTIONS.md` | `b15d0e17dcc6ac4cfdc0e1508a53633ba3afc8286b25b7404578112039ee67fe` |
+| `counts.mjs` | `cbc7f3b8b27976dd92540c1a8106fe94089e04e3107bec956438c76a191c2362` |
 
 ### Model (self-reported)
 

@@ -139,7 +139,7 @@ All commands were read-only, apart from writing the seven files in this director
    - TP-03 partitions: 2022-02-02 is lunar 壬寅 1/2 and 2023-01-25 is lunar 癸卯 1/4. Tết fell on 2022-02-01 and 2023-01-22.
    - TP-04 partition (BND-3): placement month 5 gives 天府 未 and 左輔 申; month 4 gives both at 未.
    - TP-05 partition (BND-4): (A) 子, day 8 gives 天府 酉; (B) 子 with rollover, day 9 gives 天府 辰.
-   - Review fix V2-03: `node altC.mjs` adds BND-4 partition (C), 23:xx = 亥 of the same date (the 全書-family reading). Lunar 4/8, placement month 4, hour 亥 gives Mệnh 午 (丙午, 局 2), 紫微 巳, 天府 亥 (Nô Bộc) and 左輔 未 (Phụ Mẫu). This equals the reviewer's figures, recomputed from the algebra, not from the runtime. BND-4 `sourceDefinesThisBoundary` is now `FAMILY_TEXT_EXISTS_AI_UNVERIFIED`, and counts.mjs re-derives partition C. PILOT BND-3 now states clock hour 10 (巳).
+   - Review fix V2-03: `node altC.mjs` adds BND-4 partition (C), 23:xx = 亥 of the same date (the 全書-family reading). Lunar 4/8, placement month 4, hour 亥 gives Mệnh 午 (丙午, 局 2), 紫微 巳, 天府 亥 (Nô Bộc) and 左輔 未 (Phụ Mẫu). This equals the reviewer's figures, recomputed from the algebra, not from the runtime. BND-4 `sourceDefinesThisBoundary` is now `FAMILY_TEXT_EXISTS_AI_UNVERIFIED`, and counts.mjs re-derives partition C. PILOT BND-3 now states clock hour 10 (巳). Review fix V4-10: A10-R08 gains `statesScope` (MULTIPLE_VALID_PROFILES → VN_PRODUCT_CONVENTION, UNRESOLVED_CONFLICT → HISTORICAL_READING).
 4. **Sprint 3B probes.** Command: `node proxy.mjs`.
    - The current-syntax rendering validates, with `unsupported` = `UNRESOLVED_TU_HOA`. It evaluates UNSUPPORTED on every case chart, and `release.allowed` is false.
    - The lowered diagnostic validates at 41 nodes. It returns MATCH for POS-1, BND-1 and BND-5 and NO_MATCH for NEG-1, NEG-2 and NEG-3.
@@ -174,7 +174,7 @@ All commands were read-only, apart from writing the seven files in this director
 
 | sha256 | File |
 | --- | --- |
-| e6031451dc44fa55bccd280f77b39cee27d6f5d144ab02706c2b23ba04bbece9 | DECISIONS.json |
+| 51f9ee319b0f2afc40170055d985312366b0b47d50902a65e51d3be28538067b | DECISIONS.json |
 | 701bc73c9b3d142ecb0e3cb78dbaeb1319e18ca49dcfe54a2e0d732df7d61f61 | CANDIDATE_SPEC.json |
 | f210543fb613dee8250bccb68eb7f815b50daf3d0f8f328b1fe6ba7d84ebb3c2 | AI_DESIGNED_CASES.json |
 | 7fbf0a5ab7695c2dc81a573da30ac927d8b6bd9b35f8d874268957c1af1c770a | ESCALATIONS.json |

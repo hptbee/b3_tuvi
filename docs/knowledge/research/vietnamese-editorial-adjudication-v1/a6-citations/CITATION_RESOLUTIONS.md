@@ -93,7 +93,7 @@ Confidence is **LOW**: the T1 evidence favours the 卷三 form, so the non-gatin
 
 **VN wording draft:**
 
-> Thạch Trung Ẩn Ngọc: điều kiện nền là Cự Môn thủ Mệnh tại Tý hoặc Ngọ (Toàn Thư, quyển 1). Sách Tử Vi tiếng Việt được dùng làm nguồn (T1) chép câu phú theo dạng có Khoa, Quyền, Lộc hội hợp ngay trong câu (tương ứng Toàn Thư quyển 3). Quyển 2 thêm điều kiện về sát tinh, Hóa Kỵ và can năm sinh. Sản phẩm nêu rõ cả hai cách chép. Khoa/Quyền/Lộc dùng để luận mức độ (quý cách), không dùng để loại trừ việc nhận diện cách.
+> Thạch Trung Ẩn Ngọc: điều kiện nền là Cự Môn thủ Mệnh tại Tý hoặc Ngọ (Toàn Thư, quyển 1). Sách Tử Vi tiếng Việt được dùng làm nguồn (T1) chép câu phú theo dạng đưa ba sao Hóa Khoa, Hóa Quyền và Hóa Lộc vào ngay trong câu (tương ứng Toàn Thư quyển 3). Quyển 2 thêm điều kiện về sát tinh, Hóa Kỵ và can năm sinh. Sản phẩm nêu rõ cả hai cách chép. Khoa/Quyền/Lộc dùng để luận mức độ (quý cách), không dùng để loại trừ việc nhận diện cách.
 
 **Runtime.** None. combo_15 (`backend/src/data/formulaV1.mjs:369-394`) is unchanged.
 

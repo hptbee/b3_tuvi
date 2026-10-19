@@ -46,8 +46,8 @@ Inputs, as sha256 of LF content. Paths are repository-relative.
 | docs/knowledge/research/juan2-palace/README.md | b85d9e87c2bc1c1f44986656ac82ee179c3683186f7e9a53d005a402976424ef |
 | docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt | b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7 |
 | docs/knowledge/research/human-review-preparation-v1/human-review-protocol/templates/c9-case-design.template.json | 017c86f242a15ecc095ba651d5cc23f1fd23561c847f52bdc36a651c49f9b899 |
-| docs/knowledge/research/vietnamese-editorial-adjudication-v1/a9-fortune/DECISIONS.json | d3397e0309f19b2238da793011ee257df16a067a3c4c99b8281657099eb443aa |
-| docs/knowledge/research/vietnamese-editorial-adjudication-v1/a9-fortune/FORTUNE_CONVENTIONS.md | 74cd93e3ac779218d13d0d2c90cc3bb31a76bab8ac706fb4759af5baa2261296 |
+| docs/knowledge/research/vietnamese-editorial-adjudication-v1/a9-fortune/DECISIONS.json | d3397e0309f19b2238da793011ee257df16a067a3c4c99b8281657099eb443aa (read before the fix round; current LF sha256 = 73243e3d119e68683a7bd397e4b1f4595c65e0fd2ee5d01dbab909f43448c7a7) |
+| docs/knowledge/research/vietnamese-editorial-adjudication-v1/a9-fortune/FORTUNE_CONVENTIONS.md | 74cd93e3ac779218d13d0d2c90cc3bb31a76bab8ac706fb4759af5baa2261296 (read before the fix round; current LF sha256 = 6dc8aeefbbc97661c3de603b46981a9db7f6939f2ea4604327ce5d5b35e25b19) |
 | docs/knowledge/sources.json | 15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671 |
 | docs/knowledge/schools.json | b1cbabc3a87195073ed6ae3c5b4d1116f68d92824d32148c92336c8d3dc483ce |
 | docs/engineering/SPRINT_12_TIME_CONTEXT_FOUNDATION.md | f57875b17b5623306d45fb73064827ec7809a679ae9d1372660db29d854bbc8e |
@@ -70,7 +70,7 @@ Outputs, as sha256 of LF content at the time of writing. README.md is not listed
 
 | Output | sha256 (LF) |
 | --- | --- |
-| a11-nc01/DECISIONS.json | 5e4fe4f4a7d71722c7308642086206c99867d45d94b6c81c8ecebc1d001add0d |
+| a11-nc01/DECISIONS.json | 93a4e74fa5e1dbbe51b5ff9da141aadec873153a7a3a5854da6905794bedd271 |
 | a11-nc01/CANDIDATE_SPEC.json | b43e8e81d1901ce284cdb9027595f901141cafc0a0869166837c4085d1c4ed98 |
 | a11-nc01/AI_DESIGNED_CASES.json | 44f34b81a7e1bfd88bb8dc163a6c0cd46cad2fc0fe4f20cc30bd514b85daa933 |
 | a11-nc01/ESCALATIONS.json | 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570 |
@@ -109,7 +109,7 @@ It exited 0 and printed `A11 counts.mjs: ok`:
 - `cases.mjs` checked the converter for each case date and gave the low-precision 立春 estimate of 2024-02-04 15:22 UTC+7.
 - `gen-cases.mjs` wrote AI_DESIGNED_CASES.json from the WS2 lookup table.
 
-**Lead review fixes.** `fix-review.mjs` (scratchpad) applied V2-07, V4-09 and V4-10 and rewrote DECISIONS.json with uniform 2-space formatting. The changes:
+**Lead review fixes.** `fix-review.mjs` (scratchpad) applied V2-07, V4-09 and V4-10 and rewrote DECISIONS.json with uniform 2-space formatting. A second round (F05, F04) replaced the quoted verse in the A11-05 topic with its locator, and annotated the two A9 inputs above, which changed after A11 read them. The changes:
 
 - **V2-07.** S-B is now described as the widest scope the text states without invented values, not as the "narrowest".
 - **V4-09.** WS2 quotes now use the committed bytes, and counts.mjs checks them. The W1 quote is marked as an AI transcription. The HW3-C-06 clauses are labelled as Ming W1 lines (w1_juan3_K.txt:87-88).

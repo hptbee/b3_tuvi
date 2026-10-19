@@ -35,6 +35,7 @@ The source is [DECISION_MATRIX.json](DECISION_MATRIX.json), built by `build-inte
 - **Research:** 12 workers produced 136 decision records with evidence, counterarguments and measured runtime impact.
 - **Escalations:** 11 Sonnet escalations were ruled by an Opus adjudicator, and 4 engine escalations were ruled by reviewers.
 - **Reviews:** 4 independent adversarial reviews found 0 BLOCKER and 11 MAJOR, all fixed. One bounded follow-up review followed; its result is in [VALIDATION.md](VALIDATION.md).
+  - Caveat: every reviewer is the same model family as the workers. Their agreement is not independent historical corroboration and not expert certification.
 
 ## Important findings beyond the backlog
 

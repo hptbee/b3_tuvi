@@ -14,7 +14,9 @@ This file is frozen inside the final commit, so it cannot contain that commit's 
 
 ## 2. Baseline and changed files
 
-**Baseline:** `origin/main` = `5188410`, which includes PRs #103, #104, #105 and #106.
+**Baseline:** `origin/main` = `5188410` when the work started, which includes PRs #103 to #106.
+
+Before the freeze, `origin/main` at `c32cac1` was merged in. It added PRs #107 to #109, Codex's PC-003 and PC-007 work. The merge was clean, and every test and check was re-run on the merged tree (see [VALIDATION.md](VALIDATION.md)).
 
 **Changed:**
 - The new packet `docs/knowledge/research/vietnamese-editorial-adjudication-v1/`, research only.
@@ -86,7 +88,9 @@ None in this PR. Characterization tests pin:
 
 ## 9. Security and integrity review
 
-Four independent Opus 5.5 reviewers (V1–V4) found 0 BLOCKER and 11 MAJOR, all fixed, plus one bounded follow-up.
+Four independent Opus 5.5 reviewers (V1–V4) found 0 BLOCKER and 11 MAJOR, all fixed. The bounded follow-up found 2 more MAJOR in the Lead integration, also fixed.
+
+**Caveat:** the reviewers are the same model family as the workers, so their agreement is not independent historical corroboration or expert certification.
 - The leak scan found no protected prose.
 - No frozen file was modified; only append-only freeze entries were added.
 - No AI result is labelled as human review.

@@ -28,8 +28,8 @@ No release gate, `RECORD_GRANTS`, `publicRelease` or Source Review score was tou
 
 ## Tests and measured regression impact
 
-- **Backend suite** (`cd backend && npm run test:ci`): passes.
-  - Coverage floor holds at lines 95.27% and branches 90.96%.
+- **Backend suite** (`cd backend && npm run test:ci`): passes, re-run after merging `origin/main` `c32cac1`.
+  - Coverage floor holds at lines 95.29% and branches 90.99%.
   - The new module has 100% coverage. The final result is in [VALIDATION.md](VALIDATION.md).
 - **Chart output:** no change.
   - The recommended Tứ Hóa table equals the runtime table cell for cell.

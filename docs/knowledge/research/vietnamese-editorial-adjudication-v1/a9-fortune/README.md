@@ -37,7 +37,7 @@ Inputs (sha256 of LF content):
 | backend/src/time/modernMinor.js | b02aecf753c0df8ce8653d9def38f7a0fede3b2fd490811c210e65d032394d85 |
 | backend/src/time/timeContext.js | 374e5eb539629bf8ddc6941a033121bc6f8467b98967f093470ef414b2d67405 |
 | backend/src/time/timeEngine.js | 7ca8e2e705c0d44f8d07c095043736fd1fedf8cb4ffc595ff9a9c65a137e0d3c |
-| docs/tuvi/TU_VI_SCHOOL_VARIANTS.md | a84e8881102bd7d659d45b256f45e004316b158c3d548065b71313d70039193e |
+| docs/tuvi/TU_VI_SCHOOL_VARIANTS.md | a84e8881102bd7d659d45b256f45e004316b158c3d548065b71313d70039193e (read before the Lead's later edit; current LF sha256 = 7e5b3f177c7dbd34bc36c3e1543a759624e98cc75245ed20df94d6c680de624b) |
 | docs/tuvi/MODERN_MAJOR_PROFILE.md | 04fb573bf3b6fb8af4392728f95aefe21e7a43066250308d04ad6dc8b5cb7566 |
 | docs/tuvi/MODERN_MINOR_PROFILE.md | be03a83284122fda8c7bcaba539fe59a8dd2c868bb620d01739a196b8adb5d32 |
 | docs/knowledge/schools.json | b1cbabc3a87195073ed6ae3c5b4d1116f68d92824d32148c92336c8d3dc483ce |

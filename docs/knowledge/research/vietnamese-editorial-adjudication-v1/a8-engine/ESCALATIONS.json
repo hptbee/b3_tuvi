@@ -32,7 +32,7 @@
  {
   "id": "ESC-A8-02",
   "routeTo": "Lead (owner decision) -> Opus 5.5 high reviewer",
-  "kind": "POLICY_CONFLICT",
+  "kind": "IDENTITY_FRAMING",
   "state": "UNRESOLVED_CONFLICT",
   "question": "A7 TXV-03/02 select the equivalence tiankong_hour = runtime Dia Khong (bind by id). docs/engineering/KNOWLEDGE_PROJECTION_CONTRACT.md:291 says the adapter creates no runtime star ID, alias merge or tiankong-to-dia_khong mapping. May the equivalence exist outside the adapter as a reviewed binding table?",
   "evidence": [
@@ -49,12 +49,12 @@
   "currentState": "RULED (V2). Executable binding SEPARATE_PR_REQUIRED.",
   "needs": "Lead/owner reading of the contract intent.",
   "states": [
-   "AI_SELECTED_PROVISIONAL",
-   "REQUIRES_POLICY_CHANGE"
+   "AI_RECOMMENDED_FOR_VN_PROFILE"
   ],
-  "statesScope": "Provisional framing only; the executable binding is not authorised.",
+  "statesScope": "Applies to the framing only (\"use the record's recorded runtimeName\"). V2 ruled this is NOT a policy change. The executable link is implementationPermittedNow SEPARATE_PR_REQUIRED.",
   "ruling": "V2: frame TXV-03 as 'use the record's recorded runtimeName' (no alias merge, no star-id equivalence in the adapter). Any executable binding is SEPARATE_PR_REQUIRED.",
-  "rulingSource": "escalations/ESCALATION_RULINGS.json (E1; rulings by Opus reviewers V1-V3 as relayed by the Lead)"
+  "rulingSource": "escalations/ESCALATION_RULINGS.json (E1; rulings by Opus reviewers V1-V3 as relayed by the Lead)",
+  "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
  },
  {
   "id": "ESC-A8-03",

@@ -14,6 +14,8 @@ const UNRESOLVED = ['INSUFFICIENT_EVIDENCE', 'UNRESOLVED_CONFLICT'];
 const WITHHELD = ['REQUIRES_POLICY_CHANGE', 'REQUIRES_RIGHTS_CLEARANCE'];
 const J = (dir, f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
 const sorted = (m) => Object.fromEntries(Object.entries(m).sort());
+// Index files carry pointers, not source text: Han runs longer than 4 characters in copied titles are elided.
+const noText = (v) => (typeof v === 'string' ? v.replace(/[㐀-鿿豈-﫿]{5,}/g, '[…]') : v);
 const tally = (rows, f) => sorted(rows.reduce((m, r) => { for (const k of [].concat(f(r))) m[k] = (m[k] || 0) + 1; return m; }, {}));
 
 // The four process rows the Lead owns: the user's delegation covers research and editorial choices, not approval policy.
@@ -50,7 +52,7 @@ export function buildDecisionMatrix(dir = DIR) {
     if (!CLASSES.includes(d.class)) throw new Error(`${b.id}: unknown class ${d.class}`);
     for (const s of d.states) if (!STATES.includes(s)) throw new Error(`${b.id}: unknown state ${s}`);
     if (!d.humanGateUnchanged) throw new Error(`${b.id}: humanGateUnchanged is not true`);
-    return { id: b.id, title: b.title, priorTier: b.tier, assignedTo: b.assignedTo, worker: d.worker, class: d.class, states: d.states, rationale: d.rationale, evidence: d.evidence, humanGateUnchanged: true };
+    return { id: b.id, title: noText(b.title), priorTier: b.tier, assignedTo: b.assignedTo, worker: d.worker, class: d.class, states: d.states, rationale: d.rationale, evidence: d.evidence, humanGateUnchanged: true };
   });
   const extra = [...byId.keys()].filter((id) => !backlog.some((b) => b.id === id));
   if (extra.length) throw new Error(`dispositions for ids outside the backlog: ${extra.join(', ')}`);
@@ -65,11 +67,11 @@ export function buildDecisionMatrix(dir = DIR) {
 
 export function buildUnresolvedAndWithheld(dir = DIR) {
   const records = loadWorkerRecords(dir);
-  const pick = (r) => ({ worker: r.worker, id: r.id, topic: r.topic ?? null, states: [].concat(r.states ?? []), implementationPermittedNow: r.implementationPermittedNow ?? null });
+  const pick = (r) => ({ worker: r.worker, id: r.id, topic: noText(r.topic ?? null), states: [].concat(r.states ?? []), implementationPermittedNow: r.implementationPermittedNow ?? null });
   const unresolved = records.filter((r) => r.selected == null || [].concat(r.states ?? []).some((s) => UNRESOLVED.includes(s))).map(pick);
   const withheld = records.filter((r) => [].concat(r.states ?? []).some((s) => WITHHELD.includes(s)) || r.implementationPermittedNow === 'SEPARATE_PR_REQUIRED').map(pick);
   const rulings = J(dir, 'escalations/ESCALATION_RULINGS.json');
-  const openRulings = (Array.isArray(rulings) ? rulings : rulings.rulings || []).filter((x) => [].concat(x.states ?? []).some((s) => UNRESOLVED.includes(s)))
+  const openRulings = (Array.isArray(rulings) ? rulings : [...(rulings.rulings || []), ...(rulings.a8EscalationsRecordedNotReRuled?.records || [])]).filter((x) => [].concat(x.states ?? []).some((s) => UNRESOLVED.includes(s)))
     .map((x) => ({ id: x.id, fromWorker: x.fromWorker, states: [].concat(x.states ?? []) }));
   return {
     packet: 'vietnamese-editorial-adjudication-v1', file: 'UNRESOLVED_AND_WITHHELD.json', builtBy: 'build-integration.mjs',
@@ -95,10 +97,10 @@ export function buildRuntimeImpactMatrix(dir = DIR) {
 // Historical-reading records from every worker, plus A7's per-variant resolutions, in one index (pointers, no source text).
 export function buildSourceVariantResolutions(dir = DIR) {
   const records = loadWorkerRecords(dir).filter((r) => r.questionKind === 'HISTORICAL_READING')
-    .map((r) => ({ worker: r.worker, id: r.id, topic: r.topic ?? null, states: [].concat(r.states ?? []), sourceFamily: r.sourceFamily ?? null, edition: r.edition ?? null,
+    .map((r) => ({ worker: r.worker, id: r.id, topic: noText(r.topic ?? null), states: [].concat(r.states ?? []), sourceFamily: r.sourceFamily ?? null, edition: r.edition ?? null,
       hasSelection: r.selected != null, implementationPermittedNow: r.implementationPermittedNow }));
   const a7 = J(dir, 'a7-variants/SOURCE_VARIANT_RESOLUTIONS.json');
-  const variants = (a7.variants ?? a7.resolutions ?? []).map((v) => ({ id: v.id, title: v.title ?? null, classification: v.classification ?? v.classifications ?? null,
+  const variants = (a7.variants ?? a7.resolutions ?? []).map((v) => ({ id: v.id, title: noText(v.title ?? null), classification: v.classification ?? v.classifications ?? null,
     states: [].concat(v.states ?? v.state ?? []), runtimeImpact: v.runtimeImpact ?? null }));
   return {
     packet: 'vietnamese-editorial-adjudication-v1', file: 'SOURCE_VARIANT_RESOLUTIONS.json', builtBy: 'build-integration.mjs',
@@ -108,7 +110,7 @@ export function buildSourceVariantResolutions(dir = DIR) {
   };
 }
 
-export const serialize = (m) => JSON.stringify(m, null, 1) + '\n';
+export const serialize = (m) => JSON.stringify(m, (k, v) => noText(v), 1) + '\n';
 export const OUTPUTS = [['DECISION_MATRIX.json', buildDecisionMatrix], ['UNRESOLVED_AND_WITHHELD.json', buildUnresolvedAndWithheld],
   ['RUNTIME_IMPACT_MATRIX.json', buildRuntimeImpactMatrix], ['SOURCE_VARIANT_RESOLUTIONS.json', buildSourceVariantResolutions]];
 

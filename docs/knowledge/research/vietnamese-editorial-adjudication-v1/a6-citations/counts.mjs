@@ -156,6 +156,14 @@ if (S) {
     const tw = new Set();
     for (const [x, y] of ranges) for (let n = x; n <= y; n++) { const a2 = cp(T[n - 1].normalize('NFC').replace(/\s+/g, ' ').trim()); for (let q = 0; q + 16 <= a2.length; q++) tw.add(a2.slice(q, q + 16).join('')); }
     for (const [f, t] of Object.entries(texts)) { const tn = t.normalize('NFC').replace(/\s+/g, ' '); for (const w of tw) if (tn.includes(w)) fail(`${f}: T1 window found`); }
+    // punctuation-insensitive variant: letters/digits only, lower case, 16 code points
+    const strip = (x) => cp(x.normalize('NFC').toLowerCase()).filter((ch) => /[\p{L}\p{N}]/u.test(ch)).join('');
+    const tw2 = new Set();
+    for (const [x, y] of ranges) for (let n = x; n <= y; n++) { const a3 = cp(strip(T[n - 1])); for (let q = 0; q + 16 <= a3.length; q++) tw2.add(a3.slice(q, q + 16).join('')); }
+    // catalog formation names are identifiers, not T1 prose
+    const NAMES = ["Nhật Lệ Trung Thiên", "Thủy Trừng Quế Ngạc", "Thạch Trung Ẩn Ngọc", "Cự Nhật Đồng Cung"].map(strip);
+    for (const w of [...tw2]) if (NAMES.some((nm) => nm.includes(w))) tw2.delete(w);
+    for (const [f, t] of Object.entries(texts)) { const ts = strip(t); for (const w of tw2) if (ts.includes(w)) fail(`${f}: T1 window (punctuation-insensitive) found`); }
     scratchChecks++;
   }
 }

@@ -140,7 +140,8 @@
       "chartOutputImpact": "None. (The T1 alternative moves the 化權 palace on 74,422 of 87,528 measured 辛 charts, 85.03%.)",
       "compatibilityStrategy": "Unchanged runtime; P-T1-TEXT-LAYER is kept as a labelled alternative.",
       "implementationPermittedNow": "NONE",
-      "states": ["AI_RECOMMENDED_FOR_VN_PROFILE", "INSUFFICIENT_EVIDENCE"]
+      "states": ["AI_RECOMMENDED_FOR_VN_PROFILE", "INSUFFICIENT_EVIDENCE"],
+      "statesScope": { "AI_RECOMMENDED_FOR_VN_PROFILE": "VN_PRODUCT_CONVENTION", "INSUFFICIENT_EVIDENCE": "HISTORICAL_READING" }
     },
     {
       "id": "A2-CELL-NHAM-KHOA",
@@ -309,7 +310,8 @@
       "chartOutputImpact": "None.",
       "compatibilityStrategy": "n/a",
       "implementationPermittedNow": "NONE",
-      "states": ["TEXTUALLY_SUPPORTED", "INSUFFICIENT_EVIDENCE"]
+      "states": ["TEXTUALLY_SUPPORTED", "INSUFFICIENT_EVIDENCE"],
+      "statesScope": { "TEXTUALLY_SUPPORTED": "HISTORICAL_READING", "INSUFFICIENT_EVIDENCE": "HISTORICAL_READING" }
     },
     {
       "id": "SA-14",
@@ -355,7 +357,8 @@
       "chartOutputImpact": "None.",
       "compatibilityStrategy": "No predicate added.",
       "implementationPermittedNow": "NONE",
-      "states": ["AI_SELECTED_PROVISIONAL", "INSUFFICIENT_EVIDENCE"]
+      "states": ["AI_SELECTED_PROVISIONAL", "INSUFFICIENT_EVIDENCE"],
+      "statesScope": { "AI_SELECTED_PROVISIONAL": "VN_PRODUCT_CONVENTION", "INSUFFICIENT_EVIDENCE": "HISTORICAL_READING" }
     },
     {
       "id": "TP-OP-01",
@@ -475,7 +478,8 @@
       "chartOutputImpact": "None.",
       "compatibilityStrategy": "n/a",
       "implementationPermittedNow": "NONE",
-      "states": ["INSUFFICIENT_EVIDENCE"]
+      "states": ["INSUFFICIENT_EVIDENCE"],
+      "statesScope": { "INSUFFICIENT_EVIDENCE": "HISTORICAL_READING" }
     }
   ],
   "dispositions": [

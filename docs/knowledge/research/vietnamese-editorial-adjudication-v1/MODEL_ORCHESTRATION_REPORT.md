@@ -15,23 +15,23 @@
 | Agent | Task | Requested model | Actual model (self-reported) | Requested effort | Actual effort | Wave | Escalations | Review outcome |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Lead | Coordination, integration, code, git | claude-opus-5-5 | claude-opus-5-5 | HIGH | UNKNOWN | — | Routed 11 to E1; 4 A8 escalations to V1/V2/V3 | V3: 2 MAJOR (fixed). V4 follow-up: see VALIDATION.md. |
-| A1 | Vietnamese practice and profile baseline | claude-sonnet-5-5 | claude-sonnet-5-5 | MEDIUM | configured (medium) | 1 | 4 → E1 | V2: MINOR fixed. V1/V2 overturned E1's reading on one item. |
-| A2 | Tứ Hóa resolution | claude-opus-5-5 | claude-opus-5-5 | HIGH | configured (high) | 1 | 0 (2 left open for READER_VN / owner) | V1: no finding. V4-11 caveat added in Lead code. |
-| A3 | Brightness, 陷, 閑宮 | claude-opus-5-5 | claude-opus-5-5 | HIGH | configured (high) | 1 | 0 | V1: MINOR fixed |
-| A4 | R10 classification | claude-sonnet-5-5 | claude-sonnet-5-5 | MEDIUM | configured (medium) | 1 | 1 → E1 | V2/V4: MINOR fixed |
-| A5 | Vietnamese terminology | claude-sonnet-5-5 | claude-sonnet-5-5 | MEDIUM | configured (medium) | 1 (rolling) | 3 (1 resolved by A3, 2 → E1) | V4: self-check fixed; MINOR fixed |
-| A6 | The 12 citation cases | claude-opus-5-5 | claude-opus-5-5 | HIGH | configured (high) | 1 | 1 → A8 / V1 | V1: MAJOR fixed. One read-only `git ls-files`, disclosed. |
-| A7 | Textual variants | claude-opus-5-5 | claude-opus-5-5 | HIGH | configured (high) | 1 | 0 | V1: 2 MAJOR fixed |
-| A8 | Engine compatibility | claude-sonnet-5-5 | claude-sonnet-5-5 | MEDIUM | configured (medium) | 2 | 4 → V1/V2/V3 | V4-01: rulings recorded |
-| A9 | Fortune and calendar | claude-sonnet-5-5 | claude-sonnet-5-5 | MEDIUM | configured (medium) | 1 (rolling) | 4 → E1 | V2: MAJOR fixed |
-| A10 | tuhoa_nham pilot | claude-opus-5-5 | claude-opus-5-5 | HIGH | configured (high) | 2 | 2 open (owner / engineering) | V2: MINOR fixed |
-| A11 | NC-01 pilot | claude-opus-5-5 | claude-opus-5-5 | HIGH | configured (high) | 2 | 0 | V2/V4: MINOR fixed |
-| A12 | Rights-aware integration | claude-sonnet-5-5 | claude-sonnet-5-5 | MEDIUM | configured (medium) | 1 (rolling) | 0 | V4: 2 MAJOR fixed |
-| E1 | Opus adjudicator for Sonnet escalations | claude-opus-5-5 | claude-opus-5-5 | HIGH | configured (high) | 2 | — | V1 and V2 found one inverted ruling (ESC-A1-03b), now fixed |
-| V1 | Classical textual accuracy | claude-opus-5-5 | claude-opus-5-5 | HIGH | configured (high) | Review | Ruled ESC-A8-01 | 4 MAJOR / 8 MINOR raised |
-| V2 | Vietnamese domain consistency | claude-opus-5-5 | claude-opus-5-5 | HIGH | configured (high) | Review | Ruled ESC-A8-02 | 2 MAJOR / 7 MINOR raised |
-| V3 | Engineering and regression | claude-opus-5-5 | claude-opus-5-5 | HIGH | configured (high) | Review | Ruled ESC-A8-03/04 | 2 MAJOR / 6 MINOR raised |
-| V4 | Evidence, rights, integrity, plus follow-up | claude-opus-5-5 | claude-opus-5-5 | HIGH | configured (high) | Review + follow-up | — | 3 MAJOR / 9 MINOR raised |
+| A1 | Vietnamese practice and profile baseline | claude-sonnet-5-5 | claude-sonnet-5-5 | MEDIUM | UNKNOWN (configured: medium) | 1 | 4 → E1 | V2: MINOR fixed. V1/V2 overturned E1's reading on one item. |
+| A2 | Tứ Hóa resolution | claude-opus-5-5 | claude-opus-5-5 | HIGH | UNKNOWN (configured: high) | 1 | 0 (2 left open for READER_VN / owner) | V1: no finding. V4-11 caveat added in Lead code. |
+| A3 | Brightness, 陷, 閑宮 | claude-opus-5-5 | claude-opus-5-5 | HIGH | UNKNOWN (configured: high) | 1 | 0 | V1: MINOR fixed |
+| A4 | R10 classification | claude-sonnet-5-5 | claude-sonnet-5-5 | MEDIUM | UNKNOWN (configured: medium) | 1 | 1 → E1 | V2/V4: MINOR fixed |
+| A5 | Vietnamese terminology | claude-sonnet-5-5 | claude-sonnet-5-5 | MEDIUM | UNKNOWN (configured: medium) | 1 (rolling) | 3 (1 resolved by A3, 2 → E1) | V4: self-check fixed; MINOR fixed |
+| A6 | The 12 citation cases | claude-opus-5-5 | claude-opus-5-5 | HIGH | UNKNOWN (configured: high) | 1 | 1 → A8 / V1 | V1: MAJOR fixed. One read-only `git ls-files`, disclosed. |
+| A7 | Textual variants | claude-opus-5-5 | claude-opus-5-5 | HIGH | UNKNOWN (configured: high) | 1 | 0 | V1: 2 MAJOR fixed |
+| A8 | Engine compatibility | claude-sonnet-5-5 | claude-sonnet-5-5 | MEDIUM | UNKNOWN (configured: medium) | 2 | 4 → V1/V2/V3 | V4-01: rulings recorded |
+| A9 | Fortune and calendar | claude-sonnet-5-5 | claude-sonnet-5-5 | MEDIUM | UNKNOWN (configured: medium) | 1 (rolling) | 4 → E1 | V2: MAJOR fixed |
+| A10 | tuhoa_nham pilot | claude-opus-5-5 | claude-opus-5-5 | HIGH | UNKNOWN (configured: high) | 2 | 2 open (owner / engineering) | V2: MINOR fixed |
+| A11 | NC-01 pilot | claude-opus-5-5 | claude-opus-5-5 | HIGH | UNKNOWN (configured: high) | 2 | 0 | V2/V4: MINOR fixed |
+| A12 | Rights-aware integration | claude-sonnet-5-5 | claude-sonnet-5-5 | MEDIUM | UNKNOWN (configured: medium) | 1 (rolling) | 0 | V4: 2 MAJOR fixed |
+| E1 | Opus adjudicator for Sonnet escalations | claude-opus-5-5 | claude-opus-5-5 | HIGH | UNKNOWN (configured: high) | 2 | — | V1 and V2 found one inverted ruling (ESC-A1-03b), now fixed |
+| V1 | Classical textual accuracy | claude-opus-5-5 | claude-opus-5-5 | HIGH | UNKNOWN (configured: high) | Review | Ruled ESC-A8-01 | 4 MAJOR / 8 MINOR raised |
+| V2 | Vietnamese domain consistency | claude-opus-5-5 | claude-opus-5-5 | HIGH | UNKNOWN (configured: high) | Review | Ruled ESC-A8-02 | 2 MAJOR / 7 MINOR raised |
+| V3 | Engineering and regression | claude-opus-5-5 | claude-opus-5-5 | HIGH | UNKNOWN (configured: high) | Review | Ruled ESC-A8-03/04 | 2 MAJOR / 6 MINOR raised |
+| V4 | Evidence, rights, integrity, plus follow-up | claude-opus-5-5 | claude-opus-5-5 | HIGH | UNKNOWN (configured: high) | Review + follow-up | — | 3 MAJOR / 9 MINOR raised |
 
 ## Execution
 

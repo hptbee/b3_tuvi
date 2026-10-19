@@ -66,6 +66,14 @@ test('Lead Markdown: positive claims, long Han runs and unresolved ids fail; neg
   for (const re of [/positive status claim in X.md:1/, /Han run of 6 characters in X.md:3/, /unresolved decision id RP-99 in X.md:4/]) assert.match(p, re);
   fs.writeFileSync(f, 'No gate is MET.\nThe 紫微斗數全書 title; 天府 or 左輔.\nHW-10.a and RP-02 resolve.\n');
   assert.deepEqual(checkLeadMarkdown(d, [f], backlog), []);
+  // A negation only clears its own clause.
+  fs.writeFileSync(f, 'c7 is MET; c9 stays NOT_MET.\n');
+  assert.match(checkLeadMarkdown(d, [f], backlog).join('\n'), /positive status claim in X.md:1/);
+  // Generated top-level JSON indexes are checked for source text too.
+  fs.writeFileSync(f, 'ok\n');
+  const j = path.join(d, 'INDEX.json');
+  fs.writeFileSync(j, JSON.stringify({ topic: '一二三四五六' }) + '\n');
+  assert.match(checkLeadMarkdown(d, [f, j], backlog).join('\n'), /Han run of 6 characters in INDEX.json/);
 });
 
 test('copyright guard, worker self-checks and the index invariant', () => {

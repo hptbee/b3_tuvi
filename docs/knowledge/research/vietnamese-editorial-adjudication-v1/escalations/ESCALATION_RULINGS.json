@@ -134,7 +134,7 @@
       "id": "ESC-A1-03",
       "fromWorker": "A1",
       "question": "Thiên Thương/Thiên Sứ swap, Khôi Việt for stem Canh, Lưu Hà table: pick one or keep multiple valid?",
-      "ruling": "Not one answer for all three cells. Nothing changes at runtime. (a) THIÊN THƯƠNG / THIÊN SỨ: keep the default (always Nô Bộc and Tật Ách). T1 §8.21 (L425-427, Vietnamese manual) and the Qing copy (ws2:37, 天傷 in 奴仆 and 天使 in 疾厄, no gender swap) support it. The Ming 安天傷天使訣 (W1 juan3_K L65-66, AI) supports only the inclusive six-forward / six-backward count, with no gender condition; L67 is a transcriber note, not text. The swap for Âm nam / Dương nữ has no located witness in the repo, only the web attribution in TU_VI_SCHOOL_VARIANTS.md:28. It stays research-only. (b) KHÔI VIỆT, STEM CANH: the engine value Sửu/Mùi IS the 全書 reading. Committed sources: the Qing excerpt ws2:9 (甲戊庚 with 牛羊, non-AI) and the Ming print frame 75 L (w1_frames_75_76R_B.txt:32, AI). PROFILE_COMPATIBILITY.md:37 records iztro with the same value. These are one family plus a dependent modern profile. T1 §8.10 (L350-359) differs: it groups Canh with Tân at Ngọ/Dần. Reviewer V1 reports that this is printed in the 2014 T1 PDF, so it is not a text-layer artefact; E1 did not repeat that glyph check. The repo already records T1 as the outlier (PROFILE_COMPATIBILITY.md:37; CODEX_PROPOSALS.md:21). Keep the engine/全書 value as the default. T1 Canh = Ngọ/Dần is a named, valid, non-default profile. No change. (c) LƯU HÀ: real conflict. T1 §8.31 (L503-507, with its own worked example) differs from the engine lHMap (tuviRules.mjs:240) on exactly Đinh, Canh and Tân. The engine has Thân/Mão/Thìn and T1 has Thìn/Thân/Mão: the same three cells, permuted. No 全書 table was located, so neither value has classical support here. Keep both as named profiles. Changing any default cell is a runtime change and needs a policy decision.",
+      "ruling": "Not one answer for all three cells. Nothing changes at runtime. (a) THIÊN THƯƠNG / THIÊN SỨ: keep the default (always Nô Bộc and Tật Ách). T1 §8.21 (L425-427, Vietnamese manual) and the Qing copy (ws2:37, 天傷 in 奴仆 and 天使 in 疾厄, no gender swap) support it. The Ming 天傷/天使 placement rhyme (W1 juan3_K L65-66, AI) supports only the inclusive six-forward / six-backward count, with no gender condition; L67 is a transcriber note, not text. The swap for Âm nam / Dương nữ has no located witness in the repo, only the web attribution in TU_VI_SCHOOL_VARIANTS.md:28. It stays research-only. (b) KHÔI VIỆT, STEM CANH: the engine value Sửu/Mùi IS the 全書 reading. Committed sources: the Qing excerpt ws2:9 (甲戊庚 with 牛羊, non-AI) and the Ming print frame 75 L (w1_frames_75_76R_B.txt:32, AI). PROFILE_COMPATIBILITY.md:37 records iztro with the same value. These are one family plus a dependent modern profile. T1 §8.10 (L350-359) differs: it groups Canh with Tân at Ngọ/Dần. Reviewer V1 reports that this is printed in the 2014 T1 PDF, so it is not a text-layer artefact; E1 did not repeat that glyph check. The repo already records T1 as the outlier (PROFILE_COMPATIBILITY.md:37; CODEX_PROPOSALS.md:21). Keep the engine/全書 value as the default. T1 Canh = Ngọ/Dần is a named, valid, non-default profile. No change. (c) LƯU HÀ: real conflict. T1 §8.31 (L503-507, with its own worked example) differs from the engine lHMap (tuviRules.mjs:240) on exactly Đinh, Canh and Tân. The engine has Thân/Mão/Thìn and T1 has Thìn/Thân/Mão: the same three cells, permuted. No 全書 table was located, so neither value has classical support here. Keep both as named profiles. Changing any default cell is a runtime change and needs a policy decision.",
       "states": [
         "TEXTUALLY_SUPPORTED",
         "AI_RECOMMENDED_FOR_VN_PROFILE",
@@ -160,7 +160,7 @@
         {
           "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:64-67",
           "sha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
-          "finding": "Ming 安天傷天使訣 (AI): L65-66 give only the inclusive six-forward / six-backward count, with no gender condition. L67 is a transcriber note (\"not transcribed\"), not text. Palace names are not transcribed."
+          "finding": "Ming 天傷/天使 placement rhyme (AI): L65-66 give only the inclusive six-forward / six-backward count, with no gender condition. L67 is a transcriber note (\"not transcribed\"), not text. Palace names are not transcribed."
         },
         {
           "locator": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:37",
@@ -175,7 +175,7 @@
         {
           "locator": "docs/knowledge/research/knowledge-wave-3-1/source-conflicts/w1_frames_75_76R_B.txt:31-32",
           "sha256": "5a216a81ab4a9566eecf9b74689be2a52cb7686e57cb8333812e1ea46d73c4e2",
-          "finding": "Ming print frame 75 L 安天魁天鉞訣 (AI): the same 甲戊庚 / 牛羊 grouping."
+          "finding": "Ming print frame 75 L 天魁/天鉞 placement rhyme (AI): the same 甲戊庚 / 牛羊 grouping."
         },
         {
           "locator": "docs/knowledge/research/knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.md:37",
@@ -288,8 +288,8 @@
     {
       "id": "E-A4-01",
       "fromWorker": "A4",
-      "question": "Does the 入廟 (and 夜生陷日生廟旺) clause of W2:164 scope the 心慈 / 好濟施 trait corresponding to TD-08, or only the outcome clauses?",
-      "ruling": "UNRESOLVED as a historical reading. Both scopes are grammatically available, and the punctuation is editorial (modern, digital transmission). The text-internal signals lean toward wide scope, at LOW confidence. (1) The trait sits inside an unbroken descriptive run opened by 入廟. That run mixes temperament with facial appearance: 面紫色 continues the 形貌 description, which suggests the trait still belongs to the 入廟 portrait rather than to a new unconditioned statement. (2) The 夜生陷日生廟旺 aside sits between the portrait and the trait, flagging brightness as relevant there. (3) Later in the same entry the 陷 branch carries a behavioural descriptor, not only outcomes, so this entry does let brightness modulate conduct. Against wide scope: the outcome clauses that follow are explicitly re-conditioned (若會…, 廟旺…, 陷地…), which suggests the author marks conditions where they apply. The QA layers state the kindness trait conditioned only on residence in 身命 (QA:duong:7), and loyalty likewise (QA:duong:5), with 若居廟旺 scoping only outcomes. METHODOLOGY consequence: under the existential rule R3, TD-08 stays SOURCE_SUPPORTED whichever reading holds, because QA:duong:7 is an unconditioned layer. Only if the most-restrictive-layer rule (HW31-C-02) is adopted should W2:164 be treated as the conditioned (wide-scope) layer, as the conservative, anti-flattening choice, giving SOURCE_SUPPORTED_WITH_CONDITIONS under that rule. Record that as a methodology choice, not a historical finding. W2 and QA are layers of one 全書 family (same iztro pin), not independent witnesses.",
+      "question": "Does the 入廟 clause (and the W2:164 day/night brightness aside (LF line sha256 0f273aed82bde6120ea5f705d4471857df0807f63858e595deb8d3694a06fbb5)) scope the 心慈 / 好濟施 trait corresponding to TD-08, or only the outcome clauses?",
+      "ruling": "UNRESOLVED as a historical reading. Both scopes are grammatically available, and the punctuation is editorial (modern, digital transmission). The text-internal signals lean toward wide scope, at LOW confidence. (1) The trait sits inside an unbroken descriptive run opened by 入廟. That run mixes temperament with facial appearance: 面紫色 continues the 形貌 description, which suggests the trait still belongs to the 入廟 portrait rather than to a new unconditioned statement. (2) The day/night brightness aside sits between the portrait and the trait, flagging brightness as relevant there. (3) Later in the same entry the 陷 branch carries a behavioural descriptor, not only outcomes, so this entry does let brightness modulate conduct. Against wide scope: the outcome clauses that follow are explicitly re-conditioned (若會…, 廟旺…, 陷地…), which suggests the author marks conditions where they apply. The QA layers state the kindness trait conditioned only on residence in 身命 (QA:duong:7), and loyalty likewise (QA:duong:5), with 若居廟旺 scoping only outcomes. METHODOLOGY consequence: under the existential rule R3, TD-08 stays SOURCE_SUPPORTED whichever reading holds, because QA:duong:7 is an unconditioned layer. Only if the most-restrictive-layer rule (HW31-C-02) is adopted should W2:164 be treated as the conditioned (wide-scope) layer, as the conservative, anti-flattening choice, giving SOURCE_SUPPORTED_WITH_CONDITIONS under that rule. Record that as a methodology choice, not a historical finding. W2 and QA are layers of one 全書 family (same iztro pin), not independent witnesses.",
       "states": [
         "UNRESOLVED_CONFLICT"
       ],
@@ -568,7 +568,7 @@
       "id": "E-A5-02",
       "fromWorker": "A5",
       "question": "Tiểu hạn (小限) and Lưu niên (流年): same or distinct cycle?",
-      "ruling": "Distinct. The 全書 family treats 小限 and 流年太歲 as two separately placed pointers that can coincide. The Ming 論二限太歲 section weighs 大限, 小限 and 太歲 each alone and then in combination (W1-I L142-146), and a separate 論流年太歲 section follows (L154). 安小限訣 is its own placement rule in both Ming (juan3_K L83) and Qing (ws2:82-84). 流年太歲 is used as a separate anchor (ws2:53, 59, 65), and the Qing Q&A names 二限 and 太歲 together as different things (ws1:8, 28). Vietnamese usage: T1 §10.3 is headed with the compound \"lưu niên tiểu hạn\" (L666), and its start table is the 小限 table (same starts as ws2:84 and modernMinorBinding.js triadStarts). In that compound \"lưu niên\" qualifies the annual small limit. T1 mentions lưu Thái Tuế separately (L9096, L9866-9880). Product convention: \"Tiểu hạn\" = 小限 (the existing tieu_han and tieu_han_modern ids). \"Lưu niên\" is reserved for the viewing-year 流年 / Thái Tuế pointer (the luu_nien id, blocked). They are never aliased. If the T1 compound is ever shown, it is glossed as Tiểu hạn.",
+      "ruling": "Distinct. The 全書 family treats 小限 and 流年太歲 as two separately placed pointers that can coincide. The Ming 二限/太歲 section section weighs 大限, 小限 and 太歲 each alone and then in combination (W1-I L142-146), and a separate 流年太歲 section section follows (L154). 安小限訣 is its own placement rule in both Ming (juan3_K L83) and Qing (ws2:82-84). 流年太歲 is used as a separate anchor (ws2:53, 59, 65), and the Qing Q&A names 二限 and 太歲 together as different things (ws1:8, 28). Vietnamese usage: T1 §10.3 is headed with the compound \"lưu niên tiểu hạn\" (L666), and its start table is the 小限 table (same starts as ws2:84 and modernMinorBinding.js triadStarts). In that compound \"lưu niên\" qualifies the annual small limit. T1 mentions lưu Thái Tuế separately (L9096, L9866-9880). Product convention: \"Tiểu hạn\" = 小限 (the existing tieu_han and tieu_han_modern ids). \"Lưu niên\" is reserved for the viewing-year 流年 / Thái Tuế pointer (the luu_nien id, blocked). They are never aliased. If the T1 compound is ever shown, it is glossed as Tiểu hạn.",
       "states": [
         "TEXTUALLY_SUPPORTED",
         "AI_RECOMMENDED_FOR_VN_PROFILE"
@@ -583,7 +583,7 @@
         {
           "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt:142-146,154",
           "sha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
-          "finding": "論二限太歲吉凶 weighs 小限 and 太歲 separately and in combination; 論流年太歲 is a separate section. AI transcription."
+          "finding": "二限/太歲 section weighs 小限 and 太歲 separately and in combination; 流年太歲 section is a separate section. AI transcription."
         },
         {
           "locator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:83-85",
@@ -695,7 +695,7 @@
   ],
   "a8EscalationsRecordedNotReRuled": {
     "note": "A8 escalations: rulings by independent reviewers (recorded by E1, not re-ruled). Source of the summaries: the Lead's routing message; a8-engine/ESCALATIONS.json was read only to confirm the ids.",
-    "a8EscalationsSha256": "62bdf4fde26d674282ed46b98c0be39b993bf2a4a570ef45f90da30567dfe843",
+    "a8EscalationsSha256": "c0e1345cc4ace8956ac90f235c9078fcddd3bf717d481dc31add670aa304ea36",
     "records": [
       {
         "id": "ESC-A8-01",
@@ -717,7 +717,7 @@
         "recordedBy": "E1",
         "reRuledByE1": false,
         "topic": "TXV-03 link tiankong_hour ↔ runtime Địa Không versus KNOWLEDGE_PROJECTION_CONTRACT.md:291",
-        "ruling": "The link is coherent with the projection contract only in this form: use the frozen tiankong_hour record's recorded runtimeName; add no alias to the runtime dia_khong; an executable binding is a reviewed code change. AI_RECOMMENDED_FOR_VN_PROFILE applies to this framing only.",
+        "ruling": "The link is coherent with the projection contract only in this form: use the frozen tiankong_hour record's recorded runtimeName; add no alias to the runtime dia_khong; an executable binding is a reviewed code change. AI_RECOMMENDED_FOR_VN_PROFILE applies to this framing only. The executable link is SEPARATE_PR_REQUIRED, not a policy change (V2).",
         "states": [
           "AI_RECOMMENDED_FOR_VN_PROFILE"
         ],
@@ -745,12 +745,12 @@
         "topic": "A second, profile-scoped Hóa view in chart facts",
         "ruling": "There is no second Hóa view in chart facts. Source-scoped Hóa clauses stay unresolved:tu_hoa. Any future tu_hoa_profile operand requires a policy change.",
         "states": [
-          "REQUIRES_POLICY_CHANGE",
-          "UNRESOLVED_CONFLICT"
+          "AI_SELECTED_PROVISIONAL",
+          "REQUIRES_POLICY_CHANGE"
         ],
         "statesScope": {
-          "REQUIRES_POLICY_CHANGE": "any future tu_hoa_profile operand",
-          "UNRESOLVED_CONFLICT": "source-scoped Hóa clauses (unresolved:tu_hoa)"
+          "AI_SELECTED_PROVISIONAL": "no second Hóa view in chart facts (V3); source-scoped Hóa clauses stay unresolved:tu_hoa",
+          "REQUIRES_POLICY_CHANGE": "any future tu_hoa_profile operand"
         },
         "implementationPermittedNow": "NONE"
       }

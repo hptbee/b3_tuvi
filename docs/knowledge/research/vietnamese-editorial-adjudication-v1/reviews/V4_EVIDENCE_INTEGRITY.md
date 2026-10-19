@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Reviewer | V4 |
-| Model | `claude-opus-5-5`, effort high (requested and configured). The model id is self-reported. |
+| Model | `claude-opus-5-5`, effort high (requested and configured; the effort actually used is UNKNOWN). The model id is self-reported. |
 | Scope | Every high-impact decision, A12 in full, and the Lead integration. V4 also ran the one bounded follow-up review. |
 | Mode | Read-only, no git |
 

@@ -17,7 +17,11 @@ export const AI_CASE_FILES = ['a10-tuhoa-nham/AI_DESIGNED_CASES.json', 'a11-nc01
 // Names shared with copyrighted sources by necessity (bibliography, star and formation identities); removed before scanning.
 export const ALLOWED_NAMES = ['Vân Đằng Thái Thứ Lang', 'Nguyễn Phát Lộc', 'Nhật Nguyệt Tịnh Minh', 'Nhật Nguyệt Đồng Lâm', 'Nhật Nguyệt Tật Ách', 'Thạch Trung Ẩn Ngọc', 'Phủ Tướng Triều Viên', 'Mã Lạc Không Vong',
   'Tử Vi', 'Thiên Cơ', 'Thái Dương', 'Vũ Khúc', 'Thiên Đồng', 'Liêm Trinh', 'Thiên Phủ', 'Thái Âm', 'Tham Lang', 'Cự Môn', 'Thiên Tướng', 'Thiên Lương', 'Thất Sát', 'Phá Quân', 'Kình Dương', 'Đà La', 'Hỏa Tinh',
-  'Linh Tinh', 'Văn Xương', 'Văn Khúc', 'Tả Phù', 'Tả Phụ', 'Hữu Bật', 'Thiên Khôi', 'Thiên Việt', 'Lộc Tồn', 'Thiên Mã', 'Địa Không', 'Địa Kiếp', 'Thiên Không', 'Hóa Lộc', 'Hóa Quyền', 'Hóa Khoa', 'Hóa Kỵ'];
+  'Linh Tinh', 'Văn Xương', 'Văn Khúc', 'Tả Phù', 'Tả Phụ', 'Hữu Bật', 'Thiên Khôi', 'Thiên Việt', 'Lộc Tồn', 'Thiên Mã', 'Địa Không', 'Địa Kiếp', 'Thiên Không', 'Hóa Lộc', 'Hóa Quyền', 'Hóa Khoa', 'Hóa Kỵ',
+  'Thiên Giải', 'Địa Giải', 'Nhật Lệ Trung Thiên', 'Kình Dương Nhập Miếu', 'Tam Phương Tứ Chính', 'tam phương tứ chính', 'Tử Vi Đẩu Số Tân Biên', 'Tử Vi Đẩu Số Toàn Thư', 'Tân Biên', 'Toàn Thư',
+  // palace and branch names
+  'Mệnh', 'Phụ Mẫu', 'Phúc Đức', 'Điền Trạch', 'Quan Lộc', 'Nô Bộc', 'Thiên Di', 'Tật Ách', 'Tài Bạch', 'Tử Tức', 'Phu Thê', 'Huynh Đệ', 'Thân',
+  'Tý', 'Tí', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Tị', 'Ngọ', 'Mùi', 'Dậu', 'Tuất', 'Hợi'];
 // Claims this packet must never make. Negations and vocabulary lists use other shapes and are not matched.
 export const FORBIDDEN = [
   /"(approved|verified|eligible|humanVerified|expertApproved|sourceVerified|humanDesigned|c9Compliant|appliedToCalculation)"\s*:\s*true/,
@@ -27,6 +31,8 @@ export const FORBIDDEN = [
 ];
 const CLAIM = /\b(?:is|are|was|were|now|marked|becomes|recorded)\s+(?:as\s+)?(?:MET|SOURCE_VERIFIED|HUMAN_VERIFIED|EXPERT_APPROVED|RELEASE_AUTHORIZED|human-designed|expert-verified)\b|\bstatus\s*:\s*(?:MET|SOURCE_VERIFIED|HUMAN_VERIFIED|EXPERT_APPROVED|RELEASE_AUTHORIZED)\b/i;
 const NEGATION = /\b(?:no|not|never|nothing|none|unmet|without|stays|cannot|neither|nor|không|chưa)\b|NOT_MET|0 of/i;
+// A negation only clears the clause it sits in, so "c7 is MET; c9 stays NOT_MET" still fails.
+const clauses = (line) => line.split(/[;.!?]|\bbut\b|\bwhile\b/i);
 export const HAN_ALLOWED = ['紫微斗數全書'];
 const HAN_RUN = /[㐀-鿿豈-﫿]{5,}/g;
 const BACKLOG_ID = /\b(?:RP-\d{2}|TP-(?:OP-|ENG-)?\d{2}|Q-BR-01\.[ABC]|TXV-\d{2}|R850734-\d{3}|NC01-[A-Z0-9-]*[A-Z0-9]|HW3-C-\d{2}|HW-\d{2}(?:\.[abc])?|OD-1)\b/g;
@@ -94,12 +100,18 @@ export function checkLeadMarkdown(dir, files, backlog) {
   for (const f of files.filter((x) => x.endsWith('.md') && ['', 'reviews'].includes(path.relative(dir, path.dirname(x)).replace(/\\/g, '/')))) {
     const rel = path.relative(dir, f).replace(/\\/g, '/');
     for (const [i, line] of fs.readFileSync(f, 'utf8').split('\n').entries()) {
-      if (CLAIM.test(line) && !NEGATION.test(line)) p.push(`positive status claim in ${rel}:${i + 1}`);
+      if (clauses(line).some((c) => CLAIM.test(c) && !NEGATION.test(c))) p.push(`positive status claim in ${rel}:${i + 1}`);
       let han = line;
       for (const a of HAN_ALLOWED) han = han.split(a).join(' ');
       for (const m of han.matchAll(HAN_RUN)) p.push(`Han run of ${m[0].length} characters in ${rel}:${i + 1} (at most 4 outside committed excerpts)`);
       for (const m of line.matchAll(BACKLOG_ID)) if (!known.has(m[0]) && !known.has(m[0].replace(/\.[abc]$/, ''))) p.push(`unresolved decision id ${m[0]} in ${rel}:${i + 1}`);
     }
+  }
+  // The Lead's generated JSON indexes must not carry source text either.
+  for (const f of files.filter((x) => x.endsWith('.json') && path.dirname(path.resolve(x)) === path.resolve(dir))) {
+    let s = fs.readFileSync(f, 'utf8');
+    for (const a of HAN_ALLOWED) s = s.split(a).join(' ');
+    for (const m of s.matchAll(HAN_RUN)) p.push(`Han run of ${m[0].length} characters in ${path.basename(f)} (at most 4 outside committed excerpts)`);
   }
   return p;
 }

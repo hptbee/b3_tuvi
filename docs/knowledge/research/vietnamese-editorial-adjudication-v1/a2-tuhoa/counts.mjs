@@ -41,6 +41,12 @@ for (const r of D.records) {
   check(CONF.has(r.confidence?.level) && typeof r.confidence?.prose === 'string', `record ${r.id} confidence`);
   check(!/\d+(\.\d+)?\s*%/.test(r.confidence?.prose || ''), `record ${r.id} confidence carries a number`);
   check(Array.isArray(r.states) && r.states.length > 0 && r.states.every((s) => STATES.has(s)), `record ${r.id} states`);
+  // V4-10: a non-null selection alongside an unresolved state must scope every state.
+  if (r.selected !== null && r.states.some((s) => s === 'INSUFFICIENT_EVIDENCE' || s === 'UNRESOLVED_CONFLICT')) {
+    const sc = r.statesScope || {};
+    check(r.states.every((s) => sc[s] === 'HISTORICAL_READING' || sc[s] === 'VN_PRODUCT_CONVENTION'), `record ${r.id} statesScope missing or invalid`);
+    check(Object.keys(sc).every((s) => r.states.includes(s)), `record ${r.id} statesScope names a state not in states`);
+  }
   if (r.selected === null) check(r.states.includes('INSUFFICIENT_EVIDENCE') || r.states.includes('UNRESOLVED_CONFLICT'), `record ${r.id} selected null without INSUFFICIENT_EVIDENCE/UNRESOLVED_CONFLICT`);
   for (const ev of r.evidence) check(evIds.has(ev) || recIds.has(ev), `record ${r.id} unknown evidence ${ev}`);
   check(Array.isArray(r.historicalReadings), `record ${r.id} lacks historicalReadings`);
