@@ -1,0 +1,4753 @@
+{
+ "packet": "source-reproducibility-v3/source-review-update",
+ "agent": "F",
+ "file": "COPYRIGHTED_ROW_REGISTRY.json",
+ "scope": "Every T1, V1 and H1 row that SUPPORTING_SCRATCH_INVENTORY.json (v2) classes MISSING_SOURCE. Hash-only: no T1, V1 or H1 text is stored.",
+ "inputs": {
+  "inventory": {
+   "path": "docs/knowledge/research/source-reproducibility-v2/SUPPORTING_SCRATCH_INVENTORY.json",
+   "sha256LF": "bd8700e41fbd31a7c1f9cf8d15882f536157624b9431e7fc6f7911ff978a930a"
+  },
+  "detailedRows": {
+   "path": "docs/knowledge/research/source-reproducibility-v2/supporting-scratch/SUPPORTING_SCRATCH_ROWS.json",
+   "sha256LF": "311db7ab354eb070aa2066ddcdb55fecd33cd942d883dc1f09663e0f333e3478"
+  },
+  "frozenPacket": "docs/knowledge/research/knowledge-wave-3/supporting/*.json (excerpts read in memory to hash and locate; never written)"
+ },
+ "localCopies": {
+  "T1": {
+   "scratchPath": "<session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+   "exists": true,
+   "sha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+   "expectedSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+   "sha256Matches": true,
+   "containsCR": true,
+   "lineCount": 10414
+  },
+  "V1": {
+   "scratchPath": "<session scratch>/vn/vtl/vtl.u.txt",
+   "exists": true,
+   "sha256": "afb95d13d6b87a8f01878c00f188eb62c544ba71d0d45e369dc12d3855512d52",
+   "expectedSha256": "afb95d13d6b87a8f01878c00f188eb62c544ba71d0d45e369dc12d3855512d52",
+   "sha256Matches": true,
+   "containsCR": true,
+   "lineCount": 7538,
+   "container": "<session scratch>/vn/vtl/vtl.pdf",
+   "containerExists": true,
+   "containerSha256": "38ca2325340ff7cf55e1165edc07d1fc1d64c83f69bd0c89a27d08f6e122641b",
+   "containerExpectedSha256": "38ca2325340ff7cf55e1165edc07d1fc1d64c83f69bd0c89a27d08f6e122641b",
+   "containerMatchesRepoRecord": true,
+   "repoRecord": "docs/knowledge/research/evidence-integration/vietnamese-reacquisition.json:5 (PDF sha256 38ca2325…)"
+  },
+  "H1": {
+   "scratchPath": "<session scratch>/vn/hs.nfc.txt",
+   "exists": true,
+   "sha256": "52c2ebd1532669aae9c0c32436afa932ff6c50d960241f34c070497f2b0ca0ff",
+   "expectedSha256": "52c2ebd1532669aae9c0c32436afa932ff6c50d960241f34c070497f2b0ca0ff",
+   "sha256Matches": true,
+   "containsCR": false,
+   "lineCount": 10987,
+   "container": "<session scratch>/vn/hs.html",
+   "containerExists": true,
+   "containerSha256": "341752ded9e85a7056e6c7d9f399d791cf201fae78494775166bc6c6d0e78a85",
+   "containerExpectedSha256": "341752ded9e85a7056e6c7d9f399d791cf201fae78494775166bc6c6d0e78a85",
+   "containerMatchesRepoRecord": true,
+   "repoRecord": "docs/knowledge/research/vietnamese-source-verification/EVIDENCE_MANIFEST.json:129 (HTML sha256 341752de…)"
+  }
+ },
+ "rules": [
+  "quoteSha256 = sha256 of the NFC excerpt (UTF-8), the v2 convention; it must equal the v2 inventory value.",
+  "quoteAtCitedLine: the excerpt with whitespace and punctuation removed (v2 core()) is a substring of the cited lines of the local text layer, also so reduced. quoteAtCitedLineRawNfc: the same without the reduction.",
+  "citedLinesSha256 = sha256 of the lines of every cited range, in cited order, joined by LF, the v2 convention.",
+  "repoAxis is always MISSING_SOURCE: no T1/V1/H1 copy is or may be in the repository.",
+  "localCopyAxis: QUOTE found at cited lines = EXACT; found only on other lines = LOCATOR_ERROR; not found = HUMAN_REVIEW_REQUIRED. CELL_SET carries the v2 token check (CELLS_FOUND or CELLS_REDERIVED_MATCH = EXACT, else HUMAN_REVIEW_REQUIRED). Locator-only rows = null (nothing to compare).",
+  "A match is textual reproducibility against a local copy only. Never SOURCE_VERIFIED."
+ ],
+ "counts": {
+  "rows": 96,
+  "bySource": {
+   "T1": 82,
+   "V1": 12,
+   "H1": 2
+  },
+  "byWitness": {
+   "T1": 81,
+   "V1": 12,
+   "T1_TEXT": 1,
+   "H1": 2
+  },
+  "byKind": {
+   "T1|QUOTE": 52,
+   "T1|PROSE_LOCATOR": 5,
+   "V1|PROSE_LOCATOR": 1,
+   "V1|QUOTE": 1,
+   "T1|CELL_SET": 21,
+   "V1|CELL_SET": 9,
+   "H1|CELL_SET": 2,
+   "T1|MD_ONLY_LOCATOR": 4,
+   "V1|MD_ONLY_LOCATOR": 1
+  },
+  "quoteRows": 53,
+  "quoteAtCitedLine": {
+   "T1|true": 52,
+   "T1|null": 30,
+   "V1|null": 11,
+   "V1|true": 1,
+   "H1|null": 2
+  },
+  "citedLinesShaMatchesV2": {
+   "true": 89,
+   "null": 7
+  },
+  "localCopyAxis": {
+   "T1|EXACT": 72,
+   "T1|null": 9,
+   "V1|null": 2,
+   "V1|EXACT": 6,
+   "T1|HUMAN_REVIEW_REQUIRED": 1,
+   "V1|HUMAN_REVIEW_REQUIRED": 4,
+   "H1|HUMAN_REVIEW_REQUIRED": 1,
+   "H1|EXACT": 1
+  },
+  "repoAxis": {
+   "MISSING_SOURCE": 96
+  },
+  "sourceVerified": 0
+ },
+ "rows": [
+  {
+   "rowId": "SEM:$.stars[0].aliases[2].sources[1]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L336 (p.11)",
+    "ranges": [
+     [
+      336,
+      336
+     ]
+    ],
+    "pages": [
+     11
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[0].aliases[2].sources[1]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "bb23f2250a23467642b2fb6a3362cb51ace2de1a07c1a64e495d9d6be2185337",
+   "quoteChars": 28,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "bf6407c740d52f5f7c4ba4d9108eb059d9f125eaed29e618338c82e3170b5e91",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[0].placement[1].sources[0]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L336 (p.11)",
+    "ranges": [
+     [
+      336,
+      336
+     ]
+    ],
+    "pages": [
+     11
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[0].placement[1].sources[0]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "452776c4eb212ac85ec25d93acd04148b8ba28258495f5825b53c180ade51962",
+   "quoteChars": 60,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "bf6407c740d52f5f7c4ba4d9108eb059d9f125eaed29e618338c82e3170b5e91",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[0].modifiers[1].sources[0]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1253 (p.39)",
+    "ranges": [
+     [
+      1253,
+      1253
+     ]
+    ],
+    "pages": [
+     39
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[0].modifiers[1].sources[0]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "a5762ca45c83ec9209622bd80922b40923ea1a4e7540b2d57581196982a4385e",
+   "quoteChars": 44,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "53ebe082043a48ad5957d5388a3265af2f51d13b18b234c527276a8a51f5bd9b",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[1].placement[1].sources[0]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L338 (p.11)",
+    "ranges": [
+     [
+      338,
+      338
+     ]
+    ],
+    "pages": [
+     11
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[1].placement[1].sources[0]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "62c9e8f63b8cff51b6709d57c04801edbe191024a3c3f4e78eda019d2b29f2b5",
+   "quoteChars": 70,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "79b7849de9e60e50a0e3305d8e7f1cabf9549d28abb3e112b687f7975e1f30fc",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[2].aliases[1].sources[0]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1292 (p.41)",
+    "ranges": [
+     [
+      1292,
+      1292
+     ]
+    ],
+    "pages": [
+     41
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[2].aliases[1].sources[0]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "1a5d9181d52681273a4f629e4bd196e9051df819f406e356ff36cb716c47422c",
+   "quoteChars": 59,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "b4345893c91447d0ac38299b2900f13c2c2fd4012b1802019df875241765a367",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[2].placement[1].sources[0]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L341 (p.11)",
+    "ranges": [
+     [
+      341,
+      341
+     ]
+    ],
+    "pages": [
+     11
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[2].placement[1].sources[0]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "861618fa512a09ed5bfb224772d582fdb461a37999fd0dd9893bff0a35178f76",
+   "quoteChars": 67,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "02c7a7e72214d53ce340ec92c28cbe57b844d4e8b01cb12585d6bfbd8398adc8",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[2].adverse[1].sources[0]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1243 (p.39)",
+    "ranges": [
+     [
+      1243,
+      1243
+     ]
+    ],
+    "pages": [
+     39
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[2].adverse[1].sources[0]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "6f9ee2f6a9319d4bc7ca3311634cd8cdba360560d042168e5d87c1c4d449dd43",
+   "quoteChars": 43,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "14f2a6bcc222fe3a8c889f7f1bbda7383b041c71f61d8bf30f7bc62055d5e595",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[4].aliases[1].sources[0]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1247 (p.39)",
+    "ranges": [
+     [
+      1247,
+      1247
+     ]
+    ],
+    "pages": [
+     39
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[4].aliases[1].sources[0]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "56de8b47661eb9cdfc72b2cad38ce710b70a273da9bd103e9e75965c8edce031",
+   "quoteChars": 34,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "0b3fb950aebc23858e7af926d7d4ae5b074ce6db354f347d045da23ef184ab4f",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[4].placement[0].note#T1(L357",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 (L357",
+    "ranges": [
+     [
+      357,
+      357
+     ]
+    ],
+    "pages": [],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[4].placement[0].note"
+   },
+   "kind": "PROSE_LOCATOR",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CITED_LINES_PRESENT (no quote text to compare)",
+    "citedLinesSha256": "c33643b02be809898afaeaf244b57a15fc24e6b25d2cf5154024b53068a270b6",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": null,
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[4].placement[1].sources[0]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L356 (p.11)",
+    "ranges": [
+     [
+      356,
+      356
+     ]
+    ],
+    "pages": [
+     11
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[4].placement[1].sources[0]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "f7e16816da29216f9fc146f64b6652e2102414aba345e76dde63e9b3832fdfe5",
+   "quoteChars": 17,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "f7e16816da29216f9fc146f64b6652e2102414aba345e76dde63e9b3832fdfe5",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[4].placement[1].sources[1]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L357 (p.11)",
+    "ranges": [
+     [
+      357,
+      357
+     ]
+    ],
+    "pages": [
+     11
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[4].placement[1].sources[1]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "c33643b02be809898afaeaf244b57a15fc24e6b25d2cf5154024b53068a270b6",
+   "quoteChars": 18,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "c33643b02be809898afaeaf244b57a15fc24e6b25d2cf5154024b53068a270b6",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[4].adverse[0].sources[0]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1249 (p.39)",
+    "ranges": [
+     [
+      1249,
+      1249
+     ]
+    ],
+    "pages": [
+     39
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[4].adverse[0].sources[0]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "ce36ebfa8f2b879e000f81f9922777ce2ca6b2556d73ba5da5c37402a1a457fc",
+   "quoteChars": 45,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "21a26d9635479f2f067dd2351b4e140ff51a2f3f0c36d331c7aeda26e19e5f38",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[7].relations[0].sources[1]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1345 (p.42)",
+    "ranges": [
+     [
+      1345,
+      1345
+     ]
+    ],
+    "pages": [
+     42
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[7].relations[0].sources[1]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "94358777bf6b58bdb73f6cc966727c6b8895b859f3928801d19e81ef6866f693",
+   "quoteChars": 32,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "0106897a1b2f30a7563ba46a9dfc48984d1701bf9fc8a0f70d327de4d77fdb6c",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[7].relations[3].note#T1L1360",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1360",
+    "ranges": [
+     [
+      1360,
+      1360
+     ]
+    ],
+    "pages": [],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[7].relations[3].note"
+   },
+   "kind": "PROSE_LOCATOR",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CITED_LINES_PRESENT (no quote text to compare)",
+    "citedLinesSha256": "d616a4711165a71969729df81f0836e05c910ec5ee00c0a6b69fec9889a8ed84",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": null,
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[7].relations[5].sources[1]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1358 (p.42)",
+    "ranges": [
+     [
+      1358,
+      1358
+     ]
+    ],
+    "pages": [
+     42
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[7].relations[5].sources[1]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "d23cd9d5ceb88480299300030d1b2fad1a80e7f99d5593ed86de3a05ae4ceb30",
+   "quoteChars": 47,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "86ab036d41a7fff8c6dce7612c954d23d99b4744182c21ddc2722a7ba1fc755c",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[10].placement[2].sources[0]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L329 (p.11)",
+    "ranges": [
+     [
+      329,
+      329
+     ]
+    ],
+    "pages": [
+     11
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[10].placement[2].sources[0]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "a655685cc0dbad9bf8b6ee8aa338465f2d32b52d223af8f5421c805e1c48f366",
+   "quoteChars": 22,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "481facc310243d574de97c7f8cf0031379c036118887a6a4e2716b403aeccb3c",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[10].placement[2].sources[1]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L312–313 (p.10)",
+    "ranges": [
+     [
+      312,
+      313
+     ]
+    ],
+    "pages": [
+     10
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[10].placement[2].sources[1]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "60681c9e3a04003f81c25d33548c752af22602e63d8d3046f463b5f77df2ed10",
+   "quoteChars": 79,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "a9e3bd976b6e02128f4452375dec9047f92ed0af14c4980abde4a54acdcd701d",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[10].placement[2].note#T1p.11",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 p.11",
+    "ranges": [],
+    "pages": [
+     11
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[10].placement[2].note"
+   },
+   "kind": "PROSE_LOCATOR",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "PAGE_ONLY (no line to check)",
+    "citedLinesSha256": null,
+    "citedLinesShaMatchesV2": null,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "PAGE_ONLY_LOCATOR",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": null,
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[12].placement[2].sources[0]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L306–307 (p.10)",
+    "ranges": [
+     [
+      306,
+      307
+     ]
+    ],
+    "pages": [
+     10
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[12].placement[2].sources[0]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "0c6daac587f6b4e70b0cf7ac4ab9407075b7a9195fb8236579a5fadc92d5d3c4",
+   "quoteChars": 68,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "c6cdd220bd5b0693421027cc2b3c5e17fed9e06079b0d0609bee204c058178d0",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[13].identityNote#T1L308–309",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L308–309",
+    "ranges": [
+     [
+      308,
+      309
+     ]
+    ],
+    "pages": [],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[13].identityNote"
+   },
+   "kind": "PROSE_LOCATOR",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CITED_LINES_PRESENT (no quote text to compare)",
+    "citedLinesSha256": "41ca2fc762efa11c6c22abcf50a414cdb49a2926c17f47b021fa6e1e13111b01",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": null,
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[13].placement[2].sources[0]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L308–309 (p.10)",
+    "ranges": [
+     [
+      308,
+      309
+     ]
+    ],
+    "pages": [
+     10
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[13].placement[2].sources[0]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "8ae11cba65bb5aa73d833237ec81409ac93f526a3d822a76f2ab9e30e41eb595",
+   "quoteChars": 56,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "41ca2fc762efa11c6c22abcf50a414cdb49a2926c17f47b021fa6e1e13111b01",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[13].unresolved[0]#V1p.16",
+   "source": {
+    "witness": "V1",
+    "scratchSource": "V1",
+    "family": "V1_DEPENDENT_TRANSLATION",
+    "sourceRegistryId": null
+   },
+   "locator": {
+    "cited": "V1 p.16",
+    "ranges": [],
+    "pages": [
+     16
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[13].unresolved[0]"
+   },
+   "kind": "PROSE_LOCATOR",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "V1 <session scratch>/vn/vtl/vtl.u.txt",
+    "layerSha256": "afb95d13d6b87a8f01878c00f188eb62c544ba71d0d45e369dc12d3855512d52",
+    "layerMatchesPin": true,
+    "checkLevel": "PAGE_ONLY (no line to check)",
+    "citedLinesSha256": null,
+    "citedLinesShaMatchesV2": null,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "PAGE_ONLY_LOCATOR",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": null,
+    "note": "Local scratch copy exists; text layer has no source-registry entry, container matches docs/knowledge/research/evidence-integration/vietnamese-reacquisition.json:5 (PDF sha256 38ca2325…). Edition/year unverified."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[14].aliases[0].sources[0]",
+   "source": {
+    "witness": "V1",
+    "scratchSource": "V1",
+    "family": "V1_DEPENDENT_TRANSLATION",
+    "sourceRegistryId": null
+   },
+   "locator": {
+    "cited": "V1 L2348 (p.54)",
+    "ranges": [
+     [
+      2348,
+      2348
+     ]
+    ],
+    "pages": [
+     54
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[14].aliases[0].sources[0]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "d182f86025323e8613e2d9dd1017de3a2518ca654cba9d41aac55fc35980b787",
+   "quoteChars": 50,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "V1 <session scratch>/vn/vtl/vtl.u.txt",
+    "layerSha256": "afb95d13d6b87a8f01878c00f188eb62c544ba71d0d45e369dc12d3855512d52",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "611bf93eaa891a1f4d9bfcc89b2bb88a797a1f83085832041329106ac1e005b0",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local scratch copy exists; text layer has no source-registry entry, container matches docs/knowledge/research/evidence-integration/vietnamese-reacquisition.json:5 (PDF sha256 38ca2325…). Edition/year unverified."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[14].placement[0].sources[0]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L525 (p.16)",
+    "ranges": [
+     [
+      525,
+      525
+     ]
+    ],
+    "pages": [
+     16
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[14].placement[0].sources[0]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "ff2ebc2ef3c687f273d7eb074c7dfff4dab3fd99a3a721a2e2b2fa355a96082a",
+   "quoteChars": 53,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "8256c84963513920555e52099b3a3e16b53ea0f030fa0c94f0203087bec0d61c",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[14].relations[0].sources[0]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L4445–4446 (p.119)",
+    "ranges": [
+     [
+      4445,
+      4446
+     ]
+    ],
+    "pages": [
+     119
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[14].relations[0].sources[0]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "1ded3230cea27a57035bf9f86fc15df6542d96337f15d98be392176c88689a1e",
+   "quoteChars": 70,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "a524b1df840553d337d2ba1071ff7a6aff74d97b974cb64e8c1bd9f9f8245e04",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[14].relations[0].sources[1]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1761–1762 (p.53)",
+    "ranges": [
+     [
+      1761,
+      1762
+     ]
+    ],
+    "pages": [
+     53
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[14].relations[0].sources[1]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "8d0077d069adb9bad2557751f294f5b2f7aad36638a6fbf98e8c17d8cf0d7c1b",
+   "quoteChars": 63,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "53675730fc05c12ea7414df3bf86328bc3b02e06f44c474dafa8dc8d67aa8ed6",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[14].relations[1].sources[0]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1271 (p.40)",
+    "ranges": [
+     [
+      1271,
+      1271
+     ]
+    ],
+    "pages": [
+     40
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[14].relations[1].sources[0]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "35af7b7bc632f0ab18717fc34a610cdabc858bb878e4a54832d9fa7d4f5eb34f",
+   "quoteChars": 41,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "8c916acfd42dc5c3aeaa697c53d97642e3cc90ee614d4334ea035718c95c692a",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[14].adverse[0].sources[0]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1280 (p.40)",
+    "ranges": [
+     [
+      1280,
+      1280
+     ]
+    ],
+    "pages": [
+     40
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[14].adverse[0].sources[0]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "a410d202cc8af454f2be4c4ae71368035670d2c8719f74ab753c00337c84e164",
+   "quoteChars": 36,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "13f2d1861495c3cad9ca76918a048bd9f79e77bf0b273a0a80391e3395e72823",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[15].placement[0].sources[1]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L448–449 (p.14)",
+    "ranges": [
+     [
+      448,
+      449
+     ]
+    ],
+    "pages": [
+     14
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[15].placement[0].sources[1]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "bae3ff8b84fea159ca54f02d4478552d609a9109ae832cf835e586661df16d22",
+   "quoteChars": 49,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "70e0565f50e1afa7fdb7436c3eefe3cf190fec7367d74b9e644b89c41692bcac",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[19].placement[2].sources[0]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L550 (p.17)",
+    "ranges": [
+     [
+      550,
+      550
+     ]
+    ],
+    "pages": [
+     17
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[19].placement[2].sources[0]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "fe851f5d5b6ece8e765c433051ef57a9d3e5b89525d1e178c5dcba01922d4171",
+   "quoteChars": 38,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "fe851f5d5b6ece8e765c433051ef57a9d3e5b89525d1e178c5dcba01922d4171",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[19].relations[2].sources[0]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1098 (p.35)",
+    "ranges": [
+     [
+      1098,
+      1098
+     ]
+    ],
+    "pages": [
+     35
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[19].relations[2].sources[0]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "33f6103224a9bd6b19d2dc4bfc8f940c00c41f164b0a90cf0bf09be94ab384ca",
+   "quoteChars": 58,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "88b2e7b9af4a5071f5526f0c89c5235d1708cc7b082b701972674916da04b6a3",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SEM:$.stars[30].modifiers[0].sources[0]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1495 (p.46)",
+    "ranges": [
+     [
+      1495,
+      1495
+     ]
+    ],
+    "pages": [
+     46
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json",
+    "jsonPath": "$.stars[30].modifiers[0].sources[0]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "be05e6b1aa2f853514b64a9dcca10972407408f102f091f77c29cc99b570b939",
+   "quoteChars": 24,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "532e50e7f40dc271ba6e722877655007dbf5a09e360d0b107ae8824cc59b936c",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.majorTable.t1.Tử Vi",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1027–1032",
+    "ranges": [
+     [
+      1027,
+      1032
+     ]
+    ],
+    "pages": [],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.majorTable.t1.Tử Vi"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "2b5a47a94f3cd1e77462d44342e6a827b8e458c93949e505373e2e920f16829b",
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "b779a3a9f65e293f241004109bde6a3a76833a71c595b427a911e8eb0dbe1f99",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.majorTable.t1.Liêm Trinh",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1051–1055",
+    "ranges": [
+     [
+      1051,
+      1055
+     ]
+    ],
+    "pages": [],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.majorTable.t1.Liêm Trinh"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "1924db62fe04c2c6f3eedd8d38cf86a5ba93bc7caa82882202fe10a390461689",
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "4b6265883880ca4fa3080bc2eb33a5bccaae0319c825ceef47501c7924da9295",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.majorTable.t1.Thiên Đồng",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1065–1069",
+    "ranges": [
+     [
+      1065,
+      1069
+     ]
+    ],
+    "pages": [],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.majorTable.t1.Thiên Đồng"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "f0e89dd69e5b2300f5118b50544d5d4285f550b3058b3a239bad0047b0107dcf",
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "e4003281867398877642cd968610a4041fdb2c4bf478d75ccad92c1e93438919",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.majorTable.t1.Vũ Khúc",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1073–1080",
+    "ranges": [
+     [
+      1073,
+      1080
+     ]
+    ],
+    "pages": [],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.majorTable.t1.Vũ Khúc"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "e552cdcff43d19f538190220d7bbdd62fd574a78ec5f6bd0c8349c22caa8cfaa",
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "2730c4d59ca51a9944dd7a35d344fcadbd14c0f73f6012e5e3e301d0cb0fe320",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.majorTable.t1.Thái Dương",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1088–1093",
+    "ranges": [
+     [
+      1088,
+      1093
+     ]
+    ],
+    "pages": [],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.majorTable.t1.Thái Dương"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "1fd08b563550f93806d63f44a93e23517f467518687c57260fc52f8d764c79ba",
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "b49888081e0cb011b7bcb2444d6ed45db296d950d7c62fc1ab76d9ac68e0d48b",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.majorTable.t1.Thiên Cơ",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1105–1109",
+    "ranges": [
+     [
+      1105,
+      1109
+     ]
+    ],
+    "pages": [],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.majorTable.t1.Thiên Cơ"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "755f57fc931b00d73f73a9a6c40e63fc8354c5b6b1afa62ec14183acb4bd098e",
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "43123949d08980755c6730080ed351ade47de6f0d55486181acca7a288321c20",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.majorTable.t1.Thiên Phủ",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1116–1120",
+    "ranges": [
+     [
+      1116,
+      1120
+     ]
+    ],
+    "pages": [],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.majorTable.t1.Thiên Phủ"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "051ba75d4f558f8b679a8676dbcf69c151a48f5938f5eaef1b7f62ac368b1642",
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "831044d2e42a8768640aaab92be367df415419311a76ba756e8d2cc283a28188",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.majorTable.t1.Thái Âm",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1129–1134",
+    "ranges": [
+     [
+      1129,
+      1134
+     ]
+    ],
+    "pages": [],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.majorTable.t1.Thái Âm"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "7701be1175a31c2719264e354d57efd840a03294362785f823d7244a40552fec",
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "857a414fe03d3ac8cc2246cc9c8553d9b13a0a28583edca1002034992c4acf81",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.majorTable.t1.Tham Lang",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1151–1155",
+    "ranges": [
+     [
+      1151,
+      1155
+     ]
+    ],
+    "pages": [],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.majorTable.t1.Tham Lang"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "7e67070766bdde95f9eb454f1564d720c2c3756faf17b44938ccc6354319fafc",
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "80341f179bb6326bf519e962a33513c4a94683739d48bc23db474736440ef944",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.majorTable.t1.Cự Môn",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1160–1164",
+    "ranges": [
+     [
+      1160,
+      1164
+     ]
+    ],
+    "pages": [],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.majorTable.t1.Cự Môn"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "1a5a9ed6429aff77fd071756a23e4b7ec3085914b018777d4c4d7be5c0619d39",
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "4605878dcb86db37114b8fcf656108b51f6defbd4ff5013630f8b56e7a0eae72",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.majorTable.t1.Thiên Tướng",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1174–1179",
+    "ranges": [
+     [
+      1174,
+      1179
+     ]
+    ],
+    "pages": [],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.majorTable.t1.Thiên Tướng"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "e4e711a2d3d074cc0ec25f07974b5c0534347b7ce09083de72ef9d426ea1e68c",
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "471931a40f1e8e59c9f7229ee0d35d584dacd94cf1890cb7fe30b86e0a452ba4",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.majorTable.t1.Thiên Lương",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1192–1197",
+    "ranges": [
+     [
+      1192,
+      1197
+     ]
+    ],
+    "pages": [],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.majorTable.t1.Thiên Lương"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "d91199585fdc83a5db506bd491c38af9c348adf6872bd1010366e5f996510172",
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "95ee4c922fc9de0631e6eb4433333b9bf440a3b12d0990d7fd9f9b8e87446055",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.majorTable.t1.Thất Sát",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1201–1205",
+    "ranges": [
+     [
+      1201,
+      1205
+     ]
+    ],
+    "pages": [],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.majorTable.t1.Thất Sát"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "9c0696118f90481a84cd2822e34484c042f24ada8b28ed3e5429e0aad3440996",
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "09e6b7fbaf2c10bd4423ed86aad6f3e8b974df8fbce20c46892b4a6889230638",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.majorTable.t1.Phá Quân",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1210–1214",
+    "ranges": [
+     [
+      1210,
+      1214
+     ]
+    ],
+    "pages": [],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.majorTable.t1.Phá Quân"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "3958971147f458cdfcbf082a50205072f319a518b16b19941d02763552ed89c3",
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "8b2292e851284d23708a48706672063a2f3a83a52c1aa080c3e6ebd2f5330be1",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.supportingRows[0].witnesses[6]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1241 (p.39)",
+    "ranges": [
+     [
+      1241,
+      1241
+     ]
+    ],
+    "pages": [
+     39
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.supportingRows[0].witnesses[6]"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "41b533501f269eab4ac5e8fbe1dd87f936feea884ff5fcd1b0ce040a22a87e46",
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "236e467e995611a7c1443e0147bab84ded5633f8b12b341bfda397f1a69f5ed3",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.supportingRows[0].witnesses[7]",
+   "source": {
+    "witness": "V1",
+    "scratchSource": "V1",
+    "family": "V1_DEPENDENT_TRANSLATION",
+    "sourceRegistryId": null
+   },
+   "locator": {
+    "cited": "V1 L1790–1791 (p.41)",
+    "ranges": [
+     [
+      1790,
+      1791
+     ]
+    ],
+    "pages": [
+     41
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.supportingRows[0].witnesses[7]"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "13b3846445fced2da4a78e8cb2760de8d0c08b4b78e19ede970d403dd312ad4a",
+   "textLayerCheck": {
+    "against": "V1 <session scratch>/vn/vtl/vtl.u.txt",
+    "layerSha256": "afb95d13d6b87a8f01878c00f188eb62c544ba71d0d45e369dc12d3855512d52",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "f9a75226e32206de531b2a55e774df207012e0207d2fde5f7b94bbb9073c6cb2",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local scratch copy exists; text layer has no source-registry entry, container matches docs/knowledge/research/evidence-integration/vietnamese-reacquisition.json:5 (PDF sha256 38ca2325…). Edition/year unverified."
+   }
+  },
+  {
+   "rowId": "BRI:$.supportingRows[1].witnesses[6]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1241 (p.39)",
+    "ranges": [
+     [
+      1241,
+      1241
+     ]
+    ],
+    "pages": [
+     39
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.supportingRows[1].witnesses[6]"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "41b533501f269eab4ac5e8fbe1dd87f936feea884ff5fcd1b0ce040a22a87e46",
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "236e467e995611a7c1443e0147bab84ded5633f8b12b341bfda397f1a69f5ed3",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.supportingRows[1].witnesses[7]",
+   "source": {
+    "witness": "V1",
+    "scratchSource": "V1",
+    "family": "V1_DEPENDENT_TRANSLATION",
+    "sourceRegistryId": null
+   },
+   "locator": {
+    "cited": "V1 L1858–1859 (p.43)",
+    "ranges": [
+     [
+      1858,
+      1859
+     ]
+    ],
+    "pages": [
+     43
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.supportingRows[1].witnesses[7]"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "56bb50511bcde4c1683566523e31d97e7a259c8912a2cd1de42efe514ad9fb38",
+   "textLayerCheck": {
+    "against": "V1 <session scratch>/vn/vtl/vtl.u.txt",
+    "layerSha256": "afb95d13d6b87a8f01878c00f188eb62c544ba71d0d45e369dc12d3855512d52",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "a02b0f4adc219155061dc8717c9592eb8f6524977925fc217f334941fb4d1455",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local scratch copy exists; text layer has no source-registry entry, container matches docs/knowledge/research/evidence-integration/vietnamese-reacquisition.json:5 (PDF sha256 38ca2325…). Edition/year unverified."
+   }
+  },
+  {
+   "rowId": "BRI:$.supportingRows[2].witnesses[1]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1335 (p.42)",
+    "ranges": [
+     [
+      1335,
+      1335
+     ]
+    ],
+    "pages": [
+     42
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.supportingRows[2].witnesses[1]"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "d3a09bddd728b9d2d1264bd06a693a846072b2a51fbc6d1816925fd3ef3f2b57",
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "2a4890894fd818991089fde9e699a9f89128d464cb62d13a74a70040a1fc1bfe",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.supportingRows[2].witnesses[2]",
+   "source": {
+    "witness": "T1_TEXT",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1358 (p.42)",
+    "ranges": [
+     [
+      1358,
+      1358
+     ]
+    ],
+    "pages": [
+     42
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.supportingRows[2].witnesses[2]"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "a867e9420715998c7f7a8f4a9f1340968d30634453e9355adbb7328772a40558",
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "86ab036d41a7fff8c6dce7612c954d23d99b4744182c21ddc2722a7ba1fc755c",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_NOT_ALL_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "HUMAN_REVIEW_REQUIRED",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.supportingRows[3].witnesses[4]",
+   "source": {
+    "witness": "V1",
+    "scratchSource": "V1",
+    "family": "V1_DEPENDENT_TRANSLATION",
+    "sourceRegistryId": null
+   },
+   "locator": {
+    "cited": "V1 L2026 (p.47)",
+    "ranges": [
+     [
+      2026,
+      2026
+     ]
+    ],
+    "pages": [
+     47
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.supportingRows[3].witnesses[4]"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "bb2ee9f828be67765edf13042ba3ca381f99f3c052b556815ff5e2dbd1e36b98",
+   "textLayerCheck": {
+    "against": "V1 <session scratch>/vn/vtl/vtl.u.txt",
+    "layerSha256": "afb95d13d6b87a8f01878c00f188eb62c544ba71d0d45e369dc12d3855512d52",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "626cfdc66884c8353ebb86d221e6bd3fd286b28aaf2d02ca2542411d94d9527e",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local scratch copy exists; text layer has no source-registry entry, container matches docs/knowledge/research/evidence-integration/vietnamese-reacquisition.json:5 (PDF sha256 38ca2325…). Edition/year unverified."
+   }
+  },
+  {
+   "rowId": "BRI:$.supportingRows[4].witnesses[2]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1297 (p.41)",
+    "ranges": [
+     [
+      1297,
+      1297
+     ]
+    ],
+    "pages": [
+     41
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.supportingRows[4].witnesses[2]"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "c177a2f0325ff31ed30a829f9a516f8dd395e7ed882ce3fa07eb3203d4593902",
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "2a87446d3d8d1d04ba673efc90dff2a8f98aea0070951c16b671c770337b8337",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.supportingRows[4].witnesses[3]",
+   "source": {
+    "witness": "V1",
+    "scratchSource": "V1",
+    "family": "V1_DEPENDENT_TRANSLATION",
+    "sourceRegistryId": null
+   },
+   "locator": {
+    "cited": "V1 L2128–2129 (p.49)",
+    "ranges": [
+     [
+      2128,
+      2129
+     ]
+    ],
+    "pages": [
+     49
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.supportingRows[4].witnesses[3]"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "a23125e7696782b5f88018f292ba29b141d95fbb1b08064ce9326099486923b5",
+   "textLayerCheck": {
+    "against": "V1 <session scratch>/vn/vtl/vtl.u.txt",
+    "layerSha256": "afb95d13d6b87a8f01878c00f188eb62c544ba71d0d45e369dc12d3855512d52",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "e2c5868b0551c4ae392d5c11a3239906a2d4216e31fe85721bd166a3f1f3c039",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_NOT_ALL_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "HUMAN_REVIEW_REQUIRED",
+    "note": "Local scratch copy exists; text layer has no source-registry entry, container matches docs/knowledge/research/evidence-integration/vietnamese-reacquisition.json:5 (PDF sha256 38ca2325…). Edition/year unverified."
+   }
+  },
+  {
+   "rowId": "BRI:$.supportingRows[5].witnesses[3]",
+   "source": {
+    "witness": "V1",
+    "scratchSource": "V1",
+    "family": "V1_DEPENDENT_TRANSLATION",
+    "sourceRegistryId": null
+   },
+   "locator": {
+    "cited": "V1 L2087 (p.48) (phú nôm, not the 全書; V1 L2084 says the 全書 gives no 化 grades)",
+    "ranges": [
+     [
+      2087,
+      2087
+     ],
+     [
+      2084,
+      2084
+     ]
+    ],
+    "pages": [
+     48
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.supportingRows[5].witnesses[3]"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "fab1425c352695e84fc9e3e08e337a260c409850254ddd5d5587e60266680832",
+   "textLayerCheck": {
+    "against": "V1 <session scratch>/vn/vtl/vtl.u.txt",
+    "layerSha256": "afb95d13d6b87a8f01878c00f188eb62c544ba71d0d45e369dc12d3855512d52",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "e701444474adbddec94efe0fdbe2379fb9bc31883a26fa86f0719d43c96e6d3a",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND_UNORDERED"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "HUMAN_REVIEW_REQUIRED",
+    "note": "Local scratch copy exists; text layer has no source-registry entry, container matches docs/knowledge/research/evidence-integration/vietnamese-reacquisition.json:5 (PDF sha256 38ca2325…). Edition/year unverified."
+   }
+  },
+  {
+   "rowId": "BRI:$.supportingRows[5].witnesses[4]",
+   "source": {
+    "witness": "H1",
+    "scratchSource": "H1",
+    "family": "H1_RELAYS_T1",
+    "sourceRegistryId": null
+   },
+   "locator": {
+    "cited": "H1 hs.nfc.txt:6676–6678",
+    "ranges": [
+     [
+      6676,
+      6678
+     ]
+    ],
+    "pages": [],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.supportingRows[5].witnesses[4]"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "566a4306b3e901aa156645b39b5b45777782e638f4975f84c5a7c73f86509e8b",
+   "textLayerCheck": {
+    "against": "H1 <session scratch>/vn/hs.nfc.txt",
+    "layerSha256": "52c2ebd1532669aae9c0c32436afa932ff6c50d960241f34c070497f2b0ca0ff",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "d354295db45c192eccab06d4f123fcc84743130b9763be6deaacf5335d9dd7f3",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_NOT_ALL_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "HUMAN_REVIEW_REQUIRED",
+    "note": "Local scratch copy exists; text layer has no source-registry entry, container matches docs/knowledge/research/vietnamese-source-verification/EVIDENCE_MANIFEST.json:129 (HTML sha256 341752de…). Edition/year unverified."
+   }
+  },
+  {
+   "rowId": "BRI:$.supportingRows[6].witnesses[1]",
+   "source": {
+    "witness": "V1",
+    "scratchSource": "V1",
+    "family": "V1_DEPENDENT_TRANSLATION",
+    "sourceRegistryId": null
+   },
+   "locator": {
+    "cited": "V1 L2090 (p.48) (phú nôm)",
+    "ranges": [
+     [
+      2090,
+      2090
+     ]
+    ],
+    "pages": [
+     48
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.supportingRows[6].witnesses[1]"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "2582279cf5775e9b191d1ce714e1a515abc7de3719317c1ab943b07a1fcd4c2a",
+   "textLayerCheck": {
+    "against": "V1 <session scratch>/vn/vtl/vtl.u.txt",
+    "layerSha256": "afb95d13d6b87a8f01878c00f188eb62c544ba71d0d45e369dc12d3855512d52",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "c0491104f473e18efd5fe983fba103616d05b702b3f175960f81d0f6338518f5",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND_UNORDERED"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "HUMAN_REVIEW_REQUIRED",
+    "note": "Local scratch copy exists; text layer has no source-registry entry, container matches docs/knowledge/research/evidence-integration/vietnamese-reacquisition.json:5 (PDF sha256 38ca2325…). Edition/year unverified."
+   }
+  },
+  {
+   "rowId": "BRI:$.supportingRows[6].witnesses[2]",
+   "source": {
+    "witness": "H1",
+    "scratchSource": "H1",
+    "family": "H1_RELAYS_T1",
+    "sourceRegistryId": null
+   },
+   "locator": {
+    "cited": "H1 hs.nfc.txt:6852–6860 (\"có sách ghi nhận\", unattributed)",
+    "ranges": [
+     [
+      6852,
+      6860
+     ]
+    ],
+    "pages": [],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.supportingRows[6].witnesses[2]"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "84bab168db6d454fcd3358ccac4be28ba7cbf3b4ce4d660a9b26e76868c3c616",
+   "textLayerCheck": {
+    "against": "H1 <session scratch>/vn/hs.nfc.txt",
+    "layerSha256": "52c2ebd1532669aae9c0c32436afa932ff6c50d960241f34c070497f2b0ca0ff",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "c2e98c49a317b4e27fe83e9fb874d4e47fa496e0f68946946a4f78e2161be5b1",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local scratch copy exists; text layer has no source-registry entry, container matches docs/knowledge/research/vietnamese-source-verification/EVIDENCE_MANIFEST.json:129 (HTML sha256 341752de…). Edition/year unverified."
+   }
+  },
+  {
+   "rowId": "BRI:$.supportingRows[7].witnesses[2]",
+   "source": {
+    "witness": "V1",
+    "scratchSource": "V1",
+    "family": "V1_DEPENDENT_TRANSLATION",
+    "sourceRegistryId": null
+   },
+   "locator": {
+    "cited": "V1 L2093 (p.48) (phú nôm)",
+    "ranges": [
+     [
+      2093,
+      2093
+     ]
+    ],
+    "pages": [
+     48
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.supportingRows[7].witnesses[2]"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "5dad6fb303ca9ef14f6f66e90c742d9f09f01b75b5ec41773a14ac981aba8ac7",
+   "textLayerCheck": {
+    "against": "V1 <session scratch>/vn/vtl/vtl.u.txt",
+    "layerSha256": "afb95d13d6b87a8f01878c00f188eb62c544ba71d0d45e369dc12d3855512d52",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "52b0bf1b1a9ace777cab61c5543bcca958a667fe3cac4a4ce87e41e41b4d4f32",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_NOT_ALL_FOUND"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "HUMAN_REVIEW_REQUIRED",
+    "note": "Local scratch copy exists; text layer has no source-registry entry, container matches docs/knowledge/research/evidence-integration/vietnamese-reacquisition.json:5 (PDF sha256 38ca2325…). Edition/year unverified."
+   }
+  },
+  {
+   "rowId": "BRI:$.luminaryFanbei.tableSets.T1.sun",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1088–1093 (p.35)",
+    "ranges": [
+     [
+      1088,
+      1093
+     ]
+    ],
+    "pages": [
+     35
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.luminaryFanbei.tableSets.T1.sun"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "f33a601962f3b4c3d92528b52e836eb226c55a54c39c4b880353644555695354",
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "b49888081e0cb011b7bcb2444d6ed45db296d950d7c62fc1ab76d9ac68e0d48b",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_REDERIVED_MATCH"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.luminaryFanbei.tableSets.T1.moon",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1129–1134 (p.36)",
+    "ranges": [
+     [
+      1129,
+      1134
+     ]
+    ],
+    "pages": [
+     36
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.luminaryFanbei.tableSets.T1.moon"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "6da1d626b5ae098011f9672c7ef5e323134e2d2735a320f94515e62df73519ca",
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "857a414fe03d3ac8cc2246cc9c8553d9b13a0a28583edca1002034992c4acf81",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_REDERIVED_MATCH"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.luminaryFanbei.tableSets.V1.sun",
+   "source": {
+    "witness": "V1",
+    "scratchSource": "V1",
+    "family": "V1_DEPENDENT_TRANSLATION",
+    "sourceRegistryId": null
+   },
+   "locator": {
+    "cited": "V1 L1114 (p.26)",
+    "ranges": [
+     [
+      1114,
+      1114
+     ]
+    ],
+    "pages": [
+     26
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.luminaryFanbei.tableSets.V1.sun"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "da69b8f1042ebdf4b3fcb13dae6210cc28be44450902cb3b9938165275b1046d",
+   "textLayerCheck": {
+    "against": "V1 <session scratch>/vn/vtl/vtl.u.txt",
+    "layerSha256": "afb95d13d6b87a8f01878c00f188eb62c544ba71d0d45e369dc12d3855512d52",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "491f4e4f5f20950745a98e0bb78f79edf846f26ba5a17350f584fe411539c679",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_REDERIVED_MATCH"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local scratch copy exists; text layer has no source-registry entry, container matches docs/knowledge/research/evidence-integration/vietnamese-reacquisition.json:5 (PDF sha256 38ca2325…). Edition/year unverified."
+   }
+  },
+  {
+   "rowId": "BRI:$.luminaryFanbei.tableSets.V1.moon",
+   "source": {
+    "witness": "V1",
+    "scratchSource": "V1",
+    "family": "V1_DEPENDENT_TRANSLATION",
+    "sourceRegistryId": null
+   },
+   "locator": {
+    "cited": "V1 L1346–1347 (p.31)",
+    "ranges": [
+     [
+      1346,
+      1347
+     ]
+    ],
+    "pages": [
+     31
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.luminaryFanbei.tableSets.V1.moon"
+   },
+   "kind": "CELL_SET",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": "d70ab1db7292ce4dbf5a88554f142828433d0487773b19204ef57d168cc4e1e4",
+   "textLayerCheck": {
+    "against": "V1 <session scratch>/vn/vtl/vtl.u.txt",
+    "layerSha256": "afb95d13d6b87a8f01878c00f188eb62c544ba71d0d45e369dc12d3855512d52",
+    "layerMatchesPin": true,
+    "checkLevel": "CELL_TOKENS_V2_CARRIED (not re-derived here; cited-line hash re-checked)",
+    "citedLinesSha256": "f5a11ea278f728931116b4e35ae6bc010bbc1c6379d422a8fb9d82079d4c11fd",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": "CELLS_REDERIVED_MATCH"
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local scratch copy exists; text layer has no source-registry entry, container matches docs/knowledge/research/evidence-integration/vietnamese-reacquisition.json:5 (PDF sha256 38ca2325…). Edition/year unverified."
+   }
+  },
+  {
+   "rowId": "BRI:$.omittedRows.rows[2]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1266 (p.40)",
+    "ranges": [
+     [
+      1266,
+      1266
+     ]
+    ],
+    "pages": [
+     40
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.omittedRows.rows[2]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "4c6284b9d1e623500b91549c6f1284431bf88b5cfb498530aa09f9eccbcc14e5",
+   "quoteChars": 27,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "714d83bae7072c937d4a5fd7fb4641c735ec0a4dd06141712e17704473b8ba38",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.omittedRows.rows[3]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1314 (p.41)",
+    "ranges": [
+     [
+      1314,
+      1314
+     ]
+    ],
+    "pages": [
+     41
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.omittedRows.rows[3]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "47288c2e5d3cd324ecfe5512966717e47c99efbaafed738bc2ac70d7b6534975",
+   "quoteChars": 28,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "030f575977bb71013b14ad1e245d9da5dcf6133e09eae2dbd1bd5d6eb49bcff2",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.omittedRows.rows[4]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1317 (p.41)",
+    "ranges": [
+     [
+      1317,
+      1317
+     ]
+    ],
+    "pages": [
+     41
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.omittedRows.rows[4]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "47288c2e5d3cd324ecfe5512966717e47c99efbaafed738bc2ac70d7b6534975",
+   "quoteChars": 28,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "030f575977bb71013b14ad1e245d9da5dcf6133e09eae2dbd1bd5d6eb49bcff2",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.omittedRows.rows[5]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1330 (p.42)",
+    "ranges": [
+     [
+      1330,
+      1330
+     ]
+    ],
+    "pages": [
+     42
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.omittedRows.rows[5]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "2aae4326c5a922e2bd63152849551cde281635e42d2472c19656e2a1ffc7e447",
+   "quoteChars": 36,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "6bdd4c451ed20006d11862cc1009e9406b17530911a348a581fd2201b0b1c838",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.omittedRows.rows[6]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1362 (p.42)",
+    "ranges": [
+     [
+      1362,
+      1362
+     ]
+    ],
+    "pages": [
+     42
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.omittedRows.rows[6]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "47288c2e5d3cd324ecfe5512966717e47c99efbaafed738bc2ac70d7b6534975",
+   "quoteChars": 28,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "030f575977bb71013b14ad1e245d9da5dcf6133e09eae2dbd1bd5d6eb49bcff2",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "BRI:$.omittedRows.rows[7]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1377 (p.43)",
+    "ranges": [
+     [
+      1377,
+      1377
+     ]
+    ],
+    "pages": [
+     43
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json",
+    "jsonPath": "$.omittedRows.rows[7]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "06b11fe0370d4a0d8e3cb55b87a2f8d0212e414202bb32b0d19117f5fa95f4d6",
+   "quoteChars": 28,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "79468e72b77413b0597be16b3719ac41d9f54d0204a5eb01e7e3a9d9bd57bddd",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "TUH:$.rows[0].profiles.T1_TANBIEN.source",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L438 (p.14)",
+    "ranges": [
+     [
+      438,
+      438
+     ]
+    ],
+    "pages": [
+     14
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/TU_HOA_VARIANT_MATRIX.json",
+    "jsonPath": "$.rows[0].profiles.T1_TANBIEN.source"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "abf9b9329d413bda0fd654ee992c6e9a035263a5347f9f1baa2dafd91efd0767",
+   "quoteChars": 43,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "abf9b9329d413bda0fd654ee992c6e9a035263a5347f9f1baa2dafd91efd0767",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "TUH:$.rows[1].profiles.T1_TANBIEN.source",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L439 (p.14)",
+    "ranges": [
+     [
+      439,
+      439
+     ]
+    ],
+    "pages": [
+     14
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/TU_HOA_VARIANT_MATRIX.json",
+    "jsonPath": "$.rows[1].profiles.T1_TANBIEN.source"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "ae6a328498f16248f512c0e92836a47de29e3c2daf4fee578e83f5e08bc79b86",
+   "quoteChars": 37,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "ae6a328498f16248f512c0e92836a47de29e3c2daf4fee578e83f5e08bc79b86",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "TUH:$.rows[2].profiles.T1_TANBIEN.source",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L440 (p.14)",
+    "ranges": [
+     [
+      440,
+      440
+     ]
+    ],
+    "pages": [
+     14
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/TU_HOA_VARIANT_MATRIX.json",
+    "jsonPath": "$.rows[2].profiles.T1_TANBIEN.source"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "1f09f2d8e47f3e47f8c9aa6276aecc236b3447188058167fa2ecf8d71575211c",
+   "quoteChars": 45,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "1f09f2d8e47f3e47f8c9aa6276aecc236b3447188058167fa2ecf8d71575211c",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "TUH:$.rows[3].profiles.T1_TANBIEN.source",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L441 (p.14)",
+    "ranges": [
+     [
+      441,
+      441
+     ]
+    ],
+    "pages": [
+     14
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/TU_HOA_VARIANT_MATRIX.json",
+    "jsonPath": "$.rows[3].profiles.T1_TANBIEN.source"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "65aa44fb77a12e4a9f70e19f81babe70a7da56ffd0e5daa44e809854bf7b1473",
+   "quoteChars": 39,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "65aa44fb77a12e4a9f70e19f81babe70a7da56ffd0e5daa44e809854bf7b1473",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "TUH:$.rows[4].profiles.T1_TANBIEN.source",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L442 (p.14)",
+    "ranges": [
+     [
+      442,
+      442
+     ]
+    ],
+    "pages": [
+     14
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/TU_HOA_VARIANT_MATRIX.json",
+    "jsonPath": "$.rows[4].profiles.T1_TANBIEN.source"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "082c67e1a70df53f6222309374d7a2af699c50d9eaf3a22bec022c9b59f8c5e1",
+   "quoteChars": 38,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "082c67e1a70df53f6222309374d7a2af699c50d9eaf3a22bec022c9b59f8c5e1",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "TUH:$.rows[5].profiles.T1_TANBIEN.source",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L443 (p.14)",
+    "ranges": [
+     [
+      443,
+      443
+     ]
+    ],
+    "pages": [
+     14
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/TU_HOA_VARIANT_MATRIX.json",
+    "jsonPath": "$.rows[5].profiles.T1_TANBIEN.source"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "b900f0d591c245898ead149b05e24367b30e860cb2931bd183a602c75cf92e71",
+   "quoteChars": 41,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "b900f0d591c245898ead149b05e24367b30e860cb2931bd183a602c75cf92e71",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "TUH:$.rows[6].profiles.T1_TANBIEN.source",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L444 (p.14)",
+    "ranges": [
+     [
+      444,
+      444
+     ]
+    ],
+    "pages": [
+     14
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/TU_HOA_VARIANT_MATRIX.json",
+    "jsonPath": "$.rows[6].profiles.T1_TANBIEN.source"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "b3bcd6195de03a7a9dee055c2d7b63933329c3440e8c9f0edbae2b617cf8498e",
+   "quoteChars": 42,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "b3bcd6195de03a7a9dee055c2d7b63933329c3440e8c9f0edbae2b617cf8498e",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "TUH:$.rows[7].profiles.T1_TANBIEN.source",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L445 (p.14)",
+    "ranges": [
+     [
+      445,
+      445
+     ]
+    ],
+    "pages": [
+     14
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/TU_HOA_VARIANT_MATRIX.json",
+    "jsonPath": "$.rows[7].profiles.T1_TANBIEN.source"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "3100382579bd2b3545b6dd29de5d97c35f7cf293e29b002ab0c5490340fd2e17",
+   "quoteChars": 41,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "3100382579bd2b3545b6dd29de5d97c35f7cf293e29b002ab0c5490340fd2e17",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "TUH:$.rows[8].profiles.T1_TANBIEN.source",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L446 (p.14)",
+    "ranges": [
+     [
+      446,
+      446
+     ]
+    ],
+    "pages": [
+     14
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/TU_HOA_VARIANT_MATRIX.json",
+    "jsonPath": "$.rows[8].profiles.T1_TANBIEN.source"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "f8e415eb4d9a961826e03b88b026ba1c606e19fda93a839772204de33c4145bd",
+   "quoteChars": 37,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "f8e415eb4d9a961826e03b88b026ba1c606e19fda93a839772204de33c4145bd",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "TUH:$.rows[9].profiles.T1_TANBIEN.source",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L447 (p.14)",
+    "ranges": [
+     [
+      447,
+      447
+     ]
+    ],
+    "pages": [
+     14
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/TU_HOA_VARIANT_MATRIX.json",
+    "jsonPath": "$.rows[9].profiles.T1_TANBIEN.source"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "0c7fbbf45194be3c9ca39730d4e944727b5321e132b02aa0894496ab251b1262",
+   "quoteChars": 37,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "0c7fbbf45194be3c9ca39730d4e944727b5321e132b02aa0894496ab251b1262",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "TUH:$.natalVsTemporal[0].sources[2]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L432 (p.13)",
+    "ranges": [
+     [
+      432,
+      432
+     ]
+    ],
+    "pages": [
+     13
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/TU_HOA_VARIANT_MATRIX.json",
+    "jsonPath": "$.natalVsTemporal[0].sources[2]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "546f40906a9792c6747c744b08f434d42e3732f4e6ae790a65290ba742d79e13",
+   "quoteChars": 67,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "436c9ca6e1cf8ba032717f920a0e6286b5062eb878abc395f36612cf89c60d7b",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "TUH:$.calculationVsMeaning.calculation#T1L448–449",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L448–449",
+    "ranges": [
+     [
+      448,
+      449
+     ]
+    ],
+    "pages": [],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/TU_HOA_VARIANT_MATRIX.json",
+    "jsonPath": "$.calculationVsMeaning.calculation"
+   },
+   "kind": "PROSE_LOCATOR",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "CITED_LINES_PRESENT (no quote text to compare)",
+    "citedLinesSha256": "70e0565f50e1afa7fdb7436c3eefe3cf190fec7367d74b9e644b89c41692bcac",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "CITED_LINES_PRESENT",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": null,
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "PRF:$.knobs[2].sources[1]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L356 (p.11)",
+    "ranges": [
+     [
+      356,
+      356
+     ]
+    ],
+    "pages": [
+     11
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.json",
+    "jsonPath": "$.knobs[2].sources[1]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "f7e16816da29216f9fc146f64b6652e2102414aba345e76dde63e9b3832fdfe5",
+   "quoteChars": 17,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "f7e16816da29216f9fc146f64b6652e2102414aba345e76dde63e9b3832fdfe5",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "PRF:$.knobs[3].sources[2]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L357 (p.11)",
+    "ranges": [
+     [
+      357,
+      357
+     ]
+    ],
+    "pages": [
+     11
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.json",
+    "jsonPath": "$.knobs[3].sources[2]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "c33643b02be809898afaeaf244b57a15fc24e6b25d2cf5154024b53068a270b6",
+   "quoteChars": 18,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "c33643b02be809898afaeaf244b57a15fc24e6b25d2cf5154024b53068a270b6",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "PRF:$.knobs[6].sources[2]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L329 (p.11)",
+    "ranges": [
+     [
+      329,
+      329
+     ]
+    ],
+    "pages": [
+     11
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.json",
+    "jsonPath": "$.knobs[6].sources[2]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "a655685cc0dbad9bf8b6ee8aa338465f2d32b52d223af8f5421c805e1c48f366",
+   "quoteChars": 22,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "481facc310243d574de97c7f8cf0031379c036118887a6a4e2716b403aeccb3c",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "PRF:$.knobs[7].sources[0]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L312–313 (p.10)",
+    "ranges": [
+     [
+      312,
+      313
+     ]
+    ],
+    "pages": [
+     10
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.json",
+    "jsonPath": "$.knobs[7].sources[0]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "e4265d010dc884e02ff1622c825dbc4eba05cb0276e210c24b8134202317e3c0",
+   "quoteChars": 20,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "a9e3bd976b6e02128f4452375dec9047f92ed0af14c4980abde4a54acdcd701d",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "PRF:$.knobs[9].sources[0]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L525 (p.16)",
+    "ranges": [
+     [
+      525,
+      525
+     ]
+    ],
+    "pages": [
+     16
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.json",
+    "jsonPath": "$.knobs[9].sources[0]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "ff2ebc2ef3c687f273d7eb074c7dfff4dab3fd99a3a721a2e2b2fa355a96082a",
+   "quoteChars": 53,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "8256c84963513920555e52099b3a3e16b53ea0f030fa0c94f0203087bec0d61c",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "PRF:$.knobs[13].sources[1]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L296 (p.10)",
+    "ranges": [
+     [
+      296,
+      296
+     ]
+    ],
+    "pages": [
+     10
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.json",
+    "jsonPath": "$.knobs[13].sources[1]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "6a0b57f939528ffcc35a9a9b3a78b75653452f1c440670cea5bc5f3d740353d7",
+   "quoteChars": 56,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "e967e8dc47f23541c99eb5e56a95cbeebb6d9be46de91f748a077ca50275e7d4",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "PRF:$.knobs[18].sources[2]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L521 (p.16)",
+    "ranges": [
+     [
+      521,
+      521
+     ]
+    ],
+    "pages": [
+     16
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.json",
+    "jsonPath": "$.knobs[18].sources[2]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "1ea7d6939c3dd83758513964e6188b121d3391febeeb21af0b6baf044c0a8686",
+   "quoteChars": 48,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "e2166be281bacab03efca6356603f0e907b7f9e77b4e0623068e78d2c1fea85c",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "PRF:$.knobs[23].sources[1]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1360 (p.42)",
+    "ranges": [
+     [
+      1360,
+      1360
+     ]
+    ],
+    "pages": [
+     42
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.json",
+    "jsonPath": "$.knobs[23].sources[1]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "99b8164b15379824fe929d6e350fc07202c0472b11c0d4524a062a5649c9a092",
+   "quoteChars": 25,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "d616a4711165a71969729df81f0836e05c910ec5ee00c0a6b69fec9889a8ed84",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "COV:$.rows[4].counterProfile[0]",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 L1360 (p.42)",
+    "ranges": [
+     [
+      1360,
+      1360
+     ]
+    ],
+    "pages": [
+     42
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/coverage-model.example.json",
+    "jsonPath": "$.rows[4].counterProfile[0]"
+   },
+   "kind": "QUOTE",
+   "quoteSha256": "99b8164b15379824fe929d6e350fc07202c0472b11c0d4524a062a5649c9a092",
+   "quoteChars": 25,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "QUOTE_AT_CITED_LINES",
+    "citedLinesSha256": "d616a4711165a71969729df81f0836e05c910ec5ee00c0a6b69fec9889a8ed84",
+    "citedLinesShaMatchesV2": true,
+    "quoteAtCitedLine": true,
+    "quoteAtCitedLineRawNfc": true,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "AT_CITED_LINES",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": "EXACT",
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "HUMAN_REVIEW_REQUESTS.md:L12#T1p.11",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 p.11",
+    "ranges": [],
+    "pages": [
+     11
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/HUMAN_REVIEW_REQUESTS.md",
+    "jsonPath": "L12"
+   },
+   "kind": "MD_ONLY_LOCATOR",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "PAGE_ONLY (no line to check)",
+    "citedLinesSha256": null,
+    "citedLinesShaMatchesV2": null,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "PAGE_ONLY_LOCATOR",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": null,
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "HUMAN_REVIEW_REQUESTS.md:L18#T1p.39",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 p.39",
+    "ranges": [],
+    "pages": [
+     39
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/HUMAN_REVIEW_REQUESTS.md",
+    "jsonPath": "L18"
+   },
+   "kind": "MD_ONLY_LOCATOR",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "PAGE_ONLY (no line to check)",
+    "citedLinesSha256": null,
+    "citedLinesShaMatchesV2": null,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "PAGE_ONLY_LOCATOR",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": null,
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "README.md:L70#T1p.62/p.89",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 p.62/p.89",
+    "ranges": [],
+    "pages": [
+     62,
+     89
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/README.md",
+    "jsonPath": "L70"
+   },
+   "kind": "MD_ONLY_LOCATOR",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "PAGE_ONLY (no line to check)",
+    "citedLinesSha256": null,
+    "citedLinesShaMatchesV2": null,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "PAGE_ONLY_LOCATOR",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": null,
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SUPPORTING_STAR_SEMANTICS.md:L390#T1p.11",
+   "source": {
+    "witness": "T1",
+    "scratchSource": "T1",
+    "family": "T1_TAN_BIEN",
+    "sourceRegistryId": "SRC-T1-TEXT"
+   },
+   "locator": {
+    "cited": "T1 p.11",
+    "ranges": [],
+    "pages": [
+     11
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.md",
+    "jsonPath": "L390"
+   },
+   "kind": "MD_ONLY_LOCATOR",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "T1 <session scratch>/sv2/t1/tb_pypdf_regenerated.txt",
+    "layerSha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+    "layerMatchesPin": true,
+    "checkLevel": "PAGE_ONLY (no line to check)",
+    "citedLinesSha256": null,
+    "citedLinesShaMatchesV2": null,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "PAGE_ONLY_LOCATOR",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": null,
+    "note": "Local copy = hash-pinned T1 text layer; PDF not re-downloaded by Agent F (see t1-reacquisition/)."
+   }
+  },
+  {
+   "rowId": "SUPPORTING_STAR_SEMANTICS.md:L491#V1p.16",
+   "source": {
+    "witness": "V1",
+    "scratchSource": "V1",
+    "family": "V1_DEPENDENT_TRANSLATION",
+    "sourceRegistryId": null
+   },
+   "locator": {
+    "cited": "V1 p.16",
+    "ranges": [],
+    "pages": [
+     16
+    ],
+    "packetFile": "docs/knowledge/research/knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.md",
+    "jsonPath": "L491"
+   },
+   "kind": "MD_ONLY_LOCATOR",
+   "quoteSha256": null,
+   "quoteChars": null,
+   "cellsSha256": null,
+   "textLayerCheck": {
+    "against": "V1 <session scratch>/vn/vtl/vtl.u.txt",
+    "layerSha256": "afb95d13d6b87a8f01878c00f188eb62c544ba71d0d45e369dc12d3855512d52",
+    "layerMatchesPin": true,
+    "checkLevel": "PAGE_ONLY (no line to check)",
+    "citedLinesSha256": null,
+    "citedLinesShaMatchesV2": null,
+    "quoteAtCitedLine": null,
+    "quoteAtCitedLineRawNfc": null,
+    "quoteFoundElsewhereAtLines": null,
+    "v2ScratchCheck": "PAGE_ONLY_LOCATOR",
+    "v2CellCheck": null
+   },
+   "localCopy": {
+    "exists": true,
+    "inRepository": false
+   },
+   "classification": {
+    "repoAxis": "MISSING_SOURCE",
+    "localCopyAxis": null,
+    "note": "Local scratch copy exists; text layer has no source-registry entry, container matches docs/knowledge/research/evidence-integration/vietnamese-reacquisition.json:5 (PDF sha256 38ca2325…). Edition/year unverified."
+   }
+  }
+ ]
+}

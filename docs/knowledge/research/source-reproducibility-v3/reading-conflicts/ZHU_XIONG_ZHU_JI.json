@@ -1,0 +1,281 @@
+{
+  "packet": "source-reproducibility-v3",
+  "agent": "B",
+  "file": "ZHU_XIONG_ZHU_JI.json",
+  "subject": "諸兇 vs 諸吉 in 問紫微所主若何 (WS1 卷一 rev 7913704 L222; repo copy knowledge-first-batch-9/qa-ziwei-excerpt.txt:3). Carried forward from v2 HV-04.",
+  "caution": "A text match is not authenticity, corroboration, interpretation, expert approval, runtime authorization or release permission. Every witness below is a digital transmission of one Qing 紫微斗數全書 family; none is an authenticated print edition. Never SOURCE_VERIFIED. This file records which witness reads what. It does not decide which reading is correct.",
+  "classification": "MATERIAL_TEXT_DIFFERENCE",
+  "classificationScope": "Between two digital copy families of the same Qing text: (A) Wikisource 卷一 rev 7913704 reads 吉; (B) iztro pinned docs, in both zh_TW and zh_CN, read 兇/凶. The repo excerpt belongs to family B and reproduces it byte-for-byte after extraction. The pair is 吉 against 凶; the 兇/凶 alternation within family B is a SCRIPT_VARIANT only.",
+  "verdictOnOrigin": "COPY_FAMILY_DIVERGENCE_NOT_B3_TRANSCRIPTION_ERROR",
+  "verdictOnOriginEvidence": "A fresh GET of the pinned iztro file (commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb, docs/zh_TW/learn/ancientBook-qa.html) returned bytes whose sha256 and git blob id equal the values recorded in knowledge-first-batch-9/source-observations.json:40-41. That file reads 或諸兇合照 and contains no 諸吉合照. Offsets are 0-based Unicode code-point indexes into the UTF-8-decoded file (no BOM): 或諸兇合照 starts at 28902 and 諸兇合照 at 28903. The UTF-8 byte offset of 諸兇合照 is 29891. The pinned simplified page (docs/learn/ancientBook-qa.html, git blob 2687e546… as listed in fortune/modern-minor-stem/upstream-tree.json:1731-1736) reads 或诸凶合照. The divergence therefore already exists in iztro's base text, before its zh_TW conversion and before B3's extraction.",
+  "witnesses": [
+    {
+      "id": "WS1-7913704",
+      "family": "A (Wikisource stored wikitext)",
+      "role": "pinned revision, cited as WS1:222 in v2",
+      "locator": "紫微斗數全書/卷一 oldid 7913704, wikitext line 222 (split on LF, 1-based), section 問紫微所主若何",
+      "revisionSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+      "contentSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a",
+      "reads": "或諸吉合照",
+      "boundedExcerpt": {
+        "rule": "Owner decision 2: the cited line plus at most 2 lines of context on each side, with revision, sha1 and line.",
+        "lines": {
+          "220": "吉限不為美，凶限則凶也。",
+          "221": "人之身命若值祿存同宮，日月三合相照，貴不可言。",
+          "222": "無輔弼同行則為孤君，雖美玉不足。更與諸殺同宮，或諸吉合照，君子在野，小人在位。",
+          "223": "主人奸詐假善，平生惡積。與囚同居，無左右相佐，定為胥吏。",
+          "224": "如落疾厄、兄弟、奴僕、相貌、四陷宮，主人勞碌作事無成，雖得助亦不為福。更宜詳細宮度，應究星纏之論。"
+        },
+        "readingContextNote": "Agent B read L219-L225 in scratch (3 lines each side). L219 (有何吉凶之守照…陷又化凶甚凶) and L225 (若居官祿身命…可為貴論) were read but are not reproduced here, to stay within the 2-line rule."
+      },
+      "copiesObserved": [
+        "agent scratch w2src/ws1/紫微斗數全書_卷一.txt, sha256 9beb8038… (byte-identical; no CR bytes)",
+        "agent scratch sv2/D/net/rev7913704.wikitext, sha256 9beb8038… (v2 Agent D API fetch)"
+      ],
+      "scriptNote": "Family A writes 凶 throughout this answer (吉凶, 化凶甚凶, 凶限則凶)."
+    },
+    {
+      "id": "WS-RENDER-850734-zh-hant",
+      "family": "A (rendered view of the same transclusion)",
+      "role": "derived from family A at render time; not an independent witness",
+      "locator": "zh.wikisource.org/zh-hant/紫微斗數全書/全覽?oldid=850734, retrieved 2026-10-19T05:00:50Z by v2 Agent D",
+      "renderedHtmlSha256": "0f7bed43db5c8f16eebd306ae88be05b9762c213a3c5a492bca77799c1d66d1c",
+      "reads": "或諸吉合照",
+      "counts": {
+        "諸吉合照": 1,
+        "諸兇合照": 0,
+        "諸凶合照": 0
+      },
+      "note": "Re-read in v3 from v2's scratch file; the hash still matches REVISION_EVIDENCE.json renderedView850734.sha256. A render hash is not a stable text pin."
+    },
+    {
+      "id": "IZ-QA-zh_TW-2f00e2ab",
+      "family": "B (iztro documentation, traditional script)",
+      "role": "upstream of the repo excerpt",
+      "repository": "https://github.com/SylarLong/iztro",
+      "commit": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+      "path": "docs/zh_TW/learn/ancientBook-qa.html",
+      "pinnedUrl": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/docs/zh_TW/learn/ancientBook-qa.html",
+      "recordedPin": {
+        "file": "docs/knowledge/research/knowledge-first-batch-9/source-observations.json",
+        "lines": "30-45",
+        "gitBlob": "a0f07762f10dd291aa6f049f841a1c0c937e1adb",
+        "sha256": "4dd127acf974b07c4c74c7fe6720575ed046a9fd24e5c163f0fc74ecf2d2846a"
+      },
+      "v3Refetch": {
+        "retrievedAt": "2026-10-19T06:24:22Z",
+        "httpStatus": 200,
+        "bytes": 84542,
+        "sha256": "4dd127acf974b07c4c74c7fe6720575ed046a9fd24e5c163f0fc74ecf2d2846a",
+        "gitBlobComputed": "a0f07762f10dd291aa6f049f841a1c0c937e1adb",
+        "matchesRecordedPin": true,
+        "crBytes": 0,
+        "keptAt": "agent scratch sv3/B/net/ancientBook-qa.html (not committed)"
+      },
+      "reads": "或諸兇合照",
+      "counts": {
+        "諸兇合照": 1,
+        "諸吉合照": 0,
+        "諸凶合照": 0
+      },
+      "scriptNote": "Family B (zh_TW) writes 兇 throughout this answer (吉兇, 化兇甚兇, 兇限則兇) and shows other conversion marks: 鹹集 for 咸集, 奴仆 for 奴僕. It also omits 內 in 處年數常掌爵祿 (family A: 處年數內常掌爵祿)."
+    },
+    {
+      "id": "IZ-QA-zh_CN-2f00e2ab",
+      "family": "B (iztro documentation, simplified script)",
+      "role": "same commit, simplified page; tests whether the divergence arose in iztro's script conversion",
+      "path": "docs/learn/ancientBook-qa.html",
+      "pinnedUrl": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/docs/learn/ancientBook-qa.html",
+      "recordedPin": {
+        "file": "docs/knowledge/research/fortune/modern-minor-stem/upstream-tree.json",
+        "lines": "1731-1736",
+        "gitBlob": "2687e546502926578864662a04a3a4672a2150bb",
+        "size": 84356,
+        "note": "Tree listing recorded by an earlier packet; its zh_TW entry (lines 2070-2075) carries blob a0f07762…, the same blob batch 9 pinned."
+      },
+      "v3Refetch": {
+        "retrievedAt": "2026-10-19T06:24:47Z",
+        "httpStatus": 200,
+        "bytes": 84356,
+        "sha256": "b9529c509121c754053e442d63f1ced2ac82107f02ca01f7feb329c0be45cbba",
+        "gitBlobComputed": "2687e546502926578864662a04a3a4672a2150bb",
+        "matchesRecordedPin": true,
+        "keptAt": "agent scratch sv3/B/net/ancientBook-qa.zh_CN.html (not committed)"
+      },
+      "reads": "或诸凶合照",
+      "counts": {
+        "诸凶合照": 1,
+        "诸吉合照": 0
+      }
+    },
+    {
+      "id": "REPO-qa-ziwei-excerpt",
+      "family": "B (B3 extraction of IZ-QA-zh_TW-2f00e2ab)",
+      "role": "the cited repo copy",
+      "path": "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt",
+      "line": 3,
+      "sha256": "a527e1ee5669a11444a2ea11b3cf9f4e1913de3a8b961ab98d422195e6d03867",
+      "sha256MatchesRecord": "source-observations.json:32 (same value)",
+      "extractionRecorded": "source-observations.json:33-37: extraction lines 52-56 of the scratch text; read-only HTMLParser, block tags to LF, inline whitespace normalised.",
+      "reads": "或諸兇合照",
+      "contextInLine": "…無輔弼同行則為孤君，雖美玉不足。更與諸殺同宮，或諸兇合照，君子在野，小人在位。 主人奸詐假善，平生惡積。…",
+      "fidelityCheck": "After removing all whitespace, line 3 of the excerpt is a substring of the tag-stripped refetched zh_TW HTML: true. The repo copy reproduces its upstream at this clause."
+    }
+  ],
+  "otherCopiesSearched": {
+    "repo": "grep for 合照，君子在野 across the repository found only qa-ziwei-excerpt.txt (plus three .claude/worktrees copies of the same file).",
+    "scratch": "grep for 君子在野 across the session scratch found the WS1 copies above, v2/Wave 3.1 scripts quoting the TV-06 note, and w2src/termsB_out.txt (reads 諸吉, derived from WS1). No other iztro copy.",
+    "notFound": "/tmp/research-9-10/ancientBook-qa.txt (batch 9's scratch text) is not present on this machine. The iztro-docs pin c409841b… zh_TW/learn/ancientBook-qa.md (knowledge-first-batch-21/source-observations.json:31-37) has no local copy and was not fetched."
+  },
+  "researcherInference": {
+    "label": "RESEARCHER_INFERENCE_NOT_A_DECISION",
+    "summary": "The sentence's grammar and parallel structure lean toward an adverse term (諸凶), but a concessive reading of 諸吉 cannot be excluded on the text alone.",
+    "forAdverseTerm": [
+      "The clause 更與諸殺同宮，或諸X合照 joins two conditions with 或 under one consequence. The first condition (諸殺同宮) is adverse, and 或 usually joins alternatives of the same kind.",
+      "The consequence is plainly adverse: 君子在野，小人在位, continued by 主人奸詐假善，平生惡積 at L223.",
+      "The sentence opens with 無輔弼同行則為孤君, and 更 ('further') adds to that adverse chain.",
+      "Family A itself attests 諸凶 with 照: 諸凶照財帛，聚散無常 (WS1 L143), and 諸凶聚而作禍，吉集以成祥 (L280) pairs 凶 with harm and 吉 with blessing.",
+      "Elsewhere in the same answer 諸吉 goes with favourable outcomes: 諸吉咸集，作武官之職 (L227)."
+    ],
+    "againstOrUndecided": [
+      "A concessive reading ('even if many auspicious stars aspect it, while sharing a palace with the sha stars') is possible in this register. Compare 諸吉壓不能為福 (WS1 L311), where 諸吉 stands in an adverse sentence, although there the negation 不能 is explicit and L222 has none.",
+      "The Ming 定貧賤局 gloss on 君子在野 combines 殺 with 吉: 四殺守身命而吉臨陷地 (W1 冊1 frame 72 L, single-pass AI visual transcription, not human-checked; repo copy docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:55, LF sha256 c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a; same text as agent scratch dl/w1_dingju_C.txt:50, sha256 55c96e2ba27209012ed992cd05f82f8d64c6df42da4511a402324f0e6cd04123). WS1 L858 gives that gloss in the stored simplified form 君子在野 谓四杀守身命而言临陷地是也, which is itself a 吉/言 variant. This is a different passage, but it shows that a 君子在野 condition can include 吉 stars.",
+      "Both families contain slips in other places. v2 recorded WS1 slips (鉞/鉺 L267) and iztro slips (傾/頃 L301, 贏/羸 L352), so neither family can be preferred by default.",
+      "No print or image witness of this answer has been read. Grammar can make one reading more plausible, but it cannot establish what the text says."
+    ],
+    "resolutionPath": "Read the 問紫微所主若何 answer in a print or image witness, for example the Ming edition W1 (National Archives of Japan item 4468520, 冊1). The 天同 Q&A in that block is at frames 0019-0020 (independent-source-research-claude/witness-image-manifest.json W1-R02..R04). The 紫微 answer comes before it, so it is probably in an earlier frame of the same block. That frame number is an estimate and has not been checked."
+  },
+  "affectedCitations": [
+    {
+      "file": "docs/knowledge/research/knowledge-wave-3-1/source-review/LEGACY_MEANING_AUDIT.json",
+      "lines": "300, 309",
+      "statementId": "TV-06",
+      "cites": "QA:ziwei:3 更與諸殺同宮…君子在野 (note at :309), locator qa-ziwei-excerpt.txt:3 (:300)",
+      "effect": "DIRECT. The ellipsis hides exactly 或諸兇合照. The note treats the clause as an adverse bound on 紫微 strength. Under the family-B reading (兇) the omitted alternative is a second adverse condition that missingConditions (:305-308) does not list. Under the family-A reading (吉) the clause would be a concessive or favourable-looking condition. The classification SOURCE_SUPPORTED_WITH_CONDITIONS still holds either way, because 更與諸殺同宮 alone is adverse and Q:137/139 also bound the claim. Only the completeness of the stated conditions depends on the reading.",
+      "classificationChangeExpected": false
+    },
+    {
+      "file": "docs/knowledge/research/knowledge-wave-3-1/source-review/LEGACY_MEANING_AUDIT.json",
+      "lines": "307",
+      "statementId": "TV-06",
+      "cites": "missingConditions: not 陷 (QA:ziwei:3 陷又化兇甚兇)",
+      "effect": "NONE from this pair. Family A reads 陷又化凶甚凶 (L219), a SCRIPT_VARIANT only.",
+      "classificationChangeExpected": false
+    },
+    {
+      "file": "docs/knowledge/research/knowledge-wave-3-1/source-review/LEGACY_MEANING_AUDIT.json",
+      "lines": "151",
+      "statementId": "TV-01",
+      "cites": "qa-ziwei-excerpt.txt:3 (line locator only)",
+      "effect": "NONE expected. The supported content is the 帝座 label (中天之尊星為帝座), which does not touch the disputed clause.",
+      "classificationChangeExpected": false
+    },
+    {
+      "file": "docs/knowledge/research/knowledge-wave-3-1/source-review/LEGACY_MEANING_AUDIT.json",
+      "lines": "270",
+      "statementId": "TV-05",
+      "cites": "qa-ziwei-excerpt.txt:3 (line locator; content 諸宮降福能消百惡, per :276)",
+      "effect": "NONE expected. The supporting phrase is upstream of the disputed clause.",
+      "classificationChangeExpected": false
+    },
+    {
+      "file": "docs/knowledge/research/knowledge-wave-3-1/source-review/LEGACY_MEANING_AUDIT.json",
+      "lines": "386",
+      "statementId": "TV-09",
+      "cites": "qa-ziwei-excerpt.txt:3 (line locator; note :396 'sát group adverse')",
+      "effect": "INDIRECT. The 'sát group adverse' condition holds under both readings (諸殺同宮). If the human reading is 諸凶, an 'adverse stars aspecting' condition is also unstated. No classification change expected.",
+      "classificationChangeExpected": false
+    },
+    {
+      "file": "docs/knowledge/research/knowledge-wave-3-1/source-review/LEGACY_MEANING_AUDIT.json",
+      "lines": "797, 802",
+      "statementId": "TV-24",
+      "cites": "qa-ziwei-excerpt.txt:3 for 陷又化兇 (Hãm Địa question)",
+      "effect": "NONE from this pair. 陷又化兇/凶 is a SCRIPT_VARIANT. Status stays HUMAN_REVIEW_REQUIRED (HW31-C-12).",
+      "classificationChangeExpected": false
+    },
+    {
+      "file": "docs/knowledge/research/knowledge-wave-3-1/source-review/LEGACY_MEANING_AUDIT.md",
+      "lines": "74, 80, 84, 85, 88, 103",
+      "cites": "Markdown mirror of TV-01/05/06/09/24 and the Phase 2 summary",
+      "effect": "Same as the JSON entries. Only :85 (TV-06) quotes the clause with the ellipsis.",
+      "classificationChangeExpected": false,
+      "v2Coverage": "v2 listed only :74 and :85. :80, :84, :88 and :103 are added here."
+    },
+    {
+      "file": "docs/knowledge/research/knowledge-wave-3-1/source-review/SELF_CRITIQUE.md",
+      "lines": "21",
+      "cites": "TV-24 locators include QA ziwei:3",
+      "effect": "NONE (locator bookkeeping only). Not listed in v2.",
+      "classificationChangeExpected": false
+    },
+    {
+      "file": "docs/knowledge/research/knowledge-wave-3-1/source-review/HUMAN_REVIEW_REQUESTS.md",
+      "lines": "8",
+      "cites": "HW31-C-02: 解厄 stated for 紫微 (QA ziwei:3, :5)",
+      "effect": "NONE expected. The cited content (諸宮降福能消百惡) is not the disputed clause. Not listed in v2.",
+      "classificationChangeExpected": false
+    },
+    {
+      "file": "docs/knowledge/research/knowledge-first-batch-9/knowledge-records.json",
+      "lines": "67-81 (record KRB9-METHOD-VI-PHA-SCOPE, line 5)",
+      "cites": "qa-ziwei-excerpt.txt startLine 1 to endLine 5; range sha256 064cf7b9… (:77)",
+      "effect": "NONE expected. The record concerns 紫微 + 破軍 scope (若遇破軍辰戌丑未, excerpt line 5). The range only includes line 3. sourceLayer already says 'Pinned digital transcription; no print authentication'.",
+      "classificationChangeExpected": false
+    },
+    {
+      "file": "docs/knowledge/research/source-reproducibility-v2/supporting-scratch/SUPPORTING_SCRATCH_ROWS.json",
+      "lines": "354-358",
+      "cites": "SRC-IZQA registration of qa-ziwei-excerpt.txt with copies: 'WS1 (iztro 卷一 / 諸星問答論 excerpt)'",
+      "effect": "LABEL. The file is registered as a copy of WS1, but it differs materially from WS1 rev 7913704 at L222. Proposed addendum note: 'iztro family copy; MATERIAL_TEXT_DIFFERENCE with WS1 rev 7913704 L222 (兇/吉)'. Not listed in v2.",
+      "classificationChangeExpected": false
+    },
+    {
+      "file": "hash-only references",
+      "lines": "knowledge-first-batch-10..37/evidence.json; knowledge-first-batch-9/independent-proof.json:12-14; knowledge-first-batch-37/source-artifact-search.json:159, :611",
+      "cites": "whole-file sha256 a527e1ee…",
+      "effect": "NONE. These pin the file and do not cite the clause (agrees with v2 notCitations).",
+      "classificationChangeExpected": false
+    }
+  ],
+  "runtimeExposure": "TV-06 audits a legacy statement served by the API (backend/src/data/meanings/legacy-stars.v1.json:26, apiExposure SERVED_BY_API per LEGACY_MEANING_AUDIT.json:310). Its releaseGate is WITHHELD (:311). No runtime rule or served text cites this clause directly, and nothing in backend/src or backend/test cites qa-ziwei:3.",
+  "proposedAddendumEntries": [
+    {
+      "id": "B-ZX-01",
+      "kind": "LOCATOR_ERROR",
+      "file": "docs/knowledge/research/source-reproducibility-v2/WIKISOURCE_REVISION_REPORT.md",
+      "line": 50,
+      "oldValue": "see `wikisource-revisions/WS1_ROW_VERIFICATION.json` → affectedCitations",
+      "newValue": "see `wikisource-revisions/REVISION_EVIDENCE.json` → derivativeCopyComparison … textualDifferences[0].affectedCitations (line 634)",
+      "evidence": "WS1_ROW_VERIFICATION.json (sha256 38d6b069…) has no affectedCitations key. The list is at REVISION_EVIDENCE.json:634-684 (sha256 82475f7d…)."
+    },
+    {
+      "id": "B-ZX-02",
+      "kind": "ATTRIBUTION_CORRECTION",
+      "file": "docs/knowledge/research/source-reproducibility-v2/FINAL_ASSESSMENT.md",
+      "line": 51,
+      "oldValue": "The repository's iztro Q&A excerpt reverses the meaning of WS1 L222.",
+      "newValue": "The pinned iztro Q&A (zh_TW blob a0f07762…, zh_CN blob 2687e546…, commit 2f00e2ab) reads 諸兇/诸凶; the repo excerpt reproduces it faithfully. WS1 rev 7913704 L222 reads 諸吉. This is a MATERIAL_TEXT_DIFFERENCE between two digital copy families, not a B3 transcription error; which reading is correct is unresolved.",
+      "evidence": "This file, witnesses IZ-QA-zh_TW-2f00e2ab, IZ-QA-zh_CN-2f00e2ab, REPO-qa-ziwei-excerpt."
+    },
+    {
+      "id": "B-ZX-03",
+      "kind": "ATTRIBUTION_CORRECTION",
+      "file": "docs/knowledge/research/source-reproducibility-v2/HUMAN_VERIFICATION_QUEUE.md",
+      "line": 26,
+      "oldValue": "the repo's iztro Q&A excerpt has the opposite reading",
+      "newValue": "the pinned iztro Q&A (zh_TW and zh_CN), and therefore the repo excerpt, has the opposite reading to WS1 rev 7913704; human reading of a print or image witness required (see reading-conflicts/HUMAN_QUESTIONS.json HQ-B-01)",
+      "evidence": "As B-ZX-02."
+    },
+    {
+      "id": "B-ZX-04",
+      "kind": "CITATION_LIST_COMPLETION",
+      "file": "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json",
+      "line": 634,
+      "oldValue": "[PARAPHRASE, not a quotation] REVISION_EVIDENCE.json:634 opens \"affectedCitations\": [ with 7 entries: TV-06, TV-01, TV-05, TV-09, TV-24, LEGACY_MEANING_AUDIT.md :74/:85, KRB9-METHOD-VI-PHA-SCOPE (lines 634-684).",
+      "newValue": "Add LEGACY_MEANING_AUDIT.md :80, :84, :88, :103; SELF_CRITIQUE.md:21; HUMAN_REVIEW_REQUESTS.md:8; SUPPORTING_SCRATCH_ROWS.json:354-358 (copy label).",
+      "evidence": "grep 'ziwei:3|ziwei-excerpt.txt:3|ziwei excerpt' over docs/, backend/src, backend/test (receipt in README.md)."
+    }
+  ],
+  "dependenceSummary": "Of the affected citations, TV-06 depends on the reading directly (LEGACY_MEANING_AUDIT.json:300, :309). TV-09 (:386, :396) has the same completeness effect: under 諸凶 an adverse-aspect condition is left unstated. No classification change is expected for either. The other citations are unaffected or affected only in their labels."
+}
