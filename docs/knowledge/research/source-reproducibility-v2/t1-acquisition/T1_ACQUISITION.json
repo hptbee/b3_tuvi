@@ -1,0 +1,145 @@
+{
+  "schema": "b3-tuvi/source-reproducibility-v2/t1-acquisition@1",
+  "owner": "Agent A (T1 acquisition and provenance)",
+  "observedAt": "2026-10-19T04:57:02Z",
+  "acquisitionState": {
+    "local": "LOCAL_COPY_HASH_MATCH",
+    "url": "URL_REACHABLE_NOT_REDOWNLOADED",
+    "independentReAcquisition": false,
+    "statement": "The scratch PDF still matches the pinned sha256, and the original URL currently answers 200 with a Content-Length equal to the pinned byte length. The PDF was NOT re-downloaded (owner permission not granted), so the bytes served today were not hashed. Length and Last-Modified agreement is consistent with the same file but is not a content hash match. This is not an independent re-acquisition.",
+    "notClaims": [
+      "SOURCE_VERIFIED is not used.",
+      "No claim that the served bytes equal the local copy.",
+      "No claim about the 1956 print edition, its authenticity, or the text's accuracy against any printed original."
+    ]
+  },
+  "editionIdentity": {
+    "sourceId": "thai-thu-lang-tan-bien",
+    "title": "Tử Vi Đẩu Số Tân Biên",
+    "author": "Vân Đằng Thái Thứ Lang (pen name, per secondary pages)",
+    "editionId": "tan-bien-retypeset-277-cover-1956",
+    "documentType": "re_typeset_digital",
+    "coverStatement": "SÀI GÒN - 1956",
+    "publisher": null,
+    "publicationYear": null,
+    "registryRecords": [
+      "docs/knowledge/sources.json lines 271-293 (editions[], contentSha256 at line 285, byteLength 2202452, pageObjectCount 277)",
+      "docs/knowledge/sources.json lines 40-56 (sources[] thai-thu-lang-tan-bien, bibliographicStatus conflicting_secondary)",
+      "docs/knowledge/research/source-reproducibility-v1/SOURCE_REFERENCE_REGISTRY.json SRC-T1-PDF and SRC-T1-TEXT"
+    ],
+    "ownerAcceptance": "authenticated=true, authenticationBasis project_owner, authenticatedAt 2026-10-12, scope digital_file_accepted_as_working_text. originalEditionAuthenticated=false, textCollatedAgainstOriginal=false.",
+    "pdfMetadataObserved": {
+      "Creator": "Adobe InDesign CC 2014 (Windows)",
+      "Producer": "Adobe PDF Library 11.0",
+      "CreationDate": "D:20141103112613-08'00'",
+      "ModDate": "D:20141103112704-08'00'",
+      "pdfHeader": "%PDF-1.4",
+      "encrypted": false,
+      "pageLabelsDictionary": "absent",
+      "mediaBox": "595.276 x 841.89 pt (A4), checked on pages 1 and 137"
+    },
+    "otherEditionsNotMerged": [
+      "tan-bien-nxb-thoi-dai-2012 (library record, 427 pages, not collated)",
+      "tan-bien-archive-2017-multipart (archive.org scan, not collated)"
+    ]
+  },
+  "url": {
+    "value": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+    "citedIn": [
+      "docs/knowledge/sources.json:275 documentUrl",
+      "docs/archive/sprints/tuvi/sprint-9/SPRINT_9_ADJUDICATION_MATRIX.md:102",
+      "docs/archive/implementation/p0-p1/P1_3A_1_SOURCE_VERIFICATION.md:9"
+    ],
+    "host": "tuvithuchanh.com (third-party WordPress uploads directory; not the author, not a publisher, not a library)",
+    "headerEvidence": [
+      {
+        "request": "curl -sI -L --max-time 30 -A \"Mozilla/5.0\" <url>  (HEAD, follow redirects)",
+        "httpStatus": 200,
+        "redirects": 0,
+        "contentType": "application/pdf",
+        "contentLength": 2202452,
+        "lastModified": "Mon, 14 Nov 2022 13:52:46 GMT",
+        "etag": null,
+        "etagNote": "Server sent no ETag header.",
+        "acceptRanges": "bytes",
+        "cacheControl": "public, max-age=7776000",
+        "server": "LiteSpeed",
+        "date": "Mon, 19 Oct 2026 04:57:02 GMT"
+      },
+      {
+        "request": "curl -s -o /dev/null -D - -r 0-0 <url>  (GET, Range bytes 0-0; 1 byte received and discarded to /dev/null)",
+        "httpStatus": 206,
+        "contentRange": "bytes 0-0/2202452",
+        "contentLength": 1,
+        "bytesReceived": 1,
+        "redirects": 0,
+        "effectiveUrl": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+        "remoteIp": "172.104.53.200",
+        "lastModified": "Mon, 14 Nov 2022 13:52:46 GMT"
+      }
+    ],
+    "lengthComparison": {
+      "serverContentLength": 2202452,
+      "localBytes": 2202452,
+      "registryByteLength": 2202452,
+      "equal": true,
+      "meaning": "Necessary but not sufficient for identity; no content hash of the served file was taken."
+    },
+    "lastModifiedVsUploadPath": "Last-Modified 2022-11-14 is consistent with the /2022/11/ upload path. It is later than the PDF's internal CreationDate 2014-11-03, i.e. the upload is a re-hosting of an existing file."
+  },
+  "localCopy": {
+    "pdf": {
+      "path": "<scratch>/vn/tb/tanbien.pdf",
+      "sha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+      "bytes": 2202452,
+      "pages": 277,
+      "matchesPin": true
+    },
+    "textLayer": {
+      "path": "<scratch>/sv2/t1/tb_pypdf_regenerated.txt (Lead CP0 output; byte-identical to <session scratch>/vn/tb/tb_pypdf.txt by sha256)",
+      "sha256": "7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024",
+      "bytes": 656856,
+      "lineEnding": "CRLF",
+      "matchesPin": true
+    },
+    "independentRegeneration": {
+      "command": "python -I docs/knowledge/research/source-reproducibility-v1/regenerate-t1-text-layer.py <scratch>/vn/tb/tanbien.pdf",
+      "scriptSha256": "246e58a6e62d5786836f810290df55c0c96ad642c745f36ae9fdf3dfc42625e9",
+      "output": [
+        "pypdf 6.20.0 pages 277",
+        "pdf  941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458 OK",
+        "text 7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024 OK"
+      ],
+      "exitCode": 0,
+      "outputPathGiven": false,
+      "note": "No text was written by this run. Same machine and scratch as the Lead, so this re-confirms determinism, not independent provenance."
+    }
+  },
+  "extractionMethod": {
+    "python": "3.10.0",
+    "pypdf": "6.20.0",
+    "recipe": "\"\\n\".join(\"=====PAGE %d=====\\n%s\" % (i+1, page.extract_text()) for i, page in enumerate(reader.pages)), then LF -> CRLF, UTF-8, no trailing newline",
+    "dependency": "Text-layer hash depends on pypdf version; a different pypdf may change extract_text() output."
+  },
+  "pageModel": {
+    "file": "PAGE_MODEL.json",
+    "rule": "Marker =====PAGE n===== n = 1-based PDF page = pypdf index + 1. Printed folio line \"-N-\" equals n on all 272 pages that carry one (pages 4-275); pages 1-3 and 276-277 have no folio. Zero pages differ, zero pages have more than one folio line. Odd pages: folio is the first content line. Even pages: folio is the second content line.",
+    "zeroBasedCaution": "Sprint 9 text 'Printed page 230, PDF index 229' uses the 0-based index; it agrees with this model (pdfPage 230).",
+    "spotCheck": "pdfPage 137: marker L5120, folio line L5121 (-137-), matching the V1 registry pageRule."
+  },
+  "licensingAndRights": {
+    "sourcesJsonCopyrightNotes": "Không chép nguyên văn. (do not copy verbatim)",
+    "assessment": "Copyrighted modern book (author's work, mid-20th century; retypeset digital file 2014). No license statement for redistribution was observed; only headers were read, the hosting page was not read. The third-party host's right to distribute is unknown.",
+    "repositoryPolicy": "No T1 text in the repository: only hashes, locators and line numbers. This packet contains no T1 text."
+  },
+  "limitations": [
+    "Not an independent re-acquisition: the served bytes were not hashed.",
+    "No ETag; Content-Length + Last-Modified only. A different file of identical length would not be detected.",
+    "Third-party host; availability may change at any time. Single observation at 2026-10-19T04:57:02Z from one network location.",
+    "Retypeset InDesign 2014 file; the cover statement 'SÀI GÒN - 1956' does not prove a 1956 print source. Not collated against any printed edition.",
+    "Text layer is a pypdf extraction, which can differ from rendered glyphs (Sprint 9 records a U+00FD vs U+1EF5 case on PDF page 230).",
+    "Local copies live only in session scratch; if scratch is lost, re-acquisition requires owner permission to download.",
+    "Owner acceptance (authenticated=true) covers the digital file as working text only."
+  ],
+  "containsT1Text": false
+}
