@@ -23,14 +23,23 @@ No reading is chosen as canonical, and none is chosen by frequency. No AI review
 
 ## Result
 
-- **Items.** There are 15: 7 `CONFIRMS_V3`, 8 `EXTENDS_V3` and 0 `NEW` items, plus one new sub-finding inside TC-03. None is a `GENUINE_CONTRADICTION`, and no classification change is expected for any record or claim.
-- **The new evidence: iztro's zh_CN base pages for 卷二 and 卷三.** Both were fetched from the pinned commit and match its recorded tree. They show that the iztro zh_TW conversion maps 凶→兇 (289/289), 迭→叠 (10/10) and 凋→雕 (1/1) with no exceptions. Three consequences follow:
-  - **叠 (TC-03) and 雕 (TC-07)** are converter substitutions. Every witness that is not derived from iztro zh_TW reads 迭 and 凋: iztro zh_CN, family A and Ming W1 (AI-read).
-  - **地空 (TC-04)** comes from iztro's base text, not from the converter. v2 counted 4 substitutions; there are 5, plus a heading that only W2 has.
-  - **傾 and 贏 (TC-09, TC-10)** are slips in iztro's base text.
-- **New sub-finding.** Wave 3's label 疊並 (TI-13, NT-09) is not attested in any witness that was read.
-- **Runtime.** `sprint9cBaseline.js:50` and `:90-91` match the literal phrase 帝遇兇徒, so swapping that span's text would drop an obligation (TC-02). Name-based mapping of 天空 would bind the runtime Thiên Không (`tuviRules.mjs:226`) instead of Địa Không (`:164`) (TC-04/05).
-- **Not examined.** TC-15 (18 Ming-vs-Qing rows) was not examined and is `UNKNOWN / INCOMPLETE`.
+- **Items.** There are 15: 7 `CONFIRMS_V3`, 8 `EXTENDS_V3` and 0 `NEW` items, plus one new sub-finding inside TC-03. None is a `GENUINE_CONTRADICTION`. No classification change is expected for any record or claim.
+- **Converter evidence.** This packet fetched the pinned iztro zh_CN pages for 卷二 and 卷三; both match the recorded tree. Reviewer R1 then aligned the zh_CN and zh_TW pages position by position and confirmed three substitutions: 凶→兇 (289/289), 迭→叠 (10/10) and 凋→雕 (1/1). The Han lengths are equal, and the character map is deterministic with no multi-target characters. That rules out a separately edited zh_TW base text. The conversion tool and its direction are not confirmed. B2's own check counted characters only and showed no positions.
+  - **叠 (TC-03) and 雕 (TC-07):** consistent with converter substitution. Every witness not taken from iztro zh_TW reads 迭 and 凋: iztro zh_CN, family A (including WS1 L311 and L342 for the Q&A counterparts) and Ming W1 (AI-read).
+  - **地空 (TC-04):** both iztro pages carry it. v2 counted 4 substitutions; there are 5, plus a heading that only W2 has.
+  - **傾 and 贏 (TC-09, TC-10):** slips present in both iztro pages.
+- **Sub-finding.** Wave 3's label 疊並 (TI-13, NT-09) does not appear in any witness that was read.
+- **Test gate (TC-02).** This is a test-gate hazard, not a runtime risk. `sprint9cBaseline.js:50` and `:90-91` match the literal 兇-form phrase, and `sprint9cObligationIds` is called only from `backend/test/sprint9cDiscovery.test.mjs`.
+- **Runtime (TC-04/05).** A name-based mapping of 天空 would bind the runtime Thiên Không (`tuviRules.mjs:226`) instead of Địa Không (`:164`). No current rule does this.
+- **Not examined.** TC-15 was not examined and is `UNKNOWN / INCOMPLETE`.
+
+### Revision after review R1
+
+1. The headline wording now says "consistent with converter substitution". It cites R1's positional alignment instead of B2's totals-only count.
+2. The de-ngo-hung-do phrase risk is relabelled as a test-gate hazard.
+3. In TC-03, WS1 L311 and L342 (×2) are now cited as the family-A counterparts of qa-tham_lang L3 and qa-that_sat L3. WS1 L396 (更迭) is marked as a different word.
+4. The quotation rule now follows the contract. Every Qing fragment not committed in v3 `qing-excerpts/` was removed and replaced by a locator plus the sha256 of the cited line (`lineHashes`). The check script `qcheck.py` finds 0 Han runs of 2 or more characters outside the committed excerpts, apart from a whitelist of star names, disputed term forms and titles.
+5. No git command was run during the revision.
 
 ## Evidence receipt
 
@@ -55,11 +64,13 @@ python -I blob.py net/zh_CN_ancientBook-2.html net/zh_CN_ancientBook-3.html   # 
 python -I q1.py <scratch>          # 叠/迭/疊 positions in iztro Q&A zh_TW and zh_CN
 python -I loc.py <scratch> <repo>/docs/knowledge/research/   # aligned pair locations: IZ3 vs WS3 vs iztro zh_CN 卷三; W2 vs WS2 vs iztro zh_CN 卷二 -> loc_out.json
 python -I q2.py <scratch>          # 鉞/傾/贏/更迭 in Q&A zh_TW/zh_CN and WS1; 天空/地空 lines in WS2 and W2
-python -I q3.py <scratch>          # character counts 兇凶叠迭疊雕凋 across all witnesses -> q3_out.json
+python -I q3.py <scratch>          # character counts of 兇, 凶, 叠, 迭, 疊, 雕, 凋 across all witnesses -> q3_out.json
 python -I recs.py <repo>/ recs_out.json   # knowledge records whose line range covers a disputed line
 python -I lfhash.py <inputs>       # sha256 after CRLF->LF
+python -I linehash.py <scratch> <repo>/docs/knowledge/research   # per-line sha256 -> linehash_out.json
+python -I qcheck.py TEXTUAL_CONFLICTS.json CONFLICTS.md README.md   # Han runs outside qing-excerpts -> must be 0
 grep -rn (repo, read-only): disputed terms and locators over docs/ backend/src backend/test, excluding citation-readiness-v1;
-  backend/src greps for 天空|地空|叠|迭|兇徒|凶徒, Địa/Thiên Không, 流羊|Lưu Kình|yang_da
+  backend greps for sprint9cObligationIds callers (backend, scripts, frontend); backend/src greps for 天空|地空|叠|迭 and the de-ngo-hung-do phrase, Địa/Thiên Không, 流羊|Lưu Kình|yang_da
 ```
 
 **Correction to recs_out.json.** recs.py marked `qa-that_sat-excerpt.txt` line 7 as disputed, but that line's hit is 魁鉞, which is not a disputed form. TEXTUAL_CONFLICTS.json uses line 3 only. The affected record IDs are the same either way.
@@ -116,9 +127,10 @@ The input list on the v2/v3 side has one gap. The brief named a "v2/v3 CROSS_SOU
 
 | File | sha256 |
 | --- | --- |
-| TEXTUAL_CONFLICTS.json | `710a474e9ebab421d8b0be50d5726bd0a941b6829916fa31d3e4731078a591aa` |
-| CONFLICTS.md | `2c816b0a40e7fa6e9af91404c0c1946083474dba35144fc0d365dac58469db7d` |
+| TEXTUAL_CONFLICTS.json | `5d7820a58294e0352dcd273fb0b87fdb005f469247d6eb11335fb31b995007cd` |
+| CONFLICTS.md | `7e48e7cb6d78d0786678bbe2f43b647adfc3729bcddfa12f6fcfa5c935cf608b` |
 | README.md | not self-hashed |
+| scratch linehash.py / qcheck.py / linehash_out.json | `a974f926…` / `70023508…` / `2729655b…` |
 | scratch loc.py / recs.py / q1.py / q2.py / q3.py / blob.py / lfhash.py | `cb5faf23…` / `0370457f…` / `2a179923…` / `57178c7c…` / `a76296f5…` / `210ae1fe…` / `50921341…` |
 | scratch loc_out.json / recs_out.json / q3_out.json (LF hash; written with CRLF by Python on Windows) | `c6976952…` / `65f2bf67…` / `6a9ade1f…` |
 
@@ -126,7 +138,15 @@ All committed outputs are UTF-8 with LF line endings and a trailing newline.
 
 ### Quotation
 
-The committed files contain only minimal Qing/Chinese fragments. Each fragment is already committed elsewhere in the repo; the item's `minimalDifference` field names where. For Wikisource lines that are not committed (WS2 L1199-1213, WS3 L453-460 and L633), only the differing term and the locator are given. No T1, V1 or H1 text appears.
+Per the contract and the Lead ruling, Qing text appears only as already committed in `source-reproducibility-v3/qing-excerpts/`. Every other cited Qing line is given as a locator plus its line sha256, in `TEXTUAL_CONFLICTS.json` → `lineHashes`. That block is computed by `linehash.py`; the convention is stated in `lineHashConvention`.
+
+Outside the committed excerpts, the only Han text is:
+
+- the single disputed characters;
+- two-character star names and term forms;
+- titles.
+
+`qcheck.py` verifies this for all three files. No T1, V1 or H1 text appears.
 
 ### Limits
 
