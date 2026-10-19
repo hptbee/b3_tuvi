@@ -21,7 +21,7 @@ Data: [BRIGHTNESS_DECISION.json](BRIGHTNESS_DECISION.json). Self-check: `node co
 | Id | Sense | Where |
 | --- | --- | --- |
 | X1 | A grade-cell term (陷, 陷地, 落陷, 失陷) | W2 grade lines; WQC last column (`ws2-1963110.txt:112`); WS3/IZ3 lists; Ming chart W1C; Ming 卷五 tables W1V |
-| X2 | A condition word in a verse or note | 七殺 W2:349, :358, :803; 武曲 W2:183, :742; 路上埋屍 note WS3:515, W1 E:100 (AI) |
+| X2 | A condition word in a verse, prose clause or note (W2:349 is prose) | 七殺 W2:349, :358, :803; 武曲 W2:183, :742; 路上埋屍 note WS3:515, W1 E:100 (AI) |
 | X3 | A generic clause sense with no branch set | W2:349, WS1:342, IZ3:99 |
 | X4 | A named 陷地 branch list that may be a 反背 or phase rule | 太陰 Q&A (SA-09); 反背 lists L1-L3 (BRIGHTNESS_PROVENANCE §5) |
 | X5 | A conditional use for a star that no table grades 陷 | QA:ziwei:3 (= WS1 L222) for 紫微 |
@@ -37,7 +37,7 @@ The 七殺 and 武曲 grade rows contain no 陷. This was re-checked here: 0 occ
 | 清閑 compound ("leisure"), not a grade or palace term | 5 | W2:127, :332, :439, :690, :796 |
 | Other 閑宮 uses | — | IZ3:158 (擎羊 卯酉); WS1:590 (武曲, no gloss); G:103-104 (Ming gloss to 巳亥, AI); A:110 / B:106 (貪狼, AI); T1 L2310 (modern gloss: nhàn cung = hãm địa) |
 
-- **Seat.** Four of the nine verse lines attach 閑宮 to the Mệnh (命) seat: W2:211, :228, :359 and :491. Two of them also contain 陷: W2:229 and :552.
+- **Seat.** Four of the nine verse lines attach 閑宮 to the Mệnh (命) seat: W2:211, :228, :359 and :491. Two of the nine verse lines also contain 陷: W2:229 and :552.
 - **Stars off the list.** Six of the verse lines concern stars that are not on the list: 天同, 廉貞, 擎羊, 火鈴 and 忌星.
 - **No 閑 grade in the charts.** Neither 7-grade chart has a 閑 column. The WQC header is at `source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:112`. T1 §3 uses 5 categories and has no nhàn category.
 - **The neighbouring rule (observation only).** The list heading W2:56 follows the palace-strength rule at W2:53-55, which sorts *function palaces* by gender. Earlier packets called W2:53-60 one "grading block". No packet has tested whether verse 閑宮 relates to that palace class, and no evidence was found either way.
@@ -90,7 +90,7 @@ At 丑 and 未, the only seats where 廉貞 and 七殺 share a palace, every wit
 | Witness | Family | Locators | On 陷 | On 閑宮 |
 | --- | --- | --- | --- | --- |
 | W2 (iztro 卷二, pin 2f00e2ab) | Qing | W2:56-60, :128-134, :184-189, :350-355, verse lines | No 陷 for 七殺, 武曲, 紫微; 陷地 is used as a verse condition | 15-cell list; 9 verse lines |
-| IZ3 / WS3 (卷三) | Qing | IZ3:158, :99, :288; WS3:511, :437, :297, :515 | 天梁 陷 includes 巳; WS3:515 has 陷地 as an aggravator | IZ3:158: 擎羊 卯酉 (graded 陷 at W2:455) |
+| IZ3 / WS3 (卷三) | Qing | IZ3:158, :99, :288; WS3:341 (= IZ3:288), :511, :437, :297, :515 | 天梁 陷 includes 巳; WS3:515 has 陷地 as an aggravator | IZ3:158: 擎羊 卯酉 (graded 陷 at W2:455) |
 | WQC (WS2 rev 1963110 L517-565) | Qing | `ws2-1963110.txt:111-160` | 落陷 column; 天梁 巳 | No 閑 column |
 | WS1 / QA | Qing | WS1:590, :342; QA:ziwei:3 | Q&A presupposes that 紫微 can be 陷 | 武曲 verse, no gloss |
 | W1 K / W1C | Ming (AI) | K:30, K:103-105, K:187-201 | 0 of 15 list cells are 落陷 | Same list heading; 7 of 15 list cells are 平和 |
@@ -107,7 +107,7 @@ At 丑 and 未, the only seats where 廉貞 and 七殺 share a palace, every wit
 | Id | Cell(s) | Contradiction |
 | --- | --- | --- |
 | KC-01 | 貪狼 辰, 七殺 辰, 紫微 亥 | On the list, but strong in the W2 grade rows (:277, :352, :132) |
-| KC-02 | 七殺 辰 | Within W2 alone it is 閑 (:58), 陷地 in a verse (:349) and 入廟 (:352). T1 gives H. |
+| KC-02 | 七殺 辰 | Within W2 it is 閑 (:58) and 入廟 (:352). W2:349 has 陷地 in the sentence following a 辰宮 clause; whether it binds to 辰 is Part B G1. T1 gives H. |
 | KC-03 | 武曲 申 vs 巳亥 | The list says 申. The Ming gloss and T1 hãm say 巳亥. The T1 verse and its gloss disagree. |
 | KC-04 | 擎羊 卯酉 | Called 閑宮 (IZ3:158) and graded 陷 (W2:455). 擎羊 is not on the list. |
 | KC-05 | 天梁 巳 | On the list. W2 prints no grade. WQC, WS3 and W1V grade it 陷; W1C grades it 平和. |

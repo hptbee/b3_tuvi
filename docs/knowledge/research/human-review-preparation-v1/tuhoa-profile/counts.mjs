@@ -136,6 +136,19 @@ for (const [fileLine, wsLine] of Object.entries(expect)) {
   check(header.startsWith('@@ rev=1963110') && header.includes(`lines=${wsLine}-${wsLine}`), `ws2-1963110.txt:${fileLine} is not WS2:${wsLine}`);
 }
 
+// 8. TP-OP-01 operand list covers every star abbreviation in the committed Qing rows (WS2:78-82).
+const op = J.decisions.find((d) => d.decisionId === 'TP-OP-01')?.operandList;
+check(op && op.items.length === C.operandListItems, 'counts.operandListItems mismatch');
+if (op) {
+  const rowsText = [23, 25, 27].map((n) => ws2[n - 1]).join('');
+  const stems = '甲乙丙丁戊己庚辛壬癸';
+  const filler = '为伴交侵位寻主最平首至临宿是停';
+  const fullTails = '贞门狼';
+  const covered = new Set(op.items.flatMap((i) => i.abbr.split(' / ')));
+  const used = new Set((rowsText.match(/[㐀-鿿]/g) || []).filter((ch) => !stems.includes(ch) && !filler.includes(ch) && !fullTails.includes(ch)));
+  for (const ch of used) check(covered.has(ch), `TP-OP-01 operandList lacks abbreviation ${ch} (ws2-1963110.txt:23-27)`);
+}
+
 function sortObj(o) { return Object.fromEntries(Object.entries(o || {}).sort(([a], [b]) => (a < b ? -1 : 1))); }
 
 if (problems.length) {

@@ -8,9 +8,9 @@ Worker R9 of [human-review-preparation-v1](../CONTRACT.md). This directory defin
 
 | File | Content |
 | --- | --- |
-| [PROCESS.md](PROCESS.md) | Roles, qualifications, independence (IND-01–10), panel rule, packet distribution, the six layers, steps P0–P10, record header and provenance, state transitions, disagreement, correction, application to the proposed first batch. Every rule is marked [REPO] with file:line or [PROPOSED]. |
+| [PROCESS.md](PROCESS.md) | Roles, qualifications, independence (IND-01–10), panel rule, packet distribution, the six layers, steps P0–P10 (with P2b panel constitution), record header and provenance, state transitions, disagreement, correction, application to the proposed first batch. Every rule is marked [REPO] with file:line or [PROPOSED]. |
 | [PROTOCOL.json](PROTOCOL.json) | Machine-readable layers, roles, independence rules, workflow states and transitions, steps, template ids/paths, required fields and enumerations per record type. |
-| [templates/](templates/) | Nine blank forms, each as Markdown and `*.template.json`. |
+| [templates/](templates/) | Ten blank forms, each as Markdown and `*.template.json`. |
 | [counts.mjs](counts.mjs) | Read-only self-check. Exits 1 on any problem. |
 
 ### Template ids (stable; R7 and R8 cite these)
@@ -25,6 +25,7 @@ Worker R9 of [human-review-preparation-v1](../CONTRACT.md). This directory defin
 | TPL-DISAGREE | Disagreement (minority preserved) | [disagreement.md](templates/disagreement.md) | [json](templates/disagreement.template.json) |
 | TPL-COI | Conflict-of-interest and independence disclosure | [conflict-of-interest-disclosure.md](templates/conflict-of-interest-disclosure.md) | [json](templates/conflict-of-interest-disclosure.template.json) |
 | TPL-CORR | Correction / supersession | [correction-supersession.md](templates/correction-supersession.md) | [json](templates/correction-supersession.template.json) |
+| TPL-PANEL | Panel constitution and appointment (owner act) | [panel-constitution.md](templates/panel-constitution.md) | [json](templates/panel-constitution.template.json) |
 | TPL-DIST | Evidence packet distribution | [evidence-packet-distribution.md](templates/evidence-packet-distribution.md) | [json](templates/evidence-packet-distribution.template.json) |
 
 There is deliberately no template for engineering validation (L5) or release authorization (L6); both are outside this protocol.
@@ -35,6 +36,10 @@ There is deliberately no template for engineering validation (L5) or release aut
 - "Independent" in c9 is grounded two ways: independent of the implementation (Batch 33 L25, Batch 17 L80) and, as a research requirement, of the research authors (READINESS.md:74). Adopting the second as part of the standard is open owner question HW3-C-08.
 - Qualification statements are self-declared; nothing here checks credentials.
 - `counts.mjs` checks structure and blankness only. It is not an approval or validation tool.
+
+## Review fixes (Lead round 1)
+
+Applied: TPL-C9 gained conventions (with decision ids), expectedValue, rivalOutcome, notTested, lunar input fields, partial input tied to a recorded scope, and boundaryKind with CONVENTION_PARTITION; TPL-C7 gained optional relationToRuntimeProfile, witnessBasis, rivalReadings, c10Bounding and a TPL-PANEL reference; new TPL-PANEL; roles LEGAL_ADVISOR, ENGINEERING_OWNER, READER_VN (all PROPOSED); first-batch owner acts in PROCESS.md §12 extended (HW-10.a/.b, SA-14, TP-03 + HW3-C-10, TP-04, TP-05, HW3-C-08); S1–S6 described as an unadopted proposal; HUMAN_REVIEW_PENDING vs PANEL_DECISION_PENDING separation stated. All additions are PROPOSED. The ids TP-03/04/05, SA-14 and HW-10.a/.b are cited as the Lead supplied them; I did not open R6's output to confirm them.
 
 ## Evidence receipt
 
@@ -48,7 +53,7 @@ There is deliberately no template for engineering validation (L5) or release aut
 | `docs/knowledge/research/knowledge-first-batch-36/SOURCE_REVIEW_PREFLIGHT.md` | `3b41774558a25c5a9091efeb6e9939433aa4711a675f9c8f629f88e1b54f27ca` |
 | `docs/knowledge/research/knowledge-first-batch-33/SOURCE_REVIEW_PREFLIGHT.md` | `1e68d43741add1674f2561d5164e4720c1e8d32148111f02f02a50d44d4d7c2f` |
 | `docs/knowledge/research/knowledge-first-batch-17/source-review-preparation.json` | `e679f2ef59d880f7ca98cfda40fe3dd6837f3c21c2b7de1ef1df97b121da0720` |
-| `docs/knowledge/research/citation-readiness-v1/source-review-readiness/READINESS.md` | `296d4b47744c1e48ef7dfd288ee2fbcea8920a5a2f198420cd382bfcfd297865` |
+| `docs/knowledge/research/citation-readiness-v1/source-review-readiness/READINESS.md` | `296d4b47744c1e48ef7dfd288ee2fbcea8920a5a2f198420cd382bfcfd297865` (drift note: C3's receipt records `59f26acb…`; the Lead edited the file in PR #103 after C3 recorded it) |
 | `docs/knowledge/research/citation-readiness-v1/HUMAN_DECISION_PACKET.md` | `f7d1fc9edcf6e0f286231474fc0969d0705ad8554de4290fb9059cba31b80f7f` |
 | `docs/knowledge/research/source-reproducibility-v3/source-review-update/README.md` | `518a41380744045a76eee4e24fbdea86fa10bd38ecca9bad2a3c9e6e860b59ea` |
 | `docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md` | `71ae50394f57c41cbe774df2402b3d55b545f95e53ac56c486684e31d17df8c7` |
@@ -68,6 +73,6 @@ node <scratch>/r9/gen.mjs docs/knowledge/research/human-review-preparation-v1/hu
 node docs/knowledge/research/human-review-preparation-v1/human-review-protocol/counts.mjs
 ```
 
-`gen.mjs` (scratch only, not committed) wrote the nine `templates/*.template.json` skeletons and `PROTOCOL.json`. The Markdown files were written by hand. A negative check on a scratch copy (one `doesNotAuthorize` value set true, one signature filled in) made `counts.mjs` exit 1 with three problems.
+`gen.mjs` (scratch only, not committed) wrote the ten `templates/*.template.json` skeletons and `PROTOCOL.json`. The Markdown files were written by hand. A negative check on a scratch copy (one `doesNotAuthorize` value set true, one signature filled in) made `counts.mjs` exit 1 with three problems.
 
-**Output of counts.mjs:** exit 0; `templates` 9, `templateFiles` 18, `roles` 11, `layers` 6, `steps` 11, `independenceRules` 10 (6 PROPOSED), `problems` [].
+**Output of counts.mjs:** exit 0; `templates` 10, `templateFiles` 20, `roles` 14, `layers` 6, `steps` 12, `independenceRules` 10 (6 PROPOSED), `problems` [].

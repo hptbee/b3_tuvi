@@ -242,7 +242,7 @@
       "newQuestion": false,
       "title": "Tứ Hóa 辛: T1 化權 cell (text layer names 天梁; every other witness 太陽)",
       "decisionOwner": "DOMAIN_REVIEWER",
-      "role": "Reader of the Vietnamese print (T1 page image p.14)",
+      "role": "READER_VN (Vietnamese print; T1 page image p.14)",
       "state": "HUMAN_REVIEW_PENDING",
       "question": "Does T1 p.14 print 天梁 or 太陽 as the 辛 化權 star, and if 天梁, is it a printing error or a T1 profile cell?",
       "why": "Only the T1 text layer differs at 辛. Whether a T1 profile column differs from the runtime at 辛 depends on the page, not the text layer.",
@@ -267,8 +267,34 @@
       "decisionOwner": "DOMAIN_REVIEWER",
       "alternateOwner": "PANEL (explicit acceptance of the roster inference, per READINESS.json tuhoa_nham.c3)",
       "role": "READER_QING (gloss) or PANEL",
+      "aliases": ["R7 c3-gloss (Lead ruling b)"],
       "state": "HUMAN_REVIEW_PENDING",
-      "question": "Is there a gloss, or does the panel explicitly accept the convention, that maps 府 to 天府, 同 to 天同, 相 to 天相, 弼 to 右弼, 月 and 陰 to 太陰 and 日 to 太陽 in these rows?",
+      "question": "Is there a gloss, or does the panel explicitly accept the convention, for every abbreviation in operandList (one star name per abbreviation, per row)?",
+      "operandList": {
+        "verifiedAgainst": "ws2-1963110.txt:23, :25, :27 (Qing, committed) and w1_juan3_K.txt:52-54, :57 (Ming, AI). Simplified forms are the Qing spelling; traditional forms the Ming AI spelling.",
+        "items": [
+          {"abbr": "廉", "conventionalStar": "廉貞", "rows": ["甲 祿"], "note": "Written in full as 廉貞/廉贞 in the 丙 row."},
+          {"abbr": "破", "conventionalStar": "破軍", "rows": ["甲 權", "癸 祿"], "note": ""},
+          {"abbr": "武", "conventionalStar": "武曲", "rows": ["甲 科", "己 祿", "庚 權", "壬 忌"], "note": ""},
+          {"abbr": "陽 / 阳", "conventionalStar": "太陽", "rows": ["甲 忌", "辛 權"], "note": ""},
+          {"abbr": "日", "conventionalStar": "太陽", "rows": ["庚 祿"], "note": ""},
+          {"abbr": "機 / 机", "conventionalStar": "天機", "rows": ["乙 祿", "丙 權", "丁 科", "戊 忌"], "note": ""},
+          {"abbr": "梁", "conventionalStar": "天梁", "rows": ["乙 權", "己 科", "壬 祿"], "note": ""},
+          {"abbr": "紫", "conventionalStar": "紫微", "rows": ["乙 科", "壬 權"], "note": ""},
+          {"abbr": "月", "conventionalStar": "太陰", "rows": ["乙 忌", "丁 祿", "戊 權"], "note": "Only these three rows; see OD-TH-04."},
+          {"abbr": "陰 / 阴", "conventionalStar": "太陰", "rows": ["庚 科 (Qing only)", "癸 科"], "note": "The Ming AI 庚 row has no 陰 (HW-01)."},
+          {"abbr": "同", "conventionalStar": "天同", "rows": ["丙 祿", "丁 權", "庚 忌 (Qing)", "庚 科 (Ming AI)"], "note": ""},
+          {"abbr": "相", "conventionalStar": "天相", "rows": ["庚 忌 (Ming AI only)"], "note": "Depends on HW-01."},
+          {"abbr": "昌", "conventionalStar": "文昌", "rows": ["丙 科", "辛 忌"], "note": ""},
+          {"abbr": "曲", "conventionalStar": "文曲", "rows": ["己 忌", "辛 科"], "note": "曲 could name 文曲 or 武曲. The 己 row also has 武 (= 武曲) in its 祿 slot, so the expansion must be stated, not assumed."},
+          {"abbr": "巨", "conventionalStar": "巨門", "rows": ["辛 祿", "癸 權"], "note": "Written in full as 巨門/巨门 in the 丁 row."},
+          {"abbr": "貪 / 贪", "conventionalStar": "貪狼", "rows": ["戊 祿", "己 權"], "note": "Written in full as 貪狼/贪狼 in the 癸 row."},
+          {"abbr": "弼", "conventionalStar": "右弼", "rows": ["戊 科"], "note": "No 左/右 printed; OD-TH-01."},
+          {"abbr": "府", "conventionalStar": "天府", "rows": ["壬 科"], "note": "The modern profiles read 左輔 here (SA-14); HW-01 asks the Ming glyph."}
+        ],
+        "fullFormsInRows": ["廉貞 (丙 忌)", "巨門 (丁 忌)", "貪狼 (癸 忌)"],
+        "note": "conventionalStar is the expansion submitted for a gloss or panel acceptance. It is not a decision: TP-OP-01 records the outcome per item."
+      },
       "why": "Only the 甲 row is glossed in full by both editions (K:58; ws2-1963110.txt:29). Every other star in the table is an expansion by convention, and the 壬 and 庚 disputes turn on exactly these expansions (府 vs 左輔; 同/相).",
       "evidence": ["ws2-1963110.txt:29 (WS2:84, the 甲 worked example)", "w1_juan3_K.txt:58 (AI)", "TU_HOA_VARIANT_MATRIX.json meta.expansionNote", "OD-TH-01, OD-TH-04"],
       "options": [
@@ -298,7 +324,7 @@
           "options": ["Yes, named source-scoped profiles may exist (no runtime change implied)", "No, one table only", "Defer"],
           "consequences": {
             "Yes": "tuhoa_nham.c7 and SA-14 option 1 become decidable by the panel; engineering still needs separate authorization (TP-ENG-01).",
-            "No": "SA-14 can only take options 2-4; 全書 clauses testing 壬 化科 are either evaluated as a labelled substitution or held.",
+            "No": "SA-14 can only take options 2-4; 全書 clauses testing 壬 化科 are either evaluated as a labelled substitution or held. tuhoa_nham.c7 cannot accept its proposed scope (a separately named 全書 profile); the panel can only reject it or return it, so c7 stays NOT_MET unless the candidate is re-scoped.",
             "Defer": "tuhoa_nham.c7 stays NOT_MET."
           },
           "selectedOutcome": null
@@ -385,19 +411,62 @@
       "existingIds": [],
       "relatedIds": ["HW3-C-10"],
       "newQuestion": true,
-      "noveltyNote": "HW3-C-10 asks the year boundary for temporal rules (year 陰陽). The same boundary decides the birth-year stem that keys natal Tứ Hóa; wave-2 noted the runtime convention was not examined. Could be decided together with HW3-C-10.",
+      "noveltyNote": "Related to HW3-C-10 but not the same question (Lead ruling a). HW3-C-10 (knowledge-wave-3/temporal/HUMAN_REVIEW_REQUESTS.md:16, domain lead / policy) asks the year boundary for temporal rules (year 陰陽). TP-03 asks the boundary for the birth-year stem that keys natal Tứ Hóa; wave-2 noted the runtime convention was not examined. Both ids are kept and cross-linked; one owner session for both is recommended.",
+      "crossLinks": ["HW3-C-10"],
       "title": "Year boundary for the birth-year stem that keys natal Tứ Hóa",
       "decisionOwner": "OWNER",
-      "alternateOwner": "DOMAIN_REVIEWER (to say whether any witness states it)",
+      "inputFrom": "DOMAIN_REVIEWER (to say whether any witness states it)",
       "role": "Project owner, with domain reviewer input",
       "state": "OWNER_DECISION_PENDING",
       "question": "For births near the change of year, which boundary fixes the birth-year stem used by the Tứ Hóa table (lunar new year, 立春, or per profile)?",
       "why": "Every witness keys the table to the birth-year stem (heading 生年干: K:51 AI; ws2-1963110.txt:21; T1 L432 locator), and none of the inputs read states the boundary. Births on either side of the boundary get different rows, so any boundary test outcome is undetermined until this is decided.",
       "evidence": ["knowledge-wave-3/temporal/HUMAN_REVIEW_REQUESTS.md HW3-C-10", "knowledge-wave-2/TU_HOA_RESEARCH.md §F.3", "engine/tuviRules.mjs:250 (canYearIndex)"],
-      "options": ["Lunar new year", "立春", "Per profile, each profile stating its own boundary", "Decide with HW3-C-10"],
+      "options": ["Lunar new year", "立春", "Per profile, each profile stating its own boundary"],
       "selectedOutcome": null,
+      "sessionNote": "Recommended in one owner session with HW3-C-10 (and TP-04, TP-05, HW3-C-05); the two boundary answers may differ and are recorded separately.",
       "dependsOn": [],
       "unblocks": ["boundary properties TR-G2 of any Tứ Hóa test set", "c3 operand completeness for tuhoa_nham and tuhoa_canh (not currently listed in their recorded gates; the Lead decides whether to add it)"]
+    },
+    {
+      "decisionId": "TP-04",
+      "existingIds": [],
+      "relatedIds": ["HW3-C-05", "schools.json variant calc-leap-month-as-normal"],
+      "crossLinks": ["HW3-C-05"],
+      "newQuestion": true,
+      "noveltyNote": "HW3-C-05 (knowledge-wave-3/temporal/HUMAN_REVIEW_REQUESTS.md:11) names the leap-month rule for monthly layers. TP-04 asks the same convention for natal placement, which the tuhoa_nham boundary properties need. Related, not identical; both ids are kept.",
+      "title": "Leap-month convention for the lunar birth month in natal placement",
+      "decisionOwner": "OWNER",
+      "inputFrom": "DOMAIN_REVIEWER (to say whether any witness states it)",
+      "role": "Project owner, with domain reviewer input",
+      "state": "OWNER_DECISION_PENDING",
+      "question": "For births in a leap lunar month, which month places the month-keyed stars (among them 左輔 and 右弼, the 化科 host for 壬 and 戊 under the runtime row)?",
+      "why": "The host of 壬 化科 under the runtime and modern profiles (左輔) is placed by birth month, so leap-month births can change the 化科 palace and whether 天府 and 左輔 share a palace (the boundary subset of tuhoa_nham). The runtime applies one convention (engine/tuviRules.mjs:22-26: leap month counts as itself before day 15, as the next month from day 15; :157 places Tả Phù and Hữu Bật by that month). schools.json registers the alternative calc-leap-month-as-normal (appliedByDefault false). No witness statement on this was found in the inputs read.",
+      "evidence": ["knowledge-wave-3/temporal/HUMAN_REVIEW_REQUESTS.md HW3-C-05", "backend/src/engine/tuviRules.mjs:22-26, :157 (read only)", "docs/knowledge/schools.json variants"],
+      "options": ["Day-15 split (the runtime convention)", "Leap month counted as the preceding regular month", "Leap month counted as the following month", "Per profile, each profile stating its own rule"],
+      "selectedOutcome": null,
+      "sessionNote": "Recommended in the same owner session as TP-03, TP-05, HW3-C-10 and HW3-C-05.",
+      "dependsOn": [],
+      "unblocks": ["boundary property TR-G7", "tuhoa_nham boundary properties involving leap-month births"]
+    },
+    {
+      "decisionId": "TP-05",
+      "existingIds": [],
+      "relatedIds": ["schools.json variant calc-ty-hour-next-day", "R7 DOSSIER SP-BND-4"],
+      "newQuestion": true,
+      "noveltyNote": "No earlier question id; schools.json records the alternative as a registry variant only, and R7's dossier lists a clock-hour-23 boundary property that depends on it.",
+      "title": "子-hour and day-rollover convention",
+      "decisionOwner": "OWNER",
+      "inputFrom": "DOMAIN_REVIEWER (to say whether any witness states it)",
+      "role": "Project owner, with domain reviewer input",
+      "state": "OWNER_DECISION_PENDING",
+      "question": "For births in the 子 hour (clock 23:00-00:59), does the lunar day change at 23:00 or at midnight for placement purposes?",
+      "why": "The day and hour place the stars that host or neighbour a Hóa (including 天府 via the 紫微 position), so the convention decides expectations for 23:00-00:59 births. schools.json registers calc-ty-hour-next-day as a non-default variant (default keeps the solar date). No witness statement on this was found in the inputs read.",
+      "evidence": ["docs/knowledge/schools.json variant calc-ty-hour-next-day", "human-review-preparation-v1/tuhoa-nham-review/DOSSIER.md SP-BND-4 (R7)"],
+      "options": ["Day changes at midnight (the runtime registry default)", "Day changes at 23:00 (early 子 hour belongs to the next day)", "Per profile, each profile stating its own rule"],
+      "selectedOutcome": null,
+      "sessionNote": "Recommended in the same owner session as TP-03, TP-04, HW3-C-10 and HW3-C-05.",
+      "dependsOn": [],
+      "unblocks": ["boundary property TR-G8", "R7 SP-BND-4"]
     },
     {
       "decisionId": "SA-15",
@@ -472,6 +541,7 @@
     {
       "decisionId": "TP-ENG-01",
       "existingIds": [],
+      "aliases": ["R7 ENG-SELECTOR (Lead ruling b)"],
       "relatedIds": ["HW-10", "TP-02", "SA-12", "SA-14"],
       "newQuestion": true,
       "noveltyNote": "Engineering consequences gathered from READINESS.json profileDecisions ('no profile selector exists in tuHoaMap.json') and runtime observation. Not a domain question.",
@@ -489,15 +559,15 @@
     }
   ],
   "decisionOrder": [
-    {"step": 1, "decisionIds": ["HW-01", "SA-13", "TP-OP-01", "HW-10.a", "HW-10.b", "TP-03"], "note": "Independent of each other; can run in parallel."},
+    {"step": 1, "decisionIds": ["HW-01", "SA-13", "TP-OP-01", "HW-10.a", "HW-10.b", "TP-03", "TP-04", "TP-05"], "note": "Independent of each other; can run in parallel. TP-03, TP-04 and TP-05 are calendar conventions: recommended as one owner session together with HW3-C-10 and HW3-C-05 (Lead ruling a)."},
     {"step": 2, "decisionIds": ["SA-12", "SA-14", "SA-15"], "note": "SA-12 needs HW-01; SA-14 option 1 needs HW-10.a and TP-OP-01."},
     {"step": 3, "decisionIds": ["tuhoa_nham.c7", "tuhoa_canh.c7"], "note": "Panel; after the owner and reader acts above."},
     {"step": 4, "decisionIds": ["HW-10.c", "TP-02", "TP-ENG-01"], "note": "Only before a runtime change; not needed for a named-scope Source Review."},
     {"step": "optional", "decisionIds": ["HW-11"], "note": "Non-blocking."}
   ],
   "minimumBeforeExecutableSpec": {
-    "tuhoa_nham": ["HW-10.a", "SA-14", "TP-OP-01", "tuhoa_nham.c7", "TP-03 (if the Lead adds it to c3)", "HW-01 (for any Ming claim)", "c1, c2 panel acts, c8 (OD-5) and c9 designer (owned by R7 / R1 / R9)", "TP-ENG-01"],
-    "tuhoa_canh": ["HW-01", "SA-12", "TP-OP-01", "HW-10.a", "tuhoa_canh.c7", "TP-03", "c8 (OD-5), c9 designer", "TP-ENG-01"],
+    "tuhoa_nham": ["HW-10.a", "SA-14", "TP-OP-01", "tuhoa_nham.c7", "TP-03 (if the Lead adds it to c3)", "TP-04", "TP-05", "HW-01 (for any Ming claim)", "c1, c2 panel acts, c8 (OD-5) and c9 designer (owned by R7 / R1 / R9)", "TP-ENG-01"],
+    "tuhoa_canh": ["HW-01", "SA-12", "TP-OP-01", "HW-10.a", "tuhoa_canh.c7", "TP-03", "TP-04", "TP-05", "c8 (OD-5), c9 designer", "TP-ENG-01"],
     "辛 (T1 only)": ["SA-13", "HW-10.a (if a T1 profile is to be named)"],
     "runtimeTableChange": ["HW-10.c", "TP-02", "TP-ENG-01", "plus every reading decision for the cells that would change"]
   },
@@ -509,7 +579,9 @@
     {"id": "CP-05", "condition": "Decadal or annual stem 四化", "differsBetween": "Modern iztro only; no classical or T1 witness", "decisions": ["TP-02", "HQ-02"]},
     {"id": "CP-06", "condition": "Flying / palace-stem 四化 (飛化, 宮干四化, 自化)", "differsBetween": "No witness read; schools.json phi-tinh is research only, calculationApplied false", "decisions": ["none here; needs a separately identified school source"]},
     {"id": "CP-07", "condition": "Clauses naming a 化 the birth stem cannot produce (F3, F6, F7)", "differsBetween": "Not computable under any column", "decisions": ["SA-15"]},
-    {"id": "CP-08", "condition": "Births near the year boundary", "differsBetween": "Which row applies at all", "decisions": ["TP-03", "HW3-C-10"]}
+    {"id": "CP-08", "condition": "Births near the year boundary", "differsBetween": "Which row applies at all", "decisions": ["TP-03", "HW3-C-10"]},
+    {"id": "CP-09", "condition": "Births in a leap lunar month", "differsBetween": "Which month places 左輔/右弼 and the month-dependent stars that host or neighbour a Hóa", "decisions": ["TP-04", "HW3-C-05"]},
+    {"id": "CP-10", "condition": "Births in the 子 hour (clock 23:00-00:59)", "differsBetween": "Which lunar day and hour place the day- and hour-dependent host stars", "decisions": ["TP-05"]}
   ],
   "profileOptions": [
     {"optionId": "P-RUNTIME", "label": "Runtime row (= iztro default, self-labelled 南派)", "cellsDifferingFromRuntime": [], "conditionalOn": [], "selected": false},
@@ -524,6 +596,8 @@
     "general": [
       {"id": "TR-G1", "property": "Row completeness: for each stem, exactly the four stars the named profile lists carry 祿, 權, 科, 忌 in that order, using the operand list accepted in TP-OP-01.", "kinds": ["positive"], "source": "ws2-1963110.txt:29 (甲 worked example gives the slot order); K:58 (AI)"},
       {"id": "TR-G2", "property": "Year boundary: births on either side of the boundary decided in TP-03. Expected rows are NOT_DETERMINED until TP-03.", "kinds": ["boundary"], "source": "TP-03"},
+      {"id": "TR-G7", "property": "Leap month: births in a leap lunar month, before and after the split day of any convention TP-04 names. Host-palace expectations (for example 左輔 for 壬 化科 under the runtime row) are NOT_DETERMINED until TP-04.", "kinds": ["boundary"], "source": "TP-04"},
+      {"id": "TR-G8", "property": "子 hour: births at clock hours 23 and 0 under the convention TP-05 names. Expectations are NOT_DETERMINED until TP-05.", "kinds": ["boundary"], "source": "TP-05"},
       {"id": "TR-G3", "property": "Natal scope: a natal profile test asserts nothing about decadal or annual 四化.", "kinds": ["negative"], "source": "wave-2 TU_HOA §B, §C"},
       {"id": "TR-G4", "property": "Invariance: on the 36 agreeing cells, switching between any two profile options changes nothing. A set must include agreeing-stem inputs to show this.", "kinds": ["negative"], "source": "agreementSummary"},
       {"id": "TR-G5", "property": "No test encodes F3, F6 or F7 as a computable natal 化 outcome unless SA-15 decides it.", "kinds": ["negative"], "source": "SA-15"},
@@ -568,11 +642,12 @@
     ]
   },
   "counts": {
-    "decisions": 13,
-    "decisionsByOwner": {"OWNER": 6, "DOMAIN_REVIEWER": 5, "PANEL": 2},
-    "decisionsByState": {"HUMAN_REVIEW_PENDING": 5, "OWNER_DECISION_PENDING": 5, "PANEL_DECISION_PENDING": 2, "ENGINEERING_PENDING": 1},
+    "decisions": 15,
+    "decisionsByOwner": {"OWNER": 8, "DOMAIN_REVIEWER": 5, "PANEL": 2},
+    "decisionsByState": {"HUMAN_REVIEW_PENDING": 5, "OWNER_DECISION_PENDING": 7, "PANEL_DECISION_PENDING": 2, "ENGINEERING_PENDING": 1},
     "hw10Parts": 3,
-    "newQuestions": 4,
+    "operandListItems": 18,
+    "newQuestions": 6,
     "matrixRows": 28,
     "matrixRowsByCell": {"庚科": 6, "庚忌": 9, "辛權": 6, "壬科": 7},
     "matrixRowsAiOnly": 7,
@@ -580,8 +655,8 @@
     "witnesses": 8,
     "otherDivergences": 5,
     "profileOptions": 5,
-    "conditionsNeedingProfileDecision": 8,
-    "testRequirementsGeneral": 6,
+    "conditionsNeedingProfileDecision": 10,
+    "testRequirementsGeneral": 8,
     "testRequirementsPerOption": 5
   }
 }

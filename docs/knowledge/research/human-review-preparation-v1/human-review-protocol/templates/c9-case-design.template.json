@@ -53,57 +53,122 @@
       "sourceLocators": [],
       "scopedOut": []
     },
+    "conventions": [
+      {
+        "conventionId": "<to be filled by DESIGNER: e.g. year boundary, leap month, 子 hour>",
+        "valueUsed": "<to be filled by DESIGNER>",
+        "decisionRecordId": "<to be filled by DESIGNER: TPL-OWNER/TPL-C7 record or open decision id, e.g. TP-03, TP-04, TP-05, HW3-C-10>"
+      }
+    ],
     "cases": {
       "positive": [
         {
           "caseId": "<to be filled by DESIGNER>",
+          "kind": "positive",
+          "inputForm": null,
+          "inputScope": {
+            "partialInputAllowed": null,
+            "recordedScopeRef": "<to be filled by DESIGNER: record/locator showing the candidate scope permits partial input>",
+            "fieldsSupplied": []
+          },
           "birthInput": {
-            "calendar": "<to be filled by DESIGNER>",
-            "date": "<to be filled by DESIGNER>",
-            "time": "<to be filled by DESIGNER>",
+            "calendar": "<to be filled by DESIGNER: SOLAR or LUNAR>",
+            "solarDate": "<to be filled by DESIGNER>",
+            "lunarYearStemBranch": "<to be filled by DESIGNER>",
+            "lunarMonth": "<to be filled by DESIGNER>",
+            "lunarMonthIsLeap": null,
+            "lunarDay": "<to be filled by DESIGNER>",
+            "hourBranchOrTime": "<to be filled by DESIGNER>",
             "timeZoneOrLongitude": "<to be filled by DESIGNER>",
             "sex": "<to be filled by DESIGNER>",
             "otherProfileInputs": "<to be filled by DESIGNER>"
           },
+          "conventionsApplied": [],
           "operandsSatisfied": [],
           "sourceJustification": "<to be filled by DESIGNER>",
           "expectedResult": null,
+          "expectedValue": "<to be filled by DESIGNER: e.g. expected star and palace, or start palace and direction>",
+          "rivalOutcome": {
+            "rivalProfileId": "<to be filled by DESIGNER: only when the case discriminates>",
+            "expectedResultUnderRival": null,
+            "expectedValueUnderRival": "<to be filled by DESIGNER>"
+          },
+          "notTested": [],
           "reachabilityRecordId": "<to be filled by REACHABILITY_CHECKER>"
         }
       ],
       "negative": [
         {
           "caseId": "<to be filled by DESIGNER>",
+          "kind": "negative",
+          "inputForm": null,
+          "inputScope": {
+            "partialInputAllowed": null,
+            "recordedScopeRef": "<to be filled by DESIGNER: record/locator showing the candidate scope permits partial input>",
+            "fieldsSupplied": []
+          },
           "birthInput": {
-            "calendar": "<to be filled by DESIGNER>",
-            "date": "<to be filled by DESIGNER>",
-            "time": "<to be filled by DESIGNER>",
+            "calendar": "<to be filled by DESIGNER: SOLAR or LUNAR>",
+            "solarDate": "<to be filled by DESIGNER>",
+            "lunarYearStemBranch": "<to be filled by DESIGNER>",
+            "lunarMonth": "<to be filled by DESIGNER>",
+            "lunarMonthIsLeap": null,
+            "lunarDay": "<to be filled by DESIGNER>",
+            "hourBranchOrTime": "<to be filled by DESIGNER>",
             "timeZoneOrLongitude": "<to be filled by DESIGNER>",
             "sex": "<to be filled by DESIGNER>",
             "otherProfileInputs": "<to be filled by DESIGNER>"
           },
+          "conventionsApplied": [],
           "operandVaried": "<to be filled by DESIGNER>",
           "unsatisfiedVersusMissingMetadata": null,
           "sourceJustification": "<to be filled by DESIGNER>",
           "expectedResult": null,
+          "expectedValue": "<to be filled by DESIGNER: e.g. expected star and palace, or start palace and direction>",
+          "rivalOutcome": {
+            "rivalProfileId": "<to be filled by DESIGNER: only when the case discriminates>",
+            "expectedResultUnderRival": null,
+            "expectedValueUnderRival": "<to be filled by DESIGNER>"
+          },
+          "notTested": [],
           "reachabilityRecordId": "<to be filled by REACHABILITY_CHECKER>"
         }
       ],
       "boundary": [
         {
           "caseId": "<to be filled by DESIGNER>",
+          "kind": "boundary",
+          "inputForm": null,
+          "inputScope": {
+            "partialInputAllowed": null,
+            "recordedScopeRef": "<to be filled by DESIGNER: record/locator showing the candidate scope permits partial input>",
+            "fieldsSupplied": []
+          },
           "birthInput": {
-            "calendar": "<to be filled by DESIGNER>",
-            "date": "<to be filled by DESIGNER>",
-            "time": "<to be filled by DESIGNER>",
+            "calendar": "<to be filled by DESIGNER: SOLAR or LUNAR>",
+            "solarDate": "<to be filled by DESIGNER>",
+            "lunarYearStemBranch": "<to be filled by DESIGNER>",
+            "lunarMonth": "<to be filled by DESIGNER>",
+            "lunarMonthIsLeap": null,
+            "lunarDay": "<to be filled by DESIGNER>",
+            "hourBranchOrTime": "<to be filled by DESIGNER>",
             "timeZoneOrLongitude": "<to be filled by DESIGNER>",
             "sex": "<to be filled by DESIGNER>",
             "otherProfileInputs": "<to be filled by DESIGNER>"
           },
+          "conventionsApplied": [],
+          "boundaryKind": null,
           "partition": "<to be filled by DESIGNER>",
           "sourceDefinesThisBoundary": null,
           "sourceJustification": "<to be filled by DESIGNER>",
           "expectedResult": null,
+          "expectedValue": "<to be filled by DESIGNER: e.g. expected star and palace, or start palace and direction>",
+          "rivalOutcome": {
+            "rivalProfileId": "<to be filled by DESIGNER: only when the case discriminates>",
+            "expectedResultUnderRival": null,
+            "expectedValueUnderRival": "<to be filled by DESIGNER>"
+          },
+          "notTested": [],
           "reachabilityRecordId": "<to be filled by REACHABILITY_CHECKER>"
         }
       ]

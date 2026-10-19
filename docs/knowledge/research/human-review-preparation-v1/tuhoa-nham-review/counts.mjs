@@ -57,6 +57,18 @@ for (const p of dossier.scenarioProperties.items) {
   for (const k of ['birthInput', 'solarDate', 'lunarDate', 'expectedChart']) if (k in p) fail(`${p.id} carries ${k}`);
 }
 
+for (const p of dossier.scenarioProperties.items.filter((x) => x.kind === 'boundary')) {
+  if (p.sourceDefinesThisBoundary !== 'NO') fail(`${p.id} sourceDefinesThisBoundary must be NO`);
+}
+for (const id of ['SP-BND-2', 'SP-BND-3', 'SP-BND-4']) {
+  const p = dossier.scenarioProperties.items.find((x) => x.id === id);
+  if (!p || p.partitionKind !== 'CONVENTION_PARTITION') fail(`${id} must be a CONVENTION_PARTITION`);
+}
+for (const q of dossier.panelQuestions) if (!/^PQ-NHAM-\d\d$/.test(q.id)) fail(`panel question id ${q.id}`);
+const preText = JSON.stringify(dossier.c7Requirements.preconditions);
+for (const id of ['HW-10.a', 'SA-14', 'TP-OP-01', 'TP-03', 'HW3-C-08']) if (!preText.includes(id)) fail(`c7 precondition ${id} missing`);
+for (const id of ['PQ-NHAM-08', 'PQ-NHAM-09']) if (!/^OWNER/.test(dossier.panelQuestions.find((q) => q.id === id)?.routedTo || '')) fail(`${id} must route to OWNER`);
+
 // 4. c7 form is blank: no invented decision.
 for (const f of dossier.c7Requirements.fieldsToRecord) {
   if (f.field === 'doesNotAuthorize') continue;

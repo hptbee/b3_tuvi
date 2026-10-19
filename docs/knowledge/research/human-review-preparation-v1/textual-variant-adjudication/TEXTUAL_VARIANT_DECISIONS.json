@@ -13,6 +13,16 @@
   "RIGHTS_PENDING",
   "ENGINEERING_PENDING"
  ],
+ "decisionOwnerRoles": {
+  "HUMAN_REVIEW_PENDING": "DOMAIN_REVIEWER",
+  "OWNER_DECISION_PENDING": "OWNER",
+  "RESEARCH_PREPARED": "none",
+  "RIGHTS_PENDING": "OWNER",
+  "ENGINEERING_PENDING": "ENGINEERING",
+  "PANEL_DECISION_PENDING": "PANEL",
+  "INDEPENDENT_CASE_DESIGN_PENDING": "INDEPENDENT_CASE_DESIGNER"
+ },
+ "decisionOwnerNote": "Role only; no person, reviewer identity or signature is named. decisionOwner follows the primary state; secondaryDecisionOwners follow the secondary states.",
  "classificationVocabulary": {
   "COPY_FAMILY_DIVERGENCE": "Two digital transmissions of the one Qing text differ (family A = zh.wikisource stored wikitext; family B = iztro 2f00e2ab pages and the repo copies extracted from them).",
   "SCRIPT_CONVERSION": "The difference is consistent with a simplified/traditional conversion step (iztro zh_CN/zh_TW pair, or the Wikisource zh-hant render).",
@@ -121,7 +131,7 @@
      "witnessId": "REPO-qa-ziwei",
      "source": "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt",
      "family": "Qing family B (iztro 2f00e2ab, zh_TW-derived repo copy)",
-     "locator": "L3 (sha256 a527e1ee…)",
+     "locator": "L3 (line sha256 1961cd786f1a4c9967e5ae8ad819aaf4f3b2248636f1f4a443cdb54c33472da4; whole-file sha256 a527e1ee…)",
      "reads": "兇",
      "readingLayer": "repo extraction of IZ-QA-zh_TW",
      "note": "L3 also contains 諸吉 once, in a different clause (the counterpart of WS1 L227). A plain string count cannot locate this variant; use the v3 offset."
@@ -224,6 +234,8 @@
     "W1 frame for this answer is an estimate."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "DOMAIN_REVIEWER",
+   "secondaryDecisionOwners": [],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -369,6 +381,10 @@
     "WS2 L1199-1213 exists only in scratch."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "OWNER",
+   "secondaryDecisionOwners": [
+    "DOMAIN_REVIEWER"
+   ],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -551,6 +567,11 @@
     "空亡 identity per clause undefined."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "DOMAIN_REVIEWER",
+   "secondaryDecisionOwners": [
+    "ENGINEERING",
+    "OWNER"
+   ],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -651,6 +672,10 @@
     "W1 AI-read."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "none",
+   "secondaryDecisionOwners": [
+    "DOMAIN_REVIEWER"
+   ],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -842,6 +867,10 @@
     "W1 AI-read."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "DOMAIN_REVIEWER",
+   "secondaryDecisionOwners": [
+    "OWNER"
+   ],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -953,6 +982,8 @@
     "W1 AI-read."
    ],
    "b3ExposureNow": false,
+   "decisionOwner": "DOMAIN_REVIEWER",
+   "secondaryDecisionOwners": [],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -1065,6 +1096,10 @@
     "W1-G AI-read."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "OWNER",
+   "secondaryDecisionOwners": [
+    "ENGINEERING"
+   ],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -1196,6 +1231,8 @@
     "WS2 L199 exists only in scratch."
    ],
    "b3ExposureNow": false,
+   "decisionOwner": "DOMAIN_REVIEWER",
+   "secondaryDecisionOwners": [],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -1345,6 +1382,8 @@
     "Only one Qing witness of the verse in the repo."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "DOMAIN_REVIEWER",
+   "secondaryDecisionOwners": [],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -1477,6 +1516,8 @@
     "Order convention not stated in any witness read."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "DOMAIN_REVIEWER",
+   "secondaryDecisionOwners": [],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -1606,6 +1647,8 @@
     "W1 AI-read."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "DOMAIN_REVIEWER",
+   "secondaryDecisionOwners": [],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -1619,7 +1662,7 @@
     "PS-A-33",
     "CIS-A-02"
    ],
-   "title": "丙戊 (stem pair) vs 丙戌 (one sexagenary year) in the 破軍 子午 note (combo_40) and the 天同 午 verse (combo_41)",
+   "title": "丙戊 (stem pair) vs 丙戌 (one sexagenary year) in the 破軍 子午 note (combo_40) and the 天同 午 verse (combo_41); co-variant 丁巳/丁[己/巳] in the 破軍 note",
    "tier": "P1",
    "canChangeInterpretation": {
     "value": "YES",
@@ -1631,7 +1674,8 @@
    },
    "differingCharacters": {
     "qing": "戌",
-    "ming": "戊"
+    "ming": "戊",
+    "coVariantSameLocus": "Qing 巳 vs Ming [己/巳] after 丁 in the 破軍 note (WS3 L530 / IZ3 L460 vs E:119)"
    },
    "witnesses": [
     {
@@ -1639,15 +1683,16 @@
      "source": "zh.wikisource 卷三 oldid 2268626",
      "family": "Qing family A (zh.wikisource stored wikitext)",
      "locator": "WS3 L530 (破軍 子午 note)",
-     "reads": "丙戌",
-     "readingLayer": "stored wikitext; not committed"
+     "reads": "丙戌; 丁巳",
+     "readingLayer": "stored wikitext; not committed",
+     "note": "The same note also reads 丁 + 巳 (stem + branch), not the stem pair 丁己."
     },
     {
      "witnessId": "IZ3-460",
      "source": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
      "family": "Qing family B (iztro 2f00e2ab, zh_TW-derived repo copy)",
      "locator": "IZ3 L460",
-     "reads": "丙戌",
+     "reads": "丙戌; 丁巳",
      "readingLayer": "repo extraction of iztro zh_TW"
     },
     {
@@ -1655,8 +1700,17 @@
      "source": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
      "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
      "locator": "E:119 (冊2 frame 57 L)",
-     "reads": "丙戊",
-     "readingLayer": "AI transcription"
+     "reads": "丙戊; 丁[己/巳]",
+     "readingLayer": "AI transcription; uncertainty mark on the glyph after 丁"
+    },
+    {
+     "witnessId": "JUMEN-NOTE",
+     "source": "separate 巨門 子午 note (combo_15; not the same locus)",
+     "family": "Qing family A (zh.wikisource stored wikitext), Qing family B (iztro 2f00e2ab, zh_TW-derived repo copy), Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "locator": "WS3 L495 / IZ3 L427 / E:77",
+     "reads": "丁己 (Qing); 丁[己/巳] (Ming AI)",
+     "readingLayer": "context",
+     "note": "The only locus read where the Qing text writes 丁 + 己 as a stem pair next to 丙戊."
     },
     {
      "witnessId": "WS3-358",
@@ -1706,20 +1760,21 @@
      "option": "TEXTUAL_CORRUPTION",
      "evidenceFor": [
       "戊 and 戌 are a common graphic confusion.",
-      "The notes grade by stem lists (甲癸, 丁己, 丙戊), a parallel stem-pair form (CIS-A-02; W1 J has many 丙戊 stem pairs, e.g. J:47, J:57).",
+      "In the separate 巨門 子午 note (WS3 L495 / IZ3 L427 / E:77) the Qing grades by a stem list (辛癸, 丁己, 丙戊); stem-pair 丙戊 also recurs in W1 J (e.g. J:47, J:57). This parallel applies to the 巨門 note only.",
       "For the 午 pattern, Kình is at 午 only in 丙 or 戊 years (HIGH_IMPACT_CONFLICTS §4 fact 2)."
      ],
      "evidenceAgainst": [
-      "Both Qing families read 戌 at both loci; structural arithmetic must not be used to correct a reading (reviewer rules)."
+      "Both Qing families read 戌 at both loci; structural arithmetic must not be used to correct a reading (reviewer rules).",
+      "The 破軍 note itself reads 丁巳 (stem + branch) in both Qing families, so in the Qing it is not a stem list there. That fits a deliberate stem-branch reading (DIFFERENT_HISTORICAL_EDITION) or a paired 己/巳 + 戊/戌 slip equally; it does not favour either."
      ]
     },
     {
      "option": "DIFFERENT_HISTORICAL_EDITION",
      "evidenceFor": [
-      "The Qing text may intend a single year."
+      "The Qing text may intend single stem-branch years: the same 破軍 note reads 丁巳 next to 丙戌 in both Qing families."
      ],
      "evidenceAgainst": [
-      "A single-year condition breaks the stem-list parallel (inference)."
+      "The Ming (AI) reads 丙戊 and 丁[己/巳] at the same locus; the uncertainty mark leaves the 丁 glyph open."
      ]
     },
     {
@@ -1757,19 +1812,25 @@
     }
    },
    "reviewerQuestion": {
-    "text": "In W1 冊2 frame 57 L (破軍 子午 note), 冊2 frame 48 R (天同 午 verse) and 冊1 frame 56 L col 5, is the second stem character 戊 or 戌?",
-    "answerFormat": "one character per locus, with frame and column",
+    "text": "In W1 冊2 frame 57 L (破軍 子午 note), 冊2 frame 48 R (天同 午 verse) and 冊1 frame 56 L col 5, is the character after 丙 戊 or 戌? In 冊2 frame 57 L, is the character after 丁 己 or 巳?",
+    "answerFormat": "one character per locus and per question, with frame and column",
     "answerOptions": [
-     "戊",
-     "戌",
+     "after 丙: 戊",
+     "after 丙: 戌",
+     "after 丁 (f57 L): 己",
+     "after 丁 (f57 L): 巳",
      "other",
      "illegible"
     ]
    },
    "consequences": [
     {
-     "answer": "戊 at all loci",
-     "consequence": "Specs may state the stem pair with a Ming witness; the Qing 丙戌 is recorded as a Qing-family variant; CIS-A-02 citation of WS3:530 needs a variant note."
+     "answer": "戊 at all loci (and 己 after 丁 at f57 L)",
+     "consequence": "Specs may state stem pairs with a Ming witness; the Qing 丙戌 and 丁巳 are recorded as Qing-family variants; CIS-A-02 citation of WS3:530 needs a variant note."
+    },
+    {
+     "answer": "戊 after 丙 but 巳 after 丁 at f57 L",
+     "consequence": "The Ming note mixes a stem pair and a stem-branch year; the note cannot be read as a uniform stem list in either edition."
     },
     {
      "answer": "戌 at any locus",
@@ -1783,6 +1844,8 @@
     "Runtime encoding not re-checked here."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "DOMAIN_REVIEWER",
+   "secondaryDecisionOwners": [],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -1968,6 +2031,10 @@
     "All Ming loci AI-read."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "DOMAIN_REVIEWER",
+   "secondaryDecisionOwners": [
+    "OWNER"
+   ],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -2086,6 +2153,8 @@
     "W1 AI-read."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "DOMAIN_REVIEWER",
+   "secondaryDecisionOwners": [],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -2226,6 +2295,8 @@
     "W1 AI-read."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "DOMAIN_REVIEWER",
+   "secondaryDecisionOwners": [],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -2332,6 +2403,8 @@
     "W1 AI-read."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "DOMAIN_REVIEWER",
+   "secondaryDecisionOwners": [],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -2452,6 +2525,8 @@
     "W1 AI-read."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "DOMAIN_REVIEWER",
+   "secondaryDecisionOwners": [],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -2555,6 +2630,8 @@
     "W1 AI-read."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "none",
+   "secondaryDecisionOwners": [],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -2648,6 +2725,8 @@
     "W1 AI-read."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "none",
+   "secondaryDecisionOwners": [],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -2741,6 +2820,8 @@
     "W1 AI-read."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "none",
+   "secondaryDecisionOwners": [],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -2842,6 +2923,8 @@
     "W1 AI-read."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "none",
+   "secondaryDecisionOwners": [],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -2949,6 +3032,8 @@
     "W1 AI-read."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "DOMAIN_REVIEWER",
+   "secondaryDecisionOwners": [],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -3056,6 +3141,8 @@
     "W1 AI-read."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "DOMAIN_REVIEWER",
+   "secondaryDecisionOwners": [],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -3163,6 +3250,8 @@
     "W1 AI-read."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "DOMAIN_REVIEWER",
+   "secondaryDecisionOwners": [],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -3286,6 +3375,8 @@
     "T1 page image unchecked."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "DOMAIN_REVIEWER",
+   "secondaryDecisionOwners": [],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -3481,6 +3572,8 @@
     "W1 AI-read."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "none",
+   "secondaryDecisionOwners": [],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -3598,6 +3691,8 @@
     "W1 AI-read."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "DOMAIN_REVIEWER",
+   "secondaryDecisionOwners": [],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -3735,6 +3830,8 @@
    "secondaryStates": [],
    "evidenceGaps": [],
    "b3ExposureNow": true,
+   "decisionOwner": "none",
+   "secondaryDecisionOwners": [],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -3843,6 +3940,8 @@
     "W1 AI-read."
    ],
    "b3ExposureNow": false,
+   "decisionOwner": "DOMAIN_REVIEWER",
+   "secondaryDecisionOwners": [],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   },
@@ -3953,6 +4052,10 @@
     "Live page not byte-verified."
    ],
    "b3ExposureNow": true,
+   "decisionOwner": "DOMAIN_REVIEWER",
+   "secondaryDecisionOwners": [
+    "OWNER"
+   ],
    "outcomeSelected": false,
    "releaseAuthorized": "NO"
   }

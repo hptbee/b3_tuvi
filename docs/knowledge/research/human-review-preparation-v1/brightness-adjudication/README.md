@@ -136,7 +136,13 @@ The working directory was the repository root. No git command was run.
     - Result: `223 checks passed; runtime-derived checks skipped for 2 drifted or missing backend file(s)`, exit 0.
   - **Override with identical copies:** 256 passed, exit 0.
   - **Drift plus a research-side mutation** (JSON union set to 18): `1 of 248 checks failed`, exit 1. Research checks stay strict under drift.
-  - The JSON was restored from a byte copy. Its sha256 is unchanged (see Outputs).
+  - The JSON was restored from a byte copy. Its sha256 at that point was unchanged (`474da104…`).
+- **Lead review fixes** (V1-03, V1-04, V2-12; edited through the scratch generator and by hand in the MD; no git command was run):
+  - The 陷 count now reads "Two of the nine verse lines" (W2:229, :552).
+  - WS3:341 (= IZ3:288) was added to the §2.2 IZ3 / WS3 row.
+  - KC-02 was reworded: W2:349 has 陷地 in the sentence following a 辰宮 clause, and whether it binds to 辰 is Part B G1.
+  - X2 and the W2 matrix row now mark W2:349 as prose.
+  - counts.mjs was re-run afterwards: 256 checks passed, exit 0.
 - **Hashes:** `tr -d '\r' < FILE | sha256sum` for every hash in this receipt.
 
 ### Outputs
@@ -145,6 +151,6 @@ SHA-256 values are taken over LF content. README.md is excluded because it canno
 
 | Path | sha256 |
 | --- | --- |
-| `BRIGHTNESS_DECISION.json` | `474da104d2c43a863ab488263b7fc17a74399f60e44a567d4a26f9511dc26042` |
-| `BRIGHTNESS_DECISION.md` | `a4d35e03780ff0344e1909b7fec02a7fe854d6724f89244c40143859c144c035` |
+| `BRIGHTNESS_DECISION.json` | `3995541cf280496f633fb3ebe842612041ca195ef575134275e22379f305498c` |
+| `BRIGHTNESS_DECISION.md` | `fa216b153532103e82826ce5088dd1bdd6b7029144609df311ad254e2fb1c046` |
 | `counts.mjs` | `7b7eb519a7863043d1148cfd75d18d723d18a2ca96c863e1a2fb0fa7c2f0e269` |

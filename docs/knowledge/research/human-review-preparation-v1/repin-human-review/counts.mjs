@@ -32,6 +32,8 @@ const ids = sel.map((e) => e.occurrenceId);
 const cids = pkt.cases.map((c) => c.id);
 if (!same(ids, cids)) err(`case ids ${JSON.stringify(cids)} != selection ${JSON.stringify(ids)}`);
 if (pkt.counts.cases !== sel.length) err('counts.cases mismatch');
+if (!/0-based/.test(pkt.spanIndexConvention || '')) err('spanIndexConvention missing');
+if (!(pkt.ownerDecision.consistencyWith || []).some((x) => x.id === 'RP-04')) err('OD-1 block lacks RP-04 consistency note');
 
 // 2. carried fields
 const A = Object.fromEntries(adj.entries.map((e) => [e.occurrenceId, e]));
@@ -54,6 +56,7 @@ for (const c of pkt.cases) {
   for (const p of c.textualMatch.resolutionProofIds) if (!adj.resolutionProofs.some((x) => x.id === p.id && x.appliesTo.includes(c.id))) err(`${c.id}: proof ${p.id} does not apply`);
   if (!same(c.states, ['HUMAN_REVIEW_PENDING', 'OWNER_DECISION_PENDING'])) err(`${c.id}: states`);
   if (!c.states.every((s) => ALLOWED.includes(s))) err(`${c.id}: state outside vocabulary`);
+  if (!c.decisionOwner || c.decisionOwner.reviewerQuestion !== 'DOMAIN_REVIEWER' || !/OD-1/.test(c.decisionOwner.od1)) err(`${c.id}: decisionOwner`);
   if (c.selectedOutcome !== null) err(`${c.id}: an outcome is selected`);
   if (c.releaseAuthorized !== 'NO') err(`${c.id}: releaseAuthorized`);
   if (!c.links.ownerDecisions.some((d) => d.id === 'OD-1')) err(`${c.id}: OD-1 not linked`);

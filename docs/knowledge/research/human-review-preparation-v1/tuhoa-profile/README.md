@@ -14,7 +14,7 @@ Natal Tứ Hóa keyed to the birth-year stem. The packet covers:
 - Ming, Qing and modern disagreements, laid out as a witness matrix;
 - property-level test requirements for a future human-designed test set.
 
-Non-natal layers (TP-02) and the year boundary (TP-03) are covered only as decisions that sit next to the table.
+Non-natal layers (TP-02) and the calendar conventions are covered only as decisions that sit next to the table. The conventions are the year boundary (TP-03), the leap month (TP-04) and the 子 hour (TP-05).
 
 **Out of scope, with the owner of each:**
 
@@ -24,25 +24,36 @@ Non-natal layers (TP-02) and the year boundary (TP-03) are covered only as decis
 | Rights decisions such as OD-5 | R1 |
 | The case-design protocol | R9 |
 | Brightness of the Hóa stars (`starStatus.json` Hóa rows; wave-2 TU_HOA §E2, §F.4) | Not prepared here |
-| The formation-name half of HW-10 | Not prepared here |
+| The formation-name half of HW-10 (`knowledge-wave-2/HUMAN_REVIEW_QUEUE_DELTA.md`:20) | Out of scope; stays as recorded |
 
 ## Files
 
 | File | Content |
 | --- | --- |
-| [TUHOA_PROFILE_DECISIONS.json](TUHOA_PROFILE_DECISIONS.json) | Machine-readable data: witnesses, runtime observation, 28 matrix rows, 5 other divergences, 13 decisions (HW-10 in 3 parts), decision order, minimum sets before an executable spec, 8 conditions that need a chosen profile, 5 profile options (none selected), test requirements, counts |
+| [TUHOA_PROFILE_DECISIONS.json](TUHOA_PROFILE_DECISIONS.json) | Machine-readable data: witnesses, runtime observation, 28 matrix rows, 5 other divergences, 15 decisions (HW-10's Tứ Hóa half in 3 parts), an 18-item TP-OP-01 operand list, decision order, minimum sets before an executable spec, 10 conditions that need a profile decision, 5 profile options (none selected), test requirements, counts |
 | [TUHOA_PROFILE_DECISIONS.md](TUHOA_PROFILE_DECISIONS.md) | Packet for reviewers and the owner, with the matrix and the HW-10 owner form |
 | [counts.mjs](counts.mjs) | Read-only self-check. Paths come from `import.meta.url`. It exits 1 on any mismatch. |
 
 ## ID reconciliation
 
-- **Reused unchanged:** HW-01, HW-10, HW-11, SA-12 (which merges HWF-13, HW31-B-03 and R4), SA-13 (which merges HW-09, 辛 part), SA-14, SA-15, and the gate IDs `tuhoa_nham.c7` and `tuhoa_canh.c7`.
-- **HW-10 parts:** HW-10 is split into `HW-10.a`, `.b` and `.c` for the owner form only. The decision ID stays `HW-10`.
+- **Reused as recorded:** HW-01, HW-11, SA-12 (which merges HWF-13, HW31-B-03 and R4), SA-13 (which merges HW-09, 辛 part), SA-14, SA-15, and the gate IDs `tuhoa_nham.c7` and `tuhoa_canh.c7`.
+- **HW-10 (not unchanged):**
+  - Only the Tứ Hóa half is prepared, split into `HW-10.a`, `.b` and `.c` for the owner form. The decision ID stays `HW-10`.
+  - The formation-name half (`knowledge-wave-2/HUMAN_REVIEW_QUEUE_DELTA.md`:20) is out of scope here and stays as recorded.
+- **Reviewer roles:**
+  - HW-01: READER_MING.
+  - SA-13: READER_VN (the role R9 is adding).
+  - TP-OP-01: READER_QING, or the PANEL.
+  - The decision class stays DOMAIN_REVIEWER for all three.
+- **Aliases (Lead ruling b):** TP-OP-01 = R7 `c3-gloss`; TP-ENG-01 = R7 `ENG-SELECTOR`.
 - **New, flagged `newQuestion: true`:**
   - `TP-OP-01` (operand expansion). It collects `tuhoa_nham.c3` and `tuhoa_canh.c3`.
   - `TP-02` (cross-layer table coherence).
-  - `TP-03` (year boundary for the stem). It can be decided together with HW3-C-10.
+  - `TP-03` (year boundary for the birth-year stem). It is cross-linked to HW3-C-10, which asks the boundary for temporal rules: related, but not the same question (Lead ruling a).
+  - `TP-04` (leap-month convention for natal placement). It is cross-linked to HW3-C-05 (leap-month gap for monthly layers).
+  - `TP-05` (子-hour / day-rollover convention).
   - `TP-ENG-01` (engineering prerequisites).
+- **Calendar conventions:** TP-03, TP-04 and TP-05 have owner OWNER, with DOMAIN_REVIEWER input, and state OWNER_DECISION_PENDING. Nothing is selected. One owner session is recommended for these three together with HW3-C-10 and HW3-C-05.
 
 ## Limits
 
@@ -95,6 +106,7 @@ Non-natal layers (TP-02) and the year boundary (TP-03) are covered only as decis
 | 464bda45bc775357fcc13456a612603735767635c49abae847358f3107232a3b | backend/src/engine/normalizeChart.js (read only) |
 | b569002cc84306793b8bf667f2a526232596e415041059d51428f9cb69e9e044 | backend/src/knowledge/modernMajorMutagenBinding.js (read only) |
 | dd44fd407ac85f4b9214a7e7135e7634a049b7f319af56ae413b4015771364be | backend/src/time/modernMajor.js (read only) |
+| 4d6c4d0cab2a367ff3a0596d22b1ad5d77200d4976a97a5e4b9a635de8d1be89 | docs/knowledge/research/human-review-preparation-v1/tuhoa-nham-review/DOSSIER.md (R7 work in progress; read once for SP-BND-4, may change) |
 
 ### Commands
 
@@ -103,6 +115,7 @@ All commands were read-only, apart from writing the four files in this directory
 - **Searches:** `grep`, `sed -n` and `awk` over the inputs above, for HW-01, HW-10, 庚, tuHoa and Tứ Hóa.
 - **JSON inspection:** `node -e` over READINESS.json, ADJUDICATION_QUESTIONS.json, TU_HOA_VARIANT_MATRIX.json, schools.json, sources.json and RIGHTS_MATRIX.json.
 - **Formula scan:** `node --input-type=module`, importing `backend/src/data/formulaV1.mjs` and string-scanning its `FORMULAS` export for Hóa star names. Nothing was evaluated or written.
+- **Review-fix inputs:** for TP-04, `backend/src/engine/tuviRules.mjs`:22–26 and :157, and the `schools.json` variants (read only). For TP-05, `human-review-preparation-v1/tuhoa-nham-review/DOSSIER.md` SP-BND-4 (R7, a single grep line).
 - **Input hashes:** a `node -e` sha256 over CRLF→LF-normalised content of the inputs.
 - **Self-check:** `node docs/knowledge/research/human-review-preparation-v1/tuhoa-profile/counts.mjs`.
 - **Drift-guard verification** (every scratch file lives in the session scratchpad, and backend/ was not edited):
@@ -114,15 +127,16 @@ All commands were read-only, apart from writing the four files in this directory
   | (c) Drift | override set to a copy with Tả Phù replaced by Thiên Phủ | WARN with recorded hash 9701e02c… and current hash efabab98…; exit 0 |
   | (d) Missing | override set to a nonexistent file | WARN, current hash MISSING; exit 0 |
   | (e) Strictness | scratch mirror of this directory plus its two research inputs, with `counts.matrixRows` changed to 29 | FAIL `counts.matrixRows 29 != 28`, exit 1. The missing backend also gave a WARN, as expected. |
+  | (f) Operand coverage | scratch mirror with a byte copy of tuHoaMap.json; the 曲 item renamed | FAIL `TP-OP-01 operandList lacks abbreviation 曲`, exit 1 |
 
 ### Outputs
 
 | sha256 (LF) | File |
 | --- | --- |
-| 2fda7e7f3ca68769b688719d35c3cd45f7a413cd95da3282b11a42dc9e4e388e | TUHOA_PROFILE_DECISIONS.json |
-| 0297296e777321959c5ee5857d932d27f3a2e410b78980c0c379c71cdaeae82d | TUHOA_PROFILE_DECISIONS.md |
-| 17e71bf7ecf17ecebb7e922301ca12be81a93f51a44b8f9946f0dabb5016ac2f | counts.mjs |
+| af912e5e1649fbea541072dfbf5c2da987fce01f4f838883623a2935df783089 | TUHOA_PROFILE_DECISIONS.json |
+| 9cc537b0f9b7ef0a54af942577843e543261ce7eb2b11a496937fe080b007876 | TUHOA_PROFILE_DECISIONS.md |
+| f2a4e526c0cc7499f3db18528b1600f1d231dd0a18e4b87ad4e1d16d65f48907 | counts.mjs |
 
-Self-check result (exit 0): `OK: 13 decisions (DOMAIN_REVIEWER 5, OWNER 6, PANEL 2), 28 matrix rows (壬科 7, 庚忌 9, 庚科 6, 辛權 6), nothing selected; runtime checks run.`
+Self-check result (exit 0): `OK: 15 decisions (DOMAIN_REVIEWER 5, OWNER 8, PANEL 2), 28 matrix rows (壬科 7, 庚忌 9, 庚科 6, 辛權 6), nothing selected; runtime checks run.`
 
 README.md is not hashed here (it would contain its own hash).

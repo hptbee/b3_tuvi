@@ -1,0 +1,72 @@
+{
+  "templateId": "TPL-PANEL",
+  "templateVersion": "1",
+  "recordType": "PANEL_CONSTITUTION_AND_APPOINTMENT",
+  "layer": "L2_OWNER_POLICY_DECISION",
+  "recordId": "<to be filled by recorder (LEAD) at filing>",
+  "recordStatus": "BLANK_TEMPLATE",
+  "subject": {
+    "itemIds": [],
+    "candidateId": null,
+    "gate": null,
+    "workflowStatesBefore": []
+  },
+  "evidencePacket": {
+    "packetId": "<to be filled by LEAD>",
+    "distributionRecordId": "<to be filled by LEAD>",
+    "commitSha": "<to be filled by LEAD: full 40-character commit SHA chosen by the operator>",
+    "manifestSha256": "<to be filled by LEAD: sha256 of the LF packet manifest>",
+    "filesRead": []
+  },
+  "author": {
+    "role": "<to be filled by OWNER>",
+    "reviewerIdentifier": "<to be filled by OWNER>",
+    "qualificationStatementRef": "<to be filled by OWNER>",
+    "coiDisclosureRef": "<to be filled by OWNER>",
+    "aiAssistanceDisclosure": "<to be filled by OWNER>"
+  },
+  "recordedAt": "<to be filled by author: YYYY-MM-DD>",
+  "signature": {
+    "method": "<to be filled by author: e.g. signed Git commit, signed PDF, owner-held register entry>",
+    "value": "<to be filled by author>"
+  },
+  "supersedes": null,
+  "doesNotAuthorize": {
+    "runtimeUse": false,
+    "publicRelease": false,
+    "engineeringBinding": false,
+    "sourceReviewGateMet": false,
+    "note": "Fixed. No record made with this template grants runtime use, release, engineering binding or a MET gate."
+  },
+  "body": {
+    "panelId": "<to be filled by OWNER>",
+    "mandate": {
+      "candidateIds": [],
+      "criteria": [
+        "c7",
+        "c3 operand acceptance"
+      ],
+      "scopeNote": "<to be filled by OWNER>"
+    },
+    "quorumRule": "<to be filled by OWNER: PROPOSED default in PROCESS.md section 4>",
+    "decisionRule": "<to be filled by OWNER>",
+    "quorumRuleBasis": "PROPOSED (the repository defines no panel size or quorum)",
+    "appointments": [
+      {
+        "reviewerIdentifier": "<to be filled by OWNER: pseudonymous stable identifier>",
+        "panelRole": null,
+        "qualificationStatementRef": "<to be filled by appointee>",
+        "coiDisclosureRef": "<to be filled by appointee>",
+        "eligibilityPerSection3": null,
+        "acceptanceOfAppointment": "<to be filled by appointee>",
+        "signature": {
+          "method": "<to be filled by appointee>",
+          "value": "<to be filled by appointee>"
+        }
+      }
+    ],
+    "identityRegisterHolder": "<to be filled by OWNER: who holds the mapping from identifier to legal identity, outside the public repository>",
+    "termOrSessionLimit": "<to be filled by OWNER>",
+    "replacementRule": "<to be filled by OWNER>"
+  }
+}

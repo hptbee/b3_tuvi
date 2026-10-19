@@ -64,7 +64,7 @@ These points hold under every ruling:
 
 | Ruling | Consequences | Affected | Conditional specs | Unblocks | Still blocked |
 | --- | --- | --- | --- | --- | --- |
-| **ENTRY** (A; SA-01 b) | Lines :68 and :91 are reclassed as flattening conditions in a new audit run. The builder recomputes the totals; they are not computed here. | 2 entries / 7 statements. If applied to every entry: 5 entries / 14 statements, and 13 palace entries first need an entry-level reading. | Omitted branches count as the entry's missing conditions, which CIS-A-06/07 must cover. The class is never a predicate. | R10, SA-01, HWF-01, HWSR-08, the unit part of HW31-C-06. CIS-A-06 loses its SA-01 dependency. | CIS-A-06: HW31-A-07, SA-11, SA-06. CIS-A-07: HW31-A-11, SA-10. R1-R4 ratification. HW31-C-01. SA-02 cannot change the entry finding. |
+| **ENTRY** (A; SA-01 b) | Lines :68 and :91 are reclassed as flattening conditions in a new audit run. The builder recomputes the totals; they are not computed here. | 2 entries / 7 statements. If applied to every entry: 5 entries / 14 statements, and 13 palace entries first need an entry-level reading. | Omitted branches count as the entry's missing conditions, which CIS-A-06/07 must cover. The class is never a predicate. | R10, SA-01, HWF-01, HWSR-08, the unit part of HW31-C-06. CIS-A-06 loses its SA-01 dependency. | CIS-A-06: HW31-A-07, SA-11, SA-06. CIS-A-07: questions SA-10, SA-11, SA-06; existing blocker HW31-A-11 (inventory `ADJUDICATION_QUESTIONS.json:2550-2566`; `DECISION_TABLES.md:435`). R1-R4 ratification. HW31-C-01. SA-02 cannot change the entry finding. |
 | **ATTRIBUTE** (C; SA-01 a) | TD-08, TD-09 and TA-08 stay SS. TA-07 stays subject to SA-03. Branches stay only on TD-09b, TA-09 and in notes. | 4 statements, no class change. If applied to every entry: 69 SS unchanged, still resting on the unratified R3. | A condition attaches only where a clause states that attribute under it. No condition on the four from co-located outcome branches. | Same as ENTRY. | SA-02, SA-03, HW31-C-02 (could still move 3 of the 4), R1-R4 ratification, CIS-A-06 blockers, HW31-C-01 |
 | **BOTH** (P; SA-01 c) | Attribute classes stay. Lines :68 and :91 get the flag. The schema field is `ENGINEERING_PENDING` and is not done here. | 2 entries flagged, 4 statements unchanged. If applied to every entry: 5 candidates, of which the record names only 2. | The flag may be cited as a pointer to the branches. It is never a predicate. | Same as ENTRY. | Schema field, SA-02, SA-03, HW31-C-02, R1-R4, CIS-A-06 blockers, HW31-C-01 |
 | **NO_DECISION** (SA-01 d) | R10 stays OPEN. Both labels stay. | 2 entries / 4 statements, disputed | CIS-A-06 keeps SA-01 open | Nothing | Everything above. "0 contradicted" and SS cannot be reported as settled. |
@@ -107,7 +107,7 @@ date:       YYYY-MM-DD
 
 ## Open uncertainties
 
-- **Who decides.** The domain lead or the standard owner (see the top of this packet).
+- **Who decides.** The domain lead or the standard owner (see the top of this packet). The Lead will settle this at integration: the reading goes to the domain reviewer, and adopting it as a standard goes to the owner.
 - **Scope.** HWF-01 is worded generally, but SA-01 (b) names only two entries.
 - **HW31-C-02 count.** HW31-C-02 lists 8 statements, but Track C `SELF_CRITIQUE.md:34` says 5. Separately, `CONFLICT_REASSESSMENT.json:75` notes that W2:164 has no TD-09-type word.
 - **CIS-A-07.** It omits SA-01 although R10 covers menh:thai_am.

@@ -1,5 +1,5 @@
 {
- "packet": "human-review-preparation-v1 / rights-policy (R1)",
+ "packet": "human-review-preparation-v1 / rights-policy (worker R1)",
  "notLegalAdvice": "Prepared options for owner decisions. Not legal advice and not human review. Rights holders are UNKNOWN for every T1/V1/H1 layer. No text was replaced, shortened or removed, and no rights holder was contacted.",
  "textWithheld": "No T1, V1 or H1 text appears in this packet. Groups are defined over REMEDIATION_MATRIX.json fields and recounted by counts.mjs.",
  "releaseAuthorized": "NO",
@@ -14,7 +14,7 @@
  "decisionOwnerVocabulary": [
   "OWNER",
   "LEGAL_ADVISOR",
-  "HUMAN_REVIEWER",
+  "DOMAIN_REVIEWER",
   "ENGINEERING_OWNER"
  ],
  "decisionOwnerNote": "Roles, not people. No identity is recorded or invented.",
@@ -212,7 +212,7 @@
     }
    },
    "PG-04-TERMS": {
-    "definition": "C1 rule R1 (TERMS_ONLY_NOT_A_PASSAGE) outside the engineering-bound files.",
+    "definition": "rule C1-R1 (TERMS_ONLY_NOT_A_PASSAGE) outside the engineering-bound files.",
     "governingDecisions": [
      "RP-06"
     ],
@@ -235,7 +235,7 @@
     }
    },
    "PG-05-CANONICAL-REFERENCE": {
-    "definition": "C1 CANONICAL_REFERENCE_CANDIDATE (R7): a duplicate whose canonical representative or approved span stays in place.",
+    "definition": "C1 CANONICAL_REFERENCE_CANDIDATE (C1-R7): a duplicate whose canonical representative or approved span stays in place.",
     "governingDecisions": [
      "RP-02",
      "RP-03",
@@ -260,7 +260,7 @@
     }
    },
    "PG-06-LOCATOR-HASH": {
-    "definition": "C1 LOCATOR_AND_HASH_CANDIDATE (R5, R9, R10b).",
+    "definition": "C1 LOCATOR_AND_HASH_CANDIDATE (C1-R5, C1-R9, C1-R10b).",
     "governingDecisions": [
      "RP-02",
      "RP-04"
@@ -284,7 +284,7 @@
     }
    },
    "PG-07-MINIMAL-EXCERPT": {
-    "definition": "C1 MINIMAL_EXCERPT_CANDIDATE (R10a, over 40 code points).",
+    "definition": "C1 MINIMAL_EXCERPT_CANDIDATE (C1-R10a, over 40 code points).",
     "governingDecisions": [
      "RP-02",
      "RP-04"
@@ -308,7 +308,7 @@
     }
    },
    "PG-08-COLLATION": {
-    "definition": "C1 REQUIRED_FOR_TEXTUAL_COLLATION (R6): wording is what is compared.",
+    "definition": "C1 REQUIRED_FOR_TEXTUAL_COLLATION (C1-R6): wording is what is compared.",
     "governingDecisions": [
      "RP-07"
     ],
@@ -331,7 +331,7 @@
     }
    },
    "PG-09-EDITORIAL": {
-    "definition": "C1 HUMAN_EDITORIAL_REVIEW (R3, R4, R8): code literals, missing locator, project wording that reuses source wording, non-contiguous text.",
+    "definition": "C1 HUMAN_EDITORIAL_REVIEW (C1-R3, C1-R4, C1-R8): code literals, missing locator, project wording that reuses source wording, non-contiguous text.",
     "governingDecisions": [
      "RP-08"
     ],
@@ -387,7 +387,7 @@
    },
    "HRG-02-H1-PASSAGES": {
     "riskRank": 1,
-    "why": "H1 rows that are passages rather than term sequences (not rule R1). 8 of them are ENGINEERING_BLOCKED (S9C 7, D3 1).",
+    "why": "H1 rows that are passages rather than term sequences (not rule C1-R1). 8 of them are ENGINEERING_BLOCKED (S9C 7, D3 1).",
     "rightsEntryIds": [
      "H1-WEB"
     ],
@@ -411,7 +411,7 @@
    },
    "HRG-03-PROJECT-WORDING": {
     "riskRank": 2,
-    "why": "Project wording fields (meaningVi and similar) that reuse source wording. 123 of 192 sit in D3 projection inputs, the path toward product surfaces. RIGHTS.md and RIGHTS_MATRIX V1-TRANSLATION name this the most exposed use. C1 classes 151 of the 192 as term sequences (R1); that is a rule-based call a human may not share.",
+    "why": "Project wording fields (meaningVi and similar) that reuse source wording. 123 of 192 sit in D3 projection inputs, the path toward product surfaces. RIGHTS.md and RIGHTS_MATRIX V1-TRANSLATION name this the most exposed use. C1 classes 151 of the 192 as term sequences (C1-R1); that is a rule-based call a human may not share.",
     "rightsEntryIds": [
      "V1-TRANSLATION",
      "T1-WORK"
@@ -588,7 +588,7 @@
    },
    "HRG-10-PASSAGE-NOT-ATTRIBUTED-IN-PLACE": {
     "riskRank": 3,
-    "why": "Passages (not rule R1) carrying ATTRIBUTION_NOT_IN_PLACE. Attribution does not license a copy, but without it even the scholarly-citation context is missing.",
+    "why": "Passages (not rule C1-R1) carrying ATTRIBUTION_NOT_IN_PLACE. Attribution does not license a copy, but without it even the scholarly-citation context is missing.",
     "rightsEntryIds": [
      "T1-WORK",
      "V1-TRANSLATION",
@@ -678,7 +678,7 @@
     }
    },
    "WAITS-ON-RP-06-TERMS": {
-    "definition": "Term and name sequences (R1) outside the engineering-bound files.",
+    "definition": "Term and name sequences (C1-R1) outside the engineering-bound files.",
     "counts": {
      "occurrences": 604,
      "bySource": {
@@ -698,7 +698,7 @@
     }
    },
    "WAITS-ON-RP-07-COLLATION": {
-    "definition": "Wording-comparison rows (R6) outside the engineering-bound files.",
+    "definition": "Wording-comparison rows (C1-R6) outside the engineering-bound files.",
     "counts": {
      "occurrences": 152,
      "bySource": {
@@ -718,7 +718,7 @@
     }
    },
    "WAITS-ON-RP-08-EDITORIAL": {
-    "definition": "Human-editorial rows (R3, R4, R8) outside the engineering-bound files.",
+    "definition": "Human-editorial rows (C1-R3, C1-R4, C1-R8) outside the engineering-bound files.",
     "counts": {
      "occurrences": 123,
      "bySource": {
@@ -1283,7 +1283,16 @@
     "RIGHTS_DECISION_REGISTER R-1",
     "v3 OPTIONS.md §3 (a)-(d)",
     "REMEDIATION_MATRIX counts.byStrategyBySource"
-   ]
+   ],
+   "aliases": [
+    "citation-readiness-v1 R-1",
+    "source-reproducibility-v3 OD-2"
+   ],
+   "crossReferences": [
+    "docs/knowledge/research/citation-readiness-v1/RIGHTS_DECISION_REGISTER.md R-1",
+    "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:26 OD-2"
+   ],
+   "aliasNote": "Same owner question under three ids; one answer settles all three."
   },
   {
    "decisionId": "RP-03",
@@ -1305,7 +1314,7 @@
    ],
    "preparedRecommendation": "CORE_SHA256 for planning, EXACT_NFC for any hash assertion (consistent with C1 canonical selection).",
    "evidence": [
-    "CLASSIFICATION.md §2 R7",
+    "CLASSIFICATION.md §2 C1-R7",
     "v3 OPTIONS.md §1",
     "CITATION_REMEDIATION_PLAN.md \"Plan contract and trust boundary\""
    ]
@@ -1335,7 +1344,12 @@
    "evidence": [
     "v3 OPTIONS.md §2 D1, D2",
     "CITATION_REMEDIATION_PLAN.md \"Proposed compatibility model\" 1-3"
-   ]
+   ],
+   "crossReferences": [
+    "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25 OD-1",
+    "human-review-preparation-v1/repin-human-review/ ownerDecision OD-1"
+   ],
+   "aliasNote": "RP-04 is the general mechanism for changing frozen files; v3 OD-1 (apply the 850734 re-pin map to frozen records or keep it as an addendum) is the re-pin instance. Decide them consistently: an OD-1 choice of overrides presupposes an RP-04 option that permits overrides."
   },
   {
    "decisionId": "RP-05",
@@ -1368,7 +1382,7 @@
   },
   {
    "decisionId": "RP-06",
-   "title": "Term and name sequences (rule R1)",
+   "title": "Term and name sequences (rule C1-R1)",
    "decisionOwner": [
     "OWNER",
     "LEGAL_ADVISOR"
@@ -1388,7 +1402,7 @@
    ],
    "preparedRecommendation": "Owner choice after RP-10.",
    "evidence": [
-    "CLASSIFICATION.md §2 R1"
+    "CLASSIFICATION.md §2 C1-R1"
    ]
   },
   {
@@ -1396,7 +1410,7 @@
    "title": "Wording-comparison rows",
    "decisionOwner": [
     "OWNER",
-    "HUMAN_REVIEWER"
+    "DOMAIN_REVIEWER"
    ],
    "states": [
     "HUMAN_REVIEW_PENDING",
@@ -1409,14 +1423,14 @@
     "HASH_PLUS_DIFF: hash plus a short normalised diff (v2 convention: at most 15 characters; this packet's contract: at most 4 characters per item in new files)",
     "RETAIN"
    ],
-   "consequences": "A human must first confirm that wording, not meaning, is what is compared (C1 R6 is file-name based).",
+   "consequences": "A human must first confirm that wording, not meaning, is what is compared (C1 C1-R6 is file-name based).",
    "dependsOn": [
     "RP-02",
     "RP-04"
    ],
    "preparedRecommendation": "Owner choice after the human confirmation.",
    "evidence": [
-    "CLASSIFICATION.md §2 R6"
+    "CLASSIFICATION.md §2 C1-R6"
    ]
   },
   {
@@ -1424,7 +1438,7 @@
    "title": "Editorial rows and project wording",
    "decisionOwner": [
     "OWNER",
-    "HUMAN_REVIEWER"
+    "DOMAIN_REVIEWER"
    ],
    "states": [
     "HUMAN_REVIEW_PENDING",
@@ -1441,7 +1455,7 @@
    ],
    "preparedRecommendation": "Owner choice.",
    "evidence": [
-    "CLASSIFICATION.md §2 R3/R4/R8",
+    "CLASSIFICATION.md §2 C1-R3/C1-R4/C1-R8",
     "RIGHTS_MATRIX V1-TRANSLATION"
    ]
   },

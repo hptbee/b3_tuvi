@@ -4,11 +4,11 @@
 | --- | --- |
 | Template ID / version | TPL-ADJ / 1 |
 | Layer | L3 Qualified human reading |
-| Filled by | READER_MING, READER_QING or DOMAIN_REVIEWER |
+| Filled by | READER_MING, READER_QING, READER_VN or DOMAIN_REVIEWER |
 | JSON skeleton | [domain-adjudication.template.json](domain-adjudication.template.json) |
 | Process step | P4, see [PROCESS.md](../PROCESS.md) |
 
-This form is blank. A reading recorded here is one qualified human's reading. It is not an owner policy, not a c7 panel decision, not a c9 design, and it grants nothing.
+This form is blank. A reading recorded here is one qualified human's reading. It clears `HUMAN_REVIEW_PENDING` only; `PANEL_DECISION_PENDING` is a separate state cleared only by TPL-C7. It is not an owner policy, not a c7 panel decision, not a c9 design, and it grants nothing.
 
 ## 1. Record header
 
@@ -19,7 +19,7 @@ Fill the common header described in [PROCESS.md](../PROCESS.md) §8: recordId, s
 | Field | Instruction | Value |
 | --- | --- | --- |
 | questionId | e.g. HW-01, HW3-C-06, SA-04 (SA-04–06 are one question). | |
-| readerKind | READER_MING, READER_QING or DOMAIN_REVIEWER. | |
+| readerKind | READER_MING, READER_QING, READER_VN or DOMAIN_REVIEWER. | |
 | witnessesExamined[] | For each: sourceId, editionId, locator, sha256 of the image or LF text you examined, how you accessed it. | |
 | readingsPresentedByResearch[] | Reading IDs and refs as the packet lists them. You may reject all of them. | |
 

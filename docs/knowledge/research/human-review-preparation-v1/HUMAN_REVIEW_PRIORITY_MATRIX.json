@@ -1,0 +1,2018 @@
+{
+ "packet": "human-review-preparation-v1",
+ "file": "HUMAN_REVIEW_PRIORITY_MATRIX.json",
+ "builtBy": "build-priority-matrix.mjs",
+ "rule": "One row per canonical decision. Tier 1: needed by Source Review batch 1 (tuhoa_nham, NC-01) or a cross-cutting standard (R10, Q-BR-01, the minimum viable rights decision RP-01..04). Tier 3: textual variants of tier P2/P3, research-only items without a decision owner, or explicitly non-blocking items. Tier 2: everything else. States are workflow/readiness states only and grant nothing.",
+ "neverClaimed": [
+  "SOURCE_VERIFIED",
+  "HUMAN_VERIFIED",
+  "EXPERT_APPROVED",
+  "RELEASE_AUTHORIZED"
+ ],
+ "aliases": {
+  "R-1": "RP-02",
+  "OD-2": "RP-02",
+  "c3-gloss": "TP-OP-01",
+  "ENG-SELECTOR": "TP-ENG-01",
+  "OD-5": "R-5",
+  "SA-01": "R10"
+ },
+ "sourceReviewBatch1": {
+  "tuhoa_nham": [
+   {
+    "id": "HW3-C-08"
+   },
+   {
+    "id": "HW-10"
+   },
+   {
+    "id": "SA-14"
+   },
+   {
+    "id": "TP-OP-01"
+   },
+   {
+    "id": "TP-03"
+   },
+   {
+    "id": "TP-04"
+   },
+   {
+    "id": "TP-05"
+   },
+   {
+    "id": "tuhoa_nham.c7"
+   },
+   {
+    "id": "HW-01",
+    "when": "only for a Ming claim"
+   },
+   {
+    "id": "R-5"
+   },
+   {
+    "id": "R-3"
+   },
+   {
+    "id": "PANEL-APPOINT"
+   },
+   {
+    "id": "C9-DESIGNER"
+   },
+   {
+    "id": "HRP-01"
+   },
+   {
+    "id": "TP-ENG-01",
+    "when": "after approval, before any runtime use"
+   }
+  ],
+  "NC-01": [
+   {
+    "id": "HW3-C-08"
+   },
+   {
+    "id": "NC01-SCOPE"
+   },
+   {
+    "id": "NC-01.c7"
+   },
+   {
+    "id": "NC01-WV-1"
+   },
+   {
+    "id": "R-5"
+   },
+   {
+    "id": "R-3"
+   },
+   {
+    "id": "PANEL-APPOINT"
+   },
+   {
+    "id": "C9-DESIGNER"
+   },
+   {
+    "id": "HRP-01"
+   },
+   {
+    "id": "HW3-C-10",
+    "when": "the year boundary decides the birth-year triad near new year (nc01-review OBS-2)"
+   },
+   {
+    "id": "R-4",
+    "when": "only if iztro copies are shown"
+   },
+   {
+    "id": "HW3-C-06",
+    "when": "only under S-A, or S-C for the step"
+   },
+   {
+    "id": "NC01-AGE-CONV",
+    "when": "only under S-A"
+   },
+   {
+    "id": "NC01-WV-2",
+    "when": "only if W1 is relied on"
+   }
+  ]
+ },
+ "counts": {
+  "rows": 91,
+  "byTier": {
+   "tier1": 31,
+   "tier2": 50,
+   "tier3": 10
+  },
+  "byWorker": {
+   "Lead": 16,
+   "R1": 14,
+   "R2": 1,
+   "R3": 3,
+   "R4": 12,
+   "R5": 30,
+   "R6": 15
+  },
+  "byOwner": {
+   "DOMAIN_REVIEWER": 44,
+   "ENGINEERING_OWNER": 2,
+   "LEGAL_ADVISOR": 2,
+   "OWNER": 35,
+   "PANEL": 5,
+   "READER_MING": 4,
+   "READER_QING": 3,
+   "READER_VN": 1
+  },
+  "byState": {
+   "ENGINEERING_PENDING": 6,
+   "HUMAN_REVIEW_PENDING": 49,
+   "INDEPENDENT_CASE_DESIGN_PENDING": 1,
+   "OWNER_DECISION_PENDING": 37,
+   "PANEL_DECISION_PENDING": 4,
+   "RESEARCH_PREPARED": 7,
+   "RIGHTS_PENDING": 11
+  },
+  "batch1Rows": 23,
+  "eligibleCandidates": 0
+ },
+ "rows": [
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "worker": "Lead",
+   "id": "C9-DESIGNER",
+   "title": "Engage an independent human c9 case designer for the batch",
+   "decisionOwner": [
+    "OWNER",
+    "PANEL"
+   ],
+   "states": [
+    "INDEPENDENT_CASE_DESIGN_PENDING"
+   ],
+   "source": "human-review-protocol/PROTOCOL.json independenceRules; tuhoa-nham-review and nc01-review c9 requirements",
+   "sourceReviewBatch1": [
+    "tuhoa_nham",
+    "NC-01"
+   ],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "worker": "Lead",
+   "id": "HRP-01",
+   "title": "Adopt (or amend) the PROPOSED rules of the review protocol before any record relies on them",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "source": "human-review-protocol/PROTOCOL.json (rules with basis PROPOSED)",
+   "sourceReviewBatch1": [
+    "tuhoa_nham",
+    "NC-01"
+   ],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "worker": "Lead",
+   "id": "HW3-C-06",
+   "title": "Qing reading needed for NC-01 ages or step (S-A; S-C for the step)",
+   "decisionOwner": [
+    "READER_QING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "source": "nc01-review/DOSSIER.json dependencies.readers",
+   "sourceReviewBatch1": [
+    "NC-01"
+   ],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "worker": "Lead",
+   "id": "HW3-C-08",
+   "title": "Rule on the Source Review standard: adopt S1–S6, keep the wave-2 convention, or other; includes what \"independent\" means for c9",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "source": "knowledge-wave-3/temporal/HUMAN_REVIEW_REQUESTS.md:14",
+   "sourceReviewBatch1": [
+    "tuhoa_nham",
+    "NC-01"
+   ],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "worker": "Lead",
+   "id": "HW3-C-10",
+   "title": "Year boundary for temporal rules (lunar new year / 立春 / per profile); linked to TP-03, recommended in the same owner session",
+   "decisionOwner": [
+    "OWNER",
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "source": "knowledge-wave-3/temporal/HUMAN_REVIEW_REQUESTS.md:16",
+   "sourceReviewBatch1": [
+    "NC-01"
+   ],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "worker": "Lead",
+   "id": "NC-01.c7",
+   "title": "Panel c7 decision for NC-01 on the chosen scope",
+   "decisionOwner": [
+    "PANEL"
+   ],
+   "states": [
+    "PANEL_DECISION_PENDING"
+   ],
+   "source": "nc01-review/DOSSIER.json c7Spec",
+   "sourceReviewBatch1": [
+    "NC-01"
+   ],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "worker": "Lead",
+   "id": "NC01-AGE-CONV",
+   "title": "Age-on-anchor convention (needed only under S-A)",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "source": "nc01-review/DOSSIER.json dependencies.owner",
+   "sourceReviewBatch1": [
+    "NC-01"
+   ],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "worker": "Lead",
+   "id": "NC01-SCOPE",
+   "title": "NC-01 scope option (S-A ages included, S-B anchor and direction only, S-C step without absolute ages)",
+   "decisionOwner": [
+    "PANEL"
+   ],
+   "states": [
+    "PANEL_DECISION_PENDING"
+   ],
+   "source": "nc01-review/DOSSIER.json scopeOptions",
+   "sourceReviewBatch1": [
+    "NC-01"
+   ],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "worker": "Lead",
+   "id": "NC01-WV-1",
+   "title": "Gloss of witness variant WV-1 (自/起) at the NC-01 governing lines",
+   "decisionOwner": [
+    "READER_QING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "source": "nc01-review/DOSSIER.json witnessVariants",
+   "sourceReviewBatch1": [
+    "NC-01"
+   ],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "worker": "Lead",
+   "id": "NC01-WV-2",
+   "title": "Ming reading for witness variant WV-2 (only if the Ming witness W1 is relied on)",
+   "decisionOwner": [
+    "READER_MING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "source": "nc01-review/DOSSIER.json witnessVariants",
+   "sourceReviewBatch1": [
+    "NC-01"
+   ],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "worker": "Lead",
+   "id": "PANEL-APPOINT",
+   "title": "Appoint the Source Review panel (constitution, members, conflict-of-interest forms)",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "source": "nc01-review/DOSSIER.json dependencies.owner; human-review-protocol/PROCESS.md",
+   "sourceReviewBatch1": [
+    "tuhoa_nham",
+    "NC-01"
+   ],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "worker": "Lead",
+   "id": "R-3",
+   "title": "Record Wikisource attribution and share-alike handling (gate c8)",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "source": "citation-readiness-v1/RIGHTS_DECISION_REGISTER.md",
+   "sourceReviewBatch1": [
+    "tuhoa_nham",
+    "NC-01"
+   ],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "worker": "Lead",
+   "id": "R-4",
+   "title": "Record handling of the conflicting iztro transcription notices (gate c8, only if iztro copies are shown to reviewers)",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "source": "citation-readiness-v1/RIGHTS_DECISION_REGISTER.md",
+   "sourceReviewBatch1": [
+    "NC-01"
+   ],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "OD-5"
+   ],
+   "dependsOn": [],
+   "worker": "Lead",
+   "id": "R-5",
+   "title": "Record the NAJ reuse terms (gate c8); no NAJ image is copied",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "source": "citation-readiness-v1/RIGHTS_DECISION_REGISTER.md",
+   "sourceReviewBatch1": [
+    "tuhoa_nham",
+    "NC-01"
+   ],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "RP-01",
+   "worker": "R1",
+   "source": "rights-policy/RIGHTS_POLICY_OPTIONS.json",
+   "title": "Interim rule: no new T1/V1/H1 text in any new file",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 1,
+   "unblocks": [
+    "RP-02",
+    "RP-03",
+    "RP-04"
+   ],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "OD-2",
+    "R-1"
+   ],
+   "dependsOn": [
+    "RP-01"
+   ],
+   "id": "RP-02",
+   "worker": "R1",
+   "source": "rights-policy/RIGHTS_POLICY_OPTIONS.json",
+   "title": "Default handling per source for T1, V1 and H1 (the R-1 decision)",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 1,
+   "unblocks": [
+    "RP-05",
+    "RP-07",
+    "RP-08",
+    "RP-13",
+    "RP-14"
+   ],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [
+    "RP-01"
+   ],
+   "id": "RP-03",
+   "worker": "R1",
+   "source": "rights-policy/RIGHTS_POLICY_OPTIONS.json",
+   "title": "Consolidation unit and canonical-copy rule",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 1,
+   "unblocks": [
+    "RP-14"
+   ],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [
+    "RP-01"
+   ],
+   "id": "RP-04",
+   "worker": "R1",
+   "source": "rights-policy/RIGHTS_POLICY_OPTIONS.json",
+   "title": "Mechanism for changing frozen research files",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "ENGINEERING_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 1,
+   "unblocks": [
+    "RP-05",
+    "RP-07",
+    "RP-14"
+   ],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "SA-01"
+   ],
+   "dependsOn": [],
+   "id": "R10",
+   "worker": "R2",
+   "source": "r10-adjudication/R10_DECISION.json",
+   "title": "Unit of judgement for legacy star-meaning support: whole palace entry vs individual attribute",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "OWNER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "HW31-A-10",
+    "HW31-B-06",
+    "HW31-C-12(a)",
+    "HW31-C-12(b)",
+    "SA-04",
+    "SA-05",
+    "SA-06"
+   ],
+   "dependsOn": [
+    "HWF-05"
+   ],
+   "id": "Q-BR-01.A",
+   "worker": "R3",
+   "source": "brightness-adjudication/BRIGHTNESS_DECISION.json",
+   "title": "陷 / 閑宮 coordinated question, part A",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [
+    "HWF-05"
+   ],
+   "id": "Q-BR-01.B",
+   "worker": "R3",
+   "source": "brightness-adjudication/BRIGHTNESS_DECISION.json",
+   "title": "陷 / 閑宮 coordinated question, part B",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "Q-BR-01.C",
+   "worker": "R3",
+   "source": "brightness-adjudication/BRIGHTNESS_DECISION.json",
+   "title": "陷 / 閑宮 coordinated question, part C",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "HW-01",
+   "worker": "R6",
+   "source": "tuhoa-profile/TUHOA_PROFILE_DECISIONS.json",
+   "title": "Human reading of the Ming 四化訣 column, NAJ 子060-0001 冊1 f76L c10 (the 庚 and 壬 cells)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "READER_MING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [
+    "tuhoa_nham"
+   ],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "HW-10",
+   "worker": "R6",
+   "source": "tuhoa-profile/TUHOA_PROFILE_DECISIONS.json",
+   "title": "Tứ Hóa profile policy",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "sourceReviewBatch1": [
+    "tuhoa_nham"
+   ],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "T07"
+   ],
+   "dependsOn": [],
+   "id": "SA-14",
+   "worker": "R6",
+   "source": "tuhoa-profile/TUHOA_PROFILE_DECISIONS.json",
+   "title": "Tứ Hóa 壬: binding of 全書 clauses that test 化科 (天府 per the 全書 row vs 左輔 per the runtime)",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "sourceReviewBatch1": [
+    "tuhoa_nham"
+   ],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "TP-03",
+   "worker": "R6",
+   "source": "tuhoa-profile/TUHOA_PROFILE_DECISIONS.json",
+   "title": "Year boundary for the birth-year stem that keys natal Tứ Hóa",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "sourceReviewBatch1": [
+    "tuhoa_nham"
+   ],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "TP-04",
+   "worker": "R6",
+   "source": "tuhoa-profile/TUHOA_PROFILE_DECISIONS.json",
+   "title": "Leap-month convention for the lunar birth month in natal placement",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "sourceReviewBatch1": [
+    "tuhoa_nham"
+   ],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "TP-05",
+   "worker": "R6",
+   "source": "tuhoa-profile/TUHOA_PROFILE_DECISIONS.json",
+   "title": "子-hour and day-rollover convention",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "sourceReviewBatch1": [
+    "tuhoa_nham"
+   ],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "ENG-SELECTOR"
+   ],
+   "dependsOn": [],
+   "id": "TP-ENG-01",
+   "worker": "R6",
+   "source": "tuhoa-profile/TUHOA_PROFILE_DECISIONS.json",
+   "title": "Engineering prerequisites for any Tứ Hóa profile beyond the runtime row",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "ENGINEERING_PENDING"
+   ],
+   "sourceReviewBatch1": [
+    "tuhoa_nham"
+   ],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "c3-gloss",
+    "tuhoa_canh.c3",
+    "tuhoa_nham.c3"
+   ],
+   "dependsOn": [],
+   "id": "TP-OP-01",
+   "worker": "R6",
+   "source": "tuhoa-profile/TUHOA_PROFILE_DECISIONS.json",
+   "title": "Operand expansion of the one-character star abbreviations in the 四化訣 rows",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "READER_QING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [
+    "tuhoa_nham"
+   ],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "tuhoa_nham.c7",
+   "worker": "R6",
+   "source": "tuhoa-profile/TUHOA_PROFILE_DECISIONS.json",
+   "title": "Panel profile-compatibility decision for the named scope 壬 化科 = 天府 (全書 row, natal only)",
+   "decisionOwner": [
+    "PANEL"
+   ],
+   "states": [
+    "PANEL_DECISION_PENDING"
+   ],
+   "sourceReviewBatch1": [
+    "tuhoa_nham"
+   ],
+   "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "worker": "Lead",
+   "id": "HWF-05",
+   "title": "Human reading of the Ming frames cited by Q-BR-01 (recommended before parts A and B)",
+   "decisionOwner": [
+    "READER_MING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "source": "brightness-adjudication/BRIGHTNESS_DECISION.json reviewerQuestion.prerequisite",
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [
+    "Q-BR-01.A",
+    "Q-BR-01.B"
+   ],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "worker": "Lead",
+   "id": "OD-1",
+   "title": "Apply the 850734 re-pin map to frozen records, or keep it as an addendum only",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "source": "source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [
+    "RP-02",
+    "RP-04"
+   ],
+   "id": "RP-05",
+   "worker": "R1",
+   "source": "rights-policy/RIGHTS_POLICY_OPTIONS.json",
+   "title": "Engineering-bound occurrences (D3, D6, S9C)",
+   "decisionOwner": [
+    "OWNER",
+    "ENGINEERING_OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "ENGINEERING_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [
+    "RP-10"
+   ],
+   "id": "RP-06",
+   "worker": "R1",
+   "source": "rights-policy/RIGHTS_POLICY_OPTIONS.json",
+   "title": "Term and name sequences (rule C1-R1)",
+   "decisionOwner": [
+    "OWNER",
+    "LEGAL_ADVISOR"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [
+    "RP-02",
+    "RP-04"
+   ],
+   "id": "RP-07",
+   "worker": "R1",
+   "source": "rights-policy/RIGHTS_POLICY_OPTIONS.json",
+   "title": "Wording-comparison rows",
+   "decisionOwner": [
+    "OWNER",
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [
+    "RP-02"
+   ],
+   "id": "RP-08",
+   "worker": "R1",
+   "source": "rights-policy/RIGHTS_POLICY_OPTIONS.json",
+   "title": "Editorial rows and project wording",
+   "decisionOwner": [
+    "OWNER",
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [
+    "RP-10"
+   ],
+   "id": "RP-09",
+   "worker": "R1",
+   "source": "rights-policy/RIGHTS_POLICY_OPTIONS.json",
+   "title": "Whether to seek rights-holder permission",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "RP-10",
+   "worker": "R1",
+   "source": "rights-policy/RIGHTS_POLICY_OPTIONS.json",
+   "title": "Legal questions",
+   "decisionOwner": [
+    "LEGAL_ADVISOR"
+   ],
+   "states": [
+    "RIGHTS_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [
+    "RP-06",
+    "RP-09"
+   ],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "RP-11",
+   "worker": "R1",
+   "source": "rights-policy/RIGHTS_POLICY_OPTIONS.json",
+   "title": "Repository distribution posture",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [
+    "RP-12"
+   ],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [
+    "RP-11"
+   ],
+   "id": "RP-12",
+   "worker": "R1",
+   "source": "rights-policy/RIGHTS_POLICY_OPTIONS.json",
+   "title": "Git history and published copies",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [
+    "RP-02"
+   ],
+   "id": "RP-13",
+   "worker": "R1",
+   "source": "rights-policy/RIGHTS_POLICY_OPTIONS.json",
+   "title": "Copies outside the 1,982-occurrence inventory",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [
+    "RP-02",
+    "RP-03",
+    "RP-04"
+   ],
+   "id": "RP-14",
+   "worker": "R1",
+   "source": "rights-policy/RIGHTS_POLICY_OPTIONS.json",
+   "title": "Scope of the first migration pilot",
+   "decisionOwner": [
+    "OWNER",
+    "ENGINEERING_OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "ENGINEERING_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "R850734-002",
+   "worker": "R4",
+   "source": "repin-human-review/REPIN_REVIEW_CASES.json",
+   "title": "Re-pin case (G1-thach-trung, CLAIM_SCOPE_CONTEXT)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "R850734-004",
+   "worker": "R4",
+   "source": "repin-human-review/REPIN_REVIEW_CASES.json",
+   "title": "Re-pin case (G1-thach-trung, CLAIM_SCOPE_CONTEXT)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "R850734-009",
+   "worker": "R4",
+   "source": "repin-human-review/REPIN_REVIEW_CASES.json",
+   "title": "Re-pin case (G4-cu-nhat, SOURCE_ATTRIBUTION)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "R850734-013",
+   "worker": "R4",
+   "source": "repin-human-review/REPIN_REVIEW_CASES.json",
+   "title": "Re-pin case (G2-nhat-le, SHORT_SPAN_COMPETING_LOCATOR_AND_CLAIM_SCOPE)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "R850734-014",
+   "worker": "R4",
+   "source": "repin-human-review/REPIN_REVIEW_CASES.json",
+   "title": "Re-pin case (G3-thuy-trung, SHORT_SPAN_COMPETING_LOCATOR_AND_CLAIM_SCOPE)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "R850734-020",
+   "worker": "R4",
+   "source": "repin-human-review/REPIN_REVIEW_CASES.json",
+   "title": "Re-pin case (G1-thach-trung, CLAIM_SCOPE_CONTEXT)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "R850734-025",
+   "worker": "R4",
+   "source": "repin-human-review/REPIN_REVIEW_CASES.json",
+   "title": "Re-pin case (G4-cu-nhat, SOURCE_ATTRIBUTION)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "R850734-029",
+   "worker": "R4",
+   "source": "repin-human-review/REPIN_REVIEW_CASES.json",
+   "title": "Re-pin case (G2-nhat-le, SHORT_SPAN_COMPETING_LOCATOR_AND_CLAIM_SCOPE)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "R850734-030",
+   "worker": "R4",
+   "source": "repin-human-review/REPIN_REVIEW_CASES.json",
+   "title": "Re-pin case (G3-thuy-trung, SHORT_SPAN_COMPETING_LOCATOR_AND_CLAIM_SCOPE)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "R850734-035",
+   "worker": "R4",
+   "source": "repin-human-review/REPIN_REVIEW_CASES.json",
+   "title": "Re-pin case (G3-thuy-trung, CLAIM_SCOPE_CONTEXT)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "R850734-052",
+   "worker": "R4",
+   "source": "repin-human-review/REPIN_REVIEW_CASES.json",
+   "title": "Re-pin case (G5-wenqu, NO_UNIQUE_LINE)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "R850734-054",
+   "worker": "R4",
+   "source": "repin-human-review/REPIN_REVIEW_CASES.json",
+   "title": "Re-pin case (G6-de-ngo-hung-do, WITNESS_LAYER)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "HQ-B-01",
+    "TC-01"
+   ],
+   "dependsOn": [],
+   "id": "TXV-01",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "諸吉 vs 諸兇/凶 in the 紫微 answer of the 卷一 Q&A",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "HQ-B2-04",
+    "TC-04"
+   ],
+   "dependsOn": [],
+   "id": "TXV-02",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "地空 (W2, iztro) vs 天空 (WS2) inside the 卷二 entry on the hour-placed 空 star",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "CP-B4",
+    "HW3-B-02",
+    "HW3-B-09",
+    "SA-21",
+    "TC-05",
+    "W3-S1",
+    "X-02"
+   ],
+   "dependsOn": [],
+   "id": "TXV-03",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "天空: hour-placed star (全書) vs year-placed star (T1/iztro/runtime Thiên Không)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING",
+    "ENGINEERING_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "TC-07"
+   ],
+   "dependsOn": [],
+   "id": "TXV-06",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "凋 vs 雕 (卷三, pine-and-cypress image)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "TXV-08",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "日上 (W2 L51, iztro) vs 月上 (WS2 L199): starting point for the hour count in the 鐵蛇關 child-danger method",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "CP-B3",
+    "HW31-B-01",
+    "X-07"
+   ],
+   "dependsOn": [],
+   "id": "TXV-09",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "丙丁 pair of the 魁鉞 placement verse: 狗 (戌, WS2) vs 鷄 (酉, Ming AI)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "TXV-10",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "辛 pair order in the 魁鉞 verse: 虎馬 (WS2) vs 馬虎 (Ming AI)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "TXV-11",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "右弼 verse end point: 正月 (WS2 L46) vs 生月 (Ming AI)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "CIS-A-02",
+    "HW3-A-04",
+    "PS-A-31",
+    "PS-A-33"
+   ],
+   "dependsOn": [],
+   "id": "TXV-12",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "丙戊 (stem pair) vs 丙戌 (one sexagenary year) in the 破軍 子午 note (combo_40) and the 天同 午 verse (combo_41); co-variant 丁巳/丁[己/巳] in the 破軍 note",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "HQ-10",
+    "HW3-A-04"
+   ],
+   "dependsOn": [],
+   "id": "TXV-13",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "帶劍 vs 帶箭 in the 馬頭 formation name (combo_41)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "TXV-14",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "天同 午 verse: 貪 (Qing) vs [貪/會] (Ming AI, uncertain) as the second named star",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "CIS-A-05",
+    "PS-A-12"
+   ],
+   "dependsOn": [],
+   "id": "TXV-15",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "巨門 子午 (石中隱玉) stem note: 主困 (Ming AI) vs 主男 (Qing) for 丙戊 births (combo_15)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "HW3-A-08"
+   ],
+   "dependsOn": [],
+   "id": "TXV-16",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "巨火 verse (combo_27): 陀 (Qing) vs 防[?] (Ming AI), and 曜 vs 限",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "HW3-B-05"
+   ],
+   "dependsOn": [],
+   "id": "TXV-17",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "左右同宮 note (combo_36): birth month for 丑, 十[?] (Ming AI) vs none/四 (Qing); name 緋 vs 羅",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "TXV-22",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "譚星要論 first step: 命主 (Ming AI) vs 命宮 (Qing)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "TXV-23",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "骨髓賦 opening: 次看惡星 (Ming AI) vs 次看眾星 (Qing)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "TXV-24",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "卷五 female-chart clauses: 為吉/為凶, 不佳/則佳, 七宮/七殺",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "HW3-B-04"
+   ],
+   "dependsOn": [],
+   "id": "TXV-25",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "火星 start for 亥卯未 years: 酉 (全書 Ming AI and Qing; runtime) vs 寅 (T1 text layer)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "TXV-27",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "火鈴夾命 note: 寅申 (Qing) vs 寅宮 (Ming AI) in the worked example",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "TC-12"
+   ],
+   "dependsOn": [],
+   "id": "TXV-29",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "吉 (Ming AI) vs 言 (WS1 L858) in the gloss on the 君子 condition",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "HW3-A-12",
+    "HW31-B-04",
+    "SA-20"
+   ],
+   "dependsOn": [],
+   "id": "TXV-30",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "combo_30 retained Sprint 9C span: garbled 同宮 … 同宮 (span) vs a likely 同宮 … 對宮 reading",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "HW31-B-03",
+    "HWF-13",
+    "reconciliation R4"
+   ],
+   "dependsOn": [],
+   "id": "SA-12",
+   "worker": "R6",
+   "source": "tuhoa-profile/TUHOA_PROFILE_DECISIONS.json",
+   "title": "Tứ Hóa 庚: Ming 四化訣 row vs Ming 卷五 lists",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "READER_MING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "HW-09"
+   ],
+   "dependsOn": [],
+   "id": "SA-13",
+   "worker": "R6",
+   "source": "tuhoa-profile/TUHOA_PROFILE_DECISIONS.json",
+   "title": "Tứ Hóa 辛: T1 化權 cell (text layer names 天梁; every other witness 太陽)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "READER_VN"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "HW31-A-02",
+    "reconciliation R5"
+   ],
+   "dependsOn": [],
+   "id": "SA-15",
+   "worker": "R6",
+   "source": "tuhoa-profile/TUHOA_PROFILE_DECISIONS.json",
+   "title": "Clauses that presuppose a Tứ Hóa cell no table provides (天同戌 + 丁 化忌; 巨門辰 + 辛 化忌; 太陽 化科)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "TP-02",
+   "worker": "R6",
+   "source": "tuhoa-profile/TUHOA_PROFILE_DECISIONS.json",
+   "title": "Cross-layer coherence: which Tứ Hóa table do non-natal layers use if a natal profile other than the runtime row is named?",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "tuhoa_canh.c7",
+   "worker": "R6",
+   "source": "tuhoa-profile/TUHOA_PROFILE_DECISIONS.json",
+   "title": "Panel profile-compatibility decision for a Ming 庚 row scope (科 天同, 忌 天相)",
+   "decisionOwner": [
+    "PANEL"
+   ],
+   "states": [
+    "PANEL_DECISION_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 2,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "TC-13"
+   ],
+   "dependsOn": [],
+   "id": "TXV-04",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "向 (WS2 L88) vs 回 (W1 K:61) in the 天空 placement verse",
+   "decisionOwner": [],
+   "states": [
+    "RESEARCH_PREPARED",
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 3,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "HQ-B2-03",
+    "NT-09",
+    "TC-03",
+    "TI-13"
+   ],
+   "dependsOn": [],
+   "id": "TXV-05",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "迭 vs 叠 in the 羊陀 doubling term (and the Wave 3 label 疊並)",
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 3,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "HQ-B2-02",
+    "TC-02"
+   ],
+   "dependsOn": [],
+   "id": "TXV-07",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "兇 vs 凶 (general, and the de-ngo-hung-do span)",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "ENGINEERING_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 3,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "TXV-18",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "雙祿 formation name: 重返 (Qing) vs 重逢 (Ming AI)",
+   "decisionOwner": [],
+   "states": [
+    "RESEARCH_PREPARED"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 3,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "TXV-19",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "貪武 line of the 骨髓賦: 威鎮 (Qing) vs 威壓 (Ming AI)",
+   "decisionOwner": [],
+   "states": [
+    "RESEARCH_PREPARED"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 3,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "TXV-20",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "combo_37 line of the 骨髓賦: 允矣 (Qing) vs [允/尤]美 (Ming AI)",
+   "decisionOwner": [],
+   "states": [
+    "RESEARCH_PREPARED"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 3,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "TXV-21",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "天機 巳/酉 line: 宮 after 酉 present (Ming AI) or absent (Qing)",
+   "decisionOwner": [],
+   "states": [
+    "RESEARCH_PREPARED"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 3,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "TXV-26",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "Ming/Qing placement-verse differences with no rule effect (typos, AI uncertainty marks, rhyme word)",
+   "decisionOwner": [],
+   "states": [
+    "RESEARCH_PREPARED"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 3,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [
+    "TC-06",
+    "TC-08",
+    "TC-09",
+    "TC-10",
+    "TC-11",
+    "TC-14"
+   ],
+   "dependsOn": [],
+   "id": "TXV-28",
+   "worker": "R5",
+   "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
+   "title": "Single-family slips with no competing sense (EVIDENCE_AVAILABLE in TC)",
+   "decisionOwner": [],
+   "states": [
+    "RESEARCH_PREPARED"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 3,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "id": "HW-11",
+   "worker": "R6",
+   "source": "tuhoa-profile/TUHOA_PROFILE_DECISIONS.json",
+   "title": "Locate a second printed edition of the 全書 (another Ming or early Qing print)",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "sourceReviewBatch1": [],
+   "tier": 3,
+   "unblocks": [],
+   "grantsNothing": true
+  }
+ ]
+}

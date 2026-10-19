@@ -68,8 +68,33 @@
     ],
     "acceptedConditions": [],
     "acceptedExclusions": [],
+    "optional": {
+      "relationToRuntimeProfile": "<to be filled by PANEL: how the scope relates to the current runtime table/profile (e.g. tuHoaMap.json row); informational, binds nothing>",
+      "witnessBasis": [
+        {
+          "witnessId": "<to be filled by PANEL>",
+          "locator": "<to be filled by PANEL>",
+          "role": "<to be filled by PANEL: decisive / supporting / rival>"
+        }
+      ],
+      "rivalReadings": [
+        {
+          "readingId": "<to be filled by PANEL>",
+          "witnessRef": "<to be filled by PANEL>",
+          "panelTreatment": "<to be filled by PANEL: excluded from scope / recorded as rival / unresolved>"
+        }
+      ],
+      "c10Bounding": [
+        {
+          "ambiguityId": "<to be filled by PANEL>",
+          "boundedBy": "<to be filled by PANEL: operand decision, scopedOut entry or open item>",
+          "remainsOpen": null
+        }
+      ]
+    },
     "panel": {
-      "quorumRule": "<to be filled by OWNER/LEAD before the session>",
+      "panelConstitutionRecordId": "<to be filled by PANEL_CHAIR: TPL-PANEL record>",
+      "quorumRule": "<to be filled by PANEL_CHAIR: copied from TPL-PANEL>",
       "quorumMet": null,
       "sessionDate": "<to be filled by PANEL_CHAIR: YYYY-MM-DD>",
       "members": [

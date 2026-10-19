@@ -35,8 +35,8 @@ This packet is for the project owner, the domain reviewer and the Source Review 
 | QING_WS2 | Qing 全書 family | Wikisource 卷二 oldid 1963110; `ws2-1963110.txt`:21 (heading), :23, :25, :27, :29 | One Qing family (= WS1/WS3/W2/IZ3); underlying print not identified |
 | QING_IZ3 | Qing 全書 family | iztro 卷三 transcription at 2f00e2ab0c80; `derived-juan3.txt`:237 | Same family as WS2; indirect list |
 | T1_TANBIEN | modern Vietnamese | `tan-bien-retypeset-277-cover-1956`, §8.23 p.13–14, text layer L432, L438–449 | Separate profile; page image unchecked |
-| IZTRO_DOC | modern software docs | `review-context.txt`:2529–2536 (南派 label :2535) | Same profile as IZTRO_CODE |
-| IZTRO_CODE | modern software | `iztro-modern-2f00e2ab0c80`; `source-span.txt`:35–87 | Same profile as IZTRO_DOC |
+| IZTRO_DOC | modern software docs | `fortune/modern-minor/review-context.txt`:2529–2536 (南派 label :2535) | Same profile as IZTRO_CODE |
+| IZTRO_CODE | modern software | `iztro-modern-2f00e2ab0c80`; `fortune/modern-decadal-mutagen/source-span.txt`:35–87 | Same profile as IZTRO_DOC |
 | RUNTIME | — | `tuHoaMap.json` | **Comparison only. Not a witness.** |
 
 ## 3. Source/profile decision matrix (the four differing cells)
@@ -104,26 +104,28 @@ The idea that 府 and 輔 are homophones is a hypothesis. It is not evidence for
 | OD-TH-01 | 戊科 is written 弼 without 左/右 in both 全書 editions; the others write 右弼 | TP-OP-01 |
 | OD-TH-02 | In the Ming print the 己 stem glyph can also be read 巳; star cells are unaffected | HW-01 (optional) |
 | OD-TH-03 | The heading gloss differs: Ming 挨次, Qing 挟火. Both key the table to 生年干 | none |
-| OD-TH-04 | 太陰 is written 月 in the 全書 and 陰 in iztro | TP-OP-01 |
+| OD-TH-04 | In the 乙, 丁 and 戊 rows, 太陰 is written 月 in the 全書 and 陰 in iztro. The 全書 庚 (Qing) and 癸 rows already use 陰 (ws2-1963110.txt:25, :27; K:57) | TP-OP-01 |
 | OD-TH-05 | Tả Phụ (T1) vs Tả Phù (runtime): spelling only | none |
 
 ## 4. Decisions
 
 | ID | Decision | Who | State | Depends on | Unblocks |
 | --- | --- | --- | --- | --- | --- |
-| **HW-01** | Read f76L c10 on the image: 庚 科/忌 (AI 同/相; Qing 陰/同) and 壬 科 (AI 府; modern 左) | DOMAIN_REVIEWER (Ming reader) | HUMAN_REVIEW_PENDING | — | SA-12; tuhoa_canh c1/c2/c10; tuhoa_nham c10; the whole Ming column |
+| **HW-01** | Read f76L c10 on the image: 庚 科/忌 (AI 同/相; Qing 陰/同) and 壬 科 (AI 府; modern 左) | DOMAIN_REVIEWER, role READER_MING | HUMAN_REVIEW_PENDING | — | SA-12; tuhoa_canh c1/c2/c10; tuhoa_nham c10; the whole Ming column |
 | **SA-12** (= HWF-13, HW31-B-03, R4) | 庚: is the print variant, the edition's table, or an AI misread? | DOMAIN_REVIEWER | HUMAN_REVIEW_PENDING | HW-01 | Whether a Ming 庚 column exists; tuhoa_canh c10 |
-| **SA-13** (= HW-09 辛 part) | 辛: does T1 p.14 print 天梁 or 太陽 for 化權? | DOMAIN_REVIEWER (Vietnamese print) | HUMAN_REVIEW_PENDING | — | The T1 column at 辛 |
-| **TP-OP-01** (new; collects tuhoa_nham c3, tuhoa_canh c3) | Gloss or explicit panel acceptance of the expansions 府→天府, 同→天同, 相→天相, 弼→右弼, 月/陰→太陰, 日→太陽 | DOMAIN_REVIEWER (Qing reader), or PANEL | HUMAN_REVIEW_PENDING | — | c3 for both candidates; the operand list for tests |
+| **SA-13** (= HW-09 辛 part) | 辛: does T1 p.14 print 天梁 or 太陽 for 化權? | DOMAIN_REVIEWER, role READER_VN | HUMAN_REVIEW_PENDING | — | The T1 column at 辛 |
+| **TP-OP-01** (new; collects tuhoa_nham c3 and tuhoa_canh c3; = R7 c3-gloss) | Gloss, or explicit panel acceptance, for each of the 18 abbreviations in §4.1 | DOMAIN_REVIEWER, role READER_QING, or PANEL | HUMAN_REVIEW_PENDING | — | c3 for both candidates; the operand list for tests |
 | **HW-10** (Tứ Hóa half) | Profile policy, in three parts (below) | OWNER | OWNER_DECISION_PENDING | — | c7 for both candidates; SA-14 option 1; any runtime change |
 | **SA-14** | 壬: do 全書 clauses that test 化科 use 天府 (全書 row) or 左輔 (runtime)? | OWNER | OWNER_DECISION_PENDING | HW-10.a, TP-OP-01 | tuhoa_nham c7 |
 | **TP-02** (new) | If the natal profile changes, which table do the decadal and annual layers use? | OWNER | OWNER_DECISION_PENDING | HW-10.c | TP-ENG-01 |
-| **TP-03** (new; with HW3-C-10) | Which year boundary fixes the birth-year stem? | OWNER, with DOMAIN_REVIEWER input | OWNER_DECISION_PENDING | — | Boundary test properties; c3 completeness |
+| **TP-03** (new; cross-linked with HW3-C-10, a related but different question) | Which year boundary fixes the birth-year stem for natal Tứ Hóa? | OWNER, with DOMAIN_REVIEWER input | OWNER_DECISION_PENDING | — | TR-G2; c3 completeness |
+| **TP-04** (new; cross-linked with HW3-C-05) | Leap-month convention for the birth month. 左輔 and 右弼 (the runtime 化科 hosts for 壬 and 戊) are placed by month; the runtime uses a day-15 split (`tuviRules.mjs`:22–26, :157) | OWNER, with DOMAIN_REVIEWER input | OWNER_DECISION_PENDING | — | TR-G7; tuhoa_nham boundary properties |
+| **TP-05** (new) | 子-hour / day-rollover convention (`schools.json` registers the non-default variant calc-ty-hour-next-day; R7 SP-BND-4 depends on it) | OWNER, with DOMAIN_REVIEWER input | OWNER_DECISION_PENDING | — | TR-G8; R7 SP-BND-4 |
 | **SA-15** | Clauses naming a 化 that no stem produces (F3, F6, F7) | DOMAIN_REVIEWER | HUMAN_REVIEW_PENDING | HW31-A-02 (F6) | CIS-A-05/09/21 wording |
 | **tuhoa_nham.c7** | Panel decision on the named scope 壬 化科 = 天府 (全書, natal) | PANEL | PANEL_DECISION_PENDING | HW-10.a, SA-14, TP-OP-01 (and HW-01 for any Ming claim) | One of seven unmet gates (R7 owns the dossier) |
 | **tuhoa_canh.c7** | Panel decision on a Ming 庚 scope, if one survives | PANEL | PANEL_DECISION_PENDING | HW-01, SA-12, HW-10.a, TP-OP-01 | tuhoa_canh c7 |
 | **HW-11** | Commission a search for a second 全書 print? (non-blocking) | OWNER | OWNER_DECISION_PENDING | — | Tests a Ming-only reading beyond one copy |
-| **TP-ENG-01** (new) | Engineering prerequisites (below) | OWNER authorizes | ENGINEERING_PENDING | HW-10, c7, TP-02 | Any executable specification |
+| **TP-ENG-01** (new; = R7 ENG-SELECTOR) | Engineering prerequisites (below) | OWNER authorizes | ENGINEERING_PENDING | HW-10, c7, TP-02 | Any executable specification |
 
 TP-ENG-01 covers:
 
@@ -133,13 +135,44 @@ TP-ENG-01 covers:
 - the combo_22 note;
 - reconciling the formula consumer list.
 
-**Counts.** 13 decisions: OWNER 6, DOMAIN_REVIEWER 5, PANEL 2. Four are new (TP-OP-01, TP-02, TP-03, TP-ENG-01). Every other ID is reused unchanged, including HW-01 and HW-10.
+**Counts.** 15 decisions: OWNER 8, DOMAIN_REVIEWER 5, PANEL 2. Six are new: TP-OP-01, TP-02, TP-03, TP-04, TP-05 and TP-ENG-01. TP-ENG-01 is the same decision as R7's ENG-SELECTOR.
+
+The other IDs are reused as recorded, with one exception. **HW-10** covers two questions in wave-2 (`knowledge-wave-2/HUMAN_REVIEW_QUEUE_DELTA.md`:20): whether to record formation names that no source attests, and which Tứ Hóa profile is the default. Only the Tứ Hóa half is prepared here, split into parts .a, .b and .c for the owner form. The formation-name half is out of scope here and stays as recorded.
+
+**Calendar conventions (Lead ruling a).** TP-03 is related to HW3-C-10 (the year boundary for temporal rules) but is not the same question, and TP-04 is related to HW3-C-05 in the same way. All four IDs are kept. One owner session is recommended for TP-03, TP-04, TP-05, HW3-C-10 and HW3-C-05.
+
+### 4.1 TP-OP-01 operand list
+
+Each abbreviation was checked against the committed Qing rows (`ws2-1963110.txt`:23, :25, :27) and the Ming AI rows (K:52–54, :57). The star given for each is the **conventional expansion submitted for a gloss or panel acceptance**. It is not a decision. Rows are given as stem and slot.
+
+| Abbreviation | Conventional star | Rows | Note |
+| --- | --- | --- | --- |
+| 廉 | 廉貞 | 甲 祿 | Written in full as 廉貞/廉贞 in the 丙 row. |
+| 破 | 破軍 | 甲 權, 癸 祿 |  |
+| 武 | 武曲 | 甲 科, 己 祿, 庚 權, 壬 忌 |  |
+| 陽 / 阳 | 太陽 | 甲 忌, 辛 權 |  |
+| 日 | 太陽 | 庚 祿 |  |
+| 機 / 机 | 天機 | 乙 祿, 丙 權, 丁 科, 戊 忌 |  |
+| 梁 | 天梁 | 乙 權, 己 科, 壬 祿 |  |
+| 紫 | 紫微 | 乙 科, 壬 權 |  |
+| 月 | 太陰 | 乙 忌, 丁 祿, 戊 權 | Only these three rows; see OD-TH-04. |
+| 陰 / 阴 | 太陰 | 庚 科 (Qing only), 癸 科 | The Ming AI 庚 row has no 陰 (HW-01). |
+| 同 | 天同 | 丙 祿, 丁 權, 庚 忌 (Qing), 庚 科 (Ming AI) |  |
+| 相 | 天相 | 庚 忌 (Ming AI only) | Depends on HW-01. |
+| 昌 | 文昌 | 丙 科, 辛 忌 |  |
+| 曲 | 文曲 | 己 忌, 辛 科 | 曲 could name 文曲 or 武曲. The 己 row also has 武 (= 武曲) in its 祿 slot, so the expansion must be stated, not assumed. |
+| 巨 | 巨門 | 辛 祿, 癸 權 | Written in full as 巨門/巨门 in the 丁 row. |
+| 貪 / 贪 | 貪狼 | 戊 祿, 己 權 | Written in full as 貪狼/贪狼 in the 癸 row. |
+| 弼 | 右弼 | 戊 科 | No 左/右 printed; OD-TH-01. |
+| 府 | 天府 | 壬 科 | The modern profiles read 左輔 here (SA-14); HW-01 asks the Ming glyph. |
+
+Stars written in full in the rows: 廉貞 (丙 忌), 巨門 (丁 忌), 貪狼 (癸 忌). Only the 甲 row is glossed in full by both editions (`ws2-1963110.txt`:29; K:58).
 
 ### HW-10 owner form (Tứ Hóa half only)
 
 | Part | Question | Options (none selected) | Consequence |
 | --- | --- | --- | --- |
-| HW-10.a | May a separately named, source-scoped Tứ Hóa profile exist beside the runtime row? | Yes / No / Defer | **Yes:** the panel can decide tuhoa_nham c7 and SA-14 option 1. **No:** SA-14 is limited to labelled substitution or hold. **Defer:** c7 stays NOT_MET. |
+| HW-10.a | May a separately named, source-scoped Tứ Hóa profile exist beside the runtime row? | Yes / No / Defer | **Yes:** the panel can decide tuhoa_nham c7 and SA-14 option 1. **No:** SA-14 is limited to labelled substitution or hold, and tuhoa_nham c7 cannot accept its proposed scope (a separately named 全書 profile). The panel can only reject or return it, so c7 stays NOT_MET unless the candidate is re-scoped. **Defer:** c7 stays NOT_MET. |
 | HW-10.b | What is the runtime row called? | iztro default (南派) / T1-based (equal except 辛權) / composite with witnesses per cell / Defer | Fixes the label used in c7 records; no cell changes |
 | HW-10.c | Which profile is the natal default, if any? | P-RUNTIME / P-QING / P-MING (only after HW-01 and SA-12) / P-T1 (only under one SA-13 outcome) / no default, every output labelled / Defer | P-QING: 壬科 moves to 天府; READINESS records the 化科 palace differing in 22,968 of 25,056 壬 inputs. P-MING also changes 庚科 and 庚忌. Both affect the decadal binding (TP-02). |
 
@@ -147,7 +180,7 @@ HW-10.c is **not** needed for a named-scope Source Review. It is needed before a
 
 ### Recommended order
 
-1. In parallel: HW-01, SA-13, TP-OP-01, HW-10.a, HW-10.b, TP-03.
+1. In parallel: HW-01, SA-13, TP-OP-01, HW-10.a, HW-10.b, TP-03, TP-04, TP-05. TP-03, TP-04 and TP-05 can share one owner session with HW3-C-10 and HW3-C-05.
 2. Then SA-12 (after HW-01), SA-14 (after HW-10.a and TP-OP-01), and SA-15.
 3. Then the panel: tuhoa_nham.c7 and tuhoa_canh.c7.
 4. Only before a runtime change: HW-10.c, TP-02, TP-ENG-01.
@@ -165,6 +198,8 @@ HW-10.c is **not** needed for a named-scope Source Review. It is needed before a
 | CP-06 | Flying or palace-stem 四化 | No witness read | none here |
 | CP-07 | A 化 the birth stem cannot produce (F3, F6, F7) | Not computable under any column | SA-15 |
 | CP-08 | Births near the year boundary | Decides which row applies at all | TP-03, HW3-C-10 |
+| CP-09 | Births in a leap lunar month | Which month places 左輔/右弼 and the other month-keyed stars | TP-04, HW3-C-05 |
+| CP-10 | Births in the 子 hour (clock 23:00–00:59) | Which day and hour place the day- and hour-keyed host stars | TP-05 |
 
 ## 6. Test requirements for a future human-designed set
 
@@ -178,6 +213,8 @@ State: `INDEPENDENT_CASE_DESIGN_PENDING`. These are properties, not c9 cases. No
 - **TR-G4 (invariance).** Switching profile changes none of the 36 agreeing cells.
 - **TR-G5 (F3/F6/F7).** No case encodes these as computable unless SA-15 decides them.
 - **TR-G6 (attachment).** The Hóa is reported in the palace that holds the listed star.
+- **TR-G7 (leap month).** Include leap-month births on both sides of any split day TP-04 names. Host-palace expectations are NOT_DETERMINED until TP-04 is decided.
+- **TR-G8 (子 hour).** Include births at clock hours 23 and 0. Expectations are NOT_DETERMINED until TP-05 is decided.
 
 **Per profile option**
 

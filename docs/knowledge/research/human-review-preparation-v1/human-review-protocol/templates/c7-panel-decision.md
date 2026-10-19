@@ -41,11 +41,21 @@ Fill the common header in [PROCESS.md](../PROCESS.md) §8. `author.role` is PANE
 
 Also list `acceptedConditions[]` and `acceptedExclusions[]`. Silence in the source is not an accepted exclusion (reassessment proposal 4, PROPOSED).
 
+## 4a. Optional slots (fill when the dossier needs them) [PROPOSED]
+
+| Field | Instruction | Value |
+| --- | --- | --- |
+| optional.relationToRuntimeProfile | How the scope relates to the current runtime table/profile (e.g. the `tuHoaMap.json` row). Informational; binds nothing. | |
+| optional.witnessBasis[] | witnessId, locator, role (decisive / supporting / rival). | |
+| optional.rivalReadings[] | readingId, witnessRef, panelTreatment (excluded from scope / recorded as rival / unresolved). | |
+| optional.c10Bounding[] | For each predicate-affecting ambiguity: ambiguityId, boundedBy (operand decision, scopedOut entry or open item), remainsOpen YES / NO. Recording this does not score c10. | |
+
 ## 5. Panel
 
 | Field | Instruction | Value |
 | --- | --- | --- |
-| panel.quorumRule | Set before the session by OWNER/LEAD (PROPOSED default in PROCESS.md §4). | |
+| panel.panelConstitutionRecordId | The TPL-PANEL record that seated these members. | |
+| panel.quorumRule | Copied from TPL-PANEL (PROPOSED default in PROCESS.md §4). | |
 | panel.quorumMet | Filled after counting eligible, non-recused members. | |
 | panel.sessionDate | YYYY-MM-DD | |
 

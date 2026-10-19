@@ -14,38 +14,38 @@ Machine-readable source: [TEXTUAL_VARIANT_DECISIONS.json](TEXTUAL_VARIANT_DECISI
 
 Sorted: tier (P1 can change interpretation or rule identity; P2 quotation/label/test-gate only; P3 no effect), then whether anything in B3 touches the item today, then YES before CONDITIONAL.
 
-| # | ID | Variant | Differing characters | Interpretation | Rule identity | B3 exposure now | State | Existing IDs |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | TXV-01 | 諸吉 vs 諸兇/凶 in the 紫微 answer of the 卷一 Q&A | familyA: 吉; familyB: 兇 (zh_TW) / 凶 (zh_CN) | YES | NO | yes | HUMAN_REVIEW_PENDING | TC-01, HQ-B-01, v2 HV-04, v3 ZHU_XIONG_ZHU_JI.json |
-| 2 | TXV-03 | 天空: hour-placed star (全書) vs year-placed star (T1/iztro/runtime Thiên Không) | Same name 天空 in both profiles; the difference is the placement rule, not a character. 空亡 per clause is a separate open operand. | YES | YES | yes | HUMAN_REVIEW_PENDING + OWNER_DECISION_PENDING, ENGINEERING_PENDING | SA-21, HW3-B-09, HW3-B-02, TC-05, X-02, CP-B4, W3-S1, T08, PROFILE_COMPATIBILITY knobs 9-10 |
-| 3 | TXV-09 | 丙丁 pair of the 魁鉞 placement verse: 狗 (戌, WS2) vs 鷄 (酉, Ming AI) | qing: 狗; ming: 鷄 | YES | YES | yes | HUMAN_REVIEW_PENDING | HW31-B-01, HW3-B-01 (d), X-07, CP-B3, PROFILE_COMPATIBILITY knob 4, T10, v2 rows SEM:$.stars[4].placement[0] and PRF:$.knobs[3] |
-| 4 | TXV-11 | 右弼 verse end point: 正月 (WS2 L46) vs 生月 (Ming AI) | qing: 正; ming: 生 | NO | YES (literal reading) | yes | HUMAN_REVIEW_PENDING | HW31-B-02 (輔弼), T10, PROFILE_COMPATIBILITY knob 2 |
-| 5 | TXV-12 | 丙戊 (stem pair) vs 丙戌 (one sexagenary year) in the 破軍 子午 note (combo_40) and the 天同 午 verse (combo_41) | qing: 戌; ming: 戊 | YES | YES | yes | HUMAN_REVIEW_PENDING | HW-05 (丙戊/丙戌), HW3-A-04, HIGH_IMPACT_CONFLICTS.md §4 fact 2, PS-A-31, PS-A-33, CIS-A-02 |
-| 6 | TXV-14 | 天同 午 verse: 貪 (Qing) vs [貪/會] (Ming AI, uncertain) as the second named star | qing: 貪; ming: 貪 or 會 (AI uncertain) | YES | YES | yes | HUMAN_REVIEW_PENDING | HW3-A-04 (D:88 貪 or 會) |
-| 7 | TXV-15 | 巨門 子午 (石中隱玉) stem note: 主困 (Ming AI) vs 主男 (Qing) for 丙戊 births (combo_15) | qing: 男; ming: 困; secondary: Qing 子 vs Ming 丑[?] in the preceding clause (AI uncertain) | YES | CONDITIONAL | yes | HUMAN_REVIEW_PENDING | HW-05 (主困/主男), SA-22 (context), SA-16 (context), CIS-A-05, PS-A-12 |
-| 8 | TXV-16 | 巨火 verse (combo_27): 陀 (Qing) vs 防[?] (Ming AI), and 曜 vs 限 | qing: 陀 … 曜; ming: 防[?] … 限 | YES | YES | yes | HUMAN_REVIEW_PENDING | HW3-A-08, HW-05 (巨火 verse) |
-| 9 | TXV-17 | 左右同宮 note (combo_36): birth month for 丑, 十[?] (Ming AI) vs none/四 (Qing); name 緋 vs 羅 | qing: 羅; 四 after 丑 clause; ming: 緋; 十[?] for 丑 | YES | YES | yes | HUMAN_REVIEW_PENDING | HW3-B-05, HW-05 (披緋/披羅), combo_36 |
-| 10 | TXV-22 | 譚星要論 first step: 命主 (Ming AI) vs 命宮 (Qing) | qing: 宮; ming: 主 | YES | NO | yes | HUMAN_REVIEW_PENDING | HW-07 (命主/命宮), INTERPRETATION_METHOD_COMPARISON.md:7, :30, :202, :251 |
-| 11 | TXV-23 | 骨髓賦 opening: 次看惡星 (Ming AI) vs 次看眾星 (Qing) | qing: 眾; ming: 惡 | YES | NO | yes | HUMAN_REVIEW_PENDING | HW-07 (惡星/眾星), INTERPRETATION_METHOD_COMPARISON.md:7, :200, :210 |
-| 12 | TXV-24 | 卷五 female-chart clauses: 為吉/為凶, 不佳/則佳, 七宮/七殺 | qing: 凶; 則; 殺; ming: 吉; 不; 宮 | YES | CONDITIONAL | yes | HUMAN_REVIEW_PENDING | HW-07 (女命 clauses), INTERPRETATION_METHOD_COMPARISON.md:37-38, :251 |
-| 13 | TXV-25 | 火星 start for 亥卯未 years: 酉 (全書 Ming AI and Qing; runtime) vs 寅 (T1 text layer) | quanshu: 酉; t1TextLayer: 寅 (Dần) | YES | YES | yes | HUMAN_REVIEW_PENDING | HW3-B-04, HW-09 (T1 p.11), PROFILE_COMPATIBILITY knob 7 |
-| 14 | TXV-30 | combo_30 retained Sprint 9C span: garbled 同宮 … 同宮 (span) vs a likely 同宮 … 對宮 reading | span: 同; likelyReading: 對 | YES | YES | yes | HUMAN_REVIEW_PENDING + OWNER_DECISION_PENDING, RIGHTS_PENDING | HW3-A-12, HW31-B-04, SA-20, T01 |
-| 15 | TXV-02 | 地空 (W2, iztro) vs 天空 (WS2) inside the 卷二 entry on the hour-placed 空 star | familyA: 天; familyB: 地 | NO | CONDITIONAL | yes | OWNER_DECISION_PENDING + HUMAN_REVIEW_PENDING | TC-04, HQ-B2-04, v2 REVISION_EVIDENCE.json:327-334 (地>天 ×4) |
-| 16 | TXV-10 | 辛 pair order in the 魁鉞 verse: 虎馬 (WS2) vs 馬虎 (Ming AI) | qing: 虎馬; ming: 馬虎 | CONDITIONAL | CONDITIONAL | yes | HUMAN_REVIEW_PENDING | HW31-B-01 (辛 order), PROFILE_COMPATIBILITY knob 5, T10, v2 row PRF:$.knobs[4] |
-| 17 | TXV-13 | 帶劍 vs 帶箭 in the 馬頭 formation name (combo_41) | formA: 劍; formB: 箭 | CONDITIONAL | CONDITIONAL | yes | HUMAN_REVIEW_PENDING + OWNER_DECISION_PENDING | HW-05 (帶劍/帶箭), HW3-A-04, HQ-10, T03, HIGH_IMPACT_CONFLICTS.md §4 |
-| 18 | TXV-27 | 火鈴夾命 note: 寅申 (Qing) vs 寅宮 (Ming AI) in the worked example | qing: 申; ming: 宮 | CONDITIONAL | CONDITIONAL | yes | HUMAN_REVIEW_PENDING | TC-15 (part), v2 row SEM:$.stars[10].relations[0] |
-| 19 | TXV-08 | 日上 (W2 L51, iztro) vs 月上 (WS2 L199): starting point for the hour count in the 鐵蛇關 child-danger method | familyA: 月; familyB: 日 | NO | YES (for this method) | no | HUMAN_REVIEW_PENDING | v2 supporting-scratch/README.md:141 ("Textual difference"), v2 REVISION_EVIDENCE.json:308-311, :334 (日>月 called an alignment artefact), TC notConflicts[0] |
-| 20 | TXV-06 | 凋 vs 雕 (卷三, pine-and-cypress image) | zh_TW-derived: 雕; others: 凋 | CONDITIONAL | NO | no | HUMAN_REVIEW_PENDING | TC-07, HQ-B2-03(a) |
-| 21 | TXV-29 | 吉 (Ming AI) vs 言 (WS1 L858) in the gloss on the 君子 condition | qing: 言; ming: 吉 | CONDITIONAL | NO | no | HUMAN_REVIEW_PENDING | TC-12, HQ-B-01 (context) |
-| 22 | TXV-05 | 迭 vs 叠 in the 羊陀 doubling term (and the Wave 3 label 疊並) | zh_TW-derived copies: 叠; all other witnesses: 迭; waveLabel: 疊 (attested in no witness) | NO | NO | yes | HUMAN_REVIEW_PENDING + OWNER_DECISION_PENDING | TC-03, HQ-B2-03, v2 X1 / HV-05 (DISPUTED_PAIR), v2 row WS3:546 HUMAN_REVIEW_REQUIRED, TI-13, NT-09 |
-| 23 | TXV-07 | 兇 vs 凶 (general, and the de-ngo-hung-do span) | renderAndZh_TW: 兇; storedWikitextAndZh_CN: 凶 | NO | NO | yes | OWNER_DECISION_PENDING + ENGINEERING_PENDING | TC-02, HQ-B2-02, v3 REPIN_MAP de-ngo-hung-do (REPIN_SCRIPT_VARIANT x17) |
-| 24 | TXV-04 | 向 (WS2 L88) vs 回 (W1 K:61) in the 天空 placement verse | qing: 向; ming: 回 | NO | NO | yes | RESEARCH_PREPARED + HUMAN_REVIEW_PENDING | TC-13, HW3-B-02 (c5 direction word), v2 row SEM:$.stars[13].placement[1] |
-| 25 | TXV-18 | 雙祿 formation name: 重返 (Qing) vs 重逢 (Ming AI) | qing: 重返; ming: 重逢 | NO | NO | yes | RESEARCH_PREPARED | HW-05 (雙祿重逢/重返), v2 row SEM:$.stars[6].relations[3], PS-A-14 note |
-| 26 | TXV-19 | 貪武 line of the 骨髓賦: 威鎮 (Qing) vs 威壓 (Ming AI) | qing: 鎮; ming: 壓 | NO | NO | yes | RESEARCH_PREPARED | HW-05 (威壓/威鎮) |
-| 27 | TXV-20 | combo_37 line of the 骨髓賦: 允矣 (Qing) vs [允/尤]美 (Ming AI) | qing: 矣; ming: 美 | NO | NO | yes | RESEARCH_PREPARED | HW-05 (美/矣) |
-| 28 | TXV-21 | 天機 巳/酉 line: 宮 after 酉 present (Ming AI) or absent (Qing) | qing: 宮 absent; ming: 宮 present | NO | NO | yes | RESEARCH_PREPARED | HW-05 (天機 巳/酉 宮) |
-| 29 | TXV-26 | Ming/Qing placement-verse differences with no rule effect (typos, AI uncertainty marks, rhyme word) | per subItem | NO | NO | yes | RESEARCH_PREPARED | TC-15 (part), v2 SUPPORTING_SCRATCH_ROWS crossEditionRepoWitness MATERIAL rows (see subItems) |
-| 30 | TXV-28 | Single-family slips with no competing sense (EVIDENCE_AVAILABLE in TC) | per subItem | NO | NO | yes | RESEARCH_PREPARED | TC-06, TC-08, TC-09, TC-10, TC-11, TC-14, v1 SC-02, Wave 3 HIGH_IMPACT_CONFLICTS.md:43 (IZ3:338) |
+| # | ID | Variant | Differing characters | Interpretation | Rule identity | B3 exposure now | State | Decision owner | Existing IDs |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | TXV-01 | 諸吉 vs 諸兇/凶 in the 紫微 answer of the 卷一 Q&A | familyA: 吉; familyB: 兇 (zh_TW) / 凶 (zh_CN) | YES | NO | yes | HUMAN_REVIEW_PENDING | DOMAIN_REVIEWER | TC-01, HQ-B-01, v2 HV-04, v3 ZHU_XIONG_ZHU_JI.json |
+| 2 | TXV-03 | 天空: hour-placed star (全書) vs year-placed star (T1/iztro/runtime Thiên Không) | Same name 天空 in both profiles; the difference is the placement rule, not a character. 空亡 per clause is a separate open operand. | YES | YES | yes | HUMAN_REVIEW_PENDING + OWNER_DECISION_PENDING, ENGINEERING_PENDING | DOMAIN_REVIEWER | SA-21, HW3-B-09, HW3-B-02, TC-05, X-02, CP-B4, W3-S1, T08, PROFILE_COMPATIBILITY knobs 9-10 |
+| 3 | TXV-09 | 丙丁 pair of the 魁鉞 placement verse: 狗 (戌, WS2) vs 鷄 (酉, Ming AI) | qing: 狗; ming: 鷄 | YES | YES | yes | HUMAN_REVIEW_PENDING | DOMAIN_REVIEWER | HW31-B-01, HW3-B-01 (d), X-07, CP-B3, PROFILE_COMPATIBILITY knob 4, T10, v2 rows SEM:$.stars[4].placement[0] and PRF:$.knobs[3] |
+| 4 | TXV-11 | 右弼 verse end point: 正月 (WS2 L46) vs 生月 (Ming AI) | qing: 正; ming: 生 | NO | YES (literal reading) | yes | HUMAN_REVIEW_PENDING | DOMAIN_REVIEWER | HW31-B-02 (輔弼), T10, PROFILE_COMPATIBILITY knob 2 |
+| 5 | TXV-12 | 丙戊 (stem pair) vs 丙戌 (one sexagenary year) in the 破軍 子午 note (combo_40) and the 天同 午 verse (combo_41); co-variant 丁巳/丁[己/巳] in the 破軍 note | qing: 戌; ming: 戊; coVariantSameLocus: Qing 巳 vs Ming [己/巳] after 丁 in the 破軍 note (WS3 L530 / IZ3 L460 vs E:119) | YES | YES | yes | HUMAN_REVIEW_PENDING | DOMAIN_REVIEWER | HW-05 (丙戊/丙戌), HW3-A-04, HIGH_IMPACT_CONFLICTS.md §4 fact 2, PS-A-31, PS-A-33, CIS-A-02 |
+| 6 | TXV-14 | 天同 午 verse: 貪 (Qing) vs [貪/會] (Ming AI, uncertain) as the second named star | qing: 貪; ming: 貪 or 會 (AI uncertain) | YES | YES | yes | HUMAN_REVIEW_PENDING | DOMAIN_REVIEWER | HW3-A-04 (D:88 貪 or 會) |
+| 7 | TXV-15 | 巨門 子午 (石中隱玉) stem note: 主困 (Ming AI) vs 主男 (Qing) for 丙戊 births (combo_15) | qing: 男; ming: 困; secondary: Qing 子 vs Ming 丑[?] in the preceding clause (AI uncertain) | YES | CONDITIONAL | yes | HUMAN_REVIEW_PENDING | DOMAIN_REVIEWER | HW-05 (主困/主男), SA-22 (context), SA-16 (context), CIS-A-05, PS-A-12 |
+| 8 | TXV-16 | 巨火 verse (combo_27): 陀 (Qing) vs 防[?] (Ming AI), and 曜 vs 限 | qing: 陀 … 曜; ming: 防[?] … 限 | YES | YES | yes | HUMAN_REVIEW_PENDING | DOMAIN_REVIEWER | HW3-A-08, HW-05 (巨火 verse) |
+| 9 | TXV-17 | 左右同宮 note (combo_36): birth month for 丑, 十[?] (Ming AI) vs none/四 (Qing); name 緋 vs 羅 | qing: 羅; 四 after 丑 clause; ming: 緋; 十[?] for 丑 | YES | YES | yes | HUMAN_REVIEW_PENDING | DOMAIN_REVIEWER | HW3-B-05, HW-05 (披緋/披羅), combo_36 |
+| 10 | TXV-22 | 譚星要論 first step: 命主 (Ming AI) vs 命宮 (Qing) | qing: 宮; ming: 主 | YES | NO | yes | HUMAN_REVIEW_PENDING | DOMAIN_REVIEWER | HW-07 (命主/命宮), INTERPRETATION_METHOD_COMPARISON.md:7, :30, :202, :251 |
+| 11 | TXV-23 | 骨髓賦 opening: 次看惡星 (Ming AI) vs 次看眾星 (Qing) | qing: 眾; ming: 惡 | YES | NO | yes | HUMAN_REVIEW_PENDING | DOMAIN_REVIEWER | HW-07 (惡星/眾星), INTERPRETATION_METHOD_COMPARISON.md:7, :200, :210 |
+| 12 | TXV-24 | 卷五 female-chart clauses: 為吉/為凶, 不佳/則佳, 七宮/七殺 | qing: 凶; 則; 殺; ming: 吉; 不; 宮 | YES | CONDITIONAL | yes | HUMAN_REVIEW_PENDING | DOMAIN_REVIEWER | HW-07 (女命 clauses), INTERPRETATION_METHOD_COMPARISON.md:37-38, :251 |
+| 13 | TXV-25 | 火星 start for 亥卯未 years: 酉 (全書 Ming AI and Qing; runtime) vs 寅 (T1 text layer) | quanshu: 酉; t1TextLayer: 寅 (Dần) | YES | YES | yes | HUMAN_REVIEW_PENDING | DOMAIN_REVIEWER | HW3-B-04, HW-09 (T1 p.11), PROFILE_COMPATIBILITY knob 7 |
+| 14 | TXV-30 | combo_30 retained Sprint 9C span: garbled 同宮 … 同宮 (span) vs a likely 同宮 … 對宮 reading | span: 同; likelyReading: 對 | YES | YES | yes | HUMAN_REVIEW_PENDING + OWNER_DECISION_PENDING, RIGHTS_PENDING | DOMAIN_REVIEWER | HW3-A-12, HW31-B-04, SA-20, T01 |
+| 15 | TXV-02 | 地空 (W2, iztro) vs 天空 (WS2) inside the 卷二 entry on the hour-placed 空 star | familyA: 天; familyB: 地 | NO | CONDITIONAL | yes | OWNER_DECISION_PENDING + HUMAN_REVIEW_PENDING | OWNER | TC-04, HQ-B2-04, v2 REVISION_EVIDENCE.json:327-334 (地>天 ×4) |
+| 16 | TXV-10 | 辛 pair order in the 魁鉞 verse: 虎馬 (WS2) vs 馬虎 (Ming AI) | qing: 虎馬; ming: 馬虎 | CONDITIONAL | CONDITIONAL | yes | HUMAN_REVIEW_PENDING | DOMAIN_REVIEWER | HW31-B-01 (辛 order), PROFILE_COMPATIBILITY knob 5, T10, v2 row PRF:$.knobs[4] |
+| 17 | TXV-13 | 帶劍 vs 帶箭 in the 馬頭 formation name (combo_41) | formA: 劍; formB: 箭 | CONDITIONAL | CONDITIONAL | yes | HUMAN_REVIEW_PENDING + OWNER_DECISION_PENDING | DOMAIN_REVIEWER | HW-05 (帶劍/帶箭), HW3-A-04, HQ-10, T03, HIGH_IMPACT_CONFLICTS.md §4 |
+| 18 | TXV-27 | 火鈴夾命 note: 寅申 (Qing) vs 寅宮 (Ming AI) in the worked example | qing: 申; ming: 宮 | CONDITIONAL | CONDITIONAL | yes | HUMAN_REVIEW_PENDING | DOMAIN_REVIEWER | TC-15 (part), v2 row SEM:$.stars[10].relations[0] |
+| 19 | TXV-08 | 日上 (W2 L51, iztro) vs 月上 (WS2 L199): starting point for the hour count in the 鐵蛇關 child-danger method | familyA: 月; familyB: 日 | NO | YES (for this method) | no | HUMAN_REVIEW_PENDING | DOMAIN_REVIEWER | v2 supporting-scratch/README.md:141 ("Textual difference"), v2 REVISION_EVIDENCE.json:308-311, :334 (日>月 called an alignment artefact), TC notConflicts[0] |
+| 20 | TXV-06 | 凋 vs 雕 (卷三, pine-and-cypress image) | zh_TW-derived: 雕; others: 凋 | CONDITIONAL | NO | no | HUMAN_REVIEW_PENDING | DOMAIN_REVIEWER | TC-07, HQ-B2-03(a) |
+| 21 | TXV-29 | 吉 (Ming AI) vs 言 (WS1 L858) in the gloss on the 君子 condition | qing: 言; ming: 吉 | CONDITIONAL | NO | no | HUMAN_REVIEW_PENDING | DOMAIN_REVIEWER | TC-12, HQ-B-01 (context) |
+| 22 | TXV-05 | 迭 vs 叠 in the 羊陀 doubling term (and the Wave 3 label 疊並) | zh_TW-derived copies: 叠; all other witnesses: 迭; waveLabel: 疊 (attested in no witness) | NO | NO | yes | HUMAN_REVIEW_PENDING + OWNER_DECISION_PENDING | DOMAIN_REVIEWER | TC-03, HQ-B2-03, v2 X1 / HV-05 (DISPUTED_PAIR), v2 row WS3:546 HUMAN_REVIEW_REQUIRED, TI-13, NT-09 |
+| 23 | TXV-07 | 兇 vs 凶 (general, and the de-ngo-hung-do span) | renderAndZh_TW: 兇; storedWikitextAndZh_CN: 凶 | NO | NO | yes | OWNER_DECISION_PENDING + ENGINEERING_PENDING | OWNER | TC-02, HQ-B2-02, v3 REPIN_MAP de-ngo-hung-do (REPIN_SCRIPT_VARIANT x17) |
+| 24 | TXV-04 | 向 (WS2 L88) vs 回 (W1 K:61) in the 天空 placement verse | qing: 向; ming: 回 | NO | NO | yes | RESEARCH_PREPARED + HUMAN_REVIEW_PENDING | none | TC-13, HW3-B-02 (c5 direction word), v2 row SEM:$.stars[13].placement[1] |
+| 25 | TXV-18 | 雙祿 formation name: 重返 (Qing) vs 重逢 (Ming AI) | qing: 重返; ming: 重逢 | NO | NO | yes | RESEARCH_PREPARED | none | HW-05 (雙祿重逢/重返), v2 row SEM:$.stars[6].relations[3], PS-A-14 note |
+| 26 | TXV-19 | 貪武 line of the 骨髓賦: 威鎮 (Qing) vs 威壓 (Ming AI) | qing: 鎮; ming: 壓 | NO | NO | yes | RESEARCH_PREPARED | none | HW-05 (威壓/威鎮) |
+| 27 | TXV-20 | combo_37 line of the 骨髓賦: 允矣 (Qing) vs [允/尤]美 (Ming AI) | qing: 矣; ming: 美 | NO | NO | yes | RESEARCH_PREPARED | none | HW-05 (美/矣) |
+| 28 | TXV-21 | 天機 巳/酉 line: 宮 after 酉 present (Ming AI) or absent (Qing) | qing: 宮 absent; ming: 宮 present | NO | NO | yes | RESEARCH_PREPARED | none | HW-05 (天機 巳/酉 宮) |
+| 29 | TXV-26 | Ming/Qing placement-verse differences with no rule effect (typos, AI uncertainty marks, rhyme word) | per subItem | NO | NO | yes | RESEARCH_PREPARED | none | TC-15 (part), v2 SUPPORTING_SCRATCH_ROWS crossEditionRepoWitness MATERIAL rows (see subItems) |
+| 30 | TXV-28 | Single-family slips with no competing sense (EVIDENCE_AVAILABLE in TC) | per subItem | NO | NO | yes | RESEARCH_PREPARED | none | TC-06, TC-08, TC-09, TC-10, TC-11, TC-14, v1 SC-02, Wave 3 HIGH_IMPACT_CONFLICTS.md:43 (IZ3:338) |
 
 **Totals.** 30 items: P1 21, P2 2, P3 7. Primary state: HUMAN_REVIEW_PENDING 21, OWNER_DECISION_PENDING 2, RESEARCH_PREPARED 7. Can change interpretation: YES 13, CONDITIONAL 5, NO 12. Can change rule identity: YES 10, CONDITIONAL 6, NO 14. Outcomes selected: 0.
 
@@ -58,7 +58,7 @@ Sorted: tier (P1 can change interpretation or rule identity; P2 quotation/label/
 
 ### TXV-01: 諸吉 vs 諸兇/凶 in the 紫微 answer of the 卷一 Q&A
 
-Existing IDs: TC-01, HQ-B-01, v2 HV-04, v3 ZHU_XIONG_ZHU_JI.json. Tier P1. State **HUMAN_REVIEW_PENDING**.
+Existing IDs: TC-01, HQ-B-01, v2 HV-04, v3 ZHU_XIONG_ZHU_JI.json. Tier P1. State **HUMAN_REVIEW_PENDING**, decision owner DOMAIN_REVIEWER.
 
 - **Can change interpretation:** YES. The clause is an alternative condition joined by 或 to an adverse condition, under an adverse consequence. With 凶 it is a second adverse condition; with 吉 it reads as concessive. The polarity of the clause changes.
 - **Can change rule identity:** NO. No runtime rule, predicate spec or formula cites the clause (TC-01 runtime: grep 0 hits). It bounds an audited legacy statement only.
@@ -70,7 +70,7 @@ Existing IDs: TC-01, HQ-B-01, v2 HV-04, v3 ZHU_XIONG_ZHU_JI.json. Tier P1. State
 | WS-RENDER-850734 | zh-hant render of 全覽 oldid 850734 | Qing family A (zh.wikisource stored wikitext), render-time derivative | v3 ZHU_XIONG_ZHU_JI.json witness WS-RENDER-850734-zh-hant | 吉 | rendered HTML; not independent of WS1 |
 | IZ-QA-zh_TW | iztro 2f00e2ab docs/zh_TW/learn/ancientBook-qa.html (blob a0f07762…) | Qing family B (iztro 2f00e2ab, zh_TW-derived repo copy) | code-point offset 28903 (v3) | 兇 | pinned upstream file |
 | IZ-QA-zh_CN | iztro 2f00e2ab docs/learn/ancientBook-qa.html (blob 2687e546…) | Qing family B (iztro 2f00e2ab zh_CN page; same text as zh_TW in another script) | same clause | 凶 | pinned upstream file |
-| REPO-qa-ziwei | docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt | Qing family B (iztro 2f00e2ab, zh_TW-derived repo copy) | L3 (sha256 a527e1ee…) | 兇 | repo extraction of IZ-QA-zh_TW — L3 also contains 諸吉 once, in a different clause (the counterpart of WS1 L227). A plain string count cannot locate this variant; use the v3 offset. |
+| REPO-qa-ziwei | docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt | Qing family B (iztro 2f00e2ab, zh_TW-derived repo copy) | L3 (line sha256 1961cd786f1a4c9967e5ae8ad819aaf4f3b2248636f1f4a443cdb54c33472da4; whole-file sha256 a527e1ee…) | 兇 | repo extraction of IZ-QA-zh_TW — L3 also contains 諸吉 once, in a different clause (the counterpart of WS1 L227). A plain string count cannot locate this variant; use the v3 offset. |
 
 **Independence.** Family A and family B are partly dependent digital copy families (v2 EC-02 shared slip). zh_TW, zh_CN and the repo excerpt are one witness. No Ming reading of this answer is in the repo (TC-01: 0 hits in W1 transcriptions). Majority or frequency is not evidence here.
 
@@ -107,7 +107,7 @@ Evidence gaps: No print or image witness read. W1 frame for this answer is an es
 
 ### TXV-03: 天空: hour-placed star (全書) vs year-placed star (T1/iztro/runtime Thiên Không)
 
-Existing IDs: SA-21, HW3-B-09, HW3-B-02, TC-05, X-02, CP-B4, W3-S1, T08, PROFILE_COMPATIBILITY knobs 9-10. Tier P1. State **HUMAN_REVIEW_PENDING** (also OWNER_DECISION_PENDING, ENGINEERING_PENDING).
+Existing IDs: SA-21, HW3-B-09, HW3-B-02, TC-05, X-02, CP-B4, W3-S1, T08, PROFILE_COMPATIBILITY knobs 9-10. Tier P1. State **HUMAN_REVIEW_PENDING**, decision owner DOMAIN_REVIEWER (also OWNER_DECISION_PENDING, ENGINEERING_PENDING; other owners: ENGINEERING, OWNER).
 
 - **Can change interpretation:** YES. Which charts receive a 天空-keyed reading depends on which star the name denotes (SA-21 userVisibleImpact).
 - **Can change rule identity:** YES. Operand identity: a 全書 clause naming 天空 binds to runtime Địa Không under the hour reading and to runtime Thiên Không under the year reading. combo_63 uses Thiên Không and does not count Địa Không; combo_23 and combo_57 use Địa Không (SA-21 formulaReachable).
@@ -157,7 +157,7 @@ Evidence gaps: HW3-B-02 not read by a human. 空亡 identity per clause undefine
 
 ### TXV-09: 丙丁 pair of the 魁鉞 placement verse: 狗 (戌, WS2) vs 鷄 (酉, Ming AI)
 
-Existing IDs: HW31-B-01, HW3-B-01 (d), X-07, CP-B3, PROFILE_COMPATIBILITY knob 4, T10, v2 rows SEM:$.stars[4].placement[0] and PRF:$.knobs[3]. Tier P1. State **HUMAN_REVIEW_PENDING**.
+Existing IDs: HW31-B-01, HW3-B-01 (d), X-07, CP-B3, PROFILE_COMPATIBILITY knob 4, T10, v2 rows SEM:$.stars[4].placement[0] and PRF:$.knobs[3]. Tier P1. State **HUMAN_REVIEW_PENDING**, decision owner DOMAIN_REVIEWER.
 
 - **Can change interpretation:** YES. Any 全書-profile reading involving 天鉞 for 丙/丁 years moves between 戌 and 酉.
 - **Can change rule identity:** YES. Placement of one star for two of ten stems. Under WS2 as printed the 丙丁 魁鉞 flank at 戌 cannot occur; under 酉 it can (X-07).
@@ -201,7 +201,7 @@ Evidence gaps: W1 AI-read. Only one Qing witness of the verse in the repo.
 
 ### TXV-11: 右弼 verse end point: 正月 (WS2 L46) vs 生月 (Ming AI)
 
-Existing IDs: HW31-B-02 (輔弼), T10, PROFILE_COMPATIBILITY knob 2. Tier P1. State **HUMAN_REVIEW_PENDING**.
+Existing IDs: HW31-B-02 (輔弼), T10, PROFILE_COMPATIBILITY knob 2. Tier P1. State **HUMAN_REVIEW_PENDING**, decision owner DOMAIN_REVIEWER.
 
 - **Can change interpretation:** NO. No reading depends on the wording itself.
 - **Can change rule identity:** YES (literal reading). Read literally, counting back to 正月 fixes 右弼 at one palace for every birth month; 生月 gives the month rule that the runtime uses. The Qing prose in the same family (WS2 L48) counts by birth month, so family A is internally inconsistent.
@@ -241,19 +241,20 @@ Answer format: character read Options: 生 / 正 / other / illegible.
 
 Evidence gaps: W1 AI-read.
 
-### TXV-12: 丙戊 (stem pair) vs 丙戌 (one sexagenary year) in the 破軍 子午 note (combo_40) and the 天同 午 verse (combo_41)
+### TXV-12: 丙戊 (stem pair) vs 丙戌 (one sexagenary year) in the 破軍 子午 note (combo_40) and the 天同 午 verse (combo_41); co-variant 丁巳/丁[己/巳] in the 破軍 note
 
-Existing IDs: HW-05 (丙戊/丙戌), HW3-A-04, HIGH_IMPACT_CONFLICTS.md §4 fact 2, PS-A-31, PS-A-33, CIS-A-02. Tier P1. State **HUMAN_REVIEW_PENDING**.
+Existing IDs: HW-05 (丙戊/丙戌), HW3-A-04, HIGH_IMPACT_CONFLICTS.md §4 fact 2, PS-A-31, PS-A-33, CIS-A-02. Tier P1. State **HUMAN_REVIEW_PENDING**, decision owner DOMAIN_REVIEWER.
 
 - **Can change interpretation:** YES. Who the note applies to: births in 丙 or 戊 years (two stems, 12 years in 60) vs births in the single 丙戌 year (1 in 60).
 - **Can change rule identity:** YES. Predicate condition on year stem vs year stem-branch. PS-A-33 already takes Bính/Mậu as entailed by Kình at 午; CIS-A-02 records 丙戊 adverse while citing WS3:530, which reads 丙戌.
-- **Differing characters:** qing: 戌; ming: 戊
+- **Differing characters:** qing: 戌; ming: 戊; coVariantSameLocus: Qing 巳 vs Ming [己/巳] after 丁 in the 破軍 note (WS3 L530 / IZ3 L460 vs E:119)
 
 | Witness | Source / edition | Family | Locator | Reads | Layer |
 | --- | --- | --- | --- | --- | --- |
-| WS3-530 | zh.wikisource 卷三 oldid 2268626 | Qing family A (zh.wikisource stored wikitext) | WS3 L530 (破軍 子午 note) | 丙戌 | stored wikitext; not committed |
-| IZ3-460 | docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt | Qing family B (iztro 2f00e2ab, zh_TW-derived repo copy) | IZ3 L460 | 丙戌 | repo extraction of iztro zh_TW |
-| W1-E-119 | docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt | Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked | E:119 (冊2 frame 57 L) | 丙戊 | AI transcription |
+| WS3-530 | zh.wikisource 卷三 oldid 2268626 | Qing family A (zh.wikisource stored wikitext) | WS3 L530 (破軍 子午 note) | 丙戌; 丁巳 | stored wikitext; not committed — The same note also reads 丁 + 巳 (stem + branch), not the stem pair 丁己. |
+| IZ3-460 | docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt | Qing family B (iztro 2f00e2ab, zh_TW-derived repo copy) | IZ3 L460 | 丙戌; 丁巳 | repo extraction of iztro zh_TW |
+| W1-E-119 | docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt | Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked | E:119 (冊2 frame 57 L) | 丙戊; 丁[己/巳] | AI transcription; uncertainty mark on the glyph after 丁 |
+| JUMEN-NOTE | separate 巨門 子午 note (combo_15; not the same locus) | Qing family A (zh.wikisource stored wikitext), Qing family B (iztro 2f00e2ab, zh_TW-derived repo copy), Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked | WS3 L495 / IZ3 L427 / E:77 | 丁己 (Qing); 丁[己/巳] (Ming AI) | context — The only locus read where the Qing text writes 丁 + 己 as a stem pair next to 丙戊. |
 | WS3-358 | zh.wikisource 卷三 oldid 2268626 | Qing family A (zh.wikisource stored wikitext) | WS3 L358 (天同 午 verse) | 丙戌 | stored wikitext; not committed |
 | IZ3-303 | docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt | Qing family B (iztro 2f00e2ab, zh_TW-derived repo copy) | IZ3 L303 | 丙戌 | repo extraction of iztro zh_TW |
 | W1-D-88 | docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt | Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked | D:88 (冊2 frame 48 R) | 丙戊 | AI transcription |
@@ -264,8 +265,8 @@ Existing IDs: HW-05 (丙戊/丙戌), HW3-A-04, HIGH_IMPACT_CONFLICTS.md §4 fact
 
 **Classification options** (none selected):
 
-- `TEXTUAL_CORRUPTION`. For: 戊 and 戌 are a common graphic confusion. The notes grade by stem lists (甲癸, 丁己, 丙戊), a parallel stem-pair form (CIS-A-02; W1 J has many 丙戊 stem pairs, e.g. J:47, J:57). For the 午 pattern, Kình is at 午 only in 丙 or 戊 years (HIGH_IMPACT_CONFLICTS §4 fact 2). Against: Both Qing families read 戌 at both loci; structural arithmetic must not be used to correct a reading (reviewer rules).
-- `DIFFERENT_HISTORICAL_EDITION`. For: The Qing text may intend a single year. Against: A single-year condition breaks the stem-list parallel (inference).
+- `TEXTUAL_CORRUPTION`. For: 戊 and 戌 are a common graphic confusion. In the separate 巨門 子午 note (WS3 L495 / IZ3 L427 / E:77) the Qing grades by a stem list (辛癸, 丁己, 丙戊); stem-pair 丙戊 also recurs in W1 J (e.g. J:47, J:57). This parallel applies to the 巨門 note only. For the 午 pattern, Kình is at 午 only in 丙 or 戊 years (HIGH_IMPACT_CONFLICTS §4 fact 2). Against: Both Qing families read 戌 at both loci; structural arithmetic must not be used to correct a reading (reviewer rules). The 破軍 note itself reads 丁巳 (stem + branch) in both Qing families, so in the Qing it is not a stem list there. That fits a deliberate stem-branch reading (DIFFERENT_HISTORICAL_EDITION) or a paired 己/巳 + 戊/戌 slip equally; it does not favour either.
+- `DIFFERENT_HISTORICAL_EDITION`. For: The Qing text may intend single stem-branch years: the same 破軍 note reads 丁巳 next to 丙戌 in both Qing families. Against: The Ming (AI) reads 丙戊 and 丁[己/巳] at the same locus; the uncertainty mark leaves the 丁 glyph open.
 - `AI_READING_UNCERTAINTY`. For: C:109 carries an explicit [戊/戌] mark. Against: D:88 and E:119 carry none.
 
 **Affected.**
@@ -277,20 +278,21 @@ Existing IDs: HW-05 (丙戊/丙戌), HW3-A-04, HIGH_IMPACT_CONFLICTS.md §4 fact
 - tests: none identified
 - counts: combos = 2 (catalog combination IDs); specs = 3 (PS/CIS spec IDs citing the loci); knowledgeRecords = 0 (records whose range covers IZ3 L303 or L460 (recs.py))
 
-**Reviewer question.** In W1 冊2 frame 57 L (破軍 子午 note), 冊2 frame 48 R (天同 午 verse) and 冊1 frame 56 L col 5, is the second stem character 戊 or 戌?
+**Reviewer question.** In W1 冊2 frame 57 L (破軍 子午 note), 冊2 frame 48 R (天同 午 verse) and 冊1 frame 56 L col 5, is the character after 丙 戊 or 戌? In 冊2 frame 57 L, is the character after 丁 己 or 巳?
 
-Answer format: one character per locus, with frame and column Options: 戊 / 戌 / other / illegible.
+Answer format: one character per locus and per question, with frame and column Options: after 丙: 戊 / after 丙: 戌 / after 丁 (f57 L): 己 / after 丁 (f57 L): 巳 / other / illegible.
 
 | Answer | Consequence |
 | --- | --- |
-| 戊 at all loci | Specs may state the stem pair with a Ming witness; the Qing 丙戌 is recorded as a Qing-family variant; CIS-A-02 citation of WS3:530 needs a variant note. |
+| 戊 at all loci (and 己 after 丁 at f57 L) | Specs may state stem pairs with a Ming witness; the Qing 丙戌 and 丁巳 are recorded as Qing-family variants; CIS-A-02 citation of WS3:530 needs a variant note. |
+| 戊 after 丙 but 巳 after 丁 at f57 L | The Ming note mixes a stem pair and a stem-branch year; the note cannot be read as a uniform stem list in either edition. |
 | 戌 at any locus | The Ming print agrees with the Qing at that locus; a single-year condition must be considered; PS-A-33 entailment argument stays structural only. |
 
 Evidence gaps: W1 AI-read. Runtime encoding not re-checked here.
 
 ### TXV-14: 天同 午 verse: 貪 (Qing) vs [貪/會] (Ming AI, uncertain) as the second named star
 
-Existing IDs: HW3-A-04 (D:88 貪 or 會). Tier P1. State **HUMAN_REVIEW_PENDING**.
+Existing IDs: HW3-A-04 (D:88 貪 or 會). Tier P1. State **HUMAN_REVIEW_PENDING**, decision owner DOMAIN_REVIEWER.
 
 - **Can change interpretation:** YES. Whether Tham Lang is part of the condition.
 - **Can change rule identity:** YES. Operand set of PS-A-33-type specs (Đồng + Tham + Kình vs Đồng meeting Kình/Đà). Note: Đồng and Tham never share a palace (PS-A-33 note), so the relation is already open.
@@ -331,7 +333,7 @@ Evidence gaps: W1 AI-read.
 
 ### TXV-15: 巨門 子午 (石中隱玉) stem note: 主困 (Ming AI) vs 主男 (Qing) for 丙戊 births (combo_15)
 
-Existing IDs: HW-05 (主困/主男), SA-22 (context), SA-16 (context), CIS-A-05, PS-A-12. Tier P1. State **HUMAN_REVIEW_PENDING**.
+Existing IDs: HW-05 (主困/主男), SA-22 (context), SA-16 (context), CIS-A-05, PS-A-12. Tier P1. State **HUMAN_REVIEW_PENDING**, decision owner DOMAIN_REVIEWER.
 
 - **Can change interpretation:** YES. The outcome stated for 丙戊 births: hardship (困) vs a male-line/son outcome (男). The grade attached to two stems changes.
 - **Can change rule identity:** CONDITIONAL. Only if a stem-graded variant of combo_15 is specified (WS3:495 grades by year stem; FORMATION_FORMULA_DISCREPANCIES.md:121).
@@ -375,7 +377,7 @@ Evidence gaps: W1 AI-read.
 
 ### TXV-16: 巨火 verse (combo_27): 陀 (Qing) vs 防[?] (Ming AI), and 曜 vs 限
 
-Existing IDs: HW3-A-08, HW-05 (巨火 verse). Tier P1. State **HUMAN_REVIEW_PENDING**.
+Existing IDs: HW3-A-08, HW-05 (巨火 verse). Tier P1. State **HUMAN_REVIEW_PENDING**, decision owner DOMAIN_REVIEWER.
 
 - **Can change interpretation:** YES. 惡曜 (malefic stars) vs 惡限 (a malefic period) changes what the condition is about.
 - **Can change rule identity:** YES. Whether Đà La is a required operand: the formulaV1 Đà requirement rests on Qing 卷三 and T1 only if the Ming reads 防 (HW3-A-08).
@@ -414,7 +416,7 @@ Evidence gaps: W1 AI-read.
 
 ### TXV-17: 左右同宮 note (combo_36): birth month for 丑, 十[?] (Ming AI) vs none/四 (Qing); name 緋 vs 羅
 
-Existing IDs: HW3-B-05, HW-05 (披緋/披羅), combo_36. Tier P1. State **HUMAN_REVIEW_PENDING**.
+Existing IDs: HW3-B-05, HW-05 (披緋/披羅), combo_36. Tier P1. State **HUMAN_REVIEW_PENDING**, decision owner DOMAIN_REVIEWER.
 
 - **Can change interpretation:** YES. The month list says which births qualify (緋/羅 alone changes only the formation name).
 - **Can change rule identity:** YES. Under the month rule (WS2 L46-48) Tả and Hữu share a palace only at 丑 (month 10) and 未 (month 4). If the Ming note reads 十月 for 丑, it states that condition; the Qing punctuation attaches 四月 to the following 卯亥 clause.
@@ -455,7 +457,7 @@ Evidence gaps: W1 AI-read.
 
 ### TXV-22: 譚星要論 first step: 命主 (Ming AI) vs 命宮 (Qing)
 
-Existing IDs: HW-07 (命主/命宮), INTERPRETATION_METHOD_COMPARISON.md:7, :30, :202, :251. Tier P1. State **HUMAN_REVIEW_PENDING**.
+Existing IDs: HW-07 (命主/命宮), INTERPRETATION_METHOD_COMPARISON.md:7, :30, :202, :251. Tier P1. State **HUMAN_REVIEW_PENDING**, decision owner DOMAIN_REVIEWER.
 
 - **Can change interpretation:** YES. The first object of reading is the Mệnh chủ star (Ming) or the Mệnh palace (Qing).
 - **Can change rule identity:** NO. No runtime or spec encodes the reading order (INTERPRETATION_METHOD_COMPARISON; not re-checked).
@@ -494,7 +496,7 @@ Evidence gaps: W1 AI-read.
 
 ### TXV-23: 骨髓賦 opening: 次看惡星 (Ming AI) vs 次看眾星 (Qing)
 
-Existing IDs: HW-07 (惡星/眾星), INTERPRETATION_METHOD_COMPARISON.md:7, :200, :210. Tier P1. State **HUMAN_REVIEW_PENDING**.
+Existing IDs: HW-07 (惡星/眾星), INTERPRETATION_METHOD_COMPARISON.md:7, :200, :210. Tier P1. State **HUMAN_REVIEW_PENDING**, decision owner DOMAIN_REVIEWER.
 
 - **Can change interpretation:** YES. After the formation, read the malefic stars (Ming) or all stars (Qing).
 - **Can change rule identity:** NO. Reading-order guidance only.
@@ -533,7 +535,7 @@ Evidence gaps: W1 AI-read.
 
 ### TXV-24: 卷五 female-chart clauses: 為吉/為凶, 不佳/則佳, 七宮/七殺
 
-Existing IDs: HW-07 (女命 clauses), INTERPRETATION_METHOD_COMPARISON.md:37-38, :251. Tier P1. State **HUMAN_REVIEW_PENDING**.
+Existing IDs: HW-07 (女命 clauses), INTERPRETATION_METHOD_COMPARISON.md:37-38, :251. Tier P1. State **HUMAN_REVIEW_PENDING**, decision owner DOMAIN_REVIEWER.
 
 - **Can change interpretation:** YES. Opposite verdicts on two clauses (Ming AI vs Qing), and a palace count vs a star in the last clause.
 - **Can change rule identity:** CONDITIONAL. Only if a female-chart reading rule is specified from this passage; none is today.
@@ -572,7 +574,7 @@ Evidence gaps: W1 AI-read.
 
 ### TXV-25: 火星 start for 亥卯未 years: 酉 (全書 Ming AI and Qing; runtime) vs 寅 (T1 text layer)
 
-Existing IDs: HW3-B-04, HW-09 (T1 p.11), PROFILE_COMPATIBILITY knob 7. Tier P1. State **HUMAN_REVIEW_PENDING**.
+Existing IDs: HW3-B-04, HW-09 (T1 p.11), PROFILE_COMPATIBILITY knob 7. Tier P1. State **HUMAN_REVIEW_PENDING**, decision owner DOMAIN_REVIEWER.
 
 - **Can change interpretation:** YES. Hỏa Tinh position for a quarter of birth years under the T1 profile.
 - **Can change rule identity:** YES. Placement rule; affects every 火-keyed formation and 四殺 test under a T1 profile (knob 7/8).
@@ -613,7 +615,7 @@ Evidence gaps: T1 page image unchecked.
 
 ### TXV-30: combo_30 retained Sprint 9C span: garbled 同宮 … 同宮 (span) vs a likely 同宮 … 對宮 reading
 
-Existing IDs: HW3-A-12, HW31-B-04, SA-20, T01. Tier P1. State **HUMAN_REVIEW_PENDING** (also OWNER_DECISION_PENDING, RIGHTS_PENDING).
+Existing IDs: HW3-A-12, HW31-B-04, SA-20, T01. Tier P1. State **HUMAN_REVIEW_PENDING**, decision owner DOMAIN_REVIEWER (also OWNER_DECISION_PENDING, RIGHTS_PENDING; other owners: OWNER).
 
 - **Can change interpretation:** YES. What the modern profile intended by the 巨門 condition.
 - **Can change rule identity:** YES. As encoded the default is unsatisfiable (0/144 cells); under the same-or-opposite-palace reading one cell is reachable (Sun only) (T01).
@@ -652,7 +654,7 @@ Evidence gaps: Live page not byte-verified.
 
 ### TXV-02: 地空 (W2, iztro) vs 天空 (WS2) inside the 卷二 entry on the hour-placed 空 star
 
-Existing IDs: TC-04, HQ-B2-04, v2 REVISION_EVIDENCE.json:327-334 (地>天 ×4). Tier P1. State **OWNER_DECISION_PENDING** (also HUMAN_REVIEW_PENDING).
+Existing IDs: TC-04, HQ-B2-04, v2 REVISION_EVIDENCE.json:327-334 (地>天 ×4). Tier P1. State **OWNER_DECISION_PENDING**, decision owner OWNER (also HUMAN_REVIEW_PENDING; other owners: DOMAIN_REVIEWER).
 
 - **Can change interpretation:** NO. Both names refer to the one hour-placed star in this entry (TC-04; X-02; T08). The sense of the clauses does not change.
 - **Can change rule identity:** CONDITIONAL. Only under a name-based mapping. Read by the family-A name 天空, these clauses would bind to the runtime Thiên Không (Thái Tuế + 1), which is a different star; W2 地空 happens to match the runtime Địa Không. Mapping by identity ID (TXV-03) removes the hazard.
@@ -695,7 +697,7 @@ Evidence gaps: No Ming witness for this entry. WS2 L1199-1213 exists only in scr
 
 ### TXV-10: 辛 pair order in the 魁鉞 verse: 虎馬 (WS2) vs 馬虎 (Ming AI)
 
-Existing IDs: HW31-B-01 (辛 order), PROFILE_COMPATIBILITY knob 5, T10, v2 row PRF:$.knobs[4]. Tier P1. State **HUMAN_REVIEW_PENDING**.
+Existing IDs: HW31-B-01 (辛 order), PROFILE_COMPATIBILITY knob 5, T10, v2 row PRF:$.knobs[4]. Tier P1. State **HUMAN_REVIEW_PENDING**, decision owner DOMAIN_REVIEWER.
 
 - **Can change interpretation:** CONDITIONAL. Only where a reading distinguishes 魁 from 鉞 (e.g. WS1:396).
 - **Can change rule identity:** CONDITIONAL. If each pair lists 魁 first (as 甲 牛羊 = 魁丑 鉞未), Ming 馬虎 gives 辛 魁午 鉞寅 (= runtime) and WS2 虎馬 the reverse. The verse does not state the order convention (T10 structuralDeductions).
@@ -737,7 +739,7 @@ Evidence gaps: Order convention not stated in any witness read.
 
 ### TXV-13: 帶劍 vs 帶箭 in the 馬頭 formation name (combo_41)
 
-Existing IDs: HW-05 (帶劍/帶箭), HW3-A-04, HQ-10, T03, HIGH_IMPACT_CONFLICTS.md §4. Tier P1. State **HUMAN_REVIEW_PENDING** (also OWNER_DECISION_PENDING).
+Existing IDs: HW-05 (帶劍/帶箭), HW3-A-04, HQ-10, T03, HIGH_IMPACT_CONFLICTS.md §4. Tier P1. State **HUMAN_REVIEW_PENDING**, decision owner DOMAIN_REVIEWER (also OWNER_DECISION_PENDING; other owners: OWNER).
 
 - **Can change interpretation:** CONDITIONAL. The two characters are homophones in Mandarin (jiàn), so the character alone does not decide sense. What matters is whether the loci name one formation or two: the Ming print uses the name for a non-午 pattern (C:39), an adverse 午 pattern (G:79) and favourable 午 patterns (C:108, D:88).
 - **Can change rule identity:** CONDITIONAL. Formation identity (one catalog entry or two). formulaV1 already keeps 擎羊入廟 separate (PS-A-32); PS-A-33 is a separately named PARTIAL spec.
@@ -786,7 +788,7 @@ Evidence gaps: All Ming loci AI-read.
 
 ### TXV-27: 火鈴夾命 note: 寅申 (Qing) vs 寅宮 (Ming AI) in the worked example
 
-Existing IDs: TC-15 (part), v2 row SEM:$.stars[10].relations[0]. Tier P1. State **HUMAN_REVIEW_PENDING**.
+Existing IDs: TC-15 (part), v2 row SEM:$.stars[10].relations[0]. Tier P1. State **HUMAN_REVIEW_PENDING**, decision owner DOMAIN_REVIEWER.
 
 - **Can change interpretation:** CONDITIONAL. Whether the example covers only Mệnh at 寅 or also its mirror 申; the stated 火/鈴 branches fit 寅 only.
 - **Can change rule identity:** CONDITIONAL. Only if the example is used to define the scope of the flank; the flank itself is defined by adjacency, not by this example.
@@ -827,7 +829,7 @@ Evidence gaps: W1 AI-read.
 
 ### TXV-08: 日上 (W2 L51, iztro) vs 月上 (WS2 L199): starting point for the hour count in the 鐵蛇關 child-danger method
 
-Existing IDs: v2 supporting-scratch/README.md:141 ("Textual difference"), v2 REVISION_EVIDENCE.json:308-311, :334 (日>月 called an alignment artefact), TC notConflicts[0]. Tier P1. State **HUMAN_REVIEW_PENDING**.
+Existing IDs: v2 supporting-scratch/README.md:141 ("Textual difference"), v2 REVISION_EVIDENCE.json:308-311, :334 (日>月 called an alignment artefact), TC notConflicts[0]. Tier P1. State **HUMAN_REVIEW_PENDING**, decision owner DOMAIN_REVIEWER.
 
 **Record correction.** TC notConflicts carried v2's label "alignment artefact" without re-examination. Re-read here: it is a real one-character substitution between families. The v2 context string (REVISION_EVIDENCE.json:311) already shows it. Both iztro pages read 日; family A reads 月. The adjacent 夫>三 pair is confirmed as a heading difference (W2 L576 iztro heading vs WS2 L1345 section heading), not a body variant.
 
@@ -870,7 +872,7 @@ Evidence gaps: No Ming transcription of frame 81 R. WS2 L199 exists only in scra
 
 ### TXV-06: 凋 vs 雕 (卷三, pine-and-cypress image)
 
-Existing IDs: TC-07, HQ-B2-03(a). Tier P1. State **HUMAN_REVIEW_PENDING**.
+Existing IDs: TC-07, HQ-B2-03(a). Tier P1. State **HUMAN_REVIEW_PENDING**, decision owner DOMAIN_REVIEWER.
 
 - **Can change interpretation:** CONDITIONAL. 凋 "wither" vs 雕 "carve" changes the sense of that sentence in the zh_TW copy. No record, claim or Wave 3/3.1 file cites the line, so no B3 interpretation changes today; it would if IZ3 L541 were quoted.
 - **Can change rule identity:** NO. No rule uses the sentence.
@@ -909,7 +911,7 @@ Evidence gaps: W1 AI-read.
 
 ### TXV-29: 吉 (Ming AI) vs 言 (WS1 L858) in the gloss on the 君子 condition
 
-Existing IDs: TC-12, HQ-B-01 (context). Tier P1. State **HUMAN_REVIEW_PENDING**.
+Existing IDs: TC-12, HQ-B-01 (context). Tier P1. State **HUMAN_REVIEW_PENDING**, decision owner DOMAIN_REVIEWER.
 
 - **Can change interpretation:** CONDITIONAL. With 吉 the gloss combines sha stars with auspicious stars in the condition, which is context for TXV-01; with 言 it does not.
 - **Can change rule identity:** NO. No rule cites the gloss.
@@ -948,7 +950,7 @@ Evidence gaps: W1 AI-read.
 
 ### TXV-05: 迭 vs 叠 in the 羊陀 doubling term (and the Wave 3 label 疊並)
 
-Existing IDs: TC-03, HQ-B2-03, v2 X1 / HV-05 (DISPUTED_PAIR), v2 row WS3:546 HUMAN_REVIEW_REQUIRED, TI-13, NT-09. Tier P2. State **HUMAN_REVIEW_PENDING** (also OWNER_DECISION_PENDING).
+Existing IDs: TC-03, HQ-B2-03, v2 X1 / HV-05 (DISPUTED_PAIR), v2 row WS3:546 HUMAN_REVIEW_REQUIRED, TI-13, NT-09. Tier P2. State **HUMAN_REVIEW_PENDING**, decision owner DOMAIN_REVIEWER (also OWNER_DECISION_PENDING; other owners: OWNER).
 
 - **Can change interpretation:** NO. The text defines the term in its own words (IZ3 L155 / WS3 L124), so the defined conditions do not depend on the character. Quotation fidelity and research labels do.
 - **Can change rule identity:** NO. No runtime 流羊/流陀 doubling logic (TC-03 runtime grep).
@@ -996,7 +998,7 @@ Evidence gaps: Converter tool and direction not confirmed. W1 AI-read.
 
 ### TXV-07: 兇 vs 凶 (general, and the de-ngo-hung-do span)
 
-Existing IDs: TC-02, HQ-B2-02, v3 REPIN_MAP de-ngo-hung-do (REPIN_SCRIPT_VARIANT x17). Tier P2. State **OWNER_DECISION_PENDING** (also ENGINEERING_PENDING).
+Existing IDs: TC-02, HQ-B2-02, v3 REPIN_MAP de-ngo-hung-do (REPIN_SCRIPT_VARIANT x17). Tier P2. State **OWNER_DECISION_PENDING**, decision owner OWNER (also ENGINEERING_PENDING; other owners: ENGINEERING).
 
 - **Can change interpretation:** NO. The two forms name the same word in these phrases.
 - **Can change rule identity:** NO. Not a runtime rule. It is a test-gate hazard: backend/src/knowledge/sprint9cBaseline.js:50 keys obligation aphorism_only on the literal 兇-form phrase and :90-91 matches by substring; sprint9cObligationIds is called only from backend/test/sprint9cDiscovery.test.mjs.
@@ -1036,7 +1038,7 @@ Evidence gaps: W1-G AI-read.
 
 ### TXV-04: 向 (WS2 L88) vs 回 (W1 K:61) in the 天空 placement verse
 
-Existing IDs: TC-13, HW3-B-02 (c5 direction word), v2 row SEM:$.stars[13].placement[1]. Tier P3. State **RESEARCH_PREPARED** (also HUMAN_REVIEW_PENDING).
+Existing IDs: TC-13, HW3-B-02 (c5 direction word), v2 row SEM:$.stars[13].placement[1]. Tier P3. State **RESEARCH_PREPARED**, decision owner none (also HUMAN_REVIEW_PENDING; other owners: DOMAIN_REVIEWER).
 
 - **Can change interpretation:** NO. Both give the same counting direction (T08).
 - **Can change rule identity:** NO. Direction is carried by 逆 in both.
@@ -1073,7 +1075,7 @@ Evidence gaps: W1 AI-read.
 
 ### TXV-18: 雙祿 formation name: 重返 (Qing) vs 重逢 (Ming AI)
 
-Existing IDs: HW-05 (雙祿重逢/重返), v2 row SEM:$.stars[6].relations[3], PS-A-14 note. Tier P3. State **RESEARCH_PREPARED**.
+Existing IDs: HW-05 (雙祿重逢/重返), v2 row SEM:$.stars[6].relations[3], PS-A-14 note. Tier P3. State **RESEARCH_PREPARED**, decision owner none.
 
 - **Can change interpretation:** NO. PS-A-14 note: 雙祿重逢 (E:184) names no palace; palace-stating witnesses define the formation.
 - **Can change rule identity:** NO. Neither form alters an operand, branch, stem or relation.
@@ -1111,7 +1113,7 @@ Evidence gaps: W1 AI-read.
 
 ### TXV-19: 貪武 line of the 骨髓賦: 威鎮 (Qing) vs 威壓 (Ming AI)
 
-Existing IDs: HW-05 (威壓/威鎮). Tier P3. State **RESEARCH_PREPARED**.
+Existing IDs: HW-05 (威壓/威鎮). Tier P3. State **RESEARCH_PREPARED**, decision owner none.
 
 - **Can change interpretation:** NO. Synonymous verbs; no condition change.
 - **Can change rule identity:** NO. Neither form alters an operand, branch, stem or relation.
@@ -1148,7 +1150,7 @@ Evidence gaps: W1 AI-read.
 
 ### TXV-20: combo_37 line of the 骨髓賦: 允矣 (Qing) vs [允/尤]美 (Ming AI)
 
-Existing IDs: HW-05 (美/矣). Tier P3. State **RESEARCH_PREPARED**.
+Existing IDs: HW-05 (美/矣). Tier P3. State **RESEARCH_PREPARED**, decision owner none.
 
 - **Can change interpretation:** NO. Particle vs adjective; no condition change. The Ming 允/尤 is itself uncertain (F:187).
 - **Can change rule identity:** NO. Neither form alters an operand, branch, stem or relation.
@@ -1185,7 +1187,7 @@ Evidence gaps: W1 AI-read.
 
 ### TXV-21: 天機 巳/酉 line: 宮 after 酉 present (Ming AI) or absent (Qing)
 
-Existing IDs: HW-05 (天機 巳/酉 宮). Tier P3. State **RESEARCH_PREPARED**.
+Existing IDs: HW-05 (天機 巳/酉 宮). Tier P3. State **RESEARCH_PREPARED**, decision owner none.
 
 - **Can change interpretation:** NO. Same branches either way.
 - **Can change rule identity:** NO. Neither form alters an operand, branch, stem or relation.
@@ -1223,7 +1225,7 @@ Evidence gaps: W1 AI-read.
 
 ### TXV-26: Ming/Qing placement-verse differences with no rule effect (typos, AI uncertainty marks, rhyme word)
 
-Existing IDs: TC-15 (part), v2 SUPPORTING_SCRATCH_ROWS crossEditionRepoWitness MATERIAL rows (see subItems). Tier P3. State **RESEARCH_PREPARED**.
+Existing IDs: TC-15 (part), v2 SUPPORTING_SCRATCH_ROWS crossEditionRepoWitness MATERIAL rows (see subItems). Tier P3. State **RESEARCH_PREPARED**, decision owner none.
 
 - **Can change interpretation:** NO. Each pair leaves branch, stem and star unchanged, or the Ming side is an explicit AI uncertainty mark that agrees with the Qing value in one of its alternatives.
 - **Can change rule identity:** NO. See per item.
@@ -1275,7 +1277,7 @@ Evidence gaps: W1 AI-read.
 
 ### TXV-28: Single-family slips with no competing sense (EVIDENCE_AVAILABLE in TC)
 
-Existing IDs: TC-06, TC-08, TC-09, TC-10, TC-11, TC-14, v1 SC-02, Wave 3 HIGH_IMPACT_CONFLICTS.md:43 (IZ3:338). Tier P3. State **RESEARCH_PREPARED**.
+Existing IDs: TC-06, TC-08, TC-09, TC-10, TC-11, TC-14, v1 SC-02, Wave 3 HIGH_IMPACT_CONFLICTS.md:43 (IZ3:338). Tier P3. State **RESEARCH_PREPARED**, decision owner none.
 
 - **Can change interpretation:** NO. The slip form gives no sense in context; quoting the slip copy without a note would mislead a reader (TC-06 quote in MAJOR_STAR_COMPARISON_MATRIX:215).
 - **Can change rule identity:** NO. No rule uses the slip forms.

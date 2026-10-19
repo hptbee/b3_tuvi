@@ -1,4 +1,4 @@
-# Rights policy: quotation handling decisions (R1)
+# Rights policy: quotation handling decisions (worker R1)
 
 Worker R1 of `human-review-preparation-v1`. This directory prepares **owner decisions** on how to handle the 1,982 T1/V1/H1 quotation occurrences.
 
@@ -100,7 +100,7 @@ mutation run (mirror tree under <scratch>/r1/mut; repo untouched)               
 
 | sha256 | File |
 | --- | --- |
-| `8f52fcd5de53973bd4797e816bb668f03ca53dbffa7a52556a49c1226d1e1620` | `r1/build.mjs` |
+| `dc45dd670edb337968537299553cf175232ab44e04eb9ceb7c8f0ea6af936614` | `r1/build.mjs` |
 
 **Inputs.** Hashes are sha256 of the LF content. `counts.mjs` fails on drift of the two pinned research inputs and pins no CI tooling.
 
@@ -120,13 +120,17 @@ mutation run (mirror tree under <scratch>/r1/mut; repo untouched)               
 | `b00fcb4bd611c6d492c773cf9bfbf0d6d08e08efd326ff4579d8d41b51e2a0fa` | `docs/knowledge/research/source-reproducibility-v3/quotation-rights/README.md` | read only |
 | `15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671` | `docs/knowledge/sources.json` | read only |
 | `993d67202dbab3f2d8f2b3efadf727fb7c641fea567787ef5819e381c1f1007c` | `docs/engineering/CITATION_REMEDIATION_PLAN.md` | read only (background) |
+| `71ae50394f57c41cbe774df2402b3d55b545f95e53ac56c486684e31d17df8c7` | `docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md` (L25 OD-1, L26 OD-2) | read only (Lead review fix) |
+| `0aad81e68ba4212c099788613894618ec164388c540a2d61dc5f03b5ae9d6780` | `human-review-preparation-v1/repin-human-review/` file holding `ownerDecision` OD-1 (as read; owned by R4) | read only (Lead review fix) |
 
 The `REMEDIATION_MATRIX.json` hash differs from the one in C1's own receipt (`dd10ac4b…`). The difference is recorded here and was not investigated, because this packet only reads the committed file. The `counts` block and all row-level recounts agree with C1's published totals.
+
+**Lead review fixes applied** (V3-02, V3-03, V3-07, V3-09): RP-02 carries aliases citation-readiness-v1 R-1 and v3 OD-2; RP-04 cross-references v3 OD-1 as its re-pin instance, to be decided consistently; the role HUMAN_REVIEWER is renamed DOMAIN_REVIEWER; C1 rule labels are written `C1-R1`, `C1-R6`, and so on (counts.mjs tests `necessity` instead of the raw rule value for C1-R1). The builder was re-run and `counts.mjs` re-run: exit 0, problems [].
 
 **Outputs** (sha256 of LF content; this README is not self-hashed):
 
 | sha256 | File |
 | --- | --- |
-| `c31c018250922af6d1876e8b2327a56b2bd78fdc778759c30288d448df7dda7d` | `RIGHTS_POLICY_OPTIONS.json` |
-| `0041405f5a42a6ab5be3949a02819698ed96222d96dd07c35d5875912a756d1c` | `RIGHTS_POLICY.md` |
-| `72893f197396e280d1293b975962af06cbfbfd98715051f92a1b773b38b8f6e6` | `counts.mjs` |
+| `f51190bcb2f0815d84cd7b1339ff4ee097fc7591e2267a4be2a44006d5cc0a1f` | `RIGHTS_POLICY_OPTIONS.json` |
+| `25df679f77e36e82c2cdf8b61c4a2b3e4fb25878755205092d63be5c4063035f` | `RIGHTS_POLICY.md` |
+| `60447383cded31311d1e320278616caf83e764b39a484216f15bbee46e23fe2d` | `counts.mjs` |

@@ -39,12 +39,14 @@ ok(V.length === 30, `30 variants (got ${V.length})`);
 V.forEach((v, i) => ok(v.id === `TXV-${String(i + 1).padStart(2, '0')}`, `id order at ${i} (${v.id})`));
 const req = ['id', 'mapsTo', 'title', 'tier', 'canChangeInterpretation', 'canChangeRuleIdentity', 'differingCharacters',
   'witnesses', 'independence', 'classificationOptions', 'affected', 'reviewerQuestion', 'consequences', 'state',
-  'secondaryStates', 'evidenceGaps', 'outcomeSelected', 'releaseAuthorized', 'b3ExposureNow'];
+  'secondaryStates', 'evidenceGaps', 'outcomeSelected', 'releaseAuthorized', 'b3ExposureNow', 'decisionOwner', 'secondaryDecisionOwners'];
+const ROLE = { HUMAN_REVIEW_PENDING: 'DOMAIN_REVIEWER', OWNER_DECISION_PENDING: 'OWNER', RESEARCH_PREPARED: 'none' };
 const CV = ['YES', 'CONDITIONAL', 'NO'];
 for (const v of V) {
   for (const k of req) ok(k in v, `${v.id}: field ${k}`);
   ok(STATES.includes(v.state), `${v.id}: state in vocabulary`);
   for (const s of v.secondaryStates) ok(STATES.includes(s), `${v.id}: secondary state ${s}`);
+  ok(ROLE[v.state] === v.decisionOwner, `${v.id}: decisionOwner ${v.decisionOwner} for ${v.state}`);
   ok(v.outcomeSelected === false, `${v.id}: outcomeSelected false`);
   ok(v.releaseAuthorized === 'NO', `${v.id}: releaseAuthorized NO`);
   const ci = v.canChangeInterpretation.value.split(' ')[0];
@@ -111,7 +113,10 @@ has(W1 + 'w1_gusui_G.txt', 79, '帶劍'); has(W1 + 'w1_gusui_G.txt', 210, '帶�
 has(W1 + 'w1_gusui_F.txt', 14, '次看惡星'); has(W1 + 'w1_gusui_F.txt', 158, '美登科'); has(W1 + 'w1_gusui_F.txt', 163, '威壓');
 has(W1 + 'w1_juan5a_I.txt', 9, '命主'); has(W1 + 'w1_juan5a_I.txt', 71, '七宮為陷');
 has('juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt', 303, '丙戌', '帶箭');
-has('juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt', 460, '丙戌', '主困');
+has('juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt', 460, '丙戌', '主困', '丁巳');
+has('juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt', 427, '丁己');
+has(W1 + 'w1_tongyuan_E.txt', 119, '丁[己/巳]'); has(W1 + 'w1_tongyuan_E.txt', 77, '丁[己/巳]');
+ok(createHash('sha256').update(lines(R('knowledge-first-batch-9/qa-ziwei-excerpt.txt'))[2], 'utf8').digest('hex').startsWith('1961cd786f1a4c99') && raw.includes('1961cd786f1a4c9967e5ae8ad819aaf4f3b2248636f1f4a443cdb54c33472da4'), 'qa-ziwei L3 line hash');
 has('juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt', 427, '主男');
 has('juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt', 439, '陀', '惡曜');
 has('juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt', 501, '披羅');
@@ -123,16 +128,48 @@ const QX = 'source-reproducibility-v3/qing-excerpts/excerpts/';
 has(QX + 'ws2-1963110.txt', 7, '至正月'); has(QX + 'ws2-1963110.txt', 9, '虎马', '猪狗');
 has(QX + 'ws2-1963110.txt', 19, '人酉戌'); has(QX + 'ws2-1963110.txt', 33, '逆向', '天空');
 has(QX + 'ws1-7913704.txt', 10, '更迭');
-const RT = (p) => lines(join(repo, p));
-ok(RT('backend/src/knowledge/sprint9cBaseline.js')[49].includes('兇') && RT('backend/src/knowledge/sprint9cBaseline.js')[49].includes('aphorism_only'), 'sprint9cBaseline.js:50');
-ok(RT('backend/src/engine/tuviRules.mjs')[163].includes('Địa Không'), 'tuviRules.mjs:164 Địa Không');
-ok(RT('backend/src/engine/tuviRules.mjs')[225].includes('Thiên Không'), 'tuviRules.mjs:226 Thiên Không');
-ok(RT('backend/src/engine/tuviRules.mjs')[156].includes('huuBat'), 'tuviRules.mjs:157 huuBat');
-const viet = JSON.parse(readFileSync(join(repo, 'backend/src/data/vietMap.json'), 'utf8'));
-const khoi = JSON.parse(readFileSync(join(repo, 'backend/src/data/khoiMap.json'), 'utf8'));
-ok(viet['2'] === 10 && viet['3'] === 10 && khoi['7'] === 7 && viet['7'] === 3, 'khoiMap/vietMap values cited');
-const combos = JSON.parse(readFileSync(join(repo, 'backend/src/data/combinations.json'), 'utf8'));
-ok(combos.length === 63 && /Tiễn/.test(combos[40].name), 'combinations.json: 63 entries; combo_41 name uses Tiễn');
+// Backend observations are guarded by the LF sha256 observed when this packet was prepared.
+// Matching hash -> strict check. Different or missing file -> WARN (file, observed and current hash), check skipped,
+// exit code unaffected: later backend changes must not fail this frozen research packet.
+// B3_BACKEND_ROOT=<dir containing backend/...> reads the backend files from another root (used only to test both paths).
+const backendRoot = process.env.B3_BACKEND_ROOT || repo;
+const BACKEND_OBSERVED = {
+  'backend/src/knowledge/sprint9cBaseline.js': '9c3ae11256b397194b1756c2507777e3c3e1db511e6da9ad5184d0e7104b417b',
+  'backend/src/engine/tuviRules.mjs': '99db0ae45384beb905aa6ecae6c4d1f653ad13d1c31edecbe6227a027e7d1ec1',
+  'backend/src/data/vietMap.json': 'f8a2727d255a3a5bb7a481bf698001819cd5660553adeba6ee351e3e4d4f0b26',
+  'backend/src/data/khoiMap.json': '4f8aca679c2fb977a64dad35e64a348815a7f68918482a6ec0e14c0a6ead96e7',
+  'backend/src/data/combinations.json': 'b4851dbd49ad7f51512277fa0580e2d3ccd58c32c92604a79d3489278477a96f',
+};
+let backendWarnings = 0;
+const backend = (p, fn) => {
+  const full = join(backendRoot, p);
+  const cur = existsSync(full) ? createHash('sha256').update(lf(full), 'utf8').digest('hex') : 'MISSING';
+  if (cur !== BACKEND_OBSERVED[p]) {
+    backendWarnings++;
+    console.warn(`WARN ${p}: observed ${BACKEND_OBSERVED[p]}, current ${cur}; backend checks for this file skipped`);
+    return;
+  }
+  fn(lf(full));
+};
+backend('backend/src/knowledge/sprint9cBaseline.js', (t) => {
+  const L = t.split('\n');
+  ok(L[49].includes('兇') && L[49].includes('aphorism_only'), 'sprint9cBaseline.js:50');
+});
+backend('backend/src/engine/tuviRules.mjs', (t) => {
+  const L = t.split('\n');
+  ok(L[163].includes('Địa Không'), 'tuviRules.mjs:164 Địa Không');
+  ok(L[225].includes('Thiên Không'), 'tuviRules.mjs:226 Thiên Không');
+  ok(L[156].includes('huuBat'), 'tuviRules.mjs:157 huuBat');
+});
+backend('backend/src/data/vietMap.json', (t) => {
+  const viet = JSON.parse(t);
+  ok(viet['2'] === 10 && viet['3'] === 10 && viet['7'] === 3, 'vietMap values cited');
+});
+backend('backend/src/data/khoiMap.json', (t) => ok(JSON.parse(t)['7'] === 7, 'khoiMap value cited'));
+backend('backend/src/data/combinations.json', (t) => {
+  const combos = JSON.parse(t);
+  ok(combos.length === 63 && /Tiễn/.test(combos[40].name), 'combinations.json: 63 entries; combo_41 name uses Tiễn');
+});
 
 // 4. Knowledge-record ranges covering disputed lines (same rule as the scratch recs.py).
 const DIS = {
@@ -191,5 +228,5 @@ if (process.env.B3_SCRATCH) {
   }
 }
 
-console.log(`${checks} checks, ${failures} failures`);
+console.log(`${checks} checks, ${failures} failures, ${backendWarnings} backend warnings`);
 process.exit(failures ? 1 : 0);

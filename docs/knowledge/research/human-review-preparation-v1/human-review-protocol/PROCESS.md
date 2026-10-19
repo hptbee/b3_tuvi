@@ -1,6 +1,6 @@
 # Human review process and case-design protocol (R9)
 
-Status: **preparation only**. This file defines a process that real people can follow. No step has been carried out. No reviewer, panel, designer, decision, date or signature exists, and none is implied. Machine-readable form: [PROTOCOL.json](PROTOCOL.json). Blank forms: [templates/](templates/).
+Status: **preparation only**. This file defines a process that real people can follow. No step has been carried out. No reviewer, panel, designer, decision, date or signature exists, and none is implied. Machine-readable form: [PROTOCOL.json](PROTOCOL.json). Blank forms: [templates/](templates/) (ten forms, TPL-PANEL included).
 
 Every rule below is marked **[REPO]** (stated in a cited repository file) or **[PROPOSED]** (introduced here; it needs an owner decision before it is binding). Nothing in this protocol grants runtime use, engineering binding, a MET Source Review gate, or release.
 
@@ -61,6 +61,9 @@ Roles are role definitions, not people. One person may hold several roles only w
 | DESIGNER | L4 | [REPO] | Designs c9 positive/negative/boundary cases. | [PROPOSED] Can cast a Tử Vi chart by hand or with a non-candidate tool and reason from the source text. |
 | REACHABILITY_CHECKER | L4 | [PROPOSED] | Confirms each case is reachable. | Can compute the relevant chart facts by an independent method. |
 | ENGINEER | L5 | [REPO] | Implements; outside this protocol. | — |
+| ENGINEERING_OWNER | L5 | [PROPOSED] | Gives the separate engineering authorization required for immutable binding (Batch 36 :19; READINESS.md:70). Outside this protocol. | Accountable for the runtime code base. |
+| READER_VN | L3 | [PROPOSED] | Reads the Vietnamese T1 print (re-pin and textual questions on T1). Files TPL-ADJ. | Reading of the T1 Vietnamese print and its Hán-Việt terminology. |
+| LEGAL_ADVISOR | L2 support | [PROPOSED] | Advises the OWNER on rights and quotation options (R-1, OD-2, OD-5). Advice is cited in TPL-OWNER; the decision stays with the OWNER. This protocol makes no legal conclusion. | Qualified to advise on copyright and licences. |
 
 ### 3.2 Independence rules
 
@@ -81,7 +84,7 @@ Eligibility by TPL-COI answer ([PROPOSED]): `authoredOrEditedResearchPacket = YE
 
 ## 4. Panel composition ([PROPOSED])
 
-The repository names a "formal Source Review panel" (v3 `source-review-update/README.md`:43) but sets no size or quorum. Proposed default, to be confirmed by an OWNER record (decisionKind STANDARD_AMENDMENT) before the first session:
+The repository names a "formal Source Review panel" (v3 `source-review-update/README.md`:43) but sets no size or quorum. The OWNER constitutes the panel and appoints members (pseudonymous identifiers, TPL-COI references) in a **TPL-PANEL** record before the first session. Proposed default quorum for that record:
 
 - at least three eligible voting members, none excluded under §3.2;
 - at least one member qualified as READER_QING;
@@ -111,10 +114,12 @@ The repository names a "formal Source Review panel" (v3 `source-review-update/RE
 | --- | --- | --- | --- |
 | L1 AI research recommendation | AI_RESEARCHER | existing packets (and `decisions/*.json`, `AI_ACCEPTED`) | any human record, a gate result, or approval |
 | L2 Owner policy decision | OWNER | TPL-OWNER | a domain reading, a case design, validation, or release |
-| L3 Qualified human reading (incl. c7 panel) | READER_*, DOMAIN_REVIEWER, PANEL | TPL-ADJ, TPL-C7 | owner policy, a case design, runtime binding, or release |
+| L3 Qualified human reading (incl. c7 panel) | READER_*, DOMAIN_REVIEWER, PANEL | TPL-ADJ, TPL-C7 (see note below) | owner policy, a case design, runtime binding, or release |
 | L4 Independent case design | DESIGNER, REACHABILITY_CHECKER | TPL-C9, TPL-REACH | a reading, engineering validation, or release |
 | L5 Engineering validation | ENGINEER | outside this protocol | source verification or interpretation approval (DOCUMENTATION_POLICY.md:52) |
 | L6 Release authorization | OWNER (`owner_released`) | outside this protocol; **no template is provided** | — |
+
+Note on L3: qualified readings and the c7 panel decision share a layer but are **separate states with separate templates**. `HUMAN_REVIEW_PENDING` is cleared only by TPL-ADJ; `PANEL_DECISION_PENDING` only by TPL-C7. A reading never stands in for a panel decision, and a panel decision does not answer a reader question it did not record.
 
 Rule: each layer needs its own record by its own actor. A later record may cite an earlier one; it never substitutes for a missing one. No automated step promotes an item between layers; this protocol has no approval shortcut, and `counts.mjs` only checks that templates stay blank.
 
@@ -127,7 +132,8 @@ Rule: each layer needs its own record by its own actor. A later record may cite 
 | P2 | Owner policy decisions | OWNER | TPL-OWNER | P0, P1 | e.g. HW-10 (Tứ Hóa profile), standard amendments (HW3-C-08), panel rule (§4) |
 | P3 | Rights records | OWNER | TPL-OWNER (RIGHTS_RECORD) | P0, P1 | e.g. OD-5 NAJ terms (c8). No legal conclusion; unknown stays UNKNOWN. |
 | P4 | Readings and adjudication | READER_MING / READER_QING / DOMAIN_REVIEWER | TPL-ADJ | P0, P1 | e.g. HW-01, HW3-C-06, SA questions |
-| P5 | c7 panel session incl. c3 operand acceptance | PANEL | TPL-C7 | P2 and P4 records the scope depends on; quorum rule recorded | Decision for the exact scope, votes, dissent |
+| P2b | Panel constitution and appointment | OWNER | TPL-PANEL | P1 for every appointee | Seated members, quorum rule [PROPOSED] |
+| P5 | c7 panel session incl. c3 operand acceptance | PANEL | TPL-C7 | P2b; P2 and P4 records the scope depends on | Decision for the exact scope, votes, dissent |
 | P6 | c9 case design | DESIGNER | TPL-C9 | P5 operand acceptance; IND-02–06 satisfied | Positive, negative, boundary cases |
 | P7 | Reachability | REACHABILITY_CHECKER | TPL-REACH | P6 | One confirmation per case |
 | P8 | Disagreement | LEAD or PANEL_CHAIR | TPL-DISAGREE | any step | Positions preserved |
@@ -164,11 +170,11 @@ States come from [CONTRACT.md](../CONTRACT.md). An item can carry several at onc
 | OWNER_DECISION_PENDING | TPL-OWNER, outcome DECIDED | DEFERRED / NEEDS_MORE_EVIDENCE / DECLINED leave it. |
 | RIGHTS_PENDING | TPL-OWNER, decisionKind RIGHTS_RECORD, outcome DECIDED | Recording terms is not a legal conclusion; UNKNOWN rights stay UNKNOWN. |
 | HUMAN_REVIEW_PENDING | TPL-ADJ, outcome READING_RECORDED, eligible reader | Stays if CANNOT_DETERMINE or a TPL-DISAGREE is UNRESOLVED. |
-| PANEL_DECISION_PENDING | TPL-C7 with quorum, all votes, all TPL-COI, prerequisites cited | Clearing means a decision exists. Only ACCEPT_FOR_SCOPE / ACCEPT_WITH_NARROWED_SCOPE is evidence a later addendum may cite for c7. |
+| PANEL_DECISION_PENDING | TPL-PANEL, then TPL-C7 with quorum, all votes, all TPL-COI, prerequisites cited | Clearing means a decision exists. Only ACCEPT_FOR_SCOPE / ACCEPT_WITH_NARROWED_SCOPE is evidence a later addendum may cite for c7. |
 | INDEPENDENT_CASE_DESIGN_PENDING | TPL-C9 (≥1 positive, ≥1 negative, every required boundary or reason) + TPL-REACH REACHABLE for every case by a different person | Clearing does not score c9 MET. |
 | ENGINEERING_PENDING | not cleared here | Separate engineering authorization (Batch 36 :19; READINESS.md:70). |
 
-**No state transition grants runtime use, a MET gate, engineering binding or release.** `SOURCE_VERIFIED`, `HUMAN_VERIFIED`, `EXPERT_APPROVED` and `RELEASE_AUTHORIZED` are never produced by this protocol. Gate scoring stays under the W3-C strict rules (reassessment :28–37) and is a separate append-only addendum that cites these records.
+**No state transition grants runtime use, a MET gate, engineering binding or release.** `SOURCE_VERIFIED`, `HUMAN_VERIFIED`, `EXPERT_APPROVED` and `RELEASE_AUTHORIZED` are never produced by this protocol. Gate scoring is a separate append-only addendum that cites these records. The W3-C strict rules S1–S6 (reassessment :28–37) are what recent research used, but they are an **unadopted proposal** (owner question HW3-C-08), not the adopted scoring rule.
 
 ## 10. Disagreement
 
@@ -191,13 +197,17 @@ For `tuhoa_nham` and `NC-01` (READINESS.md:126–134), the records needed are:
 
 | Act | Template | Role |
 | --- | --- | --- |
-| HW-10 Tứ Hóa profile policy | TPL-OWNER (PROFILE_POLICY) | OWNER |
-| OD-5 NAJ reuse terms (c8) | TPL-OWNER (RIGHTS_RECORD) | OWNER |
-| §4 panel rule; HW3-C-08 meaning of "independent" | TPL-OWNER (STANDARD_AMENDMENT) | OWNER |
+| HW-10.a / HW-10.b Tứ Hóa profile policy (the parts R6 `tuhoa-profile/` splits out) | TPL-OWNER (PROFILE_POLICY) | OWNER |
+| SA-14 (tuhoa_nham semantic question for the owner) | TPL-OWNER | OWNER |
+| TP-03 birth-year stem boundary, linked with HW3-C-10 temporal boundary (decide together or record the link) | TPL-OWNER (SCOPE_POLICY) | OWNER |
+| TP-04 leap month; TP-05 子 hour (R6) | TPL-OWNER (SCOPE_POLICY) | OWNER |
+| HW3-C-08 standard owner: whether S1–S6 is adopted and the definition of "independent" in c9 | TPL-OWNER (STANDARD_AMENDMENT) | OWNER |
+| OD-5 NAJ reuse terms (c8) | TPL-OWNER (RIGHTS_RECORD) | OWNER (LEGAL_ADVISOR may advise) |
+| Panel constitution and quorum (§4) | TPL-PANEL | OWNER |
 | HW-01 Ming 壬 cell | TPL-ADJ | READER_MING |
 | HW3-C-06 / 府 gloss | TPL-ADJ | READER_QING |
 | c7 + c3 for each candidate (NC-01: whether ages are scoped out) | TPL-C7 | PANEL |
-| c9 for each candidate | TPL-C9 + TPL-REACH per case | DESIGNER, REACHABILITY_CHECKER |
+| c9 for each candidate; conventions in TPL-C9 §4 cite TP-03/TP-04/TP-05/HW3-C-10 records | TPL-C9 + TPL-REACH per case | DESIGNER, REACHABILITY_CHECKER |
 | Everyone | TPL-COI; TPL-DIST receipts | all |
 
 Even with every record above filed, both candidates remain without runtime use or release; c7/c9 scoring is a separate addendum and `tuHoaMap.json` binding is separate engineering work.

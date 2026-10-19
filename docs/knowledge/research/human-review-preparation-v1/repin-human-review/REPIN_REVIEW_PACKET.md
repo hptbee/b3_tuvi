@@ -16,13 +16,15 @@ This packet prepares the work for a human reviewer. It is an AI preparation only
   Source: v2 `REVISION_EVIDENCE.json`.
 - **The citers read the zh-hant render, not the stored text.** The render has sha256 `0f7bed43…`. It is context, not a pin, and it converts simplified characters to traditional ones.
 - **Selection rule.** A case is included when its `REPIN_ADJUDICATION.json` entry has `review.humanAdjudicationStillNecessary === true`. That gives **12 cases**, which matches the stored count and the `HUMAN_REVIEW_NEEDED` status. `counts.mjs` checks this.
-- **OD-1 is separate.** For all 12 cases (and every other entry), the project owner decides whether a re-pin is applied to the frozen records as overrides or kept as an addendum only. See `source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25`. The reviewer answers come first; OD-1 follows.
+- **OD-1 is separate.** For all 12 cases (and every other entry), the project owner decides whether a re-pin is applied to the frozen records as overrides or kept as an addendum only. See `source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25`. The reviewer answers come first; OD-1 follows. OD-1 must be decided consistently with rights-policy RP-04 (`human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16`), the general mechanism for how frozen files may change: choosing overrides under OD-1 presupposes an RP-04 option that permits them.
+- **Who decides.** Each case's reviewer question is for a qualified domain reviewer (`decisionOwner.reviewerQuestion: DOMAIN_REVIEWER`). The project owner acts only through the linked OD-1, plus HQ-B-02, OD-3 and HQ-B2-02 for R850734-054.
+- **Span numbering.** `spanIndex` is 0-based. Text carried over from B1 counts spans from 1, so B1's "spans 4-5" are spanIndex 3-4 (卷一 L44 and L22).
 
 ## Summary
 
 | Id | Group | Ambiguity | Original locator: file:line (record) | Proposed locator | Competing locator | B1 confidence | Linked |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| R850734-002 | G1 Thạch Trung | claim scope | `docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md:15` (excerpt section) | 卷一 L661, L661, L657, L44, L22, L39, L40 | none (clause parallels 卷三 L515/L603 excluded) | HIGH | SA-22, OD-1 |
+| R850734-002 | G1 Thạch Trung | claim scope | `docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md:15` (excerpt section) | 卷一 L661, L661, L657, L44, L22, L39, L40 | none (clause parallels of spanIndex 3-4 at 卷三 L515/L603 excluded) | HIGH | SA-22, OD-1 |
 | R850734-004 | G1 Thạch Trung | claim scope | `…/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md:55` (prose, records[4]) | 卷一 L661, L663 | none | HIGH | SA-22, OD-1 |
 | R850734-020 | G1 Thạch Trung | claim scope | `docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json:76` `$.records[4].sourceUrl` | 卷一 L661, L663 | none | HIGH | SA-22, OD-1 |
 | R850734-013 | G2 Nhật Lệ | 4-char span + scope | `…/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md:161` (prose, records[19]) | 卷一 L39 | 卷三 L380 | MEDIUM | SA-23, OD-1 |
@@ -89,14 +91,14 @@ What each answer would lead to. Nothing below is applied now.
 - 卷二 L843 supports the upgrade tier, widens the seat to Thân/Mệnh, and adds a negative outcome.
 - 卷三 L495 conflicts with the two-tier split.
 
-The second span on L663 also starts mid-clause, so it is a partial quotation.
+In 004/020, spanIndex 1 (on L663) also starts mid-clause, so it is a partial quotation.
 
 **Remaining ambiguity.** Only the claim scope (SA-22). The locator is not in doubt.
 
 **Reviewer question.**
 
 - *002:* Do the seven 卷一 lines identify the seven excerpts, and may they be recorded before SA-22 is answered?
-- *004 and 020:* Do 卷一 L661 and L663 identify the passages, with span 2 recorded as a partial clause, and may they be recorded before SA-22 is answered?
+- *004 and 020:* Do 卷一 L661 and L663 identify the passages, with spanIndex 1 (L663) recorded as a partial clause, and may they be recorded before SA-22 is answered?
 
 ### G2: Nhật Lệ Trung Thiên (R850734-013, -029), linked to SA-23
 

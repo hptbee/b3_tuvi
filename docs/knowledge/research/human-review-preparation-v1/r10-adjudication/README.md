@@ -87,4 +87,10 @@ Two of these hashes agree with values already recorded elsewhere:
   `r10-adjudication counts: OK (recorded scope 4 statements in 2 entries; 5 A-flattened entries, 14 statements, 7 SOURCE_SUPPORTED; 13/29 palace entries without an entry-level result)`, exit 0.
 - **Mutation check.** On a temporary edit of R10_DECISION.json (one count changed, one row set `selected: true`), `counts.mjs` exited 1 and reported both problems. The file was then restored from a scratchpad copy, and `counts.mjs` was re-run with exit 0.
 
+- **Review fix V2-13 (from the Lead).** Two edits:
+  - CIS-A-07 blockers in R10_DECISION.md:67 and R10_DECISION.json `decisionTable[0].stillBlocked` now match the inventory: questions SA-10, SA-11 and SA-06, plus the existing blocker HW31-A-11 (`citation-readiness-v1/semantic-adjudication/ADJUDICATION_QUESTIONS.json:2550-2566`, `DECISION_TABLES.md:435`).
+  - The decider note now records that the Lead will settle routing at integration.
+
+  `counts.mjs` was re-run after both edits (exit 0, same output).
+
 **Outputs:** `R10_DECISION.json`, `R10_DECISION.md`, `counts.mjs`, `README.md`. All are in this folder, UTF-8 with LF line endings and a trailing newline.

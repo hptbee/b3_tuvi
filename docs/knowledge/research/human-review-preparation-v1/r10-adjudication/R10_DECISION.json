@@ -237,7 +237,7 @@
       "affectedRecords": { "R10_ENTRIES_ONLY": { "entries": 2, "statementsInside": 7, "entryRefs": ["STORE:68", "STORE:91"] }, "ALL_LEGACY_MEANING_ENTRIES": { "aFlattenedEntries": 5, "statementsInside": 14, "sourceSupportedInside": 7, "palaceEntriesWithoutEntryResult": 13 } },
       "conditionalImpact": "Would permit treating the omitted branches (W2:164 陷 and day/night; W2:254, 256-257 陷) as the entry's missing conditions that a later conditional spec (CIS-A-06, CIS-A-07) must cover. Would not permit using the entry class as a runtime predicate, or withholding or rewriting served text.",
       "downstreamUnblocked": ["R10 closes", "SA-01 closes (with HWF-01, HWSR-08, unit part of HW31-C-06)", "CIS-A-06 loses its SA-01 dependency"],
-      "stillBlocked": ["CIS-A-06: HW31-A-07, SA-11, SA-06", "CIS-A-07: HW31-A-11, SA-10, SA-11, SA-06", "HW31-C-06 rule ratification (R1-R4)", "HW31-C-01 serving policy", "SA-02 cannot change the entry finding (DECISION_TABLES.md:60); the record does not say whether SA-02 and SA-03 are still needed under this ruling"],
+      "stillBlocked": ["CIS-A-06: HW31-A-07, SA-11, SA-06", "CIS-A-07: questions SA-10, SA-11, SA-06; existing blocker HW31-A-11 (ADJUDICATION_QUESTIONS.json:2550-2566 conditionalSpecInventory)", "HW31-C-06 rule ratification (R1-R4)", "HW31-C-01 serving policy", "SA-02 cannot change the entry finding (DECISION_TABLES.md:60); the record does not say whether SA-02 and SA-03 are still needed under this ruling"],
       "doesNotPermit": "Withholding or rewriting served text (HW31-C-01 governs that)."
     },
     {
@@ -282,7 +282,7 @@
     "statements": ["TD-07", "TD-08", "TD-09", "TD-09b", "TA-07", "TA-08", "TA-09", "VK-11", "TA-14"]
   },
   "uncertainties": [
-    "Decider: HUMAN_DECISION_PACKET.md:15 says domain lead; SA-01, HWF-01, HWSR-08 and HW31-C-06 say standard owner.",
+    "Decider: HUMAN_DECISION_PACKET.md:15 says domain lead; SA-01, HWF-01, HWSR-08 and HW31-C-06 say standard owner. Lead to resolve at integration: R10 routes to the domain reviewer for the reading and to the owner for adopting it as a standard.",
     "Scope: HWF-01 is worded generally; SA-01 row (b) names two entries. The answer format asks for scope explicitly.",
     "HW31-C-02 lists eight statements that a most-restrictive-layer rule would move; knowledge-wave-3-1/source-review/SELF_CRITIQUE.md:34 says five. CONFLICT_REASSESSMENT.json:75 also says W2:164 contains no word of the TD-09 type. Not reconciled here.",
     "CIS-A-07 does not list SA-01 although R10 covers menh:thai_am (ADJUDICATION_QUESTIONS.json:2550-2566).",

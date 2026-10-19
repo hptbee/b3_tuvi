@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Read-only self-check for rights-policy/ (R1, human-review-preparation-v1).
+// Read-only self-check for rights-policy/ (worker R1, human-review-preparation-v1).
 // Recomputes every group and option-applicability count in RIGHTS_POLICY_OPTIONS.json
 // from citation-readiness-v1 REMEDIATION_MATRIX.json and checks the decision records.
 // Writes nothing. Exits 1 on any problem. Paths resolve from this file, not the cwd.
@@ -42,7 +42,7 @@ export const PARTITION = {
 };
 export const RISK = {
   'HRG-01-H1-ALL': (r) => r.source === 'H1',
-  'HRG-02-H1-PASSAGES': (r) => r.source === 'H1' && r.rule !== 'R1',
+  'HRG-02-H1-PASSAGES': (r) => r.source === 'H1' && r.necessity !== 'TERMS_ONLY_NOT_A_PASSAGE' /* C1-R1 */,
   'HRG-03-PROJECT-WORDING': (r) => r.purpose === 'PROJECT_WORDING',
   'HRG-04-PROJECTION-INPUTS-D3': (r) => binding(r) === 'D3',
   'HRG-05-P1-LONG-OR-UNATTRIBUTED-PROSE': (r) => r.priority === 1,
@@ -50,7 +50,7 @@ export const RISK = {
   'HRG-07-APPROVED-SPAN-COPIES': (r) => r.duplication.approvedSpanCopyOf.length > 0,
   'HRG-08-WHOLE-TEXT-FILE-CONTENT': (r) => r.purpose === 'TEXT_FILE_CONTENT',
   'HRG-09-CODE-OR-TEST-LITERAL': (r) => r.purpose === 'CODE_OR_TEST_LITERAL',
-  'HRG-10-PASSAGE-NOT-ATTRIBUTED-IN-PLACE': (r) => r.rule !== 'R1' && r.blockers.includes('ATTRIBUTION_NOT_IN_PLACE'),
+  'HRG-10-PASSAGE-NOT-ATTRIBUTED-IN-PLACE': (r) => r.necessity !== 'TERMS_ONLY_NOT_A_PASSAGE' /* C1-R1 */ && r.blockers.includes('ATTRIBUTION_NOT_IN_PLACE'),
 };
 // Rows each option could technically address (applicability, not a recommendation and not a rights finding).
 export const APPLICABILITY = {
@@ -98,7 +98,7 @@ export const sha256Lf = (p) => crypto.createHash('sha256').update(fs.readFileSyn
 
 const CONTRACT_STATES = new Set(['RESEARCH_PREPARED', 'OWNER_DECISION_PENDING', 'HUMAN_REVIEW_PENDING', 'PANEL_DECISION_PENDING', 'INDEPENDENT_CASE_DESIGN_PENDING', 'RIGHTS_PENDING', 'ENGINEERING_PENDING']);
 const FORBIDDEN_STATES = ['SOURCE_VERIFIED', 'HUMAN_VERIFIED', 'EXPERT_APPROVED', 'RELEASE_AUTHORIZED', 'ENGINEERING_READY'];
-const OWNERS = new Set(['OWNER', 'LEGAL_ADVISOR', 'HUMAN_REVIEWER', 'ENGINEERING_OWNER']);
+const OWNERS = new Set(['OWNER', 'LEGAL_ADVISOR', 'DOMAIN_REVIEWER', 'ENGINEERING_OWNER']);
 
 function main() {
   const problems = [];

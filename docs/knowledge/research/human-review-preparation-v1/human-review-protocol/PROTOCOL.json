@@ -20,7 +20,7 @@
     {
       "id": "L2_OWNER_POLICY_DECISION",
       "actor": "OWNER",
-      "recordedBy": "TPL-OWNER",
+      "recordedBy": "TPL-OWNER, TPL-PANEL",
       "basis": "REPO_GROUNDED",
       "grounding": [
         "docs/knowledge/research/source-reproducibility-v3/source-review-update/README.md:42",
@@ -29,8 +29,8 @@
     },
     {
       "id": "L3_QUALIFIED_HUMAN_READING",
-      "actor": "READER_MING | READER_QING | DOMAIN_REVIEWER | PANEL",
-      "recordedBy": "TPL-ADJ, TPL-C7",
+      "actor": "READER_MING | READER_QING | READER_VN | DOMAIN_REVIEWER | PANEL",
+      "recordedBy": "TPL-ADJ (HUMAN_REVIEW_PENDING) and TPL-C7 (PANEL_DECISION_PENDING): separate states, separate templates",
       "basis": "REPO_GROUNDED",
       "grounding": [
         "docs/knowledge/research/source-reproducibility-v3/source-review-update/README.md:43-46",
@@ -148,6 +148,27 @@
       "human": null,
       "basis": "REPO_GROUNDED",
       "duty": "Implementing engineer. Outside this protocol; may not design c9 cases for code they implement."
+    },
+    {
+      "id": "ENGINEERING_OWNER",
+      "layer": "L5",
+      "human": true,
+      "basis": "PROPOSED",
+      "duty": "Gives the separate engineering authorization the repo requires for immutable binding (Batch 36 L19; READINESS.md:70); outside this protocol."
+    },
+    {
+      "id": "READER_VN",
+      "layer": "L3",
+      "human": true,
+      "basis": "PROPOSED",
+      "duty": "Human reader of the Vietnamese T1 print (re-pin and textual questions on T1)."
+    },
+    {
+      "id": "LEGAL_ADVISOR",
+      "layer": "L2 support",
+      "human": true,
+      "basis": "PROPOSED",
+      "duty": "Advises the OWNER on rights/quotation options (R-1, OD-2, OD-5). Records advice only; the decision stays with the OWNER; this protocol makes no legal conclusion."
     }
   ],
   "independenceRules": [
@@ -262,7 +283,7 @@
       "from": "PANEL_DECISION_PENDING",
       "to": "cleared (decision recorded)",
       "step": "P5",
-      "evidence": "TPL-C7 with quorumMet, every member vote and TPL-COI, prerequisites cited. Clearing means a decision exists; only ACCEPT_FOR_SCOPE / ACCEPT_WITH_NARROWED_SCOPE is evidence a later scoring addendum may cite for c7."
+      "evidence": "TPL-PANEL constituting the panel, then TPL-C7 with quorumMet, every member vote and TPL-COI, prerequisites cited. Clearing means a decision exists; only ACCEPT_FOR_SCOPE / ACCEPT_WITH_NARROWED_SCOPE is evidence a later scoring addendum may cite for c7."
     },
     {
       "from": "INDEPENDENT_CASE_DESIGN_PENDING",
@@ -298,6 +319,12 @@
       "template": "TPL-OWNER"
     },
     {
+      "id": "P2b",
+      "name": "Panel constitution and appointment",
+      "actor": "OWNER",
+      "template": "TPL-PANEL"
+    },
+    {
       "id": "P3",
       "name": "Rights records (no legal conclusions)",
       "actor": "OWNER",
@@ -306,7 +333,7 @@
     {
       "id": "P4",
       "name": "Qualified human readings and domain adjudication",
-      "actor": "READER_MING | READER_QING | DOMAIN_REVIEWER",
+      "actor": "READER_MING | READER_QING | READER_VN | DOMAIN_REVIEWER",
       "template": "TPL-ADJ"
     },
     {
@@ -529,6 +556,7 @@
         "body.readerKind": [
           "READER_MING",
           "READER_QING",
+          "READER_VN",
           "DOMAIN_REVIEWER"
         ],
         "body.outcome": [
@@ -575,11 +603,16 @@
         "body.scope.wordingRef",
         "body.prerequisites.ownerDecisionRecordIds",
         "body.operandAcceptance",
+        "body.panel.panelConstitutionRecordId",
         "body.panel.quorumRule",
         "body.panel.quorumMet",
         "body.panel.members",
         "body.outcome",
-        "body.disagreementRecordIds"
+        "body.disagreementRecordIds",
+        "body.optional.relationToRuntimeProfile",
+        "body.optional.witnessBasis",
+        "body.optional.rivalReadings",
+        "body.optional.c10Bounding"
       ],
       "enumerations": {
         "body.operandAcceptance[].decision": [
@@ -635,6 +668,7 @@
         "body.independenceAttestation.sawResearcherExampleProposalsBeforeSubmitting",
         "body.independenceAttestation.aiGeneratedAnyCase",
         "body.basis.operandAcceptanceRecordId",
+        "body.conventions",
         "body.cases.positive",
         "body.cases.negative",
         "body.cases.boundary",
@@ -646,6 +680,35 @@
           "PREDICATE_DOES_NOT_HOLD",
           "OUT_OF_SCOPE",
           "INSUFFICIENT_METADATA"
+        ],
+        "body.cases.*[].rivalOutcome.expectedResultUnderRival": [
+          "PREDICATE_HOLDS",
+          "PREDICATE_DOES_NOT_HOLD",
+          "OUT_OF_SCOPE",
+          "INSUFFICIENT_METADATA"
+        ],
+        "body.cases.*[].inputForm": [
+          "FULL_SOLAR",
+          "FULL_LUNAR",
+          "PARTIAL_PER_RECORDED_SCOPE"
+        ],
+        "body.cases.*[].inputScope.partialInputAllowed": [
+          "YES",
+          "NO"
+        ],
+        "body.cases.*[].birthInput.lunarMonthIsLeap": [
+          "YES",
+          "NO"
+        ],
+        "body.cases.boundary[].boundaryKind": [
+          "SOURCE_DEFINED_PARTITION",
+          "CONVENTION_PARTITION",
+          "PROFILE_MISMATCH",
+          "MALFORMED_OR_UNKNOWN_METADATA"
+        ],
+        "body.cases.boundary[].sourceDefinesThisBoundary": [
+          "YES",
+          "NO"
         ]
       }
     },
@@ -695,6 +758,52 @@
           "REACHABLE",
           "UNREACHABLE",
           "UNDETERMINED"
+        ]
+      }
+    },
+    {
+      "id": "TPL-PANEL",
+      "title": "Panel constitution and appointment record",
+      "recordType": "PANEL_CONSTITUTION_AND_APPOINTMENT",
+      "layer": "L2_OWNER_POLICY_DECISION",
+      "markdown": "templates/panel-constitution.md",
+      "json": "templates/panel-constitution.template.json",
+      "requiredFields": [
+        "templateId",
+        "templateVersion",
+        "recordType",
+        "layer",
+        "recordId",
+        "subject.itemIds",
+        "evidencePacket.packetId",
+        "evidencePacket.commitSha",
+        "evidencePacket.manifestSha256",
+        "author.role",
+        "author.reviewerIdentifier",
+        "author.coiDisclosureRef",
+        "author.aiAssistanceDisclosure",
+        "recordedAt",
+        "signature.method",
+        "signature.value",
+        "supersedes",
+        "doesNotAuthorize",
+        "body.panelId",
+        "body.mandate.candidateIds",
+        "body.quorumRule",
+        "body.decisionRule",
+        "body.appointments",
+        "body.identityRegisterHolder"
+      ],
+      "enumerations": {
+        "body.appointments[].panelRole": [
+          "PANEL_CHAIR",
+          "PANEL_MEMBER",
+          "ALTERNATE"
+        ],
+        "body.appointments[].eligibilityPerSection3": [
+          "ELIGIBLE",
+          "INELIGIBLE",
+          "ELIGIBLE_WITH_MITIGATION"
         ]
       }
     },

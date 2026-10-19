@@ -34,7 +34,15 @@ Fill the common header in [PROCESS.md](../PROCESS.md) §8. `author.role` is DESI
 | basis.sourceLocators[] | Locators + hashes you reasoned from. No protected text. | |
 | basis.scopedOut[] | Copied from the panel's scopedOut. | |
 
-## 4. Cases
+## 4. Conventions used
+
+Calculation conventions are **not** source-defined boundaries. List every one the cases depend on, each with the decision it rests on (an owner record, or the open decision id if undecided, e.g. TP-03 birth-year stem boundary, TP-04 leap month, TP-05 子 hour, HW3-C-10 temporal boundary). [PROPOSED]
+
+| conventionId | valueUsed | decisionRecordId |
+| --- | --- | --- |
+| | | |
+
+## 5. Cases
 
 Definitions (repo-grounded, Batch 17 `source-review-preparation.json` L80–82):
 
@@ -42,17 +50,32 @@ Definitions (repo-grounded, Batch 17 `source-review-preparation.json` L80–82):
 - **Negative** — a reachable input where exactly one named operand is changed (absent host, wrong target, changed cohost or adverse qualifier). State whether the predicate is *unsatisfied* or the *metadata is missing*; these are different results.
 - **Boundary** — a source/profile mismatch, unknown or malformed metadata, or a brightness/branch/timing transition **only where the source defines it**. No arbitrary threshold (e.g. no invented age cut-off).
 
+Boundary rows carry `boundaryKind`: SOURCE_DEFINED_PARTITION, CONVENTION_PARTITION, PROFILE_MISMATCH or MALFORMED_OR_UNKNOWN_METADATA, and `sourceDefinesThisBoundary` YES / NO. A CONVENTION_PARTITION (e.g. a case on either side of the year boundary or the 子 hour) always has `sourceDefinesThisBoundary = NO` and cites its convention in §4; it is never filed as a source-defined boundary. [PROPOSED, following the Batch 17 definition]
+
 For every case:
 
-| caseId | kind | birthInput (calendar, date, time, time zone or longitude, sex, other profile inputs) | operandsSatisfied / operandVaried / partition | sourceJustification (own words + locators) | expectedResult | reachabilityRecordId |
-| --- | --- | --- | --- | --- | --- | --- |
-| | positive | | | | | |
-| | negative | | | | | |
-| | boundary | | | | | |
+| Field | Instruction |
+| --- | --- |
+| caseId, kind | positive / negative / boundary. |
+| inputForm | FULL_SOLAR, FULL_LUNAR or PARTIAL_PER_RECORDED_SCOPE. |
+| inputScope | `partialInputAllowed` YES / NO; `recordedScopeRef` naming the record or locator whose scope permits partial input (e.g. birth-year branch only); `fieldsSupplied[]`. Partial input is allowed only where that recorded scope permits it. [PROPOSED] |
+| birthInput | calendar (SOLAR / LUNAR); solarDate; lunarYearStemBranch, lunarMonth, lunarMonthIsLeap (YES / NO), lunarDay; hourBranchOrTime; time zone or longitude; sex; other profile inputs. Leave unused fields empty. |
+| conventionsApplied[] | conventionIds from §4. |
+| operandsSatisfied / operandVaried + unsatisfiedVersusMissingMetadata / boundaryKind + partition + sourceDefinesThisBoundary | By kind, as above. |
+| sourceJustification | Own words + locators. No protected text. |
+| expectedResult | PREDICATE_HOLDS, PREDICATE_DOES_NOT_HOLD, OUT_OF_SCOPE or INSUFFICIENT_METADATA. |
+| expectedValue | The concrete expected value, e.g. expected star and palace, or start palace and direction. |
+| rivalOutcome | Only when the case discriminates between profiles: `rivalProfileId`, `expectedResultUnderRival`, `expectedValueUnderRival`. |
+| notTested[] | What this case deliberately does not test. |
+| reachabilityRecordId | The TPL-REACH record. |
 
-`expectedResult`: PREDICATE_HOLDS, PREDICATE_DOES_NOT_HOLD, OUT_OF_SCOPE or INSUFFICIENT_METADATA. Negative rows also fill `unsatisfiedVersusMissingMetadata`; boundary rows also fill `sourceDefinesThisBoundary`.
+| caseId | kind | inputForm | birthInput | expectedResult | expectedValue | rivalOutcome | notTested | reachabilityRecordId |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| | positive | | | | | | | |
+| | negative | | | | | | | |
+| | boundary | | | | | | | |
 
-## 5. Coverage
+## 6. Coverage
 
 | Field | Instruction | Value |
 | --- | --- | --- |
@@ -60,6 +83,6 @@ For every case:
 | knownUnreachableDesigns[] | Designs you believe cannot occur in any real chart, with reasons. | |
 | designerNotes | | |
 
-## 6. Effect on workflow state
+## 7. Effect on workflow state
 
 `INDEPENDENT_CASE_DESIGN_PENDING` clears only when this record has at least one positive and one negative case, every required boundary partition (or a stated reason none exists), all independence answers NO (or LEAD-reviewed mitigations), and a TPL-REACH result REACHABLE for every case from a different person. Clearing the state does not score c9 MET.

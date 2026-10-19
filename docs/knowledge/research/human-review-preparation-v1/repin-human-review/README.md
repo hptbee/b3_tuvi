@@ -32,7 +32,7 @@ OD-1 is linked to every case.
 
 | File | Content |
 | --- | --- |
-| `REPIN_REVIEW_CASES.json` | One object per case, under stable ids (the R850734-NNN occurrence ids). Each object holds:<br>• the original citation: file, line, column, record, citation string, and whether it is a bare reference;<br>• the proposed locator, any competing locators, and context lines;<br>• the source revisions: old pin, the content revisions with their sha1 and sha256, and the render hash;<br>• spans by sha256 and length only;<br>• the recorded textual match and proof ids;<br>• the remaining ambiguity, with evidence for and against;<br>• one reviewer question with answer options, and the consequence of each option (`appliedNow: false`);<br>• links, states, and `selectedOutcome: null`. |
+| `REPIN_REVIEW_CASES.json` | One object per case, under stable ids (the R850734-NNN occurrence ids). Each object holds:<br>• the original citation: file, line, column, record, citation string, and whether it is a bare reference;<br>• the proposed locator, any competing locators, and context lines;<br>• the source revisions: old pin, the content revisions with their sha1 and sha256, and the render hash;<br>• spans by sha256 and length only;<br>• the recorded textual match and proof ids;<br>• the remaining ambiguity, with evidence for and against;<br>• one reviewer question with answer options, and the consequence of each option (`appliedNow: false`);<br>• links, states, `decisionOwner` (DOMAIN_REVIEWER for the reviewer question; OWNER only via OD-1), and `selectedOutcome: null`.<br>Top level: `spanIndexConvention` (0-based; B1 text is 1-based) and the OD-1 block with `consistencyWith` RP-04. |
 | `REPIN_REVIEW_PACKET.md` | The compact reviewer packet: a summary table, then one block per group. |
 | `counts.mjs` | A read-only self-check, described below. |
 
@@ -85,7 +85,7 @@ No git commands were run and no network requests were made.
    - `B3_SCRATCH=<earlier session scratch> node …/counts.mjs` gave exit 0 with `spanChecks: 111`, `proofChecks: 10` and `errors: []`.
 3. **Re-ran the REPIN_MAP check.** `node source-reproducibility-v3/repin-850734/counts.mjs` gave `errors: []`.
 4. **Built the cases file.** `node <scratch>/r4/build.mjs <repo> REPIN_REVIEW_CASES.json` wrote it.
-   - The generator was kept in scratch: sha256 `b207814336867a9f9de594af8b1a7b8b0314158aa34913da520e4f73ae52bab8`.
+   - The generator was kept in scratch: sha256 `fa46bc83bdd57a207eb6443c7c2756d2e1523f357c442d91ca8965738a869d3d (after the Lead review fixes below)`.
    - It reported `cases: 12`.
 5. **Ran this folder's check.**
    - `node counts.mjs` gave exit 0, with selection 12, cases 12 and `errors: []`.
@@ -106,6 +106,7 @@ All values are sha256 over LF content. Paths are relative to `docs/knowledge/res
 
 | Input | sha256 |
 | --- | --- |
+| `human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md` (R1; read for the RP-04 link) | `82e563d4f9f03482eae1618beaa41dadbda863ca2f0391d2e1ad4969db82c358` |
 | `human-review-preparation-v1/CONTRACT.md` | `fcb8a3ce7a53858ce2b6647f2001e6853adfa19c3b929c7f470710307756f333` |
 | `citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json` | `fcb956ef8438b1a2e1be207c9f2886ee15dd722354b09cce5dd251bd710cf410` |
 | `citation-readiness-v1/repin-adjudication/ADJUDICATION.md` | `1583912d774dd7bbf2720b7b0a65fdd8e3c4e0f2d5890cf722d1e5583ebff72c` |
@@ -138,12 +139,21 @@ All values are sha256 over LF content. Paths are relative to `docs/knowledge/res
 | `rev2268626.wikitext` | `ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b` |
 | `rev850734.wikitext` | `6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb` |
 
+### Lead review fixes
+
+Applied after the Lead's review. No case, count or locator changed.
+
+- **V1-07.** The R850734-002 competing-locator note said "spans 4-5", which is 1-based. It now says spanIndex 3-4 (卷一 L44 and L22). The packet table row and the 004/020 wording now use 0-based spanIndex (spanIndex 1 on L663), and a top-level `spanIndexConvention` states that B1's carried-over text counts from 1.
+- **V3-07.** Each case has a `decisionOwner` field: the domain reviewer answers the reviewer question, and the owner acts only through the linked OD-1.
+- **V3-03.** The OD-1 block notes that OD-1 and rights-policy RP-04 must be decided consistently (`consistencyWith`). The packet says the same.
+- **Checks.** `counts.mjs` now also checks the `decisionOwner` field, the span-index convention and the RP-04 link. Both modes were re-run and gave exit 0, with `scratchChecks: 25` in scratch mode.
+
 ### Outputs
 
 All values are sha256 over LF content. README.md is not listed because it holds this table.
 
 | Output | sha256 |
 | --- | --- |
-| `REPIN_REVIEW_CASES.json` | `15b6b9a008c4b1661474f4756cf8bb9a5ce93ebfea8ad0293aca5fc9f18a3889` |
-| `REPIN_REVIEW_PACKET.md` | `17347826fca2c7aa046f878f252947b5a298e1cb57afbcdaee726dc3be91e640` |
-| `counts.mjs` | `60871df0325ab072b7452cd3379fd2615f59b32812a52d03651162b45682db41` |
+| `REPIN_REVIEW_CASES.json` | `0aad81e68ba4212c099788613894618ec164388c540a2d61dc5f03b5ae9d6780` |
+| `REPIN_REVIEW_PACKET.md` | `0b74de37b2b93f32b4e9f6a0af6b945006f74ae9e1f3d0d1ddb0aa95bdda5567` |
+| `counts.mjs` | `e2058f96d21684e8a48839e69708cd6feebc99f8b7f5bfde488887015ea05e24` |

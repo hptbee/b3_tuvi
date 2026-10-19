@@ -2,6 +2,7 @@
  "packet": "human-review-preparation-v1",
  "worker": "R4",
  "file": "repin-human-review/REPIN_REVIEW_CASES.json",
+ "spanIndexConvention": "spanIndex is 0-based everywhere in this file. Text carried verbatim from B1 (resolutionProof, evidenceFor/evidenceAgainst, b1OpenHumanQuestion) uses 1-based \"span N\" / \"spans N-M\", so B1 \"spans 4-5\" = spanIndex 3-4 and B1 \"span 2\" = spanIndex 1.",
  "caution": "Preparation only. AI-packaged; no human review has taken place. No outcome is selected. Nothing here applies a re-pin, edits a frozen record or authorizes release. No passage text: spans are identified by sha256, length and locator.",
  "selectionRule": "REPIN_ADJUDICATION.json entries where review.humanAdjudicationStillNecessary === true (equivalently: flagged, status includes HUMAN_REVIEW_NEEDED). Count: 12. Stored counts.flaggedHumanAdjudicationStillNecessary: 12.",
  "input": {
@@ -84,7 +85,13 @@
   "id": "OD-1",
   "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
   "state": "OWNER_DECISION_PENDING",
-  "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here."
+  "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+  "consistencyWith": [
+   {
+    "id": "RP-04",
+    "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+   }
+  ]
  },
  "cases": [
   {
@@ -158,7 +165,7 @@
     {
      "locator": "卷三 2268626 L515 / L603",
      "kind": "CLAUSE_PARALLEL_NOT_COMPETING",
-     "note": "Folded, unpunctuated parallels of spans 4-5 in another section; excluded by the full-width comma (render count 1)."
+     "note": "Folded, unpunctuated parallels of spanIndex 3-4 (卷一 L44 and L22) in another section; excluded by the full-width comma (render count 1)."
     }
    ],
    "contextLinesNotLocators": [
@@ -410,7 +417,13 @@
       "id": "OD-1",
       "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
       "state": "OWNER_DECISION_PENDING",
-      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here."
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
      }
     ],
     "other": [],
@@ -425,6 +438,11 @@
     "OWNER_DECISION_PENDING"
    ],
    "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
    "selectedOutcome": null,
    "releaseAuthorized": "NO"
   },
@@ -561,7 +579,7 @@
    },
    "claimSupported": "PARTIALLY_SUPPORTED",
    "claimSupportedBasis": "Textual claims (heading, section, following poem) are supported. Of the three other in-book formulations, L594 and L843 support the upgrade tier (L843 widens the seat and adds a negative outcome) and L495 conflicts with the split; the record considers none of them.",
-   "remainingAmbiguity": "Locators unique. Span 2 starts mid-clause on L663 (omits the clause-opening adverb); not a misquotation. Open: the two-tier claim scope against L594/L843/L495 (SA-22).",
+   "remainingAmbiguity": "Locators unique. spanIndex 1 starts mid-clause on L663 (omits the clause-opening adverb); not a misquotation. Open: the two-tier claim scope against L594/L843/L495 (SA-22).",
    "evidenceFor": [
     "Span 1 equals the whole of 卷一 L661 after folding 論/论 門/门 隱/隐; span 2 is on L663, the next non-blank line, a 詩曰 poem.",
     "Span line lies under the level-3 heading at 卷一 L618 (女命骨髓賦), in the 論…格 appendix after the closing remark at L638.",
@@ -574,7 +592,7 @@
    "b1OpenHumanQuestion": "Does the two-tier reading survive 卷一 L594, 卷二 L843 and 卷三 L495? (semantic)",
    "b1RecommendedNextAction": "Record 卷一 7913704 L661 and L663 as script-variant locators in an addendum; send the interpretation question to semantic adjudication. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record.",
    "reviewerQuestion": {
-    "question": "Do 卷一 7913704 L661 and L663 identify the passages this record cites (span 2 recorded as a mid-clause partial quotation), and may they be recorded before SA-22 is answered?",
+    "question": "Do 卷一 7913704 L661 and L663 identify the passages this record cites (spanIndex 1, on L663, recorded as a mid-clause partial quotation), and may they be recorded before SA-22 is answered?",
     "answerOptions": [
      {
       "id": "A",
@@ -602,7 +620,7 @@
    "consequences": [
     {
      "option": "A",
-     "laterAction": "A later addendum (form set by OD-1) records the proposed 卷一 7913704 line(s) for this occurrence with a pointer to SA-22, noting that span 2 is a partial clause. The frozen record is not edited unless OD-1 selects overrides.",
+     "laterAction": "A later addendum (form set by OD-1) records the proposed 卷一 7913704 line(s) for this occurrence with a pointer to SA-22, noting that spanIndex 1 (L663) is a partial clause. The frozen record is not edited unless OD-1 selects overrides.",
      "notDone": "No change to the record's scope wording; SA-22 decides that separately.",
      "appliedNow": false
     },
@@ -637,7 +655,13 @@
       "id": "OD-1",
       "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
       "state": "OWNER_DECISION_PENDING",
-      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here."
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
      }
     ],
     "other": [],
@@ -652,6 +676,11 @@
     "OWNER_DECISION_PENDING"
    ],
    "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
    "selectedOutcome": null,
    "releaseAuthorized": "NO"
   },
@@ -820,7 +849,13 @@
       "id": "OD-1",
       "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
       "state": "OWNER_DECISION_PENDING",
-      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here."
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
      }
     ],
     "other": [],
@@ -835,6 +870,11 @@
     "OWNER_DECISION_PENDING"
    ],
    "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
    "selectedOutcome": null,
    "releaseAuthorized": "NO"
   },
@@ -1041,7 +1081,13 @@
       "id": "OD-1",
       "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
       "state": "OWNER_DECISION_PENDING",
-      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here."
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
      }
     ],
     "other": [],
@@ -1056,6 +1102,11 @@
     "OWNER_DECISION_PENDING"
    ],
    "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
    "selectedOutcome": null,
    "releaseAuthorized": "NO"
   },
@@ -1258,7 +1309,13 @@
       "id": "OD-1",
       "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
       "state": "OWNER_DECISION_PENDING",
-      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here."
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
      }
     ],
     "other": [],
@@ -1273,6 +1330,11 @@
     "OWNER_DECISION_PENDING"
    ],
    "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
    "selectedOutcome": null,
    "releaseAuthorized": "NO"
   },
@@ -1422,7 +1484,7 @@
    "b1OpenHumanQuestion": "Does the two-tier reading survive 卷一 L594, 卷二 L843 and 卷三 L495? (semantic)",
    "b1RecommendedNextAction": "Record 卷一 7913704 L661 and L663 as script-variant locators in an addendum; send the interpretation question to semantic adjudication. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record.",
    "reviewerQuestion": {
-    "question": "Do 卷一 7913704 L661 and L663 identify the passages the canonical record $.records[4] cites (span 2 recorded as a mid-clause partial quotation), and may they be recorded before SA-22 is answered?",
+    "question": "Do 卷一 7913704 L661 and L663 identify the passages the canonical record $.records[4] cites (spanIndex 1, on L663, recorded as a mid-clause partial quotation), and may they be recorded before SA-22 is answered?",
     "answerOptions": [
      {
       "id": "A",
@@ -1450,7 +1512,7 @@
    "consequences": [
     {
      "option": "A",
-     "laterAction": "A later addendum (form set by OD-1) records the proposed 卷一 7913704 line(s) for this occurrence with a pointer to SA-22, noting that span 2 is a partial clause. The frozen record is not edited unless OD-1 selects overrides.",
+     "laterAction": "A later addendum (form set by OD-1) records the proposed 卷一 7913704 line(s) for this occurrence with a pointer to SA-22, noting that spanIndex 1 (L663) is a partial clause. The frozen record is not edited unless OD-1 selects overrides.",
      "notDone": "No change to the record's scope wording; SA-22 decides that separately.",
      "appliedNow": false
     },
@@ -1485,7 +1547,13 @@
       "id": "OD-1",
       "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
       "state": "OWNER_DECISION_PENDING",
-      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here."
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
      }
     ],
     "other": [],
@@ -1500,6 +1568,11 @@
     "OWNER_DECISION_PENDING"
    ],
    "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
    "selectedOutcome": null,
    "releaseAuthorized": "NO"
   },
@@ -1668,7 +1741,13 @@
       "id": "OD-1",
       "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
       "state": "OWNER_DECISION_PENDING",
-      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here."
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
      }
     ],
     "other": [],
@@ -1683,6 +1762,11 @@
     "OWNER_DECISION_PENDING"
    ],
    "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
    "selectedOutcome": null,
    "releaseAuthorized": "NO"
   },
@@ -1889,7 +1973,13 @@
       "id": "OD-1",
       "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
       "state": "OWNER_DECISION_PENDING",
-      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here."
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
      }
     ],
     "other": [],
@@ -1904,6 +1994,11 @@
     "OWNER_DECISION_PENDING"
    ],
    "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
    "selectedOutcome": null,
    "releaseAuthorized": "NO"
   },
@@ -2106,7 +2201,13 @@
       "id": "OD-1",
       "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
       "state": "OWNER_DECISION_PENDING",
-      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here."
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
      }
     ],
     "other": [],
@@ -2121,6 +2222,11 @@
     "OWNER_DECISION_PENDING"
    ],
    "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
    "selectedOutcome": null,
    "releaseAuthorized": "NO"
   },
@@ -2300,7 +2406,13 @@
       "id": "OD-1",
       "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
       "state": "OWNER_DECISION_PENDING",
-      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here."
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
      }
     ],
     "other": [],
@@ -2315,6 +2427,11 @@
     "OWNER_DECISION_PENDING"
    ],
    "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
    "selectedOutcome": null,
    "releaseAuthorized": "NO"
   },
@@ -2510,7 +2627,13 @@
       "id": "OD-1",
       "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
       "state": "OWNER_DECISION_PENDING",
-      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here."
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
      }
     ],
     "other": [],
@@ -2525,6 +2648,11 @@
     "OWNER_DECISION_PENDING"
    ],
    "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
    "selectedOutcome": null,
    "releaseAuthorized": "NO"
   },
@@ -2702,7 +2830,13 @@
       "id": "OD-1",
       "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
       "state": "OWNER_DECISION_PENDING",
-      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here."
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
      }
     ],
     "other": [
@@ -2734,6 +2868,11 @@
     "OWNER_DECISION_PENDING"
    ],
    "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
    "selectedOutcome": null,
    "releaseAuthorized": "NO"
   }

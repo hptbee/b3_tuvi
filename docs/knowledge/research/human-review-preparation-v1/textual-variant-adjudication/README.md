@@ -33,7 +33,7 @@ Reviewer-ready decisions for the material textual variants that earlier packets 
 1. **TXV-08.** v2 (`REVISION_EVIDENCE.json:334`) labelled the W2/WS2 日>月 pair an alignment artefact, and TC carried that label without re-examination (`notConflicts`). Read directly, it is a real one-character substitution: WS2 L199 reads 月 where W2 L51 and the iztro zh_CN page read 日. It sits in the prose of the 鐵蛇關 child-danger method and changes where the hour count starts. No record, catalog entry or runtime rule uses the method. The neighbouring 夫>三 pair is a heading difference, as v2 said.
 2. **TC-15.** The 18 v2 Ming-vs-Qing MATERIAL rows are now triaged by pair (`tc15RowMap`): 5 rows map to TXV-04, 09, 10, 18 and 27, and 13 rows to TXV-26 (typos, AI uncertainty marks, a rhyme word). One row (the 魁 placement row) is shared between TXV-09, TXV-10 and TXV-26.
 3. **TXV-01 locator.** qa-ziwei L3 contains 諸吉 once, in a different clause, as well as the variant 諸兇. A plain string count cannot find the variant; the v3 code-point offset must be used.
-4. **TXV-12.** CIS-A-02 records the 破軍 子午 stem note as 丙戊 while citing WS3:530, which reads 丙戌 (IZ3 L460 too). This is recorded as an affected citation; nothing is edited.
+4. **TXV-12.** CIS-A-02 records the 破軍 子午 stem note as 丙戊 while citing WS3:530, which reads 丙戌 (IZ3 L460 too). This is recorded as an affected citation; nothing is edited. The same 破軍 note reads 丁巳 (stem + branch) in both Qing families, while the Ming AI reads 丁[己/巳]; this co-variant is recorded at the same locus. 丁己 as a stem pair is attested only in the separate 巨門 note (WS3 L495 / IZ3 L427 / E:77), so the stem-list argument is limited to that note, and the 丁巳 point is listed against TEXTUAL_CORRUPTION (it fits an edition reading or a paired 己/巳 + 戊/戌 slip equally). The reviewer question now also asks for the glyph after 丁 in 冊2 f57 L.
 5. **TXV-11.** v2 recorded the 右弼 row as SCRIPT_VARIANT because it compared only frame line 26; the 正/生 difference is at frame line 27 (Wave 3.1 T10 had it).
 
 ## What counts.mjs checks
@@ -41,14 +41,25 @@ Reviewer-ready decisions for the material textual variants that earlier packets 
 `node docs/knowledge/research/human-review-preparation-v1/textual-variant-adjudication/counts.mjs` writes nothing and exits 1 on any failure. It checks:
 
 1. **Own files.** No BOM, LF only, trailing newline, no Han run longer than 4 characters, no `validate*.mjs` or `*.test.mjs`.
-2. **JSON.** 30 items in order; required fields; states in the contract vocabulary; `outcomeSelected` false and `releaseAuthorized` NO everywhere; no `selected`/`chosen`/`canonical` flag set true; tier consistent with the canChange values; options in the vocabulary; summary recounts; every TC-01..15 mapped.
-3. **Repository facts.** The 叠/雕 positions in IZ3 and the Q&A copies; 地空 and 天空 lines in W2; W2 L51; every Ming W1 and IZ3 line the packet cites for a differing character; the committed Qing excerpt lines; `sprint9cBaseline.js:50`, `tuviRules.mjs:157/164/226`; the khoiMap/vietMap values; the combo_41 catalog name.
+2. **JSON.** 30 items in order; required fields; states in the contract vocabulary; `decisionOwner` equals the role for the primary state (DOMAIN_REVIEWER for HUMAN_REVIEW_PENDING, OWNER for OWNER_DECISION_PENDING, none for RESEARCH_PREPARED); `outcomeSelected` false and `releaseAuthorized` NO everywhere; no `selected`/`chosen`/`canonical` flag set true; tier consistent with the canChange values; options in the vocabulary; summary recounts; every TC-01..15 mapped.
+3. **Repository facts (research files, strict).** The 叠/雕 positions in IZ3 and the Q&A copies; 地空 and 天空 lines in W2; W2 L51; every Ming W1 and IZ3 line the packet cites for a differing character (including the TXV-12 丁巳 / 丁[己/巳] / 丁己 loci); the qa-ziwei L3 line hash; the committed Qing excerpt lines.
+   **Backend observations (hash-guarded).** `sprint9cBaseline.js:50`, `tuviRules.mjs:157/164/226`, the khoiMap/vietMap values and the combo_41 catalog name are checked strictly only while each backend file's LF sha256 equals the value observed for this packet (recorded in counts.mjs `BACKEND_OBSERVED`; the same values as the input table). If a file differs or is missing, its checks are skipped and a `WARN` names the file and both hashes; the exit code is not affected. `B3_BACKEND_ROOT=<dir>` reads the backend files from another root, used only to test this path. Research-only checks stay strict.
 4. **Record ranges.** Knowledge records whose source range covers a disputed line: TXV-01 = 1, TXV-05 = 10 (exact list), TXV-28 = 10, and 0 for TXV-02, TXV-06, TXV-08, TXV-12.
 5. **Audit citations.** 5 LEGACY_MEANING_AUDIT lines cite qa-ziwei L3.
 6. **TC-15.** The v2 rows with a MATERIAL cross-edition comparison are exactly the 18 `tc15RowMap` keys; 13 involve TXV-26.
 7. **Optional.** With `B3_SCRATCH=<scratch root holding sv2/D/net/rev*.wikitext>`, it re-hashes every `qingLineHashes` line.
 
-Last run (after README.md was written): 983 checks, 0 failures; with `B3_SCRATCH` set, 1,006 checks, 0 failures.
+Last runs (after the review fixes):
+
+| Mode | Result | Exit |
+| --- | --- | --- |
+| default | 1,079 checks, 0 failures, 0 backend warnings | 0 |
+| `B3_SCRATCH=<s0>` | 1,102 checks, 0 failures, 0 backend warnings | 0 |
+| `B3_BACKEND_ROOT=<r5>/backend-override`, unmodified copies of the 5 backend files | 1,079 checks, 0 failures, 0 backend warnings | 0 |
+| same, with tuviRules.mjs appended to and combinations.json removed | 1,075 checks, 0 failures, 2 backend warnings (current hash `ff94ca39…` and `MISSING`) | 0 |
+| same, plus vietMap.json value changed | 1,074 checks, 0 failures, 3 backend warnings | 0 |
+
+The override directory was a temporary copy in scratch and was deleted after the runs; `backend/` was not edited. A research-file mismatch still exits 1 (seen during development, before a selector fix).
 
 ## Limits
 
@@ -73,6 +84,9 @@ python -I -X utf8 <r5>/build.py <this dir>                                # writ
 python -I -X utf8 <r5>/md.py <this dir>                                   # writes TEXTUAL_VARIANT_DECISIONS.md from the JSON
 python -I -X utf8 <r5>/lfhash.py <repo> <extra files>                     # sha256 of LF content (table below)
 node counts.mjs ; B3_SCRATCH=<s0> node counts.mjs                         # self-check
+cp backend/src/{knowledge/sprint9cBaseline.js,engine/tuviRules.mjs,data/vietMap.json,data/khoiMap.json,data/combinations.json} -> <r5>/backend-override/backend/src/...
+B3_BACKEND_ROOT=<r5>/backend-override node counts.mjs                      # unmodified copy, then after editing/removing copies (table above)
+python -I -X utf8 <r5>/patch2.py                                         # review fixes applied to build.py / md.py, then build.py and md.py re-run
 inline python (read only): character positions in IZ3, W2, qa copies; WS1/WS2/WS3 lines and line hashes from <s0>/sv2/D/net;
   the 日/月 sentence in <s0>/cr/B2/net/zh_CN_ancientBook-2.html; v2 SUPPORTING_SCRATCH_ROWS cross-edition rows;
   spec IDs citing each locus in PREDICATE_SPECIFICATIONS / CONDITIONAL_INTERPRETATION_SPECS / SUPPORTING_STAR_SEMANTICS
@@ -149,11 +163,11 @@ All paths are under `docs/knowledge/research/` unless they start with `backend/`
 
 | File | sha256 |
 | --- | --- |
-| TEXTUAL_VARIANT_DECISIONS.json | `c7d69fdd5f6d51aa6a5118f1a4d9096ba2d819be103a8590bdb987ed17857957` |
-| TEXTUAL_VARIANT_DECISIONS.md | `d2a3a4af35a21d2fee2113ab16a3ed91339bc6743b1afd8379c83a8439515bbe` |
-| counts.mjs | `7e62ed0343c8b2fd5b3c49088a6ccc8e90b79784aadee8c378e463d98b78ad84` |
+| TEXTUAL_VARIANT_DECISIONS.json | `77f1e3cc31dbabcf720a6fb685167b137e021493a25900187653c4f0db0c63e2` |
+| TEXTUAL_VARIANT_DECISIONS.md | `149f78dd774d8e6fedafc83fcc8ec26c45bd1d2ddc3d4b9a262effc1843ab013` |
+| counts.mjs | `9fc376e0c194ff5440c813a380619c7326147b319303c49e3afdc5db9744d528` |
 | README.md | not self-hashed |
-| `<r5>`/recs.py, build.py, md.py, lfhash.py (not committed) | `d1e7d4cf…`, `d95c5dbe…`, `d4f7feba…`, `486ad865…` |
+| `<r5>`/recs.py, build.py, md.py, lfhash.py, patch2.py (not committed) | `d1e7d4cf…`, `db0a9519…`, `e1123680…`, `486ad865…`, `2c3a4049…` |
 | `<r5>`/recs_out.json (not committed) | `d374a971…` |
 
 All committed outputs are UTF-8 without BOM, LF, with a trailing newline. Outside the committed v3 excerpts (cited by file and line only), Han text in this directory is limited to differing characters, star and term names and short titles, with no run longer than 4 characters (checked by counts.mjs). No T1, V1 or H1 text appears.

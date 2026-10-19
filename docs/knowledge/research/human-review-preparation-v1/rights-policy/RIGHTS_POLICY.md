@@ -1,4 +1,4 @@
-# Quotation rights policy: owner decision packet (R1)
+# Quotation rights policy: owner decision packet (worker R1)
 
 **This is not legal advice and not a human review.** It turns the existing classification of the 1,982 T1/V1/H1 quotation occurrences into a short set of owner choices. Rights holders are `UNKNOWN` for every T1, V1 and H1 layer. No text was replaced, shortened or removed. No rights holder was contacted. `RELEASE_AUTHORIZED` is not claimed for anything. No T1, V1 or H1 text appears here: groups are defined over fields of the C1 matrix and are recounted by [counts.mjs](counts.mjs). The machine-readable form is [RIGHTS_POLICY_OPTIONS.json](RIGHTS_POLICY_OPTIONS.json).
 
@@ -11,9 +11,9 @@ Four owner choices, **RP-01 to RP-04**, unblock migration **planning** for the m
 | ID | Choice | Why it is needed |
 | --- | --- | --- |
 | RP-01 | Adopt the interim rule: no new T1/V1/H1 text in any new file. Use ids, locators, hashes and lengths only. | Stops exposure growing. Costs nothing and touches no frozen file. |
-| RP-02 | Set a default handling for each source: keep pending legal advice, reduce by default, or mixed per source. | This is decision R-1 from the rights register. Every migration plan depends on it. |
+| RP-02 | Set a default handling for each source: keep pending legal advice, reduce by default, or mixed per source. Same question as citation-readiness-v1 R-1 and v3 OD-2 (`source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:26`); one answer settles all three. | This is decision R-1 from the rights register. Every migration plan depends on it. |
 | RP-03 | Fix the consolidation unit: core hash or exact NFC. | Settles what "one passage" means for consolidation, review and permission scope. |
-| RP-04 | Choose how frozen files may change: addendum only; addendum plus Markdown overrides; addendum plus all overrides (an explicit exception to "Non-Markdown evidence must use an addendum"); or defer. | Every row carries `FROZEN_OVERRIDE_REQUIRED`. Without this choice, only RETAIN or PERMISSION can be carried out. |
+| RP-04 | Choose how frozen files may change: addendum only; addendum plus Markdown overrides; addendum plus all overrides (an explicit exception to "Non-Markdown evidence must use an addendum"); or defer. This is the general mechanism; v3 OD-1 (`HUMAN_VERIFICATION_QUEUE.md:25`, re-pin map application; `repin-human-review/` `ownerDecision`) is the re-pin instance, and the two must be decided consistently. | Every row carries `FROZEN_OVERRIDE_REQUIRED`. Without this choice, only RETAIN or PERMISSION can be carried out. |
 
 **What it unblocks.** If RP-02 chooses REDUCE or MIXED, migration planning can start for **795 occurrences** (T1 462, V1 286, H1 47). That is 541 distinct texts by core hash and 590 by NFC, in 70 files. It covers all 80 P1 rows, 360 of the 475 P2 rows and 355 of the 515 P3 rows. These are the rows outside the engineering-bound files whose C1 strategy is LOCATOR_AND_HASH, MINIMAL_EXCERPT or CANONICAL_REFERENCE. Setting locator + hash as the H1 default raises the figure to **880**.
 
@@ -43,11 +43,11 @@ Each step depends only on earlier steps (`dependsOn` in the JSON; `counts.mjs` c
 | 1 | RP-01 no new text; RP-11 repository posture | OWNER | No file change. The repository is public and has no licence (EV-GH-REPO). |
 | 2 | **RP-02, RP-03, RP-04** | OWNER | Completes the minimum viable decision. |
 | 3 | RP-10 legal questions; RP-14 pilot scope | LEGAL_ADVISOR; OWNER + ENGINEERING_OWNER | RP-10 runs in parallel. The prepared pilot is the 80 P1 rows: 35 files, none engineering-bound. |
-| 4 | RP-07 wording-comparison rows; RP-08 editorial rows and project wording | OWNER + HUMAN_REVIEWER | 275 rows need a human. |
+| 4 | RP-07 wording-comparison rows; RP-08 editorial rows and project wording | OWNER + DOMAIN_REVIEWER | 275 rows need a human. |
 | 5 | RP-05 engineering-bound rows; RP-06 term sequences; RP-09 permission | OWNER, ENGINEERING_OWNER, LEGAL_ADVISOR | These depend on RP-02, RP-04 and RP-10. |
 | 6 | RP-12 Git history; RP-13 copies outside the inventory | OWNER | Scope extensions. |
 
-Decision owners are roles (OWNER, LEGAL_ADVISOR, HUMAN_REVIEWER, ENGINEERING_OWNER). No person is named.
+Decision owners are roles (OWNER, LEGAL_ADVISOR, DOMAIN_REVIEWER, ENGINEERING_OWNER). No person is named.
 
 ## 3. Decision partition
 
@@ -58,14 +58,14 @@ The groups below are disjoint and together cover all 1,982 occurrences. Each one
 | PG-01 engineering-bound, D3 projection inputs | 211 | 85 / 124 / 2 | 168 / 179 | 27 | P4 | RP-05 |
 | PG-02 engineering-bound, D6 supplement | 70 | 37 / 33 / 0 | 65 / 70 | 1 | P4 | RP-05 |
 | PG-03 engineering-bound, S9C sprint-9c | 27 | 8 / 8 / 11 | 13 / 14 | 14 | P4 | RP-05 |
-| PG-04 term and name sequences (R1) | 604 | 264 / 282 / 58 | 341 / 379 | 179 | P4 | RP-06 |
-| PG-05 canonical reference (R7) | 389 | 242 / 129 / 18 | 280 / 297 | 54 | P1 31, P2 180, P3 178 | RP-02, RP-03, RP-04 |
+| PG-04 term and name sequences (C1-R1) | 604 | 264 / 282 / 58 | 341 / 379 | 179 | P4 | RP-06 |
+| PG-05 canonical reference (C1-R7) | 389 | 242 / 129 / 18 | 280 / 297 | 54 | P1 31, P2 180, P3 178 | RP-02, RP-03, RP-04 |
 | PG-06 locator + hash | 339 | 183 / 132 / 24 | 339 / 339 | 40 | P1 41, P2 121, P3 177 | RP-02, RP-04 |
 | PG-07 minimal excerpt | 67 | 37 / 25 / 5 | 67 / 67 | 17 | P1 8, P2 59 | RP-02, RP-04 |
-| PG-08 wording comparison (R6) | 152 | 62 / 72 / 18 | 138 / 139 | 8 | P2 68, P3 84 | RP-07 |
-| PG-09 human editorial (R3, R4, R8) | 123 | 70 / 44 / 9 | 103 / 104 | 32 | P2 47, P3 76 | RP-08 |
+| PG-08 wording comparison (C1-R6) | 152 | 62 / 72 / 18 | 138 / 139 | 8 | P2 68, P3 84 | RP-07 |
+| PG-09 human editorial (C1-R3, C1-R4, C1-R8) | 123 | 70 / 44 / 9 | 103 / 104 | 32 | P2 47, P3 76 | RP-08 |
 
-**Engineering-bound rows.** PG-01 to PG-03 hold the **308** engineering-bound occurrences: D3 211, D6 70, S9C 27. Of these, 140 are ENGINEERING_BLOCKED and 168 are RETAIN under R1, the same split C1 reports. They cannot change without a backend change:
+**Engineering-bound rows.** PG-01 to PG-03 hold the **308** engineering-bound occurrences: D3 211, D6 70, S9C 27. Of these, 140 are ENGINEERING_BLOCKED and 168 are RETAIN under C1-R1, the same split C1 reports. They cannot change without a backend change:
 
 - D3: `researchInputs.js assertFrozen` ignores `frozenOverrides`.
 - D6: `formationIntegration.test.mjs` binds the supplement by sha256.
@@ -80,7 +80,7 @@ These groups overlap. The ranking is AI-prepared and is not a legal ranking. Ris
 | Rank | Group | Occurrences | T1 / V1 / H1 | Distinct core | Why |
 | --- | --- | --- | --- | --- | --- |
 | 1 | HRG-01 all H1 | 145 | 0 / 0 / 145 | 86 | The only source with a specific restrictive term observed (H1-WEB). The terms allow personal, non-commercial research only and forbid copying without written consent (EV-XT-QUYDINH); the page footer conflicts with this. |
-| 1 | HRG-02 H1 passages (not R1) | 82 | 0 / 0 / 82 | 47 | Of these, 8 are engineering-blocked (S9C 7, D3 1); 74 are outside the engineering-bound files. |
+| 1 | HRG-02 H1 passages (not C1-R1) | 82 | 0 / 0 / 82 | 47 | Of these, 8 are engineering-blocked (S9C 7, D3 1); 74 are outside the engineering-bound files. |
 | 2 | HRG-03 project wording | 192 | 49 / 139 / 4 | 118 | Source wording reused in project fields. 123 of these sit in D3 projection inputs. RIGHTS.md calls this the most exposed use. C1 classes 151 of them as term sequences; a human may disagree. |
 | 2 | HRG-04 D3 projection inputs | 211 | 85 / 124 / 2 | 168 | Read by the backend projection. Whether any of this text reaches a public output was not examined, so it is UNKNOWN. |
 | 3 | HRG-05 P1 rows | 80 | 22 / 47 / 11 | 74 | Prose over 80 code points, or prose not attributed in place. None is engineering-bound. |
@@ -136,7 +136,7 @@ Every option's rights uncertainty, required evidence, migration dependencies and
 | Terms observed | No licence. The host claims copyright in its site only. | No licence. The host footer says "All rights reserved". | Personal, non-commercial research only; no copying without written consent. The footer conflicts. |
 | Rights holder | UNKNOWN | UNKNOWN | UNKNOWN |
 | Engineering-bound (D3 / D6 / S9C) | 85 / 37 / 8 | 124 / 33 / 8 | 2 / 0 / 11 |
-| Terms R1 (outside the engineering-bound files) | 264 | 282 | 58 |
+| Terms C1-R1 (outside the engineering-bound files) | 264 | 282 | 58 |
 | Canonical reference / locator + hash / minimal excerpt | 242 / 183 / 37 | 129 / 132 / 25 | 18 / 24 / 5 |
 | Wording comparison / editorial | 62 / 70 | 72 / 44 | 18 / 9 |
 | Plannable after RP-01 to RP-04 | 462 | 286 | 47 (132 with an H1 default) |
@@ -151,13 +151,13 @@ Every option's rights uncertainty, required evidence, migration dependencies and
 | ID | Decision | Owner role | States | Depends on |
 | --- | --- | --- | --- | --- |
 | RP-01 | Interim rule: no new protected text | OWNER | OWNER_DECISION_PENDING | — |
-| RP-02 | Default handling per source (R-1) | OWNER | OWNER_DECISION_PENDING, RIGHTS_PENDING | RP-01 |
+| RP-02 | Default handling per source (alias: R-1, v3 OD-2) | OWNER | OWNER_DECISION_PENDING, RIGHTS_PENDING | RP-01 |
 | RP-03 | Consolidation unit | OWNER | OWNER_DECISION_PENDING | RP-01 |
-| RP-04 | Mechanism for changing frozen files | OWNER | OWNER_DECISION_PENDING, ENGINEERING_PENDING | RP-01 |
+| RP-04 | Mechanism for changing frozen files (re-pin instance: v3 OD-1) | OWNER | OWNER_DECISION_PENDING, ENGINEERING_PENDING | RP-01 |
 | RP-05 | Engineering-bound 308 | OWNER, ENGINEERING_OWNER | OWNER_DECISION_PENDING, ENGINEERING_PENDING, RIGHTS_PENDING | RP-02, RP-04 |
 | RP-06 | Term sequences (772; 604 outside the engineering-bound files) | OWNER, LEGAL_ADVISOR | OWNER_DECISION_PENDING, RIGHTS_PENDING | RP-10 |
-| RP-07 | Wording-comparison rows (152) | OWNER, HUMAN_REVIEWER | HUMAN_REVIEW_PENDING, OWNER_DECISION_PENDING, RIGHTS_PENDING | RP-02, RP-04 |
-| RP-08 | Editorial rows (123) and project wording (192) | OWNER, HUMAN_REVIEWER | HUMAN_REVIEW_PENDING, OWNER_DECISION_PENDING | RP-02 |
+| RP-07 | Wording-comparison rows (152) | OWNER, DOMAIN_REVIEWER | HUMAN_REVIEW_PENDING, OWNER_DECISION_PENDING, RIGHTS_PENDING | RP-02, RP-04 |
+| RP-08 | Editorial rows (123) and project wording (192) | OWNER, DOMAIN_REVIEWER | HUMAN_REVIEW_PENDING, OWNER_DECISION_PENDING | RP-02 |
 | RP-09 | Seek permission | OWNER | OWNER_DECISION_PENDING, RIGHTS_PENDING | RP-10 |
 | RP-10 | Legal questions | LEGAL_ADVISOR | RIGHTS_PENDING | — |
 | RP-11 | Repository posture (public, no licence) | OWNER | OWNER_DECISION_PENDING | — |
@@ -167,7 +167,7 @@ Every option's rights uncertainty, required evidence, migration dependencies and
 
 ## 8. Limits
 
-- Every group rests on C1's rule-based fields and the v3 inventory's AI classification, and inherits their limits. In particular, the R6 boundary is based on file names, and the R1 term label covers 151 project-wording rows.
+- Every group rests on C1's rule-based fields and the v3 inventory's AI classification, and inherits their limits. In particular, the C1-R6 boundary is based on file names, and the C1-R1 term label covers 151 project-wording rows.
 - The Codex citation-remediation planner (`docs/engineering/CITATION_REMEDIATION_PLAN.md`) was read as background only. Its suggestion counts (1,347 / 104 / 531) use a different rule set and are not reconciled with C1 here. It grants no authorisation.
 - Whether any D3 string reaches a public output was not examined, so it is UNKNOWN.
 - The Qing/Wikisource (R-3), iztro (R-4) and NAJ (R-5) records are outside this packet.
