@@ -226,9 +226,9 @@ const from = {
 const jump = canTransition(from, { ...from, formulaStatus: 'checked_against_edition' }, { editionAuthenticated: true, sourceId: 'src' }, contract);
 assert.strictEqual(jump.ok, false);
 
-assert.strictEqual(requestLogLine(null), ' ');
+assert.strictEqual(requestLogLine(null), 'OTHER *');
 assert.strictEqual(requestLogLine({ method: 'GET', url: '/api/health?year=1990' }), 'GET /api/health');
 assert.strictEqual(safeErrorFields(null).name, 'Error');
-assert.strictEqual(safeErrorFields({ message: 'x'.repeat(300) }).message.length, 240);
+assert.strictEqual(safeErrorFields({ message: 'x'.repeat(300) }).message, 'Request failed');
 
 console.log('quality edge tests cover eligibility, evidence, and calendar bounds');

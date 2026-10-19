@@ -28,7 +28,9 @@ try {
     const error = new Error('already sent');
     let forwarded;
     apiErrorHandler(error, {}, { headersSent: true }, value => { forwarded = value; });
-    assert.equal(forwarded, error);
+    assert.notEqual(forwarded, error);
+    assert.equal(forwarded.message, 'API response failed');
+    assert.equal(forwarded.stack, 'API response failed');
     assert.deepEqual(lines, ['API request failed', 'API request failed']);
 } finally {
     console.error = original;

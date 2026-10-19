@@ -1,12 +1,14 @@
-export function safeErrorFields(error) {
-    const message = typeof error?.message === 'string' ? error.message : 'unknown';
-    return {
-        name: typeof error?.name === 'string' ? error.name : 'Error',
-        message: message.slice(0, 240)
-    };
+// Only server-owned operation labels may enter logs. Error objects are deliberately not inspected.
+const SCOPES = new Set([
+    'Tuvi Calculation Error', 'Combination match error', 'Meaning V2 Lookup Error',
+    'Meaning Fetch Error (Star)', 'Meaning Fetch Error (Palace)',
+    'Interpretation analyze error', 'Interpretation ask error'
+]);
+export function safeErrorFields() {
+    return { name: 'Error', message: 'Request failed' };
 }
 
 export function logSafeError(scope, error) {
     const fields = safeErrorFields(error);
-    console.error(scope, fields.name, fields.message);
+    console.error(SCOPES.has(scope) ? scope : 'API request failed', fields.name, fields.message);
 }

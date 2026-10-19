@@ -81,6 +81,7 @@ export const unitTests = [
 ];
 
 export const integrationTests = [
+    'test/apiPrivacy.integration.test.mjs',
     'test/timeContext.integration.test.mjs',
     'test/conditionalFoundation.integration.test.mjs',
     'test/sourcePalaceFoundationalApi.test.mjs',
