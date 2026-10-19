@@ -145,17 +145,20 @@ export function validateProjection(projection) {
     return { ok: errors.length === 0, errors };
 }
 
+/** Shared preflight and atomic-writer guard; keep legacy V1/V2 filename behavior. */
+export function assertProjectionOutputPath(file, formatVersion) {
+    if (formatVersion === PROJECTION_FORMAT_V2_SUPPORTING && /^research-projection\.v[0-9]+\.json$/i.test(path.basename(file))) {
+        throw new Error(`refusing to write ${formatVersion} to ${path.basename(file)}`);
+    }
+}
+
 /**
  * Ghi nguyên tử: kiểm tra trước, ghi tệp tạm cùng thư mục, rồi rename. Lỗi ở bất kỳ bước nào giữ nguyên artifact cũ.
  */
 export function writeProjectionAtomic(file, projection) {
     const check = validateProjection(projection);
     if (!check.ok) throw new Error(`refusing to publish an invalid projection: ${check.errors.join('; ')}`);
-    // The supporting extension may never occupy a conventional V1/V2 artifact name (research-projection.v<N>.json,
-    // any case). V1/V2 writes keep their previous behaviour, including writing V2 to a file named ...v1.json.
-    if (projection.formatVersion === PROJECTION_FORMAT_V2_SUPPORTING && /^research-projection\.v[0-9]+\.json$/i.test(path.basename(file))) {
-        throw new Error(`refusing to write ${projection.formatVersion} to ${path.basename(file)}`);
-    }
+    assertProjectionOutputPath(file, projection.formatVersion);
     const text = serializeProjection(projection);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     const tmp = `${file}.tmp-${process.pid}-${crypto.randomBytes(4).toString('hex')}`;
