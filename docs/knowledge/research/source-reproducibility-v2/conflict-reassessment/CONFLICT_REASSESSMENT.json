@@ -1,0 +1,451 @@
+{
+  "packet": "source-reproducibility-v2",
+  "agent": "F (high-impact conflicts and human review)",
+  "contract": "docs/knowledge/research/source-reproducibility-v2/CONTRACT.md (sha256 6fff0f5e…f8467)",
+  "baseline": "origin/main d6469ef; branch claude/source-reproducibility-wave-2",
+  "rules": [
+    "Nothing in this file is human-verified. Every W1 (Ming) reading is a single-model AI transcription.",
+    "A text match is not authenticity, corroboration, interpretation, expert approval, runtime authorization or release permission. SOURCE_VERIFIED is not used.",
+    "R10 is not settled here. No disagreement is turned into a runtime decision. No frozen packet, canonical record, disposition or claim is edited.",
+    "No T1 text is reproduced. T1 is cited by line locator and by the frozen matrix notes only.",
+    "Researcher inference is labelled as such. Counts over AI-read Ming cells are inference about an AI transcription, not about the print."
+  ],
+  "familyKey": {
+    "QING_QUANSHU": "W2 (iztro 卷二, pin 2f00e2ab), IZ3 (iztro 卷三), the iztro Q&A excerpts (QA:*), WS1/WS2/WS3 (Wikisource scratch). One family. A shared slip (EC-02 幅德) shows WS3 and IZ3 share an ancestor. Agreement inside this family is reproducibility, not corroboration.",
+    "MING_PRINT_W1": "NAJ 子060-0001, AI transcriptions K, G, A, B, I, J, C, D, E. One print. Agreement between two Ming sections is internal consistency, not independent witness. The Wave 3.1 re-reads are the same model family as Wave 2.",
+    "T1_TAN_BIEN": "Vietnamese 1956. Scratch-only PDF (pin 941b1045…). Partly a translation of 全書 verses, so it is not independent of the 全書 where it quotes or glosses.",
+    "IZTRO_MODERN": "review-context.txt:2529-2535 labels its 四化 table 南派. Modern, not a 全書 witness."
+  },
+  "items": [
+    {
+      "id": "CR-01",
+      "topic": "R10: whole-entry vs individual-attribute evaluation (TD-08, TD-09, TA-07, TA-08)",
+      "inputs": [
+        "source-reproducibility-v1/R10_REEXAMINATION.json",
+        "knowledge-wave-3-1/source-review/LEGACY_MEANING_AUDIT.json (TD-08, TD-09, TA-07, TA-08)",
+        "knowledge-wave-3-1/integration/CROSS_DOMAIN_RECONCILIATION.md R10",
+        "backend/src/data/meanings/legacy-stars.v1.json:68, :91 (read only, sha256 31585f16…39f1)"
+      ],
+      "unitOfAnalysis": "The disagreement is about the unit, not about the text. Position A judges the palace entry (one store string per star × palace). Position C judges each extracted attribute. A third unit appears inside the sources: the clause scope of a single source sentence (does a trait word fall under the 入廟 condition that opens the sentence?).",
+      "positions": [
+        {
+          "id": "A",
+          "label": "LEGACY_FLATTENS_CONDITIONS at entry level",
+          "evidenceFor": [
+            "W2:164 carries 廟旺終身富貴，陷地雖化權祿也兇 in the same passage that supplies 心慈; the entry (legacy-stars.v1.json:68) omits every brightness branch.",
+            "W2:254 carries 陷地化吉科權祿，反以兇論 in the same line as 心性溫和; the entry (:91) omits it.",
+            "QA:duong:13-15 conditions temperament-adjacent statements on brightness (未申 偏垣 先勤後惰; 戌亥子 失輝 與人寡合招非), so the sources do condition some character statements, not only outcomes.",
+            "A user reading the entry for a 陷 chart receives only the favourable reading; the entry as served is the unit a user sees."
+          ],
+          "evidenceAgainst": [
+            "None of the four disputed words is itself stated under a 陷 condition in any in-repo source read.",
+            "The omitted branches are outcome clauses (富貴/兇), not trait clauses, except QA:duong:13-15, which does not touch 忠鯁, 慈愛 or 溫和."
+          ]
+        },
+        {
+          "id": "C",
+          "label": "SOURCE_SUPPORTED per attribute under rule R3",
+          "evidenceFor": [
+            "TD-08: QA:duong:7 若居身命位，稟性最聰明，慈愛量寬大: the only condition is 居身命位.",
+            "TD-09: QA:duong:5 守人身命，主人忠鯁，不較是非: unconditioned.",
+            "TA-08: W2:254 太陰居命面方圓，心性溫和 and QA:am:3 其稟性也端雅純祥: unconditioned.",
+            "R3 (HW31-C-06) is the class rule C applied; under it an attribute stated without a condition is SOURCE_SUPPORTED."
+          ],
+          "evidenceAgainst": [
+            "TA-07: the cited locator W2:74 (太陰屬水南北鬥化富為財帛田宅主) does not state the attribute (V1 finding, re-confirmed here). Under C's own rule the attribute lacks a supporting locator as cited.",
+            "TD-08: W2:164 places 心慈面紫色，好濟施 inside the 太陽入廟 description, after the parenthetical 夜生陷日生廟旺. If 心慈 is in the scope of 入廟, the W2 layer conditions the trait; only the QA:duong:7 verse then states it without 入廟.",
+            "TD-09: the mapping 忠鯁 → cương trực / bộc trực is researcher inference; the audit records literalSubstring false for the store text.",
+            "R3 itself is unratified (HW31-C-06; R9 NEEDS_HUMAN_RATIFICATION)."
+          ]
+        }
+      ],
+      "perStatement": [
+        {
+          "statementId": "TD-08",
+          "legacyText": "nhân ái",
+          "attributeLevel": "Supported without a brightness condition by QA:duong:7 (verse). Supported by W2:164 only if 心慈 is read outside the 入廟 scope (reading question HWF-03).",
+          "entryLevel": "Entry omits W2:164 陷地雖化權祿也兇 and 夜生陷日生廟旺.",
+          "locatorCheck": "QA:duong:7 and W2:164 both carry the cited text (checked this session)."
+        },
+        {
+          "statementId": "TD-09",
+          "legacyText": "cương trực, bộc trực",
+          "attributeLevel": "QA:duong:5 忠鯁，不較是非, unconditioned. Lexical mapping is inference.",
+          "entryLevel": "Entry omits the 陷 branch; QA:duong:13-15 adds brightness-conditioned temperament (寡合招非 at 失輝) that sits close to the meaning of bộc trực but is not the same attribute.",
+          "locatorCheck": "QA:duong:5 carries 忠鯁. W2:164 is cited by the audit but contains no 忠鯁-type word; it is relevant only to the entry-level branch."
+        },
+        {
+          "statementId": "TA-07",
+          "legacyText": "Thái Âm là mặt trăng",
+          "attributeLevel": "Lexical convention. The cited W2:74 does not state it (locatorSupportsAttribute false, V1). In-repo text that implies it without stating it: QA:am:3 與日為配 and 上弦下弦 (lunar phases); W2:265 and the Ming chart use 月 as the short name of 太陰 (K chart key 月(太陰)). QA:am:3 also says 太陰乃水之精, not 月之精. Researcher inference: the moon identity is implied, never stated, in the in-repo Qing text.",
+          "entryLevel": "Entry omits W2:254 陷地化吉科權祿，反以兇論 and W2:256-257 陷 branches. A symbolism label has no brightness condition of its own, so A's complaint applies to the entry, not to this label.",
+          "locatorCheck": "W2:74 does not support the attribute. No in-repo locator states it verbatim."
+        },
+        {
+          "statementId": "TA-08",
+          "legacyText": "tính nhu hòa",
+          "attributeLevel": "W2:254 心性溫和, unconditioned in its clause; QA:am:3 端雅純祥.",
+          "entryLevel": "W2:254 carries the 陷地 branch in the same line; the entry omits it.",
+          "locatorCheck": "W2:254 and QA:am:3 carry the cited text."
+        }
+      ],
+      "sourceIndependence": "All governing locators are one Qing family under one iztro pin (W2, QA:duong, QA:am). Their agreement is not corroboration. No Ming or T1 row is used by either position as governing evidence; the T1 rows on menh:thai_duong/thai_am (#ev7, #ev8; #ev5, #ev7) are context only.",
+      "remainingUncertainty": [
+        "Which unit the standard should use (owner decision, not a fact the sources settle).",
+        "Clause scope of 心慈 in W2:164 (reading).",
+        "Whether a lexical identity may stay SOURCE_SUPPORTED without a locator that states it (TA-07).",
+        "R3 is unratified, so C's classes rest on an unratified rule."
+      ],
+      "assessment": "OPEN. Both positions are correct at their own unit for TD-08, TD-09 and TA-08. TA-07 is weaker than V1 implied for C: as cited it is unsupported, and no in-repo locator states it verbatim. This narrows nothing about R10 itself; it adds a separate locator question.",
+      "readyForHumanAdjudication": {
+        "ready": "yes",
+        "questions": [
+          "HWF-01",
+          "HWF-02",
+          "HWF-03"
+        ],
+        "exactQuestion": "For legacy meaning classes, is the unit of judgement (a) the single attribute, (b) the whole palace entry, or (c) both, recorded side by side as an attribute class plus an entry flag ENTRY_OMITS_ADVERSE_BRANCH?",
+        "note": "Evidence is complete and in the repository; no scratch dependency."
+      },
+      "dependsOnParallelRows": "None governing. If Agent B fails T1 rows 1-4 (menh:thai_duong#ev7, #ev8, menh:thai_am#ev5, #ev7), only context notes on the two cells change; neither R10 position changes."
+    },
+    {
+      "id": "CR-02",
+      "topic": "陷 vs 閑宮: 全書-internal evidence for and against treating the W2:56-60 閑宮 list as a weak grade",
+      "inputs": [
+        "juan2-palace/foundational-single-star-packet/derived-juan2.txt (W2) :56-60 and every 閑 occurrence",
+        "W2 per-star branch lines :128-134, 148-153, 184-189, 273-278, 314-319, 334-338, 350-355, 368-374, 455, 469",
+        "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt (IZ3) :158, :288, :308",
+        "w1_juan3_K.txt :103-105 (list tail, f82R c1-3) and :187-201 (chart f88L/f89R)",
+        "w1_gusui_G.txt :103-104 (f49L c4-5); w1_shisi_A.txt :110 and w1_shisi_B.txt :106 (f65R c2); w1_juan5a_I.txt :174-175 (冊2 f36L c1-2)",
+        "scratch WS1 卷一 (sha 9beb8038…, matches V1) line 590, read only",
+        "knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md:1106; CONFLICT_DOSSIER T06; major-stars HUMAN_REVIEW_REQUESTS HW31-A-10"
+      ],
+      "unitOfAnalysis": "Two different units are in play and must not be merged. (U1) a star × branch cell: is that cell 'weak' when it is on the 閑 list? (U2) a verse clause using 閑宮/陷地: what does the clause's term refer to? The W2 list can answer U1 only for its eight stars; U2 occurs for stars the list does not name.",
+      "sharedFacts": [
+        "W2:56 heading 定十二宮星辰落閑 directly follows 定十二宮弱強 (W2:53-55) in the 安星訣補充 block. The Ming print has the same heading with 宮 (定十二宮星辰落閑宮, K:30, 81L) in 卷三; only the list tail is transcribed (K:103-105: 天相…戌, 七殺 辰亥, 天梁 巳酉, 天機 巳, 破軍 巳申, 武曲 申). The tail agrees with W2:58-60.",
+        "The list: 紫微 子辰亥, 貪狼 寅辰, 天相 辰戌, 七殺 辰亥, 天梁 巳酉, 天機 巳, 破軍 巳申, 武曲 申 (15 cells)."
+      ],
+      "interpretations": [
+        {
+          "id": "I1",
+          "label": "閑 is a weak (adverse) grade, usable as a referent of 陷地 clauses",
+          "evidenceFor": [
+            "Placement: the list sits beside the 弱強 rule in a grading block (W2:53-60; Ming K:30).",
+            "Verb pattern: 落閑 / 落閑宮 parallels 落陷; every verse with 落閑宮 is adverse (W2:156 天機化忌落閑宮…不榮; :211; :228; :342; :359; :459; :491).",
+            "Collocation: W2:229 廉貞落陷入閑宮 and W2:552 忌星落陷在閑宮 pair 落陷 with 閑宮.",
+            "Outcome parallels (NEW in this packet as a pair): 武曲 巧藝 is attached to 陷地 in W2:183 (陷地巧藝之人) and to 閑宮 in the 骨髓賦 (WS1:590 武曲闲宫多手艺, scratch; G:103 AI). 貪狼 屠人 is attached to 陷地 in the same 骨髓賦 line and to 閑宮 in the Ming 一十四等訣 詩 閑宮貪狼何生業 不是屠人須打鐵 (A:110, B:106, AI, two blind reads, one model family).",
+            "IZ3:158 (= Ming I:175, AI) 如陷地逢忌及卯酉遇擎羊為閑宮: 擎羊 at 卯酉 is called 閑宮, and W2:455 grades 擎羊 子午卯酉 陷地. Here 閑宮 covers cells that are 陷 for 擎羊 (subject of the clause is ambiguous: 七殺 or 擎羊).",
+            "T1 (scratch) glosses nhàn cung as hãm địa at T1:2310 (matrix note on menh:vu_khuc#ev8). Modern and translation-dependent."
+          ],
+          "evidenceAgainst": [
+            "NEW count, W2 grade rows vs the list (researcher reading of W2 lines): of 15 list cells, 0 are 陷; 6 得地 (紫辰 :133, 相辰戌 :316, 梁酉 :335, 破申 :373, 武申 :186), 3 和平 (貪寅 :275, 殺亥 :355, 機巳 :151), 2 入廟 (貪狼辰 :277, 七殺辰 :352), 1 旺地 (紫微亥 :132), 3 ungraded (紫子 :128, 梁巳 no 巳亥 line, 破巳 :374). Wave 2 recorded only 七殺 辰; 貪狼 辰 入廟 and 紫微 亥 旺地 are further direct contradictions inside W2.",
+            "NEW count, Ming chart K:187-201 (AI) vs the list: 平和 7 (紫子, 貪寅, 相辰, 殺亥, 梁巳, 機巳, 破巳), 得地 5 (紫辰, 相戌, 殺辰, 梁酉, 武申), 旺 1 (紫亥), 廟 1 (貪辰), blank 1 (破申), 落陷 0. Over the same 8 stars × 12 branches the chart has 13 平和 and 9 落陷 cells. Naive hypergeometric (researcher inference, AI cells): P(≥7 of 15 on 平和) ≈ 0.0006; P(0 of 15 on 落陷) ≈ 0.20. The list is strongly enriched for the mid grade 平和 and not demonstrably related to 陷.",
+            "閑宮 is used in verses for stars absent from the list: 天同 (W2:211), 廉貞 (W2:228, :229), 擎羊 (W2:459; IZ3:158), 火鈴 (W2:491), 忌星 (W2:552). For those verses the list cannot be the referent (U2).",
+            "NEW: the Ming 骨髓賦註解 glosses 武曲閑宮 as 武曲巳亥宮守命 (G:104, f49L c5, AI). The list gives 武曲 申. The Ming commentator did not use the list for this verse. 武曲 巳亥 is 和平 in W2:187 and in the Ming chart. The Qing 骨髓賦 at WS1:590 (scratch, read this session) has the verse without any gloss. T1 L2311-2312 (matrix note on menh:vu_khuc#ev3) also places the verse at Tỵ/Hợi.",
+            "紫微 is on the list (子辰亥) but no table read grades 紫微 陷 anywhere; a 'weak' reading of 紫微 亥 contradicts W2:132 旺地.",
+            "No gloss in any witness read says 閑 = 陷."
+          ]
+        },
+        {
+          "id": "I2",
+          "label": "閑 is a separate 'idle / not strong' category, distinct from 陷 (closer to 平和/得地)",
+          "evidenceFor": [
+            "The two counts above: 0 陷 in W2 and in the Ming chart; Ming 平和 enrichment.",
+            "G:104 maps 武曲閑宮 to 巳亥, which are 和平 for 武曲 in both W2:187 and the Ming chart, while the parallel 貪狼陷地 is mapped to 巳亥 where 貪狼 is 陷 (W2:276; Ming chart 巳/亥 落陷 貪). The couplet thus pairs a 和平 referent (閑) with a 陷 referent (陷) for two different stars.",
+            "W2:229 落陷入閑宮 reads naturally as two conditions (fallen and in an idle palace), not as a synonym pair."
+          ],
+          "evidenceAgainst": [
+            "IZ3:158 calls 擎羊 卯酉 閑宮 where W2:455 grades it 陷.",
+            "Same-outcome parallels (巧藝, 屠人) attach the same consequences to 閑 and 陷.",
+            "2 入廟 and 1 旺地 list cells in W2 are not 'idle' under any grade reading either: the list conflicts with the W2 grade rows under I2 as well as under I1."
+          ]
+        },
+        {
+          "id": "I3",
+          "label": "The list and the verse term are different layers; no single referent exists inside the 全書",
+          "evidenceFor": [
+            "U2 usages for unlisted stars; the Ming gloss departs from the list for 武曲; the list conflicts with the grade rows at 3 W2 cells (貪狼辰, 七殺辰, 紫微亥)."
+          ],
+          "evidenceAgainst": [
+            "The list exists in both editions in the grading block, so the compilers treated it as part of the grading apparatus."
+          ]
+        }
+      ],
+      "effectOnDependentFindings": [
+        "T06 (combo_20/50): holds under I1, I2 and I3. Neither 廉貞 nor 七殺 is on the list at 丑/未, and both are non-陷 there in every table; under I2 their 丑未 grades (利/利益, 廟) are not idle either.",
+        "HW31-A-10 七殺/武曲 陷地 verses: under I1 the candidate referents are 七殺 辰亥, 武曲 申; under the Ming gloss (G:104) 武曲 is 巳亥, which coincides with T1 hãm for 武曲 (HW31-A-10 option d). That coincidence is new, but T1 may derive from a commented 全書 text, so it is not independent.",
+        "Legacy Tử Vi 'Hãm Địa' rule (HW31-C-12): 紫微 is on the list at 子辰亥 but never graded 陷; under I1 the rule would fire at 子辰亥, under I2/I3 it has no 全書 referent."
+      ],
+      "sourceIndependence": "W2, IZ3 and WS1 are one Qing family. The Ming list tail, the Ming chart, G, A/B and I are one print read by one AI model family; A and B are two blind reads of the same frame by the same family. T1 is modern and may translate a commented 全書; its gloss is not independent of G.",
+      "remainingUncertainty": [
+        "All Ming evidence is AI-only, including the new G:104 gloss and the chart grades used in the count.",
+        "The list head (紫微, 貪狼, 天相 辰) is not transcribed from the Ming print (81L).",
+        "The hypergeometric figures assume independent cells and accurate AI reads; they are a screening statistic, not proof.",
+        "IZ3:158 clause subject (七殺 or 擎羊) is ambiguous."
+      ],
+      "assessment": "OPEN. The 全書-internal evidence supports '閑 is an adverse, not-strong category' but does not support '閑 = 陷' and does not support the W2 list as the referent of verse 閑宮/陷地 outside its eight stars. The list conflicts with the W2 grade rows at 3 cells.",
+      "readyForHumanAdjudication": {
+        "ready": "yes",
+        "questions": [
+          "HWF-04",
+          "HWF-05",
+          "HWF-06"
+        ],
+        "exactQuestion": "In 全書 clauses, does 閑宮 / 落閑 mean (i) only the W2:56-60 list cells, (ii) a general not-strong grade distinct from 陷 (closer to 平和/得地), (iii) the same as 陷/陷地, or (iv) different things in different layers? And at the three cells where the list contradicts the W2 grade rows (貪狼 辰 入廟, 七殺 辰 入廟, 紫微 亥 旺地), which one governs a 閑-keyed clause?",
+        "prerequisite": "HWF-05 (human reading of the Ming frames) should precede, because the strongest new counter-evidence (G:104) is AI-only."
+      },
+      "dependsOnParallelRows": "WS1 row menh:vu_khuc#ev7 (WS1:590, Agent D): if it fails, the Qing witness of the 骨髓賦 couplet is lost and the 巧藝/屠人 parallels rest on W2:183 plus Ming AI only. T1 rows 5-7 (menh:vu_khuc#ev3, #ev4, #ev8, Agent B): if they fail, T1's nhàn cung = hãm địa gloss and its Tỵ/Hợi placement are lost; I1 loses one modern item and the G:104 coincidence loses its T1 side. T1 rows 13, 28-30, 53-56, 69-71 (七殺 cells; Agents B and C) bear only on HW31-A-10 option (d). The counts, the U2 usages and IZ3:158 are in-repo and do not change."
+    },
+    {
+      "id": "CR-03",
+      "topic": "The V1 locator errors SC-04 and SC-05: what each affects",
+      "unitOfAnalysis": "A note-level page or line label attached to a correct primary locator. Neither error is in a governing quote.",
+      "findings": [
+        {
+          "id": "SC-04",
+          "v1Claim": "phuc_duc:that_sat comparisonEvidence[6] note says T1 p.136; T1:5126 is on p.137.",
+          "reassessment": "Re-derived from the regenerated text layer (<scratch>/sv2/t1/tb_pypdf_regenerated.txt, sha matches the pin per CONTRACT CP0): =====PAGE 137===== is at L5120, so L5126 is on PDF page 137. The page model (marker n = printed folio n) is Agent A's and Agent C's to confirm; this packet did not consume their outputs.",
+          "affects": [
+            "MAJOR_STAR_COMPARISON_MATRIX.json:3816 (the SC-04 target).",
+            "NEW: the same wrong page is in MAJOR_STAR_COMPARISON_MATRIX.md:849, which SC-04 does not list. The ev5 note (T1:5117, p.136, JSON:3804 / md:848) is correct because L5117 precedes L5120.",
+            "NEW: the claim 'T1 p.136 has no such clause' (female 單居福德 clause; JSON:3822, md:854) is scoped to one page, but the T1 七殺 section of that chapter runs L5116-L5137 across the page break at L5120 (pp.136-137). JSON:3844 already says p.136-137. A keyword-only scan of L5116-L5137 (nữ, gái, đàn bà, phụ nữ and similar) found no hit; this is a keyword check, not a reading.",
+            "HWSR-05: a human checking printed page 137 must look at T1:5126 there; the T1 hãm-at-Thìn/Tuất reading (HW31-A-10 option d for phuc_duc:that_sat) is located on p.137.",
+            "No count, class, disposition or governing locator changes."
+          ],
+          "impact": "MEDIUM, unchanged."
+        },
+        {
+          "id": "SC-05",
+          "v1Claim": "SR-C-03 c7 cites the Ming 壬 row as W1-K L10; the row is at w1_juan3_K.txt:54 (f76L c10).",
+          "reassessment": "Confirmed: K:54 reads 10 庚日武同相為首　辛巨陽曲昌至臨　壬梁紫府武宿是; 10 is the in-frame column label. The frame coordinate f76L c10 used by HW-01 is correct.",
+          "affects": [
+            "SOURCE_REVIEW_DOSSIERS.json:81 and .md:36 (the SC-05 target).",
+            "NEW: the same locator is in EXAMPLE_PROPOSALS.json:561, :577, :593, :609 (four SR-C-03 sourceRule strings), example-builder.mjs:103 and reachability-algebra.mjs:10. SC-05 does not list them.",
+            "The same Ming line K:54 is the Ming witness for the 庚 row (CR-05-庚). A reader following 'L10' for 庚 or 壬 lands on a blank line.",
+            "No score changes: SR-C-03 c7 is NOT_MET for other reasons."
+          ],
+          "impact": "HIGH for traceability of the Ming governing row (unchanged), now with six further occurrences."
+        }
+      ],
+      "sourceIndependence": "Not applicable: these are locator checks inside one source each.",
+      "remainingUncertainty": [
+        "SC-04 rests on the PDF page marker; the printed-folio identity is checked only at L5121 (-137-) in V1. HWSR-05 is open.",
+        "Whether the Lead extends SC-04 and SC-05 to the extra occurrences is a recording decision."
+      ],
+      "readyForHumanAdjudication": {
+        "ready": "yes",
+        "questions": [
+          "HWF-07",
+          "HWF-08"
+        ],
+        "exactQuestion": "Should SC-04 also cover MAJOR_STAR_COMPARISON_MATRIX.md:849 and the one-page scope of the female-clause absence note, and should SC-05 also cover EXAMPLE_PROPOSALS.json (4 strings), example-builder.mjs:103 and reachability-algebra.mjs:10?"
+      },
+      "dependsOnParallelRows": "SC-04 depends on T1 row 54 (phuc_duc:that_sat#ev6) and row 53 (#ev5), both in Agent C's batch. If C finds a LOCATOR_ERROR at line level, SC-04 itself must be revised; if C finds the page marker differs, SC-04's corrected page is wrong. SC-05 depends on no T1 or WS1 row."
+    },
+    {
+      "id": "CR-04",
+      "topic": "Evidence that SR-C-03 (壬 天府化科) and SR-C-08 (combo_41) depend on; what is scratch-only; what happens if the scratch is lost",
+      "unitOfAnalysis": "The governing text row of a Source Review candidate, per edition.",
+      "candidates": [
+        {
+          "packId": "SR-C-03",
+          "governingTexts": [
+            {
+              "witness": "Qing WS2:82 壬梁紫府武宿是 (with WS2:76 heading and WS2:80 庚 row)",
+              "location": "SCRATCH_ONLY: <scratch>/dl/ws2.txt, sha256 1e255c6a…cb72 (re-hashed this session, matches V1); Wikisource 卷二 oldid 1963110 asserted, binding not re-observed.",
+              "inRepoCopy": "None. W2 (iztro 卷二) has no 四化 verse (no 壬梁 anywhere in derived-juan2.txt or raw-juan2.html). Wave 2/3 tables that quote it (TU_HOA_STEM_TABLE.json, TU_HOA_VARIANT_MATRIX.json) are copies made from the scratch file, not sources."
+            },
+            {
+              "witness": "Ming K:54 (f76L c10), AI",
+              "location": "IN_REPO (AI transcription; four reads by one model family)."
+            },
+            {
+              "witness": "Opposing profile: iztro doc review-context.txt:2533 壬梁紫左武, labelled 南派 (:2535); T1 L446 (scratch) Tả Phù; runtime tuHoaMap key 8 (engineering observation)",
+              "location": "iztro doc IN_REPO; T1 SCRATCH_ONLY."
+            },
+            {
+              "witness": "Ming 卷五 lists J:132 (天府 壬 favourable at 未) and J:164 (adverse at 酉), AI",
+              "location": "IN_REPO; no clean test either way (CONFLICT_DOSSIER T07)."
+            }
+          ],
+          "ifScratchLost": "The 全書 府 reading of 壬 rests on one AI transcription (K:54) with no Qing text in the repository. Criterion 2 (governing text) would have only an AI-only Ming row; the candidate stays BLOCKED but its governing text becomes MISSING_SOURCE on the Qing side. The opposing 南派 row stays fully in repo, which would make the record lopsided. Recovery: HWSR-01 (re-fetch oldid 1963110 and compare sha) or HWSR-04 (owner approves a bounded excerpt).",
+          "evidenceFor": "Both 全書 editions read 府 (WS2:82; K:54 AI). Their agreement is cross-edition but the Ming side is AI-only.",
+          "evidenceAgainst": "T1, iztro (南派) and the runtime read 左輔. These are a different profile, not evidence that the 全書 reads otherwise.",
+          "sourceIndependence": "WS2 (Qing) and K (Ming) are different editions of one work; the Ming read is AI. T1 and iztro are modern; iztro labels its table as a school table."
+        },
+        {
+          "packId": "SR-C-08",
+          "governingTexts": [
+            {
+              "witness": "Qing WS1:843 羊刃入庙 辰戍丑未守命遇吉是也 (定贵局 heading at WS1:819)",
+              "location": "SCRATCH_ONLY: <scratch>/w2src/ws1/紫微斗數全書_卷一.txt, sha256 9beb8038…818a (re-hashed this session, matches V1); 卷一 oldid 7913704 asserted, binding not re-observed. Carries 戍 for 戌 (EC-05) and 羊刃 for 擎羊.",
+              "inRepoCopy": "None. No Qing 定貴局 text exists in the repository (search for 定貴局/定贵局/羊刃入 over *.txt/*.html finds only w1_dingju_C.txt)."
+            },
+            {
+              "witness": "Ming C:48 擎羊入廟〔辰戌丑未守命遇吉是也〕 (冊1 f72L c3), AI",
+              "location": "IN_REPO (AI)."
+            },
+            {
+              "witness": "擎羊 placement = 祿存 + 1, review-context.txt:2512-2516 (modern)",
+              "location": "IN_REPO."
+            }
+          ],
+          "ifScratchLost": "The Qing scope that names this candidate ('WS1 定貴局 sub-scope') has no surviving text; only the Ming AI note remains. The candidate title itself would cite a source the repository cannot show. Recovery: HWSR-01 (oldid 7913704) or HWSR-03 (bounded 卷一 excerpt under the iztro pin).",
+          "evidenceFor": "Both editions carry the note with the same branch set (once the 戍 slip is read as 戌).",
+          "evidenceAgainst": "Nothing contradicts the text; the blockers are operand and roster gaps (遇吉, 馬頭帶劍, 天馬), not text.",
+          "sourceIndependence": "Qing WS1 and Ming C are different editions; Ming AI-only."
+        }
+      ],
+      "remainingUncertainty": [
+        "The oldid-to-bytes bindings for 卷一 7913704 and 卷二 1963110 are asserted, not observed (HWSR-01). Agent D may settle this.",
+        "Every Ming governing row is AI-only (HW-01, HWSR-07)."
+      ],
+      "readyForHumanAdjudication": {
+        "ready": "yes",
+        "questions": [
+          "HWF-09"
+        ],
+        "exactQuestion": "Will the owner approve either a bounded retained excerpt (HWSR-03 for WS1:843, HWSR-04 for WS2:76-82) or the revision re-observation (HWSR-01)? If neither, should SR-C-03 and SR-C-08 record their Qing governing rows as MISSING_SOURCE on scratch loss, leaving the Ming AI rows as the only text?"
+      },
+      "dependsOnParallelRows": "Neither candidate cites any of the 72 T1 rows or the 6 scratch-only WS1 rows directly. But WS1:843 is in the same scratch file as the 6 WS1 rows (sha 9beb8038), so if Agent D finds the 卷一 oldid 7913704 binding fails (SOURCE_REVISION_MISMATCH), SR-C-08's Qing row fails with it. If D checks 卷二 oldid 1963110 and it mismatches, SR-C-03's Qing row fails. T1 L446 (壬 Tả Phù) is not one of the 72 rows."
+    },
+    {
+      "id": "CR-05",
+      "topic": "The most important brightness and Tứ Hóa disputes: B4D03, B4D08, B10D18 and 庚",
+      "disputes": [
+        {
+          "id": "B4D03",
+          "question": "天梁 at 申",
+          "unitOfAnalysis": "A grade cell (天梁, 申), across grade tables, verse lines and profiles.",
+          "sides": {
+            "陷": "W2:338 寅宮入廟申宮陷地 (in repo); IZ3:288 陷申巳亥 (in repo); WS3:341 (scratch, same family as IZ3); WQC WS2 L551-553 落陷 (scratch); Ming W1V D:71 (陷)申巳亥 and W1C K:198 申 落陷 梁 (AI, in repo).",
+            "favourable": "W2:341 子午寅申為入廟 (verse, in repo; V1 L3027 translates it); T1 L1193 vượng (scratch); V1 list vượng; H1 relays T1; runtime copies T1."
+          },
+          "evidenceFor陷": "Every Chinese grade layer read gives 陷 at 申, across both editions (Ming tables AI).",
+          "evidenceAgainst陷": "A 全書 verse (W2:341) lists 申 among 入廟 branches; the T1 profile grades vượng.",
+          "sourceIndependence": "Qing layers are one family. W1V and W1C are two Ming tables in one print (AI). T1 favourable side has no Chinese table seen; V1's verse rendering is a translation of W2:341, not an independent witness.",
+          "ifScratchLost": "The 全書 陷 side survives in repo (W2, IZ3, W1 AI). The T1 pole becomes unreproducible; the dispute reduces to 全書 table vs 全書 verse.",
+          "remainingUncertainty": "Whether W2:341 names brightness or the branches of a 機日昌 formation; whether T1 had a Chinese table; Ming cells AI-only.",
+          "ready": "yes (reading question HWF-10); profile choice stays HW-02 and is not asked here."
+        },
+        {
+          "id": "B4D08",
+          "question": "天機 grades: 全書 family vs T1 (Hàm Số)",
+          "unitOfAnalysis": "Twelve cells per profile; polarity vs grade word.",
+          "sides": {
+            "全書": "W2:148-153 (in repo); IZ3:308 廟子午 旺辰酉 陷丑未 (in repo); W1V D:96 and W1C K:187-201 (AI, in repo); WQC (scratch). Polarity agrees on all shared branches; 子午 favourable, 丑未 陷.",
+            "T1": "T1 L1105-1109 (scratch): 子午丑未 đắc, 寅亥 hãm. H1 is a copy of T1 (PR #83)."
+          },
+          "evidenceFor全書": "Every Chinese layer, both editions.",
+          "evidenceAgainst全書": "Only the T1 profile, which is a different profile, not a 全書 reading.",
+          "internalOpenPoint": "W1C 酉 廟 (AI) vs W2:149 旺地, WQC 旺 and IZ3:308 旺; W1C blank at 未. Also W2:59 puts 天機 巳 on the 閑 list where W2:151 says 和平 (CR-02).",
+          "sourceIndependence": "As B4D03.",
+          "ifScratchLost": "全書 side survives in repo; the T1 side and WQC do not.",
+          "remainingUncertainty": "Source of T1's table; the Ming 酉 and 未 cells.",
+          "ready": "yes for the Ming cell reading (HWF-11); no for any default-table choice (not asked; profile policy, HW-02)."
+        },
+        {
+          "id": "B10D18",
+          "question": "太陰 at 未: 卷二 利益 vs Q&A 陷",
+          "unitOfAnalysis": "Different layer types: grade line (W2:257), grade chart (W1C, WQC), 陷地 list in the Q&A (QA:am:5), 反背 list (C:83).",
+          "sides": {
+            "non-陷": "W2:257 午宮陷未申宮利益 (in repo); W1C K:197 未 得地 相日月 (AI, in repo); WQC 未 不得地 (scratch; crosswalk class 0?); T1 đắc (scratch).",
+            "陷": "QA:am:5 以卯辰巳午未為陷地 (in repo; = WS1:307); Ming C:83 日月最嫌反背 note: 月在卯辰巳午未皆為反背 (AI, in repo)."
+          },
+          "evidenceFor陷": "Two list layers, one per edition (Qing Q&A; Ming 反背 note AI), give the identical set 卯辰巳午未.",
+          "evidenceAgainst陷": "No grade table or grade line in either edition grades 未 陷; IZ3:327 (陷卯辰巳) and W1V D:120 are silent on 未. QA:am:3 and C:83 both tie the moon's weakness to 上弦/下弦, which suggests a phase-based rule, not a branch grade.",
+          "sourceIndependence": "QA:am:5 and W2:257 are the same Qing family and pin. C:83 and K:197 are the same Ming print (AI).",
+          "ifScratchLost": "Both poles survive in repo (W2, QA, K, C). Only WQC's 不得地 and T1 đắc are lost.",
+          "remainingUncertainty": "No Ming transcription of the 卷一 Q&A; whether 反背 = 陷; whether 不得地 is negative.",
+          "ready": "yes (HWF-12)."
+        },
+        {
+          "id": "庚",
+          "question": "庚 化科/化忌: Ming 四化訣 日武同相 vs 日武陰同",
+          "unitOfAnalysis": "The verse row (as printed) vs the table the compiler used elsewhere in the same print (卷五 化凶 lists).",
+          "sides": {
+            "日武同相": "Ming K:54 (f76L c10), AI only, four reads by one model family.",
+            "日武陰同": "Qing WS2:80 (scratch); Ming J:177-181 戌 list 天同庚 (AI, in repo); Qing IZ3:237 戌 list 天同庚生人不宜 (in repo; NEW as a reproducibility point: the Qing 戌 list survives scratch loss); T1 L444 (scratch); iztro 南派 doc :2532 (modern); runtime."
+          },
+          "evidenceFor同相": "The Ming verse row as read; no misreading has been proposed by any read.",
+          "evidenceAgainst同相": "The single clean Ming 戌 list (J:178) pairs 庚 with 天同, which has no explanation under 同相 (天同 is never 化忌 there). The Qing 戌 list (IZ3:237) is identical. The other Ming 天同+庚 loci are weak (grouped with 丁 or 甲).",
+          "sourceIndependence": "The decisive contrast is internal to one Ming print (K vs J, both AI). IZ3 and WS2 are the Qing family. T1 and iztro are modern and probably downstream; they do not decide what the Ming print says.",
+          "ifScratchLost": "The Qing 四化訣 row WS2:80 is lost; the Qing 戌 list (IZ3:237) and both Ming rows (AI) remain. The internal-consistency argument survives; the direct Qing verse witness does not.",
+          "remainingUncertainty": "A human read of f76L c10; whether 同相 is a print error or a variant; whether another Ming edition exists.",
+          "ready": "yes (HWF-13 = HW-01 + HW31-B-03)."
+        }
+      ],
+      "dependsOnParallelRows": "None of the T1 sides (L1193, L1105-1109, L1129-1134, L444, L446) is among the 72 T1 rows, and none of the WS1 sides is among the 6 scratch-only WS1 rows (WS1:307 is reproducible via QA:am:5). These conclusions change only if Agent A finds the T1 pin or page model unreliable, which would weaken every T1 pole equally."
+    },
+    {
+      "id": "CR-06",
+      "topic": "What recovered primary-source readings imply; which conclusions change if a parallel T1/WS1 row fails",
+      "note": "Agents B, C and D work in parallel. This packet did not read their outputs. A directory listing showed that t1-batch-2/ exists, and one grep hit on its files was seen while searching for 'p.136'; it was not used.",
+      "matrix": [
+        {
+          "rows": "T1 rows 1-4 (menh:thai_duong#ev7, #ev8; menh:thai_am#ev5, #ev7), Agent B",
+          "conclusion": "CR-01",
+          "ifFail": "No change to either R10 position (context only)."
+        },
+        {
+          "rows": "T1 rows 5-7 (menh:vu_khuc#ev3, #ev4, #ev8), Agent B",
+          "conclusion": "CR-02",
+          "ifFail": "Lose T1's nhàn cung = hãm địa gloss and its Tỵ/Hợi placement; I1 loses one modern item; the G:104 / T1 coincidence for 武曲 巳亥 loses its T1 side. In-repo counts unchanged."
+        },
+        {
+          "rows": "WS1 row menh:vu_khuc#ev7 (WS1:590), Agent D",
+          "conclusion": "CR-02",
+          "ifFail": "Qing witness of 武曲閑宮多手藝 / 貪狼陷地作屠人 lost; the outcome parallels fall back to W2:183 and Ming AI (G:103, A:110, B:106)."
+        },
+        {
+          "rows": "T1 rows 13-14, 28-30, 53-56, 69-71 (七殺 cells), Agents B and C",
+          "conclusion": "CR-02 (HW31-A-10 option d only)",
+          "ifFail": "T1 hãm 辰戌/卯酉 for 七殺 loses its row-level basis; 全書-internal assessment unchanged."
+        },
+        {
+          "rows": "T1 rows 53-54 (phuc_duc:that_sat#ev5, #ev6), Agent C",
+          "conclusion": "CR-03 SC-04",
+          "ifFail": "LOCATOR_ERROR at line level or a different page marker would revise SC-04 and its extensions."
+        },
+        {
+          "rows": "WS1 rows WS1:47/50/53/166/590 (卷一 file sha 9beb8038), Agent D",
+          "conclusion": "CR-04 SR-C-08",
+          "ifFail": "A failed revision binding for the 卷一 file also fails WS1:843 (same file), so SR-C-08's Qing governing row would be SOURCE_REVISION_MISMATCH."
+        },
+        {
+          "rows": "Any Wikisource check of 卷二 oldid 1963110, Agent D",
+          "conclusion": "CR-04 SR-C-03; CR-05 庚 (WS2:80)",
+          "ifFail": "SR-C-03 Qing row and the Qing 庚 verse row would be SOURCE_REVISION_MISMATCH."
+        },
+        {
+          "rows": "T1 pin and page model, Agent A",
+          "conclusion": "CR-03, CR-05",
+          "ifFail": "Every T1 pole (B4D03, B4D08, B10D18, 庚/壬 T1 rows) and SC-04 weaken together."
+        }
+      ],
+      "ifAllPass": "No conclusion here is strengthened into a decision. A passing row is reproducibility, not corroboration; every item stays OPEN with the same human questions."
+    }
+  ],
+  "newObservations": [
+    "NO-01 W2 閑-list cells vs W2 grade rows: 0 陷, 6 得地, 3 和平, 2 入廟 (貪狼辰 :277, 七殺辰 :352), 1 旺地 (紫微亥 :132), 3 ungraded. Wave 2 recorded only 七殺 辰.",
+    "NO-02 Ming chart (K, AI) vs the list: 平和 7, 得地 5, 旺 1, 廟 1, blank 1, 落陷 0; 平和 enrichment P≈0.0006 (naive hypergeometric, researcher inference).",
+    "NO-03 Ming 骨髓賦註解 G:104 (f49L c5, AI) glosses 武曲閑宮 as 巳亥, not the list's 申; the Qing WS1:590 verse has no gloss.",
+    "NO-04 Outcome parallels 閑宮 ≈ 陷地 for 武曲 (巧藝) and 貪狼 (屠人) across W2:183, WS1:590 / G:103 and A:110 / B:106.",
+    "NO-05 閑宮 is used for unlisted stars (天同, 廉貞, 擎羊, 火鈴, 忌星); IZ3:158 applies it to 擎羊 卯酉 where W2:455 grades 陷.",
+    "NO-06 The Ming list witness is partial: only the tail (K:103-105) is transcribed.",
+    "NO-07 SC-04 also applies to MAJOR_STAR_COMPARISON_MATRIX.md:849; the female-clause absence note is scoped to p.136 though the section spans pp.136-137 (L5116-L5137).",
+    "NO-08 SC-05's locator also occurs in EXAMPLE_PROPOSALS.json (4×), example-builder.mjs:103 and reachability-algebra.mjs:10.",
+    "NO-09 TA-07: no in-repo locator states 太陰 = moon verbatim; QA:am:3 implies it (與日為配, 上弦下弦) and calls 太陰 水之精.",
+    "NO-10 TD-08: W2:164 places 心慈 inside the 太陽入廟 description; clause scope is a reading question.",
+    "NO-11 The Qing 戌 化凶 list (天同庚) is reproducible in repo at IZ3:237, so the T07 internal-consistency argument survives scratch loss on the Qing side."
+  ],
+  "statuses": {
+    "SOURCE_VERIFIED": "not used",
+    "HUMAN_VERIFIED": "none",
+    "R10": "OPEN (not settled here)",
+    "RUNTIME_CHANGE_AUTHORIZED": "NO",
+    "PUBLIC_RELEASE_ALLOWED": "NO",
+    "countsChanged": "none (111 / 33 / 78; Source Review 0 of 19 eligible)"
+  }
+}
