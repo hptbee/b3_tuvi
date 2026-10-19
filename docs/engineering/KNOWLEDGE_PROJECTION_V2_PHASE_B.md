@@ -33,18 +33,12 @@
 | Boundaries | No module outside `knowledge/projection` imports the projection. The projection does not import SQLite, and the `tuvi.sqlite` hash is unchanged. |
 | Negative tests | 45 source mutations and 42 forged, redigested section artifacts are rejected, plus 5 root, inputs, packets and category forgeries and trust, version, path, registry, adapter-substitution and naming cases. Four documented, validator-undetectable forgeries are shown to validate yet differ from a fresh build. |
 
-## Blockers
+## Operational support and remaining limit
 
-1. **Test registration.** `backend/scripts/runTests.mjs` and `docs/engineering/TEST_FIXTURES.md` are outside this track's ownership.
-   - Until the Lead adds the two new test files to both, `fixtureClasses.test.mjs` fails: every backend test must be classified exactly once. That failure is the only one in `npm run test:unit`.
-   - Suggested classification for `TEST_FIXTURES.md`, under **Synthetic test case**:
-     - `knowledgeProjectionV2Supporting.test.mjs`: synthetic supporting-packet structure, identity, profile, cross-check, trust and forged-artifact negatives.
-     - `knowledgeProjectionV2Supporting.integration.test.mjs`: exact live frozen-packet fidelity, V1/V2 isolation and route/SQLite/CLI boundaries; not independent historical or expert verification.
-   - In `runTests.mjs`, add the first file to `unitTests` and the second to `integrationTests`.
-2. **CLI flag.** `backend/scripts/knowledgeProject.mjs` is not owned by this track, so the CLI cannot build the extension. Only the API can.
-   - If the CLI should build it, the Lead needs a `--supporting` flag that passes `withSupportingEvidence: true` and defaults `--out` to `research-projection.v2-supporting.json`.
-   - Until then the naming guard stops a misdirected write. A plain V2 `--check` against an extension artifact reports drift.
-3. **Runtime values are not re-derived.** The `RUNTIME` columns are values recorded by research. The adapter does not read `starStatus.json` or `tuHoaMap.json`, so a later runtime-table change would not be detected here.
+- Both Phase B test files are registered in the backend unit/integration runner and classified in `TEST_FIXTURES.md`.
+- The CLI now supports `--version 2 --supporting`, with its own `research-projection.v2-supporting.json` default. Plain V1 and V2 defaults remain unchanged. `--check` is a deterministic rebuild/drift check; it may use working-tree self-attestation.
+- For strict read-only source consistency, use `--version 2 --supporting --verify-existing --trust-base <FULL_COMMIT_SHA>`. The explicit operator-selected full SHA is required; no `HEAD`, abbreviated revision or environment fallback is accepted in this mode. See [operational verification](KNOWLEDGE_PROJECTION_CONTRACT.md#9-operational-build-check-and-source-backed-verification).
+- **Runtime values are not re-derived.** The `RUNTIME` columns remain values recorded by research. The adapter does not read `starStatus.json` or `tuHoaMap.json`; this task does not change that boundary.
 
 ## Provenance limits
 
@@ -64,3 +58,12 @@
     - the 反背 list;
     - the 天空/地空 name difference.
   - Public release stays disabled, and `releasePolicy.js` is unchanged.
+
+
+## Operational security hardening
+
+The offline verifier validates the stored artifact, checks its selected format, pins the research CI configuration to the chosen commit with LF-normalised comparison, rebuilds twice with frozen-source trust against that explicit commit, validates both rebuilt artifacts and compares the complete canonical serialized content. It never rewrites the artifact, and its receipt is separate from the historical projection format.
+
+A `source_consistent` receipt means consistency with **current validated navigation and frozen inputs relative to the selected local Git commit**. The mutable canonical index is cross-checked by the existing builder; this does not assert that the index equals the version at the base. The operator must independently establish trust in the commit, repository inputs and executing code. Local Git object existence, an artifact's `base_anchored` label and checksum agreement are not authentication, expert source verification or public-release permission.
+
+Adversarial tests now exercise the previously documented validator-undetectable redigested forgeries: false profile attribution, brightness provenance checks and consistent edited manifest hashes. Standalone validation still accepts those internally coherent descriptions; strict source-backed comparison rejects them. No standalone validator guarantee has been overstated or release-policy grant added. V1, V2 Formation and Phase B bytes are unchanged for identical inputs/trust mode.
