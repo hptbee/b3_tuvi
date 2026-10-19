@@ -265,7 +265,17 @@
             "context(repo | rev)": "松柏清秀以難雕身命官有 | 松柏清秀以难凋身命官有"
           }
         },
-        "reading": "IZ3 is a zh_TW conversion of the same simplified chapter. 於>于 and 後>后 are script merges. 狼>狠 occurs 3 times; it is the known WS3 slip EC-01, which V1 counted once (at one row). 雕>凋 is a variant-character difference (TEXTUAL, minor). The unaligned repo characters are iztro page chrome. The shared slip 幅德 (EC-02) points to a common digital ancestor."
+        "disputedPairs": [
+          {
+            "pair(repo>rev)": "叠>迭",
+            "count": 6,
+            "class": "DISPUTED_PAIR",
+            "classification": "HUMAN_REVIEW_REQUIRED",
+            "context(repo | rev)": "羊陀叠並 | 羊陀迭并 (all 6 hits are in 羊陀叠並/歲叠羊陀/為叠並)",
+            "why": "迭 and 叠 are different words (迭 alternate/repeatedly; 叠 pile up/overlap). The Lead ruled on R2 MAJOR 3 that this is not a script pair. The first version of this file hid it, because the heuristic exception list treated 叠 as script."
+          }
+        ],
+        "reading": "IZ3 is a zh_TW conversion of the same simplified chapter. 於>于 and 後>后 are script merges. 狼>狠 occurs 3 times; it is the known WS3 slip EC-01, which V1 counted once (at one row). 雕>凋 is a variant-character difference (TEXTUAL, minor). 叠>迭 ×6 is a DISPUTED_PAIR (HUMAN_REVIEW_REQUIRED); see disputedPairs. The unaligned repo characters are iztro page chrome. The shared slip 幅德 (EC-02) points to a common digital ancestor."
       },
       {
         "id": "DC-W2-WS2",
@@ -620,7 +630,59 @@
             "rev7913704Line": 222,
             "revReads": "或諸吉合照",
             "class": "MATERIAL_TEXT_DIFFERENCE",
-            "note": "Opposite polarity (兇 vs 吉). Not one of the 111 rows. Any Tử Vi Q&A citation resting on this clause from either copy needs human review."
+            "note": "Opposite polarity (兇 vs 吉). Not one of the 111 rows. 諸吉 is the reading in all three of: the WS1 L222 wikitext, the scratch copy (byte-identical), and the zh-hant render of 全覽?oldid=850734 (或諸吉合照 present, 或諸兇合照 absent). This is a record only; no frozen file was edited.",
+            "affectedCitations": [
+              {
+                "file": "docs/knowledge/research/knowledge-wave-3-1/source-review/LEGACY_MEANING_AUDIT.json",
+                "statementId": "TV-06",
+                "field": "stars[0].statements[5]",
+                "where": ":309 note",
+                "cites": "QA:ziwei:3 更與諸殺同宮…君子在野",
+                "impact": "The ellipsis spans exactly 或諸兇合照. The note uses the clause as an adverse bound on 紫微 strength; under the WS1 reading 諸吉 it is not an adverse condition. The classification rests partly on the disputed reading."
+              },
+              {
+                "file": "docs/knowledge/research/knowledge-wave-3-1/source-review/LEGACY_MEANING_AUDIT.json",
+                "statementId": "TV-01",
+                "field": "stars[0].statements[0].locators",
+                "cites": "qa-ziwei-excerpt.txt:3 (line-level locator only; clause not quoted)",
+                "impact": "possible; needs review"
+              },
+              {
+                "file": "docs/knowledge/research/knowledge-wave-3-1/source-review/LEGACY_MEANING_AUDIT.json",
+                "statementId": "TV-05",
+                "field": "stars[0].statements[4].locators",
+                "cites": "qa-ziwei-excerpt.txt:3 (line-level locator only)",
+                "impact": "possible; needs review"
+              },
+              {
+                "file": "docs/knowledge/research/knowledge-wave-3-1/source-review/LEGACY_MEANING_AUDIT.json",
+                "statementId": "TV-09",
+                "field": "stars[0].statements[8].locators",
+                "cites": "qa-ziwei-excerpt.txt:3 (line-level locator only)",
+                "impact": "possible; needs review"
+              },
+              {
+                "file": "docs/knowledge/research/knowledge-wave-3-1/source-review/LEGACY_MEANING_AUDIT.json",
+                "statementId": "TV-24",
+                "field": "stars[0].statements[23].locators",
+                "cites": "qa-ziwei-excerpt.txt:3 (line-level locator only)",
+                "impact": "possible; needs review"
+              },
+              {
+                "file": "docs/knowledge/research/knowledge-wave-3-1/source-review/LEGACY_MEANING_AUDIT.md",
+                "where": ":74, :85 (TV-06 row)",
+                "cites": "qa-ziwei:3 / QA ziwei",
+                "impact": "markdown mirror of the JSON entries above"
+              },
+              {
+                "file": "docs/knowledge/research/knowledge-first-batch-9/knowledge-records.json",
+                "recordId": "KRB9-METHOD-VI-PHA-SCOPE",
+                "cites": "qa-ziwei-excerpt.txt startLine 1 to endLine 5 (range includes :3)",
+                "impact": "range locator; clause not quoted"
+              }
+            ],
+            "notCitations": "Hash-only references (knowledge-first-batch-10..37/evidence.json, knowledge-first-batch-9/independent-proof.json and source-observations.json, knowledge-first-batch-37/source-artifact-search.json) pin the whole file and do not cite line 3.",
+            "grep": "qa-ziwei|QA:ziwei over docs/, backend/src, backend/test"
           },
           {
             "repo": "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt",
@@ -647,7 +709,19 @@
             "note": "iztro slip 贏 for 羸; the meaning is unchanged once read as 羸."
           }
         ],
-        "reading": "Every other pair is a script pair: 兇/凶, 製/制, 鬥>斗 over-conversion, 仆/僕, 雲/云, 誌/志, 叠/迭, 秘/祕, 沈/沉, 谷/穀, 鹹/咸, 克/剋, 歷/曆, 吊/弔, 裏/里. The rest is simplified residue in the assistants excerpt, because WS1 is simplified from L363 on. The insert/delete operations in qa-ziwei (內, 太陰, 男女, 在) are small ordering or omission differences inside the excerpt."
+        "reading": "Every other pair is a script pair: 兇/凶, 製/制, 鬥>斗 over-conversion, 仆/僕, 雲/云, 誌/志, 秘/祕, 沈/沉, 谷/穀, 鹹/咸, 克/剋, 歷/曆, 吊/弔, 裏/里. The rest is simplified residue in the assistants excerpt, because WS1 is simplified from L363 on. The insert/delete operations in qa-ziwei (內, 太陰, 男女, 在) are small ordering or omission differences inside the excerpt.",
+        "disputedPairs": [
+          {
+            "pair(repo>rev)": "叠>迭",
+            "class": "DISPUTED_PAIR",
+            "classification": "HUMAN_REVIEW_REQUIRED",
+            "files": {
+              "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt": 1,
+              "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt": 2
+            },
+            "why": "迭 and 叠 are different words; Lead ruling on R2 MAJOR 3."
+          }
+        ]
       }
     ]
   },

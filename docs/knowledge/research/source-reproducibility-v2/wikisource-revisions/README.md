@@ -15,7 +15,7 @@ A text match here is not authenticity, corroboration, interpretation, expert app
 | Page | oldid | Timestamp | Bytes | sha256 (wikitext = scratch) |
 | --- | --- | --- | --- | --- |
 | 紫微斗數全書/卷一 | 7913704 | 2026-08-07T05:47:26Z | 67698 | `9beb8038…594818a` |
-| 紫微斗數全書/卷二 | 1963110 | 2020-09-04T14:06:27Z | 106736 | `1e255c6a…72cbb72` |
+| 紫微斗數全書/卷二 | 1963110 | 2020-09-04T14:06:27Z | 106736 | `1e255c6a…a38cbb72` |
 | 紫微斗數全書/卷三 | 2268626 | 2023-03-15T10:18:42Z | 36720 | `ed327a68…f389b03b` |
 | 紫微斗數全書/全覽 | 850734 | 2017-04-05T15:06:58Z | 41 | `6eb372ff…a040eb` |
 
@@ -32,20 +32,35 @@ These bindings are now re-observed. Before this fetch they were only `ASSERTED_I
 
 - **IZ3 vs 卷三:**
   - 狼/狠 ×3 (EC-01);
+  - **叠/迭 ×6 (羊陀叠並), `DISPUTED_PAIR`, `HUMAN_REVIEW_REQUIRED`.** 迭 and 叠 are different words, so this is not a script pair (Lead ruling on R2 MAJOR 3). The same pair occurs in the iztro Q&A: qa-tham_lang ×1 and qa-that_sat ×2. The first version listed it as script;
   - 雕/凋 ×1.
 - **W2 vs 卷二:** 地空/天空 ×4. This needs human review.
 - **iztro Q&A vs 卷一:**
-  - **諸兇 (iztro) vs 諸吉 (WS1 L222)**, in qa-ziwei. The two readings have opposite meanings.
+  - **諸兇 (iztro) vs 諸吉 (WS1 L222)**, in qa-ziwei. The two readings have opposite meanings. The WS1 L222 wikitext, the scratch copy and the zh-hant render all read 諸吉. Citations affected (record only; no frozen file edited):
+    - LEGACY_MEANING_AUDIT.json TV-06 (:309). Its note cites QA:ziwei:3 更與諸殺同宮…君子在野 as an adverse bound, and the ellipsis spans exactly this clause.
+    - TV-01, TV-05, TV-09 and TV-24 use `qa-ziwei-excerpt.txt:3` as a line locator.
+    - LEGACY_MEANING_AUDIT.md:74 and :85 mirror those entries.
+    - knowledge-first-batch-9 KRB9-METHOD-VI-PHA-SCOPE covers the range L1–5.
+
+    The full list is in `textualDifferences[0].affectedCitations`.
   - 鉞/鉺 (L267, a WS1 slip);
   - 傾/頃 (L301, an iztro slip);
   - 贏/羸 (L352, an iztro slip).
 
 **4. 全覽 oldid 850734 (TRANSCLUSION_850734.json). SC-07 is confirmed.**
 
-- The revision is the page creation (parentid 0). Its whole wikitext is `{{../卷一}}{{../卷二}}{{../卷三}}`. It pins the transclusion list, not any text.
+- The revision is the page creation (parentid 0). Its whole wikitext (41 bytes, with LF between lines and no trailing newline) is:
+
+  ```
+  {{../卷一}}
+  {{../卷二}}
+  {{../卷三}}
+  ```
+
+  It pins the transclusion list, not any text.
 - The five Sprint 9C decisions all resolve to 卷一 7913704: de-ngo-hung-do, lo-bang-mai-thi, cat-xu-tang-hung, chung-thuy-trieu-dong and thuy-trung-que-ngac.
   - Four spans are `EXACT`, at L22, L40, L41 and L44.
-  - **de-ngo-hung-do is a `SCRIPT_VARIANT`.** The span reads 帝遇**兇**徒 but the wikitext at L45 reads 帝遇**凶**徒. The zh-hant converter produced 兇, so the stored `sourceDigest 06ebecaf…` reproduces only from a live render.
+  - **de-ngo-hung-do is a `SCRIPT_VARIANT`.** The span reads 帝遇**兇**徒 but the wikitext at L45 reads 帝遇**凶**徒. The zh-hant converter produced 兇, so the stored `sourceDigest 06ebecaf…` reproduces from no versioned Wikisource revision. It does reproduce from the repository review quotation and from a live zh-hant render.
 - The cited pin is classified `SOURCE_REVISION_MISMATCH` for all 5 decisions.
 - The pin is cited in 136 places across 60 files, including 11 records in B3_S9_ADJUDICATION_EVIDENCE_21.json. The list is in `affectedCitations`.
 
@@ -70,9 +85,11 @@ These bindings are now re-observed. Before this fetch they were only `ASSERTED_I
 - `source-reproducibility-v1/SCRATCH_ROW_INVENTORY.json`: `72a795a9478a345675af0901d350977224e25b50024e101c1b37414baa37b5f7`
 - `source-reproducibility-v1/SOURCE_REFERENCE_REGISTRY.json`: `bacf26d893ffe361d43102cb4fc3482f53870bbd29a524899cc492285942d658`
 - `source-reproducibility-v2/CONTRACT.md`: `6fff0f5ef924d50a3e38e82d7983bb1c53d31066c7f26d56c35efb8be35f8467`
-- `sprint-9c-url-verification.json`: `a33da6b403f63c091b87fa57fe79b8efe0eab1052bea5da5a81f5b93e633e55b`
-- `sprint-9c/review-manifest.json`: `455d06a3fc61cb0480124e322744e1c4b35164dc0a22ec2c82849277eaa705a0`
-- `B3_S9_ADJUDICATION_EVIDENCE_21.json`: `8e4d064523562caaef9bad28c430bcb50e85c68c033128f4a83afb07f8147ee6`
+- `sprint-9c-url-verification.json`: `6d2c35fe527d5e358e7fa19a7fad46fa6f0d8d0d9086cdbbf3079b23d3ae2dac`
+- `sprint-9c/review-manifest.json`: `f5520e51dd3a8b427e4cf0880343cfd87186bbf53c3af76b81da06525c06d0de`
+- `B3_S9_ADJUDICATION_EVIDENCE_21.json`: `92f101f0f675b2e0fdd7fa5242c2437ec2f6b84371e3976a6102bf1f713889cf`
+
+These three files are CRLF in the Windows working tree. Their hashes above are the sha256 of the LF-normalized content (`tr -d '\r' | sha256sum`), which equals the committed blob. The first version of this README hashed the CRLF working-tree bytes. All other inputs listed here contain no CR, so their hashes are of the raw bytes.
 - The scratch copies are as listed in the table above.
 
 **Commands.** All were run from `<scratch>/sv2/D/` with `python -I`:
@@ -89,9 +106,9 @@ The fetched wikitext and HTML stay in `<scratch>/sv2/D/net/` and are not committ
 
 **Outputs (sha256).**
 
-- `REVISION_EVIDENCE.json`: `6c260d503222fa850dd8a79b108a0c2bc1fab920f1b094e71bc001b44eae1646`
-- `WS1_ROW_VERIFICATION.json`: `19897bb13e091b4ccbe880439b3fd06c65cad6de054abaf7cbd1ea47491d0b4f`
-- `TRANSCLUSION_850734.json`: `54b39c23c25d93ddfcc545efc2487d513436afd69edb78d669fa1907ddd86f5a`
+- `REVISION_EVIDENCE.json`: `82475f7d7e0a2cf6c40dad3122e90a6da9adb502fafc99e76204305ffb113f26`
+- `WS1_ROW_VERIFICATION.json`: `38d6b069d8c274b65f6a53e3fdaa9a28705a03c09686aa00d75dddbd9123628a`
+- `TRANSCLUSION_850734.json`: `e77b081b02de488421642bfdef76f4f05c60f1e5b862bfccd06b5e0120c1ea15`
 
 ## Limits
 
