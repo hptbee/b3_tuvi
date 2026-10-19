@@ -1,0 +1,68 @@
+{
+  "templateId": "TPL-ADJ",
+  "templateVersion": "1",
+  "recordType": "QUALIFIED_HUMAN_READING",
+  "layer": "L3_QUALIFIED_HUMAN_READING",
+  "recordId": "<to be filled by recorder (LEAD) at filing>",
+  "recordStatus": "BLANK_TEMPLATE",
+  "subject": {
+    "itemIds": [],
+    "candidateId": null,
+    "gate": null,
+    "workflowStatesBefore": []
+  },
+  "evidencePacket": {
+    "packetId": "<to be filled by LEAD>",
+    "distributionRecordId": "<to be filled by LEAD>",
+    "commitSha": "<to be filled by LEAD: full 40-character commit SHA chosen by the operator>",
+    "manifestSha256": "<to be filled by LEAD: sha256 of the LF packet manifest>",
+    "filesRead": []
+  },
+  "author": {
+    "role": "<to be filled by READER_MING / READER_QING / DOMAIN_REVIEWER>",
+    "reviewerIdentifier": "<to be filled by READER_MING / READER_QING / DOMAIN_REVIEWER>",
+    "qualificationStatementRef": "<to be filled by READER_MING / READER_QING / DOMAIN_REVIEWER>",
+    "coiDisclosureRef": "<to be filled by READER_MING / READER_QING / DOMAIN_REVIEWER>",
+    "aiAssistanceDisclosure": "<to be filled by READER_MING / READER_QING / DOMAIN_REVIEWER>"
+  },
+  "recordedAt": "<to be filled by author: YYYY-MM-DD>",
+  "signature": {
+    "method": "<to be filled by author: e.g. signed Git commit, signed PDF, owner-held register entry>",
+    "value": "<to be filled by author>"
+  },
+  "supersedes": null,
+  "doesNotAuthorize": {
+    "runtimeUse": false,
+    "publicRelease": false,
+    "engineeringBinding": false,
+    "sourceReviewGateMet": false,
+    "note": "Fixed. No record made with this template grants runtime use, release, engineering binding or a MET gate."
+  },
+  "body": {
+    "questionId": "<to be filled by reader: e.g. HW-01, HW3-C-06, SA-04>",
+    "readerKind": null,
+    "witnessesExamined": [
+      {
+        "sourceId": "<to be filled by reader>",
+        "editionId": "<to be filled by reader>",
+        "locator": "<to be filled by reader>",
+        "imageOrTextSha256": "<to be filled by reader>",
+        "accessMethod": "<to be filled by reader>"
+      }
+    ],
+    "readingsPresentedByResearch": [
+      {
+        "readingId": "<to be filled by LEAD>",
+        "ref": "<to be filled by LEAD>"
+      }
+    ],
+    "readersOwnReading": "<to be filled by reader: own words; protected text only as ≤4 differing characters>",
+    "selectedReadingId": null,
+    "outcome": null,
+    "confidence": null,
+    "reasons": "<to be filled by reader>",
+    "alternativesNotExcluded": [],
+    "openQuestions": [],
+    "consultedOthers": []
+  }
+}

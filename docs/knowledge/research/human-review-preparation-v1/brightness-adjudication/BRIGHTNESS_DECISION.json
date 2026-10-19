@@ -1,0 +1,1600 @@
+{
+ "packet": "human-review-preparation-v1",
+ "worker": "R3",
+ "directory": "docs/knowledge/research/human-review-preparation-v1/brightness-adjudication/",
+ "file": "BRIGHTNESS_DECISION.json",
+ "contract": "docs/knowledge/research/human-review-preparation-v1/CONTRACT.md",
+ "baseline": "origin/main ea64765 (merge of PR #103)",
+ "purpose": "One coordinated human decision process for 陷 / 閑宮: SA-04, SA-05 and SA-06, which carry HW31-A-10, HW31-B-06 and HW31-C-12 (a) and (b). Preparation only. No outcome is selected.",
+ "rules": [
+  "No option is selected, preferred or defaulted. No option carries selected, chosen or recommended set to true.",
+  "閑宮 and 陷 are never treated as equivalent here. Equivalence appears only as one possible human answer (A3).",
+  "No default source or school profile is chosen. HQ-08, HW-02 (profile part) and HW-10 are not asked.",
+  "No T1, V1 or H1 passage is reproduced. T1, V1 and H1 grade words are shown only as normalised category codes (see gradeCodeLegend).",
+  "Qing and Ming text is cited by locator only. Chinese appears only as star names, branch names, palace names and single grade or category terms (陷, 陷地, 落陷, 閑, 閑宮, 落閑, 清閑).",
+  "Witnesses of one family are not counted as independent. Agreement inside a family is reproducibility, not corroboration.",
+  "All Ming evidence is single-model AI transcription and is not human-verified. T1 is a modern, possibly dependent layer.",
+  "Validation scenarios are properties for a future engineer. They are not c9 cases and carry no expected outcomes.",
+  "Nothing here edits starStatus.json, tuHoaMap.json, formulaV1.mjs, legacy-stars.v1.json or any other runtime file."
+ ],
+ "states": {
+  "packet": [
+   "HUMAN_REVIEW_PENDING",
+   "OWNER_DECISION_PENDING"
+  ],
+  "parts": {
+   "A": {
+    "state": "HUMAN_REVIEW_PENDING",
+    "why": "A reading of what 閑宮 / 落閑 denotes in 全書 clauses. A qualified reader of classical Chinese and Tử Vi texts can answer it from the cited lines; it does not need a policy choice."
+   },
+   "B": {
+    "state": "HUMAN_REVIEW_PENDING",
+    "why": "A reading of what 陷地 refers to in specific 七殺 / 武曲 verses and the 路上埋屍 note. Options B-b and B-d are admissible only under certain answers to A and C (see admissibility)."
+   },
+   "C": {
+    "state": "OWNER_DECISION_PENDING",
+    "why": "Whether a clause sourced to one profile may be evaluated with another profile's grades is a project policy, not a textual reading. It touches profile choice (no default profile is approved), the runtime table label (tuviRules.mjs:28, CP-B1) and what users may be shown. A text reader cannot settle it, so the project owner must. It is still asked as part of the same coordinated question because B-d cannot be answered without it."
+   },
+   "prerequisite_HWF-05": {
+    "state": "HUMAN_REVIEW_PENDING",
+    "why": "A human reading of the Ming print frames (冊1 f49L c4-5; 冊1 f65R c2; 冊2 f36L c1-2; 冊1 f81L and f82R c1-3). The strongest counter-evidence to A3 (G:104) and the list head are AI-only or untranscribed."
+   },
+   "downstream": [
+    "ENGINEERING_PENDING (any predicate, label or relabel after a ruling)",
+    "INDEPENDENT_CASE_DESIGN_PENDING (c9 cases must come from an independent human designer, not from this packet)"
+   ]
+  },
+  "neverClaimed": "No Source Review gate is met, nothing is verified by a human, approved by an expert or authorised for release."
+ },
+ "linkedIds": {
+  "semanticQuestions": [
+   "SA-04",
+   "SA-05",
+   "SA-06"
+  ],
+  "hw31": [
+   "HW31-A-10",
+   "HW31-B-06",
+   "HW31-C-12(a)",
+   "HW31-C-12(b)"
+  ],
+  "mergedEarlierIds": [
+   "HWF-04",
+   "HWF-06",
+   "R1"
+  ],
+  "prerequisites": [
+   "HWF-05"
+  ],
+  "relatedIds": [
+   "HW3-B-12 (merged into SA-20; 反背 lists)",
+   "HW3-A-02 (combo_20 / combo_50 seat reading)",
+   "HW31-A-07",
+   "HW31-A-04",
+   "CR-02",
+   "NO-01",
+   "NO-02",
+   "NO-03",
+   "NO-04",
+   "NO-05",
+   "T06",
+   "CP-B1",
+   "HQ-08 (not asked)",
+   "HW-02 (profile part not asked)",
+   "HW-10 (not asked)",
+   "SA-09 (陷地 list vs 反背; separate)",
+   "SA-16 (巨門 陷 scope; separate)",
+   "SA-20 (combo_30; separate)",
+   "SA-23 (links SA-06)"
+  ],
+  "legacyStatements": [
+   "TV-23",
+   "TV-24",
+   "TD-15",
+   "TD-17"
+  ],
+  "conditionalSpecs": {
+   "SA-04": [
+    "CIS-A-01",
+    "CIS-A-03",
+    "CIS-A-15",
+    "CIS-A-22"
+   ],
+   "SA-05": [
+    "CIS-A-01",
+    "CIS-A-03",
+    "CIS-A-08",
+    "CIS-A-15",
+    "CIS-A-22"
+   ],
+   "SA-06": [
+    "CIS-A-01",
+    "CIS-A-02",
+    "CIS-A-03",
+    "CIS-A-04",
+    "CIS-A-05",
+    "CIS-A-06",
+    "CIS-A-07",
+    "CIS-A-09",
+    "CIS-A-11",
+    "CIS-A-13",
+    "CIS-A-14",
+    "CIS-A-16",
+    "CIS-A-18",
+    "CIS-A-19",
+    "CIS-A-20",
+    "CIS-A-26"
+   ]
+  },
+  "predicateSpecs": {
+   "SA-05": [
+    "PS-A-17",
+    "PS-A-45"
+   ]
+  },
+  "comboIds": {
+   "direct": [
+    "combo_20",
+    "combo_50"
+   ],
+   "checkedNotAffected": [
+    "combo_34",
+    "combo_54",
+    "combo_59"
+   ],
+   "linkedOtherQuestion": [
+    "combo_30 (SA-20, SA-09)",
+    "combo_49 (SA-16, SA-18)"
+   ]
+  }
+ },
+ "locatorKey": {
+  "W2": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt (iztro 卷二, pin 2f00e2ab; Qing family)",
+  "IZ3": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt (iztro 卷三; Qing family)",
+  "WQC": "Wikisource 紫微斗數全書/卷二 rev 1963110, 十二宮廟旺 chart WS2 L517-565; committed bounded excerpt docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:111-160 (grade header at :112)",
+  "WS3": "Wikisource 紫微斗數全書/卷三 rev 2268626 (scratch; = IZ3 lines); locator only",
+  "WS1": "Wikisource 紫微斗數全書/卷一 rev 7913704 (scratch); lines outside the v3 excerpts are cited by locator only",
+  "QA:ziwei": "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt (Qing family; = WS1 L222)",
+  "W1": "Ming print NAJ 子060-0001; AI transcriptions in docs/knowledge/research/knowledge-wave-2/w1-transcriptions/ (letters K, G, A, B, I, D, E); W1C = 卷三 chart (K:187-201), W1V = 卷五 tables (D/E)",
+  "T1": "Tân Biên (Thái Thứ Lang), scratch-only PDF text layer, pin 941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458; line locators only, no text",
+  "V1": "Vũ Tài Lục, scratch-only; line locators only, no text",
+  "H1": "Hàm Số web excerpt; relays T1; not independent",
+  "RT": "backend/src/data/starStatus.json (runtime; equals T1 §3 in 168 of 168 major-star cells, BRIGHTNESS_PROVENANCE §1)",
+  "BSM": "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.json / .md (per-witness cells used below)"
+ },
+ "gradeCodeLegend": {
+  "note": "T1, V1, H1 and RT cells are shown as category codes only. Chinese cells keep the witness grade term. The codes are a labelled convenience, not a claim that grade words of different profiles mean the same thing (BRIGHTNESS_SOURCE_MATRIX §C).",
+  "M": "miếu (T1/V1) or runtime M",
+  "V": "vượng",
+  "Đ": "đắc",
+  "B": "bình hòa (T1) or runtime B",
+  "BT": "bình thường (V1)",
+  "L": "lợi (V1)",
+  "H": "hãm (T1/V1) or runtime H"
+ },
+ "witnessFamilies": [
+  {
+   "family": "QING_QUANSHU",
+   "members": [
+    "W2",
+    "IZ3",
+    "WS1",
+    "WS2 / WQC",
+    "WS3",
+    "QA:*"
+   ],
+   "independence": "One family. A shared slip (EC-02) shows WS3 and IZ3 share an ancestor. Counted once."
+  },
+  {
+   "family": "MING_PRINT_W1",
+   "members": [
+    "W1 K (卷三 list tail and chart W1C)",
+    "W1 G (骨髓賦註解)",
+    "W1 A, B (一十四等訣, two AI reads of one frame)",
+    "W1 I (卷五a)",
+    "W1 D, E (卷五 tables W1V; E:100 note)"
+   ],
+   "independence": "One print, read by one AI model family. Agreement between sections is internal consistency, not independent witness. Counted once."
+  },
+  {
+   "family": "T1_TAN_BIEN",
+   "members": [
+    "T1",
+    "H1 (relay of T1)"
+   ],
+   "independence": "Modern Vietnamese authored profile. Where it quotes or glosses 全書 verses it may depend on a commented 全書, so it is not independent of the 全書 for glosses. H1 is not counted."
+  },
+  {
+   "family": "V1_VU_TAI_LUC",
+   "members": [
+    "V1"
+   ],
+   "independence": "Dependent Vietnamese translation and commentary. Not counted as independent."
+  },
+  {
+   "family": "RUNTIME",
+   "members": [
+    "RT"
+   ],
+   "independence": "Equals T1 for the 14 major stars. Not a witness."
+  }
+ ],
+ "textualFindings": {
+  "meaningOf陷": {
+   "senses": [
+    {
+     "id": "X1",
+     "sense": "Grade-cell term in a grade row or chart",
+     "forms": [
+      "陷",
+      "陷地",
+      "落陷",
+      "失陷"
+     ],
+     "locators": [
+      "W2 per-star grade lines (e.g. :276, :338, :455)",
+      "WQC last column (ws2-1963110.txt:112)",
+      "WS3 / IZ3 lists",
+      "W1C K:187-201",
+      "W1V D/E"
+     ],
+     "note": "The wave-2 comparison rule collapses 陷地 to 陷 but never 落陷 to 陷; no source glosses them as equal (BSM rule 5)."
+    },
+    {
+     "id": "X2",
+     "sense": "Condition word in a verse or note (陷地 + outcome; 落陷)",
+     "locators": [
+      "W2:183",
+      "W2:349",
+      "W2:358",
+      "W2:742",
+      "W2:803",
+      "WS3:515",
+      "W1 E:100 (AI)"
+     ],
+     "note": "For 七殺 and 武曲 the grade rows read (W2:350-355, W2:184-189, WS3:511, WS3:437) carry no 陷 term; checked again here: 0 occurrences of 陷 in W2:184-189 and W2:350-355."
+    },
+    {
+     "id": "X3",
+     "sense": "Generic clause sense without a branch set (e.g. a weak-palace phrase)",
+     "locators": [
+      "W2:349",
+      "WS1:342",
+      "IZ3:99"
+     ],
+     "note": "HW31-A-10 option (c)."
+    },
+    {
+     "id": "X4",
+     "sense": "A named 陷地 branch list that may be a 反背 / phase rule rather than a grade",
+     "locators": [
+      "WS1 Q&A for 太陰 (SA-09)",
+      "BRIGHTNESS_PROVENANCE §5 lists L1-L3"
+     ],
+     "note": "Out of scope here (SA-09, SA-20) but shows that 陷地 is not always a grade-cell term."
+    },
+    {
+     "id": "X5",
+     "sense": "Conditional use for a star that no table grades 陷",
+     "locators": [
+      "QA:ziwei:3 (= WS1 L222)"
+     ],
+     "note": "The 紫微 Q&A speaks of 紫微 being 陷, while no grade table read gives 紫微 a 陷 cell (W1V prints 無陷; WS3 none; T1 none). Relevant to TV-24."
+    }
+   ]
+  },
+  "meaningOf閑": {
+   "occurrencesInW2": {
+    "linesWith閑": 19,
+    "listBlockLines": {
+     "count": 5,
+     "lines": "W2:56-60",
+     "detail": "heading line W2:56 plus 4 entry lines W2:57-60 naming 8 stars and 15 star x branch cells"
+    },
+    "verse閑宮Lines": {
+     "count": 9,
+     "lines": [
+      "W2:156",
+      "W2:211",
+      "W2:228",
+      "W2:229",
+      "W2:342",
+      "W2:359",
+      "W2:459",
+      "W2:491",
+      "W2:552"
+     ],
+     "forms": {
+      "落閑宮": 7,
+      "入閑宮": 1,
+      "在閑宮": 1
+     },
+     "mingSeat": "4 of the 9 lines attach 閑宮 to the Mệnh (命) seat (W2:211, :228, :359, :491)",
+     "pairedWith陷": "2 of the 9 lines also contain 陷 (W2:229, :552)"
+    },
+    "compound清閑Lines": {
+     "count": 5,
+     "lines": [
+      "W2:127",
+      "W2:332",
+      "W2:439",
+      "W2:690",
+      "W2:796"
+     ],
+     "note": "The compound 清閑 (leisure) is not a grade or palace term. Excluded from every count below. Earlier packets did not list these lines; they are recorded so a reviewer does not mistake them for grade uses."
+    }
+   },
+   "otherOccurrences": [
+    {
+     "locator": "IZ3:158",
+     "use": "為閑宮 applied to 擎羊 at 卯酉 (clause subject 七殺 or 擎羊 ambiguous); Ming I:174-175 (AI) parallel",
+     "family": "QING_QUANSHU"
+    },
+    {
+     "locator": "WS1:590",
+     "use": "骨髓賦 verse pairing 武曲 with 閑宮; no gloss in the Qing text",
+     "family": "QING_QUANSHU"
+    },
+    {
+     "locator": "W1 K:30 (冊1 f81L)",
+     "use": "list heading in the Ming print (with 宮); list head untranscribed; tail K:103-105 agrees with W2:58-60",
+     "family": "MING_PRINT_W1"
+    },
+    {
+     "locator": "W1 G:103-104 (冊1 f49L c4-5)",
+     "use": "Ming commentary places the 武曲 閑宮 verse at 巳亥, not the list cell 申 (AI-only)",
+     "family": "MING_PRINT_W1"
+    },
+    {
+     "locator": "W1 A:110, B:106 (冊1 f65R c2)",
+     "use": "一十四等訣 verse pairing 閑宮 with 貪狼 (AI, two reads, one model family)",
+     "family": "MING_PRINT_W1"
+    },
+    {
+     "locator": "T1 L2310",
+     "use": "modern gloss equating nhàn cung with hãm địa (locator only)",
+     "family": "T1_TAN_BIEN"
+    },
+    {
+     "locator": "T1 L2311 vs L2312, L2318",
+     "use": "T1 verse line and its gloss lines disagree on the 武曲 branches; the differing characters are Tý vs Tỵ (source-reproducibility-v2/t1-batch-1 row 5)",
+     "family": "T1_TAN_BIEN"
+    }
+   ],
+   "notAGradeColumn": "Neither 7-grade chart has a 閑 column. WQC header (ws2-1963110.txt:112) has 7 columns ending in 落陷; the Ming chart W1C row labels are the same 7 (coordinator re-read, BSM header note). T1 §3 (L1027-1214) uses 5 categories and no nhàn category.",
+   "adjacentRule": "The list heading W2:56 follows the palace-strength rule headed at W2:53 (W2:53-55). That rule classifies function palaces (by gender) as strong or weak; it is not a star x branch grade. Earlier packets describe W2:53-60 as one grading block. This is recorded as an observation only; no packet has examined whether verse 閑宮 could relate to a function-palace class, and no evidence was found either way."
+  },
+  "sameCondition": "NOT DETERMINED. Evidence for and against is in CR-02 (I1, I2, I3) and in the cross-witness counts below. This packet does not assume equivalence."
+ },
+ "listCellMatrix": {
+  "unit": "star x branch cells on the W2:56-60 閑 list (15 cells, 8 stars)",
+  "columns": [
+   "W2",
+   "WQC",
+   "WS3",
+   "W1C",
+   "W1V",
+   "T1",
+   "V1",
+   "RT"
+  ],
+  "note": "W2 shows its grade-row term with the 閑 marker removed (null = W2 prints no grade word for that branch). Other Chinese witnesses from BSM; RT from starStatus.json; T1/V1 as codes.",
+  "rows": [
+   {
+    "star": "紫微",
+    "starVn": "Tử Vi",
+    "branch": "子",
+    "W2": "(無標)",
+    "WQC": "平和",
+    "WS3": "平",
+    "W1C": "平和",
+    "W1V": "平",
+    "T1": "B",
+    "V1": "V",
+    "RT": "B"
+   },
+   {
+    "star": "紫微",
+    "starVn": "Tử Vi",
+    "branch": "辰",
+    "W2": "得地",
+    "WQC": "得地",
+    "WS3": null,
+    "W1C": "得地",
+    "W1V": null,
+    "T1": "V",
+    "V1": "V",
+    "RT": "V"
+   },
+   {
+    "star": "紫微",
+    "starVn": "Tử Vi",
+    "branch": "亥",
+    "W2": "旺地",
+    "WQC": "旺",
+    "WS3": "旺",
+    "W1C": "旺",
+    "W1V": "旺",
+    "T1": "B",
+    "V1": "V",
+    "RT": "B"
+   },
+   {
+    "star": "貪狼",
+    "starVn": "Tham Lang",
+    "branch": "寅",
+    "W2": "和平",
+    "WQC": "平和",
+    "WS3": null,
+    "W1C": "平和",
+    "W1V": null,
+    "T1": "Đ",
+    "V1": null,
+    "RT": "Đ"
+   },
+   {
+    "star": "貪狼",
+    "starVn": "Tham Lang",
+    "branch": "辰",
+    "W2": "入廟",
+    "WQC": "廟",
+    "WS3": "廟",
+    "W1C": "廟",
+    "W1V": "廟",
+    "T1": "V",
+    "V1": "M",
+    "RT": "V"
+   },
+   {
+    "star": "天相",
+    "starVn": "Thiên Tướng",
+    "branch": "辰",
+    "W2": "得地",
+    "WQC": "得地",
+    "WS3": "地",
+    "W1C": "平和",
+    "W1V": null,
+    "T1": "V",
+    "V1": null,
+    "RT": "V"
+   },
+   {
+    "star": "天相",
+    "starVn": "Thiên Tướng",
+    "branch": "戌",
+    "W2": "得地",
+    "WQC": "得地",
+    "WS3": "地",
+    "W1C": "得地",
+    "W1V": null,
+    "T1": "V",
+    "V1": null,
+    "RT": "V"
+   },
+   {
+    "star": "七殺",
+    "starVn": "Thất Sát",
+    "branch": "辰",
+    "W2": "入廟",
+    "WQC": "廟",
+    "WS3": "廟",
+    "W1C": "得地",
+    "W1V": null,
+    "T1": "H",
+    "V1": null,
+    "RT": "H"
+   },
+   {
+    "star": "七殺",
+    "starVn": "Thất Sát",
+    "branch": "亥",
+    "W2": "和平",
+    "WQC": "平和",
+    "WS3": "平",
+    "W1C": "平和",
+    "W1V": "平",
+    "T1": "V",
+    "V1": "BT",
+    "RT": "V"
+   },
+   {
+    "star": "天梁",
+    "starVn": "Thiên Lương",
+    "branch": "巳",
+    "W2": null,
+    "WQC": "落陷",
+    "WS3": "陷",
+    "W1C": "平和",
+    "W1V": "陷",
+    "T1": "H",
+    "V1": "H",
+    "RT": "H"
+   },
+   {
+    "star": "天梁",
+    "starVn": "Thiên Lương",
+    "branch": "酉",
+    "W2": "得地",
+    "WQC": "得地",
+    "WS3": "地",
+    "W1C": "得地",
+    "W1V": null,
+    "T1": "H",
+    "V1": "H",
+    "RT": "H"
+   },
+   {
+    "star": "天機",
+    "starVn": "Thiên Cơ",
+    "branch": "巳",
+    "W2": "和平",
+    "WQC": "平和",
+    "WS3": null,
+    "W1C": "平和",
+    "W1V": null,
+    "T1": "V",
+    "V1": "BT",
+    "RT": "V"
+   },
+   {
+    "star": "破軍",
+    "starVn": "Phá Quân",
+    "branch": "巳",
+    "W2": "(無標)",
+    "WQC": "平和",
+    "WS3": null,
+    "W1C": "平和",
+    "W1V": null,
+    "T1": "H",
+    "V1": "H",
+    "RT": "H"
+   },
+   {
+    "star": "破軍",
+    "starVn": "Phá Quân",
+    "branch": "申",
+    "W2": "得地",
+    "WQC": "得地",
+    "WS3": null,
+    "W1C": null,
+    "W1V": "陷",
+    "T1": "H",
+    "V1": "H",
+    "RT": "H"
+   },
+   {
+    "star": "武曲",
+    "starVn": "Vũ Khúc",
+    "branch": "申",
+    "W2": "得地",
+    "WQC": "得地",
+    "WS3": null,
+    "W1C": "得地",
+    "W1V": null,
+    "T1": "V",
+    "V1": null,
+    "RT": "V"
+   }
+  ],
+  "distribution": {
+   "W2": {
+    "(none)": 1,
+    "(無標)": 2,
+    "入廟": 2,
+    "和平": 3,
+    "得地": 6,
+    "旺地": 1
+   },
+   "WQC": {
+    "平和": 5,
+    "廟": 2,
+    "得地": 6,
+    "旺": 1,
+    "落陷": 1
+   },
+   "WS3": {
+    "(none)": 6,
+    "地": 3,
+    "平": 2,
+    "廟": 2,
+    "旺": 1,
+    "陷": 1
+   },
+   "W1C": {
+    "(none)": 1,
+    "平和": 7,
+    "廟": 1,
+    "得地": 5,
+    "旺": 1
+   },
+   "W1V": {
+    "(none)": 9,
+    "平": 2,
+    "廟": 1,
+    "旺": 1,
+    "陷": 2
+   },
+   "T1": {
+    "B": 2,
+    "H": 5,
+    "V": 7,
+    "Đ": 1
+   },
+   "V1": {
+    "(none)": 5,
+    "BT": 2,
+    "H": 4,
+    "M": 1,
+    "V": 3
+   },
+   "RT": {
+    "B": 2,
+    "H": 5,
+    "V": 7,
+    "Đ": 1
+   }
+  },
+  "negativeGradeCount": {
+   "unit": "list cells (of 15) carrying the witness's 陷-family grade or the code H",
+   "counts": {
+    "W2": 0,
+    "WQC": 1,
+    "WS3": 1,
+    "W1C": 0,
+    "W1V": 2,
+    "T1": 5,
+    "V1": 4,
+    "RT": 5
+   }
+  },
+  "findings": [
+   "W2 grades 0 of the 15 list cells 陷 (CR-02 NO-01); the Ming chart W1C grades 0 of 15 落陷 (NO-02).",
+   "NEW: inside the Qing family, WQC grades 天梁 巳 落陷 and WS3 grades 天梁 巳 陷 (W2 prints no grade word there). The \"0 陷\" result is therefore a W2-only and W1C-only result, not a Qing-family result. Same-family agreement, so this is one data point, not corroboration.",
+   "NEW: the Ming 卷五 tables W1V grade 天梁 巳 and 破軍 申 陷, while the Ming chart W1C has 平和 and no entry at those cells. This is an internal Ming difference (AI reads).",
+   "T1 (and RT) give H at 5 of the 15 cells (七殺 辰, 天梁 巳, 天梁 酉, 破軍 巳, 破軍 申) and non-H at 10, so 閑 is not the T1 hãm set either.",
+   "Three list cells are strong in W2 grade rows: 貪狼 辰 入廟 (W2:277), 七殺 辰 入廟 (W2:352), 紫微 亥 旺地 (W2:132). These are the conflict cells of SA-04."
+  ]
+ },
+ "sa05Matrix": {
+  "unit": "branches carrying the witness's 陷-family grade or the code H, per star",
+  "columns": [
+   "W2",
+   "WQC",
+   "WS3",
+   "W1C",
+   "W1V",
+   "T1",
+   "V1",
+   "RT"
+  ],
+  "rows": {
+   "七殺": {
+    "W2": "",
+    "WQC": "",
+    "WS3": "",
+    "W1C": "",
+    "W1V": "",
+    "T1": "卯辰酉戌",
+    "V1": "",
+    "RT": "卯辰酉戌"
+   },
+   "武曲": {
+    "W2": "",
+    "WQC": "",
+    "WS3": "",
+    "W1C": "",
+    "W1V": "",
+    "T1": "巳亥",
+    "V1": "",
+    "RT": "巳亥"
+   },
+   "紫微": {
+    "W2": "",
+    "WQC": "",
+    "WS3": "",
+    "W1C": "",
+    "W1V": "",
+    "T1": "",
+    "V1": "",
+    "RT": ""
+   },
+   "廉貞": {
+    "W2": "巳亥",
+    "WQC": "巳亥",
+    "WS3": "巳亥",
+    "W1C": "巳亥",
+    "W1V": "巳亥",
+    "T1": "卯巳酉亥",
+    "V1": "卯巳酉亥",
+    "RT": "卯巳酉亥"
+   }
+  },
+  "listCells": {
+   "七殺": "辰亥",
+   "武曲": "申",
+   "紫微": "子辰亥",
+   "廉貞": "(not listed)"
+  },
+  "mingGloss": {
+   "武曲": "巳亥 (G:104, AI-only)"
+  },
+  "findings": [
+   "No Chinese witness read grades 七殺 or 武曲 陷 at any branch. Only T1 / RT do (七殺 卯辰酉戌, 武曲 巳亥).",
+   "No witness of any family grades 紫微 陷 or H at any branch.",
+   "廉貞 陷 cells (巳亥 in Chinese witnesses; 卯巳酉亥 in T1) never include 丑 or 未."
+  ]
+ },
+ "seatMatrix_combo20_50": {
+  "unit": "grades at the only seats where 廉貞 and 七殺 share a palace (丑, 未)",
+  "rows": {
+   "廉貞": {
+    "W2": [
+     "利益",
+     "利益"
+    ],
+    "WQC": [
+     "利益",
+     "利益"
+    ],
+    "WS3": [
+     "利",
+     "利"
+    ],
+    "W1C": [
+     "利益",
+     "利益"
+    ],
+    "W1V": [
+     "利",
+     "利"
+    ],
+    "T1": [
+     "Đ",
+     "Đ"
+    ],
+    "V1": [
+     "BT",
+     "BT"
+    ],
+    "RT": [
+     "Đ",
+     "Đ"
+    ]
+   },
+   "七殺": {
+    "W2": [
+     "入廟",
+     "入廟"
+    ],
+    "WQC": [
+     "廟",
+     "廟"
+    ],
+    "WS3": [
+     "廟",
+     "廟"
+    ],
+    "W1C": [
+     "廟",
+     null
+    ],
+    "W1V": [
+     "廟",
+     "廟"
+    ],
+    "T1": [
+     "Đ",
+     "Đ"
+    ],
+    "V1": [
+     "BT",
+     "BT"
+    ],
+    "RT": [
+     "Đ",
+     "Đ"
+    ]
+   }
+  },
+  "finding": "Every witness grades both stars non-negative at 丑 and 未 (T06 confirmed from BSM cells). Neither star is on the 閑 list at 丑 or 未."
+ },
+ "sourceComparisonMatrix": [
+  {
+   "id": "W2",
+   "family": "QING_QUANSHU",
+   "edition": "iztro 卷二 derived text, pin 2f00e2ab",
+   "locators": [
+    "W2:56-60",
+    "W2:128-134",
+    "W2:184-189",
+    "W2:350-355",
+    "W2:183",
+    "W2:349",
+    "W2:358",
+    "W2:742",
+    "W2:803",
+    "W2 verse 閑宮 lines (9)"
+   ],
+   "on陷": "Grade rows use 陷地 for some stars; none for 七殺, 武曲 or 紫微. 陷地 used as a verse condition for 七殺 (:349, :358, :803) and 武曲 (:183, :742).",
+   "on閑宮": "Defines a 閑 list of 15 cells for 8 stars (:56-60); uses 閑宮 in 9 verse lines; 6 of them (:211, :228, :229, :459, :491, :552) concern 天同, 廉貞, 擎羊, 火鈴 or 忌星, none of which is on the list; 3 (:156, :342, :359) sit in the sections of listed stars (天機, 天梁, 七殺; clause subject not adjudicated).",
+   "onGrades": "Grade words 入廟 / 旺地 / 得地 / 利益 / 和平 / 陷地; 3 list cells conflict with its own grade rows."
+  },
+  {
+   "id": "IZ3 / WS3",
+   "family": "QING_QUANSHU",
+   "edition": "iztro 卷三 derived text; Wikisource 卷三 rev 2268626 (same lines)",
+   "locators": [
+    "IZ3:158",
+    "IZ3:99",
+    "IZ3:288 (= WS3 L341)",
+    "WS3:511 (= IZ3:443)",
+    "WS3:437 (= IZ3:373)",
+    "WS3:297 (= IZ3:248)",
+    "WS3:515"
+   ],
+   "on陷": "Short lists 廟 / 旺 / 地 / 平 / 陷; 天梁 陷 includes 巳; no 陷 for 七殺, 武曲, 紫微. WS3:515 note uses 陷地 as an aggravator at the 廉殺 seat.",
+   "on閑宮": "IZ3:158 applies 閑宮 to 擎羊 at 卯酉, cells that W2:455 grades 陷 (subject ambiguous).",
+   "onGrades": "No 閑 term in the lists."
+  },
+  {
+   "id": "WQC",
+   "family": "QING_QUANSHU",
+   "edition": "Wikisource 卷二 rev 1963110 L517-565",
+   "locators": [
+    "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:112 (header)",
+    "ws2-1963110.txt:113-160 (12 branch blocks)"
+   ],
+   "on陷": "落陷 is the last of 7 grade columns. 天梁 巳 is in the 落陷 column (巳 block). No 落陷 for 七殺, 武曲, 紫微.",
+   "on閑宮": "No 閑 column or marker.",
+   "onGrades": "7 grades: 廟, 旺, 得地, 利益, 平和, 不得地, 落陷 (as printed in simplified form)."
+  },
+  {
+   "id": "WS1 / QA",
+   "family": "QING_QUANSHU",
+   "edition": "Wikisource 卷一 rev 7913704; repo copy qa-ziwei-excerpt.txt",
+   "locators": [
+    "WS1:590",
+    "WS1:342",
+    "QA:ziwei:3 (= WS1 L222)"
+   ],
+   "on陷": "Generic 陷 phrase (WS1:342). The 紫微 Q&A presupposes 紫微 can be 陷 (QA:ziwei:3).",
+   "on閑宮": "骨髓賦 verse pairs 武曲 with 閑宮 and gives the same outcome W2:183 attaches to 陷地 (NO-04); no gloss.",
+   "onGrades": "Statements only; no table."
+  },
+  {
+   "id": "W1 (K, W1C)",
+   "family": "MING_PRINT_W1",
+   "edition": "NAJ 子060-0001 卷三; AI transcription",
+   "locators": [
+    "K:30 (冊1 f81L)",
+    "K:103-105 (冊1 f82R c1-3)",
+    "K:187-201 (冊1 f88L-f89R)"
+   ],
+   "on陷": "Chart W1C has a 落陷 row; 0 of 15 list cells are 落陷.",
+   "on閑宮": "Same list heading (with 宮); tail agrees with W2:58-60; head untranscribed.",
+   "onGrades": "7-grade chart; 7 of 15 list cells are 平和 (NO-02, naive screening statistic)."
+  },
+  {
+   "id": "W1 (G)",
+   "family": "MING_PRINT_W1",
+   "edition": "NAJ 子060-0001 骨髓賦註解; AI transcription",
+   "locators": [
+    "G:103-104 (冊1 f49L c4-5)"
+   ],
+   "on陷": "Pairs a 貪狼 陷地 clause with 巳亥, where 貪狼 is 陷.",
+   "on閑宮": "Glosses the 武曲 閑宮 verse to 巳亥 (W2 and W1C: 和平 for 武曲 there), not the list cell 申.",
+   "onGrades": "Commentary, not a table."
+  },
+  {
+   "id": "W1 (A, B)",
+   "family": "MING_PRINT_W1",
+   "edition": "NAJ 子060-0001 一十四等訣; two AI reads of one frame",
+   "locators": [
+    "A:110",
+    "B:106 (冊1 f65R c2)"
+   ],
+   "on陷": "—",
+   "on閑宮": "Pairs 閑宮 with a 貪狼 outcome that another verse attaches to 陷地 (NO-04).",
+   "onGrades": "—"
+  },
+  {
+   "id": "W1 (W1V, E, I)",
+   "family": "MING_PRINT_W1",
+   "edition": "NAJ 子060-0001 卷五; AI transcription",
+   "locators": [
+    "D L71 (天梁)",
+    "E L116 (破軍)",
+    "E L97 (七殺)",
+    "D L182 (武曲)",
+    "D L17 (紫微, prints 無陷)",
+    "E:100 (路上埋屍 note)",
+    "I:174-175 (= IZ3:158)"
+   ],
+   "on陷": "W1V grades 天梁 巳 and 破軍 申 陷; none for 七殺, 武曲, 紫微.",
+   "on閑宮": "I:175 parallels IZ3:158.",
+   "onGrades": "Short tables 廟 / 旺 / 地 / 利 / 平 / 陷."
+  },
+  {
+   "id": "T1",
+   "family": "T1_TAN_BIEN",
+   "edition": "Tân Biên 1956, pin 941b1045...",
+   "locators": [
+    "T1 L1027-1214 (§3 grade tables)",
+    "T1 L2309-2312, L2318",
+    "T1 L3492",
+    "T1 L3494-3496"
+   ],
+   "on陷": "hãm is one of 5 categories; 七殺 hãm 卯辰酉戌, 武曲 hãm 巳亥 (codes in sa05Matrix). L3494-3496 adds a stem exception to the 七殺 卯酉 hãm reading.",
+   "on閑宮": "L2310 glosses nhàn cung as hãm địa (modern, possibly dependent). L2311 verse vs L2312/L2318 gloss disagree (Tý vs Tỵ).",
+   "onGrades": "No separate nhàn grade in §3."
+  },
+  {
+   "id": "H1",
+   "family": "T1_TAN_BIEN",
+   "edition": "Hàm Số web excerpt",
+   "locators": [
+    "H1 char offsets in BSM"
+   ],
+   "on陷": "Relays T1.",
+   "on閑宮": "Not researched.",
+   "onGrades": "Relays T1; not counted."
+  },
+  {
+   "id": "V1",
+   "family": "V1_VU_TAI_LUC",
+   "edition": "Vũ Tài Lục",
+   "locators": [
+    "V1 L919-920 (紫微)",
+    "V1 L1184 (武曲)",
+    "V1 L1676-1677 (七殺)"
+   ],
+   "on陷": "Gives H at 4 list cells; notes that 紫微 has no hãm cell.",
+   "on閑宮": "Not researched in any packet.",
+   "onGrades": "Dependent translation; not counted."
+  },
+  {
+   "id": "RT",
+   "family": "RUNTIME",
+   "edition": "backend/src/data/starStatus.json",
+   "locators": [
+    "starStatus.json rows Tử Vi, Thất Sát, Vũ Khúc, Liêm Trinh, Tham Lang, Thiên Tướng, Thiên Lương, Thiên Cơ, Phá Quân"
+   ],
+   "on陷": "Code H; equals T1.",
+   "on閑宮": "No 閑 code exists (codes M, V, Đ, B, H only).",
+   "onGrades": "22 rows; labelled 全書 at tuviRules.mjs:28 although it equals T1 (CP-B1)."
+  }
+ ],
+ "knownContradictoryExamples": [
+  {
+   "id": "KC-01",
+   "cells": "貪狼 辰, 七殺 辰, 紫微 亥",
+   "what": "On the 閑 list but strong in W2 grade rows (W2:277 入廟, :352 入廟, :132 旺地)."
+  },
+  {
+   "id": "KC-02",
+   "cells": "七殺 辰",
+   "what": "Inside W2 the same cell is 閑 (W2:58), 陷地 in a verse (W2:349) and 入廟 in the grade row (W2:352); T1 gives H."
+  },
+  {
+   "id": "KC-03",
+   "cells": "武曲 申 vs 武曲 巳亥",
+   "what": "The list gives 申 (W2:60); the Ming gloss gives 巳亥 for the 閑宮 verse (G:104, AI); T1 hãm is 巳亥; the T1 verse line and its gloss disagree (L2311 vs L2312/L2318)."
+  },
+  {
+   "id": "KC-04",
+   "cells": "擎羊 卯酉",
+   "what": "Called 閑宮 at IZ3:158 but graded 陷 at W2:455; 擎羊 is not on the list."
+  },
+  {
+   "id": "KC-05",
+   "cells": "天梁 巳",
+   "what": "On the 閑 list; W2 prints no grade word; WQC 落陷, WS3 陷, W1V 陷, T1 H; W1C 平和."
+  },
+  {
+   "id": "KC-06",
+   "cells": "紫微 (any branch)",
+   "what": "The Q&A presupposes 紫微 陷 (QA:ziwei:3) but no table of any family grades 紫微 陷; the legacy rule TV-24 (Hãm Địa) depends on this."
+  },
+  {
+   "id": "KC-07",
+   "cells": "七殺 / 武曲 陷地 verses",
+   "what": "Verses keyed on 陷地 exist for stars whose 全書 grade rows have no 陷 cell."
+  },
+  {
+   "id": "KC-08",
+   "cells": "廉貞 + 七殺 at 丑 / 未",
+   "what": "The 路上埋屍 note adds 陷地 as an aggravator at a seat that no table grades 陷 for either star (T06)."
+  }
+ ],
+ "decisionOptions": {
+  "A": {
+   "covers": [
+    "SA-04",
+    "HWF-04",
+    "HW31-C-12(a)",
+    "R1"
+   ],
+   "subject": "What 閑宮 / 落閑 denotes in 全書 clauses",
+   "options": [
+    {
+     "code": "A1",
+     "label": "List cells only: 閑 is a label on the 15 W2:56-60 cells, distinct from 陷",
+     "consequences": [
+      "A 閑 label exists for 8 stars only.",
+      "Verse 閑宮 for unlisted stars has no referent.",
+      "TV-24 needs a separate yes/no on whether this label counts as Hãm Địa.",
+      "B-b is not admissible."
+     ]
+    },
+    {
+     "code": "A2",
+     "label": "A not-strong grade distinct from 陷, usable only by clauses that name 閑",
+     "consequences": [
+      "A 閑 token would sit beside, not inside, the 7 grades; its rank is not source-defined.",
+      "TV-24 maps to CONTRADICTED under the HW31-C-12 option list.",
+      "B-b is not admissible."
+     ]
+    },
+    {
+     "code": "A3",
+     "label": "Same as 陷 inside a 全書 profile",
+     "consequences": [
+      "閑 cells could satisfy 陷-keyed 全書 clauses; 七殺 辰亥 and 武曲 申 become candidate referents for B.",
+      "TV-24 maps to SCHOOL_SPECIFIC; 紫微 would gain 陷-equivalent cells (子辰亥) that no table gives.",
+      "Requires the conflict-cell sub-answer.",
+      "Does not permit evaluating with T1 grades (Part C governs) or calling the equivalence source-stated."
+     ]
+    },
+    {
+     "code": "A4",
+     "label": "Layer-dependent: list and verse terms differ by layer",
+     "consequences": [
+      "Each clause would need a layer tag before any spec; no layer catalogue exists.",
+      "No single 閑 predicate."
+     ]
+    },
+    {
+     "code": "A-U",
+     "label": "Undeterminable from the evidence",
+     "consequences": [
+      "Held clauses stay held (CIS-A-01, 03, 15, 22); TV-24 stays HUMAN_REVIEW_REQUIRED."
+     ]
+    },
+    {
+     "code": "A-OTHER",
+     "label": "Another reading, stated with locators",
+     "consequences": [
+      "Recorded verbatim for a later research round; nothing is permitted until it is mapped to the questions above."
+     ]
+    }
+   ],
+   "conflictCellSubQuestion": {
+    "cells": [
+     "貪狼 辰 (W2:277 入廟)",
+     "七殺 辰 (W2:352 入廟)",
+     "紫微 亥 (W2:132 旺地)"
+    ],
+    "options": [
+     {
+      "code": "CC-LIST",
+      "label": "The list governs a 閑-keyed clause at these cells",
+      "consequences": [
+       "The three cells count as 閑; the W2 grade rows are not changed."
+      ]
+     },
+     {
+      "code": "CC-ROW",
+      "label": "The grade row governs",
+      "consequences": [
+       "The three cells are excluded from any 閑 set; they stay in the list record."
+      ]
+     },
+     {
+      "code": "CC-NA",
+      "label": "Not applicable (answer A2 without a cell set, A-U or A-OTHER)",
+      "consequences": []
+     }
+    ]
+   }
+  },
+  "B": {
+   "covers": [
+    "SA-05",
+    "HWF-06",
+    "HW31-A-10",
+    "HW31-B-06"
+   ],
+   "subject": "Referent of 陷地 per clause group",
+   "clauseGroups": [
+    {
+     "group": "G1",
+     "star": "七殺",
+     "locators": [
+      "W2:349",
+      "W2:358",
+      "W2:803"
+     ],
+     "specs": [
+      "CIS-A-01",
+      "CIS-A-22"
+     ]
+    },
+    {
+     "group": "G2",
+     "star": "武曲",
+     "locators": [
+      "W2:183",
+      "W2:742"
+     ],
+     "specs": [
+      "CIS-A-03",
+      "CIS-A-15"
+     ]
+    },
+    {
+     "group": "G3",
+     "star": "廉貞 + 七殺 seat (路上埋屍 note)",
+     "locators": [
+      "WS3:515",
+      "W1 E:100 (冊2 frame 56 L col 6, AI)"
+     ],
+     "specs": [
+      "CIS-A-08",
+      "PS-A-17 (combo_20)",
+      "PS-A-45 (combo_50)"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "code": "B-a",
+     "label": "Grade rows (no 陷 cell): clause is structurally unreachable in a 全書 profile",
+     "appliesTo": [
+      "G1",
+      "G2",
+      "G3"
+     ],
+     "consequences": [
+      "No adverse reading from these clauses in a 全書 profile.",
+      "For G3 the aggravator reduces to 化忌 (favours HW3-A-02 option c)."
+     ]
+    },
+    {
+     "code": "B-b",
+     "label": "The W2 閑 list (七殺 辰亥; 武曲 申)",
+     "appliesTo": [
+      "G1",
+      "G2"
+     ],
+     "consequences": [
+      "Branch referents 七殺 辰亥, 武曲 申 inside a 全書 profile.",
+      "Subject to the 七殺 辰 conflict cell.",
+      "Never extends to unlisted stars; G3 has no list cell."
+     ]
+    },
+    {
+     "code": "B-c",
+     "label": "A non-branch clause sense",
+     "appliesTo": [
+      "G1",
+      "G2",
+      "G3"
+     ],
+     "consequences": [
+      "Text stays historical and non-executable; no branch predicate."
+     ]
+    },
+    {
+     "code": "B-d",
+     "label": "T1 hãm cells (七殺 卯辰酉戌; 武曲 巳亥)",
+     "appliesTo": [
+      "G1",
+      "G2"
+     ],
+     "consequences": [
+      "Reachable on the current runtime table (6 RT cells), but only as a T1-graded evaluation that names both profiles.",
+      "Never presented as a 全書 reading.",
+      "The T1 stem exception (L3494-3496) is a separate unmodelled condition."
+     ]
+    },
+    {
+     "code": "B-e",
+     "label": "Ming commentary placement 巳亥 (武曲 only)",
+     "appliesTo": [
+      "G2"
+     ],
+     "consequences": [
+      "A 武曲-only referent; AI-only until HWF-05 is read; does not apply to 七殺."
+     ]
+    },
+    {
+     "code": "B-other",
+     "label": "Another star or palace named by the clause (G3 only, HW31-B-06 option b)",
+     "appliesTo": [
+      "G3"
+     ],
+     "consequences": [
+      "Nothing is permitted until the reviewer names the star or palace with a locator."
+     ]
+    },
+    {
+     "code": "B-U",
+     "label": "Undeterminable",
+     "appliesTo": [
+      "G1",
+      "G2",
+      "G3"
+     ],
+     "consequences": [
+      "The clause group stays held."
+     ]
+    }
+   ]
+  },
+  "C": {
+   "covers": [
+    "SA-06",
+    "HW31-C-12(b)"
+   ],
+   "subject": "Profile binding for brightness-keyed clauses (owner policy)",
+   "options": [
+    {
+     "code": "C-STRICT",
+     "label": "Bind each clause to its own profile's table",
+     "consequences": [
+      "全書 brightness clauses are unevaluable in the current runtime (no 全書 table exists there).",
+      "The runtime label at tuviRules.mjs:28 (CP-B1) becomes a separate engineering item.",
+      "Does not choose which 全書 table or any default profile.",
+      "B-d is not admissible."
+     ]
+    },
+    {
+     "code": "C-LABELLED",
+     "label": "Allow cross-profile evaluation if the output names both profiles",
+     "consequences": [
+      "A 全書 clause may be evaluated with T1 grades, labelled as such.",
+      "At the 16 WQC-vs-T1 hard polarity cells the result differs silently unless labelled.",
+      "The meaning API returns {text} only; no field carries a profile label today."
+     ]
+    },
+    {
+     "code": "C-POLARITY",
+     "label": "Allow cross-profile evaluation only at cells where both profiles share polarity",
+     "consequences": [
+      "Disputed cells return no match.",
+      "閑, 平和, 不得地 and 利益 are never given a polarity (BRIGHTNESS_PROVENANCE polarity rule), so A2 or A4 閑 cells never match cross-profile.",
+      "Needs a cell-level crosswalk that is labelled uncertain (BSM §C)."
+     ]
+    },
+    {
+     "code": "C-NONE",
+     "label": "No decision",
+     "consequences": [
+      "Every brightness-keyed 全書 clause stays held; no cross-profile evaluation."
+     ]
+    }
+   ],
+   "legacyLabelSubQuestion": {
+    "statements": [
+     "TD-15 (legacy-stars.v1.json:75-76)",
+     "TD-17 (legacy-stars.v1.json:79-80)"
+    ],
+    "options": [
+     {
+      "code": "LB-T1",
+      "label": "Tag the Thái Dương rules as T1-profile statements in the audit",
+      "consequences": [
+       "Audit relabel only; the rules column stays unserved."
+      ]
+     },
+     {
+      "code": "LB-LEGACY",
+      "label": "Treat them as legacy-only, unattributed",
+      "consequences": [
+       "No audit relabel."
+      ]
+     },
+     {
+      "code": "LB-NONE",
+      "label": "No decision",
+      "consequences": []
+     }
+    ]
+   }
+  },
+  "admissibility": [
+   "B-b for G1 or G2 is admissible only with A3 (or A4 with a layer ruling that places the verse in the list layer) and not with A1, A2 or A-U.",
+   "B-d is admissible only with C-LABELLED or C-POLARITY. Under C-POLARITY a B-d result exists only at cells where the 全書 table chosen later has the same polarity.",
+   "B-e requires the HWF-05 human reading of 冊1 f49L c4-5 first.",
+   "The conflict-cell sub-answer is required for A1, A3 and A4, and is CC-NA otherwise.",
+   "TV-24 mapping: A1 -> separate yes/no still needed; A2 -> CONTRADICTED; A3 -> SCHOOL_SPECIFIC; A4 -> per layer; A-U -> stays HUMAN_REVIEW_REQUIRED.",
+   "Part C may be answered by the owner in parallel with A and B; B-d answers given before C are recorded as conditional."
+  ]
+ },
+ "affectedExistingRules": {
+  "note": "Counts are of existing records. \"Affected\" means a ruling would change what the record may later be used for. No record is edited here.",
+  "items": [
+   {
+    "kind": "conditional interpretation specs (PROPOSAL, runtimeAuthorization NONE)",
+    "location": "docs/knowledge/research/knowledge-wave-3-1/major-stars/CONDITIONAL_INTERPRETATION_SPECS.json, inventoried in citation-readiness-v1 ADJUDICATION_QUESTIONS.json conditionalSpecInventory",
+    "counts": {
+     "linkedToSA-04": 4,
+     "linkedToSA-05": 5,
+     "linkedToSA-06": 16,
+     "union": 19
+    },
+    "unit": "CIS spec records",
+    "byPart": {
+     "A_or_B": [
+      "CIS-A-01",
+      "CIS-A-03",
+      "CIS-A-08",
+      "CIS-A-15",
+      "CIS-A-22"
+     ],
+     "C_only": [
+      "CIS-A-02",
+      "CIS-A-04",
+      "CIS-A-05",
+      "CIS-A-06",
+      "CIS-A-07",
+      "CIS-A-09",
+      "CIS-A-11",
+      "CIS-A-13",
+      "CIS-A-14",
+      "CIS-A-16",
+      "CIS-A-18",
+      "CIS-A-19",
+      "CIS-A-20",
+      "CIS-A-26"
+     ]
+    }
+   },
+   {
+    "kind": "predicate specs",
+    "location": "ADJUDICATION_QUESTIONS.json predicateSpecLinks",
+    "ids": [
+     "PS-A-17 (combo_20)",
+     "PS-A-45 (combo_50)"
+    ],
+    "count": 2,
+    "unit": "PS spec records"
+   },
+   {
+    "kind": "formula rows in scope (not ACTIVE)",
+    "location": "backend/src/data/formulaV1.mjs",
+    "ids": [
+     "combo_20 hung_tu_trieu_vien, DISABLED (:480-490)",
+     "combo_50 lo_bang_mai_thi, INTERNAL_ONLY, publicEligible false (:1072-1089)"
+    ],
+    "count": 2,
+    "unit": "formula rows",
+    "note": "Neither row tests 陷, 閑 or 化忌 today."
+   },
+   {
+    "kind": "formula rows checked and not affected",
+    "location": "backend/src/data/formulaV1.mjs:8, :17-25, :773-776, :1139-1142, :1219",
+    "ids": [
+     "combo_34 tu_phu_trieu_vien",
+     "combo_54 phu_tuong_trieu_vien",
+     "combo_59 quan_than_khanh_hoi"
+    ],
+    "count": 3,
+    "unit": "ACTIVE formula rows",
+    "detail": "10 instantiated brightness clauses (4 + 4 + 2) gated by BRIGHT = M/V/Đ; all defaultProfile tan-bien evaluated on the T1-equal table, so same-profile binding under every Part C option; none is keyed on 陷 or 閑."
+   },
+   {
+    "kind": "legacy brightness rules (NOT_SERVED_BY_API)",
+    "location": "backend/src/data/meanings/legacy-stars.v1.json",
+    "ids": [
+     "TV-24 Hãm Địa (:42-43) - Part A",
+     "TV-23 Đắc Địa (:38-39) - linked, same 紫微 pair",
+     "TD-15 (:75-76) - Part C sub-question",
+     "TD-17 (:79-80) - Part C sub-question"
+    ],
+    "count": 4,
+    "unit": "rule records (all 4 rule records in the file)"
+   },
+   {
+    "kind": "runtime brightness cells",
+    "location": "backend/src/data/starStatus.json",
+    "counts": {
+     "cellsWith閑Code": 0,
+     "listCellsByRTCode": {
+      "B": 2,
+      "H": 5,
+      "V": 7,
+      "Đ": 1
+     },
+     "sa05_Bd_cells": 6,
+     "sa05_Bb_cells": 3,
+     "tv24_A3_cells": 3
+    },
+    "unit": "star x branch cells",
+    "detail": "B-d would read 6 RT cells (Thất Sát 卯辰酉戌 H, Vũ Khúc 巳亥 H). B-b would name 3 cells (Thất Sát 辰 H, 亥 V; Vũ Khúc 申 V). A3 would give 紫微 3 cells (子 B, 辰 V, 亥 B). No ruling here changes a cell."
+   },
+   {
+    "kind": "runtime label",
+    "location": "backend/src/engine/tuviRules.mjs:28",
+    "count": 1,
+    "unit": "code comment",
+    "detail": "Labels the T1-equal table as 全書. Only Part C (C-STRICT) makes the CP-B1 relabel a dependent engineering item."
+   }
+  ]
+ },
+ "unsupportedConditions": {
+  "note": "Conditions that stay without a source-defined operand under each option. Unsupported means no cited locator states the condition; it does not mean false.",
+  "A1": [
+   "閑宮 in verses for unlisted stars: 天同 (W2:211), 廉貞 (W2:228, :229), 擎羊 (W2:459; IZ3:158), 火鈴 (W2:491), 忌星 (W2:552).",
+   "The G:104 placement of the 武曲 verse at 巳亥.",
+   "Whether the label counts as Hãm Địa for TV-24."
+  ],
+  "A2": [
+   "The rank of 閑 relative to the 7 grades (no chart has a 閑 column).",
+   "Why 閑 and 陷 share outcomes in NO-04.",
+   "天梁 巳, where Qing siblings WQC and WS3 grade 陷."
+  ],
+  "A3": [
+   "A source-stated equivalence: no 全書 witness read glosses 閑 as 陷; only T1 L2310 does, and it is modern and possibly dependent.",
+   "紫微 陷-equivalent cells that no table gives.",
+   "The two 入廟 and one 旺地 conflict cells unless CC-ROW.",
+   "The 武曲 巳亥 gloss (G:104) against the list cell 申."
+  ],
+  "A4": [
+   "A catalogue of layers and a rule assigning each clause to one."
+  ],
+  "B-a": [
+   "Any adverse reading for G1 and G2; for G3 any aggravator other than 化忌."
+  ],
+  "B-b": [
+   "G3 (no list cell at 丑未); 七殺 辰 while CC is undecided; any unlisted star."
+  ],
+  "B-c": [
+   "Any branch set; nothing is testable."
+  ],
+  "B-d": [
+   "A 全書 reading; the T1 stem exception for 七殺 卯酉 (L3494-3496); the T1 verse/gloss disagreement for 武曲 (L2311 vs L2312/L2318)."
+  ],
+  "B-e": [
+   "Any 七殺 referent; human confirmation of the AI read."
+  ],
+  "C-STRICT": [
+   "Which 全書 table (W2, WQC, WS3, W1C, W1V) a clause binds to; any 全書 evaluation in the current runtime."
+  ],
+  "C-LABELLED": [
+   "An output field that carries both profile labels; the 16 WQC-vs-T1 hard polarity cells."
+  ],
+  "C-POLARITY": [
+   "A polarity for 閑, 平和, 不得地, 利益; an approved crosswalk."
+  ],
+  "C-NONE": [
+   "Every brightness-keyed 全書 clause."
+  ]
+ },
+ "reviewerQuestion": {
+  "id": "Q-BR-01",
+  "coordinated": true,
+  "covers": [
+   "SA-04",
+   "SA-05",
+   "SA-06",
+   "HW31-A-10",
+   "HW31-B-06",
+   "HW31-C-12(a)",
+   "HW31-C-12(b)"
+  ],
+  "text": "For 全書-sourced clauses that use 閑宮 / 落閑 or 陷地, using only the cited locators: (A) What does 閑宮 denote: A1, A2, A3, A4, A-U or A-OTHER; and at 貪狼 辰, 七殺 辰 and 紫微 亥, which governs a 閑-keyed clause: CC-LIST, CC-ROW or CC-NA? (B) For each clause group G1 (七殺: W2:349, :358, :803), G2 (武曲: W2:183, :742) and G3 (路上埋屍 note: WS3:515, W1 E:100), which referent of 陷地 applies: B-a, B-b, B-c, B-d, B-e, B-other or B-U? (C, owner) May a clause sourced to one profile be evaluated with another profile's brightness grades: C-STRICT, C-LABELLED, C-POLARITY or C-NONE; and are TD-15 / TD-17 tagged LB-T1, LB-LEGACY or LB-NONE?",
+  "answeredBy": {
+   "A": "qualified human reader",
+   "B": "qualified human reader",
+   "C": "project owner"
+  },
+  "prerequisite": "HWF-05 (human reading of the Ming frames) should be recorded first; A and B answers given without it are recorded as provisional.",
+  "answerFormat": {
+   "type": "JSON object, one per answering role, appended to a decision record outside this packet",
+   "fields": {
+    "questionId": "Q-BR-01",
+    "A": {
+     "code": "A1 | A2 | A3 | A4 | A-U | A-OTHER",
+     "conflictCells": "CC-LIST | CC-ROW | CC-NA",
+     "locatorsRelied": "[locator, ...]",
+     "otherReading": "string, only for A-OTHER"
+    },
+    "B": {
+     "G1": "B-a | B-b | B-c | B-d | B-U",
+     "G2": "B-a | B-b | B-c | B-d | B-e | B-U",
+     "G3": "B-a | B-c | B-other | B-U",
+     "G3OtherOperand": "star or palace with locator, only for B-other",
+     "locatorsRelied": "[locator, ...]"
+    },
+    "C": {
+     "binding": "C-STRICT | C-LABELLED | C-POLARITY | C-NONE",
+     "legacyLabel": "LB-T1 | LB-LEGACY | LB-NONE"
+    },
+    "hwf05Read": "true | false",
+    "reviewerRole": "role only; no identity is recorded in this packet",
+    "date": "ISO date",
+    "rationale": "free text; locators and at most 4 differing characters, no T1/V1/H1 passages"
+   },
+   "validity": [
+    "Each field takes exactly one code.",
+    "Answers that break an admissibility rule are returned to the reviewer, not coerced.",
+    "A blank field means undecided and leaves the dependent records held."
+   ]
+  },
+  "prefilled": null
+ },
+ "validationScenarioProperties": {
+  "note": "Properties a future engineer can test after a ruling exists. They are conditional on the ruling and give no expected outcome. They are not c9 cases; c9 cases need an independent human designer (INDEPENDENT_CASE_DESIGN_PENDING).",
+  "positive": [
+   {
+    "id": "VP-P1",
+    "property": "Under any ruling that admits a 閑 set, membership is decided only by (profile, star, branch) and the CC answer; a cell in the admitted set satisfies exactly the clause terms the ruling allows (閑 only under A1/A2; 閑 and 陷 under A3)."
+   },
+   {
+    "id": "VP-P2",
+    "property": "Under a B ruling with a branch set, a G1 or G2 clause becomes reachable only at that set's cells for that star and only in the named profile."
+   },
+   {
+    "id": "VP-P3",
+    "property": "Under C-LABELLED, every result produced from a cross-profile evaluation carries both the clause profile and the grade profile."
+   }
+  ],
+  "negative": [
+   {
+    "id": "VP-N1",
+    "property": "A 閑 cell never satisfies a 陷-keyed clause unless Part A is A3 (or A4 with the matching layer ruling)."
+   },
+   {
+    "id": "VP-N2",
+    "property": "A 全書 clause never matches on T1 / runtime grades under C-STRICT or C-NONE."
+   },
+   {
+    "id": "VP-N3",
+    "property": "A star not on the list never acquires a 閑 cell from the W2:56-60 list."
+   },
+   {
+    "id": "VP-N4",
+    "property": "The runtime table never yields a 閑 code; no ruling here adds one."
+   },
+   {
+    "id": "VP-N5",
+    "property": "With any part undecided, dependent clauses (CIS-A-01, 03, 08, 15, 22; PS-A-17, PS-A-45) return no match and no adverse text."
+   },
+   {
+    "id": "VP-N6",
+    "property": "The 清閑 compound lines (W2:127, :332, :439, :690, :796) never feed a 閑 predicate."
+   }
+  ],
+  "boundary": [
+   {
+    "id": "VP-B1",
+    "property": "The three conflict cells (貪狼 辰, 七殺 辰, 紫微 亥) follow the CC answer and nothing else."
+   },
+   {
+    "id": "VP-B2",
+    "property": "七殺 辰 is at once a list cell, a W2 入廟 cell and a T1 H cell; its result must depend only on the profile and the A/B/CC/C answers in force."
+   },
+   {
+    "id": "VP-B3",
+    "property": "天梁 巳 (list cell; W2 prints no grade word; WQC 落陷, WS3 陷, W1C 平和): the result depends on the witness table the clause is bound to; Qing witnesses are never pooled unless a ruling says so."
+   },
+   {
+    "id": "VP-B4",
+    "property": "廉貞 + 七殺 at 丑 / 未 (G3) has no 陷 cell in any table; under B-a or B-c the only aggravator left is 化忌."
+   },
+   {
+    "id": "VP-B5",
+    "property": "武曲 at 申 versus 巳亥: B-b and B-e name disjoint cells; a 武曲 clause must never fire on both sets at once unless both are ruled in."
+   },
+   {
+    "id": "VP-B6",
+    "property": "Under B-d the T1 stem exception for 七殺 卯酉 (L3494-3496) is either modelled or the result is withheld; it is never silently ignored."
+   },
+   {
+    "id": "VP-B7",
+    "property": "The existing ACTIVE rows combo_34, combo_54 and combo_59 give the same results before and after any ruling here."
+   }
+  ]
+ }
+}

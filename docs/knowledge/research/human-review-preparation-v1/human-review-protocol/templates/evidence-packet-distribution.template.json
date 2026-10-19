@@ -1,0 +1,67 @@
+{
+  "templateId": "TPL-DIST",
+  "templateVersion": "1",
+  "recordType": "EVIDENCE_PACKET_DISTRIBUTION",
+  "layer": "PROCESS_CONTROL",
+  "recordId": "<to be filled by recorder (LEAD) at filing>",
+  "recordStatus": "BLANK_TEMPLATE",
+  "subject": {
+    "itemIds": [],
+    "candidateId": null,
+    "gate": null,
+    "workflowStatesBefore": []
+  },
+  "evidencePacket": {
+    "packetId": "<to be filled by LEAD>",
+    "distributionRecordId": "<to be filled by LEAD>",
+    "commitSha": "<to be filled by LEAD: full 40-character commit SHA chosen by the operator>",
+    "manifestSha256": "<to be filled by LEAD: sha256 of the LF packet manifest>",
+    "filesRead": []
+  },
+  "author": {
+    "role": "<to be filled by LEAD>",
+    "reviewerIdentifier": "<to be filled by LEAD>",
+    "qualificationStatementRef": "<to be filled by LEAD>",
+    "coiDisclosureRef": "<to be filled by LEAD>",
+    "aiAssistanceDisclosure": "<to be filled by LEAD>"
+  },
+  "recordedAt": "<to be filled by author: YYYY-MM-DD>",
+  "signature": {
+    "method": "<to be filled by author: e.g. signed Git commit, signed PDF, owner-held register entry>",
+    "value": "<to be filled by author>"
+  },
+  "supersedes": null,
+  "doesNotAuthorize": {
+    "runtimeUse": false,
+    "publicRelease": false,
+    "engineeringBinding": false,
+    "sourceReviewGateMet": false,
+    "note": "Fixed. No record made with this template grants runtime use, release, engineering binding or a MET gate."
+  },
+  "body": {
+    "packet": {
+      "purpose": "<to be filled by LEAD>",
+      "files": [
+        {
+          "path": "<to be filled by LEAD>",
+          "sha256LF": "<to be filled by LEAD>",
+          "lengthBytes": null,
+          "containsProtectedText": null
+        }
+      ],
+      "protectedTextHandling": "<to be filled by LEAD: locators, hashes and lengths only; ≤4 differing characters per item>"
+    },
+    "recipients": [
+      {
+        "reviewerIdentifier": "<to be filled by LEAD>",
+        "role": "<to be filled by LEAD>",
+        "filesIncluded": [],
+        "filesWithheld": [],
+        "withholdingReason": "<to be filled by LEAD: e.g. DESIGNER does not receive researcher example proposals before submitting>",
+        "receivedAt": "<to be filled by recipient: YYYY-MM-DD>",
+        "receiptAcknowledgement": "<to be filled by recipient>"
+      }
+    ],
+    "channel": "<to be filled by LEAD>"
+  }
+}

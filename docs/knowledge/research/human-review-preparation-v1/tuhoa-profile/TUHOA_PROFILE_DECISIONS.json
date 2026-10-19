@@ -1,0 +1,587 @@
+{
+  "packet": "human-review-preparation-v1",
+  "worker": "R6",
+  "file": "tuhoa-profile/TUHOA_PROFILE_DECISIONS.json",
+  "contract": "docs/knowledge/research/human-review-preparation-v1/CONTRACT.md",
+  "baseline": "origin/main ea64765 (PR #103 merge)",
+  "scope": "Tứ Hóa (natal, birth-year stem keyed) source/profile and operand decisions: the 庚, 辛 and 壬 variants, HW-01, HW-10, explicit profile naming, conditions that need a chosen profile, and Ming/Qing/modern disagreements. Preparation only.",
+  "rules": [
+    "No profile, table, default or outcome is selected. Every decision lists options; none is marked chosen.",
+    "The Ming witness exists in the repository only as an AI transcription (four reads, one model family). It is never treated as human-verified.",
+    "Readings are given as star names only. No T1, V1 or H1 passage is reproduced. Qing text is cited by committed excerpt file and line only.",
+    "Runtime files are read only. tuHoaMap.json is described as a comparison column, never as a witness.",
+    "Test requirements are properties a future human-designed test set must cover. They are not c9 cases and state no outcome beyond what a witness lists."
+  ],
+  "stateVocabulary": [
+    "RESEARCH_PREPARED",
+    "OWNER_DECISION_PENDING",
+    "HUMAN_REVIEW_PENDING",
+    "PANEL_DECISION_PENDING",
+    "INDEPENDENT_CASE_DESIGN_PENDING",
+    "RIGHTS_PENDING",
+    "ENGINEERING_PENDING"
+  ],
+  "neverClaimed": [
+    "SOURCE_VERIFIED",
+    "HUMAN_VERIFIED",
+    "EXPERT_APPROVED",
+    "RELEASE_AUTHORIZED"
+  ],
+  "selection": {
+    "profileSelected": false,
+    "defaultSelected": false,
+    "outcomeSelected": false,
+    "note": "Nothing in this file selects a profile, a default, a cell reading or a decision outcome."
+  },
+  "witnesses": [
+    {
+      "witnessId": "MING_W1_K",
+      "era": "Ming",
+      "family": "全書 Ming print (the only Ming witness in the repository)",
+      "edition": "NAJ 内閣文庫 子060-0001, 冊1 frames 76 L and 77 R (rights entries NAJ-OBJECT, NAJ-IMAGES; sourceId ziwei-quanshu-tradition)",
+      "transcription": "knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt L51-58 (crop tag K)",
+      "humanVerified": false,
+      "aiOnly": true,
+      "aiReadCount": "4 reads (transcriber, analysis agent, coordinator, wave-3.1 re-read), one model family; not independent confirmations",
+      "independence": "POTENTIALLY_INDEPENDENT_EDITION_AI_ONLY: a different edition from the Qing family, but its text here is an AI reading only (READINESS.json tuhoa_nham independentWitness)."
+    },
+    {
+      "witnessId": "MING_W1_J",
+      "era": "Ming",
+      "family": "全書 Ming print, 卷五 year lists (same physical copy as MING_W1_K)",
+      "edition": "NAJ 内閣文庫 子060-0001, 冊2 f44 R cols 4-8 and neighbouring lists",
+      "transcription": "knowledge-wave-2/w1-transcriptions/w1_juan5b_J.txt (J:132, J:164, J:165, J:177-181)",
+      "humanVerified": false,
+      "aiOnly": true,
+      "aiReadCount": "single transcription plus wave-3.1 re-read, one model family",
+      "independence": "SAME_COPY_AS_MING_W1_K: internal evidence only. It is indirect: the lists name star-stem pairs as adverse, not a 四化 table (wave-3.1 T07)."
+    },
+    {
+      "witnessId": "QING_WS2",
+      "era": "Qing",
+      "family": "全書 Qing family (WS1, WS2, WS3, W2, IZ3 are one family)",
+      "edition": "Chinese Wikisource 卷二 oldid 1963110 (rights entry WS-CONTRIB); underlying print edition not identified",
+      "transcription": "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:21 (= WS2:76 heading), :23 (WS2:78), :25 (WS2:80), :27 (WS2:82), :29 (WS2:84 worked example); sha1-checked revision",
+      "humanVerified": false,
+      "aiOnly": false,
+      "independence": "ONE_QING_FAMILY_WITNESS: agreement with MING_W1_K is agreement of two editions, and the Ming side is AI-only."
+    },
+    {
+      "witnessId": "QING_IZ3",
+      "era": "Qing",
+      "family": "全書 Qing family (iztro-hosted 卷三 transcription)",
+      "edition": "iztro pinned transcription at commit 2f00e2ab0c80 (sourceId ziwei-quanshu-iztro-transcription; no separate editionId for 卷三 in sources.json)",
+      "transcription": "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:237 (戌 year list)",
+      "humanVerified": false,
+      "aiOnly": false,
+      "independence": "SAME_FAMILY_AS_QING_WS2: indirect list evidence, not a 四化 table."
+    },
+    {
+      "witnessId": "T1_TANBIEN",
+      "era": "modern (Vietnamese, mid-20th century)",
+      "family": "T1 Tân Biên, separate Vietnamese profile",
+      "edition": "tan-bien-retypeset-277-cover-1956 (sourceId thai-thu-lang-tan-bien), §8.23 p.13-14, pypdf text layer L432, L438-449",
+      "transcription": "text layer only; page image unchecked (HW-09). Locators only; no T1 text in this packet.",
+      "humanVerified": false,
+      "aiOnly": false,
+      "independence": "OTHER_PROFILE: relation to the 全書 editions not established; probably downstream (SA-12 sourceProfile). Not a witness for what the 全書 says."
+    },
+    {
+      "witnessId": "IZTRO_DOC",
+      "era": "modern (software documentation)",
+      "family": "iztro, self-labelled 南派",
+      "edition": "iztro docs at commit 2f00e2ab0c80, captured in fortune/modern-minor/review-context.txt:2529-2536",
+      "transcription": "review-context.txt:2529-2533 (table), :2535 (南派 label)",
+      "humanVerified": false,
+      "aiOnly": false,
+      "independence": "SAME_PROFILE_AS_IZTRO_CODE"
+    },
+    {
+      "witnessId": "IZTRO_CODE",
+      "era": "modern (software)",
+      "family": "iztro, self-labelled 南派",
+      "edition": "iztro-modern-2f00e2ab0c80 (sourceId iztro-modern-software)",
+      "transcription": "fortune/modern-decadal-mutagen/source-span.txt:35-87 (mutagen arrays; 庚 :69, 辛 :75, 壬 :81)",
+      "humanVerified": false,
+      "aiOnly": false,
+      "independence": "SAME_PROFILE_AS_IZTRO_DOC: not a second witness."
+    },
+    {
+      "witnessId": "RUNTIME",
+      "era": "n/a",
+      "family": "B3 runtime table (comparison only; not a witness)",
+      "edition": "backend/src/data/tuHoaMap.json keys 0-9 = 甲-癸",
+      "transcription": "read only",
+      "humanVerified": false,
+      "aiOnly": false,
+      "independence": "NOT_A_WITNESS: equals IZTRO_DOC/IZTRO_CODE in all 40 cells."
+    }
+  ],
+  "runtimeObservation": {
+    "status": "ENGINEERING_OBSERVATION_ONLY",
+    "observedBackendFiles": [
+      {"path": "backend/src/data/tuHoaMap.json", "sha256Lf": "9701e02c33471ecccdc60b070e6a419b172e9e86928151230fe92979fcbc7494", "usedByCountsMjs": true},
+      {"path": "backend/src/data/formulaV1.mjs", "sha256Lf": "615fe1b579a113eac74b084eccb8e78088fd3acd2a818c59ebf6965b23d8af90", "usedByCountsMjs": false},
+      {"path": "backend/src/engine/tuviRules.mjs", "sha256Lf": "99db0ae45384beb905aa6ecae6c4d1f653ad13d1c31edecbe6227a027e7d1ec1", "usedByCountsMjs": false},
+      {"path": "backend/src/engine/normalizeChart.js", "sha256Lf": "464bda45bc775357fcc13456a612603735767635c49abae847358f3107232a3b", "usedByCountsMjs": false},
+      {"path": "backend/src/knowledge/modernMajorMutagenBinding.js", "sha256Lf": "b569002cc84306793b8bf667f2a526232596e415041059d51428f9cb69e9e044", "usedByCountsMjs": false},
+      {"path": "backend/src/time/modernMajor.js", "sha256Lf": "dd44fd407ac85f4b9214a7e7135e7634a049b7f319af56ae413b4015771364be", "usedByCountsMjs": false}
+    ],
+    "observedBackendFilesNote": "sha256 of LF content as observed when this packet was written. counts.mjs runs its runtime-derived checks only while tuHoaMap.json still has this hash; on drift or absence it skips them with a warning and does not fail.",
+    "table": "backend/src/data/tuHoaMap.json: 10 rows x 4 slots (祿, 權, 科, 忌); 庚 row = Thái Dương, Vũ Khúc, Thái Âm, Thiên Đồng; 辛 row = Cự Môn, Thái Dương, Văn Khúc, Văn Xương; 壬 row = Thiên Lương, Tử Vi, Tả Phù, Vũ Khúc.",
+    "equalities": "Equal to the iztro default (南派) in 40/40 cells; equal to the Qing WS2 row except 壬科; equal to the T1 text layer except 辛權; differs from the Ming AI row at 庚科, 庚忌, 壬科.",
+    "application": "engine/tuviRules.mjs:249-257 marks every palace holding a listed star (Hóa Kỵ via addBad, others via addGood), keyed on canYearIndex. engine/normalizeChart.js:60-77 links each Hóa instance to its source star (same_palace or unresolved).",
+    "profileSelector": "None. tuHoaMap.json has no profile or variant switch; schools.json registers phi-tinh as a research school with calculationApplied false.",
+    "sharedTableCoupling": "knowledge/modernMajorMutagenBinding.js:389 denies the modern decadal mutagen binding when tuHoaMap differs from the modern algorithm's default table, and time/modernMajor.js:72 reads the same natal table. Any change to the natal table would also change or close the modern decadal profile.",
+    "formulaConsumersStringScan": {
+      "method": "String scan of the FORMULAS export of backend/src/data/formulaV1.mjs for Hóa star names (clauses and limitation text alike). Not a reachability analysis.",
+      "hoaKhoa": ["16 tam_ky_gia_hoi", "18 khoa_minh_loc_am", "43 giap_de_dang_khoa"],
+      "hoaQuyen": ["15 thach_trung_an_ngoc", "16 tam_ky_gia_hoi", "43 giap_de_dang_khoa"],
+      "hoaKy": ["15 thach_trung_an_ngoc", "22 hinh_ky_giap_an", "24 kinh_da_hiep_ky", "25 loc_phung_xung_pha", "37 van_tinh_cung_menh", "50 lo_bang_mai_thi", "51 hoa_cai_cu_phu_the (limitation text only)"],
+      "satRoster": "formulaV1.mjs:10 SAT includes Hóa Kỵ (used as an absence test at :384 and :832)",
+      "combo22Note": "formulaV1.mjs:522 and :537 state that the registered table never assigns Hóa Kỵ to Thiên Tướng. That holds for every profile in the matrix except the Ming AI 庚 row.",
+      "differenceFromEarlierList": "The wave-3 TU_HOA_VARIANT_MATRIX §5 list names combo_45 and omits 15, 25, 37 and 51; this scan found no Hóa name in catalogue 45. Reconciliation is ENGINEERING_PENDING and does not affect any decision here."
+    }
+  },
+  "agreementSummary": {
+    "cells": 40,
+    "cellsAgreeingAcrossAllWitnessColumns": 36,
+    "cellsDiffering": 4,
+    "differingCells": ["庚科", "庚忌", "辛權", "壬科"],
+    "source": "knowledge-wave-3/supporting/TU_HOA_VARIANT_MATRIX.json differingCells (re-checked against the witness locators listed in matrixRows)"
+  },
+  "matrixRows": [
+    {"rowId": "M-01", "cell": "庚科", "witnessId": "MING_W1_K", "reading": "天同 (Thiên Đồng)", "locator": "w1_juan3_K.txt:54; 冊1 f76L c10", "kind": "TABLE_ROW", "aiOnly": true, "note": "AI reading only; HW-01."},
+    {"rowId": "M-02", "cell": "庚科", "witnessId": "QING_WS2", "reading": "太陰 (Thái Âm)", "locator": "ws2-1963110.txt:25 (WS2:80)", "kind": "TABLE_ROW", "aiOnly": false, "note": ""},
+    {"rowId": "M-03", "cell": "庚科", "witnessId": "T1_TANBIEN", "reading": "太陰 (Thái Âm)", "locator": "T1 L444, p.14 (locator only)", "kind": "TABLE_ROW", "aiOnly": false, "note": "Text layer; page image unchecked."},
+    {"rowId": "M-04", "cell": "庚科", "witnessId": "IZTRO_DOC", "reading": "太陰 (Thái Âm)", "locator": "review-context.txt:2532", "kind": "TABLE_ROW", "aiOnly": false, "note": ""},
+    {"rowId": "M-05", "cell": "庚科", "witnessId": "IZTRO_CODE", "reading": "太陰 (Thái Âm)", "locator": "source-span.txt:69", "kind": "TABLE_ROW", "aiOnly": false, "note": "Same profile as M-04."},
+    {"rowId": "M-06", "cell": "庚科", "witnessId": "RUNTIME", "reading": "Thái Âm", "locator": "tuHoaMap.json key 6 index 2", "kind": "COMPARISON_NOT_WITNESS", "aiOnly": false, "note": ""},
+    {"rowId": "M-07", "cell": "庚忌", "witnessId": "MING_W1_K", "reading": "天相 (Thiên Tướng)", "locator": "w1_juan3_K.txt:54; 冊1 f76L c10", "kind": "TABLE_ROW", "aiOnly": true, "note": "AI reading only; HW-01. The only witness for Hóa Kỵ on 天相."},
+    {"rowId": "M-08", "cell": "庚忌", "witnessId": "MING_W1_J", "reading": "list pairs 天同 with 庚 (adverse); consistent with 天同 as 庚 化忌", "locator": "w1_juan5b_J.txt:178 (戌 list, J:177-181); 冊2 f44R c4-8", "kind": "INDIRECT_LIST", "aiOnly": true, "note": "The single clean 戌 list: all seven pairs are 化忌 pairs under the Qing row. Same Ming copy as M-07, so the copy is internally inconsistent if both AI reads hold (T07). HW31-B-03."},
+    {"rowId": "M-09", "cell": "庚忌", "witnessId": "MING_W1_J", "reading": "list pairs 天相 with 甲 and 庚 (adverse); weak", "locator": "w1_juan5b_J.txt:165 (酉 list)", "kind": "INDIRECT_LIST", "aiOnly": true, "note": "Weak: the same list also contains a non-化忌 pair (J:164), so it does not test the table (T07)."},
+    {"rowId": "M-10", "cell": "庚忌", "witnessId": "QING_WS2", "reading": "天同 (Thiên Đồng)", "locator": "ws2-1963110.txt:25 (WS2:80)", "kind": "TABLE_ROW", "aiOnly": false, "note": ""},
+    {"rowId": "M-11", "cell": "庚忌", "witnessId": "QING_IZ3", "reading": "list pairs 天同 with 庚 (adverse); consistent with 天同 as 庚 化忌", "locator": "derived-juan3.txt:237", "kind": "INDIRECT_LIST", "aiOnly": false, "note": "Same Qing family as M-10."},
+    {"rowId": "M-12", "cell": "庚忌", "witnessId": "T1_TANBIEN", "reading": "天同 (Thiên Đồng)", "locator": "T1 L444, p.14 (locator only)", "kind": "TABLE_ROW", "aiOnly": false, "note": ""},
+    {"rowId": "M-13", "cell": "庚忌", "witnessId": "IZTRO_DOC", "reading": "天同 (Thiên Đồng)", "locator": "review-context.txt:2532", "kind": "TABLE_ROW", "aiOnly": false, "note": ""},
+    {"rowId": "M-14", "cell": "庚忌", "witnessId": "IZTRO_CODE", "reading": "天同 (Thiên Đồng)", "locator": "source-span.txt:69", "kind": "TABLE_ROW", "aiOnly": false, "note": "Same profile as M-13."},
+    {"rowId": "M-15", "cell": "庚忌", "witnessId": "RUNTIME", "reading": "Thiên Đồng", "locator": "tuHoaMap.json key 6 index 3", "kind": "COMPARISON_NOT_WITNESS", "aiOnly": false, "note": ""},
+    {"rowId": "M-16", "cell": "辛權", "witnessId": "MING_W1_K", "reading": "太陽 (Thái Dương)", "locator": "w1_juan3_K.txt:54; 冊1 f76L c10", "kind": "TABLE_ROW", "aiOnly": true, "note": "Same column as HW-01; not itself disputed."},
+    {"rowId": "M-17", "cell": "辛權", "witnessId": "QING_WS2", "reading": "太陽 (Thái Dương)", "locator": "ws2-1963110.txt:25 (WS2:80)", "kind": "TABLE_ROW", "aiOnly": false, "note": ""},
+    {"rowId": "M-18", "cell": "辛權", "witnessId": "T1_TANBIEN", "reading": "天梁 (Thiên Lương) in the text layer", "locator": "T1 L445, p.14 (locator only); second scrambled extraction L627-638", "kind": "TABLE_ROW", "aiOnly": false, "note": "Text layer only; page image unchecked (HW-09, SA-13). Probable text-layer or print error; undecided."},
+    {"rowId": "M-19", "cell": "辛權", "witnessId": "IZTRO_DOC", "reading": "太陽 (Thái Dương)", "locator": "review-context.txt:2532", "kind": "TABLE_ROW", "aiOnly": false, "note": ""},
+    {"rowId": "M-20", "cell": "辛權", "witnessId": "IZTRO_CODE", "reading": "太陽 (Thái Dương)", "locator": "source-span.txt:75", "kind": "TABLE_ROW", "aiOnly": false, "note": "Same profile as M-19."},
+    {"rowId": "M-21", "cell": "辛權", "witnessId": "RUNTIME", "reading": "Thái Dương", "locator": "tuHoaMap.json key 7 index 1", "kind": "COMPARISON_NOT_WITNESS", "aiOnly": false, "note": ""},
+    {"rowId": "M-22", "cell": "壬科", "witnessId": "MING_W1_K", "reading": "天府 (Thiên Phủ), by expansion of 府", "locator": "w1_juan3_K.txt:54; 冊1 f76L c10", "kind": "TABLE_ROW", "aiOnly": true, "note": "AI reading only; HW-01 asks 府 or 輔 on the image. Expansion is TP-OP-01."},
+    {"rowId": "M-23", "cell": "壬科", "witnessId": "MING_W1_J", "reading": "no clean test: 天府 with 壬 favourable in one list, adverse in another", "locator": "w1_juan5b_J.txt:132 (未), :164 (酉)", "kind": "INDIRECT_LIST", "aiOnly": true, "note": "Does not discriminate (T07)."},
+    {"rowId": "M-24", "cell": "壬科", "witnessId": "QING_WS2", "reading": "天府 (Thiên Phủ), by expansion of 府", "locator": "ws2-1963110.txt:27 (WS2:82)", "kind": "TABLE_ROW", "aiOnly": false, "note": "Gloss 府 = 天府 is an inference today (tuhoa_nham c3; TP-OP-01)."},
+    {"rowId": "M-25", "cell": "壬科", "witnessId": "T1_TANBIEN", "reading": "左輔 (Tả Phụ / runtime spelling Tả Phù)", "locator": "T1 L446, p.14 (locator only)", "kind": "TABLE_ROW", "aiOnly": false, "note": ""},
+    {"rowId": "M-26", "cell": "壬科", "witnessId": "IZTRO_DOC", "reading": "左輔", "locator": "review-context.txt:2533", "kind": "TABLE_ROW", "aiOnly": false, "note": ""},
+    {"rowId": "M-27", "cell": "壬科", "witnessId": "IZTRO_CODE", "reading": "左輔 (zuofu)", "locator": "source-span.txt:81", "kind": "TABLE_ROW", "aiOnly": false, "note": "Same profile as M-26."},
+    {"rowId": "M-28", "cell": "壬科", "witnessId": "RUNTIME", "reading": "Tả Phù", "locator": "tuHoaMap.json key 8 index 2", "kind": "COMPARISON_NOT_WITNESS", "aiOnly": false, "note": ""}
+  ],
+  "otherDivergences": [
+    {"id": "OD-TH-01", "what": "戊科 star written 弼 without 左/右 in both 全書 editions; T1, iztro and runtime name 右弼 (Hữu Bật)", "locators": ["w1_juan3_K.txt:53 (AI)", "ws2-1963110.txt:25"], "cellReadingDiffers": false, "decision": "TP-OP-01", "note": "Expansion 弼 → 右弼 is light inference (wave-3 matrix row 戊)."},
+    {"id": "OD-TH-02", "what": "己 row stem glyph printed ambiguously (己 or 巳) in the Ming print; read as 己 by verse order", "locators": ["w1_juan3_K.txt:53 (AI); 冊1 f76L c9"], "cellReadingDiffers": false, "decision": "HW-01 (optional same-session item)", "note": "Star cells unaffected."},
+    {"id": "OD-TH-03", "what": "Heading gloss: Ming 挨次 (in order) vs Qing 挟火; both key the table to the birth-year stem (生年干)", "locators": ["w1_juan3_K.txt:51 (AI)", "ws2-1963110.txt:21 (WS2:76)"], "cellReadingDiffers": false, "decision": "none required for the table cells", "note": "Meaning of the Qing wording unexplained (wave-2 TU_HOA §A); not shown to affect any cell."},
+    {"id": "OD-TH-04", "what": "太陰 abbreviated 月 in 全書 rows (乙, 丁, 戊) and 陰 in iztro", "locators": ["w1_juan3_K.txt:52-53 (AI)", "ws2-1963110.txt:23, :25", "review-context.txt:2529-2531"], "cellReadingDiffers": false, "decision": "TP-OP-01", "note": "Same star by convention; abbreviation expansion."},
+    {"id": "OD-TH-05", "what": "Vietnamese spelling of 左輔: Tả Phụ (T1 per wave-2 §A) vs Tả Phù (runtime)", "locators": ["T1 L446 (locator only)", "tuHoaMap.json key 8"], "cellReadingDiffers": false, "decision": "none (naming only)", "note": "Same star."}
+  ],
+  "decisions": [
+    {
+      "decisionId": "HW-01",
+      "existingIds": ["HW-01"],
+      "relatedIds": ["HWF-13", "HW31-B-03", "SA-12", "SA-14", "tuhoa_nham.c10", "tuhoa_canh.c1", "tuhoa_canh.c2", "tuhoa_canh.c10"],
+      "newQuestion": false,
+      "title": "Human reading of the Ming 四化訣 column, NAJ 子060-0001 冊1 f76L c10 (the 庚 and 壬 cells)",
+      "decisionOwner": "DOMAIN_REVIEWER",
+      "role": "READER_MING (classical Chinese, Ming woodblock)",
+      "state": "HUMAN_REVIEW_PENDING",
+      "question": "On the page image, which glyphs stand in the 庚 row's 科 and 忌 positions (AI read 同, 相; Qing 陰, 同), and which glyph stands in the 壬 row's 科 position (AI read 府; the modern profiles have 左輔)?",
+      "why": "The Ming reading is the only witness for 天同 化科 / 天相 化忌 under 庚 and the only potentially independent witness for 天府 化科 under 壬. It exists only as an AI transcription.",
+      "evidence": ["w1_juan3_K.txt:51-58 (AI)", "ws2-1963110.txt:25, :27 (Qing counterpart)", "knowledge-wave-3-1/source-conflicts/CONFLICT_DOSSIER.md T07", "READINESS.json tuhoa_nham humanReviewRequirements HW-01, tuhoa_canh HWF-13 / HW-01 + HW31-B-03"],
+      "differingCharactersOnly": {"庚 slot 科/忌": "AI 同 / 相 vs Qing 陰 / 同", "壬 slot 科": "AI and Qing 府 vs modern 左 (左輔)"},
+      "optionalSameSession": ["OD-TH-02 stem glyph at c9", "冊2 f44R c4-8 for SA-12 (HWF-13 second half)"],
+      "options": [
+        "Image confirms the AI reading at both cells",
+        "Image differs from the AI reading at 庚 and/or 壬 (record the human reading)",
+        "Illegible at one or both cells"
+      ],
+      "selectedOutcome": null,
+      "dependsOn": [],
+      "unblocks": ["SA-12", "tuhoa_canh.c1, c2, c10", "tuhoa_nham.c10 and any Ming claim in tuhoa_nham.c1", "the MING column of the profile matrix (until then every Ming cell stays AI_ONLY)"],
+      "rightsNote": "Reading the NAJ image is not copying it; no image enters the repository (NAJ reuse terms are OD-5, owned by R1/the owner)."
+    },
+    {
+      "decisionId": "SA-12",
+      "existingIds": ["SA-12", "HWF-13", "HW31-B-03", "R4"],
+      "relatedIds": ["HW-01", "T07", "HW-10", "HW-11", "CR-05"],
+      "newQuestion": false,
+      "title": "Tứ Hóa 庚: Ming 四化訣 row vs Ming 卷五 lists",
+      "decisionOwner": "DOMAIN_REVIEWER",
+      "role": "READER_MING then domain reviewer",
+      "state": "HUMAN_REVIEW_PENDING",
+      "question": "If the print reads 同相 at f76L c10 and pairs 天同 with 庚 in the 戌 list, is 同相 a print variant of this edition rather than the table its 卷五 compiler used?",
+      "why": "Two Ming loci of the same copy point to different 庚 化忌 stars (天相 in the 訣 row, 天同 in the clean 戌 list). Only a human reading and judgement can separate print variant, edition table and AI misreading.",
+      "evidence": ["matrix rows M-01, M-07 to M-15", "ADJUDICATION_QUESTIONS.json SA-12 decisionTable (five outcomes)", "source-reproducibility-v2/conflict-reassessment/HUMAN_ADJUDICATION_QUESTIONS.json HWF-13"],
+      "options": [
+        "Reads 同相 + 天同庚; judged a print variant",
+        "Reads 同相 + 天同庚; judged the edition's table",
+        "Reads 陰同 (the AI read was wrong; the 庚 variant leaves the matrix)",
+        "Reads 同相, list not 天同庚 (a consistent Ming variant)",
+        "Illegible (cell stays AI-only; HW-11 would test it)"
+      ],
+      "selectedOutcome": null,
+      "dependsOn": ["HW-01"],
+      "unblocks": ["whether a MING 庚 column exists at all", "tuhoa_canh.c10", "formulaV1 combo_22 limitation text (ENGINEERING_PENDING, TP-ENG-01)"]
+    },
+    {
+      "decisionId": "SA-13",
+      "existingIds": ["SA-13", "HW-09 (辛 part)"],
+      "relatedIds": ["SA-15 (F7)"],
+      "newQuestion": false,
+      "title": "Tứ Hóa 辛: T1 化權 cell (text layer names 天梁; every other witness 太陽)",
+      "decisionOwner": "DOMAIN_REVIEWER",
+      "role": "Reader of the Vietnamese print (T1 page image p.14)",
+      "state": "HUMAN_REVIEW_PENDING",
+      "question": "Does T1 p.14 print 天梁 or 太陽 as the 辛 化權 star, and if 天梁, is it a printing error or a T1 profile cell?",
+      "why": "Only the T1 text layer differs at 辛. Whether a T1 profile column differs from the runtime at 辛 depends on the page, not the text layer.",
+      "evidence": ["matrix rows M-16 to M-21", "ADJUDICATION_QUESTIONS.json SA-13", "knowledge-wave-2/HUMAN_REVIEW_QUEUE_DELTA.md HW-09"],
+      "options": [
+        "Prints 太陽 (text-layer error; all profiles agree at 辛)",
+        "Prints 天梁; printing error (T1 erratum, no T1 profile cell)",
+        "Prints 天梁; T1 profile cell (a T1 column value distinct from the runtime)"
+      ],
+      "selectedOutcome": null,
+      "dependsOn": [],
+      "unblocks": ["the T1 column at 辛", "whether any profile option P-T1 differs from the runtime in more than zero cells"],
+      "rightsNote": "T1 rights are UNKNOWN; the reviewer reads the page, the repository records only the outcome and the locator."
+    },
+    {
+      "decisionId": "TP-OP-01",
+      "existingIds": ["tuhoa_nham.c3 (SR-C-03)", "tuhoa_canh.c3"],
+      "relatedIds": ["OD-TH-01", "OD-TH-04", "PROFILE_COMPATIBILITY knob \"Tứ Hóa table\""],
+      "newQuestion": true,
+      "noveltyNote": "Collects the two recorded c3 operand acts (府 = 天府 for tuhoa_nham; 同/相 = 天同/天相 for tuhoa_canh) and the remaining one-character expansions (弼, 月/陰, 日) into one operand question. R7 records the tuhoa_nham part in its dossier; the Lead reconciles.",
+      "title": "Operand expansion of the one-character star abbreviations in the 四化訣 rows",
+      "decisionOwner": "DOMAIN_REVIEWER",
+      "alternateOwner": "PANEL (explicit acceptance of the roster inference, per READINESS.json tuhoa_nham.c3)",
+      "role": "READER_QING (gloss) or PANEL",
+      "state": "HUMAN_REVIEW_PENDING",
+      "question": "Is there a gloss, or does the panel explicitly accept the convention, that maps 府 to 天府, 同 to 天同, 相 to 天相, 弼 to 右弼, 月 and 陰 to 太陰 and 日 to 太陽 in these rows?",
+      "why": "Only the 甲 row is glossed in full by both editions (K:58; ws2-1963110.txt:29). Every other star in the table is an expansion by convention, and the 壬 and 庚 disputes turn on exactly these expansions (府 vs 左輔; 同/相).",
+      "evidence": ["ws2-1963110.txt:29 (WS2:84, the 甲 worked example)", "w1_juan3_K.txt:58 (AI)", "TU_HOA_VARIANT_MATRIX.json meta.expansionNote", "OD-TH-01, OD-TH-04"],
+      "options": [
+        "A gloss is supplied for each abbreviation (record locators)",
+        "The panel accepts the convention explicitly for this table",
+        "One or more expansions are rejected or left open (name which)"
+      ],
+      "selectedOutcome": null,
+      "dependsOn": [],
+      "unblocks": ["tuhoa_nham.c3", "tuhoa_canh.c3", "any operand list for a future test set (TR-G1)"]
+    },
+    {
+      "decisionId": "HW-10",
+      "existingIds": ["HW-10 (Tứ Hóa part)"],
+      "relatedIds": ["HQ-08", "SA-12", "SA-14", "tuhoa_nham.c7", "tuhoa_canh.c7", "PROFILE_COMPATIBILITY knob \"Tứ Hóa table\""],
+      "newQuestion": false,
+      "scopeNote": "HW-10 (wave-2 HUMAN_REVIEW_QUEUE_DELTA.md) has two halves: formation names no source attests, and the default Tứ Hóa profile. Only the Tứ Hóa half is prepared here. It is split into parts for the owner form; the decision id stays HW-10.",
+      "title": "Tứ Hóa profile policy",
+      "decisionOwner": "OWNER",
+      "role": "Project owner (domain lead / product)",
+      "state": "OWNER_DECISION_PENDING",
+      "why": "Research cannot choose a profile (wave-2 HW-10). Every c7 profile-compatibility decision for a Tứ Hóa candidate has HW-10 as a precondition (READINESS.json tuhoa_nham.c7, tuhoa_canh.c7).",
+      "parts": [
+        {
+          "partId": "HW-10.a",
+          "question": "May a separately named Tứ Hóa profile (for example a 全書 row profile) exist beside the runtime row, scoped to the clauses of its own source?",
+          "options": ["Yes, named source-scoped profiles may exist (no runtime change implied)", "No, one table only", "Defer"],
+          "consequences": {
+            "Yes": "tuhoa_nham.c7 and SA-14 option 1 become decidable by the panel; engineering still needs separate authorization (TP-ENG-01).",
+            "No": "SA-14 can only take options 2-4; 全書 clauses testing 壬 化科 are either evaluated as a labelled substitution or held.",
+            "Defer": "tuhoa_nham.c7 stays NOT_MET."
+          },
+          "selectedOutcome": null
+        },
+        {
+          "partId": "HW-10.b",
+          "question": "How is the current runtime row named and attributed?",
+          "options": ["As the iztro default (self-labelled 南派)", "As a T1-based row (it equals the T1 text layer except 辛權)", "As a composite with each cell's witnesses listed", "Defer"],
+          "consequences": {
+            "any": "Fixes the name the panel uses in a c7 decision for any comparison with the runtime; changes no cell. The facts each label rests on are in runtimeObservation.equalities."
+          },
+          "selectedOutcome": null
+        },
+        {
+          "partId": "HW-10.c",
+          "question": "Which profile, if any, is the default for natal Tứ Hóa?",
+          "options": ["P-RUNTIME (= iztro 南派)", "P-QING (全書 Qing row)", "P-MING (only if HW-01 and SA-12 support a Ming row)", "P-T1 (only if SA-13 records a T1 profile cell)", "No default; every output names its profile", "Defer (status quo: runtime table, no profile label)"],
+          "consequences": {
+            "P-RUNTIME": "No cell changes.",
+            "P-QING": "壬科 moves from 左輔 to 天府 on every 壬 chart; READINESS.json records the 化科 palace differing in 22,968 of 25,056 壬 inputs (91.7%). The modern decadal binding closes unless TP-02 decides otherwise.",
+            "P-MING": "Adds 庚科 天同 and 庚忌 天相 to the 壬 change; affects every 庚 chart and the formulaV1 combo_22 limitation.",
+            "P-T1": "Changes 辛權 only, and only under one SA-13 outcome.",
+            "No default": "Engineering must add profile labelling to every Tứ Hóa output (TP-ENG-01).",
+            "Defer": "Nothing changes; Source Review can still proceed for named scopes if HW-10.a is Yes."
+          },
+          "selectedOutcome": null,
+          "note": "Not required for a c7 decision on a named scope; required before any runtime table change. The SA packet deliberately did not ask this; it is prepared here as a form only."
+        }
+      ],
+      "evidence": ["knowledge-wave-2/HUMAN_REVIEW_QUEUE_DELTA.md HW-10", "knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.md knob 21", "READINESS.json tuhoa_nham humanReviewRequirements HW-10", "matrixRows", "runtimeObservation"],
+      "selectedOutcome": null,
+      "dependsOn": [],
+      "dependsOnNote": "HW-10.a and HW-10.b need no prior reading. HW-10.c options P-MING and P-T1 are only meaningful after HW-01/SA-12 and SA-13.",
+      "unblocks": ["tuhoa_nham.c7", "tuhoa_canh.c7", "SA-14 option 1", "any runtime table change (with TP-ENG-01)"]
+    },
+    {
+      "decisionId": "SA-14",
+      "existingIds": ["SA-14", "T07 (壬 half)"],
+      "relatedIds": ["SR-C-03", "HWSR-04", "HWF-09", "HW-10", "HW-01", "TP-OP-01"],
+      "newQuestion": false,
+      "title": "Tứ Hóa 壬: binding of 全書 clauses that test 化科 (天府 per the 全書 row vs 左輔 per the runtime)",
+      "decisionOwner": "OWNER",
+      "role": "Project owner",
+      "state": "OWNER_DECISION_PENDING",
+      "question": "For 全書-sourced clauses that test 化科 on 壬 births, is 化科 carried by 天府 (the 全書 row) or by the runtime table's 左輔?",
+      "why": "Both 全書 editions read 府 (Qing committed; Ming AI); T1, iztro and the runtime read 左輔. A 全書 clause evaluated with the runtime row is a profile substitution.",
+      "evidence": ["matrix rows M-22 to M-28", "ADJUDICATION_QUESTIONS.json SA-14 decisionTable", "READINESS.json tuhoa_nham sourceConflicts"],
+      "options": [
+        "Source-scoped: 天府 for 全書 clauses, inside a 全書 profile only; runtime marks unchanged",
+        "Runtime table for all, labelled as a profile substitution (never called a 全書 reading)",
+        "Emend one side (permits nothing without a witness that states the emendation; the 府/輔 homophone idea is a hypothesis, not evidence)",
+        "No decision (SR-C-03 stays blocked on this point)"
+      ],
+      "selectedOutcome": null,
+      "dependsOn": ["HW-10.a (option 1 presupposes it)", "TP-OP-01 (府 = 天府)"],
+      "dependsOnNote": "The Qing side does not wait for HW-01; any claim that the Ming print also reads 府 does.",
+      "unblocks": ["tuhoa_nham.c7", "evaluation rule for combo_16, combo_18, combo_43 under a 全書 profile (ENGINEERING_PENDING)"]
+    },
+    {
+      "decisionId": "TP-02",
+      "existingIds": [],
+      "relatedIds": ["HQ-02", "HW-10.c", "wave-2 TU_HOA §B1 (ACCEPTED_SOURCE_SCOPED_PROJECTION)"],
+      "newQuestion": true,
+      "noveltyNote": "No earlier record asks how a natal profile choice interacts with the modern decadal mutagen profile, which reads the same table and is bound to its exact contents.",
+      "title": "Cross-layer coherence: which Tứ Hóa table do non-natal layers use if a natal profile other than the runtime row is named?",
+      "decisionOwner": "OWNER",
+      "role": "Project owner",
+      "state": "OWNER_DECISION_PENDING",
+      "question": "If a natal profile other than the runtime row is named or made default, does the modern decadal (大限 stem) mutagen profile keep the iztro table, follow the natal profile, or close?",
+      "why": "No classical or T1 witness read states a decadal or annual stem 四化 (wave-2 TU_HOA §B, §C); the decadal layer exists only as a modern iztro profile, and the runtime binds it to the exact iztro table (modernMajorMutagenBinding.js:389).",
+      "evidence": ["knowledge-wave-2/TU_HOA_RESEARCH.md §B1, §C", "TU_HOA_VARIANT_MATRIX.json natalVsTemporal", "runtimeObservation.sharedTableCoupling"],
+      "options": [
+        "Each layer keeps its own source's table, labelled per layer",
+        "Non-natal layers follow the named natal profile (a mixed profile; must be labelled as such)",
+        "Non-natal layers close whenever the natal profile is not the iztro row",
+        "Not applicable unless HW-10.c changes the default"
+      ],
+      "selectedOutcome": null,
+      "dependsOn": ["HW-10.c (only if a non-runtime profile becomes default or user-selectable)"],
+      "unblocks": ["TP-ENG-01 design of any profile selector"]
+    },
+    {
+      "decisionId": "TP-03",
+      "existingIds": [],
+      "relatedIds": ["HW3-C-10"],
+      "newQuestion": true,
+      "noveltyNote": "HW3-C-10 asks the year boundary for temporal rules (year 陰陽). The same boundary decides the birth-year stem that keys natal Tứ Hóa; wave-2 noted the runtime convention was not examined. Could be decided together with HW3-C-10.",
+      "title": "Year boundary for the birth-year stem that keys natal Tứ Hóa",
+      "decisionOwner": "OWNER",
+      "alternateOwner": "DOMAIN_REVIEWER (to say whether any witness states it)",
+      "role": "Project owner, with domain reviewer input",
+      "state": "OWNER_DECISION_PENDING",
+      "question": "For births near the change of year, which boundary fixes the birth-year stem used by the Tứ Hóa table (lunar new year, 立春, or per profile)?",
+      "why": "Every witness keys the table to the birth-year stem (heading 生年干: K:51 AI; ws2-1963110.txt:21; T1 L432 locator), and none of the inputs read states the boundary. Births on either side of the boundary get different rows, so any boundary test outcome is undetermined until this is decided.",
+      "evidence": ["knowledge-wave-3/temporal/HUMAN_REVIEW_REQUESTS.md HW3-C-10", "knowledge-wave-2/TU_HOA_RESEARCH.md §F.3", "engine/tuviRules.mjs:250 (canYearIndex)"],
+      "options": ["Lunar new year", "立春", "Per profile, each profile stating its own boundary", "Decide with HW3-C-10"],
+      "selectedOutcome": null,
+      "dependsOn": [],
+      "unblocks": ["boundary properties TR-G2 of any Tứ Hóa test set", "c3 operand completeness for tuhoa_nham and tuhoa_canh (not currently listed in their recorded gates; the Lead decides whether to add it)"]
+    },
+    {
+      "decisionId": "SA-15",
+      "existingIds": ["SA-15", "HW31-A-02(b)", "R5"],
+      "relatedIds": ["CIS-A-09", "CIS-A-21", "CIS-A-05", "TU_HOA F3, F6, F7", "SA-16"],
+      "newQuestion": false,
+      "title": "Clauses that presuppose a Tứ Hóa cell no table provides (天同戌 + 丁 化忌; 巨門辰 + 辛 化忌; 太陽 化科)",
+      "decisionOwner": "DOMAIN_REVIEWER",
+      "role": "Domain reviewer",
+      "state": "HUMAN_REVIEW_PENDING",
+      "question": "In clauses that name a 化 the birth stem cannot produce under any table read, is the 化 word a generic outcome, a non-natal transformation, or a textual variant?",
+      "why": "These are the conditions that cannot be made executable under any profile in the matrix; without a decision they must not be re-keyed to a computable condition.",
+      "evidence": ["ADJUDICATION_QUESTIONS.json SA-15", "knowledge-wave-2/TU_HOA_RESEARCH.md §E3 F3, F6, F7"],
+      "options": ["Generic outcome word", "Non-natal 化 (waits on HQ-02)", "Textual variant", "Not computable (held permanently)"],
+      "selectedOutcome": null,
+      "dependsOn": ["HW31-A-02 paleographic part (for F6)"],
+      "unblocks": ["CIS-A-05, CIS-A-09, CIS-A-21 condition wording", "negative property TR-G5"]
+    },
+    {
+      "decisionId": "tuhoa_nham.c7",
+      "existingIds": ["tuhoa_nham.c7 (SR-C-03)"],
+      "relatedIds": ["HW-10", "SA-14", "TP-OP-01", "HW-01"],
+      "newQuestion": false,
+      "title": "Panel profile-compatibility decision for the named scope 壬 化科 = 天府 (全書 row, natal only)",
+      "decisionOwner": "PANEL",
+      "role": "Source Review panel (c7)",
+      "state": "PANEL_DECISION_PENDING",
+      "question": "Record a formal profile-compatibility decision for this exact scope: named profile, subject, wording and accepted conditions.",
+      "why": "c7 is NOT_MET for all 19 candidates; this is the first proposed batch (READINESS.json groups).",
+      "evidence": ["READINESS.json tuhoa_nham gates.c7", "R7 dossier tuhoa-nham-review/ (parallel worker; dossier detail lives there)"],
+      "options": ["Accept the named scope with stated conditions", "Reject", "Return for more evidence (name it)"],
+      "selectedOutcome": null,
+      "dependsOn": ["HW-10.a", "SA-14", "TP-OP-01", "HW-01 (only for any Ming claim)"],
+      "unblocks": ["tuhoa_nham c7 (one of seven unmet gates; c1, c2, c8, c9, c10 remain)"],
+      "ownershipNote": "Cross-reference only. R7 owns the tuhoa_nham Source Review dossier."
+    },
+    {
+      "decisionId": "tuhoa_canh.c7",
+      "existingIds": ["tuhoa_canh.c7"],
+      "relatedIds": ["HW-01", "SA-12", "HW-10", "TP-OP-01"],
+      "newQuestion": false,
+      "title": "Panel profile-compatibility decision for a Ming 庚 row scope (科 天同, 忌 天相)",
+      "decisionOwner": "PANEL",
+      "role": "Source Review panel (c7)",
+      "state": "PANEL_DECISION_PENDING",
+      "question": "If HW-01 and SA-12 leave a Ming 庚 row, record whether a scope naming it is profile-compatible, and with which label.",
+      "why": "tuhoa_canh has c1, c2 and c10 NOT_MET because the Ming reading is AI-only; a panel cannot act before HW-01.",
+      "evidence": ["READINESS.json tuhoa_canh gates"],
+      "options": ["Accept a labelled Ming-variant scope", "Reject", "Not applicable (SA-12 removes the variant)"],
+      "selectedOutcome": null,
+      "dependsOn": ["HW-01", "SA-12", "HW-10.a", "TP-OP-01"],
+      "unblocks": ["tuhoa_canh c7"]
+    },
+    {
+      "decisionId": "HW-11",
+      "existingIds": ["HW-11"],
+      "relatedIds": ["SA-12", "HW-01"],
+      "newQuestion": false,
+      "title": "Locate a second printed edition of the 全書 (another Ming or early Qing print)",
+      "decisionOwner": "OWNER",
+      "role": "Project owner (authorizes a bibliographic search; no source files are downloaded into the repository by this packet)",
+      "state": "OWNER_DECISION_PENDING",
+      "question": "Should a bibliographic search for an independent edition be commissioned to test the Ming 庚 reading?",
+      "why": "The Qing transcriptions are one family; the Ming print is one copy. A second edition is the only way to test a Ming-only reading beyond one copy.",
+      "evidence": ["knowledge-wave-2/HUMAN_REVIEW_QUEUE_DELTA.md HW-11"],
+      "options": ["Commission", "Do not commission", "Defer until after HW-01"],
+      "selectedOutcome": null,
+      "dependsOn": [],
+      "unblocks": ["SA-12 'illegible' and 'print variant' outcomes"],
+      "blocking": false
+    },
+    {
+      "decisionId": "TP-ENG-01",
+      "existingIds": [],
+      "relatedIds": ["HW-10", "TP-02", "SA-12", "SA-14"],
+      "newQuestion": true,
+      "noveltyNote": "Engineering consequences gathered from READINESS.json profileDecisions ('no profile selector exists in tuHoaMap.json') and runtime observation. Not a domain question.",
+      "title": "Engineering prerequisites for any Tứ Hóa profile beyond the runtime row",
+      "decisionOwner": "OWNER",
+      "role": "Owner authorizes; engineering implements later (not here)",
+      "state": "ENGINEERING_PENDING",
+      "question": "Separate engineering authorization would be needed for: a profile selector or source-scoped evaluation path; keeping the modern decadal binding coherent (TP-02); profile labels on outputs; the combo_22 limitation text if SA-12 leaves a Ming 庚 row; reconciling the formula consumer list.",
+      "why": "Nothing in this packet authorizes a predicate, rule or table change.",
+      "evidence": ["runtimeObservation", "READINESS.json tuhoa_nham profileDecisions"],
+      "options": ["Authorize after HW-10 and the relevant c7 decision", "Do not authorize"],
+      "selectedOutcome": null,
+      "dependsOn": ["HW-10", "tuhoa_nham.c7 or tuhoa_canh.c7", "TP-02"],
+      "unblocks": ["any executable specification"]
+    }
+  ],
+  "decisionOrder": [
+    {"step": 1, "decisionIds": ["HW-01", "SA-13", "TP-OP-01", "HW-10.a", "HW-10.b", "TP-03"], "note": "Independent of each other; can run in parallel."},
+    {"step": 2, "decisionIds": ["SA-12", "SA-14", "SA-15"], "note": "SA-12 needs HW-01; SA-14 option 1 needs HW-10.a and TP-OP-01."},
+    {"step": 3, "decisionIds": ["tuhoa_nham.c7", "tuhoa_canh.c7"], "note": "Panel; after the owner and reader acts above."},
+    {"step": 4, "decisionIds": ["HW-10.c", "TP-02", "TP-ENG-01"], "note": "Only before a runtime change; not needed for a named-scope Source Review."},
+    {"step": "optional", "decisionIds": ["HW-11"], "note": "Non-blocking."}
+  ],
+  "minimumBeforeExecutableSpec": {
+    "tuhoa_nham": ["HW-10.a", "SA-14", "TP-OP-01", "tuhoa_nham.c7", "TP-03 (if the Lead adds it to c3)", "HW-01 (for any Ming claim)", "c1, c2 panel acts, c8 (OD-5) and c9 designer (owned by R7 / R1 / R9)", "TP-ENG-01"],
+    "tuhoa_canh": ["HW-01", "SA-12", "TP-OP-01", "HW-10.a", "tuhoa_canh.c7", "TP-03", "c8 (OD-5), c9 designer", "TP-ENG-01"],
+    "辛 (T1 only)": ["SA-13", "HW-10.a (if a T1 profile is to be named)"],
+    "runtimeTableChange": ["HW-10.c", "TP-02", "TP-ENG-01", "plus every reading decision for the cells that would change"]
+  },
+  "conditionsNeedingProfileDecision": [
+    {"id": "CP-01", "condition": "Any rule that tests 化科 or 化忌 for 庚 births", "differsBetween": "MING_W1_K (AI) vs all other columns", "decisions": ["HW-01", "SA-12", "HW-10"]},
+    {"id": "CP-02", "condition": "Any rule that tests 化科 for 壬 births, or 化科 on 天府 or 左輔", "differsBetween": "全書 (QING_WS2; MING_W1_K AI) vs T1/iztro/runtime", "decisions": ["SA-14", "TP-OP-01", "HW-10"]},
+    {"id": "CP-03", "condition": "Any rule that tests 化權 for 辛 births, or 化權 on 天梁 or 太陽", "differsBetween": "T1 text layer vs all other columns", "decisions": ["SA-13"]},
+    {"id": "CP-04", "condition": "Any rule that tests Hóa Kỵ on 天相 (formulaV1 combo_22 school variant)", "differsBetween": "Only the Ming AI 庚 row produces it", "decisions": ["HW-01", "SA-12", "TP-ENG-01"]},
+    {"id": "CP-05", "condition": "Decadal or annual stem 四化", "differsBetween": "Modern iztro only; no classical or T1 witness", "decisions": ["TP-02", "HQ-02"]},
+    {"id": "CP-06", "condition": "Flying / palace-stem 四化 (飛化, 宮干四化, 自化)", "differsBetween": "No witness read; schools.json phi-tinh is research only, calculationApplied false", "decisions": ["none here; needs a separately identified school source"]},
+    {"id": "CP-07", "condition": "Clauses naming a 化 the birth stem cannot produce (F3, F6, F7)", "differsBetween": "Not computable under any column", "decisions": ["SA-15"]},
+    {"id": "CP-08", "condition": "Births near the year boundary", "differsBetween": "Which row applies at all", "decisions": ["TP-03", "HW3-C-10"]}
+  ],
+  "profileOptions": [
+    {"optionId": "P-RUNTIME", "label": "Runtime row (= iztro default, self-labelled 南派)", "cellsDifferingFromRuntime": [], "conditionalOn": [], "selected": false},
+    {"optionId": "P-QING", "label": "全書 Qing row (QING_WS2)", "cellsDifferingFromRuntime": ["壬科: 天府 instead of 左輔"], "conditionalOn": ["TP-OP-01"], "selected": false},
+    {"optionId": "P-MING", "label": "全書 Ming row as AI-read (MING_W1_K)", "cellsDifferingFromRuntime": ["庚科: 天同 instead of 太陰", "庚忌: 天相 instead of 天同", "壬科: 天府 instead of 左輔"], "conditionalOn": ["HW-01", "SA-12", "TP-OP-01"], "selected": false, "note": "Exists only as an AI reading until HW-01."},
+    {"optionId": "P-T1", "label": "T1 Tân Biên row (text layer)", "cellsDifferingFromRuntime": ["辛權: 天梁 instead of 太陽 (only under one SA-13 outcome)"], "conditionalOn": ["SA-13"], "selected": false},
+    {"optionId": "P-SCOPED", "label": "Source-scoped evaluation (SA-14 option 1): 全書 clauses use the 全書 row; runtime marks unchanged", "cellsDifferingFromRuntime": ["none in displayed marks; 壬科 天府 inside 全書 clause evaluation only"], "conditionalOn": ["HW-10.a", "SA-14", "TP-OP-01"], "selected": false}
+  ],
+  "testRequirements": {
+    "state": "INDEPENDENT_CASE_DESIGN_PENDING",
+    "status": "Properties only. Not c9 cases, not golden data, no engine run. A qualified independent designer writes the cases (c9) after the operand and profile decisions; R9 owns the case-design protocol.",
+    "general": [
+      {"id": "TR-G1", "property": "Row completeness: for each stem, exactly the four stars the named profile lists carry 祿, 權, 科, 忌 in that order, using the operand list accepted in TP-OP-01.", "kinds": ["positive"], "source": "ws2-1963110.txt:29 (甲 worked example gives the slot order); K:58 (AI)"},
+      {"id": "TR-G2", "property": "Year boundary: births on either side of the boundary decided in TP-03. Expected rows are NOT_DETERMINED until TP-03.", "kinds": ["boundary"], "source": "TP-03"},
+      {"id": "TR-G3", "property": "Natal scope: a natal profile test asserts nothing about decadal or annual 四化.", "kinds": ["negative"], "source": "wave-2 TU_HOA §B, §C"},
+      {"id": "TR-G4", "property": "Invariance: on the 36 agreeing cells, switching between any two profile options changes nothing. A set must include agreeing-stem inputs to show this.", "kinds": ["negative"], "source": "agreementSummary"},
+      {"id": "TR-G5", "property": "No test encodes F3, F6 or F7 as a computable natal 化 outcome unless SA-15 decides it.", "kinds": ["negative"], "source": "SA-15"},
+      {"id": "TR-G6", "property": "Attachment: the transformation is reported in the palace that holds the listed star, for every option.", "kinds": ["positive"], "source": "T1 L448-449 (locator only); K:58 (AI); runtime tuviRules.mjs:250-257 as comparison"}
+    ],
+    "perOption": [
+      {
+        "optionId": "P-QING",
+        "positive": "壬 births: 化科 reported with 天府 (only if TP-OP-01 accepts 府 = 天府).",
+        "negative": "壬 births: 左輔 does not carry 化科 under this option; non-壬 stems identical to P-RUNTIME.",
+        "boundary": "壬 births where 天府 and 左輔 share a palace do not discriminate at palace level (READINESS.json records 2,088 of 25,056 壬 inputs); a set needs both co-located and separated inputs.",
+        "doesNotAssert": "Anything about 庚 or 辛 beyond P-RUNTIME agreement."
+      },
+      {
+        "optionId": "P-MING",
+        "positive": "庚 births: 化科 with 天同 and 化忌 with 天相; 壬 births: 化科 with 天府. Only after HW-01 and SA-12 confirm a Ming row.",
+        "negative": "庚 births: 太陰 does not carry 化科 and 天同 does not carry 化忌 under this option.",
+        "boundary": "Inputs where the competing hosts of one slot share a palace (天同/太陰 for 庚科; 天相/天同 for 庚忌; 天府/左輔 for 壬科). Reachability of each co-location must be computed by the designer's tool; it is not computed here.",
+        "doesNotAssert": "Any reading if HW-01 is illegible or SA-12 removes the variant."
+      },
+      {
+        "optionId": "P-T1",
+        "positive": "辛 births: 化權 with 天梁 (only under the SA-13 outcome 'T1 profile cell').",
+        "negative": "Under the other SA-13 outcomes P-T1 equals P-RUNTIME at 辛, and no 辛 case may expect 天梁.",
+        "boundary": "辛 births where 天梁 and 太陽 share a palace (reachability to be computed).",
+        "doesNotAssert": "壬科 for T1 beyond 左輔 as listed."
+      },
+      {
+        "optionId": "P-SCOPED",
+        "positive": "A 全書-sourced clause testing 化科 on a 壬 chart is evaluated with 天府.",
+        "negative": "Displayed runtime marks stay 左輔 化科 on the same chart; a clause from another source is not evaluated with the 全書 row.",
+        "boundary": "The same 壬 input evaluated by a 全書 clause and by a non-全書 clause; labels must show which row was used.",
+        "doesNotAssert": "That the output is a 全書 reading when SA-14 option 2 is chosen instead."
+      },
+      {
+        "optionId": "P-RUNTIME",
+        "positive": "Every cell equals tuHoaMap.json.",
+        "negative": "No 全書 clause evaluated with this row is labelled a 全書 reading (SA-14 option 2 labelling).",
+        "boundary": "Cross-layer: the modern decadal profile result does not change when the natal profile label changes (TP-02).",
+        "doesNotAssert": "Any classical attestation for 壬 左輔 化科."
+      }
+    ]
+  },
+  "counts": {
+    "decisions": 13,
+    "decisionsByOwner": {"OWNER": 6, "DOMAIN_REVIEWER": 5, "PANEL": 2},
+    "decisionsByState": {"HUMAN_REVIEW_PENDING": 5, "OWNER_DECISION_PENDING": 5, "PANEL_DECISION_PENDING": 2, "ENGINEERING_PENDING": 1},
+    "hw10Parts": 3,
+    "newQuestions": 4,
+    "matrixRows": 28,
+    "matrixRowsByCell": {"庚科": 6, "庚忌": 9, "辛權": 6, "壬科": 7},
+    "matrixRowsAiOnly": 7,
+    "matrixRowsRuntimeComparison": 4,
+    "witnesses": 8,
+    "otherDivergences": 5,
+    "profileOptions": 5,
+    "conditionsNeedingProfileDecision": 8,
+    "testRequirementsGeneral": 6,
+    "testRequirementsPerOption": 5
+  }
+}

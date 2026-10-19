@@ -1,0 +1,115 @@
+{
+  "templateId": "TPL-C9",
+  "templateVersion": "1",
+  "recordType": "C9_INDEPENDENT_CASE_DESIGN",
+  "layer": "L4_INDEPENDENT_CASE_DESIGN",
+  "recordId": "<to be filled by recorder (LEAD) at filing>",
+  "recordStatus": "BLANK_TEMPLATE",
+  "subject": {
+    "itemIds": [],
+    "candidateId": null,
+    "gate": null,
+    "workflowStatesBefore": []
+  },
+  "evidencePacket": {
+    "packetId": "<to be filled by LEAD>",
+    "distributionRecordId": "<to be filled by LEAD>",
+    "commitSha": "<to be filled by LEAD: full 40-character commit SHA chosen by the operator>",
+    "manifestSha256": "<to be filled by LEAD: sha256 of the LF packet manifest>",
+    "filesRead": []
+  },
+  "author": {
+    "role": "<to be filled by DESIGNER>",
+    "reviewerIdentifier": "<to be filled by DESIGNER>",
+    "qualificationStatementRef": "<to be filled by DESIGNER>",
+    "coiDisclosureRef": "<to be filled by DESIGNER>",
+    "aiAssistanceDisclosure": "<to be filled by DESIGNER>"
+  },
+  "recordedAt": "<to be filled by author: YYYY-MM-DD>",
+  "signature": {
+    "method": "<to be filled by author: e.g. signed Git commit, signed PDF, owner-held register entry>",
+    "value": "<to be filled by author>"
+  },
+  "supersedes": null,
+  "doesNotAuthorize": {
+    "runtimeUse": false,
+    "publicRelease": false,
+    "engineeringBinding": false,
+    "sourceReviewGateMet": false,
+    "note": "Fixed. No record made with this template grants runtime use, release, engineering binding or a MET gate."
+  },
+  "body": {
+    "criterion": "c9 Independent reachable positive/negative/boundary designs",
+    "independenceAttestation": {
+      "authoredResearchPacket": null,
+      "implementedCandidateCode": null,
+      "ranCandidateImplementationToDeriveExpectations": null,
+      "sawResearcherExampleProposalsBeforeSubmitting": null,
+      "panelMemberForSameScope": null,
+      "aiGeneratedAnyCase": null
+    },
+    "basis": {
+      "operandAcceptanceRecordId": "<to be filled by DESIGNER: TPL-C7 or TPL-ADJ record that accepted the operands>",
+      "sourceLocators": [],
+      "scopedOut": []
+    },
+    "cases": {
+      "positive": [
+        {
+          "caseId": "<to be filled by DESIGNER>",
+          "birthInput": {
+            "calendar": "<to be filled by DESIGNER>",
+            "date": "<to be filled by DESIGNER>",
+            "time": "<to be filled by DESIGNER>",
+            "timeZoneOrLongitude": "<to be filled by DESIGNER>",
+            "sex": "<to be filled by DESIGNER>",
+            "otherProfileInputs": "<to be filled by DESIGNER>"
+          },
+          "operandsSatisfied": [],
+          "sourceJustification": "<to be filled by DESIGNER>",
+          "expectedResult": null,
+          "reachabilityRecordId": "<to be filled by REACHABILITY_CHECKER>"
+        }
+      ],
+      "negative": [
+        {
+          "caseId": "<to be filled by DESIGNER>",
+          "birthInput": {
+            "calendar": "<to be filled by DESIGNER>",
+            "date": "<to be filled by DESIGNER>",
+            "time": "<to be filled by DESIGNER>",
+            "timeZoneOrLongitude": "<to be filled by DESIGNER>",
+            "sex": "<to be filled by DESIGNER>",
+            "otherProfileInputs": "<to be filled by DESIGNER>"
+          },
+          "operandVaried": "<to be filled by DESIGNER>",
+          "unsatisfiedVersusMissingMetadata": null,
+          "sourceJustification": "<to be filled by DESIGNER>",
+          "expectedResult": null,
+          "reachabilityRecordId": "<to be filled by REACHABILITY_CHECKER>"
+        }
+      ],
+      "boundary": [
+        {
+          "caseId": "<to be filled by DESIGNER>",
+          "birthInput": {
+            "calendar": "<to be filled by DESIGNER>",
+            "date": "<to be filled by DESIGNER>",
+            "time": "<to be filled by DESIGNER>",
+            "timeZoneOrLongitude": "<to be filled by DESIGNER>",
+            "sex": "<to be filled by DESIGNER>",
+            "otherProfileInputs": "<to be filled by DESIGNER>"
+          },
+          "partition": "<to be filled by DESIGNER>",
+          "sourceDefinesThisBoundary": null,
+          "sourceJustification": "<to be filled by DESIGNER>",
+          "expectedResult": null,
+          "reachabilityRecordId": "<to be filled by REACHABILITY_CHECKER>"
+        }
+      ]
+    },
+    "requiredPartitionsNotCovered": [],
+    "knownUnreachableDesigns": [],
+    "designerNotes": "<to be filled by DESIGNER>"
+  }
+}

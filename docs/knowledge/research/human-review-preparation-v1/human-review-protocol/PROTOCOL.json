@@ -1,0 +1,792 @@
+{
+  "id": "human-review-protocol",
+  "version": "1",
+  "status": "PREPARATION_ONLY",
+  "owner": "R9 (human-review-preparation-v1)",
+  "grantsNothing": "No step, state, template or record in this protocol grants runtime use, engineering binding, a MET gate, or release.",
+  "sources": "See PROCESS.md section 2 for file:line grounding; every role/rule here carries basis REPO_GROUNDED or PROPOSED.",
+  "layers": [
+    {
+      "id": "L1_AI_RESEARCH_RECOMMENDATION",
+      "actor": "AI_RESEARCHER",
+      "recordedBy": "research packets (existing)",
+      "template": null,
+      "basis": "REPO_GROUNDED",
+      "grounding": [
+        "docs/knowledge/research/citation-readiness-v1/HUMAN_DECISION_PACKET.md:5",
+        "docs/knowledge/decisions/am-loc.json:35-37"
+      ]
+    },
+    {
+      "id": "L2_OWNER_POLICY_DECISION",
+      "actor": "OWNER",
+      "recordedBy": "TPL-OWNER",
+      "basis": "REPO_GROUNDED",
+      "grounding": [
+        "docs/knowledge/research/source-reproducibility-v3/source-review-update/README.md:42",
+        "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:21-29"
+      ]
+    },
+    {
+      "id": "L3_QUALIFIED_HUMAN_READING",
+      "actor": "READER_MING | READER_QING | DOMAIN_REVIEWER | PANEL",
+      "recordedBy": "TPL-ADJ, TPL-C7",
+      "basis": "REPO_GROUNDED",
+      "grounding": [
+        "docs/knowledge/research/source-reproducibility-v3/source-review-update/README.md:43-46",
+        "docs/knowledge/research/knowledge-first-batch-36/SOURCE_REVIEW_PREFLIGHT.md:3"
+      ]
+    },
+    {
+      "id": "L4_INDEPENDENT_CASE_DESIGN",
+      "actor": "DESIGNER (+ REACHABILITY_CHECKER)",
+      "recordedBy": "TPL-C9, TPL-REACH",
+      "basis": "REPO_GROUNDED",
+      "grounding": [
+        "docs/knowledge/research/citation-readiness-v1/source-review-readiness/READINESS.md:74",
+        "docs/knowledge/research/knowledge-first-batch-33/SOURCE_REVIEW_PREFLIGHT.md:25"
+      ]
+    },
+    {
+      "id": "L5_ENGINEERING_VALIDATION",
+      "actor": "ENGINEER",
+      "recordedBy": "outside this protocol (separate engineering authorization)",
+      "template": null,
+      "basis": "REPO_GROUNDED",
+      "grounding": [
+        "docs/knowledge/research/knowledge-first-batch-36/SOURCE_REVIEW_PREFLIGHT.md:19",
+        "docs/DOCUMENTATION_POLICY.md:52"
+      ]
+    },
+    {
+      "id": "L6_RELEASE_AUTHORIZATION",
+      "actor": "OWNER (releasePermission owner_released)",
+      "recordedBy": "outside this protocol; no template is provided",
+      "template": null,
+      "basis": "REPO_GROUNDED",
+      "grounding": [
+        "docs/engineering/KNOWLEDGE_PROJECTION_CONTRACT.md:112",
+        "docs/engineering/KNOWLEDGE_PROJECTION_CONTRACT.md:118"
+      ]
+    }
+  ],
+  "layerRule": "No layer implies another. Each layer needs its own record by its own actor. A later layer may cite an earlier record but never substitutes for a missing one.",
+  "roles": [
+    {
+      "id": "AI_RESEARCHER",
+      "layer": "L1",
+      "human": false,
+      "basis": "REPO_GROUNDED",
+      "duty": "Prepares packets, options and proposals. Cannot fill any human role."
+    },
+    {
+      "id": "LEAD",
+      "layer": "PROCESS_CONTROL",
+      "human": null,
+      "basis": "REPO_GROUNDED",
+      "duty": "Integration lead: assembles and hashes packets, distributes them, files records, writes later addenda. Makes no domain, policy or release decision."
+    },
+    {
+      "id": "OWNER",
+      "layer": "L2",
+      "human": true,
+      "basis": "REPO_GROUNDED",
+      "duty": "Project owner: policy decisions (profiles, rights records, quotation policy, standard amendments); also the only release authority (L6)."
+    },
+    {
+      "id": "READER_MING",
+      "layer": "L3",
+      "human": true,
+      "basis": "REPO_GROUNDED",
+      "duty": "Human reader of the NAJ Ming print image (e.g. HW-01)."
+    },
+    {
+      "id": "READER_QING",
+      "layer": "L3",
+      "human": true,
+      "basis": "REPO_GROUNDED",
+      "duty": "Human reader of classical Chinese for Qing witnesses (e.g. HW3-C-06)."
+    },
+    {
+      "id": "DOMAIN_REVIEWER",
+      "layer": "L3",
+      "human": true,
+      "basis": "REPO_GROUNDED",
+      "duty": "Domain lead / reviewer answering semantic questions (SA-xx, HQ-xx, re-pin review)."
+    },
+    {
+      "id": "PANEL_MEMBER",
+      "layer": "L3",
+      "human": true,
+      "basis": "REPO_GROUNDED",
+      "duty": "Member of the formal Source Review panel deciding c7 for an exact scope."
+    },
+    {
+      "id": "PANEL_CHAIR",
+      "layer": "L3",
+      "human": true,
+      "basis": "PROPOSED",
+      "duty": "Panel member who convenes the session and files TPL-C7."
+    },
+    {
+      "id": "DESIGNER",
+      "layer": "L4",
+      "human": true,
+      "basis": "REPO_GROUNDED",
+      "duty": "Independent human example designer for c9."
+    },
+    {
+      "id": "REACHABILITY_CHECKER",
+      "layer": "L4",
+      "human": true,
+      "basis": "PROPOSED",
+      "duty": "Confirms each designed input is reachable by a method that is not the candidate implementation."
+    },
+    {
+      "id": "ENGINEER",
+      "layer": "L5",
+      "human": null,
+      "basis": "REPO_GROUNDED",
+      "duty": "Implementing engineer. Outside this protocol; may not design c9 cases for code they implement."
+    }
+  ],
+  "independenceRules": [
+    {
+      "id": "IND-01",
+      "rule": "No AI output fills a human role or counts as a human record; AI agreement raises no score.",
+      "basis": "REPO_GROUNDED",
+      "grounding": [
+        "docs/knowledge/research/citation-readiness-v1/HUMAN_DECISION_PACKET.md:5",
+        "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CRITERIA_REASSESSMENT.md:36"
+      ]
+    },
+    {
+      "id": "IND-02",
+      "rule": "c9 designer is independent of the candidate implementation; expectations are not derived by running it.",
+      "basis": "REPO_GROUNDED",
+      "grounding": [
+        "docs/knowledge/research/knowledge-first-batch-33/SOURCE_REVIEW_PREFLIGHT.md:25",
+        "docs/knowledge/research/knowledge-first-batch-17/source-review-preparation.json:80"
+      ]
+    },
+    {
+      "id": "IND-03",
+      "rule": "c9 designer did not write the research packets and works from the source text and the accepted operands.",
+      "basis": "REPO_GROUNDED_AS_RESEARCH_REQUIREMENT; standard amendment PROPOSED (HW3-C-08)",
+      "grounding": [
+        "docs/knowledge/research/citation-readiness-v1/source-review-readiness/READINESS.md:74",
+        "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CRITERIA_REASSESSMENT.md:53"
+      ]
+    },
+    {
+      "id": "IND-04",
+      "rule": "c9 design starts only after operand (c3) acceptance is recorded.",
+      "basis": "REPO_GROUNDED",
+      "grounding": [
+        "docs/knowledge/research/knowledge-first-batch-36/SOURCE_REVIEW_PREFLIGHT.md:21",
+        "docs/knowledge/research/citation-readiness-v1/source-review-readiness/READINESS.md:74"
+      ]
+    },
+    {
+      "id": "IND-05",
+      "rule": "Designer does not receive researcher example proposals before submitting the design.",
+      "basis": "PROPOSED"
+    },
+    {
+      "id": "IND-06",
+      "rule": "Designer is not a voting panel member for the same scope.",
+      "basis": "PROPOSED"
+    },
+    {
+      "id": "IND-07",
+      "rule": "Reachability checker is a different person from the designer and does not use the candidate implementation, or a runtime table that is itself under review for the operand, as the oracle.",
+      "basis": "PROPOSED (oracle limit derived from IND-02 and B36 L21 \"Synthetic metadata edits cannot prove ... reachability\")"
+    },
+    {
+      "id": "IND-08",
+      "rule": "No panel member authored the research packet for the scope; every member files TPL-COI before the session.",
+      "basis": "PROPOSED"
+    },
+    {
+      "id": "IND-09",
+      "rule": "Owner policy records and panel records are separate records even when the owner sits on the panel.",
+      "basis": "PROPOSED"
+    },
+    {
+      "id": "IND-10",
+      "rule": "The engineer who implements a scope holds no L3 or L4 role for that scope.",
+      "basis": "PROPOSED"
+    }
+  ],
+  "workflowStates": [
+    "RESEARCH_PREPARED",
+    "OWNER_DECISION_PENDING",
+    "HUMAN_REVIEW_PENDING",
+    "PANEL_DECISION_PENDING",
+    "INDEPENDENT_CASE_DESIGN_PENDING",
+    "RIGHTS_PENDING",
+    "ENGINEERING_PENDING"
+  ],
+  "neverClaimed": [
+    "SOURCE_VERIFIED",
+    "HUMAN_VERIFIED",
+    "EXPERT_APPROVED",
+    "RELEASE_AUTHORIZED"
+  ],
+  "stateTransitions": [
+    {
+      "from": "RESEARCH_PREPARED",
+      "to": "one or more *_PENDING states",
+      "step": "P0",
+      "evidence": "TPL-DIST record listing the packet (paths + sha256LF + commit) and the triage of open acts per item."
+    },
+    {
+      "from": "OWNER_DECISION_PENDING",
+      "to": "cleared for that question",
+      "step": "P2",
+      "evidence": "TPL-OWNER with outcome DECIDED, owner identifier, signature fields filled, packet hash, TPL-COI. DEFERRED/NEEDS_MORE_EVIDENCE leaves the state in place."
+    },
+    {
+      "from": "RIGHTS_PENDING",
+      "to": "cleared for that rights item",
+      "step": "P3",
+      "evidence": "TPL-OWNER with decisionKind RIGHTS_RECORD and outcome DECIDED. Unknown rights stay UNKNOWN; recording terms is not a legal conclusion."
+    },
+    {
+      "from": "HUMAN_REVIEW_PENDING",
+      "to": "cleared for that question",
+      "step": "P4",
+      "evidence": "TPL-ADJ with outcome READING_RECORDED by an eligible reader (TPL-COI on file). CANNOT_DETERMINE or an UNRESOLVED TPL-DISAGREE leaves it in place."
+    },
+    {
+      "from": "PANEL_DECISION_PENDING",
+      "to": "cleared (decision recorded)",
+      "step": "P5",
+      "evidence": "TPL-C7 with quorumMet, every member vote and TPL-COI, prerequisites cited. Clearing means a decision exists; only ACCEPT_FOR_SCOPE / ACCEPT_WITH_NARROWED_SCOPE is evidence a later scoring addendum may cite for c7."
+    },
+    {
+      "from": "INDEPENDENT_CASE_DESIGN_PENDING",
+      "to": "cleared (design recorded)",
+      "step": "P6-P7",
+      "evidence": "TPL-C9 with at least one positive, one negative and every required boundary partition (or a stated reason none exists), all independence answers NO, each case with a TPL-REACH result REACHABLE by a different checker."
+    },
+    {
+      "from": "ENGINEERING_PENDING",
+      "to": "not cleared by this protocol",
+      "step": "P9",
+      "evidence": "Separate engineering authorization and work. Passing tests do not upgrade source or interpretation status."
+    }
+  ],
+  "noStateGrants": "Clearing any pending state never grants runtime use, a MET gate, engineering binding or release. Gate scoring is a separate, later, append-only addendum.",
+  "steps": [
+    {
+      "id": "P0",
+      "name": "Packet freeze and distribution",
+      "actor": "LEAD",
+      "template": "TPL-DIST"
+    },
+    {
+      "id": "P1",
+      "name": "Conflict-of-interest and independence disclosure",
+      "actor": "every human participant",
+      "template": "TPL-COI"
+    },
+    {
+      "id": "P2",
+      "name": "Owner policy decisions",
+      "actor": "OWNER",
+      "template": "TPL-OWNER"
+    },
+    {
+      "id": "P3",
+      "name": "Rights records (no legal conclusions)",
+      "actor": "OWNER",
+      "template": "TPL-OWNER"
+    },
+    {
+      "id": "P4",
+      "name": "Qualified human readings and domain adjudication",
+      "actor": "READER_MING | READER_QING | DOMAIN_REVIEWER",
+      "template": "TPL-ADJ"
+    },
+    {
+      "id": "P5",
+      "name": "c7 panel session (incl. c3 operand acceptance)",
+      "actor": "PANEL",
+      "template": "TPL-C7"
+    },
+    {
+      "id": "P6",
+      "name": "c9 independent case design",
+      "actor": "DESIGNER",
+      "template": "TPL-C9"
+    },
+    {
+      "id": "P7",
+      "name": "Reachability confirmation",
+      "actor": "REACHABILITY_CHECKER",
+      "template": "TPL-REACH"
+    },
+    {
+      "id": "P8",
+      "name": "Disagreement handling (any step)",
+      "actor": "LEAD or PANEL_CHAIR",
+      "template": "TPL-DISAGREE"
+    },
+    {
+      "id": "P9",
+      "name": "Hand-off: scoring addendum, engineering, release (outside this protocol)",
+      "actor": "LEAD / ENGINEER / OWNER",
+      "template": null
+    },
+    {
+      "id": "P10",
+      "name": "Correction and supersession (any time)",
+      "actor": "author or same role class",
+      "template": "TPL-CORR"
+    }
+  ],
+  "commonRequiredFields": [
+    "templateId",
+    "templateVersion",
+    "recordType",
+    "layer",
+    "recordId",
+    "subject.itemIds",
+    "evidencePacket.packetId",
+    "evidencePacket.commitSha",
+    "evidencePacket.manifestSha256",
+    "author.role",
+    "author.reviewerIdentifier",
+    "author.coiDisclosureRef",
+    "author.aiAssistanceDisclosure",
+    "recordedAt",
+    "signature.method",
+    "signature.value",
+    "supersedes",
+    "doesNotAuthorize"
+  ],
+  "templates": [
+    {
+      "id": "TPL-DIST",
+      "title": "Evidence packet distribution record",
+      "recordType": "EVIDENCE_PACKET_DISTRIBUTION",
+      "layer": "PROCESS_CONTROL",
+      "markdown": "templates/evidence-packet-distribution.md",
+      "json": "templates/evidence-packet-distribution.template.json",
+      "requiredFields": [
+        "templateId",
+        "templateVersion",
+        "recordType",
+        "layer",
+        "recordId",
+        "subject.itemIds",
+        "evidencePacket.packetId",
+        "evidencePacket.commitSha",
+        "evidencePacket.manifestSha256",
+        "author.role",
+        "author.reviewerIdentifier",
+        "author.coiDisclosureRef",
+        "author.aiAssistanceDisclosure",
+        "recordedAt",
+        "signature.method",
+        "signature.value",
+        "supersedes",
+        "doesNotAuthorize",
+        "body.packet.files",
+        "body.recipients"
+      ],
+      "enumerations": {}
+    },
+    {
+      "id": "TPL-COI",
+      "title": "Conflict-of-interest and independence disclosure",
+      "recordType": "CONFLICT_OF_INTEREST_DISCLOSURE",
+      "layer": "PROCESS_CONTROL",
+      "markdown": "templates/conflict-of-interest-disclosure.md",
+      "json": "templates/conflict-of-interest-disclosure.template.json",
+      "requiredFields": [
+        "templateId",
+        "templateVersion",
+        "recordType",
+        "layer",
+        "recordId",
+        "subject.itemIds",
+        "evidencePacket.packetId",
+        "evidencePacket.commitSha",
+        "evidencePacket.manifestSha256",
+        "author.role",
+        "author.reviewerIdentifier",
+        "author.coiDisclosureRef",
+        "author.aiAssistanceDisclosure",
+        "recordedAt",
+        "signature.method",
+        "signature.value",
+        "supersedes",
+        "doesNotAuthorize",
+        "body.questions.authoredOrEditedResearchPacket",
+        "body.questions.implementedOrReviewedCandidateCode",
+        "body.questions.sawResearcherExampleProposals",
+        "body.questions.usedAIToolsForThisItem",
+        "body.mitigation"
+      ],
+      "enumerations": {
+        "body.questions.*": [
+          "YES",
+          "NO",
+          "DECLINE_TO_ANSWER"
+        ]
+      }
+    },
+    {
+      "id": "TPL-OWNER",
+      "title": "Owner policy decision form",
+      "recordType": "OWNER_POLICY_DECISION",
+      "layer": "L2_OWNER_POLICY_DECISION",
+      "markdown": "templates/owner-decision.md",
+      "json": "templates/owner-decision.template.json",
+      "requiredFields": [
+        "templateId",
+        "templateVersion",
+        "recordType",
+        "layer",
+        "recordId",
+        "subject.itemIds",
+        "evidencePacket.packetId",
+        "evidencePacket.commitSha",
+        "evidencePacket.manifestSha256",
+        "author.role",
+        "author.reviewerIdentifier",
+        "author.coiDisclosureRef",
+        "author.aiAssistanceDisclosure",
+        "recordedAt",
+        "signature.method",
+        "signature.value",
+        "supersedes",
+        "doesNotAuthorize",
+        "body.decisionKind",
+        "body.questionId",
+        "body.optionsPresented",
+        "body.chosenOptionId",
+        "body.outcome",
+        "body.rationale",
+        "body.consequencesAcknowledged",
+        "body.explicitlyNotDecided"
+      ],
+      "enumerations": {
+        "body.decisionKind": [
+          "PROFILE_POLICY",
+          "RIGHTS_RECORD",
+          "QUOTATION_POLICY",
+          "SCOPE_POLICY",
+          "STANDARD_AMENDMENT",
+          "REPIN_APPLICATION_POLICY",
+          "OTHER_POLICY"
+        ],
+        "body.outcome": [
+          "DECIDED",
+          "DEFERRED",
+          "DECLINED_TO_DECIDE",
+          "NEEDS_MORE_EVIDENCE"
+        ]
+      }
+    },
+    {
+      "id": "TPL-ADJ",
+      "title": "Domain adjudication form (qualified human reading)",
+      "recordType": "QUALIFIED_HUMAN_READING",
+      "layer": "L3_QUALIFIED_HUMAN_READING",
+      "markdown": "templates/domain-adjudication.md",
+      "json": "templates/domain-adjudication.template.json",
+      "requiredFields": [
+        "templateId",
+        "templateVersion",
+        "recordType",
+        "layer",
+        "recordId",
+        "subject.itemIds",
+        "evidencePacket.packetId",
+        "evidencePacket.commitSha",
+        "evidencePacket.manifestSha256",
+        "author.role",
+        "author.reviewerIdentifier",
+        "author.coiDisclosureRef",
+        "author.aiAssistanceDisclosure",
+        "recordedAt",
+        "signature.method",
+        "signature.value",
+        "supersedes",
+        "doesNotAuthorize",
+        "body.questionId",
+        "body.readerKind",
+        "body.witnessesExamined",
+        "body.readersOwnReading",
+        "body.outcome",
+        "body.confidence",
+        "body.reasons"
+      ],
+      "enumerations": {
+        "body.readerKind": [
+          "READER_MING",
+          "READER_QING",
+          "DOMAIN_REVIEWER"
+        ],
+        "body.outcome": [
+          "READING_RECORDED",
+          "CANNOT_DETERMINE_FROM_EVIDENCE",
+          "EVIDENCE_INSUFFICIENT_NEEDS_OTHER_WITNESS",
+          "QUESTION_MALFORMED"
+        ],
+        "body.confidence": [
+          "HIGH",
+          "MEDIUM",
+          "LOW"
+        ]
+      }
+    },
+    {
+      "id": "TPL-C7",
+      "title": "c7 panel decision record (profile compatibility)",
+      "recordType": "C7_PANEL_DECISION",
+      "layer": "L3_QUALIFIED_HUMAN_READING",
+      "markdown": "templates/c7-panel-decision.md",
+      "json": "templates/c7-panel-decision.template.json",
+      "requiredFields": [
+        "templateId",
+        "templateVersion",
+        "recordType",
+        "layer",
+        "recordId",
+        "subject.itemIds",
+        "evidencePacket.packetId",
+        "evidencePacket.commitSha",
+        "evidencePacket.manifestSha256",
+        "author.role",
+        "author.reviewerIdentifier",
+        "author.coiDisclosureRef",
+        "author.aiAssistanceDisclosure",
+        "recordedAt",
+        "signature.method",
+        "signature.value",
+        "supersedes",
+        "doesNotAuthorize",
+        "body.criterion",
+        "body.scope.profileId",
+        "body.scope.wordingRef",
+        "body.prerequisites.ownerDecisionRecordIds",
+        "body.operandAcceptance",
+        "body.panel.quorumRule",
+        "body.panel.quorumMet",
+        "body.panel.members",
+        "body.outcome",
+        "body.disagreementRecordIds"
+      ],
+      "enumerations": {
+        "body.operandAcceptance[].decision": [
+          "ACCEPTED",
+          "ACCEPTED_NARROWED",
+          "NOT_ACCEPTED",
+          "DEFERRED"
+        ],
+        "body.panel.members[].vote": [
+          "FOR",
+          "AGAINST",
+          "ABSTAIN",
+          "RECUSED"
+        ],
+        "body.outcome": [
+          "ACCEPT_FOR_SCOPE",
+          "ACCEPT_WITH_NARROWED_SCOPE",
+          "REJECT_FOR_SCOPE",
+          "DEFER_PENDING_EVIDENCE",
+          "NO_QUORUM"
+        ]
+      }
+    },
+    {
+      "id": "TPL-C9",
+      "title": "c9 independent case-design record (positive / negative / boundary)",
+      "recordType": "C9_INDEPENDENT_CASE_DESIGN",
+      "layer": "L4_INDEPENDENT_CASE_DESIGN",
+      "markdown": "templates/c9-case-design.md",
+      "json": "templates/c9-case-design.template.json",
+      "requiredFields": [
+        "templateId",
+        "templateVersion",
+        "recordType",
+        "layer",
+        "recordId",
+        "subject.itemIds",
+        "evidencePacket.packetId",
+        "evidencePacket.commitSha",
+        "evidencePacket.manifestSha256",
+        "author.role",
+        "author.reviewerIdentifier",
+        "author.coiDisclosureRef",
+        "author.aiAssistanceDisclosure",
+        "recordedAt",
+        "signature.method",
+        "signature.value",
+        "supersedes",
+        "doesNotAuthorize",
+        "body.criterion",
+        "body.independenceAttestation.authoredResearchPacket",
+        "body.independenceAttestation.implementedCandidateCode",
+        "body.independenceAttestation.sawResearcherExampleProposalsBeforeSubmitting",
+        "body.independenceAttestation.aiGeneratedAnyCase",
+        "body.basis.operandAcceptanceRecordId",
+        "body.cases.positive",
+        "body.cases.negative",
+        "body.cases.boundary",
+        "body.requiredPartitionsNotCovered"
+      ],
+      "enumerations": {
+        "body.cases.*[].expectedResult": [
+          "PREDICATE_HOLDS",
+          "PREDICATE_DOES_NOT_HOLD",
+          "OUT_OF_SCOPE",
+          "INSUFFICIENT_METADATA"
+        ]
+      }
+    },
+    {
+      "id": "TPL-REACH",
+      "title": "Reachability confirmation",
+      "recordType": "REACHABILITY_CONFIRMATION",
+      "layer": "L4_INDEPENDENT_CASE_DESIGN",
+      "markdown": "templates/reachability-confirmation.md",
+      "json": "templates/reachability-confirmation.template.json",
+      "requiredFields": [
+        "templateId",
+        "templateVersion",
+        "recordType",
+        "layer",
+        "recordId",
+        "subject.itemIds",
+        "evidencePacket.packetId",
+        "evidencePacket.commitSha",
+        "evidencePacket.manifestSha256",
+        "author.role",
+        "author.reviewerIdentifier",
+        "author.coiDisclosureRef",
+        "author.aiAssistanceDisclosure",
+        "recordedAt",
+        "signature.method",
+        "signature.value",
+        "supersedes",
+        "doesNotAuthorize",
+        "body.caseDesignRecordId",
+        "body.caseId",
+        "body.method.kind",
+        "body.method.isCandidateImplementation",
+        "body.method.usesRuntimeTableUnderReview",
+        "body.observedOperandValues",
+        "body.result",
+        "body.checkerIsDesigner"
+      ],
+      "enumerations": {
+        "body.method.kind": [
+          "INDEPENDENT_HAND_CALCULATION",
+          "INDEPENDENT_SOFTWARE",
+          "PUBLISHED_REFERENCE_TABLE",
+          "OTHER"
+        ],
+        "body.result": [
+          "REACHABLE",
+          "UNREACHABLE",
+          "UNDETERMINED"
+        ]
+      }
+    },
+    {
+      "id": "TPL-DISAGREE",
+      "title": "Disagreement record (minority positions preserved)",
+      "recordType": "DISAGREEMENT",
+      "layer": "PROCESS_CONTROL",
+      "markdown": "templates/disagreement.md",
+      "json": "templates/disagreement.template.json",
+      "requiredFields": [
+        "templateId",
+        "templateVersion",
+        "recordType",
+        "layer",
+        "recordId",
+        "subject.itemIds",
+        "evidencePacket.packetId",
+        "evidencePacket.commitSha",
+        "evidencePacket.manifestSha256",
+        "author.role",
+        "author.reviewerIdentifier",
+        "author.coiDisclosureRef",
+        "author.aiAssistanceDisclosure",
+        "recordedAt",
+        "signature.method",
+        "signature.value",
+        "supersedes",
+        "doesNotAuthorize",
+        "body.subjectRecordIds",
+        "body.positions",
+        "body.resolution",
+        "body.itemStaysPending"
+      ],
+      "enumerations": {
+        "body.resolution": [
+          "UNRESOLVED",
+          "RESOLVED_BY_NEW_EVIDENCE",
+          "DECIDED_BY_PANEL_VOTE_WITH_DISSENT_PRESERVED",
+          "ESCALATED_TO_OWNER_AS_POLICY",
+          "WITHDRAWN_BY_HOLDER"
+        ],
+        "body.escalation": [
+          "NONE",
+          "PANEL",
+          "OWNER_POLICY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "TPL-CORR",
+      "title": "Correction / supersession record",
+      "recordType": "CORRECTION_SUPERSESSION",
+      "layer": "PROCESS_CONTROL",
+      "markdown": "templates/correction-supersession.md",
+      "json": "templates/correction-supersession.template.json",
+      "requiredFields": [
+        "templateId",
+        "templateVersion",
+        "recordType",
+        "layer",
+        "recordId",
+        "subject.itemIds",
+        "evidencePacket.packetId",
+        "evidencePacket.commitSha",
+        "evidencePacket.manifestSha256",
+        "author.role",
+        "author.reviewerIdentifier",
+        "author.coiDisclosureRef",
+        "author.aiAssistanceDisclosure",
+        "recordedAt",
+        "signature.method",
+        "signature.value",
+        "supersedes",
+        "doesNotAuthorize",
+        "body.supersededRecordId",
+        "body.supersededRecordSha256LF",
+        "body.reasonCategory",
+        "body.whatChanged",
+        "body.effectOnWorkflowStates",
+        "body.originalRemainsInPlace"
+      ],
+      "enumerations": {
+        "body.reasonCategory": [
+          "FACTUAL_ERROR",
+          "NEW_EVIDENCE",
+          "CLERICAL",
+          "COI_DISCOVERED_LATER",
+          "SCOPE_CHANGE",
+          "WITHDRAWAL"
+        ]
+      }
+    }
+  ]
+}

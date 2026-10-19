@@ -1,0 +1,1656 @@
+{
+ "packet": "human-review-preparation-v1 / rights-policy (R1)",
+ "notLegalAdvice": "Prepared options for owner decisions. Not legal advice and not human review. Rights holders are UNKNOWN for every T1/V1/H1 layer. No text was replaced, shortened or removed, and no rights holder was contacted.",
+ "textWithheld": "No T1, V1 or H1 text appears in this packet. Groups are defined over REMEDIATION_MATRIX.json fields and recounted by counts.mjs.",
+ "releaseAuthorized": "NO",
+ "units": {
+  "primary": "occurrence (one v3 inventory row = one REMEDIATION_MATRIX row)",
+  "distinctCoreSha256": "distinct texts by the letters-and-digits hash (1,111 overall)",
+  "distinctNfcSha256": "distinct texts by exact NFC sha256 (1,229 overall)",
+  "files": "distinct repository files",
+  "outOfInventory": "runs of 20+ core characters (v3 awareness scan), not occurrences"
+ },
+ "stateVocabulary": "CONTRACT.md \"Decision states\". Workflow states only; they never grant runtime use or release.",
+ "decisionOwnerVocabulary": [
+  "OWNER",
+  "LEGAL_ADVISOR",
+  "HUMAN_REVIEWER",
+  "ENGINEERING_OWNER"
+ ],
+ "decisionOwnerNote": "Roles, not people. No identity is recorded or invented.",
+ "inputs": [
+  {
+   "path": "docs/knowledge/research/citation-readiness-v1/quotation-classification/REMEDIATION_MATRIX.json",
+   "sha256Lf": "39154d8d918f421dfe682ad430ead0dc7cc51d7227fcb39683f7c9d359b242a4",
+   "pinChecked": true
+  },
+  {
+   "path": "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS_MATRIX.json",
+   "sha256Lf": "144efdc1809b83f8d12f2530f82c304a0916105afa4d6914bfdbb01b0b1b1a4b",
+   "pinChecked": true
+  },
+  {
+   "path": "docs/knowledge/research/human-review-preparation-v1/CONTRACT.md",
+   "sha256Lf": "fcb8a3ce7a53858ce2b6647f2001e6853adfa19c3b929c7f470710307756f333",
+   "pinChecked": false
+  },
+  {
+   "path": "docs/knowledge/research/citation-readiness-v1/quotation-classification/CLASSIFICATION.md",
+   "sha256Lf": "c09151b202c9189043efb06ab7b6490321ec0c5c77e757a0d109d95d29a9e5fc",
+   "pinChecked": false
+  },
+  {
+   "path": "docs/knowledge/research/citation-readiness-v1/quotation-classification/README.md",
+   "sha256Lf": "1c191065729843808ab4bfc21a2f31e61264fdc7d6c10bb7adb4b75a7390a27a",
+   "pinChecked": false
+  },
+  {
+   "path": "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS.md",
+   "sha256Lf": "9edf2ffde2df955d91220954dab51a7fa35a40af0ef84bed679d72e56bc5ff77",
+   "pinChecked": false
+  },
+  {
+   "path": "docs/knowledge/research/citation-readiness-v1/RIGHTS_DECISION_REGISTER.md",
+   "sha256Lf": "42335bc98e8b87baba252edc9fdb2b0767ba53d46f63b780d7a5e2d06541bdeb",
+   "pinChecked": false
+  },
+  {
+   "path": "docs/knowledge/research/citation-readiness-v1/HUMAN_DECISION_PACKET.md",
+   "sha256Lf": "f7d1fc9edcf6e0f286231474fc0969d0705ad8554de4290fb9059cba31b80f7f",
+   "pinChecked": false
+  },
+  {
+   "path": "docs/knowledge/research/citation-readiness-v1/CROSS_TRACK_RECONCILIATION.md",
+   "sha256Lf": "4bed76baa3db064b07d3b734c932aa4226cbcc4d4aee528dceb4375c23c80891",
+   "pinChecked": false
+  },
+  {
+   "path": "docs/knowledge/research/source-reproducibility-v3/quotation-rights/QUOTATION_INVENTORY.json",
+   "sha256Lf": "e8de1b2132a29da22d80958b465deb66768618c0e250c029b9766811807b9e71",
+   "pinChecked": false
+  },
+  {
+   "path": "docs/knowledge/research/source-reproducibility-v3/quotation-rights/OPTIONS.md",
+   "sha256Lf": "fb9aa0c11d89fa5bfdecf816329e20933a9eaac4b5f553c78e798623ea99ba6f",
+   "pinChecked": false
+  },
+  {
+   "path": "docs/knowledge/research/source-reproducibility-v3/quotation-rights/README.md",
+   "sha256Lf": "b00fcb4bd611c6d492c773cf9bfbf0d6d08e08efd326ff4579d8d41b51e2a0fa",
+   "pinChecked": false
+  },
+  {
+   "path": "docs/knowledge/sources.json",
+   "sha256Lf": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671",
+   "pinChecked": false
+  },
+  {
+   "path": "docs/engineering/CITATION_REMEDIATION_PLAN.md",
+   "sha256Lf": "993d67202dbab3f2d8f2b3efadf727fb7c641fea567787ef5819e381c1f1007c",
+   "pinChecked": false
+  }
+ ],
+ "totals": {
+  "occurrences": 1982,
+  "distinctCoreSha256": 1111,
+  "distinctNfcSha256": 1229,
+  "bySource": {
+   "T1": 988,
+   "V1": 849,
+   "H1": 145
+  }
+ },
+ "engineeringBound": {
+  "occurrences": 308,
+  "engineeringBlocked": 140,
+  "retain": 168,
+  "byBinding": {
+   "D3": 211,
+   "D6": 70,
+   "S9C": 27
+  },
+  "frozenHistory": "Every one of the 1,982 rows carries D1_FROZEN_HISTORY and V3_QR_COUNTS_RELOCATE."
+ },
+ "minimumViableDecision": {
+  "decisionIds": [
+   "RP-01",
+   "RP-02",
+   "RP-03",
+   "RP-04"
+  ],
+  "statement": "Four owner choices: (1) no new protected text; (2) a default handling per source; (3) the consolidation unit; (4) the mechanism for changing frozen files. Together they let migration PLANNING start for every row outside the engineering-bound files that has an actionable C1 strategy.",
+  "reachGroup": "MVD-PLANNABLE",
+  "doesNotResolve": [
+   "Rights: every row stays RIGHTS_PENDING unless RP-09/RP-10 answer",
+   "Execution: 723 of the 795 plannable rows lack source offsets (ENGINEERING_PENDING)",
+   "The 308 engineering-bound rows (RP-05)",
+   "The 114 canonical-reference rows whose canonical copy is engineering-bound",
+   "Git history (RP-12)"
+  ],
+  "states": [
+   "OWNER_DECISION_PENDING"
+  ]
+ },
+ "decisionPartition": {
+  "unit": "occurrence",
+  "disjoint": true,
+  "covers": 1982,
+  "groups": {
+   "PG-01-ENG-D3": {
+    "definition": "Occurrence in one of the 27 frozen projection inputs (dependentChecks D3_PROJECTION_TRUST), any strategy.",
+    "c1Strategies": "ENGINEERING_BLOCKED 69 + RETAIN_PENDING_RIGHTS_REVIEW 142",
+    "engineeringBinding": "D3: researchInputs.js assertFrozen ignores frozenOverrides",
+    "governingDecisions": [
+     "RP-05"
+    ],
+    "counts": {
+     "occurrences": 211,
+     "bySource": {
+      "T1": 85,
+      "V1": 124,
+      "H1": 2
+     },
+     "byPriority": {
+      "P1": 0,
+      "P2": 0,
+      "P3": 0,
+      "P4": 211
+     },
+     "distinctCoreSha256": 168,
+     "distinctNfcSha256": 179,
+     "files": 27
+    }
+   },
+   "PG-02-ENG-D6": {
+    "definition": "Occurrence in formation-evidence-supplement.json, bound by sha256 in formation-engineering-integration.json (D6).",
+    "c1Strategies": "ENGINEERING_BLOCKED 56 + RETAIN_PENDING_RIGHTS_REVIEW 14",
+    "engineeringBinding": "D6: formationIntegration.test.mjs",
+    "governingDecisions": [
+     "RP-05"
+    ],
+    "counts": {
+     "occurrences": 70,
+     "bySource": {
+      "T1": 37,
+      "V1": 33,
+      "H1": 0
+     },
+     "byPriority": {
+      "P1": 0,
+      "P2": 0,
+      "P3": 0,
+      "P4": 70
+     },
+     "distinctCoreSha256": 65,
+     "distinctNfcSha256": 70,
+     "files": 1
+    }
+   },
+   "PG-03-ENG-S9C": {
+    "definition": "Occurrence in a sprint-9c span or review $.quotation bound by sprint9cDiscovery.test.mjs (S9C).",
+    "c1Strategies": "ENGINEERING_BLOCKED 15 + RETAIN_PENDING_RIGHTS_REVIEW 12",
+    "engineeringBinding": "S9C: span digest and quotation-in-span",
+    "governingDecisions": [
+     "RP-05"
+    ],
+    "counts": {
+     "occurrences": 27,
+     "bySource": {
+      "T1": 8,
+      "V1": 8,
+      "H1": 11
+     },
+     "byPriority": {
+      "P1": 0,
+      "P2": 0,
+      "P3": 0,
+      "P4": 27
+     },
+     "distinctCoreSha256": 13,
+     "distinctNfcSha256": 14,
+     "files": 14
+    }
+   },
+   "PG-04-TERMS": {
+    "definition": "C1 rule R1 (TERMS_ONLY_NOT_A_PASSAGE) outside the engineering-bound files.",
+    "governingDecisions": [
+     "RP-06"
+    ],
+    "counts": {
+     "occurrences": 604,
+     "bySource": {
+      "T1": 264,
+      "V1": 282,
+      "H1": 58
+     },
+     "byPriority": {
+      "P1": 0,
+      "P2": 0,
+      "P3": 0,
+      "P4": 604
+     },
+     "distinctCoreSha256": 341,
+     "distinctNfcSha256": 379,
+     "files": 179
+    }
+   },
+   "PG-05-CANONICAL-REFERENCE": {
+    "definition": "C1 CANONICAL_REFERENCE_CANDIDATE (R7): a duplicate whose canonical representative or approved span stays in place.",
+    "governingDecisions": [
+     "RP-02",
+     "RP-03",
+     "RP-04"
+    ],
+    "counts": {
+     "occurrences": 389,
+     "bySource": {
+      "T1": 242,
+      "V1": 129,
+      "H1": 18
+     },
+     "byPriority": {
+      "P1": 31,
+      "P2": 180,
+      "P3": 178,
+      "P4": 0
+     },
+     "distinctCoreSha256": 280,
+     "distinctNfcSha256": 297,
+     "files": 54
+    }
+   },
+   "PG-06-LOCATOR-HASH": {
+    "definition": "C1 LOCATOR_AND_HASH_CANDIDATE (R5, R9, R10b).",
+    "governingDecisions": [
+     "RP-02",
+     "RP-04"
+    ],
+    "counts": {
+     "occurrences": 339,
+     "bySource": {
+      "T1": 183,
+      "V1": 132,
+      "H1": 24
+     },
+     "byPriority": {
+      "P1": 41,
+      "P2": 121,
+      "P3": 177,
+      "P4": 0
+     },
+     "distinctCoreSha256": 339,
+     "distinctNfcSha256": 339,
+     "files": 40
+    }
+   },
+   "PG-07-MINIMAL-EXCERPT": {
+    "definition": "C1 MINIMAL_EXCERPT_CANDIDATE (R10a, over 40 code points).",
+    "governingDecisions": [
+     "RP-02",
+     "RP-04"
+    ],
+    "counts": {
+     "occurrences": 67,
+     "bySource": {
+      "T1": 37,
+      "V1": 25,
+      "H1": 5
+     },
+     "byPriority": {
+      "P1": 8,
+      "P2": 59,
+      "P3": 0,
+      "P4": 0
+     },
+     "distinctCoreSha256": 67,
+     "distinctNfcSha256": 67,
+     "files": 17
+    }
+   },
+   "PG-08-COLLATION": {
+    "definition": "C1 REQUIRED_FOR_TEXTUAL_COLLATION (R6): wording is what is compared.",
+    "governingDecisions": [
+     "RP-07"
+    ],
+    "counts": {
+     "occurrences": 152,
+     "bySource": {
+      "T1": 62,
+      "V1": 72,
+      "H1": 18
+     },
+     "byPriority": {
+      "P1": 0,
+      "P2": 68,
+      "P3": 84,
+      "P4": 0
+     },
+     "distinctCoreSha256": 138,
+     "distinctNfcSha256": 139,
+     "files": 8
+    }
+   },
+   "PG-09-EDITORIAL": {
+    "definition": "C1 HUMAN_EDITORIAL_REVIEW (R3, R4, R8): code literals, missing locator, project wording that reuses source wording, non-contiguous text.",
+    "governingDecisions": [
+     "RP-08"
+    ],
+    "counts": {
+     "occurrences": 123,
+     "bySource": {
+      "T1": 70,
+      "V1": 44,
+      "H1": 9
+     },
+     "byPriority": {
+      "P1": 0,
+      "P2": 47,
+      "P3": 76,
+      "P4": 0
+     },
+     "distinctCoreSha256": 103,
+     "distinctNfcSha256": 104,
+     "files": 32
+    }
+   }
+  }
+ },
+ "highRiskGroups": {
+  "unit": "occurrence",
+  "disjoint": false,
+  "rankingBasis": "AI-prepared ordering: restrictive term observed > product pathway > length or attribution > scope or code behaviour. Not a legal ranking.",
+  "groups": {
+   "HRG-01-H1-ALL": {
+    "riskRank": 1,
+    "why": "The only source with a specific restrictive use term observed (H1-WEB: personal non-commercial research only; no copying without written consent; evidence EV-XT-QUYDINH). The site has not been shown to hold rights in the text; that is a legal question (RP-10).",
+    "rightsEntryIds": [
+     "H1-WORK",
+     "H1-WEB"
+    ],
+    "counts": {
+     "occurrences": 145,
+     "bySource": {
+      "T1": 0,
+      "V1": 0,
+      "H1": 145
+     },
+     "byPriority": {
+      "P1": 11,
+      "P2": 10,
+      "P3": 53,
+      "P4": 71
+     },
+     "distinctCoreSha256": 86,
+     "distinctNfcSha256": 92,
+     "files": 51
+    }
+   },
+   "HRG-02-H1-PASSAGES": {
+    "riskRank": 1,
+    "why": "H1 rows that are passages rather than term sequences (not rule R1). 8 of them are ENGINEERING_BLOCKED (S9C 7, D3 1).",
+    "rightsEntryIds": [
+     "H1-WEB"
+    ],
+    "counts": {
+     "occurrences": 82,
+     "bySource": {
+      "T1": 0,
+      "V1": 0,
+      "H1": 82
+     },
+     "byPriority": {
+      "P1": 11,
+      "P2": 10,
+      "P3": 53,
+      "P4": 8
+     },
+     "distinctCoreSha256": 47,
+     "distinctNfcSha256": 51,
+     "files": 37
+    }
+   },
+   "HRG-03-PROJECT-WORDING": {
+    "riskRank": 2,
+    "why": "Project wording fields (meaningVi and similar) that reuse source wording. 123 of 192 sit in D3 projection inputs, the path toward product surfaces. RIGHTS.md and RIGHTS_MATRIX V1-TRANSLATION name this the most exposed use. C1 classes 151 of the 192 as term sequences (R1); that is a rule-based call a human may not share.",
+    "rightsEntryIds": [
+     "V1-TRANSLATION",
+     "T1-WORK"
+    ],
+    "counts": {
+     "occurrences": 192,
+     "bySource": {
+      "T1": 49,
+      "V1": 139,
+      "H1": 4
+     },
+     "byPriority": {
+      "P1": 0,
+      "P2": 3,
+      "P3": 22,
+      "P4": 167
+     },
+     "distinctCoreSha256": 118,
+     "distinctNfcSha256": 127,
+     "files": 42
+    }
+   },
+   "HRG-04-PROJECTION-INPUTS-D3": {
+    "riskRank": 2,
+    "why": "Frozen projection inputs read by the backend. Whether any of these strings reach a public output was not examined here: UNKNOWN. Release stays withheld.",
+    "rightsEntryIds": [
+     "T1-WORK",
+     "V1-TRANSLATION",
+     "H1-WORK"
+    ],
+    "counts": {
+     "occurrences": 211,
+     "bySource": {
+      "T1": 85,
+      "V1": 124,
+      "H1": 2
+     },
+     "byPriority": {
+      "P1": 0,
+      "P2": 0,
+      "P3": 0,
+      "P4": 211
+     },
+     "distinctCoreSha256": 168,
+     "distinctNfcSha256": 179,
+     "files": 27
+    }
+   },
+   "HRG-05-P1-LONG-OR-UNATTRIBUTED-PROSE": {
+    "riskRank": 3,
+    "why": "C1 P1: actionable prose or verse over 80 code points or not attributed in place. None is engineering-bound.",
+    "rightsEntryIds": [
+     "T1-WORK",
+     "V1-TRANSLATION",
+     "H1-WORK"
+    ],
+    "counts": {
+     "occurrences": 80,
+     "bySource": {
+      "T1": 22,
+      "V1": 47,
+      "H1": 11
+     },
+     "byPriority": {
+      "P1": 80,
+      "P2": 0,
+      "P3": 0,
+      "P4": 0
+     },
+     "distinctCoreSha256": 74,
+     "distinctNfcSha256": 74,
+     "files": 35
+    }
+   },
+   "HRG-06-OVER-150-CODE-POINTS": {
+    "riskRank": 3,
+    "why": "Largest single occurrences: QR-9bc623332fad, QR-c8ce43121503, QR-70e1fb5f1581, QR-7b319c253bc6 (V1, vietnamese-reacquisition.json), QR-f8d88ce3c654, QR-088971f3bcb1 (T1, approved-span copies), QR-34c62d543bac (V1, collation), QR-95ef28c70caa (T1).",
+    "rightsEntryIds": [
+     "T1-WORK",
+     "V1-TRANSLATION"
+    ],
+    "counts": {
+     "occurrences": 8,
+     "bySource": {
+      "T1": 3,
+      "V1": 5,
+      "H1": 0
+     },
+     "byPriority": {
+      "P1": 5,
+      "P2": 3,
+      "P3": 0,
+      "P4": 0
+     },
+     "distinctCoreSha256": 7,
+     "distinctNfcSha256": 7,
+     "files": 5
+    }
+   },
+   "HRG-07-APPROVED-SPAN-COPIES": {
+    "riskRank": 4,
+    "why": "Copies of approved claim spans. The spans themselves (docs/knowledge/passages/*/span.txt) are outside the inventory and outside this packet (RP-13).",
+    "rightsEntryIds": [
+     "T1-WORK"
+    ],
+    "counts": {
+     "occurrences": 51,
+     "bySource": {
+      "T1": 50,
+      "V1": 1,
+      "H1": 0
+     },
+     "byPriority": {
+      "P1": 7,
+      "P2": 20,
+      "P3": 16,
+      "P4": 8
+     },
+     "distinctCoreSha256": 32,
+     "distinctNfcSha256": 37,
+     "files": 21
+    }
+   },
+   "HRG-08-WHOLE-TEXT-FILE-CONTENT": {
+    "riskRank": 4,
+    "why": ".txt prompt files whose content is source text; removal changes a whole file.",
+    "rightsEntryIds": [
+     "T1-PDF2014",
+     "V1-PDF",
+     "H1-WEB"
+    ],
+    "counts": {
+     "occurrences": 70,
+     "bySource": {
+      "T1": 29,
+      "V1": 32,
+      "H1": 9
+     },
+     "byPriority": {
+      "P1": 1,
+      "P2": 0,
+      "P3": 0,
+      "P4": 69
+     },
+     "distinctCoreSha256": 52,
+     "distinctNfcSha256": 54,
+     "files": 43
+    }
+   },
+   "HRG-09-CODE-OR-TEST-LITERAL": {
+    "riskRank": 5,
+    "why": "Literals in .mjs/.js/.py files; replacing them changes code behaviour (CODE_BEHAVIOUR blocker).",
+    "rightsEntryIds": [
+     "T1-WORK",
+     "V1-TRANSLATION"
+    ],
+    "counts": {
+     "occurrences": 57,
+     "bySource": {
+      "T1": 42,
+      "V1": 14,
+      "H1": 1
+     },
+     "byPriority": {
+      "P1": 0,
+      "P2": 0,
+      "P3": 2,
+      "P4": 55
+     },
+     "distinctCoreSha256": 30,
+     "distinctNfcSha256": 35,
+     "files": 29
+    }
+   },
+   "HRG-10-PASSAGE-NOT-ATTRIBUTED-IN-PLACE": {
+    "riskRank": 3,
+    "why": "Passages (not rule R1) carrying ATTRIBUTION_NOT_IN_PLACE. Attribution does not license a copy, but without it even the scholarly-citation context is missing.",
+    "rightsEntryIds": [
+     "T1-WORK",
+     "V1-TRANSLATION",
+     "H1-WORK"
+    ],
+    "counts": {
+     "occurrences": 150,
+     "bySource": {
+      "T1": 44,
+      "V1": 70,
+      "H1": 36
+     },
+     "byPriority": {
+      "P1": 44,
+      "P2": 16,
+      "P3": 64,
+      "P4": 26
+     },
+     "distinctCoreSha256": 114,
+     "distinctNfcSha256": 114,
+     "files": 59
+    }
+   }
+  }
+ },
+ "decisionReach": {
+  "unit": "occurrence",
+  "groups": {
+   "MVD-PLANNABLE": {
+    "definition": "Rows outside the engineering-bound files with an actionable C1 strategy (LOCATOR_AND_HASH, MINIMAL_EXCERPT, CANONICAL_REFERENCE). Migration PLANNING, not execution, can start once RP-01 to RP-04 are decided.",
+    "counts": {
+     "occurrences": 795,
+     "bySource": {
+      "T1": 462,
+      "V1": 286,
+      "H1": 47
+     },
+     "byPriority": {
+      "P1": 80,
+      "P2": 360,
+      "P3": 355,
+      "P4": 0
+     },
+     "distinctCoreSha256": 541,
+     "distinctNfcSha256": 590,
+     "files": 70
+    }
+   },
+   "MVD-PLANNABLE-PLUS-H1-DEFAULT": {
+    "definition": "MVD-PLANNABLE plus every other H1 row outside the engineering-bound files, if RP-02 sets locator + hash as the H1 default.",
+    "counts": {
+     "occurrences": 880,
+     "bySource": {
+      "T1": 462,
+      "V1": 286,
+      "H1": 132
+     },
+     "byPriority": {
+      "P1": 80,
+      "P2": 360,
+      "P3": 382,
+      "P4": 58
+     },
+     "distinctCoreSha256": 593,
+     "distinctNfcSha256": 646,
+     "files": 84
+    }
+   },
+   "WAITS-ON-RP-05-ENGINEERING": {
+    "definition": "Engineering-bound rows (D3, D6, S9C). Nothing here reaches execution without RP-05.",
+    "counts": {
+     "occurrences": 308,
+     "bySource": {
+      "T1": 130,
+      "V1": 165,
+      "H1": 13
+     },
+     "byPriority": {
+      "P1": 0,
+      "P2": 0,
+      "P3": 0,
+      "P4": 308
+     },
+     "distinctCoreSha256": 240,
+     "distinctNfcSha256": 256,
+     "files": 42
+    }
+   },
+   "WAITS-ON-RP-06-TERMS": {
+    "definition": "Term and name sequences (R1) outside the engineering-bound files.",
+    "counts": {
+     "occurrences": 604,
+     "bySource": {
+      "T1": 264,
+      "V1": 282,
+      "H1": 58
+     },
+     "byPriority": {
+      "P1": 0,
+      "P2": 0,
+      "P3": 0,
+      "P4": 604
+     },
+     "distinctCoreSha256": 341,
+     "distinctNfcSha256": 379,
+     "files": 179
+    }
+   },
+   "WAITS-ON-RP-07-COLLATION": {
+    "definition": "Wording-comparison rows (R6) outside the engineering-bound files.",
+    "counts": {
+     "occurrences": 152,
+     "bySource": {
+      "T1": 62,
+      "V1": 72,
+      "H1": 18
+     },
+     "byPriority": {
+      "P1": 0,
+      "P2": 68,
+      "P3": 84,
+      "P4": 0
+     },
+     "distinctCoreSha256": 138,
+     "distinctNfcSha256": 139,
+     "files": 8
+    }
+   },
+   "WAITS-ON-RP-08-EDITORIAL": {
+    "definition": "Human-editorial rows (R3, R4, R8) outside the engineering-bound files.",
+    "counts": {
+     "occurrences": 123,
+     "bySource": {
+      "T1": 70,
+      "V1": 44,
+      "H1": 9
+     },
+     "byPriority": {
+      "P1": 0,
+      "P2": 47,
+      "P3": 76,
+      "P4": 0
+     },
+     "distinctCoreSha256": 103,
+     "distinctNfcSha256": 104,
+     "files": 32
+    }
+   }
+  }
+ },
+ "optionApplicability": {
+  "OPT-RETAIN": {
+   "basis": "Every row can technically be retained.",
+   "occurrences": {
+    "ALL": 1982,
+    "T1": 988,
+    "V1": 849,
+    "H1": 145
+   }
+  },
+  "OPT-SHORTEN": {
+   "basis": "shorterSpan POSSIBLE_UP_TO_15 or COMPARED_SEGMENT_OR_DIFF_UP_TO_15 (a C1 length bound; no span was chosen).",
+   "occurrences": {
+    "ALL": 1166,
+    "T1": 659,
+    "V1": 438,
+    "H1": 69
+   }
+  },
+  "OPT-SHORTEN-TARGETED": {
+   "basis": "C1 MINIMAL_EXCERPT_CANDIDATE, plus 1 engineering-blocked row whose strategyIfUnblocked is MINIMAL_EXCERPT_CANDIDATE.",
+   "occurrences": {
+    "ALL": 68,
+    "T1": 38,
+    "V1": 25,
+    "H1": 5
+   }
+  },
+  "OPT-LOCATOR-HASH-PRESERVES": {
+   "basis": "locatorPlusHashPreserves YES or YES_HASH_STORED.",
+   "occurrences": {
+    "ALL": 1179,
+    "T1": 652,
+    "V1": 443,
+    "H1": 84
+   }
+  },
+  "OPT-LOCATOR-HASH-PARTIAL": {
+   "basis": "locatorPlusHashPreserves PARTIAL_* (locator ambiguous: exactMatchesInSource > 1).",
+   "occurrences": {
+    "ALL": 227,
+    "T1": 136,
+    "V1": 78,
+    "H1": 13
+   }
+  },
+  "OPT-LOCATOR-HASH-NOT-PRESERVED": {
+   "basis": "locatorPlusHashPreserves NO_* (not contiguous, the comparison needs a diff, or there is no locator).",
+   "occurrences": {
+    "ALL": 576,
+    "T1": 200,
+    "V1": 328,
+    "H1": 48
+   }
+  },
+  "OPT-CONSOLIDATE-NONCANONICAL-COPIES": {
+   "basis": "Rows in a coreSha256 group of 2 or more that are not the group's canonical representative (unit: occurrences; groups by coreSha256).",
+   "occurrences": {
+    "ALL": 871,
+    "T1": 403,
+    "V1": 409,
+    "H1": 59
+   }
+  },
+  "OPT-REMOVE-CANDIDATES": {
+   "basis": "Non-canonical copies outside the engineering-bound files whose essentialToClaim is ILLUSTRATIVE: the canonical copy keeps the anchor.",
+   "occurrences": {
+    "ALL": 325,
+    "T1": 200,
+    "V1": 109,
+    "H1": 16
+   }
+  },
+  "OPT-PERMISSION": {
+   "basis": "Every row. A permission would need to cover the public repository, Git history and merged PRs.",
+   "occurrences": {
+    "ALL": 1982,
+    "T1": 988,
+    "V1": 849,
+    "H1": 145
+   }
+  }
+ },
+ "options": [
+  {
+   "optionId": "OPT-RETAIN",
+   "label": "Retain, with permission or a confirmed exception",
+   "rightsUncertainty": "HIGHEST. Rights holders are UNKNOWN for every T1/V1/H1 layer, and no licence was observed. Whether a quotation or research exception covers the amounts is a legal question (RP-10). The sources.json copyrightNotes for all three sources reads \"Không chép nguyên văn\" (do not copy verbatim), so retaining verbatim copies conflicts with the project's own registered note until the owner reconciles them. The H1-WEB terms observed forbid copying without written consent.",
+   "requiredEvidence": [
+    "A legal-advisor record on protection and exception scope per jurisdiction (RP-10), or a written permission from an identified rights holder (RP-09) covering the public repository, Git history and merged PRs",
+    "An owner record reconciling the sources.json \"Không chép nguyên văn\" note with any retained rows",
+    "Attribution in place (642 rows carry ATTRIBUTION_NOT_IN_PLACE)"
+   ],
+   "migrationDependencies": [
+    "None on D1-D8 (no file changes)",
+    "Optional attribution addendum: a new versioned packet with its own validator, as CI requires for new packets"
+   ],
+   "unblocks": [
+    "Closes R-1 for the retained subset once the evidence exists",
+    "Leaves the 308 engineering-bound rows untouched, so no backend change is needed"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ]
+  },
+  {
+   "optionId": "OPT-SHORTEN",
+   "label": "Shorten to the minimum span that carries the argument",
+   "rightsUncertainty": "HIGH. A shorter span is still a copy, and length alone does not decide infringement (v3 OPTIONS.md preamble). It reduces volume, not the open question.",
+   "requiredEvidence": [
+    "A per-span editorial record choosing the span (EDITORIAL_SPAN_SELECTION; C1 records only a length bound, no offsets)",
+    "A new sha256 and repo range per shortened span",
+    "Source offsets for the new span (SOURCE_OFFSETS_MISSING on 1,910 rows)"
+   ],
+   "migrationDependencies": [
+    "D1 frozenOverrides + policyChanges for every touched file (RP-04)",
+    "D2 non-Markdown evidence policy (1,123 rows are in non-Markdown files)",
+    "D7/D8 frozen recounts report the change (72 + 55 rows)",
+    "D3/D6/S9C for engineering-bound rows (RP-05)",
+    "D4/D5 require a non-empty field (148 rows)"
+   ],
+   "unblocks": [
+    "Keeps wording where a short span is the evidence. Suits MINIMAL_EXCERPT_CANDIDATE (67) and collation rows reduced to the compared segment (RP-07)"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING",
+    "HUMAN_REVIEW_PENDING",
+    "ENGINEERING_PENDING"
+   ]
+  },
+  {
+   "optionId": "OPT-LOCATOR-HASH",
+   "label": "Replace the text with locator + hash (+ length) through a validated addendum",
+   "rightsUncertainty": "LOWEST for the current tree, because the text leaves the working tree. It does NOT remove the text from Git history or merged PRs (D10; RP-12). Re-verification then needs a lawfully held source copy outside the repository.",
+   "requiredEvidence": [
+    "Exact source character offsets (missing for 1,910 rows; the 72 recorded use two conventions, CLASSIFICATION.md §4)",
+    "A source copy pinned to its layer (T1-PDF2014, V1-PDF, H1-WEB) by sha256",
+    "Locator disambiguation for 227 PARTIAL rows, and human boundary-setting for 441 non-contiguous rows",
+    "An addendum mapping each QR id to file, loc, range, old sha256, locator and placeholder"
+   ],
+   "migrationDependencies": [
+    "D1 frozenOverrides (RP-04)",
+    "D2 non-Markdown policy",
+    "D4/D5 non-empty placeholder for 148 rows (CITATION_REMEDIATION_PLAN.md prefers a typed reference to an indistinguishable placeholder string)",
+    "D7/D8 frozen recounts",
+    "D3/D6/S9C backend successor trust (RP-05)",
+    "Comparison rows lose the comparison unless a short diff is kept (RP-07)"
+   ],
+   "unblocks": [
+    "The largest exposure reduction per decision; the 127 v1/v2 hash rows survive unchanged",
+    "Directly fits PG-06 (339) and an H1 default (RP-02)"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "ENGINEERING_PENDING"
+   ]
+  },
+  {
+   "optionId": "OPT-CONSOLIDATE",
+   "label": "Consolidate duplicate passages into one canonical copy and refer to it",
+   "rightsUncertainty": "MEDIUM. It removes up to 871 non-canonical copies (by core hash), but the canonical copy stays and its rights remain UNKNOWN. Combined with locator + hash on the canonical copy, no copy stays in the tree.",
+   "requiredEvidence": [
+    "An owner choice of unit (RP-03): coreSha256 (1,111 distinct) or exact NFC sha256 (1,229 distinct)",
+    "An exact-NFC check before any hash assertion, because core-hash groups ignore punctuation and case",
+    "A stable canonical identity (CITATION_REMEDIATION_PLAN.md: not \"first duplicate\")"
+   ],
+   "migrationDependencies": [
+    "D1/D2 as above",
+    "114 CANONICAL_REFERENCE rows point at canonical copies inside engineering-bound files; the reference works only while those copies stay (RP-05)",
+    "51 approved-span copies point at spans outside the inventory (RP-13)"
+   ],
+   "unblocks": [
+    "Planning for PG-05 (389)",
+    "Shrinks the RP-07/RP-08 review surface to distinct texts"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "ENGINEERING_PENDING"
+   ]
+  },
+  {
+   "optionId": "OPT-PERMISSION",
+   "label": "Seek permission from the rights holder (an owner action; no contact was made here)",
+   "rightsUncertainty": "It resolves the question only for the holder who grants it. Every T1/V1/H1 layer has rightsHolder UNKNOWN, so identification comes first. T1-ED2012 (NXB Thời đại) is a lead only; V1-ED1973 is unverified; the H1-WEB site's rights in the text are not shown.",
+   "requiredEvidence": [
+    "An identified rights holder per layer",
+    "A written grant whose scope covers the public repository, Git history, merged PRs and any product surface"
+   ],
+   "migrationDependencies": [
+    "None (no file changes)"
+   ],
+   "unblocks": [
+    "Makes OPT-RETAIN viable for the covered source"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ]
+  },
+  {
+   "optionId": "OPT-REMOVE",
+   "label": "Remove unnecessary copies",
+   "rightsUncertainty": "LOW for the removed rows, with the same Git-history caveat as locator + hash. Safe only where the anchor survives elsewhere.",
+   "requiredEvidence": [
+    "A per-file record that the removed copy is illustrative and that its canonical copy keeps the anchor",
+    "Confirmation that the field may be emptied: D4/D5 fail on null or empty fields"
+   ],
+   "migrationDependencies": [
+    "D1/D2 as above",
+    "Code and test literals change behaviour (57 rows; CODE_BEHAVIOUR)"
+   ],
+   "unblocks": [
+    "325 illustrative non-canonical copies outside the engineering-bound files can leave the tree without losing an anchor"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "ENGINEERING_PENDING"
+   ]
+  }
+ ],
+ "optionsBySource": {
+  "T1": {
+   "rightsEntryIds": [
+    "T1-WORK",
+    "T1-ED2012",
+    "T1-PDF2014",
+    "T1-IA2017"
+   ],
+   "textLayer": "T1-PDF2014 (2014 retypeset PDF; not committed)",
+   "observedTerms": "No licence on any layer; the host footer claims copyright in the site only (EV-TVTH-HOME).",
+   "preparedDefaultForOwner": "Reduce: CONSOLIDATE then LOCATOR-HASH for PG-05/PG-06, SHORTEN for PG-07; RETAIN only where wording is the evidence, pending RP-10.",
+   "relatedDecisions": [
+    "RP-02",
+    "RP-13 (three PNG crops, R-2)"
+   ],
+   "counts": {
+    "occurrences": 988,
+    "bySource": {
+     "T1": 988,
+     "V1": 0,
+     "H1": 0
+    },
+    "byPriority": {
+     "P1": 22,
+     "P2": 310,
+     "P3": 262,
+     "P4": 394
+    },
+    "distinctCoreSha256": 585,
+    "distinctNfcSha256": 658,
+    "files": 156
+   },
+   "partitionOccurrences": {
+    "PG-01-ENG-D3": 85,
+    "PG-02-ENG-D6": 37,
+    "PG-03-ENG-S9C": 8,
+    "PG-04-TERMS": 264,
+    "PG-05-CANONICAL-REFERENCE": 242,
+    "PG-06-LOCATOR-HASH": 183,
+    "PG-07-MINIMAL-EXCERPT": 37,
+    "PG-08-COLLATION": 62,
+    "PG-09-EDITORIAL": 70
+   },
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ]
+  },
+  "V1": {
+   "rightsEntryIds": [
+    "V1-TRANSLATION",
+    "V1-ED1973",
+    "V1-PDF"
+   ],
+   "textLayer": "V1-PDF (docsach.edu.vn PDF; not committed)",
+   "observedTerms": "No licence; the host footer says \"All rights reserved\"; no policy page (EV-DOCSACH-HOME).",
+   "preparedDefaultForOwner": "Reduce as for T1, and route V1 PROJECT_WORDING (139, of which 113 are in D3 inputs) to RP-08 independent rewording.",
+   "relatedDecisions": [
+    "RP-02",
+    "RP-05",
+    "RP-08"
+   ],
+   "counts": {
+    "occurrences": 849,
+    "bySource": {
+     "T1": 0,
+     "V1": 849,
+     "H1": 0
+    },
+    "byPriority": {
+     "P1": 47,
+     "P2": 155,
+     "P3": 200,
+     "P4": 447
+    },
+    "distinctCoreSha256": 446,
+    "distinctNfcSha256": 484,
+    "files": 175
+   },
+   "partitionOccurrences": {
+    "PG-01-ENG-D3": 124,
+    "PG-02-ENG-D6": 33,
+    "PG-03-ENG-S9C": 8,
+    "PG-04-TERMS": 282,
+    "PG-05-CANONICAL-REFERENCE": 129,
+    "PG-06-LOCATOR-HASH": 132,
+    "PG-07-MINIMAL-EXCERPT": 25,
+    "PG-08-COLLATION": 72,
+    "PG-09-EDITORIAL": 44
+   },
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ]
+  },
+  "H1": {
+   "rightsEntryIds": [
+    "H1-WORK",
+    "H1-WEB"
+   ],
+   "textLayer": "H1-WEB (tuvi.xemtuong.net excerpt page)",
+   "observedTerms": "Site terms limit use to personal non-commercial research and forbid copying without written consent; the footer asks for credit on republication, which conflicts (EV-XT-QUYDINH, EV-XT-H1-PAGE).",
+   "preparedDefaultForOwner": "LOCATOR-HASH for every H1 passage (82; RIGHTS.md and RIGHTS_DECISION_REGISTER name H1 the clearest candidate), or OPT-PERMISSION (written consent) if the owner prefers retention.",
+   "relatedDecisions": [
+    "RP-02",
+    "RP-09"
+   ],
+   "counts": {
+    "occurrences": 145,
+    "bySource": {
+     "T1": 0,
+     "V1": 0,
+     "H1": 145
+    },
+    "byPriority": {
+     "P1": 11,
+     "P2": 10,
+     "P3": 53,
+     "P4": 71
+    },
+    "distinctCoreSha256": 86,
+    "distinctNfcSha256": 92,
+    "files": 51
+   },
+   "partitionOccurrences": {
+    "PG-01-ENG-D3": 2,
+    "PG-02-ENG-D6": 0,
+    "PG-03-ENG-S9C": 11,
+    "PG-04-TERMS": 58,
+    "PG-05-CANONICAL-REFERENCE": 18,
+    "PG-06-LOCATOR-HASH": 24,
+    "PG-07-MINIMAL-EXCERPT": 5,
+    "PG-08-COLLATION": 18,
+    "PG-09-EDITORIAL": 9
+   },
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ]
+  }
+ },
+ "sourceLayers": [
+  {
+   "rightsEntryId": "T1-WORK",
+   "source": "T1",
+   "layer": "historical_underlying_work",
+   "rightsHolder": "UNKNOWN",
+   "role": "The authored work; the author is registered by pen name only; rights holder UNKNOWN.",
+   "optionNotes": [
+    "OPT-RETAIN needs RP-10 or RP-09",
+    "OPT-PERMISSION target UNKNOWN"
+   ],
+   "states": [
+    "RIGHTS_PENDING",
+    "OWNER_DECISION_PENDING"
+   ]
+  },
+  {
+   "rightsEntryId": "T1-ED2012",
+   "source": "T1",
+   "layer": "modern_edited_edition",
+   "rightsHolder": "UNKNOWN",
+   "role": "No text used; the publisher is a lead for identification only.",
+   "optionNotes": [
+    "OPT-PERMISSION: lead only"
+   ],
+   "states": [
+    "RIGHTS_PENDING",
+    "OWNER_DECISION_PENDING"
+   ]
+  },
+  {
+   "rightsEntryId": "T1-PDF2014",
+   "source": "T1",
+   "layer": "scanned_pdf_and_website_contribution",
+   "rightsHolder": "UNKNOWN",
+   "role": "Working text layer for all 988 T1 occurrences; also the source of the 3 committed PNG crops (RP-13).",
+   "optionNotes": [
+    "OPT-LOCATOR-HASH needs this file pinned by sha256 for re-verification",
+    "Host rights in the file UNKNOWN"
+   ],
+   "states": [
+    "RIGHTS_PENDING",
+    "OWNER_DECISION_PENDING"
+   ]
+  },
+  {
+   "rightsEntryId": "T1-IA2017",
+   "source": "T1",
+   "layer": "scanned_pdf",
+   "rightsHolder": "UNKNOWN",
+   "role": "Identity only; no text used.",
+   "optionNotes": [
+    "Not a quotation source"
+   ],
+   "states": [
+    "RIGHTS_PENDING",
+    "OWNER_DECISION_PENDING"
+   ]
+  },
+  {
+   "rightsEntryId": "V1-TRANSLATION",
+   "source": "V1",
+   "layer": "modern_translation",
+   "rightsHolder": "UNKNOWN",
+   "role": "Translation and commentary; 139 PROJECT_WORDING rows follow it.",
+   "optionNotes": [
+    "OPT-RETAIN needs RP-10 or RP-09",
+    "RP-08 rewording boundary is a legal question"
+   ],
+   "states": [
+    "RIGHTS_PENDING",
+    "OWNER_DECISION_PENDING"
+   ]
+  },
+  {
+   "rightsEntryId": "V1-ED1973",
+   "source": "V1",
+   "layer": "modern_edited_edition",
+   "rightsHolder": "UNKNOWN",
+   "role": "Imprint unverified; not a confirmed rights holder.",
+   "optionNotes": [
+    "OPT-PERMISSION target UNKNOWN"
+   ],
+   "states": [
+    "RIGHTS_PENDING",
+    "OWNER_DECISION_PENDING"
+   ]
+  },
+  {
+   "rightsEntryId": "V1-PDF",
+   "source": "V1",
+   "layer": "scanned_pdf_and_website_contribution",
+   "rightsHolder": "UNKNOWN",
+   "role": "Source of the V1 text layer; not committed.",
+   "optionNotes": [
+    "OPT-LOCATOR-HASH needs this file pinned by sha256"
+   ],
+   "states": [
+    "RIGHTS_PENDING",
+    "OWNER_DECISION_PENDING"
+   ]
+  },
+  {
+   "rightsEntryId": "H1-WORK",
+   "source": "H1",
+   "layer": "historical_underlying_work",
+   "rightsHolder": "UNKNOWN",
+   "role": "Book by Nguyễn Phát Lộc; rights holder UNKNOWN.",
+   "optionNotes": [
+    "OPT-RETAIN needs RP-10 or RP-09"
+   ],
+   "states": [
+    "RIGHTS_PENDING",
+    "OWNER_DECISION_PENDING"
+   ]
+  },
+  {
+   "rightsEntryId": "H1-WEB",
+   "source": "H1",
+   "layer": "website_contribution",
+   "rightsHolder": "UNKNOWN",
+   "role": "The excerpt page all 145 H1 occurrences come from; restrictive terms observed.",
+   "optionNotes": [
+    "OPT-LOCATOR-HASH is the prepared default",
+    "OPT-PERMISSION = written consent; whether the site can grant it is UNKNOWN"
+   ],
+   "states": [
+    "RIGHTS_PENDING",
+    "OWNER_DECISION_PENDING"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "decisionId": "RP-01",
+   "title": "Interim rule: no new T1/V1/H1 text in any new file",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "scope": "All future packets and code; no frozen file changes.",
+   "choices": [
+    "ADOPT: new files carry source id, edition id, locator, hash and length only (current CONTRACT practice)",
+    "DO_NOT_ADOPT"
+   ],
+   "consequences": "Stops exposure growing, at no cost. It touches no frozen file and changes none of the 1,982 rows.",
+   "dependsOn": [],
+   "preparedRecommendation": "ADOPT (AI-prepared; the owner decides).",
+   "evidence": [
+    "RIGHTS.md \"Recommended low-risk handling\" 1",
+    "RIGHTS_MATRIX T1-WORK recommendedLowRiskHandling",
+    "sources.json copyrightNotes"
+   ]
+  },
+  {
+   "decisionId": "RP-02",
+   "title": "Default handling per source for T1, V1 and H1 (the R-1 decision)",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "scope": "1,982 occurrences (T1 988, V1 849, H1 145).",
+   "choices": [
+    "RETAIN_PENDING_LEGAL: keep everything until RP-10/RP-09 answer",
+    "REDUCE_BY_DEFAULT: consolidate, then locator-hash or shorten the actionable groups; retain only where wording is the evidence",
+    "MIXED_PER_SOURCE: for example H1 locator-hash, T1/V1 reduce the actionable groups only"
+   ],
+   "consequences": "REDUCE or MIXED makes 795 occurrences plannable (880 with an H1 default). RETAIN_PENDING_LEGAL makes none plannable and keeps every row RIGHTS_PENDING.",
+   "dependsOn": [
+    "RP-01"
+   ],
+   "preparedRecommendation": "MIXED_PER_SOURCE: H1 -> locator + hash; T1/V1 -> reduce the actionable groups (AI-prepared; not legal advice).",
+   "evidence": [
+    "RIGHTS_DECISION_REGISTER R-1",
+    "v3 OPTIONS.md §3 (a)-(d)",
+    "REMEDIATION_MATRIX counts.byStrategyBySource"
+   ]
+  },
+  {
+   "decisionId": "RP-03",
+   "title": "Consolidation unit and canonical-copy rule",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "scope": "Duplicate groups; 871 non-canonical copies by coreSha256.",
+   "choices": [
+    "CORE_SHA256: plan by core hash (1,111 distinct), and require exact-NFC equality before asserting a hash",
+    "EXACT_NFC: plan by exact NFC sha256 (1,229 distinct)"
+   ],
+   "consequences": "Fixes what \"one passage\" means for consolidation, review and permission scope. The core hash merges punctuation and case variants; exact NFC does not.",
+   "dependsOn": [
+    "RP-01"
+   ],
+   "preparedRecommendation": "CORE_SHA256 for planning, EXACT_NFC for any hash assertion (consistent with C1 canonical selection).",
+   "evidence": [
+    "CLASSIFICATION.md §2 R7",
+    "v3 OPTIONS.md §1",
+    "CITATION_REMEDIATION_PLAN.md \"Plan contract and trust boundary\""
+   ]
+  },
+  {
+   "decisionId": "RP-04",
+   "title": "Mechanism for changing frozen research files",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "ENGINEERING_PENDING"
+   ],
+   "scope": "All 1,982 rows carry FROZEN_OVERRIDE_REQUIRED; 1,123 are in non-Markdown files (D2).",
+   "choices": [
+    "ADDENDUM_ONLY: record decisions in a new packet; frozen files keep their text, so exposure in the tree does not fall",
+    "ADDENDUM_PLUS_MARKDOWN_OVERRIDES: frozenOverrides for Markdown files only",
+    "ADDENDUM_PLUS_ALL_OVERRIDES: also authorise non-Markdown evidence edits, as an explicit exception to scripts/research/README.md \"Non-Markdown evidence must use an addendum\"",
+    "DEFER"
+   ],
+   "consequences": "Without this, no option other than RETAIN or PERMISSION can be carried out. Of the 795 plannable rows, 424 are in Markdown files and 371 in non-Markdown files.",
+   "dependsOn": [
+    "RP-01"
+   ],
+   "preparedRecommendation": "Owner choice. AI note: ADDENDUM_ONLY does not reduce exposure in the tree.",
+   "evidence": [
+    "v3 OPTIONS.md §2 D1, D2",
+    "CITATION_REMEDIATION_PLAN.md \"Proposed compatibility model\" 1-3"
+   ]
+  },
+  {
+   "decisionId": "RP-05",
+   "title": "Engineering-bound occurrences (D3, D6, S9C)",
+   "decisionOwner": [
+    "OWNER",
+    "ENGINEERING_OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "ENGINEERING_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "scope": "308 occurrences (140 ENGINEERING_BLOCKED + 168 RETAIN; D3 211, D6 70, S9C 27) in 42 files.",
+   "choices": [
+    "DEFER: leave unchanged until a backend successor-trust design exists",
+    "AUTHORISE_DESIGN: authorise engineering to design anchored successor trust (no change is made here)"
+   ],
+   "consequences": "Needed before any of the 308 can change. It also governs the 114 canonical-reference rows whose canonical copy is engineering-bound. 123 PROJECT_WORDING rows sit here.",
+   "dependsOn": [
+    "RP-02",
+    "RP-04"
+   ],
+   "preparedRecommendation": "Owner choice.",
+   "evidence": [
+    "CLASSIFICATION.md §3",
+    "CITATION_REMEDIATION_PLAN.md dependency impact matrix",
+    "CROSS_TRACK_RECONCILIATION counting units"
+   ]
+  },
+  {
+   "decisionId": "RP-06",
+   "title": "Term and name sequences (rule R1)",
+   "decisionOwner": [
+    "OWNER",
+    "LEGAL_ADVISOR"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "scope": "772 occurrences (604 outside the engineering-bound files).",
+   "choices": [
+    "OUT_OF_SCOPE_PENDING_LEGAL: treat as not a passage until RP-10 says otherwise",
+    "IN_SCOPE: apply the RP-02 default"
+   ],
+   "consequences": "The largest single group. Either answer changes the migration size by up to 604 rows.",
+   "dependsOn": [
+    "RP-10"
+   ],
+   "preparedRecommendation": "Owner choice after RP-10.",
+   "evidence": [
+    "CLASSIFICATION.md §2 R1"
+   ]
+  },
+  {
+   "decisionId": "RP-07",
+   "title": "Wording-comparison rows",
+   "decisionOwner": [
+    "OWNER",
+    "HUMAN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "scope": "152 occurrences in 8 files.",
+   "choices": [
+    "KEEP_COMPARED_SEGMENT: shorten to the compared segment",
+    "HASH_PLUS_DIFF: hash plus a short normalised diff (v2 convention: at most 15 characters; this packet's contract: at most 4 characters per item in new files)",
+    "RETAIN"
+   ],
+   "consequences": "A human must first confirm that wording, not meaning, is what is compared (C1 R6 is file-name based).",
+   "dependsOn": [
+    "RP-02",
+    "RP-04"
+   ],
+   "preparedRecommendation": "Owner choice after the human confirmation.",
+   "evidence": [
+    "CLASSIFICATION.md §2 R6"
+   ]
+  },
+  {
+   "decisionId": "RP-08",
+   "title": "Editorial rows and project wording",
+   "decisionOwner": [
+    "OWNER",
+    "HUMAN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING"
+   ],
+   "scope": "123 HUMAN_EDITORIAL_REVIEW rows outside the engineering-bound files, and 192 PROJECT_WORDING rows (overlapping; 123 of the latter are in D3 inputs and also wait on RP-05).",
+   "choices": [
+    "INDEPENDENT_REWORDING by a qualified human",
+    "RETAIN pending RP-10"
+   ],
+   "consequences": "Rewording project text is an editorial act, not a substitution. Where translation reuse ends and paraphrase begins is a legal question.",
+   "dependsOn": [
+    "RP-02"
+   ],
+   "preparedRecommendation": "Owner choice.",
+   "evidence": [
+    "CLASSIFICATION.md §2 R3/R4/R8",
+    "RIGHTS_MATRIX V1-TRANSLATION"
+   ]
+  },
+  {
+   "decisionId": "RP-09",
+   "title": "Whether to seek rights-holder permission",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "scope": "Per source. This packet contacted no one.",
+   "choices": [
+    "NO",
+    "IDENTIFY_FIRST: research the rights-holder identity per layer",
+    "SEEK: the owner contacts identified holders"
+   ],
+   "consequences": "The only route to RETAIN that does not rely on an exception. Holders are UNKNOWN for every layer.",
+   "dependsOn": [
+    "RP-10"
+   ],
+   "preparedRecommendation": "Owner choice.",
+   "evidence": [
+    "RIGHTS_MATRIX remainingDecisions T1-ED2012, V1-ED1973, H1-WEB"
+   ]
+  },
+  {
+   "decisionId": "RP-10",
+   "title": "Legal questions",
+   "decisionOwner": [
+    "LEGAL_ADVISOR"
+   ],
+   "states": [
+    "RIGHTS_PENDING"
+   ],
+   "scope": "T1, V1, H1 and their layers.",
+   "choices": [
+    "Protection status and jurisdiction",
+    "Whether a quotation or research exception covers the inventoried amounts in a public repository",
+    "Effect of website terms (H1-WEB, T1-PDF2014, V1-PDF) on text the site did not author",
+    "Translation reuse versus independent paraphrase (V1)"
+   ],
+   "consequences": "The answers decide whether RETAIN is viable. None is answered here.",
+   "dependsOn": [],
+   "preparedRecommendation": "No AI recommendation (legal).",
+   "evidence": [
+    "RIGHTS.md \"Open decisions\", Legal"
+   ]
+  },
+  {
+   "decisionId": "RP-11",
+   "title": "Repository distribution posture",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "scope": "REPO-DISTRIBUTION: public, licence null.",
+   "choices": [
+    "KEEP_PUBLIC",
+    "ADD_THIRD_PARTY_NOTICE",
+    "CHANGE_VISIBILITY (an owner operational act)"
+   ],
+   "consequences": "Sets how urgent every RIGHTS_PENDING row is. Changes no file here.",
+   "dependsOn": [],
+   "preparedRecommendation": "Owner choice.",
+   "evidence": [
+    "RIGHTS_MATRIX REPO-DISTRIBUTION",
+    "EV-GH-REPO"
+   ]
+  },
+  {
+   "decisionId": "RP-12",
+   "title": "Git history and published copies",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "scope": "D10: earlier text stays in history and in merged PRs.",
+   "choices": [
+    "OUT_OF_SCOPE (the default in v3 and in the planner)",
+    "CONSIDER_SEPARATELY"
+   ],
+   "consequences": "Every tree-level option leaves history unchanged. A rewrite would be separate operational work.",
+   "dependsOn": [
+    "RP-11"
+   ],
+   "preparedRecommendation": "Owner choice.",
+   "evidence": [
+    "v3 OPTIONS.md D10",
+    "CITATION_REMEDIATION_PLAN.md \"Git and published copies\""
+   ]
+  },
+  {
+   "decisionId": "RP-13",
+   "title": "Copies outside the 1,982-occurrence inventory",
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "scope": "v3 README \"Outside this inventory\" (unit: runs of 20+ core characters, not occurrences): passages/*/span.txt 83, reviews/ 230, backend/src/data 33, frontend/src 7, and others; plus the 3 PNG crops (R-2).",
+   "choices": [
+    "EXTEND_POLICY: apply the same policy and inventory these",
+    "SEPARATE_REVIEW",
+    "NOT_NOW"
+   ],
+   "consequences": "backend/src/data and frontend/src are product-side. Their counts are awareness counts only; they were not itemised.",
+   "dependsOn": [
+    "RP-02"
+   ],
+   "preparedRecommendation": "Owner choice.",
+   "evidence": [
+    "v3 quotation-rights/README.md \"Outside this inventory\"",
+    "RIGHTS_DECISION_REGISTER R-2"
+   ]
+  },
+  {
+   "decisionId": "RP-14",
+   "title": "Scope of the first migration pilot",
+   "decisionOwner": [
+    "OWNER",
+    "ENGINEERING_OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "ENGINEERING_PENDING"
+   ],
+   "scope": "Candidates: the 80 P1 rows (35 files, none engineering-bound), or the H1 passages outside the engineering-bound files.",
+   "choices": [
+    "P1_ONLY",
+    "H1_ONLY",
+    "OD01_SUBSET (v2's 55 excerpts; touches D3 and D8)",
+    "NONE_YET"
+   ],
+   "consequences": "Turns planning into one bounded, reviewable pilot. Execution still needs source offsets (recorded for only 72 of the 795 plannable rows) and an addendum validator.",
+   "dependsOn": [
+    "RP-02",
+    "RP-03",
+    "RP-04"
+   ],
+   "preparedRecommendation": "P1_ONLY (highest priority, no engineering binding).",
+   "evidence": [
+    "CLASSIFICATION.md §6",
+    "CITATION_REMEDIATION_PLAN.md \"Proposed compatibility model\" 7"
+   ]
+  }
+ ],
+ "approvalSequence": [
+  {
+   "step": 1,
+   "decisionIds": [
+    "RP-01",
+    "RP-11"
+   ],
+   "why": "Zero-cost containment and context; no file change."
+  },
+  {
+   "step": 2,
+   "decisionIds": [
+    "RP-02",
+    "RP-03",
+    "RP-04"
+   ],
+   "why": "With RP-01, the minimum viable owner decision: unblocks migration planning for 795 occurrences."
+  },
+  {
+   "step": 3,
+   "decisionIds": [
+    "RP-10",
+    "RP-14"
+   ],
+   "why": "Legal questions run in parallel; the pilot scope turns planning into one bounded batch."
+  },
+  {
+   "step": 4,
+   "decisionIds": [
+    "RP-07",
+    "RP-08"
+   ],
+   "why": "Human-review routes for the 275 wording and editorial rows."
+  },
+  {
+   "step": 5,
+   "decisionIds": [
+    "RP-05",
+    "RP-06",
+    "RP-09"
+   ],
+   "why": "Engineering-bound rows, term sequences and permission depend on earlier answers."
+  },
+  {
+   "step": 6,
+   "decisionIds": [
+    "RP-12",
+    "RP-13"
+   ],
+   "why": "History and out-of-inventory scope."
+  }
+ ],
+ "outOfScope": [
+  "Qing/Wikisource (R-3), iztro (R-4) and NAJ (R-5) records: not T1/V1/H1; see RIGHTS_DECISION_REGISTER.md",
+  "scripts/research/citation-remediation/ planner: background only; it grants no authorisation"
+ ]
+}
