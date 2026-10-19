@@ -1,4 +1,5 @@
 import { timingSafeEqual } from 'node:crypto';
+import { requestLogLine } from './requestLog.js';
 
 const DEFAULT_LIMIT = 120;
 const DEFAULT_WINDOW_MS = 60_000;
@@ -33,24 +34,36 @@ export function createNumerologyRateLimit({
     buckets = new Map(),
     maxKeys = DEFAULT_MAX_KEYS
 } = {}) {
-    const safeLimit = Number.isInteger(limit) && limit > 0 ? limit : DEFAULT_LIMIT;
-    const safeWindow = Number.isInteger(windowMs) && windowMs > 0 ? windowMs : DEFAULT_WINDOW_MS;
-    const safeMaxKeys = Number.isInteger(maxKeys) && maxKeys > 0 ? maxKeys : DEFAULT_MAX_KEYS;
-    const cleanupInterval = Math.min(safeWindow, 1000);
-    let nextCleanupAt = 0;
+    const safeLimit = Number.isSafeInteger(limit) && limit > 0 ? limit : DEFAULT_LIMIT;
+    const safeWindow = Number.isSafeInteger(windowMs) && windowMs > 0 ? windowMs : DEFAULT_WINDOW_MS;
+    const safeMaxKeys = Number.isSafeInteger(maxKeys) && maxKeys > 0 ? maxKeys : DEFAULT_MAX_KEYS;
+    if (!(buckets instanceof Map) || buckets.size !== 0) throw new TypeError('Rate-limit storage must be an empty Map');
+    if (typeof now !== 'function') throw new TypeError('Rate-limit clock must be a function');
+    // Fixed windows + nondecreasing time keep insertion order in expiry order.
+    // Storage is owned by this limiter; injected Maps are observation/test seams.
+    const retryInterval = Math.min(safeWindow, 1000);
+    let nextOverflowRetryAt = 0;
+    let lastTime = 0;
     return function numerologyRateLimit(req, res, next) {
         if (req.method === 'OPTIONS') return next();
-        const time = now();
-        if (time >= nextCleanupAt) {
-            for (const [storedKey, stored] of buckets) if (time >= stored.resetAt) buckets.delete(storedKey);
-            nextCleanupAt = time + cleanupInterval;
+        const observedTime = now();
+        if (!Number.isSafeInteger(observedTime) || observedTime < 0) throw new RangeError('Invalid rate-limit clock');
+        const time = Math.max(lastTime, observedTime);
+        lastTime = time;
+        // Retain the existing overflow retry/reset hint cadence independently of cleanup.
+        if (time >= nextOverflowRetryAt) nextOverflowRetryAt = time + retryInterval;
+        // Each admitted entry is removed once; live/denied requests inspect at most
+        // one live entry. Across R requests and A admissions, visits <= R + A.
+        for (const [storedKey, stored] of buckets) {
+            if (time < stored.resetAt) break;
+            buckets.delete(storedKey);
         }
         const key = numerologyClientKey(req, { trustProxy, proxyToken });
         let bucket = buckets.get(key);
-        if (!bucket || time >= bucket.resetAt) {
-            if (!bucket && buckets.size >= safeMaxKeys) {
+        if (!bucket) {
+            if (buckets.size >= safeMaxKeys) {
                 // Fail closed without storing a new key or evicting an active budget.
-                bucket = { count: safeLimit, resetAt: nextCleanupAt };
+                bucket = { count: safeLimit, resetAt: nextOverflowRetryAt };
             } else {
                 bucket = { count: 0, resetAt: time + safeWindow };
                 buckets.set(key, bucket);
@@ -63,8 +76,7 @@ export function createNumerologyRateLimit({
         if (bucket.count <= safeLimit) return next();
         const retryAfter = Math.max(1, Math.ceil((bucket.resetAt - time) / 1000));
         res.set('Retry-After', String(retryAfter));
-        const loggedPath = String(req.originalUrl || req.url || '').split('?')[0];
-        console.log(`${req.method} ${loggedPath}`);
+        console.log(requestLogLine(req));
         return res.status(429).json({
             ok: false,
             error: {
