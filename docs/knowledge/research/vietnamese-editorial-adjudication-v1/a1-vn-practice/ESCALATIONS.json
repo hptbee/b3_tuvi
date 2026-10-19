@@ -1,0 +1,72 @@
+[
+  {
+    "id": "ESC-A1-01",
+    "question": "Is Chu Menh by year branch (default) an editorial choice, a historical reading, or contested?",
+    "evidenceIds": [
+      "A1-R08-chu-menh"
+    ],
+    "locators": [
+      "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md:24",
+      "backend/src/engine/tuviRules.mjs:268"
+    ],
+    "candidateConclusions": [
+      "yearChi default, menhChi opt-in (A1 working recommendation)",
+      "menhChi is the other manual reading and should be a named profile or the default"
+    ],
+    "strongestCounterargument": "The cited Vietnamese page states two theories; the yearChi choice is not traceable to a book. Measured effect: the label differs in 84.7% of grid charts.",
+    "currentState": "UNRESOLVED_CONFLICT",
+    "needs": "Reading of the Chu Menh sections of T1/H1/V1 by a reviewer (no quotation); Opus routing."
+  },
+  {
+    "id": "ESC-A1-02",
+    "question": "Do Trung Chau differences (Hoa/Linh placement, luu Thai Tue) change stars the default already places, and do they justify a named opt-in profile?",
+    "evidenceIds": [
+      "A1-R14-alternative-status"
+    ],
+    "locators": [
+      "docs/knowledge/sources.json trung-chau-wang-tingzhi.verificationNotes"
+    ],
+    "candidateConclusions": [
+      "research-only until a primary dossier exists (A1)",
+      "create an internal opt-in Trung Chau profile after source review"
+    ],
+    "strongestCounterargument": "The only evidence is one secondary article not checked against the school book; A1 cannot tell whether its stated differences are historical or the article’s own summary.",
+    "currentState": "UNRESOLVED_CONFLICT",
+    "needs": "A Trung Chau primary or commentary witness; any calculation change only via a separate PR."
+  },
+  {
+    "id": "ESC-A1-03",
+    "question": "Thien Thuong/Thien Su swap, Khoi Viet for Canh, Luu Ha table: pick one or keep multiple valid?",
+    "evidenceIds": [
+      "A1-R10-open-variants-not-wired"
+    ],
+    "locators": [
+      "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md:26-31"
+    ],
+    "candidateConclusions": [
+      "keep the current tables as documented defaults",
+      "adopt the other source’s values for one or more cells"
+    ],
+    "strongestCounterargument": "The maintainers record that the sources do not agree; any pick changes charts.",
+    "currentState": "UNRESOLVED_CONFLICT",
+    "needs": "An independent Vietnamese-manual locator for each cell; possible runtime-calculation change."
+  },
+  {
+    "id": "ESC-A1-04",
+    "question": "Seven of nine school-profile keys are labels with no code effect (measured). Should registry and docs be corrected, and does any caller assume they are switchable?",
+    "evidenceIds": [
+      "A1-R02-profile-key-wiring"
+    ],
+    "locators": [
+      "backend/src/engine/schoolProfile.js:6-27",
+      "backend/src/engine/tuviRules.mjs:219-221,268"
+    ],
+    "candidateConclusions": [
+      "documentation correction only",
+      "wire the keys (new engine work)"
+    ],
+    "strongestCounterargument": "A documentation-only fix leaves a declared but inert configuration surface.",
+    "currentState": "ENGINEERING_SAFE_TO_PREPARE",
+    "needs": "Lead decision; separate PR."
+  }
+]

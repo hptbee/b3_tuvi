@@ -1,0 +1,2361 @@
+{
+ "packet": "vietnamese-editorial-adjudication-v1",
+ "worker": "A7",
+ "file": "SOURCE_VARIANT_RESOLUTIONS.json",
+ "lineHashConvention": "sha256 over the UTF-8 bytes of one line (CRLF->LF, split on LF, 1-based, no terminator). Repo files are read from this checkout; WS1/WS2/WS3 lines from the scratch revision files whose whole-file LF sha256 equal the v2 values (listed in sourceFiles). Every check below recomputed the hash and confirmed the differing characters at the locator (recheck MATCH).",
+ "sourceFiles": {
+  "WS1": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a",
+  "WS2": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+  "WS3": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b",
+  "QX1": "82af8a3840e2b0dab93b8faff58ac9ce40afe64691bfdcf6887ca624dd1fe7f3",
+  "QX2": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+  "IZ3": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+  "W2": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+  "QAZ": "a527e1ee5669a11444a2ea11b3cf9f4e1913de3a8b961ab98d422195e6d03867",
+  "B": "5a216a81ab4a9566eecf9b74689be2a52cb7686e57cb8333812e1ea46d73c4e2",
+  "C": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+  "D": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+  "E": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+  "F": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7",
+  "G": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+  "H": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+  "I": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+  "K": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+  "S9C": "10d86396b323f21aefb0c80fc4c2714de4c2ce1a5551125100393c44dd39bfb9"
+ },
+ "recheckSummary": {
+  "loci": 110,
+  "mismatches": 0,
+  "agreesWithR5QingLineHashes": "21 of 21 lines that R5 also hashed"
+ },
+ "runtimeSweep": {
+  "unit": "sampled charts = (sexagenary years in the stated subset) x lunar months 1-12 x lunar days 1-30 x hours 1-12 x gender +1/-1, non-leap; not population-weighted",
+  "backendInputsLfSha256": {
+   "backend/src/engine/tuviRules.mjs": "99db0ae45384beb905aa6ecae6c4d1f653ad13d1c31edecbe6227a027e7d1ec1",
+   "backend/src/engine/normalizeChart.js": "464bda45bc775357fcc13456a612603735767635c49abae847358f3107232a3b",
+   "backend/src/engine/combinationMatch.js": "d524b699254af55ed72bc68c8b7f827bc4d4f8d8ea8a27252fc86f285208b758",
+   "backend/src/data/formulaV1.mjs": "615fe1b579a113eac74b084eccb8e78088fd3acd2a818c59ebf6965b23d8af90",
+   "backend/src/data/combinations.json": "b4851dbd49ad7f51512277fa0580e2d3ccd58c32c92604a79d3489278477a96f",
+   "backend/src/data/khoiMap.json": "4f8aca679c2fb977a64dad35e64a348815a7f68918482a6ec0e14c0a6ead96e7",
+   "backend/src/data/vietMap.json": "f8a2727d255a3a5bb7a481bf698001819cd5660553adeba6ee351e3e4d4f0b26"
+  },
+  "variants": {
+   "v09_viet_tuat_for_binh_dinh": {
+    "charts": 103680,
+    "servedChanged": 17280,
+    "internalChanged": 17280,
+    "servedIds": {
+     "thien_at_cung_menh": 17280
+    },
+    "internalIds": {
+     "thien_at_cung_menh": 17280
+    }
+   },
+   "v10_swap_khoi_viet_for_tan": {
+    "charts": 51840,
+    "servedChanged": 0,
+    "internalChanged": 0,
+    "servedIds": {},
+    "internalIds": {}
+   },
+   "v11_huu_bat_fixed_tuat": {
+    "charts": 103680,
+    "servedChanged": 2466,
+    "internalChanged": 2466,
+    "servedIds": {
+     "ta_huu_dong_cung": 1440,
+     "giap_de_dang_khoa": 458,
+     "khoa_minh_loc_am": 764
+    },
+    "internalIds": {
+     "ta_huu_dong_cung": 1440,
+     "giap_de_dang_khoa": 458,
+     "khoa_minh_loc_am": 764
+    }
+   },
+   "v25_hoa_start_dan_hoi_mao_mui": {
+    "charts": 129600,
+    "servedChanged": 2334,
+    "internalChanged": 3060,
+    "servedIds": {
+     "hoa_tham": 900,
+     "cu_phung_tu_sat": 1434
+    },
+    "internalIds": {
+     "hoa_tham": 900,
+     "cu_hoa_kinh_duong": 1200,
+     "cu_phung_tu_sat": 1434
+    }
+   },
+   "v03_thien_khong_by_hour": {
+    "charts": 103680,
+    "servedChanged": 0,
+    "internalChanged": 1848,
+    "servedIds": {},
+    "internalIds": {
+     "menh_vcd_tam_khong": 1848
+    }
+   }
+  },
+  "combo30": {
+   "cellsSeen": 144,
+   "spanReachable": [],
+   "sameOrOppositeReachable": [
+    "12:3:sun"
+   ],
+   "moonSameOrOpposite": []
+  },
+  "note": "Alternative readings were simulated on scratch copies of tuviRules.mjs; backend/ was not edited. \"served\" = evaluateNormalizedFormulas default options, as interpretation/pipeline.js calls it."
+ },
+ "variants": [
+  {
+   "id": "TXV-01",
+   "title": "諸吉 vs 諸兇/凶 in the 紫微 answer of the 卷一 Q&A",
+   "r5Tier": "P1",
+   "priorityRank": 10,
+   "impactAxes": [
+    "CONDITION_POLARITY",
+    "INTERPRETATION_ELIGIBILITY"
+   ],
+   "differingCharacters": {
+    "familyA": "吉",
+    "familyB": "兇/凶"
+   },
+   "witnesses": [
+    {
+     "locator": "WS1 L222 (zh.wikisource oldid 7913704; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "b2a92f1439b8eb77a05dc0ef2e8cd4e4ed164e850591dffbe38f2860ef3746d4",
+     "lineLength": 39,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-first-batch-9/qa-ziwei-excerpt.txt:3",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "1961cd786f1a4c9967e5ae8ad819aaf4f3b2248636f1f4a443cdb54c33472da4",
+     "lineLength": 537,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:55",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "b7c9c537f662160e565ce5a8adc202d674190b181663385d86f4087e21e76a69",
+     "lineLength": 40,
+     "recheck": "MATCH"
+    }
+   ],
+   "independence": "All Qing witnesses (WS1/WS2/WS3, W2, IZ3, iztro, qa copies) are one Qing family; agreement between them is not independent corroboration. The Ming side is a single-pass AI reading.",
+   "classification": {
+    "primary": "COPY_FAMILY_DIVERGENCE (inside the one Qing family; origin before iztro conversion per v3)",
+    "considered": [
+     "TEXTUAL_CORRUPTION (direction unknown)"
+    ],
+    "reasoning": "Re-read: WS1 L222 has 吉 in the 或 clause; qa-ziwei L3 (family B) has 兇 at the same clause (its 諸吉 occurrence is a different clause). No Ming witness of this answer is transcribed. Context only: the Ming gloss on 君子在野 (C:55, AI) reads 吉 where WS1 L858 reads 言 (TXV-29); a 吉 reading there fits the metaphor of good stars kept out of place, but it is another passage and AI-only, so it does not decide this clause."
+   },
+   "recommendation": {
+    "kind": "UNRESOLVED_CONFLICT",
+    "selected": null,
+    "witnessBasis": "none decisive",
+    "labelledEditorial": false,
+    "why": "Two partly dependent digital families disagree and no independent witness is in the repo. Product handling meanwhile: no served statement may depend on the polarity of this clause; quotations name the witness and carry the variant note."
+   },
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "confidence": {
+    "level": "LOW",
+    "prose": "No print or image witness."
+   },
+   "affected": {
+    "auditStatements": [
+     "TV-06 (direct)",
+     "TV-09 (indirect)"
+    ],
+    "knowledgeRecords": [
+     "KRB9-METHOD-VI-PHA-SCOPE (range only)"
+    ]
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none: no rule, formula, predicate or conditional spec cites the clause (R5 grep, re-run here on backend/src: 0 hits for the clause ids).",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-02",
+   "title": "地空 (W2, iztro) vs 天空 (WS2) inside the 卷二 entry on the hour-placed 空 star",
+   "r5Tier": "P1",
+   "priorityRank": 13,
+   "impactAxes": [
+    "STAR_IDENTITY (name binding only)"
+   ],
+   "differingCharacters": {
+    "familyA": "天",
+    "familyB": "地"
+   },
+   "witnesses": [
+    {
+     "locator": "juan2-palace/foundational-single-star-packet/derived-juan2.txt:505",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "ea29e8c0b0435f9a36e12d56ba9e7c7ccdf5e4e5df0cdcaa14445908e8504c0e",
+     "lineLength": 2,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "juan2-palace/foundational-single-star-packet/derived-juan2.txt:506",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "445497f69094bd719106a26f5d53794a34698908b4ae050debb64a2d144e9bb7",
+     "lineLength": 97,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "juan2-palace/foundational-single-star-packet/derived-juan2.txt:508",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "443720c8bc636668355e055faecfa63f82643bfe5adbd833d3f36a53acf3eefc",
+     "lineLength": 7,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "juan2-palace/foundational-single-star-packet/derived-juan2.txt:509",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "278c78fd761b9047d031f210d9a86b9a7f089cef2725af74cbfcb15bbc8566d7",
+     "lineLength": 32,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "juan2-palace/foundational-single-star-packet/derived-juan2.txt:510",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "f8117c176024b7f849afef063ed3afe39517c30f5235c5e695c3143f08b440e0",
+     "lineLength": 7,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "juan2-palace/foundational-single-star-packet/derived-juan2.txt:512",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "b449d5c4846d51f5609864f9d958877167d9f43ef4cdd7dd698a437de40869c1",
+     "lineLength": 10,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "juan2-palace/foundational-single-star-packet/derived-juan2.txt:511",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "57e1d4916daf3e19d61352fbb862b340bbfaf70cef57d92ad602838ee17e6e95",
+     "lineLength": 32,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "juan2-palace/foundational-single-star-packet/derived-juan2.txt:92",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "e038d04f1fc57b029c760f14467876d20ad640e2ade83a44a04953b4a7ca2638",
+     "lineLength": 6,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "juan2-palace/foundational-single-star-packet/derived-juan2.txt:536",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "a1fd095ba760a71b96bbd0f619874e1b0106a00e41b413eaf0219d4b71ae98d4",
+     "lineLength": 88,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "juan2-palace/foundational-single-star-packet/derived-juan2.txt:642",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "25702aa8c1d8fc690900971fc7251f910fee1d06ae5b34d5a5beda6c129368ee",
+     "lineLength": 28,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "WS2 L1199 (zh.wikisource oldid 1963110; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "06d8d5887af43c9e5edbcdc7039ea6653bcfba73a826d6fe3d84248e22a149e4",
+     "lineLength": 43,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "WS2 L1205 (zh.wikisource oldid 1963110; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "9e9a6e807349c7c5c94682ed28a9d5d2ae8b04b5bb3bc344ee2ca287e64de725",
+     "lineLength": 8,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "WS2 L1207 (zh.wikisource oldid 1963110; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "3d5f5c0f3711f1912a34587c0a087f35837ec26b2b24c43f9664e10ab840b65f",
+     "lineLength": 38,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "WS2 L1209 (zh.wikisource oldid 1963110; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "20ed5aa5f4347e853e95c8ee5c5e37c1185d5abc46be1dfdbe15f8a1b485cb43",
+     "lineLength": 8,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "WS2 L1213 (zh.wikisource oldid 1963110; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "044854a4992b92f94988261968caff9ba9db0fcfaf5dcd5c4c2a48b0c193df66",
+     "lineLength": 11,
+     "recheck": "MATCH"
+    }
+   ],
+   "independence": "All Qing witnesses (WS1/WS2/WS3, W2, IZ3, iztro, qa copies) are one Qing family; agreement between them is not independent corroboration. The Ming side is a single-pass AI reading.",
+   "classification": {
+    "primary": "DIFFERENT_SOURCE_PROFILE (family-B normalization of the star name)",
+    "considered": [
+     "COPY_FAMILY_DIVERGENCE"
+    ],
+    "reasoning": "Re-read: W2 uses 地空 at L505-510 and L512 but keeps 天空 at L92, L506, L511, L536 and L642; WS2 has 天空 at L1199-1213. The placement verse of both editions names the hour star 天空 (TXV-03). A partial renaming inside family B is best explained as normalization toward the modern name, not as the 全書 wording."
+   },
+   "recommendation": {
+    "kind": "VN_PRODUCT_HANDLING",
+    "selected": "Bind the entry to tiankong_hour (runtime Địa Không) by identity; quote each witness in its own form; attribute 天空 as the 全書 name and 地空 as the family-B form.",
+    "witnessBasis": "WS2 L1199-1213, W2 L505-512, TXV-03 placement verse.",
+    "labelledEditorial": true,
+    "why": "Identity binding makes the name difference harmless and matches the Vietnamese star name."
+   },
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "confidence": {
+    "level": "HIGH",
+    "prose": "Positions re-verified; no Ming 卷二 text is transcribed."
+   },
+   "affected": {
+    "attribution": [
+     "SUPPORTING_STAR_SEMANTICS tiankong_hour alias",
+     "PROFILE_COMPATIBILITY knob 9"
+    ]
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-03",
+   "title": "天空: hour-placed star (全書) vs year-placed star (T1/iztro/runtime Thiên Không)",
+   "r5Tier": "P1",
+   "priorityRank": 1,
+   "impactAxes": [
+    "STAR_IDENTITY",
+    "RULE_IDENTITY",
+    "INTERPRETATION_ELIGIBILITY"
+   ],
+   "differingCharacters": {
+    "note": "No character differs: the name 天空 denotes an hour-placed star in the 全書 and a year-placed star (Thái Tuế + 1) in T1/iztro/runtime.",
+    "qingVerseDirectionWord": "向",
+    "mingVerseDirectionWord": "回"
+   },
+   "witnesses": [
+    {
+     "locator": "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:33",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "40c390a27cbde965488d51a5e437bd45f67dee5625f69da0863c36683f2290a4",
+     "lineLength": 16,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:35",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "f509fe8052e94de4ec5968b07a57d4c2de9e9efcacfe4024451a707fb45d1ca8",
+     "lineLength": 49,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:61",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "9caf0a826eaa941ed578f69c4bc491248bdeaaa5d8efb56d40d572d73edbd523",
+     "lineLength": 17,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt:38 (WS1 L491)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "76925f1bf73fc10ebb970e05af872c5f0684df042dad4335238dbbf8f7bd8558",
+     "lineLength": 18,
+     "recheck": "MATCH"
+    }
+   ],
+   "independence": "All Qing witnesses (WS1/WS2/WS3, W2, IZ3, iztro, qa copies) are one Qing family; agreement between them is not independent corroboration. The Ming side is a single-pass AI reading.",
+   "classification": {
+    "primary": "DIFFERENT_TECHNICAL_IDENTITY",
+    "considered": [
+     "DIFFERENT_SOURCE_PROFILE",
+     "COPY_FAMILY_DIVERGENCE (rejected: Ming and Qing agree on name and hour rule)"
+    ],
+    "reasoning": "Re-read: the committed WS2 verse (qing-excerpts ws2:33) and its worked example (ws2:35) place 天空 by birth hour counting back from 亥; W1 K:61 (AI) gives the same rule. Recomputed against runtime: tuviRules.mjs places Địa Không at fixChi(12 - hour + 1), which equals that position for every hour (子 -> 亥, 丑 -> 戌, 午 -> 巳, matching ws2:35), while Thiên Không is fixChi(Thái Tuế + 1). The two profiles use one name for two stars; this is not a copying error."
+   },
+   "recommendation": {
+    "kind": "VN_PRODUCT_HANDLING",
+    "selected": "Keep two identities: tiankong_hour = runtime Địa Không (the 全書 天空), tiankong_year = runtime Thiên Không (T1/iztro profile). Bind every 全書 clause naming 天空 to tiankong_hour by identity id, never by string; display the Vietnamese name Địa Không with the source name recorded as an alias.",
+    "witnessBasis": "Placement equivalence between WS2 L86-90 (committed) / W1 K:61 and tuviRules.mjs Địa Không; T1 L525 (hash only) for the year star.",
+    "labelledEditorial": true,
+    "why": "This is option (b-1) of R5. It preserves both Vietnamese stars exactly as the runtime already places them and removes the string-binding hazard. PS-A-18 and PS-A-39 already bind 天空 to the hour star this way."
+   },
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "MULTIPLE_VALID_PROFILES",
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "confidence": {
+    "level": "HIGH",
+    "prose": "The placement equivalence is arithmetic on committed text and runtime code; the paleographic check of W1 frame 77 R (HW3-B-02) only affects whether the Ming half is confirmed."
+   },
+   "affected": {
+    "combos": [
+     "combo_23",
+     "combo_57",
+     "combo_63",
+     "combo_31",
+     "combo_17"
+    ],
+    "formulas": [
+     "menh_ly_phung_khong",
+     "khong_kiep_giap_menh",
+     "menh_vcd_tam_khong"
+    ],
+    "predicateSpecs": [
+     "PS-A-18",
+     "PS-A-39"
+    ],
+    "conditionalSpecs": [
+     "CIS-A-17"
+    ],
+    "sourceReview": [
+     "SR-C-06"
+    ],
+    "knobs": [
+     "knob 9",
+     "knob 10"
+    ]
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none: runtime already keeps the two stars distinct (tuviRules.mjs Địa Không by hour, Thiên Không at Thái Tuế + 1; wave3Supporting.js keeps tiankong_hour and tiankong_year).",
+    "hazardMeasured": "If a 全書 天空 clause were bound by name to Thiên Không (simulated by placing Thiên Không by hour, first 12 sexagenary years): served formula output (evaluateNormalizedFormulas, default options) changes on 0 of 103680 sampled charts; ids: none; with includeNonPublic: 1848 of 103680; ids: menh_vcd_tam_khong 1848.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-04",
+   "title": "向 (WS2 L88) vs 回 (W1 K:61) in the 天空 placement verse",
+   "r5Tier": "P3",
+   "priorityRank": null,
+   "differingCharacters": {
+    "qing": "向",
+    "ming": "回"
+   },
+   "witnesses": [
+    {
+     "locator": "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:33",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "40c390a27cbde965488d51a5e437bd45f67dee5625f69da0863c36683f2290a4",
+     "lineLength": 16,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:61",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "9caf0a826eaa941ed578f69c4bc491248bdeaaa5d8efb56d40d572d73edbd523",
+     "lineLength": 17,
+     "recheck": "MATCH"
+    }
+   ],
+   "classification": {
+    "primary": "per R5 (not reopened)"
+   },
+   "recommendation": {
+    "kind": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+    "selected": null,
+    "why": "Direction is carried by 逆 in both witnesses (committed ws2:33, K:61); 向/回 changes no position."
+   },
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "affected": {
+    "ids": [
+     "T08",
+     "HW3-B-02",
+     "combo_57 criterion 3 (reverted in Wave 3; CROSS_DOMAIN_CONFLICT_REGISTER X-21)"
+    ],
+    "counts": {
+     "records": 0,
+     "recordsUnit": "knowledge records citing WS2 L88 or K:61"
+    },
+    "runtime": "none",
+    "tests": "none"
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-05",
+   "title": "迭 vs 叠 in the 羊陀 doubling term (and the Wave 3 label 疊並)",
+   "r5Tier": "P2",
+   "priorityRank": null,
+   "differingCharacters": {
+    "zh_TW-derived copies": "叠",
+    "all other witnesses": "迭",
+    "waveLabel": "疊 (attested in no witness)"
+   },
+   "witnesses": [
+    {
+     "locator": "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:155",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "6f1adecb99d87b207d9887f699b4576db64eee40e42b5412a8d3285ece3068f5",
+     "lineLength": 70,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "WS3 L124 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "6bd2be3835665cba23dbf6b88965c108e170001cda266d3632bc0e366a20ad6f",
+     "lineLength": 70,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt:166",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "91bfb5b49b17ab5b1ca379913f2320195c7d1edd8f0f73f12c87d68c8d578a45",
+     "lineLength": 12,
+     "recheck": "MATCH"
+    }
+   ],
+   "classification": {
+    "primary": "per R5 (not reopened)"
+   },
+   "recommendation": {
+    "kind": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+    "selected": null,
+    "why": "SCRIPT_CONVERSION in the zh_TW-derived copies only; the defined term does not depend on the glyph. Quote 迭 outside those copies; 疊並 stays an unattested research label. No runtime doubling logic."
+   },
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "affected": {
+    "quotesOrLabels": [
+     "knowledge-wave-3/temporal/TEMPORAL_MATRIX.json:1052-1053 and .md:89 (TI-13: quotes IZ3 L155 with 叠; rule text uses 疊並)",
+     "knowledge-wave-3/temporal/NATAL_TEMPORAL_INTERACTION.md:35, :49 (NT-09 label 疊並)",
+     "knowledge-wave-3/supporting/SUPPORTING_STAR_SEMANTICS.json:1598, :1609 and .md:340 (WS3:546 quote with 迭)",
+     "knowledge-first-batch-37/knowledge-records.json:304 and DOSSIER.md:62 (KRB37-TAT-ACH-THAM-LANG boundary note names the qa-tham_lang L3 clause)"
+    ],
+    "knowledgeRecords": [
+     "KRB11-QL-THAM",
+     "KRB11-TB-THAM",
+     "KRB12-DI-SAT",
+     "KRB12-QL-SAT",
+     "KRB14-DT-THAM",
+     "KRB14-PD-THAM",
+     "KRB15-NB-SAT",
+     "KRB15-PD-SAT",
+     "KRB37-DIEN-TRACH-THAT-SAT",
+     "KRB37-TAT-ACH-THAM-LANG"
+    ],
+    "wave31LocatorOnly": [
+     "TL-01",
+     "TL-06",
+     "TS-01",
+     "TS-04",
+     "TS-05"
+    ],
+    "runtime": "none",
+    "tests": "none",
+    "counts": {
+     "quotesOrLabels": 4,
+     "quotesOrLabelsUnit": "research items that quote or label the term (TI-13, NT-09, SUPPORTING_STAR_SEMANTICS WS3:546 row, KRB37-TAT-ACH-THAM-LANG note)",
+     "knowledgeRecords": 10,
+     "knowledgeRecordsUnit": "records whose range covers qa-tham_lang L3 or qa-that_sat L3 (recs.py; none covers IZ3 L154-475 disputed lines)",
+     "repoPositionsZhTwForm": 9,
+     "repoPositionsZhTwFormUnit": "occurrences of 叠 in repo zh_TW-derived copies (IZ3 6 + qa-tham_lang 1 + qa-that_sat 2)"
+    }
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-06",
+   "title": "凋 vs 雕 (卷三, pine-and-cypress image)",
+   "r5Tier": "P1",
+   "priorityRank": null,
+   "differingCharacters": {
+    "zh_TW-derived": "雕",
+    "others": "凋"
+   },
+   "witnesses": [
+    {
+     "locator": "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:541",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "f32639da4f34a52e05f9e263b881576b10b8bb070ee8569cd41b64e61906ab49",
+     "lineLength": 50,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "WS3 L633 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "70d30dd8276fa2afb7b72d72ef13798dea7ca4b22eb835630e314ac2c0b29a15",
+     "lineLength": 51,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt:30",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "1ab002c00c1f7c3548d0f2eff35cbb8b2abd3afef1429325e0282f2debbf4e88",
+     "lineLength": 40,
+     "recheck": "MATCH"
+    }
+   ],
+   "classification": {
+    "primary": "per R5 (not reopened)"
+   },
+   "recommendation": {
+    "kind": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+    "selected": null,
+    "why": "Conversion artefact (雕) in the zh_TW-derived IZ3 only; no record, claim or rule cites the sentence. If quoted, use 凋 with a note."
+   },
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "affected": {
+    "ids": [],
+    "counts": {
+     "records": 0,
+     "recordsUnit": "records, claims or Wave 3/3.1 files citing IZ3 L541 or WS3 L633 (TC-07 grep; recs.py)"
+    },
+    "runtime": "none",
+    "tests": "none"
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-07",
+   "title": "兇 vs 凶 (general, and the de-ngo-hung-do span)",
+   "r5Tier": "P2",
+   "priorityRank": null,
+   "differingCharacters": {
+    "renderAndZh_TW": "兇",
+    "storedWikitextAndZh_CN": "凶"
+   },
+   "witnesses": [
+    {
+     "locator": "WS1 L45 (zh.wikisource oldid 7913704; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "12343640cc414ffa906157233415f0d9d957ae8ce7498664f77372f4a0c7a14f",
+     "lineLength": 22,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:217",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "4edb80fa2912643a93ca57b9b674202f2423511c4e1859fd55512279bfdd04aa",
+     "lineLength": 25,
+     "recheck": "MATCH"
+    }
+   ],
+   "classification": {
+    "primary": "per R5 (not reopened)"
+   },
+   "recommendation": {
+    "kind": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+    "selected": null,
+    "why": "SCRIPT_CONVERSION (same word). Not a chart-output issue; the literal-form dependency in sprint9cBaseline.js:50/:90-91 is an engineering test-gate hazard for a separate Lead PR, not a textual decision."
+   },
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "affected": {
+    "deNgoHungDo": "17 occurrences REPIN_SCRIPT_VARIANT (v3 REPIN_MAP); reconciliation kept (v3 STATUS_CONSISTENCY_AUDIT 63/63 replays).",
+    "tests": "backend/test/sprint9cDiscovery.test.mjs via sprint9cBaseline.js:50, :90-91",
+    "runtime": "none",
+    "counts": {
+     "spanOccurrences": 17,
+     "spanOccurrencesUnit": "citation occurrences carrying the de-ngo-hung-do span (v3 REPIN_MAP)",
+     "testFiles": 1,
+     "testFilesUnit": "test files whose derived obligations depend on the literal 兇 form"
+    }
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-08",
+   "title": "日上 (W2 L51, iztro) vs 月上 (WS2 L199): starting point for the hour count in the 鐵蛇關 child-danger method",
+   "r5Tier": "P1",
+   "priorityRank": 18,
+   "impactAxes": [
+    "RULE_IDENTITY (one unused method)"
+   ],
+   "differingCharacters": {
+    "familyA": "月",
+    "familyB": "日"
+   },
+   "witnesses": [
+    {
+     "locator": "WS2 L199 (zh.wikisource oldid 1963110; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "144616d533243f84c99b20cf919ce6536063f225c59f27a1281b86b9dafaaeff",
+     "lineLength": 54,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "juan2-palace/foundational-single-star-packet/derived-juan2.txt:51",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "bd75893dc2895af19e147450b84b407b302ac7d3b758fd0a8a36744b4ca0d2d7",
+     "lineLength": 35,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "WS2 L197 (zh.wikisource oldid 1963110; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "170a03de3f810bb3829749d9d2e25e99f807f78fb7465a2e89221ef71db256c1",
+     "lineLength": 32,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "juan2-palace/foundational-single-star-packet/derived-juan2.txt:50",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "6bb022e5a4d3a8c31c4cedad3fa55046e0b3838280ac74095ff04da7c54207b2",
+     "lineLength": 32,
+     "recheck": "MATCH"
+    }
+   ],
+   "independence": "All Qing witnesses (WS1/WS2/WS3, W2, IZ3, iztro, qa copies) are one Qing family; agreement between them is not independent corroboration. The Ming side is a single-pass AI reading.",
+   "classification": {
+    "primary": "TEXTUAL_CORRUPTION in WS2 (dittography)",
+    "considered": [
+     "DIFFERENT_HISTORICAL_EDITION"
+    ],
+    "reasoning": "Re-read: WS2 L199 repeats 月上 in two consecutive steps; W2 L51 has 日上 for the second step. The verse of the same method in both families (WS2 L197, W2 L50) counts the hour from the day position, so WS2 contradicts its own verse."
+   },
+   "recommendation": {
+    "kind": "SOURCE_SPECIFIC_READING",
+    "selected": "Read 日上 (W2 L51 / iztro) for the hour step; record WS2 L199 as a dittography of that witness.",
+    "witnessBasis": "WS2 L197 verse (same witness) and W2 L50-51.",
+    "labelledEditorial": false,
+    "why": "Internal consistency of WS2 with its own verse; not a copy count."
+   },
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "confidence": {
+    "level": "MEDIUM",
+    "prose": "No Ming transcription of this frame."
+   },
+   "affected": {
+    "ids": []
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none: no runtime, catalog or record uses the method.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-09",
+   "title": "丙丁 pair of the 魁鉞 placement verse: 狗 (戌, WS2) vs 鷄 (酉, Ming AI)",
+   "r5Tier": "P1",
+   "priorityRank": 2,
+   "impactAxes": [
+    "RULE_IDENTITY",
+    "PALACE_IDENTITY",
+    "BRANCH_STEM_RESTRICTION"
+   ],
+   "differingCharacters": {
+    "qing": "狗",
+    "ming": "鷄"
+   },
+   "witnesses": [
+    {
+     "locator": "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:9",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "b0c95cdd23a5a2ac6401a14c7a0a38d4511a945ee88fe6b8c966de468b4d7fe0",
+     "lineLength": 36,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-3-1/source-conflicts/w1_frames_75_76R_B.txt:33",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "e62cb9ff2c2a6b96968cfd649218d034fc1ad93f9d279a87d69d8926a8858325",
+     "lineLength": 25,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:30",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "9c73ab5276174462c5d6ace14fafda8ffa5624b3c58b2b25af5b3738882386d3",
+     "lineLength": 48,
+     "recheck": "MATCH"
+    }
+   ],
+   "independence": "All Qing witnesses (WS1/WS2/WS3, W2, IZ3, iztro, qa copies) are one Qing family; agreement between them is not independent corroboration. The Ming side is a single-pass AI reading.",
+   "classification": {
+    "primary": "UNRESOLVED between TEXTUAL_CORRUPTION in WS2 and DIFFERENT_HISTORICAL_EDITION",
+    "considered": [
+     "AI_READING_UNCERTAINTY (no mark on this glyph in B:33)"
+    ],
+    "reasoning": "Re-read: WS2 L52 (committed ws2:9) has 狗 (戌) in the 丙丁 pair; W1 B:33 (AI) has 鷄 (酉). 狗/鷄 are not graphically close, so a simple misreading is not indicated on either side. Within the Ming edition, the 夾貴 gloss F:30 places 丙丁 births with Mệnh at 辰/戌 under a 魁鉞 flank, which works only with 鉞 at 酉 (亥 + 酉 flank 戌); this is internal coherence of one edition, not a second witness. WS1 has no counterpart gloss (WS1 L540-541 is the verse only). WS2 is the only Qing witness of the verse in the repo."
+   },
+   "recommendation": {
+    "kind": "VN_PRODUCT_HANDLING",
+    "selected": "Keep runtime Thiên Việt at Dậu for Bính/Đinh (vietMap keys 2, 3 = 10), labelled as the Vietnamese editorial convention; record WS2 狗 as the reading of that witness, not emended.",
+    "witnessBasis": "T1 L357 (hash only, Hợi/Dậu per R5), runtime vietMap.json, W1 B:33 (AI) and F:30 (AI, indirect).",
+    "labelledEditorial": true,
+    "why": "The Vietnamese profile (T1) and the runtime agree on Dậu; the Ming edition is internally coherent with it. The choice is a product convention; it does not declare the WS2 reading wrong as a historical fact."
+   },
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "confidence": {
+    "level": "MEDIUM",
+    "prose": "High that the VN product convention is Dậu; low on what the Qing print reads, because only one Qing witness is in the repo and the Ming reading is AI-only."
+   },
+   "affected": {
+    "combos": [
+     "combo_35",
+     "combo_59 (QUAN_THAN_AUX includes Thiên Việt)"
+    ],
+    "formulas": [
+     "thien_at_cung_menh"
+    ],
+    "knobs": [
+     "knob 4"
+    ],
+    "v2Rows": [
+     "SEM:$.stars[4].placement[0].sources[0]",
+     "PRF:$.knobs[3].sources[0]"
+    ]
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none (runtime already Dậu).",
+    "alternativeMeasured": "WS2 as printed (Thiên Việt at Tuất for Bính/Đinh; 12 Bính/Đinh years): served formula output (evaluateNormalizedFormulas, default options) changes on 17280 of 103680 sampled charts; ids: thien_at_cung_menh 17280.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-10",
+   "title": "辛 pair order in the 魁鉞 verse: 虎馬 (WS2) vs 馬虎 (Ming AI)",
+   "r5Tier": "P1",
+   "priorityRank": 11,
+   "impactAxes": [
+    "STAR_IDENTITY",
+    "PALACE_IDENTITY"
+   ],
+   "differingCharacters": {
+    "qing": "虎馬",
+    "ming": "馬虎"
+   },
+   "witnesses": [
+    {
+     "locator": "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:9",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "b0c95cdd23a5a2ac6401a14c7a0a38d4511a945ee88fe6b8c966de468b4d7fe0",
+     "lineLength": 36,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-3-1/source-conflicts/w1_frames_75_76R_B.txt:32",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "c7d1abe58630f4ae4a595d74cd42613bec25fe5e661a236eeb8adbb9b45d0c57",
+     "lineLength": 29,
+     "recheck": "MATCH"
+    }
+   ],
+   "independence": "All Qing witnesses (WS1/WS2/WS3, W2, IZ3, iztro, qa copies) are one Qing family; agreement between them is not independent corroboration. The Ming side is a single-pass AI reading.",
+   "classification": {
+    "primary": "DIFFERENT_HISTORICAL_EDITION (word order), order convention unstated",
+    "considered": [
+     "TEXTUAL_CORRUPTION"
+    ],
+    "reasoning": "Re-read: WS2 L52 (committed ws2:9) 虎馬; B:32 (AI) 馬虎. In the other pairs of the same verse the first animal is the runtime Khôi branch (e.g. 牛羊 = Khôi Sửu, Việt Mùi). Under that reading the Ming order gives Khôi Ngọ, Việt Dần (runtime) and the WS2 order the reverse; but the verse never states the convention."
+   },
+   "recommendation": {
+    "kind": "VN_PRODUCT_HANDLING",
+    "selected": "Keep runtime Tân: Khôi Ngọ, Việt Dần, labelled editorial; historical order INSUFFICIENT_EVIDENCE.",
+    "witnessBasis": "runtime khoiMap/vietMap key 7; knob 5 (T1 Khôi Ngọ).",
+    "labelledEditorial": true,
+    "why": "Matches the Vietnamese profile; only readings that distinguish Khôi from Việt are affected."
+   },
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "confidence": {
+    "level": "MEDIUM",
+    "prose": "The product side is stable; the historical order is not decidable from the verse."
+   },
+   "affected": {
+    "combos": [
+     "combo_35"
+    ],
+    "formulas": [
+     "thien_at_cung_menh (uses both stars together)"
+    ],
+    "knobs": [
+     "knob 5"
+    ]
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none.",
+    "alternativeMeasured": "Swap Khôi/Việt for Tân (6 Tân years): served formula output (evaluateNormalizedFormulas, default options) changes on 0 of 51840 sampled charts; ids: none.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-11",
+   "title": "右弼 verse end point: 正月 (WS2 L46) vs 生月 (Ming AI)",
+   "r5Tier": "P1",
+   "priorityRank": 4,
+   "impactAxes": [
+    "RULE_IDENTITY",
+    "PALACE_IDENTITY"
+   ],
+   "differingCharacters": {
+    "qing": "正",
+    "ming": "生"
+   },
+   "witnesses": [
+    {
+     "locator": "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:7",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "267d9170a33827a9d3c4a279bc170f8a28167fae154625409e08077dc10f90bb",
+     "lineLength": 32,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "WS2 L48 (zh.wikisource oldid 1963110; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "c561cabc282b1abc4283bf220dcd003424a9ef905be53903e76793b2ea0855e3",
+     "lineLength": 55,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-3-1/source-conflicts/w1_frames_75_76R_B.txt:26",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "35a43e823246109e43616b06608e0b87c79b9a2253c444707d27e1bb3a5bfef0",
+     "lineLength": 30,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-3-1/source-conflicts/w1_frames_75_76R_B.txt:27",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "ef9dd6fef44ba0a2d13846f5743004e2ad07f829c7e4636fa0346bc02e6a8e5a",
+     "lineLength": 9,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-3-1/source-conflicts/w1_frames_75_76R_B.txt:29",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "9bc485d6a37487b182f0bda516af9c3c047cf4beefdb890792247f2966d43f0f",
+     "lineLength": 24,
+     "recheck": "MATCH"
+    }
+   ],
+   "independence": "All Qing witnesses (WS1/WS2/WS3, W2, IZ3, iztro, qa copies) are one Qing family; agreement between them is not independent corroboration. The Ming side is a single-pass AI reading.",
+   "classification": {
+    "primary": "TEXTUAL_CORRUPTION in WS2 (probable; perseveration of the two preceding 正月)",
+    "considered": [
+     "DIFFERENT_HISTORICAL_EDITION",
+     "AI_READING_UNCERTAINTY"
+    ],
+    "reasoning": "Re-read: WS2 L46 (committed ws2:7) ends the 右弼 half with 正月 while the parallel 左輔 half of the same line reads 生月 in the matching slot, and WS2 L48 (same witness, prose) counts 右弼 back by birth month (二月 one palace on). The witness therefore contradicts itself; W1 B:27 (AI) reads 生 and its prose B:29 matches WS2 L48. The argument rests on the internal structure of one witness, not on counting copies."
+   },
+   "recommendation": {
+    "kind": "VN_PRODUCT_HANDLING",
+    "selected": "Keep the birth-month rule for Hữu Bật (runtime tuviRules.mjs: from Tuất counted back by the an-sao month); record WS2 L46 正 as a probable slip of that witness, not emended.",
+    "witnessBasis": "WS2 L48 prose and the WS2 L46 左輔 parallel; W1 B:26-29 (AI); knob 2 SHARED with T1 and iztro.",
+    "labelledEditorial": true,
+    "why": "Every profile (T1, iztro, runtime) and the WS2 prose use the birth month; the literal 正月 would fix Hữu Bật at Tuất for all births."
+   },
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "confidence": {
+    "level": "HIGH",
+    "prose": "For the product rule. MEDIUM for the historical claim that the Qing print itself has a slip, since only one Qing witness was read."
+   },
+   "affected": {
+    "combos": [
+     "combo_36",
+     "combo_43",
+     "combo_18"
+    ],
+    "formulas": [
+     "ta_huu_dong_cung",
+     "giap_de_dang_khoa",
+     "khoa_minh_loc_am"
+    ],
+    "knobs": [
+     "knob 2"
+    ]
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none (runtime already birth month).",
+    "alternativeMeasured": "Literal 正月 (Hữu Bật fixed at Tuất; first 12 sexagenary years; Bát Tọa and any Tứ Hóa on Hữu Bật move with it): served formula output (evaluateNormalizedFormulas, default options) changes on 2466 of 103680 sampled charts; ids: ta_huu_dong_cung 1440, giap_de_dang_khoa 458, khoa_minh_loc_am 764.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-12",
+   "title": "丙戊 (stem pair) vs 丙戌 (one sexagenary year) in the 破軍 子午 note (combo_40) and the 天同 午 verse (combo_41); co-variant 丁巳/丁[己/巳] in the 破軍 note",
+   "r5Tier": "P1",
+   "priorityRank": 5,
+   "impactAxes": [
+    "BRANCH_STEM_RESTRICTION",
+    "RULE_IDENTITY",
+    "CONDITION_POLARITY"
+   ],
+   "differingCharacters": {
+    "qing": "戌; 巳 (after 丁)",
+    "ming": "戊; [己/巳] (after 丁)"
+   },
+   "witnesses": [
+    {
+     "locator": "WS3 L530 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "6747884ec9eb76a8c47f01e24fdafae3d2bee89e3754b60de686551d037a2b59",
+     "lineLength": 37,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:460",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "0f0b5d8817094c329f24e8beb1ff39f3286a13c1d4cf4dc2f3ffd00dd1cca9db",
+     "lineLength": 36,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:119",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "b82d73b4c3c791866872852b8830ce9aaae40dbce74accd279f11d671efcc4f6",
+     "lineLength": 37,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "WS3 L358 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "b471933b6b23904e4f7979c25a6ebbebb30ecd4bd0ea2c8597d4b9cffccf880f",
+     "lineLength": 25,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:303",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "3fd6a68d7bd282142c0dd5a5e8faf8ecc34e3d7d0a6baae9b99f7b0b0161b1af",
+     "lineLength": 24,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:88",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "e04a470b73a0b1b02273375f4ca6013fee4368b0e6267dd6e44e9a0209c252e1",
+     "lineLength": 27,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:109",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "4d23191d7f4633ef6b4122c75f927ec1b97acac7351baf69eb1641f55f58751a",
+     "lineLength": 53,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:127",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "b479c3a2dfe4e1c896e715adb0a18aa971a91f807b0ec5951e45379cfbd707c0",
+     "lineLength": 77,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "WS3 L495 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "cf32db60aae9240207fbb400d487bddb425430c928c8e4cf1791d0df59a06abe",
+     "lineLength": 38,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:427",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "9d63964ea823337903990360c6dad07cac8edafde796fb13f522575caf665544",
+     "lineLength": 37,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "juan2-palace/foundational-single-star-packet/derived-juan2.txt:367",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "f65e1c0bbd81c6911de1a41d0d093e3bf62de1cbfe7ab72097cadfc546dd8a07",
+     "lineLength": 181,
+     "recheck": "MATCH"
+    }
+   ],
+   "independence": "All Qing witnesses (WS1/WS2/WS3, W2, IZ3, iztro, qa copies) are one Qing family; agreement between them is not independent corroboration. The Ming side is a single-pass AI reading.",
+   "classification": {
+    "primary": "破軍 note: probable TEXTUAL_CORRUPTION in the Qing family (paired 戊>戌 and 己>巳); 天同 verse: UNRESOLVED",
+    "considered": [
+     "DIFFERENT_HISTORICAL_EDITION (Qing intends sexagenary years)",
+     "AI_READING_UNCERTAINTY (C:109 marks [戊/戌])"
+    ],
+    "reasoning": "Re-read all loci (hashes in witnesses). 破軍 note: WS3 L530 and IZ3 L460 grade 甲癸 (a stem pair) first, then 丁巳 and 丙戌; E:119 (AI) has 丙戊 and 丁[己/巳]. Two parallels inside the Qing tradition grade by stem pairs: the 巨門 note WS3 L495 / IZ3 L427 (辛癸, 丁己, 丙戊), and the separate 卷二 破軍 entry W2 L367, which grades 破軍 at 子午 favourably for 癸甲 births and adversely for 丙戊 births, the same polarity as this note. A list that opens with a stem pair and continues with two single sexagenary years is irregular; 戊/戌 and 己/巳 are standard graphic confusions. This is internal textual evidence, not structural arithmetic and not a copy count; it still does not prove what the Qing print reads. 天同 午 verse: WS3 L358 / IZ3 L303 read 丙戌, D:88 (AI) 丙戊, C:109 (AI) 丙[戊/戌] with an explicit uncertainty mark; no internal parallel decides it. The structural fact that 擎羊 sits at 午 only for 丙/戊 stems is not used to correct the reading."
+   },
+   "recommendation": {
+    "kind": "SPLIT",
+    "selected": "12a 破軍 note (combo_40): provisional product reading = stem pairs 丙戊 and 丁己, labelled editorial, with the Qing 丙戌/丁巳 kept as the witness reading. 12b 天同 verse (combo_41): UNRESOLVED_CONFLICT; any future spec must expose stem-only vs stem-branch as an explicit switch and default to non-executable.",
+    "witnessBasis": "12a: E:119 (AI) plus the Qing-internal parallels WS3 L495 and W2 L367. 12b: none decisive.",
+    "labelledEditorial": true,
+    "why": "Vietnamese practice grades these notes by year stem (Can) rather than by a single sexagenary year; the 破軍 parallels make the stem reading the coherent one for the note. The verse has no such parallel."
+   },
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "confidence": {
+    "level": "MEDIUM",
+    "prose": "MEDIUM for 12a, LOW for 12b. A human read of W1 冊2 f57 L, f48 R and 冊1 f56 L col 5 is still the decisive evidence (R5 reviewer question)."
+   },
+   "affected": {
+    "combos": [
+     "combo_40",
+     "combo_41"
+    ],
+    "formulas": [
+     "anh_tinh_nhap_mieu (no stem condition)",
+     "kinh_duong_nhap_mieu (no stem condition)"
+    ],
+    "predicateSpecs": [
+     "PS-A-31",
+     "PS-A-33"
+    ],
+    "conditionalSpecs": [
+     "CIS-A-02 (cites WS3:530, which reads 丙戌, while recording 丙戊)"
+    ]
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none: formulaV1 anh_tinh_nhap_mieu (combo_40) and kinh_duong_nhap_mieu (combo_41, Kình at Sửu/Thìn/Mùi/Tuất, modern-108s) encode no year-stem or year-branch condition, and no runtime file cites PS-A-31, PS-A-33 or CIS-A-02 (grep backend/, frontend/: 0 hits).",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-13",
+   "title": "帶劍 vs 帶箭 in the 馬頭 formation name (combo_41)",
+   "r5Tier": "P1",
+   "priorityRank": 14,
+   "impactAxes": [
+    "RULE_IDENTITY (formation identity)"
+   ],
+   "differingCharacters": {
+    "formA": "劍",
+    "formB": "箭"
+   },
+   "witnesses": [
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:210",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "905876de8de7c7d3922a4ae06eeb2d167f924081432be268926ee7029c7917d5",
+     "lineLength": 25,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:108",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "b1b4b6f4034fdd64c87562710ad077a7cd5d20ece230851b772d1b2038c08dbd",
+     "lineLength": 10,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:39",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "af6b0a9795ad863952b5d9948f6701c9734eebbf51ee042346b2659364579f0e",
+     "lineLength": 36,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:79",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "4e11ac7d15cd3a0f7144546a2772b2cc2f951fe823afa4b621499c5ffeb381b4",
+     "lineLength": 13,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:88",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "e04a470b73a0b1b02273375f4ca6013fee4368b0e6267dd6e44e9a0209c252e1",
+     "lineLength": 27,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:132",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "5be243d974cfeb487d2cb087bc0bbd82172f635b989ad9c9d1b3982d22e8fef9",
+     "lineLength": 32,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "WS3 L358 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "b471933b6b23904e4f7979c25a6ebbebb30ecd4bd0ea2c8597d4b9cffccf880f",
+     "lineLength": 25,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "WS3 L542 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "da2a06ed91943e637ce95129b87f69a55f6e2a143b6824134f4dd8bec1426001",
+     "lineLength": 36,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:303",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "3fd6a68d7bd282142c0dd5a5e8faf8ecc34e3d7d0a6baae9b99f7b0b0161b1af",
+     "lineLength": 24,
+     "recheck": "MATCH"
+    }
+   ],
+   "independence": "All Qing witnesses (WS1/WS2/WS3, W2, IZ3, iztro, qa copies) are one Qing family; agreement between them is not independent corroboration. The Ming side is a single-pass AI reading.",
+   "classification": {
+    "primary": "DIFFERENT_INTERPRETATION (homophone spelling inside each edition)",
+    "considered": [
+     "DIFFERENT_HISTORICAL_EDITION (rejected: the split runs inside each edition)"
+    ],
+    "reasoning": "Re-read 9 loci: Ming 箭 at G:210 and C:108, 劍 at C:39, G:79, D:88 and E:132; Qing 箭 at WS3 L358 / IZ3 L303 and 劍 at WS3 L542. Same verse D:88 vs WS3 L358 differs, but other loci show both spellings in both editions."
+   },
+   "recommendation": {
+    "kind": "VN_PRODUCT_HANDLING",
+    "selected": "Keep the runtime display name with Tiễn (箭) as the conventional Vietnamese form and keep the formation separate from Kình Dương Nhập Miếu (runtime notASynonymOf); whether the loci name one formation or two stays UNRESOLVED.",
+    "witnessBasis": "runtime formulaV1 kinh_duong_nhap_mieu (displayIdentity, notASynonymOf).",
+    "labelledEditorial": true,
+    "why": "The spelling does not change sense; the runtime already avoids conflating the formations."
+   },
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "confidence": {
+    "level": "MEDIUM",
+    "prose": "Name convention only."
+   },
+   "affected": {
+    "combos": [
+     "combo_41"
+    ],
+    "predicateSpecs": [
+     "PS-A-32",
+     "PS-A-33"
+    ]
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-14",
+   "title": "天同 午 verse: 貪 (Qing) vs [貪/會] (Ming AI, uncertain) as the second named star",
+   "r5Tier": "P1",
+   "priorityRank": 7,
+   "impactAxes": [
+    "STAR_IDENTITY",
+    "RULE_IDENTITY"
+   ],
+   "differingCharacters": {
+    "qing": "貪",
+    "ming": "[貪/會]"
+   },
+   "witnesses": [
+    {
+     "locator": "WS3 L358 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "b471933b6b23904e4f7979c25a6ebbebb30ecd4bd0ea2c8597d4b9cffccf880f",
+     "lineLength": 25,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:303",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "3fd6a68d7bd282142c0dd5a5e8faf8ecc34e3d7d0a6baae9b99f7b0b0161b1af",
+     "lineLength": 24,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:88",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "e04a470b73a0b1b02273375f4ca6013fee4368b0e6267dd6e44e9a0209c252e1",
+     "lineLength": 27,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:109",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "4d23191d7f4633ef6b4122c75f927ec1b97acac7351baf69eb1641f55f58751a",
+     "lineLength": 53,
+     "recheck": "MATCH"
+    }
+   ],
+   "independence": "All Qing witnesses (WS1/WS2/WS3, W2, IZ3, iztro, qa copies) are one Qing family; agreement between them is not independent corroboration. The Ming side is a single-pass AI reading.",
+   "classification": {
+    "primary": "AI_READING_UNCERTAINTY",
+    "considered": [
+     "DIFFERENT_HISTORICAL_EDITION"
+    ],
+    "reasoning": "Re-read: WS3 L358 / IZ3 L303 read 貪; D:88 (AI) marks [貪/會]. The Ming edition's own gloss C:109 (AI, no mark on this name) describes the same 午 configuration naming 天同, 貪狼 and 擎羊, so the Ming commentary presupposes 貪 in the verse. That Đồng and Tham never share a palace is an interpretive problem for both readings and is not used to choose."
+   },
+   "recommendation": {
+    "kind": "SOURCE_SPECIFIC_READING",
+    "selected": "Read 貪 (Tham Lang is named) in both editions; the relation between Đồng and Tham remains an open METHODOLOGY question for PS-A-33.",
+    "witnessBasis": "WS3 L358, IZ3 L303; W1 C:109 (same edition as D:88, different passage).",
+    "labelledEditorial": false,
+    "why": "The Ming commentary names the star explicitly; the uncertain glyph is the only contrary evidence."
+   },
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "confidence": {
+    "level": "MEDIUM",
+    "prose": "Rests on one AI-read gloss for the Ming side."
+   },
+   "affected": {
+    "combos": [
+     "combo_41"
+    ],
+    "predicateSpecs": [
+     "PS-A-33"
+    ]
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none: kinh_duong_nhap_mieu (combo_41) does not encode the 午 pattern, Thiên Đồng or Tham Lang.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-15",
+   "title": "巨門 子午 (石中隱玉) stem note: 主困 (Ming AI) vs 主男 (Qing) for 丙戊 births (combo_15)",
+   "r5Tier": "P1",
+   "priorityRank": 12,
+   "impactAxes": [
+    "CONDITION_POLARITY",
+    "BRANCH_STEM_RESTRICTION"
+   ],
+   "differingCharacters": {
+    "qing": "男",
+    "ming": "困"
+   },
+   "witnesses": [
+    {
+     "locator": "WS3 L495 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "cf32db60aae9240207fbb400d487bddb425430c928c8e4cf1791d0df59a06abe",
+     "lineLength": 38,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:427",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "9d63964ea823337903990360c6dad07cac8edafde796fb13f522575caf665544",
+     "lineLength": 37,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:77",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "c21ad49589545fad4c9e9e105266b2f45520a7860807a6bd97120ffd1e629de8",
+     "lineLength": 41,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "WS3 L530 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "6747884ec9eb76a8c47f01e24fdafae3d2bee89e3754b60de686551d037a2b59",
+     "lineLength": 37,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:119",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "b82d73b4c3c791866872852b8830ce9aaae40dbce74accd279f11d671efcc4f6",
+     "lineLength": 37,
+     "recheck": "MATCH"
+    }
+   ],
+   "independence": "All Qing witnesses (WS1/WS2/WS3, W2, IZ3, iztro, qa copies) are one Qing family; agreement between them is not independent corroboration. The Ming side is a single-pass AI reading.",
+   "classification": {
+    "primary": "TEXTUAL_CORRUPTION in the Qing family (probable) or DIFFERENT_HISTORICAL_EDITION",
+    "considered": [
+     "AI_READING_UNCERTAINTY"
+    ],
+    "reasoning": "Re-read: WS3 L495 / IZ3 L427 end the stem grading with 主男; E:77 (AI) with 主困. The note is a three-step grade (上格, 次之, then a third grade); the parallel 破軍 note in the same chapter ends its grade list with 主困 in both editions (WS3 L530, IZ3 L460, E:119). 困 and 男 are both enclosed-box shapes. A grade word fits the series; 男 does not grade."
+   },
+   "recommendation": {
+    "kind": "SOURCE_SPECIFIC_READING",
+    "selected": "Provisionally read 主困 (W1 E:77) for Bính/Mậu births in this note; record the Qing 主男 as the witness reading.",
+    "witnessBasis": "W1 E:77 (AI) plus the in-chapter parallel WS3 L530 / E:119.",
+    "labelledEditorial": false,
+    "why": "Internal parallelism of the grade list; no copy count is used."
+   },
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "confidence": {
+    "level": "LOW",
+    "prose": "One AI reading against one Qing tradition."
+   },
+   "affected": {
+    "combos": [
+     "combo_15"
+    ],
+    "formulas": [
+     "thach_trung_an_ngoc (grade restricts by branch Tí, not stem)"
+    ],
+    "predicateSpecs": [
+     "PS-A-12"
+    ],
+    "conditionalSpecs": [
+     "CIS-A-05"
+    ]
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none: the combo_15 grade rule has no stem condition.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-16",
+   "title": "巨火 verse (combo_27): 陀 (Qing) vs 防[?] (Ming AI), and 曜 vs 限",
+   "r5Tier": "P1",
+   "priorityRank": 6,
+   "impactAxes": [
+    "RULE_IDENTITY",
+    "STAR_IDENTITY",
+    "INTERPRETATION_ELIGIBILITY"
+   ],
+   "differingCharacters": {
+    "qing": "陀; 曜",
+    "ming": "防[?]; 限"
+   },
+   "witnesses": [
+    {
+     "locator": "WS3 L507 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "1aae5b01b51ee463174288d1c6d7b88df3e180968aefebbf232fab8c9476e14d",
+     "lineLength": 13,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:439",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "13991f1e1dd2abc3f5423b24a2c254585987bb89d43f9d64fd4b1d298cbd4522",
+     "lineLength": 13,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:91",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "b7558afef6df6314aa3c43e9a6214570f6193282bcf967722193f8e496a61545",
+     "lineLength": 28,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:92",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "8785e0cafd0fc91919feec3fc1f105970b96ac275f730a8313196fff144335bc",
+     "lineLength": 14,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "WS3 L508 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "5b0ac5285d9169e38e75b05fe963503065a71680fe61ee2742caeb2dd45593c6",
+     "lineLength": 11,
+     "recheck": "MATCH"
+    }
+   ],
+   "independence": "All Qing witnesses (WS1/WS2/WS3, W2, IZ3, iztro, qa copies) are one Qing family; agreement between them is not independent corroboration. The Ming side is a single-pass AI reading.",
+   "classification": {
+    "primary": "陀/防: AI_READING_UNCERTAINTY (probable AI misreading); 曜/限: DIFFERENT_HISTORICAL_EDITION or TEXTUAL_CORRUPTION (undecided)",
+    "considered": [
+     "TEXTUAL_CORRUPTION"
+    ],
+    "reasoning": "Re-read: WS3 L507 / IZ3 L439 have 陀 and 惡曜; E:91 (AI) has 防 with an uncertainty mark, then 惡限. 陀 and 防 share the 阝 component, and the AI line would otherwise contain 防 twice within six characters, so the Ming glyph is most likely 陀. For 曜/限 the next line in both editions (WS3 L508, E:92) reads 惡限, which explains a Ming reading 限 but does not show which reading this line had."
+   },
+   "recommendation": {
+    "kind": "SOURCE_SPECIFIC_READING",
+    "selected": "16a: read 陀 (Đà La is an operand), with the Ming glyph presumed 陀 pending image check. 16b: keep 曜/限 UNRESOLVED_CONFLICT; quote per witness.",
+    "witnessBasis": "16a: WS3 L507, IZ3 L439; E:91 glyph shape and context. 16b: none decisive.",
+    "labelledEditorial": false,
+    "why": "The operand question is the one that matters for combo_27, and the evidence points to the same star in both editions."
+   },
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "confidence": {
+    "level": "MEDIUM",
+    "prose": "MEDIUM for 陀; LOW for 曜/限."
+   },
+   "affected": {
+    "combos": [
+     "combo_27"
+    ],
+    "formulas": [
+     "cu_hoa_kinh_duong (requires Đà La in tam phương tứ chính)"
+    ]
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none: formulaV1 cu_hoa_kinh_duong already requires Đà La; its sourceRef is the Vietnamese Tân Biên profile and it is publicEligible false.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-17",
+   "title": "左右同宮 note (combo_36): birth month for 丑, 十[?] (Ming AI) vs none/四 (Qing); name 緋 vs 羅",
+   "r5Tier": "P1",
+   "priorityRank": 8,
+   "impactAxes": [
+    "RULE_IDENTITY",
+    "PALACE_IDENTITY",
+    "INTERPRETATION_ELIGIBILITY"
+   ],
+   "differingCharacters": {
+    "qing": "羅; no month for 丑",
+    "ming": "緋; 十[?] for 丑"
+   },
+   "witnesses": [
+    {
+     "locator": "WS3 L582 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "387e1950c008a5dd17443b3470f8468199243b20706abf9cab2ab0529a28d655",
+     "lineLength": 51,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:501",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "6c29b91fdd7edd6b00e7397899e8912f42f29f2a9fd91ff0135c1c53e9707193",
+     "lineLength": 50,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:170",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "51f998379eea456e79013afdadc68cbc329f6700c079f265f2a7bbaf40b271ef",
+     "lineLength": 42,
+     "recheck": "MATCH"
+    }
+   ],
+   "independence": "All Qing witnesses (WS1/WS2/WS3, W2, IZ3, iztro, qa copies) are one Qing family; agreement between them is not independent corroboration. The Ming side is a single-pass AI reading.",
+   "classification": {
+    "primary": "TEXTUAL_CORRUPTION (omission by eye-skip) shared by both Qing families",
+    "considered": [
+     "DIFFERENT_HISTORICAL_EDITION",
+     "AI_READING_UNCERTAINTY (十 marked [?])"
+    ],
+    "reasoning": "Re-read: E:170-171 (AI) repeats one pattern four times (branches + 安命, months + 生者): 辰戌 with 正/七, 丑 with 十[?], 未 with 四, 卯亥 with 六/十二. WS3 L582 and IZ3 L501 lack the 丑 month and the 未 clause, so 四月 attaches to 卯亥. A skip between two identical pattern boundaries explains the Qing text in one step. Consistency check only (not used to correct): under the runtime month rule Tả and Hữu share a palace at Sửu in month 10 and at Mùi in month 4. 緋/羅 changes only the formation name and is an edition difference."
+   },
+   "recommendation": {
+    "kind": "SOURCE_SPECIFIC_READING",
+    "selected": "Follow the W1 E:170 month list (丑 with month 10, 未 with month 4) as the reading of the note; record the Qing text as an omission; keep the Vietnamese formation name Tả Hữu Đồng Cung (緋/羅 not decided).",
+    "witnessBasis": "W1 E:170-171 (AI) internal pattern.",
+    "labelledEditorial": false,
+    "why": "It is the only reading that keeps the note's own pattern; the runtime predicate already coincides with it."
+   },
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "confidence": {
+    "level": "MEDIUM",
+    "prose": "The month digit itself is AI-marked."
+   },
+   "affected": {
+    "combos": [
+     "combo_36"
+    ],
+    "formulas": [
+     "ta_huu_dong_cung (samePalace Tả Phù + Hữu Bật at Sửu/Mùi)"
+    ],
+    "supportingStars": [
+     "zuofu"
+    ]
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none: the formula is placement-based and already restricted to Sửu/Mùi.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-18",
+   "title": "雙祿 formation name: 重返 (Qing) vs 重逢 (Ming AI)",
+   "r5Tier": "P3",
+   "priorityRank": null,
+   "differingCharacters": {
+    "qing": "重返",
+    "ming": "重逢"
+   },
+   "witnesses": [
+    {
+     "locator": "WS3 L594 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "2f48b9f38a32d9785f355aa2a1f5ebc55e076533755632c8781ac7d1d36b5a35",
+     "lineLength": 8,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:512",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "3dfff1f1b03245723b257f0153dcc15e3e9593300055d9865835f4dc134cdb55",
+     "lineLength": 8,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:184",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "7c153e139404b1757dc789aaec07c69b954d4c0c532ced9f9dac70323a37208b",
+     "lineLength": 10,
+     "recheck": "MATCH"
+    }
+   ],
+   "classification": {
+    "primary": "per R5 (not reopened)"
+   },
+   "recommendation": {
+    "kind": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+    "selected": null,
+    "why": "重返/重逢 is a name-only difference for a formation defined by palace-stating witnesses (PS-A-14); no operand, branch, stem or relation changes."
+   },
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "affected": {
+    "combos": [
+     "combo_17"
+    ],
+    "runtime": "none (name or wording only)",
+    "tests": "none",
+    "counts": {
+     "combos": 1,
+     "combosUnit": "catalog combination IDs whose source note contains the locus"
+    }
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-19",
+   "title": "貪武 line of the 骨髓賦: 威鎮 (Qing) vs 威壓 (Ming AI)",
+   "r5Tier": "P3",
+   "priorityRank": null,
+   "differingCharacters": {
+    "qing": "鎮",
+    "ming": "壓"
+   },
+   "witnesses": [
+    {
+     "locator": "WS1 L567 (zh.wikisource oldid 7913704; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "81548a43f8677f1b8bbe46c74b17f200635fdb8c1622390584ecc3f66b7917b6",
+     "lineLength": 18,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:163",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "3f5d44c3d42d9ecb3e4df648562eb4b17455fce30edf04c76841f8310343e0d2",
+     "lineLength": 18,
+     "recheck": "MATCH"
+    }
+   ],
+   "classification": {
+    "primary": "per R5 (not reopened)"
+   },
+   "recommendation": {
+    "kind": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+    "selected": null,
+    "why": "威鎮/威壓 are synonymous verbs; no condition changes."
+   },
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "affected": {
+    "combos": [
+     "combo_12"
+    ],
+    "runtime": "none (name or wording only)",
+    "tests": "none",
+    "counts": {
+     "combos": 1,
+     "combosUnit": "catalog combination IDs whose source note contains the locus"
+    }
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-20",
+   "title": "combo_37 line of the 骨髓賦: 允矣 (Qing) vs [允/尤]美 (Ming AI)",
+   "r5Tier": "P3",
+   "priorityRank": null,
+   "differingCharacters": {
+    "qing": "矣",
+    "ming": "美"
+   },
+   "witnesses": [
+    {
+     "locator": "WS1 L566 (zh.wikisource oldid 7913704; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "88f19b3e2c47fc31484a7d7c0fd03770175b0573fd9036a15db7b41c7e4e0ac8",
+     "lineLength": 22,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:158",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "1a8461a4513bff97d2ad15e8bf1d70d9ebbc8f1a0be7bc85cd0447031fba053b",
+     "lineLength": 17,
+     "recheck": "MATCH"
+    }
+   ],
+   "classification": {
+    "primary": "per R5 (not reopened)"
+   },
+   "recommendation": {
+    "kind": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+    "selected": null,
+    "why": "矣/美 (Ming glyph before it itself uncertain) changes no condition."
+   },
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "affected": {
+    "combos": [
+     "combo_37"
+    ],
+    "runtime": "none (name or wording only)",
+    "tests": "none",
+    "counts": {
+     "combos": 1,
+     "combosUnit": "catalog combination IDs whose source note contains the locus"
+    }
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-21",
+   "title": "天機 巳/酉 line: 宮 after 酉 present (Ming AI) or absent (Qing)",
+   "r5Tier": "P3",
+   "priorityRank": null,
+   "differingCharacters": {
+    "qing": "宮 absent",
+    "ming": "宮 present"
+   },
+   "witnesses": [
+    {
+     "locator": "WS3 L372 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "ff3fc181ccd797cc3f74cf5aaf8d43c148e0a40a8f17d96d45b2ff65b0c92377",
+     "lineLength": 14,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:316",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "4bdd95e07eed7eb9ee3c67b7080cb086ae8e652ec7491ed153b7aab62a38d16b",
+     "lineLength": 14,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:104",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "a3cb02e74ed9f7a2093785cc79887db2e1c8fc383614077e2e01f0e9a0e841f0",
+     "lineLength": 17,
+     "recheck": "MATCH"
+    }
+   ],
+   "classification": {
+    "primary": "per R5 (not reopened)"
+   },
+   "recommendation": {
+    "kind": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+    "selected": null,
+    "why": "Presence of 宮 after 酉 leaves the branches unchanged."
+   },
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "affected": {
+    "combos": [
+     "combo_47"
+    ],
+    "runtime": "none (name or wording only)",
+    "tests": "none",
+    "counts": {
+     "combos": 1,
+     "combosUnit": "catalog combination IDs whose source note contains the locus"
+    }
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-22",
+   "title": "譚星要論 first step: 命主 (Ming AI) vs 命宮 (Qing)",
+   "r5Tier": "P1",
+   "priorityRank": 16,
+   "impactAxes": [
+    "INTERPRETATION_ELIGIBILITY",
+    "STAR_IDENTITY (命主 vs 命宮 are different objects)"
+   ],
+   "differingCharacters": {
+    "qing": "宮",
+    "ming": "主"
+   },
+   "witnesses": [
+    {
+     "locator": "WS3 L8 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "654a72bbc11e5a2ca68a30d2afdecfcae4f000d0d8dbbff32ab95acbe2575002",
+     "lineLength": 16,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "WS3 L9 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "55b7156d6118503a472c6fff584ea0e261a48ba585d7a1e90040c27cd48f5482",
+     "lineLength": 9,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt:9",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "ccdfa52b52815fb5a2fd7464413611e41fdb4369131c0ef5a11b56a4cba6f035",
+     "lineLength": 24,
+     "recheck": "MATCH"
+    }
+   ],
+   "independence": "All Qing witnesses (WS1/WS2/WS3, W2, IZ3, iztro, qa copies) are one Qing family; agreement between them is not independent corroboration. The Ming side is a single-pass AI reading.",
+   "classification": {
+    "primary": "DIFFERENT_HISTORICAL_EDITION (undecided)",
+    "considered": [
+     "TEXTUAL_CORRUPTION"
+    ],
+    "reasoning": "Re-read: WS3 L8 命宮, then WS3 L9 身主; I:9 (AI) 命主 then 身主. The Ming pair is symmetric and the Qing is not, which leans toward 命主, but 宮/主 are not graphically close and an editorial change is possible. 命主 is a different technical object (the Mệnh chủ star; runtime chuMenh)."
+   },
+   "recommendation": {
+    "kind": "UNRESOLVED_CONFLICT",
+    "selected": null,
+    "witnessBasis": "none decisive (AI lean 命主, LOW)",
+    "labelledEditorial": false,
+    "why": "Reading-order guidance only; no rule depends on it."
+   },
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "confidence": {
+    "level": "LOW",
+    "prose": "Parallelism is suggestive only."
+   },
+   "affected": {
+    "methodRows": [
+     "INTERPRETATION_METHOD_COMPARISON rows :30, :202, :243"
+    ]
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-23",
+   "title": "骨髓賦 opening: 次看惡星 (Ming AI) vs 次看眾星 (Qing)",
+   "r5Tier": "P1",
+   "priorityRank": 19,
+   "impactAxes": [
+    "INTERPRETATION_ELIGIBILITY (reading order)"
+   ],
+   "differingCharacters": {
+    "qing": "眾",
+    "ming": "惡"
+   },
+   "witnesses": [
+    {
+     "locator": "WS1 L533 (zh.wikisource oldid 7913704; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "e41c59074d3a6771d80a0b3f4d3236765b4bc6cdb14e94f15fde2332467e4aa1",
+     "lineLength": 34,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:14",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "571111fb55e76e01452c9f1527ccf059b69a821e559dcaee457b1f1ab12a3a58",
+     "lineLength": 25,
+     "recheck": "MATCH"
+    }
+   ],
+   "independence": "All Qing witnesses (WS1/WS2/WS3, W2, IZ3, iztro, qa copies) are one Qing family; agreement between them is not independent corroboration. The Ming side is a single-pass AI reading.",
+   "classification": {
+    "primary": "DIFFERENT_HISTORICAL_EDITION (undecided)",
+    "considered": [],
+    "reasoning": "Re-read WS1 L533 and F:14. Both are coherent. V1 is dependent and not a third witness."
+   },
+   "recommendation": {
+    "kind": "UNRESOLVED_CONFLICT",
+    "selected": null,
+    "witnessBasis": "none decisive",
+    "labelledEditorial": false,
+    "why": "Reading-order guidance only."
+   },
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "confidence": {
+    "level": "LOW",
+    "prose": "AI-only Ming side."
+   },
+   "affected": {
+    "methodRows": [
+     "INTERPRETATION_METHOD_COMPARISON rows :7, :200, :210"
+    ]
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-24",
+   "title": "卷五 female-chart clauses: 為吉/為凶, 不佳/則佳, 七宮/七殺",
+   "r5Tier": "P1",
+   "priorityRank": 15,
+   "impactAxes": [
+    "CONDITION_POLARITY",
+    "PALACE_IDENTITY"
+   ],
+   "differingCharacters": {
+    "qing": "凶; 則; 殺; 宮",
+    "ming": "吉; 不; 宮; 官"
+   },
+   "witnesses": [
+    {
+     "locator": "WS3 L79 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "922d0c37c9f827f851d1380d0325f98be14d3108f53ab0ffc5126ea560adfe44",
+     "lineLength": 132,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt:68",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "3aa2ef513cec562b41e5116f056f2fc0b515308dcd4c334b5ff9e500ca604c80",
+     "lineLength": 24,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt:69",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "5f57ce4797f5339c21e3822e14d50f816a94e32d70cd869c6dd7dcf1c5508d72",
+     "lineLength": 24,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt:71",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "517972005b172b31ebc2b69da68a7076d1bb1f121b7adcb4fb08cf12d9164835",
+     "lineLength": 10,
+     "recheck": "MATCH"
+    }
+   ],
+   "independence": "All Qing witnesses (WS1/WS2/WS3, W2, IZ3, iztro, qa copies) are one Qing family; agreement between them is not independent corroboration. The Ming side is a single-pass AI reading.",
+   "classification": {
+    "primary": "DIFFERENT_HISTORICAL_EDITION or TEXTUAL_CORRUPTION (per pair, undecided)",
+    "considered": [
+     "AI_READING_UNCERTAINTY"
+    ],
+    "reasoning": "Re-read WS3 L79 and I:68-71. New observation: the last clause also differs in its first word (Qing 宮 vs Ming 官 before 祿), a pair R5 did not list; 宮/官 is a known AI-uncertainty pair (TXV-26). Each Ming clause is internally coherent (malefics neutralised by 敗絕空亡 read as 吉), and so is each Qing clause; neither edition shows a self-contradiction."
+   },
+   "recommendation": {
+    "kind": "UNRESOLVED_CONFLICT",
+    "selected": null,
+    "witnessBasis": "none decisive",
+    "labelledEditorial": false,
+    "why": "Opposite verdicts in two editions with no internal tie-breaker; no female-chart rule is specified, so nothing needs a choice now."
+   },
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "confidence": {
+    "level": "LOW",
+    "prose": "AI-only Ming side."
+   },
+   "affected": {
+    "methodRows": [
+     "INTERPRETATION_METHOD_COMPARISON rows :37, :38"
+    ]
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none (no female-chart rule).",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-25",
+   "title": "火星 start for 亥卯未 years: 酉 (全書 Ming AI and Qing; runtime) vs 寅 (T1 text layer)",
+   "r5Tier": "P1",
+   "priorityRank": 3,
+   "impactAxes": [
+    "RULE_IDENTITY",
+    "PALACE_IDENTITY",
+    "BRANCH_STEM_RESTRICTION"
+   ],
+   "differingCharacters": {
+    "quanshu": "酉",
+    "t1TextLayer": "Dần (寅)"
+   },
+   "witnesses": [
+    {
+     "locator": "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:19",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "d7d56f9b33ec6bf2f36e5c645a48641d138a15c75fbd8812249433bb3e0aff67",
+     "lineLength": 32,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:50",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "68ad88d84b86ebec1e5a35dcc23fc862695c01467901ae89d6300d22fc407a40",
+     "lineLength": 9,
+     "recheck": "MATCH"
+    }
+   ],
+   "independence": "All Qing witnesses (WS1/WS2/WS3, W2, IZ3, iztro, qa copies) are one Qing family; agreement between them is not independent corroboration. The Ming side is a single-pass AI reading.",
+   "classification": {
+    "primary": "DIFFERENT_SOURCE_PROFILE or T1 text-layer extraction error (undecided)",
+    "considered": [
+     "COPY_FAMILY_DIVERGENCE (rejected: both 全書 editions read 酉)"
+    ],
+    "reasoning": "Re-read: committed WS2 L74 (ws2:19) and W1 K:50 (AI) both give 酉 as the 火星 start for 亥卯未 years; runtime hoaStart = 10 (Dậu) in both branches of tuviRules.mjs. The only divergent reading is the T1 text layer (L329), whose page image has not been checked. Dậu and Dần differ only in the vowel and diacritics, so an extraction slip is a plausible hypothesis (inference, unverified); a genuinely different T1 rule is equally open until the image is read."
+   },
+   "recommendation": {
+    "kind": "VN_PRODUCT_HANDLING",
+    "selected": "Keep runtime Hỏa Tinh start at Dậu for Hợi/Mão/Mùi years, labelled editorial; treat the T1 text-layer Dần as INSUFFICIENT_EVIDENCE until the T1 page image is read.",
+    "witnessBasis": "WS2 L74 (committed), W1 K:50 (AI), runtime tuviRules.mjs.",
+    "labelledEditorial": true,
+    "why": "The two 全書 editions agree (two editions of one tradition, not two authors), the runtime already follows them, and the competing value rests on an unverified text layer of the Vietnamese profile."
+   },
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "confidence": {
+    "level": "MEDIUM",
+    "prose": "If the T1 page image shows Dần, this becomes MULTIPLE_VALID_PROFILES and needs an owner decision; nothing in the repo settles that today."
+   },
+   "affected": {
+    "combos": [
+     "combo_13",
+     "combo_27",
+     "combo_49",
+     "combo_14/combo_21 (knob 8 only)"
+    ],
+    "formulas": [
+     "hoa_tham",
+     "cu_hoa_kinh_duong",
+     "cu_phung_tu_sat"
+    ],
+    "knobs": [
+     "knob 7",
+     "knob 8 (separate CONFLICT, not decided here)"
+    ]
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none (runtime already Dậu).",
+    "alternativeMeasured": "T1 text layer (start Dần; 15 Hợi/Mão/Mùi years): served formula output (evaluateNormalizedFormulas, default options) changes on 2334 of 129600 sampled charts; ids: hoa_tham 900, cu_phung_tu_sat 1434; with includeNonPublic: 3060 of 129600; ids: hoa_tham 900, cu_hoa_kinh_duong 1200, cu_phung_tu_sat 1434.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-26",
+   "title": "Ming/Qing placement-verse differences with no rule effect (typos, AI uncertainty marks, rhyme word)",
+   "r5Tier": "P3",
+   "priorityRank": null,
+   "differingCharacters": {
+    "note": "per subItem"
+   },
+   "witnesses": [],
+   "classification": {
+    "primary": "per R5 (not reopened)"
+   },
+   "recommendation": {
+    "kind": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+    "selected": null,
+    "why": "Thirteen placement-verse slips and AI uncertainty marks; each leaves branch, stem and star unchanged or the Qing value is one of the AI alternatives."
+   },
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "affected": {
+    "runtime": "none",
+    "tests": "none",
+    "counts": {
+     "v2Rows": 13,
+     "v2RowsUnit": "distinct v2 MATERIAL rows touched by these subItems (of the 18; row SEM:$.stars[4].placement[0] is shared with TXV-09/TXV-10; the other 5 rows map only to TXV-04, TXV-09, TXV-10, TXV-18, TXV-27; see tc15RowMap)"
+    }
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-27",
+   "title": "火鈴夾命 note: 寅申 (Qing) vs 寅宮 (Ming AI) in the worked example",
+   "r5Tier": "P1",
+   "priorityRank": 17,
+   "impactAxes": [
+    "PALACE_IDENTITY (example scope)"
+   ],
+   "differingCharacters": {
+    "qing": "申",
+    "ming": "宮"
+   },
+   "witnesses": [
+    {
+     "locator": "WS3 L560 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "fe5af6df9f121165cff150e3b6b5f412026a15a7efc8b58f81a98744c41b6bce",
+     "lineLength": 45,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:486",
+     "family": "Qing family B (iztro 2f00e2ab docs, zh_TW-derived repo copy)",
+     "lineSha256": "43c771bded6efe23c6049f8c66ec68d746b6fa002f36b84e4b34f016092697b5",
+     "lineLength": 44,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:151",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "fd854b7bebe94d9b2e281507e868d7d8bda0148b51e533585adb96ad7a85c155",
+     "lineLength": 45,
+     "recheck": "MATCH"
+    }
+   ],
+   "independence": "All Qing witnesses (WS1/WS2/WS3, W2, IZ3, iztro, qa copies) are one Qing family; agreement between them is not independent corroboration. The Ming side is a single-pass AI reading.",
+   "classification": {
+    "primary": "DIFFERENT_HISTORICAL_EDITION or Qing slip (undecided)",
+    "considered": [],
+    "reasoning": "Re-read: WS3 L560 / IZ3 L486 say 寅申; E:151 (AI) 寅宮. Both give 火 at 丑 and 鈴 at 卯, which are the neighbours of 寅 only; for 申 the neighbours are 未 and 酉. The Ming wording is self-consistent; the Qing may be a generalisation."
+   },
+   "recommendation": {
+    "kind": "SOURCE_SPECIFIC_READING",
+    "selected": "Treat the worked example as Mệnh at 寅 (W1 E:151); define the 火鈴 flank by adjacency to Mệnh, not by the example.",
+    "witnessBasis": "W1 E:151 (AI) internal consistency.",
+    "labelledEditorial": false,
+    "why": "Only the Ming wording matches its own stated branches."
+   },
+   "states": [
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "confidence": {
+    "level": "MEDIUM",
+    "prose": "Does not depend on which edition is right, because the flank is defined by adjacency."
+   },
+   "affected": {
+    "supportingStars": [
+     "huoxing (火鈴夾命 relation)"
+    ]
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none: no 火鈴 flank formula exists in formulaV1 (flank formulas are Không Kiếp and Kình Đà only).",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-28",
+   "title": "Single-family slips with no competing sense (EVIDENCE_AVAILABLE in TC)",
+   "r5Tier": "P3",
+   "priorityRank": null,
+   "differingCharacters": {
+    "note": "per subItem"
+   },
+   "witnesses": [],
+   "classification": {
+    "primary": "per R5 (not reopened)"
+   },
+   "recommendation": {
+    "kind": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+    "selected": null,
+    "why": "Single-family slips with no competing sense; quoting a slip copy needs a note (TC-06 quote), but no rule or record content changes."
+   },
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "affected": {
+    "knowledgeRecords": [
+     "KRB10-QL-DUONG",
+     "KRB10-NB-PHU-DEPTH",
+     "KRB10-QL-PHU",
+     "KRB19-DT-PHU",
+     "KRB19-PT-PHU",
+     "KRB9-METHOD-VI-PHA-SCOPE",
+     "KRB12-QL-PHA",
+     "KRB12-TB-PHA",
+     "KRB15-DT-PHA",
+     "KRB15-PD-PHA"
+    ],
+    "runtime": "none",
+    "tests": "none",
+    "counts": {
+     "knowledgeRecords": 10,
+     "knowledgeRecordsUnit": "distinct records whose range covers a slip line (recs.py; range only, none quotes the slip)"
+    }
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-29",
+   "title": "吉 (Ming AI) vs 言 (WS1 L858) in the gloss on the 君子 condition",
+   "r5Tier": "P1",
+   "priorityRank": 20,
+   "impactAxes": [
+    "CONDITION_POLARITY (gloss)"
+   ],
+   "differingCharacters": {
+    "qing": "言",
+    "ming": "吉"
+   },
+   "witnesses": [
+    {
+     "locator": "WS1 L858 (zh.wikisource oldid 7913704; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "a86d8d724b7fc275ff9d4f7c24d4ea4f303e816559b8e55b8a6d237f8dc7f4a0",
+     "lineLength": 19,
+     "recheck": "MATCH"
+    },
+    {
+     "locator": "knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:55",
+     "family": "Ming W1 (NAJ 子060-0001), single-pass AI transcription, not human-checked",
+     "lineSha256": "b7c9c537f662160e565ce5a8adc202d674190b181663385d86f4087e21e76a69",
+     "lineLength": 40,
+     "recheck": "MATCH"
+    }
+   ],
+   "independence": "All Qing witnesses (WS1/WS2/WS3, W2, IZ3, iztro, qa copies) are one Qing family; agreement between them is not independent corroboration. The Ming side is a single-pass AI reading.",
+   "classification": {
+    "primary": "DIFFERENT_HISTORICAL_EDITION or TEXTUAL_CORRUPTION (undecided)",
+    "considered": [],
+    "reasoning": "Re-read WS1 L858 and C:55. Both phrasings are grammatical; with 吉 the gloss adds a condition on auspicious stars."
+   },
+   "recommendation": {
+    "kind": "UNRESOLVED_CONFLICT",
+    "selected": null,
+    "witnessBasis": "none decisive",
+    "labelledEditorial": false,
+    "why": "No rule cites the gloss."
+   },
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "confidence": {
+    "level": "LOW",
+    "prose": "AI-only Ming side."
+   },
+   "affected": {
+    "ids": [
+     "TXV-01 (context only)"
+    ]
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-30",
+   "title": "combo_30 retained Sprint 9C span: garbled 同宮 … 同宮 (span) vs a likely 同宮 … 對宮 reading",
+   "r5Tier": "P1",
+   "priorityRank": 9,
+   "impactAxes": [
+    "RULE_IDENTITY",
+    "PALACE_IDENTITY",
+    "INTERPRETATION_ELIGIBILITY"
+   ],
+   "differingCharacters": {
+    "span": "同",
+    "likelyReading": "對"
+   },
+   "witnesses": [
+    {
+     "locator": "sprint-9c/passages/nhat-nguyet-tang-huy.txt:1",
+     "family": "Modern web source retained by Sprint 9C (rights UNKNOWN)",
+     "lineSha256": "d1f16c94bf4e2b1a0e9e8994578e25a7d65bf6763b0eba6c92591541fbd4ea0e",
+     "lineLength": 76,
+     "recheck": "MATCH"
+    }
+   ],
+   "independence": "All Qing witnesses (WS1/WS2/WS3, W2, IZ3, iztro, qa copies) are one Qing family; agreement between them is not independent corroboration. The Ming side is a single-pass AI reading.",
+   "classification": {
+    "primary": "TEXTUAL_CORRUPTION in a modern source (garble), intended reading unknown",
+    "considered": [
+     "DIFFERENT_SOURCE_PROFILE (modern article vs 全書 definition)"
+    ],
+    "reasoning": "Hash-checked the retained span (sprint-9c passage L1; text not reproduced, rights UNKNOWN). Recomputed reachability with the runtime engine over all 144 (Mệnh, Tử Vi) cells: the encoded default matches 0 of 144 cells; reading the second relation as opposite palace matches 1 of 144 (Mệnh Hợi, Tử Vi Dần, Sun clause only); the Moon clause matches 0 under same-or-opposite. This reproduces Wave 3.1 T01 independently."
+   },
+   "recommendation": {
+    "kind": "UNRESOLVED_CONFLICT",
+    "selected": null,
+    "witnessBasis": "One modern page; the AI-mediated live fetch is not a second witness.",
+    "labelledEditorial": false,
+    "why": "No second modern author and no human page check (HW3-A-12). Widening the predicate would be a policy change; keeping the never-firing default is the compatible state."
+   },
+   "states": [
+    "UNRESOLVED_CONFLICT",
+    "REQUIRES_POLICY_CHANGE",
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "confidence": {
+    "level": "HIGH",
+    "prose": "HIGH that the default is unsatisfiable; the intended meaning is unknown."
+   },
+   "affected": {
+    "combos": [
+     "combo_30"
+    ],
+    "formulas": [
+     "nhat_nguyet_tang_huy (profile sprint9c-span)"
+    ],
+    "semanticQuestions": [
+     "SA-20"
+    ]
+   },
+   "runtimeImpact": {
+    "underRecommendation": "none.",
+    "alternativeMeasured": "combo_30 cells (engine sweep, 144 cells seen): encoded span reachable 0; same-or-opposite reachable 1 (12:3:sun = menh:tuViBranch:clause); Moon clause same-or-opposite 0.",
+    "chartOutputChangeToday": "NO"
+   }
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "E-A5-01",
+    "question": "Do Miếu/Vượng/Đắc/Bình/Hãm map one-to-one onto the Chinese grade terms, and where do 閑/閑宮 and any intermediate grades sit?",
+    "evidence": [
+      "backend/src/data/starStatus.json:1-23",
+      "backend/src/engine/starCatalog.js:38-44",
+      "a3-brightness/ (absent at A5 completion)"
+    ],
+    "candidateConclusions": [
+      "one-to-one 廟旺得平陷",
+      "VN grades collapse more source grades",
+      "閑 handled as a separate source-specific value"
+    ],
+    "strongestCounterargument": "A tidy mapping would present a product convention as a historical reading.",
+    "status": "RESOLVED_BY_A3",
+    "relatedRecords": [
+      "A5-T04b"
+    ],
+    "resolution": "A3 (A3-R1, A3-R2, A3-R4, A3-R7): runtime M/V/Đ/B/H is the only display scale; Chinese grades and the 閑 list are source-labelled metadata with no crosswalk; 閑宮=hãm địa only as T1 gloss, labelled T1-specific.",
+    "residualOpen": "Verse/commentary 閑宮 vs 陷 remains UNRESOLVED_CONFLICT in A3 (Q-BR-01.A); owned by A3, not A5."
+  },
+  {
+    "id": "E-A5-02",
+    "question": "Are Tiểu hạn, 小限 and Lưu niên (流年) the same cycle or distinct in the classical readings the product relies on?",
+    "evidence": [
+      "frontend/src/components/StructuredAnalysis.jsx:25-26",
+      "frontend/src/components/StructuredAnalysis.jsx:363-393"
+    ],
+    "candidateConclusions": [
+      "distinct terms, keep separate labels",
+      "Tiểu hạn is the annual placement and Lưu niên its alias"
+    ],
+    "strongestCounterargument": "Some Vietnamese authors use them interchangeably; the iztro-based placement may not follow any one classical author.",
+    "status": "UNRESOLVED_CONFLICT",
+    "relatedRecords": [
+      "A5-T07"
+    ]
+  },
+  {
+    "id": "E-A5-03",
+    "question": "Is Nô Bộc the same palace as the variant name Giao Hữu (交友), and Tử Tức the same as Tử Nữ / Con cái, across editions?",
+    "evidence": [
+      "backend/src/engine/palaceCatalog.js:12-23"
+    ],
+    "candidateConclusions": [
+      "same palace with edition-specific names; keep Nô Bộc / Tử Tức canonical",
+      "distinct emphasis by school"
+    ],
+    "strongestCounterargument": "Renaming across editions may encode an interpretive shift, so equivalence cannot be assumed from labels alone.",
+    "status": "UNRESOLVED_CONFLICT",
+    "relatedRecords": [
+      "A5-T01"
+    ]
+  }
+]

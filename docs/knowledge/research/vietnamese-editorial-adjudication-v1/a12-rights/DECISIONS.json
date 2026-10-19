@@ -1,0 +1,556 @@
+{
+  "packet": "vietnamese-editorial-adjudication-v1/a12-rights",
+  "worker": "A12",
+  "notLegalAdvice": "This file records engineering and editorial recommendations only. It reaches no legal conclusion and grants no permission. UNKNOWN rights stay UNKNOWN.",
+  "textWithheld": true,
+  "records": [
+    {
+      "id": "A12-REC-01",
+      "topic": "Default handling for T1",
+      "question": "What is the recommended default for using T1 (Vietnamese Tu Vi manual) in the product?",
+      "questionKind": "METHODOLOGY",
+      "selected": "Product text and new files cite T1 by source id, edition id (T1-PDF2014 for the working text), page or line locator, sha256 of LF content and length only. A difference between witnesses is stated as a variant of at most 4 characters. Interpretations are written independently in Vietnamese from the structure of the claim, never by reworking T1 sentences. No T1 PNG is used in the product. Existing in-tree T1 quotations are not touched by this recommendation (frozen); migration is planned as a locator+hash addendum.",
+      "alternatives": [
+        "RETAIN pending legal advice",
+        "SHORTEN to a minimal excerpt",
+        "PERMISSION from the holder (holder UNKNOWN)"
+      ],
+      "evidence": [
+        "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md section 6",
+        "RIGHTS_MATRIX.json T1-WORK and T1-PDF2014 (holder UNKNOWN)",
+        "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS.md headline finding 2"
+      ],
+      "sourceFamily": "T1",
+      "edition": "T1-PDF2014 (text layer); T1-ED2012 and T1-IA2017 supply no quoted text",
+      "whyFitsVietnameseUsage": "A Vietnamese product needs the meaning of the reading, which can be expressed in its own words; users do not need the manual's sentences.",
+      "strongestCounterargument": "Locator+hash cannot show a reader what the source says, and a page citation the user cannot open gives weak trust. Counter: the user-facing explanation is the product's own text.",
+      "confidence": "MEDIUM: the practice is low-risk by construction, but no rights fact about T1 is established (holder UNKNOWN, no licence observed).",
+      "uncertainty": "Holder, protection status and jurisdiction of T1 are UNKNOWN; whether a quotation exception applies is a legal question (RP-10).",
+      "runtimeImpact": "None. No code or data file is changed by this record.",
+      "chartOutputImpact": "None. Chart output is unchanged.",
+      "compatibilityStrategy": "Existing frozen files and runtime stay as they are; the handling applies to new files and to later, separately approved addenda.",
+      "implementationPermittedNow": "NONE",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE",
+        "REQUIRES_RIGHTS_CLEARANCE"
+      ]
+    },
+    {
+      "id": "A12-REC-02",
+      "topic": "Default handling for V1",
+      "question": "What is the recommended default for using V1 (modern Vietnamese translation with commentary)?",
+      "questionKind": "METHODOLOGY",
+      "selected": "Same as T1, with a stricter rule for V1 commentary. V1 is the most exposed layer because its 139 PROJECT_WORDING occurrences carry its Vietnamese wording into project fields. Product text must be written independently from the underlying classical claim and the project's own structured fields, not paraphrased from V1 sentences. The 139 project-wording rows go to RP-08 for independent rewording by a human editor; until then they are not carried into any new file, product output or API text. Cite V1-PDF by id, page, hash and length.",
+      "alternatives": [
+        "RETAIN pending legal advice",
+        "close paraphrase of V1 commentary",
+        "PERMISSION from the holder (holder UNKNOWN)"
+      ],
+      "evidence": [
+        "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md section 6",
+        "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS.md layer summary, V1 rows",
+        "docs/knowledge/sources.json copyrightNotes"
+      ],
+      "sourceFamily": "V1",
+      "edition": "V1-PDF (docsach.edu.vn host, footer All rights reserved); V1-ED1973 unverified",
+      "whyFitsVietnameseUsage": "Vietnamese readers recognise established terminology, which is short names and technical vocabulary; sentence-level wording of one translator is the part to avoid.",
+      "strongestCounterargument": "Independent rewriting may drift from the accepted reading and look inconsistent with the Vietnamese literature. Counter: a terminology set (A5) aligns names without copying sentences.",
+      "confidence": "MEDIUM: the practice is conservative; the rights facts are UNKNOWN.",
+      "uncertainty": "Whether short term sequences are protected, and whether translation commentary and a rendering of a public-domain classical text each attract rights (RP-10).",
+      "runtimeImpact": "None. No code or data file is changed by this record.",
+      "chartOutputImpact": "None. Chart output is unchanged.",
+      "compatibilityStrategy": "Existing frozen files and runtime stay as they are; the handling applies to new files and to later, separately approved addenda.",
+      "implementationPermittedNow": "NONE",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE",
+        "REQUIRES_RIGHTS_CLEARANCE"
+      ]
+    },
+    {
+      "id": "A12-REC-03",
+      "topic": "Default handling for H1",
+      "question": "What is the recommended default for using H1 (modern Vietnamese book and web excerpt)?",
+      "questionKind": "METHODOLOGY",
+      "selected": "Strictest default: locator + hash for every H1 occurrence, and no H1 sentence, close paraphrase or distinctive example in any product output. H1 is the only source with a specific restrictive term observed (personal, non-commercial research only; no copying or distribution without written consent). H1 may serve as a lead to the underlying classical claim and as a citation target (id, locator, hash), nothing more. Seeking consent (RP-09) is an owner option, not a precondition for this default.",
+      "alternatives": [
+        "RETAIN with written consent",
+        "SHORTEN",
+        "omit H1 from the product entirely"
+      ],
+      "evidence": [
+        "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS.md headline finding 3",
+        "RIGHTS_MATRIX.json H1-WEB observed terms (at most 25 words, quoted there)"
+      ],
+      "sourceFamily": "H1",
+      "edition": "H1-WEB (tuvi.xemtuong.net excerpt); H1-WORK",
+      "whyFitsVietnameseUsage": "Product reliability does not depend on H1 wording; Vietnamese users are served by independently written explanation.",
+      "strongestCounterargument": "Dropping H1 loses a modern Vietnamese interpretive voice. Counter: the voice can still be cited by locator while the product writes its own text.",
+      "confidence": "HIGH that this is the conservative default; LOW on any rights conclusion.",
+      "uncertainty": "Whether the website can grant consent for the author's text; the terms in force when the text was captured are unknown.",
+      "runtimeImpact": "None. No code or data file is changed by this record.",
+      "chartOutputImpact": "None. Chart output is unchanged.",
+      "compatibilityStrategy": "Existing frozen files and runtime stay as they are; the handling applies to new files and to later, separately approved addenda.",
+      "implementationPermittedNow": "NONE",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE",
+        "REQUIRES_RIGHTS_CLEARANCE"
+      ]
+    },
+    {
+      "id": "A12-REC-04",
+      "topic": "Paraphrase versus close paraphrase",
+      "question": "How should Vietnamese product text derive from a protected source without copying?",
+      "questionKind": "METHODOLOGY",
+      "selected": "Three tiers. SAFE BY PRACTICE: ids, locators, digests, and variants of at most 4 characters. LOWER RISK: independent explanatory writing that starts from the underlying claim or the project's own structured data, differs in structure, order, examples and rhythm, and cites the source as a pointer. HIGHER RISK, handled as a copy: close paraphrase, meaning the source's sentence-by-sentence sequence, distinctive turns of phrase, examples or ordering restated with synonyms, or a translation of a translated passage. Close paraphrase is not a safe harbour. Reviewer test: if the product sentence cannot be written without the source sentence in view, it is close paraphrase. Facts, star names and short technical terms are not the concern; long term sequences (C1-R1) remain RP-06.",
+      "alternatives": [
+        "treat all paraphrase as copy",
+        "treat any paraphrase as safe"
+      ],
+      "evidence": [
+        "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md section 4 (HRG-03)",
+        "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS.md (project wording is the most exposed use)"
+      ],
+      "sourceFamily": "all",
+      "edition": "all",
+      "whyFitsVietnameseUsage": "Vietnamese astrology terminology is a shared technical vocabulary; sentences are the author's expression.",
+      "strongestCounterargument": "No bright line separates independent from close paraphrase; the line is a legal question and a reviewer's judgment is subjective. Mitigation: record the test and use a second reviewer.",
+      "confidence": "MEDIUM",
+      "uncertainty": "Where the legal line sits is not established and varies by jurisdiction.",
+      "runtimeImpact": "None. No code or data file is changed by this record.",
+      "chartOutputImpact": "None. Chart output is unchanged.",
+      "compatibilityStrategy": "Existing frozen files and runtime stay as they are; the handling applies to new files and to later, separately approved addenda.",
+      "implementationPermittedNow": "NONE",
+      "states": [
+        "AI_SELECTED_PROVISIONAL",
+        "REQUIRES_RIGHTS_CLEARANCE"
+      ]
+    },
+    {
+      "id": "A12-REC-05",
+      "topic": "Wikisource Qing excerpts and share-alike",
+      "question": "How should the Wikisource Qing text be attributed and kept apart?",
+      "questionKind": "METHODOLOGY",
+      "selected": "In a separate PR, add a notice file next to qing-excerpts/ naming CC BY-SA 4.0 (earlier edits possibly 3.0) and GFDL as the terms observed, with the page, revision and history URLs and the existing attribution line. Keep all excerpts in that directory only; do not merge them into project wording, runtime data or product text; do not alter them. Treat product text that adapts Wikisource wording as a share-alike candidate and avoid it: write the product explanation independently and cite by revision id and line. Whether the transcription layer is copyrightable and how share-alike would reach the repository are legal questions.",
+      "alternatives": [
+        "no excerpts in the repository (revision id + sha1 + line only)",
+        "rely on the classical age alone"
+      ],
+      "evidence": [
+        "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS.md headline finding 5",
+        "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/LICENSE_AND_ATTRIBUTION.md"
+      ],
+      "sourceFamily": "Qing 全書",
+      "edition": "Wikisource revisions 7913704, 1963110, 2268626",
+      "whyFitsVietnameseUsage": "The Chinese classical text is only a witness; the Vietnamese user sees the product's own wording.",
+      "strongestCounterargument": "Keeping CC BY-SA excerpts in a public unlicensed repository mixes terms. Counter: isolation in a labelled directory is common practice; the owner may prefer replacing excerpts by revision id and line.",
+      "confidence": "MEDIUM",
+      "uncertainty": "Applicable licence version per edit; copyrightability of the transcription; reach of share-alike.",
+      "runtimeImpact": "None. No code or data file is changed by this record.",
+      "chartOutputImpact": "None. Chart output is unchanged.",
+      "compatibilityStrategy": "Existing frozen files and runtime stay as they are; the handling applies to new files and to later, separately approved addenda.",
+      "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE",
+        "REQUIRES_RIGHTS_CLEARANCE"
+      ]
+    },
+    {
+      "id": "A12-REC-06",
+      "topic": "NAJ attribution and images",
+      "question": "How should NAJ material be attributed, and are NAJ images usable?",
+      "questionKind": "METHODOLOGY",
+      "selected": "The observed terms allow image reuse and modification with attribution requested. Recommended practice: credit as 国立公文書館所蔵 wherever a NAJ-derived fact or image reference appears; mark any modification and never present modified data as made by NAJ; cite NAJ, not the Internet Archive re-upload; keep committing URLs, retrieval date and sha256, not images. No NAJ image is copied today; add none until a real product need exists, because the product needs only readings. Recording the terms in source-identity.json is an owner act on a frozen file, made as an addendum and not an edit.",
+      "alternatives": [
+        "copy images with credit",
+        "never use NAJ"
+      ],
+      "evidence": [
+        "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS.md headline finding 4"
+      ],
+      "sourceFamily": "NAJ",
+      "edition": "item 子060-0001 digital images (W1)",
+      "whyFitsVietnameseUsage": "Citing the item is enough for reviewer traceability; Vietnamese users do not need the Japanese images.",
+      "strongestCounterargument": "The terms are generous, so refusing images is more cautious than needed. Counter: there is no product need and the terms are not yet recorded.",
+      "confidence": "MEDIUM",
+      "uncertainty": "The terms are today's terms; whether others hold per-image rights is not established.",
+      "runtimeImpact": "None. No code or data file is changed by this record.",
+      "chartOutputImpact": "None. Chart output is unchanged.",
+      "compatibilityStrategy": "Existing frozen files and runtime stay as they are; the handling applies to new files and to later, separately approved addenda.",
+      "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE",
+        "REQUIRES_POLICY_CHANGE"
+      ]
+    },
+    {
+      "id": "A12-REC-07",
+      "topic": "iztro software and transcription notices",
+      "question": "How should iztro be used given the MIT and all-rights-reserved notices?",
+      "questionKind": "METHODOLOGY",
+      "selected": "Use iztro as software under MIT and keep its copyright and licence notice. Do not show or copy the iztro documentation transcription page to reviewers or in the product; use the Wikisource revisions or the id-and-locator approach as the textual anchor. If the iztro transcription is ever shown, the owner must first reconcile the footer conflict (RP-10).",
+      "alternatives": [
+        "copy the transcription under MIT",
+        "omit iztro"
+      ],
+      "evidence": [
+        "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS.md headline finding 6"
+      ],
+      "sourceFamily": "iztro",
+      "edition": "software; documentation transcription page",
+      "whyFitsVietnameseUsage": "Calculation parity with a widely used JS engine helps Vietnamese users and does not depend on its documentation text.",
+      "strongestCounterargument": "Clear MIT software terms may tempt use of the transcription page too, but its footer conflicts.",
+      "confidence": "MEDIUM",
+      "uncertainty": "Which notice governs the transcription page.",
+      "runtimeImpact": "None. No code or data file is changed by this record.",
+      "chartOutputImpact": "None. Chart output is unchanged.",
+      "compatibilityStrategy": "Existing frozen files and runtime stay as they are; the handling applies to new files and to later, separately approved addenda.",
+      "implementationPermittedNow": "NONE",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE",
+        "REQUIRES_RIGHTS_CLEARANCE"
+      ]
+    },
+    {
+      "id": "A12-REC-08",
+      "topic": "Three committed T1 PNG crops",
+      "question": "What should be done with the 3 committed PNG crops from the T1 PDF?",
+      "questionKind": "METHODOLOGY",
+      "selected": "Do not use them in any product, UI, documentation page or release artefact. Recommend, in a separate approved change, removing them from the tree and replacing them with page number, bounding box, sha256 of the crop and a description in the project's own words of the glyph question plus a variant of at most 4 characters. Git history keeps the images (RP-12). Removal touches research files and needs the RP-04 policy decision if the directory is frozen.",
+      "alternatives": [
+        "keep as is",
+        "keep with attribution"
+      ],
+      "evidence": [
+        "visual-collation/page230-sun-glyph.png",
+        "visual-collation/page71-u00fd-acute.png",
+        "visual-collation/page71-u1ef5-dot-below.png",
+        "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS.md headline finding 7"
+      ],
+      "sourceFamily": "T1",
+      "edition": "T1-PDF2014 page images",
+      "whyFitsVietnameseUsage": "A product needs the glyph decision, not a page image.",
+      "strongestCounterargument": "The crops may be the only reproducible evidence of a glyph choice; removal could weaken reviewability. Counter: hash plus page plus bounding box keeps it reproducible against the PDF.",
+      "confidence": "MEDIUM",
+      "uncertainty": "The host's right to distribute the PDF, and whether a glyph crop is protectable, are unknown.",
+      "runtimeImpact": "None. No code or data file is changed by this record.",
+      "chartOutputImpact": "None. Chart output is unchanged.",
+      "compatibilityStrategy": "Existing frozen files and runtime stay as they are; the handling applies to new files and to later, separately approved addenda.",
+      "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+      "states": [
+        "AI_SELECTED_PROVISIONAL",
+        "REQUIRES_POLICY_CHANGE",
+        "REQUIRES_RIGHTS_CLEARANCE"
+      ]
+    },
+    {
+      "id": "A12-REC-09",
+      "topic": "Public Git history",
+      "question": "How should the public repository and its history be treated?",
+      "questionKind": "METHODOLOGY",
+      "selected": "Treat history, forks, clones and caches as already published and, for practical purposes, permanent. Stop growth first (RP-01) and keep new commits clean. Avoid rewriting public history until legal advice (RP-10) says it is needed, because a force-push does not recall copies and disrupts collaborators. Add a NOTICE or README statement that third-party material in research directories is not licensed by the repository. The owner may consider moving research evidence to a private repository if the legal advisor recommends it.",
+      "alternatives": [
+        "rewrite history now",
+        "make the repository private now"
+      ],
+      "evidence": [
+        "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS.md headline finding 1",
+        "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md (RP-12)"
+      ],
+      "sourceFamily": "all",
+      "edition": "repository",
+      "whyFitsVietnameseUsage": "A prompt owner decision limits further exposure without a destructive action.",
+      "strongestCounterargument": "Waiting prolongs exposure of H1 text. Counter: a rewrite reduces only future clones, not past copies.",
+      "confidence": "MEDIUM",
+      "uncertainty": "Whether a takedown demand exists; whether fork copies exist.",
+      "runtimeImpact": "None. No code or data file is changed by this record.",
+      "chartOutputImpact": "None. Chart output is unchanged.",
+      "compatibilityStrategy": "Existing frozen files and runtime stay as they are; the handling applies to new files and to later, separately approved addenda.",
+      "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+      "states": [
+        "AI_SELECTED_PROVISIONAL",
+        "REQUIRES_POLICY_CHANGE",
+        "REQUIRES_RIGHTS_CLEARANCE"
+      ]
+    },
+    {
+      "id": "A12-REC-10",
+      "topic": "Text verification is not a reuse right",
+      "question": "How must the project separate verifying a source from reusing it?",
+      "questionKind": "METHODOLOGY",
+      "selected": "State in every record that a hash match, locator match or owner-authenticated working text shows what the witness says, not that it may be reproduced. Verification runs against locator+hash; reuse requires independent authorship or a documented permission. Citing a source is neither a licence nor a substitute for one for T1, V1 and H1. Open web access is not permission.",
+      "alternatives": [
+        "treat authenticated as cleared"
+      ],
+      "evidence": [
+        "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS.md (what the evidence does not show)"
+      ],
+      "sourceFamily": "all",
+      "edition": "all",
+      "whyFitsVietnameseUsage": "Prevents verified status being read as cleared for the user-facing product.",
+      "strongestCounterargument": "None of substance.",
+      "confidence": "HIGH",
+      "uncertainty": "None beyond the rights facts.",
+      "runtimeImpact": "None. No code or data file is changed by this record.",
+      "chartOutputImpact": "None. Chart output is unchanged.",
+      "compatibilityStrategy": "Existing frozen files and runtime stay as they are; the handling applies to new files and to later, separately approved addenda.",
+      "implementationPermittedNow": "NONE",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE"
+      ]
+    },
+    {
+      "id": "A12-REC-11",
+      "topic": "Implementation order a Vietnamese product can follow now",
+      "question": "What is the order of work that needs no legal clearance?",
+      "questionKind": "METHODOLOGY",
+      "selected": "1 Adopt RP-01 as the working rule (no new T1/V1/H1 text). 2 Write product copy independently from structured project data and the A5 terminology. 3 Cite by id, locator, hash and length. 4 Limit variants to 4 characters. 5 Add attribution notices for Wikisource, NAJ and iztro MIT (new files only, separate PR). 6 Prepare, internal and opt-in only, the locator+hash migration plan for the 80 P1 rows. 7 Hold: any retention decision, frozen-file edits, history changes, permission requests, engineering-bound D3/D6/S9C rows, image use, legal conclusions.",
+      "alternatives": [
+        "wait for legal clearance"
+      ],
+      "evidence": [
+        "RIGHTS_INTEGRATION.md safe-now / blocked table"
+      ],
+      "sourceFamily": "all",
+      "edition": "all",
+      "whyFitsVietnameseUsage": "Lets the product proceed on its own words.",
+      "strongestCounterargument": "Slower than reusing existing translation text.",
+      "confidence": "MEDIUM",
+      "uncertainty": "Owner confirmation of RP-01 to RP-04 is pending.",
+      "runtimeImpact": "None. No code or data file is changed by this record.",
+      "chartOutputImpact": "None. Chart output is unchanged.",
+      "compatibilityStrategy": "Existing frozen files and runtime stay as they are; the handling applies to new files and to later, separately approved addenda.",
+      "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+      "states": [
+        "AI_SELECTED_PROVISIONAL",
+        "ENGINEERING_SAFE_TO_PREPARE"
+      ]
+    }
+  ],
+  "dispositions": [
+    {
+      "id": "R-3",
+      "disposition": "RIGHTS_OR_POLICY_BLOCKER",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE",
+        "REQUIRES_RIGHTS_CLEARANCE"
+      ],
+      "rationale": "Recommend a labelled notice naming CC BY-SA 4.0 (possibly 3.0) and GFDL with revision and history URLs; keep excerpts isolated; do not adapt Wikisource wording into products. Reach of share-alike and copyrightability of the transcription are legal questions. Gate c8 is not claimed MET.",
+      "evidence": [
+        "A12-REC-05",
+        "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS.md"
+      ],
+      "humanGateUnchanged": true
+    },
+    {
+      "id": "R-4",
+      "disposition": "RIGHTS_OR_POLICY_BLOCKER",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE",
+        "REQUIRES_RIGHTS_CLEARANCE"
+      ],
+      "rationale": "Use iztro as MIT software with its notice; do not show or copy its documentation transcription; reconcile the footer conflict only if it is ever shown.",
+      "evidence": [
+        "A12-REC-07",
+        "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS.md"
+      ],
+      "humanGateUnchanged": true
+    },
+    {
+      "id": "R-5",
+      "disposition": "RIGHTS_OR_POLICY_BLOCKER",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE",
+        "REQUIRES_POLICY_CHANGE"
+      ],
+      "rationale": "Observed NAJ terms allow reuse with credit and modification marking. Recommend the credit 国立公文書館所蔵, no images copied, URL and hash only. Recording the terms is an owner addendum to a frozen file. Gate c8 is not claimed MET.",
+      "evidence": [
+        "A12-REC-06",
+        "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS.md"
+      ],
+      "humanGateUnchanged": true
+    },
+    {
+      "id": "RP-01",
+      "disposition": "RIGHTS_OR_POLICY_BLOCKER",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE",
+        "ENGINEERING_SAFE_TO_PREPARE"
+      ],
+      "rationale": "Adopt: no new T1/V1/H1 text; ids, locators, digests, lengths and variants of at most 4 characters. Costs nothing and touches no frozen file. Owner confirmation is still pending.",
+      "evidence": [
+        "A12-REC-11",
+        "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md"
+      ],
+      "humanGateUnchanged": true
+    },
+    {
+      "id": "RP-02",
+      "disposition": "RIGHTS_OR_POLICY_BLOCKER",
+      "states": [
+        "AI_SELECTED_PROVISIONAL",
+        "REQUIRES_RIGHTS_CLEARANCE"
+      ],
+      "rationale": "Mixed per source: H1 locator+hash; T1 and V1 consolidate then locator+hash, minimal excerpt only where the wording is the evidence; V1 project wording rewritten independently. Any RETAIN requires rights clearance.",
+      "evidence": [
+        "A12-REC-01",
+        "A12-REC-02",
+        "A12-REC-03"
+      ],
+      "humanGateUnchanged": true
+    },
+    {
+      "id": "RP-03",
+      "disposition": "RIGHTS_OR_POLICY_BLOCKER",
+      "states": [
+        "AI_SELECTED_PROVISIONAL"
+      ],
+      "rationale": "Plan by core hash and require exact NFC equality before any hash is asserted, as in the AI-prepared default of R1.",
+      "evidence": [
+        "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md section 1"
+      ],
+      "humanGateUnchanged": true
+    },
+    {
+      "id": "RP-04",
+      "disposition": "RIGHTS_OR_POLICY_BLOCKER",
+      "states": [
+        "AI_SELECTED_PROVISIONAL",
+        "REQUIRES_POLICY_CHANGE"
+      ],
+      "rationale": "Provisional: addendum only, because it changes no frozen file and matches the existing non-Markdown evidence policy; it does not reduce in-tree exposure. Choosing overrides changes frozen-file policy and is left to the owner.",
+      "evidence": [
+        "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md section 1"
+      ],
+      "humanGateUnchanged": true
+    },
+    {
+      "id": "RP-05",
+      "disposition": "RIGHTS_OR_POLICY_BLOCKER",
+      "states": [
+        "REQUIRES_POLICY_CHANGE",
+        "REQUIRES_RIGHTS_CLEARANCE"
+      ],
+      "rationale": "The 308 engineering-bound rows (D3 211, D6 70, S9C 27) cannot change without backend or test changes; leave untouched and schedule after RP-02 and RP-04. Whether any D3 string reaches public output is UNKNOWN.",
+      "evidence": [
+        "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md section 3"
+      ],
+      "humanGateUnchanged": true
+    },
+    {
+      "id": "RP-06",
+      "disposition": "RIGHTS_OR_POLICY_BLOCKER",
+      "states": [
+        "REQUIRES_RIGHTS_CLEARANCE"
+      ],
+      "rationale": "Not decided by AI. Short names and variants of at most 4 characters are low risk in practice; long sequences remain a legal question (RP-10). No change recommended before legal advice.",
+      "evidence": [
+        "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md section 3 (PG-04)"
+      ],
+      "humanGateUnchanged": true
+    },
+    {
+      "id": "RP-07",
+      "disposition": "RIGHTS_OR_POLICY_BLOCKER",
+      "states": [
+        "AI_SELECTED_PROVISIONAL",
+        "REQUIRES_RIGHTS_CLEARANCE"
+      ],
+      "rationale": "Replace the compared segment by a diff of at most 4 characters plus hash and locator; needs a domain reviewer per row and the frozen-file mechanism of RP-04.",
+      "evidence": [
+        "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md section 3 (PG-08)"
+      ],
+      "humanGateUnchanged": true
+    },
+    {
+      "id": "RP-08",
+      "disposition": "VN_EDITORIAL_CHOICE",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE"
+      ],
+      "rationale": "Editorial rows and project wording go to independent Vietnamese rewriting from structured project data, tested against the close-paraphrase criterion; a human is the reviewer.",
+      "evidence": [
+        "A12-REC-04",
+        "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md section 3 (PG-09)"
+      ],
+      "humanGateUnchanged": true
+    },
+    {
+      "id": "RP-09",
+      "disposition": "RIGHTS_OR_POLICY_BLOCKER",
+      "states": [
+        "REQUIRES_RIGHTS_CLEARANCE"
+      ],
+      "rationale": "Whether to seek permission is an owner decision; no holder is identified for any layer. It is not a precondition for the safe defaults. If H1 retention is wanted, H1 is the first target. No contact made.",
+      "evidence": [
+        "A12-REC-03"
+      ],
+      "humanGateUnchanged": true
+    },
+    {
+      "id": "RP-10",
+      "disposition": "RIGHTS_OR_POLICY_BLOCKER",
+      "states": [
+        "REQUIRES_RIGHTS_CLEARANCE"
+      ],
+      "rationale": "Questions for a legal advisor: protection and jurisdiction of T1/V1/H1; quotation exceptions for the inventoried amounts; website terms on text the site did not author; copyrightability of a transcription; which iztro notice governs. AI makes no conclusion.",
+      "evidence": [
+        "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS.md (open decisions)"
+      ],
+      "humanGateUnchanged": true
+    },
+    {
+      "id": "RP-11",
+      "disposition": "RIGHTS_OR_POLICY_BLOCKER",
+      "states": [
+        "AI_SELECTED_PROVISIONAL",
+        "REQUIRES_RIGHTS_CLEARANCE"
+      ],
+      "rationale": "The repository is public with no licence. Recommend a NOTICE that third-party material is not licensed by the repository; choosing a licence or going private is an owner decision informed by RP-10.",
+      "evidence": [
+        "A12-REC-09"
+      ],
+      "humanGateUnchanged": true
+    },
+    {
+      "id": "RP-12",
+      "disposition": "RIGHTS_OR_POLICY_BLOCKER",
+      "states": [
+        "AI_SELECTED_PROVISIONAL",
+        "REQUIRES_POLICY_CHANGE"
+      ],
+      "rationale": "History persists in clones and forks. Stop growth, do not rewrite history before legal advice; a rewrite is destructive on a public repository and does not recall copies.",
+      "evidence": [
+        "A12-REC-09"
+      ],
+      "humanGateUnchanged": true
+    },
+    {
+      "id": "RP-13",
+      "disposition": "RIGHTS_OR_POLICY_BLOCKER",
+      "states": [
+        "AI_SELECTED_PROVISIONAL",
+        "REQUIRES_RIGHTS_CLEARANCE"
+      ],
+      "rationale": "Extend RP-01 to copies outside the inventory (passage span files, reviews, backend/src/data, frontend/src); scan the product side first. The 3 PNG crops are not used in the product; removal is proposed separately.",
+      "evidence": [
+        "A12-REC-08",
+        "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md section 4"
+      ],
+      "humanGateUnchanged": true
+    },
+    {
+      "id": "RP-14",
+      "disposition": "RIGHTS_OR_POLICY_BLOCKER",
+      "states": [
+        "AI_SELECTED_PROVISIONAL",
+        "ENGINEERING_SAFE_TO_PREPARE"
+      ],
+      "rationale": "Pilot scope: the 80 P1 rows (35 files, none engineering-bound), as an internal opt-in plan only. 723 of the 795 plannable rows lack offsets, so execution needs engineering work first.",
+      "evidence": [
+        "A12-REC-11",
+        "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md section 2"
+      ],
+      "humanGateUnchanged": true
+    }
+  ]
+}

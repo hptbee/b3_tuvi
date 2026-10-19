@@ -1,0 +1,524 @@
+{
+  "packet": "vietnamese-editorial-adjudication-v1",
+  "worker": "A3",
+  "file": "DECISIONS.json",
+  "contract": "docs/knowledge/research/vietnamese-editorial-adjudication-v1/CONTRACT.md",
+  "baseline": "origin/main 5188410",
+  "selfReportedModel": "claude-opus-5-5 (quoted from the system prompt: \"The exact model ID is claude-opus-5-5\"; self-reported)",
+  "inherits": "docs/knowledge/research/human-review-preparation-v1/brightness-adjudication/BRIGHTNESS_DECISION.json",
+  "threeQuestions": {
+    "historicalReading": "Per witness. 陷 vs Hãm: partial overlap (same term, witness-specific cells). 閑 list vs 陷: separate cell sets. 閑宮 in verse vs 陷: unresolved. T1 equates nhàn cung with hãm địa (3 of 3).",
+    "vnProductConvention": "The VN grade scale stays as the runtime display scale. 全書 陷 and 閑 are carried as source-labelled metadata. Clauses keyed to unresolved operands stay blocked. T1 clauses run on the T1 table.",
+    "scientificValidity": "Not assessed. No claim is made about whether any grade, 陷 or 閑 corresponds to anything in the world."
+  },
+  "conclusion": {
+    "陷_vs_Hãm": "PARTIAL_OVERLAP",
+    "閑宮_vs_陷": "SEPARATE_IN_LIST_LAYER; UNRESOLVED_IN_VERSE_AND_COMMENTARY_LAYERS; EQUIVALENCE_NOT_STATED_BY_ANY_全書_WITNESS",
+    "閑宮_vs_Hãm": "EQUATED_BY_T1_ONLY (modern Vietnamese gloss); the 全書 閑 list matches RT H in 5 of 15 cells"
+  },
+  "measured": {
+    "unit": "star x branch cells over the 14 major stars (168 cells); runtime clause flips are host-star x branch cells where membership in BRIGHT = M/V/Đ changes",
+    "wqcGradeColumns": 7,
+    "wqcLuoXianCells": 21,
+    "rtHCells": 50,
+    "luoXianAndH": 18,
+    "luoXianNotH": 3,
+    "luoXianNotHCells": [
+      "天機丑",
+      "天機未",
+      "天梁申"
+    ],
+    "hNotLuoXian": 32,
+    "hNotLuoXianByWqcGrade": {
+      "平和": 11,
+      "不得地": 6,
+      "旺": 6,
+      "得地": 5,
+      "利益": 2,
+      "庙": 2
+    },
+    "hardPolarityCells": 16,
+    "hardPolarityWqcPositiveRtH": 13,
+    "hardPolarityWqcLuoXianRtPositive": 3,
+    "xianListCells": 15,
+    "xianListByWqc": {
+      "平和": 5,
+      "得地": 6,
+      "庙": 2,
+      "旺": 1,
+      "落陷": 1
+    },
+    "xianListByRt": {
+      "V": 7,
+      "H": 5,
+      "B": 2,
+      "Đ": 1
+    },
+    "xianListAndRtH": [
+      "七殺辰",
+      "天梁巳",
+      "天梁酉",
+      "破軍巳",
+      "破軍申"
+    ],
+    "xianListAndWqcLuoXian": [
+      "天梁巳"
+    ],
+    "w2XianGongLines": 13,
+    "w2XianGongVerseLines": 9,
+    "w2QingXianLines": 5,
+    "w2XianGongVerseLinesWithXian": 2,
+    "t1NhanCungOccurrences": 3,
+    "t1NhanCungGlossedHam": 3,
+    "rtZiweiHCells": 0,
+    "flips": {
+      "R_recommended (VN scale unchanged; 閑/陷 as labelled metadata)": {
+        "combo_33": 0,
+        "combo_34": 0,
+        "combo_54": 0,
+        "combo_59": 0,
+        "H-keyed 太陽/太陰": 0
+      },
+      "S1 (force the 15 閑 list cells into H)": {
+        "combo_33": 8,
+        "combo_34": 1,
+        "combo_54": 2,
+        "combo_59": 1,
+        "H-keyed 太陽/太陰": 0
+      },
+      "S2 (T1 nhàn cung = hãm địa, T1 clauses only)": {
+        "combo_33": 0,
+        "combo_34": 0,
+        "combo_54": 0,
+        "combo_59": 0,
+        "H-keyed 太陽/太陰": 0
+      },
+      "S3 (replace RT by a WQC crosswalk 庙>M 旺>V 得地>Đ 利益/平和/不得地>B 落陷>H)": {
+        "combo_33": 42,
+        "combo_34": 6,
+        "combo_54": 3,
+        "combo_59": 3,
+        "H-keyed 太陽/太陰": 5
+      }
+    },
+    "flipCellsS1": {
+      "combo_34": [
+        "紫微辰"
+      ],
+      "combo_54": [
+        "天相辰",
+        "天相戌"
+      ],
+      "combo_59": [
+        "紫微辰"
+      ]
+    },
+    "note": "Cell-level counts, not chart-level frequencies. S1 and S3 are counterfactuals used to show what a forced mapping would change; neither is recommended. Re-derived by counts.mjs (backend part drift-guarded)."
+  },
+  "locatorReverification": {
+    "convention": "sha256 over the cited lines joined by LF, no trailing LF; file LF content. T1 lines are hashed for locating only; no T1 text is committed.",
+    "W2:56-60": "c9ba469b60120d67e1caad0273698867a773b2e0ff6d2ae644d46921c506f560",
+    "W2:132": "a006c16435f87b836cb320213fd081bf9b90d7b3f6207b559ddf07bf4049a4f9",
+    "W2:183": "29353035b3cd1d0a685f4b7e920beb854dc8f4843f6923c249bd6975c5cc8a2c",
+    "W2:229": "a6a26a62f8a2327b75b147c32a42611e2edd14a0821b6f2cfba3ac6f6caa3d5c",
+    "W2:277": "66b80bef4755796bcacb5a152607591fad60da9cd0798878a2840121ac2cfed3",
+    "W2:349": "3ca08569ca718031c697fe29628d9341bf9cd06f3986d9cf2627f8b453617195",
+    "W2:352": "5fe8d8e4ba12ec1019637a4112afcd5c6951a4b85ec6b443f48b77713ee739fa",
+    "W2:358": "a1b18631afb9d88cf22bf8a9f8bc2c703ecfe0484532e0f9644f91e9c6787f24",
+    "W2:455": "9b13f88b38adb6c1508d7b5216e2cd4b217064cdcd9166ab4291f3778fbe99e0",
+    "W2:552": "d34fe0e8302522124dff3ec2d99360bf0209cab487916f0c0fe7941eb029cdb5",
+    "W2:741-742": "32419c36a18d4e5e4d1a84ddc8df96b5ed5785e70b64627702448ea943e0a955",
+    "W2:803": "9ed413986d389288dda3e2508ef7a2598285290532e24109f23cd51f610fce75",
+    "IZ3:158": "6ec85ef8515a5d016411e8bd45602dc5c61643430eeabe77524e6210d3e0464a",
+    "WQCX:112-160": "ed5647a4a59fdfaeba236e62b5efaeecf12894f8ef4419e9b6d1d0d53fbb19f9",
+    "G:103-104": "245e9d431cc49ab922176e84f7a86339fefd4717cf36903bc84513aa35e67dec",
+    "K:30": "f17cbbcaa981e54499ef9416217ffe7dd4a81fa47e8911c8315ad30d907cf413",
+    "K:103-105": "0761b5bf062d93897429b7a95ce97a3ec6fe2afc5d212c23015b917b032a6ca0",
+    "I:174-175": "0be153d026cd82357c47d69125005bed1a32ba11ae19cea31d2087d39efe5b31",
+    "D:17": "97ef37ec8ac5eed75e5473244f47da5ab001978a8e96d213084f9f3a1968adb9",
+    "D:71": "664441f3b07c17808fbd2f22436a2c0fc6b8a7d71828a99d305ed69d3e729a86",
+    "D:182": "fd19353d378bcf4f6b6366ac843fe0ab157182030971cf3376132cd1d8623df3",
+    "E:72": "7a6cc48140a8ebcbd51a50558cb826779608c24907a47649342d9450b06680af",
+    "E:97": "46d042b8041dc0bf69508e3033e9407f4b84fca46d5e0cd051127ba6d4afec19",
+    "E:100": "06f05eecdcb14819044d8d55169b025ff83af50d32c6f07a35ad17364bb267bc",
+    "E:116": "7e9b86aa118bc56658eb6ac18c75baf0f577fa693354bc6c7735abd18799e1df",
+    "T1:2309-2310": "531df8be1cae161f975728e9efe9b7a1ac22d87d02ecf76947d182af565a94d4",
+    "T1:2474-2475": "bf4fec8702cd364d303c2457ef6f1330fef7c5e34910268662f2dc7f1cb51227",
+    "T1:3076-3078": "4cc8763ea0370111b96a8370754c13209aca41dddb505f33c83133b899334e09"
+  },
+  "findingsBeyondR3": [
+    "combo_33 am_loc (formulaV1.mjs:744-758, brightHost :755-756) is a fourth ACTIVE brightness-keyed row. It is missing from the R3 \"checked not affected\" list. It is T1-profile and unaffected by every Q-BR-01 option.",
+    "All 4 rulesV2.json brightness rules and the catalog require_ham are shadowed by formulaV1 rows in the served path (combinationMatch.js:240-248).",
+    "T1 glosses nhàn cung as hãm địa at all 3 of its occurrences (L2309-2310, L2474-2475, L3076-3078). R3 cited only L2310.",
+    "W2:742, cited for G2, is the continuation of the 武曲 官祿 sentence at W2:741. The line itself does not name 武曲.",
+    "The Ming 卷五 武曲 row (D:182, AI) prints 無失陷, so G2 has no table referent in either family.",
+    "G3 is unreachable on RT as well: 廉貞 and 七殺 are both Đ at 丑 and 未.",
+    "RT has 0 H cells for Tử Vi, so TV-24 never fires on the VN table.",
+    "The internal conditional grammar has no executable brightness operator. brightness and xian_gong exist only as unresolved operands (contract.js:65)."
+  ],
+  "neverClaimed": "No human or expert verification, no SOURCE_VERIFIED, no Source Review gate met (c7 and c9 stay NOT_MET), no c9 case, no RECORD_GRANTS change, no publicRelease allowance.",
+  "records": [
+    {
+      "id": "A3-R1-XIAN-VS-HAM",
+      "topic": "陷 vs the Vietnamese grade Hãm",
+      "question": "Is the 全書 grade 陷 / 落陷 the same thing as the Vietnamese grade Hãm used by the runtime?",
+      "questionKind": "HISTORICAL_READING",
+      "selected": "PARTIAL_OVERLAP: same term and same scale role (Hãm is the Hán-Việt reading of 陷 and is the lowest grade on both scales), but the cell sets are witness-specific. Against WQC, 18 of the 21 落陷 cells are RT H, while 32 of the 50 RT H cells are not 落陷 (平和 11, 不得地 6, 旺 6, 得地 5, 利益 2, 庙 2). 16 cells have opposite polarity.",
+      "alternatives": [
+        "EQUIVALENT (same concept and same cells): refuted at the cell level by the 16 hard-polarity cells",
+        "SEPARATE CONCEPTS: refuted by lexical identity and by 18 of 21 落陷 cells being RT H"
+      ],
+      "evidence": [
+        "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:112-160 (range sha256 ed5647a4… = EXCERPT_INDEX)",
+        "backend/src/data/starStatus.json",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:17, :71, :182; w1_tongyuan_E.txt:72, :97, :116 (AI)",
+        "T1 §3 = RT (inherited, BRIGHTNESS_PROVENANCE §1; not re-read)"
+      ],
+      "sourceFamily": "QING_QUANSHU (WQC) vs T1_TAN_BIEN (RT); MING_PRINT_W1 consulted by AI transcription only",
+      "edition": "Wikisource 紫微斗數全書/卷二 rev 1963110 (committed bounded excerpt, file lines 112-160 = rev lines 517-565); backend/src/data/starStatus.json LF sha256 2e354de3…",
+      "whyFitsVietnameseUsage": "Vietnamese users read Hãm as the lowest of the five grades printed on the chart (TuViChart.jsx:101). Keeping Hãm as the Tân Biên grade, and calling a 全書 落陷 cell by its own source label, matches how Vietnamese books cite their own tables.",
+      "strongestCounterargument": "The term is the same word, and 18 of the 21 落陷 cells are Hãm. One could say this is one concept graded differently by different schools, so \"partial overlap\" overstates the difference. Answer: the record says exactly that. Same concept label, different extension per witness. The product consequence is the same either way: no table may stand in for another.",
+      "confidence": {
+        "level": "HIGH",
+        "prose": "High for the WQC-vs-RT cell comparison, which is re-derived from the committed excerpt and the runtime table. Medium for extending it to WS3, W2 and the Ming tables, which were not re-derived cell by cell here."
+      },
+      "uncertainty": "WS3 and W1V tables come from the wave-2 matrix and AI transcription. Whether T1 §3 equals RT in all 168 cells is inherited, not re-read.",
+      "runtimeImpact": "None. No table or clause changes. Measured counterfactual: replacing RT with a WQC crosswalk would flip BRIGHT membership in 42 host cells for combo_33, 6 for combo_34, 3 for combo_54 and 3 for combo_59, and H membership in 5 太陽/太陰 cells.",
+      "chartOutputImpact": "None under the recommendation.",
+      "compatibilityStrategy": "The VN grade table stays the only runtime table. 全書 grades are never written into it.",
+      "implementationPermittedNow": "NONE",
+      "states": [
+        "TEXTUALLY_SUPPORTED"
+      ]
+    },
+    {
+      "id": "A3-R2-XIAN-LIST",
+      "topic": "閑 list layer vs 陷",
+      "question": "In the list layer (W2:56-60; Ming K:30, K:103-105), does 閑 denote the same cells as 陷?",
+      "questionKind": "HISTORICAL_READING",
+      "selected": "SEPARATE in the list layer. Of the 15 list cells, W2 grade rows grade 0 陷, WQC grades 1 (天梁 巳) and W1V grades 2 (AI). In WQC, 11 of the 15 are middle grades (平和 5, 得地 6), and 3 are 庙/旺. RT grades 5 of the 15 H.",
+      "alternatives": [
+        "A3 (閑 = 陷 inside a 全書 profile)",
+        "A2 (a not-strong grade distinct from 陷, with no source-given rank)",
+        "A1 (a label distinct from 陷 for the 15 cells only)"
+      ],
+      "evidence": [
+        "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:56-60 (sha256 c9ba469b…; 15 cells re-parsed)",
+        "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:112-160",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:30, :103-105 (AI)",
+        "docs/knowledge/research/human-review-preparation-v1/brightness-adjudication/BRIGHTNESS_DECISION.json listCellMatrix (W1V, WS3 columns inherited)"
+      ],
+      "sourceFamily": "QING_QUANSHU; MING_PRINT_W1 (AI, list tail only)",
+      "edition": "iztro 卷二 pin 2f00e2ab (derived-juan2.txt, LF sha256 b824c61e…); Wikisource 紫微斗數全書/卷二 rev 1963110 (committed bounded excerpt, file lines 112-160 = rev lines 517-565)",
+      "whyFitsVietnameseUsage": "Vietnamese charts have no nhàn grade, and T1 §3 has 5 categories. Showing the list as a labelled source note, and not as Hãm, avoids telling a user that a cell WQC grades 得地 or 庙 is Hãm.",
+      "strongestCounterargument": "The heading says 落閑宮, and the verse layer pairs 閑宮 with 陷地. The list may be an older palace-strength layer (it follows W2:53-55) whose idea of \"idle\" is not measured by the grade tables, so low overlap with 陷 does not prove a different concept. It proves only a different cell set.",
+      "confidence": {
+        "level": "MEDIUM",
+        "prose": "The cell counts are reproducible. Whether the list is a separate concept or another layer of the same concept is a reading a human must confirm. The list head in the Ming print is untranscribed."
+      },
+      "uncertainty": "The Ming list head; whether 閑 here has a polarity at all; the 3 conflict cells (CC answer).",
+      "runtimeImpact": "None. RT has no 閑 code (0 cells). Counterfactual S1 (forcing the 15 cells into H) would flip 8 combo_33 host cells, 1 combo_34, 2 combo_54 and 1 combo_59 (紫微 辰; 天相 辰, 戌).",
+      "chartOutputImpact": "None under the recommendation.",
+      "compatibilityStrategy": "The list is carried only as a source-labelled label (OP-03). It never yields H.",
+      "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+      "states": [
+        "TEXTUALLY_SUPPORTED",
+        "AI_SELECTED_PROVISIONAL"
+      ]
+    },
+    {
+      "id": "Q-BR-01.A",
+      "topic": "閑宮 in 全書 clauses (verse and commentary layer)",
+      "question": "What does 閑宮 / 落閑 denote in 全書 clauses (options A1, A2, A3, A4, A-U)?",
+      "questionKind": "HISTORICAL_READING",
+      "selected": null,
+      "alternatives": [
+        "A1",
+        "A2",
+        "A3",
+        "A4 (AI leaning, not selected: list layer separate, verse/commentary layer overlapping)",
+        "A-U"
+      ],
+      "evidence": [
+        "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:229, :552 (落陷 and 閑宮 in one verse clause)",
+        "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:455 (擎羊 子午卯酉 陷地) vs docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:158 and docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt:174-175 (AI) (擎羊 卯酉 閑宮)",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:103-104 (AI: 閑宮 and 陷地 in a parallel couplet, both glossed 巳亥)",
+        "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:56-60 (list layer)",
+        "T1 L2309-2310, L2474-2475, L3076-3078 (modern gloss; locators only)"
+      ],
+      "sourceFamily": "QING_QUANSHU; MING_PRINT_W1 (AI); T1 (modern, not a 全書 witness)",
+      "edition": "iztro 卷二 pin 2f00e2ab (derived-juan2.txt, LF sha256 b824c61e…); Ming print NAJ 子060-0001, single-pass AI transcription (wave 2)",
+      "whyFitsVietnameseUsage": "Not decided here. For Vietnamese output the question is bypassed: 全書 閑宮 clauses stay blocked, and T1 clauses use the T1 gloss inside T1 (A3-R4).",
+      "strongestCounterargument": "Against leaving it open: the verse layer (W2:229, :552), the Ming commentary (G:104) and the 擎羊 pair (IZ3:158 vs W2:455) all put 閑宮 on or next to 陷 cells, and the only explicit gloss (T1, 3 of 3) says hãm địa. That is enough for A3 in the verse layer. Answer: the list layer of the same book contradicts it for 10 of 15 cells, the Ming evidence is one AI pass, and T1 is modern. Equivalence is not stated by any 全書 witness.",
+      "confidence": {
+        "level": "LOW",
+        "prose": "Low for any single option. The conflict between layers is reproducible. Its resolution needs a human reader and HWF-05."
+      },
+      "uncertainty": "Whether the verse co-occurrence is synonymy or two conditions; whether G:104 is read correctly; whether a layer catalogue can be built.",
+      "runtimeImpact": "None. No served clause reads 閑宮. The internal engine returns UNSUPPORTED_OPERAND for xian_gong (contract.js:65).",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "Clauses keyed to 閑宮 stay blocked (OP-04) until a human ruling.",
+      "implementationPermittedNow": "NONE",
+      "states": [
+        "UNRESOLVED_CONFLICT"
+      ]
+    },
+    {
+      "id": "A3-R4-T1-NHAN-CUNG",
+      "topic": "閑宮 vs Hãm in the Vietnamese witness T1",
+      "question": "How does T1 (the source of the runtime table) render 閑宮 / nhàn cung?",
+      "questionKind": "HISTORICAL_READING",
+      "selected": "T1 glosses nhàn cung as hãm địa at each of its 3 occurrences (verse at L2309, L2474, L3076; gloss at L2310, L2475 and L3078). Inside T1 the two are equated and resolve to T1 hãm cells, which are the RT H cells. This is a T1 reading, not a 全書 reading.",
+      "alternatives": [
+        "Treat the T1 gloss as evidence for A3 in the 全書 (rejected: T1 is modern and may depend on a commented 全書)",
+        "Ignore the T1 gloss (rejected: T1 is the runtime source)"
+      ],
+      "evidence": [
+        "T1 L2309-2310, L2474-2475, L3076-3078 (line sha256 recorded; no text)",
+        "T1 L2311 vs L2312/L2318 (Tý vs Tỵ gap, inherited)",
+        "backend/src/data/starStatus.json"
+      ],
+      "sourceFamily": "T1_TAN_BIEN",
+      "edition": "Tân Biên (Thái Thứ Lang), PDF pin 941b1045…; scratch text layer used for locating only",
+      "whyFitsVietnameseUsage": "This is the documented Vietnamese convention that the runtime already follows. A Vietnamese reader who meets \"nhàn cung\" in a T1 phú is told hãm địa, and the chart shows H on those cells.",
+      "strongestCounterargument": "Three glosses in one modern book are one witness. For 武曲, the T1 hãm cells (巳亥) disagree with the 全書 list (申), so the T1 convention overrides the 全書 list for that star. That is a source-specific choice, not a neutral fact.",
+      "confidence": {
+        "level": "MEDIUM",
+        "prose": "The locations and the gloss pattern are clear in the text layer. The text layer was not checked against page images here."
+      },
+      "uncertainty": "Whether other Vietnamese books (V1, H1) gloss nhàn cung the same way; they were not researched.",
+      "runtimeImpact": "None. No served rule reads a nhàn clause. S2 flips 0 cells.",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "Applies only to clauses sourced and labelled to T1 (OP-12).",
+      "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+      "states": [
+        "TEXTUALLY_SUPPORTED",
+        "AI_RECOMMENDED_FOR_VN_PROFILE"
+      ]
+    },
+    {
+      "id": "Q-BR-01.B",
+      "topic": "Referent of 陷地 in clause groups G1 (七殺), G2 (武曲), G3 (路上埋屍 note)",
+      "question": "For each clause group, which referent of 陷地 applies (B-a, B-b, B-c, B-d, B-e, B-other, B-U)?",
+      "questionKind": "HISTORICAL_READING",
+      "selected": "Provisional, per source. Inside a 全書 profile: B-c for G1, G2 and G3 (a generic adverse sense with no branch set), so no 全書 predicate exists. Inside T1: T1 has its own clauses with its own hãm cells (OP-01), and these are not a 全書 reading. G3 cannot be reached on any table.",
+      "alternatives": [
+        "B-a (grade rows; unreachable)",
+        "B-b (閑 list; needs A3)",
+        "B-d (T1 cells for 全書 clauses; closed under C-STRICT)",
+        "B-e (Ming 巳亥 for G2; needs HWF-05)",
+        "B-U"
+      ],
+      "evidence": [
+        "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:183, :349, :803 (入廟 and 陷地 contrasted inside one paragraph)",
+        "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:184-189, :350-355 (0 陷)",
+        "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:741-742 (陷宮 continues the 武曲 sentence)",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:97 (七殺 無陷, AI); w1_tongyuan_D.txt:182 (武曲 無失陷, AI); w1_tongyuan_E.txt:100 (G3 note, AI)",
+        "backend/src/data/starStatus.json (廉貞, 七殺 at 丑 and 未 = Đ)",
+        "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:112-160 (廉 丑未 利益; 杀 丑未 庙)"
+      ],
+      "sourceFamily": "QING_QUANSHU; MING_PRINT_W1 (AI); T1 for the T1 alternative",
+      "edition": "iztro 卷二 pin 2f00e2ab (derived-juan2.txt, LF sha256 b824c61e…); Ming print NAJ 子060-0001, single-pass AI transcription (wave 2)",
+      "whyFitsVietnameseUsage": "Vietnamese users already get T1 hãm readings from T1 clauses. Blocking the 全書 verses avoids showing them a 全書 line on cells that the 全書 grades 廟 or 旺 (for example 七殺 辰戌).",
+      "strongestCounterargument": "B-c makes the 七殺 and 武曲 陷地 verses inert, which practising readers do not accept. T1 assigns them explicit cells, the Ming commentary gives 巳亥 for 武曲, and W2:349 places 陷地 right after a 辰宮 clause, which supports B-b for 七殺 辰. The grade rows may be incomplete rather than silent.",
+      "confidence": {
+        "level": "LOW",
+        "prose": "The negative facts are reproducible: no grade-row 陷 for 七殺 or 武曲, and G3 is unreachable. The positive B-c reading is an inference from the paired contrast. A human reader may prefer B-b or B-e."
+      },
+      "uncertainty": "HWF-05 (G:104); whether W2:349 binds 陷地 to 辰; Ming lines read by one AI pass.",
+      "runtimeImpact": "None. combo_20 (DISABLED) and combo_50 (INTERNAL_ONLY) test no brightness. No CIS clause is served.",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "G1, G2 and G3 operands stay UNSUPPORTED (OP-05, OP-06, OP-07).",
+      "implementationPermittedNow": "NONE",
+      "states": [
+        "AI_SELECTED_PROVISIONAL",
+        "INSUFFICIENT_EVIDENCE"
+      ]
+    },
+    {
+      "id": "Q-BR-01.C",
+      "topic": "Cross-profile binding of brightness clauses; legacy label of TD-15 / TD-17",
+      "question": "May a clause from one profile be evaluated with another profile's brightness grades (C-STRICT, C-LABELLED, C-POLARITY, C-NONE)? Label TD-15/TD-17 LB-T1, LB-LEGACY or LB-NONE.",
+      "questionKind": "METHODOLOGY",
+      "selected": "C-STRICT (provisional; the owner decides). Legacy label: LB-LEGACY (provisional).",
+      "alternatives": [
+        "C-LABELLED (the API has no field for two profile labels)",
+        "C-POLARITY (no approved crosswalk; 閑, 平和, 不得地, 利益 have no polarity)",
+        "C-NONE",
+        "LB-T1",
+        "LB-NONE"
+      ],
+      "evidence": [
+        "backend/src/knowledge/conditional/evaluate.js:21 (PROFILE_MISMATCH)",
+        "backend/src/knowledge/conditional/contract.js:40-43 (validProfile, sameProfile)",
+        "backend/src/data/formulaV1.mjs (all ACTIVE brightness rows defaultProfile tan-bien)",
+        "backend/src/data/meanings/legacy-stars.v1.json:75-80",
+        "backend/src/data/starStatus.json"
+      ],
+      "sourceFamily": "RUNTIME; T1_TAN_BIEN",
+      "edition": "backend/src/data/starStatus.json LF sha256 2e354de3…",
+      "whyFitsVietnameseUsage": "The Vietnamese output already evaluates only T1-sourced clauses on the T1 table. C-STRICT keeps that and stops a 全書 verse from being shown on Vietnamese grades that disagree with it in 16 cells.",
+      "strongestCounterargument": "C-STRICT leaves most 全書 brightness content unusable in a Vietnamese product, because no 全書 table is loaded. C-POLARITY would recover the cells where both agree (18 of the 21 落陷 cells are H). Answer: that needs an approved crosswalk, and no source gives one.",
+      "confidence": {
+        "level": "MEDIUM",
+        "prose": "C-STRICT matches current code and the internal engine. It is a policy, so the owner decides. LB-LEGACY is low confidence: TD-15 and TD-17 add a day-birth qualifier and narrower branch lists (寅卯辰; 申酉戌) than the RT sets, and their provenance is not established."
+      },
+      "uncertainty": "Which 全書 table a 全書 clause binds to (W2, WQC, WS3, W1C, W1V); whether the owner wants a 全書 profile at all.",
+      "runtimeImpact": "C-STRICT changes 0 served evaluations (status quo). C-LABELLED and C-POLARITY would matter only if a 全書 clause were served; none is.",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "Same-profile binding is already enforced by the internal engine; formula rows already carry defaultProfile.",
+      "implementationPermittedNow": "NONE",
+      "states": [
+        "AI_SELECTED_PROVISIONAL",
+        "REQUIRES_POLICY_CHANGE"
+      ]
+    },
+    {
+      "id": "A3-R7-PRODUCT-REPRESENTATION",
+      "topic": "How the product represents Miếu/Vượng/Đắc/Bình/Hãm, 陷 and 閑宮 for Vietnamese users",
+      "question": "Which representation should the Vietnamese product use for these distinctions?",
+      "questionKind": "VN_PRODUCT_CONVENTION",
+      "selected": "(1) The runtime VN grade scale M/V/Đ/B/H (Tân Biên) stays the only display and evaluation scale, unchanged. (2) 全書 grades, including 落陷, are carried as source-labelled metadata per witness (OP-02) and never written into starStatus.json or crosswalked. (3) 閑 list membership is a source-labelled label (OP-03), with no grade, polarity or rank. (4) Clauses keyed to 閑宮 or to 陷地 without a witness-defined cell set stay blocked as unresolved operands (OP-04 to OP-11). (5) T1 clauses, including T1 nhàn cung = hãm địa, run on RT under same-profile binding (OP-01, OP-12). (6) User-facing wording keeps the source name: \"Hãm (Tân Biên)\" is never relabelled 陷 / Toàn Thư.",
+      "alternatives": [
+        "Add a 閑 / nhàn code to starStatus.json (rejected: brightnessOf at starNames.js:37 parses only M/V/Đ/B/H, so a new code shows as unparsed; no source gives its rank)",
+        "Force 閑 list cells into H (rejected: flips 12 cells across ACTIVE rows, S1)",
+        "Replace RT with a 全書 table (rejected: flips 54 cells across ACTIVE rows, S3; 利益/平和/不得地 have no VN slot)",
+        "Apply T1 nhàn = hãm to 全書 clauses (rejected: cross-profile; contradicts the 全書 list for 10 of 15 cells)"
+      ],
+      "evidence": [
+        "backend/src/engine/starNames.js:37",
+        "backend/src/engine/starCatalog.js:38-44",
+        "frontend/src/components/TuViChart.jsx:101",
+        "backend/src/knowledge/conditional/contract.js:65",
+        "measured.flips",
+        "OPERAND_SUPPORT.json"
+      ],
+      "sourceFamily": "RUNTIME (= T1); QING_QUANSHU and MING_PRINT_W1 as labelled metadata",
+      "edition": "backend/src/data/starStatus.json LF sha256 2e354de3…",
+      "whyFitsVietnameseUsage": "Vietnamese users read the five-grade Miếu/Vượng/Đắc/Bình/Hãm scale from Vietnamese books, and the chart legend already shows it. The T1 gloss tells them nhàn cung means hãm địa, so a separate nhàn grade would be unfamiliar. Classical distinctions stay available with their source names for advanced readers, and are never merged silently.",
+      "strongestCounterargument": "Vietnamese readers of Hán phú meet \"nhàn cung\" and \"lạc hãm\" as different words. Many Vietnamese books quote 全書 verses. Blocking those clauses hides classical content users expect, and since T1 itself equates nhàn cung with hãm địa, the Vietnamese convention may simply be equivalence. The product could apply it everywhere. Answer: T1 equivalence is applied to T1 clauses. Only 全書-sourced clauses are blocked, because the 全書 list contradicts the equivalence.",
+      "confidence": {
+        "level": "MEDIUM",
+        "prose": "High that the recommendation preserves current behaviour (measured 0 flips). Medium that it is the best Vietnamese editorial choice, which the owner and a Vietnamese domain reviewer should confirm."
+      },
+      "uncertainty": "Whether the owner wants 全書 metadata shown to users at all; the exact Vietnamese wording of source labels (A5 terminology).",
+      "runtimeImpact": "Measured: 0 changed evaluations across the 4 ACTIVE brightness-keyed formula rows (12 clause instances: combo_33 x2, combo_34 x4, combo_54 x4, combo_59 x2), the 6 shadowed rulesV2 brightness clauses, the legacy require_ham path and the 4 unserved legacy rules.",
+      "chartOutputImpact": "None. starStatus.json and every displayed code stay the same.",
+      "compatibilityStrategy": "Additive only: metadata is internal and opt-in; no existing field changes. Any table change is SEPARATE_PR_REQUIRED and is not recommended.",
+      "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE",
+        "ENGINEERING_SAFE_TO_PREPARE"
+      ]
+    },
+    {
+      "id": "CP-B1",
+      "topic": "Runtime table label",
+      "question": "Should the comment at tuviRules.mjs:28, which calls the table 全書 / Toàn Thư, be relabelled?",
+      "questionKind": "VN_PRODUCT_CONVENTION",
+      "selected": "Relabel the comment as Tân Biên (T1). The table equals T1 (inherited, 168 of 168) and differs from WQC in 16 hard-polarity cells (measured). This is a comment-only, Lead-only change in a separate PR.",
+      "alternatives": [
+        "Keep the 全書 label (rejected: it overclaims provenance)",
+        "Label it \"VN profile\" without a source"
+      ],
+      "evidence": [
+        "backend/src/engine/tuviRules.mjs:28",
+        "measured.hardPolarityCells",
+        "docs/knowledge/research/human-review-preparation-v1/brightness-adjudication/BRIGHTNESS_DECISION.json affectedExistingRules"
+      ],
+      "sourceFamily": "RUNTIME",
+      "edition": "backend/src/data/starStatus.json LF sha256 2e354de3…",
+      "whyFitsVietnameseUsage": "Vietnamese users and reviewers should be able to see that the grades come from Tân Biên.",
+      "strongestCounterargument": "Tân Biên presents its table as following the 全書, so the label may be what the author intended. Answer: the 16 cells show it is not the WQC table, so the source label should name T1.",
+      "confidence": {
+        "level": "HIGH",
+        "prose": "The measured disagreement is reproducible. The change is a comment."
+      },
+      "uncertainty": "None material.",
+      "runtimeImpact": "None (comment).",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "Comment-only.",
+      "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+      "states": [
+        "ENGINEERING_SAFE_TO_PREPARE"
+      ]
+    },
+    {
+      "id": "HWF-05",
+      "topic": "Human reading of the Ming frames cited by Q-BR-01",
+      "question": "Do the Ming print frames (冊1 f49L c4-5, 冊1 f65R c2, 冊2 f36L c1-2, 冊1 f81L and f82R c1-3) read as the AI transcription says?",
+      "questionKind": "HISTORICAL_READING",
+      "selected": null,
+      "alternatives": [
+        "Confirm the AI reading",
+        "Correct it"
+      ],
+      "evidence": [
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:103-104",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:30, :103-105",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt:174-175",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:97, :100"
+      ],
+      "sourceFamily": "MING_PRINT_W1",
+      "edition": "Ming print NAJ 子060-0001, single-pass AI transcription (wave 2)",
+      "whyFitsVietnameseUsage": "Not applicable. It is a textual prerequisite.",
+      "strongestCounterargument": "The recommended representation keeps every affected clause blocked whatever the frames say, so the reading could be deferred. Answer: it is still the prerequisite for parts A and B and for B-e.",
+      "confidence": {
+        "level": "LOW",
+        "prose": "An AI cannot provide a human reading. Only the locators and their hashes were re-verified here."
+      },
+      "uncertainty": "Everything the human reading would settle: G:104 placement and the untranscribed list head.",
+      "runtimeImpact": "None.",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "No dependency in the recommended representation.",
+      "implementationPermittedNow": "NONE",
+      "states": [
+        "INSUFFICIENT_EVIDENCE"
+      ]
+    }
+  ],
+  "dispositions": [
+    {
+      "rowId": "Q-BR-01.A",
+      "disposition": "UNRESOLVED_EVIDENCE",
+      "states": [
+        "UNRESOLVED_CONFLICT"
+      ],
+      "humanGateUnchanged": true,
+      "record": "Q-BR-01.A",
+      "rationale": "The list layer separates 閑 from 陷 (W2:56-60: 0, 1 or 2 陷 cells of 15 by witness; A3-R2), while the verse and commentary layers pair them (W2:229, :552; G:103-104 AI; IZ3:158 / I:175 vs W2:455). No 全書 witness states equivalence; only modern T1 does (L2310, L2475, L3078). AI leaning A4 is recorded, not selected."
+    },
+    {
+      "rowId": "Q-BR-01.B",
+      "disposition": "SOURCE_SPECIFIC_CHOICE",
+      "states": [
+        "AI_SELECTED_PROVISIONAL",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "humanGateUnchanged": true,
+      "record": "Q-BR-01.B",
+      "rationale": "全書 profile: provisional B-c for G1-G3 (W2:183, :349, :803 pair 入廟 and 陷地; no 七殺 or 武曲 陷 in W2:184-189, :350-355, E:97, D:182). T1 profile: T1 hãm cells, T1 clauses only. G3 is unreachable on every table (丑/未: RT Đ, WQC 利益/庙). The operands stay UNSUPPORTED (OP-05 to OP-07)."
+    },
+    {
+      "rowId": "Q-BR-01.C",
+      "disposition": "VN_EDITORIAL_CHOICE",
+      "states": [
+        "AI_SELECTED_PROVISIONAL",
+        "REQUIRES_POLICY_CHANGE"
+      ],
+      "humanGateUnchanged": true,
+      "record": "Q-BR-01.C",
+      "rationale": "C-STRICT is recommended provisionally. It is the status quo (all ACTIVE brightness rows tan-bien on the T1 table; evaluate.js:21 PROFILE_MISMATCH) and changes 0 served evaluations. LB-LEGACY is provisional for TD-15/TD-17 (legacy-stars.v1.json:75-80). The owner decision stays pending."
+    },
+    {
+      "rowId": "HWF-05",
+      "disposition": "UNRESOLVED_EVIDENCE",
+      "states": [
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "humanGateUnchanged": true,
+      "record": "HWF-05",
+      "rationale": "A human reading cannot be supplied by AI. The AI-transcription locators were re-hashed (G:103-104, K:30, K:103-105, I:174-175, E:97, E:100). The recommended representation does not depend on the result."
+    }
+  ]
+}

@@ -1,0 +1,437 @@
+{
+  "packet": "vietnamese-editorial-adjudication-v1",
+  "worker": "A1",
+  "schemaVersion": 1,
+  "baselineCommit": "5188410",
+  "selfReportedModelId": "claude-sonnet-5-5",
+  "humanGateUnchanged": true,
+  "records": [
+    {
+      "id": "A1-R01-default-retention",
+      "topic": "Default calculation profile",
+      "question": "Should vn-tam-hop-default remain the default calculation profile?",
+      "questionKind": "VN_PRODUCT_CONVENTION",
+      "selected": "Keep vn-tam-hop-default as the default and as the only calculating profile. Treat it as a documented Vietnamese product convention, not as a claim that Tam Hop is the historically or scientifically correct school.",
+      "alternatives": [
+        "trung-chau (research, calculationApplied=false)",
+        "phi-tinh / Tu Hoa school (research, not in engine)",
+        "thien-luong (research, not in engine)",
+        "switch default to a pinned modern-software profile (iztro): rejected, secondary, not Vietnamese practice, would change charts silently",
+        "per-key variants of the baseline (menhChi, vanTinhNham=dau): opt-in only"
+      ],
+      "evidence": [
+        "docs/knowledge/schools.json:3-30",
+        "backend/src/engine/schoolProfile.js:6-27",
+        "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md:3-16",
+        "docs/planning/ROADMAP_SPRINT_9_14.md:166 (baseline chosen; Tam Hop not treated as the only correct school)",
+        "child records A1-R03..R14"
+      ],
+      "sourceFamily": "Vietnamese teaching web (Kabala, Hoc vien ly so, Tu Vi Son Khiem, Xemsomenh); no primary Chinese witness fixes the profile as a whole",
+      "edition": "N/A (profile level; per-dimension editions in child records)",
+      "whyFitsVietnameseUsage": "Every default placement key is stated by Vietnamese-language web curricula the repo cites, and the Vietnamese-facing vocabulary (Tuan, Triet, Thien Thuong/Thien Su, Thien Tai/Thien Tho, Luu Ha) is Vietnamese practice. Charts compared with other Vietnamese tools should mostly agree.",
+      "strongestCounterargument": "The profile rests on secondary web teaching material and engineering choice; only the 14-star ring offsets have a retained verse witness (itself a secondary transcription). Most supporting-star, Tuan/Triet and Chu Menh choices have no retained primary or manual locator. Website repetition is popularity, not authority, and the sites may share a lineage.",
+      "confidence": "MEDIUM. Retention is low risk (no change); evidence under individual dimensions ranges from textually reproducible to undocumented.",
+      "uncertainty": "No expert compared the whole profile with a Vietnamese practitioner consensus. Independence of the web sources is unproven. Trung Chau / Thien Luong / Phi Tinh differences are known only from secondary descriptions.",
+      "runtimeImpact": "None. No code or table edited.",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "Keep schoolId vn-tam-hop-default on every chart (already returned by calculateTuVi); any alternative is a separate named profile, never a silent replacement.",
+      "implementationPermittedNow": "NONE",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE",
+        "MULTIPLE_VALID_PROFILES"
+      ]
+    },
+    {
+      "id": "A1-R02-profile-key-wiring",
+      "topic": "Declared vs effective school keys",
+      "question": "Which of the nine DEFAULT_SCHOOL keys change a chart, and is the profile description accurate?",
+      "questionKind": "METHODOLOGY",
+      "selected": "Record the fact: only vanTinhNham and chuMenhBy are read by calculateTuVi. chuThanNgo, ducBy, phaToaiBy, duongPhuBy, leapMonth, tyHour and thienThuongSwap are declarative labels; the behaviour is hard-coded. Do not present those seven as switchable.",
+      "alternatives": [
+        "wire the other keys (new engine work, Lead only, separate PR)",
+        "leave as is and correct the documentation only"
+      ],
+      "evidence": [
+        "backend/src/engine/schoolProfile.js:6-27",
+        "backend/src/engine/tuviRules.mjs:219-221 (vanTinhNham), :268 (chuMenhBy); grep of backend/src finds no reader of the other seven keys",
+        "measurement: throwaway scripts in scratchpad a1/m.mjs; 172,800 inputs; setting all seven unwired keys changed 0 charts"
+      ],
+      "sourceFamily": "engineering (repo code)",
+      "edition": "schoolProfile.js LF sha256 a828a2a63abd5ffb9b17fb84b07e5a339510205a4be41eab44fa763f76be6890; tuviRules.mjs LF sha256 99db0ae45384beb905aa6ecae6c4d1f653ad13d1c31edecbe6227a027e7d1ec1",
+      "whyFitsVietnameseUsage": "Honest labelling stops a user or reviewer assuming a Trung Chau or Thien Luong switch exists. The variants doc says Ty hour is not configured at runtime but does not warn that the other keys are inert.",
+      "strongestCounterargument": "The unwired keys may be deliberate documentation of locked P0 rules; the comments describe the rule, not switchability.",
+      "confidence": "HIGH. Measured and read directly from code.",
+      "uncertainty": "The API layer might pre-process keys; grep of backend/src found none, which is not an exhaustive proof.",
+      "runtimeImpact": "None. 0 of 172,800 charts changed by the seven inert keys.",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "Documentation or registry clarification only, in a separate Lead PR.",
+      "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+      "states": [
+        "ENGINEERING_SAFE_TO_PREPARE"
+      ],
+      "escalation": "ESC-A1-04"
+    },
+    {
+      "id": "A1-R03-major-star-ring",
+      "topic": "14 major stars: Tu Vi and Thien Phu rings",
+      "question": "Are the ring offsets of the 14 chinh tinh textually supported?",
+      "questionKind": "HISTORICAL_READING",
+      "selected": "The ring offsets (Tu Vi 0,-1,-3,-4,-5,-8; Thien Phu 0,+1,+2,+3,+4,+5,+6,+10) are TEXTUALLY_SUPPORTED at the level of a secondary Quanshu-lineage verse transcription retained in the repo (iztro page), and were cross-checked exhaustively (12 of 12 layouts) against the engine rings. The Thien Phu = 18 - Tu Vi mirror is standard practice and is not stated by the verses. This is not an independent primary witness.",
+      "alternatives": [
+        "no documented alternative inside the repo"
+      ],
+      "evidence": [
+        "docs/knowledge/research/evidence-integration/STRUCTURAL_PLACEMENT_VERIFICATION.md (Method 1-2; offsetsAgree true; mirrorAgrees true)",
+        "docs/knowledge/research/fortune/modern-minor/review-context.txt:57",
+        "backend/src/data/tuviRing.json, phuRing.json"
+      ],
+      "sourceFamily": "ziwei-quanshu-iztro-transcription (secondary_transcription; same lineage as W2 per the structural note)",
+      "edition": "iztro-juan2-2f00e2ab0c80 (pinned git blob); original edition not authenticated",
+      "whyFitsVietnameseUsage": "Vietnamese Tu Vi uses the same 14-star pattern; no Vietnamese-specific divergence is documented in the repo.",
+      "strongestCounterargument": "The witness is a modern documentation page, not an authenticated edition; agreement shows the engine follows that verse, not that it is the oldest reading.",
+      "confidence": "HIGH for engine-vs-verse agreement; MEDIUM for historical authority.",
+      "uncertainty": "No independent Chinese print witness of the placement verses is retained.",
+      "runtimeImpact": "None.",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "Unchanged.",
+      "implementationPermittedNow": "NONE",
+      "states": [
+        "TEXTUALLY_SUPPORTED"
+      ]
+    },
+    {
+      "id": "A1-R04-tuvi-position-cuc-day",
+      "topic": "Tu Vi position from cuc and lunar day",
+      "question": "Is the cuc/day arithmetic documented by a retained witness?",
+      "questionKind": "HISTORICAL_READING",
+      "selected": null,
+      "alternatives": [
+        "engine arithmetic as implemented (backend/src/engine/tuviRules.mjs:119-125)",
+        "lookup-table form printed in Vietnamese manuals (T1 section 8 placement tables, p.15-17, locator only; not read by A1)"
+      ],
+      "evidence": [
+        "backend/src/engine/tuviRules.mjs:119-125",
+        "docs/knowledge/research/full-knowledge-audit/SUPPORTING_STAR_AUDIT.md sec.2 (T1 p.15-17 locator only)"
+      ],
+      "sourceFamily": "Vietnamese-language manual T1 (locator only); no retained witness",
+      "edition": "tan-bien-retypeset-277-cover-1956 (conflicting_secondary)",
+      "whyFitsVietnameseUsage": "The arithmetic is the algorithmic equivalent of the lookup tables Vietnamese manuals print.",
+      "strongestCounterargument": "No repo record compares the engine to a printed table cell by cell; correctness rests on the widely used algorithm and engine tests, not a cited locator.",
+      "confidence": "LOW as a textual claim.",
+      "uncertainty": "A reproducible 60-cell comparison to a retained witness was not made; it would need T1 or V1 reading, which is rights-restricted for quotation.",
+      "runtimeImpact": "None.",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "Unchanged.",
+      "implementationPermittedNow": "NONE",
+      "states": [
+        "INSUFFICIENT_EVIDENCE"
+      ]
+    },
+    {
+      "id": "A1-R05-menh-than-cuc-wuhu",
+      "topic": "Menh/Than placement, Ngu Ho don, nap am cuc",
+      "question": "Are Menh = month minus hour, Than = month plus hour, Ngu Ho for Dan, and nap-am-to-cuc documented?",
+      "questionKind": "HISTORICAL_READING",
+      "selected": "Documented in a retained modern-software witness (iztro source and comments): Menh counts from Dan to the lunar month then back by hour; Than forward by hour; Ngu Ho from the year stem; cuc from stem and branch nap am. The engine formulas (posThang-(hour-1); posThang+(hour-1); canDan=(canYear*2+2)%10; hanhVal arithmetic) are structurally equivalent. TEXTUALLY_SUPPORTED to that witness only.",
+      "alternatives": [
+        "from-palace override (iztro `from` parameter); not used by B3"
+      ],
+      "evidence": [
+        "docs/knowledge/research/fortune/modern-decadal/derived/bounded-source-context.txt (file lines ~25-101: soulIndex, bodyIndex, TIGER_RULE, cuc rule)",
+        "backend/src/engine/tuviRules.mjs:55-75"
+      ],
+      "sourceFamily": "iztro-modern-software (secondary)",
+      "edition": "iztro-modern-2f00e2ab0c80",
+      "whyFitsVietnameseUsage": "Shared core of Vietnamese Tu Vi tools; no Vietnamese school in the repo contests it.",
+      "strongestCounterargument": "The witness is software, not a classical text; the Ty-hour and leap-month inputs that feed month index and hour are separate conventions (A1-R12) not settled here. Equivalence was checked by reading, not by an independent script.",
+      "confidence": "MEDIUM",
+      "uncertainty": "No retained classical witness for the Menh/Than verse.",
+      "runtimeImpact": "None.",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "Unchanged.",
+      "implementationPermittedNow": "NONE",
+      "states": [
+        "TEXTUALLY_SUPPORTED"
+      ]
+    },
+    {
+      "id": "A1-R06-tuhoa-table",
+      "topic": "Tu Hoa table by year stem",
+      "question": "Does the engine Tu Hoa table equal a table a retained witness supports?",
+      "questionKind": "HISTORICAL_READING",
+      "selected": "The engine tuHoaMap.json equals the pinned iztro default 40-cell table in all 40 cells (A1 compared it with heavenlyStems.ts), and is consistent with the Kabala chapter cited in the variants doc. TEXTUALLY_SUPPORTED to that modern default only. Historical authority and Mau/Nham Khoa, Canh/Tan choices are A2 territory; A1 does not decide them.",
+      "alternatives": [
+        "other published tables (A2 enumerates)",
+        "Phi Tinh school applies the same stem-to-hoa table across palaces (not in the engine)"
+      ],
+      "evidence": [
+        "backend/src/data/tuHoaMap.json (LF sha256 9701e02c33471ecccdc60b070e6a419b172e9e86928151230fe92979fcbc7494)",
+        "docs/knowledge/research/fortune/modern-decadal-mutagen/raw/src/data/heavenlyStems.ts (LF sha256 f50a96b4fda42f834b2ff7aea36533a38bd5bcee94b74d5ecc1deb22ee07279c)",
+        "docs/tuvi/MODERN_MAJOR_PROFILE.md (Mau/Khoa Huu Bat, Nham/Khoa Ta Phu pinned)",
+        "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md:11"
+      ],
+      "sourceFamily": "iztro-modern-software (secondary) and Vietnamese web curriculum (Kabala)",
+      "edition": "iztro-modern-2f00e2ab0c80",
+      "whyFitsVietnameseUsage": "Matches the table the repo says common Vietnamese curricula print for these stems; no Vietnamese-specific variant is documented.",
+      "strongestCounterargument": "Agreement of two secondary lineages is not independent corroboration; KNOWLEDGE_INTEGRATION_STATUS.md calls Tu Hoa a profile decision (H-T1).",
+      "confidence": "MEDIUM for the measured match; LOW for historical authority (deferred to A2).",
+      "uncertainty": "Whether Vietnamese manuals in the T1/H1/V1 lineage print different Khoa or Ky for some stems (A2).",
+      "runtimeImpact": "None.",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "tuHoaMap.json is protected; any alternative table is a separate named profile.",
+      "implementationPermittedNow": "NONE",
+      "states": [
+        "TEXTUALLY_SUPPORTED",
+        "MULTIPLE_VALID_PROFILES"
+      ],
+      "crossRef": "A2"
+    },
+    {
+      "id": "A1-R07-brightness",
+      "topic": "Brightness table (mieu/vuong/dac/binh/ham)",
+      "question": "Is starStatus.json source-traced?",
+      "questionKind": "VN_PRODUCT_CONVENTION",
+      "selected": null,
+      "alternatives": [
+        "starStatus.json as is (code comment: Toan Thu table, Mieu and Vuong separated)",
+        "other Vietnamese tables with different grades in some cells (A3)"
+      ],
+      "evidence": [
+        "backend/src/engine/tuviRules.mjs:28-33 (comment)",
+        "docs/knowledge/research/full-knowledge-audit/SUPPORTING_STAR_AUDIT.md sec.5 FKA-SUP-002"
+      ],
+      "sourceFamily": "not determined by A1",
+      "edition": "N/A",
+      "whyFitsVietnameseUsage": "Vietnamese charts display M/V/D/B/H grades; the display convention is inherited.",
+      "strongestCounterargument": "Without a cell-level comparison to named manuals nothing shows the table is a Vietnamese convention rather than one author’s table.",
+      "confidence": "LOW",
+      "uncertainty": "Deferred to A3; A1 makes no claim.",
+      "runtimeImpact": "None.",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "Unchanged (starStatus.json is protected).",
+      "implementationPermittedNow": "NONE",
+      "states": [
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "crossRef": "A3"
+    },
+    {
+      "id": "A1-R08-chu-menh",
+      "topic": "Chu Menh keyed by year branch vs Menh palace branch",
+      "question": "Which keying should be the default?",
+      "questionKind": "VN_PRODUCT_CONVENTION",
+      "selected": "Keep chuMenhBy = yearChi as default; keep menhChi as a documented opt-in variant (calc-chu-menh-menh-chi).",
+      "alternatives": [
+        "menhChi (branch of the Menh palace)"
+      ],
+      "evidence": [
+        "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md:24 (Son Khiem page records both theories)",
+        "docs/knowledge/schools.json variant calc-chu-menh-menh-chi",
+        "backend/src/engine/tuviRules.mjs:268",
+        "measurement scratchpad a1/m.mjs"
+      ],
+      "sourceFamily": "Vietnamese web (Tu Vi Son Khiem term page; Kabala); manual attestation not retained",
+      "edition": "web pages accessed 2026-10-12 per sources.json",
+      "whyFitsVietnameseUsage": "Year-branch keying is the one the cited Vietnamese curriculum teaches and is the same lookup as Chu Than.",
+      "strongestCounterargument": "The repo’s own cited page states two theories exist; yearChi is an engineering choice, and whether older Vietnamese manuals use year or Menh branch is not established here.",
+      "confidence": "LOW. A convention among at least two attested theories.",
+      "uncertainty": "Which manual families (T1, H1, V1) use which keying is unread in this task.",
+      "runtimeImpact": "MEASURED (throwaway script, 172,800 inputs = 60 stem-branch years x 12 months x 5 days x 12 hours x 2 sexes x 2 leap flags): menhChi changes chuMenh in 146,400 charts (84.7%) and changes no star placement.",
+      "chartOutputImpact": "Only the chuMenh label differs; boxes, cuc and Than unchanged.",
+      "compatibilityStrategy": "Default unchanged; variant stays reachable via schoolProfile.chuMenhBy.",
+      "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+      "states": [
+        "MULTIPLE_VALID_PROFILES",
+        "UNRESOLVED_CONFLICT"
+      ],
+      "escalation": "ESC-A1-01"
+    },
+    {
+      "id": "A1-R09-web-locked-supporting-conventions",
+      "topic": "P0-locked supporting-star conventions (web curriculum)",
+      "question": "Are Duong Phu, Van Tinh (Mau Than / Ky Dau / Nham Dan), Pha Toai, Thien/Nguyet Duc by year, Chu Than (Ngo = Linh Tinh) textually supported?",
+      "questionKind": "VN_PRODUCT_CONVENTION",
+      "selected": "Keep. Each is stated by two to four Vietnamese web curricula the repo cites (Kabala, Hoc vien ly so, Son Khiem, Xemsomenh, Phong Thuy Thanh Hoa). That makes them documented Vietnamese product conventions, not TEXTUALLY_SUPPORTED by a book or Chinese witness. Nham = Dan (rather than Dau) stays default; Dau stays opt-in.",
+      "alternatives": [
+        "Nham Van Tinh = Dau (opt-in, wired)",
+        "Thien/Nguyet Duc by month (rejected by the repo, not wired)",
+        "Chu Than Ngo = Hoa Tinh (old code, called an error by the repo)"
+      ],
+      "evidence": [
+        "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md:9-16",
+        "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md:25",
+        "backend/src/data/placementReference.json (independent expected tables)",
+        "backend/src/engine/tuviRules.mjs:214-221, :237-247"
+      ],
+      "sourceFamily": "Vietnamese teaching websites (secondary; mutual independence not shown)",
+      "edition": "accessed 2026-10-12 (sources.json)",
+      "whyFitsVietnameseUsage": "Matches what Vietnamese users see in widely used Vietnamese tools and tutorials.",
+      "strongestCounterargument": "Website agreement is repetition; sites often copy each other. The repo writes the Nham Van Tinh Dan/Dau split as an open variant.",
+      "confidence": "MEDIUM for \"this is the Vietnamese web convention\"; LOW for historical reading.",
+      "uncertainty": "No retained Chinese print witness or Vietnamese manual locator was reviewed for these placements.",
+      "runtimeImpact": "Measured: vanTinhNham=dau changes 17,280 of 172,800 charts (10.0%, every Nham year) and only the goodStars lists of two palaces.",
+      "chartOutputImpact": "Van Tinh moves between Dan and Dau for Nham years only.",
+      "compatibilityStrategy": "Default unchanged; dau variant stays reachable via schoolProfile.vanTinhNham.",
+      "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE",
+        "MULTIPLE_VALID_PROFILES"
+      ]
+    },
+    {
+      "id": "A1-R10-open-variants-not-wired",
+      "topic": "Open variants listed but not run by the engine",
+      "question": "Thien Thuong/Thien Su swap, Hoa/Linh direction, Khoi Viet for stem Canh, Luu Ha table: keep the defaults?",
+      "questionKind": "VN_PRODUCT_CONVENTION",
+      "selected": "Keep the current tables. Record as UNRESOLVED_CONFLICT: the repo documents divergent Vietnamese sources (Hoc vien ly so vs Kabala for Thien Thuong/Thien Su; Suu/Mui vs Ngo/Dan for Khoi Viet on Canh; a different Kabala table for a few Luu Ha stems) and records them as not fixed because sources do not agree.",
+      "alternatives": [
+        "Thien Thuong/Thien Su swapped for Am nam / Duong nu (thienThuongSwap, not wired)",
+        "Khoi Viet Canh at Ngo/Dan",
+        "Hoa/Linh always forward",
+        "Luu Ha Kabala table"
+      ],
+      "evidence": [
+        "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md:26-31",
+        "backend/src/engine/schoolProfile.js (thienThuongSwap false)",
+        "backend/src/engine/tuviRules.mjs:168-178 (Hoa/Linh), :225 (Thien Thuong/Su)",
+        "backend/src/data/khoiMap.json, vietMap.json",
+        "measurement: thienThuongSwap=true changes 0 charts"
+      ],
+      "sourceFamily": "Vietnamese web (conflicting)",
+      "edition": "accessed 2026-10-12",
+      "whyFitsVietnameseUsage": "The shipped values are those the maintainers judged most common; a Vietnamese user may see the other value in other tools.",
+      "strongestCounterargument": "Because the engine cannot run the alternatives, users following the other source see different charts without a switch; fixed and documented is not the same as right.",
+      "confidence": "LOW",
+      "uncertainty": "Frequency of each variant among Vietnamese practitioners is unknown; nothing here settles the conflict.",
+      "runtimeImpact": "None.",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "Unchanged; implementing any alternative is new engine work (Lead, separate PR, after review).",
+      "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+      "states": [
+        "UNRESOLVED_CONFLICT",
+        "MULTIPLE_VALID_PROFILES"
+      ],
+      "escalation": "ESC-A1-03"
+    },
+    {
+      "id": "A1-R11-tuan-triet",
+      "topic": "Tuan and Triet placement",
+      "question": "Is the engine Tuan/Triet placement documented?",
+      "questionKind": "VN_PRODUCT_CONVENTION",
+      "selected": "Keep. A1 read and arithmetically checked the formula: Tuan = the two branches empty in the year’s Giap cycle (Giap Ty year: Tuat, Hoi); Triet by year stem (Giap/Ky: Than Dau; At/Canh: Ngo Mui; Binh/Tan: Thin Ti; Dinh/Nham: Dan Mao; Mau/Quy: Ti Suu). This is the common Vietnamese reading. The repo retains no locator for it, and the Chinese witnesses are not compared on Tuan/Triet in this task.",
+      "alternatives": [
+        "omit Triet (some Chinese-lineage profiles; general practice, not repo-evidenced)"
+      ],
+      "evidence": [
+        "backend/src/engine/tuviRules.mjs:260-264 (Tuan/Triet block)",
+        "docs/knowledge/research/full-knowledge-audit/TERMINOLOGY_STANDARD.md",
+        "docs/tuvi/PILOT_RULE_SOURCE_COMPARISON.md (T1 pilot rules mention Tuan/Triet; locator only)"
+      ],
+      "sourceFamily": "Vietnamese practice; T1 uses the terms (locator only, no passage reproduced)",
+      "edition": "tan-bien-retypeset-277-cover-1956",
+      "whyFitsVietnameseUsage": "Tuan and Triet are central to Vietnamese chart reading; omitting them would diverge from Vietnamese usage.",
+      "strongestCounterargument": "No retained witness fixes the placement; the engine may be right by common practice and still be undocumented.",
+      "confidence": "MEDIUM for Vietnamese practice; LOW as documented support.",
+      "uncertainty": "No repo document lists the placement table.",
+      "runtimeImpact": "None.",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "Unchanged.",
+      "implementationPermittedNow": "NONE",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE",
+        "INSUFFICIENT_EVIDENCE"
+      ]
+    },
+    {
+      "id": "A1-R12-time-conventions",
+      "topic": "Lunar year, leap month, Ty hour",
+      "question": "Are leapMonth=day15 and tyHour=keepSolarDate documented conventions?",
+      "questionKind": "VN_PRODUCT_CONVENTION",
+      "selected": null,
+      "alternatives": [
+        "leap month as an ordinary month",
+        "late-Ty (23h counts to the next day)",
+        "upstream iztro leap and year-boundary options"
+      ],
+      "evidence": [
+        "docs/tuvi/TU_VI_SCHOOL_VARIANTS.md:25-27",
+        "backend/src/engine/tuviRules.mjs:22-26 (resolveAnSaoMonth)",
+        "docs/tuvi/MODERN_MAJOR_PROFILE.md (leap-month and late-Ty differences from upstream)"
+      ],
+      "sourceFamily": "engineering convention; Vietnamese practice varies",
+      "edition": "N/A",
+      "whyFitsVietnameseUsage": "Vietnamese tools differ here; the day-15 rule is a widespread convention but not source-traced in the repo.",
+      "strongestCounterargument": "A birth on a leap-month day or at 23:00 can chart differently under any alternative; the choice is not neutral.",
+      "confidence": "LOW",
+      "uncertainty": "A9 owns this; A1 notes only that Menh/Than depend on these inputs.",
+      "runtimeImpact": "None.",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "Unchanged.",
+      "implementationPermittedNow": "NONE",
+      "states": [
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "crossRef": "A9"
+    },
+    {
+      "id": "A1-R13-minor-star-set",
+      "topic": "Minor-star (phu tinh) set",
+      "question": "Is the set of supporting stars the engine places defined by a source?",
+      "questionKind": "METHODOLOGY",
+      "selected": "Measured: calculateTuVi places 14 chinh tinh and 83 distinct names in the good/bad lists (48 + 35, including the four Hoa). No repo record defines this set from a source; the repo states there are no supporting-star palace records and no source-traced supporting-star brightness. The set is an inherited engineering inventory (full Vietnamese set), not a documented school choice.",
+      "alternatives": [
+        "smaller classical set (general practice, not repo-evidenced)",
+        "larger Vietnamese set with all small stars (current)"
+      ],
+      "evidence": [
+        "measurement scratchpad a1/c.mjs over 60 stem-branch years x 12 months x 3 days x 12 hours",
+        "docs/knowledge/research/full-knowledge-audit/SUPPORTING_STAR_AUDIT.md sec.1, 5"
+      ],
+      "sourceFamily": "engineering inventory",
+      "edition": "N/A",
+      "whyFitsVietnameseUsage": "Vietnamese charts customarily print many small stars.",
+      "strongestCounterargument": "Stars no retained source defines invite over-reading, and 37 of 63 formations list a non-major star.",
+      "confidence": "MEDIUM for the count; LOW for provenance.",
+      "uncertainty": "Per-star provenance remains with the supporting-star audit.",
+      "runtimeImpact": "None.",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "Unchanged.",
+      "implementationPermittedNow": "NONE",
+      "states": [
+        "INSUFFICIENT_EVIDENCE"
+      ]
+    },
+    {
+      "id": "A1-R14-alternative-status",
+      "topic": "Status of Trung Chau, Thien Luong, Phi Tinh / Tu Hoa",
+      "question": "Which alternatives stay opt-in and which research-only?",
+      "questionKind": "VN_PRODUCT_CONVENTION",
+      "selected": "Opt-in (internal, per-key, already wired): chuMenhBy=menhChi, vanTinhNham=dau. Research-only (no calculation): trung-chau, thien-luong, phi-tinh and the unwired variants (thienThuongSwap, leapMonth asNormal, tyHour nextDay, Hoa/Linh always-forward, Khoi Viet Canh Ngo/Dan, Luu Ha alt). Trung Chau may become an opt-in profile only after a primary source dossier exists; today it rests on a secondary description whose Hoa/Linh and Thai Tue differences are unverified.",
+      "alternatives": [
+        "promote any of them now (rejected: no book-level or primary dossier)"
+      ],
+      "evidence": [
+        "docs/knowledge/schools.json:6-29",
+        "docs/knowledge/sources.json trung-chau-wang-tingzhi.verificationNotes (secondary article, not the school book)",
+        "docs/tuvi/TU_VI_SOURCE_REGISTRY.md:19,21,23",
+        "docs/planning/ROADMAP_SPRINT_9_14.md:166-190"
+      ],
+      "sourceFamily": "secondary descriptions only",
+      "edition": "N/A",
+      "whyFitsVietnameseUsage": "Trung Chau and Thien Luong are recognised Vietnamese-usage labels; separate named profiles respect that without implying the baseline is wrong.",
+      "strongestCounterargument": "Research-only status leaves users of those schools unable to reproduce their charts.",
+      "confidence": "MEDIUM",
+      "uncertainty": "No book of any alternative school has been read; the Thien Luong (Nghiem Ly) source is unlocated (unverified_attribution).",
+      "runtimeImpact": "None.",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "schools.json already sets calculationApplied=false for the three; keep that.",
+      "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+      "states": [
+        "MULTIPLE_VALID_PROFILES",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "escalation": "ESC-A1-02"
+    }
+  ],
+  "dispositions": []
+}

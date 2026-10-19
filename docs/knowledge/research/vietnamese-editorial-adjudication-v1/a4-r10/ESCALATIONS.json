@@ -1,0 +1,25 @@
+{
+ "packet": "vietnamese-editorial-adjudication-v1",
+ "worker": "A4",
+ "escalations": [
+  {
+   "id": "E-A4-01",
+   "linkedRecord": "A4-R10-SA02",
+   "alias": ["SA-02", "HWF-03"],
+   "question": "Does the 入廟 (and 夜生陷日生廟旺) clause of W2:164 scope the 心慈 / 好濟施 trait that corresponds to TD-08, or only the outcome clauses?",
+   "evidenceIds": ["W2:164", "QA:duong:7", "QA:duong:5", "LEGACY_MEANING_AUDIT:1898", "LEGACY_MEANING_AUDIT:1925"],
+   "locators": [
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:164",
+    "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt lines 5 and 7"
+   ],
+   "candidateConclusions": [
+    "The clause scopes the trait: TD-08 is conditional in the W2 layer; with HW31-C-02 it becomes SOURCE_SUPPORTED_WITH_CONDITIONS.",
+    "The clause scopes the outcome only: TD-08 stays SOURCE_SUPPORTED."
+   ],
+   "strongestCounterargument": "Each reading is grammatically available and QA:duong:7 states the trait without the clause, so R3 gives SOURCE_SUPPORTED either way. The reading matters only if the most-restrictive-layer rule (HW31-C-02) is adopted.",
+   "blocksMethodology": false,
+   "state": "UNRESOLVED_CONFLICT",
+   "routeTo": "Opus 5.5 high reviewer (classical reading)"
+  }
+ ]
+}

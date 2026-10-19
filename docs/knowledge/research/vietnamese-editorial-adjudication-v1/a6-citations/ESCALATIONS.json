@@ -1,0 +1,19 @@
+[
+ {
+  "id": "ESC-A6-01",
+  "routeTo": "Lead (A8 engine scope)",
+  "state": "UNRESOLVED_CONFLICT",
+  "question": "Is the combo_15 grade rule a faithful encoding of any 全書 statement, or a 108s-derived rule that product text must not attribute to 卷一 L663?",
+  "evidence": [
+   "backend/src/data/formulaV1.mjs:378-387 (grade: branches Tí only; absent SAT at tam_phuong_tu_chinh; Hóa Lộc/Hóa Quyền/Lộc Tồn clause at location key 'target')",
+   "a6-citations/REPRODUCTION.json contextLines.G1 (卷一 L663: Khoa/Lộc illuminating from the three directions; 卷三 L495 stem grades)",
+   "backend/src/data/formulaV1.mjs:377 sourceRef (Toàn Thư quyển I + 108s 227)"
+  ],
+  "candidates": [
+   "Grade rule is 108s-derived: cite 108s for the grade, 卷一 only for the base",
+   "Grade rule should be re-specified from 卷一 L663 (Khoa included, tam phương location, both Tý and Ngọ): a runtime change, separate PR"
+  ],
+  "strongestCounterargument": "The code clause semantics (location key \"target\") were read, not executed; A6 did not run the engine, so the mismatch is a reading of the source code, not a measured chart difference.",
+  "note": "Out of A6 scope; recorded so the SA-22 product wording does not overclaim. No change proposed here."
+ }
+]

@@ -1,0 +1,108 @@
+[
+  {
+    "id": "E-A9-01",
+    "backlogIds": [
+      "TP-05"
+    ],
+    "recordIds": [
+      "A9-07"
+    ],
+    "question": "For clock 23:00-23:59, is the hour branch Ty (T1 table, engine) or the previous day's Hoi (Ming print reading), and does the calendar day change at 00:00 or 23:00?",
+    "kind": "material source conflict on a calculation input; possible runtime change if anything but the engine reading is chosen",
+    "evidenceIds": [
+      "T1 p.6 lines 170-177",
+      "knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt:95-96 (sha256 5d76db4c...c26198)",
+      "backend/src/engine/hourBranch.js:5-9",
+      "docs/knowledge/schools.json:52-57"
+    ],
+    "candidateConclusions": [
+      "A: Ty hour, civil day as entered (engine, T1)",
+      "B: Ty hour, day rolls at 23:00 (modern variant)",
+      "C: 23:xx is Hoi of the same date (Ming reading)"
+    ],
+    "strongestCounterargument": "The W1 reading is an AI transcription and may be misread; but if correct it contradicts T1 and the engine on the branch itself. Alternatives B and C each change all 146826 tested hour-23 outputs.",
+    "recommendedState": "UNRESOLVED_CONFLICT",
+    "needs": "Opus review; human classical-Chinese confirmation of W1 juan5a_I frame (HW3 transcription queue) before any use."
+  },
+  {
+    "id": "E-A9-02",
+    "backlogIds": [
+      "TP-04"
+    ],
+    "recordIds": [
+      "A9-04"
+    ],
+    "question": "Is the engine's leap-month rule (before day 15 keep, from day 15 next month) a justifiable Vietnamese convention given that no read witness states any leap-month rule, the iztro modern profile splits after day 15, and the registry lists 'ordinary month' as an equal alternative?",
+    "kind": "unjustified convention + possible runtime change",
+    "evidenceIds": [
+      "tuviRules.mjs:22-26",
+      "source-analysis.md:24",
+      "schools.json:46-51",
+      "schoolProfile.js:21-22 (key unread)",
+      "T1 text layer (no thang nhuan rule)"
+    ],
+    "candidateConclusions": [
+      "keep engine",
+      "split after day 15",
+      "ordinary month",
+      "always following month"
+    ],
+    "strongestCounterargument": "Any change moves Menh/Than for leap-month births; with no source the engine rule has no more support than the others. Measured differences vs engine: ordinary month 27216, always-next 24864, after-15 1776 of 52080 tested outputs.",
+    "recommendedState": "UNRESOLVED_CONFLICT",
+    "needs": "Opus review; Vietnamese domain reviewer statement of the practitioner rule (and day-15 treatment)."
+  },
+  {
+    "id": "E-A9-03",
+    "backlogIds": [
+      "TP-03",
+      "HW3-C-10"
+    ],
+    "recordIds": [
+      "A9-02",
+      "A9-03"
+    ],
+    "question": "Is Tet an adequately justified Vietnamese default for the natal birth-year stem/branch and for viewing-year layers when no witness read states the boundary (T1 silent; Qing/Ming year-start passages not read)?",
+    "kind": "unjustified convention (recommendation equals engine; no runtime change)",
+    "evidenceIds": [
+      "lunar.js:93-98",
+      "TEMPORAL_PROFILES.md:69-71",
+      "source-analysis.md:22",
+      "timeContext.js:155"
+    ],
+    "candidateConclusions": [
+      "Tet",
+      "Lap Xuan as named alternative",
+      "per-profile"
+    ],
+    "strongestCounterargument": "A Lap Xuan profile changes 1486 of 73414 civil days (2.02%) and 100% of the 35664 tested outputs on those days; engine choice rests on Vietnamese custom, not a located passage.",
+    "recommendedState": "UNRESOLVED_CONFLICT",
+    "needs": "Opus review; owner session with TP-04, TP-05, HW3-C-05 as already recommended."
+  },
+  {
+    "id": "E-A9-04",
+    "backlogIds": [
+      "HW3-C-05"
+    ],
+    "recordIds": [
+      "A9-05",
+      "A9-06"
+    ],
+    "question": "Should any viewing-year, monthly (斗君 / luu nguyet) or derived-age (tuoi mu) layer be prepared at all, given that each would be a new runtime calculation built on unapproved fortune semantics?",
+    "kind": "possible runtime-calculation change; unapproved fortune semantics",
+    "evidenceIds": [
+      "timeEngine.js:33-36",
+      "timeContext.js:157,180",
+      "TEMPORAL_PROFILES.md:22,85-90",
+      "T1 p.23 lines 703-719",
+      "ws2-1963110.txt:59"
+    ],
+    "candidateConclusions": [
+      "keep blocked (recommended)",
+      "derived tuoi mu helper as a separate opt-in PR",
+      "monthly layer profiles after a leap rule exists"
+    ],
+    "strongestCounterargument": "Users naturally expect an age and a flow year; but deriving them without an approved convention would silently assert one.",
+    "recommendedState": "UNRESOLVED_CONFLICT",
+    "needs": "Opus review; owner policy decision."
+  }
+]

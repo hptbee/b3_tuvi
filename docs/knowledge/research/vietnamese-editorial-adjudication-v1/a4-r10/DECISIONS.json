@@ -1,0 +1,87 @@
+{
+ "packet": "vietnamese-editorial-adjudication-v1",
+ "worker": "A4",
+ "file": "DECISIONS.json",
+ "contractRef": "../CONTRACT.md",
+ "inherits": "../../human-review-preparation-v1/r10-adjudication/R10_DECISION.json",
+ "records": [
+  {
+   "id": "A4-R10-METHOD",
+   "aliasOf": ["R10", "SA-01", "HWF-01", "HWSR-08"],
+   "topic": "Unit of judgement for legacy star-meaning support classification",
+   "question": "When a served legacy Vietnamese star-meaning entry is classified against retained sources, is the support class given to the whole entry (A), to each attribute (C, rule R3), or to both side by side (P)?",
+   "questionKind": "METHODOLOGY",
+   "selected": "P: both, with a tightened definition. The per-attribute class stays as the support finding (rule R3 kept, but described as 'attested unconditionally in at least one retained layer', not as 'safe to display'). A separate entry-level flag ENTRY_OMITS_ADVERSE_BRANCH is recorded for every served entry with three values: FLAGGED, ASSESSED_NOT_FLAGGED, NOT_ASSESSED. The flag never changes an attribute class and is never a predicate. Any report of a 'source-supported' count must state, in the same sentence, how many of those statements sit in FLAGGED entries and how many in NOT_ASSESSED entries.",
+   "alternatives": [
+    "A: one class for the whole entry (LEGACY_FLATTENS_CONDITIONS on the entry)",
+    "C: each attribute on its own (status quo, rule R3), flag-free",
+    "NO_DECISION: leave R10 open and keep both labels"
+   ],
+   "evidence": [
+    "human-review-preparation-v1/r10-adjudication/R10_DECISION.json (positions, affected, decisionTable)",
+    "knowledge-wave-3-1/source-review/LEGACY_MEANING_AUDIT.json:12 (R3 definition), :1898 TD-08, :1925 TD-09, :2534 TA-07, :2560 TA-08",
+    "knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json:233, :423 (A entry results)",
+    "backend/src/data/meanings/legacy-stars.v1.json:68, :69, :91, :93, :106 (served entries)",
+    "IMPACT.json (this folder; per-statement recomputation)"
+   ],
+   "sourceFamily": "Not a source reading. The underlying witnesses are one Qing family under one iztro pin (W2 and QA excerpts), so their agreement is not corroboration. Source-family identity is not decisive for this choice.",
+   "edition": "Not applicable (methodology). Inputs are pinned by sha256 in README.md.",
+   "whyFitsVietnameseUsage": "Vietnamese users read the served entry as one paragraph (the store string), not as separately classed attributes. A record that says 'supported' for that paragraph while the same source passage attaches a 陷 (dim-brightness) branch the paragraph omits misleads the reader. Keeping the attribute class avoids calling a correct Vietnamese trait wrong (for example nhu hòa for Thái Âm, attested unconditionally in W2:254 and QA:am:3). The flag lets both statements be true at their own unit.",
+   "strongestCounterargument": "P is advisory. If every consumer keeps reading only the support class, false approval persists exactly as under C, and the flag adds cost without effect. The audit builder has no such field (ADJUDICATION_QUESTIONS.json:173-175), and no code reads any class. A would at least force the entry-level reading, and the entry is the unit the user sees. Against that: A would reject attributes that retained layers state without condition (QA:duong:5, QA:duong:7, QA:am:3), and Track A has read only 16 of 29 palace entries and none of the 19 basicMeaning and rule entries, so A cannot yet produce a complete total.",
+   "confidence": "MEDIUM. The risk comparison is mechanical and reproducible (IMPACT.json). The choice is a policy preference about which error costs more, not a fact the sources can decide. It does not depend on how W2:164 is scoped (see A4-R10-SA02).",
+   "uncertainty": [
+    "Whether the owner accepts a non-gating flag at all, or wants entry-level gating (A) for served text.",
+    "Whether 'adverse branch' covers only 陷 and 反背, or also co-host 煞 and 空亡 conditions; the five A-flagged entries mix both (:69 and :106 are 羊陀火鈴 / 空亡 conditions).",
+    "49 of 69 source-supported statements sit in entries with no Track A entry-level reading, so the flag-free population is unknown.",
+    "HW31-C-02 (most-restrictive layer) is a separate rule that could move up to 3 of the 4 named statements to WITH_CONDITIONS under any of A, C or P."
+   ],
+   "runtimeImpact": "NONE. Measured: a read-only grep for SOURCE_SUPPORTED, LEGACY_FLATTENS and ENTRY_OMITS_ADVERSE across backend/src and backend/tests returned 0 files. The classes live only in research JSON. legacy-stars.v1.json LF sha256 equals the value R2 recorded (2cdcd9f6...). No served API text changes under A, C or P (HW31-C-01 governs serving and is untouched).",
+   "chartOutputImpact": "NONE. Nothing in chart computation reads the classes.",
+   "compatibilityStrategy": "Adopt as an additive, derived annotation in a future audit run. Existing statuses stay byte-identical (178 statements, 69 SOURCE_SUPPORTED). The flag would live in a new field or file; no existing field is renamed or overwritten. Served text keeps its current behaviour.",
+   "implementationPermittedNow": "NONE",
+   "implementationNote": "A later schema field in the audit builder needs SEPARATE_PR_REQUIRED and an owner ruling on the standard. This worker implements nothing.",
+   "states": ["AI_SELECTED_PROVISIONAL", "REQUIRES_POLICY_CHANGE"],
+   "openWorkflowStates": ["HUMAN_REVIEW_PENDING", "OWNER_DECISION_PENDING"],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "A4-R10-SA02",
+   "aliasOf": ["SA-02", "HWF-03"],
+   "topic": "Scope of the 入廟 clause in W2:164",
+   "question": "Does the 入廟/陷 branch in W2:164 scope the Thái Dương Mệnh trait statement (TD-08) as well as the outcome clauses?",
+   "questionKind": "HISTORICAL_READING",
+   "selected": null,
+   "alternatives": [
+    "The clause scopes the trait: TD-08 is conditional in that layer",
+    "The clause scopes only the outcome: TD-08 stands unconditionally in W2:164 and QA:duong:7"
+   ],
+   "evidence": [
+    "knowledge-wave-3-1/source-review/LEGACY_MEANING_AUDIT.json:1898 (TD-08 note)",
+    "human-review-preparation-v1/r10-adjudication/R10_DECISION.json (subQuestions, primaryLocators W2:164, QA:duong:7)"
+   ],
+   "sourceFamily": "One Qing family, one iztro pin.",
+   "edition": "Not restated here.",
+   "whyFitsVietnameseUsage": "Not applicable.",
+   "strongestCounterargument": "Each candidate has a plausible grammatical reading; this is a classical-reading question for an Opus reviewer.",
+   "confidence": "LOW. Not assessed beyond locating the dependency.",
+   "uncertainty": "The methodology selection does not turn on this. Only TD-08's class under C (and so the P attribute class) does, and only if HW31-C-02 is adopted.",
+   "runtimeImpact": "NONE",
+   "chartOutputImpact": "NONE",
+   "compatibilityStrategy": "TD-08 stays SOURCE_SUPPORTED as recorded.",
+   "implementationPermittedNow": "NONE",
+   "states": ["UNRESOLVED_CONFLICT"],
+   "humanGateUnchanged": true
+  }
+ ],
+ "dispositions": [
+  {
+   "id": "R10",
+   "aliases": ["SA-01"],
+   "class": "VN_EDITORIAL_CHOICE",
+   "states": ["AI_SELECTED_PROVISIONAL", "REQUIRES_POLICY_CHANGE"],
+   "rationale": "Methodology for Vietnamese interpretation quality control: keep the attribute class (C) and add the entry flag (P), because C alone has the highest false-approval risk and A alone has the highest false-rejection risk (R10_METHOD.md risk table, IMPACT.json). The TD-08 dependency on the W2:164 scope (SA-02) is escalated, not decided: ESCALATIONS.json E-A4-01.",
+   "evidenceRefs": ["A4-R10-METHOD", "A4-R10-SA02", "IMPACT.json", "human-review-preparation-v1/r10-adjudication/R10_DECISION.json"],
+   "humanGateUnchanged": true
+  }
+ ]
+}
