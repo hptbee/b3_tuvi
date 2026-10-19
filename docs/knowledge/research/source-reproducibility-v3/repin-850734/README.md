@@ -49,7 +49,7 @@ The remaining 101 occurrences break down by kind as follows:
 
   This is the same render-conversion effect v2 found for 兇/凶.
 - **de-ngo-hung-do (兇/凶, 卷一 L45).** It is `REPIN_SCRIPT_VARIANT` in all 17 occurrences that carry its span: 15 in Sprint 9C decisions, reviews and prompts, plus FED:7341 and url-verification:406.
-- **url-verification:406.** Its claim that the transcription "uses 帝遇兇徒, not 帝遇凶徒" is contradicted by the stored wikitext.
+- **url-verification:406.** The note says the transcription "uses 帝遇兇徒, not 帝遇凶徒". That holds for the zh-hant render, which shows 帝遇兇徒, but not for the stored wikitext at 卷一 7913704 L45, which reads 帝遇凶徒. `REPIN_MAP.json` records this distinction.
 - **Spans that also match 卷三 after folding.** Four spans have one literal match but also match a 卷三 line after script and punctuation folding:
   - 七殺廉貞同位，路上埋屍 (卷三 L515);
   - 馬遇空亡，終身奔走 (卷三 L603);
