@@ -24,7 +24,9 @@ const inv = J(INV); const occ = inv.occurrences;
 const STRATS = ['RETAIN_PENDING_RIGHTS_REVIEW', 'LOCATOR_AND_HASH_CANDIDATE', 'MINIMAL_EXCERPT_CANDIDATE', 'CANONICAL_REFERENCE_CANDIDATE', 'REQUIRED_FOR_TEXTUAL_COLLATION', 'HUMAN_EDITORIAL_REVIEW', 'ENGINEERING_BLOCKED'];
 
 // 1. inputs unchanged
-for (const [k, v] of Object.entries(M.inputs)) if (lfSha(v.path) !== v.sha256Lf) P(`input ${k} changed: ${v.path}`);
+// Research CI tooling pins record the version read; drift there is reported, not fatal (CI fixtures swap the validator).
+const TOOLING = new Set(['validateResearch', 'researchReadme']); const warnings = [];
+for (const [k, v] of Object.entries(M.inputs)) if (lfSha(v.path) !== v.sha256Lf) (TOOLING.has(k) ? warnings.push.bind(warnings) : P)(`input ${k} changed: ${v.path}`);
 if (M.inventory.sha256Lf !== lfSha(INV)) P('inventory changed since the matrix was built');
 
 // 2. one-to-one coverage of the inventory ids
@@ -107,6 +109,6 @@ for (const t of TITLES) own = own.split(t).join(' ');
 let leaks = 0;
 for (const [id, t] of textOf) { const cps = [...t]; for (let i = 0; i + 16 <= cps.length; i++) if (own.includes(cps.slice(i, i + 16).join(''))) { leaks++; P(`${id}: a 16-code-point window of the occurrence appears in quotation-classification/`); break; } }
 
-const out = { occurrences: occ.length, matrixRows: M.rows.length, byStrategy: M.counts.byStrategy, byPriority: M.counts.byPriority, leaks, problems };
+const out = { occurrences: occ.length, matrixRows: M.rows.length, byStrategy: M.counts.byStrategy, byPriority: M.counts.byPriority, leaks, warnings, problems };
 console.log(JSON.stringify(out, null, 1));
 process.exit(problems.length ? 1 : 0);

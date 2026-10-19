@@ -104,7 +104,7 @@ Reviewer R1 (an AI reviewer, not a human) raised one MINOR item and four NITs. A
 - The Thạch Trung entries now say what each extra line does: support, widen or conflict.
 - A `humanAdjudicationScope` field qualifies `humanAdjudicationStillNecessary`: it holds beyond OD-1 only and is not approval.
 - The P4 limitation is stated, and the widened proofs P4b and P4c are added.
-- R850734-107/108/109 now have their own paraphrase.
+- R850734-106 now has its own paraphrase. R850734-107/108/109 share one corrected paraphrase, because all three records quote the same full sentence.
 - P1 now cites the 太微賦 section attribution.
 
 Both counts.mjs modes and the five negative controls were re-run.

@@ -112,9 +112,11 @@ sha256sum <files>                  # LF content
 | `8fd056548c734249407002f55d2bc3dea5ea4459ffd0c141186d22014ce1705d` | `docs/knowledge/formation-engineering-integration.json` |
 | `4c9fba17052003277a900b52e3d9aa4da0087b23eef7bd024341d3c07033e3a2` | `scripts/research/wave2-integrity.mjs` |
 | `976e801b9a9f7d4b43c3f8133a35c8c4c6824c44d874b7a093319bdd1b941c9b` | `scripts/research/audit-integrity.mjs` |
-| `d1bb80e17e9ab68d13a956ef3dfce0ac7d7a4a628ee8590332bea617e254b02f` | `scripts/research/validate-research.mjs` |
+| `dda8c41f6b49ef28298d37ff4bffc7c49ebaeba6c6c38d7bc61065c4691613c1` | `scripts/research/validate-research.mjs` |
 | `245a82fd9b48bf93bb6e80fc1c185284a050eca0c27f934e6a25299a4ba2100b` | `scripts/research/research-ci.config.json` |
-| `bdca53d5401df88d51eabc2d7507bd8399355edfdae8ff5e03872fb2a123e0f2` | `scripts/research/README.md` |
+| `e41ef94c9608f2836efb088bed09f47400f14544ef9aba4e542733e6b584b0b6` | `scripts/research/README.md` |
+
+The `validate-research.mjs` and `scripts/research/README.md` pins were updated by the Lead after merging `main` (PR #102: a `maxBuffer` for `git cat-file` and a README pointer to the read-only planner). Neither change touches the D3, D6 or S9C bindings used for classification. `counts.mjs` reports drift of these two research-CI tooling pins as a warning, not a failure, because CI regression fixtures run an older `validate-research.mjs` in a clone; every other input pin still fails on drift.
 
 Approved-span containment also read `docs/knowledge/passages/*/span.txt` (23 files) in memory only.
 

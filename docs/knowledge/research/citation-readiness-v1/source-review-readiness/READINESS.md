@@ -98,7 +98,7 @@ No legal conclusion is made here.
 
 1. **Closest to reviewable** (closeness is not eligibility):
    - **tuhoa_nham.** Only c7 and c9 are NOT_MET. Both governing lines are committed. It needs one Ming cell (HW-01) and one owner policy (HW-10).
-   - **NC-01.** Its governing lines are committed, and no witness conflicts on the anchors. Its NOT_MET items c5, c6 and c10 all concern ages; they would be excluded if the PANEL scopes ages out.
+   - **NC-01.** Its governing lines are committed, and no witness conflicts on the anchors. Besides c7 and c9, its NOT_MET items c5, c6 and c10 all concern ages; they would be excluded if the PANEL scopes ages out.
    - **dai_han_anchor.** It shares the committed range with NC-01 but needs two owner decisions.
    - **combo_57, combo_07, combo_41.** Their rank share is 0.375, but each has a heavier open item: an in-text 空 contradiction (combo_57); the question of one formation or several, plus brightness (combo_07); and no 吉 roster (combo_41).
 2. **High-impact unresolved source conflicts:**

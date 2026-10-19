@@ -96,8 +96,11 @@ for (const e of A) {
   const f = map.files.find((x) => x.file === e.file);
   const nowOk = sha('sha256', lf) === f.sha256LF;
   if (nowOk !== e.mechanical.fileSha256LFMatchesRepinMap) warnings.push(`${e.file}: sha256LF match is now ${nowOk}, recorded ${e.mechanical.fileSha256LFMatchesRepinMap}`);
-  const line = lf.toString('utf8').split('\n')[e.line - 1] || '';
-  if ([...line].slice(e.column - 1, e.column + 5).join('') !== '850734' && line.slice(e.column - 1, e.column + 5) !== '850734') err(`${e.occurrenceId}: 850734 not at ${e.stableKey}`);
+  const at = (line) => [...line].slice(e.column - 1, e.column + 5).join('') === '850734' || line.slice(e.column - 1, e.column + 5) === '850734';
+  const lines = lf.toString('utf8').split('\n');
+  // The freeze manifest is re-sorted on every freeze, so its key's line shifts; the column (key path) does not.
+  const ok = /(^|\/)frozen-research-manifest\.json$/.test(e.file) ? lines.some(at) : at(lines[e.line - 1] || '');
+  if (!ok) err(`${e.occurrenceId}: 850734 not at ${e.stableKey}`);
 }
 
 // 5. optional re-check against the stored wikitext
