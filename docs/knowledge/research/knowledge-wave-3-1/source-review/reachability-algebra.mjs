@@ -45,10 +45,12 @@ export function majors(z) {
 const LU = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0];
 const HUO_LING = { 申子辰: [2, 10], 寅午戌: [1, 3], 巳酉丑: [3, 10], 亥卯未: [9, 10] };
 const triad = (yb) => (['申', '子', '辰'].includes(B[yb]) ? '申子辰' : ['寅', '午', '戌'].includes(B[yb]) ? '寅午戌' : ['巳', '酉', '丑'].includes(B[yb]) ? '巳酉丑' : '亥卯未');
-export function minors(yearStem, yearBranch, month, hour) {
+// tianKong: 'hour' = 地空/天空 by hour (亥 − hour, L2504; Wave 3 B: the 全書 hour star = runtime Địa Không);
+// 'yearBranch' = the separate iztro 安天空訣 (year branch + 1, L2571-2572). Which operand a clause means is HW3-B-02.
+export function minors(yearStem, yearBranch, month, hour, { tianKong = 'hour' } = {}) {
   const lu = LU[yearStem]; const [h0, l0] = HUO_LING[triad(yearBranch)];
   return { 祿存: lu, 擎羊: m(lu + 1), 陀羅: m(lu - 1), 左輔: m(4 + month - 1), 右弼: m(10 - (month - 1)),
-    文曲: m(4 + hour), 文昌: m(10 - hour), 地劫: m(11 + hour), 天空: m(11 - hour), 火星: m(h0 + hour), 鈴星: m(l0 + hour) };
+    文曲: m(4 + hour), 文昌: m(10 - hour), 地劫: m(11 + hour), 天空: tianKong === 'yearBranch' ? m(yearBranch + 1) : m(11 - hour), 火星: m(h0 + hour), 鈴星: m(l0 + hour) };
 }
 // 四化 rows. QUANSHU = 全書 row as printed in W1-K L8-10 (AI) / WS2; NANPAI = L2529-2533 (iztro 南派).
 export const TU_HOA = {
@@ -61,14 +63,26 @@ export const TU_HOA = {
 const XIAO_START = { 寅午戌: 4, 申子辰: 10, 巳酉丑: 7, 亥卯未: 1 };
 export const xiaoXian = (yearBranch, sex, step) => m(XIAO_START[triad(yearBranch)] + (sex === 'M' ? step : -step));
 
-export function chart({ yearStem, yearBranch, month, day, hour }) {
+export function chart({ yearStem, yearBranch, month, day, hour }, opts = {}) {
   if (yearStem % 2 !== yearBranch % 2) throw new Error('invalid sexagenary pair');
   const mb = menh(month, hour); const cuc = cucOf(yearStem, mb); const z = tuVi(day, cuc);
-  const pos = { ...majors(z), ...minors(yearStem, yearBranch, month, hour) };
+  const pos = { ...majors(z), ...minors(yearStem, yearBranch, month, hour, opts) };
   const at = (p) => Object.keys(pos).filter((s) => pos[s] === p);
   return { year: S[yearStem] + B[yearBranch], month, day, hour: B[hour], menh: B[mb], menhIdx: mb,
     menhPillar: S[palaceStem(yearStem, mb)] + B[mb], napAm: napAm(palaceStem(yearStem, mb), mb), cuc, tuVi: B[z],
     pos: Object.fromEntries(Object.entries(pos).map(([k, v]) => [k, B[v]])), inMenh: at(mb), at };
+}
+
+// Enumerator over the lunar input space used by EXAMPLE_PROPOSALS.json: 60 sexagenary years × 12 non-leap months
+// × days 1–29 × 12 hours = 250,560 inputs. Day 30 and leap months are excluded (calendar-dependent existence).
+export function* inputSpace() {
+  for (let s = 0; s < 10; s++) for (let yb = 0; yb < 12; yb++) if (s % 2 === yb % 2)
+    for (let month = 1; month <= 12; month++) for (let day = 1; day <= 29; day++) for (let hour = 0; hour < 12; hour++) yield { yearStem: s, yearBranch: yb, month, day, hour };
+}
+export function enumerate(pred, opts = {}) {
+  let n = 0, first = null, firstZi = null;
+  for (const i of inputSpace()) { const c = chart(i, opts); if (pred(c, i)) { n++; if (i.hour !== 0 && !first) first = { i, c }; if (i.hour === 0 && !firstZi) firstZi = { i, c }; } }
+  return { count: n, first: first || firstZi };
 }
 
 // Self-checks, all derived from the verses above (no engine).
@@ -92,4 +106,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const checks = selfChecks();
   for (const [name, ok] of checks) console.log(ok ? 'ok  ' : 'FAIL', name);
   if (checks.some(([, ok]) => !ok)) process.exitCode = 1;
+  console.log('Example counts: node docs/knowledge/research/knowledge-wave-3-1/source-review/example-builder.mjs --check');
 }

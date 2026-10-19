@@ -1,9 +1,19 @@
 {
   "packet": "knowledge-wave-3-1/source-review",
   "agent": "C",
-  "phase": 1,
-  "checkpoint": "CP1",
+  "checkpoint": "CP4 (Phase 2 fix round)",
   "purpose": "Read-only audit of the legacy star-meaning seed data and the meaning API for the 14 major stars. No content replaced; no public text drafted.",
+  "phase": 2,
+  "phase2": {
+    "basis": "Phase 1 committed as 0f97d39; Phase 2 applies the critic findings (critique_C.md), Agent B final positions (source-conflicts/, ff3bde7) and Agent A final positions (major-stars/, after a604c83).",
+    "classificationRules": {
+      "R1": "An unconditional favourable legacy claim whose opposite appears only in a named conditional branch of the same entry is SOURCE_SUPPORTED_WITH_CONDITIONS. CONTRADICTED is reserved for an unconditional opposite or an unreachable condition.",
+      "R2": "Brightness grades follow the Wave 3 polarity rule (BRIGHTNESS_PROVENANCE.md:7). A same-polarity grade mismatch (miếu vs vượng) is INSUFFICIENT_EVIDENCE, a profile-matching set is SCHOOL_SPECIFIC, and only a cross-polarity mismatch can be CONTRADICTED.",
+      "R3": "If any retained layer of the same pin (prose, verse or Q&A) states an attribute without a condition, the class is SOURCE_SUPPORTED; conditions in other layers are noted.",
+      "R4": "If the core label is attested but a legacy qualifier (Đại, bất ngờ) is not, the class is INSUFFICIENT_EVIDENCE."
+    },
+    "newWitnessLayer": "諸星問答論 excerpts from the same iztro pin (14 files: knowledge-first-batch-9/qa-ziwei-excerpt.txt, knowledge-first-batch-9/qa-pojun-excerpt.txt, knowledge-first-batch-9/qa-assistants-excerpt.txt, knowledge-first-batch-10/qa-duong-excerpt.txt, knowledge-first-batch-10/qa-am-excerpt.txt, knowledge-first-batch-10/qa-dong-excerpt.txt, knowledge-first-batch-10/qa-phu-excerpt.txt, knowledge-first-batch-11/qa-cu_mon-excerpt.txt, knowledge-first-batch-11/qa-liem_trinh-excerpt.txt, knowledge-first-batch-11/qa-tham_lang-excerpt.txt, knowledge-first-batch-11/qa-vu_khuc-excerpt.txt, knowledge-first-batch-12/qa-pha_quan-excerpt.txt, knowledge-first-batch-12/qa-that_sat-excerpt.txt, knowledge-first-batch-12/qa-thien_tuong-excerpt.txt). There is no 天機 or 天梁 Q&A excerpt in the repository."
+  },
   "statusVocabulary": {
     "RESEARCH_COMPLETE": "YES for the Phase 1 scope (statement split + classification); A/B sync pending",
     "SOURCE_VERIFIED": "NOT USED",
@@ -44,7 +54,7 @@
       "majors": 14,
       "palaceSpecificEntries": 29,
       "defaultEqualsBasic": "14 of 14",
-      "textCheck": "176 of 176 current statements found verbatim in the file (175 by automatic fragment match, TG-05 by manual check); the text is unchanged from the pre-c687009 migrate.js",
+      "textCheck": "All 178 current statements are contained in the file: 177 by automatic fragment match and TG-05 by hand. 173 are literal substrings once the audit label prefixes (nam giới: / nữ giới:) are removed. TC-06, TD-09, TD-17, DG-04 and TG-05 are spliced or paraphrased labels, checked by hand. The text is unchanged from the pre-c687009 migrate.js.",
       "validation": "backend/src/db/legacyMeaningContent.js:36-46 (header must keep none_established / legacy_unverified / legacy_public_reference), :48-78 (star schema; palace keys must be palaceCatalog function ids)"
     },
     {
@@ -122,19 +132,24 @@
       "statements": [
         {
           "statementId": "TV-01",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:26",
             "jsonKey": "stars[0].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:17 (pre-c687009 location)",
           "legacyText": "Tử Vi là sao Đế Toà",
           "classification": "SOURCE_SUPPORTED",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:66",
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:127"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:127",
+            "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt:3",
+            "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt:5"
           ],
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -145,36 +160,43 @@
         },
         {
           "statementId": "TV-02",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:26",
             "jsonKey": "stars[0].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:17 (pre-c687009 location)",
           "legacyText": "tượng trưng cho uy quyền",
           "classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:127"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:127",
+            "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt:5"
           ],
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [
             "scope of 威: control of 七殺/火鈴"
           ],
-          "note": "威 is attested as the power to subdue 七殺 and 火鈴 (其威製七殺降火鈴), not as an unconditional personal attribute.",
+          "note": "威 is attested as the power to subdue 七殺 and 火鈴 (其威製七殺降火鈴), not as an unconditional personal attribute. Q&A: 能製火鈴為善，能降七殺為權 (same scope).",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TV-03",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:26",
             "jsonKey": "stars[0].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:17 (pre-c687009 location)",
           "legacyText": "cao quý, phúc lộc",
@@ -182,7 +204,8 @@
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:127",
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:136",
-            "docs/knowledge/research/knowledge-first-batch-3/knowledge-records.json:7 (KRB3-M-ZIWEI)"
+            "docs/knowledge/research/knowledge-first-batch-3/knowledge-records.json:7 (KRB3-M-ZIWEI)",
+            "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt:5"
           ],
           "contentKind": "LIFE_OUTCOME",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -192,18 +215,21 @@
             "左右 present",
             "not 破軍 đồng cung"
           ],
-          "note": "巨富大貴 only with 府相左右日月昌曲 三合嘉會; 不入廟無左右為孤君; 與破軍同為胥吏.",
+          "note": "巨富大貴 only with 府相左右日月昌曲 三合嘉會; 不入廟無左右為孤君; 與破軍同為胥吏. Q&A widens it: without 府相左右昌曲 亦主巨富; 縱有四殺沖破亦作中局; but 遇破軍辰戌丑未 adverse.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TV-04",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:26",
             "jsonKey": "stars[0].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:17 (pre-c687009 location)",
           "legacyText": "và tuổi thọ",
@@ -224,64 +250,77 @@
         },
         {
           "statementId": "TV-05",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": true,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:26",
             "jsonKey": "stars[0].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:17 (pre-c687009 location)",
           "legacyText": "Tính chất hóa giải hung ách",
-          "classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "classification": "SOURCE_SUPPORTED",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:127",
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:665",
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:237"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:237",
+            "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt:3",
+            "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt:5"
           ],
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
-          "missingConditions": [
-            "named stars only (七殺, 火星, 鈴星)",
-            "Tật Ách scope for 災少"
-          ],
-          "note": "Q:127 製七殺降火鈴 and Q:665 紫微災少 (Tật Ách only). Q:237 gives 能解一切災厄 to 天府, not 紫微.",
+          "missingConditions": [],
+          "note": "Q:127 製七殺降火鈴 and Q:665 紫微災少 (Tật Ách only). Q:237 gives 能解一切災厄 to 天府, not 紫微. Phase 2: the Q&A layer states it at star level (諸宮降福能消百惡; 在諸宮能降福消災，解諸星之惡). The Phase 1 headline that 解厄 \"belongs to Thiên Phủ\" was wrong: Q:237 / QA:phu:5 give it to 天府 as well, and QA:tham_lang:3 to 貪狼.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TV-06",
+          "phase1Classification": "CONTRADICTED",
+          "changedInPhase2": true,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:26",
             "jsonKey": "stars[0].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:17 (pre-c687009 location)",
           "legacyText": "\"rất tốt\" (unconditional strength of the neutralising effect)",
-          "classification": "CONTRADICTED",
+          "classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:137",
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:139",
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:634",
-            "docs/knowledge/interpretation-claims.json:34"
+            "docs/knowledge/interpretation-claims.json:34",
+            "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt:3",
+            "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt:5"
           ],
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
-          "missingConditions": [],
-          "note": "Same witness gives adverse outcomes when 羊陀火鈴 or 二殺 meet 紫微 (Q:137, Q:139) and 不旺 at Tài Bạch (Q:634); the approved claim at IC:34 forbids using the opening sufficiency clause as the palace conclusion. Researcher inference: the unconditional intensifier is contradicted, the narrower 製 clause is not.",
+          "missingConditions": [
+            "no 諸殺 đồng cung / 二殺",
+            "not 陷 (QA:ziwei:3 陷又化兇甚兇)"
+          ],
+          "note": "Same witness gives adverse outcomes when 羊陀火鈴 or 二殺 meet 紫微 (Q:137, Q:139) and 不旺 at Tài Bạch (Q:634); the approved claim at IC:34 forbids using the opening sufficiency clause as the palace conclusion. Researcher inference: the unconditional intensifier is contradicted, the narrower 製 clause is not. Phase 2 (consistency rule R1): an unconditional favourable claim that the source limits by named adverse branches is WITH_CONDITIONS, not CONTRADICTED (cf. TV-15). QA:ziwei:5 縱有四殺沖破亦作中局 supports strength; QA:ziwei:3 更與諸殺同宮…君子在野 and Q:137/139 bound it.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TV-07",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:28",
             "jsonKey": "stars[0].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:19 (pre-c687009 location)",
           "legacyText": "người có vẻ mặt hiền hòa, đoan chính",
@@ -298,12 +337,15 @@
         },
         {
           "statementId": "TV-08",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:28",
             "jsonKey": "stars[0].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:19 (pre-c687009 location)",
           "legacyText": "tính tình trung hậu, nghiêm trang",
@@ -321,12 +363,15 @@
         },
         {
           "statementId": "TV-09",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:28",
             "jsonKey": "stars[0].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:19 (pre-c687009 location)",
           "legacyText": "Có khả năng lãnh đạo, uy quyền và quý hiển",
@@ -337,7 +382,9 @@
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:137",
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:138",
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:139",
-            "docs/knowledge/research/knowledge-first-batch-3/knowledge-records.json:7 (KRB3-M-ZIWEI)"
+            "docs/knowledge/research/knowledge-first-batch-3/knowledge-records.json:7 (KRB3-M-ZIWEI)",
+            "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt:3",
+            "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt:5"
           ],
           "contentKind": "LIFE_OUTCOME",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -352,12 +399,15 @@
         },
         {
           "statementId": "TV-10",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Phụ Mẫu",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:29",
             "jsonKey": "stars[0].palaceMeanings.phu_mau",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:20 (pre-c687009 location)",
           "legacyText": "Cha mẹ có uy quyền, có danh chức",
@@ -375,12 +425,15 @@
         },
         {
           "statementId": "TV-11",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Phụ Mẫu",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:29",
             "jsonKey": "stars[0].palaceMeanings.phu_mau",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:20 (pre-c687009 location)",
           "legacyText": "Trong gia đình cha mẹ là người nghiêm khắc nhưng thương con",
@@ -397,12 +450,15 @@
         },
         {
           "statementId": "TV-12",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "palace_meanings.Quan Lộc",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:30",
             "jsonKey": "stars[0].palaceMeanings.quan_loc",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:21 (pre-c687009 location)",
           "legacyText": "Công danh hiển đạt",
@@ -424,12 +480,15 @@
         },
         {
           "statementId": "TV-13",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "palace_meanings.Quan Lộc",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:30",
             "jsonKey": "stars[0].palaceMeanings.quan_loc",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:21 (pre-c687009 location)",
           "legacyText": "thường làm người đứng đầu",
@@ -446,12 +505,15 @@
         },
         {
           "statementId": "TV-14",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Quan Lộc",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:30",
             "jsonKey": "stars[0].palaceMeanings.quan_loc",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:21 (pre-c687009 location)",
           "legacyText": "tài lãnh đạo bẩm sinh",
@@ -468,12 +530,15 @@
         },
         {
           "statementId": "TV-15",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "palace_meanings.Tài Bạch",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:31",
             "jsonKey": "stars[0].palaceMeanings.tai_bach",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:22 (pre-c687009 location)",
           "legacyText": "Mưu cầu tiền bạc dễ dàng, tài khí dồi dào",
@@ -497,12 +562,15 @@
         },
         {
           "statementId": "TV-16",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Tài Bạch",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:31",
             "jsonKey": "stars[0].palaceMeanings.tai_bach",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:22 (pre-c687009 location)",
           "legacyText": "có khả năng quản lý tài chính tốt",
@@ -519,12 +587,15 @@
         },
         {
           "statementId": "TV-17",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Tử Tức",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:32",
             "jsonKey": "stars[0].palaceMeanings.tu_tuc",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:23 (pre-c687009 location)",
           "legacyText": "Con cái hiếu thảo",
@@ -542,12 +613,15 @@
         },
         {
           "statementId": "TV-18",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "palace_meanings.Tử Tức",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:32",
             "jsonKey": "stars[0].palaceMeanings.tu_tuc",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:23 (pre-c687009 location)",
           "legacyText": "giỏi giang",
@@ -568,12 +642,15 @@
         },
         {
           "statementId": "TV-19",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Tử Tức",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:32",
             "jsonKey": "stars[0].palaceMeanings.tu_tuc",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:23 (pre-c687009 location)",
           "legacyText": "có chí làm ăn",
@@ -591,12 +668,15 @@
         },
         {
           "statementId": "TV-20",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Phu Thê",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:33",
             "jsonKey": "stars[0].palaceMeanings.phu_the",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:24 (pre-c687009 location)",
           "legacyText": "Vợ chồng có người làm quyền chức",
@@ -614,12 +694,15 @@
         },
         {
           "statementId": "TV-21",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Phu Thê",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:33",
             "jsonKey": "stars[0].palaceMeanings.phu_the",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:24 (pre-c687009 location)",
           "legacyText": "tính tình có chút gia trưởng",
@@ -636,12 +719,15 @@
         },
         {
           "statementId": "TV-22",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Phu Thê",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:33",
             "jsonKey": "stars[0].palaceMeanings.phu_the",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:24 (pre-c687009 location)",
           "legacyText": "hoặc hay quán xuyến gia đình",
@@ -658,12 +744,15 @@
         },
         {
           "statementId": "TV-23",
+          "phase1Classification": "SCHOOL_SPECIFIC",
+          "changedInPhase2": false,
           "field": "rules[0] (Đắc Địa)",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:36",
             "jsonKey": "stars[0].rules[0]",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:27 (pre-c687009 location)",
           "legacyText": "Đắc Địa: Phúc lộc vẹn toàn, uy quyền hiển đạt",
@@ -684,31 +773,38 @@
         },
         {
           "statementId": "TV-24",
+          "phase1Classification": "CONTRADICTED",
+          "changedInPhase2": true,
           "field": "rules[1] (Hãm Địa)",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:36",
             "jsonKey": "stars[0].rules[1]",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:27 (pre-c687009 location)",
           "legacyText": "Hãm Địa: Dễ tự cao tự đại, khó hòa hợp với người khác",
-          "classification": "CONTRADICTED",
+          "classification": "HUMAN_REVIEW_REQUIRED",
           "locators": [
             "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md:125",
             "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md:126",
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:128",
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:134"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:134",
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:57",
+            "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt:3"
           ],
           "contentKind": "BRIGHTNESS_RULE",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "Not served by the API. The condition is unreachable: no witness gives 紫微 a 陷/hãm branch (V1 \"không có hãm địa\", T1/H1 bình hòa at Hợi Tý Mão Dậu, Q rows 128–134 have no 陷).",
+          "note": "Not served by the API. The condition is unreachable: no witness gives 紫微 a 陷/hãm branch (V1 \"không có hãm địa\", T1/H1 bình hòa at Hợi Tý Mão Dậu, Q rows 128–134 have no 陷). Phase 2: T1/H1/V1 have no hãm for 紫微, but the 全書 gives a weak grade 閑宮 at 子辰亥 (Q:57; B: W2:56-60 is a 全書-internal weak grade) and the Q&A speaks of 陷又化兇. Whether 閑宮 counts as \"Hãm Địa\" is a domain decision (HW31-C-12). Phase 1 CONTRADICTED withdrawn.",
           "apiExposure": "NOT_SERVED_BY_API (rules column is never read by meaningRoutes.js)",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TV-S1",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "seed.js palace_meanings.Phúc Đức",
           "storeStatus": "REMOVED",
           "currentLocation": null,
@@ -731,6 +827,8 @@
         },
         {
           "statementId": "TV-S2",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "seed.js palace_meanings.Phúc Đức",
           "storeStatus": "REMOVED",
           "currentLocation": null,
@@ -749,6 +847,8 @@
         },
         {
           "statementId": "TV-S3",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "seed.js palace_meanings.Điền Trạch",
           "storeStatus": "REMOVED",
           "currentLocation": null,
@@ -767,6 +867,8 @@
         },
         {
           "statementId": "TV-S4",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "seed.js palace_meanings.Điền Trạch",
           "storeStatus": "REMOVED",
           "currentLocation": null,
@@ -789,6 +891,8 @@
         },
         {
           "statementId": "TV-S5",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "seed.js palace_meanings.Điền Trạch",
           "storeStatus": "REMOVED",
           "currentLocation": null,
@@ -810,6 +914,8 @@
         },
         {
           "statementId": "TV-S6",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "seed.js palace_meanings.Nô Bộc",
           "storeStatus": "REMOVED",
           "currentLocation": null,
@@ -833,6 +939,8 @@
         },
         {
           "statementId": "TV-S7",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "seed.js palace_meanings.Nô Bộc",
           "storeStatus": "REMOVED",
           "currentLocation": null,
@@ -851,6 +959,8 @@
         },
         {
           "statementId": "TV-S8",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "seed.js palace_meanings.Thiên Di",
           "storeStatus": "REMOVED",
           "currentLocation": null,
@@ -873,6 +983,8 @@
         },
         {
           "statementId": "TV-S9",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "seed.js palace_meanings.Thiên Di",
           "storeStatus": "REMOVED",
           "currentLocation": null,
@@ -891,6 +1003,8 @@
         },
         {
           "statementId": "TV-S10",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "seed.js palace_meanings.Tật Ách",
           "storeStatus": "REMOVED",
           "currentLocation": null,
@@ -912,6 +1026,8 @@
         },
         {
           "statementId": "TV-S11",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "seed.js palace_meanings.Tật Ách",
           "storeStatus": "REMOVED",
           "currentLocation": null,
@@ -930,6 +1046,8 @@
         },
         {
           "statementId": "TV-S12",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "seed.js palace_meanings.Huynh Đệ",
           "storeStatus": "REMOVED",
           "currentLocation": null,
@@ -950,13 +1068,13 @@
         }
       ],
       "counts": {
-        "SOURCE_SUPPORTED": 3,
+        "SOURCE_SUPPORTED": 4,
         "SOURCE_SUPPORTED_WITH_CONDITIONS": 7,
         "SCHOOL_SPECIFIC": 1,
         "LEGACY_UNATTRIBUTED": 8,
-        "CONTRADICTED": 2,
+        "CONTRADICTED": 0,
         "INSUFFICIENT_EVIDENCE": 3,
-        "HUMAN_REVIEW_REQUIRED": 0
+        "HUMAN_REVIEW_REQUIRED": 1
       },
       "fallback": [
         {
@@ -1059,12 +1177,15 @@
       "statements": [
         {
           "statementId": "TC-01",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:52",
             "jsonKey": "stars[1].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:31 (pre-c687009 location)",
           "legacyText": "Thiên Cơ là sao Thiện",
@@ -1082,12 +1203,15 @@
         },
         {
           "statementId": "TC-02",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:52",
             "jsonKey": "stars[1].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:31 (pre-c687009 location)",
           "legacyText": "chủ về huynh đệ",
@@ -1105,12 +1229,15 @@
         },
         {
           "statementId": "TC-03",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:52",
             "jsonKey": "stars[1].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:31 (pre-c687009 location)",
           "legacyText": "trí lực, mưu kế",
@@ -1130,12 +1257,15 @@
         },
         {
           "statementId": "TC-04",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:52",
             "jsonKey": "stars[1].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:31 (pre-c687009 location)",
           "legacyText": "sự khéo léo",
@@ -1152,12 +1282,15 @@
         },
         {
           "statementId": "TC-05",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:52",
             "jsonKey": "stars[1].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:31 (pre-c687009 location)",
           "legacyText": "tính hiền lành",
@@ -1176,12 +1309,15 @@
         },
         {
           "statementId": "TC-06",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:54",
             "jsonKey": "stars[1].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": false
           },
           "originalStore": "backend/src/scripts/migrate.js:33 (pre-c687009 location)",
           "legacyText": "người mưu trí, tính tình nhân từ",
@@ -1201,12 +1337,15 @@
         },
         {
           "statementId": "TC-07",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:54",
             "jsonKey": "stars[1].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:33 (pre-c687009 location)",
           "legacyText": "khéo léo, đầu óc nhanh nhẹn",
@@ -1223,12 +1362,15 @@
         },
         {
           "statementId": "TC-08",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:54",
             "jsonKey": "stars[1].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:33 (pre-c687009 location)",
           "legacyText": "Làm việc có kế hoạch, nhưng hay suy nghĩ nhiều",
@@ -1245,12 +1387,15 @@
         },
         {
           "statementId": "TC-09",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "palace_meanings.Quan Lộc",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:55",
             "jsonKey": "stars[1].palaceMeanings.quan_loc",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:34 (pre-c687009 location)",
           "legacyText": "Phù hợp với các ngành nghề cần đầu óc tính toán, mưu lược, tham mưu, giáo dục",
@@ -1274,6 +1419,8 @@
         },
         {
           "statementId": "TC-10",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "seed.js palace_meanings.Quan Lộc",
           "storeStatus": "REMOVED",
           "currentLocation": null,
@@ -1292,12 +1439,15 @@
         },
         {
           "statementId": "TC-11",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Phu Thê",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:56",
             "jsonKey": "stars[1].palaceMeanings.phu_the",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:35 (pre-c687009 location)",
           "legacyText": "Người hôn phối thường khéo léo, có tài lẻ",
@@ -1315,12 +1465,15 @@
         },
         {
           "statementId": "TC-12",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "palace_meanings.Phu Thê",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:56",
             "jsonKey": "stars[1].palaceMeanings.phu_the",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:35 (pre-c687009 location)",
           "legacyText": "tuy nhiên tình cảm đôi khi hay thay đổi",
@@ -1339,6 +1492,8 @@
         },
         {
           "statementId": "TC-13",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "seed.js palace_meanings.Phu Thê",
           "storeStatus": "REMOVED",
           "currentLocation": null,
@@ -1519,19 +1674,23 @@
       "statements": [
         {
           "statementId": "TD-01",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:66",
             "jsonKey": "stars[2].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:41 (pre-c687009 location)",
           "legacyText": "Thái Dương thuộc Hỏa",
           "classification": "SOURCE_SUPPORTED",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:69",
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:164"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:164",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt:3"
           ],
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -1542,19 +1701,23 @@
         },
         {
           "statementId": "TD-02",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:66",
             "jsonKey": "stars[2].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:41 (pre-c687009 location)",
           "legacyText": "chủ về sự cao quý",
           "classification": "SOURCE_SUPPORTED",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:69",
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:164"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:164",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt:3"
           ],
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -1565,12 +1728,15 @@
         },
         {
           "statementId": "TD-03",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:66",
             "jsonKey": "stars[2].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:41 (pre-c687009 location)",
           "legacyText": "quyền uy",
@@ -1591,19 +1757,24 @@
         },
         {
           "statementId": "TD-04",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": true,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:66",
             "jsonKey": "stars[2].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:41 (pre-c687009 location)",
           "legacyText": "nam giới: cha",
-          "classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "classification": "SOURCE_SUPPORTED",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:818",
-            "docs/knowledge/research/knowledge-first-batch-2/knowledge-records.json:7 (KRB2-PM-ZIWEI)"
+            "docs/knowledge/research/knowledge-first-batch-2/knowledge-records.json:7 (KRB2-PM-ZIWEI)",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt:3",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt:17"
           ],
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -1611,64 +1782,105 @@
             "Phụ Mẫu scope",
             "day/night birth (HW3-C-11)"
           ],
-          "note": "以太陽星為父 is a Phụ Mẫu-palace preamble, with day/night birth and 陷 rules.",
+          "note": "以太陽星為父 is a Phụ Mẫu-palace preamble, with day/night birth and 陷 rules. Phase 2: 男作父星 / 此星男得之為父星 is star-level.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TD-05",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": true,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:66",
             "jsonKey": "stars[2].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:41 (pre-c687009 location)",
-          "legacyText": "nam giới: chồng, con trai",
-          "classification": "LEGACY_UNATTRIBUTED",
+          "legacyText": "nam giới: chồng",
+          "classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:164",
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:176",
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:178"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:178",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt:3",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt:17"
+          ],
+          "contentKind": "STAR_SYMBOLISM",
+          "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
+          "missingConditions": [
+            "female chart"
+          ],
+          "note": "Phase 2: 女為夫主 / 女得之為夫星 — the husband reading holds for a female chart.",
+          "apiExposure": "SERVED_BY_API",
+          "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
+        },
+        {
+          "statementId": "TD-05b",
+          "phase1Classification": null,
+          "changedInPhase2": true,
+          "field": "basic_meaning",
+          "storeStatus": "PRESENT",
+          "currentLocation": {
+            "path": "backend/src/data/meanings/legacy-stars.v1.json:66",
+            "jsonKey": "stars[2].basicMeaning",
+            "textUnchanged": true,
+            "literalSubstring": true
+          },
+          "originalStore": "backend/src/scripts/migrate.js:41 (pre-c687009 location)",
+          "legacyText": "nam giới: con trai",
+          "classification": "LEGACY_UNATTRIBUTED",
+          "locators": [
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:164",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt:3"
           ],
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "",
+          "note": "Split from TD-05 in Phase 2. QA:duong:3 has 男女宮…主生貴子 (children palace), not a son symbol.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TD-06",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:66",
             "jsonKey": "stars[2].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:41 (pre-c687009 location)",
           "legacyText": "tính quang minh, nóng nảy",
           "classification": "LEGACY_UNATTRIBUTED",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:164"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:164",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt:5",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt:7"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "Q:164 traits are 心慈, 好濟施 under 入廟.",
+          "note": "Q:164 traits are 心慈, 好濟施 under 入廟. Q&A traits: 忠鯁，不較是非; 慈愛量寬大. No 光明 or hot-temper attribute.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TD-07",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:68",
             "jsonKey": "stars[2].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:43 (pre-c687009 location)",
           "legacyText": "Thái Dương là mặt trời",
@@ -1685,19 +1897,23 @@
         },
         {
           "statementId": "TD-08",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": true,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:68",
             "jsonKey": "stars[2].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:43 (pre-c687009 location)",
           "legacyText": "nhân ái",
-          "classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "classification": "SOURCE_SUPPORTED",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:164",
-            "docs/knowledge/research/knowledge-first-batch-25/knowledge-records.json:5 (KRB25-MENH-THAI-DUONG)"
+            "docs/knowledge/research/knowledge-first-batch-25/knowledge-records.json:5 (KRB25-MENH-THAI-DUONG)",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt:7"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -1705,40 +1921,73 @@
             "入廟",
             "day birth"
           ],
-          "note": "心慈…好濟施 under 入廟; 夜生陷日生廟旺.",
+          "note": "心慈…好濟施 under 入廟; 夜生陷日生廟旺. Phase 2 (rule R3): the verse 若居身命位…慈愛量寬大 states it without 入廟; Q:164 is the conditioned layer.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TD-09",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": true,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:68",
             "jsonKey": "stars[2].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": false
           },
           "originalStore": "backend/src/scripts/migrate.js:43 (pre-c687009 location)",
-          "legacyText": "cương trực, có tính tự trọng cao, bộc trực",
-          "classification": "LEGACY_UNATTRIBUTED",
+          "legacyText": "cương trực, bộc trực",
+          "classification": "SOURCE_SUPPORTED",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:164"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:164",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt:5"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "Missing: 陷地雖化權祿也兇, 出外離祖可吉, Kình/Đà xung phá.",
+          "note": "Missing: 陷地雖化權祿也兇, 出外離祖可吉, Kình/Đà xung phá. Phase 2: 主人忠鯁 (loyal and upright).",
+          "apiExposure": "SERVED_BY_API",
+          "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
+        },
+        {
+          "statementId": "TD-09b",
+          "phase1Classification": null,
+          "changedInPhase2": true,
+          "field": "palace_meanings.Mệnh",
+          "storeStatus": "PRESENT",
+          "currentLocation": {
+            "path": "backend/src/data/meanings/legacy-stars.v1.json:68",
+            "jsonKey": "stars[2].palaceMeanings.menh",
+            "textUnchanged": true,
+            "literalSubstring": true
+          },
+          "originalStore": "backend/src/scripts/migrate.js:43 (pre-c687009 location)",
+          "legacyText": "có tính tự trọng cao",
+          "classification": "LEGACY_UNATTRIBUTED",
+          "locators": [
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:164",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt:5"
+          ],
+          "contentKind": "TRAIT_DESCRIPTION",
+          "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
+          "missingConditions": [],
+          "note": "Split from TD-09 in Phase 2.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TD-10",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "palace_meanings.Quan Lộc",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:69",
             "jsonKey": "stars[2].palaceMeanings.quan_loc",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:44 (pre-c687009 location)",
           "legacyText": "Quan Lộc rực rỡ",
@@ -1759,12 +2008,15 @@
         },
         {
           "statementId": "TD-11",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "palace_meanings.Quan Lộc",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:69",
             "jsonKey": "stars[2].palaceMeanings.quan_loc",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:44 (pre-c687009 location)",
           "legacyText": "thích hợp với các việc hoạt động xã hội, chính trị, năng động",
@@ -1782,6 +2034,8 @@
         },
         {
           "statementId": "TD-12",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "seed.js palace_meanings.Quan Lộc",
           "storeStatus": "REMOVED",
           "currentLocation": null,
@@ -1803,41 +2057,49 @@
         },
         {
           "statementId": "TD-13",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Tài Bạch",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:70",
             "jsonKey": "stars[2].palaceMeanings.tai_bach",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:45 (pre-c687009 location)",
           "legacyText": "Kiếm tiền chân chính, quang minh chính đại",
           "classification": "LEGACY_UNATTRIBUTED",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:637",
-            "docs/knowledge/research/knowledge-first-batch-35/knowledge-records.json:470 (KRB35-TAI-BACH-THAI-DUONG)"
+            "docs/knowledge/research/knowledge-first-batch-35/knowledge-records.json:470 (KRB35-TAI-BACH-THAI-DUONG)",
+            "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json:3260 (tai_bach:thai_duong)"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "Entry is 入廟豐足 / 陷宮勞碌不遂; no moral claim.",
+          "note": "Entry is 入廟豐足 / 陷宮勞碌不遂; no moral claim. Agent A independently found no witness for either clause (LEGACY_UNSUPPORTED).",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TD-14",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Tài Bạch",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:70",
             "jsonKey": "stars[2].palaceMeanings.tai_bach",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:45 (pre-c687009 location)",
           "legacyText": "Ưa tiêu xài phóng khoáng",
           "classification": "LEGACY_UNATTRIBUTED",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:637"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:637",
+            "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json:3260 (tai_bach:thai_duong)"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -1848,39 +2110,46 @@
         },
         {
           "statementId": "TD-15",
+          "phase1Classification": "CONTRADICTED",
+          "changedInPhase2": true,
           "field": "rules[0] (Đắc Địa)",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:73",
             "jsonKey": "stars[2].rules[0]",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:48 (pre-c687009 location)",
           "legacyText": "Miếu cung Dần-Mão-Thìn",
-          "classification": "CONTRADICTED",
+          "classification": "INSUFFICIENT_EVIDENCE",
           "locators": [
             "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md:198",
             "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md:200",
             "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md:202",
             "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md:204",
             "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md:205",
-            "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md:206"
+            "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md:206",
+            "docs/knowledge/research/knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.md:7"
           ],
           "contentKind": "BRIGHTNESS_RULE",
           "evidenceLayer": "wave-2 brightness matrix (T1/H1/V1/W-witness readings) + researcher inference",
           "missingConditions": [],
-          "note": "Not served by the API. No witness grades Dần and Thìn as miếu: T1/H1 vượng; Q/W2 旺; only 卯 is 廟/miếu (W1, W2, V1); the WS1 terms are positional. The rule is contradicted at Dần and Thìn, not at Mão.",
+          "note": "Not served by the API. No witness grades Dần and Thìn as miếu: T1/H1 vượng; Q/W2 旺; only 卯 is 廟/miếu (W1, W2, V1); the WS1 terms are positional. The rule is contradicted at Dần and Thìn, not at Mão. Phase 2 (rule R2): miếu vs 旺/vượng is a same-polarity grade mismatch, not a hard conflict under the Wave 3 polarity rule; the miếu label at Dần/Thìn is simply unattested. Phase 1 CONTRADICTED withdrawn.",
           "apiExposure": "NOT_SERVED_BY_API (rules column is never read by meaningRoutes.js)",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TD-16",
+          "phase1Classification": "HUMAN_REVIEW_REQUIRED",
+          "changedInPhase2": false,
           "field": "rules[0]/[1] qualifier",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:73",
             "jsonKey": "stars[2].rules[0..1]",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:48 (pre-c687009 location)",
           "legacyText": "\"(ban ngày)\" attached to both brightness rules",
@@ -1898,12 +2167,15 @@
         },
         {
           "statementId": "TD-17",
+          "phase1Classification": "SCHOOL_SPECIFIC",
+          "changedInPhase2": false,
           "field": "rules[1] (Hãm Địa)",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:73",
             "jsonKey": "stars[2].rules[1]",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": false
           },
           "originalStore": "backend/src/scripts/migrate.js:48 (pre-c687009 location)",
           "legacyText": "Hãm: cung Thân-Dậu-Tuất",
@@ -1924,12 +2196,15 @@
         },
         {
           "statementId": "TD-18",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "rules[1] (Hãm Địa)",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:73",
             "jsonKey": "stars[2].rules[1]",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:48 (pre-c687009 location)",
           "legacyText": "uy giảm sút, hay thất bại",
@@ -1948,12 +2223,12 @@
         }
       ],
       "counts": {
-        "SOURCE_SUPPORTED": 3,
-        "SOURCE_SUPPORTED_WITH_CONDITIONS": 5,
+        "SOURCE_SUPPORTED": 6,
+        "SOURCE_SUPPORTED_WITH_CONDITIONS": 4,
         "SCHOOL_SPECIFIC": 1,
         "LEGACY_UNATTRIBUTED": 5,
-        "CONTRADICTED": 1,
-        "INSUFFICIENT_EVIDENCE": 1,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 2,
         "HUMAN_REVIEW_REQUIRED": 1
       },
       "fallback": [
@@ -2099,12 +2374,15 @@
       "statements": [
         {
           "statementId": "TA-01",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:89",
             "jsonKey": "stars[3].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:52 (pre-c687009 location)",
           "legacyText": "Thái Âm thuộc Thủy",
@@ -2122,12 +2400,15 @@
         },
         {
           "statementId": "TA-02",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:89",
             "jsonKey": "stars[3].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:52 (pre-c687009 location)",
           "legacyText": "chủ về sự phú túc",
@@ -2145,19 +2426,24 @@
         },
         {
           "statementId": "TA-03",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:89",
             "jsonKey": "stars[3].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:52 (pre-c687009 location)",
           "legacyText": "nữ giới: mẹ, vợ",
           "classification": "SOURCE_SUPPORTED",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:254",
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:818"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:818",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt:3",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt:5"
           ],
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -2168,12 +2454,15 @@
         },
         {
           "statementId": "TA-04",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:89",
             "jsonKey": "stars[3].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:52 (pre-c687009 location)",
           "legacyText": "nữ giới: con gái",
@@ -2190,12 +2479,15 @@
         },
         {
           "statementId": "TA-05",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:89",
             "jsonKey": "stars[3].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:52 (pre-c687009 location)",
           "legacyText": "điền sản, tiền bạc",
@@ -2213,36 +2505,43 @@
         },
         {
           "statementId": "TA-06",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": true,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:89",
             "jsonKey": "stars[3].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:52 (pre-c687009 location)",
           "legacyText": "êm dịu",
-          "classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "classification": "SOURCE_SUPPORTED",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:254"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:254",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt:3"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [
             "Mệnh scope"
           ],
-          "note": "心性溫和 is said of 太陰居命.",
+          "note": "心性溫和 is said of 太陰居命. Phase 2 (rule R3): the Q&A states 稟性也端雅純祥 at star level (cf. DG-05).",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TA-07",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:91",
             "jsonKey": "stars[3].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:54 (pre-c687009 location)",
           "legacyText": "Thái Âm là mặt trăng",
@@ -2259,12 +2558,15 @@
         },
         {
           "statementId": "TA-08",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:91",
             "jsonKey": "stars[3].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:54 (pre-c687009 location)",
           "legacyText": "tính nhu hòa",
@@ -2282,18 +2584,22 @@
         },
         {
           "statementId": "TA-09",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:91",
             "jsonKey": "stars[3].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:54 (pre-c687009 location)",
           "legacyText": "lịch thiệp, yêu cái đẹp, lãng mạn, thiên về cảm xúc",
           "classification": "INSUFFICIENT_EVIDENCE",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:254"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:254",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt:3"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -2304,12 +2610,15 @@
         },
         {
           "statementId": "TA-10",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Điền Trạch",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:92",
             "jsonKey": "stars[3].palaceMeanings.dien_trach",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:55 (pre-c687009 location)",
           "legacyText": "Thái Âm là chủ Điền Trạch",
@@ -2327,12 +2636,15 @@
         },
         {
           "statementId": "TA-11",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "palace_meanings.Điền Trạch",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:92",
             "jsonKey": "stars[3].palaceMeanings.dien_trach",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:55 (pre-c687009 location)",
           "legacyText": "điền sản dồi dào",
@@ -2352,34 +2664,43 @@
         },
         {
           "statementId": "TA-12",
+          "phase1Classification": "CONTRADICTED",
+          "changedInPhase2": true,
           "field": "palace_meanings.Điền Trạch",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:92",
             "jsonKey": "stars[3].palaceMeanings.dien_trach",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:55 (pre-c687009 location)",
           "legacyText": "\"đóng ở đây rất tốt\" (unconditional)",
-          "classification": "CONTRADICTED",
+          "classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:774"
           ],
           "contentKind": "LIFE_OUTCOME",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
-          "missingConditions": [],
-          "note": "陷地加忌及羊陀火鈴空劫田全無 is the opposite outcome in the same entry.",
+          "missingConditions": [
+            "入廟",
+            "not 陷地 + 忌 + 羊陀火鈴空劫"
+          ],
+          "note": "陷地加忌及羊陀火鈴空劫田全無 is the opposite outcome in the same entry. Phase 2 (rule R1): the opposite outcome sits in a named conditional branch (陷地加忌及羊陀火鈴空劫), so WITH_CONDITIONS like TV-15. Phase 1 CONTRADICTED withdrawn.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TA-13",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Điền Trạch",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:92",
             "jsonKey": "stars[3].palaceMeanings.dien_trach",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:55 (pre-c687009 location)",
           "legacyText": "nhà cửa đẹp đẽ",
@@ -2396,12 +2717,15 @@
         },
         {
           "statementId": "TA-14",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Tài Bạch",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:93",
             "jsonKey": "stars[3].palaceMeanings.tai_bach",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:56 (pre-c687009 location)",
           "legacyText": "Sao Thái Âm cũng là sao Tài Tinh",
@@ -2418,19 +2742,23 @@
         },
         {
           "statementId": "TA-15",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "palace_meanings.Tài Bạch",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:93",
             "jsonKey": "stars[3].palaceMeanings.tai_bach",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:56 (pre-c687009 location)",
           "legacyText": "giỏi tích lũy, tiền bạc nhiều, thường có duyên với làm giàu",
           "classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:644",
-            "docs/knowledge/research/knowledge-first-batch-10/knowledge-records.json:204 (KRB10-TB-AM)"
+            "docs/knowledge/research/knowledge-first-batch-10/knowledge-records.json:204 (KRB10-TB-AM)",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt:5"
           ],
           "contentKind": "LIFE_OUTCOME",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -2438,17 +2766,17 @@
             "入廟 (B10D18)",
             "祿存+左右 for 大富"
           ],
-          "note": "入廟富足倉箱 / 陷宮成敗不聚; 祿存兼左右同主大富; B10D18 (未 brightness) open.",
+          "note": "入廟富足倉箱 / 陷宮成敗不聚; 祿存兼左右同主大富; B10D18 (未 brightness) open. B (Wave 3.1): the Ming 反背 list has 月 卯辰巳午未, the same set as the Q&A 陷地 (QA:am:5); B10D18 stays open and this is not a grade.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         }
       ],
       "counts": {
-        "SOURCE_SUPPORTED": 8,
+        "SOURCE_SUPPORTED": 9,
         "SOURCE_SUPPORTED_WITH_CONDITIONS": 3,
         "SCHOOL_SPECIFIC": 0,
         "LEGACY_UNATTRIBUTED": 2,
-        "CONTRADICTED": 1,
+        "CONTRADICTED": 0,
         "INSUFFICIENT_EVIDENCE": 1,
         "HUMAN_REVIEW_REQUIRED": 0
       },
@@ -2604,12 +2932,15 @@
       "statements": [
         {
           "statementId": "VK-01",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:103",
             "jsonKey": "stars[4].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:62 (pre-c687009 location)",
           "legacyText": "Vũ Khúc thuộc Kim",
@@ -2627,12 +2958,15 @@
         },
         {
           "statementId": "VK-02",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:103",
             "jsonKey": "stars[4].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:62 (pre-c687009 location)",
           "legacyText": "là Tài tinh",
@@ -2650,41 +2984,49 @@
         },
         {
           "statementId": "VK-03",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": true,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:103",
             "jsonKey": "stars[4].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:62 (pre-c687009 location)",
           "legacyText": "và Cô tinh",
-          "classification": "INSUFFICIENT_EVIDENCE",
+          "classification": "HUMAN_REVIEW_REQUIRED",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:183",
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:195"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:195",
+            "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json:454 (menh:vu_khuc)"
           ],
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "孤 appears only in the female 陷地值殺 branch; no 孤星 label.",
+          "note": "孤 appears only in the female 陷地值殺 branch; no 孤星 label. Agent A: Ming W1 E:26 武曲之星為寡宿 (AI-only, 冊2 f53L c3). The label rests on one AI reading, so it needs human glyph confirmation (HW31-A paleographic queue) before it can count as support.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "VK-04",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:103",
             "jsonKey": "stars[4].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:62 (pre-c687009 location)",
           "legacyText": "Trí dũng song toàn",
           "classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:183"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:183",
+            "docs/knowledge/research/knowledge-first-batch-11/qa-vu_khuc-excerpt.txt:5"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -2698,12 +3040,15 @@
         },
         {
           "statementId": "VK-05",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:103",
             "jsonKey": "stars[4].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:62 (pre-c687009 location)",
           "legacyText": "giỏi kinh doanh làm ăn",
@@ -2721,19 +3066,23 @@
         },
         {
           "statementId": "VK-06",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:103",
             "jsonKey": "stars[4].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:62 (pre-c687009 location)",
           "legacyText": "nhưng hay cô độc, khắc lục thân",
           "classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:183",
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:195"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:195",
+            "docs/knowledge/research/knowledge-first-batch-11/qa-vu_khuc-excerpt.txt:5"
           ],
           "contentKind": "RELATIVE_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -2742,18 +3091,21 @@
             "陷地",
             "sát present"
           ],
-          "note": "孤單，刑夫克子 only for 女命 陷地值殺.",
+          "note": "孤單，刑夫克子 only for 女命 陷地值殺. Q&A: 遇羊陀則孤克; 四殺沖破孤貧.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "VK-07",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:105",
             "jsonKey": "stars[4].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:64 (pre-c687009 location)",
           "legacyText": "Vũ Khúc là sao Tài Tinh",
@@ -2770,18 +3122,23 @@
         },
         {
           "statementId": "VK-08",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:105",
             "jsonKey": "stars[4].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:64 (pre-c687009 location)",
           "legacyText": "cương nghị, quả quyết",
           "classification": "SOURCE_SUPPORTED",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:183"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:183",
+            "docs/knowledge/research/knowledge-first-batch-11/qa-vu_khuc-excerpt.txt:3",
+            "docs/knowledge/research/knowledge-first-batch-11/qa-vu_khuc-excerpt.txt:5"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -2792,12 +3149,15 @@
         },
         {
           "statementId": "VK-09",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:105",
             "jsonKey": "stars[4].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:64 (pre-c687009 location)",
           "legacyText": "có đầu óc kinh doanh",
@@ -2814,18 +3174,22 @@
         },
         {
           "statementId": "VK-10",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:105",
             "jsonKey": "stars[4].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:64 (pre-c687009 location)",
           "legacyText": "nhưng đôi khi cô độc",
           "classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:183"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:183",
+            "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json:454 (menh:vu_khuc)"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -2840,34 +3204,44 @@
         },
         {
           "statementId": "VK-11",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": true,
           "field": "palace_meanings.Tài Bạch",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:106",
             "jsonKey": "stars[4].palaceMeanings.tai_bach",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:65 (pre-c687009 location)",
           "legacyText": "Chủ đứng đầu về tài lộc",
-          "classification": "SOURCE_SUPPORTED",
+          "classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:72"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:72",
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:638",
+            "docs/knowledge/research/knowledge-first-batch-11/qa-vu_khuc-excerpt.txt:3"
           ],
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
-          "missingConditions": [],
-          "note": "為財帛主.",
+          "missingConditions": [
+            "化吉"
+          ],
+          "note": "為財帛主. Phase 2: the Tài Bạch entry adds 化吉 / 無吉加鬧中進財 / 破軍同 conditions (Q:638).",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "VK-12",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "palace_meanings.Tài Bạch",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:106",
             "jsonKey": "stars[4].palaceMeanings.tai_bach",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:65 (pre-c687009 location)",
           "legacyText": "kiếm tiền giỏi",
@@ -2890,12 +3264,15 @@
         },
         {
           "statementId": "VK-13",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Tài Bạch",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:106",
             "jsonKey": "stars[4].palaceMeanings.tai_bach",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:65 (pre-c687009 location)",
           "legacyText": "nhiều nguồn thu nhập, nhưng chi tiêu cũng quyết đoán",
@@ -2913,6 +3290,8 @@
         },
         {
           "statementId": "VK-14",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "seed.js palace_meanings.Tài Bạch",
           "storeStatus": "REMOVED",
           "currentLocation": null,
@@ -2931,13 +3310,13 @@
         }
       ],
       "counts": {
-        "SOURCE_SUPPORTED": 5,
-        "SOURCE_SUPPORTED_WITH_CONDITIONS": 4,
+        "SOURCE_SUPPORTED": 4,
+        "SOURCE_SUPPORTED_WITH_CONDITIONS": 5,
         "SCHOOL_SPECIFIC": 0,
         "LEGACY_UNATTRIBUTED": 1,
         "CONTRADICTED": 0,
-        "INSUFFICIENT_EVIDENCE": 3,
-        "HUMAN_REVIEW_REQUIRED": 0
+        "INSUFFICIENT_EVIDENCE": 2,
+        "HUMAN_REVIEW_REQUIRED": 1
       },
       "fallback": [
         {
@@ -3095,12 +3474,15 @@
       "statements": [
         {
           "statementId": "DG-01",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:116",
             "jsonKey": "stars[5].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:71 (pre-c687009 location)",
           "legacyText": "Thiên Đồng thuộc Thủy",
@@ -3119,12 +3501,15 @@
         },
         {
           "statementId": "DG-02",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:116",
             "jsonKey": "stars[5].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:71 (pre-c687009 location)",
           "legacyText": "chủ về Phúc đức",
@@ -3142,37 +3527,44 @@
         },
         {
           "statementId": "DG-03",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": true,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:116",
             "jsonKey": "stars[5].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:71 (pre-c687009 location)",
           "legacyText": "sự diên thọ",
-          "classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "classification": "SOURCE_SUPPORTED",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:209",
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:796"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:796",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-dong-excerpt.txt:5"
           ],
           "contentKind": "LIFE_OUTCOME",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [
             "verse/palace scope"
           ],
-          "note": "Natal verse 福祿悠悠壽更長 and Phúc Đức 有福有壽.",
+          "note": "Natal verse 福祿悠悠壽更長 and Phúc Đức 有福有壽. Phase 2: 南鬥益算保生之星 is star-level.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "DG-04",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:116",
             "jsonKey": "stars[5].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": false
           },
           "originalStore": "backend/src/scripts/migrate.js:71 (pre-c687009 location)",
           "legacyText": "tính tình trẻ trung, hay thay đổi",
@@ -3189,18 +3581,22 @@
         },
         {
           "statementId": "DG-05",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:116",
             "jsonKey": "stars[5].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:71 (pre-c687009 location)",
           "legacyText": "ôn hòa",
           "classification": "SOURCE_SUPPORTED",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:209"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:209",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-dong-excerpt.txt:5"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -3211,12 +3607,15 @@
         },
         {
           "statementId": "DG-06",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:118",
             "jsonKey": "stars[5].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:73 (pre-c687009 location)",
           "legacyText": "Thiên Đồng là Phúc Tinh",
@@ -3234,19 +3633,23 @@
         },
         {
           "statementId": "DG-07",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:118",
             "jsonKey": "stars[5].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:73 (pre-c687009 location)",
           "legacyText": "tính tình ôn hòa",
           "classification": "SOURCE_SUPPORTED",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:209",
-            "docs/knowledge/research/knowledge-first-batch-19/knowledge-records.json:5 (KRB19-M-DONG)"
+            "docs/knowledge/research/knowledge-first-batch-19/knowledge-records.json:5 (KRB19-M-DONG)",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-dong-excerpt.txt:5"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -3257,12 +3660,15 @@
         },
         {
           "statementId": "DG-08",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:118",
             "jsonKey": "stars[5].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:73 (pre-c687009 location)",
           "legacyText": "trẻ con, thích hưởng thụ",
@@ -3279,12 +3685,15 @@
         },
         {
           "statementId": "DG-09",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:118",
             "jsonKey": "stars[5].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:73 (pre-c687009 location)",
           "legacyText": "vui vẻ",
@@ -3301,12 +3710,15 @@
         },
         {
           "statementId": "DG-10",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:118",
             "jsonKey": "stars[5].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:73 (pre-c687009 location)",
           "legacyText": "có thiên lộc",
@@ -3326,12 +3738,15 @@
         },
         {
           "statementId": "DG-11",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "palace_meanings.Phúc Đức",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:119",
             "jsonKey": "stars[5].palaceMeanings.phuc_duc",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:74 (pre-c687009 location)",
           "legacyText": "Được hưởng phúc lộc tự nhiên",
@@ -3352,55 +3767,63 @@
         },
         {
           "statementId": "DG-12",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Phúc Đức",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:119",
             "jsonKey": "stars[5].palaceMeanings.phuc_duc",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:74 (pre-c687009 location)",
           "legacyText": "họ hàng yên ấm",
           "classification": "LEGACY_UNATTRIBUTED",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:796"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:796",
+            "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json:3532 (phuc_duc:thien_dong)"
           ],
           "contentKind": "RELATIVE_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "",
+          "note": "Agent A classifies the whole entry LEGACY_MIXES_PROFILES (W2 reading plus a T1 kin frame). No T1 line quoted for \"họ hàng\" was found, so the class stays.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "DG-13",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "palace_meanings.Phúc Đức",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:119",
             "jsonKey": "stars[5].palaceMeanings.phuc_duc",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:74 (pre-c687009 location)",
           "legacyText": "tuổi thọ cao",
           "classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:796",
-            "docs/knowledge/interpretation-claims.json:106"
+            "docs/knowledge/interpretation-claims.json:106",
+            "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json:3532 (phuc_duc:thien_dong)"
           ],
           "contentKind": "LIFE_OUTCOME",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [
             "opening clause only"
           ],
-          "note": "有壽 in the opening; the approved Lương-branch claim forbids inheriting a longevity claim (no_inherited_longevity_claim).",
+          "note": "有壽 in the opening; the approved Lương-branch claim forbids inheriting a longevity claim (no_inherited_longevity_claim). Agent A: T1 p.132–133 (T1:4951, 4957, 4959, 4966) give giảm thọ in several branches, a T1-profile contrast to Q:796 有壽.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         }
       ],
       "counts": {
-        "SOURCE_SUPPORTED": 5,
-        "SOURCE_SUPPORTED_WITH_CONDITIONS": 4,
+        "SOURCE_SUPPORTED": 6,
+        "SOURCE_SUPPORTED_WITH_CONDITIONS": 3,
         "SCHOOL_SPECIFIC": 0,
         "LEGACY_UNATTRIBUTED": 3,
         "CONTRADICTED": 0,
@@ -3563,12 +3986,15 @@
       "statements": [
         {
           "statementId": "TP-01",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:129",
             "jsonKey": "stars[6].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:80 (pre-c687009 location)",
           "legacyText": "Thiên Phủ thuộc Thổ",
@@ -3586,35 +4012,43 @@
         },
         {
           "statementId": "TP-02",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": true,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:129",
             "jsonKey": "stars[6].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:80 (pre-c687009 location)",
           "legacyText": "là Lộc khố (kho tiền)",
-          "classification": "LEGACY_UNATTRIBUTED",
+          "classification": "SOURCE_SUPPORTED",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:73",
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:237"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:237",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-phu-excerpt.txt:5",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-phu-excerpt.txt:7"
           ],
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "Q labels are 令星 and 財帛田宅主; no 庫 label.",
+          "note": "Q labels are 令星 and 財帛田宅主; no 庫 label. Phase 2: 天府為祿庫.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TP-03",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:129",
             "jsonKey": "stars[6].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:80 (pre-c687009 location)",
           "legacyText": "chủ về sự giàu có",
@@ -3634,12 +4068,15 @@
         },
         {
           "statementId": "TP-04",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:129",
             "jsonKey": "stars[6].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:80 (pre-c687009 location)",
           "legacyText": "ruộng đất, điền sản",
@@ -3656,34 +4093,41 @@
         },
         {
           "statementId": "TP-05",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:129",
             "jsonKey": "stars[6].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:80 (pre-c687009 location)",
           "legacyText": "tính tình cẩn trọng bao dung",
           "classification": "INSUFFICIENT_EVIDENCE",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:237"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:237",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-phu-excerpt.txt:5"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "Q:237: 心性溫和，聰明俊秀，博學機變.",
+          "note": "Q:237: 心性溫和，聰明俊秀，博學機變. Q&A: 稟性溫良端雅.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TP-06",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:131",
             "jsonKey": "stars[6].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:82 (pre-c687009 location)",
           "legacyText": "Thiên Phủ là Lệnh Tinh",
@@ -3701,34 +4145,42 @@
         },
         {
           "statementId": "TP-07",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": true,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:131",
             "jsonKey": "stars[6].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:82 (pre-c687009 location)",
           "legacyText": "Kho Khố",
-          "classification": "LEGACY_UNATTRIBUTED",
+          "classification": "SOURCE_SUPPORTED",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:237"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:237",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-phu-excerpt.txt:5",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-phu-excerpt.txt:7"
           ],
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "",
+          "note": "Phase 2: 祿庫.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TP-08",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:131",
             "jsonKey": "stars[6].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:82 (pre-c687009 location)",
           "legacyText": "ôn hòa, điềm đạm",
@@ -3746,34 +4198,41 @@
         },
         {
           "statementId": "TP-09",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:131",
             "jsonKey": "stars[6].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:82 (pre-c687009 location)",
           "legacyText": "có tài quản lý, cầm chịch, thích giúp đỡ người khác",
           "classification": "LEGACY_UNATTRIBUTED",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:237"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:237",
+            "docs/knowledge/research/knowledge-first-batch-10/qa-phu-excerpt.txt:5"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "Missing: 能解一切災厄 (the 解厄 the legacy gives to Tử Vi) and 羊陀火鈴會合好詐.",
+          "note": "Missing: 能解一切災厄 (the 解厄 the legacy gives to Tử Vi) and 羊陀火鈴會合好詐. Q&A also gives 延壽解厄 and 為帝之佐貳.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TP-10",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "palace_meanings.Tài Bạch",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:132",
             "jsonKey": "stars[6].palaceMeanings.tai_bach",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:83 (pre-c687009 location)",
           "legacyText": "Như cái kho đầy tiền bạc",
@@ -3793,12 +4252,15 @@
         },
         {
           "statementId": "TP-11",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "palace_meanings.Tài Bạch",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:132",
             "jsonKey": "stars[6].palaceMeanings.tai_bach",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:83 (pre-c687009 location)",
           "legacyText": "giữ tiền tốt",
@@ -3817,12 +4279,15 @@
         },
         {
           "statementId": "TP-12",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Tài Bạch",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:132",
             "jsonKey": "stars[6].palaceMeanings.tai_bach",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:83 (pre-c687009 location)",
           "legacyText": "quản lý tài chính giỏi",
@@ -3839,10 +4304,10 @@
         }
       ],
       "counts": {
-        "SOURCE_SUPPORTED": 4,
+        "SOURCE_SUPPORTED": 6,
         "SOURCE_SUPPORTED_WITH_CONDITIONS": 3,
         "SCHOOL_SPECIFIC": 0,
-        "LEGACY_UNATTRIBUTED": 4,
+        "LEGACY_UNATTRIBUTED": 2,
         "CONTRADICTED": 0,
         "INSUFFICIENT_EVIDENCE": 1,
         "HUMAN_REVIEW_REQUIRED": 0
@@ -4023,12 +4488,15 @@
       "statements": [
         {
           "statementId": "LT-01",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:142",
             "jsonKey": "stars[7].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:89 (pre-c687009 location)",
           "legacyText": "Liêm Trinh thuộc Hỏa",
@@ -4046,12 +4514,15 @@
         },
         {
           "statementId": "LT-02",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:142",
             "jsonKey": "stars[7].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:89 (pre-c687009 location)",
           "legacyText": "chủ về mưu lược",
@@ -4068,19 +4539,23 @@
         },
         {
           "statementId": "LT-03",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:142",
             "jsonKey": "stars[7].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:89 (pre-c687009 location)",
           "legacyText": "đào hoa",
           "classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:71",
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:219"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:219",
+            "docs/knowledge/research/knowledge-first-batch-11/qa-liem_trinh-excerpt.txt:3"
           ],
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -4094,12 +4569,15 @@
         },
         {
           "statementId": "LT-04",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:142",
             "jsonKey": "stars[7].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:89 (pre-c687009 location)",
           "legacyText": "kiện tụng",
@@ -4119,12 +4597,15 @@
         },
         {
           "statementId": "LT-05",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:142",
             "jsonKey": "stars[7].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:89 (pre-c687009 location)",
           "legacyText": "Lúc tốt thì thanh liêm, mưu trí",
@@ -4144,12 +4625,15 @@
         },
         {
           "statementId": "LT-06",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:142",
             "jsonKey": "stars[7].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:89 (pre-c687009 location)",
           "legacyText": "lúc xấu thì hình ngục, họa hại",
@@ -4172,12 +4656,15 @@
         },
         {
           "statementId": "LT-07",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:144",
             "jsonKey": "stars[7].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:91 (pre-c687009 location)",
           "legacyText": "Liêm Trinh là Đào Hoa Tinh",
@@ -4196,12 +4683,15 @@
         },
         {
           "statementId": "LT-08",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:144",
             "jsonKey": "stars[7].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:91 (pre-c687009 location)",
           "legacyText": "Tù Tinh",
@@ -4219,18 +4709,22 @@
         },
         {
           "statementId": "LT-09",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:144",
             "jsonKey": "stars[7].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:91 (pre-c687009 location)",
           "legacyText": "Tính nóng nảy",
           "classification": "SOURCE_SUPPORTED",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:219"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:219",
+            "docs/knowledge/research/knowledge-first-batch-11/qa-liem_trinh-excerpt.txt:3"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -4241,12 +4735,15 @@
         },
         {
           "statementId": "LT-10",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:144",
             "jsonKey": "stars[7].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:91 (pre-c687009 location)",
           "legacyText": "nhưng thẳng thắn, làm việc có nguyên tắc, nghiêm túc",
@@ -4263,12 +4760,15 @@
         },
         {
           "statementId": "LT-11",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:144",
             "jsonKey": "stars[7].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:91 (pre-c687009 location)",
           "legacyText": "nhưng cũng lãng mạn ngầm",
@@ -4286,19 +4786,23 @@
         },
         {
           "statementId": "LT-12",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "palace_meanings.Quan Lộc",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:145",
             "jsonKey": "stars[7].palaceMeanings.quan_loc",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:92 (pre-c687009 location)",
           "legacyText": "Rất hợp làm các công việc đòi hỏi kỷ luật, quân đội",
           "classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:744",
-            "docs/knowledge/research/knowledge-first-batch-11/knowledge-records.json:489 (KRB11-QL-LIEM)"
+            "docs/knowledge/research/knowledge-first-batch-11/knowledge-records.json:489 (KRB11-QL-LIEM)",
+            "docs/knowledge/research/knowledge-first-batch-11/qa-liem_trinh-excerpt.txt:3"
           ],
           "contentKind": "CAREER_MAPPING",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -4306,18 +4810,21 @@
             "入廟",
             "七殺 đồng cung for 軍旅"
           ],
-          "note": "入廟武職權貴不耐久; 七殺同軍旅出身. \"不耐久\" is omitted.",
+          "note": "入廟武職權貴不耐久; 七殺同軍旅出身. \"不耐久\" is omitted. Q&A: 遇殺曜顯武職，在官祿有威權.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "LT-13",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Quan Lộc",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:145",
             "jsonKey": "stars[7].palaceMeanings.quan_loc",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:92 (pre-c687009 location)",
           "legacyText": "công an",
@@ -4334,19 +4841,23 @@
         },
         {
           "statementId": "LT-14",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "palace_meanings.Quan Lộc",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:145",
             "jsonKey": "stars[7].palaceMeanings.quan_loc",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:92 (pre-c687009 location)",
           "legacyText": "hoặc công việc liên quan đến nghệ thuật, sáng tạo",
           "classification": "INSUFFICIENT_EVIDENCE",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:219",
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:744"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:744",
+            "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json:2104 (quan_loc:liem_trinh)"
           ],
           "contentKind": "CAREER_MAPPING",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -4520,19 +5031,24 @@
       "statements": [
         {
           "statementId": "TL-01",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:155",
             "jsonKey": "stars[8].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:98 (pre-c687009 location)",
           "legacyText": "Tham Lang thuộc Mộc (Thủy)",
           "classification": "SOURCE_SUPPORTED",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:75",
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:272"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:272",
+            "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt:3",
+            "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt:5"
           ],
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -4543,12 +5059,15 @@
         },
         {
           "statementId": "TL-02",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:155",
             "jsonKey": "stars[8].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:98 (pre-c687009 location)",
           "legacyText": "chủ về phúc họa",
@@ -4565,12 +5084,15 @@
         },
         {
           "statementId": "TL-03",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:155",
             "jsonKey": "stars[8].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:98 (pre-c687009 location)",
           "legacyText": "đào hoa, vật dục",
@@ -4588,12 +5110,15 @@
         },
         {
           "statementId": "TL-04",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:155",
             "jsonKey": "stars[8].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:98 (pre-c687009 location)",
           "legacyText": "Tính cách hay thay đổi, lanh lẹ",
@@ -4611,12 +5136,15 @@
         },
         {
           "statementId": "TL-05",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:155",
             "jsonKey": "stars[8].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:98 (pre-c687009 location)",
           "legacyText": "nhiều tham vọng",
@@ -4633,34 +5161,41 @@
         },
         {
           "statementId": "TL-06",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": true,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:157",
             "jsonKey": "stars[8].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:100 (pre-c687009 location)",
           "legacyText": "Tham Lang là Đại Đào Hoa",
-          "classification": "SOURCE_SUPPORTED",
+          "classification": "INSUFFICIENT_EVIDENCE",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:75"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:75",
+            "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt:3"
           ],
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "桃花 attested; the qualifier \"Đại\" is not.",
+          "note": "桃花 attested; the qualifier \"Đại\" is not. Phase 2 (rule R4): the core label 桃花 is attested but the qualifier \"Đại\" is not.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TL-07",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:157",
             "jsonKey": "stars[8].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:100 (pre-c687009 location)",
           "legacyText": "chủ về vật dục, tửu sắc",
@@ -4677,58 +5212,66 @@
         },
         {
           "statementId": "TL-08",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:157",
             "jsonKey": "stars[8].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:100 (pre-c687009 location)",
           "legacyText": "nhưng cũng giao thiệp rộng, thông minh",
           "classification": "INSUFFICIENT_EVIDENCE",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:272"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:272",
+            "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt:5"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "Q:272 has 作巧反拙 (cleverness backfires); no breadth-of-contact claim.",
+          "note": "Q:272 has 作巧反拙 (cleverness backfires); no breadth-of-contact claim. Q&A: 機深謀遠.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TL-09",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:157",
             "jsonKey": "stars[8].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:100 (pre-c687009 location)",
           "legacyText": "tài nghệ đa đoan",
           "classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:281"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:281",
+            "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt:5"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [
             "adverse configuration (polarity differs)"
           ],
-          "note": "百藝防身度歲 occurs in the adverse verse (擎羊, 陀殺, 武破廉 + 殺劫). Missing: 四墓 favourable (Q:280, Q:282), 火星 貴 (Q:274, Q:278), 陷地 adverse.",
+          "note": "百藝防身度歲 occurs in the adverse verse (擎羊, 陀殺, 武破廉 + 殺劫). Missing: 四墓 favourable (Q:280, Q:282), 火星 貴 (Q:274, Q:278), 陷地 adverse. Q&A: 會廉武巧藝.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         }
       ],
       "counts": {
-        "SOURCE_SUPPORTED": 6,
+        "SOURCE_SUPPORTED": 5,
         "SOURCE_SUPPORTED_WITH_CONDITIONS": 1,
         "SCHOOL_SPECIFIC": 0,
         "LEGACY_UNATTRIBUTED": 0,
         "CONTRADICTED": 0,
-        "INSUFFICIENT_EVIDENCE": 2,
+        "INSUFFICIENT_EVIDENCE": 3,
         "HUMAN_REVIEW_REQUIRED": 0
       },
       "fallback": [
@@ -4900,58 +5443,69 @@
       "statements": [
         {
           "statementId": "CM-01",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:167",
             "jsonKey": "stars[9].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:106 (pre-c687009 location)",
           "legacyText": "Cự Môn thuộc Thủy",
           "classification": "SOURCE_SUPPORTED",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:76",
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:292"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:292",
+            "docs/knowledge/research/knowledge-first-batch-11/qa-cu_mon-excerpt.txt:3"
           ],
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "",
+          "note": "The Q&A has 屬水、金 (cf. DG-01).",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "CM-02",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": true,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:167",
             "jsonKey": "stars[9].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:106 (pre-c687009 location)",
           "legacyText": "chủ về ngôn ngữ",
-          "classification": "INSUFFICIENT_EVIDENCE",
+          "classification": "SOURCE_SUPPORTED",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:76",
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:302"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:302",
+            "docs/knowledge/research/knowledge-first-batch-11/qa-cu_mon-excerpt.txt:3"
           ],
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "Q has 主是非; mouth appears only as 唇齒有傷 (Q:302).",
+          "note": "Q has 主是非; mouth appears only as 唇齒有傷 (Q:302). Phase 2: 在身命一生招口舌之非 attests speech as the domain (as disputes).",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "CM-03",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:167",
             "jsonKey": "stars[9].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:106 (pre-c687009 location)",
           "legacyText": "thị phi",
@@ -4969,12 +5523,15 @@
         },
         {
           "statementId": "CM-04",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:167",
             "jsonKey": "stars[9].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:106 (pre-c687009 location)",
           "legacyText": "sự khó hiểu, ám muội",
@@ -4992,34 +5549,41 @@
         },
         {
           "statementId": "CM-05",
+          "phase1Classification": "HUMAN_REVIEW_REQUIRED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:167",
             "jsonKey": "stars[9].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:106 (pre-c687009 location)",
           "legacyText": "nhưng cũng là sao trí tuệ, phân tích nhạy bén",
           "classification": "HUMAN_REVIEW_REQUIRED",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:292"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:292",
+            "docs/knowledge/research/knowledge-first-batch-11/qa-cu_mon-excerpt.txt:5"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "The only intellect remark is 多學少精 (broad learning, little mastery). Whether that contradicts the statement needs a domain judgement (HW31-C-03).",
+          "note": "The only intellect remark is 多學少精 (broad learning, little mastery). Whether that contradicts the statement needs a domain judgement (HW31-C-03). The Q&A adds 疑是多非，進退兩難.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "CM-06",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:169",
             "jsonKey": "stars[9].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:108 (pre-c687009 location)",
           "legacyText": "Cự Môn là Ám Tinh",
@@ -5037,19 +5601,23 @@
         },
         {
           "statementId": "CM-07",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:169",
             "jsonKey": "stars[9].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:108 (pre-c687009 location)",
           "legacyText": "chủ thị phi miệng tiếng",
           "classification": "SOURCE_SUPPORTED",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:292",
-            "docs/knowledge/research/knowledge-first-batch-35/knowledge-records.json:1620 (KRB35-MENH-CU-MON)"
+            "docs/knowledge/research/knowledge-first-batch-35/knowledge-records.json:1620 (KRB35-MENH-CU-MON)",
+            "docs/knowledge/research/knowledge-first-batch-11/qa-cu_mon-excerpt.txt:3"
           ],
           "contentKind": "LIFE_OUTCOME",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -5060,12 +5628,15 @@
         },
         {
           "statementId": "CM-08",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:169",
             "jsonKey": "stars[9].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:108 (pre-c687009 location)",
           "legacyText": "nhưng lại có tài ăn nói, biện luận sắc sảo",
@@ -5082,18 +5653,22 @@
         },
         {
           "statementId": "CM-09",
+          "phase1Classification": "HUMAN_REVIEW_REQUIRED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:169",
             "jsonKey": "stars[9].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:108 (pre-c687009 location)",
           "legacyText": "trí tuệ sâu sắc",
           "classification": "HUMAN_REVIEW_REQUIRED",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:292"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:292",
+            "docs/knowledge/research/knowledge-first-batch-11/qa-cu_mon-excerpt.txt:5"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -5104,12 +5679,12 @@
         }
       ],
       "counts": {
-        "SOURCE_SUPPORTED": 5,
+        "SOURCE_SUPPORTED": 6,
         "SOURCE_SUPPORTED_WITH_CONDITIONS": 0,
         "SCHOOL_SPECIFIC": 0,
         "LEGACY_UNATTRIBUTED": 1,
         "CONTRADICTED": 0,
-        "INSUFFICIENT_EVIDENCE": 1,
+        "INSUFFICIENT_EVIDENCE": 0,
         "HUMAN_REVIEW_REQUIRED": 2
       },
       "fallback": [
@@ -5281,12 +5856,15 @@
       "statements": [
         {
           "statementId": "TT-01",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:179",
             "jsonKey": "stars[10].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:114 (pre-c687009 location)",
           "legacyText": "Thiên Tướng thuộc Thủy",
@@ -5304,12 +5882,15 @@
         },
         {
           "statementId": "TT-02",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:179",
             "jsonKey": "stars[10].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:114 (pre-c687009 location)",
           "legacyText": "chủ về chức vị",
@@ -5327,12 +5908,15 @@
         },
         {
           "statementId": "TT-03",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:179",
             "jsonKey": "stars[10].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:114 (pre-c687009 location)",
           "legacyText": "áo gấm",
@@ -5349,12 +5933,15 @@
         },
         {
           "statementId": "TT-04",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:179",
             "jsonKey": "stars[10].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:114 (pre-c687009 location)",
           "legacyText": "sự trung hậu",
@@ -5371,56 +5958,67 @@
         },
         {
           "statementId": "TT-05",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": true,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:179",
             "jsonKey": "stars[10].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:114 (pre-c687009 location)",
           "legacyText": "Thích giúp đỡ người khác",
-          "classification": "LEGACY_UNATTRIBUTED",
+          "classification": "INSUFFICIENT_EVIDENCE",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:312"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:312",
+            "docs/knowledge/research/knowledge-first-batch-12/qa-thien_tuong-excerpt.txt:3"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "",
+          "note": "Phase 2: 見人難，有惻隱之心 is compassion, not explicitly helping.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TT-06",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": true,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:179",
             "jsonKey": "stars[10].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:114 (pre-c687009 location)",
           "legacyText": "có phẩm chất của một người phụ tá đắc lực",
-          "classification": "INSUFFICIENT_EVIDENCE",
+          "classification": "SOURCE_SUPPORTED",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:321"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:321",
+            "docs/knowledge/research/knowledge-first-batch-12/qa-thien_tuong-excerpt.txt:3"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "The verse speaks of 居元宰 (chief minister), not an assistant.",
+          "note": "The verse speaks of 居元宰 (chief minister), not an assistant. Phase 2: 佐帝之位.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TT-07",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:181",
             "jsonKey": "stars[10].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:116 (pre-c687009 location)",
           "legacyText": "Thiên Tướng là Ấn Tinh",
@@ -5438,42 +6036,51 @@
         },
         {
           "statementId": "TT-08",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": true,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:181",
             "jsonKey": "stars[10].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:116 (pre-c687009 location)",
           "legacyText": "Tính tình nhân từ, trắc ẩn, hào hiệp, thích làm việc thiện",
-          "classification": "LEGACY_UNATTRIBUTED",
+          "classification": "SOURCE_SUPPORTED",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:312",
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:322",
-            "docs/knowledge/research/knowledge-first-batch-35/knowledge-records.json:1840 (KRB35-MENH-THIEN-TUONG)"
+            "docs/knowledge/research/knowledge-first-batch-35/knowledge-records.json:1840 (KRB35-MENH-THIEN-TUONG)",
+            "docs/knowledge/research/knowledge-first-batch-12/qa-thien_tuong-excerpt.txt:3",
+            "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json:1179 (menh:thien_tuong)"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "Q:322 has 多克己.",
+          "note": "Q:322 has 多克己. Phase 2: 為福善; 見人難，有惻隱之心；見人惡，抱不平之氣.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TT-09",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:181",
             "jsonKey": "stars[10].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:116 (pre-c687009 location)",
           "legacyText": "ăn mặc chải chuốt",
           "classification": "INSUFFICIENT_EVIDENCE",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:312"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:312",
+            "docs/knowledge/research/knowledge-first-batch-12/qa-thien_tuong-excerpt.txt:5"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -5484,10 +6091,10 @@
         }
       ],
       "counts": {
-        "SOURCE_SUPPORTED": 5,
+        "SOURCE_SUPPORTED": 7,
         "SOURCE_SUPPORTED_WITH_CONDITIONS": 0,
         "SCHOOL_SPECIFIC": 0,
-        "LEGACY_UNATTRIBUTED": 2,
+        "LEGACY_UNATTRIBUTED": 0,
         "CONTRADICTED": 0,
         "INSUFFICIENT_EVIDENCE": 2,
         "HUMAN_REVIEW_REQUIRED": 0
@@ -5661,12 +6268,15 @@
       "statements": [
         {
           "statementId": "TG-01",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:191",
             "jsonKey": "stars[11].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:122 (pre-c687009 location)",
           "legacyText": "Thiên Lương thuộc Thổ",
@@ -5684,12 +6294,15 @@
         },
         {
           "statementId": "TG-02",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:191",
             "jsonKey": "stars[11].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:122 (pre-c687009 location)",
           "legacyText": "chủ về sự thọ",
@@ -5707,12 +6320,15 @@
         },
         {
           "statementId": "TG-03",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:191",
             "jsonKey": "stars[11].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:122 (pre-c687009 location)",
           "legacyText": "sự bảo bọc",
@@ -5730,12 +6346,15 @@
         },
         {
           "statementId": "TG-04",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:191",
             "jsonKey": "stars[11].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:122 (pre-c687009 location)",
           "legacyText": "giải tai ách",
@@ -5753,12 +6372,15 @@
         },
         {
           "statementId": "TG-05",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:191",
             "jsonKey": "stars[11].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": false
           },
           "originalStore": "backend/src/scripts/migrate.js:122 (pre-c687009 location)",
           "legacyText": "Có duyên với tôn giáo",
@@ -5779,12 +6401,15 @@
         },
         {
           "statementId": "TG-06",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:191",
             "jsonKey": "stars[11].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:122 (pre-c687009 location)",
           "legacyText": "y lý",
@@ -5802,12 +6427,15 @@
         },
         {
           "statementId": "TG-07",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:191",
             "jsonKey": "stars[11].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:122 (pre-c687009 location)",
           "legacyText": "sư phạm",
@@ -5824,12 +6452,15 @@
         },
         {
           "statementId": "TG-08",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:193",
             "jsonKey": "stars[11].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:124 (pre-c687009 location)",
           "legacyText": "Thiên Lương là Ấm Tinh",
@@ -5846,12 +6477,15 @@
         },
         {
           "statementId": "TG-09",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:193",
             "jsonKey": "stars[11].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:124 (pre-c687009 location)",
           "legacyText": "Thanh Tinh",
@@ -5868,12 +6502,15 @@
         },
         {
           "statementId": "TG-10",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:193",
             "jsonKey": "stars[11].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:124 (pre-c687009 location)",
           "legacyText": "tính tình hiền lành, từ bi, hay bao bọc người khác",
@@ -5892,12 +6529,15 @@
         },
         {
           "statementId": "TG-11",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:193",
             "jsonKey": "stars[11].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:124 (pre-c687009 location)",
           "legacyText": "phong thái người lớn tuổi",
@@ -6097,35 +6737,42 @@
       "statements": [
         {
           "statementId": "TS-01",
+          "phase1Classification": "HUMAN_REVIEW_REQUIRED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:203",
             "jsonKey": "stars[12].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:130 (pre-c687009 location)",
           "legacyText": "Thất Sát thuộc Kim",
           "classification": "HUMAN_REVIEW_REQUIRED",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:79",
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:349"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:349",
+            "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt:3"
           ],
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "Q gives 火金; reducing it to Kim may be a later convention. Needs a profile decision (HW31-C-04).",
+          "note": "Q gives 火金; reducing it to Kim may be a later convention. Needs a profile decision (HW31-C-04). The Q&A also has 屬火、金 and 其威作金之靈.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TS-02",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:203",
             "jsonKey": "stars[12].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:130 (pre-c687009 location)",
           "legacyText": "chủ về uy quyền",
@@ -6145,12 +6792,15 @@
         },
         {
           "statementId": "TS-03",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:203",
             "jsonKey": "stars[12].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:130 (pre-c687009 location)",
           "legacyText": "sát phạt",
@@ -6167,40 +6817,48 @@
         },
         {
           "statementId": "TS-04",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": true,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:203",
             "jsonKey": "stars[12].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:130 (pre-c687009 location)",
           "legacyText": "sự thành bại bất ngờ",
-          "classification": "LEGACY_UNATTRIBUTED",
+          "classification": "INSUFFICIENT_EVIDENCE",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:349"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:349",
+            "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt:3"
           ],
           "contentKind": "LIFE_OUTCOME",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "",
+          "note": "Phase 2 (rule R4): 實成敗之孤辰 attests 成敗; \"bất ngờ\" is unattested.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TS-05",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:203",
             "jsonKey": "stars[12].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:130 (pre-c687009 location)",
           "legacyText": "Cương trường, dũng mãnh",
           "classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
           "locators": [
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:357"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:357",
+            "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt:3"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -6213,12 +6871,15 @@
         },
         {
           "statementId": "TS-06",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:203",
             "jsonKey": "stars[12].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:130 (pre-c687009 location)",
           "legacyText": "nhưng gặp nhiều chông gai",
@@ -6238,12 +6899,15 @@
         },
         {
           "statementId": "TS-07",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:205",
             "jsonKey": "stars[12].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:132 (pre-c687009 location)",
           "legacyText": "Thất Sát là Tướng Tinh",
@@ -6260,12 +6924,15 @@
         },
         {
           "statementId": "TS-08",
+          "phase1Classification": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:205",
             "jsonKey": "stars[12].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:132 (pre-c687009 location)",
           "legacyText": "chủ uy quyền",
@@ -6285,12 +6952,15 @@
         },
         {
           "statementId": "TS-09",
+          "phase1Classification": "HUMAN_REVIEW_REQUIRED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:205",
             "jsonKey": "stars[12].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:132 (pre-c687009 location)",
           "legacyText": "Tính cách mạnh mẽ, cương quyết",
@@ -6298,23 +6968,28 @@
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:349",
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:361",
-            "docs/knowledge/research/knowledge-first-batch-35/knowledge-records.json:2060 (KRB35-MENH-THAT-SAT)"
+            "docs/knowledge/research/knowledge-first-batch-35/knowledge-records.json:2060 (KRB35-MENH-THAT-SAT)",
+            "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt:5",
+            "docs/knowledge/research/knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json:1314 (menh:that_sat)"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "Prose says 作事進退沈吟 (hesitant); the 女命 verse says 作事果斷. Internal tension needs review (HW31-C-05).",
+          "note": "Prose says 作事進退沈吟 (hesitant); the 女命 verse says 作事果斷. Internal tension needs review (HW31-C-05). The Q&A 守身命作事進退，喜怒不常 sides with the prose against the female verse.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         },
         {
           "statementId": "TS-10",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:205",
             "jsonKey": "stars[12].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:132 (pre-c687009 location)",
           "legacyText": "có gan làm giàu, thích xông pha, không sợ hiểm nguy",
@@ -6334,9 +7009,9 @@
         "SOURCE_SUPPORTED": 2,
         "SOURCE_SUPPORTED_WITH_CONDITIONS": 4,
         "SCHOOL_SPECIFIC": 0,
-        "LEGACY_UNATTRIBUTED": 2,
+        "LEGACY_UNATTRIBUTED": 1,
         "CONTRADICTED": 0,
-        "INSUFFICIENT_EVIDENCE": 0,
+        "INSUFFICIENT_EVIDENCE": 1,
         "HUMAN_REVIEW_REQUIRED": 2
       },
       "fallback": [
@@ -6502,12 +7177,15 @@
       "statements": [
         {
           "statementId": "PQ-01",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:215",
             "jsonKey": "stars[13].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:138 (pre-c687009 location)",
           "legacyText": "Phá Quân thuộc Thủy",
@@ -6525,12 +7203,15 @@
         },
         {
           "statementId": "PQ-02",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:215",
             "jsonKey": "stars[13].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:138 (pre-c687009 location)",
           "legacyText": "chủ về sự tiên phong",
@@ -6547,12 +7228,15 @@
         },
         {
           "statementId": "PQ-03",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:215",
             "jsonKey": "stars[13].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:138 (pre-c687009 location)",
           "legacyText": "hao tán",
@@ -6570,19 +7254,23 @@
         },
         {
           "statementId": "PQ-04",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:215",
             "jsonKey": "stars[13].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:138 (pre-c687009 location)",
           "legacyText": "phu thê",
           "classification": "SOURCE_SUPPORTED",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:80",
-            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:367"
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:367",
+            "docs/knowledge/research/knowledge-first-batch-12/qa-pha_quan-excerpt.txt:3"
           ],
           "contentKind": "STAR_SYMBOLISM",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
@@ -6593,12 +7281,15 @@
         },
         {
           "statementId": "PQ-05",
+          "phase1Classification": "LEGACY_UNATTRIBUTED",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:215",
             "jsonKey": "stars[13].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:138 (pre-c687009 location)",
           "legacyText": "Dám nghĩ dám làm",
@@ -6615,12 +7306,15 @@
         },
         {
           "statementId": "PQ-06",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "basic_meaning",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:215",
             "jsonKey": "stars[13].basicMeaning",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:138 (pre-c687009 location)",
           "legacyText": "thích sự đổi mới, mang tính cách mạng",
@@ -6637,12 +7331,15 @@
         },
         {
           "statementId": "PQ-07",
+          "phase1Classification": "SOURCE_SUPPORTED",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:217",
             "jsonKey": "stars[13].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:140 (pre-c687009 location)",
           "legacyText": "Phá Quân là Hao Tinh",
@@ -6660,12 +7357,15 @@
         },
         {
           "statementId": "PQ-08",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:217",
             "jsonKey": "stars[13].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:140 (pre-c687009 location)",
           "legacyText": "chủ về sự phá cũ lập mới, phá hoại để xây dựng",
@@ -6682,24 +7382,28 @@
         },
         {
           "statementId": "PQ-09",
+          "phase1Classification": "INSUFFICIENT_EVIDENCE",
+          "changedInPhase2": false,
           "field": "palace_meanings.Mệnh",
           "storeStatus": "PRESENT",
           "currentLocation": {
             "path": "backend/src/data/meanings/legacy-stars.v1.json:217",
             "jsonKey": "stars[13].palaceMeanings.menh",
-            "textUnchanged": true
+            "textUnchanged": true,
+            "literalSubstring": true
           },
           "originalStore": "backend/src/scripts/migrate.js:140 (pre-c687009 location)",
           "legacyText": "Tính tình xốc nổi, liều lĩnh, ưa mạo hiểm",
           "classification": "INSUFFICIENT_EVIDENCE",
           "locators": [
             "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:367",
-            "docs/knowledge/research/knowledge-first-batch-35/knowledge-records.json:2280 (KRB35-MENH-PHA-QUAN)"
+            "docs/knowledge/research/knowledge-first-batch-35/knowledge-records.json:2280 (KRB35-MENH-PHA-QUAN)",
+            "docs/knowledge/research/knowledge-first-batch-12/qa-pha_quan-excerpt.txt:3"
           ],
           "contentKind": "TRAIT_DESCRIPTION",
           "evidenceLayer": "exact retained digital transmission (iztro Juan2 pin 2f00e2ab; Qing family; edition unauthenticated) + researcher inference for the mapping",
           "missingConditions": [],
-          "note": "Attested: 性剛寡合，好爭強. Missing: 子午入廟 favourable; 不喜在身宮; 天梁天府能製其惡.",
+          "note": "Attested: 性剛寡合，好爭強. Missing: 子午入廟 favourable; 不喜在身宮; 天梁天府能製其惡. Q&A: 主人暴兇狡詐…與人寡合.",
           "apiExposure": "SERVED_BY_API",
           "releaseGate": "WITHHELD (no claim, review decision or release permission covers this text)"
         }
@@ -6873,34 +7577,37 @@
     }
   ],
   "totals": {
-    "statements": 176,
+    "statements": 178,
     "byClassification": {
-      "SOURCE_SUPPORTED": 60,
-      "SOURCE_SUPPORTED_WITH_CONDITIONS": 42,
+      "SOURCE_SUPPORTED": 69,
+      "SOURCE_SUPPORTED_WITH_CONDITIONS": 41,
       "SCHOOL_SPECIFIC": 2,
-      "LEGACY_UNATTRIBUTED": 36,
-      "CONTRADICTED": 4,
+      "LEGACY_UNATTRIBUTED": 31,
+      "CONTRADICTED": 0,
+      "INSUFFICIENT_EVIDENCE": 28,
+      "HUMAN_REVIEW_REQUIRED": 7
+    },
+    "servedByApiOnly": {
+      "SOURCE_SUPPORTED": 69,
+      "SOURCE_SUPPORTED_WITH_CONDITIONS": 40,
+      "SCHOOL_SPECIFIC": 0,
+      "LEGACY_UNATTRIBUTED": 31,
+      "CONTRADICTED": 0,
       "INSUFFICIENT_EVIDENCE": 27,
       "HUMAN_REVIEW_REQUIRED": 5
     },
-    "servedByApiOnly": {
-      "SOURCE_SUPPORTED": 60,
-      "SOURCE_SUPPORTED_WITH_CONDITIONS": 41,
-      "SCHOOL_SPECIFIC": 0,
-      "LEGACY_UNATTRIBUTED": 36,
-      "CONTRADICTED": 2,
-      "INSUFFICIENT_EVIDENCE": 27,
-      "HUMAN_REVIEW_REQUIRED": 4
-    },
     "byContentKind": {
-      "STAR_SYMBOLISM": 63,
+      "STAR_SYMBOLISM": 64,
       "LIFE_OUTCOME": 26,
-      "TRAIT_DESCRIPTION": 59,
+      "TRAIT_DESCRIPTION": 60,
       "RELATIVE_DESCRIPTION": 12,
       "CAREER_MAPPING": 11,
       "BRIGHTNESS_RULE": 5
     },
     "historicalRemovedStatements": 16,
+    "rulesStatementsNotServed": 6,
+    "changedInPhase2": 23,
+    "addedInPhase2": 2,
     "historicalByClassification": {
       "SOURCE_SUPPORTED": 0,
       "SOURCE_SUPPORTED_WITH_CONDITIONS": 7,
