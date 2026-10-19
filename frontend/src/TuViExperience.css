@@ -1,18 +1,78 @@
-/* Birth-input and result flow only; shared landing and numerology stay independent. */
-.tuvi-birth-form input, .tuvi-birth-form select { min-height: 46px; }
-.tuvi-birth-form .birth-validation { padding: 14px; border: 1px solid #9b3b36; border-radius: 8px; background: #fff3f0; color: #752822; font-size: 14px; line-height: 1.6; }
-.tuvi-birth-form [aria-invalid="true"] { border-color: #9b3b36; }
-.tuvi-birth-form :focus-visible, .tuvi-flow-nav a:focus-visible, .birth-edit summary:focus-visible, .tuvi-result-title:focus { outline: 3px solid #3a6554; outline-offset: 4px; }
-.tuvi-flow-nav { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 24px; }
-.tuvi-flow-nav a { min-height: 44px; display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 9px 18px; text-decoration: none; color: var(--ink); font-size: 14px; }
-.tuvi-results-layout #chart-results, .tuvi-results-layout #birth-details { scroll-margin-top: 24px; }
-.tuvi-results-layout .birth-edit { border: 1px solid var(--line); border-radius: 12px; background: var(--surface, #fff); }
-.tuvi-results-layout .birth-edit summary { padding: 20px; cursor: pointer; font-size: 13px; line-height: 1.6; }
-.tuvi-results-layout .birth-edit summary strong { display: block; font-size: 16px; margin-top: 8px; font-weight: 500; }
-.tuvi-results-layout .birth-edit-action { display: block; text-decoration: underline; text-underline-offset: 4px; margin-top: 14px; font-weight: 600; }
-.tuvi-results-layout .birth-edit[open] summary { border-bottom: 1px solid var(--line); }
-.tuvi-results-layout .birth-edit .form-container { border: 0; box-shadow: none; }
-.tuvi-results-layout .tuvi-result-title { font: 24px Georgia, serif; color: var(--ink); margin: 0 0 18px; }
-@media (max-width: 600px) { .tuvi-results-layout { gap: 18px; }.tuvi-results-layout .birth-edit summary { padding: 16px; }.tuvi-flow-nav { margin-bottom: 18px; gap: 8px; }.tuvi-flow-nav a { flex: 1; justify-content: center; } }
-@media print { .tuvi-flow-nav, .tuvi-result-title { display: none !important; } }
-.tuvi-birth-form .section-kicker, .results-heading .section-kicker { color: #546850; }
+/* Tử Vi results route: heading, birth-input summary, result states and chart frame.
+   Chart internals live in components/Chart.css; analysis panels in their own files. */
+
+/* Heading */
+.results-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-4) var(--space-5); margin-bottom: var(--space-5); }
+.results-heading h1 { font-family: var(--font-serif); font-size: var(--text-h1); font-weight: 500; letter-spacing: -.015em; margin: var(--space-2) 0 var(--space-2); }
+.results-heading p { max-width: 52ch; color: var(--muted); }
+.results-heading .text-link { flex-shrink: 0; }
+
+.tuvi-flow-nav { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-5); }
+.tuvi-flow-nav a { display: inline-flex; align-items: center; min-height: var(--target-min); padding: 0 var(--space-4); border: var(--border); border-radius: var(--radius-pill); background: var(--surface); text-decoration: none; font-size: var(--text-meta); font-weight: 500; color: var(--ink-soft); }
+.tuvi-flow-nav a:hover { border-color: var(--accent); color: var(--accent-strong); }
+
+/* Layout: form beside the empty/loading state; summary bar above a ready chart. */
+.tuvi-results-layout { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.tuvi-results-layout.has-chart { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.tuvi-results-layout #chart-results, .tuvi-results-layout #birth-details { scroll-margin-top: var(--space-5); }
+.input-column, .result-column { min-width: 0; }
+
+/* Birth-input form specifics */
+.tuvi-birth-form .birth-validation { padding: var(--space-3) var(--space-4); border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent); border-left-width: 4px; border-radius: var(--radius-sm); background: var(--danger-soft); color: #6f2117; font-size: var(--text-small); line-height: 1.55; }
+.tuvi-birth-form [aria-invalid="true"] { border-color: var(--danger); }
+
+/* Ready-chart birth summary (details/summary) */
+.birth-edit { border: var(--border); border-radius: var(--radius-md); background: var(--surface); }
+.birth-edit summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-2) var(--space-4); min-height: 64px; padding: var(--space-3) var(--space-5); cursor: pointer; list-style: none; }
+.birth-edit summary::-webkit-details-marker { display: none; }
+.birth-edit summary > span:first-child { font-size: var(--text-micro); font-weight: 600; letter-spacing: var(--tracking-kicker); text-transform: uppercase; color: var(--accent); }
+.birth-edit summary strong { font-size: var(--text-body); font-weight: 600; font-variant-numeric: tabular-nums; }
+.birth-edit-action { font-size: var(--text-meta); font-weight: 600; color: var(--accent-strong); text-decoration: underline; text-underline-offset: .3em; }
+.birth-edit-action::after { content: ' ▾'; text-decoration: none; display: inline-block; margin-left: .25em; transition: transform .15s ease; }
+.birth-edit[open] .birth-edit-action::after { transform: rotate(180deg); }
+.birth-edit[open] summary { border-bottom: var(--border); }
+.birth-edit .form-container { border: 0; border-radius: 0 0 var(--radius-md) var(--radius-md); box-shadow: none; }
+@media (min-width: 900px) {
+  .birth-edit .tuviform { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; gap: var(--space-4) var(--space-5); }
+  .birth-edit .tuviform > .birth-validation, .birth-edit .field-hint, .birth-edit .privacy-note { grid-column: 1 / -1; }
+  .birth-edit .field-hint { margin-top: 0; }
+  .birth-edit .tuviform .primary-button { grid-column: 3; }
+  .birth-edit .privacy-note { text-align: right; }
+}
+
+/* Result states */
+.tuvi-result-title { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-3); font-size: var(--text-meta); font-weight: 600; color: var(--accent-strong); }
+.tuvi-result-title::before { content: ''; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); }
+.tuvi-result-title:focus { outline: none; }
+.tuvi-result-title:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 2px; }
+
+/* Chart frame: actions, horizontal scroll container */
+.chart-view { display: flex; flex-direction: column; gap: var(--space-3); }
+.chart-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.chart-actions .secondary-button { border-radius: var(--radius-pill); }
+.chart-actions p { flex: 1 1 18rem; font-size: var(--text-label); color: var(--muted); }
+.chart-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: var(--space-2); }
+.chart-scroll:focus-visible { outline-offset: 2px; border-radius: var(--radius-sm); }
+
+@media (max-width: 1024px) {
+  .tuvi-results-layout { grid-template-columns: minmax(0, 1fr); }
+}
+/* Tablet/phone: let the traditional board use the full viewport width (it scrolls
+   horizontally below ~750px) instead of losing the page gutter on both sides. */
+@media (max-width: 820px) {
+  .chart-scroll { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--space-2); scroll-padding-inline: var(--space-2); }
+}
+@media (max-width: 600px) {
+  .results-heading { flex-direction: column; align-items: flex-start; }
+  .tuvi-flow-nav { margin-bottom: var(--space-4); }
+  .tuvi-flow-nav a { flex: 1; justify-content: center; }
+  .birth-edit summary { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); padding: var(--space-3) var(--space-4); }
+  .chart-actions .secondary-button { flex: 1; }
+}
+
+@media print {
+  .results-heading, .tuvi-flow-nav, .input-column, .tuvi-result-title, .chart-actions, .cach-cuc-panel, .evidence-panel, .tuvi-results-layout .form-container { display: none !important; }
+  .tuvi-results-layout { display: block; }
+  .chart-view { display: block; }
+  .chart-scroll { overflow: visible; padding: 0; margin-inline: 0; }
+}

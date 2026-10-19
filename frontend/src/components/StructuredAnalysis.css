@@ -1,15 +1,45 @@
-.evidence-panel .evidence-header p { max-width: 74ch; font-size: 14px; line-height: 1.7; }
-.evidence-panel .evidence-body { line-height: 1.65; }
-.evidence-panel .evidence-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr)); gap: 10px; }
-.evidence-panel .evidence-pick { min-height: 54px; padding: 12px 14px; border-radius: 10px; text-align: left; font: inherit; line-height: 1.5; overflow-wrap: anywhere; }
-.evidence-panel .evidence-selection-hint { color: var(--muted, #58655d); }
-.evidence-panel .evidence-detail { margin-top: 20px; padding: 20px; border: 1px solid var(--line, #d9dfd5); border-radius: 14px; overflow-wrap: anywhere; }
-.evidence-panel .evidence-technical { margin: 16px 0; padding: 12px 14px; border: 1px solid var(--line, #d9dfd5); border-radius: 10px; background: var(--surface, #faf9f5); }
-.evidence-panel .evidence-technical > summary { min-height: 24px; padding: 8px 0; cursor: pointer; font-weight: 650; color: var(--ink, #213b32); }
-.evidence-panel .evidence-technical h4 { margin-bottom: 6px; }
-.evidence-panel .evidence-time-tools { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line, #d9dfd5); }
-.evidence-panel .evidence-tools-intro { max-width: 72ch; }
-.evidence-panel .evidence-pick:focus-visible, .evidence-panel summary:focus-visible, .evidence-panel button:focus-visible, .evidence-panel select:focus-visible, .evidence-panel input:focus-visible { outline: 3px solid var(--accent, #265542); outline-offset: 3px; }
-.evidence-panel .evidence-note select { min-height: 44px; max-width: 100%; margin: 8px; font: inherit; }
-.evidence-panel .modern-minor-controls select { min-width: 0; text-overflow: ellipsis; }
-@media (max-width: 520px) { .evidence-panel .evidence-detail { padding: 14px; } .evidence-panel .evidence-technical { padding: 10px; } }
+/* Evidence status and time-placement tools. Shell comes from the shared .panel primitive. */
+.evidence-body { padding: var(--space-5) var(--space-6) var(--space-6); font-size: var(--text-small); line-height: 1.65; }
+.evidence-body > h3, .evidence-time-tools > h3 { margin-bottom: var(--space-1); font-family: var(--font-serif); font-weight: 500; }
+.evidence-body p + p { margin-top: var(--space-2); }
+.evidence-body ul { margin: var(--space-2) 0; padding-left: var(--space-5); }
+.evidence-body li + li { margin-top: var(--space-1); }
+.evidence-body a { color: var(--accent-strong); overflow-wrap: anywhere; }
+.evidence-selection-hint { margin-bottom: var(--space-3); color: var(--muted); }
+
+.evidence-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: var(--space-2); margin-top: var(--space-3); }
+.evidence-pick { min-height: 52px; padding: var(--space-2) var(--space-3); border: var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font-size: var(--text-meta); line-height: 1.45; text-align: left; overflow-wrap: anywhere; cursor: pointer; transition: border-color .15s ease, background-color .15s ease; }
+.evidence-pick:hover { border-color: var(--accent); background: var(--hover); }
+.evidence-pick.is-selected { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+
+.evidence-detail { margin-top: var(--space-5); padding: var(--space-5); border: var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius-sm); background: var(--surface-sunken); overflow-wrap: anywhere; }
+.evidence-detail h3 { margin-bottom: var(--space-1); font-family: var(--font-serif); font-weight: 500; }
+.evidence-detail h4 { margin: var(--space-4) 0 var(--space-1); }
+
+.evidence-technical { margin: var(--space-4) 0; padding: 0 var(--space-4); border: var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+.evidence-technical > summary { display: flex; align-items: center; min-height: var(--target-min); cursor: pointer; font-weight: 600; color: var(--accent-strong); }
+.evidence-technical[open] { padding-bottom: var(--space-4); }
+.evidence-technical h4 { margin: var(--space-3) 0 var(--space-1); }
+
+.evidence-note { display: block; margin-top: var(--space-4); color: var(--ink-soft); }
+.evidence-note select { min-height: var(--target-min); max-width: 100%; margin-left: var(--space-2); padding: 0 var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); }
+
+.evidence-time-tools { margin-top: var(--space-6); padding-top: var(--space-5); border-top: var(--border); }
+.evidence-tools-intro { max-width: var(--reading-max); color: var(--muted); }
+
+/* Explicit-age placement tools (Tiểu hạn / Đại hạn profiles) */
+.modern-minor-panel { margin-top: var(--space-5); padding: var(--space-5); border: var(--border); border-radius: var(--radius-md); background: var(--surface-sunken); }
+.modern-minor-panel h3 { font-size: var(--text-body); }
+.modern-minor-controls { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3); margin: var(--space-4) 0; }
+.modern-minor-controls label { display: grid; gap: var(--space-1); flex: 1 1 200px; min-width: 0; font-size: var(--text-meta); font-weight: 600; color: var(--ink-soft); }
+.modern-minor-controls input, .modern-minor-controls select { width: 100%; min-height: var(--target-min); max-width: 100%; padding: 0 var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font-weight: 400; text-overflow: ellipsis; }
+.modern-minor-controls button { min-height: var(--target-min); padding: 0 var(--space-4); border: 0; border-radius: var(--radius-sm); background: var(--accent); color: var(--on-accent); font-weight: 600; cursor: pointer; }
+.modern-minor-controls button:hover { background: var(--accent-strong); }
+.modern-minor-controls [aria-invalid="true"] { border-color: var(--danger); }
+
+@media (max-width: 600px) {
+  .evidence-body { padding: var(--space-4); }
+  .evidence-detail, .modern-minor-panel { padding: var(--space-4); }
+  .evidence-technical { padding: 0 var(--space-3); }
+  .modern-minor-controls label, .modern-minor-controls button { flex-basis: 100%; }
+}

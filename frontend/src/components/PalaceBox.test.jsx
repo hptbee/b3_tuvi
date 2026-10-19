@@ -58,11 +58,18 @@ it('uses readable element hues without removing any star or brightness text', ()
   const linear = value => { const channel = value / 255; return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4; };
   const luminance = ([red, green, blue]) => .2126 * linear(red) + .7152 * linear(green) + .0722 * linear(blue);
   const paper = luminance([255, 253, 248]);
-  const selected = luminance([228, 236, 219]);
+  const selected = luminance([231, 238, 228]); // --selected in index.css
   stars.forEach(name => {
     const channels = screen.getByRole('button', { name }).style.color.match(/\d+/g).map(Number);
     const ink = luminance(channels);
     expect((paper + .05) / (ink + .05)).toBeGreaterThanOrEqual(4.5);
     expect((selected + .05) / (ink + .05)).toBeGreaterThanOrEqual(4.5);
   });
+});
+
+it('typesets brightness markers separately while keeping each star name and marker text intact', () => {
+  render(<PalaceBox data={{ ...data, majorStars: ['Tử Vi (M)', 'Thiên Phủ'], goodStars: ['Văn Xương (Đ)'], badStars: ['Hóa Kỵ (H)'] }} position={1} />);
+  ['Tử Vi (M)', 'Thiên Phủ', 'Văn Xương (Đ)', 'Hóa Kỵ (H)'].forEach(name => expect(screen.getByRole('button', { name })).toHaveTextContent(name, { normalizeWhitespace: false }));
+  expect(screen.getByRole('button', { name: 'Tử Vi (M)' }).querySelector('.star-brightness')).toHaveTextContent('(M)');
+  expect(screen.getByRole('button', { name: 'Thiên Phủ' }).querySelector('.star-brightness')).toBeNull();
 });

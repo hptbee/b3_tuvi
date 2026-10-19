@@ -2,11 +2,13 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { API_BASE } from '../apiBase';
 import './CachCucPanel.css';
 
+// Presentation tones only; the type classification itself comes from the API.
 const TYPE_CONFIG = {
-  cat_cach:       { label: 'Cát Cách',       color: '#795710', bg: '#fffbeb', badge: '#ffd700', icon: '✦' },
-  dac_biet_cach:   { label: 'Đặc Biệt Cách', color: '#6a0080', bg: '#fdf4ff', badge: '#d48aff', icon: '◈' },
-  hung_bai_cach:   { label: 'Hung Bại Cách', color: '#674339', bg: '#fcf8f5', badge: '#eee0d8', icon: '◇' },
+  cat_cach:       { label: 'Cát Cách',       color: '#755512', bg: '#f8f1df', icon: '✦' },
+  dac_biet_cach:   { label: 'Đặc Biệt Cách', color: '#663b74', bg: '#f4ecf6', icon: '◈' },
+  hung_bai_cach:   { label: 'Hung Bại Cách', color: '#674339', bg: '#f7f0eb', icon: '◇' },
 };
+const toneStyle = cfg => ({ '--tone': cfg.color, '--tone-soft': cfg.bg });
 
 function validCombinations(data) {
   return Array.isArray(data?.combinations) && data.combinations.every(combo => (
@@ -118,8 +120,8 @@ export default function CachCucPanel({ chartData, userInfo }) {
   };
 
   return (
-    <div className="cach-cuc-panel">
-      <div className="cach-cuc-header">
+    <div className="panel cach-cuc-panel">
+      <div className="panel-header cach-cuc-header">
         <h2 className="cach-cuc-title" ref={heading} tabIndex={-1}>
           <span className="cach-cuc-title-icon" aria-hidden="true">☯</span>
           Cách cục
@@ -151,7 +153,7 @@ export default function CachCucPanel({ chartData, userInfo }) {
         <div className="cach-cuc-summary-bar">
           {Object.entries(grouped).map(([type, list]) =>
             list.length > 0 ? (
-              <span key={type} className="summary-badge" style={{ background: TYPE_CONFIG[type].badge }}>
+              <span key={type} className="summary-badge" style={toneStyle(TYPE_CONFIG[type])}>
                 {TYPE_CONFIG[type].icon} {TYPE_CONFIG[type].label}: <strong>{list.length}</strong>
               </span>
             ) : null
@@ -165,8 +167,8 @@ export default function CachCucPanel({ chartData, userInfo }) {
         if (list.length === 0) return null;
         const cfg = TYPE_CONFIG[type];
         return (
-          <div key={type} className="cach-cuc-group">
-            <h3 className="group-label" style={{ color: cfg.color }}>
+          <div key={type} className="cach-cuc-group" style={toneStyle(cfg)}>
+            <h3 className="group-label">
               {cfg.icon} {cfg.label} ({list.length})
             </h3>
             <div className="cach-cuc-grid">
@@ -177,11 +179,10 @@ export default function CachCucPanel({ chartData, userInfo }) {
                 <div
                   key={index}
                   className={`cach-cuc-card ${isExpanded ? 'expanded' : ''}`}
-                  style={{ background: cfg.bg, borderColor: cfg.color }}
                 >
                   <button type="button" className="card-top cach-cuc-toggle" aria-expanded={isExpanded} aria-controls={detailId} onClick={() => setExpanded(isExpanded ? null : { key: requestKey, id: detailId })}>
-                    <span className="card-icon" style={{ color: cfg.color }} aria-hidden="true">{cfg.icon}</span>
-                    <strong className="card-name" style={{ color: cfg.color }}>{combo.name}</strong>
+                    <span className="card-icon" aria-hidden="true">{cfg.icon}</span>
+                    <strong className="card-name">{combo.name}</strong>
                     <span className="card-arrow" aria-hidden="true">{isExpanded ? '▲' : '▼'}</span>
                   </button>
                   <p className="card-desc">{combo.description}</p>
@@ -201,12 +202,12 @@ export default function CachCucPanel({ chartData, userInfo }) {
                         <span>{combo.summary}</span>
                       </div>
                       {combo.disclaimer && (
-                        <p className="card-desc" style={{ fontSize: '12px', marginTop: '8px' }}>{combo.disclaimer}</p>
+                        <p className="card-desc card-disclaimer">{combo.disclaimer}</p>
                       )}
                       {combo.tags?.length > 0 && (
                         <div className="card-tags">
                           {combo.tags.filter(t => t !== combo.type).map((t, tagIndex) => (
-                            <span key={tagIndex} className="tag" style={{ borderColor: cfg.color, color: cfg.color }}>#{t}</span>
+                            <span key={tagIndex} className="tag">#{t}</span>
                           ))}
                         </div>
                       )}
