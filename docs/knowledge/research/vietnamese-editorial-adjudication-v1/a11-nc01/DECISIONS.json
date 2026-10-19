@@ -1,0 +1,315 @@
+{
+  "packet": "vietnamese-editorial-adjudication-v1",
+  "worker": "A11",
+  "file": "DECISIONS.json",
+  "scope": "NC-01 pilot (Tiểu hạn anchor and direction, 全書): NC01-SCOPE, NC01-AGE-CONV, NC01-WV-1, NC01-WV-2, NC-01.c7, HW3-C-06",
+  "humanGateUnchanged": true,
+  "pathBase": "docs/knowledge/research/ (unless a path starts with backend/ or docs/)",
+  "inherited": "human-review-preparation-v1/nc01-review/DOSSIER.json and DOSSIER.md (R8): governing lines, WV-1/WV-2, recorded gates, scope options S-A/S-B/S-C/S-X, OBS-1..5. Not redone; only new, reproducible evidence is added below.",
+  "recordedGates": {
+    "source": "citation-readiness-v1/source-review-readiness/READINESS.json, candidate NC-01 (line 5049), gates.*.recorded",
+    "vector": ["PARTLY", "PARTLY", "PARTLY", "PARTLY", "NOT_MET", "NOT_MET", "NOT_MET", "PARTLY", "NOT_MET", "NOT_MET"],
+    "tally": { "MET": 0, "PARTLY": 5, "NOT_MET": 5, "N_A": 0 },
+    "copiedUnchanged": true,
+    "note": "No gate is pre-marked N_A or changed by this packet. counts.mjs checks this vector against READINESS.json."
+  },
+  "measurement": {
+    "script": "counts.mjs (drift-guarded; throwaway scratch scripts produced the same numbers)",
+    "numbers": {
+      "governingLines": { "L82": { "codePoints": 21, "utf8Bytes": 61 }, "L84": { "codePoints": 33, "utf8Bytes": 97 }, "ageOrStepTokensFound": 0, "probeTokens": 17, "triadClauses": 4 },
+      "triads": { "branchesCovered": 12, "triads": 4, "adjacentPairsSharingTriad": 0, "distinctStartBranches": 4 },
+      "modernProfileAtAge1": { "combos": 24, "startBranchEqualsWs2": 24, "age2DirectionMaleUpFemaleDown": 24, "bindingOk": true },
+      "engineLayout": { "charts": 24, "distinctBirthYearBranches": 12, "phuMauAtMenhPlus1": 24, "classicalTieuHan": "blocked / BLOCKED_SOURCE" },
+      "yearBoundary": { "janToMarDays1900to2100": 18139, "daysCivilYearDiffersFromTet": 6963, "ofWhichTriadDiffers": 6963, "lichunVsTetDaysFromA9": 1486, "lichunVsTetTotalDaysFromA9": 73414 },
+      "sprint3bProbes": { "branchOnMenh": "valid", "bareTemporalOperator": "UNKNOWN_OPERATOR", "temporalOperatorWithFields": "INVALID_CONDITION", "unresolvedTemporal": "INVALID_CONDITION", "branchOnTemporalTarget": "INVALID_CONDITION" },
+      "cases": { "total": 26, "positive": 12, "negative": 6, "boundary": 8, "allLabelledAI_DESIGNED_NOT_C9": true }
+    }
+  },
+  "records": [
+    {
+      "id": "A11-01",
+      "topic": "NC-01 scope option",
+      "linkedBacklogIds": ["NC01-SCOPE"],
+      "question": "Which scope (S-A ages included, S-B anchor and direction only, S-C step without absolute ages) does the committed evidence support as the provisional NC-01 claim?",
+      "questionKind": "METHODOLOGY",
+      "selected": "S-B (anchor and direction only), provisionally. It is the narrowest scope and the only one whose every element is stated in the committed governing lines: the four triad-to-start-palace clauses (ws2-1963110.txt:84) and the sex-only direction clause (ws2-1963110.txt:82). Candidate specification: CANDIDATE_SPEC.json.",
+      "alternatives": [
+        "S-A: ages included. Rejected for now: the governing lines contain no numeral, age or year word (measured 0 of 17 probe tokens); age on the anchor, step and 童限 handover would need a positive statement where the source is silent (S3, SOURCE_REVIEW_CRITERIA_REASSESSMENT.md:34).",
+        "S-C: anchor, direction and a one-palace-per-year step. Not selected: 數 in WS2 177 implies a count but names no unit, and 年 does not occur in WS2 177-179 (measured). The step is implied only (IH, TEMPORAL_MATRIX.md:29-30). It can be added later if HW3-C-06 or a new witness gives a positive statement.",
+        "S-X: ages from T1/iztro. Out of candidate: another profile (TEMPORAL_PROFILES.md:3), already the opt-in modern runtime profile."
+      ],
+      "evidence": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82,84 (sha256 dbfea513…f454, 7660dcc2…56d2; L82-84 f8375e3e…13d9; L78-84 ed499990…b17f, recomputed)",
+        "human-review-preparation-v1/nc01-review/DOSSIER.json scopeOptions, ageAnalysis.s3Note",
+        "citation-readiness-v1/source-review-readiness/READINESS.json:5049 (c5 act 'or the PANEL formally scopes ages and step out'; c10 act 'Accept a bounded anchor-and-direction reading that leaves ages out')",
+        "knowledge-wave-3/temporal/SOURCE_REVIEW_CRITERIA_REASSESSMENT.md:14,34,52",
+        "knowledge-wave-3/temporal/TEMPORAL_MATRIX.md:29-32 (TC-10..13); TEMPORAL_PROFILES.md:73-75",
+        "backend/src/time/timeEngine.js:31,43,53,62 (classical tieu_han blocked; missing age_on_start_palace, step_size)"
+      ],
+      "sourceFamily": "QING_QUANSHU (WS2); MING_QUANSHU W1 corroborative only (AI)",
+      "edition": "Wikisource 卷二 revid 1963110, revision sha1 0e567caa9f0f1235b9b06a172d9b8b23a8b5b400; no registered edition (A11-08)",
+      "whyFitsVietnameseUsage": "Vietnamese practice already states the tiểu hạn anchor as Thìn/Tuất/Mùi/Sửu by tam hợp of the birth-year branch with 'nam thuận, nữ nghịch' (T1 §10.3 via TC-12, locator only; the modern profile agrees on all 24 branch × sex combinations at nominal age 1, measured). S-B gives the Vietnamese user exactly that shared core, labelled with a classical locator, and says nothing where the 全書 is silent.",
+      "strongestCounterargument": "小限 is an annual limit and 順數/逆數 means counting through palaces, so a direction with no step has nothing to apply to; in practice S-B adds no number beyond what the modern profile already gives at nominal age 1, only a provenance label. A panel could reasonably read the one-palace-per-year step as implicit in 小限 (TC-10 IH) and choose S-C.",
+      "confidence": { "level": "MEDIUM", "note": "HIGH that S-B is the narrowest scope fully stated by the committed lines (measured). MEDIUM that it is the right provisional product scope, because S-C has a reasonable implicit basis and the scope is a PANEL decision. The recorded c10 act and the research title already presuppose S-B (OBS-1); this recommendation was checked against the text, not taken from them." },
+      "uncertainty": "Whether WS2 181-183 (童限, uncommitted) or another part of 卷二/卷三 states the step or the anchor age; whether the panel treats the implicit step as a positive statement.",
+      "runtimeImpact": "None. Measured: classical tieu_han stays a blocked stub; the opt-in modern profile is unchanged. S-B supplies neither missing parameter, so it cannot unblock the classical capability.",
+      "chartOutputImpact": "None now. If ever bound, an S-B annotation would equal the modern profile's start branch for 24 of 24 branch × sex combinations; no palace for any year is produced.",
+      "compatibilityStrategy": "Keep tieu_han blocked and tieu_han_modern opt-in as is. An S-B annotation, if ever approved, would be a separate natal annotation with its own provenance label, never a replacement or default.",
+      "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+      "states": ["AI_SELECTED_PROVISIONAL", "TEXTUALLY_SUPPORTED", "ENGINEERING_SAFE_TO_PREPARE"]
+    },
+    {
+      "id": "A11-02",
+      "topic": "WV-1 gloss (自 in WS2 vs 起 in W1) at the 申子辰 clause",
+      "linkedBacklogIds": ["NC01-WV-1"],
+      "question": "Does 申子辰人自戌宫 (WS2) differ in predicate from 申子辰人起戌宮 (W1, AI) for the start palace?",
+      "questionKind": "HISTORICAL_READING",
+      "selected": "AI gloss, provisional: not predicate-affecting for the anchor. Both readings name 戌 as the start palace for 申子辰. 自 X ('from X') is read inclusively, as the parallel 起 X in the three sibling clauses of the same line (ws2-1963110.txt:84) and the 從…起 construction of the adjacent 大限 line (:80). B3 follows the WS2 wording as the governing witness.",
+      "alternatives": [
+        "Exclusive reading of 自 (the count starts after 戌). AI-constructed; no witness or profile gives it. It would move the 申子辰 anchor one palace in the counting direction (AI_DESIGNED_CASES.json A11-N-04 shows the discriminating case).",
+        "Treat WV-1 as undecidable until READER_QING rules (the recorded state)."
+      ],
+      "evidence": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 (clause 2 uses 自, clauses 1, 3, 4 use 起)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:80 (從命前一宫起, same committed range)",
+        "knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:84 (W1 reads 起, AI transcription)",
+        "fortune/modern-minor/review-context.txt:2441 (iztro verse also uses 自 in this clause and the same anchor; it writes 戍 for 戌 twice, measured; another profile; rights R-4)",
+        "knowledge-wave-3/temporal/TEMPORAL_MATRIX.md:29-32 (every witness and profile that names this anchor gives 戌)",
+        "knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.md:34 (c2 lowered MET→PARTLY for WV-1/WV-2)"
+      ],
+      "sourceFamily": "QING_QUANSHU (WS2) vs MING_QUANSHU (W1 AI)",
+      "edition": "WS2 rev 1963110; W1 = NAJ 子060-0001 冊1 f80L c2 (AI transcription)",
+      "whyFitsVietnameseUsage": "Vietnamese tiểu hạn practice starts 申子辰 (Thân Tí Thìn) at Tuất; the inclusive gloss keeps the product consistent with that and with the existing modern profile.",
+      "strongestCounterargument": "自 and 起 are different words. A Qing editor may have changed the wording for a reason, and inclusive versus exclusive counting is a known open problem elsewhere in this corpus (HW3-C-04, 太歲前二位). An AI gloss is not a READER_QING ruling.",
+      "confidence": { "level": "MEDIUM", "note": "Parallel construction and all witness anchors agree; no human classical reading has been recorded." },
+      "uncertainty": "READER_QING ruling (PQ-NC01-04). Whether any 全書 witness or commentary reads 自 exclusively.",
+      "runtimeImpact": "None.",
+      "chartOutputImpact": "None under the selected gloss. The exclusive alternative would change the start palace for 3 of 12 birth-year branches (the 申子辰 triad), both sexes.",
+      "compatibilityStrategy": "No change; the gloss matches the modern profile's anchor.",
+      "implementationPermittedNow": "NONE",
+      "states": ["TEXTUALLY_SUPPORTED", "AI_SELECTED_PROVISIONAL"]
+    },
+    {
+      "id": "A11-03",
+      "topic": "WV-2 ([己/巳] in the Ming AI transcription, 巳酉丑 clause)",
+      "linkedBacklogIds": ["NC01-WV-2"],
+      "question": "Does the Ming W1 glyph uncertainty at the third clause affect NC-01?",
+      "questionKind": "HISTORICAL_READING",
+      "selected": "Not relied on. WS2 reads 巳 (ws2-1963110.txt:84 clause 3), and under the selected scope the governing witness is WS2, so WV-2 has no predicate effect. AI structural note: only 巳 makes the four clauses partition the twelve branches; the stem 己 would leave the branch 巳 in no triad (AI_DESIGNED_CASES.json A11-N-03). The W1 transcriber's own context note reads 巳 here (w1_juan3_K.txt:211), but that is the same AI pass, not a human reading.",
+      "alternatives": [
+        "Rely on W1 and obtain a READER_MING reading of 冊1 f80L c2 first.",
+        "Read the stem 己 (structurally impossible as a branch triad)."
+      ],
+      "evidence": [
+        "knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:3,84,211 (print 己/巳/已 not distinguishable; context reading 80L c2 = 巳)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84",
+        "human-review-preparation-v1/nc01-review/DOSSIER.json witnessVariants WV-2 (locator says W1-K L85; the glyph is on file line 84: OBS-A11-2)"
+      ],
+      "sourceFamily": "MING_QUANSHU (W1, AI only)",
+      "edition": "NAJ 子060-0001 冊1 f80L c2",
+      "whyFitsVietnameseUsage": "Vietnamese practice groups Tị Dậu Sửu as one tam hợp; the 巳 reading is the only one that keeps that grouping.",
+      "strongestCounterargument": "An AI structural argument does not establish what the Ming print shows; if the panel later relies on W1 for c1/c2, a human reading is still required.",
+      "confidence": { "level": "HIGH", "note": "HIGH that WV-2 has no effect while WS2 governs; no claim about the Ming print itself." },
+      "uncertainty": "The Ming print glyph, only if W1 is ever relied on.",
+      "runtimeImpact": "None.",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "No change.",
+      "implementationPermittedNow": "NONE",
+      "states": ["TEXTUALLY_SUPPORTED", "INSUFFICIENT_EVIDENCE"]
+    },
+    {
+      "id": "A11-04",
+      "topic": "Age-on-anchor convention",
+      "linkedBacklogIds": ["NC01-AGE-CONV"],
+      "question": "Which age sits on the tiểu hạn start palace for the 全書 profile, and is an OWNER convention needed for NC-01?",
+      "questionKind": "VN_PRODUCT_CONVENTION",
+      "selected": null,
+      "selectedNote": "No value is selected for the 全書: the governing lines are silent (measured: 0 of 17 probe tokens) and B2 is NOT_DETERMINED (knowledge-wave-3-1/source-review/EXAMPLE_PROPOSALS.json:633-735). Under the recommended S-B the question has no object, so the OWNER need not decide it for NC-01. The age-1-at-anchor / year-branch labelling convention belongs to T1 and the modern profile (S-X) and must not fill the 全書 gap. If a derivation is ever approved, A9-06 already recommends tuổi mụ for the modern profile; that is not a 全書 reading.",
+      "alternatives": [
+        "Age 1 on the anchor (T1 year-branch labelling ≈ iztro ageAtStart 1; modernMinorBinding.js ageAtStart 1)",
+        "Another age (for example after a 童限 handover), no witness located",
+        "Source silent: scope ages out (S-B)"
+      ],
+      "evidence": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82,84",
+        "knowledge-wave-3/temporal/TEMPORAL_PROFILES.md:3,73-75",
+        "citation-readiness-v1/source-review-readiness/READINESS.json:5049 sourceConflicts (SILENCE_VS_PROFILE)",
+        "backend/src/knowledge/modernMinorBinding.js:7 (profile), algorithm ageAtStart 1",
+        "vietnamese-editorial-adjudication-v1/a9-fortune/DECISIONS.json A9-06"
+      ],
+      "sourceFamily": "QING_QUANSHU silent; T1 and IZTRO are other profiles",
+      "edition": "WS2 rev 1963110",
+      "whyFitsVietnameseUsage": "Vietnamese users read tiểu hạn with tuổi mụ, but that habit is a modern/T1 convention; keeping it out of the classical claim avoids presenting a Vietnamese convention as a 全書 statement.",
+      "strongestCounterargument": "Practitioners treat the anchor as age 1 universally (T1 and iztro agree), so leaving it out may look like false modesty; the age-1 reading may simply be what the 全書 author assumed.",
+      "confidence": { "level": "HIGH", "note": "HIGH that the committed 全書 lines state no age; no claim about what the author assumed." },
+      "uncertainty": "Whether any uncommitted 全書 line (WS2 181-183 or elsewhere) states the age on the anchor.",
+      "runtimeImpact": "None. No age is derived anywhere (timeContext derived.age is null).",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "The modern profile keeps its caller-supplied nominal age. A 全書 profile under S-B has no age field.",
+      "implementationPermittedNow": "NONE",
+      "states": ["INSUFFICIENT_EVIDENCE", "MULTIPLE_VALID_PROFILES"]
+    },
+    {
+      "id": "A11-05",
+      "topic": "HW3-C-06: Qing reading for ages or step (童限 clauses 餘年一派順流行 / 十五命宮看端的)",
+      "linkedBacklogIds": ["HW3-C-06"],
+      "question": "Does the 全書 state the step or the handover from 童限 to the adult limits, so that S-A or S-C could be met?",
+      "questionKind": "HISTORICAL_READING",
+      "selected": null,
+      "selectedNote": "Not resolvable here. The Qing lines (WS2 181-183) are not committed in v3 and are not quoted; the Ming lines are AI only (w1_juan3_K.txt:86-88). Under S-B, HW3-C-06 is off NC-01's critical path; it stays open for S-A/S-C and for dai_han_anchor (SR-C-01) c6. AI consistency note for the READER_QING (not a reading): with the engine's function-palace layout (父母 at Mệnh+1, measured 24/24) the six named 童限 palaces sit at branch offsets 0, +8, +7, +10, +2, +4 from Mệnh, so no single step generates them. Recorded option (a) 'ages 7-14 continue forward from 官祿, age 15 back at 命' lands age 15 on 命 only if age 7 is counted on 官祿 itself (inclusive count); with an exclusive count age 14 lands on 命. Option (a) therefore depends on the same inclusive/exclusive question as HW3-C-04.",
+      "alternatives": [
+        "(a) ages 7-14 continue forward from 官祿, age 15 back at 命 (HUMAN_REVIEW_REQUESTS.md:12)",
+        "(b) adult limits start at 15",
+        "(c) other; T1 switches at 13 (TC-15)"
+      ],
+      "evidence": [
+        "knowledge-wave-3/temporal/HUMAN_REVIEW_REQUESTS.md:12 (HW3-C-06), :10 (HW3-C-04)",
+        "knowledge-wave-3/temporal/TEMPORAL_MATRIX.md:33-34 (TC-14, TC-15), :125 (U-12)",
+        "knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:86-88 (AI)",
+        "human-review-preparation-v1/nc01-review/DOSSIER.json evidence EV-Q3 (not committed)",
+        "backend/src/engine/constants.js:7 (CUNG_CHUC order), measured engine layout"
+      ],
+      "sourceFamily": "QING_QUANSHU (uncommitted) and MING_QUANSHU (AI)",
+      "edition": "WS2 rev 1963110 l.181-183 (not committed); NAJ 子060-0001 冊1 f80L c4-6",
+      "whyFitsVietnameseUsage": "Not a product convention question; keeping it open avoids attaching a Vietnamese handover age (T1: 13) to the 全書.",
+      "strongestCounterargument": "The 童限 lines sit directly after the governing lines and plausibly belong to the same rule; excluding them may truncate the 全書 method.",
+      "confidence": { "level": "LOW", "note": "No human reading; the consistency note is arithmetic on recorded options, not a reading." },
+      "uncertainty": "The meaning of both clauses; whether WS2 181-183 must be committed (new OWNER decision) to be shown to readers.",
+      "runtimeImpact": "None.",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "No change; 童限 stays outside every B3 runtime profile (the iztro six-age fallback is excluded, TC-16).",
+      "implementationPermittedNow": "NONE",
+      "states": ["INSUFFICIENT_EVIDENCE"]
+    },
+    {
+      "id": "A11-06",
+      "topic": "Profile compatibility for the S-B claim (input to the PANEL c7 decision)",
+      "linkedBacklogIds": ["NC-01.c7"],
+      "question": "Is the S-B claim compatible with, separate from, or in conflict with the runtime profile iztro-pinned-age1-sex-triad and the T1 convention?",
+      "questionKind": "METHODOLOGY",
+      "selected": "AI analysis for the PANEL, not a decision: compatible and separate. The S-B claim is a strict sub-claim of both other profiles on the points it covers: the modern profile at nominalAge 1 gives the same start branch for 24 of 24 branch × sex combinations, and its next palace moves in the S-B direction for 24 of 24 (measured). T1 §10.3 agrees on anchors and direction (TC-12, locator only). S-B makes no age, step or 童限 claim, so there is nothing to conflict with. Keep the profiles separate; never let the modern age convention fill the 全書 claim. c7 stays NOT_MET until a PANEL records a decision and a separate scoring addendum cites it.",
+      "alternatives": [
+        "Conflict (only if the PANEL adopts an exclusive WV-1 reading or a different anchor age under S-A)",
+        "Merge the 全書 claim into the modern profile (rejected: TEMPORAL_PROFILES.md:3)"
+      ],
+      "evidence": [
+        "backend/src/knowledge/modernMinorBinding.js:7,21-107 (algorithm), :184-237 (AI_CROSS_REVIEWED, schoolCompatibilityOnly)",
+        "backend/src/time/modernMinor.js:19-26",
+        "knowledge-wave-3/temporal/TEMPORAL_MATRIX.md:31-32",
+        "human-review-preparation-v1/nc01-review/DOSSIER.json c7Spec, panelQuestions PQ-NC01-08",
+        "human-review-preparation-v1/human-review-protocol/templates/c7-panel-decision.template.json"
+      ],
+      "sourceFamily": "QING_QUANSHU vs IZTRO vs T1",
+      "edition": "WS2 rev 1963110; iztro-modern-2f00e2ab0c80; T1 (locator only)",
+      "whyFitsVietnameseUsage": "Vietnamese users already see the modern opt-in tiểu hạn; a classical label that agrees with it on the anchor and says nothing more avoids two competing numbers.",
+      "strongestCounterargument": "Agreement with a modern profile that may itself descend from the 全書 is not independent corroboration (dependent copies); compatibility on anchors says nothing about whether the modern age convention is 全書-faithful.",
+      "confidence": { "level": "HIGH", "note": "HIGH for the measured agreement on the covered points; the c7 decision itself is a PANEL act and is not made here." },
+      "uncertainty": "PANEL composition and the OWNER prerequisites (HW3-C-08 scoring rule and 'independent', HW3-C-10 year boundary, panel appointment).",
+      "runtimeImpact": "None.",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "Separate named profiles; modern profile unchanged; no default.",
+      "implementationPermittedNow": "NONE",
+      "states": ["MULTIPLE_VALID_PROFILES", "REQUIRES_POLICY_CHANGE"]
+    },
+    {
+      "id": "A11-07",
+      "topic": "Meaning of 順/逆 as branch order (structural assumption SA-3)",
+      "linkedBacklogIds": ["NC01-SCOPE"],
+      "question": "Does 順 mean ascending branch order (Tí → Sửu → …)?",
+      "questionKind": "METHODOLOGY",
+      "selected": "Yes, as an inference (IH), recorded as an annotation only. The adjacent 大限 line in the same committed range puts 父母宮 at 命前一宫 under 順行 (ws2-1963110.txt:80), and the engine places 父母 at Mệnh + 1 branch (24 of 24 charts, measured). Under S-B no output depends on it.",
+      "alternatives": ["Treat 順/逆 as an uninterpreted token (sufficient for S-B)"],
+      "evidence": ["source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:80,82", "backend/src/engine/constants.js:7", "backend/src/knowledge/modernMinorBinding.js genderDirections (male +1, female -1)"],
+      "sourceFamily": "QING_QUANSHU (WS2 175, 177) + engine layout",
+      "edition": "WS2 rev 1963110",
+      "whyFitsVietnameseUsage": "'Thuận' = theo chiều tăng của địa chi is how Vietnamese charts are read.",
+      "strongestCounterargument": "WS2 177 itself does not define 順; the inference uses another rule's line.",
+      "confidence": { "level": "MEDIUM", "note": "Consistent across the range and the engine; not stated in the governing lines." },
+      "uncertainty": "None material for S-B.",
+      "runtimeImpact": "None.",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "Same as the modern profile's direction encoding.",
+      "implementationPermittedNow": "NONE",
+      "states": ["AI_SELECTED_PROVISIONAL"]
+    },
+    {
+      "id": "A11-08",
+      "topic": "Registered profile identity for NC-01",
+      "linkedBacklogIds": ["NC01-SCOPE", "NC-01.c7"],
+      "question": "Which registered sourceId / editionId / schoolId identify the NC-01 claim?",
+      "questionKind": "METHODOLOGY",
+      "selected": "sourceId ziwei-quanshu-tradition (registered, unverified_attribution, no edition); editionId: none registered for WS2 rev 1963110; schoolId null. The registered 卷二 transcription edition iztro-juan2-2f00e2ab0c80 does not contain the 安小限訣 passage and cannot substitute. The label QUANSHU_CLASSICAL_MINOR_ANCHOR is a research proposal, not registered.",
+      "alternatives": ["Register a WS2 edition (a c1 act for PANEL/OWNER and a registry change by the Lead)"],
+      "evidence": ["docs/knowledge/sources.json:7 (ziwei-quanshu-tradition) and editions[] (5 entries, none Wikisource)", "juan2-palace/README.md:34", "juan2-palace/foundational-family-packet/derived-juan2.txt (no 安小限, measured)", "docs/knowledge/schools.json (4 schools; no 全書 profile)", "docs/engineering/SPRINT_3B_CONDITIONAL_FOUNDATION.md 'Explicit profile applicability'"],
+      "sourceFamily": "registry",
+      "edition": "none",
+      "whyFitsVietnameseUsage": "Not a usage question.",
+      "strongestCounterargument": "Without a registered edition the Sprint 3B loader cannot match evidence for this claim, so even a perfect predicate would stay MISSING_TRUSTED_EVIDENCE or PROFILE_AMBIGUOUS.",
+      "confidence": { "level": "HIGH", "note": "Measured from the registry." },
+      "uncertainty": "The print edition behind the Wikisource transcription (UNKNOWN).",
+      "runtimeImpact": "None.",
+      "chartOutputImpact": "None.",
+      "compatibilityStrategy": "No registry change here.",
+      "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+      "states": ["INSUFFICIENT_EVIDENCE", "REQUIRES_POLICY_CHANGE"]
+    }
+  ],
+  "dispositions": [
+    {
+      "id": "NC01-SCOPE",
+      "class": "SOURCE_SPECIFIC_CHOICE",
+      "states": ["AI_SELECTED_PROVISIONAL", "TEXTUALLY_SUPPORTED", "ENGINEERING_SAFE_TO_PREPARE"],
+      "rationale": "S-B is the narrowest scope fully stated by the committed lines (ws2-1963110.txt:82,84; 0 of 17 age/step probe tokens). S-A needs statements the source lacks (S3); S-C's step is implied only. Candidate internal spec in CANDIDATE_SPEC.json; not activated. The PANEL decides the scope (PQ-NC01-01).",
+      "recordIds": ["A11-01", "A11-07", "A11-08"],
+      "humanGateUnchanged": true
+    },
+    {
+      "id": "NC01-AGE-CONV",
+      "class": "UNRESOLVED_EVIDENCE",
+      "states": ["INSUFFICIENT_EVIDENCE", "MULTIPLE_VALID_PROFILES"],
+      "rationale": "The 全書 lines state no age on the anchor; T1/iztro age 1 is another profile and cannot fill the gap (TEMPORAL_PROFILES.md:3). Under the recommended S-B the OWNER need not decide it for NC-01. A9-06 covers tuổi mụ for the modern profile only.",
+      "recordIds": ["A11-04"],
+      "humanGateUnchanged": true
+    },
+    {
+      "id": "NC01-WV-1",
+      "class": "SOURCE_SPECIFIC_CHOICE",
+      "states": ["TEXTUALLY_SUPPORTED", "AI_SELECTED_PROVISIONAL"],
+      "rationale": "WS2 自 and W1 起 both name 戌 for 申子辰; parallel construction (ws2-1963110.txt:80,84) supports an inclusive gloss; no witness gives an exclusive reading. AI gloss only; READER_QING ruling still pending (PQ-NC01-04).",
+      "recordIds": ["A11-02"],
+      "humanGateUnchanged": true
+    },
+    {
+      "id": "NC01-WV-2",
+      "class": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+      "states": ["TEXTUALLY_SUPPORTED", "INSUFFICIENT_EVIDENCE"],
+      "rationale": "WS2 reads 巳 and governs; W1 is not relied on, so WV-2 has no predicate effect. Only 巳 yields a 12-branch partition (structural). A READER_MING reading of 冊1 f80L c2 is needed only if W1 is ever relied on.",
+      "recordIds": ["A11-03"],
+      "humanGateUnchanged": true
+    },
+    {
+      "id": "NC-01.c7",
+      "class": "RIGHTS_OR_POLICY_BLOCKER",
+      "states": ["MULTIPLE_VALID_PROFILES", "REQUIRES_POLICY_CHANGE"],
+      "rationale": "AI analysis: the S-B claim is compatible with and separate from iztro-pinned-age1-sex-triad (24/24 anchors and directions at nominalAge 1) and T1. The decision itself needs a PANEL and OWNER prerequisites (HW3-C-08, HW3-C-10, panel appointment); no registered edition exists (A11-08). c7 stays NOT_MET.",
+      "recordIds": ["A11-06", "A11-08"],
+      "humanGateUnchanged": true
+    },
+    {
+      "id": "HW3-C-06",
+      "class": "UNRESOLVED_EVIDENCE",
+      "states": ["INSUFFICIENT_EVIDENCE"],
+      "rationale": "WS2 181-183 are uncommitted and the Ming lines are AI only; no reading is made. Off NC-01's critical path under S-B; still open for S-A/S-C and SR-C-01 c6. AI consistency note: option (a) lands age 15 on 命 only under an inclusive count (links to HW3-C-04).",
+      "recordIds": ["A11-05"],
+      "humanGateUnchanged": true
+    }
+  ],
+  "observations": [
+    { "id": "OBS-A11-1", "text": "nc01-review/DOSSIER.json governingLines 'chars' (61, 97) are UTF-8 byte counts, not Unicode code points as its hashConvention states. Code points are 21 and 33 (measured). Hashes are correct. Recorded only; the R8 packet is not edited." },
+    { "id": "OBS-A11-2", "text": "nc01-review/DOSSIER.json WV-2 'where' says W1-K L85; the [己/巳] glyph is on w1_juan3_K.txt line 84 (f80L c2). L85 is the 亥卯未 clause. Recorded only." },
+    { "id": "OBS-A11-3", "text": "solarToLunar(30, 1, 1200) returns lunarYear 0, lunarMonth 0, lunarDay 0 with chiName Thân (measured). chartInput.js:1-2,36 checks only the year 1200-2199, while TIME_CALENDAR_RANGE starts at 1200-01-31 (timeContext.js:14). Any S-B consumer must apply the date bound. Engineering observation for the Lead; backend not edited." },
+    { "id": "OBS-A11-4", "text": "The three members of each triad share stem/branch parity (spacing 4), so 陰陽 is constant within a triad. A test of 'direction ignores 陰陽' (SP-N1) must compare across triads and discriminates only in yin years." },
+    { "id": "OBS-A11-5", "text": "The iztro verse (review-context.txt:2440-2441) states a one-year step explicitly (:2440) and writes 戍 for 戌 twice (:2441). That verse is another profile's text (EV-I1, rights R-4), not a 全書 witness; it cannot supply the 全書 step." }
+  ],
+  "notClaimed": ["human or expert verification", "SOURCE_VERIFIED", "HUMAN_VERIFIED", "EXPERT_APPROVED", "RELEASE_AUTHORIZED", "a MET Source Review gate", "a c9 human-designed case", "a panel or owner decision", "scientific validity"]
+}

@@ -124,6 +124,14 @@ Khóa tính chất: không nâng nguồn từ test pass, catalog không thành p
 - `knowledgeCatalog.test.mjs`
 - `formationIntegration.test.mjs`: additive engineering integration inventory of 63 identities, 39 research-supplement entries and 24 later locator notes, with historical decisions and source/public approval states preserved; documentary integrity, not new source approval.
 - `knowledgeValidate.test.mjs`
+- `vnEditorialRecommendation.test.mjs`: the AI Vietnamese editorial recommendation is internal data only. Checks:
+  - it is never imported by production code;
+  - the recommended Tứ Hóa profile equals the runtime table, and the alternatives are kept separate;
+  - the brightness display scale is the runtime scale;
+  - it pins which `DEFAULT_SCHOOL` keys actually change a chart;
+  - unresolved operands stay unsupported.
+
+  None of this is source approval.
 - `sourceHygiene.test.mjs`
 - `crossReview.test.mjs`
 - `crossReviewNegatives.test.mjs`

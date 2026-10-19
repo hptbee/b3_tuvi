@@ -1,0 +1,452 @@
+{
+ "packet": "vietnamese-editorial-adjudication-v1",
+ "worker": "A10",
+ "file": "DECISIONS.json",
+ "contract": "../CONTRACT.md",
+ "caution": "Every state describes AI research or engineering readiness only. No human or expert has verified anything. The c7 gate of tuhoa_nham stays NOT_MET and c9 stays NOT_MET; no Source Review score changes; no panel, owner or c9 record is created or presumed.",
+ "inherited": {
+  "R7": "human-review-preparation-v1/tuhoa-nham-review/DOSSIER.json: scope 壬 化科 = 天府 (全書, natal); recorded gates c1 PARTLY, c2 PARTLY, c3 PARTLY, c4–c6 N_A, c7 NOT_MET, c8 PARTLY, c9 NOT_MET, c10 PARTLY (7 unmet); c7 preconditions HW-10.a, SA-14, TP-OP-01, TP-03, HW3-C-08 (+HW-01 for Ming); 10 AI_PROPOSAL_NOT_C9 scenario properties; inputs reachable, 全書 output unobservable at runtime",
+  "A2": "a2-tuhoa/: VN convention P-VN-EDITORIAL = current runtime table (壬科 左輔); P-QING-QUANSHU = 壬科 天府 alternative (palace-level 9.16% of charts); P-SCOPED-QUANSHU = only 全書 clauses evaluated with 天府 (0 displayed change); SA-14 and TP-OP-01 AI_SELECTED_PROVISIONAL"
+ },
+ "evidenceIndex": [
+  {
+   "id": "E-WS2-76",
+   "locator": "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:21",
+   "sha256": "608da2b7d8d586e6f357b3565e3eb44d76209d8d22824b8530b97086ad4e0e92"
+  },
+  {
+   "id": "E-WS2-82",
+   "locator": "ws2-1963110.txt:27",
+   "sha256": "cb510f127bf57aa973309baa7a5a40cd3bba5a9bcced434e392c252e30f2cb91"
+  },
+  {
+   "id": "E-WS2-84",
+   "locator": "ws2-1963110.txt:29",
+   "sha256": "43573961f0c5f179006c54e1567c457622c172af20153eb334406e34e68708ab"
+  },
+  {
+   "id": "E-WS2-80",
+   "locator": "ws2-1963110.txt:25",
+   "sha256": "b3090a5fca646d954a7a7881b566a7bfee9385058d1c5126d9e5144efc98a9bc"
+  },
+  {
+   "id": "E-WS2-46",
+   "locator": "ws2-1963110.txt:7",
+   "sha256": "267d9170a33827a9d3c4a279bc170f8a28167fae154625409e08077dc10f90bb"
+  },
+  {
+   "id": "E-WS2-33",
+   "locator": "ws2-1963110.txt:2-3",
+   "sha256": "b4f431d4c22b7f251ab167f801b51c5be008bf6282dcb368da750f1432178634"
+  },
+  {
+   "id": "E-WS2-64",
+   "locator": "ws2-1963110.txt:15",
+   "sha256": "41b3af4bf50a5cfbf74e92a3ee216b5737c586800f9288f9bf78a176bf921e17"
+  },
+  {
+   "id": "E-W2-NO-SIHUA",
+   "locator": "source-reproducibility-v2/conflict-reassessment/CONFLICT_REASSESSMENT.json:257",
+   "note": "the registered iztro 卷二 transcription has no 四化 verse"
+  },
+  {
+   "id": "E-REGISTRY",
+   "locator": "docs/knowledge/sources.json:7 (ziwei-quanshu-tradition, edition null); editions[] has no ziwei-quanshu-tradition entry"
+  },
+  {
+   "id": "E-3B-GRAMMAR",
+   "locator": "backend/src/knowledge/conditional/contract.js:40-41, :64-66; docs/engineering/SPRINT_3B_CONDITIONAL_FOUNDATION.md:48, :56, :75, :77"
+  },
+  {
+   "id": "E-3B-FACTS",
+   "locator": "backend/src/knowledge/conditional/chartFacts.js:41 (public facts: functionId, branchId, starIds only)"
+  },
+  {
+   "id": "E-3B-EVIDENCE",
+   "locator": "backend/src/knowledge/conditional/evidence.js:40-42 (profileKnown), :49 (CONDITION_EVIDENCE_BINDING_MISSING)"
+  },
+  {
+   "id": "E-RUNTIME-HOA",
+   "locator": "backend/src/engine/tuviRules.mjs:250 (Hóa marks from tuHoaMap); backend/src/data/tuHoaMap.json key 8 (Tả Phù); backend/src/engine/normalizeChart.js:60 (attachTuHoa); backend/src/engine/conditionEval.js:152-162 (legacy tu_hoa op)"
+  },
+  {
+   "id": "E-RIVAL",
+   "locator": "docs/knowledge/research/fortune/modern-minor/review-context.txt:2533, :2535"
+  },
+  {
+   "id": "E-PROPOSALS",
+   "locator": "knowledge-wave-3-1/source-review/EXAMPLE_PROPOSALS.json (SR-C-03 P1, N1, B1, B2, N2; NOT_A_CRITERION_9_DESIGN)"
+  },
+  {
+   "id": "E-SCHOOLS",
+   "locator": "docs/knowledge/schools.json (variants calc-leap-month-as-normal, calc-ty-hour-next-day; no 全書 school)"
+  },
+  {
+   "id": "E-A10-MEASURE",
+   "locator": "README.md evidence receipt (scratch alg.mjs, proxy.mjs; counts and placement cross-check)"
+  }
+ ],
+ "records": [
+  {
+   "id": "A10-R01",
+   "topic": "Governing witness for the 壬 科 cell",
+   "question": "Which committed text governs the scope, and what does it read in the 科 slot of the 壬 row?",
+   "questionKind": "HISTORICAL_READING",
+   "selected": "WS2 rev 1963110 L82 (ws2-1963110.txt:27): the 壬 row reads 梁 紫 府 武, so the third (科) slot holds 府. The heading L76 (:21) keys the rows to 生年干. Slot order 祿 權 科 忌 rests on the L84 worked 甲 example (:29).",
+   "alternatives": [
+    "Ming W1 f76L c10 (AI-only; same reading; HW-01 open)",
+    "Ratify only after lines 77, 79, 81, 83 are observed (PQ-NHAM-03)"
+   ],
+   "evidence": [
+    "E-WS2-76",
+    "E-WS2-82",
+    "E-WS2-84"
+   ],
+   "sourceFamily": "全書 Qing family (QING_WS2)",
+   "edition": "Wikisource 紫微斗數全書/卷二 revid 1963110, sha1 0e567caa9f0f1235b9b06a172d9b8b23a8b5b400; print base UNKNOWN; not a registered edition",
+   "whyFitsVietnameseUsage": "It is the reading a 全書-attributed clause must use if the product ever quotes the 全書; it is not offered as the Vietnamese convention.",
+   "strongestCounterargument": "A digital transcription with an unknown print base, and four uncommitted lines in the verse block, are a thin basis; the slot order is inferred from one worked example.",
+   "confidence": {
+    "level": "HIGH",
+    "prose": "HIGH that the committed digital text has 府 in that slot (hashes reproduce). MEDIUM for the slot order. Says nothing about which print it reflects."
+   },
+   "uncertainty": "Print base; content of WS2:77, :79, :81, :83; the 2-character heading variant (挟火 vs Ming AI 挨次) does not touch 生年干.",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None.",
+   "compatibilityStrategy": "Citation by file and line only; no text beyond the committed excerpt.",
+   "implementationPermittedNow": "NONE",
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ]
+  },
+  {
+   "id": "A10-R02",
+   "topic": "Operand of the 科 slot",
+   "question": "Does 府 in the 壬 row name 天府?",
+   "questionKind": "HISTORICAL_READING",
+   "selected": "Inherit A2's TP-OP-01 provisional expansion 府 = 天府; the homophone hypothesis 府/輔 is not evidence and is excluded. Not re-decided here.",
+   "alternatives": [
+    "A READER_QING gloss (TP-OP-01)",
+    "PANEL acceptance of the roster inference",
+    "府 = 左輔 (needs a witness; none exists)"
+   ],
+   "evidence": [
+    "E-WS2-82",
+    "E-WS2-84",
+    "E-WS2-33"
+   ],
+   "sourceFamily": "全書 (both editions)",
+   "edition": "WS2 rev 1963110",
+   "whyFitsVietnameseUsage": "Vietnamese tables write full names; within the 全書 profile the full name must be stated explicitly and labelled as an expansion.",
+   "strongestCounterargument": "Only the 甲 row is glossed in full by the text; every other expansion is a convention, and 府 is the one cell where downstream full-name tables disagree.",
+   "confidence": {
+    "level": "MEDIUM",
+    "prose": "天府 is the only roster star written with 府 in the 14-star series (WS2:34); no gloss exists."
+   },
+   "uncertainty": "TP-OP-01 is open.",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None.",
+   "compatibilityStrategy": "Applies only inside the source-scoped profile.",
+   "implementationPermittedNow": "NONE",
+   "states": [
+    "AI_SELECTED_PROVISIONAL"
+   ]
+  },
+  {
+   "id": "A10-R03",
+   "topic": "Tứ Hóa profile dependency of the scope",
+   "question": "Under which profile does the scope '壬 化科 = 天府 (全書, natal)' make sense?",
+   "questionKind": "VN_PRODUCT_CONVENTION",
+   "selected": "Only under the source-scoped evaluation mode P-SCOPED-QUANSHU (clause table P-QING-QUANSHU, display table P-VN-EDITORIAL unchanged). Not as a change to the Vietnamese default.",
+   "alternatives": [
+    "Adopt P-QING-QUANSHU as the display table (rejected: replaces the VN convention; 9.16% of charts change palace)",
+    "Labelled substitution: evaluate 全書 clauses with 左輔 and label them (SA-14 option 2)",
+    "No 全書 evaluation at all"
+   ],
+   "evidence": [
+    "E-WS2-82",
+    "E-RIVAL",
+    "E-A10-MEASURE"
+   ],
+   "sourceFamily": "全書 vs T1/iztro/runtime",
+   "edition": "WS2 rev 1963110 vs P-VN-EDITORIAL",
+   "whyFitsVietnameseUsage": "Vietnamese users keep their own manual's 左輔 on every displayed chart, while a clause quoted from the 全書 is not silently re-bound to a substituted star.",
+   "strongestCounterargument": "One chart could show 化科 on 左輔 while a labelled 全書 clause treats 天府 as 化科; without clear labels users will read that as a contradiction.",
+   "confidence": {
+    "level": "MEDIUM",
+    "prose": "Follows A2's recommendation; HW-10.a and SA-14 remain OWNER decisions."
+   },
+   "uncertainty": "Whether the OWNER allows source-scoped profiles at all (HW-10.a).",
+   "runtimeImpact": "None now.",
+   "chartOutputImpact": "Displayed: 0 charts. Inside 全書-scoped evaluation: 化科 palace differs on 22,968 of 25,056 壬 inputs in the algebra space (91.67%); A2 measured 80,264 charts 1900–2099.",
+   "compatibilityStrategy": "Display table untouched; source scope only inside labelled clause evaluation.",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ]
+  },
+  {
+   "id": "A10-R04",
+   "topic": "Profile identity the spec would declare",
+   "question": "Which {sourceId, editionId, schoolId} would the source-scoped spec declare in Sprint 3B?",
+   "questionKind": "METHODOLOGY",
+   "selected": null,
+   "selectedNote": "Partial: sourceId ziwei-quanshu-tradition (registered) and schoolId null; editionId has no registered value. Proposed name zh-wikisource-quanshu-juan2-rev1963110 (not registered).",
+   "alternatives": [
+    "iztro-juan2-2f00e2ab0c80 (registered but lacks the 四化 verse; rejected)",
+    "iztro-modern-2f00e2ab0c80 (rival row; rejected)"
+   ],
+   "evidence": [
+    "E-REGISTRY",
+    "E-W2-NO-SIHUA",
+    "E-3B-GRAMMAR",
+    "E-3B-EVIDENCE",
+    "E-SCHOOLS"
+   ],
+   "sourceFamily": "全書 Qing family",
+   "edition": "none registered",
+   "whyFitsVietnameseUsage": "A precise source identity keeps a 全書 reading from being presented as a Vietnamese one.",
+   "strongestCounterargument": "Registering a Wikisource revision as an edition of an unverified-attribution work may lend it more authority than a digital transcription with an unknown print base deserves.",
+   "confidence": {
+    "level": "HIGH",
+    "prose": "The registry gap is a mechanical fact; that it blocks evaluation follows from contract.js and evidence.js."
+   },
+   "uncertainty": "Whether the OWNER wants the edition registered, and under which authentication scope.",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None.",
+   "compatibilityStrategy": "No registry edit by this worker.",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "states": [
+    "INSUFFICIENT_EVIDENCE",
+    "REQUIRES_POLICY_CHANGE"
+   ]
+  },
+  {
+   "id": "A10-R05",
+   "topic": "Internal candidate specification file",
+   "question": "Can a coherent source-specific conditional specification be proposed for tuhoa_nham?",
+   "questionKind": "METHODOLOGY",
+   "selected": "Yes, as an internal-only candidate (CANDIDATE_SPEC.json): scope, profile dependency, governing witness, operands, a canonical expression that needs new operands, a valid-but-UNSUPPORTED current-syntax rendering, a non-bindable lowered diagnostic, forbidden constructs and blockers.",
+   "alternatives": [
+    "INSUFFICIENT_EVIDENCE: decline to write any spec until HW-10.a and SA-14 are recorded"
+   ],
+   "evidence": [
+    "E-WS2-82",
+    "E-3B-GRAMMAR",
+    "E-3B-FACTS",
+    "E-A10-MEASURE"
+   ],
+   "sourceFamily": "全書 Qing family",
+   "edition": "WS2 rev 1963110 (unregistered)",
+   "whyFitsVietnameseUsage": "Preparing the spec now lets a later owner decision be implemented without touching the Vietnamese default.",
+   "strongestCounterargument": "A written spec before HW-10.a can be mistaken for a decision; it must stay labelled AI_SELECTED_PROVISIONAL and internal.",
+   "confidence": {
+    "level": "MEDIUM",
+    "prose": "The source rule is simple and textually clear; every way of executing it is blocked."
+   },
+   "uncertainty": "All c7 preconditions.",
+   "runtimeImpact": "None: static file, no consumer.",
+   "chartOutputImpact": "None.",
+   "compatibilityStrategy": "Internal research file only.",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ]
+  },
+  {
+   "id": "A10-R06",
+   "topic": "Expressibility in Sprint 3B and the new operand",
+   "question": "Which parts are expressible in b3.internal-condition/1, and what is missing?",
+   "questionKind": "METHODOLOGY",
+   "selected": "Expressible now: 天府 / 左輔 placement predicates (star_present, star_absent, same_palace, branch). Not expressible: the birth-stem keying (no stem fact) and the 化科 attribution (only {op:'unresolved', operand:'tu_hoa'}). Both need new operands; star predicates on hoa_khoa and the legacy tu_hoa operator are forbidden because they evaluate the runtime 左輔 row.",
+   "alternatives": [
+    "Lower 化科 to star_present(thien_phu) with a 祿存-at-亥 stem proxy (expressible, 41 nodes; rejected as a binding)",
+    "Wait for a general Tứ Hóa operand design"
+   ],
+   "evidence": [
+    "E-3B-GRAMMAR",
+    "E-3B-FACTS",
+    "E-RUNTIME-HOA",
+    "E-WS2-64",
+    "E-A10-MEASURE"
+   ],
+   "sourceFamily": "n/a (engineering)",
+   "edition": "n/a",
+   "whyFitsVietnameseUsage": "Keeps the Vietnamese default from leaking into a 全書 evaluation through the runtime Hóa marks, and vice versa.",
+   "strongestCounterargument": "The lowered form already reproduces the source expectation on every AI case; refusing it adds engineering cost for a one-cell scope.",
+   "confidence": {
+    "level": "HIGH",
+    "prose": "Measured: the current-syntax rendering is UNSUPPORTED on all 12 case charts; star_present(menh, hoa_khoa) gives the rival answer on POS-1 and NEG-1."
+   },
+   "uncertainty": "Shape of any future Tứ Hóa operand.",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None.",
+   "compatibilityStrategy": "No code change; operand proposal recorded only.",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "states": [
+    "REQUIRES_POLICY_CHANGE",
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ]
+  },
+  {
+   "id": "A10-R07",
+   "topic": "Reachability",
+   "question": "Are discriminating inputs reachable, and is a 全書 output observable?",
+   "questionKind": "METHODOLOGY",
+   "selected": "Inputs are reachable, including lunar day 30 (1992-04-02) and a leap month (2012-06-05). A 全書 output is not observable: the runtime has one table (key 8 = Tả Phù) and Sprint 3B leaves tu_hoa unresolved. Expected outputs are derivable from the source plus placement algebra.",
+   "alternatives": [],
+   "evidence": [
+    "E-RUNTIME-HOA",
+    "E-A10-MEASURE"
+   ],
+   "sourceFamily": "n/a",
+   "edition": "n/a",
+   "whyFitsVietnameseUsage": "n/a",
+   "strongestCounterargument": "The counts re-run R7's verse-algebra method; agreement is not an independent check of that method. Placement agreement with the runtime validates consistency, not historical correctness.",
+   "confidence": {
+    "level": "HIGH",
+    "prose": "Counts reproduce exactly; 0 placement mismatches over 87,540 壬 charts."
+   },
+   "uncertainty": "Calendar-edge behaviour outside 1900–2099.",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "Measured: 22,968 of 25,056 壬 algebra inputs have 天府 and 左輔 in different palaces; 2,088 co-locate; 1,980 have only 天府 in Mệnh, 1,908 only 左輔, 180 both.",
+   "compatibilityStrategy": "Read-only measurement.",
+   "implementationPermittedNow": "NONE",
+   "states": [
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ],
+   "statesNote": "The state refers to preparing internal, non-executable expectations; it is not a reachability approval (TPL-REACH needs a different person)."
+  },
+  {
+   "id": "A10-R08",
+   "topic": "Conflicting readings",
+   "question": "How is the rival 左輔 row recorded relative to this spec?",
+   "questionKind": "HISTORICAL_READING",
+   "selected": "As a separate profile (P-VN-EDITORIAL; T1, iztro 南派, runtime), never as an emendation of WS2:82 and never as a correction of the runtime. The Ming AI reading agrees with 府 but is not used.",
+   "alternatives": [
+    "Emend 府 to 輔 (no witness; homophony is a hypothesis)",
+    "Treat 左輔 as a modern substitution (A2-ESC-02, unresolved)"
+   ],
+   "evidence": [
+    "E-WS2-82",
+    "E-RIVAL"
+   ],
+   "sourceFamily": "全書 vs T1/iztro",
+   "edition": "WS2 rev 1963110; review-context.txt",
+   "whyFitsVietnameseUsage": "Both readings stay available and labelled; the Vietnamese one stays the default.",
+   "strongestCounterargument": "Keeping both as valid profiles may understate the possibility that one is a historical error.",
+   "confidence": {
+    "level": "MEDIUM",
+    "prose": "The provenance of 左輔 is unresolved (A2-ESC-02)."
+   },
+   "uncertainty": "Whether 左輔 is an independent Vietnamese reading or a shared later substitution.",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None.",
+   "compatibilityStrategy": "Separate labels.",
+   "implementationPermittedNow": "NONE",
+   "states": [
+    "MULTIPLE_VALID_PROFILES",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "statesNote": "UNRESOLVED_CONFLICT covers the historical provenance of 左輔 only; the product question is settled provisionally by A2."
+  },
+  {
+   "id": "A10-R09",
+   "topic": "Existing negative and boundary cases",
+   "question": "What do the existing proposals cover, and what do the A10 AI cases add?",
+   "questionKind": "METHODOLOGY",
+   "selected": "The researcher proposals use two distinct inputs (P1 = N1 = B1; B2) and one input-free negative (N2); no input covers TP-03, TP-04, TP-05 or day 30. The 13 A10 cases cover all 10 R7 scenario properties with concrete inputs. All are AI_DESIGNED_NOT_C9 and must be withheld from any c9 designer.",
+   "alternatives": [
+    "Write no AI cases and leave coverage to the human designer"
+   ],
+   "evidence": [
+    "E-PROPOSALS",
+    "E-SCHOOLS",
+    "E-A10-MEASURE"
+   ],
+   "sourceFamily": "n/a",
+   "edition": "n/a",
+   "whyFitsVietnameseUsage": "n/a",
+   "strongestCounterargument": "More AI cases increase the risk that a human designer is anchored by them, weakening IND-05.",
+   "confidence": {
+    "level": "HIGH",
+    "prose": "Mechanical comparison."
+   },
+   "uncertainty": "Which partitions the PANEL will require (PQ-NHAM-11).",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None.",
+   "compatibilityStrategy": "Cases are research data, not fixtures.",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "states": [
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ]
+  },
+  {
+   "id": "A10-R10",
+   "topic": "Calendar conventions for the birth stem",
+   "question": "Which year boundary, leap-month rule and 子-hour rule does the spec assume?",
+   "questionKind": "VN_PRODUCT_CONVENTION",
+   "selected": null,
+   "selectedNote": "None assumed. The source row states no boundary. Non-boundary cases avoid all three conventions; boundary cases give an outcome per partition and are NOT_DETERMINED until TP-03, TP-04 and TP-05 are recorded.",
+   "alternatives": [
+    "Lunar new year (runtime)",
+    "立春",
+    "Leap day-15 rule (runtime) vs leap-as-normal",
+    "子 hour without vs with day rollover"
+   ],
+   "evidence": [
+    "E-SCHOOLS",
+    "E-A10-MEASURE"
+   ],
+   "sourceFamily": "n/a",
+   "edition": "n/a",
+   "whyFitsVietnameseUsage": "Vietnamese practice varies on these points; A9 owns calendar conventions.",
+   "strongestCounterargument": "Leaving them open means the spec cannot be executed even after the Tứ Hóa operand exists.",
+   "confidence": {
+    "level": "HIGH",
+    "prose": "That the conventions are undecided is a recorded fact."
+   },
+   "uncertainty": "TP-03, TP-04, TP-05.",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "Measured on AI cases: TP-04 turns a palace-discriminating chart into a co-located one (BND-3); TP-05 moves the 化科 palace from 酉 to 辰 (BND-4).",
+   "compatibilityStrategy": "Runtime conventions unchanged.",
+   "implementationPermittedNow": "NONE",
+   "states": [
+    "INSUFFICIENT_EVIDENCE"
+   ]
+  }
+ ],
+ "dispositions": [
+  {
+   "id": "tuhoa_nham.c7",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES",
+    "ENGINEERING_SAFE_TO_PREPARE",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "rationale": "The scope is coherent only as a source-specific profile: WS2:82 (ws2-1963110.txt:27) reads 府 in the 壬 科 slot, evaluated only under P-SCOPED-QUANSHU and never as the VN default (A10-R03). A candidate spec is prepared internally (CANDIDATE_SPEC.json, A10-R05), but it cannot be evaluated: no registered edition (A10-R04), no stem fact and no Tứ Hóa operand in Sprint 3B (A10-R06), and HW-10.a, SA-14, TP-OP-01, TP-03 and HW3-C-08 are open. The c7 gate stays NOT_MET.",
+   "evidence": [
+    "ws2-1963110.txt:21, :27, :29",
+    "docs/knowledge/sources.json:7",
+    "backend/src/knowledge/conditional/contract.js:64-66",
+    "a2-tuhoa/DECISIONS.json SA-14",
+    "CANDIDATE_SPEC.json"
+   ],
+   "gate": {
+    "c7": "NOT_MET",
+    "c9": "NOT_MET",
+    "scoresChanged": false
+   },
+   "humanGateUnchanged": true
+  }
+ ],
+ "counts": {
+  "records": 10,
+  "dispositions": 1,
+  "evidenceIndex": 17
+ }
+}

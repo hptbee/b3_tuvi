@@ -1,0 +1,182 @@
+{
+ "packet": "vietnamese-editorial-adjudication-v1",
+ "worker": "A10",
+ "file": "CANDIDATE_SPEC.json",
+ "candidateId": "A10-CAND-NHAM-QUANSHU-KHOA",
+ "status": "AI_SELECTED_PROVISIONAL",
+ "statusScope": "Applies to the wording of this source-specific specification only. The specification is not evaluable now, is bound to no evidence record, is not a c7 record, is not approved by anyone, and changes no gate. c7 and c9 stay NOT_MET.",
+ "internalOnly": true,
+ "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+ "implementationNote": "INTERNAL_OPT_IN_ONLY covers this static, internal candidate file only, with no runtime consumer. Everything that needs a new operand, a new chart fact, an edition registration or an evidence binding is SEPARATE_PR_REQUIRED (see newOperandProposal and blockers).",
+ "scope": {
+  "subject": "The 科 cell of the 壬 row of the 全書 四化訣: for a 壬 birth-year stem, 化科 is carried by 天府 (府 expanded by TP-OP-01, pending).",
+  "optionalExtension": "The whole 壬 row (祿 天梁, 權 紫微, 科 天府, 忌 武曲) if PQ-NHAM-01 puts the whole row in scope. Only the 科 cell differs from the Vietnamese default.",
+  "layer": "natal only, keyed to the birth-year stem (生年干)",
+  "outOfScope": [
+   "other stems (庚 is tuhoa_canh)",
+   "temporal, flowing-year, decadal or flying 四化",
+   "the meaning of 化科",
+   "formation consumers combo_16, combo_18, combo_43",
+   "choosing a default profile",
+   "any change to tuHoaMap.json, starStatus.json or any runtime binding",
+   "the Ming witness, unless HW-01 is recorded"
+  ]
+ },
+ "profileDependency": {
+  "evaluatedOnlyUnder": "P-SCOPED-QUANSHU (a2-tuhoa/PROFILE_ALTERNATIVES.json): displayed marks stay P-VN-EDITORIAL; only clauses attributed to the 全書 are evaluated with the P-QING-QUANSHU row, and the output carries that label.",
+  "clauseTable": "P-QING-QUANSHU (壬科 = 天府; one cell differs from the runtime)",
+  "displayTable": "P-VN-EDITORIAL (unchanged; 壬科 = 左輔)",
+  "notAChangeToVnDefault": true,
+  "whyOnlySourceScoped": "The scope is a claim about what one witness family says. Outside a 全書-attributed clause it has no product meaning, and applying it to displayed marks would replace the Vietnamese convention that A2 recommends keeping (HW-10.c). Inside P-SCOPED-QUANSHU, A2 measured 0 displayed changes.",
+  "preconditions": [
+   "HW-10.a: OWNER allows a separately named, source-scoped profile (A2 recommends yes; still OWNER_DECISION_PENDING)",
+   "SA-14: OWNER records that 全書-attributed clauses on 壬 化科 use 天府 (A2 selected this provisionally as INTERNAL_OPT_IN_ONLY)",
+   "TP-OP-01: 府 = 天府 accepted by a READER_QING gloss or by the PANEL",
+   "TP-03: the year boundary that fixes the birth-year stem",
+   "HW3-C-08: adoption of the S1–S6 scoring rule, for any later scoring addendum",
+   "HW-01: only if the Ming witness is named"
+  ]
+ },
+ "profileIdentity": {
+  "declared": {
+   "sourceId": "ziwei-quanshu-tradition",
+   "editionId": null,
+   "schoolId": null
+  },
+  "sourceIdRegistered": "yes: docs/knowledge/sources.json:7 (sourceType unverified_attribution, edition null)",
+  "editionRegistered": "NO. sources.json editions[] has no entry for sourceId ziwei-quanshu-tradition, and none for Wikisource 卷二 rev 1963110 (MediaWiki sha1 0e567caa9f0f1235b9b06a172d9b8b23a8b5b400) or for NAJ 子060-0001.",
+  "proposedEditionIdNotRegistered": "zh-wikisource-quanshu-juan2-rev1963110 (a proposed name only; registering it is an OWNER/Lead registry change, SEPARATE_PR_REQUIRED)",
+  "schoolIdNull": "null means unqualified school scope in Sprint 3B (SPRINT_3B_CONDITIONAL_FOUNDATION.md:75). The profile is defined by source and edition, not by a school. docs/knowledge/schools.json has no 全書 school, and vn-tam-hop-default is the Vietnamese baseline, so it must not be used.",
+  "rejectedIdentities": [
+   {
+    "identity": "ziwei-quanshu-iztro-transcription / iztro-juan2-2f00e2ab0c80",
+    "reason": "Registered, but that 卷二 transcription has no 四化 verse (source-reproducibility-v2/conflict-reassessment/CONFLICT_REASSESSMENT.json:257). Declaring it would attribute WS2:82 to a witness that does not contain it."
+   },
+   {
+    "identity": "iztro-modern-software / iztro-modern-2f00e2ab0c80",
+    "reason": "Its table is the rival row (左輔, labelled 南派 at fortune/modern-minor/review-context.txt:2533-2535)."
+   }
+  ],
+  "consequence": "The identity cannot be declared in b3.internal-condition/1 today. A null editionId fails validProfile (contract.js:40-41; isId), so the candidate is INVALID_CONDITION. Any placeholder id fails profileKnown with loaded evidence (evidence.js:40-42), giving PROFILE_MISMATCH. This alone blocks evaluation."
+ },
+ "governingWitness": {
+  "witness": "WS2: Chinese Wikisource 紫微斗數全書/卷二, revid 1963110, MediaWiki sha1 0e567caa9f0f1235b9b06a172d9b8b23a8b5b400; print base UNKNOWN",
+  "lines": [
+   {"wikitextLine": 76, "committedAt": "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:21", "sha256": "608da2b7d8d586e6f357b3565e3eb44d76209d8d22824b8530b97086ad4e0e92", "role": "heading; keyed to 生年干 (birth-year stem)"},
+   {"wikitextLine": 82, "committedAt": "ws2-1963110.txt:27", "sha256": "cb510f127bf57aa973309baa7a5a40cd3bba5a9bcced434e392c252e30f2cb91", "role": "壬 row (and 癸 row); 科 slot glyph 府"},
+   {"wikitextLine": 84, "committedAt": "ws2-1963110.txt:29", "sha256": "43573961f0c5f179006c54e1567c457622c172af20153eb334406e34e68708ab", "role": "worked 甲 example; fixes slot order 祿 權 科 忌 (PQ-NHAM-04 pending)"},
+   {"wikitextLine": 80, "committedAt": "ws2-1963110.txt:25", "sha256": "b3090a5fca646d954a7a7881b566a7bfee9385058d1c5126d9e5144efc98a9bc", "role": "context: 戊–辛 rows (negative cases NEG-3, NEG-4)"},
+   {"wikitextLine": 46, "committedAt": "ws2-1963110.txt:7", "sha256": "267d9170a33827a9d3c4a279bc170f8a28167fae154625409e08077dc10f90bb", "role": "placement of the rival star 左輔 (by month, from 辰)"},
+   {"wikitextLine": "33-34", "committedAt": "ws2-1963110.txt:2-3", "sha256": "b4f431d4c22b7f251ab167f801b51c5be008bf6282dcb368da750f1432178634", "role": "紫微 and 天府 series order (for 天梁, 武曲 in the whole-row extension)"}
+  ],
+  "hashConvention": "sha256 of the cited wikitext lines joined by LF, no trailing LF (EXCERPT_INDEX.json rules.citedLinesSha256). All six recomputed by A10 and equal to EXCERPT_INDEX.json revisions.WS2.ranges.",
+  "notInRepository": "WS2 lines 77, 79, 81 and 83: content UNKNOWN (PQ-NHAM-03).",
+  "mingWitness": "NAJ 子060-0001 冊1 f76L c10 via knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:54 reads the same 壬 row, but it is AI-only (HW-01 open). Not used by this spec."
+ },
+ "operands": {
+  "府": {"expansion": "天府", "catalogStarId": "thien_phu", "basis": "TP-OP-01 pending; A2 a2-tuhoa/DECISIONS.json TP-OP-01 = AI_SELECTED_PROVISIONAL", "contested": true, "excluded": "府 = 左輔 by homophony is a hypothesis, not evidence (DOSSIER EV-P06)"},
+  "梁": {"expansion": "天梁", "catalogStarId": "thien_luong", "basis": "convention pending TP-OP-01 (whole-row extension only)"},
+  "紫": {"expansion": "紫微", "catalogStarId": "tu_vi", "basis": "convention pending TP-OP-01 (whole-row extension only)"},
+  "武": {"expansion": "武曲", "catalogStarId": "vu_khuc", "basis": "convention pending TP-OP-01 (whole-row extension only)"},
+  "rivalStar": {"name": "左輔", "catalogStarId": "ta_phu", "role": "carries 化科 only in the rival row; never in this profile"}
+ },
+ "expression": {
+  "canonicalForm": {
+   "syntax": "PROPOSED, NOT b3.internal-condition/1",
+   "tree": {
+    "op": "and",
+    "items": [
+     {"op": "birth_stem", "stems": ["ren"], "layer": "natal", "yearBoundary": "<TP-03 record id>"},
+     {"op": "tu_hoa_profile", "profileTable": "P-QING-QUANSHU", "hoa": "khoa", "target": "<function palace id>"}
+    ]
+   },
+   "meaning": "For a natal chart whose birth-year stem is 壬 under the recorded year boundary, the function palace <target> holds 化科 under the 全書 row. Under that row this is the palace that holds 天府.",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  "currentSyntaxRendering": {
+   "syntax": "b3.internal-condition/1 (validates; evaluates UNSUPPORTED by design)",
+   "candidate": {
+    "schemaVersion": "b3.internal-condition/1",
+    "conditionId": "a10-cand-nham-khoa-menh",
+    "profile": {"sourceId": "ziwei-quanshu-tradition", "editionId": "UNREGISTERED", "schoolId": null},
+    "evidenceRefs": [],
+    "expression": {"op": "and", "items": [{"op": "unresolved", "operand": "tu_hoa"}, {"op": "star_present", "target": "menh", "starId": "thien_phu"}]}
+   },
+   "placeholderWarning": "editionId UNREGISTERED is a placeholder that passes the id pattern only. It is not an edition id and must never be registered under that name.",
+   "unresolvedPlaceholderCovers": "The single {op:'unresolved', operand:'tu_hoa'} stands for both the birth-stem keying and the 化科 attribution, because the Sprint 3B grammar has no stem operand and no unresolved 'birth_stem' operand.",
+   "measuredOnAiCases": "UNSUPPORTED with UNRESOLVED_TU_HOA, UNSUPPORTED_OPERAND and MISSING_TRUSTED_EVIDENCE on all 12 case charts; release.allowed false (scratch probe; research_staging, no evidence handle)."
+  },
+  "parts": [
+   {"part": "birth-year stem = 壬 (natal, 生年干)", "expressibleNow": false, "why": "Sprint 3B public chart facts expose only functionId, branchId and starIds (chartFacts.js:41); no stem, no year boundary.", "needs": "a new chart fact and operand with an explicit year-boundary convention id", "implementationPermittedNow": "SEPARATE_PR_REQUIRED"},
+   {"part": "化科 attribution under the 全書 row", "expressibleNow": false, "why": "Tứ Hóa is deliberately unsupported: only {op:'unresolved', operand:'tu_hoa'} is accepted (contract.js:64-66; SPRINT_3B_CONDITIONAL_FOUNDATION.md:48, :56).", "needs": "a source-profile-scoped tu_hoa operand", "implementationPermittedNow": "SEPARATE_PR_REQUIRED"},
+   {"part": "天府 in the target function palace", "expressibleNow": true, "form": {"op": "star_present", "target": "<function palace id>", "starId": "thien_phu"}},
+   {"part": "co-location boundary (天府 and 左輔 in one palace)", "expressibleNow": true, "form": {"op": "same_palace", "target": "<function palace id>", "starIds": ["thien_phu", "ta_phu"]}},
+   {"part": "左輔 not in the target palace", "expressibleNow": true, "form": {"op": "star_absent", "target": "<function palace id>", "starId": "ta_phu"}, "caution": "This is a placement fact. It does not express '左輔 carries no 化科', which needs the Tứ Hóa operand."},
+   {"part": "profile identity", "expressibleNow": false, "why": "no registered edition (see profileIdentity)", "implementationPermittedNow": "SEPARATE_PR_REQUIRED"},
+   {"part": "evidence binding", "expressibleNow": false, "why": "No research record binds this tree; non-staging uses always add CONDITION_EVIDENCE_BINDING_MISSING (evidence.js:49).", "implementationPermittedNow": "SEPARATE_PR_REQUIRED"}
+  ],
+  "loweredDiagnosticForm": {
+   "bindable": false,
+   "status": "DIAGNOSTIC_ONLY_NOT_PROPOSED_FOR_BINDING",
+   "tree": "and( or( or(6 × and(star_present(p, loc_ton), branch(p, [12]))), or(6 × the same) ), star_present(menh, thien_phu) ) — 41 nodes, depth 5, within LIMITS",
+   "why it exists": "It shows that, for the 壬 row only, the source rule reduces to placements: 化科 palace = 天府 palace, and 祿存 at 亥 (WS2:64) occurs only for a 壬 stem in the runtime.",
+   "measured": "On the case charts it gives MATCH for POS-1, BND-1 and BND-5 and NO_MATCH for NEG-1, NEG-2 and NEG-3, matching the source-derived expectations (scratch probe).",
+   "whyNotBindable": [
+    "It hides a Tứ Hóa table choice inside structural predicates, which Sprint 3B deliberately leaves unsupported (SPRINT_3B_CONDITIONAL_FOUNDATION.md:56).",
+    "It infers the historical birth stem from an engine placement of 祿存 and silently imports the runtime's lunar-new-year boundary (TP-03 undecided); profile compatibility must not transfer calculation conventions to source semantics (:77).",
+    "It would break for any future profile in which 祿存 placement differs (schools.json variant calc-thien-luong-loc-kinh-da)."
+   ]
+  },
+  "forbiddenConstructs": [
+   {"construct": "star_present / star_absent / same_palace with starId hoa_khoa (or any Hóa star id)", "why": "The Hóa marks in chart facts are placed by the runtime table (tuviRules.mjs:250 reads tuHoaMap; key 8 has Tả Phù), so they evaluate the rival 左輔 row. Measured: star_present(menh, hoa_khoa) is NO_MATCH on POS-1, where the source row puts 化科 in Mệnh, and MATCH on NEG-1, where it does not. In the 壬 algebra space the two rows disagree at Mệnh level on 3,888 of 25,056 inputs (1,980 + 1,908)."},
+   {"construct": "the legacy engine operator tu_hoa (conditionEval.js:152-162)", "why": "It reads the runtime association built from tuHoaMap (normalizeChart.js:60-75, attachTuHoa). Sprint 3B rejects it (INVALID_CONDITION with fields, UNKNOWN_OPERATOR bare)."},
+   {"construct": "using the runtime as the oracle for expected outputs", "why": "The runtime row is the rival under review (IND-02)."}
+  ]
+ },
+ "newOperandProposal": {
+  "status": "NOT_APPROVED; out of scope to add here",
+  "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+  "requirements": [
+   "The operand names a profile table id (P-QING-QUANSHU) and never reads tuHoaMap.json or the Hóa marks of the displayed chart.",
+   "The birth-year stem is a new adapter fact with an explicit year-boundary convention id (TP-03); with no recorded convention the result is INDETERMINATE, never NO_MATCH.",
+   "Leap-month (TP-04) and 子-hour (TP-05) conventions are carried as explicit facts for boundary charts, not assumed.",
+   "Every result carries the profile label and stays withheld under the unchanged release policy.",
+   "The operand is enabled only when the caller selects the same {sourceId, editionId, schoolId}, which first needs a registered edition.",
+   "Independent positive, negative and boundary fixtures; these AI cases are not c9 cases and must not be reused as such."
+  ]
+ },
+ "provenance": {
+  "author": "AI worker A10 (self-reported model id claude-opus-5-5)",
+  "inheritsFrom": [
+   "human-review-preparation-v1/tuhoa-nham-review/DOSSIER.json (R7)",
+   "vietnamese-editorial-adjudication-v1/a2-tuhoa/DECISIONS.json (SA-14, TP-OP-01, HW-10.a)",
+   "vietnamese-editorial-adjudication-v1/a2-tuhoa/PROFILE_ALTERNATIVES.json (P-QING-QUANSHU, P-SCOPED-QUANSHU)"
+  ],
+  "independentChecks": [
+   "Recomputed six WS2 line hashes against EXCERPT_INDEX.json",
+   "Recomputed the 壬 algebra counts (22,968 / 2,088 / 1,980 / 1,908 / 180); same method family as R7, so not an independent check of the method",
+   "Placement algebra vs runtime placement on all 87,540 壬 charts 1900–2099 × 12 hours: 0 mismatches (placements only, no Hóa)"
+  ],
+  "humanReview": "none"
+ },
+ "evaluationReadiness": {
+  "evaluableNow": false,
+  "blockers": [
+   "No registered edition for WS2 rev 1963110 under ziwei-quanshu-tradition (profile identity cannot be declared)",
+   "No source-profile-scoped tu_hoa operand (only the unresolved placeholder exists)",
+   "No birth-stem chart fact in Sprint 3B",
+   "No evidence record or condition binding (CONDITION_EVIDENCE_BINDING_MISSING)",
+   "Human/owner preconditions open: HW-10.a, SA-14, TP-OP-01, TP-03, HW3-C-08 (and HW-01 for any Ming claim)"
+  ]
+ },
+ "doesNotAuthorize": [
+  "a runtime change",
+  "tuHoaMap.json edits",
+  "a profile selector",
+  "a default profile",
+  "a change to any Source Review gate score (c7 and c9 stay NOT_MET)",
+  "a c9 case",
+  "a sources.json edition entry",
+  "release"
+ ]
+}

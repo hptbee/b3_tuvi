@@ -1,0 +1,186 @@
+{
+  "packet": "vietnamese-editorial-adjudication-v1",
+  "worker": "A11",
+  "file": "CANDIDATE_SPEC.json",
+  "specId": "A11-NC01-SB-CANDIDATE-1",
+  "status": "AI_CANDIDATE_INTERNAL_ONLY",
+  "caution": "An AI-written candidate specification for review. It is not activated, not bound to any runtime path, not registered, and not a panel decision. It scores no gate. Recorded gate statuses are copied unchanged from READINESS.json. Nothing here is SOURCE_VERIFIED, HUMAN_VERIFIED, EXPERT_APPROVED or RELEASE_AUTHORIZED. Implementation is Lead-only, after review, in a separate PR.",
+  "pathBase": "docs/knowledge/research/ (unless a path starts with backend/ or docs/)",
+  "candidate": {
+    "candidateId": "NC-01",
+    "packId": "SR-C-02",
+    "readinessRecord": "citation-readiness-v1/source-review-readiness/READINESS.json:5049",
+    "dossier": "human-review-preparation-v1/nc01-review/DOSSIER.json (R8, inherited)"
+  },
+  "scope": {
+    "option": "S-B",
+    "label": "Anchor and direction only",
+    "selectionState": "AI_SELECTED_PROVISIONAL",
+    "decisionRecord": "DECISIONS.json A11-01",
+    "claim": "For a native whose birth-year branch belongs to one of the four triads named in WS2 179, the minor-limit (小限 / Tiểu hạn) count starts at the palace WS2 179 names for that triad; the count runs 順 for a male and 逆 for a female, and the 陰陽 of the year does not change this (WS2 177).",
+    "scopedOut": [
+      { "item": "age attached to the start palace (AGE-1)", "reason": "The governing lines contain no numeral, age or year word (measured: 0 of 17 probe tokens in excerpt L82 and L84). Under S3 a silent source cannot supply it." },
+      { "item": "step per year / any palace after the start palace (AGE-2)", "reason": "Implied only (IH, TC-10); 數 in WS2 177 names a counting direction, not a unit." },
+      { "item": "童限 lines and the handover to the adult limits (AGE-3)", "reason": "WS2 181-183 are not committed in v3; HW3-C-06 / U-12 open; T1 conflicts (TC-15)." },
+      { "item": "age convention and its calendar basis (AGE-4)", "reason": "No age operand under S-B." },
+      { "item": "viewing year, flow year, any fortune for a given year", "reason": "Needs a step and an age scale; the classical capability tieu_han stays blocked (backend/src/time/timeEngine.js:31,43,53,62)." },
+      { "item": "interpretation of the palace reached", "reason": "Not part of NC-01; no interpretation is sourced or permitted." }
+    ],
+    "proposedExclusionWordingForPanel": {
+      "provenance": "AI_DRAFT for TPL-C7 acceptedExclusions; the PANEL must state its own exclusion (silence does not satisfy c6: knowledge-wave-3/temporal/SOURCE_REVIEW_CRITERIA_REASSESSMENT.md:14,52)",
+      "text": "This claim states only the start palace and the counting direction. It makes no statement about the age attached to any palace, the number of palaces advanced per year, the 童限 lines (WS2 181-183) or the handover from them. These are excluded from the claim, not denied."
+    }
+  },
+  "profileIdentity": {
+    "proposedProfileLabel": {
+      "value": "QUANSHU_CLASSICAL_MINOR_ANCHOR",
+      "status": "RESEARCH_PROPOSAL_NOT_REGISTERED",
+      "measured": "Appears only in research packets (READINESS.json, nc01-review DOSSIER.*, knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.*, knowledge-wave-3-1/source-review/SOURCE_REVIEW_DOSSIERS.*). Not in backend/, docs/knowledge/sources.json or docs/knowledge/schools.json."
+    },
+    "sourceId": {
+      "value": "ziwei-quanshu-tradition",
+      "registered": true,
+      "locator": "docs/knowledge/sources.json:7",
+      "registryStatus": "sourceType unverified_attribution, bibliographicStatus unverified_attribution, edition null, url null"
+    },
+    "editionId": {
+      "value": null,
+      "registered": false,
+      "finding": "The governing witness, Wikisource 卷二 revid 1963110 (WS2), has no registered edition. docs/knowledge/sources.json lists 5 editions: three T1 editions, iztro-juan2-2f00e2ab0c80 and iztro-modern-2f00e2ab0c80. None is the Wikisource revision.",
+      "notSubstitutable": "iztro-juan2-2f00e2ab0c80 (source ziwei-quanshu-iztro-transcription) is a registered 卷二 transcription, but its mirror lacks the 安大限訣/安小限訣 passages (juan2-palace/README.md:34; measured: no 安小限 in juan2-palace/foundational-family-packet/derived-juan2.txt). It cannot carry NC-01.",
+      "consequence": "A Sprint 3B profile triple {sourceId, editionId, schoolId} cannot be formed from registered ids today. Registering a WS2 edition is a c1 act for the PANEL/OWNER and a registry change for the Lead; this spec does not do it."
+    },
+    "schoolId": {
+      "value": null,
+      "meaning": "Unqualified school scope (docs/engineering/SPRINT_3B_CONDITIONAL_FOUNDATION.md, 'Explicit profile applicability'). The 全書 claim is not attributed to vn-tam-hop-default."
+    },
+    "witness": {
+      "id": "EV-Q1",
+      "name": "WS2 (Wikisource 卷二)",
+      "revid": 1963110,
+      "revisionSha1": "0e567caa9f0f1235b9b06a172d9b8b23a8b5b400",
+      "range": "SR-WS2-173-179 (source-reproducibility-v3/qing-excerpts/EXCERPT_INDEX.json:238)",
+      "excerptFile": "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+      "governingLines": [
+        { "ws2Line": 177, "excerptLine": 82, "sha256LF": "dbfea513dce67252db35ddbbabab343e0d2071d3f0f59dd396c82c894d24f454", "codePoints": 21, "utf8Bytes": 61 },
+        { "ws2Line": 178, "excerptLine": 83, "blank": true },
+        { "ws2Line": 179, "excerptLine": 84, "sha256LF": "7660dcc21835a18edcc3dbc0d66bcb93747e73aaddd101a926d9752502e256d2", "codePoints": 33, "utf8Bytes": 97 }
+      ],
+      "governingLinesSha256": "f8375e3ec3e298598934b37f361831c7d95c81e4cf0b0fb9d1eda56e9ca013d9",
+      "rangeCitedLinesSha256": "ed499990689854aa9630541fdbda3ba3cafe314950da346b08c8dc89bf76b17f",
+      "hashConvention": "sha256 of excerpt-file lines joined with LF, no trailing LF; recomputed by A11 (counts.mjs) and equal to the R8 and v3 values",
+      "printEditionBehindTranscription": "UNKNOWN (READINESS.json provenanceStatus)",
+      "notRelied": [
+        "EV-Q2 fortune/ziwei-quanshu-juan2-limits.txt (unpinned; EC-07 醜 artefact)",
+        "EV-M1 knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:83-85 (Ming, AI transcription; corroborative only)",
+        "EV-I1 fortune/modern-minor/review-context.txt:2439-2443 (iztro verse; another profile; RIGHTS R-4)",
+        "EV-T1 T1 §10.3 (locator only)"
+      ]
+    }
+  },
+  "operands": [
+    {
+      "id": "birthYearBranch",
+      "domain": "one of the twelve earthly branches; product encoding integer 1-12 with 1 = Tí and 12 = Hợi (backend/src/engine/constants.js:5)",
+      "source": "WS2 179 names the branches of each triad (寅午戌 / 申子辰 / 巳酉丑 / 亥卯未)",
+      "convention": {
+        "yearBoundary": "Tết (lunar new year) as the Vietnamese default: A9-02 AI_RECOMMENDED_FOR_VN_PROFILE, A9-03 natal part (a9-fortune/DECISIONS.json). 立春 is a named non-default alternative. The source is silent. OWNER HW3-C-10 is still pending; this convention is provisional.",
+        "engine": "The existing converter's Tết-based lunar year (backend/src/engine/lunar.js; read by modernMinor.js:46-53 as chart.lunar.chiName)",
+        "supportedDates": "1200-01-31 to 2199-12-31 (backend/src/time/timeContext.js:14). See observation OBS-A11-3 for the lower edge."
+      },
+      "dependence": "Measured: no two adjacent branches share a triad (0 of 12 adjacent pairs), so any one-year disagreement between boundary conventions changes the start palace. Tết vs civil 1 January: 6,963 of 18,139 January-March days in 1900-2100, every one changes the triad. Tết vs 立春: 1,486 of 73,414 days (A9 measurement), every one changes the triad."
+    },
+    {
+      "id": "sex",
+      "domain": "male | female; product encoding gender 1 | -1 (modernMinor.js:20,47)",
+      "source": "WS2 177: 男 and 女 each with its own counting direction",
+      "failClosed": "Any other or missing value yields no output."
+    }
+  ],
+  "excludedOperands": [
+    { "id": "yinYangOfYear", "reason": "WS2 177 states it is irrelevant (不论阴阳). Measured: the three members of each triad share stem/branch parity (spacing 4), so 陰陽 is constant within a triad; a test of this property must vary the triad." },
+    { "id": "nominalAge", "reason": "scoped out (S-B)" },
+    { "id": "viewingYear", "reason": "scoped out (S-B)" },
+    { "id": "birthMonth / leap month / day / hour", "reason": "not named by the governing lines; they matter only through the year boundary (see AI_DESIGNED_CASES B-03 for the 23:00 day-rollover alternative)" }
+  ],
+  "outputs": {
+    "startBranch": {
+      "table": [
+        { "triadBranches": ["Dần", "Ngọ", "Tuất"], "triadIds": [3, 7, 11], "startBranch": "Thìn", "startBranchId": 5, "source": "ws2-1963110.txt:84, clause 1" },
+        { "triadBranches": ["Thân", "Tí", "Thìn"], "triadIds": [9, 1, 5], "startBranch": "Tuất", "startBranchId": 11, "source": "ws2-1963110.txt:84, clause 2 (WV-1 at this clause: 自 in WS2, 起 in W1 AI)" },
+        { "triadBranches": ["Tị", "Dậu", "Sửu"], "triadIds": [6, 10, 2], "startBranch": "Mùi", "startBranchId": 8, "source": "ws2-1963110.txt:84, clause 3 (WV-2 concerns W1 only)" },
+        { "triadBranches": ["Hợi", "Mão", "Mùi"], "triadIds": [12, 4, 8], "startBranch": "Sửu", "startBranchId": 2, "source": "ws2-1963110.txt:84, clause 4" }
+      ],
+      "coverage": "measured: the four triads partition all 12 branches; the four start branches are distinct"
+    },
+    "countingDirection": {
+      "values": [
+        { "sex": "male", "direction": "順", "vi": "thuận", "source": "ws2-1963110.txt:82" },
+        { "sex": "female", "direction": "逆", "vi": "nghịch", "source": "ws2-1963110.txt:82" }
+      ],
+      "meaningForConsumers": {
+        "assumption": "SA-3: 順 = ascending branch order (Tí → Sửu → Dần …), 逆 = descending",
+        "basis": "IH, not stated in WS2 177-179. The same committed range (ws2-1963110.txt:80, WS2 175) places 父母宮 at 命前一宮 under 順行; the engine layout puts 父母 at Mệnh + 1 branch (measured 24 of 24 charts). Record DECISIONS.json A11-07.",
+        "useUnderS-B": "Annotation only. S-B emits no second palace, so no output value depends on SA-3."
+      }
+    },
+    "notEmitted": ["any palace other than the start palace", "any age", "any step size", "any 童限 palace", "any interpretation"]
+  },
+  "structuralAssumptions": [
+    { "id": "SA-1", "text": "The four triads partition the twelve branches.", "measured": "12 branches covered, 4 triads, members spaced by 4" },
+    { "id": "SA-2", "text": "Each start branch is the branch opposite the last-named member of its triad (辰↔戌, 戌↔辰, 未↔丑, 丑↔未).", "status": "AI-observed regularity in the table; not stated by the source; not used by the spec" },
+    { "id": "SA-3", "text": "順 = ascending branch order.", "status": "IH; annotation only under S-B (A11-07)" },
+    { "id": "SA-4", "text": "Sex is binary in the source; anything else yields no output.", "status": "source wording; product fail-closed rule" },
+    { "id": "SA-5", "text": "The birth-year branch is the Tết-based lunar year of the existing converter.", "status": "VN convention, provisional (A9-02/A9-03; HW3-C-10 pending)" }
+  ],
+  "calendarDependencies": {
+    "yearBoundary": "decisive near Tết (see operands.birthYearBranch.dependence)",
+    "hourRollover": "Only through the date: under the 23:00 day-change alternative (A9-07 alternative B) a birth at 23:xx on the eve of Tết moves to the next lunar year. Engine convention: the day changes at 00:00 (backend/src/engine/hourBranch.js:5-9).",
+    "leapMonth": "No effect (the year branch is unchanged inside a leap month)",
+    "age": "None (S-B has no age)",
+    "timezone": "Only through the birth date conversion; Asia/Ho_Chi_Minh civil-day semantics (Sprint 12 doc)"
+  },
+  "expressibility": {
+    "sprint3bConditionSyntax": {
+      "reference": "docs/engineering/SPRINT_3B_CONDITIONAL_FOUNDATION.md; backend/src/knowledge/conditional/contract.js:46-88; chartFacts.js:41",
+      "verdict": "NOT_EXPRESSIBLE_AS_A_WHOLE",
+      "expressibleParts": [
+        "The output branch encoding (integer 1-12, 1 = Tí) equals the branchIds encoding of the 'branch' operator (contract.js:75-78)."
+      ],
+      "notExpressible": [
+        { "part": "birthYearBranch operand", "why": "Chart facts expose only functionId, branchId and starIds per palace (chartFacts.js:41). No natal-year field exists." },
+        { "part": "sex operand", "why": "Not in chart facts." },
+        { "part": "the rule itself", "why": "NC-01 maps inputs to a branch and a direction. The syntax only evaluates boolean predicates over function-palace facts." },
+        { "part": "a temporal target", "why": "Targets must be function palaces (contract.js:74). Measured: {op:'branch', target:'tieu_han'} → INVALID_CONDITION." },
+        { "part": "a temporal operator", "why": "Measured: a bare {op:'tieu_han_start'} → valid shape but UNKNOWN_OPERATOR (UNSUPPORTED); with extra fields → INVALID_CONDITION; {op:'unresolved', operand:'temporal'} → INVALID_CONDITION (the unresolved enum has brightness, tu_hoa, formation, r10, xian_gong only, contract.js:65)." }
+      ],
+      "needs": "A new natal operand family (birth-year branch, sex) and a value-producing rule type, or a separate temporal/fortune contract. Temporal operands are deliberately unsupported in b3.internal-condition/1. Any change is SEPARATE_PR_REQUIRED (Lead)."
+    },
+    "sprint12TimeContext": {
+      "reference": "docs/engineering/SPRINT_12_TIME_CONTEXT_FOUNDATION.md; backend/src/time/timeContext.js; timeEngine.js",
+      "finding": "The classical capability tieu_han is a fixed blocked stub (timeEngine.js:31) with missing parameters age_on_start_palace and step_size (:62). S-B supplies neither, so it cannot unblock that capability. S-B is age-free and viewing-year-free, so it would be a natal annotation (like the dai_han_label natal label), not a fortune for a year.",
+      "existingEquivalent": "The opt-in modern profile iztro-pinned-age1-sex-triad at nominalAge 1 returns the same start branch for all 24 branch × sex combinations, and its age-2 branch moves +1 for male and -1 for female (measured 24 of 24; binding ok). S-B adds a classical provenance label, not a new number."
+    }
+  },
+  "recordedGates": {
+    "source": "citation-readiness-v1/source-review-readiness/READINESS.json, candidate NC-01, gates.*.recorded",
+    "copiedUnchanged": true,
+    "c1": "PARTLY", "c2": "PARTLY", "c3": "PARTLY", "c4": "PARTLY", "c5": "NOT_MET",
+    "c6": "NOT_MET", "c7": "NOT_MET", "c8": "PARTLY", "c9": "NOT_MET", "c10": "NOT_MET",
+    "note": "No gate is pre-marked N_A or changed. Under S-B the PANEL scope record would be evidence a later append-only scoring addendum may cite (R9 PROCESS.md section 7 step P9 and section 9). It is not a score."
+  },
+  "c10AmbiguityListForS-B": [
+    { "id": "WV-1", "status": "AI gloss: not predicate-affecting for the anchor (A11-02); READER_QING confirmation still pending" },
+    { "id": "WV-2", "status": "Relevant only if W1 is relied on; WS2 reads 巳 (A11-03); READER_MING pending if W1 is used" },
+    { "id": "yearBoundary", "status": "OWNER HW3-C-10 pending; provisional Tết (A9-02/A9-03)" },
+    { "id": "sexValues", "status": "PANEL operand acceptance pending" },
+    { "id": "SA-3 direction meaning", "status": "annotation only under S-B" }
+  ],
+  "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+  "doesNotAuthorize": {
+    "runtimeUse": false,
+    "publicRelease": false,
+    "engineeringBinding": false,
+    "sourceReviewGateMet": false
+  }
+}
