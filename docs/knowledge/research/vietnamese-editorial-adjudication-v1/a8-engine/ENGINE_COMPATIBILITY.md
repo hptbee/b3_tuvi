@@ -84,7 +84,7 @@ A2 measured display impact (8.49% to 19.18% of a solar-calendar universe) but le
 | Sát clause | absent over tam phương tứ chính (7 stars incl. Hóa Kỵ) | not in the span; resembles the negative layer A6 places in 卷二 |
 | Section | no gender condition | heading is the female-chart rhapsody |
 
-Caveat: 29 of 35 code points are known by hash only. The 108s article the rule cites (`sourceRef`) was never re-read in this packet, so the rule may be a faithful 108s transcription.
+Ruling (V1, ESC-A8-01): the rule is a B3 engineering predicate whose 108s source is uncaptured; the stored L663 covers both 子 and 午, places the host in 身命 and names no 權, 祿存 or sát clause. Which reading the product follows stays UNRESOLVED_CONFLICT (owner). From committed evidence only the zone and the missing Khoa are firm (Ngọ comes from L661); 29 of 35 code points are known by hash only here. The 108s article the rule cites (`sourceRef`) was never re-read in this packet, so the rule may be a faithful 108s transcription.
 
 Measured (259,200 grid charts; formation = Cự Môn sole in Mệnh at Tí/Ngọ):
 - formation 3,600 (1.39%); code grade `met` 36 (1.0% of formation).

@@ -151,17 +151,21 @@ No git command of any kind was run.
   - `matchLegacyCombinations refs backend\src\engine\combinationMatch.js`
   - `contract unresolved list incl xian_gong true`
 - **Generators:** the scratch scripts `build.py` and `decisions.py` (not committed) wrote `OPERAND_SUPPORT.json`, `DECISIONS.json` and `ESCALATIONS.json`. The two Markdown files and `counts.mjs` were written by hand.
-- **Self-check:** `node …/a3-brightness/counts.mjs` printed `counts.mjs: 525 checks passed; all recorded backend/frontend hashes match`. See "Self-check runs" below.
+- **Lead review fixes** (V1-12, V4-10; made through the scratch generators and by hand in the MD and counts.mjs; no git):
+  - E:97 prints （無）（陷） as two separate brackets, so reading it as 無陷 is now marked as an interpretation in OP-05, CIS-A-01 c1, the Q-BR-01.B evidence and rationale, and BRIGHTNESS_RESOLUTION §2. counts.mjs now checks for the separate brackets.
+  - The one record with a non-null `selected` and an INSUFFICIENT_EVIDENCE state (Q-BR-01.B) now has `statesScope`, also mirrored on its disposition: INSUFFICIENT_EVIDENCE → HISTORICAL_READING, AI_SELECTED_PROVISIONAL → VN_PRODUCT_CONVENTION. counts.mjs enforces this.
+- **Self-check:** `node …/a3-brightness/counts.mjs` printed `counts.mjs: 526 checks passed; all recorded backend/frontend hashes match`. See "Self-check runs" below.
 
 ### Self-check runs
 
-- **Strict path, repository files:** `counts.mjs: 525 checks passed; all recorded backend/frontend hashes match`, exit 0. The T1 text layer was present, so the T1 checks ran.
-- **Mutation:** `measured.rtHCells` was set to 49 in `DECISIONS.json`. The run printed `RT H cells: got 50, expected 49` and `1 of 525 checks failed`, exit 1. The file was then restored from a byte copy, and `cmp` confirmed it was identical.
+- **Strict path, repository files:** `counts.mjs: 526 checks passed; all recorded backend/frontend hashes match`, exit 0. The T1 text layer was present, so the T1 checks ran.
+- **Mutation:** `measured.rtHCells` was set to 49 in `DECISIONS.json`. The run printed `RT H cells: got 50, expected 49` and `1 of 526 checks failed`, exit 1. The file was then restored from a byte copy, and `cmp` confirmed it was identical.
 - **Drift path:** run with `A3_BACKEND_ROOT=<scratch>/drift`.
   - Setup: the scratch copy of `starStatus.json` had one cell changed, `formulaV1.mjs` was absent, and the other files were identical copies.
   - Two warnings were printed: one for `starStatus.json`, naming both hashes, and one for `formulaV1.mjs` (MISSING).
-  - Result: `494 checks passed; runtime-derived checks skipped for 2 drifted or missing file(s)`, exit 0.
-- **Drift plus a research-side mutation** (`xianListCells` set to 14): `1 of 494 checks failed`, exit 1. The file was restored and `cmp` confirmed it was identical. The final run passed 525 checks, exit 0.
+  - Result: `495 checks passed; runtime-derived checks skipped for 2 drifted or missing file(s)`, exit 0.
+- **Drift plus a research-side mutation** (`xianListCells` set to 14): `1 of 495 checks failed` in the original round, exit 1. The file was restored and `cmp` confirmed it was identical.
+- **statesScope mutation** (`statesScope` removed from record Q-BR-01.B): `Q-BR-01.B: statesScope required (V4-10)`, `1 of 526 checks failed`, exit 1. The file was restored and `cmp` confirmed it was identical. The final run passed 526 checks, exit 0.
 
 ### Outputs
 
@@ -169,8 +173,8 @@ SHA-256 values are taken over LF content. README.md is excluded because it canno
 
 | Path | sha256 |
 | --- | --- |
-| `docs/knowledge/research/vietnamese-editorial-adjudication-v1/a3-brightness/DECISIONS.json` | `4478d2a6024ad8bb4fbb4a7cbeb03730a4bdc9789abce52d09918ede742fd4ec` |
-| `docs/knowledge/research/vietnamese-editorial-adjudication-v1/a3-brightness/OPERAND_SUPPORT.json` | `4bf509f9d871611f695f0a05bd0aab654ca3fd668bc75825f0b31ef0f05925f6` |
+| `docs/knowledge/research/vietnamese-editorial-adjudication-v1/a3-brightness/DECISIONS.json` | `e9c06cf22a3d415ce0bf33a08dbd63496ab192ad98bde7219e5f609133826eb7` |
+| `docs/knowledge/research/vietnamese-editorial-adjudication-v1/a3-brightness/OPERAND_SUPPORT.json` | `17b681c5436901f04c144a13bb42ffacdb5241693feea6d70e3435e302c6c11a` |
 | `docs/knowledge/research/vietnamese-editorial-adjudication-v1/a3-brightness/ESCALATIONS.json` | `37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570` |
-| `docs/knowledge/research/vietnamese-editorial-adjudication-v1/a3-brightness/BRIGHTNESS_RESOLUTION.md` | `4c87391f83de17d6df65192a69f7c6c6cf965f729ee7816456a00e3d83d6596b` |
-| `docs/knowledge/research/vietnamese-editorial-adjudication-v1/a3-brightness/counts.mjs` | `1a4cce849368f112d63b3b84eecf901008f271dd0f646f6fb3cd5c61b4e5c419` |
+| `docs/knowledge/research/vietnamese-editorial-adjudication-v1/a3-brightness/BRIGHTNESS_RESOLUTION.md` | `6b7e746e1d293ee287322619cba081fa05cd6e25394ddbeccb170f2fd530e48c` |
+| `docs/knowledge/research/vietnamese-editorial-adjudication-v1/a3-brightness/counts.mjs` | `2c198cc54d4f926ff5eb32901b086ea6b44c18aac284234379da12eef3e49c48` |

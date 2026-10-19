@@ -11,7 +11,7 @@
 
 ## Why the weak point is R3, not the unit
 
-R3 is existential: one unconditioned layer is enough for `SOURCE_SUPPORTED`. The audit record shows the consequence. TD-09 is `SOURCE_SUPPORTED`, its `missingConditions` array is empty, yet its own note lists the omitted 陷地雖化權祿也兇 branch (`LEGACY_MEANING_AUDIT.json:1925` area). Under C alone that information is only in prose, so no count can see it. Track C itself says the flattening "is real for the entry" and A "is right about the entry" (TD-08 and TD-09 notes). Both tracks agree on the texts; they differ on which error to guard against.
+R3 is existential: one unconditioned layer is enough for `SOURCE_SUPPORTED`. The audit record shows the consequence. TD-09 is `SOURCE_SUPPORTED`, its `missingConditions` array is empty, yet its own note lists the omitted 陷 branch of W2:164 (line sha256 7f3d57cd…cdde) (`LEGACY_MEANING_AUDIT.json:1925` area). Under C alone that information is only in prose, so no count can see it. Track C itself says the flattening "is real for the entry" and A "is right about the entry" (TD-08 and TD-09 notes). Both tracks agree on the texts; they differ on which error to guard against.
 
 ## Risk table
 
@@ -21,7 +21,7 @@ False approval (FA): an entry shown as source-supported while it omits an advers
 | --- | --- | --- | --- |
 | **FA, judged entries** | Lowest. All 5 flattening entries are caught. | Highest. TD-08, TD-09, TA-07, TA-08 stay `SOURCE_SUPPORTED` while the entries drop the 陷 branches (W2:164, W2:254, W2:256-257). | Low. Same 5 entries carry the flag; the class is unchanged but cannot be reported alone. |
 | **FA, unjudged entries** | Not controlled. 49 of 69 SS statements are in entries with no Track A entry-level reading (8 palace, 41 basicMeaning or rule). A cannot give them a class until read. | Not controlled, and nothing marks them as unread. | Marked `NOT_ASSESSED`, so the gap is visible. This is the main gain over C. |
-| **FR** | Highest. TA-08 (心性溫和, W2:254 and QA:am:3), TD-09 (QA:duong:5) and TD-08 (QA:duong:7) are each stated without a condition in a retained layer, yet would lose support. The label `LEGACY_FLATTENS_CONDITIONS` also folds "attribute is wrong" into "entry is incomplete". | None. | None. The attribute class is kept. |
+| **FR** | Highest. TA-08 (trait stated at W2:254, line sha256 e5131187…70c8, and QA:am:3), TD-09 (QA:duong:5) and TD-08 (QA:duong:7) are each stated without a condition in a retained layer, yet would lose support. The label `LEGACY_FLATTENS_CONDITIONS` also folds "attribute is wrong" into "entry is incomplete". | None. | None. The attribute class is kept. |
 | **Matches what the user sees** | Yes (one paragraph). | No (the user never sees a per-attribute class). | Yes, through the flag and the reporting rule. |
 | **Cost** | Needs entry-level reading of 32 more entries (13 palace, 14 basicMeaning, 5 rule) before any total is complete. | None. | Same reading, but it can be done gradually; unread entries stay `NOT_ASSESSED`. |
 | **Weakness** | Cannot yet give a complete total. | Existing blind spot persists. | Advisory only; if nobody reads the flag it behaves like C. |
@@ -47,6 +47,10 @@ The other 7 statements inside the 5 flagged entries (TD-09b, TA-09, TD-10, TD-11
 
 Separate from the unit: HW31-C-02 (most-restrictive layer) could move up to 3 of the 4 named statements to `SOURCE_SUPPORTED_WITH_CONDITIONS` under any of A, C or P. It is not decided here.
 
+## How rules R1 and R3 rank under P
+
+R1 (`LEGACY_MEANING_AUDIT.json:9`) already yields `SOURCE_SUPPORTED_WITH_CONDITIONS` when an unconditional favourable claim has its opposite only in a named conditional branch of the same entry. Under P the order is: R1 first, because a stated opposite branch is a condition on that very attribute; R3 applies only to attributes with no such branch. The flag covers what neither rule reaches: an adverse branch that does not oppose the attribute (an outcome clause in the same passage), so R1 does not fire and R3 would otherwise report plain `SOURCE_SUPPORTED`. R1 and the flag can both apply to one entry; R1 changes an attribute class, the flag never does.
+
 ## Runtime and compatibility
 
 - **Served API output:** unchanged under all three. A grep for the class names across `backend/src` and `backend/tests` found 0 files. `legacy-stars.v1.json` matches the LF sha recorded by R2. HW31-C-01 governs serving and is not touched.
@@ -60,7 +64,7 @@ P is advisory. If consumers read only the class, P degrades to C and the extra f
 
 ## Unresolved sub-question (escalated)
 
-**SA-02 / HWF-03:** whether the 入廟 clause of W2:164 scopes TD-08's trait. This is a classical reading and belongs to an Opus reviewer ([ESCALATIONS.json](ESCALATIONS.json) E-A4-01, `UNRESOLVED_CONFLICT`). The methodology choice does not depend on it; only TD-08's attribute class under C and P does, and only if HW31-C-02 is adopted.
+**SA-02 / HWF-03:** whether the 入廟 clause of W2:164 scopes TD-08's trait. This is a classical reading and belongs to an Opus reviewer ([ESCALATIONS.json](ESCALATIONS.json) E-A4-01, `UNRESOLVED_CONFLICT`). The Opus ruling on E-A4-01 (`escalations/ESCALATION_RULINGS.json`) is also unresolved, with a LOW-confidence lean to wide scope; under R3 TD-08 stays SOURCE_SUPPORTED either way because QA:duong:7 is an unconditioned layer. Only the most-restrictive-layer rule (HW31-C-02) would make W2:164 govern. The methodology choice does not depend on it; only TD-08's attribute class under C and P does, and only if HW31-C-02 is adopted.
 
 ## Limits
 

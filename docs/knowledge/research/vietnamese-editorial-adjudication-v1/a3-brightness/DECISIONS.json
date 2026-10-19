@@ -313,7 +313,7 @@
         "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:183, :349, :803 (入廟 and 陷地 contrasted inside one paragraph)",
         "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:184-189, :350-355 (0 陷)",
         "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:741-742 (陷宮 continues the 武曲 sentence)",
-        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:97 (七殺 無陷, AI); w1_tongyuan_D.txt:182 (武曲 無失陷, AI); w1_tongyuan_E.txt:100 (G3 note, AI)",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:97 (七殺 row, AI; prints （無）（陷） as two separate brackets; reading them as 無陷 is an interpretation); w1_tongyuan_D.txt:182 (武曲 無失陷, AI); w1_tongyuan_E.txt:100 (G3 note, AI)",
         "backend/src/data/starStatus.json (廉貞, 七殺 at 丑 and 未 = Đ)",
         "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:112-160 (廉 丑未 利益; 杀 丑未 庙)"
       ],
@@ -333,7 +333,11 @@
       "states": [
         "AI_SELECTED_PROVISIONAL",
         "INSUFFICIENT_EVIDENCE"
-      ]
+      ],
+      "statesScope": {
+        "AI_SELECTED_PROVISIONAL": "VN_PRODUCT_CONVENTION",
+        "INSUFFICIENT_EVIDENCE": "HISTORICAL_READING"
+      }
     },
     {
       "id": "Q-BR-01.C",
@@ -495,9 +499,13 @@
         "AI_SELECTED_PROVISIONAL",
         "INSUFFICIENT_EVIDENCE"
       ],
+      "statesScope": {
+        "AI_SELECTED_PROVISIONAL": "VN_PRODUCT_CONVENTION",
+        "INSUFFICIENT_EVIDENCE": "HISTORICAL_READING"
+      },
       "humanGateUnchanged": true,
       "record": "Q-BR-01.B",
-      "rationale": "全書 profile: provisional B-c for G1-G3 (W2:183, :349, :803 pair 入廟 and 陷地; no 七殺 or 武曲 陷 in W2:184-189, :350-355, E:97, D:182). T1 profile: T1 hãm cells, T1 clauses only. G3 is unreachable on every table (丑/未: RT Đ, WQC 利益/庙). The operands stay UNSUPPORTED (OP-05 to OP-07)."
+      "rationale": "全書 profile: provisional B-c for G1-G3 (W2:183, :349, :803 pair 入廟 and 陷地; no 七殺 or 武曲 陷 in W2:184-189, :350-355, D:182; E:97 only on an interpretation of its separate （無）（陷） brackets). T1 profile: T1 hãm cells, T1 clauses only. G3 is unreachable on every table (丑/未: RT Đ, WQC 利益/庙). The operands stay UNSUPPORTED (OP-05 to OP-07)."
     },
     {
       "rowId": "Q-BR-01.C",

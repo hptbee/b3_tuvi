@@ -79,6 +79,7 @@
    "aliases": ["SA-01"],
    "class": "VN_EDITORIAL_CHOICE",
    "states": ["AI_SELECTED_PROVISIONAL", "REQUIRES_POLICY_CHANGE"],
+   "classJustification": "VN_EDITORIAL_CHOICE is kept because the row asks which quality-control convention the Vietnamese product should adopt for served Vietnamese entries; it is a product-convention choice about error cost, and no source can settle it.",
    "rationale": "Methodology for Vietnamese interpretation quality control: keep the attribute class (C) and add the entry flag (P), because C alone has the highest false-approval risk and A alone has the highest false-rejection risk (R10_METHOD.md risk table, IMPACT.json). The TD-08 dependency on the W2:164 scope (SA-02) is escalated, not decided: ESCALATIONS.json E-A4-01.",
    "evidenceRefs": ["A4-R10-METHOD", "A4-R10-SA02", "IMPACT.json", "human-review-preparation-v1/r10-adjudication/R10_DECISION.json"],
    "humanGateUnchanged": true

@@ -77,7 +77,8 @@ Run from the repository root: `node docs/knowledge/research/vietnamese-editorial
 - the registry source entry;
 - the 壬 algebra counts;
 - re-derivation of every case's placement facts and 化科 expectation by an embedded algebra that reads no backend file;
-- case labels.
+- case labels (`sourceDefinesThisBoundary` is NO, except `FAMILY_TEXT_EXISTS_AI_UNVERIFIED` for BND-4);
+- BND-4 partition C.
 
 **Drift-guarded backend reads:** `tuHoaMap.json`, `contract.js`, `chartFacts.js`, `evidence.js` and `tuviRules.mjs`.
 
@@ -121,6 +122,8 @@ Run from the repository root: `node docs/knowledge/research/vietnamese-editorial
 | bc353176087ab66dd9fa8f1367e17fc4e1d910b71faa2352956331367b7255f4 | backend/src/engine/conditionEval.js (read only) |
 | 5fc308599204b76e6a801a8ecbef1967b297f14514fde8d67c03be4f17188317 | backend/src/engine/starCatalog.js (read only; star ids) |
 | dd44fd407ac85f4b9214a7e7135e7634a049b7f319af56ae413b4015771364be | backend/src/time/modernMajor.js (read only) |
+| 5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198 | docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt (locator :95-96 for BND-4 reading C, cited from the V2-03 review; AI transcription, not quoted) |
+| bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b | docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt (locator :112, dependent copy; not quoted) |
 
 ### Commands and outputs
 
@@ -135,14 +138,15 @@ All commands were read-only, apart from writing the seven files in this director
    - Inputs were found for each property.
    - TP-03 partitions: 2022-02-02 is lunar 壬寅 1/2 and 2023-01-25 is lunar 癸卯 1/4. Tết fell on 2022-02-01 and 2023-01-22.
    - TP-04 partition (BND-3): placement month 5 gives 天府 未 and 左輔 申; month 4 gives both at 未.
-   - TP-05 partition (BND-4): day 8 gives 天府 酉; day 9 gives 天府 辰.
+   - TP-05 partition (BND-4): (A) 子, day 8 gives 天府 酉; (B) 子 with rollover, day 9 gives 天府 辰.
+   - Review fix V2-03: `node altC.mjs` adds BND-4 partition (C), 23:xx = 亥 of the same date (the 全書-family reading). Lunar 4/8, placement month 4, hour 亥 gives Mệnh 午 (丙午, 局 2), 紫微 巳, 天府 亥 (Nô Bộc) and 左輔 未 (Phụ Mẫu). This equals the reviewer's figures, recomputed from the algebra, not from the runtime. BND-4 `sourceDefinesThisBoundary` is now `FAMILY_TEXT_EXISTS_AI_UNVERIFIED`, and counts.mjs re-derives partition C. PILOT BND-3 now states clock hour 10 (巳).
 4. **Sprint 3B probes.** Command: `node proxy.mjs`.
    - The current-syntax rendering validates, with `unsupported` = `UNRESOLVED_TU_HOA`. It evaluates UNSUPPORTED on every case chart, and `release.allowed` is false.
    - The lowered diagnostic validates at 41 nodes. It returns MATCH for POS-1, BND-1 and BND-5 and NO_MATCH for NEG-1, NEG-2 and NEG-3.
    - `star_present(menh, hoa_khoa)` returns NO_MATCH on POS-1 and MATCH on NEG-1, which is the rival row's answer.
    - The legacy operator shape `{op:'tu_hoa', target, hoa, source}` gives INVALID_CONDITION.
 5. **Generation.** Command: `node gen.mjs x <this dir> cases-out.json`. It wrote `AI_DESIGNED_CASES.json`.
-6. **Self-check.** `node docs/knowledge/research/vietnamese-editorial-adjudication-v1/a10-tuhoa-nham/counts.mjs` exits 0 and prints: `OK: 10 records, 1 disposition (tuhoa_nham.c7 SOURCE_SPECIFIC_CHOICE), 13 cases (6 化科 expectations re-derived), 2 escalations; Qing hashes ok; algebra counts ok; backend checks 5/5 strict.`
+6. **Self-check.** `node docs/knowledge/research/vietnamese-editorial-adjudication-v1/a10-tuhoa-nham/counts.mjs` exits 0 and prints: `OK: 10 records, 1 disposition (tuhoa_nham.c7 SOURCE_SPECIFIC_CHOICE), 13 cases (7 化科 expectations re-derived), 2 escalations; Qing hashes ok; algebra counts ok; backend checks 5/5 strict.`
 7. **Drift-guard runs** (scratch only):
 
    | Run | Result |
@@ -163,18 +167,19 @@ All commands were read-only, apart from writing the seven files in this director
 | 01520479a45313bf6b94179d7efbd2d6c6932018f1b3c568b38d332f77d5308b | proxy.mjs |
 | efb79f7f55e5705b8caf288bd513b2de5febef30ec6cea043b43b1cf5584fefd | gen.mjs |
 | 3a5faf499466a8d9a8e211f53a0d3331c53f9f47606418ee3eab2b486d9e4f76 | cases.json |
+| 141e9ec6bd1fe22d8f043351a495da45a8205640b5f137a5b061fa3cfcaf6ef1 | altC.mjs |
 | ce6d1e53f0ac6d589c45aa38180d143118b4d98e4240dfd4c2bd3ed9552327dd | cases-out.json |
 
 ### Outputs (sha256 of LF content)
 
 | sha256 | File |
 | --- | --- |
-| 192a56fde165d3c64a64ffe69d29de542cc20ecc0b6b1fa710302911b558d8c5 | DECISIONS.json |
+| e6031451dc44fa55bccd280f77b39cee27d6f5d144ab02706c2b23ba04bbece9 | DECISIONS.json |
 | 701bc73c9b3d142ecb0e3cb78dbaeb1319e18ca49dcfe54a2e0d732df7d61f61 | CANDIDATE_SPEC.json |
-| 0ac8b7e4336dee642a4acf2d65bc82a99e981bf7eb076fdfcf35745f94cc3a92 | AI_DESIGNED_CASES.json |
+| f210543fb613dee8250bccb68eb7f815b50daf3d0f8f328b1fe6ba7d84ebb3c2 | AI_DESIGNED_CASES.json |
 | 7fbf0a5ab7695c2dc81a573da30ac927d8b6bd9b35f8d874268957c1af1c770a | ESCALATIONS.json |
-| b6372fef8a3cc25a62d1c101c7930d32910ff2d06a2685ed8b3e7aee03097a1d | counts.mjs |
-| 77ba4fe5d781b499b194fbbbc136541bffd2178e990d72e4bcd8c4ba8a996bd7 | PILOT.md |
+| 49732605b4ca8721038f218b07a1777acce2c8e244f5afc03b8fbf9aa71c1e9f | counts.mjs |
+| d1779cd261f21e131f5154a11778b7bec30d43e1155f5c9bf1fcbc105c6f80f9 | PILOT.md |
 
 README.md is not hashed here, because it would contain its own hash.
 

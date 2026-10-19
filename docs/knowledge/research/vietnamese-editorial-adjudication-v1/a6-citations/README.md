@@ -35,9 +35,9 @@ The locators were re-derived independently. They were not taken from R4's or B1'
 
 | Group | Outcome |
 | --- | --- |
-| G1 Thạch Trung (002/004/020) | Locator resolved. SA-22: layered VN wording (editorial). |
-| G2 Nhật Lệ (013/029) | Resolved to 卷一 L39. The citing text names Thái Vi Phú; 卷三 L380 sits in another section. SA-23: 卷一-scoped wording, with 卷三 as a separate layer. |
-| G3 Thủy Trừng (014/030/035) | Resolved to 卷一 L40, on three independent grounds. SA-24: 卷一-scoped "needs only", naming 卷三 L386 and the modern gloss. |
+| G1 Thạch Trung (002/004/020) | Locator resolved. SA-22: layered VN wording (editorial, confidence LOW). It names the T1 form explicitly: T1 transmits only the 卷三 L495 form, at T1 L3277. Khoa/Quyền/Lộc stay non-gating. The L657/L661/L663 lines are 論…格 entries, not part of the 女命骨髓賦 poem, which closes at L637; the printed structure needs a human check. |
+| G2 Nhật Lệ (013/029) | Resolved to 卷一 L39. The citing text names Thái Vi Phú; 卷三 L380 sits in another section. SA-23: T1 transmits both layers, at L2455 and L2460-L2461. The stem aphorism is presented as a transmitted grade layer, not a gate. 卷一 L276 is a second statement in the same compilation. |
+| G3 Thủy Trừng (014/030/035) | Resolved to 卷一 L40, on three grounds. SA-24: 卷一-scoped "needs only". T1 transmits both layers, at L2860-L2861 and L2865 (Bính/Đinh). The stem aphorism and the modern gloss are named as non-gating layers. |
 | G4 Cự Nhật (009/025) | The text is uniquely at 卷一 L557. Attribution is still multiple (INSUFFICIENT_EVIDENCE). Product text: cite the classical text directly (editorial). |
 | G5 Văn Khúc (052) | Chapter-level locator recommended. The single line is still multiple. The negative half of the observation reproduces at book level. |
 | G6 Đế Ngộ Hung Đồ (054) | Both layers recorded, with the stored L45 as the pin. The Sprint 9C digest is shown to be render-layer. The span and digest change goes to TXV-07/HQ-B2-02. |
@@ -56,7 +56,7 @@ The locators were re-derived independently. They were not taken from R4's or B1'
 - **The stored wikitexts are not committed.** The scratch checks used the earlier session's copies (`<earlier session scratch>/sv2/D/net/`). Their sha256 equal the recorded pins. Without them, only the default mode reproduces.
 - **108s was not re-read** (no network requests were made). G4 attribution therefore rests on the record's own fields.
 - **The near-match search** uses A6's own script-pair table and a Hamming threshold of floor(n/3). A pair outside the table shows as non-variant; it is not hidden.
-- **Vietnamese-practice statements** in the SA scope records are general knowledge, not re-verified. A1 owns the VN practice baseline. The VN wording drafts are labelled EDITORIAL.
+- **Vietnamese transmission.** Following Lead review V1-04, the SA scope records and the G4 product record cite T1 locators, not general knowledge: L2455, L2460-L2461, L2860-L2861, L2865, L3180 and L3277. These are in the pinned T1 text layer (raw sha256 `7f1b3195…`, LF `38b89087…`). Lines are numbered after CRLF to LF, and each line is hashed over its LF content. They were located only; no T1 text is copied. Scratch-mode `counts.mjs` re-hashes these lines and checks that no 16-code-point window of them, or of their gloss lines, appears here. A6 did not exhaust OCR spelling variants when it searched T1 for a Thạch Trung counterpart of 卷一 L661/L663.
 - **ESC-A6-01 is a reading of source code**, not an executed engine measurement.
 - **The stored revisions are Wikisource transcriptions.** No print edition is authenticated.
 - **Process deviation.** While locating `formulaV1.mjs`, one command substitution invoked `git ls-files` (read-only, output discarded, no repository state changed). This breaks the "no git commands" worker rule and is disclosed here. No other git command was run.
@@ -78,6 +78,7 @@ It exits non-zero on any mismatch. It reads nothing under `backend/`.
 - the Sprint 9C digests (from the frozen decision files);
 - no 4-character Han window of any case span appears in this folder;
 - no forbidden file names;
+- every record with a non-null `selected` and an unresolved state has a `statesScope` for each of its states (V4-10), and so does every disposition with mixed states;
 - UTF-8, LF, a trailing newline and no BOM.
 
 **With `B3_SCRATCH=<scratch root holding sv2/D/net/>`** it also checks:
@@ -87,7 +88,8 @@ It exits non-zero on any mismatch. It reads nothing under `backend/`.
 - the context-line hashes, with their windows added to the leak check;
 - the G5 candidate-list hash;
 - the G6 L45 digest relation;
-- the G3 L40 digest relation.
+- the G3 L40 digest relation;
+- if `sv2/t1/tb_pypdf_regenerated.txt` is present, the eight cited T1 line hashes and a T1 leak check (16-code-point windows of the cited lines and their gloss lines).
 
 ## Evidence receipt
 
@@ -101,10 +103,10 @@ No network requests were made. Node v22.23.2 was used.
    - Generator sha256: `2c71a487e3084aecf0467e53f10ae77b1fa4063e8edf9e95965a4ddec0e3780c`.
 3. **Built DECISIONS.json and ESCALATIONS.json:** `node <scratch>/a6/build-decisions.mjs <a6-citations>`.
    - Result: `records 11 dispositions 13`.
-   - Generator sha256: `fee2f772a1d8238acbfb27e2582d33ed3f94c819a4d191279f395b36ae520d4c`.
+   - Generator sha256 (after the Lead review fixes): `def9b820de58577caea984b5ba1b6da7e61589c74458b7740d5497696d9d48ad`.
 4. **Ran this folder's check, default mode:** `node counts.mjs` gave exit 0 with `spanChecks 19`, `passageWindows 38` and `errors []`.
-5. **Ran it in scratch mode:** `B3_SCRATCH=<earlier session scratch> node counts.mjs` gave exit 0 with `scratchChecks 78`, `passageWindows 260` and `errors []`.
-6. **Ran negative controls** on mirror copies under `<scratch>/a6/neg/`:
+5. **Ran it in scratch mode:** `B3_SCRATCH=<earlier session scratch> node counts.mjs` gave exit 0 with `scratchChecks 87` (this includes the T1 hashes and the T1 leak check), `passageWindows 260` and `errors []`.
+6. **Ran negative controls** on mirror copies under `<scratch>/a6/neg2/`; they were re-run after the Lead review fixes:
 
    | Control | Change | Result |
    | --- | --- | --- |
@@ -114,6 +116,7 @@ No network requests were made. Node v22.23.2 was used.
    | n3 | the G2 locator changed to L380 | exit 1 |
    | n4 | `SOURCE_VERIFIED` added to a state list | exit 1 |
    | n5 | a CR added to the .md | exit 1 |
+   | n6 | `statesScope` removed from the G5 record | exit 1 |
 
 ### Inputs
 
@@ -156,6 +159,19 @@ Paths without a leading `docs/` or `scripts/` are relative to `docs/knowledge/re
 | `rev2268626.wikitext` | `ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b` |
 | `rev850734.wikitext` | `6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb` |
 | `rendered_850734_zh-hant.html` | `0f7bed43db5c8f16eebd306ae88be05b9762c213a3c5a492bca77799c1d66d1c` |
+| `t1/tb_pypdf_regenerated.txt` (T1 text layer; located only) | raw `7f1b3195cd2f96227dc881aa2f01046cf1f8ea3311cb4d7cec2ee35a39c1b024`, LF `38b8908746b8e705d3d77e450d36b3730ba7b0abbfd3eab03d581267ceadb74c` |
+
+### Lead review fixes
+
+Applied after the Lead's review. No locator changed.
+
+- **V1-04.** The SA-22, SA-23 and SA-24 records, and the G4 product record, now cite T1 locators in place of "general knowledge". Each locator is given with its PAGE marker and LF line sha256.
+  - The VN drafts name the 卷三 layer as transmitted by the Vietnamese manual, not as a mere source variant. It stays non-gating.
+  - SA-22 confidence is lowered to LOW, because T1 transmits only the 卷三 form.
+  - The strongest counterarguments are rewritten around the T1 evidence.
+- **V1-08.** L657, L661 and L663 are identified as 論…格 entries under the L618 wiki heading. The poem closes at L637. The printed structure is marked for a human check.
+- **V1-11.** "Two independent 卷一 statements" now reads "two 卷一 statements of the same compilation".
+- **V4-10.** `statesScope` was added to record A6-R850734-G5-LOCATOR and to dispositions 009, 025 and 052. `counts.mjs` enforces it.
 
 ### Outputs
 
@@ -163,11 +179,11 @@ All values are sha256 over LF content. README.md is not listed because it holds 
 
 | Output | sha256 |
 | --- | --- |
-| `DECISIONS.json` | `9d75fca1ffa1eb6dd6b093713aabbc4ede346a44e6603710ec3b23459cfc2bee` |
+| `DECISIONS.json` | `fa1e7afe569202ff6cc2f2a8b1f1800e6a9477c6fe78524ac9a7db3818236538` |
 | `REPRODUCTION.json` | `b395f3033c7ca8d1fcb0397e77806ac74f9b583226e141dea78802705ce73889` |
 | `ESCALATIONS.json` | `6067ca1e314cb2eb98d7f5be0a54ee378ddfc0094b2698c100a2530076f730a0` |
-| `CITATION_RESOLUTIONS.md` | `5e8557fc7e1dcb4c6eb6c8a6a71b82c1b184cee9ad298231d0bb0532b1a985b3` |
-| `counts.mjs` | `f6fb4c5c572a7fbefc0227544ba7dc7cd37573d9b20883931bd81b90b80e95ae` |
+| `CITATION_RESOLUTIONS.md` | `34be81d5890f8c01f640eeba180ffa82704b6731c39f34229760c2e6e152d42f` |
+| `counts.mjs` | `45f39b8e2f4c38fd959fadd21355d21c72edd8bf1b30b45df8b9405cff41d94b` |
 
 ### Model (self-reported)
 

@@ -16,7 +16,7 @@
       "id": "A5-T01",
       "topic": "12 function palaces",
       "question": "Which Vietnamese form is canonical for the 12 palace names across UI, API and prose?",
-      "selected": "Title Case from palaceCatalog.canonicalName: Mệnh, Phụ Mẫu, Phúc Đức, Điền Trạch, Quan Lộc, Nô Bộc, Thiên Di, Tật Ách, Tài Bạch, Tử Tức, Phu Thê, Huynh Đệ. ALL CAPS chartLabel stays a presentation/key form only.",
+      "selected": "Title Case from palaceCatalog.canonicalName: Mệnh, Phụ Mẫu, Phúc Đức, Điền Trạch, Quan Lộc, Nô Bộc, Thiên Di, Tật Ách, Tài Bạch, Tử Tức, Phu Thê, Huynh Đệ. ALL CAPS chartLabel stays a presentation/key form only. Per E-A5-03 (ruled by E1): Nô Bộc and Tử Tức stay canonical; Giao Hữu (modern, unattested in repo witnesses) and Tử Nữ may appear only as labelled aliases.",
       "alternatives": [
         "sentence case (frontend PALACE_LABELS: Phụ mẫu, Quan lộc, ...)",
         "ALL CAPS chartLabel in prose",
@@ -33,8 +33,16 @@
       "confidence": "HIGH",
       "uncertainty": "Not checked against a printed Vietnamese style reference; only against product code.",
       "states": [
-        "AI_RECOMMENDED_FOR_VN_PROFILE"
-      ]
+        "AI_RECOMMENDED_FOR_VN_PROFILE",
+        "TEXTUALLY_SUPPORTED",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "confidenceBasis": "Basis: backend catalog is the declared single source and all 12 names match across backend and frontend; only case differs.",
+      "statesScope": {
+        "AI_RECOMMENDED_FOR_VN_PROFILE": "VN_PRODUCT_CONVENTION: Title Case canonical names; labelled aliases only",
+        "TEXTUALLY_SUPPORTED": "HISTORICAL_READING: 子女 = 子息 and 奴仆/奴僕 as classical names (E-A5-03)",
+        "INSUFFICIENT_EVIDENCE": "HISTORICAL_READING: attestation of 交友 / Giao Hữu in repo witnesses"
+      }
     },
     {
       "questionKind": "VN_PRODUCT_CONVENTION",
@@ -65,7 +73,8 @@
       "uncertainty": "The legacy seed text is unreviewed (legacy_unverified); relabelling its shortName is a content PR.",
       "states": [
         "AI_RECOMMENDED_FOR_VN_PROFILE"
-      ]
+      ],
+      "confidenceBasis": "Basis: engine model (overlay) is explicit, but legacy seed and common Vietnamese books disagree on \"Cung Thân\" wording."
     },
     {
       "questionKind": "VN_PRODUCT_CONVENTION",
@@ -98,7 +107,8 @@
       "uncertainty": "goodStars/badStars membership versus traditional classes was not audited. \"Sát tinh\" appears in both cases and \"Hung tinh\" once.",
       "states": [
         "AI_RECOMMENDED_FOR_VN_PROFILE"
-      ]
+      ],
+      "confidenceBasis": "Basis: class names are standard and already used with disclaimers; engine group membership against traditional sets was not audited."
     },
     {
       "questionKind": "VN_PRODUCT_CONVENTION",
@@ -130,7 +140,8 @@
       "uncertainty": "Only the five codes present in starStatus.json were observed; no other grade code exists in the runtime.",
       "states": [
         "AI_RECOMMENDED_FOR_VN_PROFILE"
-      ]
+      ],
+      "confidenceBasis": "Basis: all five codes and their labels are read directly from starCatalog.js and starStatus.json; the legend already states the missing-code rule."
     },
     {
       "questionKind": "VN_PRODUCT_CONVENTION",
@@ -143,7 +154,7 @@
       "id": "A5-T04b",
       "topic": "brightness grades vs Chinese terms",
       "question": "How do the VN display terms Miếu/Vượng/Đắc/Bình/Hãm relate to source-specific Chinese grade terms (廟/旺/得地/平和/落陷, and 閑/閑宮)?",
-      "selected": "The VN display terms map to the runtime scale M/V/Đ/B/H only (Tân Biên table, starStatus.json), which stays the only display/evaluation scale. Chinese grade terms (廟/旺/得地/平和/落陷/閑) are source-labelled metadata per witness; NO one-to-one crosswalk is asserted. 閑/閑宮 is not mapped to any VN grade, except as the T1-specific gloss \"hãm địa\", which must be labelled T1-specific.",
+      "selected": "The VN display terms map to the runtime scale M/V/Đ/B/H only (starStatus.json: matches T1 (Tân Biên) for the 14 major-star rows; minor-star rows undocumented), which stays the only display/evaluation scale. Chinese grade terms (廟/旺/得地/平和/落陷/閑) are source-labelled metadata per witness; NO one-to-one crosswalk is asserted. 閑/閑宮 is not mapped to any VN grade, except as the T1-specific gloss \"hãm địa\", which must be labelled T1-specific.",
       "alternatives": [
         "one-to-one 廟旺得平陷 crosswalk (rejected: 陷 vs Hãm overlaps only partially, 18 of 21 落陷 cells vs 50 H cells)",
         "閑 as Bình or Hãm (rejected as general mapping)",
@@ -160,9 +171,16 @@
       "uncertainty": "Verse 閑宮 vs 陷 stays unresolved in A3 (Q-BR-01.A); human review required. Not re-derived by A5.",
       "states": [
         "AI_RECOMMENDED_FOR_VN_PROFILE",
-        "TEXTUALLY_SUPPORTED"
+        "TEXTUALLY_SUPPORTED",
+        "INSUFFICIENT_EVIDENCE"
       ],
-      "alignedWithA3": true
+      "alignedWithA3": true,
+      "confidenceBasis": "Basis: rests on A3 measured overlap counts and locators; the verse 閑宮 vs 陷 conflict stays open in A3.",
+      "statesScope": {
+        "AI_RECOMMENDED_FOR_VN_PROFILE": "VN_PRODUCT_CONVENTION: runtime M/V/Đ/B/H is the only display scale; no crosswalk",
+        "TEXTUALLY_SUPPORTED": "HISTORICAL_READING: 陷 vs Hãm partial overlap and separate 閑 list (A3 counts)",
+        "INSUFFICIENT_EVIDENCE": "HISTORICAL_READING: verse/commentary 閑宮 vs 陷 stays unresolved in A3 (Q-BR-01.A)"
+      }
     },
     {
       "questionKind": "VN_PRODUCT_CONVENTION",
@@ -193,7 +211,8 @@
       "uncertainty": "How individual formations define thành/phá is source-specific and belongs to A8/A7, not terminology.",
       "states": [
         "AI_RECOMMENDED_FOR_VN_PROFILE"
-      ]
+      ],
+      "confidenceBasis": "Basis: product copy already separates match from formation; per-formation conditions are not checked here."
     },
     {
       "questionKind": "VN_PRODUCT_CONVENTION",
@@ -224,7 +243,8 @@
       "uncertainty": "None for spelling. \"Tứ hóa hạn\" (StructuredAnalysis.jsx:28) is a cycle label whose meaning is outside this packet.",
       "states": [
         "AI_RECOMMENDED_FOR_VN_PROFILE"
-      ]
+      ],
+      "confidenceBasis": "Basis: spelling is uniform in data (no Hoá/Kị found); only UI casing varies."
     },
     {
       "questionKind": "VN_PRODUCT_CONVENTION",
@@ -237,11 +257,11 @@
       "id": "A5-T07",
       "topic": "Đại hạn / Tiểu hạn / lưu niên / tuổi mụ",
       "question": "Canonical period terms and how to keep them apart?",
-      "selected": "\"Đại hạn\", \"Tiểu hạn\", \"Lưu niên\" (lowercase after the first word) and \"tuổi mụ\" for nominal age. They are distinct terms: equivalence of Tiểu hạn and Lưu niên is NOT assumed. Avoid the umbrella \"vận hạn\" as a prediction; use \"hạn\" only generically. Lowercase \"đại hạn\" in PalaceBox is a casing variant.",
+      "selected": "\"Đại hạn\", \"Tiểu hạn\", \"Lưu niên\" (lowercase after the first word) and \"tuổi mụ\" for nominal age. They are distinct terms: per E-A5-02 (ruled by E1) 小限 and 流年 are distinct and never aliased. Avoid the umbrella \"vận hạn\" as a prediction; use \"hạn\" only generically. Lowercase \"đại hạn\" in PalaceBox is a casing variant.",
       "alternatives": [
         "\"Đại vận / Tiểu vận\" (0 occurrences)",
         "\"Đại Hạn\" title case (0)",
-        "Tiểu hạn = Lưu niên (not assumed)"
+        "Tiểu hạn = Lưu niên (rejected by E1, E-A5-02)"
       ],
       "evidence": [
         "frontend/src/components/StructuredAnalysis.jsx:25-28,363,396-433",
@@ -252,11 +272,16 @@
       "whyFitsVietnameseUsage": "The product uses Đại hạn / Tiểu hạn consistently, and \"tuổi mụ\" matches Vietnamese age counting.",
       "strongestCounterargument": "Tiểu hạn placement here is a software-profile (iztro) convention, so the shared Vietnamese name may over-suggest one classical method.",
       "confidence": "MEDIUM",
-      "uncertainty": "Relation of Tiểu hạn to Lưu niên / 小限 / 流年 in classical sources is a classical reading, escalated as E-A5-02.",
+      "uncertainty": "Resolved for label separation by E1 (E-A5-02). Tiểu hạn placement used by the product is still a software-profile (iztro) convention.",
       "states": [
-        "AI_RECOMMENDED_FOR_VN_PROFILE",
-        "UNRESOLVED_CONFLICT"
-      ]
+        "TEXTUALLY_SUPPORTED",
+        "AI_RECOMMENDED_FOR_VN_PROFILE"
+      ],
+      "confidenceBasis": "Basis: product labels are consistent and E1 (E-A5-02) ruled 小限 and 流年 distinct from committed witnesses; tuổi mụ and tiểu hạn placement remain software-profile conventions.",
+      "statesScope": {
+        "TEXTUALLY_SUPPORTED": "HISTORICAL_READING: 小限 and 流年 are distinct pointers in the 全書 family (E-A5-02)",
+        "AI_RECOMMENDED_FOR_VN_PROFILE": "VN_PRODUCT_CONVENTION: separate labels, no alias"
+      }
     },
     {
       "questionKind": "VN_PRODUCT_CONVENTION",
@@ -288,7 +313,8 @@
       "uncertainty": "User expectation was not surveyed; the Phù vs Phụ choice for the 輔 stars is a reading convention not tested against sources.",
       "states": [
         "AI_SELECTED_PROVISIONAL"
-      ]
+      ],
+      "confidenceBasis": "Basis: variants are counted in code, but no user survey and no source test of Phù vs Phụ for 輔 stars."
     },
     {
       "questionKind": "METHODOLOGY",
@@ -319,7 +345,8 @@
       "uncertainty": "Not user-tested; legacy catalog descriptions still contain stronger wording and are out of scope.",
       "states": [
         "AI_RECOMMENDED_FOR_VN_PROFILE"
-      ]
+      ],
+      "confidenceBasis": "Basis: mirrors existing disclaimers in code; not user-tested and legacy descriptions are stronger."
     }
   ],
   "dispositions": []

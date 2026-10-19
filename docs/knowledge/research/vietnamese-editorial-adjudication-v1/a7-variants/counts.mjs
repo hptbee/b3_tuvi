@@ -59,6 +59,9 @@ for (const r of D.records) {
   ok(!/\d+(\.\d+)?\s*%|0\.\d+/.test(JSON.stringify(r.confidence)), `${r.id} confidence has no numbers`);
   ok(['NONE', 'INTERNAL_OPT_IN_ONLY', 'SEPARATE_PR_REQUIRED'].includes(r.implementationPermittedNow), `${r.id} implementationPermittedNow`);
   ok(r.states.every((s) => STATES.includes(s)), `${r.id} states`);
+  if (r.selected !== null && r.states.some((s) => s === 'INSUFFICIENT_EVIDENCE' || s === 'UNRESOLVED_CONFLICT')) {
+    ok(r.statesScope && r.states.every((s) => /^(HISTORICAL_READING|VN_PRODUCT_CONVENTION)\b/.test(r.statesScope[s] || '')), `${r.id} statesScope maps every state (V4-10)`);
+  }
   if (r.selected === null) ok(r.states.some((s) => s === 'INSUFFICIENT_EVIDENCE' || s === 'UNRESOLVED_CONFLICT'), `${r.id} null selected needs state`);
 }
 ok(!FORBIDDEN.test(JSON.stringify(D.records.map((r) => r.states)) + JSON.stringify(D.dispositions.map((d) => d.states))), 'no forbidden state');

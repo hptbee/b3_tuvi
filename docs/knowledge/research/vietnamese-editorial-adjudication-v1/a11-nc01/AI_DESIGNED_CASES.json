@@ -652,7 +652,7 @@
       ],
       "rivalOutcome": {
         "rivalId": "DAIHAN_STYLE_YINYANG_DIRECTION",
-        "basis": "the 陰陽-sensitive direction of the adjacent 大限 line (source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:80: 陰男 逆); WS2 177 rejects it for 小限",
+        "basis": "the 陰陽-sensitive direction of the adjacent 大限 line (source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:80, committed bytes: 阴男 … 逆行); WS2 177 rejects it for 小限",
         "expectedValueUnderRival": {
           "startBranch": "Mùi",
           "direction": "逆"
@@ -705,7 +705,7 @@
       ],
       "rivalOutcome": {
         "rivalId": "DAIHAN_STYLE_YINYANG_DIRECTION",
-        "basis": "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:80 (陰女 順 under the 大限 line); WS2 177 rejects it for 小限",
+        "basis": "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:80 (committed bytes: 阴女 … 顺行, the 大限 line); WS2 177 rejects it for 小限",
         "expectedValueUnderRival": {
           "startBranch": "Mùi",
           "direction": "順"

@@ -70,12 +70,12 @@ Outputs, as sha256 of LF content at the time of writing. README.md is not listed
 
 | Output | sha256 (LF) |
 | --- | --- |
-| a11-nc01/DECISIONS.json | c39583ece73abdf91733203b51c7aad5997d42716405f71f47af71884b5f22f5 |
-| a11-nc01/CANDIDATE_SPEC.json | b73e72833d51be2618ba288a7ce0476725dfdea4be49e0d0ec14e69df503f428 |
-| a11-nc01/AI_DESIGNED_CASES.json | 57ad8306a7f041cb2e6cf022c60ba34563d5b905b73469029eafaacfb2a86c26 |
+| a11-nc01/DECISIONS.json | 5e4fe4f4a7d71722c7308642086206c99867d45d94b6c81c8ecebc1d001add0d |
+| a11-nc01/CANDIDATE_SPEC.json | b43e8e81d1901ce284cdb9027595f901141cafc0a0869166837c4085d1c4ed98 |
+| a11-nc01/AI_DESIGNED_CASES.json | 44f34b81a7e1bfd88bb8dc163a6c0cd46cad2fc0fe4f20cc30bd514b85daa933 |
 | a11-nc01/ESCALATIONS.json | 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570 |
-| a11-nc01/PILOT.md | 72d646d32d161c819a3ec7b4371242c117a7c8e4b8ef95be6f88cbcc5d638739 |
-| a11-nc01/counts.mjs | 52559314d1b19194cb068d35143f0dcbfbb39a04ca83be0afc6d35a444a92057 |
+| a11-nc01/PILOT.md | e1c639a45ce552832ba729db159150f8cc42f77eef137e2c52f0c784a69aec11 |
+| a11-nc01/counts.mjs | f353b4dd605ec58540946eb876db98bbce7c7780abc6dec86ce727c0f429676e |
 
 Hashes recomputed by A11, all equal to the R8/v3 values:
 
@@ -108,6 +108,14 @@ It exited 0 and printed `A11 counts.mjs: ok`:
 - `measure.mjs` printed the same numbers.
 - `cases.mjs` checked the converter for each case date and gave the low-precision 立春 estimate of 2024-02-04 15:22 UTC+7.
 - `gen-cases.mjs` wrote AI_DESIGNED_CASES.json from the WS2 lookup table.
+
+**Lead review fixes.** `fix-review.mjs` (scratchpad) applied V2-07, V4-09 and V4-10 and rewrote DECISIONS.json with uniform 2-space formatting. The changes:
+
+- **V2-07.** S-B is now described as the widest scope the text states without invented values, not as the "narrowest".
+- **V4-09.** WS2 quotes now use the committed bytes, and counts.mjs checks them. The W1 quote is marked as an AI transcription. The HW3-C-06 clauses are labelled as Ming W1 lines (w1_juan3_K.txt:87-88).
+- **V4-10.** A `statesScope` field was added to A11-03 and A11-08.
+
+counts.mjs was rerun afterwards: it exited 0 and printed `A11 counts.mjs: ok`.
 
 A one-off engine query measured the function-palace offsets from Mệnh as 父母 +1, 福德 +2, 官祿 +4, 疾厄 +7, 財帛 +8 and 夫妻 +10 (24 of 24 charts).
 

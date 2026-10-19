@@ -42,6 +42,7 @@ for (const d of dec.dispositions) {
   if (d.humanGateUnchanged !== true) fail(`${d.id}: humanGateUnchanged`);
   if (!d.rationale) fail(`${d.id}: rationale`);
   for (const r of d.records) if (!recIds.has(r)) fail(`${d.id}: unknown record ${r}`);
+  if (d.states.some((s) => s === 'INSUFFICIENT_EVIDENCE' || s === 'UNRESOLVED_CONFLICT') && d.states.length > 1 && !(d.statesScope && d.states.every((s) => d.statesScope[s]))) fail(`${d.id}: mixed states without statesScope`);
 }
 // 2. records carry contract fields
 for (const r of dec.records) {
@@ -52,6 +53,8 @@ for (const r of dec.records) {
   if (r.states.some((s) => !STATES.has(s))) fail(`${r.id}: bad state`);
   if (r.selected === null && !r.states.some((s) => s === 'INSUFFICIENT_EVIDENCE' || s === 'UNRESOLVED_CONFLICT')) fail(`${r.id}: null selection without INSUFFICIENT/UNRESOLVED`);
   if (/\d+(\.\d+)?\s*%/.test(JSON.stringify(r.confidence))) fail(`${r.id}: numeric confidence`);
+  const unresolved = r.states.filter((s) => s === 'INSUFFICIENT_EVIDENCE' || s === 'UNRESOLVED_CONFLICT');
+  if (r.selected !== null && unresolved.length && !(r.statesScope && r.states.every((s) => r.statesScope[s]))) fail(`${r.id}: selected + unresolved state without statesScope`);
 }
 const allStates = JSON.stringify([dec.records.map((r) => r.states), dec.dispositions.map((d) => d.states), esc.map((e) => e.state)]);
 for (const f of FORBIDDEN) if (allStates.includes(f)) fail(`forbidden state ${f}`);
@@ -142,6 +145,19 @@ if (S) {
   const l45 = lines['卷一'][44];
   scratchChecks++; if (sha(l45) !== rep.g6.storedL45Sha256 || sha(l45.replace(/凶/g, '兇')) !== d054.sourceDigest) fail('g6 L45');
   scratchChecks++; if (sha(cp(lines['卷一'][39]).slice(0, 23).join('')) !== d035.sourceDigest) fail('g3 L40 digest');
+  // T1 locators cited in DECISIONS/CITATION_RESOLUTIONS (located only, never copied)
+  const t1p = path.join(S, 'sv2/t1/tb_pypdf_regenerated.txt');
+  if (fs.existsSync(t1p)) {
+    const T = fs.readFileSync(t1p, 'utf8').replace(/\r\n/g, '\n').split('\n');
+    const T1 = { 2455: 'af725bea', 2460: '70ef323b', 2461: 'ad6c510b', 2860: '16183661', 2861: '5e2d44d9', 2865: '8faed0c9', 3180: '74564da7', 3277: '44198fd8' };
+    for (const [n, h] of Object.entries(T1)) { scratchChecks++; if (!sha(T[n - 1]).startsWith(h)) fail(`T1 L${n} hash`); }
+    // no 16-code-point window of the cited T1 lines or their glosses appears in this folder
+    const ranges = [[2453, 2468], [2858, 2870], [3178, 3184], [3275, 3282]];
+    const tw = new Set();
+    for (const [x, y] of ranges) for (let n = x; n <= y; n++) { const a2 = cp(T[n - 1].normalize('NFC').replace(/\s+/g, ' ').trim()); for (let q = 0; q + 16 <= a2.length; q++) tw.add(a2.slice(q, q + 16).join('')); }
+    for (const [f, t] of Object.entries(texts)) { const tn = t.normalize('NFC').replace(/\s+/g, ' '); for (const w of tw) if (tn.includes(w)) fail(`${f}: T1 window found`); }
+    scratchChecks++;
+  }
 }
 leak();
 

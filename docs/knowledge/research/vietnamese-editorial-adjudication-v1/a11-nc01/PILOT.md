@@ -27,7 +27,7 @@ Paths are relative to `docs/knowledge/research/` unless they start with `backend
 | S-C, plus a step, no absolute ages | 數 ("count") implies a sequence but names no unit. The step is implied only (IH, TC-10). | Possible later, given HW3-C-06 or a new witness |
 | S-X, ages from T1/iztro | A different profile, already present as the opt-in modern runtime | Outside NC-01 |
 
-S-B is the narrowest scope that the text fully states, so it does not have to invent a value where the source is silent.
+S-B is the widest scope the text states without any invented value. Every element it claims is in the committed lines, so nothing is filled in where the source is silent. A narrower anchor-only scope would also be supported, but it would drop the direction that L82 states.
 
 **Counterargument.** 小限 is an annual limit, and 順數 means "count forward". A direction without a step therefore has nothing to act on, and S-B adds only a provenance label to anchors that the modern profile already gives. A panel could read the step as implicit and choose S-C instead.
 
@@ -37,7 +37,7 @@ S-B is the narrowest scope that the text fully states, so it does not have to in
 
 | Row | Finding | Class |
 | --- | --- | --- |
-| NC01-WV-1 | WS2 has 自 and W1 (AI) has 起, but both name 戌. Inclusive 自 matches the three sibling 起 clauses (L84) and the 從…起 wording of the 大限 line (L80). No witness reads 自 exclusively. AI gloss only; READER_QING is still pending. | SOURCE_SPECIFIC_CHOICE |
+| NC01-WV-1 | WS2 has 自 and W1 (AI) has 起, but both name 戌. Inclusive 自 matches the three sibling 起 clauses (L84) and the 从…起 wording of the 大限 line (L80, committed bytes). No witness reads 自 exclusively. AI gloss only; READER_QING is still pending. | SOURCE_SPECIFIC_CHOICE |
 | NC01-WV-2 | WS2 reads 巳, and WS2 governs, so this variant has no effect. Only 巳 lets the clauses cover all 12 branches; the stem 己 would leave 巳 in no triad. The variant matters only if W1 is ever relied on. | LOW_PRIORITY_NO_PRODUCT_IMPACT |
 | NC01-AGE-CONV | The 全書 is silent on age. Age 1 at the anchor (T1/iztro) belongs to another profile and must not fill the gap. Under S-B the question has no object. | UNRESOLVED_EVIDENCE |
 | HW3-C-06 | WS2 181–183 are uncommitted and the Ming text is AI-only, so no reading is possible. See the note below. | UNRESOLVED_EVIDENCE |

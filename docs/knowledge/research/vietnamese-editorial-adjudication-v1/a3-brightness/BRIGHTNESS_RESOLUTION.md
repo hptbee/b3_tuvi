@@ -37,7 +37,7 @@ All counts are cell-level over the 14 major stars (168 star x branch cells).
   - **Against:** the list layer of the same book.
 - **T1.** nhàn cung occurs at L2309, L2474 and L3076. Each is followed by a gloss with hãm địa (L2310, L2475, L3078). These are locators only, and no T1 text is reproduced. R3 cited only L2310.
 - **G1 and G2 (七殺, 武曲).**
-  - W2:184-189 and W2:350-355 contain no 陷. The Ming 卷五 rows (AI) print 無陷 for 七殺 (E:97) and 無失陷 for 武曲 (D:182).
+  - W2:184-189 and W2:350-355 contain no 陷. The Ming 卷五 rows (AI) print 無失陷 for 武曲 (D:182). For 七殺, E:97 prints （無）（陷） as two separate brackets, so reading it as 無陷 is an interpretation.
   - W2:183, :349 and :803 use 入廟 and 陷地 as a contrast inside one paragraph.
   - W2:742, cited for G2, continues the 武曲 sentence of W2:741.
 - **G3 (the 路上埋屍 note).** 廉貞 and 七殺 share a palace only at 丑 and 未. RT grades both stars Đ there, and WQC grades them 利益 and 庙. The 陷地 aggravator therefore cannot be reached on any table, RT included.
@@ -107,7 +107,7 @@ The CIS-A-08 link to G3 adds one more `UNSUPPORTED` entry.
 | HWF-05 | `UNRESOLVED_EVIDENCE` | `INSUFFICIENT_EVIDENCE` |
 
 What each row means:
-- **Q-BR-01.B.** In the 全書 profile the provisional reading is B-c (a generic sense with no branch set). In the T1 profile, T1's own hãm cells apply.
+- **Q-BR-01.B.** In the 全書 profile the provisional reading is B-c (a generic sense with no branch set). In the T1 profile, T1's own hãm cells apply. `statesScope`: `INSUFFICIENT_EVIDENCE` applies to the historical reading (no 全書 branch referent); `AI_SELECTED_PROVISIONAL` applies to the per-source product convention.
 - **Q-BR-01.C.** The provisional binding is C-STRICT, which is the status quo and changes 0 served evaluations. TD-15 and TD-17 are provisionally labelled LB-LEGACY. The owner still decides.
 - **All four rows.** `humanGateUnchanged: true`. Parts A and B still need a qualified human reader, and HWF-05 comes first. Part C still needs the owner.
 

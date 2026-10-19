@@ -21,8 +21,11 @@
       "C: 23:xx is Hoi of the same date (Ming reading)"
     ],
     "strongestCounterargument": "The W1 reading is an AI transcription and may be misread; but if correct it contradicts T1 and the engine on the branch itself. Alternatives B and C each change all 146826 tested hour-23 outputs.",
-    "recommendedState": "UNRESOLVED_CONFLICT",
-    "needs": "Opus review; human classical-Chinese confirmation of W1 juan5a_I frame (HW3 transcription queue) before any use."
+    "recommendedState": "UNRESOLVED_CONFLICT (as raised); see ruling",
+    "needs": "Opus review; human classical-Chinese confirmation of W1 juan5a_I frame (HW3 transcription queue) before any use.",
+    "status": "RESOLVED_BY_E1_WITH_RESIDUAL_UNRESOLVED",
+    "ruling": "docs/knowledge/research/vietnamese-editorial-adjudication-v1/escalations/ESCALATION_RULINGS.json#E-A9-01",
+    "rulingSummary": "Candidate A kept as engine / VN-practice default; B and C named profiles; branch meaning of 亥 versus T1 stays UNRESOLVED_CONFLICT."
   },
   {
     "id": "E-A9-02",
@@ -48,8 +51,11 @@
       "always following month"
     ],
     "strongestCounterargument": "Any change moves Menh/Than for leap-month births; with no source the engine rule has no more support than the others. Measured differences vs engine: ordinary month 27216, always-next 24864, after-15 1776 of 52080 tested outputs.",
-    "recommendedState": "UNRESOLVED_CONFLICT",
-    "needs": "Opus review; Vietnamese domain reviewer statement of the practitioner rule (and day-15 treatment)."
+    "recommendedState": "UNRESOLVED_CONFLICT (as raised); see ruling",
+    "needs": "Opus review; Vietnamese domain reviewer statement of the practitioner rule (and day-15 treatment).",
+    "status": "RESOLVED_BY_E1_WITH_RESIDUAL_UNRESOLVED",
+    "ruling": "docs/knowledge/research/vietnamese-editorial-adjudication-v1/escalations/ESCALATION_RULINGS.json#E-A9-02",
+    "rulingSummary": "Engine split kept provisionally; day 15 stays UNRESOLVED_CONFLICT; any change REQUIRES_POLICY_CHANGE."
   },
   {
     "id": "E-A9-03",
@@ -75,8 +81,11 @@
       "per-profile"
     ],
     "strongestCounterargument": "A Lap Xuan profile changes 1486 of 73414 civil days (2.02%) and 100% of the 35664 tested outputs on those days; engine choice rests on Vietnamese custom, not a located passage.",
-    "recommendedState": "UNRESOLVED_CONFLICT",
-    "needs": "Opus review; owner session with TP-04, TP-05, HW3-C-05 as already recommended."
+    "recommendedState": "UNRESOLVED_CONFLICT (as raised); see ruling",
+    "needs": "Opus review; owner session with TP-04, TP-05, HW3-C-05 as already recommended.",
+    "status": "RESOLVED_BY_E1",
+    "ruling": "docs/knowledge/research/vietnamese-editorial-adjudication-v1/escalations/ESCALATION_RULINGS.json#E-A9-03",
+    "rulingSummary": "Tet for the natal year as a VN convention with a methodological justification; Tet for a viewing year provisional only."
   },
   {
     "id": "E-A9-04",
@@ -102,7 +111,10 @@
       "monthly layer profiles after a leap rule exists"
     ],
     "strongestCounterargument": "Users naturally expect an age and a flow year; but deriving them without an approved convention would silently assert one.",
-    "recommendedState": "UNRESOLVED_CONFLICT",
-    "needs": "Opus review; owner policy decision."
+    "recommendedState": "UNRESOLVED_CONFLICT (as raised); see ruling",
+    "needs": "Opus review; owner policy decision.",
+    "status": "RESOLVED_BY_E1_PARTIAL",
+    "ruling": "docs/knowledge/research/vietnamese-editorial-adjudication-v1/escalations/ESCALATION_RULINGS.json#E-A9-04",
+    "rulingSummary": "E1 split by layer: derived age helper and positional viewing-year pointer may be prepared internal opt-in; monthly layer not prepared."
   }
 ]

@@ -1,0 +1,968 @@
+{
+ "packet": "vietnamese-editorial-adjudication-v1",
+ "file": "RUNTIME_IMPACT_MATRIX.json",
+ "builtBy": "build-integration.mjs",
+ "rule": "Per worker record: what implementation is permitted now and the stated runtime and chart-output impact. Measured detail lives in the worker files (a8-engine/RUNTIME_IMPACT_MATRIX.json, a2-tuhoa, a7-variants, a9-fortune).",
+ "counts": {
+  "records": 136,
+  "byPermission": {
+   "INTERNAL_OPT_IN_ONLY": 18,
+   "NONE": 85,
+   "SEPARATE_PR_REQUIRED": 33
+  }
+ },
+ "rows": [
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R01-default-retention",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None. No code or table edited.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R02-profile-key-wiring",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None. 0 of 172,800 charts changed by the seven inert keys.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R03-major-star-ring",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R04-tuvi-position-cuc-day",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R05-menh-than-cuc-wuhu",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R06-tuhoa-table",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R07-brightness",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R08-chu-menh",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "runtimeImpact": "MEASURED (throwaway script, 172,800 inputs = 60 stem-branch years x 12 months x 5 days x 12 hours x 2 sexes x 2 leap flags): menhChi changes chuMenh in 146,400 charts (84.7%) and changes no star placement.",
+   "chartOutputImpact": "Only the chuMenh label differs; boxes, cuc and Than unchanged."
+  },
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R09-web-locked-supporting-conventions",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "runtimeImpact": "Measured: vanTinhNham=dau changes 17,280 of 172,800 charts (10.0%, every Nham year) and only the goodStars lists of two palaces.",
+   "chartOutputImpact": "Van Tinh moves between Dan and Dau for Nham years only."
+  },
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R10-open-variants-not-wired",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R11-tuan-triet",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R12-time-conventions",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R13-minor-star-set",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R14-alternative-status",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "A2-VN-TABLE",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None: 0 cells differ from tuHoaMap.json.",
+   "chartOutputImpact": "None: 0 of 876,588 measured charts change."
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "A2-CELL-CANH-KHOA",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None. (The alternative would change the host on every 庚 chart; see P-MING-AI-READ.)"
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "A2-CELL-CANH-KY",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "A2-CELL-TAN-QUYEN",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None. (The T1 alternative moves the 化權 palace on 74,422 of 87,528 measured 辛 charts, 85.03%.)"
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "A2-CELL-NHAM-KHOA",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None. (P-QING-QUANSHU moves the 化科 palace on 80,264 of 87,540 measured 壬 charts, 91.69%, consistent with the 22,968 of 25,056 (91.67%) quoted in R6/READINESS.)"
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "HW-10.a",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "runtimeImpact": "None until engineering is separately authorized.",
+   "chartOutputImpact": "None by default."
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "HW-10.b",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "runtimeImpact": "Label text only, if adopted later.",
+   "chartOutputImpact": "No cell changes."
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "HW-10.c",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None (0 of 876,588)."
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "HW-01",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "SA-12",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "SA-13",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "SA-14",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "runtimeImpact": "None now.",
+   "chartOutputImpact": "Displayed: none. Inside 全書-scoped evaluation: 91.69% of 壬 charts would have a different 化科 palace."
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "SA-15",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "TP-OP-01",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "TP-02",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "TP-ENG-01",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None now.",
+   "chartOutputImpact": "None now."
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "tuhoa_canh.c7",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None (a Ming scope would move a Hóa palace on 100% of measured 庚 charts)."
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "HW-11",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a3-brightness",
+   "id": "A3-R1-XIAN-VS-HAM",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None. No table or clause changes. Measured counterfactual: replacing RT with a WQC crosswalk would flip BRIGHT membership in 42 host cells for combo_33, 6 for combo_34, 3 for combo_54 and 3 for combo_59, and H membership in 5 太陽/太陰 cells.",
+   "chartOutputImpact": "None under the recommendation."
+  },
+  {
+   "worker": "a3-brightness",
+   "id": "A3-R2-XIAN-LIST",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "runtimeImpact": "None. RT has no 閑 code (0 cells). Counterfactual S1 (forcing the 15 cells into H) would flip 8 combo_33 host cells, 1 combo_34, 2 combo_54 and 1 combo_59 (紫微 辰; 天相 辰, 戌).",
+   "chartOutputImpact": "None under the recommendation."
+  },
+  {
+   "worker": "a3-brightness",
+   "id": "Q-BR-01.A",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None. No served clause reads 閑宮. The internal engine returns UNSUPPORTED_OPERAND for xian_gong (contract.js:65).",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a3-brightness",
+   "id": "A3-R4-T1-NHAN-CUNG",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "runtimeImpact": "None. No served rule reads a nhàn clause. S2 flips 0 cells.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a3-brightness",
+   "id": "Q-BR-01.B",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None. combo_20 (DISABLED) and combo_50 (INTERNAL_ONLY) test no brightness. No CIS clause is served.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a3-brightness",
+   "id": "Q-BR-01.C",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "C-STRICT changes 0 served evaluations (status quo). C-LABELLED and C-POLARITY would matter only if a 全書 clause were served; none is.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a3-brightness",
+   "id": "A3-R7-PRODUCT-REPRESENTATION",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "runtimeImpact": "Measured: 0 changed evaluations across the 4 ACTIVE brightness-keyed formula rows (12 clause instances: combo_33 x2, combo_34 x4, combo_54 x4, combo_59 x2), the 6 shadowed rulesV2 brightness clauses, the legacy require_ham path and the 4 unserved legacy rules.",
+   "chartOutputImpact": "None. starStatus.json and every displayed code stay the same."
+  },
+  {
+   "worker": "a3-brightness",
+   "id": "CP-B1",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None (comment).",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a3-brightness",
+   "id": "HWF-05",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a4-r10",
+   "id": "A4-R10-METHOD",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "NONE. Measured: a read-only grep for SOURCE_SUPPORTED, LEGACY_FLATTENS and ENTRY_OMITS_ADVERSE across backend/src and backend/tests returned 0 files. The classes live only in research JSON. legacy-stars.v1.json LF sha256 equals the value R2 recorded (2cdcd9f6...). No served API text changes under A, C or P (HW31-C-01 governs serving and is untouched).",
+   "chartOutputImpact": "NONE. Nothing in chart computation reads the classes."
+  },
+  {
+   "worker": "a4-r10",
+   "id": "A4-R10-SA02",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "NONE",
+   "chartOutputImpact": "NONE"
+  },
+  {
+   "worker": "a5-terminology",
+   "id": "A5-T01",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None from this packet (documentation only). Any label change in code is a later Lead-owned PR.",
+   "chartOutputImpact": "None. No file outside a5-terminology/ was modified; chart output unchanged."
+  },
+  {
+   "worker": "a5-terminology",
+   "id": "A5-T02",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None from this packet (documentation only). Any label change in code is a later Lead-owned PR.",
+   "chartOutputImpact": "None. No file outside a5-terminology/ was modified; chart output unchanged."
+  },
+  {
+   "worker": "a5-terminology",
+   "id": "A5-T03",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None from this packet (documentation only). Any label change in code is a later Lead-owned PR.",
+   "chartOutputImpact": "None. No file outside a5-terminology/ was modified; chart output unchanged."
+  },
+  {
+   "worker": "a5-terminology",
+   "id": "A5-T04",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None from this packet (documentation only). Any label change in code is a later Lead-owned PR.",
+   "chartOutputImpact": "None. No file outside a5-terminology/ was modified; chart output unchanged."
+  },
+  {
+   "worker": "a5-terminology",
+   "id": "A5-T04b",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None from this packet (documentation only). Any label change in code is a later Lead-owned PR.",
+   "chartOutputImpact": "None. No file outside a5-terminology/ was modified; chart output unchanged."
+  },
+  {
+   "worker": "a5-terminology",
+   "id": "A5-T05",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None from this packet (documentation only). Any label change in code is a later Lead-owned PR.",
+   "chartOutputImpact": "None. No file outside a5-terminology/ was modified; chart output unchanged."
+  },
+  {
+   "worker": "a5-terminology",
+   "id": "A5-T06",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None from this packet (documentation only). Any label change in code is a later Lead-owned PR.",
+   "chartOutputImpact": "None. No file outside a5-terminology/ was modified; chart output unchanged."
+  },
+  {
+   "worker": "a5-terminology",
+   "id": "A5-T07",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None from this packet (documentation only). Any label change in code is a later Lead-owned PR.",
+   "chartOutputImpact": "None. No file outside a5-terminology/ was modified; chart output unchanged."
+  },
+  {
+   "worker": "a5-terminology",
+   "id": "A5-T08",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None from this packet (documentation only). Any label change in code is a later Lead-owned PR.",
+   "chartOutputImpact": "None. No file outside a5-terminology/ was modified; chart output unchanged."
+  },
+  {
+   "worker": "a5-terminology",
+   "id": "A5-T09",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None from this packet (documentation only). Any label change in code is a later Lead-owned PR.",
+   "chartOutputImpact": "None. No file outside a5-terminology/ was modified; chart output unchanged."
+  },
+  {
+   "worker": "a6-citations",
+   "id": "A6-R850734-G1-LOCATOR",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "NONE. A citation locator and record-scope wording only; no formula, star table, profile or API output changes.",
+   "chartOutputImpact": "NONE (no chart field is computed from a citation locator)."
+  },
+  {
+   "worker": "a6-citations",
+   "id": "A6-SA-22-VN-SCOPE",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "NONE now. Measured read-only: combo_15 (formulaV1.mjs:369-394) encodes base Cự Môn Mệnh Tý/Ngọ plus a grade rule; that grade rule is not a transcription of 卷一 L663 (see ESC-A6-01), so product text must not present L663 as the source of the exact grade predicate.",
+   "chartOutputImpact": "NONE (wording/citation only)."
+  },
+  {
+   "worker": "a6-citations",
+   "id": "A6-R850734-G2-LOCATOR",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "NONE. A citation locator and record-scope wording only; no formula, star table, profile or API output changes.",
+   "chartOutputImpact": "NONE (no chart field is computed from a citation locator)."
+  },
+  {
+   "worker": "a6-citations",
+   "id": "A6-SA-23-VN-SCOPE",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "NONE. combo_55 (formulaV1.mjs:1146-1161) has no stem condition and stays so.",
+   "chartOutputImpact": "NONE."
+  },
+  {
+   "worker": "a6-citations",
+   "id": "A6-R850734-G3-LOCATOR",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "NONE. A citation locator and record-scope wording only; no formula, star table, profile or API output changes.",
+   "chartOutputImpact": "NONE (no chart field is computed from a citation locator)."
+  },
+  {
+   "worker": "a6-citations",
+   "id": "A6-SA-24-VN-SCOPE",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "NONE. combo_61 (formulaV1.mjs:1241-1256) tests Thái Âm same palace at Mệnh Tý with no stem/birth-time operand and stays so.",
+   "chartOutputImpact": "NONE."
+  },
+  {
+   "worker": "a6-citations",
+   "id": "A6-R850734-G4-ATTRIBUTION",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "NONE. cu_nhat_dong_cung (formulaV1.mjs:199-214) is sourced to Tân Biên and unaffected.",
+   "chartOutputImpact": "NONE."
+  },
+  {
+   "worker": "a6-citations",
+   "id": "A6-R850734-G4-PRODUCT-CITATION",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "NONE. A citation locator and record-scope wording only; no formula, star table, profile or API output changes.",
+   "chartOutputImpact": "NONE (no chart field is computed from a citation locator)."
+  },
+  {
+   "worker": "a6-citations",
+   "id": "A6-R850734-G5-LOCATOR",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "NONE. khuc_am_dong_cung (formulaV1.mjs:983-998) is INTERNAL_ONLY and not public-eligible; nothing changes.",
+   "chartOutputImpact": "NONE."
+  },
+  {
+   "worker": "a6-citations",
+   "id": "A6-R850734-G6-WITNESS-LAYER",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "NONE. de_ngo_hung_do (formulaV1.mjs:956-966) is DISABLED and unaffected.",
+   "chartOutputImpact": "NONE."
+  },
+  {
+   "worker": "a6-citations",
+   "id": "A6-OD-1",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "NONE.",
+   "chartOutputImpact": "NONE."
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-03",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "none: runtime already keeps the two stars distinct (tuviRules.mjs Địa Không by hour, Thiên Không at Thái Tuế + 1; wave3Supporting.js keeps tiankong_hour and tiankong_year). If a 全書 天空 clause were bound by name to Thiên Không (simulated by placing Thiên Không by hour, first 12 sexagenary years): served formula output (evaluateNormalizedFormulas, default options) changes on 0 of 103680 sampled charts; ids: none; with includeNonPublic: 1848 of 103680; ids: menh_vcd_tam_khong 1848.",
+   "chartOutputImpact": "NO change today (recommendation keeps runtime behaviour)."
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-09",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "none (runtime already Dậu). Alternative measured: WS2 as printed (Thiên Việt at Tuất for Bính/Đinh; 12 Bính/Đinh years): served formula output (evaluateNormalizedFormulas, default options) changes on 17280 of 103680 sampled charts; ids: thien_at_cung_menh 17280.",
+   "chartOutputImpact": "NO change today (recommendation keeps runtime behaviour)."
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-25",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "none (runtime already Dậu). Alternative measured: T1 2014 printed value (start Dần; 15 Hợi/Mão/Mùi years): served formula output (evaluateNormalizedFormulas, default options) changes on 2334 of 129600 sampled charts; ids: hoa_tham 900, cu_phung_tu_sat 1434; with includeNonPublic: 3060 of 129600; ids: hoa_tham 900, cu_hoa_kinh_duong 1200, cu_phung_tu_sat 1434.",
+   "chartOutputImpact": "NO change today (recommendation keeps runtime behaviour)."
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-11",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "none (runtime already birth month). Alternative measured: Literal 正月 (Hữu Bật fixed at Tuất; first 12 sexagenary years; Bát Tọa and any Tứ Hóa on Hữu Bật move with it): served formula output (evaluateNormalizedFormulas, default options) changes on 2466 of 103680 sampled charts; ids: ta_huu_dong_cung 1440, giap_de_dang_khoa 458, khoa_minh_loc_am 764.",
+   "chartOutputImpact": "NO change today (recommendation keeps runtime behaviour)."
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-12a",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "none: formulaV1 anh_tinh_nhap_mieu (combo_40) and kinh_duong_nhap_mieu (combo_41, Kình at Sửu/Thìn/Mùi/Tuất, modern-108s) encode no year-stem or year-branch condition, and no runtime file cites PS-A-31, PS-A-33 or CIS-A-02 (grep backend/, frontend/: 0 hits).",
+   "chartOutputImpact": "NO change today (recommendation keeps runtime behaviour)."
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-12b",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "none: formulaV1 anh_tinh_nhap_mieu (combo_40) and kinh_duong_nhap_mieu (combo_41, Kình at Sửu/Thìn/Mùi/Tuất, modern-108s) encode no year-stem or year-branch condition, and no runtime file cites PS-A-31, PS-A-33 or CIS-A-02 (grep backend/, frontend/: 0 hits).",
+   "chartOutputImpact": "NO change today (recommendation keeps runtime behaviour)."
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-16a",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "none: formulaV1 cu_hoa_kinh_duong already requires Đà La; its sourceRef is the Vietnamese Tân Biên profile and it is publicEligible false.",
+   "chartOutputImpact": "NO change today (recommendation keeps runtime behaviour)."
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-16b",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "none: formulaV1 cu_hoa_kinh_duong already requires Đà La; its sourceRef is the Vietnamese Tân Biên profile and it is publicEligible false.",
+   "chartOutputImpact": "NO change today (recommendation keeps runtime behaviour)."
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-14",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "none: kinh_duong_nhap_mieu (combo_41) does not encode the 午 pattern, Thiên Đồng or Tham Lang.",
+   "chartOutputImpact": "NO change today (recommendation keeps runtime behaviour)."
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-17",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "none: the formula is placement-based and already restricted to Sửu/Mùi.",
+   "chartOutputImpact": "NO change today (recommendation keeps runtime behaviour)."
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-30",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "none. Alternative measured: combo_30 cells (engine sweep, 144 cells seen): encoded span reachable 0; same-or-opposite reachable 1 (12:3:sun = menh:tuViBranch:clause); Moon clause same-or-opposite 0.",
+   "chartOutputImpact": "NO change today (recommendation keeps runtime behaviour)."
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-01",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "none: no rule, formula, predicate or conditional spec cites the clause (R5 grep, re-run here on backend/src: 0 hits for the clause ids).",
+   "chartOutputImpact": "NO change today (recommendation keeps runtime behaviour)."
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-10",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "none. Alternative measured: Swap Khôi/Việt for Tân (6 Tân years): served formula output (evaluateNormalizedFormulas, default options) changes on 0 of 51840 sampled charts; ids: none.",
+   "chartOutputImpact": "NO change today (recommendation keeps runtime behaviour)."
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-15",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "none: the combo_15 grade rule has no stem condition.",
+   "chartOutputImpact": "NO change today (recommendation keeps runtime behaviour)."
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-02",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "none.",
+   "chartOutputImpact": "NO change today (recommendation keeps runtime behaviour)."
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-13",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "none.",
+   "chartOutputImpact": "NO change today (recommendation keeps runtime behaviour)."
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-24",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "none (no female-chart rule).",
+   "chartOutputImpact": "NO change today (recommendation keeps runtime behaviour)."
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-22",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "none.",
+   "chartOutputImpact": "NO change today (recommendation keeps runtime behaviour)."
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-27",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "none: no 火鈴 flank formula exists in formulaV1 (flank formulas are Không Kiếp and Kình Đà only).",
+   "chartOutputImpact": "NO change today (recommendation keeps runtime behaviour)."
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-08",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "none: no runtime, catalog or record uses the method.",
+   "chartOutputImpact": "NO change today (recommendation keeps runtime behaviour)."
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-23",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "none.",
+   "chartOutputImpact": "NO change today (recommendation keeps runtime behaviour)."
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-29",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "none.",
+   "chartOutputImpact": "NO change today (recommendation keeps runtime behaviour)."
+  },
+  {
+   "worker": "a8-engine",
+   "id": "A8-01-unlock-ranking",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None. No code or table touched.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a8-engine",
+   "id": "A8-02-esc-a6-01-combo15-grade",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None. Measured, 259200 grid charts: formation 3600 (1.4%); code grade met 36 (1.0% of formation). gradeStatus met/not_met is a served field (combinationPublic.js:50) for a public-eligible row.",
+   "chartOutputImpact": "NO change today. If the grade followed a bracketed source reading, gradeStatus would differ on: S_A (Khoa and Loc, tam hop, Ty/Ngo) 126 charts; S_B (same, tam phuong tu chinh) 588; S_C (Khoa or Loc, tam hop) 1638; S_D (any of Khoa/Quyen/Loc, tam hop) 1854; S_E (same, tam phuong tu chinh) 2844; S_F (S_E plus the sat-absent clause) 132 (of 3600 formation charts: 3.5% to 79.0%). Single-difference probes: dropping only the sat clause adds 396; allowing Ngo adds 36; widening only the location to tam hop adds 48. The code verdict is a strict subset of every any-of reading and disjoint from the Khoa-and-Loc readings."
+  },
+  {
+   "worker": "a8-engine",
+   "id": "A8-03-conditional-operand-map",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a8-engine",
+   "id": "A8-04-tuhoa-alternatives-formula-level",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None under the recommendation."
+  },
+  {
+   "worker": "a8-engine",
+   "id": "A8-05-brightness-operands",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a8-engine",
+   "id": "A8-06-identity-linking-tiankong",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None. A7 measured a name-bound mistake would change only the non-public row 63 (1848 of 103680).",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a8-engine",
+   "id": "A8-07-formation-identities",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a8-engine",
+   "id": "A8-08-rulesv2-legacy-shadow",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a8-engine",
+   "id": "A8-09-school-key-wiring",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a8-engine",
+   "id": "A8-10-evidence-profile-gates",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a8-engine",
+   "id": "A8-11-interpretation-conflicts",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a8-engine",
+   "id": "A8-12-marker-id-hazard",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None (no consumer).",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a8-engine",
+   "id": "A8-13-served-selector-and-grade-field",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a9-fortune",
+   "id": "A9-01",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None. Recommendation equals the current engine and the Sprint 12 time-context contract.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a9-fortune",
+   "id": "A9-02",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None for the recommendation (equals engine). Measured cost of the alternative: see chartOutputImpact.",
+   "chartOutputImpact": "Measured (counts.mjs, 1900-2100, UTC+7, 立春 approximated by solar longitude 315 deg): the engine year differs from the 立春 year on 1486 of 73414 civil days (2.02%; max window 15 days in one year; Tet after 立春 in 103 years, before in 93, same day in 5). On those dates 35664 of 35664 tested charts (12 hour branches x 2 genders) change output (stem/branch, Nap Am, Cuc, Menh placement chain and stars all derive from the year identity)."
+  },
+  {
+   "worker": "a9-fortune",
+   "id": "A9-03",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None. Nothing is implemented beyond the existing explicit lunar_new_year helper path.",
+   "chartOutputImpact": "None now. Same date windows as A9-02 would apply if a 立春 flow year were ever offered (1486 days of 73414, 2.02%)."
+  },
+  {
+   "worker": "a9-fortune",
+   "id": "A9-04",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None for the recommendation. The schoolProfile leapMonth key is not read; making it effective would be a separate runtime change.",
+   "chartOutputImpact": "Measured (1900-2100): 74 leap lunar months, 2170 leap-month civil days (1036 before day 15, 1134 from day 15, 74 exactly on day 15). Of 52080 tested charts: leap counted as an ordinary month changes 27216 (all days >= 15); always-next-month changes 24864 (all days < 15); splitting after day 15 only (iztro style) changes 1776 (the day-15 births)."
+  },
+  {
+   "worker": "a9-fortune",
+   "id": "A9-05",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None. Monthly layers remain NOT APPLIED.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a9-fortune",
+   "id": "A9-06",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None now. Deriving age would be a NEW runtime calculation (a new helper), which is why it is not implemented.",
+   "chartOutputImpact": "None now. Measured for the alternative: with a view date of 1 July, civil-year-difference+1 differs from lunar-year-difference+1 for 6924 of 73049 birth dates (9.48%, exactly the dates between 1 January and Tet)."
+  },
+  {
+   "worker": "a9-fortune",
+   "id": "A9-07",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None for the recommendation. Making tyHour selectable would be a runtime change (separate PR).",
+   "chartOutputImpact": "Measured (1900-2100): of 146826 date-gender combinations at clock hour 23, rolling to the next lunar day changes 146826 and treating 23:xx as the same-date Hoi hour changes 146826 (all). Hour 0 is unaffected by any of these alternatives."
+  },
+  {
+   "worker": "a10-tuhoa-nham",
+   "id": "A10-R01",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a10-tuhoa-nham",
+   "id": "A10-R02",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a10-tuhoa-nham",
+   "id": "A10-R03",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "runtimeImpact": "None now.",
+   "chartOutputImpact": "Displayed: 0 charts. Inside 全書-scoped evaluation: 化科 palace differs on 22,968 of 25,056 壬 inputs in the algebra space (91.67%); A2 measured 80,264 charts 1900–2099."
+  },
+  {
+   "worker": "a10-tuhoa-nham",
+   "id": "A10-R04",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a10-tuhoa-nham",
+   "id": "A10-R05",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "runtimeImpact": "None: static file, no consumer.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a10-tuhoa-nham",
+   "id": "A10-R06",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a10-tuhoa-nham",
+   "id": "A10-R07",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "Measured: 22,968 of 25,056 壬 algebra inputs have 天府 and 左輔 in different palaces; 2,088 co-locate; 1,980 have only 天府 in Mệnh, 1,908 only 左輔, 180 both."
+  },
+  {
+   "worker": "a10-tuhoa-nham",
+   "id": "A10-R08",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a10-tuhoa-nham",
+   "id": "A10-R09",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a10-tuhoa-nham",
+   "id": "A10-R10",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "Measured on AI cases: TP-04 turns a palace-discriminating chart into a co-located one (BND-3); TP-05 moves the 化科 palace among 酉 (子, same date), 辰 (子, rollover) and 亥 (亥, same date; 全書-family reading C, AI-unverified) (BND-4)."
+  },
+  {
+   "worker": "a11-nc01",
+   "id": "A11-01",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None. Measured: classical tieu_han stays a blocked stub; the opt-in modern profile is unchanged. S-B supplies neither missing parameter, so it cannot unblock the classical capability.",
+   "chartOutputImpact": "None now. If ever bound, an S-B annotation would equal the modern profile's start branch for 24 of 24 branch × sex combinations; no palace for any year is produced."
+  },
+  {
+   "worker": "a11-nc01",
+   "id": "A11-02",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None under the selected gloss. The exclusive alternative would change the start palace for 3 of 12 birth-year branches (the 申子辰 triad), both sexes."
+  },
+  {
+   "worker": "a11-nc01",
+   "id": "A11-03",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a11-nc01",
+   "id": "A11-04",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None. No age is derived anywhere (timeContext derived.age is null).",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a11-nc01",
+   "id": "A11-05",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a11-nc01",
+   "id": "A11-06",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a11-nc01",
+   "id": "A11-07",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a11-nc01",
+   "id": "A11-08",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None."
+  },
+  {
+   "worker": "a12-rights",
+   "id": "A12-REC-01",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None. No code or data file is changed by this record.",
+   "chartOutputImpact": "None. Chart output is unchanged."
+  },
+  {
+   "worker": "a12-rights",
+   "id": "A12-REC-02",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None. No code or data file is changed by this record.",
+   "chartOutputImpact": "None. Chart output is unchanged."
+  },
+  {
+   "worker": "a12-rights",
+   "id": "A12-REC-03",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None. No code or data file is changed by this record.",
+   "chartOutputImpact": "None. Chart output is unchanged."
+  },
+  {
+   "worker": "a12-rights",
+   "id": "A12-REC-04",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None. No code or data file is changed by this record.",
+   "chartOutputImpact": "None. Chart output is unchanged."
+  },
+  {
+   "worker": "a12-rights",
+   "id": "A12-REC-05",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None. No code or data file is changed by this record.",
+   "chartOutputImpact": "None. Chart output is unchanged."
+  },
+  {
+   "worker": "a12-rights",
+   "id": "A12-REC-06",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None. No code or data file is changed by this record.",
+   "chartOutputImpact": "None. Chart output is unchanged."
+  },
+  {
+   "worker": "a12-rights",
+   "id": "A12-REC-07",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None. No code or data file is changed by this record.",
+   "chartOutputImpact": "None. Chart output is unchanged."
+  },
+  {
+   "worker": "a12-rights",
+   "id": "A12-REC-08",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None. No code or data file is changed by this record.",
+   "chartOutputImpact": "None. Chart output is unchanged."
+  },
+  {
+   "worker": "a12-rights",
+   "id": "A12-REC-09",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "runtimeImpact": "None. No code or data file is changed by this record.",
+   "chartOutputImpact": "None. Chart output is unchanged."
+  },
+  {
+   "worker": "a12-rights",
+   "id": "A12-REC-10",
+   "implementationPermittedNow": "NONE",
+   "runtimeImpact": "None. No code or data file is changed by this record.",
+   "chartOutputImpact": "None. Chart output is unchanged."
+  },
+  {
+   "worker": "a12-rights",
+   "id": "A12-REC-11",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "runtimeImpact": "None. No code or data file is changed by this record.",
+   "chartOutputImpact": "None. Chart output is unchanged."
+  },
+  {
+   "worker": "a12-rights",
+   "id": "A12-REC-12",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "runtimeImpact": "None. No code or data file is changed by this record.",
+   "chartOutputImpact": "None. Chart output is unchanged."
+  }
+ ]
+}

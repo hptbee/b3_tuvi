@@ -24,7 +24,7 @@
   "S9C": "10d86396b323f21aefb0c80fc4c2714de4c2ce1a5551125100393c44dd39bfb9"
  },
  "recheckSummary": {
-  "loci": 110,
+  "loci": 112,
   "mismatches": 0,
   "agreesWithR5QingLineHashes": "21 of 21 lines that R5 also hashed"
  },
@@ -376,6 +376,13 @@
      "lineSha256": "76925f1bf73fc10ebb970e05af872c5f0684df042dad4335238dbbf8f7bd8558",
      "lineLength": 18,
      "recheck": "MATCH"
+    },
+    {
+     "locator": "WS1 L576 (zh.wikisource oldid 7913704; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "81e9b0d4d30f4f4592e2617f872c777a5bc3906c21bf9a5b5b6d6693287de28f",
+     "lineLength": 22,
+     "recheck": "MATCH"
     }
    ],
    "independence": "All Qing witnesses (WS1/WS2/WS3, W2, IZ3, iztro, qa copies) are one Qing family; agreement between them is not independent corroboration. The Ming side is a single-pass AI reading.",
@@ -389,19 +396,24 @@
    },
    "recommendation": {
     "kind": "VN_PRODUCT_HANDLING",
-    "selected": "Keep two identities: tiankong_hour = runtime Địa Không (the 全書 天空), tiankong_year = runtime Thiên Không (T1/iztro profile). Bind every 全書 clause naming 天空 to tiankong_hour by identity id, never by string; display the Vietnamese name Địa Không with the source name recorded as an alias.",
-    "witnessBasis": "Placement equivalence between WS2 L86-90 (committed) / W1 K:61 and tuviRules.mjs Địa Không; T1 L525 (hash only) for the year star.",
+    "selected": "Use the frozen tiankong_hour record (knowledge-wave-3 SUPPORTING_STAR_SEMANTICS) and its recorded runtimeName (Địa Không) for 全書 clauses naming 天空; 天空/地空 stay profile-scoped entries in tiankong_hour.aliases[]; no alias is added to runtime dia_khong. tiankong_year stays Thiên Không (T1/iztro profile). Any executable link from a 全書 clause to a runtime star needs a separate PR.",
+    "witnessBasis": "Placement equivalence between WS2 L86-90 (committed excerpt; one Qing family) / W1 K:61 (AI) and tuviRules.mjs Địa Không. T1 L4315 (hash only; per review V1-09 it renders the 全書 天空 aphorism of WS1 L576 with Kiếp/Không) supports the binding; T1 §12.55 L7318 (hash only) pairs Thiên Không with Kiếp, so T1 is not uniform. T1 L525 (hash only) for the year star.",
     "labelledEditorial": true,
-    "why": "This is option (b-1) of R5. It preserves both Vietnamese stars exactly as the runtime already places them and removes the string-binding hazard. PS-A-18 and PS-A-39 already bind 天空 to the hour star this way."
+    "why": "Framing per the ESC-A8-02 ruling (V2). TEXTUALLY_SUPPORTED is scoped to the placement equivalence only (W1 AI + one Qing family); that the 全書 天空 is the same star as Vietnamese Địa Không is an AI inference. PS-A-18 and PS-A-39 already bind 天空 to the hour star."
    },
    "states": [
     "AI_RECOMMENDED_FOR_VN_PROFILE",
     "MULTIPLE_VALID_PROFILES",
     "TEXTUALLY_SUPPORTED"
    ],
+   "statesScope": {
+    "AI_RECOMMENDED_FOR_VN_PROFILE": "VN_PRODUCT_CONVENTION (framing of the binding)",
+    "MULTIPLE_VALID_PROFILES": "VN_PRODUCT_CONVENTION (two named stars by profile)",
+    "TEXTUALLY_SUPPORTED": "HISTORICAL_READING (placement equivalence only: W1 AI + one Qing family; the identity is an AI inference)"
+   },
    "confidence": {
     "level": "HIGH",
-    "prose": "The placement equivalence is arithmetic on committed text and runtime code; the paleographic check of W1 frame 77 R (HW3-B-02) only affects whether the Ming half is confirmed."
+    "prose": "HIGH for the placement equivalence (arithmetic on committed text and runtime code). MEDIUM for binding every 全書 天空 clause to tiankong_hour: T1 L4315 supports it, T1 L7318 pairs Thiên Không with Kiếp, and the per-clause identity of 空亡 stays open. HW3-B-02 (W1 frame 77 R) is still unread by a human."
    },
    "affected": {
     "combos": [
@@ -815,6 +827,10 @@
     "AI_RECOMMENDED_FOR_VN_PROFILE",
     "UNRESOLVED_CONFLICT"
    ],
+   "statesScope": {
+    "AI_RECOMMENDED_FOR_VN_PROFILE": "VN_PRODUCT_CONVENTION (Thiên Việt at Dậu)",
+    "UNRESOLVED_CONFLICT": "HISTORICAL_READING (WS2 狗 vs W1 AI 鷄)"
+   },
    "confidence": {
     "level": "MEDIUM",
     "prose": "High that the VN product convention is Dậu; low on what the Qing print reads, because only one Qing witness is in the repo and the Ming reading is AI-only."
@@ -889,6 +905,10 @@
     "AI_RECOMMENDED_FOR_VN_PROFILE",
     "INSUFFICIENT_EVIDENCE"
    ],
+   "statesScope": {
+    "AI_RECOMMENDED_FOR_VN_PROFILE": "VN_PRODUCT_CONVENTION (Tân: Khôi Ngọ, Việt Dần)",
+    "INSUFFICIENT_EVIDENCE": "HISTORICAL_READING (order convention of the verse)"
+   },
    "confidence": {
     "level": "MEDIUM",
     "prose": "The product side is stable; the historical order is not decidable from the verse."
@@ -1096,6 +1116,13 @@
      "lineSha256": "f65e1c0bbd81c6911de1a41d0d093e3bf62de1cbfe7ab72097cadfc546dd8a07",
      "lineLength": 181,
      "recheck": "MATCH"
+    },
+    {
+     "locator": "WS2 L958 (zh.wikisource oldid 1963110; stored wikitext in scratch, not committed)",
+     "family": "Qing family A (zh.wikisource stored wikitext, revisions 7913704/1963110/2268626)",
+     "lineSha256": "592220f387f1557d7917ca86d231be0c0d5f4a23853402c071f09d3b4cec0ab2",
+     "lineLength": 43,
+     "recheck": "MATCH"
     }
    ],
    "independence": "All Qing witnesses (WS1/WS2/WS3, W2, IZ3, iztro, qa copies) are one Qing family; agreement between them is not independent corroboration. The Ming side is a single-pass AI reading.",
@@ -1105,22 +1132,22 @@
      "DIFFERENT_HISTORICAL_EDITION (Qing intends sexagenary years)",
      "AI_READING_UNCERTAINTY (C:109 marks [戊/戌])"
     ],
-    "reasoning": "Re-read all loci (hashes in witnesses). 破軍 note: WS3 L530 and IZ3 L460 grade 甲癸 (a stem pair) first, then 丁巳 and 丙戌; E:119 (AI) has 丙戊 and 丁[己/巳]. Two parallels inside the Qing tradition grade by stem pairs: the 巨門 note WS3 L495 / IZ3 L427 (辛癸, 丁己, 丙戊), and the separate 卷二 破軍 entry W2 L367, which grades 破軍 at 子午 favourably for 癸甲 births and adversely for 丙戊 births, the same polarity as this note. A list that opens with a stem pair and continues with two single sexagenary years is irregular; 戊/戌 and 己/巳 are standard graphic confusions. This is internal textual evidence, not structural arithmetic and not a copy count; it still does not prove what the Qing print reads. 天同 午 verse: WS3 L358 / IZ3 L303 read 丙戌, D:88 (AI) 丙戊, C:109 (AI) 丙[戊/戌] with an explicit uncertainty mark; no internal parallel decides it. The structural fact that 擎羊 sits at 午 only for 丙/戊 stems is not used to correct the reading."
+    "reasoning": "Re-read all loci (hashes in witnesses). 破軍 note: WS3 L530 and IZ3 L460 grade 甲癸 (a stem pair) first, then 丁巳 and 丙戌; E:119 (AI) has 丙戊 and 丁[己/巳]. Two parallels inside the Qing tradition grade by stem pairs: the 巨門 note WS3 L495 / IZ3 L427 (辛癸, 丁己, 丙戊), and, more weakly, the separate 卷二 破軍 entry W2 L367 (stored WS2 rev 1963110 L958 the same), which grades 破軍 at 子午 favourably for 癸甲 births and adversely for births printed as 丙戊寅 (three characters, recorded as printed). That string is ambiguous: it could be a stem list or point to sexagenary years such as 丙戌/戊寅, so it is only ambiguous support (review V1-03). A list that opens with a stem pair and continues with two single sexagenary years is irregular; 戊/戌 and 己/巳 are standard graphic confusions. This is internal textual evidence, not structural arithmetic and not a copy count; it still does not prove what the Qing print reads. 天同 午 verse: WS3 L358 / IZ3 L303 read 丙戌, D:88 (AI) 丙戊, C:109 (AI) 丙[戊/戌] with an explicit uncertainty mark; no internal parallel decides it. The structural fact that 擎羊 sits at 午 only for 丙/戊 stems is not used to correct the reading."
    },
    "recommendation": {
     "kind": "SPLIT",
     "selected": "12a 破軍 note (combo_40): provisional product reading = stem pairs 丙戊 and 丁己, labelled editorial, with the Qing 丙戌/丁巳 kept as the witness reading. 12b 天同 verse (combo_41): UNRESOLVED_CONFLICT; any future spec must expose stem-only vs stem-branch as an explicit switch and default to non-executable.",
-    "witnessBasis": "12a: E:119 (AI) plus the Qing-internal parallels WS3 L495 and W2 L367. 12b: none decisive.",
+    "witnessBasis": "12a: E:119 (AI) plus the Qing-internal parallel WS3 L495; W2 L367 / WS2 L958 (丙戊寅 as printed) is ambiguous support only. 12b: none decisive.",
     "labelledEditorial": true,
-    "why": "Vietnamese practice grades these notes by year stem (Can) rather than by a single sexagenary year; the 破軍 parallels make the stem reading the coherent one for the note. The verse has no such parallel."
+    "why": "Vietnamese practice grades these notes by year stem (Can) rather than by a single sexagenary year; the 巨門 parallel makes the stem reading the more coherent one for the note, with W2 L367 as ambiguous support. The verse has no such parallel."
    },
    "states": [
     "AI_SELECTED_PROVISIONAL",
     "UNRESOLVED_CONFLICT"
    ],
    "confidence": {
-    "level": "MEDIUM",
-    "prose": "MEDIUM for 12a, LOW for 12b. A human read of W1 冊2 f57 L, f48 R and 冊1 f56 L col 5 is still the decisive evidence (R5 reviewer question)."
+    "level": "LOW",
+    "prose": "LOW for 12a (W2 L367 / WS2 L958 print 丙戊寅, ambiguous), LOW for 12b. A human read of W1 冊2 f57 L, f48 R and 冊1 f56 L col 5 is still the decisive evidence (R5 reviewer question)."
    },
    "affected": {
     "combos": [
@@ -1240,6 +1267,10 @@
     "AI_RECOMMENDED_FOR_VN_PROFILE",
     "UNRESOLVED_CONFLICT"
    ],
+   "statesScope": {
+    "AI_RECOMMENDED_FOR_VN_PROFILE": "VN_PRODUCT_CONVENTION (display form Tiễn)",
+    "UNRESOLVED_CONFLICT": "HISTORICAL_READING (one formation or two)"
+   },
    "confidence": {
     "level": "MEDIUM",
     "prose": "Name convention only."
@@ -1406,6 +1437,10 @@
     "AI_SELECTED_PROVISIONAL",
     "UNRESOLVED_CONFLICT"
    ],
+   "statesScope": {
+    "AI_SELECTED_PROVISIONAL": "HISTORICAL_READING (主困 as the reading of the note)",
+    "UNRESOLVED_CONFLICT": "HISTORICAL_READING (Qing 主男 vs Ming AI 主困 unsettled)"
+   },
    "confidence": {
     "level": "LOW",
     "prose": "One AI reading against one Qing tradition."
@@ -2048,26 +2083,34 @@
    ],
    "independence": "All Qing witnesses (WS1/WS2/WS3, W2, IZ3, iztro, qa copies) are one Qing family; agreement between them is not independent corroboration. The Ming side is a single-pass AI reading.",
    "classification": {
-    "primary": "DIFFERENT_SOURCE_PROFILE or T1 text-layer extraction error (undecided)",
+    "primary": "DIFFERENT_SOURCE_PROFILE (the 2014 T1 file prints Dần); possible typesetting slip in T1, unproven",
     "considered": [
-     "COPY_FAMILY_DIVERGENCE (rejected: both 全書 editions read 酉)"
+     "COPY_FAMILY_DIVERGENCE (rejected: both 全書 editions read 酉)",
+     "T1 text-layer extraction error (excluded for the 2014 file by review V1-02)"
     ],
-    "reasoning": "Re-read: committed WS2 L74 (ws2:19) and W1 K:50 (AI) both give 酉 as the 火星 start for 亥卯未 years; runtime hoaStart = 10 (Dậu) in both branches of tuviRules.mjs. The only divergent reading is the T1 text layer (L329), whose page image has not been checked. Dậu and Dần differ only in the vowel and diacritics, so an extraction slip is a plausible hypothesis (inference, unverified); a genuinely different T1 rule is equally open until the image is read."
+    "reasoning": "Re-read: committed WS2 L74 (ws2:19) and W1 K:50 (AI) both give 酉 as the 火星 start for 亥卯未 years; runtime hoaStart = 10 (Dậu) in both branches of tuviRules.mjs. Review V1-02 checked glyph codes in the pinned 2014 T1 PDF (sha256 941b1045…, page index 10): the Hợi/Mão/Mùi Hỏa cell uses the same code as the Thân/Tý/Thìn cell and the Canh/Tân Việt cell (Dần), while the Dậu cell differs. The 2014 file therefore prints Dần, and an extraction error is excluded for that file. The Hợi/Mão/Mùi row repeats the value of the row above it, which may be a typesetting slip in T1; this is unproven. Other T1 printings were not read."
    },
    "recommendation": {
     "kind": "VN_PRODUCT_HANDLING",
-    "selected": "Keep runtime Hỏa Tinh start at Dậu for Hợi/Mão/Mùi years, labelled editorial; treat the T1 text-layer Dần as INSUFFICIENT_EVIDENCE until the T1 page image is read.",
-    "witnessBasis": "WS2 L74 (committed), W1 K:50 (AI), runtime tuviRules.mjs.",
+    "selected": "Keep runtime Hỏa Tinh start at Dậu for Hợi/Mão/Mùi years (= 全書), labelled editorial; record the 2014 T1 file as printing Dần; route whether T1 intends Dần (or carries a typesetting slip) to READER_VN.",
+    "witnessBasis": "WS2 L74 (committed), W1 K:50 (AI), runtime tuviRules.mjs; 2014 T1 PDF page index 10 (glyph-code check by review V1-02; T1 text not reproduced).",
     "labelledEditorial": true,
-    "why": "The two 全書 editions agree (two editions of one tradition, not two authors), the runtime already follows them, and the competing value rests on an unverified text layer of the Vietnamese profile."
+    "why": "The two 全書 editions agree (two editions of one tradition, not two authors) and the runtime already follows them. The T1 value is genuinely printed, but it duplicates the row above and no second T1 printing is available, so it is not adopted as the product rule. This does not declare the T1 reading wrong."
    },
    "states": [
     "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "TEXTUALLY_SUPPORTED",
     "INSUFFICIENT_EVIDENCE"
    ],
+   "statesScope": {
+    "AI_RECOMMENDED_FOR_VN_PROFILE": "VN_PRODUCT_CONVENTION (engine Dậu = 全書)",
+    "TEXTUALLY_SUPPORTED": "HISTORICAL_READING (the 2014 T1 file prints Dần; both 全書 editions print 酉)",
+    "INSUFFICIENT_EVIDENCE": "HISTORICAL_READING (other T1 printings; whether the T1 row is a typesetting slip)"
+   },
+   "reviewRoute": "READER_VN",
    "confidence": {
     "level": "MEDIUM",
-    "prose": "If the T1 page image shows Dần, this becomes MULTIPLE_VALID_PROFILES and needs an owner decision; nothing in the repo settles that today."
+    "prose": "HIGH that the 2014 T1 file prints Dần and that both 全書 editions print 酉. MEDIUM for keeping Dậu as the Vietnamese product convention, because the Vietnamese profile itself prints Dần; if READER_VN confirms Dần is intended, this becomes MULTIPLE_VALID_PROFILES and needs an owner decision."
    },
    "affected": {
     "combos": [
@@ -2088,7 +2131,7 @@
    },
    "runtimeImpact": {
     "underRecommendation": "none (runtime already Dậu).",
-    "alternativeMeasured": "T1 text layer (start Dần; 15 Hợi/Mão/Mùi years): served formula output (evaluateNormalizedFormulas, default options) changes on 2334 of 129600 sampled charts; ids: hoa_tham 900, cu_phung_tu_sat 1434; with includeNonPublic: 3060 of 129600; ids: hoa_tham 900, cu_hoa_kinh_duong 1200, cu_phung_tu_sat 1434.",
+    "alternativeMeasured": "T1 2014 printed value (start Dần; 15 Hợi/Mão/Mùi years): served formula output (evaluateNormalizedFormulas, default options) changes on 2334 of 129600 sampled charts; ids: hoa_tham 900, cu_phung_tu_sat 1434; with includeNonPublic: 3060 of 129600; ids: hoa_tham 900, cu_hoa_kinh_duong 1200, cu_phung_tu_sat 1434.",
     "chartOutputChangeToday": "NO"
    }
   },

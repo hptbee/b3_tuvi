@@ -144,7 +144,7 @@
       "edition": "iztro-modern-2f00e2ab0c80",
       "whyFitsVietnameseUsage": "Shared core of Vietnamese Tu Vi tools; no Vietnamese school in the repo contests it.",
       "strongestCounterargument": "The witness is software, not a classical text; the Ty-hour and leap-month inputs that feed month index and hour are separate conventions (A1-R12) not settled here. Equivalence was checked by reading, not by an independent script.",
-      "confidence": "MEDIUM",
+      "confidence": "MEDIUM Basis: one modern-software witness with structural equivalence read by hand, no classical witness.",
       "uncertainty": "No retained classical witness for the Menh/Than verse.",
       "runtimeImpact": "None.",
       "chartOutputImpact": "None.",
@@ -204,7 +204,7 @@
       "edition": "N/A",
       "whyFitsVietnameseUsage": "Vietnamese charts display M/V/D/B/H grades; the display convention is inherited.",
       "strongestCounterargument": "Without a cell-level comparison to named manuals nothing shows the table is a Vietnamese convention rather than one author’s table.",
-      "confidence": "LOW",
+      "confidence": "LOW Basis: no source-traced brightness table reviewed by A1; deferred to A3.",
       "uncertainty": "Deferred to A3; A1 makes no claim.",
       "runtimeImpact": "None.",
       "chartOutputImpact": "None.",
@@ -244,7 +244,11 @@
         "MULTIPLE_VALID_PROFILES",
         "UNRESOLVED_CONFLICT"
       ],
-      "escalation": "ESC-A1-01"
+      "escalation": "ESC-A1-01",
+      "statesScope": {
+        "MULTIPLE_VALID_PROFILES": "VN_PRODUCT_CONVENTION",
+        "UNRESOLVED_CONFLICT": "VN_PRODUCT_CONVENTION"
+      }
     },
     {
       "id": "A1-R09-web-locked-supporting-conventions",
@@ -283,7 +287,7 @@
       "topic": "Open variants listed but not run by the engine",
       "question": "Thien Thuong/Thien Su swap, Hoa/Linh direction, Khoi Viet for stem Canh, Luu Ha table: keep the defaults?",
       "questionKind": "VN_PRODUCT_CONVENTION",
-      "selected": "Keep the current tables. Record as UNRESOLVED_CONFLICT: the repo documents divergent Vietnamese sources (Hoc vien ly so vs Kabala for Thien Thuong/Thien Su; Suu/Mui vs Ngo/Dan for Khoi Viet on Canh; a different Kabala table for a few Luu Ha stems) and records them as not fixed because sources do not agree.",
+      "selected": "Keep the current tables. Record as UNRESOLVED_CONFLICT: the repo documents divergent Vietnamese sources (Hoc vien ly so vs Kabala for Thien Thuong/Thien Su; Suu/Mui vs Ngo/Dan for Khoi Viet on Canh; a different Kabala table for a few Luu Ha stems) and records them as not fixed because sources do not agree. Reclassification (Lead review V2-06): Khoi/Viet for Canh (engine Suu/Mui) and the Hoa/Linh start table are TEXTUALLY_SUPPORTED by the Quanshu (Qing WS2 family plus AI-read Ming); the T1 text layer differs. Thien Thuong/Thien Su and Luu Ha stay unresolved.",
       "alternatives": [
         "Thien Thuong/Thien Su swapped for Am nam / Duong nu (thienThuongSwap, not wired)",
         "Khoi Viet Canh at Ngo/Dan",
@@ -295,43 +299,52 @@
         "backend/src/engine/schoolProfile.js (thienThuongSwap false)",
         "backend/src/engine/tuviRules.mjs:168-178 (Hoa/Linh), :225 (Thien Thuong/Su)",
         "backend/src/data/khoiMap.json, vietMap.json",
-        "measurement: thienThuongSwap=true changes 0 charts"
+        "measurement: thienThuongSwap=true changes 0 charts",
+        "Khoi/Viet Canh: Qing docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:9 + Ming AI docs/knowledge/research/knowledge-wave-3-1/source-conflicts/w1_frames_75_76R_B.txt:32 = engine Suu/Mui; T1 is the outlier (docs/knowledge/research/knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.md:66)",
+        "Hoa/Linh start: TXV-25; docs/knowledge/research/knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.md:66 (Ming and Qing agree with the engine on the Hoi Mao Mui start)"
       ],
       "sourceFamily": "Vietnamese web (conflicting)",
       "edition": "accessed 2026-10-12",
       "whyFitsVietnameseUsage": "The shipped values are those the maintainers judged most common; a Vietnamese user may see the other value in other tools.",
       "strongestCounterargument": "Because the engine cannot run the alternatives, users following the other source see different charts without a switch; fixed and documented is not the same as right.",
-      "confidence": "LOW",
+      "confidence": "LOW overall (Thien Thuong/Su, Luu Ha unresolved); MEDIUM for Khoi/Viet Canh and Hoa/Linh start (Quanshu: AI-only Ming, one Qing family). Basis: split by item as above; Vietnamese web sources conflict on the unresolved cells.",
       "uncertainty": "Frequency of each variant among Vietnamese practitioners is unknown; nothing here settles the conflict.",
       "runtimeImpact": "None.",
       "chartOutputImpact": "None.",
       "compatibilityStrategy": "Unchanged; implementing any alternative is new engine work (Lead, separate PR, after review).",
       "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
       "states": [
+        "TEXTUALLY_SUPPORTED",
         "UNRESOLVED_CONFLICT",
         "MULTIPLE_VALID_PROFILES"
       ],
-      "escalation": "ESC-A1-03"
+      "escalation": "ESC-A1-03",
+      "statesScope": {
+        "TEXTUALLY_SUPPORTED": "HISTORICAL_READING (Khoi/Viet Canh, Hoa/Linh start)",
+        "UNRESOLVED_CONFLICT": "VN_PRODUCT_CONVENTION (Thien Thuong/Su swap, Luu Ha, Vietnamese web sources disagree)",
+        "MULTIPLE_VALID_PROFILES": "VN_PRODUCT_CONVENTION"
+      }
     },
     {
       "id": "A1-R11-tuan-triet",
       "topic": "Tuan and Triet placement",
       "question": "Is the engine Tuan/Triet placement documented?",
       "questionKind": "VN_PRODUCT_CONVENTION",
-      "selected": "Keep. A1 read and arithmetically checked the formula: Tuan = the two branches empty in the year’s Giap cycle (Giap Ty year: Tuat, Hoi); Triet by year stem (Giap/Ky: Than Dau; At/Canh: Ngo Mui; Binh/Tan: Thin Ti; Dinh/Nham: Dan Mao; Mau/Quy: Ti Suu). This is the common Vietnamese reading. The repo retains no locator for it, and the Chinese witnesses are not compared on Tuan/Triet in this task.",
+      "selected": "Keep. A1 read and arithmetically checked the formula: Tuan = the two branches empty in the year’s Giap cycle (Giap Ty year: Tuat, Hoi); Triet by year stem (Giap/Ky: Than Dau; At/Canh: Ngo Mui; Binh/Tan: Thin Ti; Dinh/Nham: Dan Mao; Mau/Quy: Ti Suu). This is the common Vietnamese reading. The repo retains no locator for it, and the Chinese witnesses are not compared on Tuan/Triet in this task. Reclassified after Lead review V2-06: the Triet/Tuan placement matches the Quanshu Ming witness w1_juan3_K.txt:71-76 (AI-read Ming transcription only; one witness family). TEXTUALLY_SUPPORTED to that witness; not independently corroborated.",
       "alternatives": [
         "omit Triet (some Chinese-lineage profiles; general practice, not repo-evidenced)"
       ],
       "evidence": [
         "backend/src/engine/tuviRules.mjs:260-264 (Tuan/Triet block)",
         "docs/knowledge/research/full-knowledge-audit/TERMINOLOGY_STANDARD.md",
-        "docs/tuvi/PILOT_RULE_SOURCE_COMPARISON.md (T1 pilot rules mention Tuan/Triet; locator only)"
+        "docs/tuvi/PILOT_RULE_SOURCE_COMPARISON.md (T1 pilot rules mention Tuan/Triet; locator only)",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:71-76 (matches engine trietMap/Tuan; per Lead review V2-06)"
       ],
       "sourceFamily": "Vietnamese practice; T1 uses the terms (locator only, no passage reproduced)",
       "edition": "tan-bien-retypeset-277-cover-1956",
       "whyFitsVietnameseUsage": "Tuan and Triet are central to Vietnamese chart reading; omitting them would diverge from Vietnamese usage.",
       "strongestCounterargument": "No retained witness fixes the placement; the engine may be right by common practice and still be undocumented.",
-      "confidence": "MEDIUM for Vietnamese practice; LOW as documented support.",
+      "confidence": "MEDIUM. Matches one AI-read Ming witness; no second independent family.",
       "uncertainty": "No repo document lists the placement table.",
       "runtimeImpact": "None.",
       "chartOutputImpact": "None.",
@@ -339,8 +352,12 @@
       "implementationPermittedNow": "NONE",
       "states": [
         "AI_RECOMMENDED_FOR_VN_PROFILE",
-        "INSUFFICIENT_EVIDENCE"
-      ]
+        "TEXTUALLY_SUPPORTED"
+      ],
+      "statesScope": {
+        "AI_RECOMMENDED_FOR_VN_PROFILE": "VN_PRODUCT_CONVENTION",
+        "TEXTUALLY_SUPPORTED": "HISTORICAL_READING"
+      }
     },
     {
       "id": "A1-R12-time-conventions",
@@ -362,7 +379,7 @@
       "edition": "N/A",
       "whyFitsVietnameseUsage": "Vietnamese tools differ here; the day-15 rule is a widespread convention but not source-traced in the repo.",
       "strongestCounterargument": "A birth on a leap-month day or at 23:00 can chart differently under any alternative; the choice is not neutral.",
-      "confidence": "LOW",
+      "confidence": "LOW Basis: no retained source for either convention; A9 owns the question.",
       "uncertainty": "A9 owns this; A1 notes only that Menh/Than depend on these inputs.",
       "runtimeImpact": "None.",
       "chartOutputImpact": "None.",
@@ -399,7 +416,10 @@
       "implementationPermittedNow": "NONE",
       "states": [
         "INSUFFICIENT_EVIDENCE"
-      ]
+      ],
+      "statesScope": {
+        "INSUFFICIENT_EVIDENCE": "VN_PRODUCT_CONVENTION"
+      }
     },
     {
       "id": "A1-R14-alternative-status",
@@ -420,7 +440,7 @@
       "edition": "N/A",
       "whyFitsVietnameseUsage": "Trung Chau and Thien Luong are recognised Vietnamese-usage labels; separate named profiles respect that without implying the baseline is wrong.",
       "strongestCounterargument": "Research-only status leaves users of those schools unable to reproduce their charts.",
-      "confidence": "MEDIUM",
+      "confidence": "MEDIUM Basis: statuses follow what the repo registry records; no alternative school book was read.",
       "uncertainty": "No book of any alternative school has been read; the Thien Luong (Nghiem Ly) source is unlocated (unverified_attribution).",
       "runtimeImpact": "None.",
       "chartOutputImpact": "None.",
@@ -430,7 +450,11 @@
         "MULTIPLE_VALID_PROFILES",
         "INSUFFICIENT_EVIDENCE"
       ],
-      "escalation": "ESC-A1-02"
+      "escalation": "ESC-A1-02",
+      "statesScope": {
+        "MULTIPLE_VALID_PROFILES": "VN_PRODUCT_CONVENTION",
+        "INSUFFICIENT_EVIDENCE": "VN_PRODUCT_CONVENTION"
+      }
     }
   ],
   "dispositions": []

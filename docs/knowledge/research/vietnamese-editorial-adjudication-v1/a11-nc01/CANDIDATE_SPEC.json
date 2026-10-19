@@ -120,7 +120,7 @@
       ],
       "meaningForConsumers": {
         "assumption": "SA-3: 順 = ascending branch order (Tí → Sửu → Dần …), 逆 = descending",
-        "basis": "IH, not stated in WS2 177-179. The same committed range (ws2-1963110.txt:80, WS2 175) places 父母宮 at 命前一宮 under 順行; the engine layout puts 父母 at Mệnh + 1 branch (measured 24 of 24 charts). Record DECISIONS.json A11-07.",
+        "basis": "IH, not stated in WS2 177-179. The same committed range (ws2-1963110.txt:80, WS2 175) places 父母宫 at 命前一宫 under 顺行 (committed bytes); the engine layout puts 父母 at Mệnh + 1 branch (measured 24 of 24 charts). Record DECISIONS.json A11-07.",
         "useUnderS-B": "Annotation only. S-B emits no second palace, so no output value depends on SA-3."
       }
     },

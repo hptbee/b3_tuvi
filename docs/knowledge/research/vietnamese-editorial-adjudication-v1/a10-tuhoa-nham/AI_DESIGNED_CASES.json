@@ -3,7 +3,7 @@
  "worker": "A10",
  "file": "AI_DESIGNED_CASES.json",
  "label": "AI_DESIGNED_NOT_C9",
- "caution": "Every case is AI-designed by the same worker that wrote the candidate spec. None is a c9 case, none is human-designed, none is golden, and none satisfies IND-01..IND-10. Expected outputs are derived from the committed WS2 lines plus an independent AI placement algebra, never from the runtime Tứ Hóa table. The runtime observation is recorded separately for reachability only.",
+ "caution": "Every case is AI-designed by the same worker that wrote the candidate spec. None is a c9 case, none is human-designed, none is golden, and none satisfies IND-01..IND-10. Expected outputs are derived from the committed WS2 lines plus an independent AI placement algebra, never from the runtime Tứ Hóa table. The runtime observation is recorded separately for reachability only. sourceDefinesThisBoundary is NO for every boundary case except A10-BND-4 (FAMILY_TEXT_EXISTS_AI_UNVERIFIED).",
  "scope": "tuhoa_nham: 壬 natal row of the 全書 四化訣 (WS2 rev 1963110 L82), evaluated only inside the source-scoped profile P-SCOPED-QUANSHU. Not a change to the Vietnamese default P-VN-EDITORIAL.",
  "derivationMethod": {
   "algebra": "scratch alg.mjs (A10 session; not committed). Independent of tuHoaMap.json and of the runtime Hóa placement.",
@@ -1139,10 +1139,10 @@
    "label": "AI_DESIGNED_NOT_C9",
    "designer": "AI worker A10 (self-reported Opus 5.5); not a human DESIGNER; must be withheld from any c9 designer like P1/N1/B1/B2/N2 (IND-05 analogue)",
    "golden": false,
-   "sourceDefinesThisBoundary": "NO",
-   "kind": "boundary (convention partition TP-05; sourceDefinesThisBoundary NO)",
+   "sourceDefinesThisBoundary": "FAMILY_TEXT_EXISTS_AI_UNVERIFIED",
+   "kind": "boundary (convention partition TP-05; the 全書 family has text for reading C, AI-read only)",
    "discriminating": "depends on TP-05 (the 化科 palace moves with the convention)",
-   "purpose": "壬申 1992-05-10 at clock 23. Without day rollover (runtime) the lunar day is 4/8; with rollover (registered variant calc-ty-hour-next-day) it is 4/9, which moves 紫微 and 天府.",
+   "purpose": "壬申 1992-05-10 at clock 23. Three partitions: (A) 子 of the same date, lunar 4/8 (runtime); (B) 子 with day rollover, lunar 4/9 (registered variant calc-ty-hour-next-day); (C) 亥 of the same date, lunar 4/8 (全書-family reading, AI-read only).",
    "input": {
     "runtimeForm": {
      "solarDate": "1992-05-10",
@@ -1164,7 +1164,7 @@
    "conventions": {
     "TP-03 year boundary": "not engaged: the solar date is far from both 正月初一 and 立春, so both candidate boundaries give the same stem (Nhâm Thân)",
     "TP-04 leap month": "not engaged: non-leap month",
-    "TP-05 子 hour": "ENGAGED (clock hour 23)"
+    "TP-05 子 hour": "ENGAGED (clock hour 23). Partitions A (子, no rollover), B (子, rollover), C (亥, same date; 全書-family text, AI-unverified)."
    },
    "sourceLocators": [
     "ws2-1963110.txt:21 (WS2 L76 heading: keyed to 生年干, the birth-year stem)",
@@ -1196,6 +1196,13 @@
       "menh": "巳",
       "cuc": 6,
       "ziwei": "子"
+     },
+     "hourHaiSameDate_C": {
+      "menh": "午",
+      "menhStemBranch": "丙午",
+      "cuc": 2,
+      "ziwei": "巳",
+      "note": "placement month 4, lunar day 8, hour branch 亥 (index 12); A10 algebra, not runtime"
      }
     }
    },
@@ -1214,18 +1221,40 @@
       "branch": "辰",
       "functionPalace": "huynh_de"
      }
+    },
+    "ifHaiSameDate_C": {
+     "hoaKhoa": {
+      "star": "天府",
+      "branch": "亥",
+      "functionPalace": "no_boc"
+     },
+     "menhHoldsHoaKhoa": false
     }
    },
    "rivalRowOutcome": {
     "profile": "P-VN-EDITORIAL",
-    "bothConventions": {
+    "ifNoRollover_day8": {
      "hoaKhoa": {
       "star": "左輔",
       "branch": "未",
       "functionPalace": "phuc_duc"
-     },
-     "note": "左輔 depends on the month only, so the rival outcome does not move"
-    }
+     }
+    },
+    "ifRollover_day9": {
+     "hoaKhoa": {
+      "star": "左輔",
+      "branch": "未",
+      "functionPalace": "phuc_duc"
+     }
+    },
+    "ifHaiSameDate_C": {
+     "hoaKhoa": {
+      "star": "左輔",
+      "branch": "未",
+      "functionPalace": "phu_mau"
+     }
+    },
+    "note": "左輔 depends on the month only, so its branch stays 未; under C the Mệnh moves to 午, so the function palace of 未 becomes phu_mau."
    },
    "runtimeObservation": {
     "label": "RUNTIME_OBSERVATION_NOT_ORACLE",
@@ -1239,14 +1268,16 @@
      "starPresentMenhThienPhu": "NO_MATCH",
      "starPresentMenhHoaKhoa_RUNTIME_BOUND": "NO_MATCH",
      "unresolvedTuHoa": "UNSUPPORTED"
-    }
+    },
+    "note": "The runtime implements partition A only; B and C are not observable in the runtime."
    },
    "doesNotTest": [
     "the meaning of 化科",
     "formation consumers combo_16/18/43",
     "temporal 四化",
     "brightness"
-   ]
+   ],
+   "sourceDefinesThisBoundaryNote": "The 全書 family has text placing 23:xx in 亥 of the same date (reading C): Ming knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt:95-96 (AI transcription only); stored WS3 rev 2268626 L96; juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:112 (IZ3, a dependent copy). No human has read these; the 壬 四化 row itself states no hour boundary."
   },
   {
    "caseId": "A10-BND-5",

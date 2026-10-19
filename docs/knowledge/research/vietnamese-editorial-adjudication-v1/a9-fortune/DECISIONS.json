@@ -123,7 +123,12 @@
       "states": [
         "AI_RECOMMENDED_FOR_VN_PROFILE",
         "MULTIPLE_VALID_PROFILES"
-      ]
+      ],
+      "statesScope": {
+        "AI_RECOMMENDED_FOR_VN_PROFILE": "Tet for the natal stem/branch",
+        "MULTIPLE_VALID_PROFILES": "Lap Xuan as a named non-default profile"
+      },
+      "escalationRuling": "docs/knowledge/research/vietnamese-editorial-adjudication-v1/escalations/ESCALATION_RULINGS.json#E-A9-03"
     },
     {
       "id": "A9-03",
@@ -164,7 +169,12 @@
       "states": [
         "AI_SELECTED_PROVISIONAL",
         "INSUFFICIENT_EVIDENCE"
-      ]
+      ],
+      "statesScope": {
+        "AI_SELECTED_PROVISIONAL": "Tet for any future viewing-year layer",
+        "INSUFFICIENT_EVIDENCE": "no witness defines the flow-year boundary"
+      },
+      "escalationRuling": "docs/knowledge/research/vietnamese-editorial-adjudication-v1/escalations/ESCALATION_RULINGS.json#E-A9-03"
     },
     {
       "id": "A9-04",
@@ -209,8 +219,16 @@
       "states": [
         "AI_SELECTED_PROVISIONAL",
         "MULTIPLE_VALID_PROFILES",
-        "UNRESOLVED_CONFLICT"
-      ]
+        "UNRESOLVED_CONFLICT",
+        "REQUIRES_POLICY_CHANGE"
+      ],
+      "statesScope": {
+        "AI_SELECTED_PROVISIONAL": "engine day-15 split kept for continuity",
+        "MULTIPLE_VALID_PROFILES": "ordinary month, always-next-month, split after day 15 only",
+        "UNRESOLVED_CONFLICT": "day 15 itself (engine: next month; iztro: same month)",
+        "REQUIRES_POLICY_CHANGE": "any change or making schoolProfile.leapMonth effective"
+      },
+      "escalationRuling": "docs/knowledge/research/vietnamese-editorial-adjudication-v1/escalations/ESCALATION_RULINGS.json#E-A9-02"
     },
     {
       "id": "A9-05",
@@ -250,7 +268,8 @@
       "states": [
         "INSUFFICIENT_EVIDENCE",
         "MULTIPLE_VALID_PROFILES"
-      ]
+      ],
+      "escalationRuling": "docs/knowledge/research/vietnamese-editorial-adjudication-v1/escalations/ESCALATION_RULINGS.json#E-A9-04"
     },
     {
       "id": "A9-06",
@@ -258,7 +277,7 @@
       "question": "Which age convention do the existing modern Dai han and Tieu han profiles use, and which should a Vietnamese product use if age is ever derived?",
       "questionKind": "VN_PRODUCT_CONVENTION",
       "implemented": "No age is derived anywhere. The caller supplies an integer 'nominalAge' (Major 1-125, modernMajor.js:16; Minor 1-120, modernMinor.js:15). ageInput 'caller_supplied', ageDerivation 'not_applied' and ageConvention 'caller_supplied_nominal_age' are fixed (modernMajor.js:44,50; modernMinor.js:31,36). timeContext derived.age is always null and 'ageConvention' accepts only the caller-supplied value. The Dai han start age is the Cuc number (modernMajor.js:24,31) and Tieu han puts age 1 on the anchor (modernMinor.js:24), both consistent with nominal counting where a newborn is age 1.",
-      "selected": "Vietnamese product convention (provisional, applies only IF derivation is ever approved): tuoi mu = lunar-year difference + 1, using the Tet-based year of A9-02 (a newborn is 1; age increases at Tet, not on the birthday). Western (Gregorian birthday) age is not used for Dai han/Tieu han and, if shown, is labelled separately. Until a derivation is approved, keep the caller-supplied nominal age exactly as now.",
+      "selected": "Vietnamese product convention (provisional, applies only IF derivation is ever approved): tuoi mu = lunar-year difference + 1, using the Tet-based year of A9-02 (a newborn is 1; age increases at Tet, not on the birthday). Western (Gregorian birthday) age is not used for Dai han/Tieu han and, if shown, is labelled separately. Until a derivation is approved, keep the caller-supplied nominal age exactly as now. Preconditions for any derived-age helper (internal, opt-in, separate PR; E-A9-04 ruling part 1): it must require view.date or an explicit lunar year, never only a civil view.year (that degenerates to the civil-year difference, which differs from the lunar-year count for 9.48% of birth dates measured here); it inherits the Ty-hour / day-rollover dependency (A9-07) and the Tet year of A9-02; it must not be accepted by timeContext until a policy PR adds the convention value. The viewing-year pointer is a separate, profile-scoped new capability (the Trung Chau luu Thai Tue pointer differs), not an unblocked luu_nien.",
       "alternatives": [
         "Western birthday age",
         "Birthday-in-lunar-calendar age (upstream 'birthday' ageDivide: source-analysis.md:20, increments strictly after the lunar birthday)",
@@ -288,7 +307,12 @@
       "states": [
         "AI_SELECTED_PROVISIONAL",
         "MULTIPLE_VALID_PROFILES"
-      ]
+      ],
+      "statesScope": {
+        "AI_SELECTED_PROVISIONAL": "lunar-year difference + 1 on the Tet year, only if a derivation is ever approved; the caller-supplied nominal age stays unchanged today",
+        "MULTIPLE_VALID_PROFILES": "lunar-birthday age, civil-year difference and Western age are named alternatives, not used for Dai han / Tieu han"
+      },
+      "escalationRuling": "docs/knowledge/research/vietnamese-editorial-adjudication-v1/escalations/ESCALATION_RULINGS.json#E-A9-04"
     },
     {
       "id": "A9-07",
@@ -299,10 +323,10 @@
       "question": "For clock hours 23:00-23:59, which hour branch and which calendar day place the chart?",
       "questionKind": "VN_PRODUCT_CONVENTION",
       "implemented": "hourBranchIndex(h) = floor((h+1)/2)+1, wrapping 13 to 1, so hour 23 and hour 0 are both branch 1 (Ty) (hourBranch.js:5-9). The solar date is used exactly as entered (chartRoutes.js:22-29), so 23:30 on the 5th uses day 5 and 00:30 on the 6th uses day 6; the day therefore changes at midnight (clock hour 0), never at 23:00. The schoolProfile key tyHour: 'keepSolarDate' (schoolProfile.js:23-24) is documentation only (no reader); TU_VI_SCHOOL_VARIANTS.md:27 says 'Chua cau hinh runtime'. The Sprint 12 helper makes no Ty-hour rollover inference and does not inspect birth time (SPRINT_12 doc, 'Calendar and timezone boundary').",
-      "selected": "Keep the engine: 23:00-00:59 is the Ty hour (T1 table), and the calendar day is the entered civil day, changing at 00:00. Name the common modern alternative (23:00 already belongs to the next day) as a valid non-default profile. Do not use the words 'early/late Ty' without a clock definition: the repository uses them inconsistently (schoolProfile.js:23 calls 23-00 'Ty muon'; schools.json:54-56 calls the 23:00 day-change variant 'Ty som').",
+      "selected": "Candidate A (Ty branch for 23:00-00:59, civil date as entered, day changes at 00:00) is kept as the DEFAULT for continuity. It is an engine / Vietnamese-practice convention that combines two separate witnesses: T1's hour table (Ty = 23h-1h, branch only, no day statement) and the 全書-family date attribution (the first half of the 子 period belongs to the previous night, so the day changes at midnight). No single witness states the pair. Measured on the engine: 1992-05-10 23:30 produces a chart identical to 1992-05-10 00:30 (same date, same branch).",
       "alternatives": [
-        "Day changes at 23:00 (23:xx belongs to the next lunar day; schools.json calc-ty-hour-next-day)",
-        "Ming print reading: the first half of the Ty period (23:00-24:00) is the previous night's Hoi hour, the second half is today's Ty (w1_juan5a_I.txt:95-96)",
+        "B: Ty branch, the day rolls at 23:00 (modern practice; iztro dayDivide per source-analysis.md:22; no located witness in the repo)",
+        "C: 23:xx is the Hoi hour of the same date (全書-family wording: Ming w1_juan5a_I.txt:95-96, AI transcription; stored WS3 rev2268626 L96 Qing; IZ3 derived-juan3.txt:112 is a dependent copy of the same family, not independent corroboration)",
         "Per-profile rule"
       ],
       "evidence": [
@@ -319,7 +343,7 @@
       "strongestCounterargument": "The Ming print, read by AI only, assigns the first half of the 23:00-01:00 window to the previous day's Hoi hour, which differs from T1 and the engine on the HOUR BRANCH for 23:00-23:59, not only on the day. Many modern practitioners also roll the day at 23:00. Neither alternative has been human-verified, so the engine default is a convention, not a settled reading.",
       "confidence": {
         "level": "MEDIUM",
-        "note": "Hour branch for 23:00 matches T1 directly; the day-rollover and the Ming Hoi reading are not settled."
+        "note": "Branch matches T1; date matches the 全書 family; the combination is a convention. The 亥 branch reading is unresolved."
       },
       "uncertainty": "Whether the 23:00-24:00 sub-window belongs to Ty or Hoi in the Ming reading (transcription unverified); true local solar time, historical Vietnam timezone changes and DST are not modelled and are UNKNOWN.",
       "runtimeImpact": "None for the recommendation. Making tyHour selectable would be a runtime change (separate PR).",
@@ -328,9 +352,17 @@
       "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
       "states": [
         "AI_RECOMMENDED_FOR_VN_PROFILE",
+        "TEXTUALLY_SUPPORTED",
         "MULTIPLE_VALID_PROFILES",
         "UNRESOLVED_CONFLICT"
-      ]
+      ],
+      "statesScope": {
+        "AI_RECOMMENDED_FOR_VN_PROFILE": "candidate A as engine default, an engine / Vietnamese-practice convention that combines two witnesses",
+        "TEXTUALLY_SUPPORTED": "only the separate readings: Ty = 23-1 in T1 (branch); the 全書-family date attribution (first half of 子 to the previous night). Not the pair.",
+        "MULTIPLE_VALID_PROFILES": "B (day rolls at 23:00) and C (Hoi, same date) as named non-default profiles",
+        "UNRESOLVED_CONFLICT": "the branch meaning of the 全書 亥時 wording versus T1; whether the pair in A is any school's rule"
+      },
+      "escalationRuling": "docs/knowledge/research/vietnamese-editorial-adjudication-v1/escalations/ESCALATION_RULINGS.json#E-A9-01"
     }
   ],
   "dispositions": [
@@ -346,7 +378,11 @@
         "A9-01",
         "A9-02"
       ],
-      "humanGateUnchanged": true
+      "humanGateUnchanged": true,
+      "statesScope": {
+        "AI_RECOMMENDED_FOR_VN_PROFILE": "Tet for the natal stem/branch",
+        "MULTIPLE_VALID_PROFILES": "Lap Xuan as a named non-default profile"
+      }
     },
     {
       "id": "TP-04",
@@ -354,27 +390,41 @@
       "states": [
         "AI_SELECTED_PROVISIONAL",
         "MULTIPLE_VALID_PROFILES",
-        "UNRESOLVED_CONFLICT"
+        "UNRESOLVED_CONFLICT",
+        "REQUIRES_POLICY_CHANGE"
       ],
       "rationale": "Engine day-15 split retained provisionally; no witness (T1, Qing excerpt) states a leap-month rule; day 15 itself differs from the upstream modern profile. Alternatives change 1,776 to 27,216 of 52,080 tested leap-month outputs. Evidence: A9-04, tuviRules.mjs:22-26, schoolProfile.js:21-22 (no reader).",
       "recordIds": [
         "A9-04"
       ],
-      "humanGateUnchanged": true
+      "humanGateUnchanged": true,
+      "statesScope": {
+        "AI_SELECTED_PROVISIONAL": "engine day-15 split kept for continuity",
+        "MULTIPLE_VALID_PROFILES": "ordinary month, always-next-month, split after day 15 only",
+        "UNRESOLVED_CONFLICT": "day 15 itself (engine: next month; iztro: same month)",
+        "REQUIRES_POLICY_CHANGE": "any change or making schoolProfile.leapMonth effective"
+      }
     },
     {
       "id": "TP-05",
       "class": "VN_EDITORIAL_CHOICE",
       "states": [
         "AI_RECOMMENDED_FOR_VN_PROFILE",
+        "TEXTUALLY_SUPPORTED",
         "MULTIPLE_VALID_PROFILES",
         "UNRESOLVED_CONFLICT"
       ],
-      "rationale": "Ty hour = 23:00-01:00 (T1 p.6 table), civil day as entered, day changes at midnight (= engine, hourBranch.js:5-9). Next-day-at-23:00 is a valid named alternative. The Ming print reading (AI transcription, w1_juan5a_I.txt:95-96) puts 23:xx in the previous day's Hoi hour and conflicts on the hour branch; left UNRESOLVED_CONFLICT. Evidence: A9-07.",
+      "rationale": "Candidate A is an engine / Vietnamese-practice convention combining T1's branch with the 全書-family date; kept as default. B and C are named alternatives; the branch meaning of 亥 is unresolved. Evidence: A9-07, ruling E-A9-01.",
       "recordIds": [
         "A9-07"
       ],
-      "humanGateUnchanged": true
+      "humanGateUnchanged": true,
+      "statesScope": {
+        "AI_RECOMMENDED_FOR_VN_PROFILE": "candidate A as engine default, an engine / Vietnamese-practice convention that combines two witnesses",
+        "TEXTUALLY_SUPPORTED": "only the separate readings: Ty = 23-1 in T1 (branch); the 全書-family date attribution (first half of 子 to the previous night). Not the pair.",
+        "MULTIPLE_VALID_PROFILES": "B (day rolls at 23:00) and C (Hoi, same date) as named non-default profiles",
+        "UNRESOLVED_CONFLICT": "the branch meaning of the 全書 亥時 wording versus T1; whether the pair in A is any school's rule"
+      }
     },
     {
       "id": "HW3-C-10",
@@ -388,7 +438,11 @@
         "A9-02",
         "A9-03"
       ],
-      "humanGateUnchanged": true
+      "humanGateUnchanged": true,
+      "statesScope": {
+        "AI_SELECTED_PROVISIONAL": "Tet for any future viewing-year layer",
+        "INSUFFICIENT_EVIDENCE": "no witness defines the flow-year boundary"
+      }
     },
     {
       "id": "HW3-C-05",
@@ -397,7 +451,7 @@
         "INSUFFICIENT_EVIDENCE",
         "MULTIPLE_VALID_PROFILES"
       ],
-      "rationale": "Three named Dau Quan / luu nguyet anchors (全書 flow-year Thai Tue, T1 8.35 natal Thai Tue, T1 10.4 tieu han palace); no witness gives a leap-month rule for monthly layers. Nothing selected; leap_month_fortune stays not_applied. Evidence: A9-05, TEMPORAL_PROFILES.md:22,85-90.",
+      "rationale": "Three named Dau Quan / luu nguyet anchors (全書 flow-year Thai Tue, T1 8.35 natal Thai Tue, T1 10.4 tieu han palace); no witness gives a leap-month rule for monthly layers. Nothing selected; leap_month_fortune stays not_applied. Evidence: A9-05, TEMPORAL_PROFILES.md:22,85-90. Ruling E-A9-04: a monthly layer is not to be prepared (three incompatible anchors).",
       "recordIds": [
         "A9-05"
       ],

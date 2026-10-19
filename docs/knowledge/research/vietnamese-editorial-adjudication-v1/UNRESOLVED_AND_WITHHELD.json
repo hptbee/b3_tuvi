@@ -1,0 +1,985 @@
+{
+ "packet": "vietnamese-editorial-adjudication-v1",
+ "file": "UNRESOLVED_AND_WITHHELD.json",
+ "builtBy": "build-integration.mjs",
+ "rule": "Unresolved: a record with no selection, or in state INSUFFICIENT_EVIDENCE or UNRESOLVED_CONFLICT. Withheld: a record that requires a policy change, rights clearance or a separate PR. Nothing listed here is implemented.",
+ "counts": {
+  "unresolvedRecords": 48,
+  "withheldRecords": 41,
+  "openEscalationRulings": 9
+ },
+ "unresolved": [
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R04-tuvi-position-cuc-day",
+   "topic": "Tu Vi position from cuc and lunar day",
+   "states": [
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R07-brightness",
+   "topic": "Brightness table (mieu/vuong/dac/binh/ham)",
+   "states": [
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R08-chu-menh",
+   "topic": "Chu Menh keyed by year branch vs Menh palace branch",
+   "states": [
+    "MULTIPLE_VALID_PROFILES",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY"
+  },
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R10-open-variants-not-wired",
+   "topic": "Open variants listed but not run by the engine",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "UNRESOLVED_CONFLICT",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R12-time-conventions",
+   "topic": "Lunar year, leap month, Ty hour",
+   "states": [
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R13-minor-star-set",
+   "topic": "Minor-star (phu tinh) set",
+   "states": [
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R14-alternative-status",
+   "topic": "Status of Trung Chau, Thien Luong, Phi Tinh / Tu Hoa",
+   "states": [
+    "MULTIPLE_VALID_PROFILES",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY"
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "A2-CELL-TAN-QUYEN",
+   "topic": "辛 化權 (Tân Hóa Quyền)",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "HW-01",
+   "topic": "Human reading of the Ming 四化訣 (f76L c10: 庚 科/忌, 壬 科)",
+   "states": [
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "SA-12",
+   "topic": "Tứ Hóa 庚: Ming 四化訣 row vs Ming 卷五 lists",
+   "states": [
+    "UNRESOLVED_CONFLICT",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "SA-13",
+   "topic": "Tứ Hóa 辛: what T1 prints at 化權",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "SA-15",
+   "topic": "Clauses that presuppose a Tứ Hóa cell no table provides (F3, F6, F7)",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "tuhoa_canh.c7",
+   "topic": "Panel profile-compatibility decision for a Ming 庚 row scope",
+   "states": [
+    "INSUFFICIENT_EVIDENCE",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "HW-11",
+   "topic": "Second printed edition of the 全書",
+   "states": [
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a3-brightness",
+   "id": "Q-BR-01.A",
+   "topic": "閑宮 in 全書 clauses (verse and commentary layer)",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a3-brightness",
+   "id": "Q-BR-01.B",
+   "topic": "Referent of 陷地 in clause groups G1 (七殺), G2 (武曲), G3 (路上埋屍 note)",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a3-brightness",
+   "id": "HWF-05",
+   "topic": "Human reading of the Ming frames cited by Q-BR-01",
+   "states": [
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a4-r10",
+   "id": "A4-R10-SA02",
+   "topic": "Scope of the 入廟 clause in W2:164",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a5-terminology",
+   "id": "A5-T01",
+   "topic": "12 function palaces",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "TEXTUALLY_SUPPORTED",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a5-terminology",
+   "id": "A5-T04b",
+   "topic": "brightness grades vs Chinese terms",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "TEXTUALLY_SUPPORTED",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a6-citations",
+   "id": "A6-R850734-G4-ATTRIBUTION",
+   "topic": "Cự Nhật Đồng Cung: which witness the frozen record relied on for the classical phrase (R850734-009, -025)",
+   "states": [
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a6-citations",
+   "id": "A6-R850734-G5-LOCATOR",
+   "topic": "Presence claim for Văn Khúc in the whole book (R850734-052)",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-09",
+   "topic": "丙丁 pair of the 魁鉞 placement verse: 狗 (戌, WS2) vs 鷄 (酉, Ming AI)",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-25",
+   "topic": "火星 start for 亥卯未 years: 酉 (全書 Ming AI and Qing; runtime) vs 寅 (T1 text layer)",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "TEXTUALLY_SUPPORTED",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-12b",
+   "topic": "丙戊 (stem pair) vs 丙戌 (one sexagenary year) in the 破軍 子午 note (combo_40) and the 天同 午 verse (combo_41); co-variant 丁巳/丁[己/巳] in the 破軍 note",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-16b",
+   "topic": "巨火 verse (combo_27): 陀 (Qing) vs 防[?] (Ming AI), and 曜 vs 限",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-30",
+   "topic": "combo_30 retained Sprint 9C span: garbled 同宮 … 同宮 (span) vs a likely 同宮 … 對宮 reading",
+   "states": [
+    "UNRESOLVED_CONFLICT",
+    "REQUIRES_POLICY_CHANGE",
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-01",
+   "topic": "諸吉 vs 諸兇/凶 in the 紫微 answer of the 卷一 Q&A",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-10",
+   "topic": "辛 pair order in the 魁鉞 verse: 虎馬 (WS2) vs 馬虎 (Ming AI)",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-15",
+   "topic": "巨門 子午 (石中隱玉) stem note: 主困 (Ming AI) vs 主男 (Qing) for 丙戊 births (combo_15)",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-13",
+   "topic": "帶劍 vs 帶箭 in the 馬頭 formation name (combo_41)",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-24",
+   "topic": "卷五 female-chart clauses: 為吉/為凶, 不佳/則佳, 七宮/七殺",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-22",
+   "topic": "譚星要論 first step: 命主 (Ming AI) vs 命宮 (Qing)",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-23",
+   "topic": "骨髓賦 opening: 次看惡星 (Ming AI) vs 次看眾星 (Qing)",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-29",
+   "topic": "吉 (Ming AI) vs 言 (WS1 L858) in the gloss on the 君子 condition",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a8-engine",
+   "id": "A8-02-esc-a6-01-combo15-grade",
+   "topic": "combo_15 Thach Trung An Ngoc grade rule against 卷一 L663",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "UNRESOLVED_CONFLICT",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a8-engine",
+   "id": "A8-13-served-selector-and-grade-field",
+   "topic": "Observation: client-selectable formula profile and public gradeStatus",
+   "states": [
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a9-fortune",
+   "id": "A9-03",
+   "topic": "Year boundary for temporal rules (HW3-C-10)",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a9-fortune",
+   "id": "A9-04",
+   "topic": "Leap-month handling for natal placement",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES",
+    "UNRESOLVED_CONFLICT",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a9-fortune",
+   "id": "A9-05",
+   "topic": "Leap month and the Dau Quan anchor for monthly layers (HW3-C-05)",
+   "states": [
+    "INSUFFICIENT_EVIDENCE",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a9-fortune",
+   "id": "A9-07",
+   "topic": "Midnight / Ty hour (23:00-01:00) and day rollover",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "TEXTUALLY_SUPPORTED",
+    "MULTIPLE_VALID_PROFILES",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a10-tuhoa-nham",
+   "id": "A10-R04",
+   "topic": "Profile identity the spec would declare",
+   "states": [
+    "INSUFFICIENT_EVIDENCE",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a10-tuhoa-nham",
+   "id": "A10-R08",
+   "topic": "Conflicting readings",
+   "states": [
+    "MULTIPLE_VALID_PROFILES",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a10-tuhoa-nham",
+   "id": "A10-R10",
+   "topic": "Calendar conventions for the birth stem",
+   "states": [
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a11-nc01",
+   "id": "A11-03",
+   "topic": "WV-2 ([己/巳] in the Ming AI transcription, 巳酉丑 clause)",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a11-nc01",
+   "id": "A11-04",
+   "topic": "Age-on-anchor convention",
+   "states": [
+    "INSUFFICIENT_EVIDENCE",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a11-nc01",
+   "id": "A11-05",
+   "topic": "HW3-C-06: Qing reading needed for ages or step (童限 clauses; quoted here as in the Ming W1 AI transcription, w1_juan3_K.txt:87-88: 餘年一派順流行 / 十五命宮看端的; the Qing lines WS2 181-183 are not committed and are not quoted)",
+   "states": [
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a11-nc01",
+   "id": "A11-08",
+   "topic": "Registered profile identity for NC-01",
+   "states": [
+    "INSUFFICIENT_EVIDENCE",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  }
+ ],
+ "withheld": [
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R02-profile-key-wiring",
+   "topic": "Declared vs effective school keys",
+   "states": [
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R10-open-variants-not-wired",
+   "topic": "Open variants listed but not run by the engine",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "UNRESOLVED_CONFLICT",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "TP-ENG-01",
+   "topic": "Engineering prerequisites for any profile beyond the runtime row",
+   "states": [
+    "ENGINEERING_SAFE_TO_PREPARE",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a3-brightness",
+   "id": "Q-BR-01.C",
+   "topic": "Cross-profile binding of brightness clauses; legacy label of TD-15 / TD-17",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a3-brightness",
+   "id": "CP-B1",
+   "topic": "Runtime table label",
+   "states": [
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a4-r10",
+   "id": "A4-R10-METHOD",
+   "topic": "Unit of judgement for legacy star-meaning support classification",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a5-terminology",
+   "id": "A5-T01",
+   "topic": "12 function palaces",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "TEXTUALLY_SUPPORTED",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a5-terminology",
+   "id": "A5-T02",
+   "topic": "Mệnh and Thân",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a5-terminology",
+   "id": "A5-T03",
+   "topic": "chính tinh, phụ tinh and good/bad groupings",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a5-terminology",
+   "id": "A5-T04",
+   "topic": "brightness grade labels (Vietnamese side)",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a5-terminology",
+   "id": "A5-T05",
+   "topic": "cách cục, thành cách, phá cách",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a5-terminology",
+   "id": "A5-T06",
+   "topic": "Tứ Hóa",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a5-terminology",
+   "id": "A5-T07",
+   "topic": "Đại hạn / Tiểu hạn / lưu niên / tuổi mụ",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_RECOMMENDED_FOR_VN_PROFILE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a5-terminology",
+   "id": "A5-T08",
+   "topic": "Phù/Phụ and other spelling variants",
+   "states": [
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a5-terminology",
+   "id": "A5-T09",
+   "topic": "confidence and uncertainty language",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a6-citations",
+   "id": "A6-SA-22-VN-SCOPE",
+   "topic": "Thạch Trung Ẩn Ngọc claim scope (SA-22) for Vietnamese product text",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a6-citations",
+   "id": "A6-SA-23-VN-SCOPE",
+   "topic": "Nhật Lệ Trung Thiên claim scope (SA-23) for Vietnamese product text",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a6-citations",
+   "id": "A6-SA-24-VN-SCOPE",
+   "topic": "Thủy Trừng Quế Ngạc \"needs only\" scope (SA-24) for Vietnamese product text",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a6-citations",
+   "id": "A6-OD-1",
+   "topic": "Applying the 850734 re-pin map: frozen overrides vs addendum only",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-03",
+   "topic": "天空: hour-placed star (全書) vs year-placed star (T1/iztro/runtime Thiên Không)",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "MULTIPLE_VALID_PROFILES",
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-30",
+   "topic": "combo_30 retained Sprint 9C span: garbled 同宮 … 同宮 (span) vs a likely 同宮 … 對宮 reading",
+   "states": [
+    "UNRESOLVED_CONFLICT",
+    "REQUIRES_POLICY_CHANGE",
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a8-engine",
+   "id": "A8-02-esc-a6-01-combo15-grade",
+   "topic": "combo_15 Thach Trung An Ngoc grade rule against 卷一 L663",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "UNRESOLVED_CONFLICT",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a8-engine",
+   "id": "A8-06-identity-linking-tiankong",
+   "topic": "TXV-03 identity linking: formula rows versus the projection contract",
+   "states": [
+    "REQUIRES_POLICY_CHANGE",
+    "AI_RECOMMENDED_FOR_VN_PROFILE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a8-engine",
+   "id": "A8-12-marker-id-hazard",
+   "topic": "Marker ids (tuan, triet) accepted by the 3B contract but not backed by chart facts",
+   "states": [
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a9-fortune",
+   "id": "A9-04",
+   "topic": "Leap-month handling for natal placement",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES",
+    "UNRESOLVED_CONFLICT",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a9-fortune",
+   "id": "A9-06",
+   "topic": "Age convention (tuoi mu / nominal age)",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a9-fortune",
+   "id": "A9-07",
+   "topic": "Midnight / Ty hour (23:00-01:00) and day rollover",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "TEXTUALLY_SUPPORTED",
+    "MULTIPLE_VALID_PROFILES",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a10-tuhoa-nham",
+   "id": "A10-R04",
+   "topic": "Profile identity the spec would declare",
+   "states": [
+    "INSUFFICIENT_EVIDENCE",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a10-tuhoa-nham",
+   "id": "A10-R06",
+   "topic": "Expressibility in Sprint 3B and the new operand",
+   "states": [
+    "REQUIRES_POLICY_CHANGE",
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a11-nc01",
+   "id": "A11-01",
+   "topic": "NC-01 scope option",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "TEXTUALLY_SUPPORTED",
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a11-nc01",
+   "id": "A11-06",
+   "topic": "Profile compatibility for the S-B claim (input to the PANEL c7 decision)",
+   "states": [
+    "MULTIPLE_VALID_PROFILES",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a11-nc01",
+   "id": "A11-08",
+   "topic": "Registered profile identity for NC-01",
+   "states": [
+    "INSUFFICIENT_EVIDENCE",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a12-rights",
+   "id": "A12-REC-01",
+   "topic": "Default handling for T1",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a12-rights",
+   "id": "A12-REC-02",
+   "topic": "Default handling for V1",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a12-rights",
+   "id": "A12-REC-03",
+   "topic": "Default handling for H1",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a12-rights",
+   "id": "A12-REC-04",
+   "topic": "Paraphrase versus close paraphrase",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a12-rights",
+   "id": "A12-REC-05",
+   "topic": "Wikisource Qing excerpts and share-alike",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a12-rights",
+   "id": "A12-REC-06",
+   "topic": "NAJ attribution and images",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a12-rights",
+   "id": "A12-REC-07",
+   "topic": "iztro software and transcription notices",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a12-rights",
+   "id": "A12-REC-08",
+   "topic": "Three committed T1 PNG crops",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "REQUIRES_POLICY_CHANGE",
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a12-rights",
+   "id": "A12-REC-09",
+   "topic": "Public Git history",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "REQUIRES_POLICY_CHANGE",
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  }
+ ],
+ "openEscalationRulings": [
+  {
+   "id": "ESC-A1-01",
+   "fromWorker": "A1",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "MULTIPLE_VALID_PROFILES",
+    "UNRESOLVED_CONFLICT",
+    "REQUIRES_POLICY_CHANGE"
+   ]
+  },
+  {
+   "id": "ESC-A1-02",
+   "fromWorker": "A1",
+   "states": [
+    "INSUFFICIENT_EVIDENCE",
+    "MULTIPLE_VALID_PROFILES"
+   ]
+  },
+  {
+   "id": "ESC-A1-03",
+   "fromWorker": "A1",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "MULTIPLE_VALID_PROFILES",
+    "UNRESOLVED_CONFLICT",
+    "REQUIRES_POLICY_CHANGE"
+   ]
+  },
+  {
+   "id": "E-A4-01",
+   "fromWorker": "A4",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ]
+  },
+  {
+   "id": "E-A9-01",
+   "fromWorker": "A9",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "MULTIPLE_VALID_PROFILES",
+    "UNRESOLVED_CONFLICT"
+   ]
+  },
+  {
+   "id": "E-A9-02",
+   "fromWorker": "A9",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES",
+    "INSUFFICIENT_EVIDENCE",
+    "UNRESOLVED_CONFLICT",
+    "REQUIRES_POLICY_CHANGE"
+   ]
+  },
+  {
+   "id": "E-A9-03",
+   "fromWorker": "A9",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "MULTIPLE_VALID_PROFILES",
+    "AI_SELECTED_PROVISIONAL",
+    "INSUFFICIENT_EVIDENCE"
+   ]
+  },
+  {
+   "id": "E-A9-04",
+   "fromWorker": "A9",
+   "states": [
+    "ENGINEERING_SAFE_TO_PREPARE",
+    "REQUIRES_POLICY_CHANGE",
+    "INSUFFICIENT_EVIDENCE",
+    "MULTIPLE_VALID_PROFILES"
+   ]
+  },
+  {
+   "id": "E-A5-03",
+   "fromWorker": "A5",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "INSUFFICIENT_EVIDENCE"
+   ]
+  }
+ ]
+}

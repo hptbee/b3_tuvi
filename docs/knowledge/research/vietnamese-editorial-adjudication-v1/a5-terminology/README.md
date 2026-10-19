@@ -2,7 +2,7 @@
 
 Scope: recommend one canonical Vietnamese term per concept for palaces, Mệnh/Thân, star classes, brightness grades, cách cục/phá cách, Tứ Hóa, Đại hạn/Tiểu hạn/Lưu niên and uncertainty phrasing, and record the current product usage and inconsistencies. This is a Vietnamese product convention (CONTRACT question 2) only: no historical-reading or scientific-validity claim, no human or expert verification, no gate change. Chinese terms are source-specific metadata. No backlog rows were assigned (`dispositions: []`). No file outside this directory was touched and no code was edited.
 
-Files: `TERMINOLOGY.md` (glossary, inconsistencies, style guide), `TERMS.json` (concept to canonical term, variants, Chinese metadata, usage counts), `DECISIONS.json` (10 records), `ESCALATIONS.json` (3 open), `counts.mjs` (read-only; `node counts.mjs` rechecks TERMS.json counts; strict only while the combined LF sha256 matches, otherwise warns and exits 0; `--stamp` rewrites TERMS.json.inputs only).
+Files: `TERMINOLOGY.md` (glossary, inconsistencies, style guide), `TERMS.json` (concept to canonical term, variants, Chinese metadata, usage counts), `DECISIONS.json` (10 records), `ESCALATIONS.json` (3, all resolved: A3 or E1), `counts.mjs` (read-only, never writes; `node counts.mjs` rechecks TERMS.json counts over the term-bearing files in TERMS.json.inputs.files; it is strict only while each file's LF sha256 matches, otherwise warns and exits 0).
 
 ## Limits
 
@@ -32,10 +32,29 @@ Inputs (sha256 of LF content):
 | frontend/src/components/CachCucPanel.jsx | bdfc9ace6a2b1d8a7ce109132595ef5ece05e21aff3389835477805e77d11d10 |
 | frontend/src/components/PalaceBox.jsx | 36102dfa128f292d89039c5af49fa6b506c84acb9bb6c7288fb73961096039eb |
 
-Combined hash of all 162 scanned backend/src + frontend/src files: `dcc2c852849945f885687361017741b70b23bc55416bd0c9d63451603a26b927` (recipe in TERMS.json.inputs).
+Guard: TERMS.json.inputs lists 64 term-bearing backend/src + frontend/src files with their LF sha256 (replaces the earlier combined hash of all 162 files; unrelated changes no longer disable the check). Limit: a new file that starts to contain a recorded term is not detected.
 
 Commands and outputs (read-only; no git):
 - `grep -rIo -F <term> backend/src frontend/src` for about 120 term variants (counts in TERMS.json).
-- `node counts.mjs --stamp` printed `stamped 162 dcc2c852...`; `node counts.mjs` printed `OK: 42 concepts, 162 files, counts match.`
+- `node counts.mjs` (read-only; the `--stamp` mode was removed).
 
 Self-reported model id (quoted from my system prompt): "You are powered by the model named Sonnet 5.5. The exact model ID is claude-sonnet-5-5."
+
+## Scratch generators (disclosure; not part of the packet)
+
+These were run from the shared session scratchpad. Data in TERMS.json, DECISIONS.json and ESCALATIONS.json was produced or patched by them. Note: A5 overwrote a scratchpad file named `gen.mjs` that may have belonged to another worker; the hash below is of its current content.
+
+| Script (scratchpad) | sha256 of LF content | Role |
+| --- | --- | --- |
+| gen.mjs | bfc3383671fee8ce05c5509c60316c9ca9389eaa3463b4997735e775cf81c432 | counted term usages and wrote the first TERMS.json |
+| a5-dec.mjs | 51c7b02a2b82f24698ec13bc05bfd12968286c66cb4d2260eb7be175b0aa28f6 | wrote the first DECISIONS.json and ESCALATIONS.json |
+| a5-fix.mjs | e11d48732a9bc462ef287fa7bd4ff2b3038067a9ba1992a9d8649e09617cf49c | review-fix pass: term-bearing-file guard, confidence bases, A3/E1 alignment, statesScope, and this README update |
+| a5-recount.mjs | 1e0cde4b9eecd6e8082dbab31756d859c378cb3f1bd190606bbd2b028837c54a | re-measured all counts on the current tree (the Lead's added files changed Tả Phù 23 to 24, Tứ Hóa 25 to 29, hạn 132 to 133, Tý 25 to 26) and restamped TERMS.json.inputs |
+
+## Review-fix pass
+
+Applied V4-05 (guard narrowed to term-bearing files, counts.mjs never writes), V4-07 (confidenceBasis on all records), V2-08 (starStatus.json scoped to "matches T1 (Tân Biên) for the 14 major-star rows; minor-star rows undocumented"), V4-06 (this section), V4-10 (statesScope on A5-T01, T04b, T07), and the E1 rulings for E-A5-02 and E-A5-03 (RESOLVED_BY_E1).
+
+## Exclusions from the term-bearing set
+
+Files under `backend/src/knowledge/editorial/` (added by the Lead) are excluded: they are internal research-support code, not product terminology, and they change as the packet is finalised. `backend/test/` is outside the scanned directories. Counts in TERMS.json were recomputed on the current tree without them (see TERMS.json inputs.exclusions).

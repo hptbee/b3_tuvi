@@ -33,7 +33,8 @@
       "states": [
         "AI_RECOMMENDED_FOR_VN_PROFILE",
         "REQUIRES_RIGHTS_CLEARANCE"
-      ]
+      ],
+      "statesScope": "The recommendation in 'selected' is an AI recommendation; REQUIRES_RIGHTS_CLEARANCE applies to retaining, reusing or changing frozen material and to the legal questions, not to id/locator/hash citation practice (see A12-REC-12)."
     },
     {
       "id": "A12-REC-02",
@@ -64,7 +65,8 @@
       "states": [
         "AI_RECOMMENDED_FOR_VN_PROFILE",
         "REQUIRES_RIGHTS_CLEARANCE"
-      ]
+      ],
+      "statesScope": "The recommendation in 'selected' is an AI recommendation; REQUIRES_RIGHTS_CLEARANCE applies to retaining, reusing or changing frozen material and to the legal questions, not to id/locator/hash citation practice (see A12-REC-12)."
     },
     {
       "id": "A12-REC-03",
@@ -94,7 +96,8 @@
       "states": [
         "AI_RECOMMENDED_FOR_VN_PROFILE",
         "REQUIRES_RIGHTS_CLEARANCE"
-      ]
+      ],
+      "statesScope": "The recommendation in 'selected' is an AI recommendation; REQUIRES_RIGHTS_CLEARANCE applies to retaining, reusing or changing frozen material and to the legal questions, not to id/locator/hash citation practice (see A12-REC-12)."
     },
     {
       "id": "A12-REC-04",
@@ -114,7 +117,7 @@
       "edition": "all",
       "whyFitsVietnameseUsage": "Vietnamese astrology terminology is a shared technical vocabulary; sentences are the author's expression.",
       "strongestCounterargument": "No bright line separates independent from close paraphrase; the line is a legal question and a reviewer's judgment is subjective. Mitigation: record the test and use a second reviewer.",
-      "confidence": "MEDIUM",
+      "confidence": "MEDIUM: the tiers follow common conservative practice, but the line between independent and close paraphrase is a legal question that no source here settles.",
       "uncertainty": "Where the legal line sits is not established and varies by jurisdiction.",
       "runtimeImpact": "None. No code or data file is changed by this record.",
       "chartOutputImpact": "None. Chart output is unchanged.",
@@ -123,7 +126,8 @@
       "states": [
         "AI_SELECTED_PROVISIONAL",
         "REQUIRES_RIGHTS_CLEARANCE"
-      ]
+      ],
+      "statesScope": "The recommendation in 'selected' is an AI recommendation; REQUIRES_RIGHTS_CLEARANCE applies to retaining, reusing or changing frozen material and to the legal questions, not to id/locator/hash citation practice (see A12-REC-12)."
     },
     {
       "id": "A12-REC-05",
@@ -143,7 +147,7 @@
       "edition": "Wikisource revisions 7913704, 1963110, 2268626",
       "whyFitsVietnameseUsage": "The Chinese classical text is only a witness; the Vietnamese user sees the product's own wording.",
       "strongestCounterargument": "Keeping CC BY-SA excerpts in a public unlicensed repository mixes terms. Counter: isolation in a labelled directory is common practice; the owner may prefer replacing excerpts by revision id and line.",
-      "confidence": "MEDIUM",
+      "confidence": "MEDIUM: licence terms were observed by C2 on rendered pages, but the licence version per edit and the reach of share-alike are unresolved.",
       "uncertainty": "Applicable licence version per edit; copyrightability of the transcription; reach of share-alike.",
       "runtimeImpact": "None. No code or data file is changed by this record.",
       "chartOutputImpact": "None. Chart output is unchanged.",
@@ -152,7 +156,8 @@
       "states": [
         "AI_RECOMMENDED_FOR_VN_PROFILE",
         "REQUIRES_RIGHTS_CLEARANCE"
-      ]
+      ],
+      "statesScope": "The recommendation in 'selected' is an AI recommendation; REQUIRES_RIGHTS_CLEARANCE applies to retaining, reusing or changing frozen material and to the legal questions, not to id/locator/hash citation practice (see A12-REC-12)."
     },
     {
       "id": "A12-REC-06",
@@ -171,7 +176,7 @@
       "edition": "item 子060-0001 digital images (W1)",
       "whyFitsVietnameseUsage": "Citing the item is enough for reviewer traceability; Vietnamese users do not need the Japanese images.",
       "strongestCounterargument": "The terms are generous, so refusing images is more cautious than needed. Counter: there is no product need and the terms are not yet recorded.",
-      "confidence": "MEDIUM",
+      "confidence": "MEDIUM: the NAJ secondary-use terms were observed directly, but they are today's terms and per-image rights of others are not established.",
       "uncertainty": "The terms are today's terms; whether others hold per-image rights is not established.",
       "runtimeImpact": "None. No code or data file is changed by this record.",
       "chartOutputImpact": "None. Chart output is unchanged.",
@@ -180,7 +185,8 @@
       "states": [
         "AI_RECOMMENDED_FOR_VN_PROFILE",
         "REQUIRES_POLICY_CHANGE"
-      ]
+      ],
+      "statesScope": "The recommendation in 'selected' is an AI recommendation; REQUIRES_POLICY_CHANGE applies to retaining, reusing or changing frozen material and to the legal questions, not to id/locator/hash citation practice (see A12-REC-12)."
     },
     {
       "id": "A12-REC-07",
@@ -199,7 +205,7 @@
       "edition": "software; documentation transcription page",
       "whyFitsVietnameseUsage": "Calculation parity with a widely used JS engine helps Vietnamese users and does not depend on its documentation text.",
       "strongestCounterargument": "Clear MIT software terms may tempt use of the transcription page too, but its footer conflicts.",
-      "confidence": "MEDIUM",
+      "confidence": "MEDIUM: the MIT software licence is clear, but the transcription page carries a conflicting footer that no evidence resolves.",
       "uncertainty": "Which notice governs the transcription page.",
       "runtimeImpact": "None. No code or data file is changed by this record.",
       "chartOutputImpact": "None. Chart output is unchanged.",
@@ -208,7 +214,8 @@
       "states": [
         "AI_RECOMMENDED_FOR_VN_PROFILE",
         "REQUIRES_RIGHTS_CLEARANCE"
-      ]
+      ],
+      "statesScope": "The recommendation in 'selected' is an AI recommendation; REQUIRES_RIGHTS_CLEARANCE applies to retaining, reusing or changing frozen material and to the legal questions, not to id/locator/hash citation practice (see A12-REC-12)."
     },
     {
       "id": "A12-REC-08",
@@ -230,7 +237,7 @@
       "edition": "T1-PDF2014 page images",
       "whyFitsVietnameseUsage": "A product needs the glyph decision, not a page image.",
       "strongestCounterargument": "The crops may be the only reproducible evidence of a glyph choice; removal could weaken reviewability. Counter: hash plus page plus bounding box keeps it reproducible against the PDF.",
-      "confidence": "MEDIUM",
+      "confidence": "MEDIUM: removal is conservative, but whether the crops are protectable and the host's right to distribute the PDF are unknown.",
       "uncertainty": "The host's right to distribute the PDF, and whether a glyph crop is protectable, are unknown.",
       "runtimeImpact": "None. No code or data file is changed by this record.",
       "chartOutputImpact": "None. Chart output is unchanged.",
@@ -240,7 +247,8 @@
         "AI_SELECTED_PROVISIONAL",
         "REQUIRES_POLICY_CHANGE",
         "REQUIRES_RIGHTS_CLEARANCE"
-      ]
+      ],
+      "statesScope": "The recommendation in 'selected' is an AI recommendation; REQUIRES_POLICY_CHANGE, REQUIRES_RIGHTS_CLEARANCE applies to retaining, reusing or changing frozen material and to the legal questions, not to id/locator/hash citation practice (see A12-REC-12)."
     },
     {
       "id": "A12-REC-09",
@@ -260,7 +268,7 @@
       "edition": "repository",
       "whyFitsVietnameseUsage": "A prompt owner decision limits further exposure without a destructive action.",
       "strongestCounterargument": "Waiting prolongs exposure of H1 text. Counter: a rewrite reduces only future clones, not past copies.",
-      "confidence": "MEDIUM",
+      "confidence": "MEDIUM: the public, unlicensed status is evidenced (EV-GH-REPO), but takedown and fork exposure are not known.",
       "uncertainty": "Whether a takedown demand exists; whether fork copies exist.",
       "runtimeImpact": "None. No code or data file is changed by this record.",
       "chartOutputImpact": "None. Chart output is unchanged.",
@@ -270,7 +278,8 @@
         "AI_SELECTED_PROVISIONAL",
         "REQUIRES_POLICY_CHANGE",
         "REQUIRES_RIGHTS_CLEARANCE"
-      ]
+      ],
+      "statesScope": "The recommendation in 'selected' is an AI recommendation; REQUIRES_POLICY_CHANGE, REQUIRES_RIGHTS_CLEARANCE applies to retaining, reusing or changing frozen material and to the legal questions, not to id/locator/hash citation practice (see A12-REC-12)."
     },
     {
       "id": "A12-REC-10",
@@ -288,7 +297,7 @@
       "edition": "all",
       "whyFitsVietnameseUsage": "Prevents verified status being read as cleared for the user-facing product.",
       "strongestCounterargument": "None of substance.",
-      "confidence": "HIGH",
+      "confidence": "HIGH: this restates what the C2 evidence itself says (accessibility and attribution are not a licence) and makes no rights claim.",
       "uncertainty": "None beyond the rights facts.",
       "runtimeImpact": "None. No code or data file is changed by this record.",
       "chartOutputImpact": "None. Chart output is unchanged.",
@@ -314,7 +323,7 @@
       "edition": "all",
       "whyFitsVietnameseUsage": "Lets the product proceed on its own words.",
       "strongestCounterargument": "Slower than reusing existing translation text.",
-      "confidence": "MEDIUM",
+      "confidence": "MEDIUM: the order uses only practices that add no source text, but RP-01 to RP-04 await owner confirmation.",
       "uncertainty": "Owner confirmation of RP-01 to RP-04 is pending.",
       "runtimeImpact": "None. No code or data file is changed by this record.",
       "chartOutputImpact": "None. Chart output is unchanged.",
@@ -323,6 +332,34 @@
       "states": [
         "AI_SELECTED_PROVISIONAL",
         "ENGINEERING_SAFE_TO_PREPARE"
+      ]
+    },
+    {
+      "id": "A12-REC-12",
+      "topic": "Citation practice by id, locator, hash and length",
+      "question": "May new files and reviewer-facing records point to T1, V1, H1 without any source text?",
+      "questionKind": "METHODOLOGY",
+      "selected": "Yes as a low-risk working practice: source id, edition id, page or line locator, sha256 of LF content, length, and a variant of at most 4 characters. No source sentence is copied. This is not a legal clearance, and it does not release anything: publicRelease and all release gates are unchanged. Public product or API wording is outside this record.",
+      "alternatives": [
+        "copy the passage",
+        "no citation at all"
+      ],
+      "evidence": [
+        "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md section 1 (RP-01)",
+        "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS.md (what the evidence does not show)"
+      ],
+      "sourceFamily": "all",
+      "edition": "all",
+      "whyFitsVietnameseUsage": "Reviewers and Vietnamese maintainers can trace a reading to its witness without redistributing the text.",
+      "strongestCounterargument": "Locator+hash is not readable by a user; it serves reviewers only.",
+      "confidence": "HIGH: it adds no source text, so it adds no copying exposure; it makes no rights claim.",
+      "uncertainty": "Offsets are missing for most existing rows, so retrofitting needs engineering work.",
+      "runtimeImpact": "None. No code or data file is changed by this record.",
+      "chartOutputImpact": "None. Chart output is unchanged.",
+      "compatibilityStrategy": "Existing frozen files and runtime stay as they are; the handling applies to new files and to later, separately approved addenda.",
+      "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE"
       ]
     }
   ],
@@ -463,11 +500,12 @@
     },
     {
       "id": "RP-08",
-      "disposition": "VN_EDITORIAL_CHOICE",
+      "disposition": "RIGHTS_OR_POLICY_BLOCKER",
       "states": [
-        "AI_RECOMMENDED_FOR_VN_PROFILE"
+        "AI_RECOMMENDED_FOR_VN_PROFILE",
+        "REQUIRES_RIGHTS_CLEARANCE"
       ],
-      "rationale": "Editorial rows and project wording go to independent Vietnamese rewriting from structured project data, tested against the close-paraphrase criterion; a human is the reviewer.",
+      "rationale": "Editorial rows and project wording go to independent Vietnamese rewriting from structured project data, tested against the close-paraphrase criterion; a human is the reviewer. The rewrite method is recommended; the 139 V1 project-wording rows stay blocked until reworded, and any retention needs rights clearance.",
       "evidence": [
         "A12-REC-04",
         "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md section 3 (PG-09)"

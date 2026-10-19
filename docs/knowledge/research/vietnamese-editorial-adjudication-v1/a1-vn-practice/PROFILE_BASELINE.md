@@ -44,10 +44,10 @@ Legend for the "support" column: **TS** = textually supported by a named retaine
 | 11 | Phá Toái | Tứ Chính Tị, Tứ Sinh Dậu, Tứ Mộ Sửu | none | PC (Kabala, Sơn Khiêm) | R09 |
 | 12 | Thiên Đức / Nguyệt Đức | by chi năm (Dậu / Tị at Tí, forward) | by month (rejected, unwired) | PC (Học viện lý số) | R09 |
 | 13 | Thiên Thương / Thiên Sứ | fixed at Nô Bộc / Tật Ách | swap for Âm nam / Dương nữ (unwired) | UC (Học viện lý số vs Kabala) | R10, ESC-03 |
-| 14 | Hỏa / Linh | start by chi nhóm; direction by `isThuan`; Dần Ngọ Tuất, Thân Tí Thìn, Tị Dậu Sửu, Hợi Mão Mùi groups | "always forward"; Trung Châu differs (secondary article, unverified) | UD for start table; direction PC | R10, ESC-02 |
-| 15 | Khôi / Việt for Canh | Sửu / Mùi | Ngọ / Dần | UC (repo: "chưa đủ nguồn thống nhất") | R10, ESC-03 |
+| 14 | Hỏa / Linh | start by chi nhóm; direction by `isThuan`; Dần Ngọ Tuất, Thân Tí Thìn, Tị Dậu Sửu, Hợi Mão Mùi groups | "always forward"; Trung Châu differs (secondary article, unverified) | TS for the Hỏi/Mão/Mùi start (Quanshu Ming + Qing agree with engine; TXV-25, knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.md:66; T1 text layer differs); direction PC | R10, ESC-02 |
+| 15 | Khôi / Việt for Canh | Sửu / Mùi | Ngọ / Dần | TS for Sửu/Mùi (Qing ws2-1963110.txt:9 + AI-read Ming w1_frames_75_76R_B.txt:32; T1 is the outlier). Repo note "chưa đủ nguồn" predates this | R10, ESC-03 |
 | 16 | Lưu Hà | `lHMap` table | Kabala differs for a few stems | UC / P1 | R10 |
-| 17 | Tuần / Triệt | Tuần = 2 branches empty of the year's Giáp cycle; Triệt by year stem pairs | omit Triệt (general practice, not repo-evidenced) | UD (arithmetic checked by A1) | R11 |
+| 17 | Tuần / Triệt | Tuần = 2 branches empty of the year's Giáp cycle; Triệt by year stem pairs | omit Triệt (general practice, not repo-evidenced) | TS (Quanshu Ming w1_juan3_K.txt:71-76 matches engine trietMap/Tuần; AI-read, one family) | R11 |
 | 18 | Minor-star set | 14 chính tinh + 83 distinct good/bad names (incl. 4 Hóa), measured | smaller classical set (not repo-evidenced) | UD (no supporting-star records) | R13 |
 | 19 | Leap month | day <15 keeps month; day >=15 next month | as ordinary month; iztro options | UD; A9 | R12 |
 | 20 | Tý hour | 23h is Tí, keeps solar date (not configurable) | late-Tý next day | UD; A9 | R12 |
@@ -59,19 +59,20 @@ Trung Châu, Thiên Lương and Phi Tinh have **no calculation** in the engine (
 
 ## 4. Where the default stands, by evidence class
 
-**TEXTUALLY_SUPPORTED** (to a named, retained, secondary witness only):
+**TEXTUALLY_SUPPORTED** (to a named, retained witness; secondary or AI-read Ming / one Qing family):
 - 14-star ring offsets (R03).
 - Mệnh/Thân/Ngũ Hổ/cục chain (R05), to the pinned iztro source and comments.
 - Tứ Hóa 40 cells equal the pinned iztro default (R06).
+- Tuần/Triệt (R11), Hỏa/Linh start (R10), Khôi/Việt for Canh (R10): match the Quanshu witnesses cited in the matrix (post Lead review V2-06).
 None of these is an authenticated historical edition, and the Vietnamese manuals were not compared.
 
 **Documented Vietnamese product convention** (website curricula, secondary, independence not shown):
 - Đường Phù, Văn Tinh, Phá Toái, Thiên/Nguyệt Đức by year, Chủ Thân (R09); Chủ Mệnh yearChi (R08, with an explicit second theory).
 
 **Undocumented in the repo** (engine behaviour; no retained locator):
-- Tử Vi cục/day arithmetic form (R04), brightness cells (R07, A3), Tuần/Triệt (R11), minor-star set (R13), Hỏa/Linh start table, leap month and Tý hour (R12, A9).
+- Tử Vi cục/day arithmetic form (R04), brightness cells (R07, A3), minor-star set (R13), leap month and Tý hour (R12, A9).
 
-**Conflicting sources** (kept as `UNRESOLVED_CONFLICT`): Chủ Mệnh keying, Thiên Thương/Thiên Sứ, Khôi Việt on Canh, Lưu Hà (R08, R10).
+**Conflicting sources** (kept as `UNRESOLVED_CONFLICT`): Chủ Mệnh keying, Thiên Thương/Thiên Sứ, Lưu Hà (R08, R10).
 
 ## 5. Measured runtime facts
 

@@ -50,7 +50,13 @@ All 19 span instances agree with REPIN_MAP's new locators. One extra near-hit wa
 - 004: the prose mirror at `…/B3_S9_ADJUDICATION_EVIDENCE_21.md:55`, with the spans at L57.
 - 020: `docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json:76` (`$.records[4].sourceUrl`), with the spans at L79.
 
-**Locator.** 卷一 L661 and L663 (section 女命骨髓賦, L618-L739). Both are unique folded hits, and each appears once in the render. spanIndex 1 on L663 starts mid-clause, so record it as a partial clause.
+**Locator.** 卷一 L661 and L663: the Thạch Trung 論…格 entry, whose header line is L661 and whose 詩曰 line is L663. Both are unique folded hits, and each appears once in the render. spanIndex 1 on L663 starts mid-clause, so record it as a partial clause.
+
+**Structure (corrected).** These lines are not part of the 女命骨髓賦 poem.
+
+- The wiki heading at L618 spans L618-L739, but its poem closes at L637 (`</poem>`).
+- L641-L739 are separate general 論…格 entries under the same wiki heading. L657, cited by 002, is likewise its own entry.
+- Whether the printed book places these entries under that 賦 needs a human check.
 
 **Recommendation.** Record L661 and L663 (TEXTUALLY_SUPPORTED, AI_SELECTED_PROVISIONAL).
 
@@ -70,11 +76,24 @@ Read in context:
 - **卷二 L843** gives a grade with Khoa/Quyền/Lộc and a negative outcome with sát tinh/Hóa Kỵ. The line just before it, 卷二 L842 (new context here), gives a stem-specific negative outcome for Cự Môn Mệnh at Tý/Ngọ.
 - **卷三 L495** places Khoa/Quyền/Lộc inside the pattern statement and adds stem grades.
 
-**Recommended handling: LAYERED.** Cite 卷一 L661/L663 for the two-tier wording, with L594 as a consistent second 卷一 statement. Name 卷二 L842-L843 and 卷三 L495 as other in-book layers, not as required conditions.
+**Vietnamese transmission (T1, located only; no text copied).** The T1 text layer is `<scratch>/sv2/t1/tb_pypdf_regenerated.txt` (raw sha256 `7f1b3195…`, the v2/v3 pinned layer). Line hashes are sha256 over the LF line.
+
+- T1 has **one** Thạch Trung aphorism: L3277 (PAGE 90, lineSha256 `44198fd8…`).
+- It is the 卷三 L495 form, with Khoa/Quyền/Lộc inside the statement.
+- A6 found no T1 counterpart of 卷一 L661/L663. The search used the pattern name; OCR spelling variants were not exhausted.
+
+**Recommended handling: LAYERED, naming the T1 form.**
+
+- Cite 卷一 L661/L663 for the base, with L594 as a consistent second 卷一 statement.
+- Name the T1/卷三 form explicitly, because it is the form Vietnamese readers meet.
+- Name 卷二 L842-L843 as a further layer.
+- Keep identification on the base: Khoa/Quyền/Lộc count as grade, not as a gate. This is what combo_15 already does.
+
+Confidence is **LOW**: the T1 evidence favours the 卷三 form, so the non-gating choice is editorial.
 
 **VN wording draft:**
 
-> Thạch Trung Ẩn Ngọc: cách cơ bản là Cự Môn thủ Mệnh tại Tý hoặc Ngọ (Toàn Thư, quyển 1). Có Khoa/Quyền/Lộc hội chiếu thì luận là quý cách. Các đoạn khác trong cùng bộ sách (quyển 2, quyển 3) nêu thêm điều kiện về sát tinh, Hóa Kỵ và can năm sinh. Đây là tầng diễn giải riêng, không phải điều kiện để nhận diện cách.
+> Thạch Trung Ẩn Ngọc: điều kiện nền là Cự Môn thủ Mệnh tại Tý hoặc Ngọ (Toàn Thư, quyển 1). Sách Tử Vi tiếng Việt được dùng làm nguồn (T1) chép câu phú theo dạng có Khoa, Quyền, Lộc hội hợp ngay trong câu (tương ứng Toàn Thư quyển 3). Quyển 2 thêm điều kiện về sát tinh, Hóa Kỵ và can năm sinh. Sản phẩm nêu rõ cả hai cách chép. Khoa/Quyền/Lộc dùng để luận mức độ (quý cách), không dùng để loại trừ việc nhận diện cách.
 
 **Runtime.** None. combo_15 (`backend/src/data/formulaV1.mjs:369-394`) is unchanged.
 
@@ -100,11 +119,18 @@ Read in context:
 
 ### SA-23 claim scope (G2), editorial
 
-**Recommendation.** The record is already scoped to Thái Vi Phú (SA-23 row "Out of scope"). Cite 卷一 L39. 卷一 L276 (諸星問答論; new context) also names the pattern for Thái Dương at Ngọ, with no stem condition. Show 卷三 L380 as a separate stem-conditioned source variant that never gates identification.
+**Vietnamese transmission (T1, located only; no text copied).** T1 transmits both layers as separate aphorisms:
+
+- **L2455** (PAGE 70, lineSha256 `af725bea…`) corresponds to 卷一 L39.
+- **L2460-L2461** (lineSha256 `70ef323b…` / `ad6c510b…`) is the 卷三 L380 stem form.
+
+T1's own gloss under L2455 (L2456-L2459, paraphrased) treats the stems as raising the degree; other stems still prosper.
+
+**Recommendation.** The record is already scoped to Thái Vi Phú (SA-23 row "Out of scope"), so cite 卷一 L39. 卷一 L276 (諸星問答論; new context) is a second statement in the same compilation that also names the pattern for Thái Dương at Ngọ with no stem condition. Present the 卷三/T1 stem aphorism as a transmitted grade layer, named explicitly as a Vietnamese-transmitted aphorism, never as an identification gate.
 
 **VN wording draft:**
 
-> Nhật Lệ Trung Thiên: Thái Dương thủ Mệnh tại Ngọ (Thái Vi Phú, Toàn Thư quyển 1). Quyển 3 cùng bộ sách có một câu gắn thêm điều kiện can năm sinh. Sản phẩm ghi nhận đó là dị bản nguồn, không dùng làm điều kiện nhận diện cách.
+> Nhật Lệ Trung Thiên: Thái Dương thủ Mệnh tại Ngọ (Thái Vi Phú, Toàn Thư quyển 1). Toàn Thư quyển 3, và sách Tử Vi tiếng Việt được dùng làm nguồn (T1), chép thành một câu phú riêng, nêu thêm rằng can năm sinh Canh/Tân/Đinh/Kỷ được luận là hưởng phúc lộc ở mức cao. Sản phẩm trình bày câu này như một tầng luận mức độ theo can năm sinh, không dùng làm điều kiện để nhận diện cách.
 
 **Runtime.** None. combo_55 has no stem condition.
 
@@ -137,11 +163,18 @@ Read in context:
 
 ### SA-24 claim scope (G3), editorial
 
-**Recommendation.** Keep the "needs only" wording, scoped to 卷一 Thái Vi Phú. Name two further formulations: 卷三 L386 (stems, night birth) and the modern gloss that adds Thiên Đồng. There is no night gate, because SA-11 is undefined.
+**Vietnamese transmission (T1, located only; no text copied).** T1 transmits both layers as separate aphorisms:
+
+- **L2860-L2861** (PAGE 80, lineSha256 `16183661…` / `5e2d44d9…`) corresponds to 卷一 L40.
+- **L2865** (lineSha256 `8faed0c9…`) is the 卷三 L386 Bính/Đinh form. Its gloss calls those births fitting the cách.
+
+A6 did not see the 卷三 night-birth note in T1 L2865-L2868. Absence elsewhere in T1 was not checked.
+
+**Recommendation.** Keep the "needs only" wording, scoped to 卷一 Thái Vi Phú. Name the T1-transmitted Bính/Đinh aphorism (卷三 L386, which also has the night note) and the modern Thiên Đồng gloss as further layers. Keep them non-gating. There is no night gate, because SA-11 is undefined.
 
 **VN wording draft:**
 
-> Thủy Trừng Quế Ngạc: theo Thái Vi Phú (Toàn Thư quyển 1), chỉ cần Thái Âm thủ Mệnh tại Tý. Quyển 3 cùng bộ sách thêm điều kiện can năm sinh và ghi chú sinh ban đêm. Một cách giải hiện đại thêm Thiên Đồng. Sản phẩm không áp các điều kiện thêm này làm điều kiện bắt buộc.
+> Thủy Trừng Quế Ngạc: theo Thái Vi Phú (Toàn Thư quyển 1), chỉ cần Thái Âm thủ Mệnh tại Tý. Toàn Thư quyển 3, và sách Tử Vi tiếng Việt được dùng làm nguồn (T1), chép thêm một câu phú riêng về người tuổi Bính, Đinh; Toàn Thư quyển 3 còn ghi chú sinh ban đêm. Một cách giải hiện đại thêm Thiên Đồng. Sản phẩm trình bày các câu này như tầng luận mức độ, không áp làm điều kiện bắt buộc để nhận diện cách.
 
 **Runtime.** None. combo_61 is unchanged.
 
@@ -169,7 +202,7 @@ Read in context:
 **Recommendation.** Two parts:
 
 - **Addendum.** Record L557 as the locator of this 850734 URL occurrence, with attribution `UNKNOWN`.
-- **Product (editorial).** Cite the classical phrase directly to Toàn Thư quyển 1, 斗數骨髓賦 L557. Cite 108s only as modern commentary, after a pinned capture exists. Say that the phrase does not settle Dần/Thân/Mùi.
+- **Product (editorial).** Cite the classical phrase directly to Toàn Thư quyển 1, 斗數骨髓賦 L557. Cite 108s only as modern commentary, after a pinned capture exists. Say that the phrase does not settle Dần/Thân/Mùi. T1 transmits the saying as its own aphorism heading (L3180, PAGE 88, lineSha256 `74564da7…`; located only).
 
 ## G5: Văn Khúc presence claim
 
@@ -185,6 +218,8 @@ Read in context:
   - No clause (folded) contains both stars.
   - No line has a Khúc-Ám compound.
   - The four lines that pair the term with a named 格 name other configurations.
+
+**States scope.** TEXTUALLY_SUPPORTED covers presence and the book-level absence. AI_SELECTED_PROVISIONAL covers the chapter-level locator. INSUFFICIENT_EVIDENCE covers the single occurrence (`statesScope` in DECISIONS.json; G4 rows carry one too).
 
 **Recommendation.** Use a chapter-level locator: the three revisions with their hashes, no line. The singular "that occurrence" is not determinable. 卷一 L365, in the Văn Khúc Q&A section (L363-L368), is the most relevant candidate, but recording it would be a guess. khuc_am_dong_cung stays INTERNAL_ONLY, so there is no product impact.
 

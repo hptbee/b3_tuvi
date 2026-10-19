@@ -10,7 +10,7 @@ Inherited from R5 (`human-review-preparation-v1/textual-variant-adjudication/`):
 
 Redone independently:
 
-- **Locators.** 110 loci were re-read. For each, the line sha256 (LF, no terminator) was recomputed and the differing characters were confirmed at that line (`wit.py`, scratch). All 110 match. The 21 lines that R5 also hashed give the same values. Whole-file hashes of the scratch Wikisource revisions equal the v2 values.
+- **Locators.** 112 loci were re-read. For each, the line sha256 (LF, no terminator) was recomputed and the differing characters were confirmed at that line (`wit.py`, scratch). All 112 match. The 21 lines that R5 also hashed give the same values. Whole-file hashes of the scratch Wikisource revisions equal the v2 values.
 - **Reasoning.** R5's arguments were not reused as proof. Each recommendation states its own basis. The basis is always internal evidence inside one witness or edition (parallels, self-contradiction, eye-skip, dittography), a derivation step, or a documented Vietnamese convention. It is never a count of dependent copies.
 - **Runtime exposure.** Measured read-only with the real engine (`impact.mjs`, scratch). The scratch copies of `tuviRules.mjs` were changed only for each simulated alternative.
 
@@ -40,7 +40,7 @@ Redone independently:
   | --- | --- | --- |
   | TXV-09: 狗 reading | 17,280 of 103,680 | thien_at_cung_menh |
   | TXV-11: literal 正月 | 2,466 of 103,680 | ta_huu_dong_cung, giap_de_dang_khoa, khoa_minh_loc_am |
-  | TXV-25: T1 text-layer Dần | 2,334 of 129,600 | hoa_tham, cu_phung_tu_sat; non-public: cu_hoa_kinh_duong |
+  | TXV-25: Dần as printed in the 2014 T1 file | 2,334 of 129,600 | hoa_tham, cu_phung_tu_sat; non-public: cu_hoa_kinh_duong |
   | TXV-10: Khôi/Việt order swapped | 0 | none |
   | TXV-03: binding 全書 天空 to Thiên Không by name | 0 served | non-public only: 1,848 menh_vcd_tam_khong |
 
@@ -50,7 +50,7 @@ Redone independently:
 
 These do not reopen any inherited finding; they add to it.
 
-1. **TXV-12.** The Qing tradition has a second parallel that grades by stem pair: the 卷二 破軍 entry, W2 L367. It grades 破軍 at 子午 favourably for 癸甲 and adversely for 丙戊, the same polarity as the 破軍 note. R5 cited W2 L367 only as "a parallel passage, not the same clause". Together with WS3 L495, this supports a provisional stem-pair reading for the 破軍 note (12a). The 天同 verse (12b) stays unresolved.
+1. **TXV-12.** The 卷二 破軍 entry (W2 L367; stored WS2 rev 1963110 L958 reads the same) grades 破軍 at 子午 favourably for 癸甲 births and adversely for births printed as 丙戊寅 (three characters, recorded as printed). That string is ambiguous: it may be a stem list or point to sexagenary years such as 丙戌/戊寅, so it is only ambiguous support (review V1-03). With WS3 L495 it leaves a provisional, LOW-confidence stem-pair reading for the 破軍 note (12a). The 天同 verse (12b) stays unresolved.
 2. **TXV-17.** The Ming note E:170-171 repeats one pattern four times. The Qing text (WS3 L582, IZ3 L501) is missing exactly one month-and-branch unit, which fits an eye-skip.
 3. **TXV-11.** In the same WS2 L46 line, the 左輔 half has 生月 in the slot where the 右弼 half has 正月. This adds to R5's prose argument.
 4. **TXV-08.** WS2 L199 repeats 月上. The same witness's own verse (WS2 L197) counts the hour from the day, so the repeat is a dittography within WS2.
@@ -58,11 +58,27 @@ These do not reopen any inherited finding; they add to it.
 6. **TXV-14.** The Ming gloss C:109 names 貪狼 for the same 午 configuration. This supports reading 貪 in the Ming verse.
 7. **TXV-24.** The last clause has one more differing pair that R5 did not list: Qing 宮 vs Ming 官 before 祿 (WS3 L79 vs I:71).
 
+## Review fixes applied (Lead, bounded; before freeze)
+
+- **V1-02 (TXV-25).** Review V1 checked glyph codes in the pinned 2014 T1 PDF (sha256 941b1045…, page index 10). The Hợi/Mão/Mùi Hỏa cell uses the same code as the Thân/Tý/Thìn cell and the Canh/Tân Việt cell (Dần); the Dậu cell differs. So the 2014 file prints Dần, and the extraction-error hypothesis and the diacritics argument are withdrawn. States are now TEXTUALLY_SUPPORTED (the 2014 file prints Dần; the 全書 prints 酉) and INSUFFICIENT_EVIDENCE (other printings). The row repeats the row above, which is a possible typesetting slip, unproven. The question is routed to READER_VN. The Vietnamese editorial choice (engine Dậu = 全書) is unchanged. A7 did not open the PDF; this rests on the V1 check.
+- **V1-03 (TXV-12a).** W2 L367 and WS2 L958 are recorded as printing 丙戊寅. They count as ambiguous support only, and 12a confidence is now LOW. Both loci are added to the re-check (112 loci).
+- **ESC-A8-02 / V1-09 (TXV-03).** The recommendation now reads as follows:
+  - Use the frozen `tiankong_hour` record's recorded runtimeName (Địa Không).
+  - 天空/地空 stay profile-scoped entries in `tiankong_hour.aliases[]`; no alias is added to runtime `dia_khong`.
+  - `tiankong_year` stays Thiên Không.
+
+  TEXTUALLY_SUPPORTED is scoped to the placement equivalence (W1 AI + one Qing family); the identity is an AI inference. Any executable link needs a separate PR (`implementationPermittedNow: SEPARATE_PR_REQUIRED`). Two T1 locators (hash only, per V1-09) are cited:
+  - T1 L4315 renders the 全書 天空 aphorism of WS1 L576 with Kiếp/Không, which supports the binding.
+  - T1 §12.55 L7318 pairs Thiên Không with Kiếp.
+
+  Confidence is HIGH for the placement and MEDIUM for binding every clause. WS1 L576 was added to the re-check.
+- **V4-10.** Records with a non-null `selected` and an unresolved state carry `statesScope`, which maps each state to HISTORICAL_READING or VN_PRODUCT_CONVENTION. These are TXV-03, 09, 10, 13, 15 and 25. counts.mjs checks this.
+
 ## Limits
 
 - No print or page image was read for any item. Every Ming reading is a single-pass AI transcription, and every Ming-based recommendation is provisional.
 - WS2 is the only Qing witness of the placement verses (TXV-09, 10, 11) in the repo.
-- Only the hash of T1 is in the repo. The T1 readings come from earlier records (R5, PROFILE_COMPATIBILITY). No T1, V1 or H1 text appears here.
+- Only the hash of T1 is in the repo. The T1 readings come from earlier records (R5, PROFILE_COMPATIBILITY) and the review findings V1-02 and V1-09. No T1, V1 or H1 text appears here.
 - The modern source behind TXV-30 has rights UNKNOWN. Only its line hash is recorded.
 - Units of the sweep:
   - The sweep samples lunar day 1-30 × month 1-12 × hour 1-12 × both genders, non-leap.
@@ -83,10 +99,10 @@ These do not reopen any inherited finding; they add to it.
 
 | Mode | Result | Exit |
 | --- | --- | --- |
-| default | 1,022 checks, 0 failures, 0 warnings | 0 |
-| `B3_SCRATCH=<s0>/sv2/D/net` | 1,056 checks, 0 failures, 0 warnings | 0 |
-| `B3_BACKEND_ROOT=<scratch copy>`, unmodified | 1,022 checks, 0 failures, 0 warnings | 0 |
-| same, with tuviRules.mjs appended to and vietMap.json removed | 1,016 checks, 0 failures, 2 warnings | 0 |
+| default | 1,029 checks, 0 failures, 0 warnings | 0 |
+| `B3_SCRATCH=<s0>/sv2/D/net` | 1,065 checks, 0 failures, 0 warnings | 0 |
+| `B3_BACKEND_ROOT=<scratch copy>`, unmodified | 1,029 checks, 0 failures, 0 warnings | 0 |
+| same, with tuviRules.mjs appended to and vietMap.json removed | 1,023 checks, 0 failures, 2 warnings | 0 |
 
 The scratch backend copy was deleted after the test.
 
@@ -103,8 +119,9 @@ Run on 2026-10-20 by worker A7.
 ### Commands
 
 ```
-python -I -X utf8 <a7>/wit.py > <a7>/wit.json          # 110 loci re-hashed, differing characters confirmed; exit 0, 0 failures
+python -I -X utf8 <a7>/wit.py > <a7>/wit.json          # 112 loci re-hashed, differing characters confirmed; exit 0, 0 failures
 node <a7>/impact.mjs                                   # engine sweep on scratch copies of tuviRules.mjs; 5m57s; exit 0
+python -I -X utf8 <a7>/patch_review.py                 # applies the Lead review fixes (V1-02, V1-03, ESC-A8-02/V1-09, V4-10) to build.mjs
 node <a7>/build.mjs                                    # writes DECISIONS.json, SOURCE_VARIANT_RESOLUTIONS.json, ESCALATIONS.json, VARIANT_RESOLUTIONS.md
 node counts.mjs ; B3_SCRATCH=<s0>/sv2/D/net node counts.mjs ; B3_BACKEND_ROOT=<copy> node counts.mjs   # table above
 grep / sed / node -e (read only) over docs/knowledge/research and backend/src for locators, formula entries and spec ids
@@ -116,7 +133,7 @@ All paths are under `docs/knowledge/research/` unless they start with `backend/`
 
 | File | sha256 |
 | --- | --- |
-| vietnamese-editorial-adjudication-v1/CONTRACT.md | `896ec94adfa7f8224405ee9a51f01d474c2c10ca63d3030aed73b84d5d0204a0` |
+| vietnamese-editorial-adjudication-v1/CONTRACT.md | `c3a1826e26bc8ca0674df38f155ec23240fe66e8359768790463d397d8691036` |
 | vietnamese-editorial-adjudication-v1/BACKLOG_ASSIGNMENT.json | `7d1bee83c53b16ed1e1f4ae218a6cc6c7851cf5d942f9e680f85f6ad1e7e7dad` |
 | human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json | `77f1e3cc31dbabcf720a6fb685167b137e021493a25900187653c4f0db0c63e2` |
 | human-review-preparation-v1/textual-variant-adjudication/README.md | `af8defe4e96b7b53ffeaefdb19f05454a6f8875fb9ab53338490c33c13482c7a` |
@@ -156,12 +173,12 @@ All paths are under `docs/knowledge/research/` unless they start with `backend/`
 
 | File | sha256 (LF) |
 | --- | --- |
-| DECISIONS.json | `72f3159b3bb41799e431a055eb5477490507267e51a424409d976f9247e04ff3` |
-| SOURCE_VARIANT_RESOLUTIONS.json | `e474daa34dde03028aa84ed9323d13c4e4732686ac662f6f538fe5c380a5298a` |
-| VARIANT_RESOLUTIONS.md | `248ed6a98f8d474ea93497831fc11f4082622b5dc6549ea84e4f1c8fa1c593dc` |
+| DECISIONS.json | `0af14ffc450037c6ae180aa23e8686bbcab26bdbd338bb536cfa3940d9949352` |
+| SOURCE_VARIANT_RESOLUTIONS.json | `8a79cb61d8b15b96627e7f68c81b9fc039c8ca30387afd64085b205db32a458a` |
+| VARIANT_RESOLUTIONS.md | `0c039db4f00ec0a4be2dc01832ed0228bad68d3de3b021fb57378487ee46d5db` |
 | ESCALATIONS.json | `37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570` |
-| counts.mjs | `9afa9cdcba28e72c81beb21e283563cae72d82a1ccce563f0cb63cc5c82984a2` |
+| counts.mjs | `c3a1826e26bc8ca0674df38f155ec23240fe66e8359768790463d397d8691036` |
 | README.md | not self-hashed |
-| `<a7>`/wit.py, impact.mjs, build.mjs, wit.json, impact.json (not committed) | `6e2c078a…`, `ec38f44a…`, `f0f94db3…`, `1d6f706e…`, `5476ada6…` |
+| `<a7>`/wit.py, impact.mjs, build.mjs, wit.json, impact.json (not committed; build.mjs and wit.py after the review patch `<a7>`/patch_review.py) | `c71e6160…`, `ec38f44a…`, `796626ff…`, `967ee3b6…`, `5476ada6…` |
 
 All committed outputs are UTF-8 without a BOM, with LF line endings and a trailing newline. Outside committed v3 excerpt lines, which are cited by file and line only, Han text is limited to differing characters, star names, term names and short titles. No Han run is longer than 4 characters (checked by counts.mjs).

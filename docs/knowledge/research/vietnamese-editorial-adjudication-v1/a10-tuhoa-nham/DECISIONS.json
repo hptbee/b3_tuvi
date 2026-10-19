@@ -394,7 +394,7 @@
     "Lunar new year (runtime)",
     "立春",
     "Leap day-15 rule (runtime) vs leap-as-normal",
-    "子 hour without vs with day rollover"
+    "23:xx as 子 without or with day rollover, or as 亥 of the same date (全書-family text, AI-read only)"
    ],
    "evidence": [
     "E-SCHOOLS",
@@ -410,7 +410,7 @@
    },
    "uncertainty": "TP-03, TP-04, TP-05.",
    "runtimeImpact": "None.",
-   "chartOutputImpact": "Measured on AI cases: TP-04 turns a palace-discriminating chart into a co-located one (BND-3); TP-05 moves the 化科 palace from 酉 to 辰 (BND-4).",
+   "chartOutputImpact": "Measured on AI cases: TP-04 turns a palace-discriminating chart into a co-located one (BND-3); TP-05 moves the 化科 palace among 酉 (子, same date), 辰 (子, rollover) and 亥 (亥, same date; 全書-family reading C, AI-unverified) (BND-4).",
    "compatibilityStrategy": "Runtime conventions unchanged.",
    "implementationPermittedNow": "NONE",
    "states": [

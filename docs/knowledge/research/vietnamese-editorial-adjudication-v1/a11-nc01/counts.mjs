@@ -54,6 +54,10 @@ check(JSON.stringify(mine) === JSON.stringify(disp) && mine.length === 6, 'one d
 check(dec.dispositions.every((d) => CLASSES.includes(d.class) && d.states.length > 0 && d.states.every((s) => STATES.includes(s)) && d.humanGateUnchanged === true), 'disposition vocabulary');
 check(dec.records.every((r) => r.states.every((s) => STATES.includes(s)) && ['NONE', 'INTERNAL_OPT_IN_ONLY', 'SEPARATE_PR_REQUIRED'].includes(r.implementationPermittedNow)), 'record vocabulary');
 check(dec.humanGateUnchanged === true && Array.isArray(esc), 'humanGateUnchanged / escalations array');
+check(dec.records.every((r) => r.selected === null || !r.states.some((s) => ['INSUFFICIENT_EVIDENCE', 'UNRESOLVED_CONFLICT'].includes(s))
+  || (r.statesScope && r.states.every((s) => typeof r.statesScope[s] === 'string' || !['INSUFFICIENT_EVIDENCE', 'UNRESOLVED_CONFLICT'].includes(s)))), 'statesScope for selected + unresolved records');
+// Committed-byte quotes from WS2 used in DECISIONS.json must occur verbatim in the cited excerpt line.
+for (const [q, line] of [['从命前一宫起', 79], ['父母宫', 79], ['顺行', 79], ['申子辰人自戌宫', 83], ['不论阴阳', 81]]) check(ws2[line].includes(q), 'committed quote ' + q);
 out.dispositions = disp.length;
 
 const table = spec.outputs.startBranch.table;

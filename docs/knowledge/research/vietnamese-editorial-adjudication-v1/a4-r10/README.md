@@ -47,3 +47,5 @@ Commands and outputs:
 - IMPACT.json was produced by a throwaway script in the scratchpad (not in the repository) and is re-verified by `counts.mjs`.
 
 Model id (self-reported, quoted from my system prompt): "You are powered by the model named Sonnet 5.5. The exact model ID is claude-sonnet-5-5."
+
+Review fixes (Lead, V4-08, V2-09): W2 fragments in R10_METHOD.md and ESCALATIONS.json replaced by locators and line sha256; added the R1/R3 ranking paragraph; cited the Opus ruling on E-A4-01; kept VN_EDITORIAL_CHOICE with a one-sentence justification. No record has a non-null selected together with an unresolved state, so no statesScope was needed. counts.mjs re-run, exit 0.

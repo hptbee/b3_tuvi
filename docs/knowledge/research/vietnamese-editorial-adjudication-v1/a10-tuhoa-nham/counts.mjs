@@ -112,7 +112,7 @@ const label = C.label;
 if (label !== 'AI_DESIGNED_NOT_C9' || C.cases.length !== C.counts.cases || C.counts.humanDesigned !== 0) fail('cases header');
 let rederived = 0;
 for (const c of C.cases) {
-  if (c.label !== 'AI_DESIGNED_NOT_C9' || c.golden !== false || c.sourceDefinesThisBoundary !== 'NO') fail(`${c.caseId}: labels`);
+  if (c.label !== 'AI_DESIGNED_NOT_C9' || c.golden !== false || c.sourceDefinesThisBoundary !== (c.caseId === 'A10-BND-4' ? 'FAMILY_TEXT_EXISTS_AI_UNVERIFIED' : 'NO')) fail(`${c.caseId}: labels`);
   const L = c.input.lunarForm;
   const stem = STEMS_VN.indexOf(L.yearStemBranch.split(' ')[0]);
   const a = alg(stem, L.placementMonth, L.day, BR.indexOf(L.hourBranch));
@@ -127,6 +127,16 @@ for (const c of C.cases) {
     rederived++;
   }
   if (c.expectedUnderSourceRow.rowApplies === false && stem === 8) fail(`${c.caseId}: 壬 stem but row not applied`);
+}
+
+// BND-4 partition C (23:xx = 亥 of the same date; 全書-family text, AI-read only).
+{
+  const c = C.cases.find(x => x.caseId === 'A10-BND-4');
+  const a = alg(8, 4, 8, 12);
+  const k = c?.expectedUnderSourceRow?.ifHaiSameDate_C?.hoaKhoa;
+  const r = c?.rivalRowOutcome?.ifHaiSameDate_C?.hoaKhoa;
+  if (!k || `${k.branch}/${k.functionPalace}` !== a.at(a.tf) || !r || `${r.branch}/${r.functionPalace}` !== a.at(a.zf) || c.placementDerivation.partitions.hourHaiSameDate_C.menh !== BR[a.menh]) fail('A10-BND-4: partition C');
+  else rederived++;
 }
 
 // 7. Drift-guarded backend observations.

@@ -1,19 +1,19 @@
 # A5 — Vietnamese interpretation terminology (glossary, inconsistencies, style guide)
 
-Scope: Vietnamese product convention (question 2 of CONTRACT.md). This document makes no historical-reading or scientific-validity claim. Chinese terms below are source-specific metadata, never assumed equal to the Vietnamese label. Usage counts come from `TERMS.json` (raw literal substring counts, tests included; short forms such as "Mệnh", "Bình", "hạn", "Thân" also occur inside other words or as earthly branches, so they are upper bounds).
+Scope: Vietnamese product convention (question 2 of CONTRACT.md). This document makes no historical-reading or scientific-validity claim. Chinese terms below are source-specific metadata, never assumed equal to the Vietnamese label. starStatus.json matches T1 (Tân Biên) for the 14 major-star rows; minor-star rows are undocumented. Usage counts come from `TERMS.json` (raw literal substring counts, tests included; short forms such as "Mệnh", "Bình", "hạn", "Thân" also occur inside other words or as earthly branches, so they are upper bounds).
 
 ## 1. Canonical glossary
 
 | Concept | Canonical Vietnamese | Accepted variants | Chinese (metadata only) | Record |
 | --- | --- | --- | --- | --- |
-| 12 palaces | Mệnh, Phụ Mẫu, Phúc Đức, Điền Trạch, Quan Lộc, Nô Bộc, Thiên Di, Tật Ách, Tài Bạch, Tử Tức, Phu Thê, Huynh Đệ (Title Case) | sentence case in running UI text; ALL CAPS chartLabel as a key | 命宮 父母宮 福德宮 田宅宮 官祿宮 奴僕宮 遷移宮 疾厄宮 財帛宮 子女宮 夫妻宮 兄弟宮 | A5-T01 |
+| 12 palaces | Mệnh, Phụ Mẫu, Phúc Đức, Điền Trạch, Quan Lộc, Nô Bộc, Thiên Di, Tật Ách, Tài Bạch, Tử Tức, Phu Thê, Huynh Đệ (Title Case) | sentence case in running UI text; ALL CAPS chartLabel as a key | 命宮 父母宮 福德宮 田宅宮 官祿宮 奴僕宮 遷移宮 疾厄宮 財帛宮 子女宮=子息宮 夫妻宮 兄弟宮 (Giao Hữu / Tử Nữ only as labelled aliases) | A5-T01 |
 | Mệnh / Thân | Cung Mệnh (or Mệnh); Thân as overlay: "Thân cư <cung>" | "Mệnh / Thân" as an input form | 命宮 / 身宮 | A5-T02 |
 | Star classes | Chính tinh, Phụ tinh | "sao phụ" in prose | 主星, 輔星/雜曜 (not assumed equal) | A5-T03 |
 | Traditional class names | Cát tinh, Sát tinh, Bại tinh (labelled as classification, not verdict) | Hung tinh (1 use) | 吉星 煞星 敗星 | A5-T03 |
 | Grades | Miếu, Vượng, Đắc, Bình, Hãm (codes M V Đ B H) | Đắc địa, Hãm địa in prose | source-labelled only (廟/旺/得地/平和/落陷/閑); no crosswalk (A3) | A5-T04, T04b |
 | Formation | cách cục; thành cách; phá cách | "Cách cục" as heading | 格局 成格 破格 | A5-T05 |
 | Tứ Hóa | Tứ Hóa; Hóa Lộc, Hóa Quyền, Hóa Khoa, Hóa Kỵ | tứ hóa (prose), Hoá, Hóa Kị | 四化 化祿 化權 化科 化忌 | A5-T06 |
-| Periods | Đại hạn, Tiểu hạn, Lưu niên, tuổi mụ | đại hạn (casing in PalaceBox) | 大限 小限 流年 虛歲 (Tiểu hạn vs Lưu niên not assumed equal) | A5-T07 |
+| Periods | Đại hạn, Tiểu hạn, Lưu niên, tuổi mụ | đại hạn (casing in PalaceBox) | 大限 小限 流年 虛歲 (小限 and 流年 distinct, never aliased: E-A5-02) | A5-T07 |
 | Orthography | Tả Phù; Hỷ Thần and Thiên Hỷ; chi Tí/Tị | Tả Phụ; Hỉ; Tý/Tỵ | 左輔 喜神 天喜 | A5-T08 |
 
 Brightness note: a missing grade code means "no grade recorded", never Bình. Per A3 the VN terms map to the runtime scale M/V/Đ/B/H only; Chinese grade terms are source-labelled metadata per witness and no one-to-one crosswalk is asserted (陷 vs Hãm overlap partially: 18 of 21 WQC 落陷 cells vs 50 runtime H cells).
@@ -49,7 +49,7 @@ Keep 廟/旺/得地/平和/落陷/閑 as per-witness metadata beside each source
 
 ## 5. Escalations
 
-E-A5-01 grade mapping and 閑 (RESOLVED_BY_A3; verse 閑宮 vs 陷 residual stays with A3); E-A5-02 Tiểu hạn vs Lưu niên (小限/流年); E-A5-03 Nô Bộc vs Giao Hữu, Tử Tức vs Tử Nữ. All stay UNRESOLVED_CONFLICT; see `ESCALATIONS.json`.
+E-A5-01 grade mapping and 閑 (RESOLVED_BY_A3; verse 閑宮 vs 陷 residual stays with A3); E-A5-02 (小限 distinct from 流年, never aliased) and E-A5-03 (Nô Bộc and Tử Tức canonical; Giao Hữu unattested in repo witnesses, Tử Nữ labelled alias) are RESOLVED_BY_E1 (escalations/ESCALATION_RULINGS.json). E-A5-01 is RESOLVED_BY_A3. See `ESCALATIONS.json`.
 
 ## 6. Uncertainty and confidence phrasing (style guide)
 

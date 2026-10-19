@@ -1,0 +1,1050 @@
+{
+ "packet": "vietnamese-editorial-adjudication-v1",
+ "file": "SOURCE_VARIANT_RESOLUTIONS.json",
+ "builtBy": "build-integration.mjs",
+ "rule": "Index of historical-reading decisions (what a witness says), kept apart from VN product conventions. Pointers and states only; detail and locators live in the worker files.",
+ "counts": {
+  "historicalRecords": 40,
+  "byWorker": {
+   "a1-vn-practice": 4,
+   "a10-tuhoa-nham": 3,
+   "a11-nc01": 3,
+   "a2-tuhoa": 4,
+   "a3-brightness": 6,
+   "a4-r10": 1,
+   "a6-citations": 5,
+   "a7-variants": 12,
+   "a8-engine": 1,
+   "a9-fortune": 1
+  },
+  "a7Variants": 30
+ },
+ "historicalRecords": [
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R03-major-star-ring",
+   "topic": "14 major stars: Tu Vi and Thien Phu rings",
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "sourceFamily": "ziwei-quanshu-iztro-transcription (secondary_transcription; same lineage as W2 per the structural note)",
+   "edition": "iztro-juan2-2f00e2ab0c80 (pinned git blob); original edition not authenticated",
+   "hasSelection": true,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R04-tuvi-position-cuc-day",
+   "topic": "Tu Vi position from cuc and lunar day",
+   "states": [
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "sourceFamily": "Vietnamese-language manual T1 (locator only); no retained witness",
+   "edition": "tan-bien-retypeset-277-cover-1956 (conflicting_secondary)",
+   "hasSelection": false,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R05-menh-than-cuc-wuhu",
+   "topic": "Menh/Than placement, Ngu Ho don, nap am cuc",
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "sourceFamily": "iztro-modern-software (secondary)",
+   "edition": "iztro-modern-2f00e2ab0c80",
+   "hasSelection": true,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a1-vn-practice",
+   "id": "A1-R06-tuhoa-table",
+   "topic": "Tu Hoa table by year stem",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "sourceFamily": "iztro-modern-software (secondary) and Vietnamese web curriculum (Kabala)",
+   "edition": "iztro-modern-2f00e2ab0c80",
+   "hasSelection": true,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "HW-01",
+   "topic": "Human reading of the Ming 四化訣 (f76L c10: 庚 科/忌, 壬 科)",
+   "states": [
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "sourceFamily": "Ming 全書 print",
+   "edition": "NAJ 内閣文庫 子060-0001 冊1 f76L",
+   "hasSelection": false,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "SA-12",
+   "topic": "Tứ Hóa 庚: Ming 四化訣 row vs Ming 卷五 lists",
+   "states": [
+    "UNRESOLVED_CONFLICT",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "sourceFamily": "Ming vs Qing 全書",
+   "edition": "NAJ 子060-0001; WS2 oldid 1963110",
+   "hasSelection": false,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "SA-13",
+   "topic": "Tứ Hóa 辛: what T1 prints at 化權",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "sourceFamily": "T1 Tân Biên",
+   "edition": "tan-bien-retypeset-277-cover-1956 (InDesign CC 2014 rebuild)",
+   "hasSelection": true,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a2-tuhoa",
+   "id": "TP-OP-01",
+   "topic": "Operand expansion of the one-character abbreviations in the 四化訣 rows",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "sourceFamily": "全書 (both editions)",
+   "edition": "WS2 oldid 1963110; NAJ 子060-0001",
+   "hasSelection": true,
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY"
+  },
+  {
+   "worker": "a3-brightness",
+   "id": "A3-R1-XIAN-VS-HAM",
+   "topic": "陷 vs the Vietnamese grade Hãm",
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "sourceFamily": "QING_QUANSHU (WQC) vs T1_TAN_BIEN (RT); MING_PRINT_W1 consulted by AI transcription only",
+   "edition": "Wikisource 紫微斗數全書/卷二 rev 1963110 (committed bounded excerpt, file lines 112-160 = rev lines 517-565); backend/src/data/starStatus.json LF sha256 2e354de3…",
+   "hasSelection": true,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a3-brightness",
+   "id": "A3-R2-XIAN-LIST",
+   "topic": "閑 list layer vs 陷",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "sourceFamily": "QING_QUANSHU; MING_PRINT_W1 (AI, list tail only)",
+   "edition": "iztro 卷二 pin 2f00e2ab (derived-juan2.txt, LF sha256 b824c61e…); Wikisource 紫微斗數全書/卷二 rev 1963110 (committed bounded excerpt, file lines 112-160 = rev lines 517-565)",
+   "hasSelection": true,
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY"
+  },
+  {
+   "worker": "a3-brightness",
+   "id": "Q-BR-01.A",
+   "topic": "閑宮 in 全書 clauses (verse and commentary layer)",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "sourceFamily": "QING_QUANSHU; MING_PRINT_W1 (AI); T1 (modern, not a 全書 witness)",
+   "edition": "iztro 卷二 pin 2f00e2ab (derived-juan2.txt, LF sha256 b824c61e…); Ming print NAJ 子060-0001, single-pass AI transcription (wave 2)",
+   "hasSelection": false,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a3-brightness",
+   "id": "A3-R4-T1-NHAN-CUNG",
+   "topic": "閑宮 vs Hãm in the Vietnamese witness T1",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_RECOMMENDED_FOR_VN_PROFILE"
+   ],
+   "sourceFamily": "T1_TAN_BIEN",
+   "edition": "Tân Biên (Thái Thứ Lang), PDF pin 941b1045…; scratch text layer used for locating only",
+   "hasSelection": true,
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY"
+  },
+  {
+   "worker": "a3-brightness",
+   "id": "Q-BR-01.B",
+   "topic": "Referent of 陷地 in clause groups G1 (七殺), G2 (武曲), G3 (路上埋屍 note)",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "sourceFamily": "QING_QUANSHU; MING_PRINT_W1 (AI); T1 for the T1 alternative",
+   "edition": "iztro 卷二 pin 2f00e2ab (derived-juan2.txt, LF sha256 b824c61e…); Ming print NAJ 子060-0001, single-pass AI transcription (wave 2)",
+   "hasSelection": true,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a3-brightness",
+   "id": "HWF-05",
+   "topic": "Human reading of the Ming frames cited by Q-BR-01",
+   "states": [
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "sourceFamily": "MING_PRINT_W1",
+   "edition": "Ming print NAJ 子060-0001, single-pass AI transcription (wave 2)",
+   "hasSelection": false,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a4-r10",
+   "id": "A4-R10-SA02",
+   "topic": "Scope of the 入廟 clause in W2:164",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "sourceFamily": "One Qing family, one iztro pin.",
+   "edition": "Not restated here.",
+   "hasSelection": false,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a6-citations",
+   "id": "A6-R850734-G1-LOCATOR",
+   "topic": "Thạch Trung Ẩn Ngọc re-pin locators (R850734-002, -004, -020)",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "sourceFamily": "紫微斗數全書 (Qing-era Wikisource transcription; WS1/WS2/WS3)",
+   "edition": "Wikisource 紫微斗數全書, stored wikitext revisions 卷一 7913704 / 卷二 1963110 / 卷三 2268626 (cited through the transclusion page 全覽 oldid 850734, which pins no text)",
+   "hasSelection": true,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a6-citations",
+   "id": "A6-R850734-G2-LOCATOR",
+   "topic": "Nhật Lệ Trung Thiên re-pin locator (R850734-013, -029)",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "sourceFamily": "紫微斗數全書 (Qing-era Wikisource transcription; WS1/WS2/WS3)",
+   "edition": "Wikisource 紫微斗數全書, stored wikitext revisions 卷一 7913704 / 卷二 1963110 / 卷三 2268626 (cited through the transclusion page 全覽 oldid 850734, which pins no text)",
+   "hasSelection": true,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a6-citations",
+   "id": "A6-R850734-G3-LOCATOR",
+   "topic": "Thủy Trừng Quế Ngạc re-pin locator (R850734-014, -030, -035)",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "sourceFamily": "紫微斗數全書 (Qing-era Wikisource transcription; WS1/WS2/WS3)",
+   "edition": "Wikisource 紫微斗數全書, stored wikitext revisions 卷一 7913704 / 卷二 1963110 / 卷三 2268626 (cited through the transclusion page 全覽 oldid 850734, which pins no text)",
+   "hasSelection": true,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a6-citations",
+   "id": "A6-R850734-G4-ATTRIBUTION",
+   "topic": "Cự Nhật Đồng Cung: which witness the frozen record relied on for the classical phrase (R850734-009, -025)",
+   "states": [
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "sourceFamily": "紫微斗數全書 (Qing-era Wikisource transcription; WS1/WS2/WS3); 108s article 223 (modern secondary, not re-read)",
+   "edition": "Wikisource 紫微斗數全書, stored wikitext revisions 卷一 7913704 / 卷二 1963110 / 卷三 2268626 (cited through the transclusion page 全覽 oldid 850734, which pins no text)",
+   "hasSelection": false,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a6-citations",
+   "id": "A6-R850734-G6-WITNESS-LAYER",
+   "topic": "Đế Ngộ Hung Đồ identity note: stored vs rendered character (R850734-054)",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "sourceFamily": "紫微斗數全書 (Qing-era Wikisource transcription; WS1/WS2/WS3)",
+   "edition": "Wikisource 紫微斗數全書, stored wikitext revisions 卷一 7913704 / 卷二 1963110 / 卷三 2268626 (cited through the transclusion page 全覽 oldid 850734, which pins no text)",
+   "hasSelection": true,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-12b",
+   "topic": "丙戊 (stem pair) vs 丙戌 (one sexagenary year) in the 破軍 子午 note (combo_40) and the 天同 午 verse (combo_41); co-variant 丁巳/丁[己/巳] in the 破軍 note",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "sourceFamily": "Qing families A and B; Ming W1 (AI)",
+   "edition": "WS3 rev 2268626; IZ3; W2; W1 冊1 f56 L, 冊2 f48 R, f57 L",
+   "hasSelection": false,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-16a",
+   "topic": "巨火 verse (combo_27): 陀 (Qing) vs 防[?] (Ming AI), and 曜 vs 限",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "sourceFamily": "Qing families A and B; Ming W1 (AI)",
+   "edition": "WS3 rev 2268626; IZ3; W1 冊2 f56 R",
+   "hasSelection": true,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-16b",
+   "topic": "巨火 verse (combo_27): 陀 (Qing) vs 防[?] (Ming AI), and 曜 vs 限",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "sourceFamily": "Qing families A and B; Ming W1 (AI)",
+   "edition": "WS3 rev 2268626; IZ3; W1 冊2 f56 R",
+   "hasSelection": false,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-14",
+   "topic": "天同 午 verse: 貪 (Qing) vs [貪/會] (Ming AI, uncertain) as the second named star",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "sourceFamily": "Qing families A and B; Ming W1 (AI) gloss",
+   "edition": "WS3 rev 2268626; IZ3; W1 冊1 f56 L, 冊2 f48 R",
+   "hasSelection": true,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-17",
+   "topic": "左右同宮 note (combo_36): birth month for 丑, 十[?] (Ming AI) vs none/四 (Qing); name 緋 vs 羅",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "sourceFamily": "Ming W1 (AI); Qing families A and B",
+   "edition": "W1 冊2 f59 L; WS3; IZ3",
+   "hasSelection": true,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-01",
+   "topic": "諸吉 vs 諸兇/凶 in the 紫微 answer of the 卷一 Q&A",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "sourceFamily": "Qing families A and B (one Qing tradition)",
+   "edition": "WS1 rev 7913704; iztro 2f00e2ab qa",
+   "hasSelection": false,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-15",
+   "topic": "巨門 子午 (石中隱玉) stem note: 主困 (Ming AI) vs 主男 (Qing) for 丙戊 births (combo_15)",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "sourceFamily": "Ming W1 (AI); Qing families A and B",
+   "edition": "W1 冊2 f55 L; WS3; IZ3",
+   "hasSelection": true,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-24",
+   "topic": "卷五 female-chart clauses: 為吉/為凶, 不佳/則佳, 七宮/七殺",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "sourceFamily": "Ming W1 (AI); Qing family A",
+   "edition": "W1 冊2 f32 R; WS3",
+   "hasSelection": false,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-22",
+   "topic": "譚星要論 first step: 命主 (Ming AI) vs 命宮 (Qing)",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "sourceFamily": "Ming W1 (AI); Qing family A",
+   "edition": "W1 冊2 f29 L; WS3",
+   "hasSelection": false,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-08",
+   "topic": "日上 (W2 L51, iztro) vs 月上 (WS2 L199): starting point for the hour count in the 鐵蛇關 child-danger method",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "sourceFamily": "Qing families A and B",
+   "edition": "WS2 rev 1963110; W2",
+   "hasSelection": true,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-23",
+   "topic": "骨髓賦 opening: 次看惡星 (Ming AI) vs 次看眾星 (Qing)",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "sourceFamily": "Ming W1 (AI); Qing family A",
+   "edition": "W1 冊1 f39 L; WS1",
+   "hasSelection": false,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a7-variants",
+   "id": "TXV-29",
+   "topic": "吉 (Ming AI) vs 言 (WS1 L858) in the gloss on the 君子 condition",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "sourceFamily": "Ming W1 (AI); Qing family A",
+   "edition": "W1 冊1 f72 L; WS1",
+   "hasSelection": false,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a8-engine",
+   "id": "A8-02-esc-a6-01-combo15-grade",
+   "topic": "combo_15 Thach Trung An Ngoc grade rule against 卷一 L663",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "UNRESOLVED_CONFLICT",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "sourceFamily": "engineering (repo code and committed research packets)",
+   "edition": "紫微斗數全書 卷一 Wikisource rev 7913704 (stored wikitext not committed; only the 6-code-point span and line hash are committed); 卷二 layer via committed derived text",
+   "hasSelection": true,
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "worker": "a9-fortune",
+   "id": "A9-05",
+   "topic": "Leap month and the Dau Quan anchor for monthly layers (HW3-C-05)",
+   "states": [
+    "INSUFFICIENT_EVIDENCE",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "sourceFamily": "Qing 全書 excerpt (WS2), T1 (Vietnamese manual), engine",
+   "edition": "ws2-1963110.txt sha256 e280c5e4...87875; T1 as above",
+   "hasSelection": false,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a10-tuhoa-nham",
+   "id": "A10-R01",
+   "topic": "Governing witness for the 壬 科 cell",
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "sourceFamily": "全書 Qing family (QING_WS2)",
+   "edition": "Wikisource 紫微斗數全書/卷二 revid 1963110, sha1 0e567caa9f0f1235b9b06a172d9b8b23a8b5b400; print base UNKNOWN; not a registered edition",
+   "hasSelection": true,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a10-tuhoa-nham",
+   "id": "A10-R02",
+   "topic": "Operand of the 科 slot",
+   "states": [
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "sourceFamily": "全書 (both editions)",
+   "edition": "WS2 rev 1963110",
+   "hasSelection": true,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a10-tuhoa-nham",
+   "id": "A10-R08",
+   "topic": "Conflicting readings",
+   "states": [
+    "MULTIPLE_VALID_PROFILES",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "sourceFamily": "全書 vs T1/iztro",
+   "edition": "WS2 rev 1963110; review-context.txt",
+   "hasSelection": true,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a11-nc01",
+   "id": "A11-02",
+   "topic": "WV-1 gloss (自 in WS2 vs 起 in W1) at the 申子辰 clause",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "sourceFamily": "QING_QUANSHU (WS2) vs MING_QUANSHU (W1 AI)",
+   "edition": "WS2 rev 1963110; W1 = NAJ 子060-0001 冊1 f80L c2 (AI transcription)",
+   "hasSelection": true,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a11-nc01",
+   "id": "A11-03",
+   "topic": "WV-2 ([己/巳] in the Ming AI transcription, 巳酉丑 clause)",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "sourceFamily": "MING_QUANSHU (W1, AI only)",
+   "edition": "NAJ 子060-0001 冊1 f80L c2",
+   "hasSelection": true,
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "worker": "a11-nc01",
+   "id": "A11-05",
+   "topic": "HW3-C-06: Qing reading needed for ages or step (童限 clauses; quoted here as in the Ming W1 AI transcription, w1_juan3_K.txt:87-88: 餘年一派順流行 / 十五命宮看端的; the Qing lines WS2 181-183 are not committed and are not quoted)",
+   "states": [
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "sourceFamily": "QING_QUANSHU (uncommitted) and MING_QUANSHU (AI)",
+   "edition": "WS2 rev 1963110 l.181-183 (not committed); NAJ 子060-0001 冊1 f80L c4-6",
+   "hasSelection": false,
+   "implementationPermittedNow": "NONE"
+  }
+ ],
+ "a7Variants": [
+  {
+   "id": "TXV-01",
+   "title": "諸吉 vs 諸兇/凶 in the 紫微 answer of the 卷一 Q&A",
+   "classification": {
+    "primary": "COPY_FAMILY_DIVERGENCE (inside the one Qing family; origin before iztro conversion per v3)",
+    "considered": [
+     "TEXTUAL_CORRUPTION (direction unknown)"
+    ],
+    "reasoning": "Re-read: WS1 L222 has 吉 in the 或 clause; qa-ziwei L3 (family B) has 兇 at the same clause (its 諸吉 occurrence is a different clause). No Ming witness of this answer is transcribed. Context only: the Ming gloss on 君子在野 (C:55, AI) reads 吉 where WS1 L858 reads 言 (TXV-29); a 吉 reading there fits the metaphor of good stars kept out of place, but it is another passage and AI-only, so it does not decide this clause."
+   },
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none: no rule, formula, predicate or conditional spec cites the clause (R5 grep, re-run here on backend/src: 0 hits for the clause ids).",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-02",
+   "title": "地空 (W2, iztro) vs 天空 (WS2) inside the 卷二 entry on the hour-placed 空 star",
+   "classification": {
+    "primary": "DIFFERENT_SOURCE_PROFILE (family-B normalization of the star name)",
+    "considered": [
+     "COPY_FAMILY_DIVERGENCE"
+    ],
+    "reasoning": "Re-read: W2 uses 地空 at L505-510 and L512 but keeps 天空 at L92, L506, L511, L536 and L642; WS2 has 天空 at L1199-1213. The placement verse of both editions names the hour star 天空 (TXV-03). A partial renaming inside family B is best explained as normalization toward the modern name, not as the 全書 wording."
+   },
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-03",
+   "title": "天空: hour-placed star (全書) vs year-placed star (T1/iztro/runtime Thiên Không)",
+   "classification": {
+    "primary": "DIFFERENT_TECHNICAL_IDENTITY",
+    "considered": [
+     "DIFFERENT_SOURCE_PROFILE",
+     "COPY_FAMILY_DIVERGENCE (rejected: Ming and Qing agree on name and hour rule)"
+    ],
+    "reasoning": "Re-read: the committed WS2 verse (qing-excerpts ws2:33) and its worked example (ws2:35) place 天空 by birth hour counting back from 亥; W1 K:61 (AI) gives the same rule. Recomputed against runtime: tuviRules.mjs places Địa Không at fixChi(12 - hour + 1), which equals that position for every hour (子 -> 亥, 丑 -> 戌, 午 -> 巳, matching ws2:35), while Thiên Không is fixChi(Thái Tuế + 1). The two profiles use one name for two stars; this is not a copying error."
+   },
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "MULTIPLE_VALID_PROFILES",
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none: runtime already keeps the two stars distinct (tuviRules.mjs Địa Không by hour, Thiên Không at Thái Tuế + 1; wave3Supporting.js keeps tiankong_hour and tiankong_year).",
+    "hazardMeasured": "If a 全書 天空 clause were bound by name to Thiên Không (simulated by placing Thiên Không by hour, first 12 sexagenary years): served formula output (evaluateNormalizedFormulas, default options) changes on 0 of 103680 sampled charts; ids: none; with includeNonPublic: 1848 of 103680; ids: menh_vcd_tam_khong 1848.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-04",
+   "title": "向 (WS2 L88) vs 回 (W1 K:61) in the 天空 placement verse",
+   "classification": {
+    "primary": "per R5 (not reopened)"
+   },
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-05",
+   "title": "迭 vs 叠 in the 羊陀 doubling term (and the Wave 3 label 疊並)",
+   "classification": {
+    "primary": "per R5 (not reopened)"
+   },
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-06",
+   "title": "凋 vs 雕 (卷三, pine-and-cypress image)",
+   "classification": {
+    "primary": "per R5 (not reopened)"
+   },
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-07",
+   "title": "兇 vs 凶 (general, and the de-ngo-hung-do span)",
+   "classification": {
+    "primary": "per R5 (not reopened)"
+   },
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-08",
+   "title": "日上 (W2 L51, iztro) vs 月上 (WS2 L199): starting point for the hour count in the 鐵蛇關 child-danger method",
+   "classification": {
+    "primary": "TEXTUAL_CORRUPTION in WS2 (dittography)",
+    "considered": [
+     "DIFFERENT_HISTORICAL_EDITION"
+    ],
+    "reasoning": "Re-read: WS2 L199 repeats 月上 in two consecutive steps; W2 L51 has 日上 for the second step. The verse of the same method in both families (WS2 L197, W2 L50) counts the hour from the day position, so WS2 contradicts its own verse."
+   },
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none: no runtime, catalog or record uses the method.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-09",
+   "title": "丙丁 pair of the 魁鉞 placement verse: 狗 (戌, WS2) vs 鷄 (酉, Ming AI)",
+   "classification": {
+    "primary": "UNRESOLVED between TEXTUAL_CORRUPTION in WS2 and DIFFERENT_HISTORICAL_EDITION",
+    "considered": [
+     "AI_READING_UNCERTAINTY (no mark on this glyph in B:33)"
+    ],
+    "reasoning": "Re-read: WS2 L52 (committed ws2:9) has 狗 (戌) in the 丙丁 pair; W1 B:33 (AI) has 鷄 (酉). 狗/鷄 are not graphically close, so a simple misreading is not indicated on either side. Within the Ming edition, the 夾貴 gloss F:30 places 丙丁 births with Mệnh at 辰/戌 under a 魁鉞 flank, which works only with 鉞 at 酉 (亥 + 酉 flank 戌); this is internal coherence of one edition, not a second witness. WS1 has no counterpart gloss (WS1 L540-541 is the verse only). WS2 is the only Qing witness of the verse in the repo."
+   },
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none (runtime already Dậu).",
+    "alternativeMeasured": "WS2 as printed (Thiên Việt at Tuất for Bính/Đinh; 12 Bính/Đinh years): served formula output (evaluateNormalizedFormulas, default options) changes on 17280 of 103680 sampled charts; ids: thien_at_cung_menh 17280.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-10",
+   "title": "辛 pair order in the 魁鉞 verse: 虎馬 (WS2) vs 馬虎 (Ming AI)",
+   "classification": {
+    "primary": "DIFFERENT_HISTORICAL_EDITION (word order), order convention unstated",
+    "considered": [
+     "TEXTUAL_CORRUPTION"
+    ],
+    "reasoning": "Re-read: WS2 L52 (committed ws2:9) 虎馬; B:32 (AI) 馬虎. In the other pairs of the same verse the first animal is the runtime Khôi branch (e.g. 牛羊 = Khôi Sửu, Việt Mùi). Under that reading the Ming order gives Khôi Ngọ, Việt Dần (runtime) and the WS2 order the reverse; but the verse never states the convention."
+   },
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none.",
+    "alternativeMeasured": "Swap Khôi/Việt for Tân (6 Tân years): served formula output (evaluateNormalizedFormulas, default options) changes on 0 of 51840 sampled charts; ids: none.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-11",
+   "title": "右弼 verse end point: 正月 (WS2 L46) vs 生月 (Ming AI)",
+   "classification": {
+    "primary": "TEXTUAL_CORRUPTION in WS2 (probable; perseveration of the two preceding 正月)",
+    "considered": [
+     "DIFFERENT_HISTORICAL_EDITION",
+     "AI_READING_UNCERTAINTY"
+    ],
+    "reasoning": "Re-read: WS2 L46 (committed ws2:7) ends the 右弼 half with 正月 while the parallel 左輔 half of the same line reads 生月 in the matching slot, and WS2 L48 (same witness, prose) counts 右弼 back by birth month (二月 one palace on). The witness therefore contradicts itself; W1 B:27 (AI) reads 生 and its prose B:29 matches WS2 L48. The argument rests on the internal structure of one witness, not on counting copies."
+   },
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none (runtime already birth month).",
+    "alternativeMeasured": "Literal 正月 (Hữu Bật fixed at Tuất; first 12 sexagenary years; Bát Tọa and any Tứ Hóa on Hữu Bật move with it): served formula output (evaluateNormalizedFormulas, default options) changes on 2466 of 103680 sampled charts; ids: ta_huu_dong_cung 1440, giap_de_dang_khoa 458, khoa_minh_loc_am 764.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-12",
+   "title": "丙戊 (stem pair) vs 丙戌 (one sexagenary year) in the 破軍 子午 note (combo_40) and the 天同 午 verse (combo_41); co-variant 丁巳/丁[己/巳] in the 破軍 note",
+   "classification": {
+    "primary": "破軍 note: probable TEXTUAL_CORRUPTION in the Qing family (paired 戊>戌 and 己>巳); 天同 verse: UNRESOLVED",
+    "considered": [
+     "DIFFERENT_HISTORICAL_EDITION (Qing intends sexagenary years)",
+     "AI_READING_UNCERTAINTY (C:109 marks [戊/戌])"
+    ],
+    "reasoning": "Re-read all loci (hashes in witnesses). 破軍 note: WS3 L530 and IZ3 L460 grade 甲癸 (a stem pair) first, then 丁巳 and 丙戌; E:119 (AI) has 丙戊 and 丁[己/巳]. Two parallels inside the Qing tradition grade by stem pairs: the 巨門 note WS3 L495 / IZ3 L427 (辛癸, 丁己, 丙戊), and, more weakly, the separate 卷二 破軍 entry W2 L367 (stored WS2 rev 1963110 L958 the same), which grades 破軍 at 子午 favourably for 癸甲 births and adversely for births printed as 丙戊寅 (three characters, recorded as printed). That string is ambiguous: it could be a stem list or point to sexagenary years such as 丙戌/戊寅, so it is only ambiguous support (review V1-03). A list that opens with a stem pair and continues with two single sexagenary years is irregular; 戊/戌 and 己/巳 are standard graphic confusions. This is internal textual evidence, not structural arithmetic and not a copy count; it still does not prove what the Qing print reads. 天同 午 verse: WS3 L358 / IZ3 L303 read 丙戌, D:88 (AI) 丙戊, C:109 (AI) 丙[戊/戌] with an explicit uncertainty mark; no internal parallel decides it. The structural fact that 擎羊 sits at 午 only for 丙/戊 stems is not used to correct the reading."
+   },
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none: formulaV1 anh_tinh_nhap_mieu (combo_40) and kinh_duong_nhap_mieu (combo_41, Kình at Sửu/Thìn/Mùi/Tuất, modern-108s) encode no year-stem or year-branch condition, and no runtime file cites PS-A-31, PS-A-33 or CIS-A-02 (grep backend/, frontend/: 0 hits).",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-13",
+   "title": "帶劍 vs 帶箭 in the 馬頭 formation name (combo_41)",
+   "classification": {
+    "primary": "DIFFERENT_INTERPRETATION (homophone spelling inside each edition)",
+    "considered": [
+     "DIFFERENT_HISTORICAL_EDITION (rejected: the split runs inside each edition)"
+    ],
+    "reasoning": "Re-read 9 loci: Ming 箭 at G:210 and C:108, 劍 at C:39, G:79, D:88 and E:132; Qing 箭 at WS3 L358 / IZ3 L303 and 劍 at WS3 L542. Same verse D:88 vs WS3 L358 differs, but other loci show both spellings in both editions."
+   },
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-14",
+   "title": "天同 午 verse: 貪 (Qing) vs [貪/會] (Ming AI, uncertain) as the second named star",
+   "classification": {
+    "primary": "AI_READING_UNCERTAINTY",
+    "considered": [
+     "DIFFERENT_HISTORICAL_EDITION"
+    ],
+    "reasoning": "Re-read: WS3 L358 / IZ3 L303 read 貪; D:88 (AI) marks [貪/會]. The Ming edition's own gloss C:109 (AI, no mark on this name) describes the same 午 configuration naming 天同, 貪狼 and 擎羊, so the Ming commentary presupposes 貪 in the verse. That Đồng and Tham never share a palace is an interpretive problem for both readings and is not used to choose."
+   },
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none: kinh_duong_nhap_mieu (combo_41) does not encode the 午 pattern, Thiên Đồng or Tham Lang.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-15",
+   "title": "巨門 子午 (石中隱玉) stem note: 主困 (Ming AI) vs 主男 (Qing) for 丙戊 births (combo_15)",
+   "classification": {
+    "primary": "TEXTUAL_CORRUPTION in the Qing family (probable) or DIFFERENT_HISTORICAL_EDITION",
+    "considered": [
+     "AI_READING_UNCERTAINTY"
+    ],
+    "reasoning": "Re-read: WS3 L495 / IZ3 L427 end the stem grading with 主男; E:77 (AI) with 主困. The note is a three-step grade (上格, 次之, then a third grade); the parallel 破軍 note in the same chapter ends its grade list with 主困 in both editions (WS3 L530, IZ3 L460, E:119). 困 and 男 are both enclosed-box shapes. A grade word fits the series; 男 does not grade."
+   },
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none: the combo_15 grade rule has no stem condition.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-16",
+   "title": "巨火 verse (combo_27): 陀 (Qing) vs 防[?] (Ming AI), and 曜 vs 限",
+   "classification": {
+    "primary": "陀/防: AI_READING_UNCERTAINTY (probable AI misreading); 曜/限: DIFFERENT_HISTORICAL_EDITION or TEXTUAL_CORRUPTION (undecided)",
+    "considered": [
+     "TEXTUAL_CORRUPTION"
+    ],
+    "reasoning": "Re-read: WS3 L507 / IZ3 L439 have 陀 and 惡曜; E:91 (AI) has 防 with an uncertainty mark, then 惡限. 陀 and 防 share the 阝 component, and the AI line would otherwise contain 防 twice within six characters, so the Ming glyph is most likely 陀. For 曜/限 the next line in both editions (WS3 L508, E:92) reads 惡限, which explains a Ming reading 限 but does not show which reading this line had."
+   },
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none: formulaV1 cu_hoa_kinh_duong already requires Đà La; its sourceRef is the Vietnamese Tân Biên profile and it is publicEligible false.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-17",
+   "title": "左右同宮 note (combo_36): birth month for 丑, 十[?] (Ming AI) vs none/四 (Qing); name 緋 vs 羅",
+   "classification": {
+    "primary": "TEXTUAL_CORRUPTION (omission by eye-skip) shared by both Qing families",
+    "considered": [
+     "DIFFERENT_HISTORICAL_EDITION",
+     "AI_READING_UNCERTAINTY (十 marked [?])"
+    ],
+    "reasoning": "Re-read: E:170-171 (AI) repeats one pattern four times (branches + 安命, months + 生者): 辰戌 with 正/七, 丑 with 十[?], 未 with 四, 卯亥 with 六/十二. WS3 L582 and IZ3 L501 lack the 丑 month and the 未 clause, so 四月 attaches to 卯亥. A skip between two identical pattern boundaries explains the Qing text in one step. Consistency check only (not used to correct): under the runtime month rule Tả and Hữu share a palace at Sửu in month 10 and at Mùi in month 4. 緋/羅 changes only the formation name and is an edition difference."
+   },
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none: the formula is placement-based and already restricted to Sửu/Mùi.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-18",
+   "title": "雙祿 formation name: 重返 (Qing) vs 重逢 (Ming AI)",
+   "classification": {
+    "primary": "per R5 (not reopened)"
+   },
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-19",
+   "title": "貪武 line of the 骨髓賦: 威鎮 (Qing) vs 威壓 (Ming AI)",
+   "classification": {
+    "primary": "per R5 (not reopened)"
+   },
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-20",
+   "title": "combo_37 line of the 骨髓賦: 允矣 (Qing) vs [允/尤]美 (Ming AI)",
+   "classification": {
+    "primary": "per R5 (not reopened)"
+   },
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-21",
+   "title": "天機 巳/酉 line: 宮 after 酉 present (Ming AI) or absent (Qing)",
+   "classification": {
+    "primary": "per R5 (not reopened)"
+   },
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-22",
+   "title": "譚星要論 first step: 命主 (Ming AI) vs 命宮 (Qing)",
+   "classification": {
+    "primary": "DIFFERENT_HISTORICAL_EDITION (undecided)",
+    "considered": [
+     "TEXTUAL_CORRUPTION"
+    ],
+    "reasoning": "Re-read: WS3 L8 命宮, then WS3 L9 身主; I:9 (AI) 命主 then 身主. The Ming pair is symmetric and the Qing is not, which leans toward 命主, but 宮/主 are not graphically close and an editorial change is possible. 命主 is a different technical object (the Mệnh chủ star; runtime chuMenh)."
+   },
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-23",
+   "title": "骨髓賦 opening: 次看惡星 (Ming AI) vs 次看眾星 (Qing)",
+   "classification": {
+    "primary": "DIFFERENT_HISTORICAL_EDITION (undecided)",
+    "considered": [],
+    "reasoning": "Re-read WS1 L533 and F:14. Both are coherent. V1 is dependent and not a third witness."
+   },
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-24",
+   "title": "卷五 female-chart clauses: 為吉/為凶, 不佳/則佳, 七宮/七殺",
+   "classification": {
+    "primary": "DIFFERENT_HISTORICAL_EDITION or TEXTUAL_CORRUPTION (per pair, undecided)",
+    "considered": [
+     "AI_READING_UNCERTAINTY"
+    ],
+    "reasoning": "Re-read WS3 L79 and I:68-71. New observation: the last clause also differs in its first word (Qing 宮 vs Ming 官 before 祿), a pair R5 did not list; 宮/官 is a known AI-uncertainty pair (TXV-26). Each Ming clause is internally coherent (malefics neutralised by 敗絕空亡 read as 吉), and so is each Qing clause; neither edition shows a self-contradiction."
+   },
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none (no female-chart rule).",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-25",
+   "title": "火星 start for 亥卯未 years: 酉 (全書 Ming AI and Qing; runtime) vs 寅 (T1 text layer)",
+   "classification": {
+    "primary": "DIFFERENT_SOURCE_PROFILE (the 2014 T1 file prints Dần); possible typesetting slip in T1, unproven",
+    "considered": [
+     "COPY_FAMILY_DIVERGENCE (rejected: both 全書 editions read 酉)",
+     "T1 text-layer extraction error (excluded for the 2014 file by review V1-02)"
+    ],
+    "reasoning": "Re-read: committed WS2 L74 (ws2:19) and W1 K:50 (AI) both give 酉 as the 火星 start for 亥卯未 years; runtime hoaStart = 10 (Dậu) in both branches of tuviRules.mjs. Review V1-02 checked glyph codes in the pinned 2014 T1 PDF (sha256 941b1045…, page index 10): the Hợi/Mão/Mùi Hỏa cell uses the same code as the Thân/Tý/Thìn cell and the Canh/Tân Việt cell (Dần), while the Dậu cell differs. The 2014 file therefore prints Dần, and an extraction error is excluded for that file. The Hợi/Mão/Mùi row repeats the value of the row above it, which may be a typesetting slip in T1; this is unproven. Other T1 printings were not read."
+   },
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "TEXTUALLY_SUPPORTED",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none (runtime already Dậu).",
+    "alternativeMeasured": "T1 2014 printed value (start Dần; 15 Hợi/Mão/Mùi years): served formula output (evaluateNormalizedFormulas, default options) changes on 2334 of 129600 sampled charts; ids: hoa_tham 900, cu_phung_tu_sat 1434; with includeNonPublic: 3060 of 129600; ids: hoa_tham 900, cu_hoa_kinh_duong 1200, cu_phung_tu_sat 1434.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-26",
+   "title": "Ming/Qing placement-verse differences with no rule effect (typos, AI uncertainty marks, rhyme word)",
+   "classification": {
+    "primary": "per R5 (not reopened)"
+   },
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-27",
+   "title": "火鈴夾命 note: 寅申 (Qing) vs 寅宮 (Ming AI) in the worked example",
+   "classification": {
+    "primary": "DIFFERENT_HISTORICAL_EDITION or Qing slip (undecided)",
+    "considered": [],
+    "reasoning": "Re-read: WS3 L560 / IZ3 L486 say 寅申; E:151 (AI) 寅宮. Both give 火 at 丑 and 鈴 at 卯, which are the neighbours of 寅 only; for 申 the neighbours are 未 and 酉. The Ming wording is self-consistent; the Qing may be a generalisation."
+   },
+   "states": [
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none: no 火鈴 flank formula exists in formulaV1 (flank formulas are Không Kiếp and Kình Đà only).",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-28",
+   "title": "Single-family slips with no competing sense (EVIDENCE_AVAILABLE in TC)",
+   "classification": {
+    "primary": "per R5 (not reopened)"
+   },
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-29",
+   "title": "吉 (Ming AI) vs 言 (WS1 L858) in the gloss on the 君子 condition",
+   "classification": {
+    "primary": "DIFFERENT_HISTORICAL_EDITION or TEXTUAL_CORRUPTION (undecided)",
+    "considered": [],
+    "reasoning": "Re-read WS1 L858 and C:55. Both phrasings are grammatical; with 吉 the gloss adds a condition on auspicious stars."
+   },
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none.",
+    "chartOutputChangeToday": "NO"
+   }
+  },
+  {
+   "id": "TXV-30",
+   "title": "combo_30 retained Sprint 9C span: garbled 同宮 … 同宮 (span) vs a likely 同宮 … 對宮 reading",
+   "classification": {
+    "primary": "TEXTUAL_CORRUPTION in a modern source (garble), intended reading unknown",
+    "considered": [
+     "DIFFERENT_SOURCE_PROFILE (modern article vs 全書 definition)"
+    ],
+    "reasoning": "Hash-checked the retained span (sprint-9c passage L1; text not reproduced, rights UNKNOWN). Recomputed reachability with the runtime engine over all 144 (Mệnh, Tử Vi) cells: the encoded default matches 0 of 144 cells; reading the second relation as opposite palace matches 1 of 144 (Mệnh Hợi, Tử Vi Dần, Sun clause only); the Moon clause matches 0 under same-or-opposite. This reproduces Wave 3.1 T01 independently."
+   },
+   "states": [
+    "UNRESOLVED_CONFLICT",
+    "REQUIRES_POLICY_CHANGE",
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "runtimeImpact": {
+    "underRecommendation": "none.",
+    "alternativeMeasured": "combo_30 cells (engine sweep, 144 cells seen): encoded span reachable 0; same-or-opposite reachable 1 (12:3:sun = menh:tuViBranch:clause); Moon clause same-or-opposite 0.",
+    "chartOutputChangeToday": "NO"
+   }
+  }
+ ]
+}

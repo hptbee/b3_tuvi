@@ -32,6 +32,7 @@ Inputs (path, sha256 of LF-normalised content; computed with `tr -d '\r' | sha25
 | --- | --- |
 | docs/knowledge/research/vietnamese-editorial-adjudication-v1/CONTRACT.md | `896ec94adfa7f8224405ee9a51f01d474c2c10ca63d3030aed73b84d5d0204a0` |
 | docs/tuvi/TU_VI_SCHOOL_VARIANTS.md | `a84e8881102bd7d659d45b256f45e004316b158c3d548065b71313d70039193e` |
+| ↳ drift note | The Lead later edited this file (note on descriptive keys). Current LF sha256 `7e5b3f177c7dbd34bc36c3e1543a759624e98cc75245ed20df94d6c680de624b`. A1 read the version hashed above. |
 | docs/tuvi/TU_VI_SOURCE_REGISTRY.md | `ef70b015b6d7e898955e8da27faf5f4b79a15d2a505949c7bd3ab062dd1787ea` |
 | docs/tuvi/MODERN_MAJOR_PROFILE.md | `04fb573bf3b6fb8af4392728f95aefe21e7a43066250308d04ad6dc8b5cb7566` |
 | docs/tuvi/MODERN_MINOR_PROFILE.md | `be03a83284122fda8c7bcaba539fe59a8dd2c868bb620d01739a196b8adb5d32` |
@@ -66,3 +67,5 @@ tr -d '\r' <file | sha256sum   # hashes above
 ```
 
 Table comparison, A1 reading: the ten rows of `tuHoaMap.json` equal the ten `mutagen` arrays in the pinned iztro `heavenlyStems.ts` (Giáp Liêm Phá Vũ Dương through Quý Phá Cự Âm Tham); 40 of 40 cells. This was a manual comparison, not a script.
+
+Post-review fixes (Lead V2-06, V4-07, V4-04, V4-10): Tuần/Triệt, Hỏa/Linh start and Khôi/Việt Canh reclassified TEXTUALLY_SUPPORTED with Quanshu cross-references (AI-read Ming, one Qing family); confidence bases added to R05, R07, R10, R12, R14; `statesScope` added to R08, R10, R11, R13, R14. Additional files cited (not hashed): w1_juan3_K.txt, ws2-1963110.txt, w1_frames_75_76R_B.txt, knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.md.

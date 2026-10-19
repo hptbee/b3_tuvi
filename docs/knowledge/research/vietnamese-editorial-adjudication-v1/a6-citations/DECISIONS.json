@@ -155,7 +155,7 @@
     "level": "HIGH",
     "prose": "Each of the 11 span instances re-located independently: unique literal hit or unique all-script-variant near hit; no other window within Hamming floor(n/3) except the non-variant 卷二 L843 hit and the punctuation-less 卷三 parallels."
    },
-   "uncertainty": "Whether a qualified reviewer accepts recording the lines before SA-22 is answered (R4 options A/B). The stored revision is not a print edition.",
+   "uncertainty": "Whether a qualified reviewer accepts recording the lines before SA-22 is answered (R4 options A/B). The stored revision is not a print edition. Structure: the wiki heading at 卷一 L618 covers L618-L739, but its poem closes at L637 (</poem>); L641-L739 are separate 論…格 entries under the same heading, so L657 and L661/L663 belong to the 論…格 entries headed at L657 and L661, not to the poem. Whether the printed book places these entries under that 賦 needs a human check.",
    "runtimeImpact": "NONE. A citation locator and record-scope wording only; no formula, star table, profile or API output changes.",
    "chartOutputImpact": "NONE (no chart field is computed from a citation locator).",
    "compatibilityStrategy": "Recorded only in an append-only re-pin addendum (see A6-OD-1); frozen citing files keep their oldid 850734 URL.",
@@ -174,7 +174,7 @@
    "selected": {
     "outcome": "LAYERED (SA-22 table row \"Layered\")",
     "handling": "Cite 卷一 L661 (base: Cự Môn thủ Mệnh tại Tý/Ngọ) and 卷一 L663 (upgrade: Khoa/Lộc chiếu từ tam phương) as the source of the two-tier wording, with 卷一 L594 as a consistent second 卷一 statement. Name 卷二 L842-L843 and 卷三 L495 as other formulations inside the same book that add conditions (sát tinh/Hóa Kỵ outcome, birth-stem grades), shown as a separate layer and never as required conditions of the base form.",
-    "vnWordingDraft": "Thạch Trung Ẩn Ngọc — cách cơ bản: Cự Môn thủ Mệnh tại Tý hoặc Ngọ (Toàn Thư, quyển 1). Có Khoa/Quyền/Lộc hội chiếu thì luận là quý cách. Các đoạn khác trong cùng bộ sách (quyển 2, quyển 3) nêu thêm điều kiện về sát tinh, Hóa Kỵ và can năm sinh; đây là tầng diễn giải riêng, không phải điều kiện để nhận diện cách.",
+    "vnWordingDraft": "Thạch Trung Ẩn Ngọc — điều kiện nền: Cự Môn thủ Mệnh tại Tý hoặc Ngọ (Toàn Thư, quyển 1). Sách Tử Vi tiếng Việt được dùng làm nguồn (T1) chép câu phú theo dạng có Khoa, Quyền, Lộc hội hợp ngay trong câu (tương ứng Toàn Thư quyển 3); quyển 2 thêm điều kiện về sát tinh, Hóa Kỵ và can năm sinh. Sản phẩm nêu rõ cả hai cách chép; Khoa/Quyền/Lộc dùng để luận mức độ (quý cách), không dùng để loại trừ việc nhận diện cách.",
     "label": "EDITORIAL (AI), not a historical finding and not expert-verified"
    },
    "alternatives": [
@@ -194,16 +194,18 @@
    "evidence": [
     "docs/knowledge/research/citation-readiness-v1/semantic-adjudication/DECISION_TABLES.md:377-393",
     "a6-citations/REPRODUCTION.json contextLines.G1 (卷一 L594/L661/L663, 卷二 L842/L843, 卷三 L495)",
+    "T1 L3277 (PAGE 90; lineSha256 44198fd8…): the only Thạch Trung aphorism found in T1; it has the 卷三 L495 form (Khoa/Quyền/Lộc inside the statement), not the 卷一 L661/L663 form",
+    "T1 text layer <scratch>/sv2/t1/tb_pypdf_regenerated.txt (raw sha256 7f1b3195…, the v2/v3 pinned text layer; LF sha256 38b89087…); line numbers are LF lines, lineSha256 over the LF line without its newline",
     "docs/knowledge/research/human-review-preparation-v1/repin-human-review/REPIN_REVIEW_CASES.json cases[R850734-002].evidenceAgainst",
     "backend/src/data/formulaV1.mjs:369-394 (combo_15)"
    ],
    "sourceFamily": "紫微斗數全書 (Qing-era Wikisource transcription; WS1/WS2/WS3)",
    "edition": "Wikisource 紫微斗數全書, stored wikitext revisions 卷一 7913704 / 卷二 1963110 / 卷三 2268626 (cited through the transclusion page 全覽 oldid 850734, which pins no text)",
-   "whyFitsVietnameseUsage": "Vietnamese-language Tử Vi teaching commonly presents this cách as Cự Môn tại Tý/Ngọ, strengthened by Khoa/Quyền/Lộc and spoiled by sát tinh (general knowledge, not re-verified here; A1 owns the VN practice baseline). The layered wording matches that presentation without claiming the 卷二/卷三 conditions are part of the definition.",
-   "strongestCounterargument": "卷三 L495 states the pattern with Khoa/Quyền/Lộc inside the pattern itself, so a reader could argue there is no separate base tier in that layer; 卷二 L842 (new here, adjacent to L843) gives a stem-specific negative outcome for Cự Môn at Tý/Ngọ that a cautious product might want to show.",
+   "whyFitsVietnameseUsage": "Located in the Vietnamese manual T1 (not general knowledge): T1 transmits only one Thạch Trung aphorism, at L3277, and it is the 卷三 L495 form with Khoa/Quyền/Lộc inside the statement; A6 found no T1 counterpart of 卷一 L661/L663 (search on the pattern name; OCR spelling variants not exhausted). So the Vietnamese manual presents Khoa/Quyền/Lộc as part of the named aphorism. The draft therefore names the T1/卷三 form explicitly as the form Vietnamese readers meet, while keeping identification on the 卷一 base (non-gating), which is what runtime combo_15 already does.",
+   "strongestCounterargument": "The Vietnamese manual (T1 L3277) transmits only the 卷三 form, in which Khoa/Quyền/Lộc are part of the aphorism; a Vietnamese-convention profile could therefore reasonably require them for the named cách, which the non-gating draft does not do. 卷二 L842 (new here, adjacent to L843) also gives a stem-specific negative outcome for Cự Môn at Tý/Ngọ.",
    "confidence": {
-    "level": "MEDIUM",
-    "prose": "The 卷一 support is textual and reproducible; the choice to present other layers as non-required is editorial."
+    "level": "LOW",
+    "prose": "The 卷一 support is textual and reproducible, but the Vietnamese manual transmits the other (卷三) form; keeping Khoa/Quyền/Lộc non-gating is an editorial choice that the T1 evidence does not favour."
    },
    "uncertainty": "SA-22 human answer; whether 卷二 L843 is an exclusion or a grade; SA-18 roster.",
    "runtimeImpact": "NONE now. Measured read-only: combo_15 (formulaV1.mjs:369-394) encodes base Cự Môn Mệnh Tý/Ngọ plus a grade rule; that grade rule is not a transcription of 卷一 L663 (see ESC-A6-01), so product text must not present L663 as the source of the exact grade predicate.",
@@ -281,7 +283,7 @@
    "selected": {
     "outcome": "OUT_OF_SCOPE for the record (SA-23 row \"Out of scope\"), with L380 named as a separate 卷三 layer",
     "handling": "The record already scopes its claim to Thái Vi Phú, so cite 卷一 L39 for the base form. A second 卷一 statement, 卷一 L276 (諸星問答論, 問太陽所主若何), also names the pattern for Thái Dương at Ngọ with no stem condition (new context found here). Show 卷三 L380 (birth-stem condition) as a separate source variant, never as an identification gate.",
-    "vnWordingDraft": "Nhật Lệ Trung Thiên — Thái Dương thủ Mệnh tại Ngọ (Thái Vi Phú, Toàn Thư quyển 1). Quyển 3 cùng bộ sách có một câu gắn thêm điều kiện can năm sinh; sản phẩm ghi nhận đó là dị bản nguồn, không dùng làm điều kiện nhận diện cách.",
+    "vnWordingDraft": "Nhật Lệ Trung Thiên — Thái Dương thủ Mệnh tại Ngọ (Thái Vi Phú, Toàn Thư quyển 1). Toàn Thư quyển 3, và sách Tử Vi tiếng Việt được dùng làm nguồn (T1), chép thành một câu phú riêng, nêu thêm rằng can năm sinh Canh/Tân/Đinh/Kỷ được luận là hưởng phúc lộc ở mức cao. Sản phẩm trình bày câu này như một tầng luận mức độ theo can năm sinh, không dùng làm điều kiện để nhận diện cách.",
     "label": "EDITORIAL (AI), not a historical finding and not expert-verified"
    },
    "alternatives": [
@@ -297,13 +299,16 @@
    "evidence": [
     "docs/knowledge/research/citation-readiness-v1/semantic-adjudication/DECISION_TABLES.md:394-408",
     "a6-citations/REPRODUCTION.json contextLines.G2 (卷一 L39/L276, 卷三 L380)",
+    "T1 L2455 (PAGE 70; lineSha256 af725bea…, 39 cp): aphorism heading corresponding to 卷一 L39",
+    "T1 L2460-L2461 (PAGE 70; lineSha256 70ef323b… / ad6c510b…): separate aphorism with the birth-stem condition, corresponding to 卷三 L380",
+    "T1 text layer <scratch>/sv2/t1/tb_pypdf_regenerated.txt (raw sha256 7f1b3195…, the v2/v3 pinned text layer; LF sha256 38b89087…); line numbers are LF lines, lineSha256 over the LF line without its newline",
     "a6-citations/REPRODUCTION.json patternNameHits[name:nhat-le]",
     "backend/src/data/formulaV1.mjs:1146-1161 (combo_55)"
    ],
    "sourceFamily": "紫微斗數全書 (Qing-era Wikisource transcription; WS1/WS2/WS3)",
    "edition": "Wikisource 紫微斗數全書, stored wikitext revisions 卷一 7913704 / 卷二 1963110 / 卷三 2268626 (cited through the transclusion page 全覽 oldid 850734, which pins no text)",
-   "whyFitsVietnameseUsage": "Vietnamese-language practice usually identifies the cách by Thái Dương at Ngọ in Mệnh and treats bright stars and cát tinh as quality (general knowledge, not re-verified here; A1 owns the baseline). Two independent 卷一 statements (L39, L276) support a stem-free base.",
-   "strongestCounterargument": "A school that reads 卷三 as the operative rule would gate the cách by stem; a product silent on L380 hides a documented variant.",
+   "whyFitsVietnameseUsage": "Located in the Vietnamese manual T1 (not general knowledge): T1 transmits both layers as separate aphorisms, the 卷一 L39 form at L2455 and the 卷三 L380 stem form at L2460-L2461. T1's own gloss under L2455 (L2456-L2459, paraphrased) treats the stems as raising the degree while other stems still prosper, which supports presenting the stems as a grade layer rather than a gate. Two 卷一 statements of the same compilation (L39, L276) also give a stem-free base.",
+   "strongestCounterargument": "The Vietnamese manual transmits the stem aphorism as an aphorism in its own right, so a Vietnamese-convention profile could treat Canh/Tân/Đinh/Kỷ as part of a distinct named form; calling it a mere source variant would understate it, and gating by stem remains a legitimate school reading.",
    "confidence": {
     "level": "MEDIUM",
     "prose": "Textual base is HIGH; presenting L380 as non-gating is editorial."
@@ -394,7 +399,7 @@
    "selected": {
     "outcome": "\"Needs only\" holds, scoped to 卷一 Thái Vi Phú, AND 卷三 L386 is named as a further formulation (SA-24 rows 1 and 2 combined)",
     "handling": "Replace the unscoped \"Wikisource aphorism only requires\" with a 卷一-scoped statement; name 卷三 L386 (stems, night birth) and the modern gloss adding Thiên Đồng as further formulations. No night gate: the day/night boundary is undefined (SA-11).",
-    "vnWordingDraft": "Thủy Trừng Quế Ngạc — theo Thái Vi Phú (Toàn Thư quyển 1), chỉ cần Thái Âm thủ Mệnh tại Tý. Quyển 3 cùng bộ sách thêm điều kiện can năm sinh và ghi chú sinh ban đêm; một cách giải hiện đại thêm Thiên Đồng. Sản phẩm không áp các điều kiện thêm này làm điều kiện bắt buộc.",
+    "vnWordingDraft": "Thủy Trừng Quế Ngạc — theo Thái Vi Phú (Toàn Thư quyển 1), chỉ cần Thái Âm thủ Mệnh tại Tý. Toàn Thư quyển 3, và sách Tử Vi tiếng Việt được dùng làm nguồn (T1), chép thêm một câu phú riêng về người tuổi Bính, Đinh; Toàn Thư quyển 3 còn ghi chú sinh ban đêm. Một cách giải hiện đại thêm Thiên Đồng. Sản phẩm trình bày các câu này như tầng luận mức độ, không áp làm điều kiện bắt buộc để nhận diện cách.",
     "label": "EDITORIAL (AI), not a historical finding and not expert-verified"
    },
    "alternatives": [
@@ -410,12 +415,15 @@
    "evidence": [
     "docs/knowledge/research/citation-readiness-v1/semantic-adjudication/DECISION_TABLES.md:409-424",
     "a6-citations/REPRODUCTION.json contextLines.G3 (卷一 L40, 卷三 L386)",
+    "T1 L2860-L2861 (PAGE 80; lineSha256 16183661… / 5e2d44d9…): aphorism corresponding to 卷一 L40",
+    "T1 L2865 (PAGE 80; lineSha256 8faed0c9…): separate aphorism with the Bính/Đinh stem condition, corresponding to 卷三 L386",
+    "T1 text layer <scratch>/sv2/t1/tb_pypdf_regenerated.txt (raw sha256 7f1b3195…, the v2/v3 pinned text layer; LF sha256 38b89087…); line numbers are LF lines, lineSha256 over the LF line without its newline",
     "backend/src/data/formulaV1.mjs:1241-1256 (combo_61)"
    ],
    "sourceFamily": "紫微斗數全書 (Qing-era Wikisource transcription; WS1/WS2/WS3)",
    "edition": "Wikisource 紫微斗數全書, stored wikitext revisions 卷一 7913704 / 卷二 1963110 / 卷三 2268626 (cited through the transclusion page 全覽 oldid 850734, which pins no text)",
-   "whyFitsVietnameseUsage": "Vietnamese-language practice commonly identifies the cách by Thái Âm at Tý in Mệnh, with night birth and bright stars as quality (general knowledge, not re-verified here; A1 owns the baseline). The wording keeps that while disclosing the in-book variant.",
-   "strongestCounterargument": "L386 is in the same book; a school that reads its night note as a condition would call the 卷一-scoped wording incomplete.",
+   "whyFitsVietnameseUsage": "Located in the Vietnamese manual T1 (not general knowledge): T1 transmits both layers as separate aphorisms, the 卷一 L40 sentence at L2860-L2861 and the 卷三 L386 Bính/Đinh form at L2865. A6 did not see the 卷三 night-birth note in T1 L2865-L2868 (absence elsewhere in T1 not checked). The draft names the T1-transmitted stem aphorism explicitly and keeps it non-gating.",
+   "strongestCounterargument": "Both the book (卷三 L386) and the Vietnamese manual (T1 L2865) transmit the Bính/Đinh aphorism, and T1's gloss under it calls those births fitting the cách; a Vietnamese-convention profile could treat the stems as a condition. A school reading the 卷三 night note as a condition would also call the 卷一-scoped wording incomplete.",
    "confidence": {
     "level": "MEDIUM",
     "prose": "Textual scope HIGH; non-gating treatment editorial."
@@ -502,7 +510,7 @@
    ],
    "sourceFamily": "紫微斗數全書 (Qing-era Wikisource transcription; WS1/WS2/WS3)",
    "edition": "Wikisource 紫微斗數全書, stored wikitext revisions 卷一 7913704 / 卷二 1963110 / 卷三 2268626 (cited through the transclusion page 全覽 oldid 850734, which pins no text)",
-   "whyFitsVietnameseUsage": "Vietnamese readers know the saying as \"Cự Nhật đồng cung, quan phong tam đại\"; citing the classical text directly with quyển/section is the convention for phú sayings.",
+   "whyFitsVietnameseUsage": "The Vietnamese manual T1 transmits the saying as its own aphorism heading (T1 L3180, PAGE 88, lineSha256 74564da7…; located, not copied), so Vietnamese readers meet it; citing the pinned classical line beside it is the conservative practice for phú sayings.",
    "strongestCounterargument": "If the frozen record actually relied on 108s, recording L557 for this occurrence could read as re-attributing it; the addendum must keep attribution UNKNOWN beside the locator.",
    "confidence": {
     "level": "HIGH",
@@ -558,6 +566,11 @@
     "AI_SELECTED_PROVISIONAL",
     "INSUFFICIENT_EVIDENCE"
    ],
+   "statesScope": {
+    "TEXTUALLY_SUPPORTED": "presence on 64 lines and the book-level absence of a named Khúc-Ám 格 (selected.negativeHalf)",
+    "AI_SELECTED_PROVISIONAL": "the chapter-level locator (selected.locator)",
+    "INSUFFICIENT_EVIDENCE": "which single occurrence the observation meant (selected.singularOccurrence)"
+   },
    "humanGate": "Human gates unchanged: the R4 reviewer question stays HUMAN_REVIEW_PENDING for a DOMAIN_REVIEWER and OD-1 stays OWNER_DECISION_PENDING; this record is AI research only and applies nothing."
   },
   {
@@ -819,6 +832,11 @@
     "INSUFFICIENT_EVIDENCE",
     "AI_SELECTED_PROVISIONAL"
    ],
+   "statesScope": {
+    "TEXTUALLY_SUPPORTED": "the phrase occurs uniquely at 卷一 L557",
+    "INSUFFICIENT_EVIDENCE": "which witness the frozen record relied on",
+    "AI_SELECTED_PROVISIONAL": "product citation practice (cite 卷一 L557 directly)"
+   },
    "records": [
     "A6-R850734-G4-ATTRIBUTION",
     "A6-R850734-G4-PRODUCT-CITATION"
@@ -835,6 +853,11 @@
     "INSUFFICIENT_EVIDENCE",
     "AI_SELECTED_PROVISIONAL"
    ],
+   "statesScope": {
+    "TEXTUALLY_SUPPORTED": "the phrase occurs uniquely at 卷一 L557",
+    "INSUFFICIENT_EVIDENCE": "which witness the frozen record relied on",
+    "AI_SELECTED_PROVISIONAL": "product citation practice (cite 卷一 L557 directly)"
+   },
    "records": [
     "A6-R850734-G4-ATTRIBUTION",
     "A6-R850734-G4-PRODUCT-CITATION"
@@ -851,6 +874,11 @@
     "AI_SELECTED_PROVISIONAL",
     "INSUFFICIENT_EVIDENCE"
    ],
+   "statesScope": {
+    "TEXTUALLY_SUPPORTED": "presence and book-level absence of a named Khúc-Ám 格",
+    "AI_SELECTED_PROVISIONAL": "the chapter-level locator",
+    "INSUFFICIENT_EVIDENCE": "the single occurrence meant"
+   },
    "records": [
     "A6-R850734-G5-LOCATOR"
    ],

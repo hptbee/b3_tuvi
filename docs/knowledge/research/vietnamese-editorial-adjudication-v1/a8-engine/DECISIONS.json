@@ -107,7 +107,7 @@
    "topic": "combo_15 Thach Trung An Ngoc grade rule against 卷一 L663",
    "question": "Does the formulaV1 grade rule (formulaV1.mjs:378-387) transcribe the 卷一 L663 reading, and how many charts differ?",
    "questionKind": "HISTORICAL_READING",
-   "selected": "The grade rule is NOT a transcription of 卷一 L663. Product text must not cite L663 as the source of the grade predicate; cite it only for the base formation and the existence of a two-tier statement. The rule is a B3 engineering predicate whose own sourceRef names the 108s article (formulaV1.mjs:377). No runtime change is proposed here. Which reading the product should follow is left UNRESOLVED_CONFLICT (ESC-A8-01).",
+   "selected": "The grade rule is NOT a transcription of 卷一 L663. Per V1 (ESC-A8-01) it is a B3 engineering predicate whose 108s source is uncaptured. Product text must never cite L663 for it; cite L663 only for the base formation and the two-tier statement. No runtime change. Which reading the product follows is UNRESOLVED_CONFLICT (owner).",
    "alternatives": [
     "Keep the rule, relabel as 108s-derived (documentation; the file is not editable by workers)",
     "Re-specify from 卷一 L663 (tam phuong location, both Ty and Ngo, Khoa and Loc named): a runtime change, SEPARATE_PR_REQUIRED",
@@ -123,9 +123,9 @@
    ],
    "edition": "紫微斗數全書 卷一 Wikisource rev 7913704 (stored wikitext not committed; only the 6-code-point span and line hash are committed); 卷二 layer via committed derived text",
    "whyFitsVietnameseUsage": "The Vietnamese product text for this formation is a layered wording (A6 SA-22). Attributing the engine grade to a line it does not encode would overclaim a source basis.",
-   "strongestCounterargument": "Only 6 of 35 code points of L663 are committed, so the other 29 are known by hash and length only; the full clause could contain conditions the engine does mirror (for example a sat-tinh clause). The 108s article the rule cites was never re-read by anyone in this packet, so the rule may faithfully transcribe 108s. \"Differs from L663\" is therefore firm for the locus, the Khoa operand, the Ngo branch and the Quyen operand (all visible from the committed span and the base formation), but not a statement about the unseen remainder.",
+   "strongestCounterargument": "Only 6 of 35 code points of L663 are committed here; the stored L663 is out of repo. V1 read it: it covers both 子 and 午, places the host in 身命 and names no 權, 祿存 or sát clause, which supports the difference. From committed evidence alone, only the zone (tam phuong versus Menh palace only) and the missing Khoa operand are firm; Ngọ comes from L661, and the absence of a sát clause rests on V1's reading, not on committed text. The 108s article was never captured, so the rule's own basis cannot be checked.",
    "confidence": "MEDIUM. The structural differences are measured and reproducible; the attribution of the unseen remainder of L663 is not.",
-   "uncertainty": "The unseen 29 code points of L663; whether the tam-phuong word in the span means tam hop (3 palaces, incl. Menh) or tam phuong tu chinh (4 palaces); whether the 女命 section heading restricts the clause to female charts (the runtime grade has no gender condition); the content of the 108s article.",
+   "uncertainty": "Whether the tam-phuong word means tam hop or tam phuong tu chinh; whether the 女命 section heading limits the clause; the uncaptured 108s content.",
    "runtimeImpact": "None. Measured, 259200 grid charts: formation 3600 (1.4%); code grade met 36 (1.0% of formation). gradeStatus met/not_met is a served field (combinationPublic.js:50) for a public-eligible row.",
    "chartOutputImpact": "NO change today. If the grade followed a bracketed source reading, gradeStatus would differ on: S_A (Khoa and Loc, tam hop, Ty/Ngo) 126 charts; S_B (same, tam phuong tu chinh) 588; S_C (Khoa or Loc, tam hop) 1638; S_D (any of Khoa/Quyen/Loc, tam hop) 1854; S_E (same, tam phuong tu chinh) 2844; S_F (S_E plus the sat-absent clause) 132 (of 3600 formation charts: 3.5% to 79.0%). Single-difference probes: dropping only the sat clause adds 396; allowing Ngo adds 36; widening only the location to tam hop adds 48. The code verdict is a strict subset of every any-of reading and disjoint from the Khoa-and-Loc readings.",
    "compatibilityStrategy": "Keep the rule as served. Record the mismatch; correct product text and any sourceRef wording in a Lead-owned PR. Re-specification only after the owner decides the target reading and a reviewer settles the zone word.",
@@ -135,7 +135,9 @@
     "UNRESOLVED_CONFLICT",
     "REQUIRES_POLICY_CHANGE"
    ],
-   "escalation": "ESC-A8-01"
+   "escalation": "ESC-A8-01",
+   "statesScope": "TEXTUALLY_SUPPORTED covers only the reproducible structural difference (zone and Khoa). UNRESOLVED_CONFLICT covers only which reading the product grade follows.",
+   "rulingNote": "ESC-A8-01 ruled by V1 (escalations/ESCALATION_RULINGS.json (E1; rulings by Opus reviewers V1-V3 as relayed by the Lead))."
   },
   {
    "sourceFamily": "engineering (repo code and committed research packets)",
@@ -166,7 +168,8 @@
    "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
    "states": [
     "ENGINEERING_SAFE_TO_PREPARE"
-   ]
+   ],
+   "rulingNote": "ESC-A8-04 ruled by V3: no second Hoa view; source-scoped Hoa clauses stay unresolved:tu_hoa; a tu_hoa_profile operand is REQUIRES_POLICY_CHANGE."
   },
   {
    "sourceFamily": "engineering (repo code and committed research packets)",
@@ -236,7 +239,7 @@
    "topic": "TXV-03 identity linking: formula rows versus the projection contract",
    "question": "Does keeping the two kong stars separate and linking source-text 天空 by id change any formation identity, and does the link collide with an existing rule?",
    "questionKind": "METHODOLOGY",
-   "selected": "No formation identity changes. Formula rows already resolve names to catalog star ids (Dia Khong in 15 grade, 23, 26, 37 grade, 49, 57; Thien Khong only in 63), so \"bind by id\" is already how formulaV1 works. However the projection contract states that the adapter creates no runtime star ID, alias merge or tiankong-to-dia_khong mapping (KNOWLEDGE_PROJECTION_CONTRACT.md:291), while A7 selects exactly the equivalence tiankong_hour = dia_khong. The link can only live in a new reviewed binding table outside the adapter. Recorded as ESC-A8-02, not resolved here.",
+   "selected": "No formation identity changes; formula rows already bind by catalog star id. Per V2 (ESC-A8-02) frame TXV-03 as 'use the record's recorded runtimeName': no alias merge and no star-id equivalence in the adapter. Any executable binding is SEPARATE_PR_REQUIRED.",
    "alternatives": [
     "Add the equivalence to the adapter (contradicts the contract line)",
     "New reviewed binding table (requires a policy change)",
@@ -261,7 +264,9 @@
     "REQUIRES_POLICY_CHANGE",
     "AI_RECOMMENDED_FOR_VN_PROFILE"
    ],
-   "escalation": "ESC-A8-02"
+   "escalation": "ESC-A8-02",
+   "statesScope": "AI_RECOMMENDED_FOR_VN_PROFILE applies to the framing only; the executable binding is REQUIRES_POLICY_CHANGE / SEPARATE_PR_REQUIRED.",
+   "rulingNote": "ESC-A8-02 ruled by V2 (escalations/ESCALATION_RULINGS.json (E1; rulings by Opus reviewers V1-V3 as relayed by the Lead))."
   },
   {
    "sourceFamily": "engineering (repo code and committed research packets)",
@@ -280,7 +285,7 @@
    "edition": "formulaV1.mjs sha256 615fe1b579a113eac74b084eccb8e78088fd3acd2a818c59ebf6965b23d8af90",
    "whyFitsVietnameseUsage": "Stable ids let Vietnamese product text and tests keep referring to the same formation.",
    "strongestCounterargument": "Several rows are MODERN_VARIANT or UNRESOLVED_IDENTITY, so an id is stable but its historical identity is not.",
-   "confidence": "HIGH.",
+   "confidence": "HIGH. Basis: inventory counted directly from FORMULAS and formulaInventory(); counts.mjs re-derives it.",
    "uncertainty": "None for the inventory.",
    "runtimeImpact": "None.",
    "chartOutputImpact": "None.",
@@ -306,7 +311,7 @@
    "edition": "combinationMatch.js sha256 d524b699254af55ed72bc68c8b7f827bc4d4f8d8ea8a27252fc86f285208b758; rulesV2.json sha256 d0fba077e3c00e1f7e114184a3de022985b0e460c31deab1ae351690905a4858",
    "whyFitsVietnameseUsage": "n/a (engineering).",
    "strongestCounterargument": "Tests call the legacy path directly; a future route could expose it.",
-   "confidence": "HIGH.",
+   "confidence": "HIGH. Basis: counts.mjs checks all 63 catalog names resolve to a formula and all 58 rulesV2 rules name catalog rows; route code has no useV2.",
    "uncertainty": "Callers outside backend/src/routes were not enumerated beyond tests and scripts.",
    "runtimeImpact": "None.",
    "chartOutputImpact": "None.",
@@ -335,7 +340,7 @@
    "edition": "schoolProfile.js sha256 a828a2a63abd5ffb9b17fb84b07e5a339510205a4be41eab44fa763f76be6890; tuviRules.mjs sha256 99db0ae45384beb905aa6ecae6c4d1f653ad13d1c31edecbe6227a027e7d1ec1",
    "whyFitsVietnameseUsage": "Prevents implying that Vietnamese schools can be toggled when most toggles do nothing.",
    "strongestCounterargument": "The alternate values chosen for the seven keys are arbitrary strings; a key could be read by a future code branch keyed on a specific value.",
-   "confidence": "HIGH.",
+   "confidence": "HIGH. Basis: 86,400 charts re-measured per key, matching A1's 172,800-input result.",
    "uncertainty": "Values other than the one tested per key.",
    "runtimeImpact": "None.",
    "chartOutputImpact": "None.",
@@ -363,7 +368,7 @@
    "edition": "evidence.js sha256 27935fe4cfc2204673d48d8c189eaf9faf01f48ea314d4f24eed70511abb08e1",
    "whyFitsVietnameseUsage": "Keeps \"Vietnamese editorial convention\" visibly different from \"a source says so\".",
    "strongestCounterargument": "None found.",
-   "confidence": "HIGH.",
+   "confidence": "HIGH. Basis: read directly from evidence.js assessEvidence and evaluate.js; existing tests cover mismatch and withheld release.",
    "uncertainty": "None.",
    "runtimeImpact": "None.",
    "chartOutputImpact": "None.",
@@ -388,7 +393,7 @@
    "edition": "engineering (repo code)",
    "whyFitsVietnameseUsage": "Avoids presenting a contested reading as the settled Vietnamese one.",
    "strongestCounterargument": "None.",
-   "confidence": "HIGH.",
+   "confidence": "HIGH. Basis: contradiction.js returns status unresolved with winner null; read directly, no execution needed.",
    "uncertainty": "None.",
    "runtimeImpact": "None.",
    "chartOutputImpact": "None.",
@@ -427,7 +432,8 @@
    "states": [
     "ENGINEERING_SAFE_TO_PREPARE"
    ],
-   "escalation": "ESC-A8-03"
+   "escalation": "ESC-A8-03",
+   "rulingNote": "ESC-A8-03 ruled by V3: real defect; separate small PR rejecting marker-category ids in contract.js; not in this PR (escalations/ESCALATION_RULINGS.json (E1; rulings by Opus reviewers V1-V3 as relayed by the Lead))."
   },
   {
    "sourceFamily": "engineering (repo code and committed research packets)",

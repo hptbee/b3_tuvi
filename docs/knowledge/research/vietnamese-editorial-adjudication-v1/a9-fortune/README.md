@@ -6,7 +6,7 @@ Scope: Vietnamese product conventions for birth year vs viewing year, Tết vs �
 | --- | --- |
 | [FORTUNE_CONVENTIONS.md](FORTUNE_CONVENTIONS.md) | Implemented / recommended / unapproved table first, measured impact, reasoning |
 | [DECISIONS.json](DECISIONS.json) | 7 records with the contract fields, 5 dispositions |
-| [ESCALATIONS.json](ESCALATIONS.json) | 4 questions for Opus review, all UNRESOLVED_CONFLICT |
+| [ESCALATIONS.json](ESCALATIONS.json) | 4 questions, each marked resolved-by-E1 (with residual unresolved parts) and linked to ../escalations/ESCALATION_RULINGS.json |
 | [counts.mjs](counts.mjs) | Read-only impact measurement, drift-guarded |
 
 ## Limits
@@ -56,5 +56,7 @@ Commands and outputs:
 - `node docs/knowledge/research/vietnamese-editorial-adjudication-v1/a9-fortune/counts.mjs` (about 48 s, exit 0). Printed: year boundary 1,486 of 73,414 days, 35,664 of 35,664 tested charts changed; leap 74 months, 2,170 days, 27,216 / 24,864 / 1,776 of 52,080 changed; hour 23, 146,826 of 146,826 changed by each alternative; age 6,924 of 73,049 dates differ (9.48%). These numbers are copied into DECISIONS.json.
 - T1 keyword searches over the text layer (term lists only, results recorded as line numbers): no hit for âm lịch, dương lịch, Tết, Lập Xuân, tuổi mụ, tháng nhuận. "nhuận" hits at lines 2700, 3432, 4274 are the unrelated word for fresh skin. Hour table at p.6 lines 170-177; Đại hạn p.20-21 lines 610-631; lưu niên tiểu hạn p.22 lines 666-684; lưu nguyệt hạn p.23 lines 703-719; Đẩu Quân p.16 lines 518-521.
 - Throwaway scripts lived in the session scratchpad only; `counts.mjs` is the committed, drift-guarded measurement.
+
+Revision: bounded review fixes applied (V2-02, V2-04, V4-10, E1 rulings cited); DECISIONS.json, ESCALATIONS.json and FORTUNE_CONVENTIONS.md changed, counts.mjs unchanged (LF sha256 above) and re-run exit 0. Added input: docs/knowledge/research/vietnamese-editorial-adjudication-v1/escalations/ESCALATION_RULINGS.json (LF sha256 fb77d4f875cffd82e94e699bba5a52027277e49c23734ea2c8ab4ad0ada499fb).
 
 Model id (self-reported, quoted from the system prompt): "The exact model ID is claude-sonnet-5-5" (named "Sonnet 5.5").

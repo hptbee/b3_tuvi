@@ -4,13 +4,13 @@
 
 ## 1. Safe now / blocked
 
-| Item | Status | What a Vietnamese product may do now | Record |
+| Item | Status (LOW-RISK WORKING PRACTICE: not cleared; release gates unchanged) | What may be done now | Record |
 | --- | --- | --- | --- |
-| Cite T1, V1, H1 by source id, edition id, locator, sha256 of LF content, length | SAFE NOW | Use in new files, docs and API metadata | A12-REC-01..03 |
-| Variants of at most 4 characters between witnesses | SAFE NOW | State the variant, not the sentence | A12-REC-01 |
-| Vietnamese explanation written independently from the underlying claim and the project's structured data | SAFE NOW (lower risk, not zero; apply the close-paraphrase test) | Product copy, tooltips, chart text | A12-REC-04 |
-| RP-01 as a working rule (no new T1/V1/H1 text) | SAFE NOW (owner confirmation pending) | Apply to every new file | RP-01 |
-| iztro as software under MIT, notice kept | SAFE NOW | Keep the MIT notice; do not use its transcription page | A12-REC-07 |
+| Cite T1, V1, H1 by source id, edition id, locator, sha256 of LF content, length | LOW-RISK WORKING PRACTICE | Use in new research and reviewer-facing files; not a clearance, publicRelease unchanged | A12-REC-12 |
+| Variants of at most 4 characters between witnesses | LOW-RISK WORKING PRACTICE | State the variant, not the sentence | A12-REC-12 |
+| Vietnamese explanation written independently from the underlying claim and structured data | PREPARE-ONLY (needs a second reviewer; the line to close paraphrase is a legal question) | Draft internally; not placed in product, API or chart output | A12-REC-04 |
+| RP-01 as a working rule (no new T1/V1/H1 text) | LOW-RISK WORKING PRACTICE (owner confirmation pending) | Apply to every new file | RP-01 |
+| iztro as software under MIT, notice kept | LOW-RISK WORKING PRACTICE (not cleared) | Keep the MIT notice; do not use its transcription page | A12-REC-07 |
 | Wikisource / NAJ attribution notice files (new files only) | SAFE TO PREPARE in a separate PR | Draft notices; do not edit excerpts or frozen files | A12-REC-05, 06 |
 | Internal locator+hash migration plan for the 80 P1 rows | SAFE TO PREPARE (internal, opt-in) | Plan only; no frozen file edited | RP-14 |
 | Close paraphrase of V1 or H1 sentences | BLOCKED | Treat as a copy | A12-REC-04 |
@@ -69,4 +69,4 @@ A hash match, locator match or owner-authenticated working text shows what a wit
 
 ## 9. Dispositions (17)
 
-All 17 are `humanGateUnchanged: true`. RP-08 is `VN_EDITORIAL_CHOICE`; the other 16 are `RIGHTS_OR_POLICY_BLOCKER`. State tallies are in DECISIONS.json. Counts cited here (1,982 occurrences; T1 988, V1 849, H1 145; 642 without attribution in place; 80 P1; 140 engineering-blocked; 8 over 150 code points) are recomputed by [counts.mjs](counts.mjs) from `REMEDIATION_MATRIX.json`; figures taken from the R1 packet (795, 880, 723, 308, 35 files) are inherited, not recomputed.
+All 17 are `humanGateUnchanged: true` and all 17 are `RIGHTS_OR_POLICY_BLOCKER` (RP-08 also carries AI_RECOMMENDED_FOR_VN_PROFILE for the rewrite method). State tallies are in DECISIONS.json. Counts cited here (1,982 occurrences; T1 988, V1 849, H1 145; 642 without attribution in place; 80 P1; 140 engineering-blocked; 8 over 150 code points) are recomputed by [counts.mjs](counts.mjs) from `REMEDIATION_MATRIX.json`; figures taken from the R1 packet (795, 880, 723, 308, 35 files) are inherited, not recomputed.

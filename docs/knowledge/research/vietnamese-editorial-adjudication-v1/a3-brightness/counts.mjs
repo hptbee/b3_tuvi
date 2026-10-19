@@ -123,7 +123,7 @@ const L = (k, n) => lines(P[k])[n - 1];
 ok(L('G', 103).includes('閑宮') && L('G', 103).includes('陷地'), 'G:103');
 ok((L('G', 104).match(/巳亥/g) || []).length >= 2, 'G:104 巳亥 twice');
 ok(L('K', 30).includes('閑宮'), 'K:30');
-ok(L('D', 17).includes('無陷') && L('D', 182).includes('無失陷') && L('E', 97).includes('無'), 'D:17, D:182, E:97');
+ok(L('D', 17).includes('無陷') && L('D', 182).includes('無失陷') && L('E', 97).includes('（無）（陷）'), 'D:17, D:182, E:97 (separate brackets)');
 ok(L('E', 100).includes('陷地') && L('E', 100).includes('化忌'), 'E:100');
 ok(L('I', 175).includes('閑宮') && L('I', 175).includes('卯酉'), 'I:175');
 ok(L('D', 71).includes('(陷)申巳亥') && L('E', 116).includes('（陷）寅申'), 'D:71 天梁, E:116 破軍 陷 sets');
@@ -157,6 +157,9 @@ for (const r of D.records) {
   ok(r.states.length > 0 && r.states.every((s) => STATES.includes(s)), `${r.id}: states`);
   ok(['HIGH', 'MEDIUM', 'LOW'].includes(r.confidence?.level) && !/%|\b0?\.\d+\b/.test(r.confidence.prose), `${r.id}: confidence`);
   ok(r.selected !== null || r.states.some((s) => ['INSUFFICIENT_EVIDENCE', 'UNRESOLVED_CONFLICT'].includes(s)), `${r.id}: null selection without INSUFFICIENT_EVIDENCE/UNRESOLVED_CONFLICT`);
+  if (r.selected !== null && r.states.some((s) => ['INSUFFICIENT_EVIDENCE', 'UNRESOLVED_CONFLICT'].includes(s))) {
+    ok(r.statesScope && r.states.every((s) => ['HISTORICAL_READING', 'VN_PRODUCT_CONVENTION'].includes(r.statesScope[s])) && Object.keys(r.statesScope).length === r.states.length, `${r.id}: statesScope required (V4-10)`);
+  }
 }
 const BA = JSON.parse(R(P.BA));
 const mine = BA.rows.filter((r) => r.assignedTo === 'A3').map((r) => r.id).sort();

@@ -1,6 +1,6 @@
 {
   "schema": "a5-terms/1",
-  "countMethod": "Literal NFC substring occurrences, LF-normalised, over backend/src and frontend/src files with ext js/jsx/mjs/json/css, tests included; caveat: short forms (e.g. \"Mệnh\",\"Bình\",\"hạn\",\"Cát\") also occur as substrings of other words so totals are upper bounds; firstLine is the first matching line in that file.",
+  "countMethod": "Literal NFC substring occurrences, LF-normalised, over the term-bearing files listed in inputs.files (js/jsx/mjs/json/css, tests included); short forms (e.g. \"Mệnh\",\"Bình\",\"hạn\",\"Cát\") also occur inside other words so totals are upper bounds; firstLine is the first matching line in that file. counts.mjs is read-only and never writes.",
   "chineseTermsAreMetadataOnly": true,
   "concepts": [
     {
@@ -539,9 +539,23 @@
               }
             ]
           }
+        },
+        {
+          "term": "Giao Hữu",
+          "usage": {
+            "total": 0,
+            "files": []
+          },
+          "labelledAlias": true
         }
       ],
-      "sourceSpecificChinese": "奴僕宮 (also 交友宮 in some editions; not assumed equal)"
+      "sourceSpecificChinese": "奴僕宮 (奴仆 in some witnesses). 交友/Giao Hữu is a modern relabel unattested in repo witnesses (E-A5-03); labelled alias only.",
+      "labelledAliases": [
+        {
+          "term": "Giao Hữu",
+          "label": "modern name, unattested in repo witnesses"
+        }
+      ]
     },
     {
       "id": "palace.thien_di",
@@ -733,9 +747,23 @@
               }
             ]
           }
+        },
+        {
+          "term": "Tử Nữ",
+          "usage": {
+            "total": 0,
+            "files": []
+          },
+          "labelledAlias": true
         }
       ],
-      "sourceSpecificChinese": "子女宮 (some editions)"
+      "sourceSpecificChinese": "子女宮 = 子息宮 (= 男女) per E-A5-03; \"Con cái\" is a plain-Vietnamese gloss, not a palace name",
+      "labelledAliases": [
+        {
+          "term": "Tử Nữ",
+          "label": "alias of the same palace"
+        }
+      ]
     },
     {
       "id": "palace.phu_the",
@@ -2269,7 +2297,7 @@
           }
         }
       ],
-      "sourceSpecificChinese": "小限"
+      "sourceSpecificChinese": "小限 (distinct from 流年; never aliased, E-A5-02). T1 compound \"lưu niên tiểu hạn\" is glossed as Tiểu hạn."
     },
     {
       "id": "period.luu_nien",
@@ -2294,7 +2322,7 @@
           }
         }
       ],
-      "sourceSpecificChinese": "流年 (not assumed equal to Tiểu hạn)"
+      "sourceSpecificChinese": "流年 / Thái Tuế viewing-year pointer; distinct from 小限, never aliased (E-A5-02, ruled by E1)"
     },
     {
       "id": "period.van_han",
@@ -2565,8 +2593,271 @@
     }
   ],
   "inputs": {
-    "fileCount": 162,
-    "combinedSha256": "dcc2c852849945f885687361017741b70b23bc55416bd0c9d63451603a26b927",
-    "hashRecipe": "sha256 over lines \"<repo path>:<sha256 of LF content>\\n\" for sorted backend/src + frontend/src files with ext js/jsx/mjs/json/css"
+    "scope": "term-bearing files only: every backend/src or frontend/src file (js/jsx/mjs/json/css) containing at least one recorded term at stamp time",
+    "fileCount": 64,
+    "files": [
+      {
+        "path": "backend/src/data/NAP_AM_MAP.json",
+        "sha256": "7b51e01db0da1d03e1c3050de3c3c82054669ddfc5d6b98eeec1ad71cae3f44a"
+      },
+      {
+        "path": "backend/src/data/bsArray.json",
+        "sha256": "e6b34abbb232f315400d1cd3bfb8873b25c3dc6e4b2725279d0e202915ebcfd6"
+      },
+      {
+        "path": "backend/src/data/combinations.json",
+        "sha256": "b4851dbd49ad7f51512277fa0580e2d3ccd58c32c92604a79d3489278477a96f"
+      },
+      {
+        "path": "backend/src/data/formulaV1.mjs",
+        "sha256": "615fe1b579a113eac74b084eccb8e78088fd3acd2a818c59ebf6965b23d8af90"
+      },
+      {
+        "path": "backend/src/data/meanings/legacy-palaces.v1.json",
+        "sha256": "3044458073b06405fd7a08c8286c59a6a57ddce9ae35a9724338bc865379c981"
+      },
+      {
+        "path": "backend/src/data/meanings/legacy-stars.v1.json",
+        "sha256": "2cdcd9f61d4bcfa9b3ac53bd817fa37f7e5a50796f181409a38c3f2798a651be"
+      },
+      {
+        "path": "backend/src/data/placementReference.json",
+        "sha256": "b2f60cd2fd25fc42114e12650cdbffb8a428c21f1dc6b4f18685244e0f0c0576"
+      },
+      {
+        "path": "backend/src/data/rulesV2.json",
+        "sha256": "d0fba077e3c00e1f7e114184a3de022985b0e460c31deab1ae351690905a4858"
+      },
+      {
+        "path": "backend/src/data/starStatus.json",
+        "sha256": "2e354de35dd18d3157ba197b0f2339bcc094247987ad3a0bef043f1276b8be3f"
+      },
+      {
+        "path": "backend/src/data/tsArray.json",
+        "sha256": "5c9e18c4d0a775bad68ada00bb89cedc563b7388f34306e91494660aee840d26"
+      },
+      {
+        "path": "backend/src/data/tuHoaMap.json",
+        "sha256": "9701e02c33471ecccdc60b070e6a419b172e9e86928151230fe92979fcbc7494"
+      },
+      {
+        "path": "backend/src/engine/combinationMatch.js",
+        "sha256": "d524b699254af55ed72bc68c8b7f827bc4d4f8d8ea8a27252fc86f285208b758"
+      },
+      {
+        "path": "backend/src/engine/conditionEval.js",
+        "sha256": "bc353176087ab66dd9fa8f1367e17fc4e1d910b71faa2352956331367b7255f4"
+      },
+      {
+        "path": "backend/src/engine/constants.js",
+        "sha256": "849e69d15a2709e7350f09b673fe558774db9eb3d02116a1b5c23a0d38da18ef"
+      },
+      {
+        "path": "backend/src/engine/evidenceV3.js",
+        "sha256": "cf487b664105b3049995676f45ea66dbcda1394d7eff69b6d57ef422dfc47941"
+      },
+      {
+        "path": "backend/src/engine/hourBranch.js",
+        "sha256": "c9e4c30c2939c64bdab3a98d378200f2be8ecbf801bb33446a74fc262827d625"
+      },
+      {
+        "path": "backend/src/engine/lunar.js",
+        "sha256": "b0eebeaed01abdf0e3808c36c17195bffa9794372af14a186b9a934c94a0d4dc"
+      },
+      {
+        "path": "backend/src/engine/normalizeChart.js",
+        "sha256": "464bda45bc775357fcc13456a612603735767635c49abae847358f3107232a3b"
+      },
+      {
+        "path": "backend/src/engine/palaceCatalog.js",
+        "sha256": "bb2bb5adf28c94489331cc66efa5fcb3e9bcb0d4f0578021dc544672149c28f9"
+      },
+      {
+        "path": "backend/src/engine/palaceRelation.js",
+        "sha256": "91ed9232b41866b74abbddb470e7bbfed48e9e5c509f5e3a7daaf229a5fe88d5"
+      },
+      {
+        "path": "backend/src/engine/ruleEngine.js",
+        "sha256": "231aa3318d7a99061fc9b465af110a38ef4286c892cbfc29fbc9f6b8dc032dba"
+      },
+      {
+        "path": "backend/src/engine/schoolProfile.js",
+        "sha256": "a828a2a63abd5ffb9b17fb84b07e5a339510205a4be41eab44fa763f76be6890"
+      },
+      {
+        "path": "backend/src/engine/starCatalog.js",
+        "sha256": "5fc308599204b76e6a801a8ecbef1967b297f14514fde8d67c03be4f17188317"
+      },
+      {
+        "path": "backend/src/engine/starNames.js",
+        "sha256": "e2e57372c9df9e4c5bce9c6082260421901bb8d9cbb09341d08e1a37b9586417"
+      },
+      {
+        "path": "backend/src/engine/tuviRules.mjs",
+        "sha256": "99db0ae45384beb905aa6ecae6c4d1f653ad13d1c31edecbe6227a027e7d1ec1"
+      },
+      {
+        "path": "backend/src/interpretation/analyze.js",
+        "sha256": "82ee058ef64c95bd02051c55a42b65636193b216d7d7649c86043a3656d2c3dc"
+      },
+      {
+        "path": "backend/src/interpretation/tuPhuSlice.js",
+        "sha256": "044e681a37dddf3b40d821fcfc99076e3c84356668837606833d330399de5347"
+      },
+      {
+        "path": "backend/src/knowledge/combinationBatch.js",
+        "sha256": "918ce2675fee96bd6b9fcb6d5deaef2614c9303c4f1709a96cce7e5e724281ef"
+      },
+      {
+        "path": "backend/src/knowledge/extractionBaseline.js",
+        "sha256": "f0e7d52737f1fdb17fb3f0b81a3a480785f5cc0b2ae3558ff04950e0d8c9594d"
+      },
+      {
+        "path": "backend/src/knowledge/modernMajorBinding.js",
+        "sha256": "94b74229f026114dc7d955c2c276422f9a65064992d48a7777520b72d0fcf07f"
+      },
+      {
+        "path": "backend/src/knowledge/modernMajorMutagenBinding.js",
+        "sha256": "b569002cc84306793b8bf667f2a526232596e415041059d51428f9cb69e9e044"
+      },
+      {
+        "path": "backend/src/knowledge/modernMinorBinding.js",
+        "sha256": "e3509065270dfd2f17e3c37e9929109a3862cdf87050a7616459e344a806d58d"
+      },
+      {
+        "path": "backend/src/knowledge/projection/wave3Supporting.js",
+        "sha256": "b3d8b6e3d6287249c5b7f9a64a29a49e994ae3fa5421cef97df9284f10fb47b0"
+      },
+      {
+        "path": "backend/src/knowledge/sprint9cBaseline.js",
+        "sha256": "9c3ae11256b397194b1756c2507777e3c3e1db511e6da9ad5184d0e7104b417b"
+      },
+      {
+        "path": "backend/src/numerology/data/catalog.vi.json",
+        "sha256": "bf4324e8cd798fd876259f9514bd6d54c5731cb3444b9fa2aec973b33605e2e3"
+      },
+      {
+        "path": "backend/src/numerology/data/stageCopy.vi.json",
+        "sha256": "cf2797d4fd914372b4e0d507b04ca2d302e89dcfbcbd706b8f1f6346dd827056"
+      },
+      {
+        "path": "backend/src/routes/chartRoutes.js",
+        "sha256": "02165f819007213fb4cbc38b42aab4cdaff5a71908e1e31a2b34a6f9c6affb63"
+      },
+      {
+        "path": "backend/src/routes/combinationRoutes.js",
+        "sha256": "797fdf1bd2c7bb51f8ba8001b47b0fc356d823c4ac157e5a9c96fc21f6d260a9"
+      },
+      {
+        "path": "backend/src/routes/meaningRoutes.js",
+        "sha256": "2d3a4df615bc42ea36a1a0c777cbe5db6746d1e73b339427a2879727768118cd"
+      },
+      {
+        "path": "backend/src/scripts/buildCombinationsCatalog.mjs",
+        "sha256": "0c548b66fefb522c6a66d73c9184ba8eb2b14ff4c4f4857088b68339acdf8688"
+      },
+      {
+        "path": "backend/src/scripts/seedCombinations.js",
+        "sha256": "ab782ca70aa08fd8ee42d817982a4510c7794e1246104d1f67455fb30f9b1ab3"
+      },
+      {
+        "path": "backend/src/time/thienDuc.js",
+        "sha256": "52f2f896a4af98bc8e751f46832e9edbcfb587cd5bf65de499ba0fa54310446c"
+      },
+      {
+        "path": "frontend/src/App.flow.test.jsx",
+        "sha256": "431bec2189bdfb3a02cee5a89e43fa529a344c994a4479ef172b8dd19aa78794"
+      },
+      {
+        "path": "frontend/src/App.jsx",
+        "sha256": "ec363afbf86a9a83d25115471f69ba64e842ed4ecc46f664589b46b53fbce594"
+      },
+      {
+        "path": "frontend/src/components/CachCucPanel.css",
+        "sha256": "538d3dd2c1030f877df65452d4e540fe3da776240d63485413580b8713dc6b2e"
+      },
+      {
+        "path": "frontend/src/components/CachCucPanel.jsx",
+        "sha256": "bdfc9ace6a2b1d8a7ce109132595ef5ece05e21aff3389835477805e77d11d10"
+      },
+      {
+        "path": "frontend/src/components/CachCucPanel.test.jsx",
+        "sha256": "ec8b6047b16335a277fedd77bb48d702f650935f35f97aa6e13d6faf9a8f28be"
+      },
+      {
+        "path": "frontend/src/components/CenterInfo.jsx",
+        "sha256": "2a18c61298fbd1eb9ff3c9ba368d877209ed55401c3d3a8a61f4eced0ff27760"
+      },
+      {
+        "path": "frontend/src/components/CenterInfo.test.jsx",
+        "sha256": "f24f914018d44b863e02de3f6c8b79c16debf0e94d5b4aa82558dd3fdfb026d7"
+      },
+      {
+        "path": "frontend/src/components/ChartScroll.test.jsx",
+        "sha256": "f2bd622d697de141a7028f531f855795388b26f3273a9fab1bcdf339384ec55c"
+      },
+      {
+        "path": "frontend/src/components/PalaceBox.jsx",
+        "sha256": "36102dfa128f292d89039c5af49fa6b506c84acb9bb6c7288fb73961096039eb"
+      },
+      {
+        "path": "frontend/src/components/PalaceBox.test.jsx",
+        "sha256": "e43001647fadaa8ae1cd98f7cd8340313b8d6b9ce6e7be355fdd21f7c9597d1a"
+      },
+      {
+        "path": "frontend/src/components/StructuredAnalysis.css",
+        "sha256": "034e0ba4237ddd58addf2b9d00f508100bcc49d23ff714f362b93aeebf20131a"
+      },
+      {
+        "path": "frontend/src/components/StructuredAnalysis.jsx",
+        "sha256": "04ed494a17e57d7e258ae2915705d399951175696526e595cb7fbc4e6fcd967a"
+      },
+      {
+        "path": "frontend/src/components/StructuredAnalysis.test.jsx",
+        "sha256": "360e21d12088e3098bb90226c8d7b06dd6f92b1b649c5f3a9eac3b04adf8210e"
+      },
+      {
+        "path": "frontend/src/components/TuViChart.jsx",
+        "sha256": "0b1594ceaae8d364d748a953e4d2a05e16c26445caa1202d4f53556b4fe23036"
+      },
+      {
+        "path": "frontend/src/components/TuViChart.test.jsx",
+        "sha256": "27579a2ea07c22120c3e0f9606f1668a17908126d5fe634caf17d8f78d852972"
+      },
+      {
+        "path": "frontend/src/components/structuredAnalysisContract.js",
+        "sha256": "29d0de13039e2da34a762deba3a5c956c0ca5eb866bb197e3625c2e922951e44"
+      },
+      {
+        "path": "frontend/src/engine/constants.js",
+        "sha256": "849e69d15a2709e7350f09b673fe558774db9eb3d02116a1b5c23a0d38da18ef"
+      },
+      {
+        "path": "frontend/src/numerology/MetricMeaning.jsx",
+        "sha256": "77211ee045d7e55d24019c97e80898d2d5669bba7383a870b8fa7fa1f51069fe"
+      },
+      {
+        "path": "frontend/src/numerology/NumerologyPage.jsx",
+        "sha256": "dea1bb2ee826b62a7b45bd0896854b6a7dc225366e9e0328747e74901df27f9b"
+      },
+      {
+        "path": "frontend/src/numerology/NumerologyPage.test.jsx",
+        "sha256": "6b1054413e1fcb5cd39b92da8a542fe03aa78725aa48b4f0b6aadb20e0de3ccb"
+      },
+      {
+        "path": "frontend/src/pages/Pages.jsx",
+        "sha256": "9c6bbf40f013e5396293404da90eb83d4867da3f39c86f61ede1b17c028d9d25"
+      },
+      {
+        "path": "frontend/src/pages/Pages.test.jsx",
+        "sha256": "17974e5a9b02ea0d6744a1a1bae4672b13d22bd903b75f7c28b13f3fc4f17780"
+      }
+    ],
+    "limit": "A new file that starts to contain a recorded term is not detected by the guard; unrelated files are ignored by design.",
+    "recountedNote": "Counts re-measured on the current tree with the exclusions above; earlier totals included Lead-added editorial files.",
+    "exclusions": [
+      "backend/src/knowledge/editorial/** (Lead-added internal research-support code, not product terminology)",
+      "backend/test/** (outside scanned dirs; includes any vnEditorialRecommendation test)"
+    ]
   }
 }

@@ -20,15 +20,15 @@ Maps the engineering consequences of the A1-A7 decisions on: the Sprint 3B condi
 | [DECISIONS.json](DECISIONS.json) | `rankedUnlocks` and 13 records with the CONTRACT fields; `dispositions` empty |
 | [RUNTIME_IMPACT_MATRIX.json](RUNTIME_IMPACT_MATRIX.json) | 20 decisions × 7 engine components; the 63-row formula table with categories; measured numbers; ESC-A6-01 data; school-key data; 111 per-clause expressibility tags |
 | [SAFE_IMPLEMENTATION_CANDIDATES.json](SAFE_IMPLEMENTATION_CANDIDATES.json) | 6 behaviour-neutral candidates, each with exact files and why neutral; 5 items marked not safe now |
-| [ESCALATIONS.json](ESCALATIONS.json) | ESC-A8-01 to ESC-A8-04 |
+| [ESCALATIONS.json](ESCALATIONS.json) | ESC-A8-01 to ESC-A8-04 with the V1-V3 rulings (V1: 01, V2: 02, V3: 03 and 04), cited from `../escalations/ESCALATION_RULINGS.json` |
 | [counts.mjs](counts.mjs) | Read-only self-check (below) |
 
 ## Headline results
 
 - **Unlocks.** 43 of 111 clauses in the 26 candidate specs are already expressible; the engine is not their bottleneck. The largest engine unlock (zone operators) is not gated by any of A1-A7. Of the decisions, only A3-R7/C-STRICT (6 to 7 clauses) and A7 TXV-03 (2 to 5, blocked by ESC-A8-02) unlock anything. The rest protect current behaviour (measured 0).
 - **Recommended decisions change no chart and no formula output.** Alternative Tứ Hóa tables change formula output on 0.64% (T1), 1.73% (Qing) and 2.45% (Ming) of the measurement grid (rows 16, 18, 24, 37 grade, 43). A2 left this unmeasured.
-- **ESC-A6-01.** The combo_15 grade rule is not a transcription of 卷一 L663 (location, Khoa, Ngọ branch, Quyền and the sát clause all differ). Under bracketed readings its verdict differs on 126 to 2,844 of 3,600 formation charts. `gradeStatus` is a public DTO field. Nothing is changed; escalated as ESC-A8-01.
-- **Defect found.** `tuan` and `triet` are accepted as star ids by the 3B contract but give wrong answers (ESC-A8-03). It has no production consumer.
+- **ESC-A6-01.** The combo_15 grade rule is not a transcription of 卷一 L663. From committed evidence only the zone (Menh palace only versus tam phương) and the missing Khoa operand are firm; the Ngọ branch comes from L661; per V1's ruling the stored L663 has no 權, 祿存 or sát clause. Under bracketed readings its verdict differs on 126 to 2,844 of 3,600 formation charts. `gradeStatus` is a public DTO field. Nothing is changed. V1 ruled it a B3 engineering predicate with an uncaptured 108s source (ESC-A8-01); which reading the product follows stays UNRESOLVED_CONFLICT (owner); SEPARATE_PR_REQUIRED.
+- **Defect found.** `tuan` and `triet` are accepted as star ids by the 3B contract but give wrong answers (ESC-A8-03). V3 ruled it a real defect for a separate small PR rejecting marker-category ids in contract.js; not in this PR.
 - **School keys.** Only `vanTinhNham` and `chuMenhBy` affect any chart; none of the 9 keys changes any formula output.
 
 ## Measurement method
@@ -95,5 +95,7 @@ Backend files read (LF sha256) are recorded in `counts.mjs` `OBSERVED`, for exam
 - `node school.mjs`: 86,400 charts; `vanTinhNham` 8,640 box changes; `chuMenhBy` 73,200 label changes; formula output 0 for all keys.
 - `node probe3b.mjs`, `probe3f.mjs`: marker-id hazard, unresolved-inside-OR, association absent.
 - `node counts.mjs` and `DYN=1 node counts.mjs`: all strict checks passed, 0 warnings. With `A8_BACKEND_ROOT` pointing at an empty directory: WARN and exit 0.
+
+**Review fixes (V4-01, V1-07, V4-07, V4-10).** Escalations carry the V1-V3 rulings as relayed by the Lead; the rulings file did not yet list the A8 items when this was edited, so re-check the citation. The L663 headline now states firm points only. Records 07-11 state a basis for HIGH. Records with a non-null `selected` and an unresolved state carry `statesScope`.
 
 **Process note.** The worker rule against git commands was followed: no git command, including read-only ones, was run.

@@ -1,31 +1,32 @@
-# Escalation rulings (E1)
+# Escalation rulings (E1, revision r2)
 
 Machine-readable twin: [ESCALATION_RULINGS.json](ESCALATION_RULINGS.json). Locators, hashes and the scope of each state are listed there.
 
 These rulings describe AI research only. Nothing here is human or expert verification. Every human gate is unchanged. The engine is not changed. T1 is cited by text-layer line number only, and Chinese is cited only as short terms.
 
+Revision r2 applies the Lead's bounded review fixes: V1-01/V2-01, V2-02, V1-10, V2-04, V2-05/V1-05, V1-06 and V4-01.
+
 | Id | Worker | Ruling (short) | States | Confidence | Agrees |
 | --- | --- | --- | --- | --- | --- |
-| ESC-A1-01 | A1 | The 全書 keys 命主 by the Mệnh palace (menhChi). yearChi is a Vietnamese practice with no located book support. Keep the default; which keying the Vietnamese profile should use stays open. | TEXTUALLY_SUPPORTED (menhChi, Ming AI), MULTIPLE_VALID_PROFILES, UNRESOLVED_CONFLICT, REQUIRES_POLICY_CHANGE | MEDIUM | PARTIAL |
+| ESC-A1-01 | A1 | The 全書 keys 命主 by the Mệnh palace (menhChi): stored Qing WS2 rev1963110 L185-189 (non-AI, 7-entry table plus a worked example) and Ming (AI). yearChi is the engine convention, web-attested as one of two theories. Keep the default; which keying the Vietnamese profile should use stays open. | TEXTUALLY_SUPPORTED (menhChi as the 全書 reading), MULTIPLE_VALID_PROFILES, UNRESOLVED_CONFLICT, REQUIRES_POLICY_CHANGE | MEDIUM | PARTIAL |
 | ESC-A1-02 | A1 | Research-only. Hỏa/Linh would change default-placed stars, lưu Thái Tuế would not, but the differences come from one unverified secondary article. | INSUFFICIENT_EVIDENCE, MULTIPLE_VALID_PROFILES | HIGH | YES |
-| ESC-A1-03 | A1 | Thương/Sứ: keep the fixed default (T1, Ming and Qing agree). Khôi Việt Canh and Lưu Hà (Đinh/Canh/Tân): T1 contradicts the engine. Keep both values as profiles and change nothing. | TEXTUALLY_SUPPORTED + AI_RECOMMENDED (a); UNRESOLVED_CONFLICT + MULTIPLE_VALID (b, c); REQUIRES_POLICY_CHANGE | MEDIUM | PARTIAL |
+| ESC-A1-03 | A1 | Thương/Sứ: keep the fixed default. Khôi Việt for Canh: engine Sửu/Mùi = the 全書 reading, and T1 Ngọ/Dần is the outlier, kept as a named profile. Lưu Hà (Đinh/Canh/Tân): T1 and the engine genuinely conflict. No change. | TEXTUALLY_SUPPORTED (a; b as the 全書 reading), AI_RECOMMENDED (a), MULTIPLE_VALID (b, c), UNRESOLVED_CONFLICT (c), REQUIRES_POLICY_CHANGE | MEDIUM | PARTIAL |
 | ESC-A1-04 | A1 | Confirmed: 7 of 9 keys are inert, and no production caller passes any profile. Correct the docs and registry; wiring a key is a policy matter. | ENGINEERING_SAFE_TO_PREPARE, REQUIRES_POLICY_CHANGE | HIGH | YES |
 | E-A4-01 | A4 | Scope of 入廟 over the trait: unresolved, with a LOW lean to wide scope. TD-08 stays SOURCE_SUPPORTED under R3. Treat W2:164 as conditioned only if HW31-C-02 is adopted. | UNRESOLVED_CONFLICT | LOW | YES |
-| E-A9-01 | A9 | Vietnamese default: 23:00-00:59 is Tý, civil date, day changes at 00:00. Two 全書 copies attribute 23:xx to the previous night (which agrees on the date) under the label 亥 (which conflicts on the branch). | AI_RECOMMENDED_FOR_VN_PROFILE, TEXTUALLY_SUPPORTED, MULTIPLE_VALID_PROFILES, UNRESOLVED_CONFLICT | MEDIUM | YES |
+| E-A9-01 | A9 | The witnesses support separate readings: T1 gives the branch (Tý), and the 全書 gives the date (23:xx belongs to the previous night, labelled 亥). The engine's pair (Tý + civil date) is a convention combining the two; no witness states it. Keep it as the default for continuity. B and C are named profiles. | TEXTUALLY_SUPPORTED (separate readings only), MULTIPLE_VALID_PROFILES, UNRESOLVED_CONFLICT | LOW | PARTIAL |
 | E-A9-02 | A9 | The day-15 split is a provisional engineering convention, not a sourced Vietnamese rule. It differs from the only located rule (iztro) on day 15. | AI_SELECTED_PROVISIONAL, MULTIPLE_VALID_PROFILES, INSUFFICIENT_EVIDENCE, UNRESOLVED_CONFLICT, REQUIRES_POLICY_CHANGE | LOW | YES |
 | E-A9-03 | A9 | Tết for the natal year: lunar-month coherence plus custom, no witness. 立春 is a named alternative. Tết is provisional for any viewing year. | AI_RECOMMENDED_FOR_VN_PROFILE, MULTIPLE_VALID_PROFILES, AI_SELECTED_PROVISIONAL, INSUFFICIENT_EVIDENCE | MEDIUM | YES |
-| E-A9-04 | A9 | Split by layer. The derived tuổi mụ helper and a positional viewing-year pointer may be prepared internal-only and opt-in. The monthly layer stays blocked. Interpretation needs policy. | ENGINEERING_SAFE_TO_PREPARE, REQUIRES_POLICY_CHANGE, INSUFFICIENT_EVIDENCE, MULTIPLE_VALID_PROFILES | MEDIUM | PARTIAL |
+| E-A9-04 | A9 | The tuổi mụ helper may be prepared internal-only and opt-in, but it needs view.date or an explicit lunar year. The viewing-year pointer may be prepared only as a NEW profile-scoped capability id. The monthly layer stays blocked. | ENGINEERING_SAFE_TO_PREPARE, REQUIRES_POLICY_CHANGE, INSUFFICIENT_EVIDENCE, MULTIPLE_VALID_PROFILES | MEDIUM | PARTIAL |
 | E-A5-02 | A5 | 小限 and 流年 are distinct in the 全書 family. T1's "lưu niên tiểu hạn" names 小限. Keep separate labels and never alias them. | TEXTUALLY_SUPPORTED, AI_RECOMMENDED_FOR_VN_PROFILE | HIGH | YES |
-| E-A5-03 | A5 | Same palaces. 子女, 子息 and 男女 name one palace in one compilation, and 奴仆 is the classical Nô Bộc. 交友 is unattested in the repo. Keep Nô Bộc / Tử Tức canonical, with aliases labelled. | TEXTUALLY_SUPPORTED, AI_RECOMMENDED_FOR_VN_PROFILE, INSUFFICIENT_EVIDENCE | HIGH | YES |
+| E-A5-03 | A5 | Same palaces. 子女, 子息 and 男女 name one palace, and 奴仆 is the classical Nô Bộc (W2, Qing, T1; Ming gives only the position count). 交友 is unattested. Keep Nô Bộc / Tử Tức canonical. | TEXTUALLY_SUPPORTED, AI_RECOMMENDED_FOR_VN_PROFILE, INSUFFICIENT_EVIDENCE | HIGH | YES |
 
 E-A5-01 was not adjudicated; the Lead routed it back to A5 and A3.
 
 ## Notes per ruling
 
 ### ESC-A1-01 Chủ Mệnh
-- **Historical reading:** The Ming print 安命主 (W1 `w1_juan3_K.txt:89-92`, AI) has the same eight-entry table as `tuviRules.mjs:266`. Its worked example keys the table by the palace where Mệnh is placed. The pinned iztro comment (`bounded-source-context.txt:311-316`) agrees, but it belongs to the same lineage.
-- **Vietnamese convention:** The only support for yearChi is one web page that reports two theories (`TU_VI_SCHOOL_VARIANTS.md:24`). T1 has no Mệnh chủ table in its text layer. The engine comment's "Toàn Tập" names no locatable book.
-- **Disagreement with A1:** A1 records the manual attestation as unknown, but a Ming locator supporting menhChi exists. Docs should present yearChi as a Vietnamese-practice convention that differs from the 全書, not as a classical default.
+- **Historical reading:** The stored Qing wikisource WS2 rev1963110 L185-189 (non-AI; its hash is in the repin register) has the 7-entry 安命主 table, the same lookup as `tuviRules.mjs:266`. Its worked example is keyed by the palace where Mệnh is placed. The Ming print agrees (`w1_juan3_K.txt:89-92`, AI), and so does iztro (`bounded-source-context.txt:311-316`). All of these are one lineage.
+- **Vietnamese convention:** yearChi is the engine convention, web-attested as one of two theories (`TU_VI_SCHOOL_VARIANTS.md:24`). T1 has no table.
 - **Runtime (re-measured):** A switch would relabel chuMenh in 146,400 of 172,800 charts (84.7%) and move 0 stars.
 
 ### ESC-A1-02 Trung Châu
@@ -33,10 +34,14 @@ E-A5-01 was not adjudicated; the Lead routed it back to A5 and A3.
 - No primary dossier exists, so no profile can be specified. The dossier's rights status is UNKNOWN.
 
 ### ESC-A1-03 Open placement variants
-- **(a) Thiên Thương / Thiên Sứ:** T1 §8.21 (L425-427), Ming `w1_juan3_K.txt:64-67` (AI) and Qing `ws2-1963110.txt:37` all place them fixed in Nô Bộc / Tật Ách. The swap has no located witness.
-- **(b) Khôi Việt, stem Canh:** T1 §8.10 (L350-359) puts Canh with Tân at Ngọ/Dần. The engine has Sửu/Mùi, with no located witness for that value. The Ming frame 75 placement verse is untranscribed (`w1_juan3_K.txt:14`).
-- **(c) Lưu Hà:** T1 §8.31 (L503-507) and `tuviRules.mjs:240` differ on exactly Đinh, Canh and Tân. Each assigns the same three branches, permuted.
-- **Disagreement with A1:** The Thương/Sứ default is not unresolved, and T1 is itself the source that conflicts on (b) and (c).
+- **(a) Thiên Thương / Thiên Sứ:** T1 §8.21 (L425-427) and Qing `ws2-1963110.txt:37` place them fixed in Nô Bộc / Tật Ách. Ming `w1_juan3_K.txt:65-66` (AI) gives the inclusive count only; L67 is a transcriber note. The swap has no located witness.
+- **(b) Khôi Việt, stem Canh:** The engine value Sửu/Mùi is the 全書 reading:
+  - Qing `ws2-1963110.txt:9` (甲戊庚 at 牛羊);
+  - Ming frame 75 L, `knowledge-wave-3-1/source-conflicts/w1_frames_75_76R_B.txt:32` (AI);
+  - iztro, per `knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.md:37`.
+
+  T1 §8.10 (L350-359) differs (Ngọ/Dần). Reviewer V1 reports that this value is printed in the 2014 PDF. The repo already records T1 as the outlier (PROFILE_COMPATIBILITY.md:37; CODEX_PROPOSALS.md:21). Keep the engine value as default and T1 as a named profile. **Correction:** the first E1 version inverted this cell.
+- **(c) Lưu Hà:** T1 §8.31 (L503-507) and `tuviRules.mjs:240` differ on exactly Đinh, Canh and Tân. No 全書 table was located. This is the only genuinely unresolved cell.
 
 ### ESC-A1-04 Inert profile keys
 - Readers exist only for vanTinhNham (`tuviRules.mjs:221`) and chuMenhBy (`:268`). Production callers (`chartRoutes.js:31-39`, `analyze.js:17-25`) pass no profile.
@@ -49,10 +54,16 @@ E-A5-01 was not adjudicated; the Lead routed it back to A5 and A3.
 - **Classification:** Under R3 the TD-08 class is unaffected.
 
 ### E-A9-01 23:00-23:59
-- The Qing-family copy `derived-juan3.txt:112` repeats the Ming wording at `w1_juan5a_I.txt:95-96`, so this is not a lone AI misread. The two are one family, not independent witnesses.
-- **What the passage settles:** The date (the previous night) and therefore a day change at midnight. This matches the engine.
-- **What conflicts:** The branch, 亥 against T1's Tý at L171-178.
-- **Alternatives:** B (a 23:00 day roll) has no located witness. It and C (Hợi, same date) stay named non-default profiles.
+- **Witnesses:**
+  - Qing: stored wikisource WS3 rev2268626 L96 (non-AI; hash in the repin register).
+  - `derived-juan3.txt:112` (IZ3): a dependent copy of it, sharing the 午-for-五 slip.
+  - Ming: `w1_juan5a_I.txt:95-96` (AI).
+
+  These assign the first half of the 子 period to the previous night under 亥時. T1 (L171-178) gives 23-1 as Tý and is silent on the date.
+- **The engine's pair has no witness.** It combines T1's branch with the 全書 date: Tý plus the civil date, with the day changing at 00:00. Under it, a 23:30 birth shares a chart with a 00:30 birth on the same civil date (reviewer V2, 1992-05-10).
+- **Default and alternatives:** Keep the engine pair as the default for continuity. It is not an AI recommendation. Two named non-default profiles sit beside it:
+  - B: Tý, with the day rolling at 23:00.
+  - C: 亥, same date.
 
 ### E-A9-02 Leap month
 - No witness states a leap rule: none in T1, none in the Qing excerpts, and no 全書 locus found.
@@ -63,10 +74,14 @@ E-A5-01 was not adjudicated; the Lead routed it back to A5 and A3.
 - The engine (`lunar.js:93-98`) and the upstream default (`source-analysis.md:22`) agree on Tết.
 
 ### E-A9-04 Viewing, monthly and age layers
-- **May be prepared (internal-only, opt-in, separate PR):**
-  - a derived tuổi mụ helper with a named convention, which `timeContext.js:153` must still reject until a policy PR;
-  - a positional 流年 / Thái Tuế pointer, which is distinct from 小限. Thiên Đức / Nguyệt Đức are already mapped this way.
-- **Stays blocked:** the monthly layer. It has three anchors (ws2:59; T1 §8.35; T1 §10.4 with three methods) and no leap rule.
+- **Tuổi mụ helper** (internal-only, opt-in, separate PR):
+  - It must take view.date or an explicit lunar viewing year, never only a civil view.year.
+  - It inherits the Tý / day-rollover dependency of E-A9-01.
+  - `timeContext.js:153` must still reject it until a policy PR.
+- **Viewing-year pointer** (positional only):
+  - It is a NEW, profile-scoped capability id and must not be done by unblocking `luu_nien`.
+  - Lưu Thái Tuế is reported to differ in Trung Châu (`sources.json:143`, secondary).
+- **Stays blocked:** the monthly layer. It has three anchors and no leap rule.
 
 ### E-A5-02 Tiểu hạn vs Lưu niên
 - **Ming:** `w1_juan5a_I.txt:142-146` weighs 大限, 小限 and 太歲 separately; L154 is a separate 流年太歲 section.
@@ -75,5 +90,17 @@ E-A5-01 was not adjudicated; the Lead routed it back to A5 and A3.
 
 ### E-A5-03 Palace names
 - **Children palace:** `derived-juan2.txt:54-55, 600` uses 子女 and 子息; `qa-duong-excerpt.txt:3` uses 男女.
-- **Nô Bộc:** 奴仆 / 奴僕 at `derived-juan2.txt:712`, `ws2-1963110.txt:37` and `w1_juan3_K.txt:66-67`.
+- **Nô Bộc:** 奴仆 at `derived-juan2.txt:712` and `ws2-1963110.txt:37`, and Nô Bộc in T1.
+- **Ming:** Only `w1_juan3_K.txt:65-66` (the position count). L67 is a transcriber note, not Ming text.
 - **Giao Hữu:** 交友 has 0 hits in the committed witnesses.
+
+## A8 escalations — rulings by independent reviewers (recorded by E1, not re-ruled)
+
+E1 did not adjudicate these. The summaries are recorded from the Lead's routing message. `a8-engine/ESCALATIONS.json` was read only to confirm the ids.
+
+| Id | Ruled by | Ruling (recorded) | States | Implementation |
+| --- | --- | --- | --- | --- |
+| ESC-A8-01 | V1 | The combo_15 grade rule is a B3 engineering predicate, and its 108s source was never captured. Product text must never cite 卷一 L663 for it. Which reading the product follows is an owner decision. No runtime change. | UNRESOLVED_CONFLICT | SEPARATE_PR_REQUIRED |
+| ESC-A8-02 | V2 | The TXV-03 link is coherent with KNOWLEDGE_PROJECTION_CONTRACT.md:291 only as: use the frozen tiankong_hour record's recorded runtimeName; add no alias to the runtime dia_khong; an executable binding is a reviewed code change. | AI_RECOMMENDED_FOR_VN_PROFILE (framing) | SEPARATE_PR_REQUIRED |
+| ESC-A8-03 | V3 | A real defect: the marker ids tuan/triet are accepted but the flags are dropped, giving a wrong MATCH/NO_MATCH. Fix it in a separate small internal PR at contract.js by rejecting the marker category. | ENGINEERING_SAFE_TO_PREPARE | SEPARATE_PR_REQUIRED |
+| ESC-A8-04 | V3 | There is no second Hóa view in chart facts. Source-scoped Hóa clauses stay unresolved:tu_hoa. Any future tu_hoa_profile operand needs a policy change. | REQUIRES_POLICY_CHANGE, UNRESOLVED_CONFLICT | NONE |

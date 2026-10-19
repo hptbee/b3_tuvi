@@ -2,7 +2,7 @@
 
 **Not legal advice.** Scope: assess how selected interpretations can be used in a Vietnamese product, and recommend conservative defaults per source (T1, V1, H1, Wikisource, NAJ, iztro) for backlog rows RP-01..RP-14 and R-3..R-5. No legal conclusion, no permission granted, no rights holder contacted, human gate unchanged, no protected text reproduced.
 
-Files: [RIGHTS_INTEGRATION.md](RIGHTS_INTEGRATION.md) (safe-now / blocked table first), [DECISIONS.json](DECISIONS.json) (11 records, 17 dispositions), [ESCALATIONS.json](ESCALATIONS.json) (empty), [counts.mjs](counts.mjs) (read-only recount, prints "A12 counts OK").
+Files: [RIGHTS_INTEGRATION.md](RIGHTS_INTEGRATION.md) (safe-now / blocked table first), [DECISIONS.json](DECISIONS.json) (12 records, 17 dispositions), [ESCALATIONS.json](ESCALATIONS.json) (empty), [counts.mjs](counts.mjs) (read-only recount, prints "A12 counts OK").
 
 ## Limits
 
@@ -26,5 +26,7 @@ Inputs (sha256 of LF content):
 | docs/knowledge/sources.json | 15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671 |
 
 Commands: `node docs/knowledge/research/vietnamese-editorial-adjudication-v1/a12-rights/counts.mjs` from the repo root. Output: T1 988, V1 849, H1 145; 1,982 occurrences; 642 attribution not in place; 80 P1; 8 over 150 code points; 140 engineering-blocked; A12 dispositions match the 17 assigned rows; exit 0 ("A12 counts OK"). No git commands were run.
+
+Scratch generator (not committed; disclosed): scratchpad file `a12gen.py` in the session scratchpad wrote DECISIONS.json and ESCALATIONS.json; LF sha256 7bd841670e68d48a2246b9a235f61b8d6bd7bfd5effc98feb40d1341ed59cebc.
 
 Model id (self-reported, quoted from my system prompt): "You are powered by the model named Sonnet 5.5. The exact model ID is claude-sonnet-5-5."

@@ -122,11 +122,11 @@ How the cases were built:
 | NEG-4 | 1990-08-15, 10 (庚), viewed in 壬子 2032 | natal-only: no 化 from the flowing-year stem | same (runtime decadal layer out of scope) |
 | BND-1 | 1992-05-18, 20 | 天府 = 左輔 = Mệnh 未; palace same, star differs | — |
 | BND-2a/2b | 2022-02-02 / 2023-01-25 | NOT_DETERMINED until TP-03 (Tết vs 立春 give different stems) | — |
-| BND-3 | 2012-06-05 (leap 4/16) | NOT_DETERMINED until TP-04. Day-15 rule: 天府 未, 左輔 申. Leap-as-normal: both 未. | — |
-| BND-4 | 1992-05-10, 23 | NOT_DETERMINED until TP-05. 天府 酉 without day rollover, 辰 with it. | 左輔 未 under both |
+| BND-3 | 2012-06-05, 10 (leap 4/16, 巳) | NOT_DETERMINED until TP-04. Day-15 rule: 天府 未, 左輔 申. Leap-as-normal: both 未. | — |
+| BND-4 | 1992-05-10, 23 | NOT_DETERMINED until TP-05. (A) 子, same date: 天府 酉 (Quan Lộc). (B) 子 with day rollover: 天府 辰 (Huynh Đệ). (C) 亥 of the same date, the 全書-family reading: Mệnh 午, 天府 亥 (Nô Bộc). | 左輔 未 in all three (Phụ Mẫu under C) |
 | BND-5 | 1992-04-02, 12 (day 30) | 天府 酉 = Mệnh | 左輔 巳 |
 
-`sourceDefinesThisBoundary` is NO for every boundary case. The 立春 dates are AI-recalled and must be confirmed by a reviewer.
+`sourceDefinesThisBoundary` is NO for every boundary case except BND-4. For BND-4 it is `FAMILY_TEXT_EXISTS_AI_UNVERIFIED`: 全書-family text puts 23:xx in 亥 of the same date (Ming `w1_juan5a_I.txt:95-96`, AI only; stored WS3 rev 2268626 L96; IZ3 `derived-juan3.txt:112`, a dependent copy). The 立春 dates are AI-recalled and must be confirmed by a reviewer.
 
 The existing researcher proposals P1, N1, B1, B2 and N2 use only two distinct inputs, and none covers TP-03, TP-04, TP-05 or day 30.
 
