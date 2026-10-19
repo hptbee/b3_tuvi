@@ -199,7 +199,7 @@ Tests use the existing Node runner: focused synthetic adapter/security checks an
 
 The defaults don't change. `version: 1` and `version: 2` read the same files and produce the same bytes as before. `version: 3` is still `UNSUPPORTED_SCHEMA`, and so is the flag combined with `version: 1` or given a non-boolean value. A V1 or V2 artifact that carries any supporting field fails validation. Readers older than this extension reject its format identifier.
 
-The CLI (`knowledgeProject.mjs`) has no flag for the extension, so only the API builds it (see [KNOWLEDGE_PROJECTION_V2_PHASE_B.md](KNOWLEDGE_PROJECTION_V2_PHASE_B.md)). `writeProjectionAtomic` refuses to write any format other than N to a file named `research-projection.v<N>.json`, which protects the V1 and V2 artifacts.
+The CLI (`knowledgeProject.mjs`) has no flag for the extension, so only the API builds it (see [KNOWLEDGE_PROJECTION_V2_PHASE_B.md](KNOWLEDGE_PROJECTION_V2_PHASE_B.md)). `writeProjectionAtomic` refuses to write the extension format to any file named `research-projection.v<N>.json`, case-insensitively, which protects the V1 and V2 artifacts. The guard applies to the extension only: V1 and V2 writes behave exactly as before, including a V2 build written to a file named `…v1.json`.
 
 ### Inputs (fixed, frozen, LF-hashed)
 
@@ -238,6 +238,31 @@ These constants are engineering isolation, not research approval. No release-pol
 
 Every source reference is projected as `{ witness, profile, locator, note }`. The recorded `excerpt`, a source quotation, is never copied.
 
+**Quotation withholding.** Carried free-text fields can quote the sources too, so the build withholds those quotations. Every Han run of 4 or more characters in any recorded `excerpt` of the six inputs, plus the Wave 2 Tứ Hóa verse columns, contributes its 4-character windows. Any Han run in a carried free-text field that contains one of those windows is replaced by `[source quotation withheld]`.
+
+The rewritten free-text fields are:
+
+- limitations and legends;
+- identity notes and alias text;
+- placement `rule`, `runtimeMatch`, `witnessScope` and `note`;
+- relation `relation`, `definition`, `sourceSupport` and `note`;
+- `brightnessNote`, `schoolVariation` and `unresolved`;
+- knob `witnessScope` and `consequence`;
+- the brightness polarity rule, finding, method, comparison notes, row notes, omitted-row witnesses and open-question text;
+- Tứ Hóa profile descriptions, flags, the Wave 2 agreement text, and layer text.
+
+These **allow-listed** structured values are carried unchanged:
+
+- `zh`, `vi` and `runtimeName`;
+- knob IDs and `values`;
+- brightness cells and branch sets;
+- major-star names;
+- Tứ Hóa `raw` and stars;
+- stems and slots;
+- locators and Wave 2 locators.
+
+The live test checks the result directly: no Han run of 4+ characters from any frozen excerpt is a substring of the section. Withholding is done at build time. The validator holds no excerpts, so it cannot re-run it; a fresh build can.
+
 The witness→profile pairs must match the packet's own labels:
 
 | Witness | Profile |
@@ -264,6 +289,8 @@ An unknown witness, or a mismatched pair, fails closed.
 | `interpretiveContent` | `unstructured_source_prose_not_projected`: counts and locators only for modifiers, adverse and exclusions; counts only for `majorInteractions` and `hostPalace` |
 
 **Identity rule.** The hour-placed `tiankong_hour` and year-placed `tiankong_year` records stay separate, with their recorded labels. The adapter creates no runtime star ID, alias merge or 天空→地空 mapping, and an extra identity field is rejected.
+
+`starId` must be one of the 31 IDs in `SUPPORTING_STAR_IDS`, the frozen roster; adding or renaming an identity needs a reviewed code change. `zh`, `vi` and `runtimeName` must each be distinct across records, so two records cannot share a label.
 
 **`stars.profileKnobs[]`** (in packet order, unique `knob`)
 
@@ -324,7 +351,31 @@ The other codes:
 | `UNSUPPORTED_SCHEMA` | A changed adapter version |
 | `INVALID_REGISTRY` | A partial or misplaced registry |
 
-`validateProjection` re-runs every section check on read and write. It also checks the input manifest, the three packet rows and the format/section pairing. A forged boundary, permission, identity, profile, order, count, cross-check state or executable field fails validation even after the digest is recomputed.
+`validateProjection` re-runs every section check on read and write. For the extension format only, it also checks:
+
+- closed key sets for the root, `inputs` and `packets`, so a root `runtimeEligible` or `sourceVerified` is rejected;
+- the input manifest against the section inputs;
+- the three packet rows (type, version, entry and category);
+- the format/section pairing.
+
+Each of the following fails validation even after the digest is recomputed:
+
+- a boundary constant other than the fixed value;
+- an empty `limitations` list;
+- a `starId` outside the allow-list, or a duplicate label;
+- a witness/profile or Tứ Hóa profile mapping that differs from the fixed table;
+- non-deterministic order;
+- a count, comparison, `agreeAll`, `differFromRuntime`, differing-cell, pairwise or conflict-total value that differs from recomputation;
+- a `wave2Check` that does not follow from `origin`;
+- non-null `executableConditions`;
+- a projected-prose representation;
+- an unexpected field.
+
+**Not detectable by the validator.** These are detected only by comparing with a fresh build:
+
+- the build-time cross-check results `runtimeWave2Check` and `wave2Comparison` (it has no Wave 2 data);
+- the wording of free-text fields, such as a profile description rewritten to "human verified";
+- an input `sha256` changed consistently in both the section and the manifest.
 
 `contentDigest` remains an unkeyed SHA-256. It detects accidental change, **not** authorship: anyone can recompute it.
 
@@ -332,7 +383,7 @@ The other codes:
 
 Tests:
 
-- `backend/test/knowledgeProjectionV2Supporting.test.mjs`: synthetic fixtures, with 41 source mutations and 38 forged artifacts.
-- `backend/test/knowledgeProjectionV2Supporting.integration.test.mjs`: live frozen-packet fidelity, V1/V2 isolation, the route/SQLite boundary and CLI isolation.
+- `backend/test/knowledgeProjectionV2Supporting.test.mjs`: synthetic fixtures. It covers 45 source mutations and 42 forged section artifacts, plus root, inputs, packets and category forgeries, and the documented undetectable forgeries (shown to differ from a fresh build).
+- `backend/test/knowledgeProjectionV2Supporting.integration.test.mjs`: live frozen-packet fidelity (exact, or exact apart from withheld Han runs), the substring check for quotation leaks, V1/V2 isolation, the route/SQLite boundary and CLI isolation.
 
 None of this verifies the books, authenticates locators or chooses a runtime profile.

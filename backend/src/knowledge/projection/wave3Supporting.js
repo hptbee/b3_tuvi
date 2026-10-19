@@ -1,8 +1,10 @@
-/** Version 1 adapters for the frozen, implicitly versioned Wave 3 supporting packet (projection V3 only).
+/** Version 1 adapters for the frozen, implicitly versioned Wave 3 supporting packet (the
+ * `b3.research-projection/2+supporting/1` extension only).
  * Three explicit packets: supporting-star semantics (+ profile compatibility), brightness provenance
  * (+ Wave 2 brightness matrix cross-check) and Tứ Hóa variants (+ Wave 2 stem table cross-check).
  * Everything here is descriptive research metadata: no runtime table, default profile, identity merge,
- * executable relation or interpretive wording is produced. Source quotations (`excerpt`) are never copied.
+ * executable relation or interpretive wording is produced. Source quotations (`excerpt`) are never copied, and
+ * quoted Han text inside carried free-text fields is withheld at build time (see `quoteRedactor`).
  */
 import { isDeepStrictEqual } from 'node:util';
 import { assertFrozen, lfDigest, ProjectionError } from './researchInputs.js';
@@ -14,7 +16,7 @@ export const SUPPORTING_FILES = Object.freeze({
     brightness: Object.freeze([`${SUPPORTING_ROOT}/BRIGHTNESS_PROVENANCE.json`, `${WAVE2_ROOT}/BRIGHTNESS_SOURCE_MATRIX.json`]),
     tuHoa: Object.freeze([`${SUPPORTING_ROOT}/TU_HOA_VARIANT_MATRIX.json`, `${WAVE2_ROOT}/TU_HOA_STEM_TABLE.json`])
 });
-/** Wave 2 files read only as cross-check references by the V3 adapters. */
+/** Wave 2 files read only as cross-check references by the supporting adapters. */
 export const SUPPORTING_CROSS_CHECK_FILES = Object.freeze([SUPPORTING_FILES.brightness[1], SUPPORTING_FILES.tuHoa[1]]);
 export const SUPPORTING_ADAPTERS = Object.freeze({
     stars: 'b3.wave3-supporting-star-evidence/1',
@@ -53,8 +55,60 @@ const KNOB_VALUES = ['QUANSHU_PER_SCOPE', 'T1', 'IZTRO', 'RUNTIME'];
 const BRIGHTNESS_VERDICT = new Set(['UNSOURCED_CONFLICTING', 'PARTIAL_T1', 'GENERIC_STATEMENT', 'UNSOURCED_PARTIAL']);
 const MAJOR_VERDICT = new Set(['T1_EXACT']);
 const WAVE2_ORIGIN = 'wave-2 BRIGHTNESS_SOURCE_MATRIX.json';
-const ORIGIN_CHECK = { [WAVE2_ORIGIN]: 'matches_wave2', 'this packet': 'not_applicable' };
+const ORIGIN_CHECK = Object.freeze({ [WAVE2_ORIGIN]: 'matches_wave2', 'this packet': 'not_applicable' });
+const originCheck = origin => (typeof origin === 'string' && Object.hasOwn(ORIGIN_CHECK, origin) ? ORIGIN_CHECK[origin] : undefined);
+const witnessProfile = witness => (typeof witness === 'string' && Object.hasOwn(WITNESS_PROFILE, witness) ? WITNESS_PROFILE[witness] : undefined);
 const NOT_PROJECTED_PROSE = 'unstructured_source_prose_not_projected';
+/** Fixed identity allow-list (the frozen Wave 3 roster). A new or renamed identity needs a reviewed code change. */
+export const SUPPORTING_STAR_IDS = Object.freeze(['dahao', 'dijie', 'fengge', 'huagai', 'huaji', 'huake', 'hualu', 'huaquan', 'huoxing', 'jielu',
+    'jiesha', 'kongwang_class', 'lingxing', 'longchi', 'lucun', 'qingyang', 'tiankong_hour', 'tiankong_year', 'tiankui', 'tianma', 'tianshang',
+    'tianshi', 'tianxing', 'tianyue', 'tuoluo', 'wenchang', 'wenqu', 'xiaohao', 'xunkong', 'youbi', 'zuofu']);
+
+/**
+ * Build-time quotation withholding for carried free-text fields. Every Han run of 4+ characters in a recorded
+ * `excerpt` (and the Wave 2 Tứ Hóa verse columns) contributes its 4-character windows; any Han run in a carried
+ * free-text field that contains one of those windows is replaced by QUOTE_WITHHELD. Structured original values
+ * (identity labels, Tứ Hóa `raw`/stars, knob values, brightness cells, branch sets, locators) are an explicit
+ * allow-list and are not rewritten. The validator cannot re-run this (it has no excerpts); a fresh build can.
+ */
+export const QUOTE_WITHHELD = '[source quotation withheld]';
+const HAN = /\p{Script=Han}+/gu;
+const WINDOW = 4;
+const windowsOf = value => {
+    const out = [];
+    for (const run of String(value).match(HAN) ?? []) {
+        const ch = [...run];
+        for (let i = 0; i + WINDOW <= ch.length; i++) out.push(ch.slice(i, i + WINDOW).join(''));
+    }
+    return out;
+};
+const quoteCache = new WeakMap();
+function quoteWindows(reader, trust) {
+    if (quoteCache.has(reader)) return quoteCache.get(reader);
+    const windows = new Set();
+    const walk = x => {
+        if (Array.isArray(x)) return x.forEach(walk);
+        if (!object(x)) return undefined;
+        for (const [key, value] of Object.entries(x)) {
+            if (typeof value === 'string' && ['excerpt', 'W1_jue_raw', 'WS2_jue_raw'].includes(key)) windowsOf(value).forEach(w => windows.add(w));
+            else walk(value);
+        }
+        return undefined;
+    };
+    for (const file of Object.values(SUPPORTING_FILES).flat()) walk(readPacket(reader, trust, file).value);
+    quoteCache.set(reader, windows);
+    return windows;
+}
+export function quoteRedactor(windows) {
+    const redact = value => (typeof value !== 'string' ? value : value.replace(HAN, run => {
+        const ch = [...run];
+        for (let i = 0; i + WINDOW <= ch.length; i++) if (windows.has(ch.slice(i, i + WINDOW).join(''))) return QUOTE_WITHHELD;
+        return run;
+    }));
+    redact.list = value => (Array.isArray(value) ? value.map(redact) : value);
+    redact.map = value => (object(value) ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, redact(v)])) : value);
+    return redact;
+}
 
 const fail = message => { throw new ProjectionError('INVALID_SUPPORTING_EVIDENCE', message); };
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -104,8 +158,8 @@ function sourceRef(raw) {
 }
 function checkSource(source) {
     keys(source, ['witness', 'profile', 'locator', 'note']);
-    if (WITNESS_PROFILE[source.witness] === undefined) fail(`unknown witness ${source.witness}`);
-    if (WITNESS_PROFILE[source.witness] !== source.profile) fail(`source profile ${source.profile} does not match witness ${source.witness}`);
+    if (witnessProfile(source.witness) === undefined) fail(`unknown witness ${source.witness}`);
+    if (witnessProfile(source.witness) !== source.profile) fail(`source profile ${source.profile} does not match witness ${source.witness}`);
     text(source.locator); if (source.note !== null) text(source.note);
     return source;
 }
@@ -114,9 +168,16 @@ const witnessBasisOf = sources => {
     if (ming.length && ming.every(Boolean)) return 'MING_W1_AI_ONLY';
     return ming.some(Boolean) ? 'INCLUDES_MING_W1_AI' : 'NO_MING';
 };
+/** Hash before parse: untrusted bytes are never handed to JSON.parse. */
 function readPacket(reader, trust, file) {
-    const { bytes, value } = reader.json(file, 'docs/knowledge/research');
+    const bytes = reader.bytes(file, 'docs/knowledge/research');
     assertFrozen(trust, file, bytes);
+    let value;
+    try {
+        value = JSON.parse(bytes.toString('utf8'));
+    } catch (error) {
+        throw new ProjectionError('INVALID_JSON', error.message, { path: file });
+    }
     if (!object(value) || ['schemaVersion', 'version', 'formatVersion'].some(key => Object.hasOwn(value, key))) {
         throw new ProjectionError('UNSUPPORTED_SCHEMA', 'supporting packets use an implicit packet schema', { path: file });
     }
@@ -137,6 +198,7 @@ function checkInputs(inputs, files) {
 }
 function checkBoundary(section, adapter) {
     if (section.adapterVersion !== adapter) fail('unsupported supporting adapter version');
+    if (!Array.isArray(section.limitations) || section.limitations.length === 0) fail('limitations must not be empty');
     for (const [key, value] of Object.entries(SUPPORTING_BOUNDARY)) if (section[key] !== value) fail(`invalid research boundary ${key}`);
 }
 const ownVersion = (version, label) => {
@@ -179,8 +241,10 @@ export function assertSupportingStarEvidence(section) {
     const ids = stars.map(row => row.starId);
     uniqueIds(ids, 'supporting star identity');
     if (!isDeepStrictEqual(ids, [...ids].sort(ascii))) fail('non-deterministic supporting star order');
+    // Disputed identities never collapse: every label stays distinct across records (e.g. the two 天空 records).
+    for (const key of ['zh', 'vi', 'runtimeName']) uniqueIds(stars.map(row => row[key]), `supporting star ${key} label`);
     for (const row of stars) {
-        if (typeof row.starId !== 'string' || !/^[a-z][a-z0-9_]{0,40}$/.test(row.starId)) fail('invalid stable supporting star ID');
+        if (typeof row.starId !== 'string' || !SUPPORTING_STAR_IDS.includes(row.starId)) fail('invalid stable supporting star ID');
         text(row.zh); text(row.vi); text(row.runtimeName);
         if (!DEPTH.has(row.depth) || !KIND.has(row.kind)) fail('unknown supporting star classification');
         if (row.pairWith !== null && (!ids.includes(row.pairWith) || row.pairWith === row.starId)) fail('broken pair reference');
@@ -236,6 +300,7 @@ export function ingestSupportingStars({ reader, trust, entry, version }) {
     if (entry !== SUPPORTING_FILES.stars[0]) throw new ProjectionError('UNSAFE_PATH', 'supporting-star adapter entry is fixed');
     ownVersion(version, 'supporting-star');
     const [semantics, compat] = SUPPORTING_FILES.stars.map(file => readPacket(reader, trust, file));
+    const q = quoteRedactor(quoteWindows(reader, trust));
     const s = semantics.value; const c = compat.value;
     if (!object(s.meta) || !Array.isArray(s.stars) || !object(c.meta) || !Array.isArray(c.knobs)) fail('missing supporting packet structure');
     if (!isDeepStrictEqual(Object.keys(c.meta.statusValues ?? {}).sort(), [...KNOB_STATUS].sort())) fail('unknown profile knob status legend');
@@ -244,18 +309,18 @@ export function ingestSupportingStars({ reader, trust, entry, version }) {
         const sources = rows => list(rows, sourceRef);
         return {
             starId: row.id, zh: row.zh, vi: row.vi, runtimeName: row.runtimeName, depth: row.depth, kind: row.kind,
-            pairWith: row.pairWith ?? null, identityNote: row.identityNote ?? null,
-            aliases: list(row.aliases, a => { sourceKeys(a, ['text', 'sources'], ['profile']); return { text: a.text, profile: a.profile ?? null, sources: sources(a.sources) }; }),
+            pairWith: row.pairWith ?? null, identityNote: q(row.identityNote ?? null),
+            aliases: list(row.aliases, a => { sourceKeys(a, ['text', 'sources'], ['profile']); return { text: q(a.text), profile: a.profile ?? null, sources: sources(a.sources) }; }),
             placement: list(row.placement, p => {
                 sourceKeys(p, ['profile', 'rule', 'runtimeMatch', 'sources', 'witnessScope'], ['note']);
-                return { profile: p.profile, rule: p.rule, runtimeMatch: p.runtimeMatch, witnessScope: p.witnessScope, note: p.note ?? null, sources: sources(p.sources) };
+                return { profile: p.profile, rule: q(p.rule), runtimeMatch: q(p.runtimeMatch), witnessScope: q(p.witnessScope), note: q(p.note ?? null), sources: sources(p.sources) };
             }),
             relations: list(row.relations, r => {
                 sourceKeys(r, ['relation', 'definition', 'basis', 'sourceBacked', 'sourceSupport', 'semanticClarity', 'sources', 'witnessBasis'], ['note']);
-                return { relation: r.relation, definition: r.definition, basis: r.basis, sourceBacked: r.sourceBacked, sourceSupport: r.sourceSupport,
-                    semanticClarity: r.semanticClarity, witnessBasis: r.witnessBasis, note: r.note ?? null, sources: sources(r.sources), executableConditions: null };
+                return { relation: q(r.relation), definition: q(r.definition), basis: r.basis, sourceBacked: r.sourceBacked, sourceSupport: q(r.sourceSupport),
+                    semanticClarity: r.semanticClarity, witnessBasis: r.witnessBasis, note: q(r.note ?? null), sources: sources(r.sources), executableConditions: null };
             }),
-            brightnessNote: row.brightness, schoolVariation: row.schoolVariation, unresolved: row.unresolved, wave2Locators: row.wave2,
+            brightnessNote: q(row.brightness), schoolVariation: q.list(row.schoolVariation), unresolved: q.list(row.unresolved), wave2Locators: row.wave2,
             // Interpretive outcome wording stays in the frozen packet: counts and locators only.
             interpretiveContent: {
                 representation: NOT_PROJECTED_PROSE,
@@ -270,14 +335,14 @@ export function ingestSupportingStars({ reader, trust, entry, version }) {
     }).sort((a, b) => ascii(a.starId, b.starId));
     const profileKnobs = list(c.knobs, k => {
         sourceKeys(k, ['knob', 'values', 'status', 'consequence', 'sources', 'witnessScope'], ['dependentAgent']);
-        return { knob: k.knob, values: k.values, status: k.status, witnessScope: k.witnessScope, dependentAgent: k.dependentAgent ?? null,
-            consequence: k.consequence, sources: list(k.sources, sourceRef), sourceRef: ref(SUPPORTING_FILES.stars[1], k.knob) };
+        return { knob: k.knob, values: k.values, status: k.status, witnessScope: q(k.witnessScope), dependentAgent: k.dependentAgent ?? null,
+            consequence: q(k.consequence), sources: list(k.sources, sourceRef), sourceRef: ref(SUPPORTING_FILES.stars[1], k.knob) };
     });
     const section = {
         adapterVersion: SUPPORTING_ADAPTERS.stars, ...SUPPORTING_BOUNDARY,
         inputs: [inputOf(semantics, 'primary'), inputOf(compat, 'cross_check')],
-        limitations: [s.meta.witnesses, s.meta.witnessScopeLegend, s.meta.supersedes, c.meta.valueKeyNote].map(v => text(v)),
-        legends: { knobStatus: c.meta.statusValues, witnessScope: c.meta.witnessScopeValues, mixingRules: c.mixingRules, runtimeComposition: c.runtimeComposition },
+        limitations: [s.meta.witnesses, s.meta.witnessScopeLegend, s.meta.supersedes, c.meta.valueKeyNote].map(v => q(text(v))),
+        legends: { knobStatus: q.map(c.meta.statusValues), witnessScope: q.map(c.meta.witnessScopeValues), mixingRules: q.list(c.mixingRules), runtimeComposition: q.list(c.runtimeComposition) },
         supportingStars, profileKnobs
     };
     section.counts = starCounts(section);
@@ -330,7 +395,7 @@ export function assertBrightnessEvidence(section) {
         const witnessKeys = list(row.witnesses, w => {
             keys(w, ['key', 'locator', 'cells', 'polarityOverride', 'origin', 'wave2Check']); text(w.key, 40); text(w.locator); branchCells(w.cells);
             if (w.polarityOverride !== null) branchCells(w.polarityOverride);
-            if (ORIGIN_CHECK[w.origin] === undefined || ORIGIN_CHECK[w.origin] !== w.wave2Check) fail('unknown witness origin or cross-check state');
+            if (originCheck(w.origin) === undefined || originCheck(w.origin) !== w.wave2Check) fail('unknown witness origin or cross-check state');
             return w.key;
         });
         uniqueIds(witnessKeys, 'brightness witness');
@@ -362,6 +427,7 @@ export function ingestBrightness({ reader, trust, entry, version }) {
     if (entry !== SUPPORTING_FILES.brightness[0]) throw new ProjectionError('UNSAFE_PATH', 'brightness adapter entry is fixed');
     ownVersion(version, 'brightness');
     const [primary, wave2] = SUPPORTING_FILES.brightness.map(file => readPacket(reader, trust, file));
+    const q = quoteRedactor(quoteWindows(reader, trust));
     const b = primary.value; const matrix = wave2.value;
     if (!object(b.meta) || !object(b.majorTable) || !Array.isArray(b.supportingRows) || !object(matrix.stars)) fail('missing brightness packet structure');
     sourceKeys(b.majorTable, ['verdict', 'equalCells', 'totalCells', 'differingCells', 'method', 't1', 'otherComparisons']);
@@ -381,11 +447,11 @@ export function ingestBrightness({ reader, trust, entry, version }) {
                     fail(`wave-2 brightness evidence differs from its citation ${row.zh}/${w.key}`);
                 }
             }
-            return { key: w.key, locator: w.locator, cells: w.cells, polarityOverride: w.polarityOverride ?? null, origin: w.origin, wave2Check: ORIGIN_CHECK[w.origin] ?? 'unknown' };
+            return { key: w.key, locator: w.locator, cells: w.cells, polarityOverride: w.polarityOverride ?? null, origin: w.origin, wave2Check: originCheck(w.origin) ?? 'unknown' };
         });
         const rt = wave2Star?.matrices?.RT?.cells;
         return {
-            runtimeKey: row.runtimeKey, zh: row.zh, verdict: row.verdict, note: row.note, possible: row.possible ?? null, runtime: row.runtime,
+            runtimeKey: row.runtimeKey, zh: row.zh, verdict: row.verdict, note: q(row.note), possible: row.possible ?? null, runtime: row.runtime,
             runtimeCellsInConflict: row.runtimeCellsInConflict, runtimeCellsAtImpossibleBranches: row.runtimeCellsAtImpossibleBranches ?? null,
             runtimeWave2Check: rt === undefined ? 'not_in_wave2' : isDeepStrictEqual(branchCells(rt), branchCells(row.runtime)) ? 'matches_wave2' : 'differs_from_wave2',
             witnesses,
@@ -398,27 +464,32 @@ export function ingestBrightness({ reader, trust, entry, version }) {
     const section = {
         adapterVersion: SUPPORTING_ADAPTERS.brightness, ...SUPPORTING_BOUNDARY,
         inputs: [inputOf(primary, 'primary'), inputOf(wave2, 'cross_check')],
-        limitations: [b.meta.witnessNote, b.omittedRows.note].map(v => text(v)),
-        polarityRule: b.polarityRule,
-        provenanceLabel: { source: sourceRef(label), finding },
+        limitations: [b.meta.witnessNote, b.omittedRows.note].map(v => q(text(v))),
+        polarityRule: q(b.polarityRule),
+        provenanceLabel: { source: sourceRef(label), finding: q(finding) },
         majorTable: {
             verdict: b.majorTable.verdict, equalCells: b.majorTable.equalCells, totalCells: b.majorTable.totalCells,
-            differingCells: b.majorTable.differingCells, method: b.majorTable.method,
+            differingCells: q.list(b.majorTable.differingCells), method: q(b.majorTable.method),
             t1: Object.entries(b.majorTable.t1 ?? {}).map(([star, value]) => {
                 sourceKeys(value, ['cells', 'explicitBranches', 'sourceLines']);
                 return { star, cells: value.cells, explicitBranches: value.explicitBranches, sourceLines: value.sourceLines };
             }),
-            otherComparisons: b.majorTable.otherComparisons
+            otherComparisons: object(b.majorTable.otherComparisons) ? {
+                ...b.majorTable.otherComparisons,
+                QUANSHU: q(b.majorTable.otherComparisons.QUANSHU),
+                ...(object(b.majorTable.otherComparisons.V1) ? { V1: { ...b.majorTable.otherComparisons.V1,
+                    hard: q.list(b.majorTable.otherComparisons.V1.hard), note: q(b.majorTable.otherComparisons.V1.note) } } : {})
+            } : b.majorTable.otherComparisons
         },
         supportingRows,
         conflictSplitTotals: b.conflictSplitTotals,
         omittedRows: list(b.omittedRows.rows, row => {
             sourceKeys(row, ['star', 'witnesses', 'locator'], ['witness', 'profile', 'excerpt']);
-            return { star: row.star, witnesses: row.witnesses, locator: row.locator,
+            return { star: row.star, witnesses: q(row.witnesses), locator: row.locator,
                 source: row.witness === undefined ? null : sourceRef({ witness: row.witness, profile: row.profile, locator: row.locator }) };
         }),
         // The 反背 analysis is an open domain question; its lists and table sets stay in the frozen packet.
-        openQuestions: [{ questionId: 'luminaryFanbei', question: fanbei.question, disposition: fanbei.disposition, findings: fanbei.findings,
+        openQuestions: [{ questionId: 'luminaryFanbei', question: q(fanbei.question), disposition: q(fanbei.disposition), findings: q.list(fanbei.findings),
             fieldsNotProjected: Object.keys(fanbei).filter(key => !['question', 'disposition', 'findings'].includes(key)).sort() }]
     };
     section.counts = brightnessCounts(section);
@@ -486,6 +557,7 @@ export function ingestTuHoa({ reader, trust, entry, version }) {
     if (entry !== SUPPORTING_FILES.tuHoa[0]) throw new ProjectionError('UNSAFE_PATH', 'Tứ Hóa adapter entry is fixed');
     ownVersion(version, 'Tứ Hóa');
     const [primary, wave2] = SUPPORTING_FILES.tuHoa.map(file => readPacket(reader, trust, file));
+    const q = quoteRedactor(quoteWindows(reader, trust));
     const t = primary.value; const table = wave2.value;
     if (!object(t.meta) || !Array.isArray(t.rows) || !Array.isArray(table.stems) || !object(t.pairwiseDifferences)) fail('missing Tứ Hóa packet structure');
     if (!isDeepStrictEqual(Object.keys(t.meta.profiles ?? {}).sort(), [...PROFILE_IDS].sort())) fail('unknown Tứ Hóa profile legend');
@@ -505,12 +577,12 @@ export function ingestTuHoa({ reader, trust, entry, version }) {
             return { slot: cell.slot, values: cell.values, agreeAll: cell.agreeAll, differFromRuntime: cell.differFromRuntime };
         });
         return {
-            stem: row.stem, vi: row.vi, profiles, cells, flags: row.flags,
+            stem: row.stem, vi: row.vi, profiles, cells, flags: q.list(row.flags),
             // Recorded, not resolved: Wave 3 may normalise spelling (e.g. Tả Phù) where Wave 2 kept the T1 print.
             wave2Comparison: {
                 t1Stars: same(row.profiles.T1_TANBIEN.stars, w2.T1), runtimeStars: same(row.profiles.RUNTIME.stars, w2.runtime),
                 mingVerse: same(row.profiles.MING_W1_AI.source.excerpt, w2.W1_jue_raw), qingVerse: same(row.profiles.QING_WS2.source.excerpt, w2.WS2_jue_raw),
-                wave2Agreement: w2.agreement
+                wave2Agreement: q(w2.agreement)
             },
             sourceRef: ref(SUPPORTING_FILES.tuHoa[0], row.stem)
         };
@@ -518,12 +590,12 @@ export function ingestTuHoa({ reader, trust, entry, version }) {
     const section = {
         adapterVersion: SUPPORTING_ADAPTERS.tuHoa, ...SUPPORTING_BOUNDARY,
         inputs: [inputOf(primary, 'primary'), inputOf(wave2, 'cross_check')],
-        limitations: [t.meta.independence, t.meta.expansionNote].map(v => text(v)),
-        profiles: PROFILE_IDS.map(id => ({ profileId: id, sourceProfile: TU_HOA_PROFILES[id], description: t.meta.profiles[id] })),
+        limitations: [t.meta.independence, t.meta.expansionNote].map(v => q(text(v))),
+        profiles: PROFILE_IDS.map(id => ({ profileId: id, sourceProfile: TU_HOA_PROFILES[id], description: q(t.meta.profiles[id]) })),
         stems,
         differingCells: list(t.differingCells, d => { sourceKeys(d, ['stem', 'slot', 'values']); return { stem: d.stem, slot: d.slot, values: d.values }; }),
         pairwiseDifferences: Object.entries(t.pairwiseDifferences).map(([pair, cells]) => ({ pair, cells })),
-        layers: list(t.natalVsTemporal, l => { sourceKeys(l, ['layer', 'status', 'sources']); return { layer: l.layer, status: l.status, sources: list(l.sources, sourceRef) }; }),
+        layers: list(t.natalVsTemporal, l => { sourceKeys(l, ['layer', 'status', 'sources']); return { layer: q(l.layer), status: q(l.status), sources: list(l.sources, sourceRef) }; }),
         // Interpretation notes about what each transformation means stay in the frozen packet.
         fieldsNotProjected: ['calculationVsMeaning']
     };
@@ -543,7 +615,7 @@ const ASSERT = { stars: assertSupportingStarEvidence, brightness: assertBrightne
 export const supportingInputManifest = evidence => ['stars', 'brightness', 'tuHoa']
     .flatMap(key => evidence[key].inputs.map(({ path, sha256 }) => ({ path, sha256 })));
 
-/** Recheck the whole V3 section (forged, redigested permission or identity changes are rejected). */
+/** Recheck the whole extension section: shape, boundaries, identities, profiles and recomputable values. */
 export function assertSupportingEvidence(evidence) {
     keys(evidence, ['stars', 'brightness', 'tuHoa']);
     for (const [key, check] of Object.entries(ASSERT)) check(evidence[key]);

@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { buildResearchProjection } from '../src/knowledge/projection/buildProjection.js';
-import { SUPPORTING_FILES } from '../src/knowledge/projection/wave3Supporting.js';
+import { QUOTE_WITHHELD, SUPPORTING_FILES } from '../src/knowledge/projection/wave3Supporting.js';
 import { publicEligibleEntries, readProjectionArtifact, serializeProjection, validateProjection, writeProjectionAtomic } from '../src/knowledge/projection/projectionArtifact.js';
 import { makeSupportingRepo } from './fixtures/wave3SupportingRepo.mjs';
 
@@ -43,15 +43,30 @@ const [bright, matrix] = SUPPORTING_FILES.brightness.map(read);
 const [tuHoa] = SUPPORTING_FILES.tuHoa.map(read);
 const { stars, brightness, tuHoa: th } = p.supportingEvidence;
 const refOf = s => ({ witness: s.witness, profile: s.profile, locator: s.locator, note: s.note ?? null });
+// Exact equality, except that a QUOTE_WITHHELD marker may stand for one Han run of the frozen text. The pattern is
+// built from the projected value and tested against the raw packet, so withheld text cannot hide other changes.
+const escape = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function faithful(actual, expected, label) {
+    if (typeof actual === 'string' && typeof expected === 'string' && actual.includes(QUOTE_WITHHELD)) {
+        const pattern = new RegExp(`^${actual.split(QUOTE_WITHHELD).map(escape).join('\\p{Script=Han}+')}$`, 'u');
+        return assert.ok(pattern.test(expected), label ?? actual);
+    }
+    if (Array.isArray(actual) && Array.isArray(expected)) { assert.equal(actual.length, expected.length, label); return actual.forEach((v, i) => faithful(v, expected[i], label)); }
+    if (actual && expected && typeof actual === 'object' && typeof expected === 'object') {
+        assert.deepEqual(Object.keys(actual).sort(), Object.keys(expected).sort(), label);
+        return Object.keys(actual).forEach(k => faithful(actual[k], expected[k], label));
+    }
+    return assert.deepEqual(actual, expected, label);
+}
 assert.deepEqual(stars.supportingStars.map(s => s.starId), semantics.stars.map(s => s.id).sort());
 for (const raw of semantics.stars) {
     const row = stars.supportingStars.find(s => s.starId === raw.id);
-    for (const [key, from] of [['zh', 'zh'], ['vi', 'vi'], ['runtimeName', 'runtimeName'], ['depth', 'depth'], ['kind', 'kind'], ['brightnessNote', 'brightness'], ['schoolVariation', 'schoolVariation'], ['unresolved', 'unresolved'], ['wave2Locators', 'wave2']]) assert.deepEqual(row[key], raw[from], `${raw.id}.${key}`);
-    assert.equal(row.identityNote, raw.identityNote ?? null);
+    for (const [key, from] of [['zh', 'zh'], ['vi', 'vi'], ['runtimeName', 'runtimeName'], ['depth', 'depth'], ['kind', 'kind'], ['brightnessNote', 'brightness'], ['schoolVariation', 'schoolVariation'], ['unresolved', 'unresolved'], ['wave2Locators', 'wave2']]) faithful(row[key], raw[from], `${raw.id}.${key}`);
+    faithful(row.identityNote, raw.identityNote ?? null);
     assert.equal(row.pairWith, raw.pairWith ?? null);
-    assert.deepEqual(row.aliases, raw.aliases.map(a => ({ text: a.text, profile: a.profile ?? null, sources: a.sources.map(refOf) })));
-    assert.deepEqual(row.placement, raw.placement.map(x => ({ profile: x.profile, rule: x.rule, runtimeMatch: x.runtimeMatch, witnessScope: x.witnessScope, note: x.note ?? null, sources: x.sources.map(refOf) })));
-    assert.deepEqual(row.relations.map(r => [r.relation, r.definition, r.basis, r.semanticClarity, r.witnessBasis, r.sources]),
+    faithful(row.aliases, raw.aliases.map(a => ({ text: a.text, profile: a.profile ?? null, sources: a.sources.map(refOf) })));
+    faithful(row.placement, raw.placement.map(x => ({ profile: x.profile, rule: x.rule, runtimeMatch: x.runtimeMatch, witnessScope: x.witnessScope, note: x.note ?? null, sources: x.sources.map(refOf) })));
+    faithful(row.relations.map(r => [r.relation, r.definition, r.basis, r.semanticClarity, r.witnessBasis, r.sources]),
         raw.relations.map(r => [r.relation, r.definition, r.basis, r.semanticClarity, r.witnessBasis, r.sources.map(refOf)]));
     for (const key of ['modifiers', 'adverse', 'exclusions']) assert.equal(row.interpretiveContent[key].count, raw[key].length);
 }
@@ -59,11 +74,11 @@ for (const raw of semantics.stars) {
 const hour = stars.supportingStars.find(s => s.starId === 'tiankong_hour');
 const year = stars.supportingStars.find(s => s.starId === 'tiankong_year');
 assert.ok(hour && year && hour.zh !== year.zh && hour.runtimeName !== year.runtimeName);
-assert.deepEqual(stars.profileKnobs.map(k => [k.knob, k.values, k.status, k.witnessScope, k.consequence]), compat.knobs.map(k => [k.knob, k.values, k.status, k.witnessScope, k.consequence]));
+faithful(stars.profileKnobs.map(k => [k.knob, k.values, k.status, k.witnessScope, k.consequence]), compat.knobs.map(k => [k.knob, k.values, k.status, k.witnessScope, k.consequence]));
 assert.deepEqual(brightness.majorTable.t1.map(s => [s.star, s.cells]), Object.entries(bright.majorTable.t1).map(([star, v]) => [star, v.cells]));
 for (const raw of bright.supportingRows) {
     const row = brightness.supportingRows.find(r => r.runtimeKey === raw.runtimeKey);
-    assert.deepEqual([row.verdict, row.runtime, row.conflictSplit, row.note], [raw.verdict, raw.runtime, raw.conflictSplit, raw.note]);
+    faithful([row.verdict, row.runtime, row.conflictSplit, row.note], [raw.verdict, raw.runtime, raw.conflictSplit, raw.note]);
     assert.deepEqual(row.witnesses.map(w => [w.key, w.locator, w.cells, w.origin]), raw.witnesses.map(w => [w.key, w.locator, w.cells, w.origin]));
     for (const w of row.witnesses.filter(x => x.wave2Check === 'matches_wave2')) assert.deepEqual(w.cells, matrix.stars[row.zh].matrices[w.key].cells);
 }
@@ -72,21 +87,27 @@ for (const raw of tuHoa.rows) {
     const row = th.stems.find(r => r.stem === raw.stem);
     for (const [id, prof] of Object.entries(raw.profiles)) assert.deepEqual([row.profiles[id].raw, row.profiles[id].stars, row.profiles[id].source], [prof.raw ?? null, prof.stars, refOf(prof.source)]);
     assert.deepEqual(row.cells, raw.cells);
-    assert.deepEqual(row.flags, raw.flags);
+    faithful(row.flags, raw.flags);
 }
 assert.deepEqual(th.differingCells, tuHoa.differingCells);
 assert.deepEqual(Object.fromEntries(th.pairwiseDifferences.map(d => [d.pair, d.cells])), tuHoa.pairwiseDifferences);
 // Source quotations and interpretive wording stay in the frozen packets.
 const sectionText = JSON.stringify(p.supportingEvidence);
-const excerpts = []; const prose = [];
-for (const doc of [semantics, compat, bright, tuHoa]) (function walk(x) {
+// Substring check: every Han run of 4+ characters in any frozen excerpt of the six inputs is absent from the
+// section, wherever it might appear (free text, labels, values or locators).
+const quoteRuns = new Set(); const prose = [];
+for (const doc of [...SUPPORTING_FILES.stars, ...SUPPORTING_FILES.brightness, ...SUPPORTING_FILES.tuHoa].map(read)) (function walk(x) {
     if (Array.isArray(x)) return x.forEach(walk);
-    if (x && typeof x === 'object') { if (typeof x.excerpt === 'string' && x.excerpt.length >= 4) excerpts.push(x.excerpt); Object.values(x).forEach(walk); }
+    if (x && typeof x === 'object') {
+        if (typeof x.excerpt === 'string') for (const run of x.excerpt.match(/\p{Script=Han}+/gu) ?? []) if ([...run].length >= 4) quoteRuns.add(run);
+        Object.values(x).forEach(walk);
+    }
 })(doc);
 for (const s of semantics.stars) { for (const key of ['modifiers', 'adverse', 'exclusions']) prose.push(...s[key].map(e => e.text)); prose.push(s.hostPalace, ...s.majorInteractions); }
 prose.push(tuHoa.calculationVsMeaning.meaning);
-assert.ok(excerpts.length > 300);
-assert.deepEqual(excerpts.filter(e => sectionText.includes(JSON.stringify(e))), []);
+assert.ok(quoteRuns.size > 250);
+assert.deepEqual([...quoteRuns].filter(run => sectionText.includes(run)), []);
+assert.ok(sectionText.includes(QUOTE_WITHHELD), 'quoted free text is withheld, not silently dropped');
 assert.deepEqual(prose.filter(e => e.length >= 4 && sectionText.includes(JSON.stringify(e))), []);
 
 // No public route, controller, engine, interpretation, AI or DB module imports the projection or its new adapter.

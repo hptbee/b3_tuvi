@@ -97,9 +97,11 @@ export function buildResearchProjection({
     // Extension only: all three supporting adapters, or none.
     const supportingPackets = SUPPORTING_PACKETS.map((p) => byType[p.packetType]);
     if (withSupportingEvidence ? supportingPackets.some((p) => !p) : supportingPackets.some(Boolean)) throw new ProjectionError('INVALID_REGISTRY', 'supporting adapters require the supporting-evidence extension');
+    // A registry row may not substitute its own adapter function for a supporting packet.
+    if (supportingPackets.some((p, i) => p && p.ingest !== SUPPORTING_PACKETS[i].ingest)) throw new ProjectionError('INVALID_REGISTRY', 'supporting packets must use their canonical adapters');
     const supportingEvidence = withSupportingEvidence
         ? assertSupportingEvidence(Object.fromEntries(SUPPORTING_PACKETS.map((p, i) => [p.section,
-            supportingPackets[i].ingest({ reader, trust, entry: supportingPackets[i].entry, version: supportingPackets[i].version })])))
+            p.ingest({ reader, trust, entry: supportingPackets[i].entry, version: supportingPackets[i].version })])))
         : null;
 
     const records = [...index.accepted].sort((a, b) => a.recordId.localeCompare(b.recordId));

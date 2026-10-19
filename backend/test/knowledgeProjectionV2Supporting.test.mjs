@@ -7,7 +7,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { buildResearchProjection } from '../src/knowledge/projection/buildProjection.js';
 import { PACKET_REGISTRY, PACKET_REGISTRY_V2, PACKET_REGISTRY_V2_SUPPORTING, validateRegistry } from '../src/knowledge/projection/packetRegistry.js';
-import { SUPPORTING_FILES, SUPPORTING_BOUNDARY } from '../src/knowledge/projection/wave3Supporting.js';
+import { SUPPORTING_FILES, SUPPORTING_BOUNDARY, QUOTE_WITHHELD } from '../src/knowledge/projection/wave3Supporting.js';
 import { digestOf, publicEligibleEntries, readProjectionArtifact, serializeProjection, validateProjection, writeProjectionAtomic } from '../src/knowledge/projection/projectionArtifact.js';
 import { makeSupportingRepo } from './fixtures/wave3SupportingRepo.mjs';
 
@@ -61,6 +61,10 @@ try {
     assert.deepEqual(hour.placement[0].sources, [{ witness: 'W1', profile: 'MING_W1_AI', locator: 'W1 fixture:1 (AI)', note: null }]);
     assert.deepEqual(hour.relations.map(r => [r.basis, r.sourceBacked, r.witnessBasis, r.executableConditions]), [['ATTESTED_RULE', true, 'INCLUDES_MING_W1_AI', null], ['DERIVED', false, 'NO_MING', null]]);
     assert.equal(hour.relations[0].definition, 'Fixture flank definition');
+    // Quoted Han text inside carried free text is withheld, including a quote recorded in another packet.
+    assert.equal(hour.relations[0].note, `Fixture relation note ${QUOTE_WITHHELD} per WS2`);
+    assert.equal(p.supportingEvidence.brightness.polarityRule, `Fixture polarity rule; ${QUOTE_WITHHELD} cited across packets`);
+    assert.ok(!serializeProjection(p).includes('正月起於'));
     assert.deepEqual(hour.interpretiveContent.modifiers, { count: 1, sources: [{ witness: 'WS1', profile: 'QING_QUANSHU', locator: 'WS1:1', note: null }] });
     assert.equal(hour.interpretiveContent.majorInteractions.count, 1);
     assert.deepEqual(stars.profileKnobs[0].values, { QUANSHU_PER_SCOPE: '天空', T1: 'Địa Không', IZTRO: '地空', RUNTIME: 'Địa Không' });
@@ -96,6 +100,10 @@ try {
         ['self pair', S(s => { s.stars[1].pairWith = 'tiankong_hour'; })],
         ['unknown depth', S(s => { s.stars[0].depth = 'verified'; })],
         ['invalid stable ID', S(s => { s.stars[0].id = 'Thiên Không'; })],
+        ['identity outside the allow-list', S(s => { s.stars[0].id = 'dikong'; s.stars[1].pairWith = 'dikong'; })],
+        ['merged zh label', S(s => { s.stars[0].zh = s.stars[1].zh; })],
+        ['merged vi label', S(s => { s.stars[0].vi = s.stars[1].vi; })],
+        ['merged runtime name', S(s => { s.stars[0].runtimeName = s.stars[1].runtimeName; })],
         ['incorrect witness/profile mapping', S(s => { s.stars[1].placement[0].sources[0].profile = 'QING_QUANSHU'; })],
         ['unknown witness', S(s => { s.stars[1].placement[0].sources[0].witness = 'AI2'; })],
         ['placement profile differs from sources', S(s => { s.stars[1].placement[0].profile = 'T1_TANBIEN'; })],
@@ -144,12 +152,17 @@ try {
     assert.throws(() => build(repo, { registry: PACKET_REGISTRY_V2_SUPPORTING.filter(packet => packet.packetType !== 'wave3-tu-hoa-variants') }), error => error.code === 'INVALID_REGISTRY');
     assert.throws(() => build(repo, { withSupportingEvidence: false, registry: PACKET_REGISTRY_V2_SUPPORTING }), error => error.code === 'INVALID_REGISTRY');
     assert.throws(() => build(repo, { registry: PACKET_REGISTRY_V2 }), error => error.code === 'INVALID_REGISTRY');
+    const substituted = swap('wave3-tu-hoa-variants', { ingest: () => ({}) });
+    assert.throws(() => build(repo, { registry: substituted }), error => error.code === 'INVALID_REGISTRY' && /canonical adapters/.test(error.message));
     for (const file of ALL_SUPPORTING) {
         const modified = fixture(); modified.write(file, JSON.stringify({ ...JSON.parse(fs.readFileSync(path.join(modified.root, file), 'utf8')), added: true }));
         assert.throws(() => build(modified), error => error.code === 'UNTRUSTED_FILE', `modified source hash ${file}`);
     }
     const missing = fixture(); fs.unlinkSync(path.join(missing.root, SUPPORTING_FILES.tuHoa[1]));
     assert.throws(() => build(missing), error => error.code === 'MISSING_FILE');
+    // Hash before parse: unfrozen malformed bytes are reported as untrusted, never parsed.
+    const unfrozen = fixture(); unfrozen.write(SUPPORTING_FILES.brightness[0], '{');
+    assert.throws(() => build(unfrozen), error => error.code === 'UNTRUSTED_FILE');
     const malformed = fixture(); malformed.write(SUPPORTING_FILES.brightness[0], '{'); malformed.refreeze(SUPPORTING_FILES.brightness[0]);
     assert.throws(() => build(malformed), error => error.code === 'INVALID_JSON');
     // A planted working-tree manifest cannot vouch for modified bytes under base-anchored trust.
@@ -181,7 +194,11 @@ try {
         ['default profile chosen', e => { e.tuHoa.profiles.pop(); }],
         ['identity collapse', e => { e.stars.supportingStars[1].starId = 'tiankong_hour'; }],
         ['adapter version', e => { e.tuHoa.adapterVersion = 'b3.wave3-tu-hoa-variants/2'; }],
-        ['extra section', e => { e.runtimeTables = {}; }]
+        ['extra section', e => { e.runtimeTables = {}; }],
+        ['label merge', e => { const [h, y] = e.stars.supportingStars; Object.assign(y, { zh: h.zh, vi: h.vi, runtimeName: h.runtimeName }); }],
+        ['renamed identity', e => { e.stars.supportingStars[1].starId = 'tiankong_zz'; e.stars.supportingStars[1].sourceRef.entryId = 'tiankong_zz'; e.stars.supportingStars[0].pairWith = 'tiankong_zz'; }],
+        ['emptied limitations', e => { e.tuHoa.limitations = []; }],
+        ['emptied star limitations', e => { e.stars.limitations = []; }]
     ];
     for (const [label, mutate] of forgeries) {
         const forged = structuredClone(p); mutate(forged.supportingEvidence); redigest(forged);
@@ -202,6 +219,24 @@ try {
     assert.ok(validateProjection(asV1).errors.includes('supporting evidence requires the supporting-evidence extension format'));
     const stripped = structuredClone(p); delete stripped.supportingEvidence; redigest(stripped);
     assert.equal(validateProjection(stripped).ok, false);
+    // Root, inputs and packets keys are closed for the extension format; packet category is checked.
+    for (const [label, mutate] of [
+        ['root runtimeEligible', x => { x.runtimeEligible = true; }], ['root sourceVerified', x => { x.sourceVerified = true; }],
+        ['inputs extra', x => { x.inputs.runtimeTables = []; }], ['packets extra', x => { x.packets.approved = []; }],
+        ['category', x => { x.packets.ingested.find(r => r.packetType === 'wave3-tu-hoa-variants').category = 'runtime_table'; }]
+    ]) { const forged = structuredClone(p); mutate(forged); redigest(forged); assert.equal(validateProjection(forged).ok, false, label); }
+    // Documented limit: build-time cross-check states, free-text descriptions and a consistent input hash are not
+    // recomputable by the validator; such a redigested forgery validates, but differs from a fresh build.
+    for (const mutate of [
+        x => { x.supportingEvidence.tuHoa.stems[8].wave2Comparison.t1Stars = 'equal'; },
+        x => { x.supportingEvidence.brightness.supportingRows[0].runtimeWave2Check = 'differs_from_wave2'; },
+        x => { x.supportingEvidence.tuHoa.profiles[0].description = 'human verified'; },
+        x => { x.supportingEvidence.tuHoa.inputs[0].sha256 = 'a'.repeat(64); x.inputs.supportingEvidence[4].sha256 = 'a'.repeat(64); }
+    ]) {
+        const forged = structuredClone(p); mutate(forged); redigest(forged);
+        assert.equal(validateProjection(forged).ok, true);
+        assert.notEqual(forged.contentDigest, build(repo).projection.contentDigest);
+    }
     const runtimeRecord = structuredClone(p); runtimeRecord.records[0].release.publicAllowed = true; redigest(runtimeRecord);
     assert.equal(validateProjection(runtimeRecord).ok, false, 'forged release flag');
 
@@ -214,6 +249,11 @@ try {
     const v1Bytes = fs.readFileSync(v1File);
     assert.throws(() => writeProjectionAtomic(v1File, p), /refusing to write b3\.research-projection\/2\+supporting\/1 to research-projection\.v1\.json/);
     assert.throws(() => writeProjectionAtomic(path.join(out, 'research-projection.v2.json'), p), /refusing to write/);
+    assert.throws(() => writeProjectionAtomic(path.join(out, 'RESEARCH-PROJECTION.V2.JSON'), p), /refusing to write/);
+    // Existing formats keep their old naming behaviour (the guard applies to the extension only).
+    const legacy = fs.mkdtempSync(path.join(os.tmpdir(), 'projection-v2s-legacy-'));
+    try { writeProjectionAtomic(path.join(legacy, 'research-projection.v1.json'), v2.projection); }
+    finally { fs.rmSync(legacy, { recursive: true, force: true }); }
     assert.ok(fs.readFileSync(v1File).equals(v1Bytes));
     assert.deepEqual(fs.readdirSync(out).sort(), ['research-projection.v1.json', 'research-projection.v2-supporting.json']);
     console.log(`V2 supporting-evidence extension: ${invalid.length} source mutations, ${forgeries.length} forged artifacts and trust/version/path cases rejected; V1/V2 isolated; deterministic; no public exposure`);

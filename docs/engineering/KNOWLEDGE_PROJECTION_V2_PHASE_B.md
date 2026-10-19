@@ -16,8 +16,12 @@
 | Wave 2 `BRIGHTNESS_SOURCE_MATRIX.json` and `TU_HOA_STEM_TABLE.json` are read as cross-check inputs | Brightness: a value the packet says it copied from Wave 2 must match Wave 2, or the build fails. Tứ Hóa: agreement is recorded per stem, not enforced. |
 | `SUPPORTING_STAR_INVENTORY.json` is not read | No stable join key exists. The Wave 3 `wave2` fields cite the `.md` dossier, not JSON IDs. |
 | Quotations and interpretive wording are excluded | The `excerpt` field, the modifier/adverse/exclusion text, `hostPalace`, `majorInteractions` and `calculationVsMeaning` are not copied; only counts and locators are kept. Relation `definition` is descriptive data with `executableConditions: null`. |
+| Quotation withholding in carried free text | Notes, rules, flags, descriptions and similar fields can quote the sources. Every Han run that shares a 4-character window with a frozen excerpt (or a Wave 2 Tứ Hóa verse) is replaced by `[source quotation withheld]`. Identity labels, original values, cells, branch sets and locators are an explicit allow-list (contract §8). On the live corpus, 64 runs are withheld. |
+| Fixed identity roster | `starId` must be in `SUPPORTING_STAR_IDS` (31 IDs), and `zh`/`vi`/`runtimeName` must be distinct across records, so the two 天空 records cannot be relabelled or merged. |
+| Canonical adapters, hash before parse | The builder rejects a registry row whose `ingest` differs from the canonical supporting adapter. Supporting packets are hash-checked before `JSON.parse`. The formation and V1 adapters are unchanged. |
 | Internal recorded comparisons are recomputed | This covers Tứ Hóa cells, `agreeAll`, `differFromRuntime`, differing cells, all 15 profile pairs, brightness conflict totals and relation `witnessBasis`. A mismatch is a failure. |
-| `writeProjectionAtomic` naming guard | A file named `research-projection.v<N>.json` accepts only format N, so an extension or newer build can never replace the V1 or V2 artifact. |
+| `writeProjectionAtomic` naming guard | The extension format is refused for any file named `research-projection.v<N>.json`, case-insensitively, so it can never replace the V1 or V2 artifact. The guard covers the extension only: existing V1/V2 writes behave as before, for example V2 to `…v1.json`. |
+| Closed root for the extension | For `2+supporting/1` only, unknown root, `inputs` and `packets` keys are rejected, and the packet rows' category is checked. Existing formats keep their acceptance. |
 
 ## Evidence
 
@@ -25,9 +29,9 @@
 | --- | --- |
 | V1 and V2 bytes | I rebuilt the original V1/V2 code in a scratch copy by reversing these edits. Its output was identical byte for byte to the new code, under both working-tree and `HEAD` base-anchored trust, with the same read sets. The original validator rejects the extension format. |
 | Live corpus | 187 records, 167 cells and 14 claims, equal to V1. The formation section equals V2. The extension holds 31 supporting stars, 25 profile knobs, 8 brightness rows (27 Wave 2 cross-checks), 14 major stars and 10 Tứ Hóa stems (4 differing cells, 15 pairs). |
-| Leakage | None of the 342 excerpts and none of the interpretive prose appears in the extension. |
+| Leakage | Substring check: none of the 300 distinct Han runs of 4+ characters from the frozen excerpts appears anywhere in the section, and none of the interpretive prose does. The earlier claim was weaker: it matched only whole JSON string values, and five free-text fields copied quotes. |
 | Boundaries | No module outside `knowledge/projection` imports the projection. The projection does not import SQLite, and the `tuvi.sqlite` hash is unchanged. |
-| Negative tests | 41 source mutations and 38 forged, redigested artifacts are rejected, together with trust, version, path, registry and naming cases. |
+| Negative tests | 45 source mutations and 42 forged, redigested section artifacts are rejected, plus 5 root, inputs, packets and category forgeries and trust, version, path, registry, adapter-substitution and naming cases. Four documented, validator-undetectable forgeries are shown to validate yet differ from a fresh build. |
 
 ## Blockers
 
@@ -49,6 +53,8 @@
   - It does not open the cited books or transcriptions, and does not establish authorship or source independence.
   - W1 values are AI-only readings. WS1, WS2, WS3 and W2 form one Qing family.
 - **The digest is not authentication.** `contentDigest` is unkeyed SHA-256 and anyone can recompute it.
+- **What the validator cannot see.** It cannot detect a forged `runtimeWave2Check` or `wave2Comparison`, edited free-text wording, or an input hash changed consistently in both places. These are found only by comparing with a fresh build from the frozen inputs.
+- **Withholding is build-time and conservative.** It may withhold a short generic phrase that coincides with an excerpt window, and it does not catch quotations shorter than 4 Han characters.
 - **The trust label is not proof.** `inputs.trust.mode: base_anchored` is a self-declared label, not proof of the build. A test relabels an artifact, redigests it and it still validates. Only a fresh base-anchored build from repository inputs establishes the mode, and `publicEligibleEntries` never returns supporting evidence.
 - **Nothing is approved.**
   - Nothing here is `SOURCE_VERIFIED`, expert-verified, runtime-eligible, a formula authorization or public content.

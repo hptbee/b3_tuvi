@@ -14,6 +14,9 @@ export const PROJECTION_FORMAT = 'b3.research-projection/1';
 export const PROJECTION_FORMAT_V2 = 'b3.research-projection/2';
 /** Opt-in Phase B extension of V2: V2 content plus `supportingEvidence`. Older readers reject this identifier. */
 export const PROJECTION_FORMAT_V2_SUPPORTING = 'b3.research-projection/2+supporting/1';
+const EXTENSION_ROOT_KEYS = ['formatVersion', 'usage', 'publicApiExposure', 'builder', 'releasePolicyVersion', 'inputs', 'packets', 'counts',
+    'records', 'rejected', 'cells', 'claims', 'formationEvidence', 'supportingEvidence', 'contentDigest'];
+const EXTENSION_INPUT_KEYS = ['researchCiConfig', 'sourceRegistry', 'index', 'recordFiles', 'claimsRegistry', 'formationEvidence', 'supportingEvidence', 'trust'];
 
 /** Sắp khóa object đệ quy để cùng nội dung luôn cho cùng chuỗi JSON. */
 export function canonicalize(value) {
@@ -75,12 +78,21 @@ export function validateProjection(projection) {
     if (!projection || typeof projection !== 'object') return { ok: false, errors: ['projection must be an object'] };
     if (![PROJECTION_FORMAT, PROJECTION_FORMAT_V2, PROJECTION_FORMAT_V2_SUPPORTING].includes(projection.formatVersion)) errors.push(`unsupported formatVersion ${JSON.stringify(projection.formatVersion)}`);
     if (projection.formatVersion === PROJECTION_FORMAT_V2_SUPPORTING) {
+        // Extension format only: closed root, inputs and packets key sets (existing formats keep their acceptance).
+        const closed = (value, allowed, label) => {
+            const extra = Object.keys(value && typeof value === 'object' ? value : {}).filter(key => !allowed.includes(key));
+            if (extra.length) errors.push(`unexpected ${label} keys: ${extra.sort().join(', ')}`);
+        };
+        closed(projection, EXTENSION_ROOT_KEYS, 'root');
+        closed(projection.inputs, EXTENSION_INPUT_KEYS, 'inputs');
+        closed(projection.packets, ['ingested', 'recognizedNotIngested'], 'packets');
         try {
             const evidence = assertSupportingEvidence(projection.supportingEvidence);
             if (!isDeepStrictEqual(projection.inputs?.supportingEvidence, supportingInputManifest(evidence))) errors.push('supporting input manifest mismatch');
             for (const expected of SUPPORTING_PACKETS) {
                 const packets = projection.packets?.ingested?.filter(packet => packet.packetType === expected.packetType);
-                if (packets?.length !== 1 || packets[0].version !== expected.version || packets[0].entry !== expected.entry) errors.push(`supporting adapter registry mismatch ${expected.packetType}`);
+                if (packets?.length !== 1 || packets[0].version !== expected.version || packets[0].entry !== expected.entry
+                    || packets[0].category !== expected.category) errors.push(`supporting adapter registry mismatch ${expected.packetType}`);
             }
         } catch (error) { errors.push(`invalid supporting evidence: ${error.message}`); }
     } else if (Object.hasOwn(projection, 'supportingEvidence') || Object.hasOwn(projection.inputs || {}, 'supportingEvidence')
@@ -139,10 +151,9 @@ export function validateProjection(projection) {
 export function writeProjectionAtomic(file, projection) {
     const check = validateProjection(projection);
     if (!check.ok) throw new Error(`refusing to publish an invalid projection: ${check.errors.join('; ')}`);
-    // A conventionally named artifact (research-projection.v<N>.json) holds exactly format N, so an extension or
-    // newer build can never replace the V1/V2 artifacts.
-    const named = /^research-projection\.v([0-9]+)\.json$/.exec(path.basename(file));
-    if (named && projection.formatVersion !== `b3.research-projection/${Number(named[1])}`) {
+    // The supporting extension may never occupy a conventional V1/V2 artifact name (research-projection.v<N>.json,
+    // any case). V1/V2 writes keep their previous behaviour, including writing V2 to a file named ...v1.json.
+    if (projection.formatVersion === PROJECTION_FORMAT_V2_SUPPORTING && /^research-projection\.v[0-9]+\.json$/i.test(path.basename(file))) {
         throw new Error(`refusing to write ${projection.formatVersion} to ${path.basename(file)}`);
     }
     const text = serializeProjection(projection);

@@ -71,7 +71,7 @@ export function supportingDocs() {
                 ],
                 relations: [
                     { relation: '夾 (fixture)', definition: 'Fixture flank definition', basis: 'ATTESTED_RULE', sourceBacked: true, sourceSupport: 'W1 (AI) + Qing',
-                        semanticClarity: 'DEFINED', sources: [w1(2), ws2(2)], witnessBasis: 'INCLUDES_MING_W1_AI', note: 'Fixture relation note' },
+                        semanticClarity: 'DEFINED', sources: [w1(2), { ...ws2(2), excerpt: '左輔正月起於辰' }], witnessBasis: 'INCLUDES_MING_W1_AI', note: 'Fixture relation note 左輔正月起於辰 per WS2' },
                     { relation: 'derived (fixture)', definition: 'Fixture arithmetic', basis: 'DERIVED', sourceBacked: false, sourceSupport: 'Qing',
                         semanticClarity: 'PARTIAL', sources: [ws2(3)], witnessBasis: 'NO_MING' }
                 ],
@@ -93,7 +93,7 @@ export function supportingDocs() {
     };
     const brightness = {
         meta: { packet: 'Synthetic supporting packet', status: 'research observation; no default table chosen', witnessNote: 'Fixture: W1 AI-read only' },
-        polarityRule: 'Fixture polarity rule',
+        polarityRule: 'Fixture polarity rule; 正月起於 cited across packets',
         provenanceLabel: { witness: 'RT', profile: 'RUNTIME', locator: 'RT fixture:1', excerpt: 'EXCERPT-RT-MUST-NOT-LEAK', finding: 'Fixture finding' },
         majorTable: { verdict: 'T1_EXACT', equalCells: 2, totalCells: 2, differingCells: [], method: 'Fixture method',
             t1: { 'Tử Vi': { cells: { 子: 'B', 丑: 'Đ' }, explicitBranches: 2, sourceLines: 'T1 L10' } },
