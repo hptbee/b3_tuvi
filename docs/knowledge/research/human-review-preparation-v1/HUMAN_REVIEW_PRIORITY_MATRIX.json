@@ -118,14 +118,14 @@
   ]
  },
  "counts": {
-  "rows": 91,
+  "rows": 92,
   "byTier": {
    "tier1": 31,
-   "tier2": 50,
+   "tier2": 51,
    "tier3": 10
   },
   "byWorker": {
-   "Lead": 16,
+   "Lead": 17,
    "R1": 14,
    "R2": 1,
    "R3": 3,
@@ -134,12 +134,12 @@
    "R6": 15
   },
   "byOwner": {
-   "DOMAIN_REVIEWER": 44,
-   "ENGINEERING_OWNER": 2,
+   "DOMAIN_REVIEWER": 47,
+   "ENGINEERING_OWNER": 4,
    "LEGAL_ADVISOR": 2,
-   "OWNER": 35,
+   "OWNER": 40,
    "PANEL": 5,
-   "READER_MING": 4,
+   "READER_MING": 16,
    "READER_QING": 3,
    "READER_VN": 1
   },
@@ -147,7 +147,7 @@
    "ENGINEERING_PENDING": 6,
    "HUMAN_REVIEW_PENDING": 49,
    "INDEPENDENT_CASE_DESIGN_PENDING": 1,
-   "OWNER_DECISION_PENDING": 37,
+   "OWNER_DECISION_PENDING": 38,
    "PANEL_DECISION_PENDING": 4,
    "RESEARCH_PREPARED": 7,
    "RIGHTS_PENDING": 11
@@ -211,7 +211,7 @@
    "states": [
     "HUMAN_REVIEW_PENDING"
    ],
-   "source": "nc01-review/DOSSIER.json dependencies.readers",
+   "source": "knowledge-wave-3/temporal/HUMAN_REVIEW_REQUESTS.md:12; nc01-review/DOSSIER.json dependencies.readers",
    "sourceReviewBatch1": [
     "NC-01"
    ],
@@ -572,13 +572,10 @@
   },
   {
    "aliases": [
-    "HW31-A-10",
-    "HW31-B-06",
     "HW31-C-12(a)",
-    "HW31-C-12(b)",
+    "HWF-04",
     "SA-04",
-    "SA-05",
-    "SA-06"
+    "reconciliation R1"
    ],
    "dependsOn": [
     "HWF-05"
@@ -599,7 +596,12 @@
    "grantsNothing": true
   },
   {
-   "aliases": [],
+   "aliases": [
+    "HW31-A-10",
+    "HW31-B-06",
+    "HWF-06",
+    "SA-05"
+   ],
    "dependsOn": [
     "HWF-05"
    ],
@@ -619,7 +621,10 @@
    "grantsNothing": true
   },
   {
-   "aliases": [],
+   "aliases": [
+    "HW31-C-12(b)",
+    "SA-06"
+   ],
    "dependsOn": [],
    "id": "Q-BR-01.C",
    "worker": "R3",
@@ -823,6 +828,25 @@
     "tuhoa_nham"
    ],
    "tier": 1,
+   "unblocks": [],
+   "grantsNothing": true
+  },
+  {
+   "aliases": [],
+   "dependsOn": [],
+   "worker": "Lead",
+   "id": "HW3-C-05",
+   "title": "The 斗君 anchor for any monthly layer, and the leap-month rule; linked to TP-04, recommended in the same owner session",
+   "decisionOwner": [
+    "OWNER",
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "source": "knowledge-wave-3/temporal/HUMAN_REVIEW_REQUESTS.md:11",
+   "sourceReviewBatch1": [],
+   "tier": 2,
    "unblocks": [],
    "grantsNothing": true
   },
@@ -1332,7 +1356,8 @@
    "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
    "title": "地空 (W2, iztro) vs 天空 (WS2) inside the 卷二 entry on the hour-placed 空 star",
    "decisionOwner": [
-    "OWNER"
+    "OWNER",
+    "DOMAIN_REVIEWER"
    ],
    "states": [
     "OWNER_DECISION_PENDING",
@@ -1359,7 +1384,10 @@
    "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
    "title": "天空: hour-placed star (全書) vs year-placed star (T1/iztro/runtime Thiên Không)",
    "decisionOwner": [
-    "DOMAIN_REVIEWER"
+    "DOMAIN_REVIEWER",
+    "ENGINEERING_OWNER",
+    "OWNER",
+    "READER_MING"
    ],
    "states": [
     "HUMAN_REVIEW_PENDING",
@@ -1399,7 +1427,8 @@
    "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
    "title": "日上 (W2 L51, iztro) vs 月上 (WS2 L199): starting point for the hour count in the 鐵蛇關 child-danger method",
    "decisionOwner": [
-    "DOMAIN_REVIEWER"
+    "DOMAIN_REVIEWER",
+    "READER_MING"
    ],
    "states": [
     "HUMAN_REVIEW_PENDING"
@@ -1421,7 +1450,8 @@
    "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
    "title": "丙丁 pair of the 魁鉞 placement verse: 狗 (戌, WS2) vs 鷄 (酉, Ming AI)",
    "decisionOwner": [
-    "DOMAIN_REVIEWER"
+    "DOMAIN_REVIEWER",
+    "READER_MING"
    ],
    "states": [
     "HUMAN_REVIEW_PENDING"
@@ -1480,7 +1510,8 @@
    "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
    "title": "丙戊 (stem pair) vs 丙戌 (one sexagenary year) in the 破軍 子午 note (combo_40) and the 天同 午 verse (combo_41); co-variant 丁巳/丁[己/巳] in the 破軍 note",
    "decisionOwner": [
-    "DOMAIN_REVIEWER"
+    "DOMAIN_REVIEWER",
+    "READER_MING"
    ],
    "states": [
     "HUMAN_REVIEW_PENDING"
@@ -1501,7 +1532,8 @@
    "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
    "title": "帶劍 vs 帶箭 in the 馬頭 formation name (combo_41)",
    "decisionOwner": [
-    "DOMAIN_REVIEWER"
+    "DOMAIN_REVIEWER",
+    "OWNER"
    ],
    "states": [
     "HUMAN_REVIEW_PENDING",
@@ -1520,7 +1552,8 @@
    "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
    "title": "天同 午 verse: 貪 (Qing) vs [貪/會] (Ming AI, uncertain) as the second named star",
    "decisionOwner": [
-    "DOMAIN_REVIEWER"
+    "DOMAIN_REVIEWER",
+    "READER_MING"
    ],
    "states": [
     "HUMAN_REVIEW_PENDING"
@@ -1541,7 +1574,8 @@
    "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
    "title": "巨門 子午 (石中隱玉) stem note: 主困 (Ming AI) vs 主男 (Qing) for 丙戊 births (combo_15)",
    "decisionOwner": [
-    "DOMAIN_REVIEWER"
+    "DOMAIN_REVIEWER",
+    "READER_MING"
    ],
    "states": [
     "HUMAN_REVIEW_PENDING"
@@ -1561,7 +1595,8 @@
    "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
    "title": "巨火 verse (combo_27): 陀 (Qing) vs 防[?] (Ming AI), and 曜 vs 限",
    "decisionOwner": [
-    "DOMAIN_REVIEWER"
+    "DOMAIN_REVIEWER",
+    "READER_MING"
    ],
    "states": [
     "HUMAN_REVIEW_PENDING"
@@ -1581,7 +1616,8 @@
    "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
    "title": "左右同宮 note (combo_36): birth month for 丑, 十[?] (Ming AI) vs none/四 (Qing); name 緋 vs 羅",
    "decisionOwner": [
-    "DOMAIN_REVIEWER"
+    "DOMAIN_REVIEWER",
+    "READER_MING"
    ],
    "states": [
     "HUMAN_REVIEW_PENDING"
@@ -1599,7 +1635,8 @@
    "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
    "title": "譚星要論 first step: 命主 (Ming AI) vs 命宮 (Qing)",
    "decisionOwner": [
-    "DOMAIN_REVIEWER"
+    "DOMAIN_REVIEWER",
+    "READER_MING"
    ],
    "states": [
     "HUMAN_REVIEW_PENDING"
@@ -1617,7 +1654,8 @@
    "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
    "title": "骨髓賦 opening: 次看惡星 (Ming AI) vs 次看眾星 (Qing)",
    "decisionOwner": [
-    "DOMAIN_REVIEWER"
+    "DOMAIN_REVIEWER",
+    "READER_MING"
    ],
    "states": [
     "HUMAN_REVIEW_PENDING"
@@ -1635,7 +1673,8 @@
    "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
    "title": "卷五 female-chart clauses: 為吉/為凶, 不佳/則佳, 七宮/七殺",
    "decisionOwner": [
-    "DOMAIN_REVIEWER"
+    "DOMAIN_REVIEWER",
+    "READER_MING"
    ],
    "states": [
     "HUMAN_REVIEW_PENDING"
@@ -1693,7 +1732,8 @@
    "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
    "title": "吉 (Ming AI) vs 言 (WS1 L858) in the gloss on the 君子 condition",
    "decisionOwner": [
-    "DOMAIN_REVIEWER"
+    "DOMAIN_REVIEWER",
+    "READER_MING"
    ],
    "states": [
     "HUMAN_REVIEW_PENDING"
@@ -1715,7 +1755,8 @@
    "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
    "title": "combo_30 retained Sprint 9C span: garbled 同宮 … 同宮 (span) vs a likely 同宮 … 對宮 reading",
    "decisionOwner": [
-    "DOMAIN_REVIEWER"
+    "DOMAIN_REVIEWER",
+    "OWNER"
    ],
    "states": [
     "HUMAN_REVIEW_PENDING",
@@ -1773,7 +1814,7 @@
   },
   {
    "aliases": [
-    "HW31-A-02",
+    "HW31-A-02(b)",
     "reconciliation R5"
    ],
    "dependsOn": [],
@@ -1837,7 +1878,9 @@
    "worker": "R5",
    "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
    "title": "向 (WS2 L88) vs 回 (W1 K:61) in the 天空 placement verse",
-   "decisionOwner": [],
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
    "states": [
     "RESEARCH_PREPARED",
     "HUMAN_REVIEW_PENDING"
@@ -1860,7 +1903,8 @@
    "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
    "title": "迭 vs 叠 in the 羊陀 doubling term (and the Wave 3 label 疊並)",
    "decisionOwner": [
-    "DOMAIN_REVIEWER"
+    "DOMAIN_REVIEWER",
+    "OWNER"
    ],
    "states": [
     "HUMAN_REVIEW_PENDING",
@@ -1882,7 +1926,8 @@
    "source": "textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json",
    "title": "兇 vs 凶 (general, and the de-ngo-hung-do span)",
    "decisionOwner": [
-    "OWNER"
+    "OWNER",
+    "ENGINEERING_OWNER"
    ],
    "states": [
     "OWNER_DECISION_PENDING",

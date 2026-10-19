@@ -32,7 +32,7 @@ The contract is in [CONTRACT.md](CONTRACT.md).
 | [HUMAN_REVIEW_PROCESS.md](HUMAN_REVIEW_PROCESS.md) | The six layers, the state transitions, and grounded vs PROPOSED rules |
 | [DEPENDENCY_GRAPH.md](DEPENDENCY_GRAPH.md) | What depends on what, and the smallest high-reach decisions |
 | [CROSS_AGENT_RECONCILIATION.md](CROSS_AGENT_RECONCILIATION.md) | Canonical ids, Lead rulings, corrections, open disagreements, deviations |
-| `HUMAN_REVIEW_PRIORITY_MATRIX.json` | 91 canonical decision rows, rebuilt by `build-priority-matrix.mjs` |
+| `HUMAN_REVIEW_PRIORITY_MATRIX.json` | 92 canonical decision rows, rebuilt by `build-priority-matrix.mjs` |
 | [VALIDATION.md](VALIDATION.md) | Checks run and their results |
 
 ## Workstreams

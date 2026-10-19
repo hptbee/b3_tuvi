@@ -22,7 +22,14 @@ export const FORBIDDEN = [
   /"(selected|chosen|approved|verified|eligible|outcomeSelected|humanVerified|expertApproved|sourceVerified)"\s*:\s*true/,
   /"(SOURCE_VERIFIED|HUMAN_VERIFIED|EXPERT_APPROVED|RELEASE_AUTHORIZED|releaseAuthorized)"\s*:\s*(true|"YES")/,
   /"(newStatus|newGateStatus|gateStatusAfter)"\s*:\s*"MET"/,
+  /"selectedOutcome"\s*:\s*(?!null\b)[^\s,}\]]/,
 ];
+// Lead Markdown: positive status claims, Han runs beyond the 4-character rule, and decision ids that must resolve.
+const CLAIM = /\b(?:is|are|was|were|now|marked|becomes|recorded)\s+(?:as\s+)?(?:MET|SOURCE_VERIFIED|HUMAN_VERIFIED|EXPERT_APPROVED|RELEASE_AUTHORIZED|eligible)\b|\bstatus\s*:\s*(?:MET|SOURCE_VERIFIED|HUMAN_VERIFIED|EXPERT_APPROVED|RELEASE_AUTHORIZED)\b/i;
+const NEGATION = /\b(?:no|not|never|nothing|none|unmet|without|stays|cannot|neither|nor)\b|NOT_MET|0 of/i;
+export const HAN_ALLOWED = ['紫微斗數全書'];
+const HAN_RUN = /[㐀-鿿豈-﫿]{5,}/g;
+const DECISION_ID = /\b(?:RP-\d{2}|TP-(?:OP-|ENG-)?\d{2}|Q-BR-01\.[ABC]|TXV-\d{2}|R850734-\d{3}|NC01-[A-Z0-9-]*[A-Z0-9]|HW3-C-\d{2}|HW-\d{2}(?:\.[abc])?|R-\d|OD-\d)\b/g;
 
 export function listFiles(dir) {
   const out = [];
@@ -73,6 +80,23 @@ export function checkGates(dir, readiness) {
   return p;
 }
 
+// Top-level (Lead) Markdown only; worker Markdown is covered by the worker self-checks and the reviews.
+export function checkLeadMarkdown(dir, files, matrix) {
+  const p = [];
+  const known = new Set(matrix.rows.flatMap((r) => [r.id, ...r.aliases]));
+  for (const f of files.filter((x) => x.endsWith('.md') && path.dirname(path.resolve(x)) === path.resolve(dir))) {
+    const rel = path.basename(f);
+    for (const [i, line] of fs.readFileSync(f, 'utf8').split('\n').entries()) {
+      if (CLAIM.test(line) && !NEGATION.test(line)) p.push(`positive status claim in ${rel}:${i + 1}`);
+      let han = line;
+      for (const a of HAN_ALLOWED) han = han.split(a).join(' ');
+      for (const m of han.matchAll(HAN_RUN)) p.push(`Han run of ${m[0].length} characters in ${rel}:${i + 1} (at most 4 outside committed excerpts)`);
+      for (const m of line.matchAll(DECISION_ID)) if (!known.has(m[0]) && !known.has(m[0].replace(/\.[abc]$/, ''))) p.push(`unresolved decision id ${m[0]} in ${rel}:${i + 1}`);
+    }
+  }
+  return p;
+}
+
 export function checkMatrix(dir) {
   const p = [];
   for (const [f, build] of OUTPUTS) {
@@ -113,6 +137,7 @@ export function validateHumanReviewPreparation(dir = DIR, { t1TextPath = process
   const problems = checkFiles(dir, files);
   if (problems.some((x) => x.startsWith('missing') || x.startsWith('invalid JSON'))) return problems;
   problems.push(...checkStateVocabulary(dir, files), ...checkGates(dir, JSON.parse(fs.readFileSync(READINESS, 'utf8'))), ...checkMatrix(dir), ...runSelfChecks(dir));
+  problems.push(...checkLeadMarkdown(dir, files, JSON.parse(fs.readFileSync(path.join(dir, 'HUMAN_REVIEW_PRIORITY_MATRIX.json'), 'utf8'))));
   const idx = 'docs/knowledge/research/KNOWLEDGE_RECORD_INDEX.json';
   if (!fs.existsSync(idx)) problems.push(`canonical index not found: ${idx}`); else problems.push(...checkIndexInvariant(JSON.parse(fs.readFileSync(idx, 'utf8')).metrics));
   if (t1TextPath && fs.existsSync(t1TextPath)) problems.push(...checkLeak(files, fs.readFileSync(t1TextPath, 'utf8'), 'T1'));

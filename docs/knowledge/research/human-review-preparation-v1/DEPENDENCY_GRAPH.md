@@ -22,7 +22,8 @@ flowchart TD
   SA14[SA-14 owner] --> NHAMC7
   TPOP01[TP-OP-01 c3 operands] --> NHAMC7
   TPOP01 --> C9N[C9-DESIGNER tuhoa_nham]
-  TP03[TP-03 + HW3-C-10 year boundary] --> NHAMC7
+  TP03[TP-03 birth-year stem boundary] --> NHAMC7
+  TP03 -.-|linked; one owner session| HW3C10
   TP04[TP-04 leap month] --> C9N
   TP05[TP-05 子 hour] --> C9N
   HW01[HW-01 Ming cell, only for a Ming claim] -.-> NHAMC7

@@ -14,14 +14,14 @@ This packet turns existing research into decisions that real people can make: th
 
 ## Decisions, by who must make them
 
-The priority matrix has **91 canonical decision rows**:
+The priority matrix has **92 canonical decision rows**:
 - 31 are tier 1, meaning on the Source Review batch-1 path or a cross-cutting standard;
-- 50 are tier 2;
+- 51 are tier 2;
 - 10 are tier 3.
 
-Owners: OWNER 35, DOMAIN_REVIEWER 44, PANEL 5, READER_MING 4, READER_QING 3, READER_VN 1, LEGAL_ADVISOR 2, ENGINEERING_OWNER 2. A row may have more than one owner.
+Owners: OWNER 40, DOMAIN_REVIEWER 47, PANEL 5, READER_MING 16, READER_QING 3, READER_VN 1, LEGAL_ADVISOR 2, ENGINEERING_OWNER 4. A row may have more than one owner.
 
-States: OWNER_DECISION_PENDING 37, HUMAN_REVIEW_PENDING 49, PANEL_DECISION_PENDING 4, INDEPENDENT_CASE_DESIGN_PENDING 1, RIGHTS_PENDING 11, ENGINEERING_PENDING 6, RESEARCH_PREPARED 7. A row may have more than one state.
+States: OWNER_DECISION_PENDING 38, HUMAN_REVIEW_PENDING 49, PANEL_DECISION_PENDING 4, INDEPENDENT_CASE_DESIGN_PENDING 1, RIGHTS_PENDING 11, ENGINEERING_PENDING 6, RESEARCH_PREPARED 7. A row may have more than one state.
 
 Owner decisions are separated from expert readings:
 - [OWNER_DECISION_PACKET.md](OWNER_DECISION_PACKET.md) — three proposed sessions.
@@ -111,11 +111,23 @@ It also reproduced the R7 reachability counts with an independent implementation
 
 **Minor findings.** The reviewers raised 27 minor findings: V1 6, V2 12, V3 9.
 - 26 were fixed by the owning workers.
-- V3-10 (two field shapes for "no outcome selected") is handled by the packet validator, which rejects a selected outcome in either shape.
+- V3-10 (two field shapes for "no outcome selected") is handled by the packet validator, which rejects a selected outcome in either shape (`outcomeSelected: true` or a non-null `selectedOutcome`).
 
 Details are in [CROSS_AGENT_RECONCILIATION.md](CROSS_AGENT_RECONCILIATION.md).
 
-**Follow-up.** One bounded follow-up review checked the fixes and the Lead integration; see [VALIDATION.md](VALIDATION.md).
+**Follow-up.** One bounded follow-up review (V3) checked the fixes and the Lead integration.
+- All 6 MAJORs were confirmed fixed, along with 8 of the 9 minors spot-checked.
+- It found 2 MAJORs and 6 minors in the Lead integration, all fixed:
+  - a Qing verse quoted outside the committed excerpts;
+  - an R3 README that did not disclose its git command;
+  - the 陷/閑宮 aliases attached to the wrong part;
+  - the year-boundary node merged in the dependency graph;
+  - Markdown claims and ids the validator did not check;
+  - an unannotated hash drift;
+  - a pending row without an owner;
+  - Ming-print questions not routed to READER_MING.
+
+See [VALIDATION.md](VALIDATION.md).
 
 ## Recommended next actions
 

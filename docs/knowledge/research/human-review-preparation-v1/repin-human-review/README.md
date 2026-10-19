@@ -106,7 +106,7 @@ All values are sha256 over LF content. Paths are relative to `docs/knowledge/res
 
 | Input | sha256 |
 | --- | --- |
-| `human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md` (R1; read for the RP-04 link) | `82e563d4f9f03482eae1618beaa41dadbda863ca2f0391d2e1ad4969db82c358` |
+| `human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md` (R1; read for the RP-04 link) | `82e563d4f9f03482eae1618beaa41dadbda863ca2f0391d2e1ad4969db82c358` Drift: this is the version read; R1 later revised the file in its review round (RP-04 / OD-1 cross-reference). Current LF sha256: `25df679f77e36e82c2cdf8b61c4a2b3e4fb25878755205092d63be5c4063035f`. |
 | `human-review-preparation-v1/CONTRACT.md` | `fcb8a3ce7a53858ce2b6647f2001e6853adfa19c3b929c7f470710307756f333` |
 | `citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json` | `fcb956ef8438b1a2e1be207c9f2886ee15dd722354b09cce5dd251bd710cf410` |
 | `citation-readiness-v1/repin-adjudication/ADJUDICATION.md` | `1583912d774dd7bbf2720b7b0a65fdd8e3c4e0f2d5890cf722d1e5583ebff72c` |

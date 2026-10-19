@@ -74,6 +74,8 @@ The Lead edited three citation-readiness-v1 files in PR #103 after their workers
 
 ## 6. Contract deviations
 
-- **R3 and R5 each ran one read-only `git status`** against the contract's no-git rule. Neither changed anything, and both are disclosed in the worker READMEs.
+- **R3 and R5 each ran one read-only `git status`** against the contract's no-git rule. Neither changed anything.
+  - R5 disclosed it in its README.
+  - R3 disclosed it to the Lead, but its README still said "No git command was run". The follow-up review caught this (V3F-02), and R3 has since corrected its README.
 - R4 replaced some 4-character runs copied from REPIN_MAP's `supports` fields with placeholders, as a protective redaction.
 - No worker wrote outside its directory. No worker added a hash pin on `scripts/research/*`, `.github/*` or the freeze manifest.

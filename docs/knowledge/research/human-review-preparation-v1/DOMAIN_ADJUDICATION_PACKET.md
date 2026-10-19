@@ -36,7 +36,7 @@ SA-04, SA-05, SA-06 and HW31-A-10 / B-06 / C-12 are answered **once**, through Q
 | --- | --- | --- | --- |
 | NC01-WV-1 | Gloss of 自/起 at the governing lines (needed for every scope option) | READER_QING | [nc01-review/DOSSIER.md](nc01-review/DOSSIER.md) |
 | NC01-WV-2 | Ming reading for WV-2 (only if W1 is relied on) | READER_MING | same |
-| HW3-C-06 | 餘年一派順流行 / 十五命宮看端的 (only under scope S-A, or S-C for the step) | READER_QING | same |
+| HW3-C-06 | Meaning of the two verse lines at W1-K L87–88 / WS2 l.183 (not committed; cited by locator only). Needed only under scope S-A, or S-C for the step. | READER_QING | same |
 
 ## D. The 12 re-pin cases (R850734-…)
 

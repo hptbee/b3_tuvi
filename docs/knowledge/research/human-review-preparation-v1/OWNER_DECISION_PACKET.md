@@ -46,7 +46,7 @@ The order follows the smallest decisions that unblock the most work: first the s
 | TP-04 | Leap-month convention for the lunar birth month (links HW3-C-05) | tuhoa_nham boundary cases | tuhoa-profile |
 | TP-05 | 子-hour and day-rollover convention | tuhoa_nham boundary cases | tuhoa-profile |
 | R10 (owner part) | Adopt the reviewer's R10 ruling as the classification standard. The reading itself is the domain reviewer's. | Closing R10 / SA-01 | [r10-adjudication/R10_DECISION.md](r10-adjudication/R10_DECISION.md) |
-| Q-BR-01.C | May a 全書 clause be evaluated with another profile's grades? Options: C-STRICT, C-LABELLED, C-POLARITY or C-NONE, plus legacy labels for TD-15/17. | 14 of the 19 affected conditional specs | [brightness-adjudication/BRIGHTNESS_DECISION.md](brightness-adjudication/BRIGHTNESS_DECISION.md) |
+| Q-BR-01.C | May a 全書 clause be evaluated with another profile's grades? Options: C-STRICT, C-LABELLED, C-POLARITY or C-NONE, plus legacy labels for TD-15/17. | The 14 affected conditional specs that depend on part C only (of 19 in total) | [brightness-adjudication/BRIGHTNESS_DECISION.md](brightness-adjudication/BRIGHTNESS_DECISION.md) |
 
 ### Later, or conditional
 

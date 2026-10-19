@@ -14,6 +14,8 @@ const uniq = (a) => [...new Set(a.filter(Boolean))];
 // One canonical id per underlying question; other ids used by workers are aliases (CROSS_AGENT_RECONCILIATION.md).
 export const ALIASES = { 'R-1': 'RP-02', 'OD-2': 'RP-02', 'c3-gloss': 'TP-OP-01', 'ENG-SELECTOR': 'TP-ENG-01', 'OD-5': 'R-5', 'SA-01': 'R10' };
 const canon = (id) => ALIASES[id] ?? id;
+// Bare R<n> ids in worker data are reconciliation ids from earlier waves; label them so they do not read as worker ids.
+const cleanId = (x) => { const y = String(x).replace(/\s+\(.*\)$/, ''); return /^R\d+$/.test(y) ? `reconciliation ${y}` : y; };
 
 // Rows the record names but no worker owns as a decision. Each cites where it is defined.
 const LEAD_ROWS = [
@@ -21,6 +23,7 @@ const LEAD_ROWS = [
   { id: 'R-4', title: 'Record handling of the conflicting iztro transcription notices (gate c8, only if iztro copies are shown to reviewers)', decisionOwner: ['OWNER'], states: ['OWNER_DECISION_PENDING', 'RIGHTS_PENDING'], source: 'citation-readiness-v1/RIGHTS_DECISION_REGISTER.md' },
   { id: 'R-5', title: 'Record the NAJ reuse terms (gate c8); no NAJ image is copied', decisionOwner: ['OWNER'], states: ['OWNER_DECISION_PENDING', 'RIGHTS_PENDING'], source: 'citation-readiness-v1/RIGHTS_DECISION_REGISTER.md' },
   { id: 'HW3-C-10', title: 'Year boundary for temporal rules (lunar new year / 立春 / per profile); linked to TP-03, recommended in the same owner session', decisionOwner: ['OWNER', 'DOMAIN_REVIEWER'], states: ['OWNER_DECISION_PENDING'], source: 'knowledge-wave-3/temporal/HUMAN_REVIEW_REQUESTS.md:16' },
+  { id: 'HW3-C-05', title: 'The 斗君 anchor for any monthly layer, and the leap-month rule; linked to TP-04, recommended in the same owner session', decisionOwner: ['OWNER', 'DOMAIN_REVIEWER'], states: ['OWNER_DECISION_PENDING'], source: 'knowledge-wave-3/temporal/HUMAN_REVIEW_REQUESTS.md:11' },
   { id: 'HW3-C-08', title: 'Rule on the Source Review standard: adopt S1–S6, keep the wave-2 convention, or other; includes what "independent" means for c9', decisionOwner: ['OWNER'], states: ['OWNER_DECISION_PENDING'], source: 'knowledge-wave-3/temporal/HUMAN_REVIEW_REQUESTS.md:14' },
   { id: 'OD-1', title: 'Apply the 850734 re-pin map to frozen records, or keep it as an addendum only', decisionOwner: ['OWNER'], states: ['OWNER_DECISION_PENDING'], source: 'source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25' },
   { id: 'PANEL-APPOINT', title: 'Appoint the Source Review panel (constitution, members, conflict-of-interest forms)', decisionOwner: ['OWNER'], states: ['OWNER_DECISION_PENDING'], source: 'nc01-review/DOSSIER.json dependencies.owner; human-review-protocol/PROCESS.md' },
@@ -29,7 +32,7 @@ const LEAD_ROWS = [
   { id: 'HWF-05', title: 'Human reading of the Ming frames cited by Q-BR-01 (recommended before parts A and B)', decisionOwner: ['READER_MING'], states: ['HUMAN_REVIEW_PENDING'], source: 'brightness-adjudication/BRIGHTNESS_DECISION.json reviewerQuestion.prerequisite' },
   { id: 'NC01-SCOPE', title: 'NC-01 scope option (S-A ages included, S-B anchor and direction only, S-C step without absolute ages)', decisionOwner: ['PANEL'], states: ['PANEL_DECISION_PENDING'], source: 'nc01-review/DOSSIER.json scopeOptions' },
   { id: 'NC01-AGE-CONV', title: 'Age-on-anchor convention (needed only under S-A)', decisionOwner: ['OWNER'], states: ['OWNER_DECISION_PENDING'], source: 'nc01-review/DOSSIER.json dependencies.owner' },
-  { id: 'HW3-C-06', title: 'Qing reading needed for NC-01 ages or step (S-A; S-C for the step)', decisionOwner: ['READER_QING'], states: ['HUMAN_REVIEW_PENDING'], source: 'nc01-review/DOSSIER.json dependencies.readers' },
+  { id: 'HW3-C-06', title: 'Qing reading needed for NC-01 ages or step (S-A; S-C for the step)', decisionOwner: ['READER_QING'], states: ['HUMAN_REVIEW_PENDING'], source: 'knowledge-wave-3/temporal/HUMAN_REVIEW_REQUESTS.md:12; nc01-review/DOSSIER.json dependencies.readers' },
   { id: 'NC01-WV-1', title: 'Gloss of witness variant WV-1 (自/起) at the NC-01 governing lines', decisionOwner: ['READER_QING'], states: ['HUMAN_REVIEW_PENDING'], source: 'nc01-review/DOSSIER.json witnessVariants' },
   { id: 'NC01-WV-2', title: 'Ming reading for witness variant WV-2 (only if the Ming witness W1 is relied on)', decisionOwner: ['READER_MING'], states: ['HUMAN_REVIEW_PENDING'], source: 'nc01-review/DOSSIER.json witnessVariants' },
   { id: 'NC-01.c7', title: 'Panel c7 decision for NC-01 on the chosen scope', decisionOwner: ['PANEL'], states: ['PANEL_DECISION_PENDING'], source: 'nc01-review/DOSSIER.json c7Spec' },
@@ -53,17 +56,19 @@ function workerRows(dir) {
   add({ id: 'R10', aliases: ['SA-01'], worker: 'R2', source: 'r10-adjudication/R10_DECISION.json', title: r2.item.topic, decisionOwner: ['DOMAIN_REVIEWER', 'OWNER'], states: r2.states.workflowStates });
   const r3 = J(dir, 'brightness-adjudication/BRIGHTNESS_DECISION.json');
   for (const p of ['A', 'B', 'C']) {
-    add({ id: `Q-BR-01.${p}`, aliases: p === 'A' ? r3.reviewerQuestion.covers : [], worker: 'R3', source: 'brightness-adjudication/BRIGHTNESS_DECISION.json', title: `陷 / 閑宮 coordinated question, part ${p}`, decisionOwner: [p === 'C' ? 'OWNER' : 'DOMAIN_REVIEWER'], states: [r3.states.parts[p].state], dependsOn: p === 'C' ? [] : ['HWF-05'] });
+    add({ id: `Q-BR-01.${p}`, aliases: (r3.decisionOptions[p].covers || []).map(cleanId), worker: 'R3', source: 'brightness-adjudication/BRIGHTNESS_DECISION.json', title: `陷 / 閑宮 coordinated question, part ${p}`, decisionOwner: [p === 'C' ? 'OWNER' : 'DOMAIN_REVIEWER'], states: [r3.states.parts[p].state], dependsOn: p === 'C' ? [] : ['HWF-05'] });
   }
   const r4 = J(dir, 'repin-human-review/REPIN_REVIEW_CASES.json');
   for (const c of r4.cases) add({ id: c.id, worker: 'R4', source: 'repin-human-review/REPIN_REVIEW_CASES.json', title: `Re-pin case (${c.group}, ${c.ambiguityType})`, decisionOwner: ['DOMAIN_REVIEWER'], states: c.states.filter((s) => s !== 'OWNER_DECISION_PENDING'), dependsOn: [] });
   for (const v of J(dir, 'textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json').variants) {
-    const owner = v.state === 'OWNER_DECISION_PENDING' ? ['OWNER'] : v.state === 'HUMAN_REVIEW_PENDING' ? ['DOMAIN_REVIEWER'] : [];
+    // R5's own owner fields; a reviewer question on a Ming print frame (冊n fNN) also needs READER_MING.
+    const ownerMap = { DOMAIN_REVIEWER: 'DOMAIN_REVIEWER', OWNER: 'OWNER', ENGINEERING: 'ENGINEERING_OWNER' };
+    const owner = uniq([v.decisionOwner, ...(v.secondaryDecisionOwners || [])].map((o) => ownerMap[o]).concat(/冊\d/.test(v.reviewerQuestion?.text || '') ? ['READER_MING'] : []));
     add({ id: v.id, aliases: v.mapsTo.filter((m) => /^[A-Z][A-Z0-9]*-[A-Z0-9-]+$/.test(m)), worker: 'R5', source: 'textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json', title: v.title, decisionOwner: owner, states: uniq([v.state, ...(v.secondaryStates || [])]), tierHint: v.tier });
   }
   for (const d of J(dir, 'tuhoa-profile/TUHOA_PROFILE_DECISIONS.json').decisions) {
     const roleToken = String(d.role || '').match(/^[A-Z_]+/)?.[0];
-    add({ id: d.decisionId, aliases: d.existingIds.map((x) => x.replace(/\s*\(.*\)$/, '')).map((x) => (/^R\d+$/.test(x) ? `reconciliation ${x}` : x)).filter((x) => x !== d.decisionId && /^[A-Za-z]/.test(x)), worker: 'R6', source: 'tuhoa-profile/TUHOA_PROFILE_DECISIONS.json', title: d.title, decisionOwner: uniq([d.decisionOwner, ROLES.includes(roleToken) ? roleToken : null]), states: [d.state] });
+    add({ id: d.decisionId, aliases: d.existingIds.map(cleanId).filter((x) => x !== d.decisionId && /^[A-Za-z]/.test(x)), worker: 'R6', source: 'tuhoa-profile/TUHOA_PROFILE_DECISIONS.json', title: d.title, decisionOwner: uniq([d.decisionOwner, ROLES.includes(roleToken) ? roleToken : null]), states: [d.state] });
   }
   for (const r of LEAD_ROWS) add({ worker: 'Lead', ...r });
   for (const [alias, id] of Object.entries(ALIASES)) { const row = rows.find((r) => r.id === id); if (row) row.aliases = uniq([...row.aliases, alias]); }
@@ -81,6 +86,7 @@ export function buildPriorityMatrix(dir = DIR) {
   for (const r of rows) {
     for (const s of r.states) if (!STATES.includes(s)) throw new Error(`${r.id}: unknown state ${s}`);
     for (const o of r.decisionOwner) if (!ROLES.includes(o)) throw new Error(`${r.id}: unknown role ${o}`);
+    if (r.states.some((x) => x !== 'RESEARCH_PREPARED') && !r.decisionOwner.length) throw new Error(`${r.id}: pending row without a decision owner`);
     r.dependsOn = r.dependsOn.map(canon);
     for (const d of r.dependsOn) if (!ids.has(d)) throw new Error(`${r.id}: depends on unknown ${d}`);
     r.sourceReviewBatch1 = Object.entries(BATCH_1).filter(([, req]) => req.some(([id]) => id === r.id)).map(([c]) => c);

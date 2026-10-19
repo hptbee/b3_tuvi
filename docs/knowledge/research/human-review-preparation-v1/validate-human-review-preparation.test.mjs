@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { DIR, DOSSIERS, validateHumanReviewPreparation, checkFiles, checkStateVocabulary, checkGates, checkLeak, runSelfChecks, checkIndexInvariant, WORKERS } from './validate-human-review-preparation.mjs';
+import { DIR, DOSSIERS, validateHumanReviewPreparation, checkFiles, checkStateVocabulary, checkGates, checkLeadMarkdown, checkLeak, runSelfChecks, checkIndexInvariant, WORKERS } from './validate-human-review-preparation.mjs';
 import { buildPriorityMatrix } from './build-priority-matrix.mjs';
 
 const readiness = JSON.parse(fs.readFileSync('docs/knowledge/research/citation-readiness-v1/source-review-readiness/READINESS.json', 'utf8'));
@@ -77,4 +77,24 @@ test('worker self-checks and the index invariant', () => {
   assert.deepEqual(runSelfChecks(DIR, () => ({ status: 0 })), []);
   assert.equal(runSelfChecks(DIR, () => ({ status: 1 })).length, WORKERS.length);
   assert.equal(checkIndexInvariant({ persistedRecords: 187, contextualCells: 167, locatedOnlyCells: 1, comparedCellsIncludingDisputed: 42 }).length, 1);
+});
+
+test('Lead Markdown: positive claims, long Han runs and unresolved ids fail; negations, titles and known ids pass', () => {
+  const d = tmp('hrp-m-');
+  const f = path.join(d, 'X.md');
+  const matrix = { rows: [{ id: 'HW-10', aliases: [] }, { id: 'RP-02', aliases: ['R-1'] }] };
+  fs.writeFileSync(f, 'c7 is MET now.\nStatus: SOURCE_VERIFIED\n一二三四五六 quoted.\nSee ZZ and RP-99.\n');
+  const p = checkLeadMarkdown(d, [f], matrix).join('\n');
+  for (const re of [/positive status claim in X.md:1/, /positive status claim in X.md:2/, /Han run of 6 characters in X.md:3/, /unresolved decision id RP-99 in X.md:4/]) assert.match(p, re);
+  fs.writeFileSync(f, 'No gate is MET.\nThe 紫微斗數全書 title; 天府 or 左輔.\nHW-10.a, RP-02 and R-1 resolve.\n');
+  assert.deepEqual(checkLeadMarkdown(d, [f], matrix), []);
+});
+
+test('a non-null selectedOutcome is a forbidden claim; null is not', () => {
+  const d = tmp('hrp-o-');
+  const bad = path.join(d, 'a.json'), ok = path.join(d, 'b.json');
+  fs.writeFileSync(bad, '{"selectedOutcome": "A1"}\n');
+  fs.writeFileSync(ok, '{"selectedOutcome": null}\n');
+  assert.match(checkFiles(d, [bad]).join('\n'), /forbidden claim "selectedOutcome": "/);
+  assert.deepEqual(checkFiles(d, [ok]).filter((x) => !x.startsWith('missing')), []);
 });

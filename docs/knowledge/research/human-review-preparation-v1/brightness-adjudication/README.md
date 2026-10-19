@@ -120,7 +120,7 @@ The scratch-only witnesses (T1, V1, H1, and the WS1/WS3 lines outside the v3 exc
 
 ### Commands
 
-The working directory was the repository root. No git command was run.
+The working directory was the repository root. Exactly one git command was run, against the contract's no-git rule. During the drift-guard round, the last line of a verification command ran a read-only `git -C /d/Project/b3_tuvi status --porcelain backend`. Its output was discarded and it changed nothing. No other git command was run.
 
 - **Read-only inspection:** `grep`, `sed -n`, `wc`, and `python` one-off readers over the inputs above.
   - Classified the 閑 and 閑宮 occurrences in W2 and IZ3.
@@ -137,7 +137,7 @@ The working directory was the repository root. No git command was run.
   - **Override with identical copies:** 256 passed, exit 0.
   - **Drift plus a research-side mutation** (JSON union set to 18): `1 of 248 checks failed`, exit 1. Research checks stay strict under drift.
   - The JSON was restored from a byte copy. Its sha256 at that point was unchanged (`474da104…`).
-- **Lead review fixes** (V1-03, V1-04, V2-12; edited through the scratch generator and by hand in the MD; no git command was run):
+- **Lead review fixes** (V1-03, V1-04, V2-12; edited through the scratch generator and by hand in the MD; no git command was run in this round):
   - The 陷 count now reads "Two of the nine verse lines" (W2:229, :552).
   - WS3:341 (= IZ3:288) was added to the §2.2 IZ3 / WS3 row.
   - KC-02 was reworded: W2:349 has 陷地 in the sentence following a 辰宮 clause, and whether it binds to 辰 is Part B G1.
