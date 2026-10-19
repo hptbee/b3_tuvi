@@ -1,0 +1,1041 @@
+{
+ "packet": "citation-readiness-v1/rights-readiness",
+ "worker": "C2",
+ "notLegalAdvice": "This matrix records observed terms and open questions. It reaches no legal conclusion. UNKNOWN means not established.",
+ "builtAt": "2026-10-19",
+ "releaseAuthorized": "NO",
+ "statusVocabulary": [
+  "EVIDENCE_AVAILABLE",
+  "HUMAN_REVIEW_NEEDED",
+  "OWNER_DECISION_NEEDED",
+  "RIGHTS_UNCERTAIN",
+  "ENGINEERING_READY",
+  "RELEASE_AUTHORIZED"
+ ],
+ "hashConvention": "Web evidence: sha256 of the raw bytes as retrieved by curl (not LF-normalised; dynamic pages may not re-hash identically). Repository evidence: sha256 of LF-normalised content.",
+ "quotationLimit": "Each quotedTerm is at most 25 words of a terms/licence/metadata statement; no T1, V1 or H1 passage text appears.",
+ "layers": [
+  "historical_underlying_work",
+  "modern_translation",
+  "modern_transcription",
+  "modern_edited_edition",
+  "historical_print_edition",
+  "website_contribution",
+  "scanned_pdf",
+  "image_copyright",
+  "private_reading_vs_distribution"
+ ],
+ "entries": [
+  {
+   "entryId": "T1-WORK",
+   "sourceId": "thai-thu-lang-tan-bien",
+   "layer": "historical_underlying_work",
+   "layerNote": "The authored work Tử Vi Đẩu Số Tân Biên by the pen name Vân Đằng Thái Thứ Lang. It is a mid-20th-century Vietnamese work, not a classical text; its age alone establishes nothing about protection.",
+   "registeredEdition": "sourceId thai-thu-lang-tan-bien; no edition fixed at work level; bibliographicStatus conflicting_secondary; publicationYear null",
+   "rightsHolder": "UNKNOWN",
+   "rightsHolderBasis": "The author is registered only as a pen name 'theo các trang giới thiệu'; legal identity, death date, heirs and any publisher assignment are not established.",
+   "repoUse": "988 itemised T1 quotation occurrences (585 distinct by coreSha256, 658 by exact NFC) in the research tree, from the 2014 PDF text layer (v3 OPTIONS.md table).",
+   "primaryEvidence": [
+    {
+     "evidenceId": "REPO",
+     "url": "repo:docs/knowledge/sources.json",
+     "retrievedAt": "2026-10-19",
+     "sha256": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671",
+     "quotedTerm": "\"copyrightNotes\": \"Không chép nguyên văn.\" (thai-thu-lang-tan-bien, L55)"
+    },
+    {
+     "evidenceId": "EV-GH-REPO",
+     "url": "https://api.github.com/repos/hptbee/b3_tuvi",
+     "retrievedAt": "2026-10-19T09:18:25Z",
+     "sha256": "cd43d70c4b04602ca15cc039a3de98e7e60ddfcc6f29a1c607bbe380c342cf9f",
+     "quotedTerm": "\"private\": false, \"visibility\": \"public\", \"license\": null",
+     "note": "Anonymous read-only API request for the origin remote named in .git/config. No git command was run."
+    }
+   ],
+   "clearlyPermitted": [
+    "Nothing beyond what any reader may do with a lawfully obtained copy; no licence or permission from any rights holder has been observed."
+   ],
+   "uncertain": [
+    "Whether the work is still protected anywhere relevant: depends on the author's identity and death date and the governing jurisdiction, none established.",
+    "Whether the repository's quotations fall within any quotation or research exception: a legal question, not decided here; length alone does not decide it."
+   ],
+   "permissionMayBeRequiredFor": [
+    "Reproducing or distributing T1 text in the public repository, Git history, PRs or any product surface.",
+    "Any translation, adaptation or project wording derived closely from T1 prose (192 PROJECT_WORDING occurrences across T1/V1/H1)."
+   ],
+   "attributionRequirement": "UNKNOWN as a licence term (no licence observed). Attribution is good scholarly practice but does not authorise reuse.",
+   "shareAlikeRequirement": "None observed.",
+   "privateReadingVsDistribution": "Private reading for research is a separate act from reproduction; the repository's committed quotations are distribution. The repository is public on GitHub with no licence file (EV-GH-REPO), so committed text is distributed, not only read privately.",
+   "recommendedLowRiskHandling": "Use locator + hash (+ length) in all new files; keep the standing 'Không chép nguyên văn' rule; do not add new T1 text; treat existing committed quotations under the owner's v3 options (a)-(d).",
+   "remainingDecisions": [
+    {
+     "by": "OWNER",
+     "decision": "Choose v3 quotation-rights option (a)/(b)/(c)/(d) for T1, knowing the repository is public."
+    },
+    {
+     "by": "LEGAL",
+     "decision": "Whether T1 is protected and whether research quotation of the inventoried amount is covered by an exception in the relevant jurisdiction(s)."
+    }
+   ],
+   "status": [
+    "RIGHTS_UNCERTAIN",
+    "OWNER_DECISION_NEEDED"
+   ],
+   "releaseAuthorized": "NO"
+  },
+  {
+   "entryId": "T1-ED2012",
+   "sourceId": "thai-thu-lang-tan-bien",
+   "layer": "modern_edited_edition",
+   "layerNote": "Hà Nội, NXB Thời đại, 2012, 427 pages (library record). Any editorial, typographic or publisher rights are a separate layer from the authored work.",
+   "registeredEdition": "editionId tan-bien-nxb-thoi-dai-2012 (library_bibliographic_record; authenticated=true scope library_record_accepted_by_owner; physicalCopyInspected=false)",
+   "rightsHolder": "UNKNOWN",
+   "rightsHolderBasis": "The catalogue names a publisher (Thời đại) but no rights statement was observed; publisher's licence from the author's estate is not known.",
+   "repoUse": "No text from this edition is used; the book was not opened.",
+   "primaryEvidence": [
+    {
+     "evidenceId": "REPO",
+     "url": "repo:docs/knowledge/sources.json",
+     "retrievedAt": "2026-10-19",
+     "sha256": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671",
+     "quotedTerm": "\"physicalCopyInspected\": false, \"textVerified\": false (tan-bien-nxb-thoi-dai-2012)"
+    }
+   ],
+   "clearlyPermitted": [
+    "Citing the bibliographic record (title, publisher, year, pages, call number) as metadata."
+   ],
+   "uncertain": [
+    "Whether a 2012 publication implies an active rights holder for the work today.",
+    "Whether the 2012 edition differs editorially from the 1956-cover text."
+   ],
+   "permissionMayBeRequiredFor": [
+    "Any reproduction of text or layout from the 2012 edition."
+   ],
+   "attributionRequirement": "UNKNOWN (no licence observed).",
+   "shareAlikeRequirement": "None observed.",
+   "privateReadingVsDistribution": "Not yet read; no distribution occurs.",
+   "recommendedLowRiskHandling": "Cite as bibliographic metadata only. If the owner seeks permission for T1 (option d), this publisher is a lead to identify the current rights holder, not a confirmed one.",
+   "remainingDecisions": [
+    {
+     "by": "OWNER",
+     "decision": "Whether to pursue rights-holder identification via the 2012 publisher (no contact made here)."
+    }
+   ],
+   "status": [
+    "RIGHTS_UNCERTAIN",
+    "OWNER_DECISION_NEEDED"
+   ],
+   "releaseAuthorized": "NO"
+  },
+  {
+   "entryId": "T1-PDF2014",
+   "sourceId": "thai-thu-lang-tan-bien",
+   "layer": "scanned_pdf_and_website_contribution",
+   "layerNote": "A 277-page InDesign CC 2014 retypeset PDF (cover 'SÀI GÒN - 1956') served from a third-party WordPress uploads directory. Retypesetting may add a typographic/compilation layer; the site's hosting is a website-contribution layer. Neither is the author's grant.",
+   "registeredEdition": "editionId tan-bien-retypeset-277-cover-1956; contentSha256 941b1045…b4458; authenticated=true (scope digital_file_accepted_as_working_text); originalEditionAuthenticated=false",
+   "rightsHolder": "UNKNOWN",
+   "rightsHolderBasis": "The site footer claims copyright for the site; who retypeset the PDF and under what authority is not stated.",
+   "repoUse": "Working text layer for all 988 T1 occurrences; three PNG glyph crops rendered from the PDF are committed under docs/knowledge/research/visual-collation/. The PDF itself is not committed.",
+   "primaryEvidence": [
+    {
+     "evidenceId": "EV-TVTH-HOME",
+     "url": "https://tuvithuchanh.com/",
+     "retrievedAt": "2026-10-19T09:14:47Z",
+     "sha256": "da7e4875d0d90626f51e0f2b7a7376b5171a1a82a271990056645465ec3b6528",
+     "quotedTerm": "Copyright @ 2022 by https://tuvithuchanh.com",
+     "note": "Home-page footer only. No terms-of-use, licence or copyright-policy link was found on the home page."
+    },
+    {
+     "evidenceId": "REPO",
+     "url": "repo:docs/knowledge/sources.json",
+     "retrievedAt": "2026-10-19",
+     "sha256": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671",
+     "quotedTerm": "\"authenticationScope\": \"digital_file_accepted_as_working_text\" … \"originalEditionAuthenticated\": false (L283, L289)"
+    },
+    {
+     "evidenceId": "REPO",
+     "url": "repo:docs/knowledge/research/visual-collation/page-230-collation.json",
+     "retrievedAt": "2026-10-19",
+     "sha256": "b1fa5cf82b04c58c780e8a9ab1b2139f7624d24d707758ed43377e1ee7286b29",
+     "quotedTerm": "\"crops\": [ page230-sun-glyph.png, page71-u00fd-acute.png, page71-u1ef5-dot-below.png ]",
+     "note": "Three committed PNG crops rendered from the T1 2014 PDF (sha256 681a7060…1601, a1d5ec13…4b9c, ba68be24…25d7)."
+    },
+    {
+     "evidenceId": "EV-GH-REPO",
+     "url": "https://api.github.com/repos/hptbee/b3_tuvi",
+     "retrievedAt": "2026-10-19T09:18:25Z",
+     "sha256": "cd43d70c4b04602ca15cc039a3de98e7e60ddfcc6f29a1c607bbe380c342cf9f",
+     "quotedTerm": "\"private\": false, \"visibility\": \"public\", \"license\": null",
+     "note": "Anonymous read-only API request for the origin remote named in .git/config. No git command was run."
+    }
+   ],
+   "clearlyPermitted": [
+    "Downloading the publicly served file for private reading was possible (HTTP 200); accessibility is not permission to reproduce."
+   ],
+   "uncertain": [
+    "Whether tuvithuchanh.com has any right to distribute the PDF (v3 t1-reacquisition README: 'its distribution rights are unknown').",
+    "Whether the 2014 typesetting carries its own rights.",
+    "Whether the three committed PNG crops (small glyph crops) require permission; they reproduce page images of the retypeset file."
+   ],
+   "permissionMayBeRequiredFor": [
+    "Committing or redistributing the PDF, its text layer or further page images.",
+    "Retaining the three PNG crops in a public repository."
+   ],
+   "attributionRequirement": "UNKNOWN; no terms page observed. Citing the URL and sha256 is identification, not a licence condition.",
+   "shareAlikeRequirement": "None observed.",
+   "privateReadingVsDistribution": "Owner acceptance of the file as working text (authenticated=true) is a research decision, not a rights clearance. The repository is public on GitHub with no licence file (EV-GH-REPO), so committed text is distributed, not only read privately.",
+   "recommendedLowRiskHandling": "Keep the PDF and text layer out of the repository (current practice); refer to it by URL + sha256 + page/line locators; consider whether the three PNG crops should be replaced by a textual description of the glyph observation.",
+   "remainingDecisions": [
+    {
+     "by": "OWNER",
+     "decision": "Keep, replace or remove the three committed PNG crops from the T1 PDF."
+    },
+    {
+     "by": "LEGAL",
+     "decision": "Whether the retypeset file or its host has any rights, and whether glyph-level crops need permission."
+    }
+   ],
+   "status": [
+    "RIGHTS_UNCERTAIN",
+    "OWNER_DECISION_NEEDED"
+   ],
+   "releaseAuthorized": "NO"
+  },
+  {
+   "entryId": "T1-IA2017",
+   "sourceId": "thai-thu-lang-tan-bien",
+   "layer": "scanned_pdf",
+   "layerNote": "Internet Archive multipart scan uploaded 2017-07-31 by a personal account. Scan images are a separate layer from the work.",
+   "registeredEdition": "editionId tan-bien-archive-2017-multipart (authenticated=true scope archive_item_accepted_by_owner; digitalArtifactVerified=false; originalEditionAuthenticated=false)",
+   "rightsHolder": "UNKNOWN",
+   "rightsHolderBasis": "Item metadata has no licenseurl, rights or copyright-status field; the uploader is not shown to be a rights holder.",
+   "repoUse": "No text or images committed; identity only.",
+   "primaryEvidence": [
+    {
+     "evidenceId": "EV-IA-METADATA",
+     "url": "https://archive.org/metadata/TuViDdauSoTanBien-VDThaiThuLang-DV",
+     "retrievedAt": "2026-10-19T09:14:45Z",
+     "sha256": "74612188f4cae1a5efa3bab0a55e13f698058c886543b9584e88fe8863fe52ae",
+     "quotedTerm": "(no licenseurl, rights or possible-copyright-status field present; publicdate 2017-07-31 20:51:39)",
+     "note": "The uploader field is a personal identifier and is deliberately not recorded here."
+    },
+    {
+     "evidenceId": "EV-IA-TERMS",
+     "url": "https://archive.org/about/terms.php",
+     "retrievedAt": "2026-10-19T09:14:46Z",
+     "sha256": "45451882281e3ec67645164f517d1b430bc008c58f87d3ae80a49d6c87d6dc21",
+     "quotedTerm": "(not observed: redirected to https://archive.org/about/terms, a JavaScript-only shell; https://help.archive.org/help/terms-of-use/ returned 404, sha256 2c98e532…5945)"
+    }
+   ],
+   "clearlyPermitted": [
+    "Citing the item identifier and URL as metadata."
+   ],
+   "uncertain": [
+    "The Internet Archive's own terms were not observed (JavaScript-only page; help URL 404).",
+    "Whether the upload was authorised."
+   ],
+   "permissionMayBeRequiredFor": [
+    "Any copying of scan images or derived text."
+   ],
+   "attributionRequirement": "UNKNOWN.",
+   "shareAlikeRequirement": "None observed.",
+   "privateReadingVsDistribution": "Viewing on archive.org is not permission to redistribute.",
+   "recommendedLowRiskHandling": "Identity and locator only; do not download or commit scan images without an owner decision.",
+   "remainingDecisions": [
+    {
+     "by": "OWNER",
+     "decision": "Whether this scan is ever used beyond identification."
+    }
+   ],
+   "status": [
+    "RIGHTS_UNCERTAIN"
+   ],
+   "releaseAuthorized": "NO"
+  },
+  {
+   "entryId": "V1-TRANSLATION",
+   "sourceId": "vu-tai-luc-toan-thu",
+   "layer": "modern_translation",
+   "layerNote": "Vietnamese translation and commentary attributed to Vũ Tài Lục of a Chinese 全書 text said to be a Taiwan print. The underlying classical text (see QS-WORK) and the modern translation/commentary are separate layers; an old source does not make the translation free.",
+   "registeredEdition": "sourceId vu-tai-luc-toan-thu; publicationYear null; bibliographicStatus conflicting_secondary",
+   "rightsHolder": "UNKNOWN",
+   "rightsHolderBasis": "Translator attribution comes from introduction pages only; no rights statement observed; also the Taiwan base edition's own editorial layer is unidentified.",
+   "repoUse": "849 itemised V1 quotation occurrences (446 distinct by coreSha256, 484 by exact NFC); V1 has the most PROJECT_WORDING reuse (139 occurrences).",
+   "primaryEvidence": [
+    {
+     "evidenceId": "REPO",
+     "url": "repo:docs/knowledge/sources.json",
+     "retrievedAt": "2026-10-19",
+     "sha256": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671",
+     "quotedTerm": "\"copyrightNotes\": \"Không chép nguyên văn. Bản scan trên mạng không được dùng làm ấn bản đã kiểm.\" (L38)"
+    },
+    {
+     "evidenceId": "EV-GH-REPO",
+     "url": "https://api.github.com/repos/hptbee/b3_tuvi",
+     "retrievedAt": "2026-10-19T09:18:25Z",
+     "sha256": "cd43d70c4b04602ca15cc039a3de98e7e60ddfcc6f29a1c607bbe380c342cf9f",
+     "quotedTerm": "\"private\": false, \"visibility\": \"public\", \"license\": null",
+     "note": "Anonymous read-only API request for the origin remote named in .git/config. No git command was run."
+    }
+   ],
+   "clearlyPermitted": [
+    "Nothing beyond private reading of a lawfully obtained copy; no licence observed."
+   ],
+   "uncertain": [
+    "Protection status of the translation and commentary (translator identity/death date and jurisdiction not established).",
+    "Whether wording in project fields (meaningVi etc.) that follows V1 closely is a derivative of the translation."
+   ],
+   "permissionMayBeRequiredFor": [
+    "Reproducing V1 translation or commentary in the public repository or product.",
+    "Project wording closely derived from V1."
+   ],
+   "attributionRequirement": "UNKNOWN as a licence term.",
+   "shareAlikeRequirement": "None observed.",
+   "privateReadingVsDistribution": "The repository is public on GitHub with no licence file (EV-GH-REPO), so committed text is distributed, not only read privately.",
+   "recommendedLowRiskHandling": "Hash + locator in new files; prioritise review of the 139 V1 PROJECT_WORDING occurrences, because product-facing wording is the highest-exposure use.",
+   "remainingDecisions": [
+    {
+     "by": "OWNER",
+     "decision": "Choose v3 option per V1, and decide whether PROJECT_WORDING that follows V1 is rewritten independently."
+    },
+    {
+     "by": "LEGAL",
+     "decision": "Protection status of the V1 translation and the boundary between translation reuse and independent paraphrase."
+    }
+   ],
+   "status": [
+    "RIGHTS_UNCERTAIN",
+    "OWNER_DECISION_NEEDED",
+    "HUMAN_REVIEW_NEEDED"
+   ],
+   "releaseAuthorized": "NO"
+  },
+  {
+   "entryId": "V1-ED1973",
+   "sourceId": "vu-tai-luc-toan-thu",
+   "layer": "modern_edited_edition",
+   "layerNote": "'Ngân Hà Thư Xã, 1973' appears only on a sales page and the head of a circulating scan; not library-verified.",
+   "registeredEdition": "None registered in sources.json editions[]; provisional PDF identity sha256 38ca2325…641b proposed in evidence-integration (not a registry entry).",
+   "rightsHolder": "UNKNOWN",
+   "rightsHolderBasis": "Publisher and year unverified.",
+   "repoUse": "Same as V1-TRANSLATION (the circulating copy is the only text used).",
+   "primaryEvidence": [
+    {
+     "evidenceId": "REPO",
+     "url": "repo:docs/knowledge/sources.json",
+     "retrievedAt": "2026-10-19",
+     "sha256": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671",
+     "quotedTerm": "\"copyrightNotes\": \"Không chép nguyên văn. Bản scan trên mạng không được dùng làm ấn bản đã kiểm.\" (L38)"
+    }
+   ],
+   "clearlyPermitted": [
+    "Citing the unverified imprint as an unverified statement."
+   ],
+   "uncertain": [
+    "Whether this imprint exists as stated and who holds any publisher rights."
+   ],
+   "permissionMayBeRequiredFor": [
+    "Any reproduction of the edition's text or layout."
+   ],
+   "attributionRequirement": "UNKNOWN.",
+   "shareAlikeRequirement": "None observed.",
+   "privateReadingVsDistribution": "Not applicable beyond V1-TRANSLATION.",
+   "recommendedLowRiskHandling": "Keep the imprint marked unverified; do not present it as the rights holder.",
+   "remainingDecisions": [
+    {
+     "by": "OWNER",
+     "decision": "Whether to seek library verification of the V1 imprint."
+    }
+   ],
+   "status": [
+    "RIGHTS_UNCERTAIN"
+   ],
+   "releaseAuthorized": "NO"
+  },
+  {
+   "entryId": "V1-PDF",
+   "sourceId": "vu-tai-luc-toan-thu",
+   "layer": "scanned_pdf_and_website_contribution",
+   "layerNote": "170-page PDF with a VNI-encoded text layer, served at file.docsach.edu.vn; a website distribution layer separate from the translation.",
+   "registeredEdition": "Not registered in sources.json; sha256 38ca2325340ff7cf55e1165edc07d1fc1d64c83f69bd0c89a27d08f6e122641b (evidence-integration/VIETNAMESE_SOURCE_VERIFICATION.md L9).",
+   "rightsHolder": "UNKNOWN",
+   "rightsHolderBasis": "The hosting site claims 'All rights reserved' for itself; no statement of authority from the translator or publisher observed.",
+   "repoUse": "Source of the V1 text layer; the PDF is not committed.",
+   "primaryEvidence": [
+    {
+     "evidenceId": "EV-DOCSACH-HOME",
+     "url": "https://docsach.edu.vn/",
+     "retrievedAt": "2026-10-19T09:14:50Z",
+     "sha256": "2bae6360d22542d6629cdc66abeb6ccc70c897c564c9bde583d27d5f061053e9",
+     "quotedTerm": "© 2024 DocSach.edu.vn. All rights reserved.",
+     "note": "Home-page footer. A 'Chính sách' label is shown but no resolvable policy URL was found in the served HTML; no terms page observed."
+    },
+    {
+     "evidenceId": "REPO",
+     "url": "repo:docs/knowledge/sources.json",
+     "retrievedAt": "2026-10-19",
+     "sha256": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671",
+     "quotedTerm": "\"copyrightNotes\": \"Không chép nguyên văn. Bản scan trên mạng không được dùng làm ấn bản đã kiểm.\" (L38)"
+    }
+   ],
+   "clearlyPermitted": [
+    "The file was publicly downloadable (accessibility is not permission)."
+   ],
+   "uncertain": [
+    "Whether docsach.edu.vn is authorised to distribute the book.",
+    "No terms or policy page could be observed."
+   ],
+   "permissionMayBeRequiredFor": [
+    "Committing or redistributing the PDF or its text layer."
+   ],
+   "attributionRequirement": "UNKNOWN.",
+   "shareAlikeRequirement": "None observed.",
+   "privateReadingVsDistribution": "sources.json already says online scans are not a checked edition; private reading ≠ distribution.",
+   "recommendedLowRiskHandling": "Keep out of the repository; identify by URL + sha256 only.",
+   "remainingDecisions": [
+    {
+     "by": "OWNER",
+     "decision": "Whether to register this file as a provisional edition (H-01) knowing its distribution authority is unknown."
+    }
+   ],
+   "status": [
+    "RIGHTS_UNCERTAIN"
+   ],
+   "releaseAuthorized": "NO"
+  },
+  {
+   "entryId": "H1-WORK",
+   "sourceId": "nguyen-phat-loc-ham-so",
+   "layer": "historical_underlying_work",
+   "layerNote": "Tử Vi Hàm Số by Nguyễn Phát Lộc, a modern Vietnamese book; not a classical text.",
+   "registeredEdition": "sourceId nguyen-phat-loc-ham-so; registered URL is a secondary introduction page (tuvisonkhiem.vn); publicationYear null; no edition registered",
+   "rightsHolder": "UNKNOWN",
+   "rightsHolderBasis": "Author named; no rights statement, publisher or assignment observed.",
+   "repoUse": "145 itemised H1 occurrences (86 distinct by coreSha256, 92 by exact NFC), taken from a web excerpt page (see H1-WEB).",
+   "primaryEvidence": [
+    {
+     "evidenceId": "REPO",
+     "url": "repo:docs/knowledge/sources.json",
+     "retrievedAt": "2026-10-19",
+     "sha256": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671",
+     "quotedTerm": "\"copyrightNotes\": \"Không chép nguyên văn.\" (nguyen-phat-loc-ham-so, L80)"
+    },
+    {
+     "evidenceId": "EV-GH-REPO",
+     "url": "https://api.github.com/repos/hptbee/b3_tuvi",
+     "retrievedAt": "2026-10-19T09:18:25Z",
+     "sha256": "cd43d70c4b04602ca15cc039a3de98e7e60ddfcc6f29a1c607bbe380c342cf9f",
+     "quotedTerm": "\"private\": false, \"visibility\": \"public\", \"license\": null",
+     "note": "Anonymous read-only API request for the origin remote named in .git/config. No git command was run."
+    }
+   ],
+   "clearlyPermitted": [
+    "Nothing beyond private reading; no licence observed."
+   ],
+   "uncertain": [
+    "Protection status of the book (author dates and jurisdiction not established)."
+   ],
+   "permissionMayBeRequiredFor": [
+    "Reproduction of H1 text in the public repository or product."
+   ],
+   "attributionRequirement": "UNKNOWN as a licence term.",
+   "shareAlikeRequirement": "None observed.",
+   "privateReadingVsDistribution": "The repository is public on GitHub with no licence file (EV-GH-REPO), so committed text is distributed, not only read privately.",
+   "recommendedLowRiskHandling": "Hash + locator; no new H1 text.",
+   "remainingDecisions": [
+    {
+     "by": "OWNER",
+     "decision": "Choose v3 option for H1."
+    },
+    {
+     "by": "LEGAL",
+     "decision": "Protection status of H1."
+    }
+   ],
+   "status": [
+    "RIGHTS_UNCERTAIN",
+    "OWNER_DECISION_NEEDED"
+   ],
+   "releaseAuthorized": "NO"
+  },
+  {
+   "entryId": "H1-WEB",
+   "sourceId": "nguyen-phat-loc-ham-so",
+   "layer": "website_contribution",
+   "layerNote": "The H1 text actually used is a web excerpt page on tuvi.xemtuong.net. The site's terms govern use of the site; they are not the author's grant.",
+   "registeredEdition": "Not registered in sources.json; v2 scratch identity hs.html sha256 341752de…8a85 (today's served bytes differ).",
+   "rightsHolder": "UNKNOWN",
+   "rightsHolderBasis": "The site claims exclusive ownership of all its content; whether it holds any right in Nguyễn Phát Lộc's text is not established.",
+   "repoUse": "All 145 H1 occurrences.",
+   "primaryEvidence": [
+    {
+     "evidenceId": "EV-XT-QUYDINH",
+     "url": "https://tuvi.xemtuong.net/quydinh.php",
+     "retrievedAt": "2026-10-19T09:16:31Z",
+     "sha256": "bb92a9f3032b6b3ae0ef93da9950ee2b6988327fceef28e7af50e5785f27b983",
+     "quotedTerm": "Người dùng chỉ được phép sử dụng nội dung cho mục đích nghiên cứu cá nhân phi thương mại."
+    },
+    {
+     "evidenceId": "EV-XT-QUYDINH",
+     "url": "https://tuvi.xemtuong.net/quydinh.php",
+     "retrievedAt": "2026-10-19T09:16:31Z",
+     "sha256": "bb92a9f3032b6b3ae0ef93da9950ee2b6988327fceef28e7af50e5785f27b983",
+     "quotedTerm": "Nghiêm cấm hành vi sao chép, tái bản, hoặc phân phối nội dung của XT … khi chưa có sự đồng ý bằng văn bản",
+     "note": "Section III of the same page claims all content (text, algorithms, design, code) as exclusive property of the site operator; whether that covers a third-party book reproduced on the site is not established."
+    },
+    {
+     "evidenceId": "EV-XT-H1-PAGE",
+     "url": "https://tuvi.xemtuong.net/show.php?id=tu_vi_ham_so",
+     "retrievedAt": "2026-10-19T09:14:49Z",
+     "sha256": "ccc6ef5b4193d88e483761d8f5df0249e9dd408470523ba9a7af089bb4ef77ab",
+     "quotedTerm": "Ghi rõ nguồn XemTuong.net khi Quý vị phát hành lại nội dung trên website này. © 2006 - 2026 XemTuong.net All rights reserved",
+     "note": "Dynamic page; today's bytes differ from the v2 scratch capture hs.html 341752de…8a85, so this hash pins only today's retrieval."
+    },
+    {
+     "evidenceId": "EV-GH-REPO",
+     "url": "https://api.github.com/repos/hptbee/b3_tuvi",
+     "retrievedAt": "2026-10-19T09:18:25Z",
+     "sha256": "cd43d70c4b04602ca15cc039a3de98e7e60ddfcc6f29a1c607bbe380c342cf9f",
+     "quotedTerm": "\"private\": false, \"visibility\": \"public\", \"license\": null",
+     "note": "Anonymous read-only API request for the origin remote named in .git/config. No git command was run."
+    }
+   ],
+   "clearlyPermitted": [
+    "Per the site's own current terms: use for personal, non-commercial research."
+   ],
+   "uncertain": [
+    "The site terms prohibit copying, republishing or distributing without written consent, while the page footer asks for credit when republishing: the two statements conflict.",
+    "Whether these terms (retrieved 2026-10-19) were the terms in force when the excerpt was captured.",
+    "Whether committing excerpts to a public repository is 'personal research use' under the site's terms (it is distribution)."
+   ],
+   "permissionMayBeRequiredFor": [
+    "Retaining or adding H1 text in the public repository (site terms ask for written consent; the author/rights holder's position is separate and unknown)."
+   ],
+   "attributionRequirement": "The footer asks for 'Ghi rõ nguồn XemTuong.net' when republishing; attribution does not satisfy the separate written-consent clause.",
+   "shareAlikeRequirement": "None observed.",
+   "privateReadingVsDistribution": "This is the only source with an observed term limiting use to personal non-commercial research. The repository is public on GitHub with no licence file (EV-GH-REPO), so committed text is distributed, not only read privately.",
+   "recommendedLowRiskHandling": "Treat H1 as the highest site-terms risk: prefer locator + hash replacement (v3 option c) for H1 text, and record the site terms hash in any addendum.",
+   "remainingDecisions": [
+    {
+     "by": "OWNER",
+     "decision": "Whether H1 occurrences are withheld (option c) given the site's no-copy term, or whether written consent is sought (option d; no contact made here)."
+    },
+    {
+     "by": "LEGAL",
+     "decision": "Effect of website terms on text the site does not itself author, and on research quotation."
+    }
+   ],
+   "status": [
+    "RIGHTS_UNCERTAIN",
+    "OWNER_DECISION_NEEDED",
+    "EVIDENCE_AVAILABLE"
+   ],
+   "releaseAuthorized": "NO"
+  },
+  {
+   "entryId": "QS-WORK",
+   "sourceId": "ziwei-quanshu-tradition",
+   "layer": "historical_underlying_work",
+   "layerNote": "紫微斗數全書, traditionally attributed to 陳希夷; the 羅序 in 卷一 is dated 嘉靖庚戌 (1550). This layer is the classical text only.",
+   "registeredEdition": "sourceId ziwei-quanshu-tradition (unverified_attribution; edition null)",
+   "rightsHolder": "UNKNOWN",
+   "rightsHolderBasis": "No rights holder is identified for the classical work; none is expected for a 16th-century text, but this file draws no legal conclusion.",
+   "repoUse": "Basis for the Wikisource excerpts, iztro transcription and NAJ W1 images.",
+   "primaryEvidence": [
+    {
+     "evidenceId": "REPO",
+     "url": "repo:docs/knowledge/sources.json",
+     "retrievedAt": "2026-10-19",
+     "sha256": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671",
+     "quotedTerm": "\"copyrightNotes\": \"Không chép nguyên văn.\" (ziwei-quanshu-tradition, L21)"
+    },
+    {
+     "evidenceId": "REPO",
+     "url": "repo:docs/knowledge/research/source-reproducibility-v3/qing-excerpts/LICENSE_AND_ATTRIBUTION.md",
+     "retrievedAt": "2026-10-19",
+     "sha256": "6456a01482f38b4d846476cd5da90b22899bd55c3981e8542358679bccfe0aff",
+     "quotedTerm": "No licence template is present in the three stored wikitexts. (L24, item 2)"
+    }
+   ],
+   "clearlyPermitted": [
+    "Describing, analysing and citing the classical text by locator."
+   ],
+   "uncertain": [
+    "Which print edition each modern transcription follows; a modern punctuated or collated edition may carry its own editorial layer.",
+    "sources.json still carries 'Không chép nguyên văn' for this sourceId; reconciling that note with the committed Qing excerpts is an owner matter."
+   ],
+   "permissionMayBeRequiredFor": [
+    "Nothing identified for the classical text itself; permissions attach to modern layers (WS-*, IZ-*, NAJ-IMG)."
+   ],
+   "attributionRequirement": "Scholarly citation; no licence term applies at this layer as observed.",
+   "shareAlikeRequirement": "None at this layer.",
+   "privateReadingVsDistribution": "Distribution questions arise from the modern layer copied, not from the classical text.",
+   "recommendedLowRiskHandling": "Always name the modern layer actually copied (Wikisource revision, iztro blob, NAJ image) and apply that layer's terms.",
+   "remainingDecisions": [
+    {
+     "by": "OWNER",
+     "decision": "Reconcile the 'Không chép nguyên văn' note for ziwei-quanshu-tradition with the committed qing-excerpts."
+    },
+    {
+     "by": "LEGAL",
+     "decision": "Confirm no protection subsists in the classical text or in the unidentified base print edition."
+    }
+   ],
+   "status": [
+    "EVIDENCE_AVAILABLE",
+    "OWNER_DECISION_NEEDED"
+   ],
+   "releaseAuthorized": "NO"
+  },
+  {
+   "entryId": "WS-CONTRIB",
+   "sourceId": "ziwei-quanshu-tradition",
+   "layer": "modern_transcription_and_website_contribution",
+   "layerNote": "Chinese Wikisource transcriptions 紫微斗數全書/卷一 rev 7913704 (2026-08-07), 卷二 rev 1963110 (2020-09-04), 卷三 rev 2268626 (2023-03-15). Contributors' transcription, punctuation, markup and headings are the licensed layer.",
+   "registeredEdition": "Pinned revisions with MediaWiki sha1 b13e1db3…e206, 0e567caa…b400, c66d7a54…f4a3 (source-reproducibility-v2 REVISION_EVIDENCE.json); not separate sources.json editions.",
+   "rightsHolder": "The Wikisource contributors listed in each page's history (as a class; individuals not enumerated or verified).",
+   "rightsHolderBasis": "Wikimedia Terms of Use: contributors license their own text under CC BY-SA 4.0 and GFDL (EV-WMF-TOU); rev 1963110 and 2268626 predate the June 7, 2023 Terms and were made under the earlier Terms.",
+   "repoUse": "qing-excerpts/: WS1 33 of 874 lines (1,749 characters), WS2 133 of 1,661 lines (5,986 characters), WS3 none; verbatim wikitext.",
+   "primaryEvidence": [
+    {
+     "evidenceId": "EV-WS1-RENDER",
+     "url": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+     "retrievedAt": "2026-10-19T09:14:39Z",
+     "sha256": "77f249936290ee265615ec5ebb1352b49f7c03bb9875f5bb87e7d0702504b7ec",
+     "quotedTerm": "本站的全部文字在知识共享 署名-相同方式共享 4.0协议之条款下提供，附加条款亦可能应用。",
+     "note": "Site-wide footer on the rendered revision (wgRevisionId 7913704). No PD-* or public-domain template string found in the rendered page."
+    },
+    {
+     "evidenceId": "EV-WS2-RENDER",
+     "url": "https://zh.wikisource.org/w/index.php?oldid=1963110",
+     "retrievedAt": "2026-10-19T09:14:40Z",
+     "sha256": "747e6f43a6cd689dbf4ded77aa563e772f3d8671094baf5e50b5cb284fced45f",
+     "quotedTerm": "本站的全部文字在知识共享 署名-相同方式共享 4.0协议之条款下提供，附加条款亦可能应用。",
+     "note": "Site-wide footer on the rendered revision (wgRevisionId 1963110, revision timestamp 2020-09-04, i.e. made under the 2014-2023 Terms). No public-domain template found."
+    },
+    {
+     "evidenceId": "EV-WS3-RENDER",
+     "url": "https://zh.wikisource.org/w/index.php?oldid=2268626",
+     "retrievedAt": "2026-10-19T09:14:42Z",
+     "sha256": "4aef15d2629d7f6d2d290e50fd15e9f8bc2582aa933ee170caf220edcc3ff5f4",
+     "quotedTerm": "本站的全部文字在知识共享 署名-相同方式共享 4.0协议之条款下提供，附加条款亦可能应用。",
+     "note": "Site-wide footer on the rendered revision (wgRevisionId 2268626, revision timestamp 2023-03-15, before June 7, 2023). No public-domain template found."
+    },
+    {
+     "evidenceId": "EV-WS-COPYRIGHT",
+     "url": "https://zh.wikisource.org/w/index.php?title=Wikisource:%E7%89%88%E6%9D%83%E4%BF%A1%E6%81%AF&action=raw",
+     "retrievedAt": "2026-10-19T09:15:36Z",
+     "sha256": "03342144387ce14752b2801c643ce56c7d7a3b1a72ba312623f02528c46affd0",
+     "quotedTerm": "请注意您对维基文库的所有贡献都被认为是在CC BY-SA 4.0和GFDL下发布"
+    },
+    {
+     "evidenceId": "EV-WMF-TOU",
+     "url": "https://foundation.wikimedia.org/w/index.php?title=Policy:Terms_of_Use&action=raw",
+     "retrievedAt": "2026-10-19T09:14:37Z",
+     "sha256": "c96ef93b439ff9b8242dc3233f41ede57c0984ef9153fafa51aa5f8cf0678832",
+     "quotedTerm": "When you submit text to which you hold the copyright, you agree to license it under: ... CC BY-SA 4.0, and ... GFDL",
+     "note": "Wikitext source of the Terms of Use page; rendered page https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use retrieved 2026-10-19T09:14:36Z sha256 0890946307917e9b9aa85d196dbd8fabecdaf572370e313b3de85fcd821fc817. The same page lists the 2014-2023 Terms as effective until June 7, 2023."
+    },
+    {
+     "evidenceId": "EV-WMF-TOU",
+     "url": "https://foundation.wikimedia.org/w/index.php?title=Policy:Terms_of_Use&action=raw",
+     "retrievedAt": "2026-10-19T09:14:37Z",
+     "sha256": "c96ef93b439ff9b8242dc3233f41ede57c0984ef9153fafa51aa5f8cf0678832",
+     "quotedTerm": "Through hyperlink (where possible) or URL to the page or pages that you are reusing"
+    },
+    {
+     "evidenceId": "EV-WMF-TOU",
+     "url": "https://foundation.wikimedia.org/w/index.php?title=Policy:Terms_of_Use&action=raw",
+     "retrievedAt": "2026-10-19T09:14:37Z",
+     "sha256": "c96ef93b439ff9b8242dc3233f41ede57c0984ef9153fafa51aa5f8cf0678832",
+     "quotedTerm": "you agree to license the modified or added content under CC BY-SA 4.0 or later"
+    },
+    {
+     "evidenceId": "EV-WMF-TOU",
+     "url": "https://foundation.wikimedia.org/w/index.php?title=Policy:Terms_of_Use&action=raw",
+     "retrievedAt": "2026-10-19T09:14:37Z",
+     "sha256": "c96ef93b439ff9b8242dc3233f41ede57c0984ef9153fafa51aa5f8cf0678832",
+     "quotedTerm": "To determine the license that applies ... you should review the page footer, page history, and discussion page."
+    }
+   ],
+   "clearlyPermitted": [
+    "Copying, redistributing and modifying the contributors' text under CC BY-SA (4.0 per the current footer; earlier edits under the licence then in force) or GFDL, subject to that licence's conditions."
+   ],
+   "uncertain": [
+    "The licence version applicable to each line: rev 1963110 (2020) and 2268626 (2023-03) predate the 2023 Terms, so individual edits may be CC BY-SA 3.0 + GFDL.",
+    "Whether the transcribed text was imported from a modern print edition with its own terms (the ToU warns imported text may carry additional attribution requirements; no import notice or talk page was observed).",
+    "Whether the repository's surrounding files (which are unlicensed) constitute an adaptation that would trigger share-alike."
+   ],
+   "permissionMayBeRequiredFor": [
+    "No further permission identified for use within CC BY-SA terms; use outside those terms (e.g. without attribution or under incompatible terms) would need it."
+   ],
+   "attributionRequirement": "Required: link/URL to the revision and its history (ToU attribution option i), plus licence notice. The v3 attribution line in LICENSE_AND_ATTRIBUTION.md names revisions and contributors but does not itself state the licence.",
+   "shareAlikeRequirement": "Yes: modified or added content based on these pages must be licensed CC BY-SA 4.0 or later (ToU 'Modifications or additions').",
+   "privateReadingVsDistribution": "Licensed for distribution, conditioned on attribution and share-alike; the public repository is such a distribution.",
+   "recommendedLowRiskHandling": "Keep the excerpts verbatim and segregated in qing-excerpts/; add (via the owner) an explicit 'CC BY-SA 4.0 (earlier edits possibly 3.0) / GFDL' notice with revision and history URLs next to the files; never merge excerpt text into project wording or runtime data without carrying the licence.",
+   "remainingDecisions": [
+    {
+     "by": "OWNER",
+     "decision": "Adopt the v3 option 'keep with attribution, treat as CC BY-SA' and add the licence notice, or remove excerpts and fall back to hashes."
+    },
+    {
+     "by": "OWNER",
+     "decision": "Whether any repository file derived from the excerpts must be marked CC BY-SA (share-alike scope)."
+    },
+    {
+     "by": "LEGAL",
+     "decision": "Whether a pure transcription of a public-domain text carries copyrightable contribution at all (affects whether CC BY-SA conditions bind)."
+    }
+   ],
+   "status": [
+    "EVIDENCE_AVAILABLE",
+    "OWNER_DECISION_NEEDED"
+   ],
+   "releaseAuthorized": "NO"
+  },
+  {
+   "entryId": "IZ-SOFTWARE",
+   "sourceId": "iztro-modern-software",
+   "layer": "website_contribution",
+   "layerNote": "Modern software source file src/astro/palace.ts at commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb.",
+   "registeredEdition": "editionId iztro-modern-2f00e2ab0c80; contentSha256 a9c6d844…5273",
+   "rightsHolder": "'All Contributors' as stated in the MIT LICENSE at the pinned commit (stated, not individually verified).",
+   "rightsHolderBasis": "LICENSE at the pinned commit (EV-IZTRO-LICENSE).",
+   "repoUse": "Inert evidence text and bounded function span; not imported or executed (sources.json copyrightNotes).",
+   "primaryEvidence": [
+    {
+     "evidenceId": "EV-IZTRO-LICENSE",
+     "url": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/LICENSE",
+     "retrievedAt": "2026-10-19T09:14:42Z",
+     "sha256": "e6c7b6e313cbda3135b41bccc66c98be132cb8319d0d465903d17e669e748b36",
+     "quotedTerm": "Copyright (c) 2023 All Contributors. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files"
+    },
+    {
+     "evidenceId": "EV-IZTRO-LICENSE",
+     "url": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/LICENSE",
+     "retrievedAt": "2026-10-19T09:14:42Z",
+     "sha256": "e6c7b6e313cbda3135b41bccc66c98be132cb8319d0d465903d17e669e748b36",
+     "quotedTerm": "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software."
+    },
+    {
+     "evidenceId": "EV-IZTRO-README",
+     "url": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/README.md",
+     "retrievedAt": "2026-10-19T09:16:33Z",
+     "sha256": "fca14c33efc7209278c1abf18bd47a73027007fd04b23b06f9cdc21a64a6c522",
+     "quotedTerm": "## 版权 … [MIT License](https://github.com/SylarLong/iztro/blob/main/LICENSE) … Copyright © 2023 All Contributors"
+    }
+   ],
+   "clearlyPermitted": [
+    "Use, copy, modify, merge, publish, distribute, sublicense and sell, under MIT, at the pinned commit."
+   ],
+   "uncertain": [
+    "Whether every file at the commit is covered by the root LICENSE (assumed for source code; not verified file by file)."
+   ],
+   "permissionMayBeRequiredFor": [
+    "None identified within MIT terms."
+   ],
+   "attributionRequirement": "Required: include the MIT copyright and permission notice in copies or substantial portions.",
+   "shareAlikeRequirement": "None (MIT is permissive).",
+   "privateReadingVsDistribution": "MIT permits distribution with the notice.",
+   "recommendedLowRiskHandling": "Keep the full MIT notice with any committed span (sources.json says it is preserved); cite the commit pin.",
+   "remainingDecisions": [
+    {
+     "by": "OWNER",
+     "decision": "Confirm the MIT notice accompanies every committed iztro span."
+    }
+   ],
+   "status": [
+    "EVIDENCE_AVAILABLE"
+   ],
+   "releaseAuthorized": "NO"
+  },
+  {
+   "entryId": "IZ-TRANSCRIPTION",
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "layer": "modern_transcription",
+   "layerNote": "iztro documentation page docs/zh_TW/learn/ancientBook-2.html at the pinned commit: a modern transcription of a classical text, with site footer. The classical text (QS-WORK) and iztro's transcription/presentation are separate layers.",
+   "registeredEdition": "editionId iztro-juan2-2f00e2ab0c80; contentSha256 438d8a20…443a (matches today's retrieval)",
+   "rightsHolder": "UNKNOWN",
+   "rightsHolderBasis": "Repository LICENSE grants MIT for 'software and associated documentation files' by 'All Contributors', but the page footer states '© 2025 iztro.com All rights reserved'.",
+   "repoUse": "Bounded classical-source passages/context and original Vietnamese annotations; no HTML/JS mirrored (sources.json copyrightNotes).",
+   "primaryEvidence": [
+    {
+     "evidenceId": "EV-IZTRO-ANCIENTBOOK2",
+     "url": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/docs/zh_TW/learn/ancientBook-2.html",
+     "retrievedAt": "2026-10-19T09:16:34Z",
+     "sha256": "438d8a20c62e9e27168f5b7e2f969d6ea196ce2b83732b8679ab14644118443a",
+     "quotedTerm": "© 2025 iztro.com All rights reserved.",
+     "note": "Bytes equal the sources.json edition pin contentSha256 438d8a20…443a. The footer notice conflicts on its face with the repository MIT LICENSE."
+    },
+    {
+     "evidenceId": "EV-IZTRO-LICENSE",
+     "url": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/LICENSE",
+     "retrievedAt": "2026-10-19T09:14:42Z",
+     "sha256": "e6c7b6e313cbda3135b41bccc66c98be132cb8319d0d465903d17e669e748b36",
+     "quotedTerm": "Copyright (c) 2023 All Contributors. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files"
+    },
+    {
+     "evidenceId": "EV-IZTRO-README",
+     "url": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/README.md",
+     "retrievedAt": "2026-10-19T09:16:33Z",
+     "sha256": "fca14c33efc7209278c1abf18bd47a73027007fd04b23b06f9cdc21a64a6c522",
+     "quotedTerm": "## 版权 … [MIT License](https://github.com/SylarLong/iztro/blob/main/LICENSE) … Copyright © 2023 All Contributors"
+    }
+   ],
+   "clearlyPermitted": [
+    "Citing the blob URL and hash; reading the page."
+   ],
+   "uncertain": [
+    "Whether the MIT grant covers the documentation transcription given the conflicting 'All rights reserved' footer.",
+    "Which print edition the transcription follows; whether its punctuation/editing is an independent contribution."
+   ],
+   "permissionMayBeRequiredFor": [
+    "Reproducing transcription text beyond bounded passages if the footer claim, not MIT, governs."
+   ],
+   "attributionRequirement": "If MIT governs: the MIT notice. If the footer governs: UNKNOWN.",
+   "shareAlikeRequirement": "None observed.",
+   "privateReadingVsDistribution": "The repository is public on GitHub with no licence file (EV-GH-REPO), so committed text is distributed, not only read privately.",
+   "recommendedLowRiskHandling": "Keep committed passages bounded, keep the MIT notice and the footer observation together, and prefer Wikisource or NAJ locators for any Qing/Ming reading that must be shown.",
+   "remainingDecisions": [
+    {
+     "by": "OWNER",
+     "decision": "Whether the MIT/footer conflict is acceptable for the bounded passages already committed."
+    },
+    {
+     "by": "LEGAL",
+     "decision": "Which notice governs the documentation transcription."
+    }
+   ],
+   "status": [
+    "RIGHTS_UNCERTAIN",
+    "OWNER_DECISION_NEEDED"
+   ],
+   "releaseAuthorized": "NO"
+  },
+  {
+   "entryId": "NAJ-OBJECT",
+   "sourceId": "ziwei-quanshu-tradition",
+   "layer": "historical_print_edition",
+   "layerNote": "Physical copy: 新鋟希夷陳先生紫微斗數全書, 7 juan, Ming print (catalogue: 刊本:明), NAJ 内閣文庫 漢書 子の部, call number 子060-0001, 2 volumes. A historical print edition, distinct both from the work and from its digital images.",
+   "registeredEdition": "Not a sources.json edition; research-only identity in evidence-integration/source-identity.json (W1 alias for NAJ-IIIF route).",
+   "rightsHolder": "National Archives of Japan holds the physical copy (verified from the item page). Holding the object is not a copyright claim in the text.",
+   "rightsHolderBasis": "EV-NAJ-ITEM-1078787 (call number, 利用制限の区分 公開).",
+   "repoUse": "Readings, region coordinates and hashes in research files; no images committed.",
+   "primaryEvidence": [
+    {
+     "evidenceId": "EV-NAJ-ITEM-1078787",
+     "url": "https://www.digital.archives.go.jp/file/1078787",
+     "retrievedAt": "2026-10-19T09:15:36Z",
+     "sha256": "794451434560fca7a7287c93db4274a5b3ac0e9daff074f9ceb0fbb03e1eba3b",
+     "quotedTerm": "請求番号 子０６０－０００１ … 利用制限の区分 公開 … 二次利用の可否 メタデータの利用条件: CC0",
+     "note": "Item page also gives a citation example: 「新鋟希夷陳先生紫微斗数全書」（子０６０－０００１）、国立公文書館デジタルアーカイブ、URI（参照 date）."
+    },
+    {
+     "evidenceId": "REPO",
+     "url": "repo:docs/knowledge/research/evidence-integration/source-identity.json",
+     "retrievedAt": "2026-10-19",
+     "sha256": "f5e64b486427b8342ea404f808b242af8020ee478f09b57b514cd3b501cfe666",
+     "quotedTerm": "\"catalogueMetadataLicence\": \"CC0 (metadata only)\" … \"imageReuseTermsChecked\": false (L28, L30)"
+    }
+   ],
+   "clearlyPermitted": [
+    "Citing the item by title, call number and URI; access status is 公開 (open)."
+   ],
+   "uncertain": [
+    "None material for the Ming text itself in this packet; print year not verified."
+   ],
+   "permissionMayBeRequiredFor": [
+    "None identified for citing the object."
+   ],
+   "attributionRequirement": "NAJ recommends the citation form shown on the item page (EV-NAJ-ITEM-1078787).",
+   "shareAlikeRequirement": "None.",
+   "privateReadingVsDistribution": "See NAJ-IMAGES for the images.",
+   "recommendedLowRiskHandling": "Cite as 「新鋟希夷陳先生紫微斗数全書」（子060-0001）、国立公文書館デジタルアーカイブ、https://www.digital.archives.go.jp/file/1078787 (参照 date).",
+   "remainingDecisions": [],
+   "status": [
+    "EVIDENCE_AVAILABLE"
+   ],
+   "releaseAuthorized": "NO"
+  },
+  {
+   "entryId": "NAJ-IMAGES",
+   "sourceId": "ziwei-quanshu-tradition",
+   "layer": "image_copyright",
+   "layerNote": "NAJ digital images (IIIF) of 子060-0001, used as W1 page images: 冊1 https://www.digital.archives.go.jp/img/4468520 (129 frames), 冊2 https://www.digital.archives.go.jp/img/4469314 (137 frames). This is the layer criterion c8 needs ('NAJ reuse terms').",
+   "registeredEdition": "Research identity NAJ-IIIF route (alias W1); 33 regions re-acquired hash-identical (evidence-integration/naj-region-reacquisition.json).",
+   "rightsHolder": "National Archives of Japan as provider of the digital content (its secondary-use page governs); no separate copyright claim in the images was observed.",
+   "rightsHolderBasis": "EV-NAJ-SECONDARY-USE sections 1 and 3.",
+   "repoUse": "IIIF URLs, region coordinates and hashes only; no image bytes committed (contract: NAJ images are not copied).",
+   "primaryEvidence": [
+    {
+     "evidenceId": "EV-NAJ-SECONDARY-USE",
+     "url": "https://www.digital.archives.go.jp/secondary-use",
+     "retrievedAt": "2026-10-19T09:15:34Z",
+     "sha256": "ad98ef4acd3ed228d2832547bad76df9215c135c601e50fa151136a84ffcdd1e",
+     "quotedTerm": "営利・非営利を問わず、自由に複製・改変・再配布が可能です。また、二次利用に関する申請や手続きは不要です。",
+     "note": "Section 3 of the NAJ Digital Archive secondary-use page. Section 1 says digital content including digitised material images may be used freely (任意にご利用いただけます), user bears responsibility."
+    },
+    {
+     "evidenceId": "EV-NAJ-SECONDARY-USE",
+     "url": "https://www.digital.archives.go.jp/secondary-use",
+     "retrievedAt": "2026-10-19T09:15:34Z",
+     "sha256": "ad98ef4acd3ed228d2832547bad76df9215c135c601e50fa151136a84ffcdd1e",
+     "quotedTerm": "特に広く一般に公開・配布される媒体での利用に際しては、出典の明示を推奨します。※最も簡潔な表記例：「国立公文書館所蔵」"
+    },
+    {
+     "evidenceId": "EV-NAJ-SECONDARY-USE",
+     "url": "https://www.digital.archives.go.jp/secondary-use",
+     "retrievedAt": "2026-10-19T09:15:34Z",
+     "sha256": "ad98ef4acd3ed228d2832547bad76df9215c135c601e50fa151136a84ffcdd1e",
+     "quotedTerm": "提供するデータを改変（編集・加工等）して利用する場合は、出来る限りそのことを明示してください。"
+    },
+    {
+     "evidenceId": "EV-NAJ-SECONDARY-USE",
+     "url": "https://www.digital.archives.go.jp/secondary-use",
+     "retrievedAt": "2026-10-19T09:15:34Z",
+     "sha256": "ad98ef4acd3ed228d2832547bad76df9215c135c601e50fa151136a84ffcdd1e",
+     "quotedTerm": "第三者が著作権以外の権利（肖像権、プライバシー権、パブリシティ権等）を有しているコンテンツについては、利用者の責任で権利処理を行ってください。"
+    },
+    {
+     "evidenceId": "EV-NAJ-ITEM-1078787",
+     "url": "https://www.digital.archives.go.jp/file/1078787",
+     "retrievedAt": "2026-10-19T09:15:36Z",
+     "sha256": "794451434560fca7a7287c93db4274a5b3ac0e9daff074f9ceb0fbb03e1eba3b",
+     "quotedTerm": "請求番号 子０６０－０００１ … 利用制限の区分 公開 … 二次利用の可否 メタデータの利用条件: CC0",
+     "note": "Item page also gives a citation example: 「新鋟希夷陳先生紫微斗数全書」（子０６０－０００１）、国立公文書館デジタルアーカイブ、URI（参照 date）."
+    },
+    {
+     "evidenceId": "REPO",
+     "url": "repo:docs/knowledge/research/evidence-integration/source-identity.json",
+     "retrievedAt": "2026-10-19",
+     "sha256": "f5e64b486427b8342ea404f808b242af8020ee478f09b57b514cd3b501cfe666",
+     "quotedTerm": "\"catalogueMetadataLicence\": \"CC0 (metadata only)\" … \"imageReuseTermsChecked\": false (L28, L30)"
+    },
+    {
+     "evidenceId": "REPO",
+     "url": "repo:docs/knowledge/research/knowledge-first-batch-36/SOURCE_REVIEW_PREFLIGHT.md",
+     "retrievedAt": "2026-10-19",
+     "sha256": "3b41774558a25c5a9091efeb6e9939433aa4711a675f9c8f629f88e1b54f27ca",
+     "quotedTerm": "Access is not redistribution or public narration permission. (criterion 8, L20)"
+    }
+   ],
+   "clearlyPermitted": [
+    "Per the observed terms: reproduction, modification and redistribution of digitised material images, commercial or non-commercial, with no application or report required."
+   ],
+   "uncertain": [
+    "The attribution, modification-marking and appropriate-use items are phrased as requests (お願い/推奨); whether they are binding conditions is not decided here.",
+    "The terms page shows no version or effective date; the terms observed are as of 2026-10-19.",
+    "Third-party non-copyright rights are carved out (user's responsibility); none is apparent for a Ming book, but not assessed.",
+    "The Internet Archive re-upload of the same digitisation (IA-20260506_20260506_1217) is a different distribution whose terms were not checked."
+   ],
+   "permissionMayBeRequiredFor": [
+    "None identified under the observed terms for NAJ-served images."
+   ],
+   "attributionRequirement": "Recommended (not stated as mandatory): '国立公文書館所蔵', ideally with title, call number and linked URI; mark modified data (e.g. crops) as modified; do not present modified data as NAJ-made.",
+   "shareAlikeRequirement": "None observed.",
+   "privateReadingVsDistribution": "Unlike every Vietnamese source, distribution of these images is expressly allowed by the provider's terms as observed; the contract still forbids copying them into this packet.",
+   "recommendedLowRiskHandling": "Continue to reference IIIF URLs and hashes rather than committing images; if images are ever shown, credit '国立公文書館所蔵' with title, 子060-0001 and URI, and state that crops are modified. Use NAJ, not the IA re-upload, as the cited route.",
+   "remainingDecisions": [
+    {
+     "by": "OWNER",
+     "decision": "Record the NAJ reuse terms (URL, retrieval date, sha256 ad98ef4a…dd1e) for criterion c8; source-identity.json still says imageReuseTermsChecked=false and is frozen, so recording needs an owner-authorised addendum. This does not by itself make c8 MET or any candidate eligible."
+    },
+    {
+     "by": "OWNER",
+     "decision": "Whether to treat the attribution request as mandatory project policy (low-risk: yes)."
+    }
+   ],
+   "status": [
+    "EVIDENCE_AVAILABLE",
+    "OWNER_DECISION_NEEDED"
+   ],
+   "releaseAuthorized": "NO"
+  },
+  {
+   "entryId": "NAJ-METADATA",
+   "sourceId": "ziwei-quanshu-tradition",
+   "layer": "website_contribution",
+   "layerNote": "NAJ catalogue (目録) metadata for 子060-0001.",
+   "registeredEdition": "Catalogue URL https://www.digital.archives.go.jp/file/1078787",
+   "rightsHolder": "National Archives of Japan (dedicated to CC0 per its terms).",
+   "rightsHolderBasis": "EV-NAJ-SECONDARY-USE section 2; EV-NAJ-ITEM-1078787 'メタデータの利用条件: CC0'.",
+   "repoUse": "Catalogue fields quoted in source-identity.json.",
+   "primaryEvidence": [
+    {
+     "evidenceId": "EV-NAJ-SECONDARY-USE",
+     "url": "https://www.digital.archives.go.jp/secondary-use",
+     "retrievedAt": "2026-10-19T09:15:34Z",
+     "sha256": "ad98ef4acd3ed228d2832547bad76df9215c135c601e50fa151136a84ffcdd1e",
+     "quotedTerm": "本デジタルアーカイブで公開している目録情報は、オープンデータとして…「CC0（CC0 1.0 全世界 パブリック・ドメイン提供）」で提供します。"
+    },
+    {
+     "evidenceId": "EV-NAJ-ITEM-1078787",
+     "url": "https://www.digital.archives.go.jp/file/1078787",
+     "retrievedAt": "2026-10-19T09:15:36Z",
+     "sha256": "794451434560fca7a7287c93db4274a5b3ac0e9daff074f9ceb0fbb03e1eba3b",
+     "quotedTerm": "請求番号 子０６０－０００１ … 利用制限の区分 公開 … 二次利用の可否 メタデータの利用条件: CC0",
+     "note": "Item page also gives a citation example: 「新鋟希夷陳先生紫微斗数全書」（子０６０－０００１）、国立公文書館デジタルアーカイブ、URI（参照 date）."
+    }
+   ],
+   "clearlyPermitted": [
+    "Reuse of catalogue metadata under CC0 1.0."
+   ],
+   "uncertain": [],
+   "permissionMayBeRequiredFor": [],
+   "attributionRequirement": "None required under CC0; NAJ asks for source indication in widely published media.",
+   "shareAlikeRequirement": "None.",
+   "privateReadingVsDistribution": "Distribution permitted.",
+   "recommendedLowRiskHandling": "Cite the catalogue URI anyway.",
+   "remainingDecisions": [],
+   "status": [
+    "EVIDENCE_AVAILABLE"
+   ],
+   "releaseAuthorized": "NO"
+  },
+  {
+   "entryId": "REPO-DISTRIBUTION",
+   "sourceId": "(all)",
+   "layer": "private_reading_vs_distribution",
+   "layerNote": "Cross-cutting: the act performed by the repository itself.",
+   "registeredEdition": "n/a",
+   "rightsHolder": "n/a",
+   "rightsHolderBasis": "n/a",
+   "repoUse": "1,982 itemised T1/V1/H1 occurrences in 254 files; qing-excerpts (WS1 33 lines, WS2 133 lines); 3 PNG crops from the T1 PDF; iztro bounded spans. All in Git history and merged PRs.",
+   "primaryEvidence": [
+    {
+     "evidenceId": "EV-GH-REPO",
+     "url": "https://api.github.com/repos/hptbee/b3_tuvi",
+     "retrievedAt": "2026-10-19T09:18:25Z",
+     "sha256": "cd43d70c4b04602ca15cc039a3de98e7e60ddfcc6f29a1c607bbe380c342cf9f",
+     "quotedTerm": "\"private\": false, \"visibility\": \"public\", \"license\": null",
+     "note": "Anonymous read-only API request for the origin remote named in .git/config. No git command was run."
+    }
+   ],
+   "clearlyPermitted": [
+    "Distribution of NAJ images/metadata, Wikisource excerpts (within CC BY-SA/GFDL) and iztro software (within MIT) on their observed terms."
+   ],
+   "uncertain": [
+    "v3 OPTIONS.md recorded 'Whether the repository is public was not checked'; it is now observed public with no licence, which raises the stakes of every RIGHTS_UNCERTAIN row.",
+    "Removing text from Git history would need a history rewrite (v3 D10), not considered here."
+   ],
+   "permissionMayBeRequiredFor": [
+    "T1, V1 and H1 text in the public repository (see their rows)."
+   ],
+   "attributionRequirement": "Per row.",
+   "shareAlikeRequirement": "Per row (Wikisource only).",
+   "privateReadingVsDistribution": "Private reading of downloaded copies stays in session scratch; anything committed is public distribution.",
+   "recommendedLowRiskHandling": "No new protected text; decide v3 options with the public status in view; consider adding a repository licence/notice that excludes third-party material and points to per-source terms.",
+   "remainingDecisions": [
+    {
+     "by": "OWNER",
+     "decision": "Whether the repository stays public while RIGHTS_UNCERTAIN rows are open, and whether to add a licence/third-party notice."
+    }
+   ],
+   "status": [
+    "EVIDENCE_AVAILABLE",
+    "OWNER_DECISION_NEEDED"
+   ],
+   "releaseAuthorized": "NO"
+  }
+ ]
+}
