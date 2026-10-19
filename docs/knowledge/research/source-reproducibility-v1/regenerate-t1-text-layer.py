@@ -7,6 +7,7 @@ outside the repository (the text is copyrighted; do not commit it). Prints the s
 Expected: PDF 941b1045...b4458, text layer 7f1b3195...b024 (pypdf 6.20.0, Python 3.10.0).
 """
 import hashlib
+import os
 import sys
 
 import pypdf
@@ -31,7 +32,12 @@ def main():
     print("pdf ", pdf_sha, "OK" if pdf_sha == PDF_SHA256 else "MISMATCH")
     print("text", text_sha, "OK" if text_sha == TEXT_SHA256 else "MISMATCH")
     if len(sys.argv) > 2:
-        with open(sys.argv[2], "wb") as f:
+        repo_root = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", ".."))
+        out = os.path.realpath(sys.argv[2])
+        if os.path.normcase(out) == os.path.normcase(repo_root) or os.path.normcase(out).startswith(os.path.normcase(repo_root) + os.sep):
+            print("refused: output path is inside the repository (%s); the T1 text is copyrighted" % repo_root)
+            return 2
+        with open(out, "wb") as f:
             f.write(data)
     return 0 if (pdf_sha == PDF_SHA256 and text_sha == TEXT_SHA256) else 1
 

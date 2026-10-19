@@ -43,7 +43,7 @@
     {
       "id": "HWSR-05",
       "kind": "HUMAN_READING",
-      "ask": "On the T1 PDF (sha256 941b1045…), confirm that printed page 137 carries the Thìn/Tuất line quoted at T1:5126, and that pages 70, 66, 159 and 191 match the matrix notes.",
+      "ask": "Re-download the T1 PDF from the recorded URL (owner approval: copyrighted, third-party host), check sha256 941b1045…, keep it outside the repo, and confirm that printed page 137 carries the Thìn/Tuất line quoted at T1:5126, and that pages 70, 66, 159 and 191 match the matrix notes.",
       "why": "SC-04 page correction; spot-check of the page rule (marker n = printed folio n).",
       "rows": 72
     },

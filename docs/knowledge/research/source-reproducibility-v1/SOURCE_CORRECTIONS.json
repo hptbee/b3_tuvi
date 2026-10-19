@@ -7,7 +7,7 @@
       "impact": "HIGH",
       "target": "docs/knowledge/research/knowledge-wave-3-1/major-stars/README.md:16-24 (Source availability)",
       "current": "111 rows cite files that exist only in the session scratch area … Those rows cannot be reproduced from the repo alone.",
-      "corrected": "33 of the 111 rows are reproducible from repository source-text files: 21 WS3 rows from IZ3 (derived-juan3.txt, script differences only except EC-01) and 12 WS1 諸星問答論 rows from the retained iztro Q&A excerpts (11 exact, 1 script variant). 78 rows (72 T1, 6 WS1) are scratch-only; their scratch files exist and are hashed (SCRATCH_ROW_INVENTORY.json).",
+      "corrected": "For 33 of the 111 rows the same passage is reproducible from repository source-text files: 11 literal matches (WS1 諸星問答論 rows in the retained iztro Q&A excerpts), 21 script-only variants (20 WS3 rows via IZ3, 1 WS1 row via the iztro Q&A) and 1 textual difference (menh:tham_lang#ev1: IZ3:392 reads 狼 where the quoted WS3 reads 狠). For the 22 variants only the passage is reproduced, not the literal quote. 78 rows (72 T1, 6 WS1) are scratch-only; their scratch files exist and are hashed (SCRATCH_ROW_INVENTORY.json).",
       "evidence": "counts.mjs re-derives each in-repo match from the repo files"
     },
     {
@@ -54,7 +54,23 @@
       "id": "SC-07",
       "impact": "HIGH",
       "status": "CANDIDATE_NOT_CONFIRMED",
-      "target": "Sprint 9 lead URLs …/紫微斗數全書/全覽?oldid=850734 (docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json and decisions that cite it)",
+      "target": "Every citation of …/紫微斗數全書/全覽?oldid=850734",
+      "citedIn": [
+        "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json",
+        "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+        "docs/knowledge/research/knowledge-wave-2/CLASSICAL_FORMATION_SOURCE_MAP.md",
+        "docs/knowledge/research/knowledge-wave-2/FORMATION_REASSESSMENT.md",
+        "docs/knowledge/research/knowledge-wave-2/VALIDATION.md",
+        "docs/knowledge/research/sprint-9c/decisions/cat-xu-tang-hung.json",
+        "docs/knowledge/research/sprint-9c/decisions/chung-thuy-trieu-dong.json",
+        "docs/knowledge/research/sprint-9c/decisions/de-ngo-hung-do.json",
+        "docs/knowledge/research/sprint-9c/decisions/lo-bang-mai-thi.json",
+        "docs/knowledge/research/sprint-9c/decisions/thuy-trung-que-ngac.json",
+        "docs/knowledge/research/sprint-9c/reviews/* (prompts and reviews of the same decisions)",
+        "docs/knowledge/research/sprint-9c-search-exhaustion.json",
+        "docs/knowledge/research/sprint-9c-url-verification.json",
+        "docs/archive/ (Sprint 9 prompts and reports)"
+      ],
       "current": "oldid 850734 treated as a text pin",
       "corrected": "If revision 850734 of 全覽 is a transclusion list (the current page is), it pins no chapter text; cite the chapter oldids (卷一 7913704, 卷二 1963110, 卷三 2268626) instead.",
       "evidence": "SRC-WS-QUANLAN; not confirmed until HWSR-02 inspects revision 850734"
@@ -62,7 +78,7 @@
   ],
   "checkedWithoutError": [
     "All 111 quotes occur literally on their cited scratch line (0 primary locator errors).",
-    "All 72 T1 rows: the page in the note equals the text-layer page marker, except SC-04.",
+    "T1 page notes: 70 agree with the text-layer page marker, 1 has no page in its note (menh:vu_khuc#ev4), 1 is wrong (SC-04).",
     "WS1:50 and WS1:342 are each cited by several rows for different substrings; every substring is on the cited line.",
     "Notes cross-referencing other T1 lines (L2310, L2312, L2865) point at lines that carry the described text."
   ]

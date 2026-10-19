@@ -10,7 +10,7 @@
       "label": "WS1",
       "family": "QING_QUANSHU",
       "identity": "Wikisource 《紫微斗數全書》/卷一, raw wikitext",
-      "edition": "Qing 全書 digital transcription on Wikisource; print edition not identified; mostly traditional script, but the 斗数骨髓赋 section (file L530 onward) is simplified",
+      "edition": "Qing 全書 digital transcription on Wikisource; print edition not identified; mostly traditional script, but from L363 (问文曲星所主若何) onward the text is simplified",
       "revision": {
         "oldid": 7913704,
         "url": "https://zh.wikisource.org/w/index.php?title=紫微斗數全書/卷一&oldid=7913704",
@@ -165,6 +165,7 @@
       "identity": "Tử Vi Đẩu Số Tân Biên (Vân Đằng Thái Thứ Lang), retypeset PDF, 277 pages; editionId tan-bien-retypeset-277-cover-1956",
       "edition": "InDesign 2014 rebuild; cover says Sài Gòn 1956; print year not proven (docs/knowledge/sources.json thai-thu-lang-tan-bien verificationNotes)",
       "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf (docs/archive/sprints/tuvi/sprint-9/SPRINT_9_ADJUDICATION_MATRIX.md:102)",
+      "availability": "The PDF exists only in the session scratch area. The repository holds only its sha256 (docs/knowledge/sources.json:285 and the decision files). The URL was not re-checked in this session.",
       "scratchCopy": {
         "path": "<session scratch>/vn/tb/tanbien.pdf",
         "exists": true,
@@ -199,7 +200,8 @@
         "tool": "regenerate-t1-text-layer.py (this packet)",
         "environment": "Python 3.10.0, pypdf 6.20.0, Windows text mode (LF -> CRLF)",
         "recipe": "join over pages of \"=====PAGE {i+1}=====\\n\" + page.extract_text(), pages separated by \"\\n\", no trailing newline",
-        "result": "sha256 7f1b3195… reproduced from the PDF with sha256 941b1045…"
+        "result": "sha256 7f1b3195… reproduced from the scratch PDF with sha256 941b1045…",
+        "limit": "Regeneration needs the PDF; once scratch is lost, the PDF must be re-acquired from the third-party URL (not re-observed)."
       },
       "pageRule": "Marker n is the 1-based PDF page; the printed folio equals n where checked (PDF page 137 begins \"-137-\", L5121).",
       "otherExtraction": {

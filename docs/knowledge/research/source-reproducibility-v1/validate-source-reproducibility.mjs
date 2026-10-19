@@ -18,7 +18,7 @@ export function checkFiles(dir) {
     const buf = fs.readFileSync(path.join(dir, f)), s = buf.toString('utf8');
     if (buf.includes(13)) p.push(`CR line ending: ${f}`);
     if (f.endsWith('.json')) { try { JSON.parse(s); } catch { p.push(`invalid JSON: ${f}`); } }
-    if (!f.endsWith('.mjs') && /SOURCE_VERIFIED"\s*:\s*(true|"YES")|"expertVerified"\s*:\s*true|"humanVerified"\s*:\s*true/.test(s)) p.push(`verification claimed in ${f}`);
+    if (!f.endsWith('.mjs') && /SOURCE_VERIFIED"\s*:\s*(true|"YES")|:\s*"SOURCE_VERIFIED"|"expertVerified"\s*:\s*true|"humanVerified"\s*:\s*true/.test(s)) p.push(`verification claimed in ${f}`);
   }
   return p;
 }

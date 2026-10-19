@@ -167,8 +167,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "menh:thai_duong#ev8",
@@ -210,8 +210,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "menh:thai_duong#ev10",
@@ -358,8 +358,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "menh:thai_am#ev7",
@@ -401,8 +401,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "menh:vu_khuc#ev1",
@@ -497,8 +497,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "menh:vu_khuc#ev4",
@@ -539,8 +539,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "menh:vu_khuc#ev7",
@@ -578,8 +578,8 @@
         "reason": "no Qing-family source text in the repository carries this passage"
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REFETCH_BY_WIKISOURCE_REVISION",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (Wikisource 卷一 oldid 7913704; revision-to-hash binding asserted in knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json witnesses, not re-observed in this session)",
+      "recoveryPath": "REFETCH_WIKISOURCE_REVISION_NOT_REOBSERVED",
+      "stateIfScratchLost": "REFETCH_WIKISOURCE_REVISION_NOT_REOBSERVED (Wikisource 卷一 oldid 7913704; revision-to-hash binding asserted in knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json witnesses, not re-observed in this session)",
       "independence": "Same Qing 全書 family as W2/IZ3/WS1/WS3 and the iztro Q&A: a repo match is reproducibility, not corroboration."
     },
     {
@@ -622,8 +622,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "menh:liem_trinh#ev1",
@@ -741,8 +741,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "menh:liem_trinh#ev4",
@@ -784,8 +784,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "menh:tham_lang#ev1",
@@ -892,8 +892,8 @@
         "reason": "no Qing-family source text in the repository carries this passage"
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REFETCH_BY_WIKISOURCE_REVISION",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (Wikisource 卷一 oldid 7913704; revision-to-hash binding asserted in knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json witnesses, not re-observed in this session)",
+      "recoveryPath": "REFETCH_WIKISOURCE_REVISION_NOT_REOBSERVED",
+      "stateIfScratchLost": "REFETCH_WIKISOURCE_REVISION_NOT_REOBSERVED (Wikisource 卷一 oldid 7913704; revision-to-hash binding asserted in knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json witnesses, not re-observed in this session)",
       "independence": "Same Qing 全書 family as W2/IZ3/WS1/WS3 and the iztro Q&A: a repo match is reproducibility, not corroboration."
     },
     {
@@ -936,8 +936,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "menh:cu_mon#ev1",
@@ -1043,8 +1043,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "menh:cu_mon#ev4",
@@ -1139,8 +1139,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "menh:cu_mon#ev8",
@@ -1394,8 +1394,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "menh:that_sat#ev6",
@@ -1480,8 +1480,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "menh:pha_quan#ev2",
@@ -1644,8 +1644,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "menh:thien_dong#ev1",
@@ -1792,8 +1792,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "menh:thien_dong#ev8",
@@ -1835,8 +1835,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "quan_loc:thai_duong#ev0",
@@ -1874,8 +1874,8 @@
         "reason": "no Qing-family source text in the repository carries this passage"
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REFETCH_BY_WIKISOURCE_REVISION",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (Wikisource 卷一 oldid 7913704; revision-to-hash binding asserted in knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json witnesses, not re-observed in this session)",
+      "recoveryPath": "REFETCH_WIKISOURCE_REVISION_NOT_REOBSERVED",
+      "stateIfScratchLost": "REFETCH_WIKISOURCE_REVISION_NOT_REOBSERVED (Wikisource 卷一 oldid 7913704; revision-to-hash binding asserted in knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json witnesses, not re-observed in this session)",
       "independence": "Same Qing 全書 family as W2/IZ3/WS1/WS3 and the iztro Q&A: a repo match is reproducibility, not corroboration."
     },
     {
@@ -2013,8 +2013,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "quan_loc:thai_duong#ev8",
@@ -2056,8 +2056,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "quan_loc:liem_trinh#ev0",
@@ -2095,8 +2095,8 @@
         "reason": "no Qing-family source text in the repository carries this passage"
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REFETCH_BY_WIKISOURCE_REVISION",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (Wikisource 卷一 oldid 7913704; revision-to-hash binding asserted in knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json witnesses, not re-observed in this session)",
+      "recoveryPath": "REFETCH_WIKISOURCE_REVISION_NOT_REOBSERVED",
+      "stateIfScratchLost": "REFETCH_WIKISOURCE_REVISION_NOT_REOBSERVED (Wikisource 卷一 oldid 7913704; revision-to-hash binding asserted in knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json witnesses, not re-observed in this session)",
       "independence": "Same Qing 全書 family as W2/IZ3/WS1/WS3 and the iztro Q&A: a repo match is reproducibility, not corroboration."
     },
     {
@@ -2199,8 +2199,8 @@
         "reason": "no Qing-family source text in the repository carries this passage"
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REFETCH_BY_WIKISOURCE_REVISION",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (Wikisource 卷一 oldid 7913704; revision-to-hash binding asserted in knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json witnesses, not re-observed in this session)",
+      "recoveryPath": "REFETCH_WIKISOURCE_REVISION_NOT_REOBSERVED",
+      "stateIfScratchLost": "REFETCH_WIKISOURCE_REVISION_NOT_REOBSERVED (Wikisource 卷一 oldid 7913704; revision-to-hash binding asserted in knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json witnesses, not re-observed in this session)",
       "independence": "Same Qing 全書 family as W2/IZ3/WS1/WS3 and the iztro Q&A: a repo match is reproducibility, not corroboration."
     },
     {
@@ -2286,8 +2286,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "quan_loc:liem_trinh#ev8",
@@ -2329,8 +2329,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "quan_loc:vu_khuc#ev1",
@@ -2372,8 +2372,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "quan_loc:vu_khuc#ev2",
@@ -2415,8 +2415,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "quan_loc:vu_khuc#ev3",
@@ -2458,8 +2458,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "quan_loc:tham_lang#ev0",
@@ -2501,8 +2501,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "quan_loc:tham_lang#ev1",
@@ -2544,8 +2544,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "quan_loc:tham_lang#ev2",
@@ -2588,8 +2588,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "quan_loc:tham_lang#ev4",
@@ -2703,8 +2703,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "quan_loc:that_sat#ev1",
@@ -2746,8 +2746,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "quan_loc:that_sat#ev2",
@@ -2789,8 +2789,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "quan_loc:that_sat#ev3",
@@ -2871,8 +2871,8 @@
         "reason": "no Qing-family source text in the repository carries this passage"
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REFETCH_BY_WIKISOURCE_REVISION",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (Wikisource 卷一 oldid 7913704; revision-to-hash binding asserted in knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json witnesses, not re-observed in this session)",
+      "recoveryPath": "REFETCH_WIKISOURCE_REVISION_NOT_REOBSERVED",
+      "stateIfScratchLost": "REFETCH_WIKISOURCE_REVISION_NOT_REOBSERVED (Wikisource 卷一 oldid 7913704; revision-to-hash binding asserted in knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json witnesses, not re-observed in this session)",
       "independence": "Same Qing 全書 family as W2/IZ3/WS1/WS3 and the iztro Q&A: a repo match is reproducibility, not corroboration."
     },
     {
@@ -2958,8 +2958,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "quan_loc:pha_quan#ev6",
@@ -3001,8 +3001,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "tai_bach:vu_khuc#ev5",
@@ -3087,8 +3087,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "tai_bach:vu_khuc#ev7",
@@ -3130,8 +3130,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "tai_bach:vu_khuc#ev8",
@@ -3173,8 +3173,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "tai_bach:vu_khuc#ev9",
@@ -3216,8 +3216,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "tai_bach:thai_am#ev0",
@@ -3259,8 +3259,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "tai_bach:thai_am#ev1",
@@ -3302,8 +3302,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "tai_bach:thai_am#ev2",
@@ -3345,8 +3345,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "tai_bach:thai_am#ev3",
@@ -3388,8 +3388,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "tai_bach:thai_am#ev4",
@@ -3431,8 +3431,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "tai_bach:thai_duong#ev1",
@@ -3517,8 +3517,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "tai_bach:thai_duong#ev3",
@@ -3560,8 +3560,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "tai_bach:tham_lang#ev0",
@@ -3603,8 +3603,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "tai_bach:tham_lang#ev1",
@@ -3646,8 +3646,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "tai_bach:tham_lang#ev2",
@@ -3689,8 +3689,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "tai_bach:tham_lang#ev3",
@@ -3732,8 +3732,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "phuc_duc:thien_dong#ev0",
@@ -3818,8 +3818,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "phuc_duc:thien_dong#ev3",
@@ -3861,8 +3861,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "phuc_duc:thien_dong#ev4",
@@ -3904,8 +3904,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "phuc_duc:thien_dong#ev5",
@@ -3947,8 +3947,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "phuc_duc:thien_dong#ev6",
@@ -3990,8 +3990,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "phuc_duc:that_sat#ev2",
@@ -4094,8 +4094,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "phuc_duc:that_sat#ev6",
@@ -4137,8 +4137,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "thien_di:that_sat#ev5",
@@ -4307,8 +4307,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "thien_di:that_sat#ev8",
@@ -4351,8 +4351,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "thien_di:liem_trinh#ev4",
@@ -4394,8 +4394,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "thien_di:liem_trinh#ev5",
@@ -4437,8 +4437,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "thien_di:liem_trinh#ev6",
@@ -4480,8 +4480,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "phu_the:liem_trinh#ev1",
@@ -4523,8 +4523,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "phu_the:liem_trinh#ev2",
@@ -4566,8 +4566,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "phu_the:liem_trinh#ev3",
@@ -4609,8 +4609,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "phu_the:liem_trinh#ev4",
@@ -4652,8 +4652,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "phu_the:liem_trinh#ev5",
@@ -4695,8 +4695,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "phu_the:tham_lang#ev1",
@@ -4738,8 +4738,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "phu_the:tham_lang#ev2",
@@ -4781,8 +4781,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "phu_the:tham_lang#ev3",
@@ -4824,8 +4824,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "phu_the:tham_lang#ev4",
@@ -4867,8 +4867,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "tat_ach:that_sat#ev0",
@@ -4953,8 +4953,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "tat_ach:that_sat#ev2",
@@ -4996,8 +4996,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "tat_ach:that_sat#ev3",
@@ -5039,8 +5039,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     },
     {
       "rowId": "no_boc:tham_lang#ev0",
@@ -5134,8 +5134,8 @@
         "reason": "No T1 text layer or T1 source span covering this passage is in the repository (docs/knowledge/passages/* spans are formation Phú giải only; analysis files that quote T1 are copies made from the same scratch file, not sources)."
       },
       "state": "SCRATCH_ONLY_HASHED",
-      "recoveryPath": "REGENERABLE_FROM_HASH_PINNED_PDF",
-      "stateIfScratchLost": "SOURCE_REVISION_PINNED (artifact pin: PDF sha256 941b1045…; regenerate the text layer with regenerate-t1-text-layer.py and pypdf 6.20.0)"
+      "recoveryPath": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED",
+      "stateIfScratchLost": "REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED: the PDF exists only in scratch; the repo holds only its sha256 (docs/knowledge/sources.json:285). Recovery means re-downloading a copyrighted PDF from a third-party URL that was not re-checked in this session; only after that can regenerate-t1-text-layer.py rebuild the text layer (byte identity shown with pypdf 6.20.0)"
     }
   ]
 }

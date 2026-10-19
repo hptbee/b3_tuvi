@@ -49,6 +49,8 @@ const fileCache = {};
 const repoLines = (p) => (fileCache[p] ??= fs.readFileSync(path.join(repo, p), 'utf8').split('\n'));
 const scratchRoot = process.env.B3_SCRATCH || null;
 let scratchChecked = 0;
+const pageCheck = { agree: [], noPageInNote: [], wrong: [] };
+const RECOVERY = ['IN_REPO_COPY', 'REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED', 'REFETCH_WIKISOURCE_REVISION_NOT_REOBSERVED'];
 for (const r of inv.rows) {
   const [cellId, ev] = r.rowId.split('#');
   const e = matrix.cells.find((c) => c.cellId === cellId)?.comparisonEvidence[+ev.slice(2)];
@@ -63,6 +65,14 @@ for (const r of inv.rows) {
     const map = {}; for (const d of rr.differences) { const [a, b] = d.pair.split('>'); map[a] = b; if (pairs[d.pair] !== d.class) problems.push(`${r.rowId}: pair ${d.pair} class drift`); }
     const conv = [...core(e.exactQuote)].map((ch) => map[ch] ?? ch).join('');
     if (!core(span).includes(conv)) problems.push(`${r.rowId}: in-repo match not re-derived at ${rr.path}:${rr.lines.join('-')}`);
+    // the recorded span must be minimal: dropping its first or last line must break the match
+    if (rr.lines[1] > rr.lines[0]) {
+      const ls = repoLines(rr.path);
+      const a = ls.slice(rr.lines[0], rr.lines[1]).join(''); const b = ls.slice(rr.lines[0] - 1, rr.lines[1] - 1).join('');
+      if (core(a).includes(conv) || core(b).includes(conv)) problems.push(`${r.rowId}: recorded line span ${rr.lines.join('-')} is wider than the match`);
+    }
+    if (rr.lines[1] - rr.lines[0] > 1) problems.push(`${r.rowId}: line span wider than two lines`);
+    if (rr.status === 'EXACT' && rr.lines[0] !== rr.lines[1]) problems.push(`${r.rowId}: EXACT row must cite one line`);
     if (rr.status === 'EXACT' && rr.differences.length) problems.push(`${r.rowId}: EXACT with differences`);
     const want = rr.status === 'EXACT' ? 'REPRODUCIBLE_IN_REPO_EXACT' : 'REPRODUCIBLE_IN_REPO_VARIANT';
     if (r.state !== want) problems.push(`${r.rowId}: state ${r.state} != ${want}`);
@@ -71,6 +81,17 @@ for (const r of inv.rows) {
       if (r.variantClass !== vc) problems.push(`${r.rowId}: variantClass ${r.variantClass} != ${vc}`);
     }
   } else if (r.state !== 'SCRATCH_ONLY_HASHED') problems.push(`${r.rowId}: no repo match but state ${r.state}`);
+  if (r.witness === 'T1') {
+    if (r.recoveryPath !== 'REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED') problems.push(`${r.rowId}: T1 recoveryPath must be REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED`);
+    if (rr.status !== 'NONE') problems.push(`${r.rowId}: T1 row cannot have an in-repo copy`);
+    // re-parse the page cited in the matrix note instead of trusting the stored flag
+    const np = [...(e.note || '').matchAll(/T1 p\.(\d+)/g)].map((m) => +m[1]);
+    const agrees = np.length === 0 ? null : np.every((x) => x === r.t1Page.pdfPage);
+    if (agrees !== r.t1Page.noteAgrees) problems.push(`${r.rowId}: noteAgrees ${r.t1Page.noteAgrees} but matrix note gives ${agrees}`);
+    pageCheck[agrees === null ? 'noPageInNote' : agrees ? 'agree' : 'wrong'].push(r.rowId);
+  }
+  if (r.recoveryPath === 'IN_REPO_COPY' && !['REPRODUCIBLE_IN_REPO_EXACT', 'REPRODUCIBLE_IN_REPO_VARIANT'].includes(r.state)) problems.push(`${r.rowId}: IN_REPO_COPY without an in-repo state`);
+  if (!RECOVERY.includes(r.recoveryPath)) problems.push(`${r.rowId}: unknown recoveryPath ${r.recoveryPath}`);
   if (scratchRoot) {
     const rel = r.scratch.path.replace('<session scratch>/', '');
     const p = path.join(scratchRoot, rel);
@@ -93,11 +114,9 @@ for (const s of reg.sources) {
   const copies = [s.repoCopy, ...(s.repoCopies || [])].filter((x) => x && x.sha256 && x.path && !x.path.endsWith('/'));
   for (const c of copies) { const got = sha(fs.readFileSync(path.join(repo, c.path))); repoHashes.push(c.path); if (got !== c.sha256) problems.push(`registry ${s.id}: ${c.path} sha mismatch`); }
 }
-const scratchHashes = {};
-for (const r of inv.rows) scratchHashes[r.sourceRegistryId] = r.scratch.fileSha256;
-for (const [id, h] of Object.entries(scratchHashes)) {
-  const s = reg.sources.find((x) => x.id === id);
-  if (!s || s.scratchCopy?.sha256 !== h) problems.push(`registry ${id}: scratch sha differs from inventory`);
+for (const r of inv.rows) {
+  const s = reg.sources.find((x) => x.id === r.sourceRegistryId);
+  if (!s || s.scratchCopy?.sha256 !== r.scratch.fileSha256) problems.push(`${r.rowId}: scratch sha differs from registry ${r.sourceRegistryId}`);
 }
 // the wave-2 record of WS1/WS3 hashes
 const fed = JSON.parse(fs.readFileSync(path.join(repo, 'docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json'), 'utf8')).witnesses;
@@ -115,8 +134,10 @@ for (const f of fs.readdirSync(here)) {
 for (const f of jsonFiles) {
   const t = fs.readFileSync(path.join(here, f), 'utf8');
   if (/"SOURCE_VERIFIED"\s*:\s*true/.test(t) || /"humanVerified"\s*:\s*true/.test(t) || /"expertVerified"\s*:\s*true/.test(t)) problems.push(`${f}: verification flag set`);
-  if (/"state"\s*:\s*"SOURCE_VERIFIED"/.test(t)) problems.push(`${f}: SOURCE_VERIFIED state`);
+  if (/:\s*"SOURCE_VERIFIED"/.test(t)) problems.push(`${f}: SOURCE_VERIFIED used as a value`);
 }
+const sc07 = sc.corrections.find((c) => c.id === 'SC-07');
+if (!sc07 || sc07.status !== 'CANDIDATE_NOT_CONFIRMED') problems.push('SC-07 must stay CANDIDATE_NOT_CONFIRMED until HWSR-02 is answered');
 if (r10.outcome !== 'OPEN') problems.push('R10 must stay OPEN unless evidence settles it');
 const idsOk = (arr, re) => arr.every((x) => re.test(x.id));
 if (!idsOk(hw.requests, /^HWSR-\d{2}$/)) problems.push('HWSR id format');
@@ -139,12 +160,13 @@ const out = {
     recoveryPath: tally(inv.rows, (r) => r.recoveryPath),
     ifScratchIsLost: {
       reproducibleFromRepo: repro,
-      regenerableFromHashPinnedPdf: inv.rows.filter((r) => r.recoveryPath === 'REGENERABLE_FROM_HASH_PINNED_PDF').length,
-      wikisourceRevisionAssertedNotReobserved: inv.rows.filter((r) => r.recoveryPath === 'REFETCH_BY_WIKISOURCE_REVISION').length,
-      unrecoverable: inv.rows.filter((r) => !['IN_REPO_COPY', 'REGENERABLE_FROM_HASH_PINNED_PDF', 'REFETCH_BY_WIKISOURCE_REVISION'].includes(r.recoveryPath)).length,
+      reacquirePdfFromUrlNotReobserved: inv.rows.filter((r) => r.recoveryPath === 'REACQUIRE_PDF_FROM_URL_NOT_REOBSERVED').length,
+      refetchWikisourceRevisionNotReobserved: inv.rows.filter((r) => r.recoveryPath === 'REFETCH_WIKISOURCE_REVISION_NOT_REOBSERVED').length,
+      dependOnUnreobservedExternalSource: inv.rows.filter((r) => r.recoveryPath !== 'IN_REPO_COPY').length,
+      caveat: 'No scratch-only row is recoverable from the repository alone. T1 needs the copyrighted PDF re-downloaded from a third-party URL not re-checked here; WS1 needs a Wikisource oldid whose bytes were never re-observed.',
     },
     primaryLocatorErrors: byState.LOCATOR_ERROR,
-    t1NotePageMismatches: inv.rows.filter((r) => r.t1Page && r.t1Page.noteAgrees === false).map((r) => r.rowId),
+    t1NotePages: { agree: pageCheck.agree.length, noPageInNote: pageCheck.noPageInNote, wrong: pageCheck.wrong },
   },
   registrySources: reg.sources.length,
   repoHashesRecomputed: repoHashes.length,
