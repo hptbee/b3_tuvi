@@ -1,0 +1,3467 @@
+{
+ "packet": "vietnamese-editorial-adjudication-v1",
+ "worker": "A8",
+ "file": "RUNTIME_IMPACT_MATRIX.json",
+ "caution": "AI research only. Structural matching is not interpretive approval; MATCH is diagnostic and release stays withheld. No code, table or frozen file was edited. humanGateUnchanged: true.",
+ "vocabulary": {
+  "impact": "free-form tag per cell; NONE_RUNTIME_BEHAVIOUR_KEPT means the decision keeps current behaviour; NOT_APPLICABLE means not touched",
+  "implementationPermittedNow": "NONE | INTERNAL_OPT_IN_ONLY | SEPARATE_PR_REQUIRED (CONTRACT vocabulary)"
+ },
+ "measurementUniverse": {
+  "charts": 259200,
+  "years": "60 sexagenary years (can 0-9 x chi 1-12 same parity)",
+  "months": "1-12 lunar",
+  "days": "1-30 lunar",
+  "hours": "12 hour branches",
+  "gender": 1,
+  "leap": false,
+  "weighting": "uniform over the grid; NOT a birth distribution and NOT the solar-calendar universe A2 used",
+  "scripts": "scratchpad a8/measure.mjs, measure2.mjs, esc.mjs, school.mjs (throwaway; read-only imports; only the in-memory tuHoaMap object is mutated, never the file). school.mjs used lunar days 1,8,15,22,30 and leap false/true (86400 charts)."
+ },
+ "reproduction": "counts.mjs re-derives a 5-day grid (days 1,8,14,24,27) when the backend drift guard matches; FULL=1 re-derives the 30-day grid.",
+ "components": [
+  "conditionalEvaluator",
+  "formulaV1",
+  "rulesV2",
+  "formationIdentities",
+  "brightnessOperands",
+  "evidenceProfileGates",
+  "interpretationConflicts"
+ ],
+ "decisions": [
+  {
+   "decisionId": "A1-R01-default-retention",
+   "owner": "A1",
+   "decision": "Keep vn-tam-hop-default as default and only calculating profile.",
+   "components": {
+    "conditionalEvaluator": {
+     "impact": "NONE_RUNTIME_BEHAVIOUR_KEPT",
+     "note": "Chart facts come from calculateTuVi on the default school; the 3B adapter has no school input."
+    },
+    "formulaV1": {
+     "impact": "NONE_RUNTIME_BEHAVIOUR_KEPT",
+     "note": "No formula row reads schoolProfile."
+    },
+    "rulesV2": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formationIdentities": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "brightnessOperands": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "evidenceProfileGates": {
+     "impact": "NONE_RUNTIME_BEHAVIOUR_KEPT",
+     "note": "The conditional profile is {sourceId, editionId, schoolId} from the source registry; vn-tam-hop-default is a calculation school, not a source profile. They are not interchangeable and must not be merged."
+    },
+    "interpretationConflicts": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    }
+   },
+   "measuredChartChanges": "measured 0 (recommendation keeps runtime behaviour)",
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "decisionId": "A1-R02-profile-key-wiring",
+   "owner": "A1",
+   "decision": "Record that only vanTinhNham and chuMenhBy of the 9 DEFAULT_SCHOOL keys are read by calculateTuVi.",
+   "components": {
+    "conditionalEvaluator": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formulaV1": {
+     "impact": "NONE_MEASURED",
+     "note": "Formula output unchanged under every one of the 9 keys flipped to a non-default value on 86400 charts (A8 re-measure, 5-day grid, leap false and true)."
+    },
+    "rulesV2": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formationIdentities": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "brightnessOperands": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "evidenceProfileGates": {
+     "impact": "NONE",
+     "note": "Registry school ids are unrelated to the DEFAULT_SCHOOL keys."
+    },
+    "interpretationConflicts": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    }
+   },
+   "measuredChartChanges": "A8: vanTinhNham=dau changes boxes on 8640/86400 charts (Nham years, 10%) and 0 formula outputs; chuMenhBy=menhChi changes only the chuMenh label on 73200/86400 (84.7%), 0 boxes, 0 formula outputs; the other 7 keys change nothing; id changes schoolId only.",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY"
+  },
+  {
+   "decisionId": "A1-R08-chu-menh",
+   "owner": "A1",
+   "decision": "chuMenhBy=yearChi default; menhChi documented opt-in (UNRESOLVED_CONFLICT on history).",
+   "components": {
+    "conditionalEvaluator": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formulaV1": {
+     "impact": "NONE",
+     "note": "chuMenh is a top-level label, not a box star; no formula reads it (measured 0)."
+    },
+    "rulesV2": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formationIdentities": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "brightnessOperands": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "evidenceProfileGates": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "interpretationConflicts": {
+     "impact": "NONE",
+     "note": "Two Chu Menh theories stay recorded as conflict; the engine selects none beyond the existing default."
+    }
+   },
+   "measuredChartChanges": "chuMenh label differs on 84.7% of grid charts under menhChi (measured); 0 formula outputs.",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY"
+  },
+  {
+   "decisionId": "A2-VN-TABLE",
+   "owner": "A2",
+   "decision": "Natal Tu Hoa table = P-VN-EDITORIAL (current tuHoaMap.json, labelled synthesis); no runtime change.",
+   "components": {
+    "conditionalEvaluator": {
+     "impact": "TU_HOA_OPERAND_STAYS_UNRESOLVED",
+     "note": "contract.js:64-66 lists tu_hoa as unresolved. It is also unreachable: chartFacts.js:36 calls normalizeChart without lunarInfo, so no star carries an association (probed: none on a real chart). Hoa star presence (hoa_loc, hoa_quyen, hoa_khoa, hoa_ky are catalog ids) IS expressible and reflects the runtime table only."
+    },
+    "formulaV1": {
+     "impact": "NONE_RUNTIME_BEHAVIOUR_KEPT",
+     "note": "Rows consuming Hoa stars: 8, 15 (grade), 16, 17, 18, 19, 22, 24, 33, 37 (grade), 43. All keep running on the runtime table."
+    },
+    "rulesV2": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formationIdentities": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "brightnessOperands": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "evidenceProfileGates": {
+     "impact": "NONE_RUNTIME_BEHAVIOUR_KEPT",
+     "note": "P-VN-EDITORIAL is a labelled synthesis with no registered source/edition; it cannot be a condition profile in 3B (assessEvidence would return PROFILE_MISMATCH). It stays a calculation convention, not an evidence profile."
+    },
+    "interpretationConflicts": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    }
+   },
+   "measuredChartChanges": "measured 0 (recommendation keeps runtime behaviour)",
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "decisionId": "A2-ALT-PROFILES",
+   "owner": "A2",
+   "decision": "Alternatives P-QING-QUANSHU, P-T1-TEXT-LAYER, P-MING-AI-READ stay separate named profiles, never default; P-SCOPED-QUANSHU has no displayed change.",
+   "components": {
+    "conditionalEvaluator": {
+     "impact": "BLOCKED_OPERAND",
+     "note": "A profile-scoped Hoa operand would be needed to evaluate a clause on an alternative table without moving the displayed chart; not in the contract and out of scope to add as approved."
+    },
+    "formulaV1": {
+     "impact": "AFFECTED_ONLY_UNDER_ALTERNATIVE_PROFILE",
+     "note": "A2 left formula-level impact unexecuted. A8 executed it. Affected rows: 16, 18, 24, 37 (grade only), 43. Rows 8, 15, 17, 19, 22, 33 consume Hoa stars but show no change."
+    },
+    "rulesV2": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formationIdentities": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "brightnessOperands": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "evidenceProfileGates": {
+     "impact": "NONE_RUNTIME_BEHAVIOUR_KEPT",
+     "note": "No alternative becomes a default; nothing selects one."
+    },
+    "interpretationConflicts": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    }
+   },
+   "measuredChartChanges": "A8 formula-level, 259200 grid charts, default formula profiles: P-T1-TEXT-LAYER 1650 charts (0.64%); P-QING-QUANSHU 4476 (1.73%); P-MING-AI-READ 6354 (2.45%). Recommended profile: 0. The 67 runnable variants show no change outside the default-profile rows listed.",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY (metadata only; any table or selector change is SEPARATE_PR_REQUIRED)"
+  },
+  {
+   "decisionId": "A2-SA-14-HW-10",
+   "owner": "A2",
+   "decision": "Labelled substitution now for Nham Khoa; source-scoped evaluation only as INTERNAL_OPT_IN_ONLY later.",
+   "components": {
+    "conditionalEvaluator": {
+     "impact": "BLOCKED_OPERAND",
+     "note": "A source-scoped evaluation needs a clause-evaluation table distinct from the chart-fact table. The 3B fact view has exactly one table (the runtime one). Not expressible; adding it needs a new operand plus a second fact source."
+    },
+    "formulaV1": {
+     "impact": "NONE_RUNTIME_BEHAVIOUR_KEPT",
+     "note": "No formula row is source-scoped to a Tu Hoa table."
+    },
+    "rulesV2": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formationIdentities": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "brightnessOperands": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "evidenceProfileGates": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "interpretationConflicts": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    }
+   },
+   "measuredChartChanges": "measured 0 (recommendation keeps runtime behaviour)",
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "decisionId": "A2-SA-15-presupposed-cells",
+   "owner": "A2",
+   "decision": "Hold clauses that presuppose a Tu Hoa cell no table provides.",
+   "components": {
+    "conditionalEvaluator": {
+     "impact": "STAYS_UNRESOLVED",
+     "note": "Such clauses must remain unresolved:tu_hoa; they are not computable under any profile."
+    },
+    "formulaV1": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "rulesV2": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formationIdentities": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "brightnessOperands": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "evidenceProfileGates": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "interpretationConflicts": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    }
+   },
+   "measuredChartChanges": "measured 0 (recommendation keeps runtime behaviour)",
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "decisionId": "A3-R7-product-representation",
+   "owner": "A3",
+   "decision": "M/V/D/B/H stays the only runtime and display scale; source-text grades and the 閑 list are source-labelled metadata only.",
+   "components": {
+    "conditionalEvaluator": {
+     "impact": "BRIGHTNESS_OPERAND_STAYS_UNRESOLVED",
+     "note": "unresolved:brightness and unresolved:xian_gong stay. A future T1-scoped brightness operand is the only operand the decision makes expressible (A3: 7 SUPPORTED_VN_GRADE clauses); out of scope to add as approved."
+    },
+    "formulaV1": {
+     "impact": "NONE_RUNTIME_BEHAVIOUR_KEPT",
+     "note": "Rows 33, 34, 54, 59 read M/V/D from starStatus.json (4 rows, 12 clause instances) and are unchanged."
+    },
+    "rulesV2": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formationIdentities": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "brightnessOperands": {
+     "impact": "TWO_SCALES_NEVER_MERGED",
+     "note": "Source-specific grades and the 閑 list have no runtime representation; the contract must not crosswalk them to M/V/D/B/H."
+    },
+    "evidenceProfileGates": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "interpretationConflicts": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    }
+   },
+   "measuredChartChanges": "measured 0 (recommendation keeps runtime behaviour)",
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "decisionId": "A3-Q-BR-01.C-C-STRICT",
+   "owner": "A3",
+   "decision": "Same-profile binding: a clause runs only on its own profile table (T1 clauses on the T1-equal runtime table; source-text clauses never on T1 grades).",
+   "components": {
+    "conditionalEvaluator": {
+     "impact": "PROFILE_SCOPE_REQUIRED_FOR_ANY_FUTURE_OPERAND",
+     "note": "Any brightness operand must carry the profile; the current contract already requires {sourceId, editionId, schoolId} per condition, which can carry it. No evaluator change is needed to keep the rule; a new operand is needed to use it."
+    },
+    "formulaV1": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "rulesV2": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formationIdentities": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "brightnessOperands": {
+     "impact": "SUPPORTED_VN_GRADE_ONLY_FOR_T1",
+     "note": "OP-01 and OP-12 only. OP-02..OP-11 (source-text grades, 閑, the hãm-địa referents for three stars, the 路上埋屍 note, conflict cells) stay blocked: no match and no adverse text."
+    },
+    "evidenceProfileGates": {
+     "impact": "NONE_RUNTIME_BEHAVIOUR_KEPT",
+     "note": "Profile mismatch stays PROFILE_MISMATCH; a T1 clause cannot be selected under a source-text profile."
+    },
+    "interpretationConflicts": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    }
+   },
+   "measuredChartChanges": "measured 0 (recommendation keeps runtime behaviour)",
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "decisionId": "A3-Q-BR-01.A/B-xian-gong",
+   "owner": "A3",
+   "decision": "閑宮 and hãm-địa referents stay UNRESOLVED_CONFLICT / provisional per source.",
+   "components": {
+    "conditionalEvaluator": {
+     "impact": "STAYS_UNRESOLVED",
+     "note": "xian_gong stays unresolved."
+    },
+    "formulaV1": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "rulesV2": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formationIdentities": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "brightnessOperands": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "evidenceProfileGates": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "interpretationConflicts": {
+     "impact": "CONFLICT_PRESERVED",
+     "note": "No winner is chosen; contradiction.js already returns status unresolved with winner null."
+    }
+   },
+   "measuredChartChanges": "measured 0 (recommendation keeps runtime behaviour)",
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "decisionId": "A3-legacy-brightness-paths",
+   "owner": "A3",
+   "decision": "rulesV2 brightness rules and the legacy require_ham path never run in the served path.",
+   "components": {
+    "conditionalEvaluator": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formulaV1": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "rulesV2": {
+     "impact": "SHADOWED_CONFIRMED",
+     "note": "All 63 catalog names resolve through formulaByName, so combinationMatch.js takes the formula branch first and rulesV2.json (58 rules) is never evaluated by matchCombinations with defaults. A8 re-confirmed; routes/combinationRoutes.js passes no useV2."
+    },
+    "formationIdentities": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "brightnessOperands": {
+     "impact": "NONE",
+     "note": "The rulesV2 brightness mentions and require_ham on the Nhat Nguyet Tang Huy catalog row are inert in the served path."
+    },
+    "evidenceProfileGates": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "interpretationConflicts": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    }
+   },
+   "measuredChartChanges": "measured 0 (recommendation keeps runtime behaviour)",
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "decisionId": "A4-R10-METHOD",
+   "owner": "A4",
+   "decision": "Position P: R10 support is classified for both unit shapes with an advisory flag; no runtime change.",
+   "components": {
+    "conditionalEvaluator": {
+     "impact": "STAYS_UNRESOLVED",
+     "note": "unresolved:r10 stays; the advisory flag is not an operand."
+    },
+    "formulaV1": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "rulesV2": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formationIdentities": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "brightnessOperands": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "evidenceProfileGates": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "interpretationConflicts": {
+     "impact": "NONE",
+     "note": "SA-02 (scope of the 入廟 clause in W2:164) stays UNRESOLVED_CONFLICT."
+    }
+   },
+   "measuredChartChanges": "measured 0 (recommendation keeps runtime behaviour)",
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "decisionId": "A6-SA-22-24-layered-wording",
+   "owner": "A6",
+   "decision": "Layered Vietnamese wording for Thach Trung An Ngoc, Nhat Le, Thuy Trung; base formation and enhancement layers kept separate.",
+   "components": {
+    "conditionalEvaluator": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formulaV1": {
+     "impact": "NONE_FOR_BASE_PREDICATES",
+     "note": "Base predicates of combos 15, 55, 61 are untouched. combo_15 grade: see A6-ESC-A6-01."
+    },
+    "rulesV2": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formationIdentities": {
+     "impact": "NONE",
+     "note": "Identity rows unchanged; layering is a product-text decision."
+    },
+    "brightnessOperands": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "evidenceProfileGates": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "interpretationConflicts": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    }
+   },
+   "measuredChartChanges": "measured 0 (recommendation keeps runtime behaviour)",
+   "implementationPermittedNow": "NONE (wording) / SEPARATE_PR_REQUIRED (any grade re-specification)"
+  },
+  {
+   "decisionId": "A6-ESC-A6-01",
+   "owner": "A6 -> A8",
+   "decision": "Does the combo_15 grade rule transcribe 卷一 L663?",
+   "components": {
+    "conditionalEvaluator": {
+     "impact": "NOT_EXPRESSIBLE_AS_SOURCE_READING",
+     "note": "A source reading needs the tam_hop / tam_phuong_tu_chinh zone, which the 3B contract does not accept."
+    },
+    "formulaV1": {
+     "impact": "RULE_DIFFERS_FROM_SOURCE_READING",
+     "note": "See esc_a6_01. gradeStatus met/not_met is a served field (combinationPublic.js:50) for a public-eligible row."
+    },
+    "rulesV2": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formationIdentities": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "brightnessOperands": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "evidenceProfileGates": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "interpretationConflicts": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    }
+   },
+   "measuredChartChanges": "A8: formation (Cu Mon at Menh Ty/Ngo) = 3600 of 259200; code grade met = 36. Grade differs from the bracketed source readings S_A..S_F on 126 to 2844 of 3600 formation charts.",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED (change) / NONE (documentation of the mismatch)"
+  },
+  {
+   "decisionId": "A6-OD-1-addendum-only",
+   "owner": "A6",
+   "decision": "Re-pin map applied as an append-only addendum, no frozen overrides.",
+   "components": {
+    "conditionalEvaluator": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formulaV1": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "rulesV2": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formationIdentities": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "brightnessOperands": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "evidenceProfileGates": {
+     "impact": "NONE",
+     "note": "Evidence digests and release inputs are untouched; the addendum is not read by evidence.js."
+    },
+    "interpretationConflicts": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    }
+   },
+   "measuredChartChanges": "measured 0 (recommendation keeps runtime behaviour)",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+  },
+  {
+   "decisionId": "A7-TXV-03-02-tiankong",
+   "owner": "A7",
+   "decision": "Keep the two kong stars separate; link the source-text tiankong to tiankong_hour (runtime Dia Khong) by star id, never by string.",
+   "components": {
+    "conditionalEvaluator": {
+     "impact": "EXPRESSIBLE_BY_ID",
+     "note": "thien_khong and dia_khong are distinct catalog ids and an existing test pins them distinct. The tiankong_hour -> dia_khong link itself is NOT in the contract."
+    },
+    "formulaV1": {
+     "impact": "NONE_RUNTIME_BEHAVIOUR_KEPT",
+     "note": "Rows already bind by catalog star id: Dia Khong in 15 (grade), 23, 26, 37 (grade), 49, 57; Thien Khong only in 63. No row needs a change."
+    },
+    "rulesV2": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formationIdentities": {
+     "impact": "NO_IDENTITY_CHANGE",
+     "note": "combo_63 stays on thien_khong (T1 year-placed) with identity UNRESOLVED_IDENTITY and public off; no source-text-scoped variant is added."
+    },
+    "brightnessOperands": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "evidenceProfileGates": {
+     "impact": "POLICY_CONFLICT_ESC_A8_02",
+     "note": "KNOWLEDGE_PROJECTION_CONTRACT.md:291 says the adapter creates no runtime star ID, alias merge or tiankong-to-dia_khong mapping. A7 selects exactly that equivalence. It can only live in a new, reviewed binding table, not in the adapter."
+    },
+    "interpretationConflicts": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    }
+   },
+   "measuredChartChanges": "A7 measured: 0 served-output changes; combo_63 only under includeNonPublic (1848/103680) if name-bound wrongly. Runtime: 0.",
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "decisionId": "A7-TXV-09-10-11-25-placement",
+   "owner": "A7",
+   "decision": "Keep runtime Khoi/Viet (Binh-Dinh Dau, Tan Ngo/Dan), Huu Bat by birth month, Hoa Tinh start Dau; labelled VN editorial.",
+   "components": {
+    "conditionalEvaluator": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formulaV1": {
+     "impact": "AFFECTED_ONLY_UNDER_ALTERNATIVE_PLACEMENT_READING",
+     "note": "Alternatives would change rows 35, 13, 49, 27, 36, 43, 18 (A7 inherited measurements, not re-run). The recommendation changes none."
+    },
+    "rulesV2": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formationIdentities": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "brightnessOperands": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "evidenceProfileGates": {
+     "impact": "NONE_RUNTIME_BEHAVIOUR_KEPT",
+     "note": "No profile registration; these are calculation conventions."
+    },
+    "interpretationConflicts": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    }
+   },
+   "measuredChartChanges": "A7: 0 under the recommendation; alternatives per formulaRows.inheritedAlternativePlacementMeasurement.",
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "decisionId": "A7-TXV-12a-14-15-16a-17-27-08",
+   "owner": "A7",
+   "decision": "Provisional readings (stem pairs, month list, adjacency, hour step) recorded as editorial; no runtime encoding.",
+   "components": {
+    "conditionalEvaluator": {
+     "impact": "STEM_AND_BIRTH_FACTS_NOT_IN_CHART_FACTS",
+     "note": "Clauses keyed on year stem or branch are not expressible: the fact view exposes star IDs, function IDs and branch positions only."
+    },
+    "formulaV1": {
+     "impact": "NONE",
+     "note": "combos 40, 41, 36, 27, 15 encode none of these conditions (A7); combo_15 grade has no stem rule."
+    },
+    "rulesV2": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formationIdentities": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "brightnessOperands": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "evidenceProfileGates": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "interpretationConflicts": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    }
+   },
+   "measuredChartChanges": "measured 0 (recommendation keeps runtime behaviour)",
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "decisionId": "A7-TXV-13-30-name-and-span",
+   "owner": "A7",
+   "decision": "Keep the runtime display name (Tien); combo_30 Sprint 9C span stays UNRESOLVED / policy-gated.",
+   "components": {
+    "conditionalEvaluator": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formulaV1": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "rulesV2": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formationIdentities": {
+     "impact": "NO_IDENTITY_CHANGE",
+     "note": "combo_41 notASynonymOf kept; combo_30 stays sprint9c-span VARIANT."
+    },
+    "brightnessOperands": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "evidenceProfileGates": {
+     "impact": "NONE",
+     "note": "Span and digest change is TXV-07 / HQ-B2-02, outside A8."
+    },
+    "interpretationConflicts": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    }
+   },
+   "measuredChartChanges": "measured 0 (recommendation keeps runtime behaviour)",
+   "implementationPermittedNow": "NONE"
+  },
+  {
+   "decisionId": "A8-E-structural-expressibility",
+   "owner": "A8",
+   "decision": "111 clauses of 26 CIS specs: structural expressibility under the 3B contract.",
+   "components": {
+    "conditionalEvaluator": {
+     "impact": "MEASURED_CLASSIFICATION",
+     "note": "43 expressible now, 6 only by copying a grade table into branch lists (not recommended), 62 blocked."
+    },
+    "formulaV1": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "rulesV2": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "formationIdentities": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "brightnessOperands": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "evidenceProfileGates": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    },
+    "interpretationConflicts": {
+     "impact": "NOT_APPLICABLE",
+     "note": "not touched by this decision"
+    }
+   },
+   "measuredChartChanges": "not a chart-output matter",
+   "implementationPermittedNow": "NONE"
+  }
+ ],
+ "formulaRowCategoryCounts": {
+  "UNAFFECTED_NO_DECISION_OPERAND": 30,
+  "UNAFFECTED_MEASURED_ON_RUNTIME_PROFILE": 10,
+  "CONSUMES_TUHOA_STARS_NO_CHANGE_MEASURED_UNDER_ALTERNATIVES": 5,
+  "AFFECTED_ONLY_UNDER_ALTERNATIVE_PLACEMENT_READING": 8,
+  "ESC_A6_01_GRADE_RULE_DIFFERS_FROM_SOURCE_READING": 1,
+  "AFFECTED_ONLY_UNDER_ALTERNATIVE_TUHOA_PROFILE": 5,
+  "BLOCKED_OPERAND": 2,
+  "DISABLED_NOT_EVALUABLE": 8,
+  "NOT_PUBLIC_ELIGIBLE": 13
+ },
+ "formulaRows": [
+  {
+   "catalogIndex": 1,
+   "formulaId": "combo_1",
+   "id": "tu_phu_dong_cung",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien",
+   "variantProfiles": [
+    "tan-bien"
+   ],
+   "gradeRule": "note",
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 3744,
+    "fractionOfGrid": 0.01444
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 2,
+   "formulaId": "combo_2",
+   "id": "tu_phu_vu_tuong",
+   "engineeringState": "VARIANT",
+   "identityStatus": "MODERN_VARIANT",
+   "defaultProfile": "modern-structural",
+   "variantProfiles": [
+    "modern-structural"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 32400,
+    "fractionOfGrid": 0.125
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 3,
+   "formulaId": "combo_3",
+   "id": "co_nguyet_dong_luong",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "modern-108s",
+   "variantProfiles": [
+    "modern-108s"
+   ],
+   "gradeRule": "note",
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 32400,
+    "fractionOfGrid": 0.125
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 4,
+   "formulaId": "combo_4",
+   "id": "sat_pha_tham",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "modern-108s",
+   "variantProfiles": [
+    "modern-108s"
+   ],
+   "gradeRule": "note",
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 64800,
+    "fractionOfGrid": 0.25
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 5,
+   "formulaId": "combo_5",
+   "id": "nhat_nguyet_tinh_minh",
+   "engineeringState": "VARIANT",
+   "identityStatus": "EDITORIAL_VARIANT",
+   "defaultProfile": "tan-bien-editorial",
+   "variantProfiles": [
+    "tan-bien-editorial"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 7776,
+    "fractionOfGrid": 0.03
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 6,
+   "formulaId": "combo_6",
+   "id": "minh_chau_xuat_hai",
+   "engineeringState": "VARIANT",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien",
+   "variantProfiles": [
+    "tan-bien",
+    "b3-legacy"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 4320,
+    "fractionOfGrid": 0.01667
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 7,
+   "formulaId": "combo_7",
+   "id": "cu_nhat_dong_cung",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien",
+   "variantProfiles": [
+    "tan-bien"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 3600,
+    "fractionOfGrid": 0.01389
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 8,
+   "formulaId": "combo_8",
+   "id": "duong_luong_xuong_loc",
+   "engineeringState": "VARIANT",
+   "identityStatus": "MODERN_VARIANT",
+   "defaultProfile": "modern-108s",
+   "variantProfiles": [
+    "modern-108s"
+   ],
+   "gradeRule": "note",
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [
+    "tu_hoa_star_presence:Hóa Lộc"
+   ],
+   "categories": [
+    "UNAFFECTED_MEASURED_ON_RUNTIME_PROFILE",
+    "CONSUMES_TUHOA_STARS_NO_CHANGE_MEASURED_UNDER_ALTERNATIVES"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 72,
+    "fractionOfGrid": 0.00028
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 9,
+   "formulaId": "combo_9",
+   "id": "nguyet_lang_thien_mon",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien",
+   "variantProfiles": [
+    "tan-bien"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 2304,
+    "fractionOfGrid": 0.00889
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 10,
+   "formulaId": "combo_10",
+   "id": "nhat_chieu_loi_mon",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien",
+   "variantProfiles": [
+    "tan-bien"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 2304,
+    "fractionOfGrid": 0.00889
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 11,
+   "formulaId": "combo_11",
+   "id": "that_sat_trieu_dau",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien",
+   "variantProfiles": [
+    "tan-bien",
+    "modern-108s"
+   ],
+   "gradeRule": "note",
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 7488,
+    "fractionOfGrid": 0.02889
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 12,
+   "formulaId": "combo_12",
+   "id": "tham_vu_dong_hanh",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien",
+   "variantProfiles": [
+    "tan-bien",
+    "modern-108s"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 3600,
+    "fractionOfGrid": 0.01389
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 13,
+   "formulaId": "combo_13",
+   "id": "hoa_tham",
+   "engineeringState": "VARIANT",
+   "identityStatus": "MODERN_VARIANT",
+   "defaultProfile": "same-palace",
+   "variantProfiles": [
+    "same-palace",
+    "opposite-weaker"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "AFFECTED_ONLY_UNDER_ALTERNATIVE_PLACEMENT_READING"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 900,
+    "fractionOfGrid": 0.00347
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": "TXV-25 T1 text-layer Hoa Tinh start: 900 of 129600 sampled charts (A7, inherited)",
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 14,
+   "formulaId": "combo_14",
+   "id": "linh_tham",
+   "engineeringState": "VARIANT",
+   "identityStatus": "MODERN_VARIANT",
+   "defaultProfile": "same-palace",
+   "variantProfiles": [
+    "same-palace",
+    "opposite-weaker"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 900,
+    "fractionOfGrid": 0.00347
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 15,
+   "formulaId": "combo_15",
+   "id": "thach_trung_an_ngoc",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "toan-thu",
+   "variantProfiles": [
+    "toan-thu"
+   ],
+   "gradeRule": "complete",
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [
+    "tu_hoa_star_presence:grade:Hóa Kỵ|grade:Hóa Lộc|grade:Hóa Quyền",
+    "khong_star:Địa Không"
+   ],
+   "categories": [
+    "ESC_A6_01_GRADE_RULE_DIFFERS_FROM_SOURCE_READING"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 3600,
+    "fractionOfGrid": 0.01389
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 16,
+   "formulaId": "combo_16",
+   "id": "tam_ky_gia_hoi",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien",
+   "variantProfiles": [
+    "tan-bien"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [
+    "tu_hoa_star_presence:Hóa Lộc|Hóa Quyền|Hóa Khoa"
+   ],
+   "categories": [
+    "AFFECTED_ONLY_UNDER_ALTERNATIVE_TUHOA_PROFILE"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 12744,
+    "fractionOfGrid": 0.04917
+   },
+   "alternativeTuHoaProfileChanges": {
+    "P-T1-TEXT-LAYER": {
+     "formationMatchFlips": 1536
+    }
+   },
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 17,
+   "formulaId": "combo_17",
+   "id": "song_loc_trieu_vien",
+   "engineeringState": "VARIANT",
+   "identityStatus": "MODERN_VARIANT",
+   "defaultProfile": "modern-108s",
+   "variantProfiles": [
+    "modern-108s"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [
+    "tu_hoa_star_presence:Hóa Lộc"
+   ],
+   "categories": [
+    "UNAFFECTED_MEASURED_ON_RUNTIME_PROFILE",
+    "CONSUMES_TUHOA_STARS_NO_CHANGE_MEASURED_UNDER_ALTERNATIVES"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 3888,
+    "fractionOfGrid": 0.015
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 18,
+   "formulaId": "combo_18",
+   "id": "khoa_minh_loc_am",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien",
+   "variantProfiles": [
+    "tan-bien"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [
+    "tu_hoa_star_presence:Hóa Khoa|Hóa Lộc"
+   ],
+   "categories": [
+    "AFFECTED_ONLY_UNDER_ALTERNATIVE_TUHOA_PROFILE",
+    "AFFECTED_ONLY_UNDER_ALTERNATIVE_PLACEMENT_READING"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 13254,
+    "fractionOfGrid": 0.05113
+   },
+   "alternativeTuHoaProfileChanges": {
+    "P-QING-QUANSHU": {
+     "formationMatchFlips": 3252
+    },
+    "P-MING-AI-READ": {
+     "formationMatchFlips": 4116
+    }
+   },
+   "inheritedAlternativePlacementMeasurement": "TXV-11 literal first-month reading: 764 of 103680 (A7, inherited)",
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 19,
+   "formulaId": "combo_19",
+   "id": "loc_ma_giao_tri",
+   "engineeringState": "VARIANT",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien-xung",
+   "variantProfiles": [
+    "tan-bien-xung",
+    "same-palace",
+    "hoi-chieu"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [
+    "tu_hoa_star_presence:Hóa Lộc"
+   ],
+   "categories": [
+    "UNAFFECTED_MEASURED_ON_RUNTIME_PROFILE",
+    "CONSUMES_TUHOA_STARS_NO_CHANGE_MEASURED_UNDER_ALTERNATIVES"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 4320,
+    "fractionOfGrid": 0.01667
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 20,
+   "formulaId": "combo_20",
+   "id": "hung_tu_trieu_vien",
+   "engineeringState": "DISABLED",
+   "identityStatus": "NAME_MISMATCH",
+   "defaultProfile": null,
+   "variantProfiles": [],
+   "gradeRule": null,
+   "publicEligibleByDefault": false,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "BLOCKED_OPERAND",
+    "DISABLED_NOT_EVALUABLE",
+    "NOT_PUBLIC_ELIGIBLE"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 0,
+    "fractionOfGrid": 0
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": "OP-07 (A3): a note keyed on a hãm-địa grade plus Hóa Kỵ; row DISABLED"
+  },
+  {
+   "catalogIndex": 21,
+   "formulaId": "combo_21",
+   "id": "linh_xuong_da_vu",
+   "engineeringState": "VARIANT",
+   "identityStatus": "MODERN_VARIANT",
+   "defaultProfile": "modern-108s",
+   "variantProfiles": [
+    "modern-108s"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 300,
+    "fractionOfGrid": 0.00116
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 22,
+   "formulaId": "combo_22",
+   "id": "hinh_ky_giap_an",
+   "engineeringState": "VARIANT",
+   "identityStatus": "SCHOOL_GATED",
+   "defaultProfile": null,
+   "variantProfiles": [
+    "school-kinh-da-flank",
+    "school-tuong-hoa-ky"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": false,
+   "decisionOperandsConsumed": [
+    "tu_hoa_star_presence:Hóa Kỵ"
+   ],
+   "categories": [
+    "NOT_PUBLIC_ELIGIBLE",
+    "CONSUMES_TUHOA_STARS_NO_CHANGE_MEASURED_UNDER_ALTERNATIVES"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 0,
+    "fractionOfGrid": 0
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 23,
+   "formulaId": "combo_23",
+   "id": "menh_ly_phung_khong",
+   "engineeringState": "VARIANT",
+   "identityStatus": "MODERN_VARIANT",
+   "defaultProfile": "modern-108s",
+   "variantProfiles": [
+    "modern-108s",
+    "ty-hoi-vcd"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [
+    "khong_star:Địa Không"
+   ],
+   "categories": [
+    "UNAFFECTED_MEASURED_ON_RUNTIME_PROFILE"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 3600,
+    "fractionOfGrid": 0.01389
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 24,
+   "formulaId": "combo_24",
+   "id": "kinh_da_hiep_ky",
+   "engineeringState": "VARIANT",
+   "identityStatus": "MODERN_VARIANT",
+   "defaultProfile": "modern-108s",
+   "variantProfiles": [
+    "modern-108s"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [
+    "tu_hoa_star_presence:Hóa Kỵ"
+   ],
+   "categories": [
+    "AFFECTED_ONLY_UNDER_ALTERNATIVE_TUHOA_PROFILE"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 2736,
+    "fractionOfGrid": 0.01056
+   },
+   "alternativeTuHoaProfileChanges": {
+    "P-MING-AI-READ": {
+     "formationMatchFlips": 504
+    }
+   },
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 25,
+   "formulaId": "combo_25",
+   "id": "loc_phung_xung_pha",
+   "engineeringState": "DISABLED",
+   "identityStatus": "STAR_ALIAS_UNRESOLVED",
+   "defaultProfile": null,
+   "variantProfiles": [],
+   "gradeRule": null,
+   "publicEligibleByDefault": false,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "DISABLED_NOT_EVALUABLE",
+    "NOT_PUBLIC_ELIGIBLE"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 0,
+    "fractionOfGrid": 0
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 26,
+   "formulaId": "combo_26",
+   "id": "ma_lac_khong_vong",
+   "engineeringState": "VARIANT",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien",
+   "variantProfiles": [
+    "tan-bien",
+    "modern-108s"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [
+    "khong_star:Địa Không",
+    "tuan_triet_marker"
+   ],
+   "categories": [
+    "UNAFFECTED_MEASURED_ON_RUNTIME_PROFILE"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 6840,
+    "fractionOfGrid": 0.02639
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 27,
+   "formulaId": "combo_27",
+   "id": "cu_hoa_kinh_duong",
+   "engineeringState": "VARIANT",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien",
+   "variantProfiles": [
+    "tan-bien"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": false,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "AFFECTED_ONLY_UNDER_ALTERNATIVE_PLACEMENT_READING",
+    "NOT_PUBLIC_ELIGIBLE"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 1224,
+    "fractionOfGrid": 0.00472
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": "TXV-25: only with includeNonPublic, 1200 of 129600 (A7, inherited)",
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 28,
+   "formulaId": "combo_28",
+   "id": "phiem_thuy_dao_hoa",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien",
+   "variantProfiles": [
+    "tan-bien"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 360,
+    "fractionOfGrid": 0.00139
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 29,
+   "formulaId": "combo_29",
+   "id": "phong_luu_thai_truong",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "modern-108s",
+   "variantProfiles": [
+    "modern-108s"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 288,
+    "fractionOfGrid": 0.00111
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 30,
+   "formulaId": "combo_30",
+   "id": "nhat_nguyet_tang_huy",
+   "engineeringState": "VARIANT",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "sprint9c-span",
+   "variantProfiles": [
+    "sprint9c-span"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 0,
+    "fractionOfGrid": 0
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 31,
+   "formulaId": "combo_31",
+   "id": "ban_khong_chiet_xi",
+   "engineeringState": "DISABLED",
+   "identityStatus": "NAME_MISMATCH",
+   "defaultProfile": null,
+   "variantProfiles": [],
+   "gradeRule": null,
+   "publicEligibleByDefault": false,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "DISABLED_NOT_EVALUABLE",
+    "NOT_PUBLIC_ELIGIBLE"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 0,
+    "fractionOfGrid": 0
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 32,
+   "formulaId": "combo_32",
+   "id": "menh_vo_chinh_dieu",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien",
+   "variantProfiles": [
+    "tan-bien"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 42912,
+    "fractionOfGrid": 0.16556
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 33,
+   "formulaId": "combo_33",
+   "id": "am_loc",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien",
+   "variantProfiles": [
+    "tan-bien"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [
+    "tu_hoa_star_presence:Hóa Lộc",
+    "brightness_M_V_D"
+   ],
+   "categories": [
+    "UNAFFECTED_MEASURED_ON_RUNTIME_PROFILE",
+    "CONSUMES_TUHOA_STARS_NO_CHANGE_MEASURED_UNDER_ALTERNATIVES"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 2016,
+    "fractionOfGrid": 0.00778
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 34,
+   "formulaId": "combo_34",
+   "id": "tu_phu_trieu_vien",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien",
+   "variantProfiles": [
+    "tan-bien",
+    "modern-broader"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [
+    "brightness_M_V_D"
+   ],
+   "categories": [
+    "UNAFFECTED_MEASURED_ON_RUNTIME_PROFILE"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 31680,
+    "fractionOfGrid": 0.12222
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 35,
+   "formulaId": "combo_35",
+   "id": "thien_at_cung_menh",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "modern-108s",
+   "variantProfiles": [
+    "modern-108s"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "AFFECTED_ONLY_UNDER_ALTERNATIVE_PLACEMENT_READING"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 49680,
+    "fractionOfGrid": 0.19167
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": "TXV-09 WS2 reading (Thien Viet at Tuat for Binh/Dinh): 17280 of 103680 sampled charts (A7 measurement, inherited, not re-run)",
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 36,
+   "formulaId": "combo_36",
+   "id": "ta_huu_dong_cung",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien",
+   "variantProfiles": [
+    "tan-bien"
+   ],
+   "gradeRule": "note",
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "AFFECTED_ONLY_UNDER_ALTERNATIVE_PLACEMENT_READING"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 3600,
+    "fractionOfGrid": 0.01389
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": "TXV-11 literal first-month reading: 1440 of 103680 (A7, inherited)",
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 37,
+   "formulaId": "combo_37",
+   "id": "van_tinh_cung_menh",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "modern-108s",
+   "variantProfiles": [
+    "modern-108s"
+   ],
+   "gradeRule": "complete",
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [
+    "tu_hoa_star_presence:grade:Hóa Kỵ",
+    "khong_star:Địa Không"
+   ],
+   "categories": [
+    "AFFECTED_ONLY_UNDER_ALTERNATIVE_TUHOA_PROFILE"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 57600,
+    "fractionOfGrid": 0.22222
+   },
+   "alternativeTuHoaProfileChanges": {
+    "P-MING-AI-READ": {
+     "gradeStatusFlips": 708
+    }
+   },
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 38,
+   "formulaId": "combo_38",
+   "id": "nhat_nguyet_dong_lam",
+   "engineeringState": "VARIANT",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien-editorial",
+   "variantProfiles": [
+    "tan-bien-editorial",
+    "modern-108s"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 7488,
+    "fractionOfGrid": 0.02889
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 39,
+   "formulaId": "combo_39",
+   "id": "tho_tinh_nhap_mieu",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "modern-108s",
+   "variantProfiles": [
+    "modern-108s"
+   ],
+   "gradeRule": "note",
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 3600,
+    "fractionOfGrid": 0.01389
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 40,
+   "formulaId": "combo_40",
+   "id": "anh_tinh_nhap_mieu",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "modern-108s",
+   "variantProfiles": [
+    "modern-108s"
+   ],
+   "gradeRule": "note",
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 3744,
+    "fractionOfGrid": 0.01444
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 41,
+   "formulaId": "combo_41",
+   "id": "kinh_duong_nhap_mieu",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "CORRECTED_DISPLAY",
+   "defaultProfile": "modern-108s",
+   "variantProfiles": [
+    "modern-108s"
+   ],
+   "gradeRule": "note",
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 10800,
+    "fractionOfGrid": 0.04167
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 42,
+   "formulaId": "combo_42",
+   "id": "tai_an_giao_tri",
+   "engineeringState": "DISABLED",
+   "identityStatus": "HISTORICAL_NAME_NOT_ESTABLISHED",
+   "defaultProfile": null,
+   "variantProfiles": [],
+   "gradeRule": null,
+   "publicEligibleByDefault": false,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "DISABLED_NOT_EVALUABLE",
+    "NOT_PUBLIC_ELIGIBLE"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 0,
+    "fractionOfGrid": 0
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 43,
+   "formulaId": "combo_43",
+   "id": "giap_de_dang_khoa",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "modern-108s",
+   "variantProfiles": [
+    "modern-108s"
+   ],
+   "gradeRule": "note",
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [
+    "tu_hoa_star_presence:Hóa Khoa|Hóa Quyền"
+   ],
+   "categories": [
+    "AFFECTED_ONLY_UNDER_ALTERNATIVE_TUHOA_PROFILE",
+    "AFFECTED_ONLY_UNDER_ALTERNATIVE_PLACEMENT_READING"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 6162,
+    "fractionOfGrid": 0.02377
+   },
+   "alternativeTuHoaProfileChanges": {
+    "P-T1-TEXT-LAYER": {
+     "formationMatchFlips": 498
+    },
+    "P-QING-QUANSHU": {
+     "formationMatchFlips": 2064
+    },
+    "P-MING-AI-READ": {
+     "formationMatchFlips": 2064
+    }
+   },
+   "inheritedAlternativePlacementMeasurement": "TXV-11 literal first-month reading: 458 of 103680 (A7, inherited)",
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 44,
+   "formulaId": "combo_44",
+   "id": "de_ngo_hung_do",
+   "engineeringState": "DISABLED",
+   "identityStatus": "HISTORICAL_NAME_NOT_ESTABLISHED",
+   "defaultProfile": null,
+   "variantProfiles": [],
+   "gradeRule": null,
+   "publicEligibleByDefault": false,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "DISABLED_NOT_EVALUABLE",
+    "NOT_PUBLIC_ELIGIBLE"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 0,
+    "fractionOfGrid": 0
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 45,
+   "formulaId": "combo_45",
+   "id": "nhat_nguyet_tat_ach",
+   "engineeringState": "VARIANT",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "source-wording",
+   "variantProfiles": [
+    "source-wording"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 3744,
+    "fractionOfGrid": 0.01444
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 46,
+   "formulaId": "combo_46",
+   "id": "khuc_am_dong_cung",
+   "engineeringState": "INTERNAL_ONLY",
+   "identityStatus": "UNRESOLVED_IDENTITY",
+   "defaultProfile": "structural",
+   "variantProfiles": [
+    "structural"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": false,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "NOT_PUBLIC_ELIGIBLE"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 1800,
+    "fractionOfGrid": 0.00694
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 47,
+   "formulaId": "combo_47",
+   "id": "thien_co_ty_hoi",
+   "engineeringState": "VARIANT",
+   "identityStatus": "MODERN_VARIANT",
+   "defaultProfile": "modern-source",
+   "variantProfiles": [
+    "modern-source"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 3312,
+    "fractionOfGrid": 0.01278
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 48,
+   "formulaId": "combo_48",
+   "id": "hinh_tu_giap_an",
+   "engineeringState": "VARIANT",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien",
+   "variantProfiles": [
+    "tan-bien",
+    "modern-108s"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 0,
+    "fractionOfGrid": 0
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 49,
+   "formulaId": "combo_49",
+   "id": "cu_phung_tu_sat",
+   "engineeringState": "VARIANT",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "sprint9c-span",
+   "variantProfiles": [
+    "sprint9c-span"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [
+    "khong_star:Địa Không"
+   ],
+   "categories": [
+    "AFFECTED_ONLY_UNDER_ALTERNATIVE_PLACEMENT_READING"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 2556,
+    "fractionOfGrid": 0.00986
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": "TXV-25: 1434 of 129600 (A7, inherited)",
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 50,
+   "formulaId": "combo_50",
+   "id": "lo_bang_mai_thi",
+   "engineeringState": "INTERNAL_ONLY",
+   "identityStatus": "RELATED_APHORISM",
+   "defaultProfile": "structural",
+   "variantProfiles": [
+    "structural"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": false,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "BLOCKED_OPERAND",
+    "NOT_PUBLIC_ELIGIBLE"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 3600,
+    "fractionOfGrid": 0.01389
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": "OP-07 (A3): same note; row INTERNAL_ONLY"
+  },
+  {
+   "catalogIndex": 51,
+   "formulaId": "combo_51",
+   "id": "hoa_cai_cu_phu_the",
+   "engineeringState": "VARIANT",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "bound-source",
+   "variantProfiles": [
+    "bound-source"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 21600,
+    "fractionOfGrid": 0.08333
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 52,
+   "formulaId": "combo_52",
+   "id": "luong_trung_thien_ma",
+   "engineeringState": "DISABLED",
+   "identityStatus": "NAME_MISMATCH",
+   "defaultProfile": null,
+   "variantProfiles": [],
+   "gradeRule": null,
+   "publicEligibleByDefault": false,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "DISABLED_NOT_EVALUABLE",
+    "NOT_PUBLIC_ELIGIBLE"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 0,
+    "fractionOfGrid": 0
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 53,
+   "formulaId": "combo_53",
+   "id": "cat_xu_tang_hung",
+   "engineeringState": "DISABLED",
+   "identityStatus": "HISTORICAL_NAME_NOT_ESTABLISHED",
+   "defaultProfile": null,
+   "variantProfiles": [],
+   "gradeRule": null,
+   "publicEligibleByDefault": false,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "DISABLED_NOT_EVALUABLE",
+    "NOT_PUBLIC_ELIGIBLE"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 0,
+    "fractionOfGrid": 0
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 54,
+   "formulaId": "combo_54",
+   "id": "phu_tuong_trieu_vien",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien",
+   "variantProfiles": [
+    "tan-bien"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [
+    "brightness_M_V_D"
+   ],
+   "categories": [
+    "UNAFFECTED_MEASURED_ON_RUNTIME_PROFILE"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 55440,
+    "fractionOfGrid": 0.21389
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 55,
+   "formulaId": "combo_55",
+   "id": "nhat_le_trung_thien",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "modern-108s",
+   "variantProfiles": [
+    "modern-108s"
+   ],
+   "gradeRule": "note",
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 1440,
+    "fractionOfGrid": 0.00556
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 56,
+   "formulaId": "combo_56",
+   "id": "chung_thuy_trieu_dong",
+   "engineeringState": "DISABLED",
+   "identityStatus": "STAR_IDENTITY_UNRESOLVED",
+   "defaultProfile": null,
+   "variantProfiles": [],
+   "gradeRule": null,
+   "publicEligibleByDefault": false,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "DISABLED_NOT_EVALUABLE",
+    "NOT_PUBLIC_ELIGIBLE"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 0,
+    "fractionOfGrid": 0
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 57,
+   "formulaId": "combo_57",
+   "id": "khong_kiep_giap_menh",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien",
+   "variantProfiles": [
+    "tan-bien"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [
+    "khong_star:Địa Không"
+   ],
+   "categories": [
+    "UNAFFECTED_MEASURED_ON_RUNTIME_PROFILE"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 7200,
+    "fractionOfGrid": 0.02778
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 58,
+   "formulaId": "combo_58",
+   "id": "kinh_da_giap_menh",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien",
+   "variantProfiles": [
+    "tan-bien"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 21600,
+    "fractionOfGrid": 0.08333
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 59,
+   "formulaId": "combo_59",
+   "id": "quan_than_khanh_hoi",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien",
+   "variantProfiles": [
+    "tan-bien"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [
+    "brightness_M_V_D"
+   ],
+   "categories": [
+    "UNAFFECTED_MEASURED_ON_RUNTIME_PROFILE"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 0,
+    "fractionOfGrid": 0
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 60,
+   "formulaId": "combo_60",
+   "id": "co_cu_dong_lam",
+   "engineeringState": "ACTIVE",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "tan-bien",
+   "variantProfiles": [
+    "tan-bien"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 3744,
+    "fractionOfGrid": 0.01444
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 61,
+   "formulaId": "combo_61",
+   "id": "thuy_trung_que_ngac",
+   "engineeringState": "VARIANT",
+   "identityStatus": "SOURCE_SCOPED",
+   "defaultProfile": "classical",
+   "variantProfiles": [
+    "classical"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 2160,
+    "fractionOfGrid": 0.00833
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 62,
+   "formulaId": "combo_62",
+   "id": "dong_luong_ty_hoi",
+   "engineeringState": "VARIANT",
+   "identityStatus": "MODERN_VARIANT",
+   "defaultProfile": "modern-source",
+   "variantProfiles": [
+    "modern-source"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": true,
+   "decisionOperandsConsumed": [],
+   "categories": [
+    "UNAFFECTED_NO_DECISION_OPERAND"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 3744,
+    "fractionOfGrid": 0.01444
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": null,
+   "blockedOperandNote": null
+  },
+  {
+   "catalogIndex": 63,
+   "formulaId": "combo_63",
+   "id": "menh_vcd_tam_khong",
+   "engineeringState": "VARIANT",
+   "identityStatus": "UNRESOLVED_IDENTITY",
+   "defaultProfile": "school-specific",
+   "variantProfiles": [
+    "school-specific"
+   ],
+   "gradeRule": null,
+   "publicEligibleByDefault": false,
+   "decisionOperandsConsumed": [
+    "khong_star:Thiên Không",
+    "tuan_triet_marker"
+   ],
+   "categories": [
+    "AFFECTED_ONLY_UNDER_ALTERNATIVE_PLACEMENT_READING",
+    "NOT_PUBLIC_ELIGIBLE"
+   ],
+   "baselineMatchesOnGrid": {
+    "charts": 3564,
+    "fractionOfGrid": 0.01375
+   },
+   "alternativeTuHoaProfileChanges": {},
+   "inheritedAlternativePlacementMeasurement": "TXV-03 if a source-text tiankong clause were name-bound to Thien Khong: 1848 of 103680, includeNonPublic only (A7, inherited)",
+   "blockedOperandNote": null
+  }
+ ],
+ "tuhoaAlternativesFormulaLevel": {
+  "P-T1-TEXT-LAYER": {
+   "chartsWithAnyFormulaOutputChange": 1650,
+   "fractionOfGrid": 0.00637,
+   "byRowAndVariant": {
+    "16:tam_ky_gia_hoi/tan-bien": 1536,
+    "43:giap_de_dang_khoa/modern-108s": 498
+   },
+   "note": null
+  },
+  "P-QING-QUANSHU": {
+   "chartsWithAnyFormulaOutputChange": 4476,
+   "fractionOfGrid": 0.01727,
+   "byRowAndVariant": {
+    "18:khoa_minh_loc_am/tan-bien": 3252,
+    "43:giap_de_dang_khoa/modern-108s": 2064
+   },
+   "note": null
+  },
+  "P-MING-AI-READ": {
+   "chartsWithAnyFormulaOutputChange": 6354,
+   "fractionOfGrid": 0.02451,
+   "byRowAndVariant": {
+    "18:khoa_minh_loc_am/tan-bien": 4116,
+    "24:kinh_da_hiep_ky/modern-108s": 504,
+    "37:van_tinh_cung_menh/modern-108s": 1416,
+    "43:giap_de_dang_khoa/modern-108s": 2064
+   },
+   "note": "the van_tinh_cung_menh count in byRowAndVariant (1416) double-counts the grade token flip M<->N; the true chart count is 708 (measure.mjs gradeStatusChanged)."
+  }
+ },
+ "esc_a6_01": {
+  "formation": 3600,
+  "byBranch": {
+   "Ngọ": 1728,
+   "Tí": 1872
+  },
+  "variants": {
+   "C0_code_as_served": {
+    "met": 36,
+    "both": 36,
+    "codeOnly": 0,
+    "srcOnly": 0
+   },
+   "C1_code_without_sat_clause": {
+    "met": 432,
+    "both": 36,
+    "codeOnly": 0,
+    "srcOnly": 396
+   },
+   "C2_code_with_Ty_and_Ngo": {
+    "met": 72,
+    "both": 36,
+    "codeOnly": 0,
+    "srcOnly": 36
+   },
+   "C3_code_locus_widened_to_tam_hop_only": {
+    "met": 84,
+    "both": 36,
+    "codeOnly": 0,
+    "srcOnly": 48
+   },
+   "S_A_Khoa_and_Loc_tam_hop_TyNgo": {
+    "met": 90,
+    "both": 0,
+    "codeOnly": 36,
+    "srcOnly": 90
+   },
+   "S_B_Khoa_and_Loc_tam_phuong_tu_chinh_TyNgo": {
+    "met": 552,
+    "both": 0,
+    "codeOnly": 36,
+    "srcOnly": 552
+   },
+   "S_C_Khoa_or_Loc_tam_hop_TyNgo": {
+    "met": 1674,
+    "both": 36,
+    "codeOnly": 0,
+    "srcOnly": 1638
+   },
+   "S_D_Khoa_Quyen_Loc_any_tam_hop_TyNgo": {
+    "met": 1890,
+    "both": 36,
+    "codeOnly": 0,
+    "srcOnly": 1854
+   },
+   "S_E_Khoa_Quyen_Loc_any_tam_phuong_tu_chinh_TyNgo": {
+    "met": 2880,
+    "both": 36,
+    "codeOnly": 0,
+    "srcOnly": 2844
+   },
+   "S_F_Khoa_Quyen_Loc_any_tam_phuong_tu_chinh_TyNgo_without_SAT": {
+    "met": 168,
+    "both": 36,
+    "codeOnly": 0,
+    "srcOnly": 132
+   }
+  },
+  "totalCharts": 259200
+ },
+ "schoolKeyWiring": {
+  "charts": 86400,
+  "alts": {
+   "id": "x-alt",
+   "label": "x",
+   "chuMenhBy": "menhChi",
+   "chuThanNgo": "Hỏa Tinh",
+   "ducBy": "month",
+   "phaToaiBy": "other",
+   "duongPhuBy": "other",
+   "vanTinhNham": "dau",
+   "leapMonth": "asOrdinary",
+   "tyHour": "nextDay",
+   "thienThuongSwap": true
+  },
+  "res": {
+   "id": {
+    "boxesChanged": 0,
+    "topLevelChanged": 86400,
+    "formulaChanged": 0,
+    "byCombo": {}
+   },
+   "label": {
+    "boxesChanged": 0,
+    "topLevelChanged": 0,
+    "formulaChanged": 0,
+    "byCombo": {}
+   },
+   "chuMenhBy": {
+    "boxesChanged": 0,
+    "topLevelChanged": 73200,
+    "formulaChanged": 0,
+    "byCombo": {}
+   },
+   "chuThanNgo": {
+    "boxesChanged": 0,
+    "topLevelChanged": 0,
+    "formulaChanged": 0,
+    "byCombo": {}
+   },
+   "ducBy": {
+    "boxesChanged": 0,
+    "topLevelChanged": 0,
+    "formulaChanged": 0,
+    "byCombo": {}
+   },
+   "phaToaiBy": {
+    "boxesChanged": 0,
+    "topLevelChanged": 0,
+    "formulaChanged": 0,
+    "byCombo": {}
+   },
+   "duongPhuBy": {
+    "boxesChanged": 0,
+    "topLevelChanged": 0,
+    "formulaChanged": 0,
+    "byCombo": {}
+   },
+   "vanTinhNham": {
+    "boxesChanged": 8640,
+    "topLevelChanged": 0,
+    "formulaChanged": 0,
+    "byCombo": {}
+   },
+   "leapMonth": {
+    "boxesChanged": 0,
+    "topLevelChanged": 0,
+    "formulaChanged": 0,
+    "byCombo": {}
+   },
+   "tyHour": {
+    "boxesChanged": 0,
+    "topLevelChanged": 0,
+    "formulaChanged": 0,
+    "byCombo": {}
+   },
+   "thienThuongSwap": {
+    "boxesChanged": 0,
+    "topLevelChanged": 0,
+    "formulaChanged": 0,
+    "byCombo": {}
+   }
+  }
+ },
+ "specClauseClassification": {
+  "totalClauses": 111,
+  "tally": {
+   "BLOCKED": 62,
+   "need:BR": 27,
+   "EXPRESSIBLE_ONLY_BY_COPYING_A_GRADE_TABLE": 6,
+   "need:BRB": 6,
+   "EXPRESSIBLE_NOW": 43,
+   "need:E": 43,
+   "need:RO": 16,
+   "need:ZN": 23,
+   "need:ID": 5,
+   "need:ST": 9,
+   "need:HU": 1,
+   "need:GD": 1,
+   "need:FL": 1
+  },
+  "singleNeedUnlocks": {
+   "BR": 14,
+   "ZN": 11,
+   "ST": 8,
+   "GD": 1,
+   "RO": 5,
+   "ID": 2,
+   "FL": 1,
+   "HU": 0
+  },
+  "pairUnlocks": {
+   "BR+ZN": 29,
+   "BR+ST": 22,
+   "BR+GD": 15,
+   "BR+RO": 27,
+   "BR+ID": 16,
+   "BR+FL": 15,
+   "BR+HU": 14,
+   "ST+ZN": 20,
+   "GD+ZN": 12,
+   "GD+ST": 9,
+   "GD+RO": 6,
+   "GD+ID": 3,
+   "GD+HU": 1,
+   "RO+ZN": 18,
+   "RO+ST": 13,
+   "ID+ZN": 16,
+   "ID+ST": 10,
+   "ID+RO": 7,
+   "FL+ZN": 12,
+   "FL+ST": 9,
+   "FL+GD": 2,
+   "FL+RO": 6,
+   "FL+ID": 3,
+   "FL+HU": 1,
+   "HU+ZN": 12,
+   "HU+ST": 8,
+   "HU+RO": 5,
+   "HU+ID": 2
+  },
+  "onlyNeeds": {
+   "BR": 14,
+   "BR+RO": 8,
+   "RO": 5,
+   "ZN+ID": 3,
+   "ST": 8,
+   "BR+ZN": 4,
+   "ZN": 11,
+   "ZN+HU": 1,
+   "GD": 1,
+   "ST+ZN": 1,
+   "FL": 1,
+   "ID": 2,
+   "BR+ZN+RO": 1,
+   "ZN+RO": 2
+  },
+  "needCodes": {
+   "E": "expressible now",
+   "BRB": "T1 hãm set restated as branch list (needs a copied grade table)",
+   "BR": "brightness or grade term",
+   "ZN": "zone or relation word (hội, củng, giáp, tam phương)",
+   "ST": "year stem or branch",
+   "GD": "day/night or other birth-time fact",
+   "RO": "generic roster with no spec-defined list",
+   "ID": "star identity unresolved",
+   "FL": "flank split",
+   "HU": "Hóa star presence (table dependent)"
+  },
+  "tags": [
+   [
+    "CIS-A-01",
+    0,
+    "QUANSHU_QING_W2",
+    "BR",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-01",
+    1,
+    "QUANSHU_MING_W1_AI",
+    "BR",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-01",
+    2,
+    "T1",
+    "BRB",
+    "EXPRESSIBLE_ONLY_BY_COPYING_A_GRADE_TABLE"
+   ],
+   [
+    "CIS-A-01",
+    3,
+    "ALL",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-01",
+    4,
+    "QUANSHU_QING_W2",
+    "BR+RO",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-02",
+    0,
+    "QUANSHU_QING",
+    "BR+RO",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-02",
+    1,
+    "QUANSHU_QING",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-02",
+    2,
+    "QUANSHU_MING_W1_AI",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-02",
+    3,
+    "T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-02",
+    4,
+    "ALL",
+    "RO",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-03",
+    0,
+    "QUANSHU_QING_W2",
+    "BR",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-03",
+    1,
+    "T1",
+    "BRB",
+    "EXPRESSIBLE_ONLY_BY_COPYING_A_GRADE_TABLE"
+   ],
+   [
+    "CIS-A-03",
+    2,
+    "QUANSHU_QING",
+    "ZN+ID",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-04",
+    0,
+    "QUANSHU_QING_WS3",
+    "ST",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-04",
+    1,
+    "QUANSHU_MING_W1_AI",
+    "ST",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-04",
+    2,
+    "QUANSHU_QING",
+    "BR+ZN",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-04",
+    3,
+    "T1",
+    "BR+ZN",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-04",
+    4,
+    "ALL",
+    "ZN",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-05",
+    0,
+    "ALL",
+    "ZN+HU",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-05",
+    1,
+    "QUANSHU_QING_W2",
+    "ST",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-05",
+    2,
+    "QUANSHU_QING_W2",
+    "ST",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-05",
+    3,
+    "T1",
+    "ST",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-05",
+    4,
+    "QUANSHU_QING_WS3",
+    "BR+RO",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-05",
+    5,
+    "QUANSHU_QING_W2",
+    "BR+RO",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-05",
+    6,
+    "QUANSHU_MING_W1_AI",
+    "BR+RO",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-06",
+    0,
+    "QUANSHU_QING",
+    "BR",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-06",
+    1,
+    "QUANSHU_QING",
+    "GD",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-06",
+    2,
+    "T1",
+    "BRB",
+    "EXPRESSIBLE_ONLY_BY_COPYING_A_GRADE_TABLE"
+   ],
+   [
+    "CIS-A-06",
+    3,
+    "ALL",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-07",
+    0,
+    "ALL",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-07",
+    1,
+    "ALL",
+    "ST",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-07",
+    2,
+    "QUANSHU_QING",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-07",
+    3,
+    "QUANSHU_QING",
+    "BR+RO",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-08",
+    0,
+    "ALL",
+    "RO",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-08",
+    1,
+    "ALL",
+    "RO",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-08",
+    2,
+    "QUANSHU_QING",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-09",
+    0,
+    "QUANSHU_QING",
+    "ST",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-09",
+    1,
+    "QUANSHU_MING_W1_AI",
+    "ST",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-09",
+    2,
+    "QUANSHU_QING",
+    "ST+ZN",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-10",
+    0,
+    "QUANSHU_MING_W1_AI",
+    "FL",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-10",
+    1,
+    "QUANSHU_QING",
+    "ZN",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-10",
+    2,
+    "QUANSHU_QING",
+    "ZN",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-11",
+    0,
+    "QUANSHU_QING",
+    "BR+RO",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-11",
+    1,
+    "QUANSHU_QING",
+    "ZN",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-11",
+    2,
+    "QUANSHU_MING_W1_AI",
+    "ZN",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-11",
+    3,
+    "T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-12",
+    0,
+    "QUANSHU_QING",
+    "BR",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-12",
+    1,
+    "ALL_QUANSHU",
+    "RO",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-12",
+    2,
+    "ALL_QUANSHU",
+    "RO",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-12",
+    3,
+    "QUANSHU_QING",
+    "ZN+ID",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-12",
+    4,
+    "QUANSHU_QING",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-12",
+    5,
+    "T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-13",
+    0,
+    "QUANSHU_QING",
+    "BR",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-13",
+    1,
+    "T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-13",
+    2,
+    "T1",
+    "BRB",
+    "EXPRESSIBLE_ONLY_BY_COPYING_A_GRADE_TABLE"
+   ],
+   [
+    "CIS-A-14",
+    0,
+    "QUANSHU_QING",
+    "BR+ZN",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-14",
+    1,
+    "QUANSHU_QING",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-14",
+    2,
+    "T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-14",
+    3,
+    "QUANSHU_QING",
+    "BR",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-14",
+    4,
+    "T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-15",
+    0,
+    "QUANSHU_QING",
+    "BR+ZN",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-15",
+    1,
+    "QUANSHU_QING",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-15",
+    2,
+    "T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-15",
+    3,
+    "QUANSHU_QING_W2",
+    "BR",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-16",
+    0,
+    "QUANSHU_QING",
+    "BR",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-16",
+    1,
+    "QUANSHU_QING",
+    "ZN",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-16",
+    2,
+    "ALL_QUANSHU",
+    "ID",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-16",
+    3,
+    "T1",
+    "BRB",
+    "EXPRESSIBLE_ONLY_BY_COPYING_A_GRADE_TABLE"
+   ],
+   [
+    "CIS-A-17",
+    0,
+    "QUANSHU_QING+T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-17",
+    1,
+    "QUANSHU_QING+T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-17",
+    2,
+    "QUANSHU_QING+T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-17",
+    3,
+    "QUANSHU_QING+T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-17",
+    4,
+    "ALL_QUANSHU",
+    "ID",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-18",
+    0,
+    "QUANSHU_QING",
+    "BR",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-18",
+    1,
+    "QUANSHU_QING",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-18",
+    2,
+    "T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-18",
+    3,
+    "T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-19",
+    0,
+    "QUANSHU_QING",
+    "BR",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-19",
+    1,
+    "QUANSHU_QING",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-19",
+    2,
+    "QUANSHU_QING_QA",
+    "BR+ZN+RO",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-19",
+    3,
+    "T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-20",
+    0,
+    "QUANSHU_QING",
+    "BR",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-20",
+    1,
+    "T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-20",
+    2,
+    "QUANSHU_QING",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-20",
+    3,
+    "T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-20",
+    4,
+    "QUANSHU_QING",
+    "ZN",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-21",
+    0,
+    "QUANSHU_QING",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-21",
+    1,
+    "QUANSHU_QING+T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-21",
+    2,
+    "T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-22",
+    0,
+    "QUANSHU_QING",
+    "BR",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-22",
+    1,
+    "QUANSHU_QING_W2",
+    "BR+RO",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-22",
+    2,
+    "T1",
+    "BRB",
+    "EXPRESSIBLE_ONLY_BY_COPYING_A_GRADE_TABLE"
+   ],
+   [
+    "CIS-A-23",
+    0,
+    "QUANSHU_QING_PALACE",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-23",
+    1,
+    "QUANSHU_QING_PALACE",
+    "ZN+ID",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-23",
+    2,
+    "QUANSHU_QING_PALACE",
+    "ZN+RO",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-23",
+    3,
+    "QUANSHU_TONGYUAN_VERSE",
+    "ZN",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-23",
+    4,
+    "QUANSHU_QING_QA",
+    "ZN",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-23",
+    5,
+    "T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-24",
+    0,
+    "QUANSHU_QING_PALACE",
+    "ZN+RO",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-24",
+    1,
+    "QUANSHU_TONGYUAN_VERSE",
+    "ZN",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-24",
+    2,
+    "QUANSHU_QING_PALACE",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-24",
+    3,
+    "T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-25",
+    0,
+    "QUANSHU_QING+T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-25",
+    1,
+    "QUANSHU_QING+T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-25",
+    2,
+    "QUANSHU_QING+T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-25",
+    3,
+    "QUANSHU_QING",
+    "ZN",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-26",
+    0,
+    "QUANSHU_QING_W2",
+    "BR",
+    "BLOCKED"
+   ],
+   [
+    "CIS-A-26",
+    1,
+    "T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-26",
+    2,
+    "QUANSHU_QING+T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-26",
+    3,
+    "QUANSHU_QING",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ],
+   [
+    "CIS-A-26",
+    4,
+    "T1",
+    "E",
+    "EXPRESSIBLE_NOW"
+   ]
+  ]
+ },
+ "referenceGrid5": {
+  "esc": {
+   "charts": 43200,
+   "formation": 864,
+   "variants": {
+    "C0_code_as_served": {
+     "met": 36,
+     "both": 36,
+     "codeOnly": 0,
+     "srcOnly": 0
+    },
+    "S_A_Khoa_and_Loc_tam_hop_TyNgo": {
+     "met": 0,
+     "both": 0,
+     "codeOnly": 36,
+     "srcOnly": 0
+    },
+    "S_E_Khoa_Quyen_Loc_any_tam_phuong_tu_chinh_TyNgo": {
+     "met": 624,
+     "both": 36,
+     "codeOnly": 0,
+     "srcOnly": 588
+    }
+   }
+  },
+  "alt": {
+   "P-T1-TEXT-LAYER": 276,
+   "P-QING-QUANSHU": 462,
+   "P-MING-AI-READ": 690
+  }
+ }
+}

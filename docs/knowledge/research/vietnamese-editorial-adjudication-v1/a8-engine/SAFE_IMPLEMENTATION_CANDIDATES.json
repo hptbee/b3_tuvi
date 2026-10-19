@@ -1,0 +1,135 @@
+{
+ "packet": "vietnamese-editorial-adjudication-v1",
+ "worker": "A8",
+ "file": "SAFE_IMPLEMENTATION_CANDIDATES.json",
+ "caution": "Candidates for the Lead. Nothing here was built. Every candidate is test-only, script-only or documentation, and changes no production calculation, route, table, gate or frozen file. None touches backend/src/http/, backend/src/app.js, the rate limiter, or API privacy and rate-limit tests (Codex). A test that passes today and fails on a deliberate future change is a characterization pin, not an approval of the pinned behaviour.",
+ "excluded": "Anything that edits tuHoaMap.json, starStatus.json, formulaV1.mjs, rulesV2.json, contract.js operand lists, evidence gates, RECORD_GRANTS or frozen packets.",
+ "candidates": [
+  {
+   "id": "SIC-01",
+   "title": "Pin that unresolved and absent operands stay unresolved, including inside OR/AND",
+   "files": {
+    "new": ["backend/test/conditionalOperandBoundary.test.mjs"],
+    "edit": ["backend/scripts/runTests.mjs (add one path to unitTests)"]
+   },
+   "asserts": [
+    "each of brightness, tu_hoa, formation, r10, xian_gong inside an OR with a satisfied sibling still gives UNSUPPORTED and UNRESOLVED_<NAME> (probed today: unresolved tu_hoa inside OR with an always-true branch gives UNSUPPORTED with UNRESOLVED_TU_HOA and UNSUPPORTED_OPERAND)",
+    "bare tam_hop, tam_phuong_tu_chinh, nhi_hop, flank_split, marker, brightness give UNSUPPORTED/UNKNOWN_OPERATOR, and the same names with operand keys give INVALID_CONDITION (both fail closed; pin the pair, not only one)",
+    "release.allowed is false in every case"
+   ],
+   "whyBehaviourNeutral": "Test file only; imports the existing evaluator and facts adapter exactly like backend/test/conditionalFoundation.test.mjs. The runTests.mjs edit only appends a path; no src file changes. Existing tests cover each unresolved operand alone (conditionalFoundation.test.mjs:36-39) but not the OR-hiding case or the bare old-evaluator names.",
+   "relatedDecisions": ["A8-03-conditional-operand-map", "A3-R7-product-representation", "A4-R10-METHOD"],
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "effort": "small"
+  },
+  {
+   "id": "SIC-02",
+   "title": "Pin which schoolProfile keys are actually wired",
+   "files": {
+    "new": ["backend/test/schoolProfileWiring.test.mjs"],
+    "edit": ["backend/scripts/runTests.mjs (add one path to unitTests)"]
+   },
+   "asserts": [
+    "Object.keys(DEFAULT_SCHOOL) is exactly the 11 keys (id, label and the 9 settings)",
+    "on a bounded sample (for example 60 years x 12 months x day 15 x 3 hours, leap false/true): flipping vanTinhNham to dau changes Van Tinh in boxes only on Nham years; flipping chuMenhBy to menhChi changes only the chuMenh label; flipping each of chuThanNgo, ducBy, phaToaiBy, duongPhuBy, leapMonth, tyHour, thienThuongSwap leaves the whole calculateTuVi result byte-identical",
+    "none of the 11 keys changes evaluateNormalizedFormulas output on the sample"
+   ],
+   "measuredBasis": "A8 school.mjs on 86400 charts: vanTinhNham boxes 8640, chuMenhBy label 73200, all others 0; formula output 0 for every key. Matches A1 (172800 inputs).",
+   "whyBehaviourNeutral": "Test only; reads calculateTuVi and DEFAULT_SCHOOL. No existing test references vanTinhNham or chuMenhBy (grep of backend/test). If someone wires another key later, the test fails on purpose and forces a documentation update, which is the intended guard (A1 ESC-A1-04).",
+   "relatedDecisions": ["A8-09-school-key-wiring", "A1-R02-profile-key-wiring"],
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "effort": "small"
+  },
+  {
+   "id": "SIC-03",
+   "title": "Pin formula default profiles and that alternative Tu Hoa profiles are not wired or default",
+   "files": {
+    "new": ["backend/test/profileIsolation.test.mjs"],
+    "edit": ["backend/scripts/runTests.mjs (add one path to unitTests)"]
+   },
+   "asserts": [
+    "a snapshot of {catalogIndex, id, defaultProfile, variant profile names} for the 63 FORMULAS rows, plus formulaInventory() byState (ACTIVE 29, VARIANT 24, DISABLED 8, INTERNAL_ONLY 2), 68 variant entries, 67 runnable",
+    "no variant profile name equals a Tu Hoa profile id (P-VN-EDITORIAL, P-QING-QUANSHU, P-T1-TEXT-LAYER, P-MING-AI-READ, P-IZTRO-NANPAI, P-SCOPED-QUANSHU)",
+    "calculateTuVi has no parameter that selects a Tu Hoa table: the only table source is tuHoaMap.json (the table content is already pinned by modernMajorMutagenBinding.js:389)",
+    "the conditional contract's unresolved list is exactly brightness, tu_hoa, formation, r10, xian_gong"
+   ],
+   "whyBehaviourNeutral": "Test only. The snapshot is read from existing exports. The existing formulaV1.test.mjs checks inventory totals; this adds the per-row default-profile map, which is what guards against an alternative becoming a silent default.",
+   "relatedDecisions": ["A8-04-tuhoa-alternatives-formula-level", "A8-07-formation-identities", "A2-ALT-PROFILES"],
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "effort": "small"
+  },
+  {
+   "id": "SIC-04",
+   "title": "Read-only compatibility report script",
+   "files": {
+    "new": ["backend/scripts/conditionalCompatibilityReport.mjs"],
+    "edit": ["backend/package.json (optional: one report:* script line, same style as report:interpretations)"]
+   },
+   "does": "Prints the operand map (executable, unresolved, absent), the 63-row decision-operand table (Hoa stars, brightness, kong stars, markers, grade rules) and the per-spec clause expressibility tally. Reads existing modules and CONDITIONAL_INTERPRETATION_SPECS.json; writes nothing.",
+   "whyBehaviourNeutral": "Not imported by app or tests; mirrors the existing report:interpretations script pattern (backend/scripts/interpretationApplicability.mjs). Output is diagnostic, not a gate.",
+   "relatedDecisions": ["A8-01-unlock-ranking", "A8-03-conditional-operand-map"],
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "effort": "medium",
+   "caveat": "The per-clause tags are hand-assigned (AI reading of the when field). Keep the tag table next to the script and label it a heuristic, or leave the clause tally out and report only the code-derived parts."
+  },
+  {
+   "id": "SIC-05",
+   "title": "Golden pin for the combo_15 grade verdict while ESC-A8-01 is open",
+   "files": {
+    "new": ["backend/test/thachTrungGradeCharacterization.test.mjs"],
+    "edit": ["backend/scripts/runTests.mjs (add one path to unitTests)"]
+   },
+   "asserts": [
+    "on a coarse fixed grid, the formation count and the gradeStatus met count for thach_trung_an_ngoc equal recorded numbers (full-grid reference: 3600 formation, 36 met of 259200)",
+    "the rule shape: grade branches are only Ti, the absent clause lists the 7 sat stars over tam_phuong_tu_chinh, the clause lists Hoa Loc, Hoa Quyen, Loc Ton at target",
+    "the test name and comment state that it pins current behaviour, not a source reading (so it cannot be cited as support)"
+   ],
+   "whyBehaviourNeutral": "Test only. It prevents an accidental drift of a served field while the escalation is open, and fails loudly (and usefully) if the Lead later re-specifies the grade.",
+   "relatedDecisions": ["A8-02-esc-a6-01-combo15-grade"],
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "effort": "small"
+  },
+  {
+   "id": "SIC-06",
+   "title": "Pin that the chart-fact adapter exposes no Tu Hoa association",
+   "files": {
+    "new": ["backend/test/chartFactsNoTuHoa.test.mjs (or one extra case in SIC-01)"]
+   },
+   "asserts": [
+    "the normalized snapshot built by adaptChartFacts has no star with an association (probed today: none), so a future tu_hoa operand cannot work without an explicit, reviewed change to how chart facts are built (normalizeChart is called without lunarInfo, chartFacts.js:36)",
+    "star_present on hoa_loc, hoa_quyen, hoa_khoa and hoa_ky matches the runtime table placement on a sample"
+   ],
+   "whyBehaviourNeutral": "Test only; documents that Hoa star presence is table-dependent and association is absent.",
+   "relatedDecisions": ["A2-VN-TABLE", "A2-SA-14-HW-10"],
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "effort": "small"
+  }
+ ],
+ "notSafeNow": [
+  {
+   "id": "NS-01",
+   "what": "Fix the marker-id hazard (A8-12, ESC-A8-03)",
+   "why": "Changes the behaviour of an internal API, even though it has no consumer. Needs a Lead decision. A characterization test of the wrong behaviour is not recommended, because it would lock in a defect."
+  },
+  {
+   "id": "NS-02",
+   "what": "Add a zone, brightness, tu_hoa or stem operand to contract.js",
+   "why": "New operands need approval; out of scope as approved. Zone mapping is itself an interpretive choice (ESC-A8-01)."
+  },
+  {
+   "id": "NS-03",
+   "what": "Add a tiankong_hour to dia_khong binding table",
+   "why": "Blocked by ESC-A8-02 (policy)."
+  },
+  {
+   "id": "NS-04",
+   "what": "Add alternative Tu Hoa tables as unimported data files",
+   "why": "A2 allows metadata INTERNAL_OPT_IN_ONLY, but an unimported data file is dead code with no consumer, and a selector is SEPARATE_PR_REQUIRED. Keep the profiles in the research packet until a consumer exists."
+  },
+  {
+   "id": "NS-05",
+   "what": "Relabel the starStatus.json comment (A3 CP-B1) or correct the combo_15 sourceRef wording",
+   "why": "Both files are production data; workers may not edit them. Lead-only separate PR."
+  }
+ ]
+}

@@ -12,6 +12,9 @@ import {
     VN_EDITORIAL_RECOMMENDATION as REC, tuHoaTableForProfile, findRuntimeTableBoundOperands, diagnoseEditorialCompatibility
 } from '../src/knowledge/editorial/vnEditorialRecommendation.js';
 import { syntheticChart, condition, profile } from './fixtures/conditionalChart.mjs';
+import { normalizeChart } from '../src/engine/normalizeChart.js';
+import { evaluateRule } from '../src/engine/ruleEngine.js';
+import { FORMULAS } from '../src/data/formulaV1.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const json = (rel) => JSON.parse(readFileSync(path.join(root, rel), 'utf8'));
@@ -56,7 +59,7 @@ assert.equal(diagnoseEditorialCompatibility({ tuHoaTable: tuHoaMap, school: { id
 // 5. Which school-profile keys actually change a chart (measured by research worker A1; pinned here so docs cannot drift).
 const sample = [];
 for (let can = 0; can < 10; can += 1) for (const month of [1, 6, 11]) for (const day of [1, 15, 29]) for (const hour of [1, 4, 7, 12]) for (const gender of [0, 1]) {
-    sample.push([can, (can % 2) + 2 * (can % 6), day, month, hour, gender]);
+    sample.push([can, 1 + (can % 2) + 2 * (can % 6), day, month, hour, gender]); // year branch 1–12, same parity as the stem
 }
 const chartOf = (args, school) => JSON.stringify(calculateTuVi(...args, false, school));
 for (const key of REC.calculation.descriptiveSchoolKeys) {
@@ -83,5 +86,30 @@ const expr = { op: 'and', items: [{ op: 'star_present', target: 'menh', starId: 
 assert.deepEqual(findRuntimeTableBoundOperands(expr), [{ path: '$.items[1].item', op: 'same_palace', starId: 'hoa_khoa' }]);
 assert.deepEqual(findRuntimeTableBoundOperands({ op: 'star_present', target: 'menh', starId: 'thien_phu' }), []);
 assert.deepEqual(findRuntimeTableBoundOperands(null), []);
+
+// 8. An unsupported operand cannot be hidden behind a successful OR branch.
+const hidden = evaluateInternalCondition(condition({ op: 'or', items: [{ op: 'unresolved', operand: 'tu_hoa' }, { op: 'star_present', target: 'menh', starId: 'tu_vi' }] }), facts, { profile });
+assert.equal(hidden.evaluation, 'UNSUPPORTED');
+
+// 9. CHARACTERIZATION ONLY — pins the CURRENT combo_15 (Thạch Trung Ẩn Ngọc) grade rule while research escalation
+// ESC-A8-01 is open. It is not a source reading and must not be cited as support: the rule is not a transcription of
+// 卷一 L663. Any change to the served grade must be a deliberate, separately reviewed edit of this pin.
+const thachTrung = FORMULAS.find((f) => f.id === 'thach_trung_an_ngoc');
+assert.deepEqual(thachTrung.grade, {
+    complete: true,
+    rule: { id: 'thach_trung_an_ngoc_grade', target: 'menh', branches: ['Tí'],
+        absent: { at: 'tam_phuong_tu_chinh', stars: ['Kình Dương', 'Đà La', 'Hỏa Tinh', 'Linh Tinh', 'Địa Không', 'Địa Kiếp', 'Hóa Kỵ'] },
+        clauses: [{ stars: ['Hóa Lộc', 'Hóa Quyền', 'Lộc Tồn'], at: 'target', any: true }] }
+});
+// Full grid (stem × valid year branch × month × day 1–30 × hour, male): 3,600 formation charts, 36 graded met — all stem Quý.
+const metInputs = [];
+for (const chi of [2, 4, 6, 8, 10, 12]) for (const [month, hour] of [[3, 5], [11, 1]]) for (const day of [14, 24, 27]) metInputs.push([9, chi, day, month, hour]);
+const gradeOf = ([can, chi, day, month, hour]) => {
+    const chart = normalizeChart({ tuviInfo: calculateTuVi(can, chi, day, month, hour, 1, false), lunarInfo: { canIndex: can, chiIndex: chi }, input: {} });
+    return [Boolean(evaluateRule(chart, { ...thachTrung.variants[0].rule, id: 'formation' })), Boolean(evaluateRule(chart, { ...thachTrung.grade.rule, id: 'grade' }))];
+};
+assert.equal(metInputs.length, 36);
+for (const args of metInputs) assert.deepEqual(gradeOf(args), [true, true], `met at ${args}`);
+for (const [, chi, day, month, hour] of metInputs) assert.equal(gradeOf([7, chi - 1 || 12, day, month, hour])[1], false);
 
 console.log('vnEditorialRecommendation tests passed');
