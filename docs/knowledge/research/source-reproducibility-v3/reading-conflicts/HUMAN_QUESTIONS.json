@@ -1,0 +1,37 @@
+{
+  "packet": "source-reproducibility-v3",
+  "agent": "B",
+  "file": "HUMAN_QUESTIONS.json",
+  "caution": "These questions ask a human for a reading or a decision. Agent B decided nothing. Answers are not SOURCE_VERIFIED and authorize no runtime change.",
+  "questions": [
+    {
+      "id": "HQ-B-01",
+      "supersedes": "v2 HV-04 (HUMAN_VERIFICATION_QUEUE.md:26)",
+      "kind": "paleographic reading",
+      "question": "In 紫微斗數全書, answer to 問紫微所主若何, the sentence 「無輔弼同行則為孤君，雖美玉不足。更與諸殺同宮，或諸□合照，君子在野，小人在位。」: in a print or image witness, is the character after 諸 吉 or 凶 (兇)? Please name the witness, volume, frame or page and column you read.",
+      "witnessesKnown": {
+        "reads吉": ["Wikisource 紫微斗數全書/卷一 rev 7913704 L222 (sha1 b13e1db3…)", "zh-hant render of 全覽?oldid=850734 (derived from the same wikitext)"],
+        "reads凶or兇": ["iztro 2f00e2ab docs/zh_TW/learn/ancientBook-qa.html (blob a0f07762…) reads 諸兇", "iztro 2f00e2ab docs/learn/ancientBook-qa.html (blob 2687e546…) reads 诸凶", "repo knowledge-first-batch-9/qa-ziwei-excerpt.txt:3 (faithful extraction of the zh_TW page)"]
+      },
+      "suggestedWitness": "Ming edition W1, National Archives of Japan item 4468520, 冊1, 卷之一 Q&A block. The 天同 answer is at frames 0019-0020 (witness-image-manifest.json W1-R02..R04). The 紫微 answer comes before it, so it is probably on an earlier frame. That frame number has not been checked.",
+      "researcherInference": "Grammar and parallelism (更與諸殺同宮，或…, adverse consequence) lean toward 凶, but a concessive 諸吉 cannot be excluded. See ZHU_XIONG_ZHU_JI.json researcherInference. This is not a decision.",
+      "answerOptions": ["吉", "凶/兇", "other character (state it)", "illegible / not present in this witness"],
+      "effectOfAnswer": "If 凶: TV-06 (LEGACY_MEANING_AUDIT.json:300-309) lacks the second adverse alternative in missingConditions (no classification change expected). If 吉: the TV-06 note's '…' cites a clause whose polarity differs from how the note uses it. The bound still holds through 諸殺同宮. In both cases the repo excerpt stays a faithful copy of iztro, and the SUPPORTING_SCRATCH_ROWS.json:354-358 label 'copies WS1' needs a note."
+    },
+    {
+      "id": "HQ-B-02",
+      "supersedes": "v2 OD-04 (HUMAN_VERIFICATION_QUEUE.md:17)",
+      "kind": "owner decision",
+      "question": "de-ngo-hung-do.json (Sprint 9C) records decision AI_ACCEPTED (:40) with formulaComparison CONFLICT (:46). Both reviewers returned formula verdict CONFLICT (:25, :34) and agreed on every compared field, and a replay with the repo comparator reproduces the record. Do you accept that this follows the documented rule (crossReview.js:101-103, :129-140; SPRINT_9C_SOURCE_DISCOVERY_REPORT.md:22, :39) and close OD-04? Or do you want an addendum label requirement so that AI_ACCEPTED is always shown with its formulaComparison?",
+      "answerOptions": ["Close OD-04: consistent with the rule", "Close OD-04 and adopt the labelling requirement B-SC-05", "Keep OD-04 open (state reason)"],
+      "agentFinding": "CONSISTENT_WITH_DOCUMENTED_RULE (STATUS_CONSISTENCY_AUDIT.json task2_deNgoHungDo)"
+    },
+    {
+      "id": "HQ-B-03",
+      "kind": "owner decision (process)",
+      "question": "fortune/modern-decadal-stem first compared as CONFLICT on the 'verdict' field (independent-review/compared-initial.json:6-10), because reviewer B wrote APPROVE (review-b-initial.json:373). After reviewer B re-serialised its verdict as MATCH (review-b.json:373), the stored decision is AI_ACCEPTED (decision.json:6). STATUS.md:9 discloses this. Is re-serialising a reviewer's verdict field after a failed comparison an accepted procedure under dual-ai-source-review-v1?",
+      "answerOptions": ["Accepted procedure as disclosed", "Not accepted: require a fresh independent review", "Accepted only if the substance (formulaComparison) was unchanged, which it was here"],
+      "agentFinding": "DOCUMENTED_RESERIALIZATION (STATUS_CONSISTENCY_AUDIT.json B-SC-03). Not counted as an undocumented favourable status."
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "packet": "source-reproducibility-v3",
+  "agent": "B",
+  "file": "STATUS_CONSISTENCY_AUDIT.json",
+  "question": "Does any stored final status look more favourable than its reviewer verdicts without a documented rule or override? This starts from v2 OD-04 (de-ngo-hung-do records AI_ACCEPTED although both reviewers returned CONFLICT).",
+  "caution": "AI_ACCEPTED is a dual-AI cross-review outcome. It is not expert verification, SOURCE_VERIFIED, formula MATCH, runtime authorization or release permission. This audit checks status bookkeeping only, not whether any reading or formula is correct.",
+  "documentedRule": {
+    "policyVersion": "dual-ai-source-review-v1",
+    "comparator": {
+      "file": "backend/src/knowledge/crossReview.js",
+      "sha256Lf": "1ad3c4a131cdbf46aa85c943c9b09d12abdc073aff3d609806894885851b4796",
+      "rules": [
+        {"lines": "5-6", "text": "AGREEMENT_FIELDS = schoolId, editionId, locator, claimId, formulaComparison, verdict; FORMULA = MATCH | PARTIAL | CONFLICT | NOT_IMPLEMENTED"},
+        {"lines": "85-88", "text": "If the two reviews differ on any agreement field, the decision is CONFLICT ('reviews disagree')."},
+        {"lines": "101-103", "text": "Each review's verdict must equal its own formulaComparison; otherwise UNRESOLVED. The reviewer 'verdict' is therefore the formula-comparison label, not an accept/reject vote."},
+        {"lines": "108-110, 120-122", "text": "Disagreement on conditions or exceptions gives decision CONFLICT."},
+        {"lines": "129-140", "text": "If every gate passes, the decision is AI_ACCEPTED, crossReviewOutcome AI_CROSS_REVIEWED, and formulaComparison is copied from the agreed reviews. That value can itself be CONFLICT."}
+      ]
+    },
+    "replayGuard": {
+      "file": "backend/src/knowledge/decisionIntegrity.js",
+      "sha256Lf": "112cdd2c357d5ea805e2f7c22e8fb7817289bc02be1ed4aacfaa3b6e61336efd",
+      "lines": "17-45",
+      "text": "A stored record must equal the comparator replay (replay_mismatch otherwise). For AI_ACCEPTED, formulaComparison, school, edition, locator, conditions, exceptions and expertVerified=false must also match."
+    },
+    "test": {
+      "file": "backend/test/sprint9cDiscovery.test.mjs",
+      "sha256Lf": "a804dea145c45daa3d084a98300104f43364bdb4f26c6861a5976c7035ba14e8",
+      "lines": "31-63",
+      "text": "Replays all 39 Sprint 9C decisions and asserts that flipping AI_ACCEPTED/CONFLICT fails the binding."
+    },
+    "prose": [
+      {"file": "docs/archive/sprints/tuvi/sprint-9/SPRINT_9C_SOURCE_DISCOVERY_REPORT.md", "sha256Lf": "5f9b65f3c59d442342245e5ac827083ddd885fb1e22bc3ed7ab10f21b5cbc139", "lines": "14-15", "text": "AI_ACCEPTED: 28. Formula MATCH: 5. PARTIAL: 11. Formula CONFLICT: 9. NOT_IMPLEMENTED: 3. Decision CONFLICT: 11."},
+      {"file": "docs/archive/sprints/tuvi/sprint-9/SPRINT_9C_SOURCE_DISCOVERY_REPORT.md", "lines": "22", "text": "`AI_ACCEPTED` is not formula `MATCH`."},
+      {"file": "docs/archive/sprints/tuvi/sprint-9/SPRINT_9C_SOURCE_DISCOVERY_REPORT.md", "lines": "39", "text": "| Đế Ngộ Hung Đồ | AI_ACCEPTED | CONFLICT | Aphorism. Runtime adds Tử Vi, Kình Dương, Hỏa Tinh |"},
+      {"file": "docs/archive/sprints/tuvi/sprint-9/SPRINT_9C_SOURCE_DISCOVERY_REPORT.md", "lines": "80", "text": "Eleven 9C decisions stay CONFLICT because the two models did not agree … The validator was not changed to force agreement."},
+      {"file": "docs/engineering/AGENT_ENGINEERING.md", "sha256Lf": "3a10a0ab80a4eea49a5473dcbfa43ad3e5e851130c968c17afdcbfd49f62d1e2", "lines": "24", "text": "Dual-AI cross-review with a fail-closed comparator; accepted outcome AI_CROSS_REVIEWED / AI_ACCEPTED under dual-ai-source-review-v1; expertVerified stays false."},
+      {"file": "docs/knowledge/DECISION_REVALIDATION.md", "sha256Lf": "c52f007435e48b206c731483e329553634294bdcc0e35cb68b70bfb4530d39fd", "lines": "9", "text": "A stored AI_ACCEPTED record fails closed when its conditions, exceptions, schoolId, editionId, locator or formulaComparison no longer match that replay."}
+    ]
+  },
+  "task2_deNgoHungDo": {
+    "record": "docs/knowledge/research/sprint-9c/decisions/de-ngo-hung-do.json",
+    "recordSha256Lf": "8080d30e9e5b57ed7ac2b3650567f57674e3ab4abc0b0ba77d1eea4672d023c0",
+    "fields": [
+      {"line": 11, "field": "editionId", "value": "wikisource-zwds-oldid-850734"},
+      {"line": 13, "field": "sourceDigest", "value": "06ebecafaf87c38ad7b1cb093f3698700166ecaa5fb9485d4b2d35fdcc499d47"},
+      {"line": 25, "field": "reviewers[0].verdict", "value": "CONFLICT", "model": "grok-4.7-high"},
+      {"line": 34, "field": "reviewers[1].verdict", "value": "CONFLICT", "model": "gpt-5.6-terra-medium"},
+      {"line": 40, "field": "decision", "value": "AI_ACCEPTED"},
+      {"line": 44, "field": "notes", "value": "… Comparator AI_ACCEPTED formula CONFLICT. …"},
+      {"line": 45, "field": "crossReviewOutcome", "value": "AI_CROSS_REVIEWED"},
+      {"line": 46, "field": "formulaComparison", "value": "CONFLICT"},
+      {"line": "47-49", "field": "conditions", "value": ["aphorism_only"]}
+    ],
+    "reviews": [
+      {"file": "docs/knowledge/research/sprint-9c/reviews/de-ngo-hung-do/review-a.json", "sha256Lf": "6712a314eb4ce9fc66487b96bb794f68e41b786cc6e5479778776a6060760518", "lines": {"formulaComparison": 8, "verdict": 9, "conditions": "10-12", "quotation": 14}, "formulaComparison": "CONFLICT", "verdict": "CONFLICT"},
+      {"file": "docs/knowledge/research/sprint-9c/reviews/de-ngo-hung-do/review-b.json", "sha256Lf": "8bf42ae0e21c4b14809274725073732a88cfe1b6c10ce76049d39a2a0dc26ee7", "lines": {"formulaComparison": 8, "verdict": 9, "conditions": "10-12", "quotation": 14}, "formulaComparison": "CONFLICT", "verdict": "CONFLICT"},
+      {"file": "docs/knowledge/research/sprint-9c/reviews/de-ngo-hung-do/review-a-pass1.json", "verdict": "CONFLICT", "note": "Pass 1 had the same verdict. Its 10-character quotation failed source-sentence-v2, which triggered the pass-2 rerun recorded in the decision notes (:44) and the 9C report (:30)."},
+      {"file": "docs/knowledge/research/sprint-9c/reviews/de-ngo-hung-do/review-b-pass1.json", "verdict": "CONFLICT"}
+    ],
+    "replay": {
+      "method": "verifyDecisionBinding with the baseline built exactly as in sprint9cDiscovery.test.mjs:42-54 (span from passages/de-ngo-hung-do.txt without the trailing LF, manifest allowed list and anchor 帝遇兇徒雖獲吉而無道)",
+      "storedSpanSha256": "06ebecafaf87c38ad7b1cb093f3698700166ecaa5fb9485d4b2d35fdcc499d47",
+      "result": {"decision": "AI_ACCEPTED", "formulaComparison": "CONFLICT", "bindingOk": true}
+    },
+    "finding": "CONSISTENT_WITH_DOCUMENTED_RULE",
+    "explanation": "The two reviewer 'verdict' values (:25, :34) are formula-comparison labels. crossReview.js:101-103 requires verdict == formulaComparison. Both reviewers agree on every agreement field, the conditions (aphorism_only), the exceptions and the anchor, so crossReview.js:129-140 returns AI_ACCEPTED with formulaComparison CONFLICT. The record states exactly that (:40, :46), the notes say so (:44), and the 9C report lists the row the same way (:39). No lead override is involved or needed. AI_ACCEPTED here means the two models agreed that the bound aphorism CONFLICTS with the runtime formula; it does not endorse the formula. v2 OD-04 conflated the reviewer-verdict vocabulary (formula labels) with the decision vocabulary, where CONFLICT means the reviewers disagreed.",
+    "separateOpenIssuesNotStatus": [
+      "editionId wikisource-zwds-oldid-850734 (:11) pins a transclusion-only page (v2 SC-07, SOURCE_REVISION_MISMATCH). Agent A owns the re-pin.",
+      "The stored span reads 帝遇兇徒 while WS1 rev 7913704 L45 reads 帝遇凶徒, a SCRIPT_VARIANT (v2 WIKISOURCE_REVISION_REPORT.md:38). The digest 06ebecaf… reproduces from no versioned revision.",
+      "schoolId 'unassigned-modern-article' (:7) on a Wikisource classical span is unusual, but both reviews carry the same value, so it does not affect the status."
+    ],
+    "proposedAddendumEntries": [
+      {
+        "id": "B-SC-01",
+        "file": "docs/knowledge/research/source-reproducibility-v2/HUMAN_VERIFICATION_QUEUE.md",
+        "line": 17,
+        "oldValue": "OD-04 | `de-ngo-hung-do.json` records AI_ACCEPTED although both reviewers returned CONFLICT … A possible status inconsistency in a frozen record",
+        "newValue": "OD-04 | Not an inconsistency. Both reviewers returned formula verdict CONFLICT and agreed on every compared field, so the documented comparator gives AI_ACCEPTED with formulaComparison CONFLICT (crossReview.js:101-103, :129-140; 9C report :22, :39). Replay reproduces the stored record. Owner may close OD-04, or keep it open as a request for clearer labelling.",
+        "evidence": "task2_deNgoHungDo.replay; documentedRule"
+      },
+      {
+        "id": "B-SC-02",
+        "file": "docs/knowledge/research/source-reproducibility-v2/WIKISOURCE_REVISION_REPORT.md",
+        "line": 42,
+        "oldValue": "R1 also noted … that `de-ngo-hung-do.json` records AI_ACCEPTED even though both reviewers returned CONFLICT.",
+        "newValue": "Same as above. The reviewers' CONFLICT is the formula comparison, and the record follows the documented rule.",
+        "evidence": "As B-SC-01."
+      }
+    ]
+  },
+  "task3_scan": {
+    "scope": [
+      {"family": "Sprint 9C decisions", "path": "docs/knowledge/research/sprint-9c/decisions/*.json", "records": 39, "method": "full comparator replay (repo code, read-only)"},
+      {"family": "Tân Biên (Sprint 9B) decisions", "path": "docs/knowledge/decisions/*.json", "records": 24, "method": "full comparator replay with reviewBaseline as in backend/test/storedDecision.test.mjs:39-58"},
+      {"family": "Sprint 9 adjudication matrix", "path": "docs/knowledge/research/sprint-9-adjudication-matrix.json", "records": 21, "method": "originalDecision vs stored decision vs grok/terra verdicts vs disposition"},
+      {"family": "Sprint 9 evidence handoff", "path": "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json", "records": 21, "method": "recommendedState values"},
+      {"family": "Sprint 9D seven cases", "path": "docs/knowledge/research/sprint-9d-seven-cases.json", "records": 7, "method": "disposition values"},
+      {"family": "Sprint 9C supporting packs", "path": "docs/knowledge/research/sprint-9c-final4-assertions.json; B3_S9C_RESEARCH_4.json; B3_TUVI_S9C_VERIFIED_SOURCES_19.json", "records": "lead lists", "method": "inspected; no reviewer verdict + final status pairs"},
+      {"family": "Interpretation decisions", "path": "docs/knowledge/interpretation-decisions/*.json", "records": 16, "method": "inline and review-file verdicts vs decision / interpretationDecision"},
+      {"family": "Fortune profile decisions", "path": "docs/knowledge/research/fortune/*/decision.json (+ modern-minor-stem/review-execution-incomplete.json, modern-decadal-stem/independent-review/compared-initial.json)", "records": 6, "method": "inline and review-file verdicts vs decision"},
+      {"family": "Juan3 candidate", "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/", "records": 1, "method": "review verdicts vs STATUS.md"}
+    ],
+    "excludedAsNotReviewerVerdicts": "knowledge-wave-3/formation/FORMATION_ADJUDICATION.json and knowledge-wave-3/supporting/BRIGHTNESS_PROVENANCE.json use 'verdict' for researcher prose (for example FORMATION_ADJUDICATION.json:193), not for model reviewer verdicts.",
+    "results": {
+      "sprint9c": {"AI_ACCEPTED": 28, "CONFLICT": 11, "UNRESOLVED": 0, "replayEqualsStored": "39/39", "inlineVerdictsEqualReviewFiles": "39/39", "acceptedDespiteReviewerDisagreement": 0, "acceptedWithAgreedFormulaConflict": ["linh-xuong-da-vu", "nhat-nguyet-tang-huy", "de-ngo-hung-do", "thuy-trung-que-ngac", "cu-phung-tu-sat", "dong-luong-ty-hoi", "tai-an-giao-tri", "khuc-am-dong-cung", "hoa-cai-cu-phu-the"]},
+      "tanBien24": {"AI_ACCEPTED": 14, "CONFLICT": 9, "UNRESOLVED": 1, "replayEqualsStored": "24/24", "inlineVerdictsEqualReviewFiles": "24/24", "acceptedDespiteReviewerDisagreement": 0, "acceptedWithAgreedFormulaConflict": ["loc-phung-xung-pha", "minh-chau-xuat-hai", "phu-tuong-trieu-vien"]},
+      "sprint9AdjudicationMatrix": {"cases": 21, "storedDecisionPreserved": "21/21 (originalDecisionsPreserved true at :6; note at :7 says the dispositions do not replace comparator decisions)", "dispositionsUsed": ["DOCUMENTED_SOURCE_VARIANT", "HISTORICAL_NAME_NOT_ESTABLISHED", "IDENTITY_MISMATCH", "SOURCE_CONTRADICTION", "PDF_TEXT_LAYER_MISMATCH_CONFIRMED"], "rule": "docs/archive/prompts/B3_S9_CURSOR_EVIDENCE_ADJUDICATION_PROMPT.md:51 (sha256Lf ca3af99b…): those states mean 'investigation complete', NOT SOURCE_VERIFIED or FORMULA_MATCH. backend/test/sprint9Adjudication.test.mjs:23-30 asserts this.", "favourableUpgrades": 0},
+      "sprint9EvidenceHandoff": {"records": 21, "recommendedState": {"EVIDENCE_CANDIDATE_PENDING_REPLAY": 21}, "favourableUpgrades": 0},
+      "sprint9dSevenCases": {"cases": 7, "dispositions": {"DOCUMENTED_SOURCE_VARIANT": 4, "INSUFFICIENT_EVIDENCE": 2, "SOURCE_CONTRADICTION": 1}, "favourableUpgrades": 0},
+      "interpretationDecisions": {"records": 16, "AI_ACCEPTED_with_both_MATCH_and_both_INTERPRETATION_SUPPORTED_WITH_LIMITS": 13, "AI_CROSS_REVIEWED_both_INTERPRETATION_SUPPORTED_WITH_LIMITS": 1, "UNRESOLVED_on_disagreement": 1, "INSUFFICIENT_EVIDENCE_both_agree": 1, "acceptedDespiteReviewerDisagreement": 0},
+      "fortune": {"AI_ACCEPTED_both_MATCH": 4, "REVIEW_NOT_EXECUTED": 1, "acceptedDespiteReviewerDisagreement": 0},
+      "juan3Candidate": {"reviewVerdicts": ["PARTIAL / interpretation UNRESOLVED", "PARTIAL / interpretation UNRESOLVED"], "finalStatus": "Exact claim not approved (STATUS.md:1-3)", "favourableUpgrades": 0}
+    },
+    "casesFinalMoreFavourableThanVerdictsWithoutDocumentedOverride": [],
+    "casesFinalMoreFavourableThanAnEarlierRecordButDocumented": [
+      {
+        "id": "B-SC-03",
+        "file": "docs/knowledge/research/fortune/modern-decadal-stem/independent-review/compared-initial.json",
+        "line": "6-10",
+        "initial": "decision CONFLICT, reason 'reviews disagree', disagreements ['verdict']",
+        "final": {"file": "docs/knowledge/research/fortune/modern-decadal-stem/decision.json", "line": 6, "value": "AI_ACCEPTED"},
+        "cause": "Initial reviewer B serialised verdict 'APPROVE' (independent-review/review-b-initial.json:373) while its formulaComparison was MATCH. The final review-b.json:373 reads 'MATCH'.",
+        "documentation": {"file": "docs/knowledge/research/fortune/modern-decadal-stem/STATUS.md", "sha256Lf": "4f0e47b14aaeff6fbff28809dd1e9d9c7c7258a189f5c1eb7b63d384c84fac61", "line": 9, "text": "Initial source-review serialization mismatches are retained under independent-review … Reviewer B kept its original overall APPROVE recommendation separately and serialized its own MATCH formula verdict … No reviewer was shown the other judgment or asked to agree. The comparator was not weakened."},
+        "finding": "DOCUMENTED_RESERIALIZATION. The final status follows the comparator on the re-serialised reviews, and the initial disagreement was about a field label, not about substance. The step is still a process risk: a reviewer revised its verdict field after the comparator had failed. STATUS.md:9 discloses this and the initial files are retained.",
+        "proposedCorrection": "None to the frozen record. Optionally the owner records whether re-serialisation after a failed comparison is an accepted procedure."
+      },
+      {
+        "id": "B-SC-04",
+        "file": "docs/knowledge/interpretation-decisions/tu-phu-dong-cung.json",
+        "line": "26-27",
+        "initial": "Both reviewers return INTERPRETATION_SUPPORTED_WITH_LIMITS, but they differ on whether vô Sát belongs to the approved sentence.",
+        "final": "decision AI_CROSS_REVIEWED (:26)",
+        "documentation": "Field 'disagreement' (:27): the approved sentence uses only the shared Giáp prose quotation.",
+        "finding": "DOCUMENTED_NARROWING. The verdicts agree, and the scope was narrowed to the overlap. The final status is not more favourable than either verdict.",
+        "proposedCorrection": "None."
+      }
+    ],
+    "vocabularyHazard": {
+      "id": "B-SC-05",
+      "description": "Twelve stored records read AI_ACCEPTED next to reviewer verdicts of CONFLICT: the 9 Sprint 9C and 3 Tân Biên records listed in results.acceptedWithAgreedFormulaConflict. Like de-ngo-hung-do, they are consistent with the documented rule. But the reviewer field name 'verdict' and the decision value 'CONFLICT' share one word for two different things: formula conflict, and reviewers disagreeing. This is how OD-04 arose.",
+      "proposal": "In addendum or summary tables, never show 'AI_ACCEPTED' without its formulaComparison, and write reviewer verdicts as 'formula verdict CONFLICT'. Frozen records are not to be edited."
+    },
+    "conclusion": "No case was found where a final status is more favourable than the reviewer verdicts without a documented rule or override. All 63 comparator-governed Sprint 9/9C decisions replay to their stored status. The two documented cases (B-SC-03, B-SC-04) are recorded for the owner."
+  }
+}
