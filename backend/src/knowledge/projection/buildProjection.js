@@ -6,8 +6,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { verifyInterpretationBinding } from '../interpretationBinding.js';
 import { createReader, DEFAULT_REPO_ROOT, loadFrozenTrust, lfDigest, assertFrozen, ProjectionError, RESEARCH_CI_CONFIG } from './researchInputs.js';
-import { PACKET_REGISTRY, PACKET_REGISTRY_V2, RECOGNIZED_UNADAPTED, validateRegistry } from './packetRegistry.js';
-import { PROJECTION_FORMAT, PROJECTION_FORMAT_V2, countsOf, digestOf } from './projectionArtifact.js';
+import { PACKET_REGISTRY, PACKET_REGISTRY_V2, PACKET_REGISTRY_V2_SUPPORTING, RECOGNIZED_UNADAPTED, validateRegistry } from './packetRegistry.js';
+import { PROJECTION_FORMAT, PROJECTION_FORMAT_V2, PROJECTION_FORMAT_V2_SUPPORTING, countsOf, digestOf } from './projectionArtifact.js';
+import { SUPPORTING_CROSS_CHECK_FILES, SUPPORTING_PACKETS, assertSupportingEvidence, supportingInputManifest } from './wave3Supporting.js';
 import { RELEASE_POLICY_VERSION } from './releasePolicy.js';
 
 export const BUILDER = Object.freeze({ name: 'b3-knowledge-projection', version: 1 });
@@ -61,15 +62,17 @@ function cellsOf(records) {
 }
 
 /**
- * @param {{ repoRoot?: string, version?: 1 | 2, registry?: object[], verifyBinding?: (claim) => {ok, reason?} }} [options]
+ * @param {{ repoRoot?: string, version?: 1 | 2, withSupportingEvidence?: boolean, registry?: object[], verifyBinding?: (claim) => {ok, reason?} }} [options]
+ * `withSupportingEvidence` (V2 only) opts into the Phase B extension format `b3.research-projection/2+supporting/1`.
  * @returns {{ projection: object, reads: string[] }}
  */
 export function buildResearchProjection({
-    repoRoot = DEFAULT_REPO_ROOT, version = 1, registry, verifyBinding = verifyInterpretationBinding,
+    repoRoot = DEFAULT_REPO_ROOT, version = 1, withSupportingEvidence = false, registry, verifyBinding = verifyInterpretationBinding,
     trustBase = process.env.RESEARCH_CI_BASE || null
 } = {}) {
     if (![1, 2].includes(version)) throw new ProjectionError('UNSUPPORTED_SCHEMA', 'projection version must be 1 or 2');
-    registry ??= version === 2 ? PACKET_REGISTRY_V2 : PACKET_REGISTRY;
+    if (typeof withSupportingEvidence !== 'boolean' || (withSupportingEvidence && version !== 2)) throw new ProjectionError('UNSUPPORTED_SCHEMA', 'the supporting-evidence extension requires projection V2');
+    registry ??= withSupportingEvidence ? PACKET_REGISTRY_V2_SUPPORTING : version === 2 ? PACKET_REGISTRY_V2 : PACKET_REGISTRY;
     const registryErrors = validateRegistry(registry);
     if (registryErrors.length) throw new ProjectionError('INVALID_REGISTRY', registryErrors.join('; '));
     const { config, bytes: configBytes } = loadConfig(repoRoot);
@@ -91,13 +94,22 @@ export function buildResearchProjection({
     const formationPacket = byType['wave3-formation-evidence'];
     if ((version === 2 && !formationPacket) || (version === 1 && formationPacket)) throw new ProjectionError('INVALID_REGISTRY', 'formation adapter requires projection V2');
     const formationEvidence = formationPacket?.ingest({ reader, trust, entry: formationPacket.entry, version: formationPacket.version });
+    // Extension only: all three supporting adapters, or none.
+    const supportingPackets = SUPPORTING_PACKETS.map((p) => byType[p.packetType]);
+    if (withSupportingEvidence ? supportingPackets.some((p) => !p) : supportingPackets.some(Boolean)) throw new ProjectionError('INVALID_REGISTRY', 'supporting adapters require the supporting-evidence extension');
+    // A registry row may not substitute its own adapter function for a supporting packet.
+    if (supportingPackets.some((p, i) => p && p.ingest !== SUPPORTING_PACKETS[i].ingest)) throw new ProjectionError('INVALID_REGISTRY', 'supporting packets must use their canonical adapters');
+    const supportingEvidence = withSupportingEvidence
+        ? assertSupportingEvidence(Object.fromEntries(SUPPORTING_PACKETS.map((p, i) => [p.section,
+            p.ingest({ reader, trust, entry: supportingPackets[i].entry, version: supportingPackets[i].version })])))
+        : null;
 
     const records = [...index.accepted].sort((a, b) => a.recordId.localeCompare(b.recordId));
     const rejected = [...index.rejected].sort((a, b) => `${a.file}\n${a.recordId}`.localeCompare(`${b.file}\n${b.recordId}`));
     const cells = cellsOf(records);
 
     const projection = {
-        formatVersion: version === 2 ? PROJECTION_FORMAT_V2 : PROJECTION_FORMAT,
+        formatVersion: withSupportingEvidence ? PROJECTION_FORMAT_V2_SUPPORTING : version === 2 ? PROJECTION_FORMAT_V2 : PROJECTION_FORMAT,
         usage: 'research_only',
         publicApiExposure: 'none',
         builder: { ...BUILDER, version },
@@ -109,19 +121,22 @@ export function buildResearchProjection({
             recordFiles: index.recordFiles,
             claimsRegistry: claims.input,
             ...(formationEvidence ? { formationEvidence: formationEvidence.inputs.map(({ path, sha256 }) => ({ path, sha256 })) } : {}),
+            ...(supportingEvidence ? { supportingEvidence: supportingInputManifest(supportingEvidence) } : {}),
             trust: trustMode
         },
         packets: {
             ingested: registry.map((p) => ({ packetType: p.packetType, version: p.version, category: p.category, entry: p.entry }))
                 .sort((a, b) => a.packetType.localeCompare(b.packetType)),
-            recognizedNotIngested: RECOGNIZED_UNADAPTED.map((p) => ({ ...p }))
+            // The extension reads two Wave 2 files as cross-check inputs, so they are no longer "not ingested" there.
+            recognizedNotIngested: RECOGNIZED_UNADAPTED.filter((p) => !supportingEvidence || !SUPPORTING_CROSS_CHECK_FILES.includes(p.path)).map((p) => ({ ...p }))
         },
         counts: countsOf({ index: index.metrics, records, rejected, cells, claims: claims.claims }),
         records,
         rejected,
         cells,
         claims: claims.claims,
-        ...(formationEvidence ? { formationEvidence } : {})
+        ...(formationEvidence ? { formationEvidence } : {}),
+        ...(supportingEvidence ? { supportingEvidence } : {})
     };
     projection.contentDigest = digestOf(projection);
     return { projection, reads: [...reader.reads].sort() };

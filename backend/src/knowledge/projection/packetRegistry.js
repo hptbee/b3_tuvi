@@ -6,6 +6,7 @@
  */
 import { ingestCanonicalIndex, ingestClaimsRegistry } from './adapters.js';
 import { ingestWave3Formation, WAVE3_FILES } from './wave3Formation.js';
+import { SUPPORTING_PACKETS } from './wave3Supporting.js';
 
 export const PACKET_REGISTRY = Object.freeze([
     Object.freeze({
@@ -29,6 +30,12 @@ export const PACKET_REGISTRY_V2 = Object.freeze([
     ...PACKET_REGISTRY,
     Object.freeze({ packetType: 'wave3-formation-evidence', version: 1,
         category: 'structured_supplementary_evidence', entry: WAVE3_FILES[0], ingest: ingestWave3Formation })
+]);
+
+/** Opt-in V2 supporting-evidence extension: V2 plus exactly the three Wave 3 supporting adapters; V1 and V2 registries are unchanged. */
+export const PACKET_REGISTRY_V2_SUPPORTING = Object.freeze([
+    ...PACKET_REGISTRY_V2,
+    ...SUPPORTING_PACKETS.map(({ section, ...packet }) => Object.freeze(packet))
 ]);
 
 /**
