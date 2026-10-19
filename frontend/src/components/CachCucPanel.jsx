@@ -122,7 +122,7 @@ export default function CachCucPanel({ chartData, userInfo }) {
   return (
     <div className="panel cach-cuc-panel">
       <div className="panel-header cach-cuc-header">
-        <h2 className="cach-cuc-title" ref={heading} tabIndex={-1}>
+        <h2 id="cach-cuc-heading" className="cach-cuc-title" ref={heading} tabIndex={-1}>
           <span className="cach-cuc-title-icon" aria-hidden="true">☯</span>
           Cách cục
         </h2>
