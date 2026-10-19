@@ -8,12 +8,12 @@ A text match is not authenticity, corroboration, interpretation, expert approval
 
 | # | Subject | Result | File |
 | --- | --- | --- | --- |
-| 1 | 諸兇 vs 諸吉 at WS1 L222 | `MATERIAL_TEXT_DIFFERENCE` between two digital copy families. WS1 rev 7913704 (and its zh-hant render) read **吉**. The pinned iztro Q&A reads **兇** in zh_TW (blob `a0f07762…`) and **凶** in zh_CN (blob `2687e546…`). The repo excerpt is a faithful extraction of the zh_TW page. **This is a copy-family divergence, not a B3 transcription error.** Which reading is correct is undecided (HQ-B-01). | [ZHU_XIONG_ZHU_JI.json](ZHU_XIONG_ZHU_JI.json) |
+| 1 | 諸兇 vs 諸吉 at WS1 L222 | `MATERIAL_TEXT_DIFFERENCE` between two digital copy families. WS1 rev 7913704 (and its zh-hant render) read **吉**. The pinned iztro Q&A reads **兇** in zh_TW (blob `a0f07762…`) and **凶** in zh_CN (blob `2687e546…`). The repo excerpt is a faithful extraction of the zh_TW page. **This is a copy-family divergence, not a B3 transcription error.** TV-06 depends on the reading directly. TV-09 has the same completeness effect. Neither classification is expected to change. Which reading is correct is undecided (HQ-B-01). | [ZHU_XIONG_ZHU_JI.json](ZHU_XIONG_ZHU_JI.json) |
 | 2 | de-ngo-hung-do AI_ACCEPTED vs reviewers CONFLICT | `CONSISTENT_WITH_DOCUMENTED_RULE`. The reviewer `verdict` is the formula-comparison label (crossReview.js:101-103). The two reviews agree on every field, so the comparator returns AI_ACCEPTED with `formulaComparison` CONFLICT (:129-140). Replay reproduces the record. v2 OD-04 mixed up the two vocabularies. | [STATUS_CONSISTENCY_AUDIT.json](STATUS_CONSISTENCY_AUDIT.json) |
 | 3 | Scan for favourable status without override | **0 cases.** 63/63 Sprint 9/9C comparator decisions replay to their stored status. No record is AI_ACCEPTED while its reviewers disagree. Two documented cases (B-SC-03 re-serialisation, B-SC-04 scope narrowing) and one labelling hazard (B-SC-05: 12 records read AI_ACCEPTED next to formula CONFLICT) are recorded. | [STATUS_CONSISTENCY_AUDIT.json](STATUS_CONSISTENCY_AUDIT.json) |
 | — | Questions for the owner or a human reader | HQ-B-01 (reading), HQ-B-02 (close OD-04), HQ-B-03 (re-serialisation procedure) | [HUMAN_QUESTIONS.json](HUMAN_QUESTIONS.json) |
 
-Grammar and parallel structure lean toward 凶 (`更與諸殺同宮，或…` with an adverse consequence). That is **researcher inference, not a decision**. Concessive uses of 諸吉 elsewhere (WS1 L311) and a Ming 君子在野 gloss that combines 殺 and 吉 keep the question open.
+Grammar and parallel structure lean toward 凶 (`更與諸殺同宮，或…` with an adverse consequence). That is **researcher inference, not a decision**. Concessive uses of 諸吉 elsewhere (WS1 L311) and a Ming 君子在野 gloss that combines 殺 and 吉 (W1 冊1 frame 72 L; WS1 L858 reads 而言临陷地 instead) keep the question open.
 
 ## Proposed addendum entries
 
@@ -88,14 +88,18 @@ grep -rl "合照，君子在野" (repo) ; grep -rl "君子在野" (scratch)     
 | docs/knowledge/DECISION_REVALIDATION.md | `c52f007435e48b206c731483e329553634294bdcc0e35cb68b70bfb4530d39fd` |
 | docs/engineering/AGENT_ENGINEERING.md | `3a10a0ab80a4eea49a5473dcbfa43ad3e5e851130c968c17afdcbfd49f62d1e2` |
 | scratch w2src/ws1/紫微斗數全書_卷一.txt and sv2/D/net/rev7913704.wikitext (WS1 rev 7913704) | `9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a` (no CR) |
+| docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt (line 55, W1 冊1 frame 72 L) | `c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a` |
+| scratch dl/w1_dingju_C.txt (line 50, same text) | `55c96e2ba27209012ed992cd05f82f8d64c6df42da4511a402324f0e6cd04123` (no CR) |
 | scratch sv2/D/net/rendered_850734_zh-hant.html | `0f7bed43db5c8f16eebd306ae88be05b9762c213a3c5a492bca77799c1d66d1c` |
+
+The B-SC-01, B-SC-02 and B-ZX-01..03 oldValues are exact quotations, checked as substrings of the source files. B-ZX-04 is labelled as a paraphrase.
 
 ### Outputs
 
 | File | sha256 |
 | --- | --- |
-| ZHU_XIONG_ZHU_JI.json | `1f4c1ebe605cfa97d537da20aba8235f0914a69cb4e950da57a6681086f94d21` |
-| STATUS_CONSISTENCY_AUDIT.json | `856ed88a1bf9540308ef1c0d276a4ed341ae2e0b56adb7ded948a4fa66e98af3` |
+| ZHU_XIONG_ZHU_JI.json | `0bfdcbae3d1e1beb4a350c22e2ca922e3fdc12820a4d761a004ab12957af79c8` |
+| STATUS_CONSISTENCY_AUDIT.json | `490d52e943baed1b84e40ab8667a9ac665de5a4982b666c622792165bae860ae` |
 | HUMAN_QUESTIONS.json | `73e15fd71044f1bb3edb3e1af530e27f034e35459ef63ec0325e2f7424030a29` |
 | scratch replay_out.json (63 replays) | `5329400ccbe45347f954a6f4c861c2915f3f669af1bac9f88211ff76b8039094` |
 | scratch scan2_out.json | `f3eb061a9c5c482aacf9461a9ef21b9a023306066fb3a4dcb262d7426285a36a` |

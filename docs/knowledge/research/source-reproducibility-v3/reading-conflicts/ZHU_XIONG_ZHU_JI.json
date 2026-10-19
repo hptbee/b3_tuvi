@@ -7,7 +7,7 @@
   "classification": "MATERIAL_TEXT_DIFFERENCE",
   "classificationScope": "Between two digital copy families of the same Qing text: (A) Wikisource 卷一 rev 7913704 reads 吉; (B) iztro pinned docs, in both zh_TW and zh_CN, read 兇/凶. The repo excerpt belongs to family B and reproduces it byte-for-byte after extraction. The pair is 吉 against 凶; the 兇/凶 alternation within family B is a SCRIPT_VARIANT only.",
   "verdictOnOrigin": "COPY_FAMILY_DIVERGENCE_NOT_B3_TRANSCRIPTION_ERROR",
-  "verdictOnOriginEvidence": "A fresh GET of the pinned iztro file (commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb, docs/zh_TW/learn/ancientBook-qa.html) returned bytes whose sha256 and git blob id equal the values recorded in knowledge-first-batch-9/source-observations.json:40-41. That file reads 或諸兇合照 at offset 28903 and contains no 諸吉合照. The pinned simplified page (docs/learn/ancientBook-qa.html, git blob 2687e546… as listed in fortune/modern-minor-stem/upstream-tree.json:1731-1736) reads 或诸凶合照. The divergence therefore already exists in iztro's base text, before its zh_TW conversion and before B3's extraction.",
+  "verdictOnOriginEvidence": "A fresh GET of the pinned iztro file (commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb, docs/zh_TW/learn/ancientBook-qa.html) returned bytes whose sha256 and git blob id equal the values recorded in knowledge-first-batch-9/source-observations.json:40-41. That file reads 或諸兇合照 and contains no 諸吉合照. Offsets are 0-based Unicode code-point indexes into the UTF-8-decoded file (no BOM): 或諸兇合照 starts at 28902 and 諸兇合照 at 28903. The UTF-8 byte offset of 諸兇合照 is 29891. The pinned simplified page (docs/learn/ancientBook-qa.html, git blob 2687e546… as listed in fortune/modern-minor-stem/upstream-tree.json:1731-1736) reads 或诸凶合照. The divergence therefore already exists in iztro's base text, before its zh_TW conversion and before B3's extraction.",
   "witnesses": [
     {
       "id": "WS1-7913704",
@@ -139,7 +139,7 @@
     ],
     "againstOrUndecided": [
       "A concessive reading ('even if many auspicious stars aspect it, while sharing a palace with the sha stars') is possible in this register. Compare 諸吉壓不能為福 (WS1 L311), where 諸吉 stands in an adverse sentence, although there the negation 不能 is explicit and L222 has none.",
-      "The Ming 定貧賤局 gloss on 君子在野 combines 殺 with 吉: 四殺守身命而吉臨陷地 (W1 冊1 frame 56, single-pass AI visual transcription in agent scratch dl/w1_dingju_C.txt:50, not human-checked). WS1 L858 gives that gloss as 而言臨陷地, which is itself a 吉/言 variant. This is a different passage, but it shows that a 君子在野 condition can include 吉 stars.",
+      "The Ming 定貧賤局 gloss on 君子在野 combines 殺 with 吉: 四殺守身命而吉臨陷地 (W1 冊1 frame 72 L, single-pass AI visual transcription, not human-checked; repo copy docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:55, LF sha256 c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a; same text as agent scratch dl/w1_dingju_C.txt:50, sha256 55c96e2ba27209012ed992cd05f82f8d64c6df42da4511a402324f0e6cd04123). WS1 L858 gives that gloss in the stored simplified form 君子在野 谓四杀守身命而言临陷地是也, which is itself a 吉/言 variant. This is a different passage, but it shows that a 君子在野 condition can include 吉 stars.",
       "Both families contain slips in other places. v2 recorded WS1 slips (鉞/鉺 L267) and iztro slips (傾/頃 L301, 贏/羸 L352), so neither family can be preferred by default.",
       "No print or image witness of this answer has been read. Grammar can make one reading more plausible, but it cannot establish what the text says."
     ],
@@ -272,9 +272,10 @@
       "kind": "CITATION_LIST_COMPLETION",
       "file": "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json",
       "line": 634,
-      "oldValue": "affectedCitations: 7 entries (TV-06, TV-01, TV-05, TV-09, TV-24, LEGACY_MEANING_AUDIT.md :74/:85, KRB9-METHOD-VI-PHA-SCOPE)",
+      "oldValue": "[PARAPHRASE, not a quotation] REVISION_EVIDENCE.json:634 opens \"affectedCitations\": [ with 7 entries: TV-06, TV-01, TV-05, TV-09, TV-24, LEGACY_MEANING_AUDIT.md :74/:85, KRB9-METHOD-VI-PHA-SCOPE (lines 634-684).",
       "newValue": "Add LEGACY_MEANING_AUDIT.md :80, :84, :88, :103; SELF_CRITIQUE.md:21; HUMAN_REVIEW_REQUESTS.md:8; SUPPORTING_SCRATCH_ROWS.json:354-358 (copy label).",
       "evidence": "grep 'ziwei:3|ziwei-excerpt.txt:3|ziwei excerpt' over docs/, backend/src, backend/test (receipt in README.md)."
     }
-  ]
+  ],
+  "dependenceSummary": "Of the affected citations, TV-06 depends on the reading directly (LEGACY_MEANING_AUDIT.json:300, :309). TV-09 (:386, :396) has the same completeness effect: under 諸凶 an adverse-aspect condition is left unstated. No classification change is expected for either. The other citations are unaffected or affected only in their labels."
 }
