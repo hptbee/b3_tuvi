@@ -19,10 +19,11 @@ export const REVS = {
   WS3: { revid: 2268626, file: 'excerpts/ws3-2268626.txt' },
 };
 export const QING = Object.keys(REVS);
-export const CONTEXT = 2;
+export const CONTEXT = 0; // owner bound is at most 2; reviewers R1/R2 asked for the minimum ranges
+export const SCOPE_STATES = ['MISSING_SOURCE']; // owner decision: only Qing rows with no repo copy
 // Extra ranges requested by the Lead for Source Review (not supporting-row citations); same context rule.
 export const SOURCE_REVIEW_RANGES = [
-  { id: 'SR-WS2-173-179', candidates: ['SR-C-01', 'SR-C-02'], witness: 'WS2', lines: [173, 179], purpose: 'pinned replacement for the unpinned WS2 limits excerpt (v1 correction SC-06, "WS2 limits L9-10"); Lead request relayed from Agent F' },
+  { id: 'SR-WS2-173-179', candidates: ['SR-C-01', 'SR-C-02'], witness: 'WS2', lines: [173, 179], purpose: 'pinned replacement for the unpinned WS2 limits excerpt: SR-C-01 rests on limits L6-7 (= WS2 173–175); SR-C-02 rests on limits L9-10 (= WS2 177–179, v1 correction SC-06); one range covers both. Lead request relayed from Agent F' },
 ];
 export const SECTION_LEVEL_LINES = 60; // a locator-only row citing one range longer than this is a section, not a passage
 const RANK = { EXACT: 0, SCRIPT_VARIANT: 1, HUMAN_REVIEW_REQUIRED: 2, MATERIAL_TEXT_DIFFERENCE: 3, MISSING_SOURCE: 4 };
@@ -162,24 +163,35 @@ export function parseExcerpt(text, revid, revSha1) {
     if (h) {
       if (cur && cur.next !== cur.b + 1) problems.push(`range ${cur.a}-${cur.b} has ${cur.next - cur.a} lines`);
       if (Number(h[1]) !== revid || h[4] !== revSha1) problems.push(`header at file line ${i + 1} names rev ${h[1]} sha1 ${h[4]}`);
-      cur = { a: Number(h[2]), b: Number(h[3]), headerLine: i + 1, next: Number(h[2]) };
+      cur = { a: Number(h[2]), b: Number(h[3]), headerLine: i + 1, next: Number(h[2]), lines: [] };
       ranges.push(cur); return;
     }
     if (!cur) { problems.push(`text before the first header at file line ${i + 1}`); return; }
-    map.set(cur.next, { fileLine: i + 1, text: l }); cur.next++;
+    cur.lines.push({ n: cur.next, fileLine: i + 1, text: l });
+    if (map.has(cur.next) && map.get(cur.next).text !== l) problems.push(`L${cur.next} differs between two ranges`);
+    if (!map.has(cur.next)) map.set(cur.next, { fileLine: i + 1, text: l });
+    cur.next++;
   });
   if (cur && cur.next !== cur.b + 1) problems.push(`range ${cur.a}-${cur.b} has ${cur.next - cur.a} lines`);
-  for (let i = 1; i < ranges.length; i++) if (ranges[i].a <= ranges[i - 1].b) problems.push(`ranges ${ranges[i - 1].a}-${ranges[i - 1].b} and ${ranges[i].a}-${ranges[i].b} overlap`);
-  return { ranges: ranges.map(({ a, b, headerLine }) => ({ a, b, headerLine })), map, problems };
+  return { ranges: ranges.map(({ a, b, headerLine, lines }) => ({ a, b, headerLine, lines })), map, problems };
 }
 
+// The committed range that wholly contains source lines a..b, with its lines.
+export function locate(parsed, a, b) {
+  const r = parsed.ranges.find((x) => x.a <= a && x.b >= b);
+  if (!r) return null;
+  const ls = r.lines.slice(a - r.a, b - r.a + 1);
+  return { fileLines: [ls[0].fileLine, ls[ls.length - 1].fileLine], texts: ls.map((x) => x.text) };
+}
+
+// One range per distinct cited range (padded by CONTEXT); identical or wholly contained ranges are
+// dropped; ranges are never merged, so overlapping ranges keep separate headers.
 export function neededRanges(entries, nLines) {
   const per = {};
   for (const e of entries) for (const c of e.cited) (per[e.revision.witness] ??= []).push([Math.max(1, c.lines[0] - CONTEXT), Math.min(nLines[e.revision.witness], c.lines[1] + CONTEXT)]);
   for (const k of Object.keys(per)) {
-    const s = per[k].sort((x, y) => x[0] - y[0] || x[1] - y[1]); const m = [];
-    for (const r of s) { if (m.length && r[0] <= m[m.length - 1][1]) m[m.length - 1][1] = Math.max(m[m.length - 1][1], r[1]); else m.push([...r]); }
-    per[k] = m;
+    const s = [...new Map(per[k].map((r) => [r.join('-'), r])).values()];
+    per[k] = s.filter((r) => !s.some((o) => o !== r && o[0] <= r[0] && o[1] >= r[1])).sort((x, y) => x[0] - y[0] || x[1] - y[1]);
   }
   return per;
 }
@@ -198,13 +210,18 @@ function main() {
     const r = ev.revisions.find((x) => x.revid === REVS[w].revid);
     if (!r || r.mediawikiSha1 !== r.sha1OfFetchedContent) problems.push(`${w}: revision evidence missing or sha1 mismatch`);
     rev[w] = { revid: r.revid, sha1: r.mediawikiSha1, sha256: r.fetchedSha256, lines: r.fetchedLines };
-    const text = fs.readFileSync(path.join(here, REVS[w].file), 'utf8');
-    rev[w].parsed = parseExcerpt(text, r.revid, r.mediawikiSha1);
-    rev[w].chars = [...text].length; rev[w].bytes = Buffer.byteLength(text);
+    const fp = path.join(here, REVS[w].file);
+    const exists = fs.existsSync(fp);
+    if (exists !== (idx.revisions[w].excerptFile != null)) problems.push(`${w}: excerpt file presence differs from the index`);
+    const text = exists ? fs.readFileSync(fp, 'utf8') : '\n';
+    rev[w].exists = exists;
+    rev[w].parsed = exists ? parseExcerpt(text, r.revid, r.mediawikiSha1) : { ranges: [], map: new Map(), problems: [] };
+    rev[w].chars = exists ? [...text].length : 0; rev[w].bytes = exists ? Buffer.byteLength(text) : 0;
+    rev[w].wikitextChars = rev[w].parsed.ranges.reduce((s, x) => s + x.lines.reduce((t, l) => t + [...l.text].length, 0), 0);
     for (const p of rev[w].parsed.problems) problems.push(`${REVS[w].file}: ${p}`);
     const recorded = idx.revisions[w].ranges ?? [];
     const P0 = rev[w].parsed;
-    const got = P0.ranges.map(({ a, b }) => ({ lines: `${a}-${b}`, sha256: sha256(Array.from({ length: b - a + 1 }, (_, i) => P0.map.get(a + i)?.text ?? '').join('\n')) }));
+    const got = P0.ranges.map(({ a, b, lines }) => ({ lines: `${a}-${b}`, sha256: sha256(lines.map((l) => l.text).join('\n')) }));
     if (JSON.stringify(got) !== JSON.stringify(recorded)) problems.push(`${w}: committed range contents differ from the sha256 recorded in EXCERPT_INDEX.json`);
     if (idx.revisions[w].mediawikiSha1 !== r.mediawikiSha1 || idx.revisions[w].fetchedSha256 !== r.fetchedSha256) problems.push(`${w}: index revision binding differs from v2 evidence`);
   }
@@ -218,20 +235,22 @@ function main() {
     const r = v2ById.get(e.rowId); if (!r) { problems.push(`indexed row not in v2: ${e.rowId}`); continue; }
     if (e.v2State !== r.repoReproducibility.state) problems.push(`${e.rowId}: v2State`);
     if (!e.excerpted) {
-      if (QING.includes(r.scratchSource) && e.v2State !== 'EXACT' && !e.reason?.startsWith('SECTION_LEVEL_LOCATOR')) problems.push(`${e.rowId}: Qing row left out without a stated reason`);
+      if (QING.includes(r.scratchSource) && SCOPE_STATES.includes(e.v2State) && !e.reason?.startsWith('SECTION_LEVEL_LOCATOR')) problems.push(`${e.rowId}: in-scope Qing row left out without a stated reason`);
+      if (QING.includes(r.scratchSource) && !SCOPE_STATES.includes(e.v2State) && !e.reason?.startsWith('OUT_OF_OWNER_SCOPE')) problems.push(`${e.rowId}: out-of-scope Qing row without the scope reason`);
       if (e.afterState !== e.v2State) problems.push(`${e.rowId}: afterState changed without an excerpt`);
       continue;
     }
     const w = r.scratchSource; const P = rev[w].parsed;
+    if (!SCOPE_STATES.includes(e.v2State)) problems.push(`${e.rowId}: excerpted although outside the owner scope`);
     if (e.revision.revid !== rev[w].revid || e.revision.sha1 !== rev[w].sha1) problems.push(`${e.rowId}: revision`);
     if (JSON.stringify(e.cited.map((c) => c.lines)) !== JSON.stringify(r.cited.ranges)) problems.push(`${e.rowId}: cited ranges differ from v2`);
     const parts = [];
     for (const c of e.cited) {
-      const ls = [];
-      for (let n = c.lines[0]; n <= c.lines[1]; n++) { const got = P.map.get(n); if (!got) { problems.push(`${e.rowId}: L${n} not committed`); break; } ls.push(got); }
-      if (ls.length && (ls[0].fileLine !== c.excerptFileLines[0] || ls[ls.length - 1].fileLine !== c.excerptFileLines[1])) problems.push(`${e.rowId}: excerpt file line mapping`);
+      const loc = locate(P, c.lines[0], c.lines[1]);
+      if (!loc) { problems.push(`${e.rowId}: L${c.lines.join('-')} not committed in one range`); continue; }
+      if (JSON.stringify(loc.fileLines) !== JSON.stringify(c.excerptFileLines)) problems.push(`${e.rowId}: excerpt file line mapping`);
       if (c.excerptFile !== REVS[w].file) problems.push(`${e.rowId}: excerpt file`);
-      parts.push(ls.map((x) => x.text).join('\n'));
+      parts.push(loc.texts.join('\n'));
     }
     const cited = parts.join('\n');
     if (sha256(cited) !== e.citedLinesSha256) problems.push(`${e.rowId}: citedLinesSha256 recomputed differs`);
@@ -241,7 +260,7 @@ function main() {
     for (let n = a0; n <= b0; n++) all.push(P.map.get(n)?.text ?? '');
     const c = classify(r, cited, all, canon, canonD);
     if (c.classification !== e.classification) problems.push(`${e.rowId}: classification ${c.classification} vs index ${e.classification}`);
-    if (e.afterState !== better(e.v2State, e.classification)) problems.push(`${e.rowId}: afterState`);
+    if (e.afterState !== e.classification) problems.push(`${e.rowId}: afterState must be the classification against the committed excerpt`);
     if (r.quote != null && sha256(r.quote.normalize('NFC')) !== r.quoteSha256) problems.push(`${e.rowId}: v2 quote hash`);
     rechecked++;
   }
@@ -249,16 +268,17 @@ function main() {
   // the committed ranges are exactly the union of cited ranges padded by CONTEXT lines
   if (JSON.stringify((idx.sourceReviewRanges ?? []).map((x) => [x.id, x.candidates, x.revision.witness, x.lines])) !== JSON.stringify(SOURCE_REVIEW_RANGES.map((x) => [x.id, x.candidates, x.witness, x.lines]))) problems.push('sourceReviewRanges differ from SOURCE_REVIEW_RANGES');
   for (const x of idx.sourceReviewRanges ?? []) {
-    const w = x.revision.witness; const P = rev[w].parsed; const ls = [];
-    for (let n = x.lines[0]; n <= x.lines[1]; n++) { const g = P.map.get(n); if (!g) { problems.push(`${x.id}: L${n} not committed`); break; } ls.push(g); }
+    const w = x.revision.witness; const loc = locate(rev[w].parsed, x.lines[0], x.lines[1]);
+    if (!loc) { problems.push(`${x.id}: not committed in one range`); continue; }
     if (x.revision.revid !== rev[w].revid || x.revision.sha1 !== rev[w].sha1 || x.excerptFile !== REVS[w].file) problems.push(`${x.id}: revision or file`);
-    if (ls.length && (ls[0].fileLine !== x.excerptFileLines[0] || ls[ls.length - 1].fileLine !== x.excerptFileLines[1])) problems.push(`${x.id}: excerpt file line mapping`);
-    if (sha256(ls.map((g) => g.text).join('\n')) !== x.citedLinesSha256) problems.push(`${x.id}: citedLinesSha256`);
+    if (JSON.stringify(loc.fileLines) !== JSON.stringify(x.excerptFileLines)) problems.push(`${x.id}: excerpt file line mapping`);
+    if (sha256(loc.texts.join('\n')) !== x.citedLinesSha256) problems.push(`${x.id}: citedLinesSha256`);
   }
   const need = neededRanges([...idx.rows.filter((e) => e.excerpted).map((e) => ({ ...e, revision: { witness: v2ById.get(e.rowId).scratchSource } })), ...SOURCE_REVIEW_RANGES.map((x) => ({ cited: [{ lines: x.lines }], revision: { witness: x.witness } }))], Object.fromEntries(QING.map((w) => [w, rev[w].lines])));
   for (const w of QING) {
     const got = rev[w].parsed.ranges.map((x) => [x.a, x.b]);
-    if (JSON.stringify(got) !== JSON.stringify(need[w] ?? [])) problems.push(`${w}: committed ranges are not the padded union of cited ranges`);
+    if (JSON.stringify(got) !== JSON.stringify(need[w] ?? [])) problems.push(`${w}: committed ranges are not exactly the minimal cited ranges`);
+    if (!(need[w] ?? []).length && rev[w].exists) problems.push(`${w}: excerpt file present although no range is needed`);
   }
 
   // no T1/V1/H1/T1_TEXT excerpt run of 16+ characters anywhere in this directory
@@ -283,7 +303,7 @@ function main() {
       if (sha1(b) !== rev[w].sha1) problems.push(`${w}: scratch sha1 differs from the MediaWiki sha1`);
       const L = b.toString('utf8').split('\n');
       if (L.length !== rev[w].lines) problems.push(`${w}: scratch line count`);
-      for (const [n, { text }] of rev[w].parsed.map) { if (L[n - 1] !== text) problems.push(`${w} L${n}: committed line differs from the revision`); else scratchLines++; }
+      for (const rg of rev[w].parsed.ranges) for (const { n, text } of rg.lines) { if (L[n - 1] !== text) problems.push(`${w} L${n}: committed line differs from the revision`); else scratchLines++; }
     }
   }
 
@@ -299,7 +319,7 @@ function main() {
     after: tally(idx.rows, (e) => e.afterState),
     beforeByWitness: idx.rows.reduce((a, e) => { (a[e.scratchSource] ??= {})[e.v2State] = (a[e.scratchSource][e.v2State] || 0) + 1; return a; }, {}),
     afterByWitness: idx.rows.reduce((a, e) => { (a[e.scratchSource] ??= {})[e.afterState] = (a[e.scratchSource][e.afterState] || 0) + 1; return a; }, {}),
-    files: Object.fromEntries(QING.map((w) => [REVS[w].file, { ranges: rev[w].parsed.ranges.length, linesCommitted: rev[w].parsed.map.size, chars: rev[w].chars, bytes: rev[w].bytes, rangesOver12Lines: rev[w].parsed.ranges.filter((x) => x.b - x.a + 1 > 12).map((x) => `${x.a}-${x.b}`) }])),
+    files: Object.fromEntries(QING.filter((w) => rev[w].exists).map((w) => [REVS[w].file, { ranges: rev[w].parsed.ranges.length, linesCommitted: rev[w].parsed.ranges.reduce((s, x) => s + x.lines.length, 0), distinctSourceLines: rev[w].parsed.map.size, charsWholeFile: rev[w].chars, wikitextCharsNoLF: rev[w].wikitextChars, bytes: rev[w].bytes, rangesOver12Lines: rev[w].parsed.ranges.filter((x) => x.b - x.a + 1 > 12).map((x) => `${x.a}-${x.b}`) }])),
     rowsRechecked: rechecked,
     modernEditionExcerptsChecked: modern,
     modernEditionLeaks: leaks,
