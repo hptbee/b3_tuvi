@@ -1,0 +1,65 @@
+{
+  "templateId": "TPL-OWNER",
+  "templateVersion": "1",
+  "recordType": "OWNER_POLICY_DECISION",
+  "layer": "L2_OWNER_POLICY_DECISION",
+  "recordId": "<to be filled by recorder (LEAD) at filing>",
+  "recordStatus": "BLANK_TEMPLATE",
+  "subject": {
+    "itemIds": [],
+    "candidateId": null,
+    "gate": null,
+    "workflowStatesBefore": []
+  },
+  "evidencePacket": {
+    "packetId": "<to be filled by LEAD>",
+    "distributionRecordId": "<to be filled by LEAD>",
+    "commitSha": "<to be filled by LEAD: full 40-character commit SHA chosen by the operator>",
+    "manifestSha256": "<to be filled by LEAD: sha256 of the LF packet manifest>",
+    "filesRead": []
+  },
+  "author": {
+    "role": "<to be filled by OWNER>",
+    "reviewerIdentifier": "<to be filled by OWNER>",
+    "qualificationStatementRef": "<to be filled by OWNER>",
+    "coiDisclosureRef": "<to be filled by OWNER>",
+    "aiAssistanceDisclosure": "<to be filled by OWNER>"
+  },
+  "recordedAt": "<to be filled by author: YYYY-MM-DD>",
+  "signature": {
+    "method": "<to be filled by author: e.g. signed Git commit, signed PDF, owner-held register entry>",
+    "value": "<to be filled by author>"
+  },
+  "supersedes": null,
+  "doesNotAuthorize": {
+    "runtimeUse": false,
+    "publicRelease": false,
+    "engineeringBinding": false,
+    "sourceReviewGateMet": false,
+    "note": "Fixed. No record made with this template grants runtime use, release, engineering binding or a MET gate."
+  },
+  "body": {
+    "decisionKind": null,
+    "questionId": "<to be filled by OWNER: e.g. HW-10, OD-5, R-1>",
+    "questionStatement": "<to be filled by OWNER: restate the question in your own words>",
+    "optionsPresented": [
+      {
+        "optionId": "<to be filled by LEAD>",
+        "sourceRef": "<to be filled by LEAD>",
+        "consequencesListed": []
+      }
+    ],
+    "chosenOptionId": null,
+    "outcome": null,
+    "rationale": "<to be filled by OWNER>",
+    "consequencesAcknowledged": [],
+    "scope": "<to be filled by OWNER: exactly which items, sources, profiles>",
+    "explicitlyNotDecided": [
+      "Whether any reading is historically or doctrinally correct (layer L3).",
+      "Whether any case is valid or reachable (layer L4).",
+      "Any legal conclusion about rights."
+    ],
+    "effectiveFrom": "<to be filled by OWNER: YYYY-MM-DD>",
+    "reviewBy": null
+  }
+}

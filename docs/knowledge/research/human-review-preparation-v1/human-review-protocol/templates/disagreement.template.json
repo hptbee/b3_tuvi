@@ -1,0 +1,59 @@
+{
+  "templateId": "TPL-DISAGREE",
+  "templateVersion": "1",
+  "recordType": "DISAGREEMENT",
+  "layer": "PROCESS_CONTROL",
+  "recordId": "<to be filled by recorder (LEAD) at filing>",
+  "recordStatus": "BLANK_TEMPLATE",
+  "subject": {
+    "itemIds": [],
+    "candidateId": null,
+    "gate": null,
+    "workflowStatesBefore": []
+  },
+  "evidencePacket": {
+    "packetId": "<to be filled by LEAD>",
+    "distributionRecordId": "<to be filled by LEAD>",
+    "commitSha": "<to be filled by LEAD: full 40-character commit SHA chosen by the operator>",
+    "manifestSha256": "<to be filled by LEAD: sha256 of the LF packet manifest>",
+    "filesRead": []
+  },
+  "author": {
+    "role": "<to be filled by LEAD or PANEL_CHAIR>",
+    "reviewerIdentifier": "<to be filled by LEAD or PANEL_CHAIR>",
+    "qualificationStatementRef": "<to be filled by LEAD or PANEL_CHAIR>",
+    "coiDisclosureRef": "<to be filled by LEAD or PANEL_CHAIR>",
+    "aiAssistanceDisclosure": "<to be filled by LEAD or PANEL_CHAIR>"
+  },
+  "recordedAt": "<to be filled by author: YYYY-MM-DD>",
+  "signature": {
+    "method": "<to be filled by author: e.g. signed Git commit, signed PDF, owner-held register entry>",
+    "value": "<to be filled by author>"
+  },
+  "supersedes": null,
+  "doesNotAuthorize": {
+    "runtimeUse": false,
+    "publicRelease": false,
+    "engineeringBinding": false,
+    "sourceReviewGateMet": false,
+    "note": "Fixed. No record made with this template grants runtime use, release, engineering binding or a MET gate."
+  },
+  "body": {
+    "subjectRecordIds": [],
+    "question": "<to be filled by recorder>",
+    "positions": [
+      {
+        "positionId": "<to be filled by recorder>",
+        "holderIdentifier": "<to be filled by position holder>",
+        "holderRole": "<to be filled by position holder>",
+        "statement": "<to be filled by position holder: own words>",
+        "evidenceRefs": [],
+        "isMinority": null
+      }
+    ],
+    "resolution": null,
+    "resolutionBasis": "<to be filled by recorder>",
+    "itemStaysPending": null,
+    "escalation": null
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "templateId": "TPL-CORR",
+  "templateVersion": "1",
+  "recordType": "CORRECTION_SUPERSESSION",
+  "layer": "PROCESS_CONTROL",
+  "recordId": "<to be filled by recorder (LEAD) at filing>",
+  "recordStatus": "BLANK_TEMPLATE",
+  "subject": {
+    "itemIds": [],
+    "candidateId": null,
+    "gate": null,
+    "workflowStatesBefore": []
+  },
+  "evidencePacket": {
+    "packetId": "<to be filled by LEAD>",
+    "distributionRecordId": "<to be filled by LEAD>",
+    "commitSha": "<to be filled by LEAD: full 40-character commit SHA chosen by the operator>",
+    "manifestSha256": "<to be filled by LEAD: sha256 of the LF packet manifest>",
+    "filesRead": []
+  },
+  "author": {
+    "role": "<to be filled by author of the original record (or same role class)>",
+    "reviewerIdentifier": "<to be filled by author of the original record (or same role class)>",
+    "qualificationStatementRef": "<to be filled by author of the original record (or same role class)>",
+    "coiDisclosureRef": "<to be filled by author of the original record (or same role class)>",
+    "aiAssistanceDisclosure": "<to be filled by author of the original record (or same role class)>"
+  },
+  "recordedAt": "<to be filled by author: YYYY-MM-DD>",
+  "signature": {
+    "method": "<to be filled by author: e.g. signed Git commit, signed PDF, owner-held register entry>",
+    "value": "<to be filled by author>"
+  },
+  "supersedes": null,
+  "doesNotAuthorize": {
+    "runtimeUse": false,
+    "publicRelease": false,
+    "engineeringBinding": false,
+    "sourceReviewGateMet": false,
+    "note": "Fixed. No record made with this template grants runtime use, release, engineering binding or a MET gate."
+  },
+  "body": {
+    "supersededRecordId": "<to be filled by author>",
+    "supersededRecordSha256LF": "<to be filled by author>",
+    "supersededRecordCommitSha": "<to be filled by author>",
+    "reasonCategory": null,
+    "whatChanged": "<to be filled by author>",
+    "newEvidenceRefs": [],
+    "replacementRecordId": null,
+    "effectOnWorkflowStates": [],
+    "originalRemainsInPlace": "Fixed: the superseded record and any frozen evidence are never edited or deleted."
+  }
+}

@@ -1,0 +1,2880 @@
+{
+ "packet": "human-review-preparation-v1",
+ "worker": "R4",
+ "file": "repin-human-review/REPIN_REVIEW_CASES.json",
+ "spanIndexConvention": "spanIndex is 0-based everywhere in this file. Text carried verbatim from B1 (resolutionProof, evidenceFor/evidenceAgainst, b1OpenHumanQuestion) uses 1-based \"span N\" / \"spans N-M\", so B1 \"spans 4-5\" = spanIndex 3-4 and B1 \"span 2\" = spanIndex 1.",
+ "caution": "Preparation only. AI-packaged; no human review has taken place. No outcome is selected. Nothing here applies a re-pin, edits a frozen record or authorizes release. No passage text: spans are identified by sha256, length and locator.",
+ "selectionRule": "REPIN_ADJUDICATION.json entries where review.humanAdjudicationStillNecessary === true (equivalently: flagged, status includes HUMAN_REVIEW_NEEDED). Count: 12. Stored counts.flaggedHumanAdjudicationStillNecessary: 12.",
+ "input": {
+  "repinAdjudication": "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json",
+  "repinMap": "docs/knowledge/research/source-reproducibility-v3/repin-850734/REPIN_MAP.json",
+  "revisionEvidence": "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json"
+ },
+ "counts": {
+  "cases": 12,
+  "byAmbiguityType": {
+   "CLAIM_SCOPE_CONTEXT": 4,
+   "SOURCE_ATTRIBUTION": 2,
+   "SHORT_SPAN_COMPETING_LOCATOR_AND_CLAIM_SCOPE": 4,
+   "NO_UNIQUE_LINE": 1,
+   "WITNESS_LAYER": 1
+  },
+  "byGroup": {
+   "G1-thach-trung": 3,
+   "G4-cu-nhat": 2,
+   "G2-nhat-le": 2,
+   "G3-thuy-trung": 3,
+   "G5-wenqu": 1,
+   "G6-de-ngo-hung-do": 1
+  },
+  "byTriageLabel": {
+   "CONTEXT_REVIEW_REQUIRED": 8,
+   "SOURCE_ATTRIBUTION_UNCERTAIN": 2,
+   "MULTIPLE_POSSIBLE_LOCATORS": 1,
+   "HUMAN_DECISION_REQUIRED": 1
+  },
+  "canonicalB3S9": 4,
+  "bareReferences": 3,
+  "outcomesSelected": 0
+ },
+ "groups": {
+  "G1-thach-trung": {
+   "ids": [
+    "R850734-002",
+    "R850734-004",
+    "R850734-020"
+   ],
+   "sa": "SA-22"
+  },
+  "G2-nhat-le": {
+   "ids": [
+    "R850734-013",
+    "R850734-029"
+   ],
+   "sa": "SA-23"
+  },
+  "G3-thuy-trung": {
+   "ids": [
+    "R850734-014",
+    "R850734-030",
+    "R850734-035"
+   ],
+   "sa": "SA-24"
+  },
+  "G4-cu-nhat": {
+   "ids": [
+    "R850734-009",
+    "R850734-025"
+   ],
+   "sa": null
+  },
+  "G5-wenqu": {
+   "ids": [
+    "R850734-052"
+   ],
+   "sa": null
+  },
+  "G6-de-ngo-hung-do": {
+   "ids": [
+    "R850734-054"
+   ],
+   "sa": null
+  }
+ },
+ "ownerDecision": {
+  "id": "OD-1",
+  "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
+  "state": "OWNER_DECISION_PENDING",
+  "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+  "consistencyWith": [
+   {
+    "id": "RP-04",
+    "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "id": "R850734-002",
+   "group": "G1-thach-trung",
+   "ambiguityType": "CLAIM_SCOPE_CONTEXT",
+   "decideTogetherWith": [],
+   "originalCitation": {
+    "stableKey": "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md:15:68",
+    "file": "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md",
+    "line": 15,
+    "column": 68,
+    "jsonPath": null,
+    "recordKind": "PROSE",
+    "isCanonicalRecordB3S9": false,
+    "recordId": "B3_S9 prompt prose section \"Primary-transcription excerpts confirmed on Wikisource\" (6 bullets, spans at L17-L22)",
+    "citationString": "https://zh.wikisource.org/zh-hant/紫微斗數全書/全覽?oldid=850734",
+    "isBareReference": false,
+    "citedPage": "紫微斗數全書/全覽",
+    "citedOldid": 850734,
+    "oldidPinsText": false,
+    "repinMapSupports": "Section \"Primary-transcription excerpts confirmed on Wikisource\" (6 bullets).",
+    "spanSource": "backticked excerpts at L17-L22 under this \"Wikisource page:\" heading"
+   },
+   "proposedLocator": [
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "line": 661
+    },
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "line": 661
+    },
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "line": 657
+    },
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "line": 44
+    },
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "line": 22
+    },
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "line": 39
+    },
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "line": 40
+    }
+   ],
+   "proposedLocatorNote": "REPIN_MAP newLocator, one entry per span, as carried in REPIN_ADJUDICATION.proposedLocator.",
+   "competingLocators": [
+    {
+     "locator": "卷三 2268626 L515 / L603",
+     "kind": "CLAUSE_PARALLEL_NOT_COMPETING",
+     "note": "Folded, unpunctuated parallels of spanIndex 3-4 (卷一 L44 and L22) in another section; excluded by the full-width comma (render count 1)."
+    }
+   ],
+   "contextLinesNotLocators": [
+    "卷一 7913704 L594",
+    "卷二 1963110 L843",
+    "卷三 2268626 L495"
+   ],
+   "sourceRevision": {
+    "oldPin": {
+     "page": "紫微斗數全書/全覽",
+     "oldid": 850734,
+     "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+     "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb",
+     "finding": "Transclusion list only; pins no text (v2 TRANSCLUSION_850734.json)."
+    },
+    "contentRevisions": [
+     {
+      "revid": 7913704,
+      "page": "紫微斗數全書/卷一",
+      "timestamp": "2026-08-07T05:47:26Z",
+      "sizeBytes": 67698,
+      "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+      "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"
+     },
+     {
+      "revid": 2268626,
+      "page": "紫微斗數全書/卷三",
+      "timestamp": "2023-03-15T10:18:42Z",
+      "sizeBytes": 36720,
+      "mediawikiSha1": "c66d7a54e31beb557e106c27f4a3d5d93cd7371f",
+      "wikitextSha256": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b"
+     }
+    ],
+    "renderedZhHant850734": {
+     "sha256": "0f7bed43db5c8f16eebd306ae88be05b9762c213a3c5a492bca77799c1d66d1c",
+     "note": "Context only; not a pin (depends on current chapter revisions and conversion tables)."
+    },
+    "evidence": [
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json",
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/TRANSCLUSION_850734.json"
+    ]
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "textSha256": "0ed9ac0db490150560b1df657c459a9c34bfe7cde871bf436c97489126875c53",
+     "length": 6,
+     "repinMapClass": "REPIN_SCRIPT_VARIANT",
+     "literalLineHits": 0,
+     "foldedLineHits": 1,
+     "renderedZhHantCount": 1,
+     "matchedLine": "卷一 7913704 L661",
+     "matchedSha256": "eceb69bac63ece8a028d723a86368eb70cdfbb2e471df9ce316a30042c3ecf53",
+     "scriptPairs": [
+      "論/论",
+      "隱/隐"
+     ],
+     "boundary": "LINE_EDGE/SPACE",
+     "section": "女命骨髓赋"
+    },
+    {
+     "spanIndex": 1,
+     "textSha256": "ba547482413d5a60e0145c16028ab6a519c99f89f04913bdda414c8eaf2425fc",
+     "length": 9,
+     "repinMapClass": "REPIN_SCRIPT_VARIANT",
+     "literalLineHits": 0,
+     "foldedLineHits": 1,
+     "renderedZhHantCount": 1,
+     "matchedLine": "卷一 7913704 L661",
+     "matchedSha256": "3cbd5ddce08304664caebd43404106675ffc51046ec41239f25aee3df9ea5ea6",
+     "scriptPairs": [
+      "門/门"
+     ],
+     "boundary": "SPACE/LINE_EDGE",
+     "section": "女命骨髓赋"
+    },
+    {
+     "spanIndex": 2,
+     "textSha256": "1a233f829470912ae94931e3f1d73738e127c75b095b7e802f96b839cdd1e354",
+     "length": 6,
+     "repinMapClass": "REPIN_SCRIPT_VARIANT",
+     "literalLineHits": 0,
+     "foldedLineHits": 1,
+     "renderedZhHantCount": 1,
+     "matchedLine": "卷一 7913704 L657",
+     "matchedSha256": "5601f65ce6cfed38bd7da7f92d04d5fd3c6b7ec3ed1423e1e7cd36a4dea82f79",
+     "scriptPairs": [
+      "論/论"
+     ],
+     "boundary": "LINE_EDGE/LINE_EDGE",
+     "section": "女命骨髓赋"
+    },
+    {
+     "spanIndex": 3,
+     "textSha256": "b07ec7aafc0bd02f9c32993230da29869549e07fc131e12df285177ecdddad50",
+     "length": 11,
+     "repinMapClass": "REPIN_EXACT",
+     "literalLineHits": 1,
+     "foldedLineHits": 2,
+     "renderedZhHantCount": 1,
+     "matchedLine": "卷一 7913704 L44",
+     "matchedSha256": "b07ec7aafc0bd02f9c32993230da29869549e07fc131e12df285177ecdddad50",
+     "scriptPairs": [],
+     "boundary": "LINE_EDGE/PUNCTUATION",
+     "section": "太微賦"
+    },
+    {
+     "spanIndex": 4,
+     "textSha256": "d0ba45904b12261702644e286f13569fbeb1c86ea42f22f01b085a71e7c0c591",
+     "length": 9,
+     "repinMapClass": "REPIN_EXACT",
+     "literalLineHits": 1,
+     "foldedLineHits": 2,
+     "renderedZhHantCount": 1,
+     "matchedLine": "卷一 7913704 L22",
+     "matchedSha256": "d0ba45904b12261702644e286f13569fbeb1c86ea42f22f01b085a71e7c0c591",
+     "scriptPairs": [],
+     "boundary": "PUNCTUATION/PUNCTUATION",
+     "section": "太微賦"
+    },
+    {
+     "spanIndex": 5,
+     "textSha256": "b09b038fd954d1dcd923806fea4e615ebceed5580d741369cab5a87ff1abb5c8",
+     "length": 11,
+     "repinMapClass": "REPIN_EXACT",
+     "literalLineHits": 1,
+     "foldedLineHits": 1,
+     "renderedZhHantCount": 1,
+     "matchedLine": "卷一 7913704 L39",
+     "matchedSha256": "b09b038fd954d1dcd923806fea4e615ebceed5580d741369cab5a87ff1abb5c8",
+     "scriptPairs": [],
+     "boundary": "LINE_EDGE/PUNCTUATION",
+     "section": "太微賦"
+    },
+    {
+     "spanIndex": 6,
+     "textSha256": "4b8055557f3eb60dbb5cac18e26245460a8555264d89310ad40efd1ee4631940",
+     "length": 11,
+     "repinMapClass": "REPIN_EXACT",
+     "literalLineHits": 1,
+     "foldedLineHits": 1,
+     "renderedZhHantCount": 1,
+     "matchedLine": "卷一 7913704 L40",
+     "matchedSha256": "4b8055557f3eb60dbb5cac18e26245460a8555264d89310ad40efd1ee4631940",
+     "scriptPairs": [],
+     "boundary": "LINE_EDGE/PUNCTUATION",
+     "section": "太微賦"
+    }
+   ],
+   "textualMatch": {
+    "recordedRepinMapClass": "REPIN_SCRIPT_VARIANT",
+    "recordedLocatorFinding": "LOCATOR_VARIANT_REPRODUCIBLE",
+    "recordedTriageLabel": "CONTEXT_REVIEW_REQUIRED",
+    "recordedConfidence": "HIGH",
+    "confidenceBasis": "Every span is either a unique literal match or a unique folded match whose only differences are listed converter pairs reproduced by the zh-hant render.",
+    "uniquelyDetermined": true,
+    "resolutionProof": "Spans 4-5: the cited forms carry the full-width comma, which only the 卷一 lines have (卷三 L515/L603 have none, also in the render: render count 1). Spans 6-7 have no folded match elsewhere.",
+    "resolutionProofIds": [
+     {
+      "id": "P3-thach-trung-name",
+      "where": "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json resolutionProofs[id=P3-thach-trung-name]"
+     }
+    ],
+    "recordedMechanical": {
+     "fileSha256LFMatchesRepinMap": true,
+     "oldidAtLineCol": true,
+     "spanCountsAgreeWithRepinMap": true,
+     "matchedTextOnLine": true,
+     "lineEqualsIndependentUniqueHit": true
+    },
+    "recheckedHere": "See README evidence receipt: B1 counts.mjs re-run in both modes (exit 0, spanChecks 111, proofChecks 10) and this packet's counts.mjs scratch mode re-checked each case's matched line against the stored wikitext."
+   },
+   "claimSupported": "PARTIALLY_SUPPORTED",
+   "claimSupportedBasis": "The excerpts are present (locators reproducible). The Thạch Trung framing is built on L661/L663 only; 卷一 L594 and 卷二 L843 support the upgrade tier (L843 widening the seat to Thân/Mệnh and adding a negative outcome), while 卷三 L495 folds Khoa/Quyền/Lộc into the pattern itself.",
+   "remainingAmbiguity": "Locators for all 7 spans are uniquely determined. Open: whether the Thạch Trung bullet's base/advanced framing must take account of 卷一 L594, 卷二 L843 and 卷三 L495 (semantic; SA-22). The locator question itself is whether the reviewer accepts recording the 7 lines before SA-22 is answered.",
+   "evidenceFor": [
+    "All 7 spans re-located independently; literal/folded hit counts equal REPIN_MAP.",
+    "Spans 1-3 differ from the stored wikitext only by script pairs 論/论 隱/隐 門/门; each appears exactly once in the zh-hant render of 850734.",
+    "Spans 4-7 are unique literal matches; spans 6-7 are unique even after folding.",
+    "Section attributions (卷一; 太微賦; 'same section') agree with the heading structure."
+   ],
+   "evidenceAgainst": [
+    "Pattern-name search (proof P3) finds three further in-book formulations; what each does to the basic/advanced reading: 卷一 L594 (斗數骨髓賦) SUPPORTS it (Cự Môn at Tý/Ngọ as the pattern, Lộc as enhancement); 卷二 L843 SUPPORTS the upgrade tier (meeting Khoa/Quyền/Lộc gives lasting fortune), WIDENS the seat from Mệnh to Thân/Mệnh, and adds a CONFLICTING negative outcome when Kình Dương/Đà La/Hỏa/Linh/Hóa Kỵ meet; 卷三 L495 CONFLICTS with the two-tier split by placing Khoa/Quyền/Lộc inside the pattern statement itself, and adds birth-year-stem grades.",
+    "Spans 4-5 have folded, unpunctuated parallels at 卷三 L515 / L603 (section 論諸星同垣…, different witness position)."
+   ],
+   "b1OpenHumanQuestion": "Should the Thạch Trung basic/advanced reading consider 卷一 L594, 卷二 L843 and 卷三 L495? (semantic, not locator)",
+   "b1RecommendedNextAction": "Locators can be recorded in an addendum as 卷一 7913704 L661/L661/L657/L44/L22/L39/L40 (script-variant for the first three). Route the Thạch Trung context question to semantic adjudication (B3). OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record.",
+   "reviewerQuestion": {
+    "question": "Do 卷一 7913704 L661, L661, L657, L44, L22, L39 and L40 identify the seven excerpts this prose section cites, and may they be recorded before SA-22 is answered?",
+    "answerOptions": [
+     {
+      "id": "A",
+      "label": "CONFIRM_RECORD_NOW",
+      "text": "Locator confirmed; an addendum may record it now with a context note pointing to SA-22 (scope left to SA-22)."
+     },
+     {
+      "id": "B",
+      "label": "CONFIRM_HOLD_FOR_SA",
+      "text": "Locator confirmed, but it is not to be recorded until SA-22 is answered, because the record's claim scope depends on the other in-book lines."
+     },
+     {
+      "id": "C",
+      "label": "REJECT_OR_AMEND",
+      "text": "Locator wrong or incomplete; the reviewer names the line(s) the citation relies on."
+     },
+     {
+      "id": "D",
+      "label": "CANNOT_DETERMINE",
+      "text": "Reviewer cannot determine from the available evidence; the entry stays open."
+     }
+    ],
+    "routedElsewhere": "Claim-scope question is decided in SA-22, not here."
+   },
+   "consequences": [
+    {
+     "option": "A",
+     "laterAction": "A later addendum (form set by OD-1) records the proposed 卷一 7913704 line(s) for this occurrence with a pointer to SA-22. The frozen record is not edited unless OD-1 selects overrides.",
+     "notDone": "No change to the record's scope wording; SA-22 decides that separately.",
+     "appliedNow": false
+    },
+    {
+     "option": "B",
+     "laterAction": "The occurrence stays CONTEXT_REVIEW_REQUIRED; the addendum entry is drafted only after SA-22 is answered, and its wording follows the SA-22 outcome.",
+     "notDone": "No locator recorded yet.",
+     "appliedNow": false
+    },
+    {
+     "option": "C",
+     "laterAction": "The reviewer-named line(s) are re-verified mechanically (hash, hit count, boundary) before any addendum entry; the B1 proposal is superseded for this occurrence.",
+     "notDone": "No automatic switch to a competing line.",
+     "appliedNow": false
+    },
+    {
+     "option": "D",
+     "laterAction": "Entry remains HUMAN_REVIEW_PENDING; no addendum entry for this occurrence.",
+     "notDone": "Nothing recorded.",
+     "appliedNow": false
+    }
+   ],
+   "links": {
+    "semanticAdjudication": [
+     {
+      "id": "SA-22",
+      "where": "docs/knowledge/research/citation-readiness-v1/semantic-adjudication/DECISION_TABLES.md:377-393"
+     }
+    ],
+    "ownerDecisions": [
+     {
+      "id": "OD-1",
+      "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
+      "state": "OWNER_DECISION_PENDING",
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
+     }
+    ],
+    "other": [],
+    "sources": [
+     "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json entries[occurrenceId=R850734-002]",
+     "docs/knowledge/research/source-reproducibility-v3/repin-850734/REPIN_MAP.json entries[occurrenceId=R850734-002]",
+     "docs/knowledge/research/citation-readiness-v1/CITATION_READINESS_MATRIX.json"
+    ]
+   },
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING"
+   ],
+   "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
+   "selectedOutcome": null,
+   "releaseAuthorized": "NO"
+  },
+  {
+   "id": "R850734-004",
+   "group": "G1-thach-trung",
+   "ambiguityType": "CLAIM_SCOPE_CONTEXT",
+   "decideTogetherWith": [
+    "R850734-020"
+   ],
+   "originalCitation": {
+    "stableKey": "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md:55:71",
+    "file": "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md",
+    "line": 55,
+    "column": 71,
+    "jsonPath": null,
+    "recordKind": "PROSE",
+    "isCanonicalRecordB3S9": false,
+    "recordId": "Prose mirror of B3_S9 record \"Thạch Trung Ẩn Ngọc\" ($.records[4])",
+    "citationString": "https://zh.wikisource.org/zh-hant/紫微斗數全書/全覽?oldid=850734",
+    "isBareReference": false,
+    "citedPage": "紫微斗數全書/全覽",
+    "citedOldid": 850734,
+    "oldidPinsText": false,
+    "repinMapSupports": "Prose mirror of B3_S9 record \"Thạch Trung Ẩn Ngọc\".",
+    "spanSource": "Wikisource-attributed quotes in the same target block (mirror of B3_S9 JSON record)"
+   },
+   "proposedLocator": [
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "line": 661
+    },
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "line": 663
+    }
+   ],
+   "proposedLocatorNote": "REPIN_MAP newLocator, one entry per span, as carried in REPIN_ADJUDICATION.proposedLocator.",
+   "competingLocators": [],
+   "contextLinesNotLocators": [
+    "卷一 7913704 L594",
+    "卷二 1963110 L843",
+    "卷三 2268626 L495"
+   ],
+   "sourceRevision": {
+    "oldPin": {
+     "page": "紫微斗數全書/全覽",
+     "oldid": 850734,
+     "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+     "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb",
+     "finding": "Transclusion list only; pins no text (v2 TRANSCLUSION_850734.json)."
+    },
+    "contentRevisions": [
+     {
+      "revid": 7913704,
+      "page": "紫微斗數全書/卷一",
+      "timestamp": "2026-08-07T05:47:26Z",
+      "sizeBytes": 67698,
+      "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+      "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"
+     }
+    ],
+    "renderedZhHant850734": {
+     "sha256": "0f7bed43db5c8f16eebd306ae88be05b9762c213a3c5a492bca77799c1d66d1c",
+     "note": "Context only; not a pin (depends on current chapter revisions and conversion tables)."
+    },
+    "evidence": [
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json",
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/TRANSCLUSION_850734.json"
+    ]
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "textSha256": "f5216b8ed4453b4aa6ae623bdd77b829ab5b6c7351d6b46031091fd9f571e80c",
+     "length": 16,
+     "repinMapClass": "REPIN_SCRIPT_VARIANT",
+     "literalLineHits": 0,
+     "foldedLineHits": 1,
+     "renderedZhHantCount": 1,
+     "matchedLine": "卷一 7913704 L661",
+     "matchedSha256": "d2305f1773270e44c17e9771363281565767d295b805307a9f2afc5216461993",
+     "scriptPairs": [
+      "論/论",
+      "門/门",
+      "隱/隐"
+     ],
+     "boundary": "LINE_EDGE/LINE_EDGE",
+     "section": "女命骨髓赋"
+    },
+    {
+     "spanIndex": 1,
+     "textSha256": "c3cc961b20a571e012b38db6005c3f31b64caa24bcd5ed6afdc28d2fe039efd8",
+     "length": 6,
+     "repinMapClass": "REPIN_SCRIPT_VARIANT",
+     "literalLineHits": 0,
+     "foldedLineHits": 1,
+     "renderedZhHantCount": 1,
+     "matchedLine": "卷一 7913704 L663",
+     "matchedSha256": "1ce7ea62d47f8adf2f3bcba9cf4e0552238761756d801105ee2dfe06d3377be9",
+     "scriptPairs": [
+      "祿/禄"
+     ],
+     "boundary": "MID_CLAUSE/PUNCTUATION",
+     "section": "女命骨髓赋"
+    }
+   ],
+   "textualMatch": {
+    "recordedRepinMapClass": "REPIN_SCRIPT_VARIANT",
+    "recordedLocatorFinding": "LOCATOR_VARIANT_REPRODUCIBLE",
+    "recordedTriageLabel": "CONTEXT_REVIEW_REQUIRED",
+    "recordedConfidence": "HIGH",
+    "confidenceBasis": "Unique folded matches; differences are listed converter pairs; render reproduces the cited traditional form exactly once.",
+    "uniquelyDetermined": true,
+    "resolutionProof": "Folded hit count 1 for each span across 卷一/卷二/卷三; table-independent near-match search finds no other window.",
+    "resolutionProofIds": [
+     {
+      "id": "P3-thach-trung-name",
+      "where": "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json resolutionProofs[id=P3-thach-trung-name]"
+     }
+    ],
+    "recordedMechanical": {
+     "fileSha256LFMatchesRepinMap": true,
+     "oldidAtLineCol": true,
+     "spanCountsAgreeWithRepinMap": true,
+     "matchedTextOnLine": true,
+     "lineEqualsIndependentUniqueHit": true
+    },
+    "recheckedHere": "See README evidence receipt: B1 counts.mjs re-run in both modes (exit 0, spanChecks 111, proofChecks 10) and this packet's counts.mjs scratch mode re-checked each case's matched line against the stored wikitext."
+   },
+   "claimSupported": "PARTIALLY_SUPPORTED",
+   "claimSupportedBasis": "Textual claims (heading, section, following poem) are supported. Of the three other in-book formulations, L594 and L843 support the upgrade tier (L843 widens the seat and adds a negative outcome) and L495 conflicts with the split; the record considers none of them.",
+   "remainingAmbiguity": "Locators unique. spanIndex 1 starts mid-clause on L663 (omits the clause-opening adverb); not a misquotation. Open: the two-tier claim scope against L594/L843/L495 (SA-22).",
+   "evidenceFor": [
+    "Span 1 equals the whole of 卷一 L661 after folding 論/论 門/门 隱/隐; span 2 is on L663, the next non-blank line, a 詩曰 poem.",
+    "Span line lies under the level-3 heading at 卷一 L618 (女命骨髓賦), in the 論…格 appendix after the closing remark at L638.",
+    "Each span appears exactly once in the zh-hant render; no table-independent near match elsewhere."
+   ],
+   "evidenceAgainst": [
+    "Span 2 starts mid-clause: it omits the adverb immediately before it on L663 (boundary MID_CLAUSE). Not a misquotation, but the quoted span is not the full clause.",
+    "Pattern-name search (proof P3) finds three further in-book formulations; what each does to the basic/advanced reading: 卷一 L594 (斗數骨髓賦) SUPPORTS it (Cự Môn at Tý/Ngọ as the pattern, Lộc as enhancement); 卷二 L843 SUPPORTS the upgrade tier (meeting Khoa/Quyền/Lộc gives lasting fortune), WIDENS the seat from Mệnh to Thân/Mệnh, and adds a CONFLICTING negative outcome when Kình Dương/Đà La/Hỏa/Linh/Hóa Kỵ meet; 卷三 L495 CONFLICTS with the two-tier split by placing Khoa/Quyền/Lộc inside the pattern statement itself, and adds birth-year-stem grades. The record's 'two-tier' claim rests on L661/L663 only."
+   ],
+   "b1OpenHumanQuestion": "Does the two-tier reading survive 卷一 L594, 卷二 L843 and 卷三 L495? (semantic)",
+   "b1RecommendedNextAction": "Record 卷一 7913704 L661 and L663 as script-variant locators in an addendum; send the interpretation question to semantic adjudication. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record.",
+   "reviewerQuestion": {
+    "question": "Do 卷一 7913704 L661 and L663 identify the passages this record cites (spanIndex 1, on L663, recorded as a mid-clause partial quotation), and may they be recorded before SA-22 is answered?",
+    "answerOptions": [
+     {
+      "id": "A",
+      "label": "CONFIRM_RECORD_NOW",
+      "text": "Locator confirmed; an addendum may record it now with a context note pointing to SA-22 (scope left to SA-22)."
+     },
+     {
+      "id": "B",
+      "label": "CONFIRM_HOLD_FOR_SA",
+      "text": "Locator confirmed, but it is not to be recorded until SA-22 is answered, because the record's claim scope depends on the other in-book lines."
+     },
+     {
+      "id": "C",
+      "label": "REJECT_OR_AMEND",
+      "text": "Locator wrong or incomplete; the reviewer names the line(s) the citation relies on."
+     },
+     {
+      "id": "D",
+      "label": "CANNOT_DETERMINE",
+      "text": "Reviewer cannot determine from the available evidence; the entry stays open."
+     }
+    ],
+    "routedElsewhere": "Claim-scope question is decided in SA-22, not here."
+   },
+   "consequences": [
+    {
+     "option": "A",
+     "laterAction": "A later addendum (form set by OD-1) records the proposed 卷一 7913704 line(s) for this occurrence with a pointer to SA-22, noting that spanIndex 1 (L663) is a partial clause. The frozen record is not edited unless OD-1 selects overrides.",
+     "notDone": "No change to the record's scope wording; SA-22 decides that separately.",
+     "appliedNow": false
+    },
+    {
+     "option": "B",
+     "laterAction": "The occurrence stays CONTEXT_REVIEW_REQUIRED; the addendum entry is drafted only after SA-22 is answered, and its wording follows the SA-22 outcome.",
+     "notDone": "No locator recorded yet.",
+     "appliedNow": false
+    },
+    {
+     "option": "C",
+     "laterAction": "The reviewer-named line(s) are re-verified mechanically (hash, hit count, boundary) before any addendum entry; the B1 proposal is superseded for this occurrence.",
+     "notDone": "No automatic switch to a competing line.",
+     "appliedNow": false
+    },
+    {
+     "option": "D",
+     "laterAction": "Entry remains HUMAN_REVIEW_PENDING; no addendum entry for this occurrence.",
+     "notDone": "Nothing recorded.",
+     "appliedNow": false
+    }
+   ],
+   "links": {
+    "semanticAdjudication": [
+     {
+      "id": "SA-22",
+      "where": "docs/knowledge/research/citation-readiness-v1/semantic-adjudication/DECISION_TABLES.md:377-393"
+     }
+    ],
+    "ownerDecisions": [
+     {
+      "id": "OD-1",
+      "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
+      "state": "OWNER_DECISION_PENDING",
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
+     }
+    ],
+    "other": [],
+    "sources": [
+     "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json entries[occurrenceId=R850734-004]",
+     "docs/knowledge/research/source-reproducibility-v3/repin-850734/REPIN_MAP.json entries[occurrenceId=R850734-004]",
+     "docs/knowledge/research/citation-readiness-v1/CITATION_READINESS_MATRIX.json"
+    ]
+   },
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING"
+   ],
+   "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
+   "selectedOutcome": null,
+   "releaseAuthorized": "NO"
+  },
+  {
+   "id": "R850734-009",
+   "group": "G4-cu-nhat",
+   "ambiguityType": "SOURCE_ATTRIBUTION",
+   "decideTogetherWith": [
+    "R850734-025"
+   ],
+   "originalCitation": {
+    "stableKey": "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md:112:81",
+    "file": "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md",
+    "line": 112,
+    "column": 81,
+    "jsonPath": null,
+    "recordKind": "PROSE",
+    "isCanonicalRecordB3S9": false,
+    "recordId": "Prose mirror of B3_S9 record \"Cự Nhật Đồng Cung\" ($.records[12]; sourceUrl 108s article 223)",
+    "citationString": "https://zh.wikisource.org/zh-hant/紫微斗數全書/全覽?oldid=850734",
+    "isBareReference": false,
+    "citedPage": "紫微斗數全書/全覽",
+    "citedOldid": 850734,
+    "oldidPinsText": false,
+    "repinMapSupports": "Prose mirror of B3_S9 record \"Cự Nhật Đồng Cung\".",
+    "spanSource": "Wikisource-attributed quotes in the same target block (mirror of B3_S9 JSON record)"
+   },
+   "proposedLocator": [
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "line": 557
+    }
+   ],
+   "proposedLocatorNote": "REPIN_MAP newLocator, one entry per span, as carried in REPIN_ADJUDICATION.proposedLocator.",
+   "competingLocators": [
+    {
+     "locator": "https://www.108s.tw/article/info/223",
+     "kind": "COMPETING_WITNESS",
+     "note": "The record's sourceUrl; its researchFinding names 108s and not Wikisource. Not re-read in this packet or by B1."
+    }
+   ],
+   "contextLinesNotLocators": [],
+   "sourceRevision": {
+    "oldPin": {
+     "page": "紫微斗數全書/全覽",
+     "oldid": 850734,
+     "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+     "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb",
+     "finding": "Transclusion list only; pins no text (v2 TRANSCLUSION_850734.json)."
+    },
+    "contentRevisions": [
+     {
+      "revid": 7913704,
+      "page": "紫微斗數全書/卷一",
+      "timestamp": "2026-08-07T05:47:26Z",
+      "sizeBytes": 67698,
+      "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+      "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"
+     }
+    ],
+    "renderedZhHant850734": {
+     "sha256": "0f7bed43db5c8f16eebd306ae88be05b9762c213a3c5a492bca77799c1d66d1c",
+     "note": "Context only; not a pin (depends on current chapter revisions and conversion tables)."
+    },
+    "evidence": [
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json",
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/TRANSCLUSION_850734.json"
+    ]
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "textSha256": "a733ca10d2f1f67078dc78926af207177f6b18ab9002cf7a49df9685a3bb5465",
+     "length": 8,
+     "repinMapClass": "REPIN_SCRIPT_VARIANT",
+     "literalLineHits": 0,
+     "foldedLineHits": 1,
+     "renderedZhHantCount": 1,
+     "matchedLine": "卷一 7913704 L557",
+     "matchedSha256": "87ef43d5c461723178a8fb251763afaa1cbafe8badd4c99834925edafdd1d2bf",
+     "scriptPairs": [
+      "宮/宫"
+     ],
+     "boundary": "LINE_EDGE/PUNCTUATION",
+     "section": "斗数骨髓赋"
+    }
+   ],
+   "textualMatch": {
+    "recordedRepinMapClass": "REPIN_SCRIPT_VARIANT",
+    "recordedLocatorFinding": "LOCATOR_VARIANT_REPRODUCIBLE",
+    "recordedTriageLabel": "SOURCE_ATTRIBUTION_UNCERTAIN",
+    "recordedConfidence": "HIGH",
+    "confidenceBasis": "Textual match is unique and differs by one listed converter pair. Confidence concerns the text, not the attribution.",
+    "uniquelyDetermined": true,
+    "resolutionProof": "Folded hit count 1; no table-independent near match elsewhere.",
+    "resolutionProofIds": [],
+    "recordedMechanical": {
+     "fileSha256LFMatchesRepinMap": true,
+     "oldidAtLineCol": true,
+     "spanCountsAgreeWithRepinMap": true,
+     "matchedTextOnLine": true,
+     "lineEqualsIndependentUniqueHit": true
+    },
+    "recheckedHere": "See README evidence receipt: B1 counts.mjs re-run in both modes (exit 0, spanChecks 111, proofChecks 10) and this packet's counts.mjs scratch mode re-checked each case's matched line against the stored wikitext."
+   },
+   "claimSupported": "NOT_ASSESSABLE",
+   "claimSupportedBasis": "Whether the record cites Wikisource for this phrase cannot be determined from the record; the branch claim is not addressed by the phrase.",
+   "remainingAmbiguity": "The text location is certain (unique folded hit at 卷一 L557, diff 宮/宫). Unknown: whether the citer read the phrase on Wikisource or on 108s. The phrase does not address the disputed branches the record is about.",
+   "evidenceFor": [
+    "The phrase occurs once in the three chapters (folded), at 卷一 L557 (斗數骨髓賦), differing only by 宮/宫; render count 1.",
+    "So the additionalUrl revision does contain the phrase."
+   ],
+   "evidenceAgainst": [
+    "The record never says the phrase was read from Wikisource; the finding attributes it to the 108s page, which was not re-read here.",
+    "The phrase says nothing about the disputed 寅/未/申 branches that the record is about."
+   ],
+   "b1OpenHumanQuestion": "Was the phrase taken from Wikisource or from 108s? If from 108s, the Wikisource locator is a corroborating parallel, not the cited witness.",
+   "b1RecommendedNextAction": "Do not attach the locator as the record's citation until attribution is decided; it may be recorded as 'phrase also present at 卷一 7913704 L557 (script variant)'. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record.",
+   "reviewerQuestion": {
+    "question": "For the \"ancient phrase\" in the Cự Nhật Đồng Cung record, which witness did the record cite: Wikisource (via the 850734 additionalUrl) or the 108s article 223?",
+    "answerOptions": [
+     {
+      "id": "A",
+      "label": "WIKISOURCE_CITED",
+      "text": "Wikisource was the cited witness; 卷一 7913704 L557 (script variant) may become this occurrence's locator."
+     },
+     {
+      "id": "B",
+      "label": "108S_CITED",
+      "text": "108s was the cited witness; 卷一 7913704 L557 is recorded only as a corroborating parallel, not as the citation."
+     },
+     {
+      "id": "C",
+      "label": "CANNOT_DETERMINE",
+      "text": "Attribution cannot be established; record L557 as \"phrase also present\", attribution UNKNOWN."
+     }
+    ],
+    "routedElsewhere": null
+   },
+   "consequences": [
+    {
+     "option": "A",
+     "laterAction": "Addendum (form per OD-1) records 卷一 7913704 L557 as this occurrence's script-variant locator.",
+     "notDone": "No claim that the phrase supports the branch question.",
+     "appliedNow": false
+    },
+    {
+     "option": "B",
+     "laterAction": "Addendum records L557 as a parallel only; the 850734 additionalUrl stays a general reference. The 108s page would need its own capture before it could be cited with a pin.",
+     "notDone": "No Wikisource locator attached as the citation.",
+     "appliedNow": false
+    },
+    {
+     "option": "C",
+     "laterAction": "Addendum records \"phrase also present at 卷一 7913704 L557 (script variant)\" with attribution UNKNOWN; entry stays SOURCE_ATTRIBUTION_UNCERTAIN.",
+     "notDone": "No citation locator attached.",
+     "appliedNow": false
+    }
+   ],
+   "links": {
+    "semanticAdjudication": [],
+    "ownerDecisions": [
+     {
+      "id": "OD-1",
+      "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
+      "state": "OWNER_DECISION_PENDING",
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
+     }
+    ],
+    "other": [],
+    "sources": [
+     "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json entries[occurrenceId=R850734-009]",
+     "docs/knowledge/research/source-reproducibility-v3/repin-850734/REPIN_MAP.json entries[occurrenceId=R850734-009]",
+     "docs/knowledge/research/citation-readiness-v1/CITATION_READINESS_MATRIX.json"
+    ]
+   },
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING"
+   ],
+   "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
+   "selectedOutcome": null,
+   "releaseAuthorized": "NO"
+  },
+  {
+   "id": "R850734-013",
+   "group": "G2-nhat-le",
+   "ambiguityType": "SHORT_SPAN_COMPETING_LOCATOR_AND_CLAIM_SCOPE",
+   "decideTogetherWith": [
+    "R850734-029"
+   ],
+   "originalCitation": {
+    "stableKey": "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md:161:81",
+    "file": "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md",
+    "line": 161,
+    "column": 81,
+    "jsonPath": null,
+    "recordKind": "PROSE",
+    "isCanonicalRecordB3S9": false,
+    "recordId": "Prose mirror of B3_S9 record \"Nhật Lệ Trung Thiên\" ($.records[19])",
+    "citationString": "https://zh.wikisource.org/zh-hant/紫微斗數全書/全覽?oldid=850734",
+    "isBareReference": false,
+    "citedPage": "紫微斗數全書/全覽",
+    "citedOldid": 850734,
+    "oldidPinsText": false,
+    "repinMapSupports": "Prose mirror of B3_S9 record \"Nhật Lệ Trung Thiên\".",
+    "spanSource": "Wikisource-attributed quotes in the same target block (mirror of B3_S9 JSON record)"
+   },
+   "proposedLocator": [
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "line": 39
+    }
+   ],
+   "proposedLocatorNote": "REPIN_MAP newLocator, one entry per span, as carried in REPIN_ADJUDICATION.proposedLocator.",
+   "competingLocators": [
+    {
+     "locator": "卷三 2268626 L380",
+     "kind": "COMPETING_IN_RENDER",
+     "note": "The 4-character span folds to L380 (diff 陽/阳); the zh-hant render shows it twice. Excluded by P1 (section attribution 太微賦 = 卷一 L10-L62; conjunction with the pattern name only on L39)."
+    }
+   ],
+   "contextLinesNotLocators": [
+    "卷三 2268626 L380"
+   ],
+   "sourceRevision": {
+    "oldPin": {
+     "page": "紫微斗數全書/全覽",
+     "oldid": 850734,
+     "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+     "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb",
+     "finding": "Transclusion list only; pins no text (v2 TRANSCLUSION_850734.json)."
+    },
+    "contentRevisions": [
+     {
+      "revid": 7913704,
+      "page": "紫微斗數全書/卷一",
+      "timestamp": "2026-08-07T05:47:26Z",
+      "sizeBytes": 67698,
+      "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+      "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"
+     },
+     {
+      "revid": 2268626,
+      "page": "紫微斗數全書/卷三",
+      "timestamp": "2023-03-15T10:18:42Z",
+      "sizeBytes": 36720,
+      "mediawikiSha1": "c66d7a54e31beb557e106c27f4a3d5d93cd7371f",
+      "wikitextSha256": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b"
+     }
+    ],
+    "renderedZhHant850734": {
+     "sha256": "0f7bed43db5c8f16eebd306ae88be05b9762c213a3c5a492bca77799c1d66d1c",
+     "note": "Context only; not a pin (depends on current chapter revisions and conversion tables)."
+    },
+    "evidence": [
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json",
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/TRANSCLUSION_850734.json"
+    ]
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "textSha256": "37b0f430d2d9f2682ec108fe095e73dedb0b8b8eeede9bb055694f3a371c08a2",
+     "length": 4,
+     "repinMapClass": "REPIN_EXACT",
+     "literalLineHits": 1,
+     "foldedLineHits": 2,
+     "renderedZhHantCount": 2,
+     "matchedLine": "卷一 7913704 L39",
+     "matchedSha256": "37b0f430d2d9f2682ec108fe095e73dedb0b8b8eeede9bb055694f3a371c08a2",
+     "scriptPairs": [],
+     "boundary": "LINE_EDGE/PUNCTUATION",
+     "section": "太微賦"
+    }
+   ],
+   "textualMatch": {
+    "recordedRepinMapClass": "REPIN_EXACT",
+    "recordedLocatorFinding": "LOCATOR_REPRODUCIBLE",
+    "recordedTriageLabel": "CONTEXT_REVIEW_REQUIRED",
+    "recordedConfidence": "MEDIUM",
+    "confidenceBasis": "Literal match is unique in the stored wikitext, but the span is 4 characters and is not unique in the render the citer read; resolution depends on context.",
+    "uniquelyDetermined": true,
+    "resolutionProof": "Two independent grounds. (1) Section attribution alone: the record names 太微賦, which spans 卷一 L10-L62 (sectionHeadings.taiweiFu); 卷三 L380 lies in another chapter and section, so it is excluded. (2) Conjunction (proof P1): only 卷一 L39 contains both the span and the pattern name (pattern-name lines 卷一 L39, L276; folded span lines 卷一 L39, 卷三 L380).",
+    "resolutionProofIds": [
+     {
+      "id": "P1-nhat-le-span",
+      "where": "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json resolutionProofs[id=P1-nhat-le-span]"
+     },
+     {
+      "id": "P1-nhat-le-name",
+      "where": "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json resolutionProofs[id=P1-nhat-le-name]"
+     },
+     {
+      "id": "P1-nhat-le-conj",
+      "where": "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json resolutionProofs[id=P1-nhat-le-conj]"
+     }
+    ],
+    "recordedMechanical": {
+     "fileSha256LFMatchesRepinMap": true,
+     "oldidAtLineCol": true,
+     "spanCountsAgreeWithRepinMap": true,
+     "matchedTextOnLine": true,
+     "lineEqualsIndependentUniqueHit": true
+    },
+    "recheckedHere": "See README evidence receipt: B1 counts.mjs re-run in both modes (exit 0, spanChecks 111, proofChecks 10) and this packet's counts.mjs scratch mode re-checked each case's matched line against the stored wikitext."
+   },
+   "claimSupported": "PARTIALLY_SUPPORTED",
+   "claimSupportedBasis": "The statement '太微賦 states the condition' is supported; the base/quý-grade split omits an in-book formulation with stem conditions.",
+   "remainingAmbiguity": "MEDIUM textual confidence (4 characters, 2 hits in the render the citer read). Resolution by P1 is evidence-based but rests on the record's section attribution. Open semantic part: whether the stem conditions at 卷三 L380 belong in the base/grade split (SA-23).",
+   "evidenceFor": [
+    "Unique literal match at 卷一 L39; Span line lies under the level-3 heading at 卷一 L10 (太微賦; next level-3 heading L62).",
+    "L39 also carries the record's pattern name (Nhật Lệ Trung Thiên, the 4-character $.records[19].chineseSearchTerm)."
+   ],
+   "evidenceAgainst": [
+    "The span is only 4 characters: in the zh-hant render it occurs twice (卷一 L39 and the converted 卷三 L380).",
+    "卷三 L380 attaches birth-stem conditions to the same 4-character head; the record's base/grade split does not consider them.",
+    "The pattern name also occurs at 卷一 L276 (問太陽… section) without the span."
+   ],
+   "b1OpenHumanQuestion": "Should the stem-conditioned formulation at 卷三 L380 be considered in the base/grade split? (semantic)",
+   "b1RecommendedNextAction": "Record 卷一 7913704 L39 with the resolution proof; send the 卷三 L380 context question to semantic adjudication. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record.",
+   "reviewerQuestion": {
+    "question": "Is 卷一 7913704 L39, rather than 卷三 2268626 L380, the passage this citation relies on, and may it be recorded before SA-23 is answered?",
+    "answerOptions": [
+     {
+      "id": "A",
+      "label": "CONFIRM_RECORD_NOW",
+      "text": "Locator confirmed; an addendum may record it now with a context note pointing to SA-23 (scope left to SA-23)."
+     },
+     {
+      "id": "B",
+      "label": "CONFIRM_HOLD_FOR_SA",
+      "text": "Locator confirmed, but it is not to be recorded until SA-23 is answered, because the record's claim scope depends on the other in-book lines."
+     },
+     {
+      "id": "C",
+      "label": "REJECT_OR_AMEND",
+      "text": "Locator wrong or incomplete; the reviewer names the line(s) the citation relies on."
+     },
+     {
+      "id": "D",
+      "label": "CANNOT_DETERMINE",
+      "text": "Reviewer cannot determine from the available evidence; the entry stays open."
+     }
+    ],
+    "routedElsewhere": "Claim-scope question is decided in SA-23, not here."
+   },
+   "consequences": [
+    {
+     "option": "A",
+     "laterAction": "A later addendum (form set by OD-1) records the proposed 卷一 7913704 line(s) for this occurrence with a pointer to SA-23. The frozen record is not edited unless OD-1 selects overrides.",
+     "notDone": "No change to the record's scope wording; SA-23 decides that separately.",
+     "appliedNow": false
+    },
+    {
+     "option": "B",
+     "laterAction": "The occurrence stays CONTEXT_REVIEW_REQUIRED; the addendum entry is drafted only after SA-23 is answered, and its wording follows the SA-23 outcome.",
+     "notDone": "No locator recorded yet.",
+     "appliedNow": false
+    },
+    {
+     "option": "C",
+     "laterAction": "The reviewer-named line(s) are re-verified mechanically (hash, hit count, boundary) before any addendum entry; the B1 proposal is superseded for this occurrence.",
+     "notDone": "No automatic switch to a competing line.",
+     "appliedNow": false
+    },
+    {
+     "option": "D",
+     "laterAction": "Entry remains HUMAN_REVIEW_PENDING; no addendum entry for this occurrence.",
+     "notDone": "Nothing recorded.",
+     "appliedNow": false
+    }
+   ],
+   "links": {
+    "semanticAdjudication": [
+     {
+      "id": "SA-23",
+      "where": "docs/knowledge/research/citation-readiness-v1/semantic-adjudication/DECISION_TABLES.md:394-408"
+     }
+    ],
+    "ownerDecisions": [
+     {
+      "id": "OD-1",
+      "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
+      "state": "OWNER_DECISION_PENDING",
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
+     }
+    ],
+    "other": [],
+    "sources": [
+     "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json entries[occurrenceId=R850734-013]",
+     "docs/knowledge/research/source-reproducibility-v3/repin-850734/REPIN_MAP.json entries[occurrenceId=R850734-013]",
+     "docs/knowledge/research/citation-readiness-v1/CITATION_READINESS_MATRIX.json"
+    ]
+   },
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING"
+   ],
+   "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
+   "selectedOutcome": null,
+   "releaseAuthorized": "NO"
+  },
+  {
+   "id": "R850734-014",
+   "group": "G3-thuy-trung",
+   "ambiguityType": "SHORT_SPAN_COMPETING_LOCATOR_AND_CLAIM_SCOPE",
+   "decideTogetherWith": [
+    "R850734-030",
+    "R850734-035"
+   ],
+   "originalCitation": {
+    "stableKey": "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md:175:288",
+    "file": "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md",
+    "line": 175,
+    "column": 288,
+    "jsonPath": null,
+    "recordKind": "PROSE",
+    "isCanonicalRecordB3S9": false,
+    "recordId": "Prose mirror of B3_S9 supplementalWarnings[0] \"Thủy Trừng Quế Ngạc\" (terms field)",
+    "citationString": "https://zh.wikisource.org/zh-hant/紫微斗數全書/全覽?oldid=850734",
+    "isBareReference": false,
+    "citedPage": "紫微斗數全書/全覽",
+    "citedOldid": 850734,
+    "oldidPinsText": false,
+    "repinMapSupports": "Prose mirror of B3_S9 record \"Thủy Trừng Quế Ngạc\".",
+    "spanSource": "Wikisource-attributed quotes in the same target block (mirror of B3_S9 JSON record)"
+   },
+   "proposedLocator": [
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "line": 40
+    }
+   ],
+   "proposedLocatorNote": "REPIN_MAP newLocator, one entry per span, as carried in REPIN_ADJUDICATION.proposedLocator.",
+   "competingLocators": [
+    {
+     "locator": "卷三 2268626 L386",
+     "kind": "COMPETING_IN_RENDER",
+     "note": "The 4-character span folds to L386 (diff 陰/阴); render shows it twice. Excluded by P2 (pattern name occurs only on 卷一 L40)."
+    }
+   ],
+   "contextLinesNotLocators": [
+    "卷三 2268626 L386"
+   ],
+   "sourceRevision": {
+    "oldPin": {
+     "page": "紫微斗數全書/全覽",
+     "oldid": 850734,
+     "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+     "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb",
+     "finding": "Transclusion list only; pins no text (v2 TRANSCLUSION_850734.json)."
+    },
+    "contentRevisions": [
+     {
+      "revid": 7913704,
+      "page": "紫微斗數全書/卷一",
+      "timestamp": "2026-08-07T05:47:26Z",
+      "sizeBytes": 67698,
+      "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+      "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"
+     },
+     {
+      "revid": 2268626,
+      "page": "紫微斗數全書/卷三",
+      "timestamp": "2023-03-15T10:18:42Z",
+      "sizeBytes": 36720,
+      "mediawikiSha1": "c66d7a54e31beb557e106c27f4a3d5d93cd7371f",
+      "wikitextSha256": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b"
+     }
+    ],
+    "renderedZhHant850734": {
+     "sha256": "0f7bed43db5c8f16eebd306ae88be05b9762c213a3c5a492bca77799c1d66d1c",
+     "note": "Context only; not a pin (depends on current chapter revisions and conversion tables)."
+    },
+    "evidence": [
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json",
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/TRANSCLUSION_850734.json"
+    ]
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "textSha256": "03689a8cdb2cac9df4eaecaa7f5e58563e511718a8b54c84c6375f2157416011",
+     "length": 4,
+     "repinMapClass": "REPIN_EXACT",
+     "literalLineHits": 1,
+     "foldedLineHits": 2,
+     "renderedZhHantCount": 2,
+     "matchedLine": "卷一 7913704 L40",
+     "matchedSha256": "03689a8cdb2cac9df4eaecaa7f5e58563e511718a8b54c84c6375f2157416011",
+     "scriptPairs": [],
+     "boundary": "LINE_EDGE/PUNCTUATION",
+     "section": "太微賦"
+    }
+   ],
+   "textualMatch": {
+    "recordedRepinMapClass": "REPIN_EXACT",
+    "recordedLocatorFinding": "LOCATOR_REPRODUCIBLE",
+    "recordedTriageLabel": "CONTEXT_REVIEW_REQUIRED",
+    "recordedConfidence": "MEDIUM",
+    "confidenceBasis": "Unique literal match in stored wikitext, but a 4-character span that is not unique in the rendered witness; resolved by context.",
+    "uniquelyDetermined": true,
+    "resolutionProof": "Conjunction: the pattern name occurs only on 卷一 L40 across the three chapters, and L40 is the only line containing both name and span.",
+    "resolutionProofIds": [
+     {
+      "id": "P2-thuy-trung-span",
+      "where": "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json resolutionProofs[id=P2-thuy-trung-span]"
+     },
+     {
+      "id": "P2-thuy-trung-name",
+      "where": "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json resolutionProofs[id=P2-thuy-trung-name]"
+     }
+    ],
+    "recordedMechanical": {
+     "fileSha256LFMatchesRepinMap": true,
+     "oldidAtLineCol": true,
+     "spanCountsAgreeWithRepinMap": true,
+     "matchedTextOnLine": true,
+     "lineEqualsIndependentUniqueHit": true
+    },
+    "recheckedHere": "See README evidence receipt: B1 counts.mjs re-run in both modes (exit 0, spanChecks 111, proofChecks 10) and this packet's counts.mjs scratch mode re-checked each case's matched line against the stored wikitext."
+   },
+   "claimSupported": "PARTIALLY_SUPPORTED",
+   "claimSupportedBasis": "True of the 太微賦 aphorism at L40; the exclusivity claim ('only', 'two definitions') is contradicted in scope by 卷三 L386.",
+   "remainingAmbiguity": "MEDIUM textual confidence (4 characters). Open semantic part: the record's \"only requires\" and \"two source-level definitions\" against the stem and night-birth note at 卷三 L386 (SA-24; night boundary SA-11).",
+   "evidenceFor": [
+    "Unique literal match at 卷一 L40; Span line lies under the level-3 heading at 卷一 L10 (太微賦; next level-3 heading L62).",
+    "L40 carries the pattern name (Thủy Trừng Quế Ngạc) and requires only the 4-character condition."
+   ],
+   "evidenceAgainst": [
+    "The span occurs twice in the zh-hant render (卷一 L40 and converted 卷三 L386).",
+    "卷三 L386 attaches Bính/Đinh birth-year stems and a night-birth note to the same head, a third in-book formulation not covered by 'two source-level definitions'."
+   ],
+   "b1OpenHumanQuestion": "Is 卷三 L386 a third definition that the record must mention? (semantic)",
+   "b1RecommendedNextAction": "Record 卷一 7913704 L40 with the resolution proof; route the exclusivity question to semantic adjudication. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record.",
+   "reviewerQuestion": {
+    "question": "Is 卷一 7913704 L40, rather than 卷三 2268626 L386, the passage this citation relies on, and may it be recorded before SA-24 is answered?",
+    "answerOptions": [
+     {
+      "id": "A",
+      "label": "CONFIRM_RECORD_NOW",
+      "text": "Locator confirmed; an addendum may record it now with a context note pointing to SA-24 (scope left to SA-24)."
+     },
+     {
+      "id": "B",
+      "label": "CONFIRM_HOLD_FOR_SA",
+      "text": "Locator confirmed, but it is not to be recorded until SA-24 is answered, because the record's claim scope depends on the other in-book lines."
+     },
+     {
+      "id": "C",
+      "label": "REJECT_OR_AMEND",
+      "text": "Locator wrong or incomplete; the reviewer names the line(s) the citation relies on."
+     },
+     {
+      "id": "D",
+      "label": "CANNOT_DETERMINE",
+      "text": "Reviewer cannot determine from the available evidence; the entry stays open."
+     }
+    ],
+    "routedElsewhere": "Claim-scope question is decided in SA-24, not here."
+   },
+   "consequences": [
+    {
+     "option": "A",
+     "laterAction": "A later addendum (form set by OD-1) records the proposed 卷一 7913704 line(s) for this occurrence with a pointer to SA-24. The frozen record is not edited unless OD-1 selects overrides.",
+     "notDone": "No change to the record's scope wording; SA-24 decides that separately.",
+     "appliedNow": false
+    },
+    {
+     "option": "B",
+     "laterAction": "The occurrence stays CONTEXT_REVIEW_REQUIRED; the addendum entry is drafted only after SA-24 is answered, and its wording follows the SA-24 outcome.",
+     "notDone": "No locator recorded yet.",
+     "appliedNow": false
+    },
+    {
+     "option": "C",
+     "laterAction": "The reviewer-named line(s) are re-verified mechanically (hash, hit count, boundary) before any addendum entry; the B1 proposal is superseded for this occurrence.",
+     "notDone": "No automatic switch to a competing line.",
+     "appliedNow": false
+    },
+    {
+     "option": "D",
+     "laterAction": "Entry remains HUMAN_REVIEW_PENDING; no addendum entry for this occurrence.",
+     "notDone": "Nothing recorded.",
+     "appliedNow": false
+    }
+   ],
+   "links": {
+    "semanticAdjudication": [
+     {
+      "id": "SA-24",
+      "where": "docs/knowledge/research/citation-readiness-v1/semantic-adjudication/DECISION_TABLES.md:409-424"
+     }
+    ],
+    "ownerDecisions": [
+     {
+      "id": "OD-1",
+      "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
+      "state": "OWNER_DECISION_PENDING",
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
+     }
+    ],
+    "other": [],
+    "sources": [
+     "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json entries[occurrenceId=R850734-014]",
+     "docs/knowledge/research/source-reproducibility-v3/repin-850734/REPIN_MAP.json entries[occurrenceId=R850734-014]",
+     "docs/knowledge/research/citation-readiness-v1/CITATION_READINESS_MATRIX.json"
+    ]
+   },
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING"
+   ],
+   "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
+   "selectedOutcome": null,
+   "releaseAuthorized": "NO"
+  },
+  {
+   "id": "R850734-020",
+   "group": "G1-thach-trung",
+   "ambiguityType": "CLAIM_SCOPE_CONTEXT",
+   "decideTogetherWith": [
+    "R850734-004"
+   ],
+   "originalCitation": {
+    "stableKey": "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json:76:71",
+    "file": "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json",
+    "line": 76,
+    "column": 71,
+    "jsonPath": "$.records[4].sourceUrl",
+    "recordKind": "CANONICAL_RECORD_B3_S9",
+    "isCanonicalRecordB3S9": true,
+    "recordId": "B3_S9 canonical record \"Thạch Trung Ẩn Ngọc\" $.records[4].sourceUrl",
+    "citationString": "https://zh.wikisource.org/zh-hant/紫微斗數全書/全覽?oldid=850734",
+    "isBareReference": false,
+    "citedPage": "紫微斗數全書/全覽",
+    "citedOldid": 850734,
+    "oldidPinsText": false,
+    "repinMapSupports": "B3_S9 record \"Thạch Trung Ẩn Ngọc\" [CJK term omitted; see REPIN_MAP], field sourceUrl.",
+    "spanSource": "$.records[4] researchFinding/terms (Wikisource-attributed quotes)"
+   },
+   "proposedLocator": [
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "line": 661
+    },
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "line": 663
+    }
+   ],
+   "proposedLocatorNote": "REPIN_MAP newLocator, one entry per span, as carried in REPIN_ADJUDICATION.proposedLocator.",
+   "competingLocators": [],
+   "contextLinesNotLocators": [
+    "卷一 7913704 L594",
+    "卷二 1963110 L843",
+    "卷三 2268626 L495"
+   ],
+   "sourceRevision": {
+    "oldPin": {
+     "page": "紫微斗數全書/全覽",
+     "oldid": 850734,
+     "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+     "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb",
+     "finding": "Transclusion list only; pins no text (v2 TRANSCLUSION_850734.json)."
+    },
+    "contentRevisions": [
+     {
+      "revid": 7913704,
+      "page": "紫微斗數全書/卷一",
+      "timestamp": "2026-08-07T05:47:26Z",
+      "sizeBytes": 67698,
+      "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+      "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"
+     }
+    ],
+    "renderedZhHant850734": {
+     "sha256": "0f7bed43db5c8f16eebd306ae88be05b9762c213a3c5a492bca77799c1d66d1c",
+     "note": "Context only; not a pin (depends on current chapter revisions and conversion tables)."
+    },
+    "evidence": [
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json",
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/TRANSCLUSION_850734.json"
+    ]
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "textSha256": "f5216b8ed4453b4aa6ae623bdd77b829ab5b6c7351d6b46031091fd9f571e80c",
+     "length": 16,
+     "repinMapClass": "REPIN_SCRIPT_VARIANT",
+     "literalLineHits": 0,
+     "foldedLineHits": 1,
+     "renderedZhHantCount": 1,
+     "matchedLine": "卷一 7913704 L661",
+     "matchedSha256": "d2305f1773270e44c17e9771363281565767d295b805307a9f2afc5216461993",
+     "scriptPairs": [
+      "論/论",
+      "門/门",
+      "隱/隐"
+     ],
+     "boundary": "LINE_EDGE/LINE_EDGE",
+     "section": "女命骨髓赋"
+    },
+    {
+     "spanIndex": 1,
+     "textSha256": "c3cc961b20a571e012b38db6005c3f31b64caa24bcd5ed6afdc28d2fe039efd8",
+     "length": 6,
+     "repinMapClass": "REPIN_SCRIPT_VARIANT",
+     "literalLineHits": 0,
+     "foldedLineHits": 1,
+     "renderedZhHantCount": 1,
+     "matchedLine": "卷一 7913704 L663",
+     "matchedSha256": "1ce7ea62d47f8adf2f3bcba9cf4e0552238761756d801105ee2dfe06d3377be9",
+     "scriptPairs": [
+      "祿/禄"
+     ],
+     "boundary": "MID_CLAUSE/PUNCTUATION",
+     "section": "女命骨髓赋"
+    }
+   ],
+   "textualMatch": {
+    "recordedRepinMapClass": "REPIN_SCRIPT_VARIANT",
+    "recordedLocatorFinding": "LOCATOR_VARIANT_REPRODUCIBLE",
+    "recordedTriageLabel": "CONTEXT_REVIEW_REQUIRED",
+    "recordedConfidence": "HIGH",
+    "confidenceBasis": "Unique folded matches; differences are listed converter pairs; render reproduces the cited traditional form exactly once.",
+    "uniquelyDetermined": true,
+    "resolutionProof": "Folded hit count 1 for each span across 卷一/卷二/卷三; table-independent near-match search finds no other window.",
+    "resolutionProofIds": [
+     {
+      "id": "P3-thach-trung-name",
+      "where": "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json resolutionProofs[id=P3-thach-trung-name]"
+     }
+    ],
+    "recordedMechanical": {
+     "fileSha256LFMatchesRepinMap": true,
+     "oldidAtLineCol": true,
+     "spanCountsAgreeWithRepinMap": true,
+     "matchedTextOnLine": true,
+     "lineEqualsIndependentUniqueHit": true
+    },
+    "recheckedHere": "See README evidence receipt: B1 counts.mjs re-run in both modes (exit 0, spanChecks 111, proofChecks 10) and this packet's counts.mjs scratch mode re-checked each case's matched line against the stored wikitext."
+   },
+   "claimSupported": "PARTIALLY_SUPPORTED",
+   "claimSupportedBasis": "Textual claims (heading, section, following poem) are supported. Of the three other in-book formulations, L594 and L843 support the upgrade tier (L843 widens the seat and adds a negative outcome) and L495 conflicts with the split; the record considers none of them.",
+   "remainingAmbiguity": "Same as R850734-004 (same record, JSON form). Canonical B3_S9 record: OD-1 applies with particular weight because it is a frozen canonical record.",
+   "evidenceFor": [
+    "Span 1 equals the whole of 卷一 L661 after folding 論/论 門/门 隱/隐; span 2 is on L663, the next non-blank line, a 詩曰 poem.",
+    "Span line lies under the level-3 heading at 卷一 L618 (女命骨髓賦), in the 論…格 appendix after the closing remark at L638.",
+    "Each span appears exactly once in the zh-hant render; no table-independent near match elsewhere."
+   ],
+   "evidenceAgainst": [
+    "Span 2 starts mid-clause: it omits the adverb immediately before it on L663 (boundary MID_CLAUSE). Not a misquotation, but the quoted span is not the full clause.",
+    "Pattern-name search (proof P3) finds three further in-book formulations; what each does to the basic/advanced reading: 卷一 L594 (斗數骨髓賦) SUPPORTS it (Cự Môn at Tý/Ngọ as the pattern, Lộc as enhancement); 卷二 L843 SUPPORTS the upgrade tier (meeting Khoa/Quyền/Lộc gives lasting fortune), WIDENS the seat from Mệnh to Thân/Mệnh, and adds a CONFLICTING negative outcome when Kình Dương/Đà La/Hỏa/Linh/Hóa Kỵ meet; 卷三 L495 CONFLICTS with the two-tier split by placing Khoa/Quyền/Lộc inside the pattern statement itself, and adds birth-year-stem grades. The record's 'two-tier' claim rests on L661/L663 only."
+   ],
+   "b1OpenHumanQuestion": "Does the two-tier reading survive 卷一 L594, 卷二 L843 and 卷三 L495? (semantic)",
+   "b1RecommendedNextAction": "Record 卷一 7913704 L661 and L663 as script-variant locators in an addendum; send the interpretation question to semantic adjudication. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record.",
+   "reviewerQuestion": {
+    "question": "Do 卷一 7913704 L661 and L663 identify the passages the canonical record $.records[4] cites (spanIndex 1, on L663, recorded as a mid-clause partial quotation), and may they be recorded before SA-22 is answered?",
+    "answerOptions": [
+     {
+      "id": "A",
+      "label": "CONFIRM_RECORD_NOW",
+      "text": "Locator confirmed; an addendum may record it now with a context note pointing to SA-22 (scope left to SA-22)."
+     },
+     {
+      "id": "B",
+      "label": "CONFIRM_HOLD_FOR_SA",
+      "text": "Locator confirmed, but it is not to be recorded until SA-22 is answered, because the record's claim scope depends on the other in-book lines."
+     },
+     {
+      "id": "C",
+      "label": "REJECT_OR_AMEND",
+      "text": "Locator wrong or incomplete; the reviewer names the line(s) the citation relies on."
+     },
+     {
+      "id": "D",
+      "label": "CANNOT_DETERMINE",
+      "text": "Reviewer cannot determine from the available evidence; the entry stays open."
+     }
+    ],
+    "routedElsewhere": "Claim-scope question is decided in SA-22, not here."
+   },
+   "consequences": [
+    {
+     "option": "A",
+     "laterAction": "A later addendum (form set by OD-1) records the proposed 卷一 7913704 line(s) for this occurrence with a pointer to SA-22, noting that spanIndex 1 (L663) is a partial clause. The frozen record is not edited unless OD-1 selects overrides.",
+     "notDone": "No change to the record's scope wording; SA-22 decides that separately.",
+     "appliedNow": false
+    },
+    {
+     "option": "B",
+     "laterAction": "The occurrence stays CONTEXT_REVIEW_REQUIRED; the addendum entry is drafted only after SA-22 is answered, and its wording follows the SA-22 outcome.",
+     "notDone": "No locator recorded yet.",
+     "appliedNow": false
+    },
+    {
+     "option": "C",
+     "laterAction": "The reviewer-named line(s) are re-verified mechanically (hash, hit count, boundary) before any addendum entry; the B1 proposal is superseded for this occurrence.",
+     "notDone": "No automatic switch to a competing line.",
+     "appliedNow": false
+    },
+    {
+     "option": "D",
+     "laterAction": "Entry remains HUMAN_REVIEW_PENDING; no addendum entry for this occurrence.",
+     "notDone": "Nothing recorded.",
+     "appliedNow": false
+    }
+   ],
+   "links": {
+    "semanticAdjudication": [
+     {
+      "id": "SA-22",
+      "where": "docs/knowledge/research/citation-readiness-v1/semantic-adjudication/DECISION_TABLES.md:377-393"
+     }
+    ],
+    "ownerDecisions": [
+     {
+      "id": "OD-1",
+      "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
+      "state": "OWNER_DECISION_PENDING",
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
+     }
+    ],
+    "other": [],
+    "sources": [
+     "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json entries[occurrenceId=R850734-020]",
+     "docs/knowledge/research/source-reproducibility-v3/repin-850734/REPIN_MAP.json entries[occurrenceId=R850734-020]",
+     "docs/knowledge/research/citation-readiness-v1/CITATION_READINESS_MATRIX.json"
+    ]
+   },
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING"
+   ],
+   "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
+   "selectedOutcome": null,
+   "releaseAuthorized": "NO"
+  },
+  {
+   "id": "R850734-025",
+   "group": "G4-cu-nhat",
+   "ambiguityType": "SOURCE_ATTRIBUTION",
+   "decideTogetherWith": [
+    "R850734-009"
+   ],
+   "originalCitation": {
+    "stableKey": "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json:197:75",
+    "file": "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json",
+    "line": 197,
+    "column": 75,
+    "jsonPath": "$.records[12].additionalUrl",
+    "recordKind": "CANONICAL_RECORD_B3_S9",
+    "isCanonicalRecordB3S9": true,
+    "recordId": "B3_S9 canonical record \"Cự Nhật Đồng Cung\" $.records[12].additionalUrl",
+    "citationString": "https://zh.wikisource.org/zh-hant/紫微斗數全書/全覽?oldid=850734",
+    "isBareReference": false,
+    "citedPage": "紫微斗數全書/全覽",
+    "citedOldid": 850734,
+    "oldidPinsText": false,
+    "repinMapSupports": "B3_S9 record \"Cự Nhật Đồng Cung\" [CJK term omitted; see REPIN_MAP], field additionalUrl.",
+    "spanSource": "$.records[12] researchFinding/terms (Wikisource-attributed quotes)"
+   },
+   "proposedLocator": [
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "line": 557
+    }
+   ],
+   "proposedLocatorNote": "REPIN_MAP newLocator, one entry per span, as carried in REPIN_ADJUDICATION.proposedLocator.",
+   "competingLocators": [
+    {
+     "locator": "https://www.108s.tw/article/info/223",
+     "kind": "COMPETING_WITNESS",
+     "note": "$.records[12].sourceUrl (B3_S9_ADJUDICATION_EVIDENCE_21.json:196)."
+    }
+   ],
+   "contextLinesNotLocators": [],
+   "sourceRevision": {
+    "oldPin": {
+     "page": "紫微斗數全書/全覽",
+     "oldid": 850734,
+     "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+     "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb",
+     "finding": "Transclusion list only; pins no text (v2 TRANSCLUSION_850734.json)."
+    },
+    "contentRevisions": [
+     {
+      "revid": 7913704,
+      "page": "紫微斗數全書/卷一",
+      "timestamp": "2026-08-07T05:47:26Z",
+      "sizeBytes": 67698,
+      "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+      "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"
+     }
+    ],
+    "renderedZhHant850734": {
+     "sha256": "0f7bed43db5c8f16eebd306ae88be05b9762c213a3c5a492bca77799c1d66d1c",
+     "note": "Context only; not a pin (depends on current chapter revisions and conversion tables)."
+    },
+    "evidence": [
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json",
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/TRANSCLUSION_850734.json"
+    ]
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "textSha256": "a733ca10d2f1f67078dc78926af207177f6b18ab9002cf7a49df9685a3bb5465",
+     "length": 8,
+     "repinMapClass": "REPIN_SCRIPT_VARIANT",
+     "literalLineHits": 0,
+     "foldedLineHits": 1,
+     "renderedZhHantCount": 1,
+     "matchedLine": "卷一 7913704 L557",
+     "matchedSha256": "87ef43d5c461723178a8fb251763afaa1cbafe8badd4c99834925edafdd1d2bf",
+     "scriptPairs": [
+      "宮/宫"
+     ],
+     "boundary": "LINE_EDGE/PUNCTUATION",
+     "section": "斗数骨髓赋"
+    }
+   ],
+   "textualMatch": {
+    "recordedRepinMapClass": "REPIN_SCRIPT_VARIANT",
+    "recordedLocatorFinding": "LOCATOR_VARIANT_REPRODUCIBLE",
+    "recordedTriageLabel": "SOURCE_ATTRIBUTION_UNCERTAIN",
+    "recordedConfidence": "HIGH",
+    "confidenceBasis": "Textual match is unique and differs by one listed converter pair. Confidence concerns the text, not the attribution.",
+    "uniquelyDetermined": true,
+    "resolutionProof": "Folded hit count 1; no table-independent near match elsewhere.",
+    "resolutionProofIds": [],
+    "recordedMechanical": {
+     "fileSha256LFMatchesRepinMap": true,
+     "oldidAtLineCol": true,
+     "spanCountsAgreeWithRepinMap": true,
+     "matchedTextOnLine": true,
+     "lineEqualsIndependentUniqueHit": true
+    },
+    "recheckedHere": "See README evidence receipt: B1 counts.mjs re-run in both modes (exit 0, spanChecks 111, proofChecks 10) and this packet's counts.mjs scratch mode re-checked each case's matched line against the stored wikitext."
+   },
+   "claimSupported": "NOT_ASSESSABLE",
+   "claimSupportedBasis": "Whether the record cites Wikisource for this phrase cannot be determined from the record; the branch claim is not addressed by the phrase.",
+   "remainingAmbiguity": "As R850734-009 (JSON form). In $.records[12], only additionalUrl mentions Wikisource; researchFinding names 108s (field scan in this packet's receipt).",
+   "evidenceFor": [
+    "The phrase occurs once in the three chapters (folded), at 卷一 L557 (斗數骨髓賦), differing only by 宮/宫; render count 1.",
+    "So the additionalUrl revision does contain the phrase."
+   ],
+   "evidenceAgainst": [
+    "The record never says the phrase was read from Wikisource; the finding attributes it to the 108s page, which was not re-read here.",
+    "The phrase says nothing about the disputed 寅/未/申 branches that the record is about."
+   ],
+   "b1OpenHumanQuestion": "Was the phrase taken from Wikisource or from 108s? If from 108s, the Wikisource locator is a corroborating parallel, not the cited witness.",
+   "b1RecommendedNextAction": "Do not attach the locator as the record's citation until attribution is decided; it may be recorded as 'phrase also present at 卷一 7913704 L557 (script variant)'. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record.",
+   "reviewerQuestion": {
+    "question": "For $.records[12] (Cự Nhật Đồng Cung), which witness did the record cite for the \"ancient phrase\": Wikisource (via additionalUrl 850734) or the 108s article 223 (sourceUrl)?",
+    "answerOptions": [
+     {
+      "id": "A",
+      "label": "WIKISOURCE_CITED",
+      "text": "Wikisource was the cited witness; 卷一 7913704 L557 (script variant) may become this occurrence's locator."
+     },
+     {
+      "id": "B",
+      "label": "108S_CITED",
+      "text": "108s was the cited witness; 卷一 7913704 L557 is recorded only as a corroborating parallel, not as the citation."
+     },
+     {
+      "id": "C",
+      "label": "CANNOT_DETERMINE",
+      "text": "Attribution cannot be established; record L557 as \"phrase also present\", attribution UNKNOWN."
+     }
+    ],
+    "routedElsewhere": null
+   },
+   "consequences": [
+    {
+     "option": "A",
+     "laterAction": "Addendum (form per OD-1) records 卷一 7913704 L557 as this occurrence's script-variant locator.",
+     "notDone": "No claim that the phrase supports the branch question.",
+     "appliedNow": false
+    },
+    {
+     "option": "B",
+     "laterAction": "Addendum records L557 as a parallel only; the 850734 additionalUrl stays a general reference. The 108s page would need its own capture before it could be cited with a pin.",
+     "notDone": "No Wikisource locator attached as the citation.",
+     "appliedNow": false
+    },
+    {
+     "option": "C",
+     "laterAction": "Addendum records \"phrase also present at 卷一 7913704 L557 (script variant)\" with attribution UNKNOWN; entry stays SOURCE_ATTRIBUTION_UNCERTAIN.",
+     "notDone": "No citation locator attached.",
+     "appliedNow": false
+    }
+   ],
+   "links": {
+    "semanticAdjudication": [],
+    "ownerDecisions": [
+     {
+      "id": "OD-1",
+      "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
+      "state": "OWNER_DECISION_PENDING",
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
+     }
+    ],
+    "other": [],
+    "sources": [
+     "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json entries[occurrenceId=R850734-025]",
+     "docs/knowledge/research/source-reproducibility-v3/repin-850734/REPIN_MAP.json entries[occurrenceId=R850734-025]",
+     "docs/knowledge/research/citation-readiness-v1/CITATION_READINESS_MATRIX.json"
+    ]
+   },
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING"
+   ],
+   "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
+   "selectedOutcome": null,
+   "releaseAuthorized": "NO"
+  },
+  {
+   "id": "R850734-029",
+   "group": "G2-nhat-le",
+   "ambiguityType": "SHORT_SPAN_COMPETING_LOCATOR_AND_CLAIM_SCOPE",
+   "decideTogetherWith": [
+    "R850734-013"
+   ],
+   "originalCitation": {
+    "stableKey": "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json:302:75",
+    "file": "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json",
+    "line": 302,
+    "column": 75,
+    "jsonPath": "$.records[19].additionalUrl",
+    "recordKind": "CANONICAL_RECORD_B3_S9",
+    "isCanonicalRecordB3S9": true,
+    "recordId": "B3_S9 canonical record \"Nhật Lệ Trung Thiên\" $.records[19].additionalUrl (sourceUrl is 108s article 221)",
+    "citationString": "https://zh.wikisource.org/zh-hant/紫微斗數全書/全覽?oldid=850734",
+    "isBareReference": false,
+    "citedPage": "紫微斗數全書/全覽",
+    "citedOldid": 850734,
+    "oldidPinsText": false,
+    "repinMapSupports": "B3_S9 record \"Nhật Lệ Trung Thiên\" [CJK term omitted; see REPIN_MAP], field additionalUrl.",
+    "spanSource": "$.records[19] researchFinding/terms (Wikisource-attributed quotes)"
+   },
+   "proposedLocator": [
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "line": 39
+    }
+   ],
+   "proposedLocatorNote": "REPIN_MAP newLocator, one entry per span, as carried in REPIN_ADJUDICATION.proposedLocator.",
+   "competingLocators": [
+    {
+     "locator": "卷三 2268626 L380",
+     "kind": "COMPETING_IN_RENDER",
+     "note": "As R850734-013."
+    }
+   ],
+   "contextLinesNotLocators": [
+    "卷三 2268626 L380"
+   ],
+   "sourceRevision": {
+    "oldPin": {
+     "page": "紫微斗數全書/全覽",
+     "oldid": 850734,
+     "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+     "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb",
+     "finding": "Transclusion list only; pins no text (v2 TRANSCLUSION_850734.json)."
+    },
+    "contentRevisions": [
+     {
+      "revid": 7913704,
+      "page": "紫微斗數全書/卷一",
+      "timestamp": "2026-08-07T05:47:26Z",
+      "sizeBytes": 67698,
+      "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+      "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"
+     },
+     {
+      "revid": 2268626,
+      "page": "紫微斗數全書/卷三",
+      "timestamp": "2023-03-15T10:18:42Z",
+      "sizeBytes": 36720,
+      "mediawikiSha1": "c66d7a54e31beb557e106c27f4a3d5d93cd7371f",
+      "wikitextSha256": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b"
+     }
+    ],
+    "renderedZhHant850734": {
+     "sha256": "0f7bed43db5c8f16eebd306ae88be05b9762c213a3c5a492bca77799c1d66d1c",
+     "note": "Context only; not a pin (depends on current chapter revisions and conversion tables)."
+    },
+    "evidence": [
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json",
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/TRANSCLUSION_850734.json"
+    ]
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "textSha256": "37b0f430d2d9f2682ec108fe095e73dedb0b8b8eeede9bb055694f3a371c08a2",
+     "length": 4,
+     "repinMapClass": "REPIN_EXACT",
+     "literalLineHits": 1,
+     "foldedLineHits": 2,
+     "renderedZhHantCount": 2,
+     "matchedLine": "卷一 7913704 L39",
+     "matchedSha256": "37b0f430d2d9f2682ec108fe095e73dedb0b8b8eeede9bb055694f3a371c08a2",
+     "scriptPairs": [],
+     "boundary": "LINE_EDGE/PUNCTUATION",
+     "section": "太微賦"
+    }
+   ],
+   "textualMatch": {
+    "recordedRepinMapClass": "REPIN_EXACT",
+    "recordedLocatorFinding": "LOCATOR_REPRODUCIBLE",
+    "recordedTriageLabel": "CONTEXT_REVIEW_REQUIRED",
+    "recordedConfidence": "MEDIUM",
+    "confidenceBasis": "Literal match is unique in the stored wikitext, but the span is 4 characters and is not unique in the render the citer read; resolution depends on context.",
+    "uniquelyDetermined": true,
+    "resolutionProof": "Two independent grounds. (1) Section attribution alone: the record names 太微賦, which spans 卷一 L10-L62 (sectionHeadings.taiweiFu); 卷三 L380 lies in another chapter and section, so it is excluded. (2) Conjunction (proof P1): only 卷一 L39 contains both the span and the pattern name (pattern-name lines 卷一 L39, L276; folded span lines 卷一 L39, 卷三 L380).",
+    "resolutionProofIds": [
+     {
+      "id": "P1-nhat-le-span",
+      "where": "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json resolutionProofs[id=P1-nhat-le-span]"
+     },
+     {
+      "id": "P1-nhat-le-name",
+      "where": "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json resolutionProofs[id=P1-nhat-le-name]"
+     },
+     {
+      "id": "P1-nhat-le-conj",
+      "where": "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json resolutionProofs[id=P1-nhat-le-conj]"
+     }
+    ],
+    "recordedMechanical": {
+     "fileSha256LFMatchesRepinMap": true,
+     "oldidAtLineCol": true,
+     "spanCountsAgreeWithRepinMap": true,
+     "matchedTextOnLine": true,
+     "lineEqualsIndependentUniqueHit": true
+    },
+    "recheckedHere": "See README evidence receipt: B1 counts.mjs re-run in both modes (exit 0, spanChecks 111, proofChecks 10) and this packet's counts.mjs scratch mode re-checked each case's matched line against the stored wikitext."
+   },
+   "claimSupported": "PARTIALLY_SUPPORTED",
+   "claimSupportedBasis": "The statement '太微賦 states the condition' is supported; the base/quý-grade split omits an in-book formulation with stem conditions.",
+   "remainingAmbiguity": "As R850734-013. Wikisource is the additionalUrl here; the record says both 108s and Wikisource 太微賦 state the condition, so attribution is not in question.",
+   "evidenceFor": [
+    "Unique literal match at 卷一 L39; Span line lies under the level-3 heading at 卷一 L10 (太微賦; next level-3 heading L62).",
+    "L39 also carries the record's pattern name (Nhật Lệ Trung Thiên, the 4-character $.records[19].chineseSearchTerm)."
+   ],
+   "evidenceAgainst": [
+    "The span is only 4 characters: in the zh-hant render it occurs twice (卷一 L39 and the converted 卷三 L380).",
+    "卷三 L380 attaches birth-stem conditions to the same 4-character head; the record's base/grade split does not consider them.",
+    "The pattern name also occurs at 卷一 L276 (問太陽… section) without the span."
+   ],
+   "b1OpenHumanQuestion": "Should the stem-conditioned formulation at 卷三 L380 be considered in the base/grade split? (semantic)",
+   "b1RecommendedNextAction": "Record 卷一 7913704 L39 with the resolution proof; send the 卷三 L380 context question to semantic adjudication. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record.",
+   "reviewerQuestion": {
+    "question": "Is 卷一 7913704 L39, rather than 卷三 2268626 L380, the passage the canonical record $.records[19] relies on, and may it be recorded before SA-23 is answered?",
+    "answerOptions": [
+     {
+      "id": "A",
+      "label": "CONFIRM_RECORD_NOW",
+      "text": "Locator confirmed; an addendum may record it now with a context note pointing to SA-23 (scope left to SA-23)."
+     },
+     {
+      "id": "B",
+      "label": "CONFIRM_HOLD_FOR_SA",
+      "text": "Locator confirmed, but it is not to be recorded until SA-23 is answered, because the record's claim scope depends on the other in-book lines."
+     },
+     {
+      "id": "C",
+      "label": "REJECT_OR_AMEND",
+      "text": "Locator wrong or incomplete; the reviewer names the line(s) the citation relies on."
+     },
+     {
+      "id": "D",
+      "label": "CANNOT_DETERMINE",
+      "text": "Reviewer cannot determine from the available evidence; the entry stays open."
+     }
+    ],
+    "routedElsewhere": "Claim-scope question is decided in SA-23, not here."
+   },
+   "consequences": [
+    {
+     "option": "A",
+     "laterAction": "A later addendum (form set by OD-1) records the proposed 卷一 7913704 line(s) for this occurrence with a pointer to SA-23. The frozen record is not edited unless OD-1 selects overrides.",
+     "notDone": "No change to the record's scope wording; SA-23 decides that separately.",
+     "appliedNow": false
+    },
+    {
+     "option": "B",
+     "laterAction": "The occurrence stays CONTEXT_REVIEW_REQUIRED; the addendum entry is drafted only after SA-23 is answered, and its wording follows the SA-23 outcome.",
+     "notDone": "No locator recorded yet.",
+     "appliedNow": false
+    },
+    {
+     "option": "C",
+     "laterAction": "The reviewer-named line(s) are re-verified mechanically (hash, hit count, boundary) before any addendum entry; the B1 proposal is superseded for this occurrence.",
+     "notDone": "No automatic switch to a competing line.",
+     "appliedNow": false
+    },
+    {
+     "option": "D",
+     "laterAction": "Entry remains HUMAN_REVIEW_PENDING; no addendum entry for this occurrence.",
+     "notDone": "Nothing recorded.",
+     "appliedNow": false
+    }
+   ],
+   "links": {
+    "semanticAdjudication": [
+     {
+      "id": "SA-23",
+      "where": "docs/knowledge/research/citation-readiness-v1/semantic-adjudication/DECISION_TABLES.md:394-408"
+     }
+    ],
+    "ownerDecisions": [
+     {
+      "id": "OD-1",
+      "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
+      "state": "OWNER_DECISION_PENDING",
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
+     }
+    ],
+    "other": [],
+    "sources": [
+     "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json entries[occurrenceId=R850734-029]",
+     "docs/knowledge/research/source-reproducibility-v3/repin-850734/REPIN_MAP.json entries[occurrenceId=R850734-029]",
+     "docs/knowledge/research/citation-readiness-v1/CITATION_READINESS_MATRIX.json"
+    ]
+   },
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING"
+   ],
+   "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
+   "selectedOutcome": null,
+   "releaseAuthorized": "NO"
+  },
+  {
+   "id": "R850734-030",
+   "group": "G3-thuy-trung",
+   "ambiguityType": "SHORT_SPAN_COMPETING_LOCATOR_AND_CLAIM_SCOPE",
+   "decideTogetherWith": [
+    "R850734-014",
+    "R850734-035"
+   ],
+   "originalCitation": {
+    "stableKey": "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json:332:71",
+    "file": "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json",
+    "line": 332,
+    "column": 71,
+    "jsonPath": "$.supplementalWarnings[0].sourceUrl",
+    "recordKind": "CANONICAL_RECORD_B3_S9",
+    "isCanonicalRecordB3S9": true,
+    "recordId": "B3_S9 canonical $.supplementalWarnings[0].sourceUrl \"Thủy Trừng Quế Ngạc\"",
+    "citationString": "https://zh.wikisource.org/zh-hant/紫微斗數全書/全覽?oldid=850734",
+    "isBareReference": false,
+    "citedPage": "紫微斗數全書/全覽",
+    "citedOldid": 850734,
+    "oldidPinsText": false,
+    "repinMapSupports": "B3_S9 record \"Thủy Trừng Quế Ngạc\" [CJK term omitted; see REPIN_MAP], field sourceUrl.",
+    "spanSource": "$.supplementalWarnings[0] researchFinding/terms (Wikisource-attributed quotes)"
+   },
+   "proposedLocator": [
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "line": 40
+    }
+   ],
+   "proposedLocatorNote": "REPIN_MAP newLocator, one entry per span, as carried in REPIN_ADJUDICATION.proposedLocator.",
+   "competingLocators": [
+    {
+     "locator": "卷三 2268626 L386",
+     "kind": "COMPETING_IN_RENDER",
+     "note": "As R850734-014."
+    }
+   ],
+   "contextLinesNotLocators": [
+    "卷三 2268626 L386"
+   ],
+   "sourceRevision": {
+    "oldPin": {
+     "page": "紫微斗數全書/全覽",
+     "oldid": 850734,
+     "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+     "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb",
+     "finding": "Transclusion list only; pins no text (v2 TRANSCLUSION_850734.json)."
+    },
+    "contentRevisions": [
+     {
+      "revid": 7913704,
+      "page": "紫微斗數全書/卷一",
+      "timestamp": "2026-08-07T05:47:26Z",
+      "sizeBytes": 67698,
+      "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+      "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"
+     },
+     {
+      "revid": 2268626,
+      "page": "紫微斗數全書/卷三",
+      "timestamp": "2023-03-15T10:18:42Z",
+      "sizeBytes": 36720,
+      "mediawikiSha1": "c66d7a54e31beb557e106c27f4a3d5d93cd7371f",
+      "wikitextSha256": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b"
+     }
+    ],
+    "renderedZhHant850734": {
+     "sha256": "0f7bed43db5c8f16eebd306ae88be05b9762c213a3c5a492bca77799c1d66d1c",
+     "note": "Context only; not a pin (depends on current chapter revisions and conversion tables)."
+    },
+    "evidence": [
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json",
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/TRANSCLUSION_850734.json"
+    ]
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "textSha256": "03689a8cdb2cac9df4eaecaa7f5e58563e511718a8b54c84c6375f2157416011",
+     "length": 4,
+     "repinMapClass": "REPIN_EXACT",
+     "literalLineHits": 1,
+     "foldedLineHits": 2,
+     "renderedZhHantCount": 2,
+     "matchedLine": "卷一 7913704 L40",
+     "matchedSha256": "03689a8cdb2cac9df4eaecaa7f5e58563e511718a8b54c84c6375f2157416011",
+     "scriptPairs": [],
+     "boundary": "LINE_EDGE/PUNCTUATION",
+     "section": "太微賦"
+    }
+   ],
+   "textualMatch": {
+    "recordedRepinMapClass": "REPIN_EXACT",
+    "recordedLocatorFinding": "LOCATOR_REPRODUCIBLE",
+    "recordedTriageLabel": "CONTEXT_REVIEW_REQUIRED",
+    "recordedConfidence": "MEDIUM",
+    "confidenceBasis": "Unique literal match in stored wikitext, but a 4-character span that is not unique in the rendered witness; resolved by context.",
+    "uniquelyDetermined": true,
+    "resolutionProof": "Conjunction: the pattern name occurs only on 卷一 L40 across the three chapters, and L40 is the only line containing both name and span.",
+    "resolutionProofIds": [
+     {
+      "id": "P2-thuy-trung-span",
+      "where": "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json resolutionProofs[id=P2-thuy-trung-span]"
+     },
+     {
+      "id": "P2-thuy-trung-name",
+      "where": "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json resolutionProofs[id=P2-thuy-trung-name]"
+     }
+    ],
+    "recordedMechanical": {
+     "fileSha256LFMatchesRepinMap": true,
+     "oldidAtLineCol": true,
+     "spanCountsAgreeWithRepinMap": true,
+     "matchedTextOnLine": true,
+     "lineEqualsIndependentUniqueHit": true
+    },
+    "recheckedHere": "See README evidence receipt: B1 counts.mjs re-run in both modes (exit 0, spanChecks 111, proofChecks 10) and this packet's counts.mjs scratch mode re-checked each case's matched line against the stored wikitext."
+   },
+   "claimSupported": "PARTIALLY_SUPPORTED",
+   "claimSupportedBasis": "True of the 太微賦 aphorism at L40; the exclusivity claim ('only', 'two definitions') is contradicted in scope by 卷三 L386.",
+   "remainingAmbiguity": "As R850734-014 (JSON form of the same warning).",
+   "evidenceFor": [
+    "Unique literal match at 卷一 L40; Span line lies under the level-3 heading at 卷一 L10 (太微賦; next level-3 heading L62).",
+    "L40 carries the pattern name (Thủy Trừng Quế Ngạc) and requires only the 4-character condition."
+   ],
+   "evidenceAgainst": [
+    "The span occurs twice in the zh-hant render (卷一 L40 and converted 卷三 L386).",
+    "卷三 L386 attaches Bính/Đinh birth-year stems and a night-birth note to the same head, a third in-book formulation not covered by 'two source-level definitions'."
+   ],
+   "b1OpenHumanQuestion": "Is 卷三 L386 a third definition that the record must mention? (semantic)",
+   "b1RecommendedNextAction": "Record 卷一 7913704 L40 with the resolution proof; route the exclusivity question to semantic adjudication. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record.",
+   "reviewerQuestion": {
+    "question": "Is 卷一 7913704 L40, rather than 卷三 2268626 L386, the passage $.supplementalWarnings[0] relies on, and may it be recorded before SA-24 is answered?",
+    "answerOptions": [
+     {
+      "id": "A",
+      "label": "CONFIRM_RECORD_NOW",
+      "text": "Locator confirmed; an addendum may record it now with a context note pointing to SA-24 (scope left to SA-24)."
+     },
+     {
+      "id": "B",
+      "label": "CONFIRM_HOLD_FOR_SA",
+      "text": "Locator confirmed, but it is not to be recorded until SA-24 is answered, because the record's claim scope depends on the other in-book lines."
+     },
+     {
+      "id": "C",
+      "label": "REJECT_OR_AMEND",
+      "text": "Locator wrong or incomplete; the reviewer names the line(s) the citation relies on."
+     },
+     {
+      "id": "D",
+      "label": "CANNOT_DETERMINE",
+      "text": "Reviewer cannot determine from the available evidence; the entry stays open."
+     }
+    ],
+    "routedElsewhere": "Claim-scope question is decided in SA-24, not here."
+   },
+   "consequences": [
+    {
+     "option": "A",
+     "laterAction": "A later addendum (form set by OD-1) records the proposed 卷一 7913704 line(s) for this occurrence with a pointer to SA-24. The frozen record is not edited unless OD-1 selects overrides.",
+     "notDone": "No change to the record's scope wording; SA-24 decides that separately.",
+     "appliedNow": false
+    },
+    {
+     "option": "B",
+     "laterAction": "The occurrence stays CONTEXT_REVIEW_REQUIRED; the addendum entry is drafted only after SA-24 is answered, and its wording follows the SA-24 outcome.",
+     "notDone": "No locator recorded yet.",
+     "appliedNow": false
+    },
+    {
+     "option": "C",
+     "laterAction": "The reviewer-named line(s) are re-verified mechanically (hash, hit count, boundary) before any addendum entry; the B1 proposal is superseded for this occurrence.",
+     "notDone": "No automatic switch to a competing line.",
+     "appliedNow": false
+    },
+    {
+     "option": "D",
+     "laterAction": "Entry remains HUMAN_REVIEW_PENDING; no addendum entry for this occurrence.",
+     "notDone": "Nothing recorded.",
+     "appliedNow": false
+    }
+   ],
+   "links": {
+    "semanticAdjudication": [
+     {
+      "id": "SA-24",
+      "where": "docs/knowledge/research/citation-readiness-v1/semantic-adjudication/DECISION_TABLES.md:409-424"
+     }
+    ],
+    "ownerDecisions": [
+     {
+      "id": "OD-1",
+      "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
+      "state": "OWNER_DECISION_PENDING",
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
+     }
+    ],
+    "other": [],
+    "sources": [
+     "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json entries[occurrenceId=R850734-030]",
+     "docs/knowledge/research/source-reproducibility-v3/repin-850734/REPIN_MAP.json entries[occurrenceId=R850734-030]",
+     "docs/knowledge/research/citation-readiness-v1/CITATION_READINESS_MATRIX.json"
+    ]
+   },
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING"
+   ],
+   "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
+   "selectedOutcome": null,
+   "releaseAuthorized": "NO"
+  },
+  {
+   "id": "R850734-035",
+   "group": "G3-thuy-trung",
+   "ambiguityType": "CLAIM_SCOPE_CONTEXT",
+   "decideTogetherWith": [
+    "R850734-014",
+    "R850734-030"
+   ],
+   "originalCitation": {
+    "stableKey": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json:9604:100",
+    "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+    "line": 9604,
+    "column": 100,
+    "jsonPath": "$.entries[60].sprint9Lead",
+    "recordKind": "STRUCTURED_RESEARCH_JSON",
+    "isCanonicalRecordB3S9": false,
+    "recordId": "FORMATION_EVIDENCE_DELTA $.entries[60].sprint9Lead (decision thuy-trung-que-ngac; span inherited via sourceDigest)",
+    "citationString": "Wikisource oldid 850734",
+    "isBareReference": true,
+    "citedPage": "紫微斗數全書/全覽",
+    "citedOldid": 850734,
+    "oldidPinsText": false,
+    "repinMapSupports": "sprint9Lead: thuy-trung-que-ngac.",
+    "spanSource": "INHERITED from linked Sprint 9C decision thuy-trung-que-ngac (sourceDigest-bound span); [CJK term omitted; see REPIN_MAP] on this line is a modern gloss, not Wikisource"
+   },
+   "proposedLocator": [
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "line": 40
+    }
+   ],
+   "proposedLocatorNote": "REPIN_MAP newLocator, one entry per span, as carried in REPIN_ADJUDICATION.proposedLocator.",
+   "competingLocators": [],
+   "contextLinesNotLocators": [
+    "卷三 2268626 L386"
+   ],
+   "sourceRevision": {
+    "oldPin": {
+     "page": "紫微斗數全書/全覽",
+     "oldid": 850734,
+     "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+     "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb",
+     "finding": "Transclusion list only; pins no text (v2 TRANSCLUSION_850734.json)."
+    },
+    "contentRevisions": [
+     {
+      "revid": 7913704,
+      "page": "紫微斗數全書/卷一",
+      "timestamp": "2026-08-07T05:47:26Z",
+      "sizeBytes": 67698,
+      "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+      "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"
+     }
+    ],
+    "renderedZhHant850734": {
+     "sha256": "0f7bed43db5c8f16eebd306ae88be05b9762c213a3c5a492bca77799c1d66d1c",
+     "note": "Context only; not a pin (depends on current chapter revisions and conversion tables)."
+    },
+    "evidence": [
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json",
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/TRANSCLUSION_850734.json"
+    ]
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "textSha256": "8a625e411c7edb8d407b15ccd2340c06e5498f49b4a8c42059f86473ebc9ff5a",
+     "length": 23,
+     "repinMapClass": "REPIN_EXACT",
+     "literalLineHits": 1,
+     "foldedLineHits": 1,
+     "renderedZhHantCount": 1,
+     "matchedLine": "卷一 7913704 L40",
+     "matchedSha256": "8a625e411c7edb8d407b15ccd2340c06e5498f49b4a8c42059f86473ebc9ff5a",
+     "scriptPairs": [],
+     "boundary": "LINE_EDGE/PUNCTUATION",
+     "section": "太微賦"
+    }
+   ],
+   "textualMatch": {
+    "recordedRepinMapClass": "REPIN_EXACT",
+    "recordedLocatorFinding": "LOCATOR_REPRODUCIBLE",
+    "recordedTriageLabel": "CONTEXT_REVIEW_REQUIRED",
+    "recordedConfidence": "HIGH",
+    "confidenceBasis": "Unique literal match of a 23-character sentence; flagged only because the span is inherited.",
+    "uniquelyDetermined": true,
+    "resolutionProof": "Literal and folded hit counts are 1; decision digest reproduces.",
+    "resolutionProofIds": [],
+    "recordedMechanical": {
+     "fileSha256LFMatchesRepinMap": true,
+     "oldidAtLineCol": true,
+     "spanCountsAgreeWithRepinMap": true,
+     "matchedTextOnLine": true,
+     "lineEqualsIndependentUniqueHit": true
+    },
+    "recheckedHere": "See README evidence receipt: B1 counts.mjs re-run in both modes (exit 0, spanChecks 111, proofChecks 10) and this packet's counts.mjs scratch mode re-checked each case's matched line against the stored wikitext."
+   },
+   "claimSupported": "PARTIALLY_SUPPORTED",
+   "claimSupportedBasis": "Locator and sentence supported; the 'needs only' scope is open because of 卷三 L386.",
+   "remainingAmbiguity": "Bare reference on the citing line; no span on the line. The 23-character span is inherited from the Sprint 9C decision and reproduces its sourceDigest; the line itself already names \"WS1:40\". Locator unique (literal and folded 1). Open only: \"needs only\" scope against 卷三 L386 (SA-24).",
+   "evidenceFor": [
+    "Inherited full sentence equals the whole of 卷一 L40 literally; unique even after folding.",
+    "Span line lies under the level-3 heading at 卷一 L10 (太微賦; next level-3 heading L62).",
+    "The line's own 'WS1:40' agrees with the proposed locator."
+   ],
+   "evidenceAgainst": [
+    "A clause of the sentence has a folded parallel at 卷三 L386 that adds Bính/Đinh birth-year stems and a night-birth note, relevant to 'needs only'."
+   ],
+   "b1OpenHumanQuestion": "Same as supplementalWarnings[0]: is 卷三 L386 a further definition? (semantic)",
+   "b1RecommendedNextAction": "Record 卷一 7913704 L40 in an addendum; route the scope question with R850734-014/-030. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record.",
+   "reviewerQuestion": {
+    "question": "Does the inherited decision span at 卷一 7913704 L40 (which the line itself calls WS1:40) identify what this sprint9Lead cites, and may it be recorded before SA-24 is answered?",
+    "answerOptions": [
+     {
+      "id": "A",
+      "label": "CONFIRM_RECORD_NOW",
+      "text": "Locator confirmed; an addendum may record it now with a context note pointing to SA-24 (scope left to SA-24)."
+     },
+     {
+      "id": "B",
+      "label": "CONFIRM_HOLD_FOR_SA",
+      "text": "Locator confirmed, but it is not to be recorded until SA-24 is answered, because the record's claim scope depends on the other in-book lines."
+     },
+     {
+      "id": "C",
+      "label": "REJECT_OR_AMEND",
+      "text": "Locator wrong or incomplete; the reviewer names the line(s) the citation relies on."
+     },
+     {
+      "id": "D",
+      "label": "CANNOT_DETERMINE",
+      "text": "Reviewer cannot determine from the available evidence; the entry stays open."
+     }
+    ],
+    "routedElsewhere": "Claim-scope question is decided in SA-24, not here."
+   },
+   "consequences": [
+    {
+     "option": "A",
+     "laterAction": "A later addendum (form set by OD-1) records the proposed 卷一 7913704 line(s) for this occurrence with a pointer to SA-24. The frozen record is not edited unless OD-1 selects overrides.",
+     "notDone": "No change to the record's scope wording; SA-24 decides that separately.",
+     "appliedNow": false
+    },
+    {
+     "option": "B",
+     "laterAction": "The occurrence stays CONTEXT_REVIEW_REQUIRED; the addendum entry is drafted only after SA-24 is answered, and its wording follows the SA-24 outcome.",
+     "notDone": "No locator recorded yet.",
+     "appliedNow": false
+    },
+    {
+     "option": "C",
+     "laterAction": "The reviewer-named line(s) are re-verified mechanically (hash, hit count, boundary) before any addendum entry; the B1 proposal is superseded for this occurrence.",
+     "notDone": "No automatic switch to a competing line.",
+     "appliedNow": false
+    },
+    {
+     "option": "D",
+     "laterAction": "Entry remains HUMAN_REVIEW_PENDING; no addendum entry for this occurrence.",
+     "notDone": "Nothing recorded.",
+     "appliedNow": false
+    }
+   ],
+   "links": {
+    "semanticAdjudication": [
+     {
+      "id": "SA-24",
+      "where": "docs/knowledge/research/citation-readiness-v1/semantic-adjudication/DECISION_TABLES.md:409-424"
+     }
+    ],
+    "ownerDecisions": [
+     {
+      "id": "OD-1",
+      "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
+      "state": "OWNER_DECISION_PENDING",
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
+     }
+    ],
+    "other": [],
+    "sources": [
+     "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json entries[occurrenceId=R850734-035]",
+     "docs/knowledge/research/source-reproducibility-v3/repin-850734/REPIN_MAP.json entries[occurrenceId=R850734-035]",
+     "docs/knowledge/research/citation-readiness-v1/CITATION_READINESS_MATRIX.json"
+    ]
+   },
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING"
+   ],
+   "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
+   "selectedOutcome": null,
+   "releaseAuthorized": "NO"
+  },
+  {
+   "id": "R850734-052",
+   "group": "G5-wenqu",
+   "ambiguityType": "NO_UNIQUE_LINE",
+   "decideTogetherWith": [],
+   "originalCitation": {
+    "stableKey": "docs/knowledge/research/sprint-9c-search-exhaustion.json:19:40",
+    "file": "docs/knowledge/research/sprint-9c-search-exhaustion.json",
+    "line": 19,
+    "column": 40,
+    "jsonPath": "$.rows[1].observation",
+    "recordKind": "STRUCTURED_RESEARCH_JSON",
+    "isCanonicalRecordB3S9": false,
+    "recordId": "sprint-9c-search-exhaustion $.rows[1].observation (presence claim for the 2-character star name)",
+    "citationString": "Wikisource oldid 850734",
+    "isBareReference": true,
+    "citedPage": "紫微斗數全書/全覽",
+    "citedOldid": 850734,
+    "oldidPinsText": false,
+    "repinMapSupports": "Claim that the whole book contains 文曲 (presence claim, not a bound sentence).",
+    "spanSource": "same string"
+   },
+   "proposedLocator": null,
+   "proposedLocatorNote": "REPIN_MAP newLocator is null (REPIN_AMBIGUOUS). B1 recommends the three chapter revisions without a line.",
+   "competingLocators": [
+    {
+     "locator": "64 lines: 卷一 7913704 (27), 卷二 1963110 (29), 卷三 2268626 (8)",
+     "kind": "ALL_CANDIDATES",
+     "note": "REPIN_MAP spans[0].candidates; P5-wenqu-all."
+    },
+    {
+     "locator": "卷一 L102, L306, L352, L365; 卷二 L187",
+     "kind": "NARROWED_CANDIDATES",
+     "note": "P4: lines with both star names (folded). P4b (54 lines) and P4c (10 lines) are widened, over-inclusive searches."
+    }
+   ],
+   "contextLinesNotLocators": [],
+   "sourceRevision": {
+    "oldPin": {
+     "page": "紫微斗數全書/全覽",
+     "oldid": 850734,
+     "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+     "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb",
+     "finding": "Transclusion list only; pins no text (v2 TRANSCLUSION_850734.json)."
+    },
+    "contentRevisions": [
+     {
+      "revid": 7913704,
+      "page": "紫微斗數全書/卷一",
+      "timestamp": "2026-08-07T05:47:26Z",
+      "sizeBytes": 67698,
+      "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+      "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"
+     },
+     {
+      "revid": 1963110,
+      "page": "紫微斗數全書/卷二",
+      "timestamp": "2020-09-04T14:06:27Z",
+      "sizeBytes": 106736,
+      "mediawikiSha1": "0e567caa9f0f1235b9b06a172d9b8b23a8b5b400",
+      "wikitextSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72"
+     },
+     {
+      "revid": 2268626,
+      "page": "紫微斗數全書/卷三",
+      "timestamp": "2023-03-15T10:18:42Z",
+      "sizeBytes": 36720,
+      "mediawikiSha1": "c66d7a54e31beb557e106c27f4a3d5d93cd7371f",
+      "wikitextSha256": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b"
+     }
+    ],
+    "renderedZhHant850734": {
+     "sha256": "0f7bed43db5c8f16eebd306ae88be05b9762c213a3c5a492bca77799c1d66d1c",
+     "note": "Context only; not a pin (depends on current chapter revisions and conversion tables)."
+    },
+    "evidence": [
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json",
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/TRANSCLUSION_850734.json"
+    ]
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "textSha256": "b1a3b3c2e803ce7a5d3e0b064c42163f202dc4ab624e393c4ecd687ba153345a",
+     "length": 2,
+     "repinMapClass": "REPIN_AMBIGUOUS",
+     "literalLineHits": 64,
+     "foldedLineHits": 64,
+     "renderedZhHantCount": 65,
+     "matchedLine": null,
+     "matchedSha256": null,
+     "scriptPairs": [],
+     "boundary": null,
+     "section": null
+    }
+   ],
+   "textualMatch": {
+    "recordedRepinMapClass": "REPIN_AMBIGUOUS",
+    "recordedLocatorFinding": null,
+    "recordedTriageLabel": "MULTIPLE_POSSIBLE_LOCATORS",
+    "recordedConfidence": "HIGH",
+    "confidenceBasis": "Presence of the term is certain; a single locator is not.",
+    "uniquelyDetermined": false,
+    "resolutionProof": null,
+    "resolutionProofIds": [
+     {
+      "id": "P4-wenqu-jumen",
+      "where": "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json resolutionProofs[id=P4-wenqu-jumen]"
+     },
+     {
+      "id": "P4b-qu-ju-widened",
+      "where": "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json resolutionProofs[id=P4b-qu-ju-widened]"
+     },
+     {
+      "id": "P4c-qu-an-widened",
+      "where": "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json resolutionProofs[id=P4c-qu-an-widened]"
+     },
+     {
+      "id": "P5-wenqu-all",
+      "where": "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json resolutionProofs[id=P5-wenqu-all]"
+     }
+    ],
+    "recordedMechanical": {
+     "fileSha256LFMatchesRepinMap": true,
+     "oldidAtLineCol": true,
+     "spanCountsAgreeWithRepinMap": true,
+     "matchedTextOnLine": true,
+     "lineEqualsIndependentUniqueHit": true
+    },
+    "recheckedHere": "See README evidence receipt: B1 counts.mjs re-run in both modes (exit 0, spanChecks 111, proofChecks 10) and this packet's counts.mjs scratch mode re-checked each case's matched line against the stored wikitext."
+   },
+   "claimSupported": "PARTIALLY_SUPPORTED",
+   "claimSupportedBasis": "Presence supported; the negative statement about 'that occurrence' is not checkable without knowing which line was read.",
+   "remainingAmbiguity": "Bare reference: the presence claim holds, but \"that occurrence\" (singular) cannot be identified among 64 lines; no record of which line was read. Whether any P4/P4b/P4c line states the formation is semantic and is not in SA-01-24.",
+   "evidenceFor": [
+    "文曲 occurs on 64 lines (64 occurrences) across 卷一 (27), 卷二 (29) and 卷三 (8): the presence claim holds for the three chapters that 850734 transcludes."
+   ],
+   "evidenceAgainst": [
+    "'That occurrence' (singular) cannot be identified among 64 lines.",
+    "5 lines contain 文曲 together with 巨門 (folded; proof P4): 卷一 L102, L306, L352, L365; 卷二 L187. P4 misses abbreviations (昌曲 for 文曲; 巨 or 暗 for 巨門, e.g. 卷二 L1522). Widened, over-inclusive searches (曲 also matches 武曲 etc.): 曲 with 巨 on 54 lines (P4b), 曲 with 暗 on 10 lines (P4c); the precise set needs semantic reading. Whether any states the Khúc Ám formation is a semantic question.",
+    "Render count is 65; the extra occurrence in the HTML was not traced (render is not a pin)."
+   ],
+   "b1OpenHumanQuestion": "Which line was examined, and does any P4 line, or any widened P4b/P4c candidate, state the formation?",
+   "b1RecommendedNextAction": "Re-cite the presence claim as the three chapter revisions (卷一 7913704, 卷二 1963110, 卷三 2268626) without a line; send the P4 lines and the widened P4b/P4c candidates to semantic adjudication. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record.",
+   "reviewerQuestion": {
+    "question": "How should this presence claim be re-cited: by the three chapter revisions without a line, or by a specific line the reviewer can show was the one examined?",
+    "answerOptions": [
+     {
+      "id": "A",
+      "label": "CHAPTERS_NO_LINE",
+      "text": "Re-cite as 卷一 7913704, 卷二 1963110, 卷三 2268626 without a line (B1 recommendation)."
+     },
+     {
+      "id": "B",
+      "label": "SPECIFIC_LINE",
+      "text": "Re-cite to a specific line; the reviewer names it and the evidence that it was the line examined."
+     },
+     {
+      "id": "C",
+      "label": "CANNOT_DETERMINE",
+      "text": "Leave the entry MULTIPLE_POSSIBLE_LOCATORS."
+     }
+    ],
+    "routedElsewhere": null
+   },
+   "consequences": [
+    {
+     "option": "A",
+     "laterAction": "Addendum (form per OD-1) records the three chapter revisions with their sha1/sha256 as the presence locator; \"that occurrence\" stays unidentified.",
+     "notDone": "No line-level locator; no finding on whether the formation is stated.",
+     "appliedNow": false
+    },
+    {
+     "option": "B",
+     "laterAction": "The named line is re-verified mechanically, then recorded; the negative statement about \"that occurrence\" becomes checkable.",
+     "notDone": "No semantic finding is recorded by the re-pin itself.",
+     "appliedNow": false
+    },
+    {
+     "option": "C",
+     "laterAction": "No addendum entry; stays HUMAN_REVIEW_PENDING.",
+     "notDone": "Nothing recorded.",
+     "appliedNow": false
+    }
+   ],
+   "links": {
+    "semanticAdjudication": [],
+    "ownerDecisions": [
+     {
+      "id": "OD-1",
+      "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
+      "state": "OWNER_DECISION_PENDING",
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
+     }
+    ],
+    "other": [],
+    "sources": [
+     "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json entries[occurrenceId=R850734-052]",
+     "docs/knowledge/research/source-reproducibility-v3/repin-850734/REPIN_MAP.json entries[occurrenceId=R850734-052]",
+     "docs/knowledge/research/citation-readiness-v1/CITATION_READINESS_MATRIX.json"
+    ]
+   },
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING"
+   ],
+   "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
+   "selectedOutcome": null,
+   "releaseAuthorized": "NO"
+  },
+  {
+   "id": "R850734-054",
+   "group": "G6-de-ngo-hung-do",
+   "ambiguityType": "WITNESS_LAYER",
+   "decideTogetherWith": [],
+   "originalCitation": {
+    "stableKey": "docs/knowledge/research/sprint-9c-url-verification.json:406:69",
+    "file": "docs/knowledge/research/sprint-9c-url-verification.json",
+    "line": 406,
+    "column": 69,
+    "jsonPath": "$.candidates[23].identityNote",
+    "recordKind": "STRUCTURED_RESEARCH_JSON",
+    "isCanonicalRecordB3S9": false,
+    "recordId": "sprint-9c-url-verification $.candidates[23].identityNote (Đế Ngộ Hung Đồ)",
+    "citationString": "oldid 850734",
+    "isBareReference": true,
+    "citedPage": "紫微斗數全書/全覽",
+    "citedOldid": 850734,
+    "oldidPinsText": false,
+    "repinMapSupports": "Đế Ngộ Hung Đồ identityNote; also asserts the transcription does NOT use [CJK term omitted; see REPIN_MAP].",
+    "spanSource": "same string (identityNote)"
+   },
+   "proposedLocator": [
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "line": 45
+    }
+   ],
+   "proposedLocatorNote": "REPIN_MAP newLocator, one entry per span, as carried in REPIN_ADJUDICATION.proposedLocator.",
+   "competingLocators": [
+    {
+     "locator": "zh-hant render of ?oldid=850734 (sha256 0f7bed43…, retrieved 2026-10-19; not a pin)",
+     "kind": "OTHER_WITNESS_LAYER",
+     "note": "The render shows the 兇 form; the stored wikitext 卷一 7913704 L45 has 凶. Differing character only: 兇/凶."
+    }
+   ],
+   "contextLinesNotLocators": [],
+   "sourceRevision": {
+    "oldPin": {
+     "page": "紫微斗數全書/全覽",
+     "oldid": 850734,
+     "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+     "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb",
+     "finding": "Transclusion list only; pins no text (v2 TRANSCLUSION_850734.json)."
+    },
+    "contentRevisions": [
+     {
+      "revid": 7913704,
+      "page": "紫微斗數全書/卷一",
+      "timestamp": "2026-08-07T05:47:26Z",
+      "sizeBytes": 67698,
+      "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+      "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"
+     }
+    ],
+    "renderedZhHant850734": {
+     "sha256": "0f7bed43db5c8f16eebd306ae88be05b9762c213a3c5a492bca77799c1d66d1c",
+     "note": "Context only; not a pin (depends on current chapter revisions and conversion tables)."
+    },
+    "evidence": [
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json",
+     "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/TRANSCLUSION_850734.json"
+    ]
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "textSha256": "cf98fc6fc223469a2f2c956350cc7376b0b4f78ce7ab6671c04a990f2f9304ce",
+     "length": 4,
+     "repinMapClass": "REPIN_SCRIPT_VARIANT",
+     "literalLineHits": 0,
+     "foldedLineHits": 1,
+     "renderedZhHantCount": 1,
+     "matchedLine": "卷一 7913704 L45",
+     "matchedSha256": "67d64ef427ebd5990ad3f61efbac0a1ea584c18202a09f39a3c0f2fa0392befb",
+     "scriptPairs": [
+      "兇/凶"
+     ],
+     "boundary": "PUNCTUATION/MID_CLAUSE",
+     "section": "太微賦"
+    }
+   ],
+   "textualMatch": {
+    "recordedRepinMapClass": "REPIN_SCRIPT_VARIANT",
+    "recordedLocatorFinding": "LOCATOR_VARIANT_REPRODUCIBLE",
+    "recordedTriageLabel": "HUMAN_DECISION_REQUIRED",
+    "recordedConfidence": "HIGH",
+    "confidenceBasis": "Unique folded match; the conflict is about which witness layer (stored vs rendered) the note means, not about location.",
+    "uniquelyDetermined": true,
+    "resolutionProof": "Folded hit count 1; render shows the cited form, stored wikitext the other.",
+    "resolutionProofIds": [],
+    "recordedMechanical": {
+     "fileSha256LFMatchesRepinMap": true,
+     "oldidAtLineCol": true,
+     "spanCountsAgreeWithRepinMap": true,
+     "matchedTextOnLine": true,
+     "lineEqualsIndependentUniqueHit": true
+    },
+    "recheckedHere": "See README evidence receipt: B1 counts.mjs re-run in both modes (exit 0, spanChecks 111, proofChecks 10) and this packet's counts.mjs scratch mode re-checked each case's matched line against the stored wikitext."
+   },
+   "claimSupported": "PARTIALLY_SUPPORTED",
+   "claimSupportedBasis": "True of the zh-hant render; false of the stored wikitext of 卷一 7913704.",
+   "remainingAmbiguity": "Location certain (unique folded hit at 卷一 L45). The note's negative half is true of the render and false of the stored revision. The 4-character phrase ends mid-clause. Which layer identity notes describe is unresolved; linked to HQ-B-02/OD-3 (v3) and TC-02/HQ-B2-02 (citation-readiness-v1 textual conflicts).",
+   "evidenceFor": [
+    "The zh-hant render of 850734 shows the 兇 form once and the 凶 form zero times (in that phrase).",
+    "卷一 L45 is the unique folded match; Span line lies under the level-3 heading at 卷一 L10 (太微賦; next level-3 heading L62)."
+   ],
+   "evidenceAgainst": [
+    "The stored wikitext 卷一 7913704 L45 reads the 凶 form: the negative half of the note is false for the stored revision.",
+    "Span boundary: the 4-character phrase ends mid-clause (next character continues the clause)."
+   ],
+   "b1OpenHumanQuestion": "Which layer should identity notes describe: the stored wikitext (凶) or the zh-hant render (兇)? Any correction of the note is an owner decision.",
+   "b1RecommendedNextAction": "Owner/reviewer decides the witness-layer convention; an addendum can record both facts. Do not rewrite the note. OD-1 (v3 HUMAN_VERIFICATION_QUEUE): owner decides whether the re-pin map is applied to frozen records or kept as an addendum. Nothing here rewrites a frozen record.",
+   "reviewerQuestion": {
+    "question": "Which witness layer should this identity note and any re-pin of it describe: the stored wikitext of 卷一 7913704 (凶), the zh-hant render of 850734 (兇), or both recorded side by side?",
+    "answerOptions": [
+     {
+      "id": "A",
+      "label": "STORED_WIKITEXT",
+      "text": "Stored wikitext: locator 卷一 7913704 L45, with the note's negative half recorded as not true of the stored revision."
+     },
+     {
+      "id": "B",
+      "label": "ZH_HANT_RENDER",
+      "text": "Render: the note is read as describing the zh-hant render; L45 recorded as the script-variant source line, with \"render is not a pin\"."
+     },
+     {
+      "id": "C",
+      "label": "BOTH_LAYERS",
+      "text": "Record both facts (stored 凶, render 兇) without choosing."
+     },
+     {
+      "id": "D",
+      "label": "CANNOT_DETERMINE",
+      "text": "Leave HUMAN_DECISION_REQUIRED."
+     }
+    ],
+    "routedElsewhere": null
+   },
+   "consequences": [
+    {
+     "option": "A",
+     "laterAction": "Addendum records L45 and states that the note's negative half does not hold for the stored revision. Any change to the 兇-form span or sourceDigest is out of scope and waits for HQ-B2-02 (test-gate hazard at backend/src/knowledge/sprint9cBaseline.js:50, per TC-02).",
+     "notDone": "No rewrite of the identityNote; no span text change.",
+     "appliedNow": false
+    },
+    {
+     "option": "B",
+     "laterAction": "Addendum records L45 as script-variant source line with the render caveat; the note is left as true of the render.",
+     "notDone": "No claim that the render is a stable pin.",
+     "appliedNow": false
+    },
+    {
+     "option": "C",
+     "laterAction": "Addendum records both layers; a later owner decision may set a project-wide convention.",
+     "notDone": "No convention set.",
+     "appliedNow": false
+    },
+    {
+     "option": "D",
+     "laterAction": "No addendum entry.",
+     "notDone": "Nothing recorded.",
+     "appliedNow": false
+    }
+   ],
+   "links": {
+    "semanticAdjudication": [],
+    "ownerDecisions": [
+     {
+      "id": "OD-1",
+      "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
+      "state": "OWNER_DECISION_PENDING",
+      "note": "Whether the 850734 re-pin map is applied to frozen records (overrides) or kept as an addendum only. Not decided here. Must be decided consistently with rights-policy RP-04 (general mechanism for how frozen files may change; human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16): an OD-1 choice of overrides presupposes an RP-04 option that permits them.",
+      "consistencyWith": [
+       {
+        "id": "RP-04",
+        "where": "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16"
+       }
+      ]
+     }
+    ],
+    "other": [
+     {
+      "id": "HQ-B-02",
+      "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:36"
+     },
+     {
+      "id": "OD-3",
+      "where": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:27"
+     },
+     {
+      "id": "TC-02",
+      "where": "docs/knowledge/research/citation-readiness-v1/textual-conflicts/CONFLICTS.md:57-59"
+     },
+     {
+      "id": "HQ-B2-02",
+      "where": "docs/knowledge/research/citation-readiness-v1/textual-conflicts/CONFLICTS.md:101"
+     }
+    ],
+    "sources": [
+     "docs/knowledge/research/citation-readiness-v1/repin-adjudication/REPIN_ADJUDICATION.json entries[occurrenceId=R850734-054]",
+     "docs/knowledge/research/source-reproducibility-v3/repin-850734/REPIN_MAP.json entries[occurrenceId=R850734-054]",
+     "docs/knowledge/research/citation-readiness-v1/CITATION_READINESS_MATRIX.json"
+    ]
+   },
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING"
+   ],
+   "statesNote": "HUMAN_REVIEW_PENDING: the reviewer question above. OWNER_DECISION_PENDING: OD-1 (apply re-pin to frozen records or addendum only).",
+   "decisionOwner": {
+    "reviewerQuestion": "DOMAIN_REVIEWER",
+    "od1": "OWNER (via linked OD-1 only)",
+    "note": "The locator/reading question is for a qualified domain reviewer; the project owner acts on this case only through OD-1 (and, for R850734-054, the linked owner items HQ-B-02/OD-3/HQ-B2-02)."
+   },
+   "selectedOutcome": null,
+   "releaseAuthorized": "NO"
+  }
+ ]
+}

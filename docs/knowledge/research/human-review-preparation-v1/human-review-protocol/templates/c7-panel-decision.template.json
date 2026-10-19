@@ -1,0 +1,119 @@
+{
+  "templateId": "TPL-C7",
+  "templateVersion": "1",
+  "recordType": "C7_PANEL_DECISION",
+  "layer": "L3_QUALIFIED_HUMAN_READING",
+  "recordId": "<to be filled by recorder (LEAD) at filing>",
+  "recordStatus": "BLANK_TEMPLATE",
+  "subject": {
+    "itemIds": [],
+    "candidateId": null,
+    "gate": null,
+    "workflowStatesBefore": []
+  },
+  "evidencePacket": {
+    "packetId": "<to be filled by LEAD>",
+    "distributionRecordId": "<to be filled by LEAD>",
+    "commitSha": "<to be filled by LEAD: full 40-character commit SHA chosen by the operator>",
+    "manifestSha256": "<to be filled by LEAD: sha256 of the LF packet manifest>",
+    "filesRead": []
+  },
+  "author": {
+    "role": "<to be filled by PANEL_CHAIR>",
+    "reviewerIdentifier": "<to be filled by PANEL_CHAIR>",
+    "qualificationStatementRef": "<to be filled by PANEL_CHAIR>",
+    "coiDisclosureRef": "<to be filled by PANEL_CHAIR>",
+    "aiAssistanceDisclosure": "<to be filled by PANEL_CHAIR>"
+  },
+  "recordedAt": "<to be filled by author: YYYY-MM-DD>",
+  "signature": {
+    "method": "<to be filled by author: e.g. signed Git commit, signed PDF, owner-held register entry>",
+    "value": "<to be filled by author>"
+  },
+  "supersedes": null,
+  "doesNotAuthorize": {
+    "runtimeUse": false,
+    "publicRelease": false,
+    "engineeringBinding": false,
+    "sourceReviewGateMet": false,
+    "note": "Fixed. No record made with this template grants runtime use, release, engineering binding or a MET gate."
+  },
+  "body": {
+    "criterion": "c7 Profile compatibility",
+    "scope": {
+      "sourceId": "<to be filled by PANEL>",
+      "editionId": "<to be filled by PANEL>",
+      "profileId": "<to be filled by PANEL>",
+      "subject": "<to be filled by PANEL>",
+      "wordingRef": {
+        "locator": "<to be filled by PANEL>",
+        "sha256LF": "<to be filled by PANEL>",
+        "lengthChars": null
+      },
+      "scopedOut": []
+    },
+    "prerequisites": {
+      "ownerDecisionRecordIds": [],
+      "readingRecordIds": [],
+      "missingPrerequisites": []
+    },
+    "operandAcceptance": [
+      {
+        "operandId": "<to be filled by PANEL>",
+        "statement": "<to be filled by PANEL>",
+        "decision": null,
+        "basisRefs": [],
+        "dissentRefs": []
+      }
+    ],
+    "acceptedConditions": [],
+    "acceptedExclusions": [],
+    "optional": {
+      "relationToRuntimeProfile": "<to be filled by PANEL: how the scope relates to the current runtime table/profile (e.g. tuHoaMap.json row); informational, binds nothing>",
+      "witnessBasis": [
+        {
+          "witnessId": "<to be filled by PANEL>",
+          "locator": "<to be filled by PANEL>",
+          "role": "<to be filled by PANEL: decisive / supporting / rival>"
+        }
+      ],
+      "rivalReadings": [
+        {
+          "readingId": "<to be filled by PANEL>",
+          "witnessRef": "<to be filled by PANEL>",
+          "panelTreatment": "<to be filled by PANEL: excluded from scope / recorded as rival / unresolved>"
+        }
+      ],
+      "c10Bounding": [
+        {
+          "ambiguityId": "<to be filled by PANEL>",
+          "boundedBy": "<to be filled by PANEL: operand decision, scopedOut entry or open item>",
+          "remainsOpen": null
+        }
+      ]
+    },
+    "panel": {
+      "panelConstitutionRecordId": "<to be filled by PANEL_CHAIR: TPL-PANEL record>",
+      "quorumRule": "<to be filled by PANEL_CHAIR: copied from TPL-PANEL>",
+      "quorumMet": null,
+      "sessionDate": "<to be filled by PANEL_CHAIR: YYYY-MM-DD>",
+      "members": [
+        {
+          "reviewerIdentifier": "<to be filled by PANEL_CHAIR>",
+          "panelRole": "<to be filled by PANEL_CHAIR>",
+          "coiDisclosureRef": "<to be filled by member>",
+          "vote": null,
+          "ownStatementRef": "<to be filled by member>",
+          "signature": {
+            "method": "<to be filled by member>",
+            "value": "<to be filled by member>"
+          }
+        }
+      ]
+    },
+    "outcome": null,
+    "outcomeRationale": "<to be filled by PANEL_CHAIR>",
+    "disagreementRecordIds": [],
+    "followUps": []
+  }
+}

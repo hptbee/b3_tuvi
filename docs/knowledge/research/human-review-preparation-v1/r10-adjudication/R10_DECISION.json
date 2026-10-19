@@ -1,0 +1,292 @@
+{
+  "packet": "human-review-preparation-v1",
+  "worker": "R2 (R10 semantic adjudication)",
+  "file": "r10-adjudication/R10_DECISION.json",
+  "contract": "docs/knowledge/research/human-review-preparation-v1/CONTRACT.md",
+  "baseline": "origin/main ea64765 (PR #103 merged); branch claude/human-review-preparation-v1; no git command run by this worker",
+  "boundary": [
+    "Preparation only. R10 is not resolved here and no default is chosen. No decision-table row is selected.",
+    "No T1, V1 or H1 passage is reproduced. No Qing text is reproduced; W2 and QA lines are cited by locator, sha256 and length only. Chinese appears only as star names, branch names and single grade terms.",
+    "Legacy store text is cited by file line and audit statementId, not quoted.",
+    "No canonical record, audit, claim, disposition, frozen packet or runtime file is edited. No served text changes under any row.",
+    "Never claimed: SOURCE_VERIFIED, HUMAN_VERIFIED, EXPERT_APPROVED, RELEASE_AUTHORIZED."
+  ],
+  "locatorKey": {
+    "relativePaths": "Paths without a leading backend/ are relative to docs/knowledge/research/.",
+    "W2": "juan2-palace/foundational-single-star-packet/derived-juan2.txt (iztro 卷二 pin 2f00e2ab; Qing family)",
+    "QA:duong": "knowledge-first-batch-10/qa-duong-excerpt.txt (諸星問答論, same iztro pin)",
+    "QA:am": "knowledge-first-batch-10/qa-am-excerpt.txt (諸星問答論, same iztro pin)",
+    "AUDIT": "knowledge-wave-3-1/source-review/LEGACY_MEANING_AUDIT.json (Track C)",
+    "A-MATRIX": "knowledge-wave-3-1/major-stars/MAJOR_STAR_COMPARISON_MATRIX.json (Track A)",
+    "STORE": "backend/src/data/meanings/legacy-stars.v1.json (read only; sha256 of LF content 2cdcd9f61d4bcfa9b3ac53bd817fa37f7e5a50796f181409a38c3f2798a651be, equal to the value recorded at source-reproducibility-v2/conflict-reassessment/CONFLICT_REASSESSMENT.json:27)",
+    "SA": "citation-readiness-v1/semantic-adjudication/ADJUDICATION_QUESTIONS.json and DECISION_TABLES.md"
+  },
+  "primaryLocators": [
+    { "id": "W2:74", "path": "juan2-palace/foundational-single-star-packet/derived-juan2.txt", "line": 74, "sha256": "42ffc3cde88b95518bc4efc9733a0eb242b2c4d05a9701ca0d4fddf989164249", "codePoints": 15, "role": "Locator cited by AUDIT for TA-07; does not state the attribute (source-reproducibility-v1/R10_REEXAMINATION.json:29-34)." },
+    { "id": "W2:164", "path": "juan2-palace/foundational-single-star-packet/derived-juan2.txt", "line": 164, "sha256": "0f273aed82bde6120ea5f705d4471857df0807f63858e595deb8d3694a06fbb5", "codePoints": 271, "role": "太陽 passage: 入廟 description containing the trait cited for TD-08, a day/night parenthetical, and the 陷 branch omitted by STORE:68." },
+    { "id": "W2:254", "path": "juan2-palace/foundational-single-star-packet/derived-juan2.txt", "line": 254, "sha256": "4a6fbee658c7a2f3b5333a99ce9793719c33a95d51219de9224eb19fd28a9790", "codePoints": 193, "role": "太陰 passage: trait cited for TA-08 (unconditioned in its clause) and, in the same line, the 陷 branch omitted by STORE:91." },
+    { "id": "W2:256", "path": "juan2-palace/foundational-single-star-packet/derived-juan2.txt", "line": 256, "sha256": "70df92bce8b44f03ba5460662f5f8894d8ff95bbf93f95b56125c8ade825c52b", "codePoints": 18, "role": "太陰 陷 branch (卯辰巳), cited at CONFLICT_REASSESSMENT.json:81." },
+    { "id": "W2:257", "path": "juan2-palace/foundational-single-star-packet/derived-juan2.txt", "line": 257, "sha256": "839857663ad0cc2924910dfbb7dff4d8bb0475d78264ad7447184106b3696bb4", "codePoints": 19, "role": "太陰 branch line cited with W2:256 at CONFLICT_REASSESSMENT.json:81." },
+    { "id": "W2:265", "path": "juan2-palace/foundational-single-star-packet/derived-juan2.txt", "line": 265, "sha256": "a2ed3f6fe0f71558e9da8f437d3ff6f4aee633faacd3c99ba7679b14de1369bb", "codePoints": 32, "role": "Short name 月 for 太陰; implying (not stating) locator for TA-07 (SA-03)." },
+    { "id": "QA:duong:5", "path": "knowledge-first-batch-10/qa-duong-excerpt.txt", "line": 5, "sha256": "d0a192ae2b91ac22f6089df81ad13fa2e546037c41c3d639893da671d10ab6d8", "codePoints": 151, "role": "Unconditioned statement cited for TD-09." },
+    { "id": "QA:duong:7", "path": "knowledge-first-batch-10/qa-duong-excerpt.txt", "line": 7, "sha256": "bb6bb2ccccb1f333ad3a4f9ccec00e9bee6f315069ecafbbf0f73ea788014348", "codePoints": 30, "role": "Verse cited for TD-08; its only condition is the 身命 seat." },
+    { "id": "QA:duong:13", "path": "knowledge-first-batch-10/qa-duong-excerpt.txt", "line": 13, "sha256": "b97371ab7e342d410be1fc1cf8e280ac8458f2b353704074c2d5f66811ab4624", "codePoints": 27, "role": "Brightness-conditioned temperament statement (未申)." },
+    { "id": "QA:duong:14", "path": "knowledge-first-batch-10/qa-duong-excerpt.txt", "line": 14, "sha256": "a3d0639b679037cb3d6e18468002c940df77dec61fe3fc36b73f2cd7c26771a1", "codePoints": 35, "role": "Brightness-conditioned statement (戌亥子)." },
+    { "id": "QA:duong:15", "path": "knowledge-first-batch-10/qa-duong-excerpt.txt", "line": 15, "sha256": "5f078b361140ce372fe0932c0742b2c72a757135c188bd36ea2fb126836321ac", "codePoints": 32, "role": "Continuation of the 戌亥子 conditioned statements." },
+    { "id": "QA:am:3", "path": "knowledge-first-batch-10/qa-am-excerpt.txt", "line": 3, "sha256": "c400e692456816eb172806deb91374191c05824572ce9d6d4ed8786f7f57d4ad", "codePoints": 242, "role": "Unconditioned temperament statement cited for TA-08; implies (does not state) the moon identity for TA-07." }
+  ],
+  "item": {
+    "id": "R10",
+    "topic": "Unit of judgement for legacy star-meaning support: whole palace entry vs individual attribute",
+    "originatedIn": "knowledge-wave-3-1/integration/VALIDATION.md:48 (added as R10, DISAGREEMENT, OPEN) and CROSS_DOMAIN_RECONCILIATION.md:16",
+    "originNote": "No R10 record exists in knowledge-wave-2/ or knowledge-wave-3/. The R10 tokens found there by search are unrelated IDs (FKA-FOR-10, MINOR-10). W1 region IDs (W1-R10) and quotation-classification rules R10a/R10b are also unrelated.",
+    "currentRecord": "SA-01 (citation-readiness-v1/semantic-adjudication/ADJUDICATION_QUESTIONS.json:113-226; DECISION_TABLES.md:32-46)",
+    "mergedIds": ["R10", "HWF-01", "HWSR-08", "HW31-C-06 (unit part only)"],
+    "status": "OPEN",
+    "textsInDispute": false,
+    "whatIsInDispute": "Only the unit of judgement. Every record from wave 3.1 onward agrees on the texts (ADJUDICATION_QUESTIONS.json:132; R10_REEXAMINATION.json:43; CONFLICT_REASSESSMENT.json:29)."
+  },
+  "states": {
+    "workflowStates": ["HUMAN_REVIEW_PENDING", "OWNER_DECISION_PENDING"],
+    "HUMAN_REVIEW_PENDING": "A qualified domain reviewer must judge whether an adverse brightness branch in the same source passage belongs to the meaning of a legacy entry. Sub-question SA-02 (HWF-03) is a classical-Chinese reading of W2:164.",
+    "OWNER_DECISION_PENDING": "Included because the record classes the question as a classification-standard (policy) decision, not a fact the sources settle: SA-01 kind STANDARD_OWNER, status OWNER_DECISION_NEEDED (ADJUDICATION_QUESTIONS.json:130-131); HWF-01 kind STANDARD_OWNER, defined as 'a classification-rule decision by the standard owner' (source-reproducibility-v2/conflict-reassessment/HUMAN_ADJUDICATION_QUESTIONS.json:6, :16); HWSR-08 STANDARD_OWNER (source-reproducibility-v1/HUMAN_VERIFICATION_REQUESTS.json:69-73); HW31-C-06 reviewer 'standard owner' (knowledge-wave-3-1/source-review/HUMAN_REVIEW_REQUESTS.md:12); 'a classification rule ..., not a fact the sources can decide' (R10_REEXAMINATION.json:43); 'Whether R10 is closed ... the outcome is the owner's' (HUMAN_ADJUDICATION_QUESTIONS.json:194).",
+    "roleConflictInRecord": "citation-readiness-v1/HUMAN_DECISION_PACKET.md:15 names the 'Domain lead' as decider; the records above name the standard owner. This packet does not reconcile the two; it asks the domain reviewer for the ruling and leaves adoption as a standard to the owner.",
+    "otherStates": { "ENGINEERING_READY": "NO", "RELEASE_AUTHORIZED": "NO", "executable": "NO", "formulaReachability": "NOT_A_FORMULA" },
+    "humanAnswer": "none recorded"
+  },
+  "recordHistory": [
+    { "packet": "knowledge-wave-3-1 source-review (Track C)", "locator": "knowledge-wave-3-1/source-review/README.md:72; SELF_CRITIQUE.md:26; LEGACY_MEANING_AUDIT.json:1898-1951, :2534-2586", "finding": "C keeps TD-08, TD-09, TA-07, TA-08 SOURCE_SUPPORTED per attribute under R3; omitted adverse branches recorded on TD-09b and TA-09; disagreement with A kept on purpose." },
+    { "packet": "knowledge-wave-3-1 major-stars (Track A)", "locator": "A-MATRIX:41/:233 (menh:thai_duong), :268/:423 (menh:thai_am); MAJOR_STAR_COMPARISON_MATRIX.md:21-22, :88, :127", "finding": "A classes STORE:68 and STORE:91 LEGACY_FLATTENS_CONDITIONS." },
+    { "packet": "knowledge-wave-3-1 integration", "locator": "CROSS_DOMAIN_RECONCILIATION.md:16, :18; FINAL_ASSESSMENT.md:82; VALIDATION.md:48", "finding": "R10 recorded as the single cross-track DISAGREEMENT, OPEN (HW31-C-06)." },
+    { "packet": "source-reproducibility-v1", "locator": "R10_REEXAMINATION.json:1-45; README.md:67-74; SELF_CRITIQUE.md:26, :36; HUMAN_VERIFICATION_REQUESTS.json:69-73", "finding": "Outcome OPEN. Both positions confirmed at their own unit. TA-07 locator W2:74 does not support the attribute. New observation QA:duong:13-15. Proposal P (two labels) for ratification. HWSR-08 raised." },
+    { "packet": "source-reproducibility-v2", "locator": "conflict-reassessment/CONFLICT_REASSESSMENT.json:20-111 (CR-01); HUMAN_ADJUDICATION_QUESTIONS.json:13-65 (HWF-01..03); CROSS_SOURCE_CONFLICT_REGISTER.md:19, :26-28; FINAL_ASSESSMENT.md:60", "finding": "OPEN; ready for human adjudication; questions HWF-01, HWF-02, HWF-03; a third unit (clause scope inside one source sentence) identified as a sub-question." },
+    { "packet": "source-reproducibility-v3", "locator": "source-reproducibility-v3/CONTRACT.md:9", "finding": "Carries 'R10 open' unchanged; adds no R10 evidence." },
+    { "packet": "citation-readiness-v1", "locator": "semantic-adjudication/ADJUDICATION_QUESTIONS.json:113-301 (SA-01..03); DECISION_TABLES.md:7-9, :32-76; README.md:30, :60; HUMAN_DECISION_PACKET.md:15; FINAL_ASSESSMENT.md:107; CROSS_TRACK_RECONCILIATION.md:39", "finding": "Merged into SA-01 with sub-questions SA-02 (HWF-03) and SA-03 (HWF-02); four-outcome decision table; R10 stays OPEN; decision order item 3." }
+  ],
+  "positions": [
+    {
+      "id": "A",
+      "label": "Whole palace entry",
+      "class": "LEGACY_FLATTENS_CONDITIONS on the entry",
+      "heldBy": "Track A (knowledge-wave-3-1/major-stars)",
+      "unit": "One legacy palaceMeanings store string (one star x palace entry).",
+      "claim": "An entry that omits an adverse brightness (and, for 太陽, day/night) branch carried in the same source passage flattens its conditions, whatever the support of each attribute inside it.",
+      "statedAt": ["A-MATRIX:233, :423", "CROSS_DOMAIN_RECONCILIATION.md:16", "ADJUDICATION_QUESTIONS.json:133-148", "CONFLICT_REASSESSMENT.json:31-44"],
+      "evidenceFor": [
+        { "locator": "W2:164", "point": "陷 branch and day/night parenthetical sit in the same passage that supplies the TD-08 trait; STORE:68 omits every brightness branch (CONFLICT_REASSESSMENT.json:35; R10_REEXAMINATION.json:17-21)." },
+        { "locator": "W2:254", "point": "陷 branch in the same line as the TA-08 trait; STORE:91 omits it (CONFLICT_REASSESSMENT.json:36; R10_REEXAMINATION.json:39)." },
+        { "locator": "W2:256-257", "point": "Further 太陰 陷 branches omitted by STORE:91 (CONFLICT_REASSESSMENT.json:81)." },
+        { "locator": "QA:duong:13-15", "point": "The sources do condition some temperament statements on brightness, not only outcomes (CONFLICT_REASSESSMENT.json:37; R10_REEXAMINATION.json:26)." },
+        { "locator": "CONFLICT_REASSESSMENT.json:38", "point": "The entry as served is the unit a user sees; a user with the star at an adverse branch receives only the favourable reading (also ADJUDICATION_QUESTIONS.json:194)." }
+      ],
+      "evidenceAgainst": [
+        { "locator": "CONFLICT_REASSESSMENT.json:41", "point": "None of the four disputed attributes is itself stated under a 陷 condition in any in-repo source read." },
+        { "locator": "CONFLICT_REASSESSMENT.json:42", "point": "The omitted branches are outcome clauses, except QA:duong:13-15, which does not touch the disputed attributes." },
+        { "locator": "CONFLICT_REASSESSMENT.json:81", "point": "TA-07 is a symbolism label with no brightness condition of its own; A's complaint applies to the entry, not to that label." }
+      ]
+    },
+    {
+      "id": "C",
+      "label": "Individual attribute",
+      "class": "SOURCE_SUPPORTED per attribute under rule R3",
+      "heldBy": "Track C (knowledge-wave-3-1/source-review)",
+      "unit": "One audit statement (LEGACY_MEANING_AUDIT.json statementId): an attribute extracted from a store string.",
+      "claim": "If any retained layer of the same pin states the attribute without a condition, the attribute is SOURCE_SUPPORTED; conditions in other layers are noted (R3, AUDIT:12).",
+      "statedAt": ["AUDIT:12 (R3)", "AUDIT:1898-1951, :2534-2586 (notes)", "knowledge-wave-3-1/source-review/README.md:72", "ADJUDICATION_QUESTIONS.json:149-165", "CONFLICT_REASSESSMENT.json:45-60"],
+      "evidenceFor": [
+        { "locator": "QA:duong:7", "point": "TD-08: only condition is the 身命 seat (R10_REEXAMINATION.json:11-15)." },
+        { "locator": "QA:duong:5", "point": "TD-09: unconditioned (R10_REEXAMINATION.json:23-27)." },
+        { "locator": "W2:254; QA:am:3", "point": "TA-08: unconditioned in its clause (R10_REEXAMINATION.json:35-40)." },
+        { "locator": "AUDIT:12", "point": "Rule R3 as applied by C." }
+      ],
+      "evidenceAgainst": [
+        { "locator": "R10_REEXAMINATION.json:29-34; CONFLICT_REASSESSMENT.json:55", "point": "TA-07: the cited W2:74 does not state the attribute; no in-repo locator states it verbatim (sub-question SA-03 / HWF-02)." },
+        { "locator": "CONFLICT_REASSESSMENT.json:56", "point": "TD-08: if the trait at W2:164 is inside the 入廟 scope, only QA:duong:7 states it unconditioned (sub-question SA-02 / HWF-03)." },
+        { "locator": "CONFLICT_REASSESSMENT.json:57", "point": "TD-09: the Vietnamese-Chinese mapping is researcher inference; AUDIT records literalSubstring false (AUDIT:1925-1951)." },
+        { "locator": "CROSS_DOMAIN_RECONCILIATION.md:15; HUMAN_REVIEW_REQUESTS.md:12; SELF_CRITIQUE.md:34", "point": "R3 is unratified (R9 NEEDS_HUMAN_RATIFICATION; HW31-C-06); C itself calls R3 generous." }
+      ]
+    },
+    {
+      "id": "P",
+      "label": "Both, side by side",
+      "class": "Attribute class kept, plus entry-level flag ENTRY_OMITS_ADVERSE_BRANCH",
+      "heldBy": "Proposal only (source-reproducibility-v1/R10_REEXAMINATION.json:44); offered as option (c) in HWF-01 (HUMAN_ADJUDICATION_QUESTIONS.json:22) and position P in SA-01 (ADJUDICATION_QUESTIONS.json:166-176)",
+      "unit": "Two labels: the statement (attribute class) and the entry (flag).",
+      "claim": "Both positions are correct at their own unit, so record both instead of choosing.",
+      "statedAt": ["R10_REEXAMINATION.json:44", "HUMAN_VERIFICATION_REQUESTS.json:71", "ADJUDICATION_QUESTIONS.json:166-176", "DECISION_TABLES.md:45"],
+      "evidenceFor": [
+        { "locator": "CONFLICT_REASSESSMENT.json:99", "point": "Both positions are correct at their own unit for TD-08, TD-09 and TA-08." },
+        { "locator": "knowledge-wave-3-1/source-review/SELF_CRITIQUE.md:26", "point": "Track C itself states both views hold at different levels." }
+      ],
+      "evidenceAgainst": [
+        { "locator": "ADJUDICATION_QUESTIONS.json:173-175", "point": "Not ratified; adds a schema field the audit builder does not have." }
+      ]
+    }
+  ],
+  "notPositions": [
+    {
+      "id": "HW31-C-02",
+      "label": "Most-restrictive-layer rule (linked neighbouring rule, not a unit position)",
+      "locator": "knowledge-wave-3-1/source-review/HUMAN_REVIEW_REQUESTS.md:8; SELF_CRITIQUE.md:26, :34; ADJUDICATION_QUESTIONS.json:128",
+      "why": "It keeps the attribute as the unit but changes which source layer governs. SA-01 links it and does not merge it. The record says it would move TV-05, TD-04, TD-08, TD-09, TA-06, TA-08, DG-03 and VK-11 to WITH_CONDITIONS and would align C with A on menh:thai_duong and menh:thai_am."
+    },
+    {
+      "id": "clause-scope unit",
+      "label": "Clause scope inside one source sentence",
+      "locator": "CONFLICT_REASSESSMENT.json:29",
+      "why": "Documented as a third unit appearing inside the sources; it is carried as sub-question SA-02 (HWF-03), not as an answer to R10."
+    }
+  ],
+  "subQuestions": [
+    { "id": "SA-02", "merges": "HWF-03", "kind": "DOMAIN_READING", "status": "HUMAN_REVIEW_NEEDED", "question": "In W2:164, is the trait clause within the scope of 太陽入廟?", "locator": "ADJUDICATION_QUESTIONS.json:227-301; DECISION_TABLES.md:48-61", "relation": "Affects only the TD-08 attribute basis; per DECISION_TABLES.md:60 it cannot change the entry-level finding." },
+    { "id": "SA-03", "merges": "HWF-02", "kind": "STANDARD_OWNER", "status": "OWNER_DECISION_NEEDED", "question": "May a lexical identity stay SOURCE_SUPPORTED with a locator that implies but does not state it?", "locator": "ADJUDICATION_QUESTIONS.json:302-390; DECISION_TABLES.md:63-76", "relation": "Affects only the TA-07 attribute class; SA-01 row (a) keeps TA-07 subject to it." }
+  ],
+  "affected": {
+    "units": {
+      "statement": "one current audit statement (LEGACY_MEANING_AUDIT.json stars[].statements[] with storeStatus PRESENT), identified by statementId",
+      "entry": "one legacy store string identified by its jsonKey and line in backend/src/data/meanings/legacy-stars.v1.json; a palace entry is a stars[i].palaceMeanings.<palace> key"
+    },
+    "auditBaseline": { "currentStatements": 178, "removedHistoricalStatements": 16, "sourceSupportedStatements": 69, "palaceSpecificEntries": 29, "basicMeaningEntries": 14, "ruleEntries": 5 },
+    "recordedScope": {
+      "note": "The scope every R10 record names: CROSS_DOMAIN_RECONCILIATION.md:16; ADJUDICATION_QUESTIONS.json:132; CONFLICT_REASSESSMENT.json:22.",
+      "disputedStatements": 4,
+      "disputedStatementIds": ["TD-08", "TD-09", "TA-07", "TA-08"],
+      "entries": 2,
+      "entryRefs": [
+        { "cellId": "menh:thai_duong", "jsonKey": "stars[2].palaceMeanings.menh", "storeLine": 68, "aMatrixCellLine": 41, "aMatrixResultLine": 233 },
+        { "cellId": "menh:thai_am", "jsonKey": "stars[3].palaceMeanings.menh", "storeLine": 91, "aMatrixCellLine": 268, "aMatrixResultLine": 423 }
+      ],
+      "statementsInTheseEntries": 7,
+      "coLocatedStatementIds": ["TD-07", "TD-09b", "TA-09"],
+      "perStatement": [
+        { "statementId": "TD-08", "auditLine": 1898, "storeLine": 68, "contentKind": "TRAIT_DESCRIPTION", "classification": "SOURCE_SUPPORTED", "apiExposure": "SERVED_BY_API", "attributeBasis": "QA:duong:7; W2:164 subject to SA-02", "entryBranchOmitted": "W2:164 陷 branch and day/night parenthetical" },
+        { "statementId": "TD-09", "auditLine": 1925, "storeLine": 68, "contentKind": "TRAIT_DESCRIPTION", "classification": "SOURCE_SUPPORTED", "apiExposure": "SERVED_BY_API", "attributeBasis": "QA:duong:5 (mapping is inference; literalSubstring false)", "entryBranchOmitted": "W2:164 陷 branch" },
+        { "statementId": "TA-07", "auditLine": 2534, "storeLine": 91, "contentKind": "STAR_SYMBOLISM", "classification": "SOURCE_SUPPORTED", "apiExposure": "SERVED_BY_API", "attributeBasis": "cited W2:74 does not state it; SA-03 open", "entryBranchOmitted": "W2:254, W2:256-257 陷 branches" },
+        { "statementId": "TA-08", "auditLine": 2560, "storeLine": 91, "contentKind": "TRAIT_DESCRIPTION", "classification": "SOURCE_SUPPORTED", "apiExposure": "SERVED_BY_API", "attributeBasis": "W2:254; QA:am:3", "entryBranchOmitted": "W2:254 陷 branch" }
+      ],
+      "coLocated": [
+        { "statementId": "TD-07", "auditLine": 1873, "classification": "SOURCE_SUPPORTED", "contentKind": "STAR_SYMBOLISM", "note": "In STORE:68 but not named by any R10 record." },
+        { "statementId": "TD-09b", "auditLine": 1952, "classification": "LEGACY_UNATTRIBUTED", "contentKind": "TRAIT_DESCRIPTION", "note": "Where C records the omitted adverse branch for STORE:68 (README.md:72)." },
+        { "statementId": "TA-09", "auditLine": 2587, "classification": "INSUFFICIENT_EVIDENCE", "contentKind": "TRAIT_DESCRIPTION", "note": "Where C records the omitted adverse branch for STORE:91 (README.md:72)." }
+      ]
+    },
+    "generalRuleReach": {
+      "note": "Recomputed from data. HWF-01 asks the unit 'for legacy meaning classes' generally (HUMAN_ADJUDICATION_QUESTIONS.json:22), while SA-01 row (b) names only STORE:68 and :91 (DECISION_TABLES.md:44). If a ruling is applied to every entry, these are the entries Track A has already labelled LEGACY_FLATTENS_CONDITIONS. No R10 record names the three extra entries; listing them here does not decide that they are in scope.",
+      "aFlattenedEntries": 5,
+      "aFlattenedEntryRefs": [
+        { "cellId": "menh:thai_duong", "storeLine": 68, "aMatrixResultLine": 233, "statementIds": ["TD-07", "TD-08", "TD-09", "TD-09b"] },
+        { "cellId": "menh:thai_am", "storeLine": 91, "aMatrixResultLine": 423, "statementIds": ["TA-07", "TA-08", "TA-09"] },
+        { "cellId": "quan_loc:thai_duong", "storeLine": 69, "aMatrixResultLine": 2086, "statementIds": ["TD-10", "TD-11"] },
+        { "cellId": "tai_bach:vu_khuc", "storeLine": 106, "aMatrixResultLine": 3080, "statementIds": ["VK-11", "VK-12", "VK-13"] },
+        { "cellId": "tai_bach:thai_am", "storeLine": 93, "aMatrixResultLine": 3246, "statementIds": ["TA-14", "TA-15"] }
+      ],
+      "statementsInAFlattenedEntries": 14,
+      "sourceSupportedInAFlattenedEntries": 7,
+      "sourceSupportedInAFlattenedEntriesIds": ["TD-07", "TD-08", "TD-09", "TA-07", "TA-08", "VK-11", "TA-14"],
+      "sourceSupportedNotNamedInR10": 3,
+      "sourceSupportedNotNamedInR10Ids": ["TD-07", "VK-11", "TA-14"],
+      "sourceSupportedNotNamedInR10Kind": "all three are STAR_SYMBOLISM",
+      "palaceEntriesWithAEntryResult": 16,
+      "palaceEntriesWithoutAEntryResult": 13,
+      "palaceEntriesWithoutAEntryResultLines": [28, 29, 30, 31, 32, 33, 54, 55, 56, 92, 131, 132, 193],
+      "entryLevelGap": "Track A judged 16 of the 29 palace-specific entries (A-MATRIX legacyComparison results other than LEGACY_DEFAULT_ONLY) and none of the 14 basicMeaning or 5 rule entries. Absence of an A result is not evidence that an entry does not flatten conditions. Under an entry-level standard applied to all entries, those entries would need an entry-level reading before any complete total."
+    },
+    "aMatrixLegacyResults": { "cells": 28, "LEGACY_FLATTENS_CONDITIONS": 5, "LEGACY_GENERIC_SUPPORTED": 7, "LEGACY_PARTLY_SUPPORTED": 2, "LEGACY_DEFAULT_ONLY": 12, "LEGACY_UNSUPPORTED": 1, "LEGACY_MIXES_PROFILES": 1 }
+  },
+  "conditionalInterpretationImpact": {
+    "common": [
+      "No ruling makes anything executable. SA-01 is NOT_A_FORMULA: formulaV1.mjs has no rule over these entries, and the entries are served on every chart with that star in Mệnh, independent of brightness (ADJUDICATION_QUESTIONS.json:180-187).",
+      "No ruling changes served text; HW31-C-01 (knowledge-wave-3-1/source-review/HUMAN_REVIEW_REQUESTS.md:7) governs serving.",
+      "Any chart-level use of an omitted branch still needs a brightness profile (SA-06) and a day/night definition (SA-11) (ADJUDICATION_QUESTIONS.json:182).",
+      "Conditions are only those stated in a cited clause or note; none is inferred from literary prose (ADJUDICATION_QUESTIONS.json:9).",
+      "The omitted branches are already carried as proposal clauses in the conditional specs, not in the legacy audit: CIS-A-06 (knowledge-wave-3-1/major-stars/CONDITIONAL_INTERPRETATION_SPECS.json specId at :352, menh:thai_duong, W2:164-170) and CIS-A-07 (specId at :410, menh:thai_am, W2:254, 256). Both are PROPOSAL with runtimeAuthorization NONE."
+    ],
+    "linkedSpecs": [
+      { "specId": "CIS-A-06", "cellId": "menh:thai_duong", "questionIds": ["SA-11", "SA-06", "SA-01"], "existingBlockers": ["HW31-A-07"], "locator": "ADJUDICATION_QUESTIONS.json:2533-2549; DECISION_TABLES.md:434" },
+      { "specId": "CIS-A-07", "cellId": "menh:thai_am", "questionIds": ["SA-10", "SA-11", "SA-06"], "existingBlockers": ["HW31-A-11"], "locator": "ADJUDICATION_QUESTIONS.json:2550-2566; DECISION_TABLES.md:435", "observation": "CIS-A-07 does not list SA-01 although R10 covers menh:thai_am. Recorded, not corrected." }
+    ]
+  },
+  "reviewerQuestion": {
+    "id": "R10 / SA-01",
+    "to": "Domain reviewer (adoption as a classification standard is the owner's; see states.OWNER_DECISION_PENDING)",
+    "question": "When a legacy star-meaning entry is classified against the retained sources, which unit decides its support class: (A) the whole palace entry, so an entry that omits an adverse brightness branch carried in the same source passage is LEGACY_FLATTENS_CONDITIONS; (C) each attribute on its own, so an attribute stated without a condition in any retained layer is SOURCE_SUPPORTED (rule R3); or (P) both, recorded side by side as the attribute class plus an entry flag ENTRY_OMITS_ADVERSE_BRANCH?",
+    "readFirst": ["W2:164", "W2:254", "W2:256-257", "QA:duong:5", "QA:duong:7", "QA:duong:13-15", "QA:am:3", "backend/src/data/meanings/legacy-stars.v1.json:68, :91"],
+    "notAsked": [
+      "SA-02 (clause scope at W2:164) and SA-03 (TA-07 locator policy): separate questions.",
+      "HW31-C-02 (which layer governs) and the ratification of R1-R4 (HW31-C-06 rule part).",
+      "HW31-C-01 (whether anything is served, withheld or relabelled).",
+      "Any brightness profile or day/night definition (SA-06, SA-11)."
+    ],
+    "answerFormat": {
+      "questionId": "R10 / SA-01",
+      "ruling": "one of ENTRY | ATTRIBUTE | BOTH | NO_DECISION",
+      "scope": "one of R10_ENTRIES_ONLY (STORE:68, :91) | ALL_LEGACY_MEANING_ENTRIES",
+      "perStatementNotes": "optional list of { statementId, note } for TD-08, TD-09, TA-07, TA-08 if the reviewer sees an exception",
+      "reasons": "free text citing locators only (no copied passage)",
+      "locatorsRead": "list of locators actually read",
+      "reviewerRole": "role only; identity recorded by the human process, not by this packet",
+      "date": "YYYY-MM-DD"
+    }
+  },
+  "decisionTable": [
+    {
+      "ruling": "ENTRY",
+      "matches": "Position A; SA-01 row (b); HWF-01 option (b)",
+      "selected": false,
+      "consequences": "STORE:68 and STORE:91 would be reclassed as flattening conditions in a new audit run, with totals recomputed by the audit builder (DECISION_TABLES.md:44). New totals are not computed here. With scope ALL_LEGACY_MEANING_ENTRIES, the 3 further A-flattened entries come into reach, and the 13 palace entries without an A result (plus basicMeaning and rule entries) would need an entry-level reading first.",
+      "affectedRecords": { "R10_ENTRIES_ONLY": { "entries": 2, "statementsInside": 7, "entryRefs": ["STORE:68", "STORE:91"] }, "ALL_LEGACY_MEANING_ENTRIES": { "aFlattenedEntries": 5, "statementsInside": 14, "sourceSupportedInside": 7, "palaceEntriesWithoutEntryResult": 13 } },
+      "conditionalImpact": "Would permit treating the omitted branches (W2:164 陷 and day/night; W2:254, 256-257 陷) as the entry's missing conditions that a later conditional spec (CIS-A-06, CIS-A-07) must cover. Would not permit using the entry class as a runtime predicate, or withholding or rewriting served text.",
+      "downstreamUnblocked": ["R10 closes", "SA-01 closes (with HWF-01, HWSR-08, unit part of HW31-C-06)", "CIS-A-06 loses its SA-01 dependency"],
+      "stillBlocked": ["CIS-A-06: HW31-A-07, SA-11, SA-06", "CIS-A-07: questions SA-10, SA-11, SA-06; existing blocker HW31-A-11 (ADJUDICATION_QUESTIONS.json:2550-2566 conditionalSpecInventory)", "HW31-C-06 rule ratification (R1-R4)", "HW31-C-01 serving policy", "SA-02 cannot change the entry finding (DECISION_TABLES.md:60); the record does not say whether SA-02 and SA-03 are still needed under this ruling"],
+      "doesNotPermit": "Withholding or rewriting served text (HW31-C-01 governs that)."
+    },
+    {
+      "ruling": "ATTRIBUTE",
+      "matches": "Position C; SA-01 row (a); HWF-01 option (a)",
+      "selected": false,
+      "consequences": "TD-08, TD-09 and TA-08 keep SOURCE_SUPPORTED; TA-07 stays subject to SA-03; R10 recorded as answered at attribute level (DECISION_TABLES.md:43). Omitted branches stay recorded only on TD-09b, TA-09 and in notes. The R3 rule itself remains unratified (HW31-C-06), and HW31-C-02 could still move TD-08, TD-09 and TA-08 to WITH_CONDITIONS.",
+      "affectedRecords": { "R10_ENTRIES_ONLY": { "statementsUnchanged": 4, "statementIds": ["TD-08", "TD-09", "TA-07", "TA-08"] }, "ALL_LEGACY_MEANING_ENTRIES": { "sourceSupportedStatementsUnchanged": 69, "note": "No class changes under this ruling; the 69 rest on R3, which is unratified." } },
+      "conditionalImpact": "Would permit attaching a condition to an attribute only where a cited clause states that attribute under the condition (e.g. QA:duong:13-15 are separate attributes). Would not permit deriving a condition on TD-08, TD-09 or TA-08 from co-located outcome branches; those branches stay in CIS-A-06 and CIS-A-07 only.",
+      "downstreamUnblocked": ["R10 closes", "SA-01 closes (with HWF-01, HWSR-08, unit part of HW31-C-06)", "CIS-A-06 loses its SA-01 dependency"],
+      "stillBlocked": ["SA-02 (TD-08 basis)", "SA-03 (TA-07 class)", "HW31-C-02 layer rule", "HW31-C-06 rule ratification (R1-R4)", "CIS-A-06: HW31-A-07, SA-11, SA-06", "HW31-C-01 serving policy"],
+      "doesNotPermit": "Any edit of legacy-stars.v1.json or change to what the API serves; reporting '0 contradicted' as a finding while R1-R4 are unratified (CROSS_DOMAIN_RECONCILIATION.md:15)."
+    },
+    {
+      "ruling": "BOTH",
+      "matches": "Position P; SA-01 row (c); HWF-01 option (c); R10_REEXAMINATION.json:44",
+      "selected": false,
+      "consequences": "Attribute classes stay as in ATTRIBUTE; STORE:68 and STORE:91 additionally carry an entry flag ENTRY_OMITS_ADVERSE_BRANCH; R10 closes as two labels (DECISION_TABLES.md:45). Adding the field to the audit schema is ENGINEERING_PENDING (the builder has no such field) and is not done here.",
+      "affectedRecords": { "R10_ENTRIES_ONLY": { "entriesFlagged": 2, "statementsUnchanged": 4 }, "ALL_LEGACY_MEANING_ENTRIES": { "flagCandidates": 5, "note": "Only 2 are named by the record; the other 3 are A-flattened entries within reach, not decided members. 13 palace entries have no entry-level reading." } },
+      "conditionalImpact": "Would permit a later conditional spec to cite the flag as a pointer to the omitted branches. Would not permit using the flag as a runtime predicate; the flag records an omission, not a chart condition.",
+      "downstreamUnblocked": ["R10 closes", "SA-01 closes (with HWF-01, HWSR-08, unit part of HW31-C-06)", "CIS-A-06 loses its SA-01 dependency"],
+      "stillBlocked": ["Schema field (ENGINEERING_PENDING)", "SA-02", "SA-03", "HW31-C-02", "HW31-C-06 rule ratification", "CIS-A-06: HW31-A-07, SA-11, SA-06", "HW31-C-01"],
+      "doesNotPermit": "Using the flag as a runtime predicate."
+    },
+    {
+      "ruling": "NO_DECISION",
+      "matches": "SA-01 row (d)",
+      "selected": false,
+      "consequences": "R10 stays OPEN; both labels stay in their tracks (DECISION_TABLES.md:46).",
+      "affectedRecords": { "R10_ENTRIES_ONLY": { "entries": 2, "statements": 4, "state": "unchanged, disputed" } },
+      "conditionalImpact": "CIS-A-06 keeps SA-01 among its open questions. Nothing new is permitted.",
+      "downstreamUnblocked": [],
+      "stillBlocked": ["Everything listed above"],
+      "doesNotPermit": "Reporting '0 contradicted' or SOURCE_SUPPORTED as settled."
+    }
+  ],
+  "linkedIds": {
+    "sa": ["SA-01", "SA-02", "SA-03", "SA-06", "SA-10", "SA-11"],
+    "hw": ["HWF-01", "HWF-02", "HWF-03", "HWSR-08", "HW31-C-01", "HW31-C-02", "HW31-C-06", "HW31-A-07", "HW31-A-11"],
+    "reconciliation": ["R9", "R10", "CR-01"],
+    "specs": ["CIS-A-06", "CIS-A-07"],
+    "statements": ["TD-07", "TD-08", "TD-09", "TD-09b", "TA-07", "TA-08", "TA-09", "VK-11", "TA-14"]
+  },
+  "uncertainties": [
+    "Decider: HUMAN_DECISION_PACKET.md:15 says domain lead; SA-01, HWF-01, HWSR-08 and HW31-C-06 say standard owner. Lead to resolve at integration: R10 routes to the domain reviewer for the reading and to the owner for adopting it as a standard.",
+    "Scope: HWF-01 is worded generally; SA-01 row (b) names two entries. The answer format asks for scope explicitly.",
+    "HW31-C-02 lists eight statements that a most-restrictive-layer rule would move; knowledge-wave-3-1/source-review/SELF_CRITIQUE.md:34 says five. CONFLICT_REASSESSMENT.json:75 also says W2:164 contains no word of the TD-09 type. Not reconciled here.",
+    "CIS-A-07 does not list SA-01 although R10 covers menh:thai_am (ADJUDICATION_QUESTIONS.json:2550-2566).",
+    "All governing locators are one Qing family under one iztro pin; their agreement is not corroboration (CONFLICT_REASSESSMENT.json:92).",
+    "Statement boundaries and Vietnamese-Chinese term mappings in the audit are researcher inference (knowledge-wave-3-1/source-review/SELF_CRITIQUE.md:35)."
+  ]
+}

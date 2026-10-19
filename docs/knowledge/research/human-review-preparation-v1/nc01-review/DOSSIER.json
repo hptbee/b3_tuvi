@@ -1,0 +1,915 @@
+{
+  "packet": "human-review-preparation-v1/nc01-review",
+  "worker": "R8",
+  "file": "DOSSIER.json",
+  "dossierState": "RESEARCH_PREPARED",
+  "caution": "Preparation only. No gate is MET, no status was changed, no panel decision, reviewer identity, signature or c9 case is recorded or invented. Every scenario property here is an AI proposal (AI_PROPOSAL_NOT_C9). No T1/V1/H1 text appears; Qing text is cited only by file and line in source-reproducibility-v3/qing-excerpts. Nothing here is SOURCE_VERIFIED, HUMAN_VERIFIED, EXPERT_APPROVED or RELEASE_AUTHORIZED.",
+  "pathBase": "docs/knowledge/research/ (unless a path starts with backend/)",
+  "identity": {
+    "candidateId": "NC-01",
+    "packId": "SR-C-02",
+    "title": "Tiểu hạn anchor and direction (全書)",
+    "domain": "temporal",
+    "kind": "calculation rule (start palace and direction of the minor limit), not a palace-interpretation claim",
+    "dependsOn": [],
+    "readinessRecord": "citation-readiness-v1/source-review-readiness/READINESS.json:5049",
+    "frozenScoreRecord": "knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json:2105 (finalScores)",
+    "pack": "knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json:2946; knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.md:140",
+    "wave31Dossier": "knowledge-wave-3-1/source-review/SOURCE_REVIEW_DOSSIERS.json:295; SOURCE_REVIEW_DOSSIERS.md:93",
+    "v3Reassessment": "source-reproducibility-v3/source-review-update/CANDIDATE_REASSESSMENT.json:1775",
+    "proposedProfileLabel": {
+      "value": "QUANSHU_CLASSICAL_MINOR_ANCHOR",
+      "status": "RESEARCH_PROPOSAL",
+      "note": "The research title suffix '(ages excluded)' in the Wave 3 pack and the Wave 3.1 dossier, and the proposed-profile text in READINESS.json, are researcher proposals. No PANEL has decided the scope. This dossier keeps ages as an open scope option."
+    },
+    "shortlist": "Proposed first batch with tuhoa_nham (READINESS.md:126-132; citation-readiness-v1/HUMAN_DECISION_PACKET.md:19). Closeness is not eligibility."
+  },
+  "standard": {
+    "criteria": "knowledge-first-batch-36/SOURCE_REVIEW_PREFLIGHT.md:13-22 (c1 at L13 … c10 at L22)",
+    "scoringRule": "W3-C strict S1-S6, knowledge-wave-3/temporal/SOURCE_REVIEW_CRITERIA_REASSESSMENT.md:32-37. It is a proposal (ibid. :3, :30). Adopting it is HW3-C-08 (knowledge-wave-3/temporal/HUMAN_REVIEW_REQUESTS.md:14), an OWNER standard amendment (TPL-OWNER STANDARD_AMENDMENT; human-review-preparation-v1/human-review-protocol/PROCESS.md section 7 step P2). It is an OWNER prerequisite, not a panel question.",
+    "calculationRuleMapping": "SOURCE_REVIEW_CRITERIA_REASSESSMENT.md:18 (F10): for a calculation rule, endpoints = the anchor relation, modifiers = missing parameters (start age, step), exclusions = scope limits (童限 handover)",
+    "independenceUndefined": "SOURCE_REVIEW_CRITERIA_REASSESSMENT.md:17 (F9); proposed definition at :53. Defining \"independent\" is part of HW3-C-08 (OWNER, TPL-OWNER STANDARD_AMENDMENT; human-review-preparation-v1/human-review-protocol/PROCESS.md section 12). R9 rules IND-02..IND-07 apply meanwhile.",
+    "criterion2NeverMet": "SOURCE_REVIEW_CRITERIA_REASSESSMENT.md:60",
+    "noSeparateReleasePolicy": "READINESS.md 'Standard' section; knowledge-wave-2/SOURCE_REVIEW_READINESS.md §1 (L16)",
+    "rolesSource": "READINESS.json top-level 'roles' (OWNER, PANEL, DESIGNER, READER_MING, READER_QING, LEAD)",
+    "protocol": "human-review-preparation-v1/human-review-protocol/PROTOCOL.json, PROCESS.md, templates/ (R9). Template ids: TPL-OWNER, TPL-ADJ, TPL-C7, TPL-C9, TPL-REACH, TPL-COI, TPL-DIST, TPL-DISAGREE, TPL-CORR; panel appointment TPL-PANEL (being added by R9).",
+    "gateScoring": "No record in this process scores a gate. TPL-C7 and TPL-C9 carry doesNotAuthorize.sourceReviewGateMet = false (fixed). Any status change is a separate append-only scoring addendum that cites the records (human-review-preparation-v1/human-review-protocol/PROCESS.md section 7 step P9 and section 9)."
+  },
+  "recordedStatus": {
+    "source": "citation-readiness-v1/source-review-readiness/READINESS.json, candidate NC-01, gates.*.recorded (equal to Wave 3 finalScores, v3 currentScores, Wave 3.1 wave31Score)",
+    "copiedUnchanged": true,
+    "vector": [
+      "PARTLY",
+      "PARTLY",
+      "PARTLY",
+      "PARTLY",
+      "NOT_MET",
+      "NOT_MET",
+      "NOT_MET",
+      "PARTLY",
+      "NOT_MET",
+      "NOT_MET"
+    ],
+    "tally": {
+      "MET": 0,
+      "PARTLY": 5,
+      "NOT_MET": 5,
+      "N_A": 0
+    },
+    "rankShare": 0.375,
+    "eligible": false,
+    "releaseAuthorized": "NO",
+    "engineeringReady": false
+  },
+  "evidence": [
+    {
+      "id": "EV-Q1",
+      "role": "governing Qing text (primary for the 全書 scope)",
+      "witness": "WS2 (Wikisource 卷二)",
+      "revid": 1963110,
+      "revisionSha1": "0e567caa9f0f1235b9b06a172d9b8b23a8b5b400",
+      "sourceReviewRange": "SR-WS2-173-179 (source-reproducibility-v3/qing-excerpts/EXCERPT_INDEX.json:238)",
+      "rangeCitedLinesSha256": "ed499990689854aa9630541fdbda3ba3cafe314950da346b08c8dc89bf76b17f",
+      "excerptFile": "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+      "excerptFileRange": "L77 (range header) and L78-84 = WS2 173-179",
+      "governingLines": [
+        {
+          "ws2Line": 177,
+          "excerptFileLine": 82,
+          "content": "heading of the minor-limit rule with the direction clause (sex decides direction, 陰陽 explicitly irrelevant)",
+          "lineSha256": "dbfea513dce67252db35ddbbabab343e0d2071d3f0f59dd396c82c894d24f454",
+          "chars": 61
+        },
+        {
+          "ws2Line": 178,
+          "excerptFileLine": 83,
+          "content": "blank",
+          "lineSha256": null,
+          "chars": 0
+        },
+        {
+          "ws2Line": 179,
+          "excerptFileLine": 84,
+          "content": "four triad-to-start-palace clauses",
+          "lineSha256": "7660dcc21835a18edcc3dbc0d66bcb93747e73aaddd101a926d9752502e256d2",
+          "chars": 97
+        }
+      ],
+      "governingLinesSha256": "f8375e3ec3e298598934b37f361831c7d95c81e4cf0b0fb9d1eda56e9ca013d9",
+      "hashConvention": "sha256 of the excerpt-file lines joined with LF, no trailing LF (the v3 citedLinesSha256 convention; reproduces the range hash for L78-84). 'chars' = Unicode code points including the trailing space on L84.",
+      "availability": "REPO_EXCERPT_PINNED",
+      "sharedWith": "dai_han_anchor (SR-C-01) uses WS2 173-175 = excerpt L78-80 in the same range"
+    },
+    {
+      "id": "EV-Q2",
+      "role": "old unpinned repo copy of the same lines; not relied on",
+      "locator": "fortune/ziwei-quanshu-juan2-limits.txt L9-10",
+      "availability": "REPO_COPY_UNPINNED",
+      "notes": "SC-06 (source-reproducibility-v1/README.md:53) closes for reproducibility via EV-Q1; EC-07 rendering artefact concerns this copy only (source-reproducibility-v3/source-review-update/README.md:32). The runtime still names this file as reviewedExcerpt (backend/src/time/timeEngine.js:51)."
+    },
+    {
+      "id": "EV-M1",
+      "role": "Ming witness, corroborative only (not decisive for the Qing scope)",
+      "locator": "knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt L83-85 (冊1 f80L c1-3, NAJ 子060-0001)",
+      "availability": "REPO_AI_TRANSCRIPTION",
+      "humanReading": "none recorded"
+    },
+    {
+      "id": "EV-I1",
+      "role": "other profile in play (same lineage, same anchors); not a witness for the 全書 reading",
+      "locator": "fortune/modern-minor/review-context.txt:2439-2443 (iztro documentation page copy)",
+      "rightsNote": "R-4 conflicting notices (citation-readiness-v1/RIGHTS_DECISION_REGISTER.md:18)"
+    },
+    {
+      "id": "EV-T1",
+      "role": "other profile in play (age-1 / year-branch labelling; childhood-limit handover)",
+      "locator": "T1 p.22-23 §10.3 (TC-12) and T1 p.239 §21.3 (TC-15), via knowledge-wave-3/temporal/TEMPORAL_MATRIX.md:31,34",
+      "note": "Locator only. No T1 text is reproduced. A rule from one profile never fills a gap in another (knowledge-wave-3/temporal/TEMPORAL_PROFILES.md:3)."
+    },
+    {
+      "id": "EV-Q3",
+      "role": "童限 lines (age-related context; only needed if ages are in scope)",
+      "locator": "WS2 l.181-183 (Qing) and w1_juan3_K.txt L86-88 (Ming AI), recorded as TC-14 at TEMPORAL_MATRIX.md:33",
+      "availability": "NOT committed in v3 qing-excerpts (committed WS2 ranges near this point end at 179). Committing them would need a new OWNER decision (READINESS.md c8 section, 'Uncommitted Qing governing lines').",
+      "openQuestion": "HW3-C-06 (knowledge-wave-3/temporal/HUMAN_REVIEW_REQUESTS.md:12); U-12 (TEMPORAL_MATRIX.md:125)"
+    }
+  ],
+  "witnessVariants": [
+    {
+      "id": "WV-1",
+      "where": "WS2:179 second clause (申子辰 triad)",
+      "difference": "自 (WS2) vs 起 (W1 AI)",
+      "source": "SOURCE_REVIEW_CANDIDATES.md:34; TEMPORAL_MATRIX.md:30",
+      "recordedEffect": "reason c2 was lowered MET→PARTLY (critic MAJOR 2)",
+      "predicateEffect": "UNDECIDED: for READER_QING/PANEL"
+    },
+    {
+      "id": "WV-2",
+      "where": "W1-K L85 third clause (巳酉丑 triad)",
+      "difference": "[己/巳] AI transcription uncertainty",
+      "source": "SOURCE_REVIEW_CANDIDATES.md:34; TEMPORAL_MATRIX.md:29",
+      "recordedEffect": "reason c2 was lowered MET→PARTLY",
+      "predicateEffect": "UNDECIDED: Ming AI only; a READER_MING check of 冊1 f80L c1-3 resolves it if the panel relies on W1"
+    },
+    {
+      "id": "WV-3",
+      "where": "EV-Q2 old repo copy only",
+      "difference": "醜 rendering artefact (EC-07)",
+      "source": "source-reproducibility-v3/source-review-update/README.md:32",
+      "recordedEffect": "none for EV-Q1",
+      "predicateEffect": "NONE if EV-Q2 is not relied on"
+    }
+  ],
+  "structuralInterpretation": {
+    "researchReading": {
+      "locators": [
+        "TEMPORAL_MATRIX.md:29-32 (TC-10..13)",
+        "TEMPORAL_PROFILES.md:16,73-75"
+      ],
+      "summary": "Start palace chosen by the birth-year branch triad (four triads, four start palaces); direction set by sex only (male forward, female backward), with 陰陽 of the year stated as irrelevant. Anchors and direction agree across Ming (AI), Qing, T1 and iztro (NO_CONFLICT).",
+      "notStatedBy全書": [
+        "which age sits on the start palace",
+        "the step per year (one palace per year is implied, IH, TC-10)",
+        "the 童限 handover age (U-12)"
+      ]
+    },
+    "runtime": {
+      "readOnly": true,
+      "classicalCapability": "tieu_han = blocked; research.tieu_han = BLOCKED_SOURCE; blockReason direction_without_age_step; missingParameters.tieu_han = age_on_start_palace, step_size; boundaries.ageConvention not_approved (backend/src/time/timeEngine.js:31,43,53,62,70)",
+      "modernCapability": "tieu_han_modern is opt-in with profile iztro-pinned-age1-sex-triad (backend/src/knowledge/modernMinorBinding.js:7), caller-supplied nominal age 1-120, triad start + sex direction + age offset, wrap 12 (backend/src/time/modernMinor.js:9-26); interpretationStatus blocked, publicFortune false (modernMinor.js:28-37); the binding requires algorithmApproval AI_CROSS_REVIEWED and schoolCompatibilityOnly (modernMinorBinding.js:203-207)",
+      "relationToNC01": "The modern profile already yields the same anchors; a classical label would add provenance only (SOURCE_REVIEW_CANDIDATES.md:175). NC-01 approval would not by itself change any runtime path; any binding needs separate engineering authorization (READINESS.json c7 act)."
+    }
+  },
+  "ageAnalysis": {
+    "ageRelatedItems": [
+      {
+        "id": "AGE-1",
+        "item": "age on the start palace",
+        "gates": [
+          "c5",
+          "c10"
+        ],
+        "openRecord": "HW3-C-06 (READER_QING); EXAMPLE_PROPOSALS.json B2 recorded as NOT_DETERMINED",
+        "conflict": "SILENCE_VS_PROFILE: 全書 silent; T1/iztro age-1 convention (READINESS.json NC-01 sourceConflicts)"
+      },
+      {
+        "id": "AGE-2",
+        "item": "step per year",
+        "gates": [
+          "c5"
+        ],
+        "openRecord": "implied only (IH, TC-10); runtime missing parameter step_size",
+        "conflict": "none recorded; source silent"
+      },
+      {
+        "id": "AGE-3",
+        "item": "童限 handover to adult limits",
+        "gates": [
+          "c6"
+        ],
+        "openRecord": "HW3-C-06; U-12; TC-14 vs TC-15",
+        "conflict": "全書 clue vs T1 handover (TEMPORAL_PROFILES.md:76)"
+      },
+      {
+        "id": "AGE-4",
+        "item": "age convention (nominal vs other) and its calendar basis",
+        "gates": [
+          "c3 (only if ages are in scope)",
+          "c7 precondition"
+        ],
+        "openRecord": "READINESS.json c7 precondition 'OWNER: age-on-anchor convention if ages are ever in scope'",
+        "conflict": "none recorded"
+      }
+    ],
+    "s3Note": "Under S3 (SOURCE_REVIEW_CRITERIA_REASSESSMENT.md:34) a criterion that needs a positive statement where the source is silent stays NOT_MET. If ages stay in scope and HW3-C-06 finds the 全書 silent, c5 and c10 cannot be met from the 全書 alone.",
+    "notAge": "c1-c4, c7, c8, c9 do not depend on ages for their existence; their content changes with the scope option."
+  },
+  "scopeOptions": [
+    {
+      "id": "S-A",
+      "label": "Include ages",
+      "claim": "start palace, direction, step and the age attached to each palace, including the 童限 handover",
+      "documentedBasis": "READINESS.json c5/c6 acts 'Answer HW3-C-06 / Settle the 童限 handover'; c7 precondition (OWNER age convention)",
+      "gatesAffected": {
+        "c3": "operands gain an age definition (and its calendar basis)",
+        "c5": "needs a source statement for age on anchor and step (HW3-C-06); a non-全書 convention would be a different profile",
+        "c6": "needs the 童限 handover settled (HW3-C-06); WS2 181-183 not committed",
+        "c7": "OWNER age-on-anchor convention first, then PANEL",
+        "c9": "cases must include age-indexed and handover boundaries",
+        "c10": "age-on-anchor ambiguity must be resolved"
+      },
+      "remaining": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c10"
+      ],
+      "extraActors": [
+        "READER_QING (HW3-C-06)",
+        "OWNER (age convention)",
+        "OWNER (commit WS2 181-183, if shown to reviewers)"
+      ],
+      "risk": "If the 全書 is silent, c5/c10 cannot be met from this source (S3)."
+    },
+    {
+      "id": "S-B",
+      "label": "Exclude ages and step (anchor and direction only)",
+      "claim": "start palace by birth-year triad and direction by sex; no age, no step, no 童限 statement",
+      "documentedBasis": "READINESS.json c5 act 'or the PANEL formally scopes ages and step out'; c6 'or scope it out'; c10 'Accept a bounded anchor-and-direction reading that leaves ages out'; CANDIDATE_REASSESSMENT.json:1864 (c5: 全書 is silent); the same reassessment uses the wording 'if silent, the panel must scope them out' for dai_han_anchor at :1761",
+      "gatesAffected": {
+        "c5": "age/step objects would leave the claim; the panel scope record is evidence a later scoring addendum may cite",
+        "c6": "童限 would leave the claim; the PANEL must state the exclusion explicitly",
+        "c10": "the recorded act already describes this option",
+        "c9": "cases cover anchors and direction only; the age boundary (proposal B2) has no object"
+      },
+      "remaining": [
+        "c1",
+        "c2 (incl. WV-1/WV-2 rulings)",
+        "c3 (birth-year branch with OWNER HW3-C-10 year boundary; sex)",
+        "c4",
+        "c7",
+        "c8",
+        "c9"
+      ],
+      "extraActors": [],
+      "notPreMarked": "This dossier does NOT mark c5, c6 or c10 N_A. A panel record does not score a gate; recorded statuses change only through a separate append-only scoring addendum that cites the records (R9 PROCESS.md section 7 step P9 and section 9)."
+    },
+    {
+      "id": "S-C",
+      "label": "Intermediate: anchor, direction and one-palace-per-year step, without absolute ages",
+      "claim": "relative sequence from the start palace; which age sits on the start palace and the 童限 handover stay out",
+      "documentedBasis": "The runtime and records keep age on anchor and step as separate parameters (timeEngine.js:62; READINESS.json c5 'age on the anchor and step'). The intermediate itself is AI-identified, not a recorded panel option.",
+      "gatesAffected": {
+        "c5": "step stays in scope; the 全書 states it only by implication (IH), so S3 applies",
+        "c6": "童限 out; explicit exclusion needed",
+        "c9": "cases include successive palaces and wrap across the 12-branch cycle",
+        "c10": "step reading must be accepted"
+      },
+      "remaining": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5 (step only)",
+        "c6 (explicit exclusion)",
+        "c7",
+        "c8",
+        "c9",
+        "c10 (step only)"
+      ],
+      "provenance": "AI_PROPOSAL"
+    },
+    {
+      "id": "S-X",
+      "label": "Ages supplied by a non-全書 convention (T1/iztro age 1)",
+      "status": "OUT_OF_CANDIDATE",
+      "reason": "This is a different profile, already present as the opt-in modern runtime profile; it cannot fill the 全書 gap (TEMPORAL_PROFILES.md:3). It would need its own candidate, not NC-01."
+    }
+  ],
+  "gates": {
+    "c1": {
+      "criterion": "1 source identity",
+      "standardLocator": "SOURCE_REVIEW_PREFLIGHT.md:13",
+      "recorded": "PARTLY",
+      "readinessWork": {
+        "who": "PANEL",
+        "act": "Accept the WS2 1963110 pin (now committed)."
+      },
+      "ageDependent": false,
+      "requirement": "PANEL accepts EV-Q1 (revid, revision sha1, range hash) as the identity for this exact wording; print edition behind the transcription is not identified (READINESS.json provenanceStatus).",
+      "dossierStates": [
+        "HUMAN_REVIEW_PENDING"
+      ]
+    },
+    "c2": {
+      "criterion": "2 governing text",
+      "standardLocator": "SOURCE_REVIEW_PREFLIGHT.md:14",
+      "recorded": "PARTLY",
+      "readinessWork": {
+        "who": "PANEL",
+        "act": "Ratify WS2:177-179; the old unpinned copy is not relied on."
+      },
+      "ageDependent": false,
+      "requirement": "Ratify WS2 177-179 (excerpt L82-84) as the full governing text; rule on WV-1 and WV-2; state whether the adjacent 童限 lines (WS2 181-183) belong to the governing text under the chosen scope.",
+      "dossierStates": [
+        "HUMAN_REVIEW_PENDING"
+      ]
+    },
+    "c3": {
+      "criterion": "3 operands",
+      "standardLocator": "SOURCE_REVIEW_PREFLIGHT.md:15",
+      "recorded": "PARTLY",
+      "readinessWork": {
+        "who": "PANEL",
+        "act": "Ratify operands (birth-year triad, sex)."
+      },
+      "ageDependent": "only under S-A",
+      "requirement": "Accept the operand list: birth-year branch, with its year-boundary definition taken from the OWNER HW3-C-10 record (linked to R6 TP-03; DOMAIN_REVIEWER input), and the sex values; under S-A also the age definition. Panel acceptance is recorded in TPL-C7 operandAcceptance.",
+      "dossierStates": [
+        "HUMAN_REVIEW_PENDING"
+      ]
+    },
+    "c4": {
+      "criterion": "4 endpoints",
+      "standardLocator": "SOURCE_REVIEW_PREFLIGHT.md:16",
+      "recorded": "PARTLY",
+      "readinessWork": {
+        "who": "PANEL",
+        "act": "Ratify start palace by triad and direction by sex."
+      },
+      "ageDependent": false,
+      "requirement": "Accept the triad-to-start-palace relation and the sex-to-direction relation as read from WS2 177/179.",
+      "dossierStates": [
+        "HUMAN_REVIEW_PENDING"
+      ]
+    },
+    "c5": {
+      "criterion": "5 modifiers",
+      "standardLocator": "SOURCE_REVIEW_PREFLIGHT.md:17",
+      "recorded": "NOT_MET",
+      "readinessWork": {
+        "who": "READER_QING or PANEL",
+        "act": "Answer HW3-C-06, or the PANEL formally scopes ages and step out."
+      },
+      "ageDependent": true,
+      "requirement": "S-A: READER_QING TPL-ADJ answer to HW3-C-06 giving a source basis for age on anchor and step. S-B: PANEL scope record (TPL-C7 scope.scopedOut) excluding ages and step. S-C: source basis for step only. None of these scores c5; a later scoring addendum may cite them.",
+      "dossierStates": [
+        "HUMAN_REVIEW_PENDING",
+        "PANEL_DECISION_PENDING"
+      ]
+    },
+    "c6": {
+      "criterion": "6 exclusions",
+      "standardLocator": "SOURCE_REVIEW_PREFLIGHT.md:18",
+      "recorded": "NOT_MET",
+      "readinessWork": {
+        "who": "READER_QING or PANEL",
+        "act": "Settle the 童限 handover, or scope it out."
+      },
+      "ageDependent": true,
+      "requirement": "S-A: settle the 童限 handover (HW3-C-06 via TPL-ADJ, U-12). S-B/S-C: an explicit PANEL exclusion in TPL-C7 acceptedExclusions; silence does not satisfy c6 (SOURCE_REVIEW_CRITERIA_REASSESSMENT.md:14, :52). None of these scores c6.",
+      "dossierStates": [
+        "HUMAN_REVIEW_PENDING",
+        "PANEL_DECISION_PENDING"
+      ]
+    },
+    "c7": {
+      "criterion": "7 profile compatibility",
+      "standardLocator": "SOURCE_REVIEW_PREFLIGHT.md:19",
+      "recorded": "NOT_MET",
+      "readinessWork": {
+        "who": "PANEL (after OWNER where a profile policy is open)",
+        "act": "Record a formal profile-compatibility decision for this exact scope: named profile, subject, wording, accepted conditions. Preconditions: OWNER: age-on-anchor convention if ages are ever in scope. Immutable binding needs separate engineering authorization."
+      },
+      "ageDependent": "precondition only under S-A",
+      "requirement": "A completed TPL-C7 record (see c7Spec), after the OWNER prerequisites it cites. It stays NOT_MET under S6 until a separate scoring addendum cites an ACCEPT outcome.",
+      "dossierStates": [
+        "PANEL_DECISION_PENDING",
+        "OWNER_DECISION_PENDING (HW3-C-08, HW3-C-10; age convention under S-A)"
+      ]
+    },
+    "c8": {
+      "criterion": "8 provenance/rights",
+      "standardLocator": "SOURCE_REVIEW_PREFLIGHT.md:20",
+      "recorded": "PARTLY",
+      "readinessWork": {
+        "who": "OWNER",
+        "act": "Record the reuse terms as owner (v3 OD-5). C2 has AI-observed the NAJ 子060-0001 secondary-use terms (EV-NAJ-SECONDARY-USE, 2026-10-19; rights-readiness/RIGHTS_MATRIX.json entry NAJ-IMAGES) and the Wikisource rendered footers (EV-WS1-RENDER, EV-WS2-RENDER, EV-WS3-RENDER: site-wide CC BY-SA 4.0 footer; revisions 1963110 (2020) and 2268626 (2023) predate the June 2023 Terms and may fall under 3.0). These are EVIDENCE_AVAILABLE, not owner-recorded, so c8 stays PARTLY. Any expanded/public use needs permission. No legal conclusion is made here."
+      },
+      "ageDependent": "only if WS2 181-183 must be committed (S-A)",
+      "requirement": "See rights.",
+      "dossierStates": [
+        "RIGHTS_PENDING",
+        "OWNER_DECISION_PENDING"
+      ]
+    },
+    "c9": {
+      "criterion": "9 independent designs",
+      "standardLocator": "SOURCE_REVIEW_PREFLIGHT.md:21",
+      "recorded": "NOT_MET",
+      "readinessWork": {
+        "who": "DESIGNER",
+        "act": "Write source-justified reachable positive, negative and boundary birth inputs from the source text and the accepted operands only, after c3 is accepted. Every current example is researcher-written and is NOT a criterion-9 design."
+      },
+      "ageDependent": "coverage depends on scope",
+      "requirement": "See c9Spec (TPL-C9 + one TPL-REACH per case). Stays NOT_MET under S6; completing the records does not score c9.",
+      "dossierStates": [
+        "INDEPENDENT_CASE_DESIGN_PENDING"
+      ]
+    },
+    "c10": {
+      "criterion": "10 predicate-affecting ambiguity",
+      "standardLocator": "SOURCE_REVIEW_PREFLIGHT.md:22",
+      "recorded": "NOT_MET",
+      "readinessWork": {
+        "who": "PANEL",
+        "act": "Accept a bounded anchor-and-direction reading that leaves ages out."
+      },
+      "ageDependent": true,
+      "requirement": "List every predicate-affecting ambiguity for the chosen scope with its resolution record: AGE-1 (S-A), AGE-2 (S-A/S-C), WV-1, WV-2, year boundary (OWNER HW3-C-10, OBS-2). The recorded act presupposes S-B (OBS-1).",
+      "dossierStates": [
+        "HUMAN_REVIEW_PENDING",
+        "PANEL_DECISION_PENDING"
+      ]
+    }
+  },
+  "unmetGates": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "c9",
+    "c10"
+  ],
+  "c7Spec": {
+    "formId": "NC01-C7-FORM (blank; content spec for TPL-C7)",
+    "template": "TPL-C7 (human-review-preparation-v1/human-review-protocol/templates/c7-panel-decision.template.json); common header per PROCESS.md section 8",
+    "dependsOnR9": "Field names, header, signatures and quorum come from TPL-C7; panel appointment from TPL-PANEL (being added by R9); disclosures TPL-COI (IND-08); owner prerequisites TPL-OWNER (IND-09: separate records even if the owner sits on the panel).",
+    "ownerPrerequisites": [
+      "HW3-C-08: scoring rule and meaning of \"independent\" (TPL-OWNER STANDARD_AMENDMENT)",
+      "HW3-C-10: year boundary for the birth-year branch (TPL-OWNER, DOMAIN_REVIEWER input; linked to R6 TP-03)",
+      "age-on-anchor convention (TPL-OWNER), only under S-A",
+      "panel rule and appointment (TPL-OWNER / TPL-PANEL)"
+    ],
+    "fields": [
+      {
+        "field": "recordId / subject.candidateId",
+        "value": "NC-01 (pack SR-C-02); recordId assigned by LEAD"
+      },
+      {
+        "field": "panel.members[] (reviewerIdentifier, pseudonymous; panelRole; coiDisclosureRef TPL-COI; vote; signature)",
+        "value": null
+      },
+      {
+        "field": "panelAppointmentRecordId (TPL-PANEL)",
+        "value": null
+      },
+      {
+        "field": "panel.quorumRule / quorumMet / sessionDate",
+        "value": null
+      },
+      {
+        "field": "prerequisites.ownerDecisionRecordIds (HW3-C-08, HW3-C-10, age convention if S-A)",
+        "value": null
+      },
+      {
+        "field": "prerequisites.readingRecordIds (TPL-ADJ: HW3-C-06 if S-A/S-C; WV-1 gloss; WV-2 Ming reading if W1 relied on)",
+        "value": null
+      },
+      {
+        "field": "scope option (S-A / S-B / S-C / other) and scope.scopedOut",
+        "value": null
+      },
+      {
+        "field": "scope.sourceId / editionId / profileId / subject",
+        "value": null
+      },
+      {
+        "field": "scope.wordingRef (locator, sha256LF, lengthChars) for WS2 177-179",
+        "value": null
+      },
+      {
+        "field": "variant rulings WV-1, WV-2 (predicate-affecting yes/no)",
+        "value": null
+      },
+      {
+        "field": "operandAcceptance[] (birth-year branch per OWNER HW3-C-10 record; sex values; age only under S-A)",
+        "value": null
+      },
+      {
+        "field": "endpoints (triad to start palace; sex to direction) as acceptedConditions",
+        "value": null
+      },
+      {
+        "field": "modifiers ruling (age on anchor, step: in/out, source basis)",
+        "value": null
+      },
+      {
+        "field": "acceptedExclusions (童限)",
+        "value": null
+      },
+      {
+        "field": "c10 ambiguity list and resolutions",
+        "value": null
+      },
+      {
+        "field": "compatibility with T1/iztro age-1 and runtime iztro-pinned-age1-sex-triad",
+        "value": null
+      },
+      {
+        "field": "outcome / outcomeRationale / disagreementRecordIds (TPL-DISAGREE)",
+        "value": null
+      },
+      {
+        "field": "doesNotAuthorize",
+        "value": "fixed false: runtimeUse, publicRelease, engineeringBinding, sourceReviewGateMet"
+      }
+    ],
+    "removedFromPanelForm": "scoring-rule adoption and the definition of \"independent\" (both HW3-C-08, OWNER)"
+  },
+  "c9Spec": {
+    "template": "TPL-C9 (human-review-preparation-v1/human-review-protocol/templates/c9-case-design.template.json), being extended by R9 with expectedValue, conventions, rivalOutcome and partialInput",
+    "dependsOnR9": "Designer independence IND-02..IND-06; disclosure TPL-COI; reachability TPL-REACH with IND-07; independence definition from the OWNER HW3-C-08 record.",
+    "who": "DESIGNER: a human who did not write the research packets (IND-03), independent of the implementation (IND-02), not a voting panel member for this scope (IND-06); the governing definition of \"independent\" is the OWNER HW3-C-08 record.",
+    "when": "After operand (c3) acceptance is recorded in TPL-C7 and the scope option is recorded (IND-04).",
+    "inputsAllowed": [
+      "the accepted governing text (EV-Q1 by file+line, or a human-read print)",
+      "the accepted operands and scope record"
+    ],
+    "inputsToAvoidBeforeDesign": [
+      "researcher example proposals P1-P4, N1, B1, B2 (EXAMPLE_PROPOSALS.json:633-735) (IND-05)",
+      "runtime or engine output (IND-02)",
+      "this dossier's scenarioProperties"
+    ],
+    "eachCaseMustSpecify": [
+      "caseId and type (positive / negative / boundary)",
+      "scope option targeted",
+      "input: partialInput where the accepted scope allows (S-B: birth-year branch and sex only), otherwise full birthInput; a birth near a year boundary needs the OWNER HW3-C-10 definition",
+      "conventions used (year boundary; age convention only under S-A)",
+      "expectedValue, limited to what the scope claims (start palace and direction under S-B)",
+      "rivalOutcome: the result under a recorded rival reading or profile where one exists (e.g. the age-1 convention under S-A), else none",
+      "sourceJustification by locator; operandsSatisfied or operandVaried; partition for boundary cases",
+      "independenceAttestation, reviewerIdentifier, coiDisclosureRef, recordedAt"
+    ],
+    "reachability": "Not supplied by the designer alone: a separate REACHABILITY_CHECKER files one TPL-REACH per case (IND-07: a different person, not using the candidate implementation or a runtime table under review as oracle).",
+    "coverageMinimum": "positives for all four triads and both sexes (READINESS.json NC-01 missingExampleCases); at least one valid negative; a boundary case for each boundary the accepted scope has, or a stated reason (requiredPartitionsNotCovered)",
+    "status": "INDEPENDENT_CASE_DESIGN_PENDING; no case exists"
+  },
+  "scenarioProperties": [
+    {
+      "id": "SP-P1",
+      "kind": "positive",
+      "label": "AI_PROPOSAL_NOT_C9",
+      "scope": [
+        "S-A",
+        "S-B",
+        "S-C"
+      ],
+      "property": "each of the four triads yields the start palace that WS2 179 assigns to it"
+    },
+    {
+      "id": "SP-P2",
+      "kind": "positive",
+      "label": "AI_PROPOSAL_NOT_C9",
+      "scope": [
+        "S-A",
+        "S-B",
+        "S-C"
+      ],
+      "property": "for each triad both sexes yield the same start palace and opposite directions"
+    },
+    {
+      "id": "SP-N1",
+      "kind": "negative",
+      "label": "AI_PROPOSAL_NOT_C9",
+      "scope": [
+        "S-A",
+        "S-B",
+        "S-C"
+      ],
+      "property": "direction does not change with the 陰陽 of the birth year (a polarity that would flip a 陰陽-based rule must not flip this one)"
+    },
+    {
+      "id": "SP-N2",
+      "kind": "negative",
+      "label": "AI_PROPOSAL_NOT_C9",
+      "scope": [
+        "S-A",
+        "S-B",
+        "S-C"
+      ],
+      "property": "a branch outside a triad never yields that triad's start palace"
+    },
+    {
+      "id": "SP-N3",
+      "kind": "negative",
+      "label": "AI_PROPOSAL_NOT_C9",
+      "scope": [
+        "S-B",
+        "S-C"
+      ],
+      "property": "a request for an age-indexed palace is out of scope and yields no palace (scope negative)"
+    },
+    {
+      "id": "SP-B1",
+      "kind": "boundary",
+      "label": "AI_PROPOSAL_NOT_C9",
+      "scope": [
+        "S-A",
+        "S-B",
+        "S-C"
+      ],
+      "property": "birth near the year boundary, where the triad depends on the OWNER HW3-C-10 definition (OQ-NC01-01)"
+    },
+    {
+      "id": "SP-B2",
+      "kind": "boundary",
+      "label": "AI_PROPOSAL_NOT_C9",
+      "scope": [
+        "S-A",
+        "S-C"
+      ],
+      "property": "the sequence wraps across the end of the twelve-branch cycle in each direction"
+    },
+    {
+      "id": "SP-B3",
+      "kind": "boundary",
+      "label": "AI_PROPOSAL_NOT_C9",
+      "scope": [
+        "S-A"
+      ],
+      "property": "the age attached to the start palace, only as stated by an accepted source reading"
+    },
+    {
+      "id": "SP-B4",
+      "kind": "boundary",
+      "label": "AI_PROPOSAL_NOT_C9",
+      "scope": [
+        "S-A"
+      ],
+      "property": "the 童限 handover age and the first adult-limit year, only as stated by an accepted source reading"
+    }
+  ],
+  "existingResearcherProposals": {
+    "file": "knowledge-wave-3-1/source-review/EXAMPLE_PROPOSALS.json:633-735",
+    "ids": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "N1",
+      "B1",
+      "B2"
+    ],
+    "count": 7,
+    "status": "NOT_A_CRITERION_9_DESIGN (researcher-written)",
+    "note": "Outcomes are not restated here. P1-P3, N1 and B1 state a sequence beyond the start palace, which assumes a step (S-A/S-C only). B2 records the age on the anchor as NOT_DETERMINED."
+  },
+  "rights": {
+    "recordedC8": "PARTLY",
+    "parts": [
+      {
+        "id": "RT-1",
+        "item": "Wikisource WS2 rev 1963110 (EV-Q1)",
+        "status": "EVIDENCE_AVAILABLE, not owner-recorded",
+        "evidence": "EV-WS2-RENDER; RIGHTS_MATRIX.json entry WS-CONTRIB; RIGHTS_DECISION_REGISTER.md:16",
+        "decision": "OWNER R-3: attribution and share-alike handling for the v3 excerpts; 2020 revision may fall under 3.0"
+      },
+      {
+        "id": "RT-2",
+        "item": "NAJ 子060-0001 images (W1 witness, EV-M1)",
+        "status": "EVIDENCE_AVAILABLE, not owner-recorded",
+        "evidence": "EV-NAJ-SECONDARY-USE; RIGHTS_MATRIX.json entry NAJ-IMAGES; RIGHTS_DECISION_REGISTER.md:19",
+        "decision": "OWNER R-5 = OD-5 (source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:29); no image is committed"
+      },
+      {
+        "id": "RT-3",
+        "item": "iztro documentation copy (EV-I1)",
+        "status": "RIGHTS_UNCERTAIN (MIT vs footer)",
+        "evidence": "RIGHTS_MATRIX.json entry IZ-TRANSCRIPTION; RIGHTS_DECISION_REGISTER.md:18",
+        "decision": "OWNER R-4; relevant only if EV-I1 is shown to reviewers"
+      },
+      {
+        "id": "RT-4",
+        "item": "uncommitted WS2 181-183 (童限)",
+        "status": "not committed",
+        "decision": "new OWNER decision needed only if S-A and the lines must be shown"
+      },
+      {
+        "id": "RT-5",
+        "item": "T1 (EV-T1)",
+        "status": "RIGHTS_UNCERTAIN; never quoted",
+        "decision": "none for this dossier; locators only"
+      },
+      {
+        "id": "RT-6",
+        "item": "public repository with no licence",
+        "status": "EVIDENCE_AVAILABLE",
+        "evidence": "RIGHTS_DECISION_REGISTER.md:7; RIGHTS_MATRIX.json entry REPO-DISTRIBUTION",
+        "decision": "OWNER"
+      }
+    ],
+    "noLegalConclusion": true
+  },
+  "dependencies": {
+    "owner": [
+      "HW3-C-08: scoring rule adoption and meaning of \"independent\" (TPL-OWNER STANDARD_AMENDMENT)",
+      "HW3-C-10: year boundary for temporal rules (TPL-OWNER with DOMAIN_REVIEWER input; linked to R6 TP-03)",
+      "OD-5 = R-5 (c8, NAJ)",
+      "R-3 (c8, Wikisource)",
+      "R-4 (only if EV-I1 is used)",
+      "age-on-anchor convention (only S-A)",
+      "commit of WS2 181-183 (only S-A, if shown)",
+      "panel rule and appointment (TPL-PANEL)"
+    ],
+    "panel": [
+      "scope option",
+      "c1-c4 ratifications (TPL-C7)",
+      "WV-1/WV-2 rulings",
+      "c5/c6/c10 scope record",
+      "c7 decision"
+    ],
+    "readers": [
+      "READER_QING: HW3-C-06 (S-A; S-C for step)",
+      "READER_QING: WV-1 gloss (all options)",
+      "READER_MING: 冊1 f80L c1-3 for WV-2 (only if W1 is relied on)"
+    ],
+    "designer": [
+      "c9 cases after c3"
+    ],
+    "otherCandidates": "dai_han_anchor shares SR-WS2-173-179; co-review adds HW3-C-03 and HW3-C-10 (HUMAN_REVIEW_REQUESTS.md:9,16)",
+    "r9": [
+      "TPL-PANEL panel appointment",
+      "TPL-C7 c7 form and signatures",
+      "TPL-C9 case design (extended fields)",
+      "TPL-REACH reachability (IND-07)",
+      "TPL-COI disclosures (IND-08)",
+      "TPL-OWNER owner prerequisites (IND-09)",
+      "append-only scoring addendum procedure (PROCESS.md section 7 step P9 and section 9)"
+    ],
+    "engineering": "ENGINEERING_PENDING: any runtime binding needs separate authorization; not part of this dossier",
+    "reachability": [
+      "REACHABILITY_CHECKER: one TPL-REACH per c9 case (IND-07)"
+    ]
+  },
+  "observations": [
+    {
+      "id": "OBS-1",
+      "text": "The recorded c10 act ('Accept a bounded anchor-and-direction reading that leaves ages out') and the research title '(ages excluded)' presuppose S-B. The panel has not chosen a scope; S-A remains open."
+    },
+    {
+      "id": "OBS-2",
+      "text": "The birth-year branch near the year boundary (lunar new year vs 立春) decides the triad. HW3-C-10 records the year-boundary question but no NC-01 record lists it as a c3/c10 dependency. Lead ruling: HW3-C-10 is an OWNER decision (with DOMAIN_REVIEWER input) linked to R6 TP-03; listed here as OQ-NC01-01. No status changed."
+    },
+    {
+      "id": "OBS-3",
+      "text": "Researcher proposals P1-P3, N1 and B1 give palaces beyond the start palace, which needs a step; under S-B they exceed the claim."
+    },
+    {
+      "id": "OBS-4",
+      "text": "READINESS.md LF sha256 is now 296d4b47…7865; C3's own receipt (citation-readiness-v1/source-review-readiness/README.md) records 59f26acb…88d4ae because the Lead edited READINESS.md in PR #103 after C3 recorded it. READINESS.json still matches its listed hash."
+    },
+    {
+      "id": "OBS-5",
+      "text": "The runtime names the unpinned EV-Q2 file as its reviewed excerpt (timeEngine.js:51). Recorded only; backend is not edited."
+    }
+  ],
+  "panelQuestions": [
+    {
+      "id": "PQ-NC01-01",
+      "gate": "scope",
+      "question": "Which scope option applies: S-A (ages in), S-B (anchor and direction only), S-C (anchor, direction and step, no absolute ages), or another stated scope?"
+    },
+    {
+      "id": "PQ-NC01-02",
+      "gate": "c1",
+      "question": "Is Wikisource 卷二 rev 1963110 (sha1 0e567caa…b400) accepted as the source identity for this wording, given that the print edition behind it is not identified?"
+    },
+    {
+      "id": "PQ-NC01-03",
+      "gate": "c2",
+      "question": "Are WS2 177-179 (excerpt L82-84) the full governing text for the chosen scope? Do WS2 181-183 belong to it?"
+    },
+    {
+      "id": "PQ-NC01-04",
+      "gate": "c2/c10",
+      "question": "Is WV-1 (自 vs 起) predicate-affecting? Is WV-2 ([己/巳], Ming AI only) relevant if W1 is not relied on?"
+    },
+    {
+      "id": "PQ-NC01-05",
+      "gate": "c3/c4",
+      "question": "Which sex values are operands, and is 'direction by sex only, 陰陽 irrelevant' accepted as the endpoint relation?"
+    },
+    {
+      "id": "PQ-NC01-06",
+      "gate": "c5",
+      "question": "If S-A or S-C: what source basis states the step and (S-A) the age on the start palace? If none, does the panel narrow the scope?"
+    },
+    {
+      "id": "PQ-NC01-07",
+      "gate": "c6",
+      "question": "If S-A: how is the 童限 handover read (HW3-C-06)? If S-B/S-C: what explicit exclusion statement is recorded?"
+    },
+    {
+      "id": "PQ-NC01-08",
+      "gate": "c7",
+      "question": "Is the accepted claim compatible with, separate from, or in conflict with the runtime profile iztro-pinned-age1-sex-triad and the T1 convention?"
+    },
+    {
+      "id": "PQ-NC01-09",
+      "gate": "c8",
+      "question": "Which rights acts (OD-5, R-3, R-4) must be recorded before the panel may treat c8 as met for this scope?"
+    },
+    {
+      "id": "PQ-NC01-10",
+      "gate": "process",
+      "question": "Is dai_han_anchor reviewed in the same session, given the shared range?"
+    }
+  ],
+  "approvalRecordFields": [
+    "recordId, candidateId NC-01, packId SR-C-02, date (common header, PROCESS.md section 8)",
+    "panel appointment reference (TPL-PANEL) and members by pseudonymous reviewerIdentifier with TPL-COI references",
+    "OWNER prerequisite records (TPL-OWNER): HW3-C-08, HW3-C-10, OD-5 = R-5, R-3, R-4 if used, age convention if S-A",
+    "scope option and exact claim wording",
+    "governing text: locators, revid, revision sha1, governingLinesSha256",
+    "TPL-C7 record reference (completed, with outcome, votes, dissent)",
+    "TPL-C9 record reference and one TPL-REACH reference per case (designer and checker by reviewerIdentifier)",
+    "TPL-ADJ readings referenced (HW3-C-06, WV-1 gloss, WV-2 Ming reading if used) and variant/ambiguity rulings",
+    "per gate c1-c10: the prior recorded status and the evidence references for a later scoring addendum (this record sets no status)",
+    "doesNotAuthorize fixed false: runtimeUse, publicRelease, engineeringBinding, sourceReviewGateMet",
+    "disagreement records (TPL-DISAGREE) and signatures/attestations per PROCESS.md section 8"
+  ],
+  "states": {
+    "dossier": "RESEARCH_PREPARED",
+    "open": [
+      "HUMAN_REVIEW_PENDING",
+      "PANEL_DECISION_PENDING",
+      "INDEPENDENT_CASE_DESIGN_PENDING",
+      "RIGHTS_PENDING",
+      "OWNER_DECISION_PENDING",
+      "ENGINEERING_PENDING"
+    ],
+    "neverClaimed": [
+      "SOURCE_VERIFIED",
+      "HUMAN_VERIFIED",
+      "EXPERT_APPROVED",
+      "RELEASE_AUTHORIZED"
+    ]
+  },
+  "ownerQuestions": [
+    {
+      "id": "OQ-NC01-01",
+      "route": "OWNER (DOMAIN_REVIEWER input), HW3-C-10, linked to R6 TP-03",
+      "gate": "c3/c10 prerequisite",
+      "question": "How is the birth-year branch defined near the year boundary (lunar new year, 立春, or per profile)?"
+    },
+    {
+      "id": "OQ-NC01-02",
+      "route": "OWNER, HW3-C-08 (TPL-OWNER STANDARD_AMENDMENT)",
+      "gate": "c9 prerequisite",
+      "question": "Which definition of \"independent\" applies to c9 (implementation only, or implementation and researcher)?"
+    },
+    {
+      "id": "OQ-NC01-03",
+      "route": "OWNER, HW3-C-08 (TPL-OWNER STANDARD_AMENDMENT)",
+      "gate": "scoring prerequisite",
+      "question": "Is the W3-C S1-S6 rule adopted for the later scoring addendum?"
+    },
+    {
+      "id": "OQ-NC01-04",
+      "route": "OWNER (TPL-PANEL)",
+      "gate": "process",
+      "question": "Who is appointed (by pseudonymous reviewerIdentifier) to the panel and as DESIGNER and REACHABILITY_CHECKER for NC-01?"
+    }
+  ]
+}

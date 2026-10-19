@@ -1,0 +1,1421 @@
+{
+  "packet": "human-review-preparation-v1/tuhoa-nham-review",
+  "worker": "R7",
+  "file": "DOSSIER.json",
+  "status": "RESEARCH_PREPARED",
+  "caution": "Preparation only. No Source Review score or gate changed; no gate is MET; eligibility stays 0 of 19 and this candidate stays ineligible. No panel decision, reviewer identity or signature exists or is invented. No AI proposal is a c9 case. Nothing here is SOURCE_VERIFIED, HUMAN_VERIFIED, EXPERT_APPROVED or RELEASE_AUTHORIZED. No T1/V1/H1 text. Qing text is cited only by committed file and line. Engineering observations are not evidence.",
+  "standard": {
+    "criteria": "docs/knowledge/research/knowledge-first-batch-36/SOURCE_REVIEW_PREFLIGHT.md:13-22 (c1-c10; c7 at :19, c8 at :20, c9 at :21, c10 at :22)",
+    "scoringRule": "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CRITERIA_REASSESSMENT.md:32-37 (W3-C strict S1-S6; S6 at :37 keeps c7 and c9 NOT_MET until the decision or the independent design exists)",
+    "scoringRuleStatus": "UNADOPTED PROPOSAL: S1-S6 is a proposal, not an amendment (SOURCE_REVIEW_CRITERIA_REASSESSMENT.md:30); adoption is HW3-C-08 for the standard owner (knowledge-wave-3/temporal/HUMAN_REVIEW_REQUESTS.md:14), still open. The recorded gates were scored under it.",
+    "operativeNote": "READINESS.md §Standard: no separate release-policy file exists; the batch-36 preflight is the operative contract.",
+    "roles": "READINESS.json roles (OWNER, PANEL, DESIGNER, READER_MING, READER_QING, LEAD)"
+  },
+  "identity": {
+    "candidateId": "tuhoa_nham",
+    "packId": "SR-C-03",
+    "title": "Tứ Hóa 壬: 天府化科 (全書 row; Ming = Qing)",
+    "domain": "tu_hoa",
+    "readinessLocator": "citation-readiness-v1/source-review-readiness/READINESS.json:3337",
+    "wave3Locator": "knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json:1369; SOURCE_REVIEW_CANDIDATES.md:68-103",
+    "wave31Locator": "knowledge-wave-3-1/source-review/SOURCE_REVIEW_DOSSIERS.json:17; SOURCE_REVIEW_DOSSIERS.md:30",
+    "semanticItem": "SA-14 (citation-readiness-v1/semantic-adjudication/DECISION_TABLES.md:248-262; merges T07 壬 half)",
+    "proposedProfileName": "QUANSHU_TU_HOA (proposed name only; not chosen, not approved)",
+    "rivalRowLabel": "The label of the runtime / iztro row is HW-10.b (OWNER). \"南派\" is iztro's self-label (review-context.txt:2535), not a decided label.",
+    "knownLocatorError": "The Wave 3/3.1 dossier cites the Ming row as \"W1-K L10\". The file row is w1_juan3_K.txt:54 (heading :51); \"10\" is the print column (f76L c10). v1 SC-05; uncorrected in the frozen dossier."
+  },
+  "intendedScope": {
+    "asRecorded": "Natal, birth-year-stem keyed 壬 row of the 全書 安祿權科忌四星變化訣 recorded as a separately named profile variant: 祿 天梁, 權 紫微, 科 天府, 忌 武曲. Only the 科 cell differs from the runtime / iztro / T1 row (左輔).",
+    "operandNote": "The row prints one-character abbreviations (梁 紫 府 武). Their expansions to 天梁, 紫微, 天府, 武曲 are conventions pending TP-OP-01; none is accepted.",
+    "decisionsOpen": [
+      "Whole 壬 row or only the 科 cell (PQ-NHAM-01).",
+      "Qing-only or Ming-and-Qing witness basis (PQ-NHAM-02)."
+    ],
+    "outOfScope": [
+      "Any other stem (庚 is candidate tuhoa_canh).",
+      "Flowing-year, decadal or other temporal 四化 (no classical witness states one: TU_HOA_RESEARCH.md §C; the runtime modern decadal projection is an iztro convention handled elsewhere).",
+      "Meaning or interpretation of 化科.",
+      "Formation consumers that read Hóa Khoa (combo_16, combo_18, combo_43; DECISION_TABLES.md SA-14).",
+      "Choosing a default profile (HW-10.c), changing tuHoaMap.json, or any runtime binding (TP-ENG-01)."
+    ]
+  },
+  "sources": {
+    "work": {
+      "sourceId": "ziwei-quanshu-tradition",
+      "registry": "docs/knowledge/sources.json:7",
+      "bibliographicStatus": "unverified_attribution",
+      "note": "No edition entry for the WS2 revision or for NAJ 子060-0001 exists in sources.json."
+    },
+    "witnesses": [
+      {
+        "id": "WS2",
+        "role": "QING_GOVERNING",
+        "identity": "Chinese Wikisource 紫微斗數全書/卷二, revid 1963110, revision timestamp 2020-09-04T14:06:27Z, MediaWiki sha1 0e567caa9f0f1235b9b06a172d9b8b23a8b5b400, fetched wikitext sha256 1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72 (1,661 lines)",
+        "printBase": "UNKNOWN (print edition behind the transcription not identified; LICENSE_AND_ATTRIBUTION.md fact 1)",
+        "committedExcerpt": "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+        "lines": [
+          {
+            "line": 76,
+            "committed": true,
+            "excerptFileLine": 21,
+            "lineSha256": "608da2b7d8d586e6f357b3565e3eb44d76209d8d22824b8530b97086ad4e0e92",
+            "governingListed": true,
+            "content": "heading"
+          },
+          {
+            "line": 77,
+            "committed": false,
+            "excerptFileLine": null,
+            "lineSha256": null,
+            "governingListed": false,
+            "content": "UNKNOWN (not in repo)"
+          },
+          {
+            "line": 78,
+            "committed": true,
+            "excerptFileLine": 23,
+            "lineSha256": "4766fa304d39e69474bdd6c931555bbd40d1e31670808a545615f45d0f5ef883",
+            "governingListed": false,
+            "content": "甲-丁 rows"
+          },
+          {
+            "line": 79,
+            "committed": false,
+            "excerptFileLine": null,
+            "lineSha256": null,
+            "governingListed": false,
+            "content": "UNKNOWN (not in repo)"
+          },
+          {
+            "line": 80,
+            "committed": true,
+            "excerptFileLine": 25,
+            "lineSha256": "b3090a5fca646d954a7a7881b566a7bfee9385058d1c5126d9e5144efc98a9bc",
+            "governingListed": false,
+            "content": "戊-辛 rows"
+          },
+          {
+            "line": 81,
+            "committed": false,
+            "excerptFileLine": null,
+            "lineSha256": null,
+            "governingListed": false,
+            "content": "UNKNOWN (not in repo)"
+          },
+          {
+            "line": 82,
+            "committed": true,
+            "excerptFileLine": 27,
+            "lineSha256": "cb510f127bf57aa973309baa7a5a40cd3bba5a9bcced434e392c252e30f2cb91",
+            "governingListed": true,
+            "content": "壬 and 癸 rows"
+          },
+          {
+            "line": 83,
+            "committed": false,
+            "excerptFileLine": null,
+            "lineSha256": null,
+            "governingListed": false,
+            "content": "UNKNOWN (not in repo)"
+          },
+          {
+            "line": 84,
+            "committed": true,
+            "excerptFileLine": 29,
+            "lineSha256": "43573961f0c5f179006c54e1567c457622c172af20153eb334406e34e68708ab",
+            "governingListed": false,
+            "content": "worked example for 甲 (slot order: PQ-NHAM-04)"
+          }
+        ]
+      },
+      {
+        "id": "W1",
+        "role": "MING_DECISIVE_FOR_MING_SCOPE",
+        "identity": "NAJ 内閣文庫 子060-0001 (新鋟希夷陳先生紫微斗數全書, 刊本:明, print year unverified), 冊1 frame 76 L c7-c10 and 77 R c1-3; IIIF 冊1 https://www.digital.archives.go.jp/img/4468520 (evidence-integration/source-identity.json)",
+        "repoForm": "AI transcription only: knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:51 (heading), :54 (庚/辛/壬 rows), :57 (癸), :58 (worked example)",
+        "humanReading": "NONE recorded (HW-01 open)",
+        "imageHash": "No committed region hash for 冊1 frame 76 found: none of the 33 regions in evidence-integration/naj-region-reacquisition.json (W1-R01..R33) has IIIF image index 0076. Worker search; not exhaustive of every packet."
+      }
+    ],
+    "rivalProfiles": [
+      {
+        "id": "NANPAI_IZTRO_DOC",
+        "locator": "fortune/modern-minor/review-context.txt:2533 (壬 row), :2535 (label 南派; 四化各派有所不同)",
+        "note": "Modern school table; iztro code is the same profile, not a second witness (TU_HOA_VARIANT_MATRIX.md L13)."
+      },
+      {
+        "id": "T1_TANBIEN",
+        "locator": "T1 §8.23 p.13-14 (locator only; protected text, never quoted)",
+        "note": "Separate Vietnamese profile; reads 左輔 at 壬科."
+      },
+      {
+        "id": "RUNTIME",
+        "locator": "backend/src/data/tuHoaMap.json:50 key \"8\"",
+        "note": "Engineering observation, not evidence; equals iztro 40/40 cells."
+      }
+    ]
+  },
+  "evidence": {
+    "note": "\"Reproducible\" means a mechanically checkable repository fact. No human has accepted any item below as Source Review evidence.",
+    "reproducible": [
+      {
+        "id": "EV-R01",
+        "what": "WS2:76 heading and WS2:82 壬 row committed from revid 1963110",
+        "locator": "ws2-1963110.txt:21, :27",
+        "sha256": {
+          "WS2:76": "608da2b7d8d586e6f357b3565e3eb44d76209d8d22824b8530b97086ad4e0e92",
+          "WS2:82": "cb510f127bf57aa973309baa7a5a40cd3bba5a9bcced434e392c252e30f2cb91"
+        },
+        "aiOnly": false
+      },
+      {
+        "id": "EV-R02",
+        "what": "WS2:78, :80, :84 committed through other ranges (other stems; slot-order example)",
+        "locator": "ws2-1963110.txt:23, :25, :29",
+        "sha256": {
+          "WS2:78": "4766fa304d39e69474bdd6c931555bbd40d1e31670808a545615f45d0f5ef883",
+          "WS2:80": "b3090a5fca646d954a7a7881b566a7bfee9385058d1c5126d9e5144efc98a9bc",
+          "WS2:84": "43573961f0c5f179006c54e1567c457622c172af20153eb334406e34e68708ab"
+        },
+        "aiOnly": false
+      },
+      {
+        "id": "EV-R03",
+        "what": "Revision 1963110 matches its MediaWiki sha1 and was current when re-observed (v2 CR-04; v3 EXCERPT_INDEX revisions.WS2)",
+        "locator": "source-reproducibility-v3/qing-excerpts/EXCERPT_INDEX.json revisions.WS2",
+        "sha256": null,
+        "aiOnly": false
+      },
+      {
+        "id": "EV-R04",
+        "what": "iztro doc labels its whole 四化 table 南派 and its 壬 row has 左輔",
+        "locator": "fortune/modern-minor/review-context.txt:2529-2535",
+        "sha256": null,
+        "aiOnly": false
+      },
+      {
+        "id": "EV-R05",
+        "what": "The runtime 壬 row is 左輔 (Tả Phù) and has no profile selector",
+        "locator": "backend/src/data/tuHoaMap.json:50",
+        "sha256": null,
+        "aiOnly": false,
+        "kind": "ENGINEERING_OBSERVATION_NOT_EVIDENCE"
+      }
+    ],
+    "provisional": [
+      {
+        "id": "EV-P01",
+        "what": "Ming 壬 row reads 府 (天府化科)",
+        "locator": "w1_juan3_K.txt:54 (f76L c10)",
+        "aiOnly": true,
+        "basis": "Single-pass AI transcription, re-read by the same model family (TU_HOA_VARIANT_MATRIX.md L9; wave-2 VALIDATION.md:97). Not human-verified (HW-01)."
+      },
+      {
+        "id": "EV-P02",
+        "what": "\"Ming = Qing\" agreement on the 壬 row",
+        "locator": "TU_HOA_RESEARCH.md:7, :66",
+        "aiOnly": true,
+        "basis": "Depends on EV-P01."
+      },
+      {
+        "id": "EV-P03",
+        "what": "府 = 天府",
+        "locator": "Wave 2 SOURCE_REVIEW_READINESS.md §4.8 c3",
+        "aiOnly": true,
+        "basis": "Roster inference; no gloss."
+      },
+      {
+        "id": "EV-P04",
+        "what": "The row is keyed to the birth-year stem only (natal)",
+        "locator": "WS2:76 (ws2-1963110.txt:21); w1_juan3_K.txt:51 (AI)",
+        "aiOnly": true,
+        "basis": "Interpretation of the heading 論生年干. The two headings differ in 2 characters (WS2 挟火 / W1-AI 挨次); the researcher N2 proposal cites the W1 AI heading."
+      },
+      {
+        "id": "EV-P05",
+        "what": "No witness states a flowing-year or decadal stem 四化",
+        "locator": "TU_HOA_RESEARCH.md §C (:89-95); Wave 3 TC-45..48",
+        "aiOnly": true,
+        "basis": "Negative search finding by AI researchers."
+      },
+      {
+        "id": "EV-P06",
+        "what": "府/輔 homophony",
+        "locator": "TU_HOA_VARIANT_MATRIX.md:29, :93",
+        "aiOnly": true,
+        "basis": "HYPOTHESIS ONLY; not evidence for either reading."
+      },
+      {
+        "id": "EV-P07",
+        "what": "Reachability counts: 壬 inputs 25,056; 天府 and 左輔 in different palaces 22,968 (91.7%); same palace 2,088",
+        "locator": "knowledge-wave-3-1/source-review/EXAMPLE_PROPOSALS.json (SR-C-03); reachability-algebra.mjs",
+        "aiOnly": true,
+        "basis": "Researcher-written verse algebra over 60 years × 12 non-leap months × days 1-29 × 12 hours = 250,560 lunar inputs; no engine. Re-run by R7 with the same algebra: identical counts. Not an independent check (IND-07)."
+      },
+      {
+        "id": "EV-P08",
+        "what": "Researcher example proposals P1, N1, B1, B2, N2",
+        "locator": "EXAMPLE_PROPOSALS.json:553 onward",
+        "aiOnly": true,
+        "basis": "NOT_A_CRITERION_9_DESIGN. Must not be shown to the c9 designer before design (R9 IND-05)."
+      },
+      {
+        "id": "EV-P09",
+        "what": "Rights terms observed for NAJ, Wikisource, iztro",
+        "locator": "rights-readiness/RIGHTS_MATRIX.json entries NAJ-IMAGES, WS-CONTRIB, IZ-SOFTWARE",
+        "aiOnly": true,
+        "basis": "EVIDENCE_AVAILABLE, AI-observed by C2 on 2026-10-19; not owner-recorded."
+      }
+    ]
+  },
+  "recordedGates": {
+    "source": "knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json finalScores (frozen; equal to v3 currentScores)",
+    "finalScores": [
+      "PARTLY",
+      "PARTLY",
+      "PARTLY",
+      "N_A",
+      "N_A",
+      "N_A",
+      "NOT_MET",
+      "PARTLY",
+      "NOT_MET",
+      "PARTLY"
+    ],
+    "finalTally": {
+      "MET": 0,
+      "PARTLY": 5,
+      "NOT_MET": 2,
+      "N_A": 3
+    },
+    "rankShare": 0,
+    "unmetGates": [
+      "c1",
+      "c2",
+      "c3",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+    ],
+    "eligible": false
+  },
+  "gates": {
+    "c1": {
+      "criterion": "1 source identity",
+      "recorded": "PARTLY",
+      "recordedFrom": "citation-readiness-v1/source-review-readiness/READINESS.json (= Wave 3 finalScores = v3 currentScores = Wave 3.1 wave31Score)",
+      "unmet": true,
+      "recordedStates": [
+        "EVIDENCE_AVAILABLE",
+        "HUMAN_REVIEW_NEEDED"
+      ],
+      "recordedWork": {
+        "who": "PANEL",
+        "act": "Accept the WS2 1963110 pin as the identity of the Qing row; any Ming claim needs HW-01."
+      },
+      "preparationStates": [
+        "HUMAN_REVIEW_PENDING",
+        "PANEL_DECISION_PENDING"
+      ],
+      "toSatisfy": [
+        "PANEL records acceptance of Wikisource 紫微斗數全書/卷二 revid 1963110 (MediaWiki sha1 0e567caa…b400) as the identity of the Qing witness for this scope, and states whether a pinned digital transcription whose print base is unidentified suffices for a Qing-scoped claim (preflight L3, L13).",
+        "If the scope claims the Ming reading: HW-01 (READER_MING) recorded first.",
+        "An edition identifier for the WS2 revision (and, if used, NAJ 子060-0001) exists for the approval record; docs/knowledge/sources.json registers neither (0 matches for 1963110 or 子060). Registering is LEAD/OWNER work outside this packet."
+      ],
+      "dependsOn": [
+        "HW-01 (Ming scope only)",
+        "PANEL"
+      ],
+      "changedHere": false
+    },
+    "c2": {
+      "criterion": "2 governing text",
+      "recorded": "PARTLY",
+      "recordedFrom": "citation-readiness-v1/source-review-readiness/READINESS.json (= Wave 3 finalScores = v3 currentScores = Wave 3.1 wave31Score)",
+      "unmet": true,
+      "recordedStates": [
+        "EVIDENCE_AVAILABLE",
+        "HUMAN_REVIEW_NEEDED"
+      ],
+      "recordedWork": {
+        "who": "PANEL",
+        "act": "Ratify WS2:76-84 as the full verse (lines 76 and 82 committed)."
+      },
+      "preparationStates": [
+        "PANEL_DECISION_PENDING"
+      ],
+      "toSatisfy": [
+        "PANEL ratifies the governing text extent. The recorded act names WS2:76-84; only 76 and 82 are listed governing lines.",
+        "Committed: WS2 76, 78, 80, 82, 84 (ws2-1963110.txt L20-29). Not committed: 77, 79, 81, 83. Their content is UNKNOWN to this worker (no repo copy; they may or may not be blank wikitext separators).",
+        "The PANEL either (a) ratifies only the committed lines and records why the uncommitted lines cannot affect the 壬 row, or (b) asks for a re-observation of revid 1963110 recording the lengths/hashes of lines 77, 79, 81, 83 (committing them needs a new OWNER decision; READINESS.md §c8).",
+        "The worked example at WS2:84 (committed) is read by AI researchers as fixing the 祿/權/科/忌 slot order; the PANEL records whether it applies to the 壬 row (PQ-NHAM-04)."
+      ],
+      "dependsOn": [
+        "PANEL",
+        "OWNER (only if lines 77/79/81/83 are to be committed)"
+      ],
+      "changedHere": false
+    },
+    "c3": {
+      "criterion": "3 operands",
+      "recorded": "PARTLY",
+      "recordedFrom": "citation-readiness-v1/source-review-readiness/READINESS.json (= Wave 3 finalScores = v3 currentScores = Wave 3.1 wave31Score)",
+      "unmet": true,
+      "recordedStates": [
+        "EVIDENCE_AVAILABLE",
+        "HUMAN_REVIEW_NEEDED"
+      ],
+      "recordedWork": {
+        "who": "READER_QING",
+        "act": "Provide a gloss for 府 = 天府, or the PANEL accepts the roster inference explicitly."
+      },
+      "preparationStates": [
+        "HUMAN_REVIEW_PENDING",
+        "PANEL_DECISION_PENDING"
+      ],
+      "toSatisfy": [
+        "TP-OP-01 (R6; this is the c3 gloss item): READER_QING (DOMAIN_REVIEWER) records a gloss that 府 in the 壬 row denotes 天府, or the PANEL explicitly accepts the roster inference (no other 府 star in the 全書 roster; Wave 2 §4.8 c3).",
+        "The other one-character expansions of the row (梁→天梁, 紫→紫微, 武→武曲) are conventions pending TP-OP-01; R6 is extending the TP-OP-01 operand list to cover them.",
+        "The homophony hypothesis 府/輔 is not evidence for either reading and is not used (TU_HOA_VARIANT_MATRIX.md L29)."
+      ],
+      "dependsOn": [
+        "TP-OP-01 (READER_QING / DOMAIN_REVIEWER, or PANEL)",
+        "R6 tuhoa-profile/"
+      ],
+      "changedHere": false
+    },
+    "c4": {
+      "criterion": "4 endpoints",
+      "recorded": "N_A",
+      "recordedFrom": "citation-readiness-v1/source-review-readiness/READINESS.json (= Wave 3 finalScores = v3 currentScores = Wave 3.1 wave31Score)",
+      "unmet": false,
+      "recordedStates": [],
+      "recordedWork": null,
+      "preparationStates": [],
+      "toSatisfy": [
+        "None while the scope stays \"which star carries each 化 for a 壬 birth stem\". Becomes applicable if the PANEL widens the scope to palace relations or formation consumers."
+      ],
+      "dependsOn": [],
+      "changedHere": false
+    },
+    "c5": {
+      "criterion": "5 modifiers",
+      "recorded": "N_A",
+      "recordedFrom": "citation-readiness-v1/source-review-readiness/READINESS.json (= Wave 3 finalScores = v3 currentScores = Wave 3.1 wave31Score)",
+      "unmet": false,
+      "recordedStates": [],
+      "recordedWork": null,
+      "preparationStates": [],
+      "toSatisfy": [
+        "None for the recorded scope (no modifier in the row)."
+      ],
+      "dependsOn": [],
+      "changedHere": false
+    },
+    "c6": {
+      "criterion": "6 exclusions",
+      "recorded": "N_A",
+      "recordedFrom": "citation-readiness-v1/source-review-readiness/READINESS.json (= Wave 3 finalScores = v3 currentScores = Wave 3.1 wave31Score)",
+      "unmet": false,
+      "recordedStates": [],
+      "recordedWork": null,
+      "preparationStates": [],
+      "toSatisfy": [
+        "None for the recorded scope. The natal-only limit is a scope statement recorded under c7, not an exclusion clause in the text."
+      ],
+      "dependsOn": [],
+      "changedHere": false
+    },
+    "c7": {
+      "criterion": "7 profile compatibility",
+      "recorded": "NOT_MET",
+      "recordedFrom": "citation-readiness-v1/source-review-readiness/READINESS.json (= Wave 3 finalScores = v3 currentScores = Wave 3.1 wave31Score)",
+      "unmet": true,
+      "recordedStates": [
+        "HUMAN_REVIEW_NEEDED",
+        "OWNER_DECISION_NEEDED"
+      ],
+      "recordedWork": {
+        "who": "PANEL (after OWNER where a profile policy is open)",
+        "act": "Record a formal profile-compatibility decision for this exact scope: named profile, subject, wording, accepted conditions. Preconditions: OWNER: HW-10 Tứ Hóa profile policy. Immutable binding needs separate engineering authorization."
+      },
+      "preparationStates": [
+        "OWNER_DECISION_PENDING",
+        "PANEL_DECISION_PENDING",
+        "ENGINEERING_PENDING"
+      ],
+      "toSatisfy": [
+        "A recorded PANEL decision for this exact scope, filed on the c7 form (c7Requirements below), after the OWNER has recorded HW-10.a and SA-14 (and TP-03 for the birth-year stem boundary). Without the SA-14 owner record SR-C-03 stays BLOCKED on this point (DECISION_TABLES.md:248-262). Under the proposed rule S6 it stays NOT_MET until that decision exists."
+      ],
+      "dependsOn": [
+        "HW-10.a (OWNER)",
+        "SA-14 (OWNER)",
+        "TP-OP-01",
+        "TP-03 (OWNER)",
+        "HW-10.b (OWNER, label only)",
+        "HW-01 if Ming scope",
+        "HW3-C-08 (standard owner)",
+        "R9 TPL-C7"
+      ],
+      "changedHere": false
+    },
+    "c8": {
+      "criterion": "8 provenance/rights",
+      "recorded": "PARTLY",
+      "recordedFrom": "citation-readiness-v1/source-review-readiness/READINESS.json (= Wave 3 finalScores = v3 currentScores = Wave 3.1 wave31Score)",
+      "unmet": true,
+      "recordedStates": [
+        "RIGHTS_UNCERTAIN",
+        "EVIDENCE_AVAILABLE",
+        "OWNER_DECISION_NEEDED"
+      ],
+      "recordedWork": {
+        "who": "OWNER",
+        "act": "Record the reuse terms as owner (v3 OD-5). C2 has AI-observed the NAJ 子060-0001 secondary-use terms (EV-NAJ-SECONDARY-USE, 2026-10-19; rights-readiness/RIGHTS_MATRIX.json entry NAJ-IMAGES) and the Wikisource rendered footers (EV-WS1-RENDER, EV-WS2-RENDER, EV-WS3-RENDER: site-wide CC BY-SA 4.0 footer; revisions 1963110 (2020) and 2268626 (2023) predate the June 2023 Terms and may fall under 3.0). These are EVIDENCE_AVAILABLE, not owner-recorded, so c8 stays PARTLY. Any expanded/public use needs permission. No legal conclusion is made here."
+      },
+      "preparationStates": [
+        "RIGHTS_PENDING",
+        "OWNER_DECISION_PENDING"
+      ],
+      "toSatisfy": [
+        "OWNER records the NAJ 子060-0001 secondary-use terms (v3 OD-5 = R-5; RIGHTS_MATRIX entry NAJ-IMAGES, evidence EV-NAJ-SECONDARY-USE).",
+        "OWNER decides the Wikisource handling (RIGHTS_MATRIX entry WS-CONTRIB remainingDecisions: licence notice, share-alike scope).",
+        "If the rival 南派 row is cited from iztro: OWNER confirms the MIT notice accompanies the cited span (entry IZ-SOFTWARE).",
+        "Any expanded or public use needs separate permission (preflight L20). No legal conclusion is made here."
+      ],
+      "dependsOn": [
+        "OD-5 = R-5 (OWNER)",
+        "R1 rights-policy/"
+      ],
+      "changedHere": false
+    },
+    "c9": {
+      "criterion": "9 independent designs",
+      "recorded": "NOT_MET",
+      "recordedFrom": "citation-readiness-v1/source-review-readiness/READINESS.json (= Wave 3 finalScores = v3 currentScores = Wave 3.1 wave31Score)",
+      "unmet": true,
+      "recordedStates": [
+        "HUMAN_REVIEW_NEEDED"
+      ],
+      "recordedWork": {
+        "who": "DESIGNER",
+        "act": "Write source-justified reachable positive, negative and boundary birth inputs from the source text and the accepted operands only, after c3 is accepted. Every current example is researcher-written and is NOT a criterion-9 design."
+      },
+      "preparationStates": [
+        "INDEPENDENT_CASE_DESIGN_PENDING"
+      ],
+      "toSatisfy": [
+        "Independent human-designed reachable positive, negative and boundary cases filed on the c9 form (c9Requirements below). S6: stays NOT_MET until they exist. No AI proposal counts."
+      ],
+      "dependsOn": [
+        "TP-OP-01 (c3) acceptance (IND-04)",
+        "c7 profile name (R7 recommendation, not part of IND-04)",
+        "TP-03, TP-04, TP-05 conventions for boundary partitions",
+        "R9 TPL-C9 and TPL-REACH"
+      ],
+      "changedHere": false
+    },
+    "c10": {
+      "criterion": "10 predicate-affecting ambiguity",
+      "recorded": "PARTLY",
+      "recordedFrom": "citation-readiness-v1/source-review-readiness/READINESS.json (= Wave 3 finalScores = v3 currentScores = Wave 3.1 wave31Score)",
+      "unmet": true,
+      "recordedStates": [
+        "EVIDENCE_AVAILABLE",
+        "HUMAN_REVIEW_NEEDED"
+      ],
+      "recordedWork": {
+        "who": "READER_MING then PANEL",
+        "act": "HW-01 human reading of f76L c10; then accept the bounded reading."
+      },
+      "preparationStates": [
+        "HUMAN_REVIEW_PENDING",
+        "PANEL_DECISION_PENDING"
+      ],
+      "toSatisfy": [
+        "HW-01: a human READER_MING (DOMAIN_REVIEWER) reads 冊1 frame 76 L column 10 (壬 row, 府 or 輔) on the NAJ image, not the AI transcription.",
+        "Then the PANEL accepts a bounded reading for every predicate-affecting point: the 科 star of the 壬 row; whether the heading variant between WS2:76 and the W1 AI heading (2 differing characters: WS2 挟火 / W1-AI 挨次; shared 論生年干) affects the birth-stem keying."
+      ],
+      "dependsOn": [
+        "HW-01 (READER_MING)",
+        "PANEL"
+      ],
+      "changedHere": false
+    }
+  },
+  "c7Requirements": {
+    "criterionText": "SOURCE_REVIEW_PREFLIGHT.md:19 (profile compatibility: exact subject, edition, profile, wording and accepted conditions; immutable binding only under separate engineering authorization)",
+    "form": "R9 TPL-C7 (human-review-protocol/templates/c7-panel-decision.template.json); the fields below are the scope-specific content that form must carry for tuhoa_nham. relationToRuntimeProfile, witnessBasis, rivalReadings and c10Bounding are the optional TPL-C7 slots R9 is adding. Every value is blank until a real panel records it.",
+    "preconditions": [
+      {
+        "id": "PRE-1",
+        "item": "HW-10.a OWNER record (R9 TPL-OWNER): may a separately named, source-scoped Tứ Hóa profile exist beside the runtime row? Yes makes c7 decidable; No limits SA-14; Defer leaves c7 NOT_MET (R6 TUHOA_PROFILE_DECISIONS.md:142).",
+        "blocking": true
+      },
+      {
+        "id": "PRE-2",
+        "item": "TP-OP-01 recorded (the c3 item): READER_QING gloss 府 = 天府 (TPL-ADJ) or explicit PANEL acceptance, covering every expansion of the row.",
+        "blocking": true
+      },
+      {
+        "id": "PRE-3",
+        "item": "HW-01 READER_MING record (TPL-ADJ) if the decision names the Ming witness; otherwise the decision states it is Qing-only.",
+        "blocking": "only for Ming scope"
+      },
+      {
+        "id": "PRE-4",
+        "item": "Every panel member filed TPL-COI; no member authored the research for this scope (R9 IND-08).",
+        "blocking": true
+      },
+      {
+        "id": "PRE-5",
+        "item": "SA-14 OWNER record (TPL-OWNER): do 全書 clauses that test 壬 化科 use 天府 (全書 row) or 左輔 (runtime)? Without it SR-C-03 stays BLOCKED on this point (citation-readiness-v1/semantic-adjudication/ADJUDICATION_QUESTIONS.json:1394 SA-14 decisionTable; DECISION_TABLES.md:248-262). SA-14 option 1 itself needs HW-10.a and TP-OP-01. R6 lists SA-14 as a tuhoa_nham.c7 dependency.",
+        "blocking": true
+      },
+      {
+        "id": "PRE-6",
+        "item": "TP-03 OWNER record, with DOMAIN_REVIEWER input: the year boundary that fixes the birth-year stem (linked temporal question HW3-C-10). The panel cites it; it does not decide it.",
+        "blocking": "for the yearBoundary condition and boundary cases"
+      },
+      {
+        "id": "PRE-7",
+        "item": "HW3-C-08 standard-owner record: whether the W3-C strict rule S1-S6 under which the gates were scored is adopted (SOURCE_REVIEW_CRITERIA_REASSESSMENT.md:30; HUMAN_REVIEW_REQUESTS.md:14).",
+        "blocking": "for any later scoring addendum"
+      },
+      {
+        "id": "PRE-8",
+        "item": "HW-10.b OWNER record: the name of the runtime row, used as the rival label in the record.",
+        "blocking": "label only"
+      }
+    ],
+    "fieldsToRecord": [
+      {
+        "field": "scope.subject",
+        "value": null,
+        "guidance": "Whole 壬 row or 科 cell only (PQ-NHAM-01)."
+      },
+      {
+        "field": "scope.profileName",
+        "value": null,
+        "guidance": "Exact profile name; must be consistent with the HW-10.a record."
+      },
+      {
+        "field": "relationToRuntimeProfile",
+        "value": null,
+        "guidance": "Optional TPL-C7 slot. Separately named variant / other, from HW-10.a; the rival is named by the HW-10.b label. Not a correction of 左輔 (SA-14)."
+      },
+      {
+        "field": "witnessBasis",
+        "value": null,
+        "guidance": "Optional TPL-C7 slot. QING_ONLY (WS2 1963110) or MING_AND_QING (needs HW-01)."
+      },
+      {
+        "field": "scope.governingLocators",
+        "value": null,
+        "guidance": "At least WS2:76 and WS2:82 by committed file+line; state the decision on 77-84 (PQ-NHAM-03) and on WS2:84 slot order (PQ-NHAM-04)."
+      },
+      {
+        "field": "scope.editionIds",
+        "value": null,
+        "guidance": "sourceId ziwei-quanshu-tradition plus an edition identifier for the revision; none is registered today."
+      },
+      {
+        "field": "scope.wording",
+        "value": null,
+        "guidance": "The exact claim wording approved, in project words; no protected text."
+      },
+      {
+        "field": "acceptedConditions.natalOnly",
+        "value": null,
+        "guidance": "Birth-year stem only; temporal 四化 excluded."
+      },
+      {
+        "field": "acceptedConditions.yearBoundary",
+        "value": null,
+        "guidance": "Cited from the TP-03 OWNER record (linked HW3-C-10), or recorded as unresolved and excluded from cases. Not a panel decision."
+      },
+      {
+        "field": "acceptedConditions.operands",
+        "value": null,
+        "guidance": "Reference to the TP-OP-01 record."
+      },
+      {
+        "field": "rivalReadings",
+        "value": null,
+        "guidance": "Optional TPL-C7 slot. Cites the SA-14 OWNER record and the HW-10.b label for the 左輔 row; homophony hypothesis excluded as evidence. The panel records, it does not decide (PQ-NHAM-09 is routed to the OWNER)."
+      },
+      {
+        "field": "c10Bounding",
+        "value": null,
+        "guidance": "Optional TPL-C7 slot. Accepted bounded reading for the 科 star and the heading variant."
+      },
+      {
+        "field": "outcome",
+        "value": null,
+        "guidance": "Use the outcome vocabulary of R9 TPL-C7. This dossier does not define or presume an outcome."
+      },
+      {
+        "field": "dissent",
+        "value": null,
+        "guidance": "Recorded per member (R9 TPL-DISAGREE)."
+      },
+      {
+        "field": "doesNotAuthorize",
+        "value": [
+          "runtime change",
+          "tuHoaMap.json edit",
+          "profile selector",
+          "default profile",
+          "public release",
+          "any gate score change (scoring is a later addendum)"
+        ],
+        "guidance": "Fixed."
+      }
+    ]
+  },
+  "c9Requirements": {
+    "criterionText": "SOURCE_REVIEW_PREFLIGHT.md:21 (source-justified reachable positives, valid negatives and required boundary partitions after operand acceptance)",
+    "form": "R9 TPL-C9 (c9-case-design.template.json) and TPL-REACH (reachability-confirmation.template.json). Boundary rows fill sourceDefinesThisBoundary.",
+    "whoMayDesign": "A human DESIGNER who wrote none of the research packets (wave 2, wave 3, wave 3.1, source-reproducibility v1-v3, citation-readiness-v1, human-review-preparation-v1), is not an AI, and is not a voting panel member for this scope (R9 IND-03, IND-06).",
+    "independenceConditions": [
+      "Design starts only after the c3 (TP-OP-01) acceptance is recorded (IND-04). R7 additionally recommends waiting until the c7 profile name is recorded; that recommendation is not part of IND-04.",
+      "Works from the source text (committed WS2 lines by file+line; the NAJ image directly) and the accepted operands only (IND-03).",
+      "Does not receive the researcher proposals P1/N1/B1/B2/N2 (IND-05). R7 also recommends withholding this dossier's scenarioProperties before submission; they are for the PANEL coverage check after design.",
+      "Expected outcomes are derived from the source rule, never by running the runtime, whose tuHoaMap.json row is the rival under review (IND-02, IND-07).",
+      "A different person confirms reachability without using the runtime table as the oracle (IND-07)."
+    ],
+    "eachCaseMustSpecify": [
+      "caseId, type (positive / negative / boundary), designer identifier and TPL-COI reference",
+      "birth input in runtime-accepted form: solar day, month, year (1200-2199), clock hour 0-23, gender",
+      "the same input in lunar form: year stem-branch, lunar month, leap flag, lunar day, hour branch, and the calendar used for conversion",
+      "year-boundary (TP-03), leap-month (TP-04) and 子-hour (TP-05) conventions assumed",
+      "source rule and locator (file+line) justifying the expectation; operands used (TP-OP-01 record id)",
+      "expected outcome under the profile under review: which star carries each named 化 and which palace branch holds it",
+      "for discriminating cases, the expected outcome under the rival row and the fact that makes them differ",
+      "for boundary cases, sourceDefinesThisBoundary (YES only if the source text itself states the boundary)",
+      "reachability evidence (how existence of the input was established) and the TPL-REACH reference",
+      "what the case does not test"
+    ],
+    "minimumSet": "At least one reachable positive, one valid negative and every boundary partition the PANEL requires (preflight :21). For this scope at least one positive must discriminate between the 全書 row and the runtime / iztro row (Wave 3.1: B1 is the only discriminating researcher design)."
+  },
+  "reachability": {
+    "inputReachable": "YES for inputs: every lunar month has days 1-29, and 壬 lunar years fall inside the accepted solar range 1200-2199 (chartInput.js L1-2). The algebra space excludes day 30 and leap months.",
+    "outputObservableInRuntime": "NO for the 全書 profile: the runtime has one table (tuHoaMap.json:50, 左輔) and no selector; modernMajorMutagenBinding.js:389 requires the default table. A 全書 positive can be designed and its expectation derived from the source, but the runtime cannot produce it. Executing it needs separate engineering authorization (TP-ENG-01; ENGINEERING_PENDING).",
+    "discriminatingFacts": [
+      {
+        "id": "DF-1",
+        "fact": "Relative position of 天府 and 左輔. 天府 depends on the lunar day and the Cục (which depends on the Mệnh stem-branch, i.e. year stem, month and hour); 左輔 depends on the placement month. Different palaces → the 化科 palace differs; same palace → palace-level identical."
+      },
+      {
+        "id": "DF-2",
+        "fact": "Output granularity. At palace level only DF-1 discriminates. At star-association level (normalizeChart.js:60-75 association.sourceName) every 壬 chart discriminates (天府 vs Tả Phù)."
+      },
+      {
+        "id": "DF-3",
+        "fact": "Year boundary (convention, TP-03; linked temporal question HW3-C-10). The runtime keys the stem to the lunar year (lunar.js:103-127). Births between 立春 and lunar new year can change 辛/壬 or 壬/癸 under a 立春 convention."
+      },
+      {
+        "id": "DF-4",
+        "fact": "Leap month (convention, TP-04). The runtime shifts the placement month for a leap-month day >= 15 (tuviRules.mjs:22-25), which moves 左輔 and the Mệnh."
+      },
+      {
+        "id": "DF-5",
+        "fact": "子 hour (convention, TP-05). Clock hours 23 and 0 both map to 子 without date rollover (hourBranch.js; chartRoutes.js:22-38); a day-rollover convention would change the lunar day and so 天府."
+      },
+      {
+        "id": "DF-6",
+        "fact": "Mệnh visibility. In 1,980 algebra inputs 天府 is in Mệnh while 左輔 is elsewhere; in 1,908 the reverse; in 180 both are in Mệnh (R7 re-run of the researcher algebra; AI-derived)."
+      }
+    ],
+    "colocationByLunarMonth": {
+      "note": "R7 re-run of reachability-algebra.mjs (AI-derived, not independent): 天府 and 左輔 in the same palace for a 壬 birth, counts per lunar month 1-12.",
+      "counts": {
+        "1": 96,
+        "2": 108,
+        "3": 120,
+        "4": 132,
+        "5": 156,
+        "6": 180,
+        "7": 228,
+        "8": 228,
+        "9": 240,
+        "10": 216,
+        "11": 216,
+        "12": 168
+      },
+      "total": 2088
+    }
+  },
+  "scenarioProperties": {
+    "label": "AI_PROPOSAL_NOT_C9",
+    "note": "Properties a complete independent design would need to cover. They are not cases, contain no birth inputs, are for the PANEL coverage check, and R7 recommends they are not given to the designer before design. Boundary items record sourceDefinesThisBoundary: none of these boundaries is stated by the source row; SP-BND-2/3/4 are convention partitions.",
+    "items": [
+      {
+        "id": "SP-POS-1",
+        "kind": "positive",
+        "label": "AI_PROPOSAL_NOT_C9",
+        "property": "壬 birth stem (under the TP-03 year boundary); 天府 and 左輔 in different palaces; expectation under the profile under review: 化科 on 天府's palace and not on 左輔's.",
+        "discriminating": true,
+        "dependsOn": [
+          "TP-OP-01",
+          "c7",
+          "TP-03",
+          "DF-1"
+        ]
+      },
+      {
+        "id": "SP-POS-2",
+        "kind": "positive",
+        "label": "AI_PROPOSAL_NOT_C9",
+        "property": "Full row only if the PANEL scopes the whole row: 祿 天梁, 權 紫微, 忌 武曲 cells. The expansions 梁→天梁, 紫→紫微, 武→武曲 are conventions pending TP-OP-01. Non-discriminating (all profiles agree).",
+        "discriminating": false,
+        "dependsOn": [
+          "PQ-NHAM-01",
+          "TP-OP-01"
+        ]
+      },
+      {
+        "id": "SP-NEG-1",
+        "kind": "negative",
+        "label": "AI_PROPOSAL_NOT_C9",
+        "property": "壬 birth stem, 左輔 in a palace without 天府: under the profile under review 左輔 carries no 化科.",
+        "discriminating": true,
+        "dependsOn": [
+          "TP-OP-01",
+          "DF-1"
+        ]
+      },
+      {
+        "id": "SP-NEG-2",
+        "kind": "negative",
+        "label": "AI_PROPOSAL_NOT_C9",
+        "property": "Birth stem not 壬 while a flowing-year or decadal palace stem is 壬: the natal-only profile applies no 化 from that stem. Must not be confused with the runtime modern decadal projection (modernMajor.js:72).",
+        "discriminating": false,
+        "dependsOn": [
+          "EV-P04",
+          "acceptedConditions.natalOnly"
+        ]
+      },
+      {
+        "id": "SP-NEG-3",
+        "kind": "negative",
+        "label": "AI_PROPOSAL_NOT_C9",
+        "property": "Birth stem 癸 (the other row on WS2:82) or 辛: the 壬 row does not fire.",
+        "discriminating": false,
+        "dependsOn": []
+      },
+      {
+        "id": "SP-BND-1",
+        "kind": "boundary",
+        "label": "AI_PROPOSAL_NOT_C9",
+        "partitionKind": "PLACEMENT_DERIVED_PARTITION",
+        "sourceDefinesThisBoundary": "NO",
+        "property": "天府 and 左輔 co-located: palace-level outcome identical under both rows; only the star association differs (DF-2).",
+        "discriminating": "only at star-association level",
+        "dependsOn": [
+          "DF-1",
+          "DF-2",
+          "PQ-NHAM-10"
+        ]
+      },
+      {
+        "id": "SP-BND-2",
+        "kind": "boundary",
+        "label": "AI_PROPOSAL_NOT_C9",
+        "partitionKind": "CONVENTION_PARTITION",
+        "sourceDefinesThisBoundary": "NO",
+        "property": "Birth between 立春 and lunar new year near a 辛/壬 or 壬/癸 change (DF-3). Expected row NOT_DETERMINED until the TP-03 OWNER record exists; otherwise record as excluded.",
+        "discriminating": "depends on TP-03",
+        "dependsOn": [
+          "TP-03",
+          "HW3-C-10 (linked)",
+          "acceptedConditions.yearBoundary"
+        ]
+      },
+      {
+        "id": "SP-BND-3",
+        "kind": "boundary",
+        "label": "AI_PROPOSAL_NOT_C9",
+        "partitionKind": "CONVENTION_PARTITION",
+        "sourceDefinesThisBoundary": "NO",
+        "property": "Leap-month birth with lunar day >= 15 where the month shift moves 左輔 relative to 天府 (DF-4). Include only with the TP-04 leap-month convention recorded.",
+        "discriminating": "convention-dependent",
+        "dependsOn": [
+          "TP-04"
+        ]
+      },
+      {
+        "id": "SP-BND-4",
+        "kind": "boundary",
+        "label": "AI_PROPOSAL_NOT_C9",
+        "partitionKind": "CONVENTION_PARTITION",
+        "sourceDefinesThisBoundary": "NO",
+        "property": "Clock hour 23 where a day-rollover convention would change the lunar day and the 天府 palace (DF-5). Include only with the TP-05 子-hour convention recorded.",
+        "discriminating": "convention-dependent",
+        "dependsOn": [
+          "TP-05"
+        ]
+      },
+      {
+        "id": "SP-BND-5",
+        "kind": "boundary",
+        "label": "AI_PROPOSAL_NOT_C9",
+        "partitionKind": "CALENDAR_REACHABILITY_PARTITION",
+        "sourceDefinesThisBoundary": "NO",
+        "property": "Lunar day 30 (outside the researcher algebra space): reachability must be shown from a real calendar.",
+        "discriminating": "as SP-POS-1 / SP-BND-1",
+        "dependsOn": [
+          "TPL-REACH"
+        ]
+      }
+    ]
+  },
+  "dependencies": [
+    {
+      "id": "HW-01",
+      "role": "READER_MING (DOMAIN_REVIEWER)",
+      "item": "Read 冊1 f76L c10 on the NAJ image (府 or 輔). HW-01 covers both 庚 and 壬; only the 壬 cell matters here (庚 half is SA-12).",
+      "source": "knowledge-wave-2/HUMAN_REVIEW_QUEUE_DELTA.md:11",
+      "gates": [
+        "c10",
+        "c1 (Ming)",
+        "c7 (Ming scope)"
+      ],
+      "state": "HUMAN_REVIEW_PENDING"
+    },
+    {
+      "id": "HW-10.a",
+      "role": "OWNER",
+      "item": "May a separately named, source-scoped Tứ Hóa profile exist beside the runtime row? (R6 split of HW-10; PRE-1.)",
+      "source": "knowledge-wave-2/HUMAN_REVIEW_QUEUE_DELTA.md:20; tuhoa-profile/TUHOA_PROFILE_DECISIONS.md:142",
+      "gates": [
+        "c7"
+      ],
+      "state": "OWNER_DECISION_PENDING"
+    },
+    {
+      "id": "HW-10.b",
+      "role": "OWNER",
+      "item": "Name of the runtime row (the rival label in the c7 record); no cell changes.",
+      "source": "tuhoa-profile/TUHOA_PROFILE_DECISIONS.md:143",
+      "gates": [
+        "c7 (label)"
+      ],
+      "state": "OWNER_DECISION_PENDING"
+    },
+    {
+      "id": "SA-14",
+      "role": "OWNER",
+      "item": "Do 全書 clauses that test 壬 化科 use 天府 or 左輔? Option 1 needs HW-10.a and TP-OP-01. Without it SR-C-03 stays BLOCKED on this point (PRE-5).",
+      "source": "citation-readiness-v1/semantic-adjudication/DECISION_TABLES.md:248-262; tuhoa-profile/TUHOA_PROFILE_DECISIONS.md:119",
+      "gates": [
+        "c7"
+      ],
+      "state": "OWNER_DECISION_PENDING"
+    },
+    {
+      "id": "TP-OP-01",
+      "role": "READER_QING (DOMAIN_REVIEWER) or PANEL",
+      "item": "The c3 gloss item: 府 = 天府 and the other one-character expansions of the row (R6 is extending the list to 梁/紫/武).",
+      "source": "tuhoa-profile/TUHOA_PROFILE_DECISIONS.md:117; READINESS.json tuhoa_nham gates.c3",
+      "gates": [
+        "c3",
+        "c9 (starts after, IND-04)"
+      ],
+      "state": "HUMAN_REVIEW_PENDING"
+    },
+    {
+      "id": "TP-03",
+      "role": "OWNER, with DOMAIN_REVIEWER input",
+      "item": "Year boundary for the birth-year stem that keys natal Tứ Hóa. Distinct from, and linked to, HW3-C-10.",
+      "source": "tuhoa-profile/TUHOA_PROFILE_DECISIONS.md:121",
+      "gates": [
+        "c7 condition (yearBoundary)",
+        "c9 boundary (SP-BND-2)"
+      ],
+      "state": "OWNER_DECISION_PENDING"
+    },
+    {
+      "id": "HW3-C-10",
+      "role": "OWNER, with DOMAIN_REVIEWER input",
+      "item": "Year boundary for temporal rules; linked to TP-03, not the same question.",
+      "source": "knowledge-wave-3/temporal/HUMAN_REVIEW_REQUESTS.md:16",
+      "gates": [
+        "linked only"
+      ],
+      "state": "OWNER_DECISION_PENDING"
+    },
+    {
+      "id": "TP-04",
+      "role": "OWNER (R6 id)",
+      "item": "Leap-month convention (SP-BND-3, DF-4).",
+      "source": "R6 tuhoa-profile/ (id per Lead ruling)",
+      "gates": [
+        "c9 boundary"
+      ],
+      "state": "OWNER_DECISION_PENDING"
+    },
+    {
+      "id": "TP-05",
+      "role": "OWNER (R6 id)",
+      "item": "子-hour convention (SP-BND-4, DF-5).",
+      "source": "R6 tuhoa-profile/ (id per Lead ruling)",
+      "gates": [
+        "c9 boundary"
+      ],
+      "state": "OWNER_DECISION_PENDING"
+    },
+    {
+      "id": "HW3-C-08",
+      "role": "OWNER (standard owner)",
+      "item": "Adopt or reject the W3-C strict rule S1-S6 under which the recorded gates were scored; today it is an unadopted proposal (PRE-7).",
+      "source": "knowledge-wave-3/temporal/SOURCE_REVIEW_CRITERIA_REASSESSMENT.md:30; HUMAN_REVIEW_REQUESTS.md:14",
+      "gates": [
+        "all (scoring rule)"
+      ],
+      "state": "OWNER_DECISION_PENDING"
+    },
+    {
+      "id": "OD-5",
+      "alias": "R-5",
+      "role": "OWNER",
+      "item": "Record the NAJ image reuse terms.",
+      "source": "source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:29",
+      "gates": [
+        "c8"
+      ],
+      "state": "RIGHTS_PENDING"
+    },
+    {
+      "id": "TP-ENG-01",
+      "role": "OWNER authorizes; engineering later",
+      "item": "Engineering prerequisites: no profile selector in tuHoaMap.json; releasePolicy grants no sourceReview. Not needed for a named-scope Source Review.",
+      "source": "tuhoa-profile/TUHOA_PROFILE_DECISIONS.md:126; releasePolicy.js:20, :30",
+      "gates": [
+        "none (post-approval)"
+      ],
+      "state": "ENGINEERING_PENDING"
+    },
+    {
+      "id": "R6",
+      "role": "parallel worker",
+      "item": "tuhoa-profile/ id mapping used here: HW-10 → HW-10.a (PRE-1) and HW-10.b (rival label); c3 gloss → TP-OP-01; birth-year boundary → TP-03 (linked HW3-C-10); leap month → TP-04; 子 hour → TP-05; engineering → TP-ENG-01; SA-14 is a c7 dependency.",
+      "state": "read"
+    },
+    {
+      "id": "R9",
+      "role": "parallel worker",
+      "item": "human-review-protocol/: TPL-C7 (with optional slots relationToRuntimeProfile, witnessBasis, rivalReadings, c10Bounding), TPL-C9, TPL-REACH, TPL-ADJ, TPL-OWNER, TPL-COI and IND-01..IND-10.",
+      "state": "read"
+    },
+    {
+      "id": "R1",
+      "role": "parallel worker",
+      "item": "rights-policy/: quotation and rights decisions bearing on c8 (NAJ record R-5).",
+      "state": "not read by R7"
+    }
+  ],
+  "rights": {
+    "note": "No legal conclusion. Statuses from RIGHTS_MATRIX.json (C2, 2026-10-19).",
+    "items": [
+      {
+        "layer": "Wikisource transcription (WS2 1963110)",
+        "entry": "WS-CONTRIB",
+        "evidence": "EV-WS2-RENDER",
+        "status": [
+          "EVIDENCE_AVAILABLE",
+          "OWNER_DECISION_NEEDED"
+        ],
+        "restriction": "Quote Qing text only as committed in v3 qing-excerpts, by file+line. Site-wide CC BY-SA 4.0 footer observed; the 2020 revision may fall under 3.0. Attribution and share-alike handling are open owner decisions."
+      },
+      {
+        "layer": "NAJ images (W1)",
+        "entry": "NAJ-IMAGES",
+        "evidence": "EV-NAJ-SECONDARY-USE",
+        "status": [
+          "EVIDENCE_AVAILABLE",
+          "OWNER_DECISION_NEEDED"
+        ],
+        "restriction": "No image bytes in the repository. The HW-01 reader views the image at NAJ. Credit 国立公文書館所蔵 if an image is ever shown (recommended, not stated as mandatory). Not owner-recorded (OD-5 = R-5)."
+      },
+      {
+        "layer": "iztro (rival 南派 row)",
+        "entry": "IZ-SOFTWARE",
+        "evidence": "EV-IZTRO-LICENSE",
+        "status": [
+          "EVIDENCE_AVAILABLE"
+        ],
+        "restriction": "MIT notice must accompany any committed span; sources.json L248/L267 record a footer \"all rights reserved\" conflict (unresolved)."
+      },
+      {
+        "layer": "T1 / V1 / H1",
+        "entry": "T1-WORK and related",
+        "evidence": null,
+        "status": [
+          "RIGHTS_UNCERTAIN"
+        ],
+        "restriction": "Never quoted. Panel materials use locators (T1 §8.23 p.13-14) only."
+      }
+    ],
+    "c8Effect": "c8 stays PARTLY. EVIDENCE_AVAILABLE is not owner-recorded; any expanded or public use needs permission."
+  },
+  "panelQuestions": [
+    {
+      "id": "PQ-NHAM-01",
+      "gate": "c7",
+      "routedTo": "PANEL",
+      "question": "Is the reviewed subject the whole 壬 row or only its 科 cell?"
+    },
+    {
+      "id": "PQ-NHAM-02",
+      "gate": "c1/c7/c10",
+      "routedTo": "PANEL",
+      "question": "Is the witness basis Qing-only (WS2 1963110) or Ming-and-Qing (requires HW-01 first)?"
+    },
+    {
+      "id": "PQ-NHAM-03",
+      "gate": "c2",
+      "routedTo": "PANEL",
+      "question": "Is ratification limited to the committed lines 76, 78, 80, 82, 84, or must lines 77, 79, 81, 83 be observed first?"
+    },
+    {
+      "id": "PQ-NHAM-04",
+      "gate": "c2/c3",
+      "routedTo": "PANEL",
+      "question": "Does the worked example at WS2:84 fix the 祿/權/科/忌 slot order for the 壬 row?"
+    },
+    {
+      "id": "PQ-NHAM-05",
+      "gate": "c3",
+      "routedTo": "PANEL (or READER_QING via TP-OP-01)",
+      "question": "Are 府 = 天府 and the other expansions (TP-OP-01) accepted on the roster inference, or is a READER_QING gloss required?"
+    },
+    {
+      "id": "PQ-NHAM-06",
+      "gate": "c10",
+      "routedTo": "PANEL",
+      "question": "Does the heading difference between WS2:76 and the W1 AI heading (2 characters) affect the birth-stem keying?"
+    },
+    {
+      "id": "PQ-NHAM-07",
+      "gate": "c7",
+      "routedTo": "PANEL",
+      "question": "Given the HW-10.a and SA-14 owner records, under what exact profile name and relation to the runtime row is the scope compatible, if at all?"
+    },
+    {
+      "id": "PQ-NHAM-08",
+      "gate": "c7/c9",
+      "routedTo": "OWNER (TP-03, with DOMAIN_REVIEWER input)",
+      "question": "Which year boundary defines a 壬 birth for this profile, or is the boundary excluded from cases? The panel cites the TP-03 record."
+    },
+    {
+      "id": "PQ-NHAM-09",
+      "gate": "c7",
+      "routedTo": "OWNER (SA-14; label HW-10.b)",
+      "question": "How is the 左輔 row of T1, iztro and the runtime recorded: as another profile, not an emendation? The panel records the owner outcome."
+    },
+    {
+      "id": "PQ-NHAM-10",
+      "gate": "c9",
+      "routedTo": "PANEL",
+      "question": "Must c9 outcomes be stated at star-association level, palace level, or both?"
+    },
+    {
+      "id": "PQ-NHAM-11",
+      "gate": "c9",
+      "routedTo": "PANEL",
+      "question": "Which boundary partitions are required (co-location, year boundary TP-03, leap month TP-04, 子 hour TP-05, day 30)?"
+    },
+    {
+      "id": "PQ-NHAM-12",
+      "gate": "c8",
+      "routedTo": "PANEL (owner records R-5 and Wikisource items)",
+      "question": "Which rights records must exist before the session, as distinct from before any release?"
+    },
+    {
+      "id": "PQ-NHAM-13",
+      "gate": "scope",
+      "routedTo": "PANEL",
+      "question": "Confirm that formation consumers (combo_16, 18, 43) and temporal 四化 are out of scope."
+    }
+  ],
+  "approvalRecordFields": [
+    "recordId, recordType, templateId and version (R9 TPL-C7; scoring is a later separate addendum)",
+    "candidateId tuhoa_nham, packId SR-C-03",
+    "evidencePacket: packetId, commitSha, manifestSha256 (R9 commonRequiredFields)",
+    "scope.subject, scope.profileName, relationToRuntimeProfile, witnessBasis (optional TPL-C7 slots)",
+    "source binding: sourceId, editionId(s) or revision ids (WS2 revid 1963110 + sha1; NAJ 子060-0001 frame/column if Ming), governing locators with committed line hashes",
+    "approved wording (project words; no protected text)",
+    "acceptedConditions: natal only, year boundary (TP-03 record), operands (TP-OP-01 record id), slot order",
+    "exclusions and out-of-scope list",
+    "rivalReadings and c10Bounding (optional TPL-C7 slots), citing SA-14 and HW-10.b",
+    "per-gate references: c1/c2 ratification, TP-OP-01 (c3) record, HW-01 record, HW-10.a / HW-10.b / SA-14 / TP-03 owner records, HW3-C-08 record, c8 owner rights records (R-5 and Wikisource), c9 case-design records, TPL-REACH records, c10 bounded reading",
+    "panel: members (identifier, role, qualification statement), chair, TPL-COI refs, attendance, per-member position, dissent (TPL-DISAGREE)",
+    "decision outcome and reasons",
+    "recordedAt, signature.method, signature.value per member",
+    "aiAssistanceDisclosure",
+    "supersedes / correction chain (TPL-CORR)",
+    "doesNotAuthorize: runtime change, tuHoaMap.json edit, profile selector, default profile, public release; engineering binding needs separate authorization"
+  ],
+  "states": {
+    "vocabulary": "human-review-preparation-v1/CONTRACT.md §Decision states",
+    "candidate": [
+      "RESEARCH_PREPARED",
+      "OWNER_DECISION_PENDING",
+      "HUMAN_REVIEW_PENDING",
+      "PANEL_DECISION_PENDING",
+      "INDEPENDENT_CASE_DESIGN_PENDING",
+      "RIGHTS_PENDING",
+      "ENGINEERING_PENDING"
+    ],
+    "neverClaimed": [
+      "SOURCE_VERIFIED",
+      "HUMAN_VERIFIED",
+      "EXPERT_APPROVED",
+      "RELEASE_AUTHORIZED"
+    ],
+    "eligible": false,
+    "eligibleCandidatesOverall": 0
+  },
+  "inputs": [
+    {
+      "key": "contract",
+      "path": "docs/knowledge/research/human-review-preparation-v1/CONTRACT.md",
+      "sha256LF": "fcb8a3ce7a53858ce2b6647f2001e6853adfa19c3b929c7f470710307756f333"
+    },
+    {
+      "key": "readinessJson",
+      "path": "docs/knowledge/research/citation-readiness-v1/source-review-readiness/READINESS.json",
+      "sha256LF": "af49bfac9fb1eac3460672a6ba50c32315217b651c455e7b28d08942f422bc90"
+    },
+    {
+      "key": "readinessMd",
+      "path": "docs/knowledge/research/citation-readiness-v1/source-review-readiness/READINESS.md",
+      "sha256LF": "296d4b47744c1e48ef7dfd288ee2fbcea8920a5a2f198420cd382bfcfd297865"
+    },
+    {
+      "key": "standard",
+      "path": "docs/knowledge/research/knowledge-first-batch-36/SOURCE_REVIEW_PREFLIGHT.md",
+      "sha256LF": "3b41774558a25c5a9091efeb6e9939433aa4711a675f9c8f629f88e1b54f27ca"
+    },
+    {
+      "key": "scoringRule",
+      "path": "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CRITERIA_REASSESSMENT.md",
+      "sha256LF": "a17d4e13caa78ed63ae72f60160372f9bbb68e376f05491d79833ea50c54120f"
+    },
+    {
+      "key": "wave3CandidatesMd",
+      "path": "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.md",
+      "sha256LF": "ba1851bf37b17fa38e4b84346ce26eb563d06f541d5745d6a9ad0197ab74d88c"
+    },
+    {
+      "key": "wave3CandidatesJson",
+      "path": "docs/knowledge/research/knowledge-wave-3/temporal/SOURCE_REVIEW_CANDIDATES.json",
+      "sha256LF": "da04f42a33acd51e5707452193b8f4430c3403f7e3eb712c8400ec3ab16b164f"
+    },
+    {
+      "key": "wave3TemporalRequests",
+      "path": "docs/knowledge/research/knowledge-wave-3/temporal/HUMAN_REVIEW_REQUESTS.md",
+      "sha256LF": "16d487191a49594bb9c9cecc6c84d2c457f47ce7ce9a2514f00df11045cef2a7"
+    },
+    {
+      "key": "wave31Dossiers",
+      "path": "docs/knowledge/research/knowledge-wave-3-1/source-review/SOURCE_REVIEW_DOSSIERS.json",
+      "sha256LF": "5fc0fd517bf3bbbca7739681965762b6fed579f0a9779efe3d0be0ff2cfe739b"
+    },
+    {
+      "key": "wave31Examples",
+      "path": "docs/knowledge/research/knowledge-wave-3-1/source-review/EXAMPLE_PROPOSALS.json",
+      "sha256LF": "3d3a2b31985d43bd92b171d39cd3c6058a30d66962ac53440fe27b421b225557"
+    },
+    {
+      "key": "wave31Algebra",
+      "path": "docs/knowledge/research/knowledge-wave-3-1/source-review/reachability-algebra.mjs",
+      "sha256LF": "980eed6767346d1faae943a30741eef3830d89bebc3fddf04a21b2d8d73dfc08"
+    },
+    {
+      "key": "v3Reassessment",
+      "path": "docs/knowledge/research/source-reproducibility-v3/source-review-update/CANDIDATE_REASSESSMENT.json",
+      "sha256LF": "b7e2c87cb6780ffb0106cf5270e2877b28a5750e0d9096473daa5c451d97181c"
+    },
+    {
+      "key": "v3ExcerptIndex",
+      "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/EXCERPT_INDEX.json",
+      "sha256LF": "f9a2f776180bd9abf2b9acd6e15af31fcf12c22ef33c370151aad72c65a16443"
+    },
+    {
+      "key": "v3Ws2Excerpt",
+      "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+      "sha256LF": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875"
+    },
+    {
+      "key": "v3Licence",
+      "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/LICENSE_AND_ATTRIBUTION.md",
+      "sha256LF": "6456a01482f38b4d846476cd5da90b22899bd55c3981e8542358679bccfe0aff"
+    },
+    {
+      "key": "v3Queue",
+      "path": "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md",
+      "sha256LF": "71ae50394f57c41cbe774df2402b3d55b545f95e53ac56c486684e31d17df8c7"
+    },
+    {
+      "key": "v1Blockers",
+      "path": "docs/knowledge/research/source-reproducibility-v1/SOURCE_REVIEW_BLOCKERS.json",
+      "sha256LF": "9686f80ea8515c3e920e7b398a9d8a433a63f9396b9c6228505135a71cd73d70"
+    },
+    {
+      "key": "rightsMatrix",
+      "path": "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS_MATRIX.json",
+      "sha256LF": "144efdc1809b83f8d12f2530f82c304a0916105afa4d6914bfdbb01b0b1b1a4b"
+    },
+    {
+      "key": "decisionTables",
+      "path": "docs/knowledge/research/citation-readiness-v1/semantic-adjudication/DECISION_TABLES.md",
+      "sha256LF": "63a266bb1eeb7bf97be7ec7374f87b7c0dcd7c8633c847a2edbbad60bc759014"
+    },
+    {
+      "key": "adjudicationQuestions",
+      "path": "docs/knowledge/research/citation-readiness-v1/semantic-adjudication/ADJUDICATION_QUESTIONS.json",
+      "sha256LF": "a5abc17aa9575acd151b2d05ec71e233f3f777d702d5169bf63029b50d18727c"
+    },
+    {
+      "key": "r6Decisions",
+      "path": "docs/knowledge/research/human-review-preparation-v1/tuhoa-profile/TUHOA_PROFILE_DECISIONS.json",
+      "sha256LF": "af912e5e1649fbea541072dfbf5c2da987fce01f4f838883623a2935df783089"
+    },
+    {
+      "key": "r6DecisionsMd",
+      "path": "docs/knowledge/research/human-review-preparation-v1/tuhoa-profile/TUHOA_PROFILE_DECISIONS.md",
+      "sha256LF": "9cc537b0f9b7ef0a54af942577843e543261ce7eb2b11a496937fe080b007876"
+    },
+    {
+      "key": "r9Protocol",
+      "path": "docs/knowledge/research/human-review-preparation-v1/human-review-protocol/PROTOCOL.json",
+      "sha256LF": "c5efe8e7f79b598d49b169fb2283e58853573837e27bb83835b5c53fb2484fcd"
+    },
+    {
+      "key": "humanDecisionPacket",
+      "path": "docs/knowledge/research/citation-readiness-v1/HUMAN_DECISION_PACKET.md",
+      "sha256LF": "f7d1fc9edcf6e0f286231474fc0969d0705ad8554de4290fb9059cba31b80f7f"
+    },
+    {
+      "key": "wave2Readiness",
+      "path": "docs/knowledge/research/knowledge-wave-2/SOURCE_REVIEW_READINESS.md",
+      "sha256LF": "a766d2711ecd10e81837b0ea6b4c3c98c0a74ac02f928b031ebbf3ca3c586e69"
+    },
+    {
+      "key": "wave2TuHoa",
+      "path": "docs/knowledge/research/knowledge-wave-2/TU_HOA_RESEARCH.md",
+      "sha256LF": "36b4a8e51e653b3a65198a34fda2e433b52ebbffab02bd5e627830bb45268488"
+    },
+    {
+      "key": "wave2Queue",
+      "path": "docs/knowledge/research/knowledge-wave-2/HUMAN_REVIEW_QUEUE_DELTA.md",
+      "sha256LF": "d8c8d91c6501d16570dbfc09a62084b23c63558c386b2984c199e4abff5cedc6"
+    },
+    {
+      "key": "w1K",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "sha256LF": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6"
+    },
+    {
+      "key": "variantMatrix",
+      "path": "docs/knowledge/research/knowledge-wave-3/supporting/TU_HOA_VARIANT_MATRIX.md",
+      "sha256LF": "a8a9921f4dbfdac09fb6acabd02b08a8e19a38ac0b19bdd3d19eea0480b92c51"
+    },
+    {
+      "key": "profileCompat",
+      "path": "docs/knowledge/research/knowledge-wave-3/supporting/PROFILE_COMPATIBILITY.md",
+      "sha256LF": "51f07c4470efc0224a8013a4c4d7f16ec2b5e39efba4a7c206528ed77115b12e"
+    },
+    {
+      "key": "iztroDoc",
+      "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+      "sha256LF": "084984efdc46adbc115fc35707f80d1dfd28d114ac26645f3c8dd561f1b1cf09"
+    },
+    {
+      "key": "sourceIdentity",
+      "path": "docs/knowledge/research/evidence-integration/source-identity.json",
+      "sha256LF": "f5e64b486427b8342ea404f808b242af8020ee478f09b57b514cd3b501cfe666"
+    },
+    {
+      "key": "najRegions",
+      "path": "docs/knowledge/research/evidence-integration/naj-region-reacquisition.json",
+      "sha256LF": "657b46179df26af5830361f1762009e65abe8193b95fe5b5489af90b69078331"
+    },
+    {
+      "key": "sourcesRegistry",
+      "path": "docs/knowledge/sources.json",
+      "sha256LF": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671"
+    }
+  ],
+  "engineeringObservations": [
+    {
+      "path": "backend/src/data/tuHoaMap.json",
+      "sha256LF": "9701e02c33471ecccdc60b070e6a419b172e9e86928151230fe92979fcbc7494",
+      "observation": "L50 key \"8\" = Thiên Lương, Tử Vi, Tả Phù, Vũ Khúc (壬 row; = iztro 南派). No profile selector.",
+      "kind": "ENGINEERING_OBSERVATION_NOT_EVIDENCE"
+    },
+    {
+      "path": "backend/src/engine/tuviRules.mjs",
+      "sha256LF": "99db0ae45384beb905aa6ecae6c4d1f653ad13d1c31edecbe6227a027e7d1ec1",
+      "observation": "L22-25 resolveAnSaoMonth: leap month with lunar day >= 15 shifts the placement month by +1; L250-257 Hóa stars are added to every palace holding the row star.",
+      "kind": "ENGINEERING_OBSERVATION_NOT_EVIDENCE"
+    },
+    {
+      "path": "backend/src/engine/normalizeChart.js",
+      "sha256LF": "464bda45bc775357fcc13456a612603735767635c49abae847358f3107232a3b",
+      "observation": "L60-75 attachTuHoa: each Hóa carries association.sourceName (the row star, e.g. \"Tả Phù\" for 壬 化科).",
+      "kind": "ENGINEERING_OBSERVATION_NOT_EVIDENCE"
+    },
+    {
+      "path": "backend/src/engine/lunar.js",
+      "sha256LF": "b0eebeaed01abdf0e3808c36c17195bffa9794372af14a186b9a934c94a0d4dc",
+      "observation": "L103-127 solarToLunar: the year stem is (lunarYear - 4) mod 10 of the lunar year returned by the calendar library (lunar-new-year boundary, not 立春).",
+      "kind": "ENGINEERING_OBSERVATION_NOT_EVIDENCE"
+    },
+    {
+      "path": "backend/src/routes/chartRoutes.js",
+      "sha256LF": "02165f819007213fb4cbc38b42aab4cdaff5a71908e1e31a2b34a6f9c6affb63",
+      "observation": "L22-38: input is solar day, month, year, clock hour 0-23 and gender; the solar date is passed unchanged to solarToLunar.",
+      "kind": "ENGINEERING_OBSERVATION_NOT_EVIDENCE"
+    },
+    {
+      "path": "backend/src/engine/hourBranch.js",
+      "sha256LF": "c9e4c30c2939c64bdab3a98d378200f2be8ecbf801bb33446a74fc262827d625",
+      "observation": "hourBranchIndex: clock hours 23 and 0 both map to 子; no date rollover is applied in chartRoutes.",
+      "kind": "ENGINEERING_OBSERVATION_NOT_EVIDENCE"
+    },
+    {
+      "path": "backend/src/engine/chartInput.js",
+      "sha256LF": "df1bb9ff0c0286998229199311e1b625a326851470dd1ce9aa6062f3db633866",
+      "observation": "L1-2: accepted solar years 1200-2199.",
+      "kind": "ENGINEERING_OBSERVATION_NOT_EVIDENCE"
+    },
+    {
+      "path": "backend/src/knowledge/projection/releasePolicy.js",
+      "sha256LF": "18ead30e71f193e6d76b9802bbda2728c00bf92d65d5d2597965339498d0ac8a",
+      "observation": "L20 and L30: sourceReview has no granted value (empty grant list).",
+      "kind": "ENGINEERING_OBSERVATION_NOT_EVIDENCE"
+    },
+    {
+      "path": "backend/src/knowledge/modernMajorMutagenBinding.js",
+      "sha256LF": "b569002cc84306793b8bf667f2a526232596e415041059d51428f9cb69e9e044",
+      "observation": "L389: tuHoaMap.json must deep-equal the modern default table, so a table edit breaks that binding.",
+      "kind": "ENGINEERING_OBSERVATION_NOT_EVIDENCE"
+    },
+    {
+      "path": "backend/src/time/modernMajor.js",
+      "sha256LF": "dd44fd407ac85f4b9214a7e7135e7634a049b7f319af56ae413b4015771364be",
+      "observation": "L72: the modern decadal projection reads the same tuHoaMap.json row by stem.",
+      "kind": "ENGINEERING_OBSERVATION_NOT_EVIDENCE"
+    },
+    {
+      "path": "docs/engineering/KNOWLEDGE_PROJECTION_CONTRACT.md",
+      "sha256LF": "eccc9b66629f622454c724c226a0523528875d8bb5ddabc63a0a60ac83daa5a8",
+      "observation": "L96 sourceReview = not_executed; L104 internal use needs a granted sourceReview and runtimeApproval.",
+      "kind": "ENGINEERING_OBSERVATION_NOT_EVIDENCE"
+    }
+  ]
+}
