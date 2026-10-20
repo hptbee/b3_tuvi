@@ -386,6 +386,9 @@ test('download includes the complete report and shares name traces only when opt
   };
   const hidden = await downloadReport();
   expect(hidden.exportVersion).toBe('1.0.0');
+  for (const key of ['profile', 'capabilities', 'warnings', 'birthGrid', 'cycles', 'pinnacles', 'referenceDate', 'schemaVersion', 'contentVersion', 'metrics']) {
+    expect(hidden[key]).toEqual(calculated[key]);
+  }
   expect(hidden.fullName).toBeNull();
   expect(hidden.nameAnalysis).toBeUndefined();
   expect(hidden.nameChart.counts).toEqual(calculated.nameChart.counts);
@@ -407,13 +410,18 @@ test('download includes the complete report and shares name traces only when opt
   await expect(page).toHaveURL(/\/than-so-hoc$/);
   shared.metrics.lifePath.value = 33;
   shared.indicators.balance.value = 99;
+  shared.metrics.lifePath.meaning = { summary: 'FORGED_PRIVATE_TEXT' };
+  shared.profile.lifePathMethod = 'forged';
   await page.reload();
   await expect(page.locator('.num-results')).toHaveCount(0);
   const reimporting = page.waitForResponse(response => response.url().endsWith('/api/numerology/calculate'));
   await page.getByLabel('Chọn tệp JSON đã xuất').setInputFiles({ name: 'report.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(shared)) });
-  expect((await reimporting).request().postDataJSON()).toEqual({ birthDate: { year: 1990, month: 6, day: 15 }, fullName: 'Nguyễn Văn An', targetDate: calculated.cycles.targetDate });
+  const recalculated = await reimporting;
+  expect((await recalculated.json()).profile).toEqual(calculated.profile);
+  expect(recalculated.request().postDataJSON()).toEqual({ birthDate: { year: 1990, month: 6, day: 15 }, fullName: 'Nguyễn Văn An', targetDate: calculated.cycles.targetDate });
   await expect(output(page, 'Đường đời')).toHaveText('4');
   await expect(output(page, 'Biểu đạt')).toHaveText('3');
+  await expect(page.getByText('FORGED_PRIVATE_TEXT')).toHaveCount(0);
 });
 
 test('informational numerology page stays indexable without a birth-data canonical', async ({ page }) => {
