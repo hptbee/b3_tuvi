@@ -7,6 +7,7 @@ import interpretationRoutes from './routes/interpretationRoutes.js';
 import numerologyRoutes, { numerologyNoStore, numerologyErrorHandler } from './routes/numerologyRoutes.js';
 import { requestLogLine } from './http/requestLog.js';
 import { createNumerologyRateLimit } from './http/numerologyRateLimit.js';
+import { publicRateConfig } from './http/publicRateConfig.js';
 import { apiErrorHandler } from './http/apiErrors.js';
 
 export function createApp({ publicRateLimit = {} } = {}) {
@@ -17,8 +18,7 @@ export function createApp({ publicRateLimit = {} } = {}) {
     app.use('/api/numerology', createNumerologyRateLimit());
     // One budget for all other public API routes, before parsing or calculation.
     const publicLimiter = createNumerologyRateLimit({
-        limit: Number(process.env.API_RATE_LIMIT || 120),
-        windowMs: Number(process.env.API_RATE_WINDOW_MS || 60_000),
+        ...publicRateConfig(),
         ...publicRateLimit, trustProxy: false, proxyToken: ''
     });
     app.use('/api', (req, res, next) => {
