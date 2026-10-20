@@ -377,6 +377,10 @@ export const FORMULAS = [
         sourceRef: 'Tử Vi Đẩu Số Toàn Thư quyển I; https://www.108s.tw/article/info/227',
         grade: {
             complete: true,
+            basis: 'B3_EDITORIAL_CONVENTION',
+            sourceProfile: 'modern-108s',
+            sourceRef: 'https://www.108s.tw/article/info/227 quý sentence (sprint-9c span sha256 490ffee1…3884)',
+            interpretiveChoices: ['同宮加會 = Mệnh palace itself', '煞 = 6 sát incl. Địa Không/Địa Kiếp, plus Hóa Kỵ'],
             rule: {
                 id: 'thach_trung_an_ngoc_grade',
                 target: 'menh',

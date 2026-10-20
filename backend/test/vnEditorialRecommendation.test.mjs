@@ -8,6 +8,8 @@ import { calculateTuVi } from '../src/engine/tuviRules.mjs';
 import { DEFAULT_SCHOOL } from '../src/engine/schoolProfile.js';
 import { normalizeChart } from '../src/engine/normalizeChart.js';
 import { evaluateRule } from '../src/engine/ruleEngine.js';
+import { evaluateNormalizedFormulas } from '../src/engine/combinationMatch.js';
+import catalog from '../src/data/combinations.json' with { type: 'json' };
 import { FORMULAS } from '../src/data/formulaV1.mjs';
 import { getStarById } from '../src/engine/starCatalog.js';
 import { adaptChartFacts } from '../src/knowledge/conditional/chartFacts.js';
@@ -99,12 +101,16 @@ assert.equal(hidden.evaluation, 'UNSUPPORTED');
 // 7. The catalog Tứ Hóa stars the recommendation lists as runtime-table-bound are real catalog ids.
 for (const id of REC.runtimeTableBoundStarIds) assert.ok(getStarById(id), id);
 
-// 8. CHARACTERIZATION ONLY — pins the CURRENT combo_15 (Thạch Trung Ẩn Ngọc) grade rule while research escalation
-// ESC-A8-01 is open. It is not a source reading and must not be cited as support: the rule is not a transcription of
-// 卷一 L663. Any change to the served grade must be a deliberate, separately reviewed edit of this pin.
+// 8. Pins the served combo_15 grade: a labelled B3 editorial convention encoding the 108s info/227 quý sentence (modern article,
+// identity unresolved). It is not a 紫微斗數全書 reading and must never be cited to 卷一 L663. A change in behaviour needs an
+// owner decision and a deliberate edit of this pin.
 const thachTrung = FORMULAS.find((f) => f.id === 'thach_trung_an_ngoc');
 assert.deepEqual(thachTrung.grade, {
     complete: true,
+    basis: 'B3_EDITORIAL_CONVENTION',
+    sourceProfile: 'modern-108s',
+    sourceRef: 'https://www.108s.tw/article/info/227 quý sentence (sprint-9c span sha256 490ffee1…3884)',
+    interpretiveChoices: ['同宮加會 = Mệnh palace itself', '煞 = 6 sát incl. Địa Không/Địa Kiếp, plus Hóa Kỵ'],
     rule: { id: 'thach_trung_an_ngoc_grade', target: 'menh', branches: ['Tí'],
         absent: { at: 'tam_phuong_tu_chinh', stars: ['Kình Dương', 'Đà La', 'Hỏa Tinh', 'Linh Tinh', 'Địa Không', 'Địa Kiếp', 'Hóa Kỵ'] },
         clauses: [{ stars: ['Hóa Lộc', 'Hóa Quyền', 'Lộc Tồn'], at: 'target', any: true }] }
@@ -122,5 +128,15 @@ for (const args of metInputs) assert.deepEqual(gradeOf(args), [true, true], `met
 for (const args of [[9, 2, 5, 1, 9], [9, 2, 14, 1, 3], [9, 2, 15, 1, 9], [9, 2, 24, 1, 3], [9, 2, 25, 1, 9], [9, 2, 27, 1, 3], [9, 2, 5, 2, 10], [9, 2, 14, 2, 4]]) {
     assert.deepEqual(gradeOf(args), [true, false], `formation without grade at ${args}`);
 }
+// SC-03 / SC-05 (R3 CORRECTION_PROPOSAL §2) pin the two structural exclusions: Tân by the sát gate, Hóa outside Mệnh.
+assert.deepEqual(gradeOf([7, 2, 6, 3, 5]), [true, false], 'SC-03 Tân Tí: Hóa Lộc in Mệnh but Đà La/Hóa Kỵ in tam phương tứ chính');
+assert.deepEqual(gradeOf([6, 1, 8, 7, 9]), [true, false], 'SC-05 Canh Tí: Hóa Lộc/Lộc Tồn only outside Mệnh');
+// Served outcome unchanged by the label: the real matcher still reports met on all 36 pinned inputs and not_met on the negatives.
+const servedGrade = ([can, chi, day, month, hour]) => {
+    const chart = normalizeChart({ tuviInfo: calculateTuVi(can, chi, day, month, hour, 1, false), lunarInfo: { canIndex: can, chiIndex: chi }, input: {} });
+    return evaluateNormalizedFormulas(chart, catalog, { includeNonPublic: true }).find((m) => m.name === 'Thạch Trung Ẩn Ngọc')?.gradeStatus;
+};
+for (const args of metInputs) assert.equal(servedGrade(args), 'met', `served met at ${args}`);
+for (const args of [[9, 2, 5, 1, 9], [7, 2, 6, 3, 5], [6, 1, 8, 7, 9]]) assert.equal(servedGrade(args), 'not_met', `served not_met at ${args}`);
 
 console.log('vnEditorialRecommendation tests passed');
