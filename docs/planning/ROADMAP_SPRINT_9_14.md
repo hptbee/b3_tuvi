@@ -1,8 +1,8 @@
 # B3 Tử Vi — Roadmap sau Sprint 8 (Sprint 9–14)
 
-> **Active roadmap — 2026-10-20:** [TUVI_ACTIVE_ROADMAP.md](TUVI_ACTIVE_ROADMAP.md) is now the single active source of Tử Vi status, priorities, dependencies and release gates, verified against `main` `a3e34e2`. Sprint statuses below are historical snapshots; where they differ, the active roadmap wins.
+> **Active roadmap — 2026-10-20:** [TUVI_ACTIVE_ROADMAP.md](TUVI_ACTIVE_ROADMAP.md) is the single source of current Tử Vi status, open work and release gates, verified against `main` `a3e34e2`. The research-first priority (2026-10-17) is unchanged. Sprint statuses below are historical snapshots; where they differ on current status, the active roadmap wins.
 
-> **Corrections:** S10-01..07 were merged in #29 (S10-05 is still not started). S13 and S14 are not started; see the active roadmap §6–§7.
+> **Corrections:** S10-01..07 were merged in #29, except S10-04 (research re-inventory) and S10-05 (deferred). S13 and S14 are not started; see the active roadmap §6–§7.
 
 > **Planning precedence — 2026-10-17:** [Knowledge-First Research Strategy](ROADMAP_KNOWLEDGE_RESEARCH.md) now owns active Tử Vi research priorities, backlog and quality metrics. This document preserves the previous conditional engineering sequence and dated evidence. Feature implementation and the old sprint order are deferred behind research; historical `READY`/`GO` statements below do not start work or grant current source/runtime/release approval. AutoDev remains available for future explicitly requested engineering and is not invoked for this strategy update.
 

@@ -1,46 +1,50 @@
 # Tử Vi active roadmap
 
-**Status:** active. This is the current source of truth for **Tử Vi** status and priorities. Numerology is tracked separately in [ROADMAP_NUMEROLOGY_A_TO_Z.md](ROADMAP_NUMEROLOGY_A_TO_Z.md) and is **excluded** from every Tử Vi figure here.
+**Status:** active. This is the single current source of truth for **Tử Vi status, open work, dependencies and release gates**. Numerology is tracked in [ROADMAP_NUMEROLOGY_A_TO_Z.md](ROADMAP_NUMEROLOGY_A_TO_Z.md) and is **excluded** from every Tử Vi figure here.
 
-**Rule for every status in this file.**
+**Rules for every status in this file.**
 - A status changes only on evidence: a merged PR on `main`, tests registered in CI, or a recorded approval artifact.
 - Research counts are not product-completion percentages.
 - AI review is not human or expert verification.
+
+**Priority — unchanged.** The owner-adopted research-first priority (2026-10-17, see [ROADMAP_KNOWLEDGE_RESEARCH.md](ROADMAP_KNOWLEDGE_RESEARCH.md)) still holds. This roadmap **does not reprioritise**.
+- The engineering backlog (§7), including the chart-only release track, is a ready list that starts only on an explicit owner request.
+- Starting chart-only deployment needs a recorded owner decision (**OD-CHART**). There is none yet.
 
 ## 1. Verified baseline
 
 | Item | Value |
 | --- | --- |
 | `main` | `a3e34e2` (merge of PR #113) |
-| Hosted CI on `main` | run #479, success: docs (ubuntu/windows), research, backend (ubuntu/windows), frontend, e2e |
-| Backend tests | Every `backend/test` file registered in `backend/scripts/runTests.mjs`; `npm run test:ci` with a coverage floor |
-| Evidence | Merge commits and file history on `main`; current code; CI configuration in `.github/workflows/ci.yml` |
+| Hosted CI on `main` | Run #479 (push, `a3e34e2`): conclusion `success`. Read from the public GitHub Actions API; `gh` is not authenticated in this environment. Jobs: docs, research, backend, frontend, e2e. |
+| Backend tests | Every `backend/test` file is registered in `backend/scripts/runTests.mjs`; `npm run test:ci` enforces a coverage floor |
+| Evidence | Merge commits and file history on `main`; current code; `.github/workflows/ci.yml` |
 
 ## 2. Ownership and document precedence
 
 | Document | Role | Precedence |
 | --- | --- | --- |
-| **This file** | Active Tử Vi status, backlog, dependencies and release gates | 1 — wins on current status |
-| [AUTODEV_MASTER_PLAN_V2.md](AUTODEV_MASTER_PLAN_V2.md) | Product vision, task contracts, historical sprint records | 2 — task acceptance criteria. Its status lines are historical snapshots, corrected by a note that points here. |
-| [ROADMAP_SPRINT_9_14.md](ROADMAP_SPRINT_9_14.md) | Sprint 9–14 plan and historical records | 3 — scope definitions for S13/S14 |
-| [ROADMAP_KNOWLEDGE_RESEARCH.md](ROADMAP_KNOWLEDGE_RESEARCH.md) | Research method and history (KR-01..08) | Research process; not product status |
-| [KNOWLEDGE_INTEGRATION_STATUS.md](../engineering/KNOWLEDGE_INTEGRATION_STATUS.md) | Projection measurements at a stated base | Measurements at its own base commit only |
+| **This file** | Current Tử Vi status, capability matrix, open work, dependencies and release gates | Wins on **current status** |
+| [ROADMAP_KNOWLEDGE_RESEARCH.md](ROADMAP_KNOWLEDGE_RESEARCH.md) | Research-first priority (owner, 2026-10-17), research method and the detailed KR-01..08 research backlog | Wins on **research priority and method**. §8 here is a short view of open decisions that links to it, not a second backlog. |
+| [AUTODEV_MASTER_PLAN_V2.md](AUTODEV_MASTER_PLAN_V2.md) | Product vision, task contracts, historical sprint records | Task acceptance criteria. Status lines are historical snapshots. |
+| [ROADMAP_SPRINT_9_14.md](ROADMAP_SPRINT_9_14.md) | Sprint 9–14 plan and history | Scope definitions for S13/S14 |
+| [KNOWLEDGE_INTEGRATION_STATUS.md](../engineering/KNOWLEDGE_INTEGRATION_STATUS.md) | Projection measurements at a stated base | Measurements at its own base only |
 | Research packets (`docs/knowledge/research/*`) | Frozen evidence and AI research decisions | Evidence; never a product approval |
 
-**Ownership.** The roadmap is maintained by whoever merges a status-changing PR, which must update this file in the same PR. Owner decisions are recorded only by the project owner.
+**Ownership.** A PR that changes a status updates this file in the same PR. Owner decisions are recorded only by the owner.
 
 ## 3. Capability matrix (current code, not labels)
 
 | Layer | Implemented | Public exposure | Internal only | Gate / blocker |
 | --- | --- | --- | --- | --- |
-| **Chart calculation** | `calculateTuVi` (`backend/src/engine/tuviRules.mjs`): lunar conversion for 1200–2199, the `vn-tam-hop-default` school, placements, brightness and Tứ Hóa | `POST /api/charts/generate`: stateless, no auth, open CORS | Editorial recommendation module (data only) | No expert-verified golden charts. Only 2 of 9 `DEFAULT_SCHOOL` keys are wired. Calendar conventions are engine conventions (see §7). |
-| **Formation matching** | 63 formulas in `formulaV1.mjs` (29 ACTIVE, 24 VARIANT, 8 DISABLED, 2 INTERNAL_ONLY) | `/api/combinations`: a structural match only, `interpretationReleased: false`, catalog prose withheld | — | A structural match is not interpretive approval. The combo_15 grade rule is not a transcription of its classical line (pinned; SP-02). |
-| **Internal interpretation** | Pipeline and eligibility; **14 source-bound internal claims** across 9 palaces; whole-chart; Sprint 3B conditional foundation (#104); SP-01 marker fix (#113) | `/api/interpretations/analyze` returns structure only, with `prose: null` and `publicInterpretationReleased: false` | Claims, conditional module, slices, narrator, editorial module | All 14 claims are `releasePermission: withheld` |
-| **Research source verification** | Projection: 187 records, 168 cells; research CI; frozen packets | None | All | Source Review eligibility 0/19. Every record has `sourceReview: not_executed`. |
-| **Public interpretation** | None released | Legacy seed meanings (19 stars, 13 palaces) at `/api/meanings/*`, labelled `legacy_unverified` | — | `RECORD_GRANTS` (`backend/src/knowledge/projection/releasePolicy.js`) has all lists empty: 0 record grants, 0 claim grants |
-| **Fortune** | Placement-only `timeOverlay`. Modern Đại hạn/Tiểu hạn only with an explicit profile and age. Thiên/Nguyệt Đức placement. Time Context foundation (#105). | Inside analyze: placement only, with `publicFortune: false` and `interpretation: null` | `timeContext` (no route) | The classical Đại hạn/Tiểu hạn formulas are blocked (no age step in the source). Lưu niên, Lưu tinh and Tứ Hóa hạn are blocked. |
-| **AI narration** | `narrator.js` always returns `text: null`; tested only with a mock provider | None (`/ask` returns structure with `prose: null`) | All | S13 not started; no provider, key or SDK |
-| **Production release** | CI matrix | — | — | No deploy job, Dockerfile, staging, observability or release matrix (S14) |
+| **Chart calculation** | `calculateTuVi` (`backend/src/engine/tuviRules.mjs`): lunar conversion for 1200–2199, the `vn-tam-hop-default` school, placements, brightness and Tứ Hóa | `POST /api/charts/generate`: stateless, no auth, open CORS, **no rate limit** | Editorial recommendation module (data only) | No expert-verified golden charts. Only 2 of 9 `DEFAULT_SCHOOL` keys are wired. Calendar conventions are engine conventions. |
+| **Formation matching** | 63 formulas in `formulaV1.mjs` (29 ACTIVE, 24 VARIANT, 8 DISABLED, 2 INTERNAL_ONLY) | `/api/combinations`: structural match only, `interpretationReleased: false`, catalog prose withheld | — | A structural match is not interpretive approval. The combo_15 grade rule is not a transcription of its classical line (pinned; SP-02). |
+| **Internal interpretation** | Pipeline and eligibility; **14 source-bound internal claims** across 9 palaces; whole-chart; Sprint 3B conditional foundation (#104); SP-01 marker fix (#113) | `/api/interpretations/analyze` and `/ask`: `prose: null`, `publicInterpretationReleased: false`. The response **does include** claim ids, eligibility flags and source section locators for the withheld claims, plus modern Đại hạn stems and Tứ Hóa. | Claims' wording, conditional module, slices, narrator, editorial module | All 14 claims have `releasePermission: withheld` (`docs/knowledge/interpretation-claims.json`, `evaluateClaimRelease`) |
+| **Research source verification** | Projection: 187 records, 168 cells; research CI; frozen packets | None | All | Source Review 0/19. Every record has `sourceReview: not_executed`. |
+| **Public interpretation** | None released | **Legacy seed text is public:** `/api/meanings/v2/*` (labelled `legacy_unverified`) and the **unlabelled v1 routes** `/api/meanings/star/:name` and `/palace/:name` (`backend/src/routes/meaningRoutes.js`), with 19 stars and 13 palaces | — | Record grants: `RECORD_GRANTS` (`backend/src/knowledge/projection/releasePolicy.js`) is empty. Claim grants: 0 of 14. |
+| **Fortune** | Placement-only `timeOverlay` (top level `interpretation: null`; `publicFortune: false` set per capability in `modernMajor.js`, `modernMinor.js` and `thienDuc.js`). Modern Đại hạn/Tiểu hạn only with an explicit profile and age. Time Context foundation (#105). | Inside analyze, placement only | `timeContext` (no route) | The classical Đại hạn/Tiểu hạn formulas are blocked (no age step in the source). Lưu niên, Lưu tinh and Tứ Hóa hạn are blocked. |
+| **AI narration** | `narrator.js` always returns `text: null`; tested with a mock provider only | None | All | S13 not started; no provider, key or SDK |
+| **Production release** | CI matrix | `/api/health`; also `/api/test-direct`, a debug endpoint | — | No deploy job, Dockerfile, staging, observability or release matrix (S14). Rate limiting covers `/api/numerology` only. |
 
 ## 4. Interpretation coverage (internal, fixed cohort)
 
@@ -48,94 +52,101 @@ Source: [INTERPRETATION_COVERAGE.md](../engineering/quality/INTERPRETATION_COVER
 
 **647 of 1,152 cohort charts (56.16%) have at least one eligible internal claim.** That is 14 claims across 9 palaces, with unresolved 0.
 
-| Palace | Positive charts | Palace | Positive charts |
+| Palace | Charts | Palace | Charts |
 | --- | ---: | --- | ---: |
 | Phu Thê | 210 | Phúc Đức | 38 |
 | Thiên Di | 194 | Tài Bạch | 30 |
 | Điền Trạch | 92 | Quan Lộc | 22 |
 | Nô Bộc | 92 | Mệnh | 2 |
-| Huynh Đệ | 88 | **Phụ Mẫu, Tử Tức, Tật Ách** | **0** (no approved binding) |
+| Huynh Đệ | 88 | **Phụ Mẫu, Tử Tức, Tật Ách** | **0** (no source-bound claim) |
 
-**Limits.** This is internal note applicability: not public readings, not complete interpretations, and not a completion percentage.
+**Limits.** This is internal note applicability: not public readings, not complete interpretations, not a completion percentage.
 
 ## 5. Source and release readiness
 
-- **Source Review:** 0 of 19 candidates are eligible. c7 (panel decision) and c9 (independent human case design) are NOT_MET for all 19. The first batch prepared is tuhoa_nham and NC-01 (#106).
+- **Source Review:** 0 of 19 candidates eligible. c7 and c9 are NOT_MET for all 19. Batch 1 (tuhoa_nham, NC-01) is prepared (#106).
 - **Public grants:** none. Releasing anything requires the owner process (`owner_released`); tests never upgrade status.
-- **Rights:** T1, V1 and H1 rights holders are UNKNOWN. 1,982 quotation occurrences are inventoried (#103). The recommended working practice is locator + hash plus independent wording (#112; not cleared).
-- **Owner and human decisions pending:** 92 rows (#106; dispositioned by AI in #112). The human gates are unchanged.
+- **Rights:** T1, V1 and H1 rights holders are UNKNOWN. 1,982 quotation occurrences are inventoried (#103). The recommended working practice (locator + hash, independent wording) is in #112 and is not cleared.
+- **Human and owner decisions pending:** 92 rows (#106; AI dispositions in #112). The human gates are unchanged.
 
 ## 6. Task status corrections (verified against `main`)
 
 | Task | Verified status | Evidence | Note |
 | --- | --- | --- | --- |
-| PC-002 (numerology) | Merged | #40, regression tests in #111 | Numerology; excluded from Tử Vi figures |
-| PC-003 | Merged | #41, #107, #109 | API privacy hardening |
+| PC-002 (numerology) | Merged | #40; tests in #111 | Numerology; excluded from Tử Vi figures |
+| PC-003 | Merged | #41, #107 | API privacy hardening |
 | PC-004 (numerology) | Merged | #43, #110 | Numerology |
-| PC-007 | Merged | #42, #108 | Rate-limit hardening. **Open:** enforcement at a shared production proxy (S14-03). |
-| PC-001 | Merged (#39); **acceptance not independently confirmed** | `.gitattributes`, CI ubuntu/windows matrix | No test asserts LF digest replay on every checkout. Locally, the research regression test that clones the repo fails under Windows CRLF (documented), while hosted Windows CI is green. |
+| PC-007 (**numerology-scoped**) | Merged | #42, #108, #109 (same diff as #108) | Rate limiter for `/api/numerology` only. Shared-proxy enforcement is open. It does **not** protect the Tử Vi chart API. |
+| PC-001 | Merged (#39); acceptance not independently confirmed | `.gitattributes`, CI ubuntu/windows matrix | No test asserts LF digest replay on every checkout. Locally, the research regression test that clones the repo fails under Windows CRLF; hosted Windows CI is green. |
 | PC-005 (numerology) | Merged (#46); acceptance not independently confirmed | UI tests | Numerology |
-| PC-006 | Merged (#45); **acceptance not independently confirmed** | `Pages.test.jsx`, `landing.spec.js` | The depth of keyboard/mobile acceptance has not been audited |
+| PC-006 | Merged (#45); acceptance not independently confirmed | `Pages.test.jsx`, `landing.spec.js` | Depth of keyboard/mobile acceptance not audited |
 | PC-008 | Merged (#44); acceptance not independently confirmed | `httpApi.test.mjs` | No `decodeURIComponent` remains in `backend/src` |
 | PC-009 | Not started | — | Reassess the remaining operational gaps |
-| Sprint 3B | Merged, internal only | #104 | Overlaps the older `conditionEval` (S10-02): two evaluators, consolidation pending (E-04) |
+| Sprint 3B | Merged, internal only | #104 | Overlaps the older `conditionEval` (S10-02): two evaluators (E-04) |
 | Sprint 12 Time Context | Merged, internal only | #105 | Does not complete Sprint 12. Same DTO lineage as S12-02 (#35). |
 | Vietnamese editorial adjudication | Merged, internal and AI only | #112 | Recommendations, not approvals |
 | SP-01 | **Done** | #113 | Tuần/Triệt marker predicates rejected |
-| SP-02, SP-03, SP-04, SP-08, SP-11 | Blocked | — | Owner or policy decision (see §8) |
-| SP-05, SP-06, SP-09, SP-10 | Not started | — | Bounded engineering or research (see §7) |
-| SP-07 | Not started (Codex-owned) | — | Front-end terminology |
-| S10-01..07 | Merged (#29), except S10-05 (not started) and S10-04 (research) | #29 | Earlier documents said "not implemented"; corrected |
+| SP-02, SP-03, SP-04, SP-08, SP-11 | Blocked | — | Owner or policy decision (§8) |
+| SP-05 | **Blocked** | — | Needs a policy decision and the human Source Review process (#112 INTERNAL_IMPLEMENTATION_PLAN) |
+| SP-10 | **Blocked** | — | Needs owner rights decisions first (R-B2) |
+| SP-06, SP-09 | Not started | — | Bounded (E-05; R-B5) |
+| SP-07 | Not started | — | Front-end terminology PR; owner of the work not assigned |
+| S10-01..07 | Merged (#29), except S10-04 (research re-inventory) and S10-05 (deferred: "No formula correction" per the Sprint 10 final report) | #29 | Earlier documents said "not implemented"; corrected |
 | T030, T032, T033 | Merged | #60 | Earlier note said T030 was not merged; corrected |
-| S13-01..08, S14-01..08 | Not started | — | S14-03/S14-05 have partial adjacent work (PC-003/007, the e2e job) |
+| S13-01..08, S14-01..08 | Not started | — | S14-03/S14-05 have partial adjacent work (PC-003; the e2e job) |
 
-**Duplicate tracking, now unified here:**
+**Duplicate tracking, unified here:**
 - S09-07 and S11B are the same Tử Phủ slice.
 - S12-02 and Sprint 12 Time Context share one DTO lineage.
 - S10-02 and Sprint 3B are two condition evaluators.
 
-**Sprint numbering.** Three schemes collide: V2 sprints 1–8, roadmap 9–14, and 3A/3B/12-TC. **Use task ids from this file.**
+**Sprint numbering.** Three schemes collide (V2 1–8, roadmap 9–14, 3A/3B/12-TC). **Use the task ids in this file.**
 
-## 7. Prioritized engineering backlog
+## 7. Engineering backlog (ready list; starts only on explicit owner request)
 
 | # | Id | Work | Depends on | Exit criterion |
 | --- | --- | --- | --- | --- |
-| E-01 | S14-03 | Security and abuse review for the public chart API, including PC-007 enforcement at the shared proxy | — | A threat review is recorded; rate limits are enforced in front of production |
-| E-02 | S14-04 | Deploy, staging and rollback for the chart-only service | E-01 | A staging environment exists and a rollback is rehearsed |
-| E-03 | S14-01, S14-05, S14-07 | Rerun P0/P1; e2e, a11y and print for chart pages; a release matrix | E-02 | The matrix is green on staging |
-| E-04 | — | Consolidate or document the two condition evaluators (`conditionEval` vs Sprint 3B) | — | One documented internal evaluator, or a documented boundary |
-| E-05 | SP-06 | Relabel the brightness comment (`tuviRules.mjs:28` says Toàn Thư; the table matches Tân Biên for 14 major rows) | — | Comment fixed, no behaviour change |
-| E-06 | — | Document or wire `DEFAULT_SCHOOL`: 7 keys are descriptive only (pinned by test) | Owner decision only if a key is wired (SP-11) | Docs list the wired keys |
-| E-07 | SP-07 | Front-end terminology consistency (Codex) | — | The 10 inconsistencies listed in #112 A5 are resolved |
-| E-08 | S14-06 | Safe observability: no birth data in logs | E-02 | Log review recorded |
-| E-09 | PC-009 | Reassess the remaining operational gaps | — | Recorded |
-| E-10 | SP-05 | 天空 clause binding through the record's recorded runtimeName | Policy-neutral; reviewed code change | Tests show no alias added to `dia_khong` |
-| E-11 | SP-02 | Re-specify the combo_15 grade | Owner reading decision (R-B3) | Pin updated deliberately; regression scenarios pass |
-| E-12 | SP-03, SP-04 | Source-scoped Tứ Hóa and NC-01 operands | Policy (HW-10.a, SA-14, NC01-SCOPE), edition registration | Separate PR with its own approval |
+| E-01 | S14-03 | Security and abuse for the chart-only surface: rate limits on `/api/charts` and `/api/interpretations`; remove `/api/test-direct`; threat review | OD-CHART | Limits enforced in front of production; debug endpoint gone; review recorded |
+| E-02 | — | Decide and implement what the chart-only release exposes: remove or clearly label the v1 meaning routes; decide whether `/analyze` and `/ask` (claim ids, locators) ship | OD-CHART | Route list agreed and tested |
+| E-03 | S14-04 | Deploy, staging and rollback for the chart-only service | E-01, E-02 | Staging exists; rollback rehearsed |
+| E-04 | S14-01, S14-05, S14-07 | Rerun P0/P1; e2e, a11y and print for chart pages; a release matrix | E-03 | Matrix green on staging |
+| E-05 | S14-06 | Safe observability: no birth data in logs | E-03 | Log review recorded |
+| E-06 | — | Consolidate or document the two condition evaluators (`conditionEval` vs Sprint 3B) | — | One documented internal evaluator, or a documented boundary |
+| E-07 | SP-06 | Relabel the brightness comment (`tuviRules.mjs:28` says Toàn Thư; the table matches Tân Biên for 14 major rows) | — | Comment fixed, no behaviour change (hygiene; not a release gate) |
+| E-08 | — | Document the `DEFAULT_SCHOOL` wiring: 7 keys are descriptive only (pinned by test). Wiring one is SP-11. | — | Docs list the wired keys (hygiene; not a release gate) |
+| E-09 | SP-07 | Front-end terminology consistency | — | The 10 inconsistencies in #112 A5 resolved |
+| E-10 | PC-009 | Reassess the remaining operational gaps | — | Recorded |
+| E-11 | SP-02 | Re-specify the combo_15 grade | R-B3 (owner reading) | Pin updated deliberately; regression scenarios pass |
+| E-12 | SP-03, SP-04, SP-05 | Source-scoped Tứ Hóa, NC-01 and 天空 operands | Policy decisions; edition registration; Source Review | Separate PRs with their own approval |
 
-## 8. Prioritized research and decision backlog
+## 8. Open decisions (view; the detailed research backlog lives in ROADMAP_KNOWLEDGE_RESEARCH)
 
-| # | Id | Work | Owner | Blocker |
+| # | Id | Decision or work | Owner | Blocker |
 | --- | --- | --- | --- | --- |
+| R-B0 | OD-CHART | Whether to start the chart-only release track (§7, §11) | Owner | — |
 | R-B1 | O1 | Standard and process: HW3-C-08, HRP-01, PANEL-APPOINT | Owner | Human decision |
 | R-B2 | O2 | Rights: RP-01..04, R-3/4/5 | Owner, plus legal advisor | Rights holders UNKNOWN |
-| R-B3 | — | combo_15 reading (which source the grade follows) | Owner | Uncaptured 108s source |
+| R-B3 | — | combo_15 reading | Owner | Uncaptured 108s source |
 | R-B4 | — | Missing palaces Phụ Mẫu, Tử Tức, Tật Ách: exact literal source annotations | Research, then reviewers | Coverage gap (§4) |
 | R-B5 | SP-09 | Append-only re-pin addendum (9 single-line, 3 multiple) | Research | None (append-only) |
-| R-B6 | O3 | Tứ Hóa profile (HW-10.a/b, SA-14), calendar conventions (TP-03/04/05, HW3-C-05/10) | Owner, plus domain reviewer | Human decision |
-| R-B7 | c7/c9 | Panel session for batch 1, independent c9 designer | Panel, designer | Requires R-B1 |
-| R-B8 | SP-10 | Rights working practice: notice, crop replacement, P1 pilot | Owner | R-B2 |
+| R-B6 | O3 | Tứ Hóa profile (HW-10.a/b, SA-14); calendar conventions (TP-03/04/05, HW3-C-05/10) | Owner, plus domain reviewer | Human decision |
+| R-B7 | c7/c9 | Panel session for batch 1; independent c9 designer | Panel, designer | R-B1 |
+| R-B8 | SP-10 | Rights working practice (notice, crops, P1 pilot) | Owner | R-B2 |
 | R-B9 | SP-08 | R10 entry flag schema | Owner (policy) | Human decision |
 
 ## 9. Dependencies
 
 ```mermaid
 flowchart TD
-  E01[E-01 security / proxy] --> E02[E-02 deploy + staging] --> E03[E-03 release matrix] --> CR[Chart-only release]
-  E08[E-08 observability] --> CR
+  OD[R-B0 OD-CHART owner decision] --> E01[E-01 limits + debug endpoint]
+  OD --> E02[E-02 exposed routes]
+  E01 --> E03[E-03 deploy + staging]
+  E02 --> E03
+  E03 --> E04[E-04 release matrix] --> CR[Chart-only release]
+  E03 --> E05[E-05 observability] --> CR
   RB1[R-B1 standard + panel] --> RB7[R-B7 c7/c9 batch 1] --> SR[Source Review scoring addendum] --> PI[Public interpretation grants]
   RB2[R-B2 rights] --> PI
-  RB4[R-B4 missing palaces] --> II[Internal coverage 12/12]
+  RB4[R-B4 missing palaces] --> II[Internal coverage]
   RB6[R-B6 profile + calendar] --> E12[E-12 operands] --> SR
   RB3[R-B3 combo_15] --> E11[E-11 grade re-spec]
   PI --> AI[S13 AI narration]
@@ -147,17 +158,17 @@ flowchart TD
 | Phase | Scope | Exit criteria |
 | --- | --- | --- |
 | P0 Baseline | This roadmap | Every DONE item has a merged PR; every BLOCKED item names its blocker |
-| P1 Chart-only release | E-01, E-02, E-03, E-05, E-06, E-08 | Staging, rollback, security review and release matrix green. Legacy unverified meanings either labelled or hidden, by owner choice. No interpretation prose. |
-| P2 Human review start | R-B1, R-B2, R-B6, R-B7 | Owner records exist (TPL-OWNER); the panel is appointed; the c7 decisions for batch 1 are recorded; a c9 designer is engaged |
-| P3 Internal interpretation expansion | R-B4, E-10, E-11, E-12 | New claims pass the existing source binding and review; the cohort report shows no losses |
-| P4 Public interpretation | The scoring addendum, then owner release | Some records reach `owner_released` through the policy; rights are cleared for any shown text |
-| P5 Fortune / AI | Public fortune; S13-01..08 | Classical formulas sourced, or named modern profiles approved; the narrator is grounded only in released claims |
+| P1 Chart-only release (only after OD-CHART) | E-01 to E-05; hygiene E-07, E-08 | Staging, rollback, security review and release matrix green. Exposed routes agreed. Legacy meanings removed or labelled. No interpretation prose. |
+| P2 Human review start | R-B1, R-B2, R-B6, R-B7 | Owner records exist (TPL-OWNER); panel appointed; c7 decisions for batch 1 recorded; c9 designer engaged |
+| P3 Internal interpretation expansion | R-B4, E-11, E-12 | New claims pass the existing source binding and review; the cohort report shows no losses |
+| P4 Public interpretation | Scoring addendum, then owner release | Records reach `owner_released` through the policy; rights cleared for any shown text |
+| P5 Fortune / AI | Public fortune; S13-01..08 | Classical formulas sourced, or named modern profiles approved; narrator grounded only in released claims |
 
 ## 11. Release gates — kept separate
 
 | Gate | Requires | Does **not** require |
 | --- | --- | --- |
-| **Chart-only** (calculation + structural formation match) | E-01, E-02, E-03, E-08; calendar and engine conventions documented; legacy meanings handled | Source Review, owner release grants, rights clearance for interpretation text |
+| **Chart-only** (calculation + structural formation match) | OD-CHART; E-01 (rate limits on chart/interpretation routes, debug endpoint removed); E-02 (exposed routes decided; v1 meaning routes removed or labelled; the claim ids and locators in `/analyze` reviewed); E-03; E-04; E-05; documented engine and calendar conventions | Source Review, release grants, rights clearance for interpretation text |
 | **Public interpretation** | Source Review c1–c10 per record (incl. c7, c9), the scoring addendum, `owner_released`, rights clearance for any shown text | — |
 | **Public fortune** | The above, plus approved temporal formulas or named modern profiles | — |
 | **AI narration** | The public interpretation gate, plus S13 grounding, evaluation and privacy review | — |

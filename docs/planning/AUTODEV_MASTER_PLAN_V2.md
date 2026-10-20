@@ -1,6 +1,6 @@
 # AutoDev Master Plan V2 — Tử Vi Việt Nam (`b3_tuvi`)
 
-> **Active roadmap — 2026-10-20:** [TUVI_ACTIVE_ROADMAP.md](TUVI_ACTIVE_ROADMAP.md) is now the single active source of Tử Vi status, priorities, dependencies and release gates, verified against `main` `a3e34e2`. The status lines below are historical snapshots; where they differ, the active roadmap wins.
+> **Active roadmap — 2026-10-20:** [TUVI_ACTIVE_ROADMAP.md](TUVI_ACTIVE_ROADMAP.md) is the single source of current Tử Vi status, open work and release gates, verified against `main` `a3e34e2`. The research-first priority (2026-10-17) is unchanged. The status lines below are historical snapshots; where they differ on current status, the active roadmap wins.
 
 > **Current priority override — 2026-10-17:** the [Knowledge-First Research Strategy](ROADMAP_KNOWLEDGE_RESEARCH.md) is the canonical active research roadmap/backlog. Build multi-source knowledge, contextual comparisons and interpretation methodology before scheduling more application features. This file remains the engineering history and future engineering backlog; older `READY`, auto-merge or continuation wording below is historical context, not authorization to resume AutoDev, implement, merge or deploy in this research phase. T030–T038, all source decisions/evidence and unresolved T034 are preserved without reclassification. Public interpretation and AI narration remain closed. No AutoDev checkpoint or review budget is changed by this documentation update.
 
