@@ -32,7 +32,7 @@ Sub-decisions the owner must answer if B or C is chosen. Each is listed in the r
 1. **Route list (E-02):** keep, label or remove `/api/meanings/*` (the v1 routes are unlabelled), `/api/interpretations/analyze` and `/ask` (these return withheld claim ids and locators), and `/api/combinations` (catalog prose is withheld).
 2. **Disclosure:** whether the chart page must state that calendar conventions are engine conventions and that there are no expert-verified golden charts.
 3. **Supported date range:** 1200–2199 as implemented, or narrower.
-4. **Hosting target and data policy:** stateless, with no storage of birth data. Whether logs may hold anything beyond method and route template.
+4. **Hosting target and data policy:** which hosting target to use; whether the service must stay stateless, with no storage of birth data (today's code stores none on the chart routes); and whether logs may hold anything beyond method and route template.
 
 ## 4. Decision (owner only)
 
