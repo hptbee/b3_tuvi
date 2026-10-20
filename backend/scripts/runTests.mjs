@@ -42,6 +42,7 @@ export const unitTests = [
     'test/interpretationApplicability.test.mjs',
     'test/claimReleaseInvariant.test.mjs',
     'test/evaluatorBoundary.test.mjs',
+    'test/conditionalOperators.test.mjs',
     'test/sourcePalaceBinding.test.mjs',
     'test/sourcePalaceInterpretation.test.mjs',
     'test/sourcePalaceQuan.test.mjs',

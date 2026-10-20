@@ -110,7 +110,7 @@ Dữ liệu dựng trong test, database tạm, hoặc lỗi giả. Không dùng 
 - `timeContext.integration.test.mjs`: engineering parity with existing major/minor capabilities over their current source-comparative natal fixtures, unchanged public response/label checks and synthetic convention blockers; no new formula or approval.
 
 - `conditionalFoundation.test.mjs`: synthetic chart/condition grammar and security mutations; canonical identities, bounded logic, missing facts and explicit profile selection do not establish historical source correctness. SP-01 adds 80 synthetic marker rejection cases and non-marker catalog validation.
-- `conditionalFoundation.integration.test.mjs`: synthetic trust/forgery boundaries plus current frozen research release-denial regressions and three baseline reachable engine-chart identity observations plus the two SP-01 marker-chart regressions (640 fail-closed evaluations and eight ordinary controls); no new formula, source approval or expert-verified golden case.
+- `conditionalFoundation.integration.test.mjs`: synthetic trust/forgery boundaries plus current frozen research release-denial regressions and three baseline reachable engine-chart identity observations plus the two SP-01 marker-chart regressions (640 fail-closed evaluations and eight ordinary controls); no new formula, source approval or expert-verified golden case. Also covers a cross-palace MATCH reported alongside SOURCE_CONFLICT/UNKNOWN_STATUS.
 
 - `knowledgeProjection.test.mjs`: synthetic fixture research repositories (`fixtures/knowledgeProjectionRepo.mjs`) with a hand-written expected transformation; duplicate/unknown-source/schema/path-traversal/missing-file/untrusted-hash/index-mismatch rejection, profile separation, additive batches and deliberate permission-escalation attempts.
 - `knowledgeProjectCli.integration.test.mjs`: projection CLI against a synthetic repository; atomic publish, drift detection, and failed or corrupted builds leaving the previous artifact unchanged.
@@ -132,7 +132,8 @@ Dữ liệu dựng trong test, database tạm, hoặc lỗi giả. Không dùng 
 
 ## Property/invariant test
 
-- `evaluatorBoundary.test.mjs`: E-06 boundary pin of the operator sets accepted by `conditionEval` (15) and `conditional/contract.js` (9), and of the five operators the real claim trees use via `eligibility.js`; no chart semantics or source correctness.
+- `evaluatorBoundary.test.mjs`: E-06 boundary pin of the operator sets accepted by `conditionEval` (15) and `conditional/contract.js` (13; brightness, marker and tu_hoa blocked), and of the five operators the real claim trees use via `eligibility.js`; no chart semantics or source correctness.
+- `conditionalOperators.test.mjs`: E-06 structural operator contract (tam_hop, tam_phuong_tu_chinh, nhi_hop, flank_split) validation, plus regression observations on six reachable engine charts; expected verdicts come from independent branch arithmetic, not the evaluator. No source correctness or expert-verified golden case.
 Khóa tính chất: không nâng nguồn từ test pass, catalog không thành primary, matcher không trả cách disabled, validator không biến schema hợp lệ thành tri thức đã duyệt.
 
 - `combinationMatch.test.mjs`
