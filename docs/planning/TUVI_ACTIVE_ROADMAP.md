@@ -77,10 +77,10 @@ Source: [INTERPRETATION_COVERAGE.md](../engineering/quality/INTERPRETATION_COVER
 | PC-003 | Merged | #41, #107 | API privacy hardening |
 | PC-004 (numerology) | Merged | #43, #110 | Numerology |
 | PC-007 (**numerology-scoped**) | Merged | #42, #108, #109 (same diff as #108) | Rate limiter for `/api/numerology` only. Shared-proxy enforcement is open. It does **not** protect the Tử Vi chart API. |
-| PC-001 | Merged (#39); acceptance not independently confirmed | `.gitattributes`, CI ubuntu/windows matrix | No test asserts LF digest replay on every checkout. Locally, the research regression test that clones the repo fails under Windows CRLF; hosted Windows CI is green. |
-| PC-005 (numerology) | Merged (#46); acceptance not independently confirmed | UI tests | Numerology |
-| PC-006 | Merged (#45); acceptance not independently confirmed | `Pages.test.jsx`, `landing.spec.js` | Depth of keyboard/mobile acceptance not audited |
-| PC-008 | Merged (#44); acceptance not independently confirmed | `httpApi.test.mjs` | No `decodeURIComponent` remains in `backend/src` |
+| PC-001 | Merged (#39); **engineering acceptance PASS** after the G1 fix ([audit](../engineering/quality/PC_ACCEPTANCE_AUDIT.md)) | `.gitattributes` (now incl. `docs/knowledge/research/** text=auto eol=lf`), CI ubuntu/windows matrix, `backend/test/pcAcceptance.test.mjs` | Stored decisions replay on a forced CRLF clone. The research regression test that clones the repo now also passes under Windows CRLF. The research CI job itself still runs on ubuntu only. |
+| PC-005 (numerology) | Merged (#46); **engineering acceptance PASS** ([audit](../engineering/quality/PC_ACCEPTANCE_AUDIT.md)) | `frontend/src/pcAcceptance.test.jsx` with real calculator output | Numerology |
+| PC-006 | Merged (#45); **engineering acceptance PASS** after the D1 fix ([audit](../engineering/quality/PC_ACCEPTANCE_AUDIT.md)) | `pcAcceptance.test.jsx`, `Pages.test.jsx`, `landing.spec.js` (320/390 px, local run) | D1: `/lien-he` was unlinked; the footer now links it |
+| PC-008 | Merged (#44); **engineering acceptance PASS** ([audit](../engineering/quality/PC_ACCEPTANCE_AUDIT.md)) | `httpApi.test.mjs`, `pcAcceptance.test.mjs` | Repeated `palace` gives 400; literal percent names echoed; no double decoding; aliases resolve |
 | PC-009 | Not started | — | Reassess the remaining operational gaps |
 | Sprint 3B | Merged, internal only | #104 | Overlaps the older `conditionEval` (S10-02): two evaluators (E-06) |
 | Sprint 12 Time Context | Merged, internal only | #105 | Does not complete Sprint 12. Same DTO lineage as S12-02 (#35). |

@@ -4,10 +4,23 @@ Audited 2026-10-20 against `main @ 669a4fb` (Windows 11, Node 22, `core.autocrlf
 
 The tests are new and independent of the PR tests:
 
-- `backend/test/pcAcceptance.test.mjs` (node:test). It is not yet registered in `backend/scripts/runTests.mjs`; the Lead owns that.
+- `backend/test/pcAcceptance.test.mjs` (node:test), registered as an integration test in `backend/scripts/runTests.mjs` and in `docs/engineering/TEST_FIXTURES.md`.
 - `frontend/src/pcAcceptance.test.jsx` (Vitest + Testing Library). Its API fixtures come from the real backend calculator (`backend/src/numerology/calculate.js`), not from hand-written JSON.
 
-A FAIL is recorded as a `todo` test (node:test `{ todo }`, Vitest `it.todo`), so CI stays green and the gap stays visible.
+A FAIL found by the audit was first recorded as a `todo` test. In this PR, both defects are fixed, and the todo tests are now real regression tests (§Resolution).
+
+## Resolution in this PR (Lead)
+
+The verdicts below the summary table describe `main @ 669a4fb`, before the fixes. This PR changes them as follows.
+
+| PC | After this PR | What changed | Evidence (local; hosted CI is reported in the PR) |
+| --- | --- | --- | --- |
+| PC-001 | **PASS** | G1 fixed. `.gitattributes` now applies `docs/knowledge/research/** text=auto eol=lf`. The later `-text` lines still keep the 5 reviewed CRLF files verbatim (`git check-attr` shows `text: unset` for them). `git ls-files --eol` shows that every other research file is stored as LF, so no file is renormalised. | The G1 scope test passes (12/12 in `pcAcceptance.test.mjs`). The previously failing `validate-research.test.mjs` "real base-anchored CLI rejects manifest-blessed …" now passes in this Windows `core.autocrlf=true` checkout. |
+| PC-005 | **PASS** | none | unchanged |
+| PC-006 | **PASS** | D1 fixed: the footer links `/lien-he` ("Góp ý cho dự án", `App.jsx`). Mobile is now evidenced, and the build has been run. | The D1 test passes. The existing `frontend/e2e/landing.spec.js` (7/7, local Chromium) checks all four guide pages, `/lien-he` included, for no horizontal overflow at 320 and 390 px. `npm run lint`, `npm run test:ci` (383/383) and `npm run build` pass. Hosted CI runs browser E2E only when browser scope is selected. |
+| PC-008 | **PASS** | none | unchanged |
+
+**Limits.** These are engineering acceptance results. They are not source, expert or product-owner acceptance. PC-005's minor point is not fixed: the unavailable bridge text (`NumerologyAdvanced.jsx:179`) is generic.
 
 ## Verdict summary
 
