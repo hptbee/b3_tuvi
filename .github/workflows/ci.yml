@@ -88,6 +88,115 @@ jobs:
       - run: npm run test:ci
       - run: npm run build
 
+  # E-03 deployment baseline (provider-neutral). Builds both images, starts the staging compose template
+  # on the runner, smoke-tests through the proxy and directly against the backend, and scans container
+  # logs for the smoke test's sentinel birth inputs. It pushes nothing and deploys nothing.
+  # See docs/engineering/DEPLOYMENT.md.
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      COMPOSE: docker compose -p tuvi-ci -f deploy/compose.staging.yml --env-file deploy/staging.env.example
+      TUVI_IMAGE_TAG: ci-${{ github.sha }}
+      BUILDKIT_PROGRESS: plain
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tool versions
+        run: docker version && docker compose version && node --version
+      - name: Smoke script syntax
+        run: node --check deploy/smoke.mjs
+      - name: Compose template renders
+        run: $COMPOSE config --quiet
+      - name: Build backend image
+        run: $COMPOSE build backend
+      - name: Build frontend image
+        run: $COMPOSE build frontend
+      - name: Frontend build rejects an empty VITE_API_BASE_URL
+        run: |
+          if docker build -q -f deploy/frontend.Dockerfile --target build --build-arg VITE_API_BASE_URL= . > /dev/null 2> build-empty.log; then
+            echo "::error::frontend image built with an empty VITE_API_BASE_URL"; exit 1
+          fi
+          grep -q "VITE_API_BASE_URL build arg is required" build-empty.log || { cat build-empty.log; exit 1; }
+      - name: Image contracts (non-root, production env, no tests or secrets baked in)
+        run: |
+          set -eu
+          be="tuvi-backend:$TUVI_IMAGE_TAG"; fe="tuvi-frontend:$TUVI_IMAGE_TAG"
+          for img in "$be" "$fe"; do
+            user=$(docker image inspect -f '{{.Config.User}}' "$img")
+            echo "$img user=$user"; test -n "$user" && test "$user" != root && test "$user" != 0
+            docker image inspect -f '{{json .Config.Healthcheck.Test}}' "$img" | grep -q CMD
+          done
+          docker image inspect -f '{{json .Config.Env}}' "$be" | grep -q '"NODE_ENV=production"'
+          docker run --rm --entrypoint sh "$be" -c '
+            set -eu
+            test "$(id -u)" != 0
+            for p in /app/backend/test /app/backend/scripts /app/scripts /app/frontend /app/.git /app/backend/.env /app/docs/planning; do
+              if [ -e "$p" ]; then echo "unexpected in image: $p"; exit 1; fi
+            done
+            if [ -e /app/backend/node_modules/c8 ] || [ -e /app/backend/node_modules/nodemon ]; then echo "dev dependency in image"; exit 1; fi
+            test -f /app/docs/knowledge/sources.json
+            test -d /app/docs/knowledge/research/fortune/modern-decadal
+            if [ -e /app/docs/knowledge/research/knowledge-wave-2 ]; then echo "non-runtime research packet in image"; exit 1; fi
+            if touch /app/backend/probe 2>/dev/null; then echo "app code is writable by the runtime user"; exit 1; fi
+            du -sh /app/backend/node_modules /app/docs/knowledge'
+          docker run --rm --entrypoint sh "$fe" -c '
+            set -eu
+            test "$(id -u)" != 0
+            test -f /usr/share/nginx/html/index.html
+            if find /usr/share/nginx/html -name ".env*" | grep -q .; then echo ".env file in html root"; exit 1; fi'
+          docker image ls --format '{{.Repository}}:{{.Tag}} {{.Size}}' | grep '^tuvi-'
+      - name: Start staging template
+        run: $COMPOSE up -d --no-build --wait --wait-timeout 120
+      - name: Runtime contracts (read-only root, healthy)
+        run: |
+          set -eu
+          for svc in backend frontend; do
+            id=$($COMPOSE ps -q "$svc")
+            echo "$svc readonly=$(docker inspect -f '{{.HostConfig.ReadonlyRootfs}}' "$id") health=$(docker inspect -f '{{.State.Health.Status}}' "$id")"
+            test "$(docker inspect -f '{{.HostConfig.ReadonlyRootfs}}' "$id")" = true
+            test "$(docker inspect -f '{{.State.Health.Status}}' "$id")" = healthy
+          done
+      - name: Smoke through the frontend proxy (same-origin)
+        env:
+          SMOKE_LOG_COMMAND: docker compose -p tuvi-ci -f deploy/compose.staging.yml --env-file deploy/staging.env.example logs --no-color
+          SMOKE_REQUIRE_LOGS: '1'
+          SMOKE_EXPECT_API_BASE: http://localhost:8080
+        run: node deploy/smoke.mjs http://localhost:8080
+      - name: Smoke directly against the backend (inside the compose network)
+        run: |
+          docker run --rm --network tuvi-ci_default -v "$PWD/deploy/smoke.mjs:/smoke/smoke.mjs:ro" \
+            --read-only --cap-drop ALL --user 1000 \
+            "tuvi-backend:$TUVI_IMAGE_TAG" node /smoke/smoke.mjs http://backend:5000
+      - name: Container logs contain no sentinel birth inputs
+        run: |
+          set -eu
+          $COMPOSE logs --no-color > compose.log 2>&1
+          echo "captured $(wc -l < compose.log) log lines"
+          grep -q 'POST /api/charts/generate' compose.log || { echo "::error::backend route log line not captured"; exit 1; }
+          # Sentinels sent by deploy/smoke.mjs (name "Smoke Sentinel Qzxw", birth 29/03/1937).
+          pat='smoke[^a-z]{0,3}sentinel|qzxw|year[^0-9]{0,6}1937|1937-0?3-29|29[/.-]0?3[/.-]1937'
+          if grep -Eiq "$pat" compose.log; then
+            echo "::error::sentinel birth input found in container logs (line numbers below; content withheld)"
+            grep -Ein "$pat" compose.log | cut -d: -f1 | head
+            exit 1
+          fi
+          echo "no sentinel birth input in logs"
+      - name: Diagnostics on failure
+        if: failure()
+        run: |
+          $COMPOSE ps -a || true
+          for svc in backend frontend; do
+            id=$($COMPOSE ps -aq "$svc" || true)
+            [ -n "$id" ] && docker inspect -f '{{json .State}}' "$id" || true
+          done
+          $COMPOSE logs --no-color --tail 200 || true
+      - name: Tear down
+        if: always()
+        run: $COMPOSE down -v --remove-orphans || true
+
   e2e:
     runs-on: ubuntu-latest
     steps:

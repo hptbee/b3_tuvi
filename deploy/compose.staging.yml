@@ -1,0 +1,77 @@
+# Local / staging TEMPLATE for B3 Tu Vi. Provider-neutral: no registry, no vendor, no secrets, no TLS.
+# It is not a deployment and does not imply a release (OD-CHART is undecided).
+#
+#   cp deploy/staging.env.example deploy/.env.staging     # gitignored (.env.*); edit values
+#   docker compose -p tuvi-staging -f deploy/compose.staging.yml --env-file deploy/.env.staging build
+#   docker compose -p tuvi-staging -f deploy/compose.staging.yml --env-file deploy/.env.staging up -d --wait
+#   node deploy/smoke.mjs http://localhost:8080
+#
+# Rollback: set TUVI_IMAGE_TAG to the previous immutable tag and `up -d --no-build`
+# (docs/engineering/DEPLOYMENT.md "Rollback").
+
+name: tuvi-staging
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+  # Images are local tags only; never pull a same-named image from a public registry.
+  pull_policy: never
+
+services:
+  backend:
+    <<: *hardening
+    image: tuvi-backend:${TUVI_IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: deploy/backend.Dockerfile
+    environment:
+      NODE_ENV: production
+      # Fixed: deploy/nginx/nginx.conf proxies to backend:5000.
+      PORT: "5000"
+      SQLITE_PATH: /tmp/tuvi/tuvi.sqlite
+      API_RATE_LIMIT: ${API_RATE_LIMIT:-120}
+      API_RATE_WINDOW_MS: ${API_RATE_WINDOW_MS:-60000}
+      NUMEROLOGY_RATE_LIMIT: ${NUMEROLOGY_RATE_LIMIT:-120}
+      NUMEROLOGY_RATE_WINDOW_MS: ${NUMEROLOGY_RATE_WINDOW_MS:-60000}
+      # Forwarded-client identity for numerology stays OFF: enabling it needs a proxy token injected at
+      # runtime from a secret store, which this template does not have.
+      NUMEROLOGY_TRUST_PROXY: "0"
+    # Startup writes an empty SQLite schema; nothing else is persisted. tmpfs keeps the root read-only.
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    # Not published: the only way in is through the frontend proxy (no origin bypass of ingress limits).
+    expose:
+      - "5000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5000/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      start_period: 15s
+      retries: 6
+
+  frontend:
+    <<: *hardening
+    image: tuvi-frontend:${TUVI_IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: deploy/frontend.Dockerfile
+      args:
+        # Must equal the origin the browser uses (scheme://host:port). Baked into the bundle at build time.
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8080}
+        VITE_SITE_ORIGIN: ${VITE_SITE_ORIGIN:-}
+    depends_on:
+      backend:
+        condition: service_healthy
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    ports:
+      # Loopback only. A real ingress (TLS, shared rate limit) is out of scope for this template.
+      - "127.0.0.1:${TUVI_HTTP_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 6

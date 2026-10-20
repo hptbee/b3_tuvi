@@ -1,0 +1,60 @@
+# Build context for deploy/backend.Dockerfile and deploy/frontend.Dockerfile (context = repo root).
+# Keep it minimal: only what an image build or the runtime reads. See docs/engineering/DEPLOYMENT.md.
+
+# VCS, agent and editor state
+.git
+.github
+.b3
+.serena
+.claude
+.agents
+.cursor
+.vscode
+.idea
+rules
+
+# Secrets and local env files, at any depth (frontend/.env.example included: build args are explicit)
+**/.env
+**/.env.*
+
+# Dependencies and build/test output, at any depth
+**/node_modules
+**/dist
+**/dist-ssr
+**/coverage
+**/.vite
+**/test-results
+**/playwright-report
+**/*.log
+
+# Root debug scripts (not part of either runtime)
+checkMinor.js
+check_db.mjs
+debug_chart.mjs
+test.js
+test_user_chart.mjs
+
+# Tests, e2e and tooling scripts
+backend/test
+backend/scripts
+backend/data
+frontend/e2e
+frontend/**/*.test.js
+frontend/**/*.test.jsx
+frontend/src/test
+frontend/playwright.config.js
+scripts
+deploy/smoke.mjs
+deploy/compose.staging.yml
+deploy/*.env*
+
+# Documentation: only the knowledge files the backend reads at runtime are kept.
+# Root README only: README.md files inside runtime evidence packets are read and hash-verified, so no
+# "**/README.md" or "**/*.md" rule here.
+README.md
+docs/*
+!docs/knowledge
+docs/knowledge/*.md
+docs/knowledge/research/*
+!docs/knowledge/research/fortune
+!docs/knowledge/research/juan2-palace
