@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { adaptChartFacts } from '../src/knowledge/conditional/chartFacts.js';
 import { validateInternalCondition, LIMITS } from '../src/knowledge/conditional/contract.js';
 import { evaluateInternalCondition } from '../src/knowledge/conditional/evaluate.js';
+import { listCatalogStars, getStarById } from '../src/engine/starCatalog.js';
 import { syntheticChart, condition, profile } from './fixtures/conditionalChart.mjs';
 
 const input = syntheticChart(), before = JSON.stringify(input);
@@ -87,3 +88,42 @@ assert.equal(run(positive, facts, { profile, intendedUse: 'PRIVATE-TEXT' }).inte
 const getterOptions = { profile, get evidence() { invoked = true; throw new Error('must not execute'); } };
 assert.equal(run(positive, facts, getterOptions).release.allowed, false); assert.equal(invoked, false);
 console.log('conditional foundation: bounded grammar, canonical facts, distinct stars/branches, deterministic logic and fail-closed profiles');
+
+// Markers are canonical identities, but have no ordinary-star predicate semantics.
+// Validate the whole tree even when an ordinary sibling would short-circuit evaluation.
+let markerRejections = 0;
+for (const starId of ['tuan', 'triet']) {
+    assert.equal(getStarById(starId).category, 'marker');
+    const leaves = [
+        { op: 'star_present', target: 'menh', starId },
+        { op: 'star_absent', target: 'menh', starId },
+        ...['same_palace', 'opposite'].flatMap(op => [
+            { op, target: 'menh', starIds: [starId] },
+            { op, target: 'menh', starIds: ['tu_vi', starId] },
+            { op, target: 'menh', starIds: [starId, 'tu_vi'] }
+        ])
+    ];
+    for (const leaf of leaves) {
+        for (const expression of [
+            leaf,
+            { op: 'and', items: [negative, leaf] },
+            { op: 'or', items: [positive, leaf] },
+            { op: 'not', item: leaf },
+            { op: 'and', items: [positive, { op: 'or', items: [negative, { op: 'not', item: leaf }] }] }
+        ]) {
+            assert.deepEqual(validateInternalCondition(condition(expression)), { ok: false, reasons: ['INVALID_CONDITION'] });
+            const result = run(expression);
+            assert.equal(result.evaluation, 'UNSUPPORTED');
+            assert.ok(result.reasonCodes.includes('INVALID_CONDITION'));
+            assert.equal(result.release.allowed, false);
+            assert.equal(result.evidence.publicRelease, 'withheld');
+            markerRejections++;
+        }
+    }
+}
+const ordinaryStars = listCatalogStars().filter(star => star.category !== 'marker');
+for (const { starId } of ordinaryStars) {
+    assert.equal(validateInternalCondition(condition({ op: 'star_present', target: 'menh', starId })).ok, true, starId);
+}
+assert.equal(markerRejections, 80);
+console.log(`marker contract: ${markerRejections} direct/nested rejections; ${ordinaryStars.length} ordinary canonical identities remain accepted`);

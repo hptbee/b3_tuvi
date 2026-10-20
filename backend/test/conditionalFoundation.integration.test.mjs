@@ -8,6 +8,7 @@ import { buildResearchProjection } from '../src/knowledge/projection/buildProjec
 import { writeProjectionAtomic, digestOf, validateProjection } from '../src/knowledge/projection/projectionArtifact.js';
 import { loadConditionalEvidence } from '../src/knowledge/conditional/evidence.js';
 import { adaptChartFacts } from '../src/knowledge/conditional/chartFacts.js';
+import { INTENDED_USES } from '../src/knowledge/projection/releasePolicy.js';
 import { evaluateInternalCondition } from '../src/knowledge/conditional/evaluate.js';
 import { syntheticChart, condition, profile } from './fixtures/conditionalChart.mjs';
 import { makeAnchoredProjectionRepo } from './fixtures/anchoredProjectionRepo.mjs';
@@ -32,6 +33,68 @@ try {
     }
     const staging = evaluateInternalCondition(condition(), facts, { profile, intendedUse: 'research_staging', evidence: handle });
     assert.equal(staging.release.allowed, true); assert.equal(staging.evidence.publicRelease, 'withheld');
+
+    // SP-01 report witnesses, verified against actual engine flags, not a synthetic index.
+    // Engineering regression observations of current placement, not historical/expert goldens.
+    let markerEvaluations = 0;
+    for (const { args, menh, marked } of [
+        { args: [0, 1, 10, 1, 5, 1], menh: 11, marked: 'isTuan' },
+        { args: [0, 1, 10, 3, 9, 1], menh: 9, marked: 'isTriet' }
+    ]) {
+        const raw = { tuviInfo: calculateTuVi(...args) };
+        const snapshot = JSON.stringify(raw);
+        assert.equal(raw.tuviInfo.menh, menh);
+        assert.equal(raw.tuviInfo.boxes[menh][marked], true);
+        assert.equal(raw.tuviInfo.boxes[menh][marked === 'isTuan' ? 'isTriet' : 'isTuan'], false);
+        const actual = adaptChartFacts(raw);
+        assert.equal(actual.ok, true);
+        for (const [starId, flag, branches] of [
+            ['tuan', 'isTuan', [11, 12]], ['triet', 'isTriet', [9, 10]]
+        ]) {
+            assert.deepEqual(Object.entries(raw.tuviInfo.boxes).filter(([, box]) => box[flag]).map(([id]) => Number(id)), branches);
+            const flagged = actual.palaces.find(p => p.branchId === branches[0]);
+            const across = actual.palaces.find(p => p.branchId === (branches[0] - 1 + 6) % 12 + 1);
+            assert.equal(raw.tuviInfo.boxes[across.branchId][flag], false);
+            for (const target of new Set(['menh', flagged.functionId, across.functionId])) {
+                const targetBranch = actual.palaces.find(p => p.functionId === target).branchId;
+                const truth = { op: 'branch', target, branchIds: [targetBranch] };
+                const falsehood = { op: 'branch', target, branchIds: [targetBranch % 12 + 1] };
+                for (const op of ['star_present', 'star_absent', 'same_palace', 'opposite']) {
+                    const leaf = { op, target, ...(['same_palace', 'opposite'].includes(op) ? { starIds: [starId] } : { starId }) };
+                    for (const expression of [leaf, { op: 'and', items: [falsehood, leaf] }, { op: 'or', items: [truth, leaf] }, { op: 'not', item: leaf }]) {
+                        for (const intendedUse of INTENDED_USES) {
+                            const result = evaluateInternalCondition(condition(expression), actual, { profile, intendedUse, evidence: handle });
+                            assert.equal(result.evaluation, 'UNSUPPORTED');
+                            assert.ok(result.reasonCodes.includes('INVALID_CONDITION'));
+                            assert.ok(!result.reasonCodes.includes('MATCH') && !result.reasonCodes.includes('NO_MATCH'));
+                            assert.equal(result.release.allowed, false);
+                            assert.ok(result.release.reasons.includes('INVALID_CONDITION'));
+                            assert.equal(result.evidence.publicRelease, 'withheld');
+                            markerEvaluations++;
+                        }
+                    }
+                }
+            }
+        }
+        // Ordinary presence, absence, co-location and opposition still evaluate on real placements.
+        const host = actual.palaces.find(p => p.starIds.includes('tu_vi'));
+        const away = actual.palaces.find(p => !p.starIds.includes('tu_vi'));
+        const opposite = actual.palaces.find(p => p.branchId === (host.branchId - 1 + 6) % 12 + 1);
+        for (const expression of [
+            { op: 'star_present', target: host.functionId, starId: 'tu_vi' },
+            { op: 'star_absent', target: away.functionId, starId: 'tu_vi' },
+            { op: 'same_palace', target: host.functionId, starIds: ['tu_vi'] },
+            { op: 'opposite', target: opposite.functionId, starIds: ['tu_vi'] }
+        ]) {
+            const result = evaluateInternalCondition(condition(expression), actual, { profile, intendedUse: 'public_interpretation', evidence: handle });
+            assert.equal(result.evaluation, 'MATCH');
+            assert.equal(result.release.allowed, false);
+        }
+        assert.equal(JSON.stringify(raw), snapshot);
+    }
+    assert.equal(markerEvaluations, 640);
+    console.log(`marker integration: 2 verified engine charts, ${markerEvaluations} rejected evaluations across flag/opposite/absent placements and all intended uses; 8 ordinary controls`);
+
     assert.equal(evaluateInternalCondition(condition(), facts, { profile, evidence: { ...handle, mode: 'base_anchored', approved: true } }).release.allowed, false);
     assert.equal(evaluateInternalCondition(condition(), facts, { profile, evidence: handle, grants: { publicRelease: ['withheld_closed'] } }).release.allowed, false);
     const wrong = condition(); wrong.evidenceRefs = ['unknown-record'];
