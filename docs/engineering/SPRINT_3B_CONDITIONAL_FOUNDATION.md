@@ -34,7 +34,7 @@ const condition = {
 };
 ```
 
-This example is an engineering predicate, not a source interpretation. A record ID is an evidence-availability reference, never approval for the supplied expression. Candidate root/profile/operand keys are exact allowlists. IDs are bounded, slash-free identifiers; unknown canonical star/palace IDs are invalid. No aliases are added. The same ID representation is accepted by the existing catalogs.
+This example is an engineering predicate, not a source interpretation. A record ID is an evidence-availability reference, never approval for the supplied expression. Candidate root/profile/operand keys are exact allowlists. IDs are bounded, slash-free identifiers; unknown canonical star/palace IDs and catalog entries with category `marker` are invalid. Tuần (`tuan`) and Triệt (`triet`) are chart flags, not supported ordinary-star operands; the whole tree is rejected with `INVALID_CONDITION`, even inside AND/OR/NOT. No aliases are added. The same ID representation is accepted by the existing catalogs.
 
 | Expression | Exact meaning |
 | --- | --- |
@@ -153,3 +153,28 @@ Delivery validation (Linux / Node 22):
 - One independent security/code review ran the focused tests and found no blocker or major issue. Documentation follow-up clarified MATCH versus authorization, null-school scope and unchanged storage-only research staging; no new grants were introduced.
 
 Windows and browser/frontend checks were not run locally; existing public behavior is covered by backend compatibility suites. No frozen data or citation tooling was modified. The current 0/19 Source Review readiness and all existing source/runtime/public gates remain separate from this engineering foundation.
+
+
+## SP-01 — marker rejection regression
+
+Starting main: `e1a4079cc79d47aea5a12c27a1bc183ed2901f6d`. The two cases from the [SP-01 implementation proposal](../knowledge/research/vietnamese-editorial-adjudication-v1/INTERNAL_IMPLEMENTATION_PLAN.md) were independently regenerated and inspected:
+
+| Engine arguments | Verified Mệnh | Flag on Mệnh | Before: presence / absence | After: all four star operators |
+| --- | --- | --- | --- | --- |
+| `calculateTuVi(0,1,10,1,5,1)` | Tuất (11) | `isTuan: true`, `isTriet: false` | `NO_MATCH` / `MATCH` for Tuần | `UNSUPPORTED` with `INVALID_CONDITION` |
+| `calculateTuVi(0,1,10,3,9,1)` | Thân (9) | `isTuan: false`, `isTriet: true` | `NO_MATCH` / `MATCH` for Triệt | `UNSUPPORTED` with `INVALID_CONDITION` |
+
+In both current engine outputs, Tuần flags occupy Tuất/Hợi (11/12) and Triệt flags occupy Thân/Dậu (9/10). These are verified observations of the current engine and read-only placement code, not new historical approval or expert-verified golden charts. No chart facts, formulas, flag placements, public API output, school profiles or release grants change. No marker operand or marker interpretation is introduced.
+
+Regression coverage extends the existing registered test files:
+
+- 80 direct/nested contract rejection cases: both markers, all four operators, mixed star lists in either order, AND/OR short-circuit siblings, NOT and combined nesting.
+- All 97 current non-marker catalog identities still validate; existing ordinary MATCH/NO_MATCH and logical cases remain unchanged.
+- 640 real-chart evaluations across the two report charts, Mệnh/flagged/opposite-unflagged targets, four operators, four logical forms and every existing intended use. Every marker condition is rejected before evaluation, with release denied and public evidence withheld, including when a real loaded research-evidence handle would permit ordinary research staging.
+- Eight real-chart ordinary-star positive controls, both marker spans and unchanged raw chart snapshots.
+
+The new unit regression first failed against main's accepting validator. It then passed with the category guard. Before-fix wrong evaluations are documented here, not pinned as accepted behavior in tests.
+
+Validation: the two focused Node test files passed; full backend `npm run test:ci` passed all 75 unit files, 27 integration files and syntax check, with coverage floors holding at 95.29% lines / 90.97% branches. Research harness: 63 tests passed with no failures/skips. Base-anchored research CI against the starting main verified 2,134 frozen files, 187 records and 182 comparison objects with no integrity problems or policy changes; frozen-file check found zero additions/modifications. Code-only scope did not select historical packet validators. Documentation tests/link checks passed across 790 Markdown files, as did `git diff --check`.
+
+One independent focused read-only review found no concrete blockers/major findings and separately passed eight nested-marker checks on the two real charts, verifying flags and chart immutability. This is engineering review, not source approval. Backend-only scope requires no frontend or browser runs. Local backend CI is verified; hosted CI status remains unverified until retrieved from GitHub.

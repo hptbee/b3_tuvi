@@ -78,7 +78,11 @@ export function validateInternalCondition(input) {
                 return { op: 'branch', target: e.target, branches: e.branchIds.map(id => DIA_CHI[id]) };
             }
             const stars = ['same_palace', 'opposite'].includes(e.op) ? e.starIds : [e.starId];
-            if (!Array.isArray(stars) || !stars.length || stars.length > 8 || new Set(stars).size !== stars.length || !stars.every(id => isId(id) && getStarById(id))) throw new Error('star');
+            if (!Array.isArray(stars) || !stars.length || stars.length > 8 || new Set(stars).size !== stars.length || !stars.every(id => {
+                const star = isId(id) ? getStarById(id) : null;
+                // Tuần/Triệt use chart flags; ordinary-star predicates cannot represent them.
+                return star !== null && star.category !== 'marker';
+            })) throw new Error('star');
             const names = stars.map(id => getStarById(id).displayName);
             return ['same_palace', 'opposite'].includes(e.op) ? { op: e.op, target: e.target, stars: names } : { op: e.op, target: e.target, star: names[0] };
         };
