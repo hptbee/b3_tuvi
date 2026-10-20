@@ -39,6 +39,8 @@ export const unitTests = [
     'test/interpretationPipeline.test.mjs',
     'test/interpretationBinding.test.mjs',
     'test/interpretationApplicability.test.mjs',
+    'test/claimReleaseInvariant.test.mjs',
+    'test/evaluatorBoundary.test.mjs',
     'test/sourcePalaceBinding.test.mjs',
     'test/sourcePalaceInterpretation.test.mjs',
     'test/sourcePalaceQuan.test.mjs',
