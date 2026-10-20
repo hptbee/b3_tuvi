@@ -22,7 +22,7 @@ Không có file expert-verified golden. Chưa có lá số nào được một c
 
 ## Regression fixture
 
-- `pcAcceptance.test.mjs`: independent acceptance checks for PC-001 (stored decisions replay on a forced CRLF clone; LF-enforcing research packets keep LF bytes) and PC-008 (repeated and literal-percent meaning parameters over real HTTP with a temporary SQLite file); engineering acceptance, not source or expert verification ([PC_ACCEPTANCE_AUDIT.md](quality/PC_ACCEPTANCE_AUDIT.md)).
+- `pcAcceptance.test.mjs`: independent acceptance checks for PC-001 (stored decisions replay on a forced CRLF clone; LF-enforcing research packets keep LF bytes) and PC-008 (repeated and literal-percent meaning parameters over real HTTP on an isolated meaning-router harness with a temporary SQLite file, plus the public app's 403 boundary since PR #120); engineering acceptance, not source or expert verification ([PC_ACCEPTANCE_AUDIT.md](quality/PC_ACCEPTANCE_AUDIT.md)).
 - `meaningV2.test.mjs`: engineering scope/provenance regressions and synthetic Unicode, validation, stale-content security cases; legacy text remains unverified.
 - `meaningV2.integration.test.mjs`: isolated-router HTTP replay (not a public deployment) of unchanged versioned legacy entries, explicit/general/unavailable scopes, aliases, read-only lookups and V1 stale-content compatibility; invalid parameters and DB failures are synthetic, not source/expert verification.
 

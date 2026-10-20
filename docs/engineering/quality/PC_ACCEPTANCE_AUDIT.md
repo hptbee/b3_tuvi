@@ -20,6 +20,8 @@ The verdicts below the summary table describe `main @ 669a4fb`, before the fixes
 | PC-006 | **PASS** | D1 fixed: the footer links `/lien-he` ("Góp ý cho dự án", `App.jsx`). Mobile is now evidenced, and the build has been run. | The D1 test passes. The existing `frontend/e2e/landing.spec.js` (7/7, local Chromium) checks all four guide pages, `/lien-he` included, for no horizontal overflow at 320 and 390 px. `npm run lint`, `npm run test:ci` (383/383) and `npm run build` pass. Hosted CI runs browser E2E only when browser scope is selected. |
 | PC-008 | **PASS** | none | unchanged |
 
+**After PR #120 (2026-10-20).** The public app now answers every `/api/meanings/*` route with 403 `INTERPRETATION_WITHHELD`. The PC-008 tests therefore run the unchanged lookup router in an isolated harness, as `meaningRouteCompat.integration.test.mjs` does. A further test pins the public 403 boundary. PC-008 remains an engineering PASS for the lookup routes; those routes are not publicly reachable.
+
 **Existing Windows clones.** The attribute affects new checkouts only. A clone made before this change keeps its CRLF research files, and `git status` still shows clean. To pick up LF bytes, re-checkout once, from a clean tree: `git rm --cached -r -q . && git reset --hard`.
 
 **Limits.** These are engineering acceptance results. They are not source, expert or product-owner acceptance. PC-005's minor point is not fixed: the unavailable bridge text (`NumerologyAdvanced.jsx:179`) is generic.

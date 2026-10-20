@@ -143,6 +143,12 @@ process.env.SQLITE_PATH = testDbPath;
 const sqlite = await import('../src/db/sqlite.js');
 const repo = await import('../src/db/repositories.js');
 const { createApp } = await import('../src/app.js');
+// Since PR #120 the public app answers /api/meanings with 403 (no public grant). PC-008 is about the lookup
+// routes' parameter handling, so it runs them in an isolated harness, as meaningRouteCompat does.
+const { default: express } = await import('express');
+const { default: meaningRoutes } = await import('../src/routes/meaningRoutes.js');
+const { apiErrorHandler } = await import('../src/http/apiErrors.js');
+function createMeaningHarness() { const app = express(); app.use('/api/meanings', meaningRoutes); app.use(apiErrorHandler); return app; }
 sqlite.initDatabase();
 repo.upsertStar({ name: 'Tử Vi', basic_meaning: 'Sao chủ.', palace_meanings: { Mệnh: 'Tại Mệnh.', 'Phụ Mẫu': 'Tại Phụ Mẫu.' } });
 repo.upsertStar({ name: 'Sao A', basic_meaning: 'Decoded A star.', palace_meanings: {} });
@@ -154,8 +160,10 @@ repo.upsertPalace({ palace_name: 'A', short_name: 'A', core_meaning: 'Decoded A 
 repo.upsertPalace({ palace_name: '%41', short_name: '%41', core_meaning: 'Literal percent-41 palace.' });
 const horoscopesBefore = repo.countHoroscopes();
 
-const server = await new Promise((resolve) => { const s = createApp().listen(0, '127.0.0.1', () => resolve(s)); });
+const server = await new Promise((resolve) => { const s = createMeaningHarness().listen(0, '127.0.0.1', () => resolve(s)); });
 const base = `http://127.0.0.1:${server.address().port}`;
+const publicServer = await new Promise((resolve) => { const s = createApp().listen(0, '127.0.0.1', () => resolve(s)); });
+const publicBase = `http://127.0.0.1:${publicServer.address().port}`;
 const quietLogs = () => { const saved = [console.log, console.error, console.warn]; console.log = console.error = console.warn = () => {}; return () => { [console.log, console.error, console.warn] = saved; }; };
 async function get(pathname) {
     const restore = quietLogs();
@@ -171,6 +179,7 @@ const enc = encodeURIComponent;
 
 test.after(async () => {
     await new Promise((resolve) => server.close(resolve));
+    await new Promise((resolve) => publicServer.close(resolve));
     sqlite.closeDatabase();
     for (const suffix of ['', '-wal', '-shm']) fs.rmSync(testDbPath + suffix, { force: true });
 });
@@ -274,6 +283,14 @@ test('PC-008: Vietnamese names and palace aliases still resolve', async () => {
     assert.equal(v2.status, 200);
     assert.equal(v2.body.meta.requestedPalace, 'Mệnh / Thân');
     assert.equal(v2.body.meta.resolvedPalace, 'Mệnh');
+});
+
+test('PC-008 boundary: the public app withholds every meaning route the harness exercises', async () => {
+    for (const pathname of ['/api/meanings/star/T%E1%BB%AD%20Vi', '/api/meanings/palace/M%E1%BB%86NH', '/api/meanings/v2/star/T%E1%BB%AD%20Vi?palace=a&palace=b']) {
+        const response = await fetch(`${publicBase}${pathname}`);
+        assert.equal(response.status, 403, pathname);
+        assert.equal((await response.json()).code, 'INTERPRETATION_WITHHELD', pathname);
+    }
 });
 
 test('PC-008: lookups write no user SQLite and no horoscope rows', () => {
