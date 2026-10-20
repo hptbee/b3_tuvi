@@ -1,0 +1,46 @@
+{
+  "worker": "R4",
+  "scope": "calendar convention closure",
+  "humanGateUnchanged": true,
+  "findings": [
+    {
+      "id": "R4-01",
+      "convention": "Tý hour rollover (23:00-23:59 branch and day change)",
+      "inheritedIds": ["A9-07", "E-A9-01"],
+      "inheritedOutcome": "AI_RECOMMENDED_FOR_VN_PROFILE + TEXTUALLY_SUPPORTED (separate readings only) + MULTIPLE_VALID_PROFILES + UNRESOLVED_CONFLICT",
+      "newEvidence": "none. T1 text layer (lines 174-181) gives the hour table 23-1 = Tý only; it has no day-change statement (grep: 'Tý muộn' 0 hits). V1 has no giờ Tý or 23 giờ hit. Repo docs (GOLDEN_TEST_REFERENCE.md:25) restate the engine convention 'keep the solar date at 23h' with no external citation.",
+      "result": "NO_NEW_EVIDENCE",
+      "state": "UNRESOLVED_CONFLICT (unchanged)"
+    },
+    {
+      "id": "R4-02",
+      "convention": "Birth-year boundary (Tết vs 立春)",
+      "inheritedIds": ["A9-02", "E-A9-03"],
+      "inheritedOutcome": "AI_RECOMMENDED_FOR_VN_PROFILE + MULTIPLE_VALID_PROFILES",
+      "newEvidence": "none. T1 has 0 hits for Tết, Lập Xuân, âm lịch, dương lịch. V1 has one Tết hit (line 446), a narrative about a court custom, unrelated to the year boundary.",
+      "result": "NO_NEW_EVIDENCE",
+      "state": "AI_RECOMMENDED_FOR_VN_PROFILE + MULTIPLE_VALID_PROFILES (unchanged)"
+    },
+    {
+      "id": "R4-03",
+      "convention": "Leap-month day-15 split",
+      "inheritedIds": ["A9-04", "E-A9-02", "V2-02"],
+      "inheritedOutcome": "AI_SELECTED_PROVISIONAL + MULTIPLE_VALID_PROFILES + UNRESOLVED_CONFLICT",
+      "newEvidence": "none. T1 'nhuận' hits (lines 2700, 3432, 4274) and V1 'nhuận' hits (lines 3724, 4314, 5465, 6157) were checked in context: all are the unrelated word (fresh skin, to moisten, a star-rhyme verse), none is the leap month. 'tháng nhuận' has 0 hits in both. lunar.js has no day-15 rule or comment (it only flags isLeapMonth). Repo docs DOMAIN_KNOWLEDGE.md:52 and TU_VI_SCHOOL_VARIANTS.md:26 describe the engine rule; they are engine documentation, not a source. TU_VI_SCHOOL_VARIANTS.md:26 labels the day15 key 'treat leap month as ordinary', which conflicts with the same file's and the engine's split behaviour; that is a documentation inconsistency, not a source (see R4_CALENDAR.md).",
+      "result": "NO_NEW_EVIDENCE",
+      "state": "UNRESOLVED_CONFLICT (unchanged)"
+    },
+    {
+      "id": "R4-04",
+      "convention": "Nominal age vs tuổi mụ",
+      "inheritedIds": ["A9-06", "E-A9-04"],
+      "inheritedOutcome": "AI_SELECTED_PROVISIONAL + MULTIPLE_VALID_PROFILES; helper requires view.date or explicit lunar year; inherits the Tý rollover dependency",
+      "newEvidence": "none. 'tuổi mụ' and 'tuổi ta' have 0 hits in T1 and V1.",
+      "result": "NO_NEW_EVIDENCE",
+      "state": "AI_SELECTED_PROVISIONAL + MULTIPLE_VALID_PROFILES (unchanged)"
+    }
+  ],
+  "webSearch": "not performed. The T1/V1/repo layers gave no discriminating lead, and no specific citable primary source was identified in advance.",
+  "outcomeSummary": "NO_NEW_EVIDENCE for all four conventions, scoped to T1, V1 and committed repo files; no inherited outcome changes.",
+  "openFollowUp": "r2-tuhoa manuals (Thien Luong; Hoang Thuong and Ham Chuong) not searched; may state leap-month or Ty-hour conventions."
+}

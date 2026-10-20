@@ -1,0 +1,340 @@
+{
+  "packet": "targeted-closure-v1",
+  "worker": "R2",
+  "file": "FINDINGS.json",
+  "contract": "../CONTRACT.md",
+  "selfReportedModelId": "claude-opus-5-5",
+  "caution": "AI research only. No human or expert verification, no SOURCE_VERIFIED / HUMAN_VERIFIED / EXPERT_APPROVED / RELEASE_AUTHORIZED, no MET Source Review gate, no change to RECORD_GRANTS. No T1, V1 or H1 text; star names and locators only. Vietnamese manual witnesses are cited by URL, file, IA sha1/md5, leaf and OCR line; no passage is reproduced. Every 'visual read' below is an AI reading of a page image in a browser, not a human reading. Rights status of every Internet Archive item is UNKNOWN; public availability is not permission.",
+  "scope": "Re-examine 辛權, 壬科, 庚科 and 庚忌 only. The inherited outcome is vietnamese-editorial-adjudication-v1/a2-tuhoa (P-VN-EDITORIAL = runtime table).",
+  "inherited": {
+    "decisions": "vietnamese-editorial-adjudication-v1/a2-tuhoa/DECISIONS.json records A2-CELL-TAN-QUYEN, A2-CELL-NHAM-KHOA, A2-CELL-CANH-KHOA, A2-CELL-CANH-KY, A2-VN-TABLE",
+    "resolution": "vietnamese-editorial-adjudication-v1/a2-tuhoa/TUHOA_RESOLUTION.md §2-§5",
+    "escalations": "vietnamese-editorial-adjudication-v1/a2-tuhoa/ESCALATIONS.json A2-ESC-01, A2-ESC-02",
+    "glyphCheck": "vietnamese-editorial-adjudication-v1/reviews/V1_CLASSICAL_TEXTUAL.md:48 (2014 T1 PDF 辛權 = 天梁 by font code)",
+    "r6": "human-review-preparation-v1/tuhoa-profile/ (matrix and operands; not redone)",
+    "keyPremisesTested": [
+      "P1: T1 is the only Vietnamese table witness available (A2 E-V1H1; TUHOA_RESOLUTION.md:52).",
+      "P2: 庚 (科 太陰, 忌 天同) has full Vietnamese support, confidence HIGH (TUHOA_RESOLUTION.md:31-32, :40).",
+      "P3: 辛權 太陽 has no Vietnamese witness; it is the weakest cell, confidence MEDIUM (TUHOA_RESOLUTION.md:45-48).",
+      "P4: The archive item tan-bien-archive-2017-multipart is a possible non-2014 T1 witness for A2-ESC-01 (ESCALATIONS.json:10)."
+    ]
+  },
+  "evidenceIndex": [
+    {
+      "id": "N-IA-T1-DV",
+      "kind": "NEW_MACHINE_CHECK",
+      "witness": "Internet Archive item TuViDdauSoTanBien-VDThaiThuLang-DV (= sources.json editionId tan-bien-archive-2017-multipart)",
+      "url": "https://archive.org/details/TuViDdauSoTanBien-VDThaiThuLang-DV",
+      "retrieved": "2026-10-20T11:45:54Z (metadata API; response sha256 b6fee52bb3f6d32b26c7ca60e627ab8e67d1919ea3279ccd291a7ccc20a76ae4, 21,741 bytes; differs from the rights-readiness capture 74612188… of the same length, so the metadata response is not a stable pin; per-file IA sha1/md5 are)",
+      "file": "Tử-Vi-Đầu-Số-Tan-Bien-Van-Đằng-Thai-Thứ-Lang-dv01.pdf, IA source=original, format Text PDF, 597,465 bytes, IA sha1 46a7a330e99e3471493db8446d02e16c282b6870 (recomputed on the streamed bytes: equal), sha256 4293562c32502e5b0295897e19b3a212a787e019456a104bd8dd50eed7228c82",
+      "result": "The dv01 PDF is a 30-page born-digital PDF (no scanned page images of text; fonts are the MinionPro family that the 2014 InDesign file uses, plus CairoFont re-output; no Producer/CreationDate). Nine of its 30 pages have pypdf text identical to the same page index of the pinned 2014 file (sha256 941b1045…b4458), and the §8.23 table on page index 13 yields a star/stem token sequence whose sha256 75d13498f4cc5219908b0f3ce223009321b4ac435897331e83d8ca11ca6e1bac is identical in both files. It is therefore the same typesetting as the 2014 rebuild, re-output, not a scan of a 1956 printing. IA's ABBYY OCR of the rendered dv01 pages (dv01_djvu.txt, IA sha1 01e1afef00681ad6d1d342cb98174926b029ef31) also reads Thiên Lương at 辛權; this OCR is of the same typesetting, so it is consistent with the V1 font-code check but is not an independent witness.",
+      "consequence": "For the §8.23 table the archive item is not an independent witness for A2-ESC-01 / SA-13. Its 'publicationYear 1956' in sources.json:315-331 describes cover metadata only. dv01 is very likely a derivative of the same InDesign typesetting, and the other parts probably are too, but they were not compared (see scopeLimits). The MUCLUC part carries back-cover matter (a 1957 permit line in OCR), which is not evidence about the table.",
+      "script": "scratchpad tools/cmp.py and tools/toks.py (read-only; stream from curl, no file saved; print hashes, equality and star-name tokens only)",
+      "scopeLimits": [
+        "Only dv01 (30 pages) of the six parts dv01-dv06 was compared; dv02-dv06 and MUCLUC were not.",
+        "The other 21 of 30 dv01 pages extract to text that differs from the 2014 file at the same index; the cause (re-output through cairo, extraction order, page offset or real edits) was not established.",
+        "The conclusion is therefore: the §8.23 page of dv01 is the 2014 typesetting. That is a strong indication, not a proof, that the whole item derives from that typesetting."
+      ]
+    },
+    {
+      "id": "N-VN-HTHC",
+      "kind": "NEW_VIETNAMESE_WITNESS: POSSIBLE TL FOLLOWER (page scan; AI visual read + OCR, unverified)",
+      "witness": "Hoàng Thường and Hàm Chương, Tử Vi Khảo Luận, publisher Ngày Nay; internal dating: the text uses 2003 as 'this year' in worked examples (djvu.txt L3321), so ca. 2003",
+      "url": "https://archive.org/details/tuvikhaoluan",
+      "retrieved": "2026-10-20T11:49:01Z (metadata response sha256 b5f6a761852dd21890ee9d2029836d8531641b93ff66ba2e72fb6272f15bbafc)",
+      "file": "Tử vi khảo luận - TS Hoàng Thường, TS Hàm Chương.pdf, IA source=original, Image Container PDF (scan, 500 ppi), 41,847,412 bytes, IA sha1 0be339a088a553512e81b309fb38b477b73a1c60, md5 10f744460fa94121abb8b258fbe78e6c; OCR djvu.txt IA sha1 35d30a73920e83f0c508f20263ba82d2458b2d27 (recomputed on stream: equal)",
+      "locator": "printed p.364-365 = jp2 leaves 0365-0366; djvu.txt L16700-L16742 (stem rows with one gloss line per Hóa in the order Lộc, Quyền, Khoa, Kỵ)",
+      "readings": {
+        "庚": "科 Thiên Đồng, 忌 Thái Âm (row Nhật Vũ Đồng Âm)",
+        "辛": "權 Thái Dương",
+        "壬": "科 Tả Phụ = 左輔"
+      },
+      "orderCheck": "The 丁, 戊 and 己 rows on the same pages give the standard 丁 太陰 天同 天機 巨門, 戊 貪狼 太陰 右弼 天機 and 己 武曲 貪狼 天梁 文曲, with glosses lộc / quyền or địa vị / danh / ghét or chê cười, so the column order is 祿 權 科 忌.",
+      "independence": "Independent of the 2014 T1 file and older than iztro. It post-dates TL, shares TL's 庚 order (which TL argues for) and states no sources, so it may follow TL. Counted inside the TL lineage, not as a separate witness."
+    },
+    {
+      "id": "N-VN-TL",
+      "kind": "NEW_VIETNAMESE_WITNESS: HEAD OF THE TL LINEAGE (digital re-typeset copy; AI visual read + OCR, unverified)",
+      "witness": "Thiên Lương, Tử Vi Nghiệm Lý Toàn Thư, digital re-typeset copy uploaded 2017-08-08 (IA item TViNghihmLToanThu-dv). A 1986 Dainam Publishing scan exists (IA bwb_S0-EGG-090) but is access-restricted and was not examined.",
+      "url": "https://archive.org/details/TViNghihmLToanThu-dv",
+      "retrieved": "2026-10-20T11:49:01Z (metadata response sha256 ddcea29c3c070f9e19d4dfd44e48bf0000a46e3294a1389120c3890b1bc074fa)",
+      "file": "TửViNghiệmLý-ToanThu-03.pdf, IA sha1 8af556edf45297f8975ce370edb7e6029bfca26c; djvu.txt IA sha1 7e9154bb9d69d54084a77dbce94a0749532130f0 (recomputed on stream: equal)",
+      "locator": "printed p.195 = jp2 leaf 0045 (table, djvu.txt L8711-L8775); p.196-197 discussion (djvu.txt L8893-L8929); p.209 = leaf 0059 (djvu.txt L9577)",
+      "readings": {
+        "庚": "科 Thiên Đồng, 忌 Thái Âm (table row Nhật Vũ Đồng Âm)",
+        "辛": "權 Thái Dương",
+        "壬": "科 Phụ (左輔) in the table; the prose at p.209 writes Phủ for the same slot"
+      },
+      "note": "The text explicitly names the other 庚 order (Âm as Khoa, Đồng as Kỵ) as a competing view and argues for its own order. That is direct evidence that Vietnamese practice at 庚 is divided. The 壬 table/prose discrepancy (Phụ vs Phủ) is internal to this copy and is not resolved here.",
+      "independence": "Independent of the 2014 T1 typesetting. The re-typeset copy was uploaded 2017-08-08 by the same IA uploader as the T1 \"-DV\" item (metadata uploader field equal). It is not collated with any print, and the 1986 Dainam print (bwb_S0-EGG-090) was not examined. TL could itself derive from Chinese-language tables; R2 has no evidence either way."
+    },
+    {
+      "id": "N-VN-LQL",
+      "kind": "NEW_VIETNAMESE_WITNESS: POSSIBLE TL FOLLOWER (scan of a modern typescript; weak provenance; AI visual read + OCR, unverified)",
+      "witness": "Lê Quang Lăng, Tử Vi Nam Phái, part 2 (IA item tu-vi-nam-phai-le-quang-lang, uploaded 2026-09-03; undated, cites birth years in the 1980s)",
+      "url": "https://archive.org/details/tu-vi-nam-phai-le-quang-lang",
+      "retrieved": "2026-10-20T11:49:01Z (metadata response sha256 8d44ce772616cc2480f70b396db0593645b4855b403f09f074d61d1e6c2edf7c)",
+      "file": "Tử vi Nam phái Lê Quang Lăng 2.pdf, Image Container PDF, IA sha1 051fc5c4d9d9bd7b603a8c8799e5b2045913f05a; djvu.txt IA sha1 b5a463f51ef8546058f22e58ae19239cd6ad7d48 (recomputed on stream: equal)",
+      "locator": "printed p.7 = jp2 leaf 0007, top table; djvu.txt L420-L426",
+      "readings": {
+        "庚": "科 Đồng, 忌 Âm",
+        "辛": "權 Dương (太陽)",
+        "壬": "科 Phủ (most naturally 天府; abbreviated, not certain)"
+      },
+      "independence": "Author, date and sources unknown. Its 庚 order equals TL's, and its 壬科 Phủ matches TL's own p.209 prose. Counted inside the TL lineage. Low weight."
+    },
+    {
+      "id": "N-EXCLUDED",
+      "kind": "SEARCHED_NOT_USED",
+      "items": [
+        "tu-vi-nam-phai-le-quang-lang / Tuyển-Tập-Mệnh-Lý-Thiên-Cơ.-TỬ-VI-NAM-PHÁI (djvu.txt IA sha1 bc35f048…): a Vietnamese translation of modern Chinese-language 南派 material; its 庚/辛/壬 headings (L41649, L41829, L41953) equal the iztro row. Not an independent Vietnamese witness.",
+        "tu-vi-dau-so-tan-bien-van-dang-thai-thu-lang (19 KB PDF) and tu-vi-dau-so-tan-bien-phu-tu-vi-le-qui-don: stubs; no table.",
+        "bwb_Y0-CHB-767 (Nguyễn Phát Lộc, Tử Vi Hàm Số, 1974) and bwb_S0-EGG-090 (Thiên Lương, 1986): access-restricted; not examined.",
+        "TửViNghiệmLý-ToanThu-01/-02, TVnghiemlyLyMenhHoc-dv, Tu Dien Tu Vi - Phuc Thac, Tử vi Đông A: no stem table located by the locator script.",
+        "V1 text layer (vtl.u.txt): not re-read; A2 already established it carries no stem table (inherited E-V1H1). H1: not available."
+      ],
+      "search": "IA advancedsearch, query (title or subject 'tu vi' / 'tử vi') AND mediatype:texts, rows 100, 2026-10-20T11:48:26Z, response sha256 640eefafca25e600dcd72c716462e5a0941cfdd7e25e3d5babeefbc59487785b, 74 hits"
+    },
+    {
+      "id": "N-IMPACT",
+      "kind": "MEASUREMENT (reproduces A2 and adds one profile)",
+      "script": "scratchpad r2/impact.mjs (A2 impact.mjs with P-VN-RECOMMENDED/P-IZTRO-NANPAI replaced by P-VN-THIEN-LUONG-CANH (named P-VN-MANUALS-CANH-SWAP inside the scratch script); sha256 3033199454de4db345764d2ddc80fecf6a0f5a5ff1cdadcdab0f2db8420071e6); output sha256 1f1f6f0cdb3b23a4763925d7459f2f433733a405e21a9fdb4aed998def1515be",
+      "inputsLfSha256": {
+        "backend/src/data/tuHoaMap.json": "9701e02c33471ecccdc60b070e6a419b172e9e86928151230fe92979fcbc7494",
+        "backend/src/engine/tuviRules.mjs": "99db0ae45384beb905aa6ecae6c4d1f653ad13d1c31edecbe6227a027e7d1ec1",
+        "backend/src/engine/lunar.js": "b0eebeaed01abdf0e3808c36c17195bffa9794372af14a186b9a934c94a0d4dc",
+        "backend/src/engine/starNames.js": "e2e57372c9df9e4c5bce9c6082260421901bb8d9cbb09341d08e1a37b9586417"
+      },
+      "totalCharts": 876588,
+      "results": {
+        "P-T1-TEXT-LAYER (reproduced)": {
+          "starLevel": 87528,
+          "palaceLevel": 74422,
+          "palaceLevelPctAll": 8.49,
+          "palaceLevelPctStem": 85.03,
+          "menhLevel": 11624,
+          "menhLevelPctAll": 1.33
+        },
+        "P-QING-QUANSHU (reproduced)": {
+          "starLevel": 87540,
+          "palaceLevel": 80264,
+          "menhLevel": 13587
+        },
+        "P-MING-AI-READ (reproduced)": {
+          "starLevel": 175416,
+          "palaceLevel": 168140,
+          "menhLevel": 34199
+        },
+        "P-VN-THIEN-LUONG-CANH (new: 庚科 天同, 庚忌 太陰; TL-attributed)": {
+          "cellsChanged": 2,
+          "starLevel": 87876,
+          "starLevelPctAll": 10.02,
+          "palaceLevel": 73464,
+          "palaceLevelPctAll": 8.38,
+          "palaceLevelPctStem": 83.6,
+          "menhLevel": 12297,
+          "menhLevelPctAll": 1.4
+        }
+      },
+      "note": "All A2 figures reproduce exactly. Formula-level impact was not executed."
+    }
+  ],
+  "cells": [
+    {
+      "cell": "辛權 (Tân Hóa Quyền)",
+      "inheritedOutcome": {
+        "record": "A2-CELL-TAN-QUYEN",
+        "selected": "太陽 Thái Dương",
+        "confidence": "MEDIUM",
+        "states": [
+          "AI_RECOMMENDED_FOR_VN_PROFILE",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "statesScope": {
+          "AI_RECOMMENDED_FOR_VN_PROFILE": "VN_PRODUCT_CONVENTION",
+          "INSUFFICIENT_EVIDENCE": "HISTORICAL_READING (T1 print level)"
+        }
+      },
+      "newEvidence": [
+        "N-IA-T1-DV",
+        "N-VN-TL (lineage, incl. N-VN-HTHC, N-VN-LQL)"
+      ],
+      "challenge": {
+        "question": "Should the Vietnamese convention follow T1 literally (天梁 at 辛權)?",
+        "caseFor": "T1 is the canonical Vietnamese manual; the 2014 file prints 天梁 at font-code level (V1); a Vietnamese product could prefer its Vietnamese source over Chinese-family witnesses.",
+        "caseAgainst": "The Qing 全書 row prints 太陽 at 辛權 (committed excerpt ws2-1963110.txt:25, rev L80), as do iztro (E-IZ-CODE) and the AI-only Ming read. The TL lineage (TL, possibly followed by HTHC and LQL) is a Vietnamese attestation of 太陽, but it is one lineage only, and TL could itself derive from Chinese tables. The only other reachable 'T1 copy' (the archive item) shares the 2014 typesetting at §8.23 and adds no independent weight. T1's cell remains the only cell in any profile that repeats a 化權 star and leaves 太陽 without one (A2 E-DISTINCT).",
+        "whatFollowingT1WouldChange": "P-T1-TEXT-LAYER: 1 cell; 87,528 charts change host (9.99%); 74,422 charts change the 化權 palace (8.49% of all, 85.03% of 辛); 11,624 Mệnh-level (1.33%). Reproduced exactly.",
+        "result": "The challenge fails. Premise P3 ('no Vietnamese witness attests 太陽') is retracted, because one Vietnamese lineage does. The A2 counterargument is weakened, not removed."
+      },
+      "outcome": {
+        "selected": "太陽 Thái Dương (unchanged)",
+        "confidenceVN": "MEDIUM (strengthened)",
+        "states": [
+          "AI_RECOMMENDED_FOR_VN_PROFILE",
+          "TEXTUALLY_SUPPORTED",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "statesScope": {
+          "AI_RECOMMENDED_FOR_VN_PROFILE": "VN_PRODUCT_CONVENTION",
+          "TEXTUALLY_SUPPORTED": "VN convention, by the Qing row (ws2-1963110.txt:25), iztro and one Vietnamese lineage (TL; AI reads, unverified)",
+          "INSUFFICIENT_EVIDENCE": "what a physical T1 print (1956 or NXB Thời Đại 2012) prints at §8.23; unchanged"
+        },
+        "passOutcome": "NO_NEW_EVIDENCE",
+        "escalationUpdate": "A2-ESC-01 narrowed: tan-bien-archive-2017-multipart is the same typesetting as the 2014 file and cannot answer it. Only tan-bien-nxb-thoi-dai-2012 (VV 3328/2012) or a physical 1956 copy can (READER_VN).",
+        "runtimeImpact": "None.",
+        "implementationPermittedNow": "NONE",
+        "confidenceReason": "Kept at MEDIUM because the new Vietnamese support is a single lineage whose independence from Chinese tables is unknown, and the only T1 print evidence still shows 天梁. 'HIGH (VN convention scope; print-level T1 reading INSUFFICIENT_EVIDENCE)' is defensible only as a Lead decision; R2 does not make it.",
+        "passOutcomeNote": "In the contract's sense: new evidence was found, but it changes neither the selection nor the confidence. Rationale correction only: premise P3 is retracted."
+      }
+    },
+    {
+      "cell": "壬科 (Nhâm Hóa Khoa)",
+      "inheritedOutcome": {
+        "record": "A2-CELL-NHAM-KHOA",
+        "selected": "左輔 Tả Phù",
+        "confidence": "MEDIUM",
+        "states": [
+          "AI_RECOMMENDED_FOR_VN_PROFILE",
+          "MULTIPLE_VALID_PROFILES"
+        ]
+      },
+      "newEvidence": [
+        "N-VN-TL (lineage, incl. N-VN-HTHC, N-VN-LQL)"
+      ],
+      "challenge": {
+        "question": "Is 左輔 only T1 sharing a modern substitution (A2-ESC-02), so that the Vietnamese convention should follow both 全書 editions (天府)?",
+        "finding": "Hoàng Thường and Hàm Chương print Tả Phụ and gloss it as the Khoa star; Thiên Lương's table prints Phụ. Against that, Thiên Lương's own prose (p.209) and the Lê Quang Lăng table write Phủ, which most naturally reads 天府. Within the TL lineage itself the reading is divided (TL table Phụ, TL prose Phủ), so these are not independent counts. Qing (ws2-1963110.txt:27) and the Ming AI read (天府) are unchanged.",
+        "result": "The challenge does not change the selection. 左輔 gains some Vietnamese support beyond T1 (HTHC; the TL table). This slightly weakens the reading of A2-ESC-02 that T1 merely shares a substitution, but it does not settle its origin. 天府 remains a valid separate profile, with a weak Vietnamese attestation (LQL; TL prose)."
+      },
+      "outcome": {
+        "selected": "左輔 Tả Phù (unchanged)",
+        "confidenceVN": "MEDIUM (unchanged)",
+        "states": [
+          "AI_RECOMMENDED_FOR_VN_PROFILE",
+          "MULTIPLE_VALID_PROFILES"
+        ],
+        "passOutcome": "NO_NEW_EVIDENCE",
+        "passOutcomeNote": "In the contract's sense: corroborating witnesses were found, but none changes the outcome.",
+        "runtimeImpact": "None.",
+        "implementationPermittedNow": "NONE"
+      }
+    },
+    {
+      "cell": "庚科 (Canh Hóa Khoa)",
+      "inheritedOutcome": {
+        "record": "A2-CELL-CANH-KHOA",
+        "selected": "太陰 Thái Âm",
+        "confidence": "HIGH",
+        "states": [
+          "AI_RECOMMENDED_FOR_VN_PROFILE",
+          "TEXTUALLY_SUPPORTED"
+        ]
+      },
+      "newEvidence": [
+        "N-VN-TL (lineage, incl. N-VN-HTHC, N-VN-LQL)"
+      ],
+      "challenge": {
+        "question": "Does 太陰 at 庚科 have 'full Vietnamese support' (premise P2)?",
+        "finding": "No. The TL lineage (TL, possibly followed by HTHC and LQL) gives 庚科 = 天同 and 庚忌 = 太陰. TL names the T1/全書 order as a competing view and argues against it. One lineage is enough to show that Vietnamese practice at 庚 is divided. This order is not any of the five A2 profiles: the Ming AI read has 天同 at 科 but 天相 at 忌. Unverified: it may also be a known Chinese-language variant, so it is not necessarily Vietnamese in origin. On the T1 side stand T1, the Qing 全書 (ws2-1963110.txt:25) and iztro.",
+        "whatTheVariantWouldChange": "P-VN-THIEN-LUONG-CANH (2 cells): 87,876 charts change host (10.02%, every 庚 chart); 73,464 change a 科 or 忌 palace (8.38% of all, 83.60% of 庚); 12,297 Mệnh-level (1.40%).",
+        "result": "The selection stands. T1 is the most widely cited Vietnamese manual, and the selection agrees with the 全書 and keeps the runtime unchanged. But Vietnamese practice at 庚 is divided, as the TL lineage shows, so the HIGH confidence and the 'full Vietnamese support' rationale are withdrawn."
+      },
+      "outcome": {
+        "selected": "太陰 Thái Âm (unchanged)",
+        "confidenceVN": "MEDIUM (from HIGH)",
+        "states": [
+          "AI_RECOMMENDED_FOR_VN_PROFILE",
+          "MULTIPLE_VALID_PROFILES",
+          "TEXTUALLY_SUPPORTED"
+        ],
+        "statesScope": {
+          "TEXTUALLY_SUPPORTED": "both readings are printed in Vietnamese manuals (T1; the TL lineage, AI reads unverified)"
+        },
+        "newAlternative": "P-VN-THIEN-LUONG-CANH (label suggestion: 'Thiên Lương order'; TL-attributed); internal, opt-in, source-labelled, like the A2 alternatives",
+        "passOutcome": "NEW_EVIDENCE_CHANGES_OUTCOME",
+        "changeScope": "Confidence, states and one new named alternative. No selection change and no runtime change.",
+        "runtimeImpact": "None.",
+        "implementationPermittedNow": "NONE (alternative metadata: INTERNAL_OPT_IN_ONLY, as HW-10.a)"
+      }
+    },
+    {
+      "cell": "庚忌 (Canh Hóa Kỵ)",
+      "inheritedOutcome": {
+        "record": "A2-CELL-CANH-KY",
+        "selected": "天同 Thiên Đồng",
+        "confidence": "HIGH",
+        "states": [
+          "AI_RECOMMENDED_FOR_VN_PROFILE",
+          "TEXTUALLY_SUPPORTED"
+        ]
+      },
+      "newEvidence": [
+        "N-VN-TL (lineage, incl. N-VN-HTHC, N-VN-LQL)"
+      ],
+      "challenge": {
+        "question": "As 庚科; the two cells move together in the variant.",
+        "finding": "The TL lineage gives 太陰 at 忌. 天相 (Ming AI read) has no Vietnamese attestation. The A2 remark that the Ming 卷五 list fits 天同 is unaffected.",
+        "result": "As 庚科: the selection stands and confidence falls to MEDIUM."
+      },
+      "outcome": {
+        "selected": "天同 Thiên Đồng (unchanged)",
+        "confidenceVN": "MEDIUM (from HIGH)",
+        "states": [
+          "AI_RECOMMENDED_FOR_VN_PROFILE",
+          "MULTIPLE_VALID_PROFILES",
+          "TEXTUALLY_SUPPORTED"
+        ],
+        "newAlternative": "P-VN-THIEN-LUONG-CANH (same profile as 庚科)",
+        "passOutcome": "NEW_EVIDENCE_CHANGES_OUTCOME",
+        "changeScope": "As 庚科.",
+        "runtimeImpact": "None.",
+        "implementationPermittedNow": "NONE"
+      }
+    }
+  ],
+  "tableLevel": {
+    "record": "A2-VN-TABLE",
+    "selected": "P-VN-EDITORIAL (unchanged; 0 cells, 0 charts)",
+    "revisedRationale": "P-VN-EDITORIAL remains T1 for 39 cells plus 太陽 at 辛權. 辛權 太陽 rests on the Qing row (ws2-1963110.txt:25), iztro and one Vietnamese lineage (TL). The table is still not the table of any single Vietnamese manual: T1 differs at 辛權, and the TL lineage differs at 庚. Premise P1 ('T1 is the only Vietnamese table witness') is retracted.",
+    "states": [
+      "AI_RECOMMENDED_FOR_VN_PROFILE",
+      "MULTIPLE_VALID_PROFILES"
+    ]
+  },
+  "escalations": [
+    {
+      "id": "R2-ESC-01",
+      "owner": "OWNER / READER_VN",
+      "question": "Vietnamese manuals divide at 庚 (T1: 科 太陰, 忌 天同; the TL lineage: 科 天同, 忌 太陰). Should the VN default keep the T1 order (the current runtime), or should the Thiên Lương order be a labelled alternative only?",
+      "aiRecommendation": "Keep the T1 order as the default and offer P-VN-THIEN-LUONG-CANH as an internal, opt-in alternative."
+    },
+    {
+      "id": "A2-ESC-01 (narrowed)",
+      "owner": "READER_VN",
+      "question": "What does a physical T1 print (1956, or NXB Thời Đại 2012 VV 3328/2012) print at §8.23 辛權? The archive item is excluded as non-independent (N-IA-T1-DV)."
+    },
+    {
+      "id": "R2-NOTE-SOURCES",
+      "owner": "Lead / R5",
+      "question": "sources.json:315-331 (tan-bien-archive-2017-multipart, publicationYear 1956, documentType archive_scan_multipart): the dv PDFs are born-digital and share the 2014 typesetting. A provenance addendum may be warranted. R2 does not edit sources.json."
+    },
+    {
+      "id": "R2-NOTE-TL-PRINT",
+      "owner": "READER_VN",
+      "question": "Collate the Thiên Lương re-typeset p.195 table with the 1986 Dainam print (IA bwb_S0-EGG-090, lending-restricted), and resolve the p.195 Phụ / p.209 Phủ discrepancy at 壬科."
+    }
+  ],
+  "unchanged": [
+    "Ming witness: AI-only, no new evidence (HW-01, SA-12 unchanged).",
+    "Qing 全書: only committed qing-excerpts used (ws2-1963110.txt:25, :27); no new evidence.",
+    "iztro / Nam phái implementation: no new evidence; runtime tuHoaMap.json unchanged (LF sha256 9701e02c…).",
+    "SA-15, TP-OP-01, TP-02, TP-ENG-01, HW-11: not re-examined (out of scope)."
+  ],
+  "processDeviation": "One read-only git command (git ls-files, used to locate formulaV1.mjs) was run, against the contract rule that workers run no git commands. It changed nothing. It is disclosed here and in README.md.",
+  "reviewFixes": [
+    "V1-M1: the three manuals are treated as ONE Thiên Lương (TL) lineage plus possibly derivative followers (HTHC, LQL), not three independent witnesses. Profile renamed P-VN-MANUALS-CANH-SWAP -> P-VN-THIEN-LUONG-CANH (TL-attributed).",
+    "V1-M2: the 辛權 rationale is rebased on the committed Qing row (ws2-1963110.txt:25, rev L80; :24 is the @@ header of that line) + iztro + the TL lineage. Confidence stays MEDIUM (strengthened); HIGH is left to the Lead in VN-convention scope.",
+    "Minor: the scope limits of the dv01 = 2014-typesetting finding are stated; the 同/陰 庚 order is noted (unverified) as possibly a known Chinese variant; AI visual reads remain unverified."
+  ],
+  "lineageNote": "R2 treats N-VN-TL, N-VN-HTHC and N-VN-LQL as one Thiên Lương lineage (TL, plus possibly derivative HTHC and LQL), not three independent witnesses. Unverified: the 同/陰 庚 order may also be a known Chinese-language variant, so it is not necessarily Vietnamese in origin."
+}

@@ -1,0 +1,138 @@
+{
+ "packet": "targeted-closure-v1",
+ "worker": "R3",
+ "subject": "combo_15 Thạch Trung Ẩn Ngọc: source and grade (backend/src/data/formulaV1.mjs:369-394, grade 378-387)",
+ "base": "a3e34e2",
+ "aiResearchOnly": true,
+ "humanGateUnchanged": true,
+ "neverClaimed": ["human or expert verification", "SOURCE_VERIFIED", "HUMAN_VERIFIED", "EXPERT_APPROVED", "RELEASE_AUTHORIZED", "MET Source Review gate", "c9 human-designed case", "release grant or RECORD_GRANTS change"],
+ "codeEdited": false,
+ "gitCommandsRun": 0,
+ "inherited": {
+  "packet": "vietnamese-editorial-adjudication-v1",
+  "items": [
+   "a8-engine/ESCALATIONS.json ESC-A8-01 (grade rule is not a transcription of 卷一 L663; verdict differs on 126 to 2,844 of 3,600 formation charts under bracketed readings; gradeStatus is a public DTO field, combinationPublic.js:50)",
+   "reviews/V1_CLASSICAL_TEXTUAL.md ruling on ESC-A8-01",
+   "escalations/ESCALATION_RULINGS.json ESC-A8-01 (lines 700-712)",
+   "a6-citations/CITATION_RESOLUTIONS.md G1 (卷一 L661/L663, 卷二 L842-L843, 卷三 L495, T1 L3277)",
+   "INTERNAL_IMPLEMENTATION_PLAN.md SP-02",
+   "backend/test/vnEditorialRecommendation.test.mjs section 8 (lines 102-122)"
+  ]
+ },
+ "outcome": {
+  "states": ["NEW_EVIDENCE_CHANGES_OUTCOME", "TEXTUALLY_SUPPORTED", "MULTIPLE_VALID_PROFILES", "AI_SELECTED_PROVISIONAL", "ENGINEERING_SAFE_TO_PREPARE", "UNRESOLVED_CONFLICT"],
+  "statesScope": {
+   "NEW_EVIDENCE_CHANGES_OUTCOME": "Only the factual sub-ruling 'its 108s source was never captured' (ESC-A8-01; V1 ruling; ESCALATION_RULINGS.json:707). The 108s span is committed and hash-verifiable. Every other part of the inherited ruling stands.",
+   "TEXTUALLY_SUPPORTED": "The current grade predicate is supported by the committed 108s info/227 span, scope modern article only, identity UNRESOLVED_IDENTITY. It is not supported by any 紫微斗數全書 locus.",
+   "MULTIPLE_VALID_PROFILES": "The 108s grade and the 全書 grade layers (卷一 L663, 卷二 L843, 卷三 L495) are different, mutually incompatible predicates. They are not variants of one text.",
+   "AI_SELECTED_PROVISIONAL": "Recommendation: keep the served grade as a labelled B3 editorial convention scoped to the 108s modern article (candidate A).",
+   "ENGINEERING_SAFE_TO_PREPARE": "A label-only correction PR (candidate A0 or A1) is runtime-neutral: 0 of 3,600 formation charts flip. A1 is CI-touching: it must also update the formulaV1.mjs binding in docs/knowledge/formation-engineering-integration.json (asserted by backend/test/formationIntegration.test.mjs:15, run in npm run test:ci).",
+   "UNRESOLVED_CONFLICT": "Whether the product should instead follow a 全書 layer (candidates B, C, D) stays an owner decision. Any behaviour change is SEPARATE_PR_REQUIRED."
+  }
+ },
+ "newEvidence": {
+  "id": "R3-NE-01",
+  "kind": "PRE_EXISTING_COMMITTED_EVIDENCE_NOT_CONSIDERED_BY_INHERITED_RULING",
+  "note": "Nothing was fetched. The evidence was committed by sprint-9c on 2026-10-13, before #112, and was not read by A8 or V1 (a8-engine/README.md Limits: 'The 108s article cited by the rule was not re-read').",
+  "locators": [
+   "docs/knowledge/research/sprint-9c/reviews/thach-trung-an-ngoc/prompt-v1.txt:34-35 (SPAN)",
+   "docs/knowledge/research/sprint-9c/decisions/thach-trung-an-ngoc.json:13 (sourceDigest)",
+   "docs/knowledge/research/sprint-9c/review-manifest.json:35 (sourceDigest)",
+   "docs/knowledge/research/sprint-9c/reviews/thach-trung-an-ngoc/review-a.json:17 and review-b.json:17 (quotation equal to the SPAN)",
+   "docs/knowledge/research/sprint-9c-url-verification.json:107-121 (HTTP 200, title names the pattern, identity UNRESOLVED_IDENTITY)",
+   "docs/knowledge/FORMULA_SCOPE_DIFF.md:15 (the basic and quý sentences of info/227, summarised)"
+  ],
+  "span": {
+   "sourceId": "xinglin-108s",
+   "editionId": "xinglin-108s-2026-10-13",
+   "locator": "article/info/227",
+   "codePoints": 56,
+   "sha256": "490ffee1da67ba414b3b0b164eecbf9bacb95ff1fd82e3436c31e81f610d3884",
+   "recomputedSha256EqualsRecordedSourceDigest": true,
+   "binding": "webpage_excerpt",
+   "identity": "UNRESOLVED_IDENTITY",
+   "rights": "UNKNOWN (modern web article; not reproduced here)"
+  },
+  "paraphrase": "Sentence 1: the basic condition of the pattern is Cự Môn sitting in Mệnh at 子 or 午. Sentence 2 (貴格): Cự Môn sits Mệnh at 子 only; in the same palace it is joined by 祿, 權 or 祿存 (wording 同宮加會); within 三方四正 it meets no 煞忌.",
+  "priorDualReview": "sprint-9c decision CONFLICT (review-a PARTIAL, review-b MATCH) against the then-runtime rule (Tí/Ngọ plus Lộc/Quyền/Lộc Tồn at target). review-a's uncertainty names the 子-only noble limit and the 煞忌 exclusion as missing. The current grade rule adds exactly those two items."
+ },
+ "layerSupport": [
+  {"layer": "108s info/227 sentence 1", "locator": "sprint-9c prompt-v1.txt:35", "class": "modern article", "branches": "子, 午", "host": "Mệnh", "operands": "Cự Môn only", "zone": "-", "negative": "-", "supports": "the formation variant toan-thu (Tí/Ngọ, Cự Môn in Mệnh) exactly"},
+  {"layer": "108s info/227 sentence 2 (貴格)", "locator": "sprint-9c prompt-v1.txt:35", "class": "modern article", "branches": "子 only", "host": "Mệnh", "operands": "祿, 權 or 祿存 (any)", "zone": "同宮加會 (same palace; ambiguous whether meeting from 三方 also counts)", "negative": "no 煞忌 in 三方四正 (members not listed)", "supports": "the current grade rule: 5 conditions are explicit in the sentence and 2 are B3 choices (see runtimeConditions). The wider reading of 加會 (meeting from 三方四正) is available and may be the more natural one"},
+  {"layer": "全書 卷一 L594", "locator": "rev7913704 L594, lineSha256 dd0c978cf0a4530852479bf34336f3ac29d5cb7021b02f0e9956c70fcfe7e1bc, 18 code points", "class": "Qing wikitext, not committed", "branches": "子, 午", "host": "not stated", "operands": "明祿 / 暗祿 as an enhancement", "zone": "-", "negative": "-", "supports": "Qing layer only: the formation and a Lộc enhancement. No 權, no 祿存 by name, no sát clause, no 子-only. The Ming print's commentary on this same couplet (w1_gusui_G.txt:117) adds 科 and 祿 from the trine partners"},
+  {"layer": "全書 卷一 L661", "locator": "rev7913704 L661, lineSha256 d2305f1773270e44c17e9771363281565767d295b805307a9f2afc5216461993, 16 code points", "class": "Qing wikitext, not committed", "branches": "子, 午", "host": "Mệnh", "operands": "Cự Môn", "zone": "-", "negative": "-", "supports": "the formation only"},
+  {"layer": "全書 卷一 L663", "locator": "rev7913704 L663, lineSha256 ab5a363c3f6c6627a12b9e196e390f0afe2de6fff32a368ae2553a4e0891fb7a, 35 code points; committed 6-code-point span REPIN_MAP R850734-004/-020 spanIndex 1", "class": "Qing wikitext; 6 code points committed", "branches": "子, 午", "host": "身命", "operands": "科 and 祿", "zone": "三方", "negative": "none", "supports": "a different grade: Khoa plus Lộc from the 三方 zone, both branches, Thân or Mệnh host. Inherited V1 ruling unchanged"},
+  {"layer": "Ming commentary on the 骨髓賦 couplet (the L594 locus, not L663)", "locator": "knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:117, lineSha256 b00050ba5acd12c017118efe6b35f8f191a5ce21648673c3070fc911490e9d34, 33 code points (single-pass AI transcription, not human-verified)", "class": "Ming AI transcription, committed", "branches": "子, 午", "host": "身命", "operands": "科 and 祿, converging", "zone": "the four trine-partner branches of 子/午 (寅, 戌, 申, 辰)", "negative": "none", "supports": "annotates the L594 couplet, not L663. It names 科 and 祿 from 寅戌申辰, the trine partners. It is consistent with the L663 三方 and informs candidate B's zone choice (tam_hop_partners or tam_hop), but it is not a commentary on L663"},
+  {"layer": "全書 卷二 L842", "locator": "rev1963110 L842, lineSha256 fa1f57d3ffb5fc4feb1c14e74f9903751e57a41a36161d48d9819dd199736c3c, 37 code points", "class": "Qing wikitext, not committed", "branches": "子, 午", "host": "Mệnh", "operands": "year stems 丙 and 戊 (adverse)", "zone": "-", "negative": "stem-specific adverse outcome (not restated here)", "supports": "nothing in the current grade"},
+  {"layer": "全書 卷二 L843", "locator": "rev1963110 L843, lineSha256 661a70430b4402956bf8a1311f84050feaa144fecb78b66ec2242257de718b9e, 42 code points", "class": "Qing wikitext, not committed", "branches": "子, 午", "host": "身命", "operands": "科, 權, 祿 meeting", "zone": "meeting (會), zone not named", "negative": "Kình, Đà, Hỏa, Linh and Hóa Kỵ give an adverse outcome (5 stars; no Địa Không / Địa Kiếp)", "supports": "the 權 operand and the existence of a sát/Kỵ negative clause; not 子-only, not the target zone, not 祿存, not Không/Kiếp"},
+  {"layer": "全書 卷三 L495", "locator": "rev2268626 L495, lineSha256 cf32db60aae9240207fbb400d487bddb425430c928c8e4cf1791d0df59a06abe, 38 code points", "class": "Qing wikitext, not committed", "branches": "子, 午", "host": "not stated", "operands": "科, 權, 祿 inside the pattern statement", "zone": "not named", "negative": "none", "stemGrades": "辛 and 癸 upper, 丁 and 己 next, 丙 and 戊 a gender note", "supports": "權; a stem-graded reading. Note: 辛 is named upper, but the current grade can never be met for 辛 (see behaviour)"},
+  {"layer": "T1 L3277", "locator": "T1 PAGE 90, lineSha256 prefix 44198fd8 (per a6-citations; T1 text never reproduced)", "class": "T1, protected", "supports": "per A6 and V1-04: the 卷三 L495 form (科權祿 inside the statement). Not re-read in this pass"}
+ ],
+ "runtimeConditions": [
+  {"condition": "branches ['Tí'] (子 only)", "class": "SOURCE_CHOICE_108S", "support": "108s sentence 2 only. Every 全書 locus (L594, L661, L663, L843, L495) and the Ming commentary cover both 子 and 午.", "measuredImpactIfWidenedToNgo": "+36 met (Quý, Ngọ)"},
+  {"condition": "target 'menh' (host is Mệnh, not Thân)", "class": "SOURCE_CHOICE_108S", "support": "108s says 坐命. L663, L843 and the Ming commentary say 身命. The formation variant has the same Mệnh-only host.", "measuredImpactIfThanOrMenh": "expressible with anyOf [{target: menh}, {target: than}]: formation 3,600 -> 6,600 (+3,000 Thân-only charts); today's grade 36 -> 54 (+18). A formation-level question, outside this grade proposal"},
+  {"condition": "operand location 'target' (Hóa in the Mệnh palace itself)", "class": "ENGINEERING_CHOICE_WITHIN_108S", "support": "narrow reading of 同宮加會. A wider reading (same palace or meeting within 三方四正) is equally available. All 全書 layers use 三方 or 會, never the palace itself.", "measuredImpactIfTptc": "+48 met (Canh, Tí; Lộc Tồn at Thân)"},
+  {"condition": "Hóa Quyền operand", "class": "SOURCE_CHOICE_108S", "support": "108s; also 卷二 L843 and 卷三 L495 (with 科 and 祿). Not L663.", "behaviour": "the only operand that decides any verdict: every met chart is a Quý year with Cự Môn Hóa Quyền in Mệnh"},
+  {"condition": "Lộc Tồn operand", "class": "SOURCE_CHOICE_108S", "support": "108s only. No 全書 locus names 祿存 for this pattern.", "behaviour": "inert: removing it flips 0 of 3,600"},
+  {"condition": "Hóa Lộc operand", "class": "SOURCE_CHOICE_108S", "support": "108s; 祿 in L663, L843, L495.", "behaviour": "inert under the sát clause: the only Hóa Lộc reaching Mệnh is Cự Môn's own (Tân year), and every Tân formation chart has Đà La (Tí Mệnh) or Kình Dương (Ngọ Mệnh) in 三方四正"},
+  {"condition": "no Hóa Khoa operand", "class": "SOURCE_CHOICE_108S", "support": "108s omits 科. 卷一 L663, 卷二 L843 and 卷三 L495 name 科; L594 and L661 do not (the Ming commentary on L594 does).", "behaviour": "inert at target: adding Hóa Khoa at target flips 0 of 3,600"},
+  {"condition": "absent SAT at tam_phuong_tu_chinh", "class": "SOURCE_CHOICE_108S", "support": "108s names 三方四正 and 煞忌. 卷二 L843 has a negative clause but as an adverse outcome, not a grade gate. L663 and L495 have none.", "measuredImpactIfRemoved": "+396 met (Tân 216, Quý 180)"},
+  {"condition": "SAT membership includes Địa Không and Địa Kiếp", "class": "ENGINEERING_CHOICE_WITHIN_108S", "support": "108s does not list members. 卷二 L843 lists 4 sát plus Hóa Kỵ, without Không/Kiếp. SAT is a shared constant (formulaV1.mjs:10, also used at :832).", "measuredImpactIfDropped": "+36 met (Quý, Tí)"},
+  {"condition": "grade attached to the row whose default profile is 'toan-thu'", "class": "ENGINEERING_CHOICE_LABELLING", "support": "The grade is a 108s predicate but is evaluated whenever the toan-thu formation matches. The grade object carries no profile or sourceRef of its own (resolveRuntime passes entry.grade, formulaV1.mjs:1315).", "behaviour": "labelling only"}
+ ],
+ "behaviour": {
+  "universe": "60 sexagenary years x 12 lunar months x days 1-30 x 12 hours = 259,200 charts, gender 1, leap false; calculateTuVi + normalizeChart + evaluateRule, read-only",
+  "formationCharts": 3600,
+  "formationByBranch": {"Tí": 1872, "Ngọ": 1728},
+  "currentGradeMet": 36,
+  "currentGradeMetStructure": "can 9 (Quý), chi in {2,4,6,8,10,12}, (month, hour) in {(3,5), (11,1)}, day in {14,24,27}; all Tí Mệnh. Equals the section 8 pin.",
+  "effectivePredicate": "On this grid the served grade equals: Quý year AND Mệnh at Tí AND none of the 7 SAT stars in 三方四正. Lộc Tồn, Hóa Lộc and a would-be Khoa operand never decide a verdict.",
+  "tanExcludedStructurally": "Tân formation charts: 360; current grade met 0. Tân's Lộc Tồn is at Dậu, so Đà La is at Thân (a Tí trine partner) and Kình Dương at Tuất (a Ngọ trine partner). 卷三 L495 names 辛 an upper grade, so the 108s gate and the 卷三 stem layer disagree for every Tân chart. The 卷二 L843 negative clause has the same effect if read as a gate over 三方四正."
+ },
+ "overAttribution": [
+  {"where": "backend/src/data/formulaV1.mjs:377 row sourceRef", "text": "joins 'Tử Vi Đẩu Số Toàn Thư quyển I' and the 108s URL in one field, and the grade (378-387) has no sourceRef of its own", "served": false, "servedNote": "public DTOs omit sourceRef (combinationPublic.js:53). The internal match evidence carries the variant sourceRef instead (combinationMatch.js:332, resolveRuntime 1342)", "severity": "INTERNAL_AMBIGUITY", "verdict": "a reader can attribute the grade to quyển I; the grade is a 108s predicate"},
+  {"where": "backend/src/data/combinations.json:559 formula_text", "text": "states Tý or Ngọ plus Hóa Lộc, Hóa Quyền or Lộc Tồn", "served": false, "servedNote": "replaced by PUBLIC_COMBINATION_TEXT on both routes (combinationRoutes.js; combinationPublic.js:7)", "severity": "LEGACY_PROSE_MISMATCH", "verdict": "matches no source layer and neither the formation nor the grade; no source named, so not an attribution"},
+  {"where": "docs/knowledge/combination-source-matrix.json:381", "text": "same legacy formula, sources []", "served": false, "severity": "STALE", "verdict": "no attribution"},
+  {"where": "docs/knowledge/research/full-knowledge-audit/formation-evidence-supplement.json:245, 278", "text": "runtime summary says Hóa Lộc mandatory", "served": false, "severity": "STALE", "verdict": "describes the pre-FormulaV1 rule"},
+  {"where": "docs/knowledge/FORMULA_SCOPE_DIFF.md:15", "text": "says the rule does not encode the no-sát condition", "served": false, "severity": "STALE", "verdict": "the grade now encodes it"},
+  {"where": "docs/knowledge/research/knowledge-wave-3/formation/FORMATION_ADJUDICATION.json:1763 and CODEX_PROPOSALS.md:13 (C-A7)", "text": "each grade condition contradicted by all witnesses", "served": false, "severity": "UNDER_ATTRIBUTION", "verdict": "omits the 108s witness that supports every condition"},
+  {"where": "vietnamese-editorial-adjudication-v1 ESC-A8-01 ruling, a8-engine/README.md, INTERNAL_IMPLEMENTATION_PLAN.md SP-02", "text": "108s source never captured", "served": false, "severity": "SUPERSEDED_BY_R3-NE-01", "verdict": "factually incorrect against sprint-9c; keep the rest"},
+  {"where": "a6-citations/CITATION_RESOLUTIONS.md:96 recommended Vietnamese wording", "text": "says Khoa/Quyền/Lộc grade the pattern", "served": false, "severity": "PRODUCT_TEXT_TENSION", "verdict": "not an over-attribution, but if shipped beside gradeStatus it implies the served grade uses Khoa, which it does not"},
+  {"where": "backend/test/vnEditorialRecommendation.test.mjs:102-104", "text": "says the rule is not a source reading and not a transcription of L663", "served": false, "severity": "INCOMPLETE", "verdict": "correct about L663; should name the 108s basis"}
+ ],
+ "servedTextCitingL663ForGrade": "none found (SP-02 step 2 has nothing to remove)",
+ "gradeStatusConsumers": {
+  "publicDto": "combinationPublic.js:50 (POST /api/combinations/match) and pipeline.js:139, 194-205 (POST /analyze statements[].formulaEvaluations[])",
+  "frontendRendering": "no read of gradeStatus found in frontend/src at a3e34e2 (grep 'grade')",
+  "interpretation": "also served publicly by POST /analyze in statements[].formulaEvaluations[] (pipeline.js:139, 194-205; interpretationRoutes.js:8). Eligibility (eligibility.js:163, 177) uses it as a layer only; it tests 'satisfied', which the formula vocabulary never emits, so 'met' unlocks nothing. Flips under B, C or D show on two public routes"
+ },
+ "conventionDefensibility": {
+  "verdict": "DEFENSIBLE_IF_LABELLED",
+  "for": [
+   "encodes a committed, hash-verified span: 5 conditions are explicit in it, and 2 are B3 choices (the narrow reading of 加會, where the wider reading may be the more natural one, and Không/Kiếp counted as 煞)",
+   "conservative: 36 of 3,600 formation charts (1.0%). It is the narrowest of the 108s readings tested: the wider readings (E2, E4) only add met charts, so every current 'met' stays met under each of them",
+   "public DTO shows gradeStatus only, without sourceRef or prose; no served text cites L663"
+  ],
+  "against": [
+   "108s identity is UNRESOLVED_IDENTITY and the sprint-9c dual review was CONFLICT; a modern article, not 紫微斗數全書",
+   "the grade sits on a toan-thu formation profile while it encodes a modern-108s predicate",
+   "disjoint from every 'both 科 and 祿' 全書 reading; excludes all Tân charts, which 卷三 L495 calls upper grade",
+   "Không/Kiếp membership and the target-only zone are B3 choices the 108s text does not fix"
+  ],
+  "label": {
+   "basis": "B3_EDITORIAL_CONVENTION",
+   "sourceProfile": "modern-108s",
+   "sourceRef": "https://www.108s.tw/article/info/227 quý sentence (sprint-9c span sha256 490ffee1…3884)",
+   "interpretiveChoices": ["同宮加會 read as the Mệnh palace itself", "煞 read as the 6 sát including Địa Không and Địa Kiếp, plus Hóa Kỵ"],
+   "notSupportedBy": "紫微斗數全書 卷一 L594/L661/L663, 卷二 L842-L843, 卷三 L495; T1 L3277",
+   "vietnameseLabel": "Mức quý cách theo quy ước biên tập của B3, dựa trên bài viết hiện đại 108s (info/227); không phải câu của Tử Vi Đẩu Số Toàn Thư."
+  }
+ },
+ "recommendation": {
+  "selected": "A1",
+  "summary": "Keep the served grade unchanged. In a separate small PR, label it on the grade object (basis, sourceProfile, sourceRef, interpretiveChoices) and rewrite the section 8 pin comment. Leave the row sourceRef unchanged. In the same PR, update the formulaV1.mjs sha256 binding in docs/knowledge/formation-engineering-integration.json (CI-blocking via formationIntegration.test.mjs:15). Do not re-specify the grade from a 全書 layer without an owner decision.",
+  "alternativesRef": "CORRECTION_PROPOSAL.md",
+  "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+ },
+ "measurementsRef": "R3_COMBO15.md section 4 and CORRECTION_PROPOSAL.md; scratch scripts listed in README.md"
+}

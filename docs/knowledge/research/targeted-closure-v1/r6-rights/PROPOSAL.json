@@ -1,0 +1,325 @@
+{
+  "packet": "targeted-closure-v1 / r6-rights",
+  "notLegalAdvice": true,
+  "outcome": "NO_NEW_EVIDENCE",
+  "textWithheld": true,
+  "releaseAuthorized": "NO",
+  "recordGrantsChanged": false,
+  "publicInterpretationActivated": false,
+  "states": {
+    "reductionPlan": "ENGINEERING_SAFE_TO_PREPARE",
+    "executeReduction": "REQUIRES_POLICY_CHANGE",
+    "wordingPractice": "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "wordingInProduct": "REQUIRES_RIGHTS_CLEARANCE",
+    "attributionNotices": "ENGINEERING_SAFE_TO_PREPARE",
+    "preview": [
+      "REQUIRES_POLICY_CHANGE",
+      "REQUIRES_RIGHTS_CLEARANCE"
+    ],
+    "legalLineParaphrase": "UNKNOWN"
+  },
+  "reductionSteps": [
+    {
+      "order": 0,
+      "name": "P1 pilot",
+      "count": 80,
+      "insideSteps": [
+        1,
+        2,
+        3
+      ],
+      "breakdown": {
+        "LOCATOR_AND_HASH_CANDIDATE": 41,
+        "CANONICAL_REFERENCE_CANDIDATE": 31,
+        "MINIMAL_EXCERPT_CANDIDATE": 8
+      },
+      "dependsOn": [
+        "RP-01",
+        "RP-02",
+        "RP-04",
+        "RP-14"
+      ],
+      "state": "REQUIRES_POLICY_CHANGE"
+    },
+    {
+      "order": 1,
+      "strategy": "CANONICAL_REFERENCE_CANDIDATE",
+      "count": 389,
+      "replacement": "reference to canonical id per coreSha256 group",
+      "state": "REQUIRES_POLICY_CHANGE"
+    },
+    {
+      "order": 2,
+      "strategy": "LOCATOR_AND_HASH_CANDIDATE",
+      "count": 339,
+      "replacement": "sourceId+editionId+locator+sha256Lf+length",
+      "state": "REQUIRES_POLICY_CHANGE"
+    },
+    {
+      "order": 3,
+      "strategy": "MINIMAL_EXCERPT_CANDIDATE",
+      "count": 67,
+      "replacement": "locator+hash default; shorter span only by human choice",
+      "state": "REQUIRES_POLICY_CHANGE"
+    },
+    {
+      "order": 4,
+      "strategy": "REQUIRED_FOR_TEXTUAL_COLLATION",
+      "count": 152,
+      "replacement": "compared segment (max 4 differing chars) + hash + diff",
+      "state": "REQUIRES_POLICY_CHANGE"
+    },
+    {
+      "order": 5,
+      "strategy": "HUMAN_EDITORIAL_REVIEW",
+      "count": 123,
+      "replacement": "independent human rewording or locator+hash",
+      "state": "REQUIRES_RIGHTS_CLEARANCE"
+    },
+    {
+      "order": 6,
+      "strategy": "RETAIN_PENDING_RIGHTS_REVIEW",
+      "count": 772,
+      "replacement": "none; RP-06 decides",
+      "state": "REQUIRES_POLICY_CHANGE"
+    },
+    {
+      "order": 7,
+      "strategy": "ENGINEERING_BLOCKED",
+      "count": 140,
+      "replacement": "after backend change (D3/D6/S9C)",
+      "state": "REQUIRES_POLICY_CHANGE"
+    }
+  ],
+  "reductionTotalSteps1To7": 1982,
+  "replacementRecordFields": [
+    "sourceId",
+    "editionId",
+    "locator",
+    "sha256Lf",
+    "codePointLength",
+    "variantsMax4"
+  ],
+  "editorialPractice": {
+    "steps": [
+      "start from structured claim and A5 terminology, never a source sentence",
+      "author has no source passage in view; attestation recorded",
+      "different structure, order, examples and rhythm",
+      "second human reviewer applies the close-paraphrase test",
+      "record wordingId, claimId, roles, date, attestation, sha256Lf, source locators without text"
+    ],
+    "paraphraseResolvesCopyright": false,
+    "closeParaphraseIsRisk": true,
+    "legalLine": "UNKNOWN"
+  },
+  "attribution": [
+    {
+      "source": "Wikisource Qing",
+      "terms": "CC BY-SA 4.0 (older edits possibly 3.0) / GFDL",
+      "action": "notice file with page and history URL and revisions 7913704, 1963110, 2268626; keep excerpts verbatim and isolated",
+      "shareAlikeReach": "UNKNOWN"
+    },
+    {
+      "source": "NAJ 子060-0001",
+      "action": "credit 国立公文書館所蔵; mark modifications; URL+hash; no images",
+      "metadata": "CC0 per A12"
+    },
+    {
+      "source": "iztro",
+      "terms": "MIT",
+      "action": "keep notice; do not use transcription page"
+    },
+    {
+      "source": "T1/V1/H1",
+      "action": "attribution is not a licence; cite by id, locator, hash, length only"
+    }
+  ],
+  "preview": {
+    "id": "AI_EDITORIAL_RESEARCH_PREVIEW",
+    "states": [
+      "REQUIRES_POLICY_CHANGE",
+      "REQUIRES_RIGHTS_CLEARANCE"
+    ],
+    "audience": "authenticated adult opt-in users, optionally named testers first",
+    "label": "AI-drafted editorial text. Not verified by an expert. Not a prediction.",
+    "claimsPrediction": false,
+    "safeguards": [
+      {
+        "id": "S1",
+        "testable": true,
+        "assertion": "Flag defaults to off; missing or unparseable value is off"
+      },
+      {
+        "id": "S2",
+        "testable": true,
+        "assertion": "Preview is served only on a separate route and in field aiEditorialPreview"
+      },
+      {
+        "id": "S3",
+        "testable": true,
+        "assertion": "No response contains both preview content and expert-verified or released content"
+      },
+      {
+        "id": "S4",
+        "testable": true,
+        "assertion": "RECORD_GRANTS arrays remain empty and evaluateRecordRelease output is identical with flag on and off; publicAllowed false for all records"
+      },
+      {
+        "id": "S5",
+        "testable": true,
+        "assertion": "Serializer fails closed unless provenance=ai_editorial, expertVerified=false, releaseAuthorized=false, label and wordingId are present"
+      },
+      {
+        "id": "S6",
+        "testable": true,
+        "assertion": "Content gate: no T1/V1/H1 run hash match, no Han run over 4 characters, no deterministic health/illness/death/fertility/family claim type"
+      },
+      {
+        "id": "S7",
+        "testable": true,
+        "assertion": "Audit log fields restricted to an allowlist (version, wordingId, timestamp, anonymous id); no birth data, chart input or result"
+      },
+      {
+        "id": "S8",
+        "testable": true,
+        "assertion": "Kill switch returns 404 on the route and omits the field after one config reload; toggled mid-session in test"
+      },
+      {
+        "id": "S9",
+        "testable": true,
+        "assertion": "Responses are not shared-cacheable and carry noindex"
+      },
+      {
+        "id": "S10",
+        "testable": true,
+        "assertion": "Opt-in is per user and revocable; revocation removes the field"
+      },
+      {
+        "id": "S11",
+        "testable": true,
+        "assertion": "Static denylist of forbidden terms absent from preview schema, labels and copy"
+      },
+      {
+        "id": "S12",
+        "testable": true,
+        "assertion": "Preview ids use a distinct prefix and never collide with claimId of released claims"
+      },
+      {
+        "id": "S13",
+        "testable": true,
+        "assertion": "No preview item is derived from, keyed to or linkable to any withheld claimId; no shared or derivable ids"
+      },
+      {
+        "id": "S14",
+        "testable": true,
+        "assertion": "evaluateClaimRelease output is identical with the flag on and off"
+      },
+      {
+        "id": "S15",
+        "testable": true,
+        "assertion": "A test joins /analyze output (claimIds, claimApplicability, sourceReferences) with preview output and finds no shared or derivable ids"
+      }
+    ],
+    "separation": {
+      "termsForbidden": [
+        "verified",
+        "expert_approved",
+        "owner_released",
+        "released",
+        "SOURCE_VERIFIED",
+        "HUMAN_VERIFIED",
+        "EXPERT_APPROVED",
+        "RELEASE_AUTHORIZED"
+      ],
+      "ownTerms": [
+        "ai_editorial",
+        "AI_EDITORIAL_PREVIEW"
+      ],
+      "namespace": "aiEditorialPreview.*",
+      "neverPromoted": "only through the existing human source review, runtime approval and owner release path",
+      "futureFieldsNote": "expert-verified interpretation fields do not exist yet; they are future fields"
+    },
+    "isPublicationChannel": true,
+    "prerequisites": [
+      "authentication (does not exist; backend has only express, cors, dotenv)",
+      "age/adult check (does not exist; 'adult' untestable without it)",
+      "per-user opt-in storage"
+    ],
+    "preExistingIssueForOwner": "/analyze already returns claimIds, claimApplicability and sourceReferences for withheld claims publicly (roadmap E-02)"
+  },
+  "requiredDecisions": [
+    {
+      "id": "D-R6-01",
+      "decision": "Confirm RP-01 as working rule",
+      "owner": "OWNER",
+      "state": "REQUIRES_POLICY_CHANGE"
+    },
+    {
+      "id": "D-R6-02",
+      "decision": "RP-02/03/04: source handling default, consolidation unit, frozen-file mechanism",
+      "owner": "OWNER",
+      "state": "REQUIRES_POLICY_CHANGE"
+    },
+    {
+      "id": "D-R6-03",
+      "decision": "Legal advice on paraphrase line, share-alike reach, repository posture (RP-10)",
+      "owner": "LEGAL_ADVISOR",
+      "state": "REQUIRES_RIGHTS_CLEARANCE"
+    },
+    {
+      "id": "D-R6-04",
+      "decision": "Name second reviewer role for independent wording",
+      "owner": "OWNER",
+      "state": "REQUIRES_POLICY_CHANGE"
+    },
+    {
+      "id": "D-R6-05",
+      "decision": "Approve attribution notice PR (Wikisource, NAJ, iztro, repository note)",
+      "owner": "OWNER",
+      "state": "ENGINEERING_SAFE_TO_PREPARE"
+    },
+    {
+      "id": "D-R6-06",
+      "decision": "Approve AI-editorial research preview policy, audience and label",
+      "owner": "OWNER",
+      "state": "REQUIRES_POLICY_CHANGE"
+    },
+    {
+      "id": "D-R6-07",
+      "decision": "Rights clearance for wording and sources behind the preview; an accepted-risk choice is an owner policy choice, not a rights state or clearance",
+      "owner": "OWNER + LEGAL_ADVISOR",
+      "state": "REQUIRES_RIGHTS_CLEARANCE"
+    },
+    {
+      "id": "D-R6-08",
+      "decision": "Name kill-switch owner and audit-log retention",
+      "owner": "OWNER + ENGINEERING_OWNER",
+      "state": "REQUIRES_POLICY_CHANGE"
+    },
+    {
+      "id": "D-R6-09",
+      "decision": "Separate recorded release authorization for the preview as a publication channel",
+      "owner": "OWNER",
+      "state": "REQUIRES_POLICY_CHANGE"
+    },
+    {
+      "id": "D-R6-10",
+      "decision": "Build authentication and age check before any audience rule can be tested",
+      "owner": "OWNER + ENGINEERING_OWNER",
+      "state": "REQUIRES_POLICY_CHANGE"
+    },
+    {
+      "id": "D-R6-11",
+      "decision": "Reconcile 'do not use iztro transcription page' with the 14 existing claims and R1 Juan2 source from that page",
+      "owner": "OWNER",
+      "state": "REQUIRES_POLICY_CHANGE"
+    }
+  ],
+  "notClaimed": [
+    "legal clearance",
+    "RELEASE_AUTHORIZED",
+    "human or expert verification",
+    "change to RECORD_GRANTS",
+    "public interpretation activation"
+  ]
+}

@@ -1,0 +1,1659 @@
+{
+ "packet": "targeted-closure-v1",
+ "worker": "R5",
+ "file": "r5-repin/PROPOSED_REPIN_ADDENDUM.json",
+ "kind": "PROPOSED_APPEND_ONLY_ADDENDUM",
+ "caution": "AI research proposal only. Nothing here is applied. No frozen file, span, digest, test, runtime or RECORD_GRANTS is changed. No human or expert review has taken place; reviewerStatus stays HUMAN_REVIEW_PENDING; OD-1 and RP-04 stay OWNER_DECISION_PENDING. No passage text: spans appear as sha256 and length only.",
+ "inherits": [
+  "vietnamese-editorial-adjudication-v1/a6-citations/",
+  "human-review-preparation-v1/repin-human-review/REPIN_REVIEW_CASES.json",
+  "source-reproducibility-v3/repin-850734/REPIN_MAP.json"
+ ],
+ "conventions": "Line numbers 1-based in stored wikitext; spanIndex 0-based; colCodePoint0 0-based code-point offset; lineSha256 = sha256 of the LF line; revisions as pinned in REPIN_MAP.contentRevisions.",
+ "outcome": "NO_NEW_EVIDENCE",
+ "counts": {
+  "cases": 12,
+  "SAFE_TO_RECORD_AS_RESEARCH_PROPOSAL": 11,
+  "REQUIRES_POLICY_DECISION": 1
+ },
+ "cases": [
+  {
+   "id": "R850734-002",
+   "group": "G1-thach-trung",
+   "originalCitation": {
+    "frozenRecord": "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md:15",
+    "column": 68,
+    "citingFileSha256LF": "2ffe580afec37bf6a6866ffcb6e49585d2e5c18cecc27699f64b1c2b9f48b1b6",
+    "citationStringSha256": "ee2c870a15b5b805f18910f02fd8bbf9b4a650fdea735e9284b9e6b2534a3379",
+    "frozenBytesChanged": false
+   },
+   "oldPin": {
+    "page": "紫微斗數全書/全覽",
+    "oldid": 850734,
+    "pinsText": false,
+    "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+    "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb"
+   },
+   "evidencePointer": {
+    "packet": "vietnamese-editorial-adjudication-v1/a6-citations",
+    "records": [
+     "A6-R850734-G1-LOCATOR",
+     "A6-SA-22-VN-SCOPE"
+    ],
+    "reproduction": "REPRODUCTION.json cases[id=R850734-002]",
+    "a6Outcome": "RESOLVED (locator); scope: editorial layered handling",
+    "a6States": [
+     "TEXTUALLY_SUPPORTED",
+     "AI_SELECTED_PROVISIONAL",
+     "MULTIPLE_VALID_PROFILES"
+    ]
+   },
+   "locatorKind": "MULTI_SPAN_ONE_LOCATOR_PER_SPAN",
+   "spans": [
+    {
+     "spanIndex": 0,
+     "length": 6,
+     "spanSha256": "0ed9ac0db490150560b1df657c459a9c34bfe7cde871bf436c97489126875c53",
+     "proposedLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 661,
+      "basis": "UNIQUE_SCRIPT_VARIANT",
+      "hamming": 2,
+      "colCodePoint0": null,
+      "matchedWindowSha256": "eceb69bac63ece8a028d723a86368eb70cdfbb2e471df9ce316a30042c3ecf53",
+      "lineSha256": "d2305f1773270e44c17e9771363281565767d295b805307a9f2afc5216461993"
+     },
+     "competingLocatorsRetained": [
+      {
+       "juan": "卷二",
+       "revision": 1963110,
+       "line": 843,
+       "hamming": 2,
+       "allPairsScriptVariant": false,
+       "lineSha256": "661a70430b4402956bf8a1311f84050feaa144fecb78b66ec2242257de718b9e",
+       "role": "NOT_A_VARIANT_PARALLEL_RETAINED"
+      }
+     ],
+     "renderZhHantCountOfCitedForm": 1,
+     "section": {
+      "headingLine": 618,
+      "level3Range": [
+       618,
+       739
+      ]
+     }
+    },
+    {
+     "spanIndex": 1,
+     "length": 9,
+     "spanSha256": "ba547482413d5a60e0145c16028ab6a519c99f89f04913bdda414c8eaf2425fc",
+     "proposedLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 661,
+      "basis": "UNIQUE_SCRIPT_VARIANT",
+      "hamming": 1,
+      "colCodePoint0": null,
+      "matchedWindowSha256": "3cbd5ddce08304664caebd43404106675ffc51046ec41239f25aee3df9ea5ea6",
+      "lineSha256": "d2305f1773270e44c17e9771363281565767d295b805307a9f2afc5216461993"
+     },
+     "competingLocatorsRetained": [],
+     "renderZhHantCountOfCitedForm": 1,
+     "section": {
+      "headingLine": 618,
+      "level3Range": [
+       618,
+       739
+      ]
+     }
+    },
+    {
+     "spanIndex": 2,
+     "length": 6,
+     "spanSha256": "1a233f829470912ae94931e3f1d73738e127c75b095b7e802f96b839cdd1e354",
+     "proposedLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 657,
+      "basis": "UNIQUE_SCRIPT_VARIANT",
+      "hamming": 1,
+      "colCodePoint0": null,
+      "matchedWindowSha256": "5601f65ce6cfed38bd7da7f92d04d5fd3c6b7ec3ed1423e1e7cd36a4dea82f79",
+      "lineSha256": "5601f65ce6cfed38bd7da7f92d04d5fd3c6b7ec3ed1423e1e7cd36a4dea82f79"
+     },
+     "competingLocatorsRetained": [],
+     "renderZhHantCountOfCitedForm": 1,
+     "section": {
+      "headingLine": 618,
+      "level3Range": [
+       618,
+       739
+      ]
+     }
+    },
+    {
+     "spanIndex": 3,
+     "length": 11,
+     "spanSha256": "b07ec7aafc0bd02f9c32993230da29869549e07fc131e12df285177ecdddad50",
+     "proposedLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 44,
+      "basis": "UNIQUE_LITERAL",
+      "hamming": 0,
+      "colCodePoint0": 0,
+      "matchedWindowSha256": "b07ec7aafc0bd02f9c32993230da29869549e07fc131e12df285177ecdddad50",
+      "lineSha256": "34757c6d34d6bad5b7c3d3612951c8408d34bbde41e01654f8b2ce8dd6bac1bf"
+     },
+     "competingLocatorsRetained": [
+      {
+       "juan": "卷三",
+       "revision": 2268626,
+       "line": 515,
+       "hamming": 3,
+       "allPairsScriptVariant": true,
+       "lineSha256": "9f7023f79d12214b53b69528783f6033dea4bfb8799b4ec109cd8d7b710fc594",
+       "role": "COMPETING_CANDIDATE_RETAINED"
+      }
+     ],
+     "renderZhHantCountOfCitedForm": 1,
+     "section": {
+      "headingLine": 10,
+      "level3Range": [
+       10,
+       61
+      ]
+     }
+    },
+    {
+     "spanIndex": 4,
+     "length": 9,
+     "spanSha256": "d0ba45904b12261702644e286f13569fbeb1c86ea42f22f01b085a71e7c0c591",
+     "proposedLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 22,
+      "basis": "UNIQUE_LITERAL",
+      "hamming": 0,
+      "colCodePoint0": 10,
+      "matchedWindowSha256": "d0ba45904b12261702644e286f13569fbeb1c86ea42f22f01b085a71e7c0c591",
+      "lineSha256": "a2c081961df8e1b841688678fbc48ffabd27236232a586371ead7385d3685ce9"
+     },
+     "competingLocatorsRetained": [
+      {
+       "juan": "卷三",
+       "revision": 2268626,
+       "line": 603,
+       "hamming": 2,
+       "allPairsScriptVariant": true,
+       "lineSha256": "3a25459fefdbb00afd0b93923fc62f4f610a8fb40fd5ccb0c0593dd0c20fcba4",
+       "role": "COMPETING_CANDIDATE_RETAINED"
+      }
+     ],
+     "renderZhHantCountOfCitedForm": 1,
+     "section": {
+      "headingLine": 10,
+      "level3Range": [
+       10,
+       61
+      ]
+     }
+    },
+    {
+     "spanIndex": 5,
+     "length": 11,
+     "spanSha256": "b09b038fd954d1dcd923806fea4e615ebceed5580d741369cab5a87ff1abb5c8",
+     "proposedLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 39,
+      "basis": "UNIQUE_LITERAL",
+      "hamming": 0,
+      "colCodePoint0": 0,
+      "matchedWindowSha256": "b09b038fd954d1dcd923806fea4e615ebceed5580d741369cab5a87ff1abb5c8",
+      "lineSha256": "4e9b08e81266bf4950b13f25b9c78ae3c8d2ef757bb47ee08e1c8629c07cb1e2"
+     },
+     "competingLocatorsRetained": [],
+     "renderZhHantCountOfCitedForm": 1,
+     "section": {
+      "headingLine": 10,
+      "level3Range": [
+       10,
+       61
+      ]
+     }
+    },
+    {
+     "spanIndex": 6,
+     "length": 11,
+     "spanSha256": "4b8055557f3eb60dbb5cac18e26245460a8555264d89310ad40efd1ee4631940",
+     "proposedLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 40,
+      "basis": "UNIQUE_LITERAL",
+      "hamming": 0,
+      "colCodePoint0": 0,
+      "matchedWindowSha256": "4b8055557f3eb60dbb5cac18e26245460a8555264d89310ad40efd1ee4631940",
+      "lineSha256": "8a625e411c7edb8d407b15ccd2340c06e5498f49b4a8c42059f86473ebc9ff5a"
+     },
+     "competingLocatorsRetained": [],
+     "renderZhHantCountOfCitedForm": 1,
+     "section": {
+      "headingLine": 10,
+      "level3Range": [
+       10,
+       61
+      ]
+     }
+    }
+   ],
+   "proposedLocatorSummary": [
+    "卷一 L661",
+    "卷一 L657",
+    "卷一 L44",
+    "卷一 L22",
+    "卷一 L39",
+    "卷一 L40"
+   ],
+   "proposedRevisions": [
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+     "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"
+    }
+   ],
+   "status": "SAFE_TO_RECORD_AS_RESEARCH_PROPOSAL",
+   "statusReason": "Locator re-derived independently by A6; append-only; no frozen byte or digest changes.",
+   "policyItemsNotCovered": [
+    "SA-22 claim scope (layered VN wording) is editorial and not part of this addendum",
+    "ESC-A6-01: combo_15 grade rule vs L663 unresolved; product text must not cite L663 for that predicate"
+   ],
+   "reviewerStatus": "HUMAN_REVIEW_PENDING",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "applied": false,
+   "supersedes": null
+  },
+  {
+   "id": "R850734-004",
+   "group": "G1-thach-trung",
+   "originalCitation": {
+    "frozenRecord": "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md:55",
+    "column": 71,
+    "citingFileSha256LF": "2ffe580afec37bf6a6866ffcb6e49585d2e5c18cecc27699f64b1c2b9f48b1b6",
+    "citationStringSha256": "ee2c870a15b5b805f18910f02fd8bbf9b4a650fdea735e9284b9e6b2534a3379",
+    "frozenBytesChanged": false
+   },
+   "oldPin": {
+    "page": "紫微斗數全書/全覽",
+    "oldid": 850734,
+    "pinsText": false,
+    "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+    "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb"
+   },
+   "evidencePointer": {
+    "packet": "vietnamese-editorial-adjudication-v1/a6-citations",
+    "records": [
+     "A6-R850734-G1-LOCATOR",
+     "A6-SA-22-VN-SCOPE"
+    ],
+    "reproduction": "REPRODUCTION.json cases[id=R850734-004]",
+    "a6Outcome": "RESOLVED (locator); scope: editorial layered handling",
+    "a6States": [
+     "TEXTUALLY_SUPPORTED",
+     "AI_SELECTED_PROVISIONAL",
+     "MULTIPLE_VALID_PROFILES"
+    ]
+   },
+   "locatorKind": "MULTI_SPAN_ONE_LOCATOR_PER_SPAN",
+   "spans": [
+    {
+     "spanIndex": 0,
+     "length": 16,
+     "spanSha256": "f5216b8ed4453b4aa6ae623bdd77b829ab5b6c7351d6b46031091fd9f571e80c",
+     "proposedLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 661,
+      "basis": "UNIQUE_SCRIPT_VARIANT",
+      "hamming": 3,
+      "colCodePoint0": null,
+      "matchedWindowSha256": "240506f2a677780e6a60f657a3b4a35e5b2acdbfc908c2097daa02db0aa4a6a6",
+      "lineSha256": "d2305f1773270e44c17e9771363281565767d295b805307a9f2afc5216461993"
+     },
+     "competingLocatorsRetained": [],
+     "renderZhHantCountOfCitedForm": 1,
+     "section": {
+      "headingLine": 618,
+      "level3Range": [
+       618,
+       739
+      ]
+     }
+    },
+    {
+     "spanIndex": 1,
+     "length": 6,
+     "spanSha256": "c3cc961b20a571e012b38db6005c3f31b64caa24bcd5ed6afdc28d2fe039efd8",
+     "proposedLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 663,
+      "basis": "UNIQUE_SCRIPT_VARIANT",
+      "hamming": 1,
+      "colCodePoint0": null,
+      "matchedWindowSha256": "1ce7ea62d47f8adf2f3bcba9cf4e0552238761756d801105ee2dfe06d3377be9",
+      "lineSha256": "ab5a363c3f6c6627a12b9e196e390f0afe2de6fff32a368ae2553a4e0891fb7a"
+     },
+     "competingLocatorsRetained": [],
+     "renderZhHantCountOfCitedForm": 1,
+     "section": {
+      "headingLine": 618,
+      "level3Range": [
+       618,
+       739
+      ]
+     }
+    }
+   ],
+   "proposedLocatorSummary": [
+    "卷一 L661",
+    "卷一 L663"
+   ],
+   "proposedRevisions": [
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+     "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"
+    }
+   ],
+   "status": "SAFE_TO_RECORD_AS_RESEARCH_PROPOSAL",
+   "statusReason": "Locator re-derived independently by A6; append-only; no frozen byte or digest changes.",
+   "policyItemsNotCovered": [
+    "SA-22 claim scope (layered VN wording) is editorial and not part of this addendum",
+    "ESC-A6-01: combo_15 grade rule vs L663 unresolved; product text must not cite L663 for that predicate"
+   ],
+   "reviewerStatus": "HUMAN_REVIEW_PENDING",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "applied": false,
+   "supersedes": null
+  },
+  {
+   "id": "R850734-020",
+   "group": "G1-thach-trung",
+   "originalCitation": {
+    "frozenRecord": "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json:76",
+    "column": 71,
+    "citingFileSha256LF": "92f101f0f675b2e0fdd7fa5242c2437ec2f6b84371e3976a6102bf1f713889cf",
+    "citationStringSha256": "ee2c870a15b5b805f18910f02fd8bbf9b4a650fdea735e9284b9e6b2534a3379",
+    "frozenBytesChanged": false
+   },
+   "oldPin": {
+    "page": "紫微斗數全書/全覽",
+    "oldid": 850734,
+    "pinsText": false,
+    "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+    "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb"
+   },
+   "evidencePointer": {
+    "packet": "vietnamese-editorial-adjudication-v1/a6-citations",
+    "records": [
+     "A6-R850734-G1-LOCATOR",
+     "A6-SA-22-VN-SCOPE"
+    ],
+    "reproduction": "REPRODUCTION.json cases[id=R850734-020]",
+    "a6Outcome": "RESOLVED (locator); scope: editorial layered handling",
+    "a6States": [
+     "TEXTUALLY_SUPPORTED",
+     "AI_SELECTED_PROVISIONAL",
+     "MULTIPLE_VALID_PROFILES"
+    ]
+   },
+   "locatorKind": "MULTI_SPAN_ONE_LOCATOR_PER_SPAN",
+   "spans": [
+    {
+     "spanIndex": 0,
+     "length": 16,
+     "spanSha256": "f5216b8ed4453b4aa6ae623bdd77b829ab5b6c7351d6b46031091fd9f571e80c",
+     "proposedLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 661,
+      "basis": "UNIQUE_SCRIPT_VARIANT",
+      "hamming": 3,
+      "colCodePoint0": null,
+      "matchedWindowSha256": "240506f2a677780e6a60f657a3b4a35e5b2acdbfc908c2097daa02db0aa4a6a6",
+      "lineSha256": "d2305f1773270e44c17e9771363281565767d295b805307a9f2afc5216461993"
+     },
+     "competingLocatorsRetained": [],
+     "renderZhHantCountOfCitedForm": 1,
+     "section": {
+      "headingLine": 618,
+      "level3Range": [
+       618,
+       739
+      ]
+     }
+    },
+    {
+     "spanIndex": 1,
+     "length": 6,
+     "spanSha256": "c3cc961b20a571e012b38db6005c3f31b64caa24bcd5ed6afdc28d2fe039efd8",
+     "proposedLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 663,
+      "basis": "UNIQUE_SCRIPT_VARIANT",
+      "hamming": 1,
+      "colCodePoint0": null,
+      "matchedWindowSha256": "1ce7ea62d47f8adf2f3bcba9cf4e0552238761756d801105ee2dfe06d3377be9",
+      "lineSha256": "ab5a363c3f6c6627a12b9e196e390f0afe2de6fff32a368ae2553a4e0891fb7a"
+     },
+     "competingLocatorsRetained": [],
+     "renderZhHantCountOfCitedForm": 1,
+     "section": {
+      "headingLine": 618,
+      "level3Range": [
+       618,
+       739
+      ]
+     }
+    }
+   ],
+   "proposedLocatorSummary": [
+    "卷一 L661",
+    "卷一 L663"
+   ],
+   "proposedRevisions": [
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+     "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"
+    }
+   ],
+   "status": "SAFE_TO_RECORD_AS_RESEARCH_PROPOSAL",
+   "statusReason": "Locator re-derived independently by A6; append-only; no frozen byte or digest changes.",
+   "policyItemsNotCovered": [
+    "SA-22 claim scope (layered VN wording) is editorial and not part of this addendum",
+    "ESC-A6-01: combo_15 grade rule vs L663 unresolved; product text must not cite L663 for that predicate"
+   ],
+   "reviewerStatus": "HUMAN_REVIEW_PENDING",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "applied": false,
+   "supersedes": null
+  },
+  {
+   "id": "R850734-013",
+   "group": "G2-nhat-le",
+   "originalCitation": {
+    "frozenRecord": "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md:161",
+    "column": 81,
+    "citingFileSha256LF": "2ffe580afec37bf6a6866ffcb6e49585d2e5c18cecc27699f64b1c2b9f48b1b6",
+    "citationStringSha256": "ee2c870a15b5b805f18910f02fd8bbf9b4a650fdea735e9284b9e6b2534a3379",
+    "frozenBytesChanged": false
+   },
+   "oldPin": {
+    "page": "紫微斗數全書/全覽",
+    "oldid": 850734,
+    "pinsText": false,
+    "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+    "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb"
+   },
+   "evidencePointer": {
+    "packet": "vietnamese-editorial-adjudication-v1/a6-citations",
+    "records": [
+     "A6-R850734-G2-LOCATOR",
+     "A6-SA-23-VN-SCOPE"
+    ],
+    "reproduction": "REPRODUCTION.json cases[id=R850734-013]",
+    "a6Outcome": "RESOLVED (locator 卷一 L39); scope: 卷一-scoped, 卷三 separate",
+    "a6States": [
+     "TEXTUALLY_SUPPORTED",
+     "AI_SELECTED_PROVISIONAL",
+     "MULTIPLE_VALID_PROFILES"
+    ]
+   },
+   "locatorKind": "SINGLE_LINE",
+   "spans": [
+    {
+     "spanIndex": 0,
+     "length": 4,
+     "spanSha256": "37b0f430d2d9f2682ec108fe095e73dedb0b8b8eeede9bb055694f3a371c08a2",
+     "proposedLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 39,
+      "basis": "UNIQUE_LITERAL",
+      "hamming": 0,
+      "colCodePoint0": 0,
+      "matchedWindowSha256": "37b0f430d2d9f2682ec108fe095e73dedb0b8b8eeede9bb055694f3a371c08a2",
+      "lineSha256": "4e9b08e81266bf4950b13f25b9c78ae3c8d2ef757bb47ee08e1c8629c07cb1e2"
+     },
+     "competingLocatorsRetained": [
+      {
+       "juan": "卷三",
+       "revision": 2268626,
+       "line": 380,
+       "hamming": 1,
+       "allPairsScriptVariant": true,
+       "lineSha256": "4ee69fbb9d73f03a2311f813803bd9521741f9422e282c780c9ad3bf4fc00226",
+       "role": "COMPETING_CANDIDATE_RETAINED"
+      }
+     ],
+     "renderZhHantCountOfCitedForm": 2,
+     "section": {
+      "headingLine": 10,
+      "level3Range": [
+       10,
+       61
+      ]
+     }
+    }
+   ],
+   "proposedLocatorSummary": [
+    "卷一 L39"
+   ],
+   "proposedRevisions": [
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+     "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"
+    }
+   ],
+   "status": "SAFE_TO_RECORD_AS_RESEARCH_PROPOSAL",
+   "statusReason": "Locator re-derived independently by A6; append-only; no frozen byte or digest changes.",
+   "policyItemsNotCovered": [
+    "SA-23 claim scope (stem layer) is editorial; not part of this addendum"
+   ],
+   "reviewerStatus": "HUMAN_REVIEW_PENDING",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "applied": false,
+   "supersedes": null
+  },
+  {
+   "id": "R850734-029",
+   "group": "G2-nhat-le",
+   "originalCitation": {
+    "frozenRecord": "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json:302",
+    "column": 75,
+    "citingFileSha256LF": "92f101f0f675b2e0fdd7fa5242c2437ec2f6b84371e3976a6102bf1f713889cf",
+    "citationStringSha256": "ee2c870a15b5b805f18910f02fd8bbf9b4a650fdea735e9284b9e6b2534a3379",
+    "frozenBytesChanged": false
+   },
+   "oldPin": {
+    "page": "紫微斗數全書/全覽",
+    "oldid": 850734,
+    "pinsText": false,
+    "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+    "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb"
+   },
+   "evidencePointer": {
+    "packet": "vietnamese-editorial-adjudication-v1/a6-citations",
+    "records": [
+     "A6-R850734-G2-LOCATOR",
+     "A6-SA-23-VN-SCOPE"
+    ],
+    "reproduction": "REPRODUCTION.json cases[id=R850734-029]",
+    "a6Outcome": "RESOLVED (locator 卷一 L39); scope: 卷一-scoped, 卷三 separate",
+    "a6States": [
+     "TEXTUALLY_SUPPORTED",
+     "AI_SELECTED_PROVISIONAL",
+     "MULTIPLE_VALID_PROFILES"
+    ]
+   },
+   "locatorKind": "SINGLE_LINE",
+   "spans": [
+    {
+     "spanIndex": 0,
+     "length": 4,
+     "spanSha256": "37b0f430d2d9f2682ec108fe095e73dedb0b8b8eeede9bb055694f3a371c08a2",
+     "proposedLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 39,
+      "basis": "UNIQUE_LITERAL",
+      "hamming": 0,
+      "colCodePoint0": 0,
+      "matchedWindowSha256": "37b0f430d2d9f2682ec108fe095e73dedb0b8b8eeede9bb055694f3a371c08a2",
+      "lineSha256": "4e9b08e81266bf4950b13f25b9c78ae3c8d2ef757bb47ee08e1c8629c07cb1e2"
+     },
+     "competingLocatorsRetained": [
+      {
+       "juan": "卷三",
+       "revision": 2268626,
+       "line": 380,
+       "hamming": 1,
+       "allPairsScriptVariant": true,
+       "lineSha256": "4ee69fbb9d73f03a2311f813803bd9521741f9422e282c780c9ad3bf4fc00226",
+       "role": "COMPETING_CANDIDATE_RETAINED"
+      }
+     ],
+     "renderZhHantCountOfCitedForm": 2,
+     "section": {
+      "headingLine": 10,
+      "level3Range": [
+       10,
+       61
+      ]
+     }
+    }
+   ],
+   "proposedLocatorSummary": [
+    "卷一 L39"
+   ],
+   "proposedRevisions": [
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+     "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"
+    }
+   ],
+   "status": "SAFE_TO_RECORD_AS_RESEARCH_PROPOSAL",
+   "statusReason": "Locator re-derived independently by A6; append-only; no frozen byte or digest changes.",
+   "policyItemsNotCovered": [
+    "SA-23 claim scope (stem layer) is editorial; not part of this addendum"
+   ],
+   "reviewerStatus": "HUMAN_REVIEW_PENDING",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "applied": false,
+   "supersedes": null
+  },
+  {
+   "id": "R850734-014",
+   "group": "G3-thuy-trung",
+   "originalCitation": {
+    "frozenRecord": "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md:175",
+    "column": 288,
+    "citingFileSha256LF": "2ffe580afec37bf6a6866ffcb6e49585d2e5c18cecc27699f64b1c2b9f48b1b6",
+    "citationStringSha256": "ee2c870a15b5b805f18910f02fd8bbf9b4a650fdea735e9284b9e6b2534a3379",
+    "frozenBytesChanged": false
+   },
+   "oldPin": {
+    "page": "紫微斗數全書/全覽",
+    "oldid": 850734,
+    "pinsText": false,
+    "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+    "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb"
+   },
+   "evidencePointer": {
+    "packet": "vietnamese-editorial-adjudication-v1/a6-citations",
+    "records": [
+     "A6-R850734-G3-LOCATOR",
+     "A6-SA-24-VN-SCOPE"
+    ],
+    "reproduction": "REPRODUCTION.json cases[id=R850734-014]",
+    "a6Outcome": "RESOLVED (locator 卷一 L40); scope: 卷一-scoped, 卷三 L386 named",
+    "a6States": [
+     "TEXTUALLY_SUPPORTED",
+     "AI_SELECTED_PROVISIONAL",
+     "MULTIPLE_VALID_PROFILES"
+    ]
+   },
+   "locatorKind": "SINGLE_LINE",
+   "spans": [
+    {
+     "spanIndex": 0,
+     "length": 4,
+     "spanSha256": "03689a8cdb2cac9df4eaecaa7f5e58563e511718a8b54c84c6375f2157416011",
+     "proposedLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 40,
+      "basis": "UNIQUE_LITERAL",
+      "hamming": 0,
+      "colCodePoint0": 0,
+      "matchedWindowSha256": "03689a8cdb2cac9df4eaecaa7f5e58563e511718a8b54c84c6375f2157416011",
+      "lineSha256": "8a625e411c7edb8d407b15ccd2340c06e5498f49b4a8c42059f86473ebc9ff5a"
+     },
+     "competingLocatorsRetained": [
+      {
+       "juan": "卷三",
+       "revision": 2268626,
+       "line": 386,
+       "hamming": 1,
+       "allPairsScriptVariant": true,
+       "lineSha256": "15ea171c325c3fd4fa88e90e5a253f66d50878c177a65cb96c92428c44e9bc57",
+       "role": "COMPETING_CANDIDATE_RETAINED"
+      }
+     ],
+     "renderZhHantCountOfCitedForm": 2,
+     "section": {
+      "headingLine": 10,
+      "level3Range": [
+       10,
+       61
+      ]
+     }
+    }
+   ],
+   "proposedLocatorSummary": [
+    "卷一 L40"
+   ],
+   "proposedRevisions": [
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+     "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"
+    }
+   ],
+   "status": "SAFE_TO_RECORD_AS_RESEARCH_PROPOSAL",
+   "statusReason": "Locator re-derived independently by A6; append-only; no frozen byte or digest changes.",
+   "policyItemsNotCovered": [
+    "SA-24 claim scope is editorial; not part of this addendum"
+   ],
+   "reviewerStatus": "HUMAN_REVIEW_PENDING",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "applied": false,
+   "supersedes": null
+  },
+  {
+   "id": "R850734-030",
+   "group": "G3-thuy-trung",
+   "originalCitation": {
+    "frozenRecord": "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json:332",
+    "column": 71,
+    "citingFileSha256LF": "92f101f0f675b2e0fdd7fa5242c2437ec2f6b84371e3976a6102bf1f713889cf",
+    "citationStringSha256": "ee2c870a15b5b805f18910f02fd8bbf9b4a650fdea735e9284b9e6b2534a3379",
+    "frozenBytesChanged": false
+   },
+   "oldPin": {
+    "page": "紫微斗數全書/全覽",
+    "oldid": 850734,
+    "pinsText": false,
+    "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+    "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb"
+   },
+   "evidencePointer": {
+    "packet": "vietnamese-editorial-adjudication-v1/a6-citations",
+    "records": [
+     "A6-R850734-G3-LOCATOR",
+     "A6-SA-24-VN-SCOPE"
+    ],
+    "reproduction": "REPRODUCTION.json cases[id=R850734-030]",
+    "a6Outcome": "RESOLVED (locator 卷一 L40); scope: 卷一-scoped, 卷三 L386 named",
+    "a6States": [
+     "TEXTUALLY_SUPPORTED",
+     "AI_SELECTED_PROVISIONAL",
+     "MULTIPLE_VALID_PROFILES"
+    ]
+   },
+   "locatorKind": "SINGLE_LINE",
+   "spans": [
+    {
+     "spanIndex": 0,
+     "length": 4,
+     "spanSha256": "03689a8cdb2cac9df4eaecaa7f5e58563e511718a8b54c84c6375f2157416011",
+     "proposedLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 40,
+      "basis": "UNIQUE_LITERAL",
+      "hamming": 0,
+      "colCodePoint0": 0,
+      "matchedWindowSha256": "03689a8cdb2cac9df4eaecaa7f5e58563e511718a8b54c84c6375f2157416011",
+      "lineSha256": "8a625e411c7edb8d407b15ccd2340c06e5498f49b4a8c42059f86473ebc9ff5a"
+     },
+     "competingLocatorsRetained": [
+      {
+       "juan": "卷三",
+       "revision": 2268626,
+       "line": 386,
+       "hamming": 1,
+       "allPairsScriptVariant": true,
+       "lineSha256": "15ea171c325c3fd4fa88e90e5a253f66d50878c177a65cb96c92428c44e9bc57",
+       "role": "COMPETING_CANDIDATE_RETAINED"
+      }
+     ],
+     "renderZhHantCountOfCitedForm": 2,
+     "section": {
+      "headingLine": 10,
+      "level3Range": [
+       10,
+       61
+      ]
+     }
+    }
+   ],
+   "proposedLocatorSummary": [
+    "卷一 L40"
+   ],
+   "proposedRevisions": [
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+     "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"
+    }
+   ],
+   "status": "SAFE_TO_RECORD_AS_RESEARCH_PROPOSAL",
+   "statusReason": "Locator re-derived independently by A6; append-only; no frozen byte or digest changes.",
+   "policyItemsNotCovered": [
+    "SA-24 claim scope is editorial; not part of this addendum"
+   ],
+   "reviewerStatus": "HUMAN_REVIEW_PENDING",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "applied": false,
+   "supersedes": null
+  },
+  {
+   "id": "R850734-035",
+   "group": "G3-thuy-trung",
+   "originalCitation": {
+    "frozenRecord": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json:9604",
+    "column": 100,
+    "citingFileSha256LF": "e0f928d1c75869e444f5150bfb893e61c19068e65a78cd930631e34025fd4790",
+    "citationStringSha256": "ecb19eb9e7f263dcea2608aff69c2afc5fdfd41ef304b26e3dcc67f7eb3fb752",
+    "frozenBytesChanged": false
+   },
+   "oldPin": {
+    "page": "紫微斗數全書/全覽",
+    "oldid": 850734,
+    "pinsText": false,
+    "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+    "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb"
+   },
+   "evidencePointer": {
+    "packet": "vietnamese-editorial-adjudication-v1/a6-citations",
+    "records": [
+     "A6-R850734-G3-LOCATOR",
+     "A6-SA-24-VN-SCOPE"
+    ],
+    "reproduction": "REPRODUCTION.json cases[id=R850734-035]",
+    "a6Outcome": "RESOLVED (locator 卷一 L40); scope: 卷一-scoped, 卷三 L386 named",
+    "a6States": [
+     "TEXTUALLY_SUPPORTED",
+     "AI_SELECTED_PROVISIONAL",
+     "MULTIPLE_VALID_PROFILES"
+    ]
+   },
+   "locatorKind": "SINGLE_LINE",
+   "spans": [
+    {
+     "spanIndex": 0,
+     "length": 23,
+     "spanSha256": "8a625e411c7edb8d407b15ccd2340c06e5498f49b4a8c42059f86473ebc9ff5a",
+     "proposedLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 40,
+      "basis": "UNIQUE_LITERAL",
+      "hamming": 0,
+      "colCodePoint0": 0,
+      "matchedWindowSha256": "8a625e411c7edb8d407b15ccd2340c06e5498f49b4a8c42059f86473ebc9ff5a",
+      "lineSha256": "8a625e411c7edb8d407b15ccd2340c06e5498f49b4a8c42059f86473ebc9ff5a"
+     },
+     "competingLocatorsRetained": [],
+     "renderZhHantCountOfCitedForm": 1,
+     "section": {
+      "headingLine": 10,
+      "level3Range": [
+       10,
+       61
+      ]
+     }
+    }
+   ],
+   "proposedLocatorSummary": [
+    "卷一 L40"
+   ],
+   "proposedRevisions": [
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+     "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"
+    }
+   ],
+   "status": "SAFE_TO_RECORD_AS_RESEARCH_PROPOSAL",
+   "statusReason": "Locator re-derived independently by A6; append-only; no frozen byte or digest changes.",
+   "policyItemsNotCovered": [
+    "SA-24 claim scope is editorial; not part of this addendum"
+   ],
+   "reviewerStatus": "HUMAN_REVIEW_PENDING",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "applied": false,
+   "supersedes": null
+  },
+  {
+   "id": "R850734-009",
+   "group": "G4-cu-nhat",
+   "originalCitation": {
+    "frozenRecord": "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md:112",
+    "column": 81,
+    "citingFileSha256LF": "2ffe580afec37bf6a6866ffcb6e49585d2e5c18cecc27699f64b1c2b9f48b1b6",
+    "citationStringSha256": "ee2c870a15b5b805f18910f02fd8bbf9b4a650fdea735e9284b9e6b2534a3379",
+    "frozenBytesChanged": false
+   },
+   "oldPin": {
+    "page": "紫微斗數全書/全覽",
+    "oldid": 850734,
+    "pinsText": false,
+    "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+    "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb"
+   },
+   "evidencePointer": {
+    "packet": "vietnamese-editorial-adjudication-v1/a6-citations",
+    "records": [
+     "A6-R850734-G4-ATTRIBUTION",
+     "A6-R850734-G4-PRODUCT-CITATION"
+    ],
+    "reproduction": "REPRODUCTION.json cases[id=R850734-009]",
+    "a6Outcome": "STILL MULTIPLE (attribution); locator text match resolved",
+    "a6States": [
+     "TEXTUALLY_SUPPORTED",
+     "INSUFFICIENT_EVIDENCE",
+     "AI_SELECTED_PROVISIONAL"
+    ]
+   },
+   "locatorKind": "SINGLE_LINE",
+   "spans": [
+    {
+     "spanIndex": 0,
+     "length": 8,
+     "spanSha256": "a733ca10d2f1f67078dc78926af207177f6b18ab9002cf7a49df9685a3bb5465",
+     "proposedLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 557,
+      "basis": "UNIQUE_SCRIPT_VARIANT",
+      "hamming": 1,
+      "colCodePoint0": null,
+      "matchedWindowSha256": "87ef43d5c461723178a8fb251763afaa1cbafe8badd4c99834925edafdd1d2bf",
+      "lineSha256": "7f3218ffbda0f058238e05b578da6757e425a5d8c37ce80217ce59643d4e888e"
+     },
+     "competingLocatorsRetained": [],
+     "renderZhHantCountOfCitedForm": 1,
+     "section": {
+      "headingLine": 530,
+      "level3Range": [
+       530,
+       617
+      ]
+     }
+    }
+   ],
+   "proposedLocatorSummary": [
+    "卷一 L557"
+   ],
+   "proposedRevisions": [
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+     "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"
+    }
+   ],
+   "attribution": {
+    "status": "UNKNOWN",
+    "a6State": "INSUFFICIENT_EVIDENCE",
+    "candidates": [
+     "108s article (cited as sourceUrl; the research finding names it, not Wikisource)",
+     "Wikisource full-book page (prompt labels it second source/contrast)"
+    ],
+    "note": "The text match at the locator is independent of attribution."
+   },
+   "status": "SAFE_TO_RECORD_AS_RESEARCH_PROPOSAL",
+   "statusReason": "Locator is a text match only; attribution is recorded as UNKNOWN, not decided.",
+   "policyItemsNotCovered": [
+    "Attribution (108s article vs Wikisource) is UNKNOWN; assigning either is an attribution change needing a reviewer or owner decision",
+    "Product citation wording (classical book direct, 108s as commentary) is editorial"
+   ],
+   "reviewerStatus": "HUMAN_REVIEW_PENDING",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "INSUFFICIENT_EVIDENCE",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "applied": false,
+   "supersedes": null
+  },
+  {
+   "id": "R850734-025",
+   "group": "G4-cu-nhat",
+   "originalCitation": {
+    "frozenRecord": "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json:197",
+    "column": 75,
+    "citingFileSha256LF": "92f101f0f675b2e0fdd7fa5242c2437ec2f6b84371e3976a6102bf1f713889cf",
+    "citationStringSha256": "ee2c870a15b5b805f18910f02fd8bbf9b4a650fdea735e9284b9e6b2534a3379",
+    "frozenBytesChanged": false
+   },
+   "oldPin": {
+    "page": "紫微斗數全書/全覽",
+    "oldid": 850734,
+    "pinsText": false,
+    "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+    "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb"
+   },
+   "evidencePointer": {
+    "packet": "vietnamese-editorial-adjudication-v1/a6-citations",
+    "records": [
+     "A6-R850734-G4-ATTRIBUTION",
+     "A6-R850734-G4-PRODUCT-CITATION"
+    ],
+    "reproduction": "REPRODUCTION.json cases[id=R850734-025]",
+    "a6Outcome": "STILL MULTIPLE (attribution); locator text match resolved",
+    "a6States": [
+     "TEXTUALLY_SUPPORTED",
+     "INSUFFICIENT_EVIDENCE",
+     "AI_SELECTED_PROVISIONAL"
+    ]
+   },
+   "locatorKind": "SINGLE_LINE",
+   "spans": [
+    {
+     "spanIndex": 0,
+     "length": 8,
+     "spanSha256": "a733ca10d2f1f67078dc78926af207177f6b18ab9002cf7a49df9685a3bb5465",
+     "proposedLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 557,
+      "basis": "UNIQUE_SCRIPT_VARIANT",
+      "hamming": 1,
+      "colCodePoint0": null,
+      "matchedWindowSha256": "87ef43d5c461723178a8fb251763afaa1cbafe8badd4c99834925edafdd1d2bf",
+      "lineSha256": "7f3218ffbda0f058238e05b578da6757e425a5d8c37ce80217ce59643d4e888e"
+     },
+     "competingLocatorsRetained": [],
+     "renderZhHantCountOfCitedForm": 1,
+     "section": {
+      "headingLine": 530,
+      "level3Range": [
+       530,
+       617
+      ]
+     }
+    }
+   ],
+   "proposedLocatorSummary": [
+    "卷一 L557"
+   ],
+   "proposedRevisions": [
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+     "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"
+    }
+   ],
+   "attribution": {
+    "status": "UNKNOWN",
+    "a6State": "INSUFFICIENT_EVIDENCE",
+    "candidates": [
+     "108s article (cited as sourceUrl; the research finding names it, not Wikisource)",
+     "Wikisource full-book page (prompt labels it second source/contrast)"
+    ],
+    "note": "The text match at the locator is independent of attribution."
+   },
+   "status": "SAFE_TO_RECORD_AS_RESEARCH_PROPOSAL",
+   "statusReason": "Locator is a text match only; attribution is recorded as UNKNOWN, not decided.",
+   "policyItemsNotCovered": [
+    "Attribution (108s article vs Wikisource) is UNKNOWN; assigning either is an attribution change needing a reviewer or owner decision",
+    "Product citation wording (classical book direct, 108s as commentary) is editorial"
+   ],
+   "reviewerStatus": "HUMAN_REVIEW_PENDING",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "INSUFFICIENT_EVIDENCE",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "applied": false,
+   "supersedes": null
+  },
+  {
+   "id": "R850734-052",
+   "group": "G5-wenqu",
+   "originalCitation": {
+    "frozenRecord": "docs/knowledge/research/sprint-9c-search-exhaustion.json:19",
+    "column": 40,
+    "citingFileSha256LF": "8808ad6d7da0c5f7c39e6aec62dda0189734195f8011b588082ea2c5cd0af63f",
+    "citationStringSha256": "ecb19eb9e7f263dcea2608aff69c2afc5fdfd41ef304b26e3dcc67f7eb3fb752",
+    "frozenBytesChanged": false
+   },
+   "oldPin": {
+    "page": "紫微斗數全書/全覽",
+    "oldid": 850734,
+    "pinsText": false,
+    "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+    "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb"
+   },
+   "evidencePointer": {
+    "packet": "vietnamese-editorial-adjudication-v1/a6-citations",
+    "records": [
+     "A6-R850734-G5-LOCATOR"
+    ],
+    "reproduction": "REPRODUCTION.json cases[id=R850734-052]",
+    "a6Outcome": "Chapter-level locator recommended; line STILL MULTIPLE",
+    "a6States": [
+     "TEXTUALLY_SUPPORTED",
+     "AI_SELECTED_PROVISIONAL",
+     "INSUFFICIENT_EVIDENCE"
+    ]
+   },
+   "locatorKind": "CHAPTER_LEVEL",
+   "proposedLocators": [
+    {
+     "page": "紫微斗數全書/卷一",
+     "juan": "卷一",
+     "revision": 7913704,
+     "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+     "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a",
+     "line": null
+    },
+    {
+     "page": "紫微斗數全書/卷二",
+     "juan": "卷二",
+     "revision": 1963110,
+     "mediawikiSha1": "0e567caa9f0f1235b9b06a172d9b8b23a8b5b400",
+     "wikitextSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+     "line": null
+    },
+    {
+     "page": "紫微斗數全書/卷三",
+     "juan": "卷三",
+     "revision": 2268626,
+     "mediawikiSha1": "c66d7a54e31beb557e106c27f4a3d5d93cd7371f",
+     "wikitextSha256": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b",
+     "line": null
+    }
+   ],
+   "competingLocatorsRetained": {
+    "note": "All 64 candidate lines retained; none selected. Lines carrying both stars: juan 1 L102, L306, L352, L365; juan 2 L187 (A6 g5).",
+    "candidateCount": 64,
+    "candidateLines": [
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 48
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 72
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 81
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 102
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 104
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 106
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 161
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 197
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 240
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 306
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 352
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 363
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 365
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 366
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 547
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 575
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 578
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 628
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 653
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 659
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 693
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 722
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 743
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 745
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 748
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 785
+     },
+     {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 789
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 36
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 38
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 42
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 187
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 246
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 957
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 1011
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 1023
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 1025
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 1026
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 1028
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 1030
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 1032
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 1034
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 1035
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 1336
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 1363
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 1399
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 1429
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 1456
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 1480
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 1482
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 1509
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 1522
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 1537
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 1538
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 1539
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 1586
+     },
+     {
+      "juan": "卷二",
+      "revision": 1963110,
+      "line": 1649
+     },
+     {
+      "juan": "卷三",
+      "revision": 2268626,
+      "line": 388
+     },
+     {
+      "juan": "卷三",
+      "revision": 2268626,
+      "line": 391
+     },
+     {
+      "juan": "卷三",
+      "revision": 2268626,
+      "line": 416
+     },
+     {
+      "juan": "卷三",
+      "revision": 2268626,
+      "line": 418
+     },
+     {
+      "juan": "卷三",
+      "revision": 2268626,
+      "line": 419
+     },
+     {
+      "juan": "卷三",
+      "revision": 2268626,
+      "line": 422
+     },
+     {
+      "juan": "卷三",
+      "revision": 2268626,
+      "line": 424
+     },
+     {
+      "juan": "卷三",
+      "revision": 2268626,
+      "line": 479
+     }
+    ],
+    "candidateListSha256FromA6": "0f907e2064cf6595e795b9ba21a2d28faaabf93798d812644f954a5e8ccf62d5",
+    "candidateListSha256Reproduced": false,
+    "candidateListSha256Note": "R5 could not reproduce this hash: the serialization is not specified in A6. Not relied on.",
+    "mostRelevantCandidateNotSelected": {
+     "juan": "卷一",
+     "line": 365
+    }
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "length": 2,
+     "spanSha256": "b1a3b3c2e803ce7a5d3e0b064c42163f202dc4ab624e393c4ecd687ba153345a",
+     "literalMatches": 64
+    }
+   ],
+   "status": "SAFE_TO_RECORD_AS_RESEARCH_PROPOSAL",
+   "statusReason": "Chapter-level locator only (no line chosen) is an append-only research note.",
+   "policyItemsNotCovered": [
+    "A single line cannot be recorded without a guess; any line choice needs human review"
+   ],
+   "reviewerStatus": "HUMAN_REVIEW_PENDING",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "applied": false,
+   "supersedes": null
+  },
+  {
+   "id": "R850734-054",
+   "group": "G6-de-ngo-hung-do",
+   "originalCitation": {
+    "frozenRecord": "docs/knowledge/research/sprint-9c-url-verification.json:406",
+    "column": 69,
+    "citingFileSha256LF": "6d2c35fe527d5e358e7fa19a7fad46fa6f0d8d0d9086cdbbf3079b23d3ae2dac",
+    "citationStringSha256": "ecb19eb9e7f263dcea2608aff69c2afc5fdfd41ef304b26e3dcc67f7eb3fb752",
+    "frozenBytesChanged": false
+   },
+   "oldPin": {
+    "page": "紫微斗數全書/全覽",
+    "oldid": 850734,
+    "pinsText": false,
+    "mediawikiSha1": "2c7366e0ca14d6572a5f80ffbaa06e471f16ad05",
+    "wikitextSha256": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb"
+   },
+   "evidencePointer": {
+    "packet": "vietnamese-editorial-adjudication-v1/a6-citations",
+    "records": [
+     "A6-R850734-G6-WITNESS-LAYER"
+    ],
+    "reproduction": "REPRODUCTION.json cases[id=R850734-054]",
+    "a6Outcome": "RESOLVED (both layers, stored pin)",
+    "a6States": [
+     "TEXTUALLY_SUPPORTED",
+     "AI_SELECTED_PROVISIONAL"
+    ]
+   },
+   "locatorKind": "SINGLE_LINE",
+   "spans": [
+    {
+     "spanIndex": 0,
+     "length": 4,
+     "spanSha256": "cf98fc6fc223469a2f2c956350cc7376b0b4f78ce7ab6671c04a990f2f9304ce",
+     "proposedLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 45,
+      "basis": "UNIQUE_SCRIPT_VARIANT",
+      "hamming": 1,
+      "colCodePoint0": null,
+      "matchedWindowSha256": "67d64ef427ebd5990ad3f61efbac0a1ea584c18202a09f39a3c0f2fa0392befb",
+      "lineSha256": "12343640cc414ffa906157233415f0d9d957ae8ce7498664f77372f4a0c7a14f"
+     },
+     "competingLocatorsRetained": [],
+     "renderZhHantCountOfCitedForm": 1,
+     "section": {
+      "headingLine": 10,
+      "level3Range": [
+       10,
+       61
+      ]
+     }
+    }
+   ],
+   "proposedLocatorSummary": [
+    "卷一 L45"
+   ],
+   "proposedRevisions": [
+    {
+     "juan": "卷一",
+     "page": "紫微斗數全書/卷一",
+     "revision": 7913704,
+     "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+     "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"
+    }
+   ],
+   "layers": {
+    "storedPin": {
+     "juan": "卷一",
+     "revision": 7913704,
+     "line": 45,
+     "lineSha256": "12343640cc414ffa906157233415f0d9d957ae8ce7498664f77372f4a0c7a14f"
+    },
+    "renderVariantRecordedAsDisplayVariant": true,
+    "sprint9cSourceDigest": "06ebecafaf87c38ad7b1cb093f3698700166ecaa5fb9485d4b2d35fdcc499d47",
+    "digestEqualsStoredL45": false,
+    "digestEqualsL45WithVariantSubstituted": true,
+    "note": "Digest is not altered; it is a render-layer digest."
+   },
+   "status": "REQUIRES_POLICY_DECISION",
+   "statusReason": "The Sprint 9C sourceDigest bound to this record is a render-layer digest (not the sha256 of stored L45) and is test-bound (TC-02 / TXV-07 / HQ-B2-02). Recording the stored L45 locator alongside the render variant is an append-only research note, but correcting or replacing the span or digest is a frozen/test change.",
+   "policyItemsNotCovered": [
+    "TXV-07 / HQ-B2-02 / TC-02: render-layer digest and test binding"
+   ],
+   "reviewerStatus": "HUMAN_REVIEW_PENDING",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "applied": false,
+   "supersedes": null
+  }
+ ]
+}

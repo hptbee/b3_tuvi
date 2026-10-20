@@ -1,0 +1,1156 @@
+{
+ "packet": "targeted-closure-v1",
+ "worker": "R1",
+ "topic": "Missing palace coverage: Phụ Mẫu, Tử Tức, Tật Ách",
+ "selfReportedModelId": "claude-opus-5-5",
+ "classification": "Research candidates only. Nothing here is SOURCE_VERIFIED, HUMAN_VERIFIED, EXPERT_APPROVED or RELEASE_AUTHORIZED; no c9 case; no Source Review gate; no claim, binding or RECORD_GRANTS change.",
+ "overallOutcome": "NO_NEW_EVIDENCE",
+ "overallNote": "Inherited outcome stands: all three palaces remain at 0 source-bound claims. One Phụ Mẫu candidate (R1-PM-Q1) is literal and non-medical but needs a policy change before it can enter the existing approval process. Tử Tức and Tật Ách have no candidate that meets the contract bar (INSUFFICIENT_EVIDENCE).",
+ "palaceSummary": {
+  "phu_mau": {
+   "r1Outcome": "NO_NEW_EVIDENCE",
+   "proposable": [
+    "R1-PM-Q1"
+   ],
+   "doNotPropose": [
+    "R1-PM-J1",
+    "R1-PM-J2",
+    "R1-PM-M"
+   ],
+   "reason": "Every Juan2 父母宮 star entry is a parental-harm/survival statement under a Sun/Moon/day-night preamble; the Qing 卷一 Kình/Đà list item is the only literal placement statement without an explicit family outcome."
+  },
+  "tu_tuc": {
+   "r1Outcome": "NO_NEW_EVIDENCE",
+   "state": "INSUFFICIENT_EVIDENCE",
+   "proposable": [],
+   "doNotPropose": [
+    "R1-TT-J1"
+   ],
+   "reason": "All Juan2 子女宮 entries are child-count/sex/quality statements under a composite preamble; no committed Qing or Juan3 statement concerns Tử Tức."
+  },
+  "tat_ach": {
+   "r1Outcome": "NO_NEW_EVIDENCE",
+   "state": "INSUFFICIENT_EVIDENCE",
+   "proposable": [],
+   "doNotPropose": [
+    "R1-TA-J1",
+    "R1-TA-J2",
+    "R1-TA-Q1",
+    "R1-TA-J3"
+   ],
+   "reason": "All Juan2 疾厄宮 entries, the committed Qing Đà La clause and the Juan3 formulas are health/illness predictions; the Juan2 section is governed by a Mệnh-first preamble. The Juan2 section has no primary Thiên Lương or Tham Lang entry; none is supplied."
+  }
+ },
+ "missingEvidence": [
+  "Tử Tức and Tật Ách: a literal, conditional statement in a registered edition whose content is neither a fertility/child-count nor a health/illness prediction. None exists in the committed Juan2, Juan3 or Qing excerpts.",
+  "All three Juan2 sections: an executable representation of their governing preambles (L601–L604, L664, L818). Brightness is an unresolved operand, day/night birth needs a convention (Mão/Dậu hours), and the 南斗/北斗 tally and empty-host-to-opposite rule are not modelled.",
+  "Phụ Mẫu (R1-PM-Q1): a registered WS1 edition or a committed second witness, a binding able to cite it, rights status beyond UNKNOWN, and a year-branch operator if reviewers require the 四墓/辰戌丑未 exceptions."
+ ],
+ "cohort": {
+  "id": "solar-1984-1995-monthly15-hours0-6-12-18-sex-v1",
+  "inputSha256": "832ede7ac4ad680293365b09c2f4f2861a042802d6014d0eb2ad429bdbfdb630",
+  "charts": 1152,
+  "currentEligibleCharts": 647,
+  "currentClaims": 14,
+  "currentPalaces": 9,
+  "boundaryHourCharts": 576,
+  "palaceWithoutMajorStar": {
+   "phu_mau": 170,
+   "tu_tuc": 186,
+   "tat_ach": 210
+  },
+  "hypotheticalGainIfOnlyProposableApproved": 74,
+  "hypotheticalEligibleIfOnlyProposableApproved": 721,
+  "note": "Fixed-cohort engineering reachability of the proposed predicate (production engine, read-only). Hypothetical figures are not approvals, prevalence, accuracy or product completion."
+ },
+ "q1StructuralChecks": {
+  "kinhPositives": 90,
+  "kinhWithLocTonInMenh": 90,
+  "kinhWithDaInHuynhDe": 90,
+  "kinhAtMaoDau": 24,
+  "kinhGiapCanhYear": 24,
+  "daAtMaoDau": 0
+ },
+ "sectionRanges": [
+  {
+   "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "from": 600,
+   "to": 632,
+   "lfRangeSha256": "30c3d71c23367da8f2d99c83a31406ae2469df79fa997a2e5f4a8577b9903727"
+  },
+  {
+   "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "from": 663,
+   "to": 686,
+   "lfRangeSha256": "19765304832301ed8fd7c092efbd6a687d79cc379f39118134d20280d45e1848"
+  },
+  {
+   "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "from": 817,
+   "to": 846,
+   "lfRangeSha256": "b96aacacd23b287b3c0d5d3e74a07227f1bcea25c1696bc85c07e30b4fd15b7a"
+  }
+ ],
+ "backendDriftGuard": {
+  "roots": [
+   "backend/src/engine",
+   "backend/src/interpretation",
+   "backend/src/knowledge",
+   "backend/scripts/interpretationApplicability.mjs",
+   "docs/knowledge/interpretation-claims.json",
+   "docs/knowledge/interpretation-decisions",
+   "docs/knowledge/sources.json"
+  ],
+  "normalization": "CRLF folded to LF before hashing each file",
+  "fileCount": 78,
+  "compositeLfSha256": "83c96cdabd9791baba2ae0f771ba22446e4abacc69106cdf1f67d7433f91ad4d"
+ },
+ "candidates": [
+  {
+   "candidateId": "R1-PM-Q1",
+   "palace": "phu_mau",
+   "recommendation": "PROPOSE_ONLY_AFTER_POLICY_CHANGE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "outcome": "NO_NEW_EVIDENCE",
+   "outcomeNote": "Re-reading of a Qing line already committed in source-reproducibility-v3; no new primary evidence was acquired. It does not change the inherited outcome (Phụ Mẫu uncovered) until the policy steps and independent reviews in approvalStillRequired happen.",
+   "contentFlags": [
+    "FAMILY_ADJACENT_ATTRIBUTED_ONLY",
+    "IMPLIES_ADVERSE_FOR_PARENTS"
+   ],
+   "valenceAssessment": "The clause states no explicit parental outcome, but that understates it. 怕臨 is a negative valuation given in a generic three-palace list inside a Kình/Đà commentary, not a Phụ Mẫu-specific statement. The same line glosses 羊 as 刑 and 陀 as 忌 and has a clause on harming kin (傷親) when they are with Sun/Moon. J2 L818 equates Sun/Moon with the parents, and J2 L841–L842 make the 刑克 reading of Kình/Đà in Phụ Mẫu explicit. Any annotation therefore implies \"adverse for parents\" and must be treated as family-adjacent negative content.",
+   "wordingRules": [
+    "Attribute only: name the commentary, the list and the term 怕臨; do not translate it into an effect.",
+    "FORBIDDEN: any paraphrase of harm, loss, death, illness, separation, conflict or misfortune for parents or family (including 刑, 克, 傷親 or \"bad for parents\"), in any language.",
+    "FORBIDDEN: presenting the three-palace list as a Phụ Mẫu-specific judgment.",
+    "Must state that the Juan2 Phụ Mẫu preamble, birth-region/birth-year/branch/stem exceptions and cohosts are unevaluated."
+   ],
+   "source": {
+    "sourceId": "ziwei-quanshu-tradition",
+    "editionId": null,
+    "editionRegistered": false,
+    "witness": "Wikisource 紫微斗數全書/卷一 rev 7913704 (WS1), committed only as the v3 Qing excerpt",
+    "note": "sources.json registers only the work-level, unverified-attribution source ziwei-quanshu-tradition; no WS1 edition id exists. sourcePalaceBinding.js pins the iztro Juan2 edition, so a WS1-based claim cannot bind without a registry entry and a binding change."
+   },
+   "schoolProfileScope": {
+    "schoolId": null,
+    "sourceProfile": "P-QING-QUANSHU (#112 profile label; not a runtime profile)",
+    "note": "Not the quanshu-iztro-2f00e2ab profile of the existing claims."
+   },
+   "locator": {
+    "file": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt",
+    "line": 36,
+    "witness": "WS1",
+    "wikisourceRevision": 7913704,
+    "wikisourceLine": 448,
+    "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+    "lineChars": 198,
+    "lineSha256NoLf": "103386f7727d19086f37f510dbf250fe7ef15580b67394264cef02f8e4c1369f",
+    "lfLineSha256": "6a077d01df1dbe44e2c1c7d5ce325c0b48ce438b0e230e6259df50fd92560bda",
+    "fileSha256": "82af8a3840e2b0dab93b8faff58ac9ce40afe64691bfdcf6887ca624dd1fe7f3"
+   },
+   "excerptIndexCrosscheck": "EXCERPT_INDEX.json rows citing WS1:448 record citedLinesSha256 103386f7727d19086f37f510dbf250fe7ef15580b67394264cef02f8e4c1369f, equal to lineSha256NoLf here (classification EXACT for those alias rows).",
+   "statementDescription": "In the 卷一 question-and-answer commentary attributed to 玉蟾先生, Kình Dương and Đà La are jointly described as \"dreading\" (怕臨) three palaces: Huynh Đệ, Điền Trạch and Phụ Mẫu. Only the Phụ Mẫu list item is in R1 scope. The same line continues with unrelated Mệnh/limit clauses that are out of scope.",
+   "positiveCondition": {
+    "op": "or",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "phu_mau",
+      "star": "Kình Dương"
+     },
+     {
+      "op": "star_present",
+      "target": "phu_mau",
+      "star": "Đà La"
+     }
+    ]
+   },
+   "positiveConditionNote": "Direct-host predicate; OR because the two stars never share a palace on valid charts (both=0 on the cohort, so AND is unreachable). Whether the source subject 二星 licenses a per-star reading is a reviewer question. An OR of star_present leaves over Kình Dương/Đà La already occurs in the approved interp-quanshu-tai-bach-tu-vi-four-adverse-host condition tree, so the shape is executable today; only the source/edition binding is missing.",
+   "exclusions": [
+    "Huynh Đệ and Điền Trạch list items (other workers/palaces; already covered palaces)",
+    "the remaining clauses of WS1 L448 (Mệnh triad, Sun/Moon, limits, illness wording)",
+    "any statement about real parents, parental health, death or separation",
+    "Juan2 Phụ Mẫu preamble rule (Thái Dương/Thái Âm brightness, day/night birth) — not evaluated",
+    "WS1 L440 Kình exceptions — 北方生人 (birth region; not chart-derivable) and 四墓 birth years — and WS1 L444 Đà 辰戌丑未 birth years: not evaluated (no birth-region or year-branch operator)",
+    "WS1 L440 卯酉 placement clause (Kình at Mão/Dậu: severe 刑克) — omitted; expressible with the existing palace `branch` op, but its content is harm-deterministic",
+    "WS1 L440 六甲六庚 stem clause — omitted; claim-level yearStem holds a single stem and is not an exclusion, so it needs a new operator",
+    "not_an_integrated_palace_judgment",
+    "not_a_whole_chart_judgment",
+    "no_public_release",
+    "no_empirical_or_life_event_claim",
+    "engine_brightness_not_source_brightness",
+    "than_overlay_excluded"
+   ],
+   "negativeAndBoundaryProperties": [
+    "Negative: neither Kình Dương nor Đà La in the Phụ Mẫu palace (962/1152 on the cohort).",
+    "Negative: Kình Dương or Đà La only in Huynh Đệ, Điền Trạch or Tật Ách (wrong host).",
+    "Negative: Lộc Tồn (not Kình/Đà) in Phụ Mẫu (98 charts).",
+    "Structural confound: every Kình positive (90/90) is a Lộc Tồn-in-Mệnh chart, which also places Đà in Huynh Đệ (90/90), since Kình/Đà flank Lộc Tồn. Kình positives are therefore not independent of the Lộc Tồn placement, and fixtures cannot separate them. Đà-at-Phụ-Mẫu never has Lộc Tồn in Mệnh (0/100).",
+    "Boundary (WS1 L440 卯酉 clause): Kình in Phụ Mẫu at Mão/Dậu on 24/90 positives; Đà never sits there (0/100).",
+    "Boundary (WS1 L440 六甲六庚 clause): Kình positives in Giáp/Canh years 24/90. These coincide structurally with the Mão/Dậu cell, because Giáp puts Lộc Tồn in Dần and Canh puts it in Thân.",
+    "Boundary: positive host in a 四墓 birth year (Kình 28/90, Đà 34/100) — the WS1 L440/L444 exceptions would plausibly turn these into non-dread cases if \"生人\" is read as birth-year branch; unresolved.",
+    "Boundary: positive host with a major star cohost (164/190) or without (26/190); with any of the six adverse stars besides the target."
+   ],
+   "concreteCases": [
+    {
+     "label": "AI_DESIGNED_NOT_C9",
+     "role": "positive_kinh_non_tomb_year",
+     "input": {
+      "day": 15,
+      "month": 2,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "note": "Kình Dương in Phụ Mẫu (Mão) with Thiên Đồng; year branch Tý."
+    },
+    {
+     "label": "AI_DESIGNED_NOT_C9",
+     "role": "positive_kinh_with_tu_vi",
+     "input": {
+      "day": 15,
+      "month": 8,
+      "year": 1986,
+      "hour": 6,
+      "gender": -1
+     },
+     "note": "Kình Dương in Phụ Mẫu (Ngọ) with Tử Vi."
+    },
+    {
+     "label": "AI_DESIGNED_NOT_C9",
+     "role": "boundary_da_tomb_year",
+     "input": {
+      "day": 15,
+      "month": 4,
+      "year": 1985,
+      "hour": 6,
+      "gender": -1
+     },
+     "note": "Đà La in Phụ Mẫu (Dần) with Liêm Trinh; year branch Sửu (四墓)."
+    },
+    {
+     "label": "AI_DESIGNED_NOT_C9",
+     "role": "negative_kinh_in_huynh_de_only",
+     "input": {
+      "day": 15,
+      "month": 4,
+      "year": 1984,
+      "hour": 0,
+      "gender": -1
+     },
+     "note": "Kình Dương outside Phụ Mẫu."
+    },
+    {
+     "label": "AI_DESIGNED_NOT_C9",
+     "role": "negative_loc_ton_in_phu_mau",
+     "input": {
+      "day": 15,
+      "month": 4,
+      "year": 1984,
+      "hour": 6,
+      "gender": -1
+     },
+     "note": "Lộc Tồn in Phụ Mẫu; neither target star."
+    }
+   ],
+   "measure": {
+    "palace": "phu_mau",
+    "anyOfStarIds": [
+     "kinh_duong",
+     "da_la"
+    ],
+    "preambleProperty": "sun_or_moon_H_anywhere"
+   },
+   "counterexamples": [
+    {
+     "locator": {
+      "file": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt",
+      "line": 32,
+      "witness": "WS1",
+      "wikisourceRevision": 7913704,
+      "wikisourceLine": 440,
+      "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+      "lineChars": 147,
+      "lineSha256NoLf": "29e07637b93e24ccfb6970640a825c701b55224fcc3c50fd9492cfaeed96c90d",
+      "lfLineSha256": "7d81728d455c4e23148f0b98a01c3c7c546cb9ed060bd12dddec7b6378f78ec4",
+      "fileSha256": "82af8a3840e2b0dab93b8faff58ac9ce40afe64691bfdcf6887ca624dd1fe7f3"
+     },
+     "description": "Same 卷一 Q&A, Kình Dương entry. It has two exceptions: 北方生人 (birth region, not chart-derivable) and 四墓 birth years. It gives positive traits when 入廟. It has a 卯酉 placement clause (severe harm; expressible with the palace branch op) and a 六甲六庚 stem clause (needs a new exclusion operator). Qualifies and intensifies an unconditional \"dread\" reading."
+    },
+    {
+     "locator": {
+      "file": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt",
+      "line": 34,
+      "witness": "WS1",
+      "wikisourceRevision": 7913704,
+      "wikisourceLine": 444,
+      "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+      "lineChars": 130,
+      "lineSha256NoLf": "7ff9a535c370243ee2b26978a85e825016e67177160e47ccea796b4ca174fc25",
+      "lfLineSha256": "d388b240f1b600a045804ff12b6ef4e0c85008472ff7576a8f753e818da1109c",
+      "fileSha256": "82af8a3840e2b0dab93b8faff58ac9ce40afe64691bfdcf6887ca624dd1fe7f3"
+     },
+     "description": "Same 卷一 Q&A, Đà La entry: 辰戌丑未 birth exception and 在廟 wealth/office reading. Qualifies an unconditional \"dread\" reading."
+    },
+    {
+     "locator": {
+      "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "line": 818,
+      "lineChars": 157,
+      "lineSha256NoLf": "527ade043dd46e7895658280aa27e4b602824737051f7ae2a17f703237fa8794",
+      "lfLineSha256": "dbba9031c1dc6cbf1799e93b76b84063663561cbe2ac4b5aa24c21fb7d616c33",
+      "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+     },
+     "description": "Juan2 Phụ Mẫu preamble makes Thái Dương/Thái Âm brightness and day/night birth the primary parents rule; an annotation must state it is unevaluated."
+    },
+    {
+     "locator": {
+      "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "line": 841,
+      "lineChars": 20,
+      "lineSha256NoLf": "d23875dd2577edcd195c40b50be4f47087a3856b4a146f8fea76f3edde3fb396",
+      "lfLineSha256": "b7fc22e474f1f25b39bafc5bc05ca5a96c8f81b11c62905cce03862f23838da9",
+      "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+     },
+     "description": "Juan2 Phụ Mẫu Kình entry: deterministic family wording, softened when many auspicious stars join (excluded content; cited only as a modifier)."
+    },
+    {
+     "locator": {
+      "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "line": 842,
+      "lineChars": 36,
+      "lineSha256NoLf": "0e37a6447f6555e9661c64f282446934f65b1c89d2be343948217ef1183651bf",
+      "lfLineSha256": "c1e7dbc36acc07681936ceb939299e3fab27bca92d61ebe96d4a1cca31ba2be8",
+      "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+     },
+     "description": "Juan2 Phụ Mẫu Đà entry: deterministic family wording with auspicious-star alternatives (excluded content; cited only as a modifier)."
+    }
+   ],
+   "draftWordingVi": {
+    "status": "AI_DRAFT_NOT_REVIEWED",
+    "text": "Trong phần hỏi đáp ở 卷一 của bản Wikisource 紫微斗數全書 (lời gán cho 玉蟾先生), cung Phụ Mẫu nằm trong danh sách chung ba cung (cùng Huynh Đệ và Điền Trạch) mà Kình Dương, Đà La “sợ lâm” (怕臨). Đây là ghi chú lời văn truyền thống về vị trí sao, không phải nhận định riêng về cung Phụ Mẫu hay dự đoán về cha mẹ, sức khỏe hay quan hệ gia đình của người thật; ngoại lệ theo nơi sinh, năm sinh, cung Mão/Dậu, can năm, độ sáng, sao đồng cung và quy tắc Thái Dương/Thái Âm ở mục Phụ Mẫu của 卷二 chưa được đánh giá."
+   },
+   "rightsStatus": "UNKNOWN — Wikisource licence facts are recorded in qing-excerpts/LICENSE_AND_ATTRIBUTION.md without a legal conclusion; any public use REQUIRES_RIGHTS_CLEARANCE.",
+   "approvalStillRequired": [
+    "A wording-policy decision on whether family-adjacent negative valuation may be annotated at all, with the harm-paraphrase prohibition in wordingRules.",
+    "Owner/Lead policy decision allowing a Qing-witness source-palace claim (today sourcePalaceBinding.js pins the iztro Juan2 edition) and a sources.json edition entry for WS1 rev 7913704 or for a committed, pinned iztro Juan1 transcription (not committed today).",
+    "A second committed witness of the same line (e.g. pinned iztro ancientBook-1) to check transcription and traditional/simplified variance; none is committed.",
+    "A frozen proposal packet in the foundational-packet format: span/context files, full 卷一 Kình/Đà Q&A context (WS1 L440, L444, L448), condition-tree and wording digests, manifest.",
+    "Independently authored real-chart fixtures (both genders, all reachable host branches, Kình and Đà, 四墓/non-四墓 years, standalone/cohost, wrong-host and Lộc Tồn negatives).",
+    "Two actual independent source reviews returning MATCH / INTERPRETATION_SUPPORTED_WITH_LIMITS on: the 怕臨 translation; per-star OR reading of 二星; whether splitting one of three listed palaces is faithful; whether the WS1 L440/L444 year exceptions must become conditions; family-adjacent framing.",
+    "Interpretation decision record, binding SUBJECTS entry and before/after applicability run by the Lead/engineering (not this worker); the 14 existing membership sets must be unchanged.",
+    "Rights review for anything beyond internal research use."
+   ],
+   "reachability": {
+    "positive": 190,
+    "negative": 962,
+    "unresolvedOnCohort": 0,
+    "gainVsCurrent": 74,
+    "adverse6InHost": 52,
+    "tombYearPositives": 62,
+    "preambleSensitive": 80,
+    "reachableHostBranches": 12,
+    "genders": 2,
+    "majorCohostDistribution": {
+     "cu_mon+thai_duong": 4,
+     "cu_mon+thien_co": 2,
+     "cu_mon+thien_dong": 8,
+     "cu_mon": 8,
+     "liem_trinh+pha_quan": 2,
+     "liem_trinh+tham_lang": 2,
+     "liem_trinh+that_sat": 2,
+     "liem_trinh": 4,
+     "none": 26,
+     "pha_quan+tu_vi": 4,
+     "pha_quan+vu_khuc": 8,
+     "pha_quan": 12,
+     "thai_am+thai_duong": 6,
+     "thai_am": 6,
+     "thai_duong": 12,
+     "tham_lang+vu_khuc": 4,
+     "tham_lang": 8,
+     "that_sat+tu_vi": 2,
+     "that_sat": 10,
+     "thien_co+thien_luong": 4,
+     "thien_co": 2,
+     "thien_dong+thien_luong": 2,
+     "thien_dong": 10,
+     "thien_luong": 4,
+     "thien_phu+tu_vi": 2,
+     "thien_phu+vu_khuc": 4,
+     "thien_phu": 10,
+     "thien_tuong+tu_vi": 6,
+     "thien_tuong+vu_khuc": 4,
+     "thien_tuong": 10,
+     "tu_vi": 2
+    }
+   }
+  },
+  {
+   "candidateId": "R1-PM-J1",
+   "palace": "phu_mau",
+   "recommendation": "DO_NOT_PROPOSE",
+   "states": [
+    "INSUFFICIENT_EVIDENCE",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "outcome": "NO_NEW_EVIDENCE",
+   "contentFlags": [
+    "FAMILY_DETERMINISTIC"
+   ],
+   "source": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "editionId": "iztro-juan2-2f00e2ab0c80",
+    "editionRegistered": true,
+    "note": "Same registered source/edition/pin as the 14 existing source-bound claims; secondary modern transcription, original edition not authenticated."
+   },
+   "schoolProfileScope": {
+    "schoolId": "vn-tam-hop-default",
+    "sourceProfile": "quanshu-iztro-2f00e2ab",
+    "note": "Profile of all existing source-palace claims."
+   },
+   "locator": {
+    "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 819,
+    "lineChars": 44,
+    "lineSha256NoLf": "494150ddc49adc232d4f775b0a62bbd758b9c0ae7728d9ae30abae8a1b088982",
+    "lfLineSha256": "f52882971f8d8134ecad095b1979f9ef7c197e9ba2639ffe95a43e0b7d5fd533",
+    "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+   },
+   "statementDescription": "Tử Vi entry of the Juan2 父母宮 section opens with 無克 (no harm to parents), then cohost branches and an adverse addition that reverses it.",
+   "positiveCondition": {
+    "op": "star_present",
+    "target": "phu_mau",
+    "star": "Tử Vi"
+   },
+   "exclusions": [
+    "the opening is a negated parental-harm (刑克) prediction; the contract forbids deterministic family predictions",
+    "governing preamble L818 not representable",
+    "not_an_integrated_palace_judgment",
+    "not_a_whole_chart_judgment",
+    "no_public_release",
+    "no_empirical_or_life_event_claim",
+    "engine_brightness_not_source_brightness",
+    "than_overlay_excluded"
+   ],
+   "negativeAndBoundaryProperties": [
+    "Negative: Tử Vi outside Phụ Mẫu.",
+    "Boundary: cohost Phá Quân branch reverses the opening; any of the six adverse stars reverses it (36/122 positives).",
+    "Boundary: Thái Dương or Thái Âm at engine brightness H anywhere in the chart (38/122) — preamble rule would govern first.",
+    "Boundary: day/night birth at Mão/Dậu hours is convention-dependent (576/1152 cohort charts use hour 6 or 18)."
+   ],
+   "concreteCases": [],
+   "measure": {
+    "palace": "phu_mau",
+    "anyOfStarIds": [
+     "tu_vi"
+    ],
+    "preambleProperty": "sun_or_moon_H_anywhere"
+   },
+   "counterexamples": [
+    {
+     "locator": {
+      "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "line": 818,
+      "lineChars": 157,
+      "lineSha256NoLf": "527ade043dd46e7895658280aa27e4b602824737051f7ae2a17f703237fa8794",
+      "lfLineSha256": "dbba9031c1dc6cbf1799e93b76b84063663561cbe2ac4b5aa24c21fb7d616c33",
+      "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+     },
+     "description": "Preamble: Sun = father, Moon = mother; their 陷 brightness and day/night birth decide first; claims repeated empirical success (屢驗)."
+    }
+   ],
+   "approvalStillRequired": [
+    "A policy change permitting attributed parental-harm wording (currently forbidden by CONTRACT.md).",
+    "A representation of the L818 preamble (Sun/Moon brightness — an unresolved brightness operand; day/night convention) or reviewer acceptance that it may stay unevaluated.",
+    "Full packet, fixtures and two independent reviews as for earlier tranches."
+   ],
+   "reachability": {
+    "positive": 122,
+    "negative": 1030,
+    "unresolvedOnCohort": 0,
+    "gainVsCurrent": 72,
+    "adverse6InHost": 36,
+    "tombYearPositives": 36,
+    "preambleSensitive": 38,
+    "reachableHostBranches": 12,
+    "genders": 2,
+    "majorCohostDistribution": {
+     "none": 20,
+     "pha_quan": 14,
+     "tham_lang": 22,
+     "that_sat": 24,
+     "thien_phu": 16,
+     "thien_tuong": 26
+    }
+   }
+  },
+  {
+   "candidateId": "R1-PM-J2",
+   "palace": "phu_mau",
+   "recommendation": "DO_NOT_PROPOSE",
+   "states": [
+    "INSUFFICIENT_EVIDENCE",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "outcome": "NO_NEW_EVIDENCE",
+   "contentFlags": [
+    "FAMILY_DETERMINISTIC"
+   ],
+   "source": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "editionId": "iztro-juan2-2f00e2ab0c80",
+    "editionRegistered": true,
+    "note": "Same registered source/edition/pin as the 14 existing source-bound claims; secondary modern transcription, original edition not authenticated."
+   },
+   "schoolProfileScope": {
+    "schoolId": "vn-tam-hop-default",
+    "sourceProfile": "quanshu-iztro-2f00e2ab",
+    "note": "Profile of all existing source-palace claims."
+   },
+   "locator": {
+    "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 827,
+    "lineChars": 36,
+    "lineSha256NoLf": "b0ac23c0824ec5b53c4bf073050287eafb1c25a2da3f416b3a1ace50d1c63abe",
+    "lfLineSha256": "05b9c47a069be67b3579fadc2795abae7788d66ef2f038690428e68ac6f97b80",
+    "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+   },
+   "statementDescription": "Thiên Phủ entry of the Juan2 父母宮 section opens with 父母雙全 (both parents complete/living), then cohost and adverse branches.",
+   "positiveCondition": {
+    "op": "star_present",
+    "target": "phu_mau",
+    "star": "Thiên Phủ"
+   },
+   "exclusions": [
+    "the opening asserts parental survival — a deterministic family prediction",
+    "governing preamble L818 not representable",
+    "not_an_integrated_palace_judgment",
+    "not_a_whole_chart_judgment",
+    "no_public_release",
+    "no_empirical_or_life_event_claim",
+    "engine_brightness_not_source_brightness",
+    "than_overlay_excluded"
+   ],
+   "negativeAndBoundaryProperties": [
+    "Negative: Thiên Phủ outside Phụ Mẫu.",
+    "Boundary: six-adverse branch reverses (34/96 positives).",
+    "Coverage property: adds 0 charts over the current 647."
+   ],
+   "concreteCases": [],
+   "measure": {
+    "palace": "phu_mau",
+    "anyOfStarIds": [
+     "thien_phu"
+    ],
+    "preambleProperty": "sun_or_moon_H_anywhere"
+   },
+   "counterexamples": [
+    {
+     "locator": {
+      "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "line": 818,
+      "lineChars": 157,
+      "lineSha256NoLf": "527ade043dd46e7895658280aa27e4b602824737051f7ae2a17f703237fa8794",
+      "lfLineSha256": "dbba9031c1dc6cbf1799e93b76b84063663561cbe2ac4b5aa24c21fb7d616c33",
+      "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+     },
+     "description": "Preamble governs before the star entry."
+    }
+   ],
+   "approvalStillRequired": [
+    "Same as R1-PM-J1; additionally the survival assertion cannot be framed without a policy change."
+   ],
+   "reachability": {
+    "positive": 96,
+    "negative": 1056,
+    "unresolvedOnCohort": 0,
+    "gainVsCurrent": 0,
+    "adverse6InHost": 34,
+    "tombYearPositives": 34,
+    "preambleSensitive": 34,
+    "reachableHostBranches": 12,
+    "genders": 2,
+    "majorCohostDistribution": {
+     "liem_trinh": 10,
+     "none": 48,
+     "tu_vi": 16,
+     "vu_khuc": 22
+    }
+   }
+  },
+  {
+   "candidateId": "R1-PM-M",
+   "palace": "phu_mau",
+   "recommendation": "DO_NOT_PROPOSE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "outcome": "NO_NEW_EVIDENCE",
+   "contentFlags": [
+    "NOT_CHART_CONDITIONAL",
+    "FAMILY_DETERMINISTIC_REMAINDER"
+   ],
+   "source": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "editionId": "iztro-juan2-2f00e2ab0c80",
+    "editionRegistered": true,
+    "note": "Same registered source/edition/pin as the 14 existing source-bound claims; secondary modern transcription, original edition not authenticated."
+   },
+   "schoolProfileScope": {
+    "schoolId": "vn-tam-hop-default",
+    "sourceProfile": "quanshu-iztro-2f00e2ab",
+    "note": "Profile of all existing source-palace claims."
+   },
+   "locator": {
+    "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 818,
+    "lineChars": 157,
+    "lineSha256NoLf": "527ade043dd46e7895658280aa27e4b602824737051f7ae2a17f703237fa8794",
+    "lfLineSha256": "dbba9031c1dc6cbf1799e93b76b84063663561cbe2ac4b5aa24c21fb7d616c33",
+    "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+   },
+   "statementDescription": "Method convention at the start of the 父母宮 preamble: Thái Dương signifies the father and Thái Âm the mother. The rest of the line gives parental-loss rules and an empirical-success claim.",
+   "positiveCondition": null,
+   "exclusions": [
+    "not of the same kind as the opening annotations: it selects no chart (would match 1152/1152 and only inflate coverage)",
+    "parental-loss remainder",
+    "not_an_integrated_palace_judgment",
+    "not_a_whole_chart_judgment",
+    "no_public_release",
+    "no_empirical_or_life_event_claim",
+    "engine_brightness_not_source_brightness",
+    "than_overlay_excluded"
+   ],
+   "negativeAndBoundaryProperties": [
+    "No negative case exists for an unconditional convention; that alone disqualifies it as a testable annotation."
+   ],
+   "concreteCases": [],
+   "measure": null,
+   "counterexamples": [],
+   "approvalStillRequired": [
+    "None proposed; recorded so that it is not later used to force Phụ Mẫu coverage."
+   ]
+  },
+  {
+   "candidateId": "R1-TT-J1",
+   "palace": "tu_tuc",
+   "recommendation": "DO_NOT_PROPOSE",
+   "states": [
+    "INSUFFICIENT_EVIDENCE",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "outcome": "NO_NEW_EVIDENCE",
+   "contentFlags": [
+    "FERTILITY_DETERMINISTIC"
+   ],
+   "source": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "editionId": "iztro-juan2-2f00e2ab0c80",
+    "editionRegistered": true,
+    "note": "Same registered source/edition/pin as the 14 existing source-bound claims; secondary modern transcription, original edition not authenticated."
+   },
+   "schoolProfileScope": {
+    "schoolId": "vn-tam-hop-default",
+    "sourceProfile": "quanshu-iztro-2f00e2ab",
+    "note": "Profile of all existing source-palace claims."
+   },
+   "locator": {
+    "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 613,
+    "lineChars": 35,
+    "lineSha256NoLf": "932603ddfb99780873eabd713541212a863030fbdac12bd8492c921c435338b7",
+    "lfLineSha256": "0f3bb3c34192bdd74f39c43cce3d9f1406b7a1dfac9b68b34e6519f9a1ecf002",
+    "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+   },
+   "contextLocators": [
+    {
+     "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "line": 601,
+     "lineChars": 42,
+     "lineSha256NoLf": "aecbd5a3f6c23bd143ee9871a49cac49832d925fee4ee1a7f0ca8a234d820407",
+     "lfLineSha256": "f1dc36c9e1f9427d6b05240e97dcb025a4e630a6c44a2af274792eaca72ec30e",
+     "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+     "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "line": 602,
+     "lineChars": 65,
+     "lineSha256NoLf": "cc812282d1e81b6e5e2efb79d6a175f37952bcbf78f8af9ddd89fa0be814b020",
+     "lfLineSha256": "3aec212bf043ae540306db181508669589f37587e01e8154fccdd4749534e475",
+     "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+     "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "line": 603,
+     "lineChars": 48,
+     "lineSha256NoLf": "6378f80cc125817a6f34fc0e7cd2d6d077ae025998389d562df19ce435cbdcb0",
+     "lfLineSha256": "afdc22f633fd00c815b4f826a730518f8cbf3914df1e36a48637488938f66c77",
+     "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+     "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "line": 604,
+     "lineChars": 46,
+     "lineSha256NoLf": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+     "lfLineSha256": "466cb24c9659722c375d6712425ca6ceff731896940eac0caed7544b49b784a1",
+     "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    }
+   ],
+   "statementDescription": "Thiên Phủ entry of the Juan2 子女宮 section; the only major-star opening without a brightness qualifier and before cohost branches. It opens with a number of children. Every Tử Tức entry (L605–L631) is a child count, child sex or child-quality statement.",
+   "positiveCondition": {
+    "op": "star_present",
+    "target": "tu_tuc",
+    "star": "Thiên Phủ"
+   },
+   "exclusions": [
+    "numeric child count — fertility-deterministic; the family-packet reviewers already separated narrative openings from numeric counts",
+    "preamble L601–L604 (opposite palace when empty, 南斗/北斗 triad decides sex, Sun/Moon yin/yang, 絕祀) not representable",
+    "not_an_integrated_palace_judgment",
+    "not_a_whole_chart_judgment",
+    "no_public_release",
+    "no_empirical_or_life_event_claim",
+    "engine_brightness_not_source_brightness",
+    "than_overlay_excluded"
+   ],
+   "negativeAndBoundaryProperties": [
+    "Negative: Thiên Phủ outside Tử Tức.",
+    "Boundary: Tử Tức has no major star on 186/1152 charts; the preamble then reads the opposite palace, which a direct-host predicate cannot express faithfully.",
+    "Boundary: six-adverse branch reduces the count (39/102 positives)."
+   ],
+   "concreteCases": [],
+   "measure": {
+    "palace": "tu_tuc",
+    "anyOfStarIds": [
+     "thien_phu"
+    ],
+    "preambleProperty": "applies_to_every_positive"
+   },
+   "counterexamples": [
+    {
+     "locator": {
+      "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "line": 605,
+      "lineChars": 50,
+      "lineSha256NoLf": "8ae0fcc47adf3ae25b2d7e2f4d05194d17a557e97764fd8cccdfde0dfc5b7ff1",
+      "lfLineSha256": "867073319fedf7d8b5b27089ba32bb20fe39297e73c7f598fb375d4c5330cabd",
+      "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+     },
+     "description": "Tử Vi entry: brightness-qualified child counts; shows the section-wide count pattern."
+    },
+    {
+     "locator": {
+      "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "line": 612,
+      "lineChars": 43,
+      "lineSha256NoLf": "ca39ee3592314f2fa8dbfb3d1123b91ca07969b80c3ea1fa014f65b484733a51",
+      "lfLineSha256": "8f6d2add8f59a6cc4457863b79af12b4cbd1d9a6770ee200427cf56366474f37",
+      "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+     },
+     "description": "Liêm Trinh entry: one-child count; cohost-dependent counts."
+    }
+   ],
+   "approvalStillRequired": [
+    "A policy change permitting attributed fertility/child-count wording (currently forbidden).",
+    "A non-numeric literal statement for Tử Tức in a registered edition — none exists in committed text.",
+    "Representation of the L601–L604 preamble."
+   ],
+   "reachability": {
+    "positive": 102,
+    "negative": 1050,
+    "unresolvedOnCohort": 0,
+    "gainVsCurrent": 76,
+    "adverse6InHost": 39,
+    "tombYearPositives": 30,
+    "preambleSensitive": 102,
+    "reachableHostBranches": 12,
+    "genders": 2,
+    "majorCohostDistribution": {
+     "liem_trinh": 16,
+     "none": 44,
+     "tu_vi": 16,
+     "vu_khuc": 26
+    }
+   }
+  },
+  {
+   "candidateId": "R1-TA-J1",
+   "palace": "tat_ach",
+   "recommendation": "DO_NOT_PROPOSE",
+   "states": [
+    "INSUFFICIENT_EVIDENCE",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "outcome": "NO_NEW_EVIDENCE",
+   "contentFlags": [
+    "HEALTH_DETERMINISTIC"
+   ],
+   "source": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "editionId": "iztro-juan2-2f00e2ab0c80",
+    "editionRegistered": true,
+    "note": "Same registered source/edition/pin as the 14 existing source-bound claims; secondary modern transcription, original edition not authenticated."
+   },
+   "schoolProfileScope": {
+    "schoolId": "vn-tam-hop-default",
+    "sourceProfile": "quanshu-iztro-2f00e2ab",
+    "note": "Profile of all existing source-palace claims."
+   },
+   "locator": {
+    "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 665,
+    "lineChars": 45,
+    "lineSha256NoLf": "b201b622d83036b55e1b75292c9e834b04633409733e4b5959a51591859ec1ec",
+    "lfLineSha256": "97165e1a78526f9c60bcc6dfaeeb9bb6f2f2ade403d2e8ea6aca97d3d90d98b7",
+    "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+   },
+   "contextLocators": [
+    {
+     "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "line": 664,
+     "lineChars": 40,
+     "lineSha256NoLf": "68f8092ca016f30a51db79b4f1c7b2658b8aa73fcbbe8eaff4bb110d572d2b48",
+     "lfLineSha256": "4d046d3f770f01f870fad73008518a4c00c4807028b26cbec7ff2ad76682f1f9",
+     "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    }
+   ],
+   "statementDescription": "Tử Vi entry of the Juan2 疾厄宮 section opens with 災少 (few calamities/illness), then cohost and adverse illness branches.",
+   "positiveCondition": {
+    "op": "star_present",
+    "target": "tat_ach",
+    "star": "Tử Vi"
+   },
+   "exclusions": [
+    "health prediction, even with positive valence",
+    "preamble L664 (first judge Mệnh stars 落陷 with adverse stars, then Tật Ách brightness) not representable",
+    "not_an_integrated_palace_judgment",
+    "not_a_whole_chart_judgment",
+    "no_public_release",
+    "no_empirical_or_life_event_claim",
+    "engine_brightness_not_source_brightness",
+    "than_overlay_excluded"
+   ],
+   "negativeAndBoundaryProperties": [
+    "Negative: Tử Vi outside Tật Ách.",
+    "Boundary: Mệnh has an engine-H major star or an adverse star/Hóa Kỵ (43/90 positives) — the preamble governs first.",
+    "Boundary: six-adverse branch names illnesses (39/90)."
+   ],
+   "concreteCases": [],
+   "measure": {
+    "palace": "tat_ach",
+    "anyOfStarIds": [
+     "tu_vi"
+    ],
+    "preambleProperty": "menh_major_H_or_adverse"
+   },
+   "counterexamples": [
+    {
+     "locator": {
+      "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "line": 664,
+      "lineChars": 40,
+      "lineSha256NoLf": "68f8092ca016f30a51db79b4f1c7b2658b8aa73fcbbe8eaff4bb110d572d2b48",
+      "lfLineSha256": "4d046d3f770f01f870fad73008518a4c00c4807028b26cbec7ff2ad76682f1f9",
+      "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+     },
+     "description": "Preamble: Mệnh first, then Tật Ách brightness."
+    }
+   ],
+   "approvalStillRequired": [
+    "A policy change permitting attributed health wording (currently forbidden).",
+    "Representation of the L664 preamble (Mệnh composite + brightness, an unresolved operand)."
+   ],
+   "reachability": {
+    "positive": 90,
+    "negative": 1062,
+    "unresolvedOnCohort": 0,
+    "gainVsCurrent": 28,
+    "adverse6InHost": 39,
+    "tombYearPositives": 30,
+    "preambleSensitive": 43,
+    "reachableHostBranches": 12,
+    "genders": 2,
+    "majorCohostDistribution": {
+     "none": 8,
+     "pha_quan": 20,
+     "tham_lang": 10,
+     "that_sat": 16,
+     "thien_phu": 20,
+     "thien_tuong": 16
+    }
+   }
+  },
+  {
+   "candidateId": "R1-TA-J2",
+   "palace": "tat_ach",
+   "recommendation": "DO_NOT_PROPOSE",
+   "states": [
+    "INSUFFICIENT_EVIDENCE",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "outcome": "NO_NEW_EVIDENCE",
+   "contentFlags": [
+    "HEALTH_DETERMINISTIC"
+   ],
+   "source": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "editionId": "iztro-juan2-2f00e2ab0c80",
+    "editionRegistered": true,
+    "note": "Same registered source/edition/pin as the 14 existing source-bound claims; secondary modern transcription, original edition not authenticated."
+   },
+   "schoolProfileScope": {
+    "schoolId": "vn-tam-hop-default",
+    "sourceProfile": "quanshu-iztro-2f00e2ab",
+    "note": "Profile of all existing source-palace claims."
+   },
+   "locator": {
+    "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+    "line": 671,
+    "lineChars": 40,
+    "lineSha256NoLf": "8619c9e8ed8456528a87788dace39c3d27b804e9cd6a0ba03496fdd77ed5e223",
+    "lfLineSha256": "852010f15a6594bf6fcaf47882ac644e4ad07b4fcd33c960554150c283edf7a3",
+    "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+   },
+   "contextLocators": [
+    {
+     "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+     "line": 664,
+     "lineChars": 40,
+     "lineSha256NoLf": "68f8092ca016f30a51db79b4f1c7b2658b8aa73fcbbe8eaff4bb110d572d2b48",
+     "lfLineSha256": "4d046d3f770f01f870fad73008518a4c00c4807028b26cbec7ff2ad76682f1f9",
+     "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    }
+   ],
+   "statementDescription": "Thiên Phủ entry of the Juan2 疾厄宮 section opens with 災少 and 臨災有救 (rescue when calamity comes), then disease branches.",
+   "positiveCondition": {
+    "op": "star_present",
+    "target": "tat_ach",
+    "star": "Thiên Phủ"
+   },
+   "exclusions": [
+    "health prediction",
+    "preamble L664 not representable",
+    "not_an_integrated_palace_judgment",
+    "not_a_whole_chart_judgment",
+    "no_public_release",
+    "no_empirical_or_life_event_claim",
+    "engine_brightness_not_source_brightness",
+    "than_overlay_excluded"
+   ],
+   "negativeAndBoundaryProperties": [
+    "Negative: Thiên Phủ outside Tật Ách.",
+    "Boundary: preamble-sensitive Mệnh (65/108); six-adverse branch (46/108)."
+   ],
+   "concreteCases": [],
+   "measure": {
+    "palace": "tat_ach",
+    "anyOfStarIds": [
+     "thien_phu"
+    ],
+    "preambleProperty": "menh_major_H_or_adverse"
+   },
+   "counterexamples": [
+    {
+     "locator": {
+      "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "line": 664,
+      "lineChars": 40,
+      "lineSha256NoLf": "68f8092ca016f30a51db79b4f1c7b2658b8aa73fcbbe8eaff4bb110d572d2b48",
+      "lfLineSha256": "4d046d3f770f01f870fad73008518a4c00c4807028b26cbec7ff2ad76682f1f9",
+      "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+     },
+     "description": "Preamble governs before the star entry."
+    }
+   ],
+   "approvalStillRequired": [
+    "Same as R1-TA-J1."
+   ],
+   "reachability": {
+    "positive": 108,
+    "negative": 1044,
+    "unresolvedOnCohort": 0,
+    "gainVsCurrent": 88,
+    "adverse6InHost": 46,
+    "tombYearPositives": 40,
+    "preambleSensitive": 65,
+    "reachableHostBranches": 12,
+    "genders": 2,
+    "majorCohostDistribution": {
+     "liem_trinh": 16,
+     "none": 52,
+     "tu_vi": 20,
+     "vu_khuc": 20
+    }
+   }
+  },
+  {
+   "candidateId": "R1-TA-Q1",
+   "palace": "tat_ach",
+   "recommendation": "DO_NOT_PROPOSE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "outcome": "NO_NEW_EVIDENCE",
+   "contentFlags": [
+    "HEALTH_DETERMINISTIC"
+   ],
+   "source": {
+    "sourceId": "ziwei-quanshu-tradition",
+    "editionId": null,
+    "editionRegistered": false,
+    "witness": "Wikisource 紫微斗數全書/卷一 rev 7913704 (WS1), committed only as the v3 Qing excerpt",
+    "note": "sources.json registers only the work-level, unverified-attribution source ziwei-quanshu-tradition; no WS1 edition id exists. sourcePalaceBinding.js pins the iztro Juan2 edition, so a WS1-based claim cannot bind without a registry entry and a binding change."
+   },
+   "schoolProfileScope": {
+    "schoolId": null,
+    "sourceProfile": "P-QING-QUANSHU (not runtime)"
+   },
+   "locator": {
+    "file": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt",
+    "line": 34,
+    "witness": "WS1",
+    "wikisourceRevision": 7913704,
+    "wikisourceLine": 444,
+    "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+    "lineChars": 130,
+    "lineSha256NoLf": "7ff9a535c370243ee2b26978a85e825016e67177160e47ccea796b4ca174fc25",
+    "lfLineSha256": "d388b240f1b600a045804ff12b6ef4e0c85008472ff7576a8f753e818da1109c",
+    "fileSha256": "82af8a3840e2b0dab93b8faff58ac9ce40afe64691bfdcf6887ca624dd1fe7f3"
+   },
+   "statementDescription": "Same 卷一 Đà La answer: Đà La residing in Tật Ách brings lingering hidden illness (暗疾). Literal and conditional, but a medical prediction.",
+   "positiveCondition": {
+    "op": "star_present",
+    "target": "tat_ach",
+    "star": "Đà La"
+   },
+   "exclusions": [
+    "medical prediction — excluded by CONTRACT.md; could appear only as attributed history after a policy change",
+    "not_an_integrated_palace_judgment",
+    "not_a_whole_chart_judgment",
+    "no_public_release",
+    "no_empirical_or_life_event_claim",
+    "engine_brightness_not_source_brightness",
+    "than_overlay_excluded"
+   ],
+   "negativeAndBoundaryProperties": [
+    "Negative: Đà La outside Tật Ách.",
+    "Boundary: 辰戌丑未 birth exception in the same answer."
+   ],
+   "concreteCases": [],
+   "measure": {
+    "palace": "tat_ach",
+    "anyOfStarIds": [
+     "da_la"
+    ],
+    "preambleProperty": "menh_major_H_or_adverse"
+   },
+   "counterexamples": [],
+   "approvalStillRequired": [
+    "Policy change for attributed medical wording, plus every WS1 registration/binding step listed for R1-PM-Q1."
+   ],
+   "reachability": {
+    "positive": 100,
+    "negative": 1052,
+    "unresolvedOnCohort": 0,
+    "gainVsCurrent": 50,
+    "adverse6InHost": 34,
+    "tombYearPositives": 34,
+    "preambleSensitive": 51,
+    "reachableHostBranches": 8,
+    "genders": 2,
+    "majorCohostDistribution": {
+     "cu_mon+thien_dong": 6,
+     "cu_mon": 4,
+     "liem_trinh+that_sat": 2,
+     "liem_trinh+thien_phu": 2,
+     "liem_trinh": 2,
+     "none": 24,
+     "pha_quan+tu_vi": 2,
+     "pha_quan": 8,
+     "thai_am+thien_co": 2,
+     "thai_am": 10,
+     "thai_duong": 4,
+     "tham_lang+vu_khuc": 2,
+     "tham_lang": 4,
+     "that_sat+tu_vi": 2,
+     "that_sat": 4,
+     "thien_co": 6,
+     "thien_dong+thien_luong": 4,
+     "thien_luong": 2,
+     "thien_phu+tu_vi": 2,
+     "thien_phu": 6,
+     "thien_tuong": 2
+    }
+   }
+  },
+  {
+   "candidateId": "R1-TA-J3",
+   "palace": "tat_ach",
+   "recommendation": "DO_NOT_PROPOSE",
+   "states": [
+    "INSUFFICIENT_EVIDENCE",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "outcome": "NO_NEW_EVIDENCE",
+   "contentFlags": [
+    "HEALTH_DETERMINISTIC",
+    "MORAL_DETERMINISTIC"
+   ],
+   "source": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "editionId": "iztro-juan3-2f00e2ab0c80",
+    "editionRegistered": false,
+    "note": "Edition id appears only in juan3-palace/tai-ziwei-fubi-candidate/source-identity.json; its STATUS.md says it was not promoted into the runtime source registry."
+   },
+   "schoolProfileScope": {
+    "schoolId": null,
+    "sourceProfile": "quanshu-iztro juan3 (not registered)"
+   },
+   "locator": {
+    "file": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+    "line": 347,
+    "lineChars": 36,
+    "lineSha256NoLf": "1ad6ed5fdf5b1a75cf140f1d84a5ce1bce8ef5fb953785ba9e10ac6472a3d85e",
+    "lfLineSha256": "e06d7354ab7cfe2e83f502a62305fc487919bd520814b682307c8aa2d6cd0ed5",
+    "fileSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+   },
+   "contextLocators": [
+    {
+     "file": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+     "line": 437,
+     "lineChars": 16,
+     "lineSha256NoLf": "da75a1410e05efc29e91e8f8fd07f6fc5f3c4fc33ea977c198904f3fac0c4082",
+     "lfLineSha256": "b769f3a771a7ccea4ba41e1235800503bdbb0d0e108bafee3c328d975d100e89",
+     "fileSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+    }
+   ],
+   "statementDescription": "Juan3 formula lines naming Tật Ách: Sun/Moon in Tật Ách with 空亡 → bodily/eye affliction (L347); Cự Môn with Kình/Đà in Thân/Mệnh/Tật Ách → frailty plus moral condemnation (L437).",
+   "positiveCondition": null,
+   "exclusions": [
+    "medical and moral deterministic content",
+    "edition not registered",
+    "composite multi-star conditions (空亡 has no direct engine operand here)",
+    "not_an_integrated_palace_judgment",
+    "not_a_whole_chart_judgment",
+    "no_public_release",
+    "no_empirical_or_life_event_claim",
+    "engine_brightness_not_source_brightness",
+    "than_overlay_excluded"
+   ],
+   "negativeAndBoundaryProperties": [
+    "Not measured; excluded on content before reachability."
+   ],
+   "concreteCases": [],
+   "measure": null,
+   "counterexamples": [],
+   "approvalStillRequired": [
+    "Not proposable under the current contract."
+   ]
+  }
+ ]
+}
