@@ -60,7 +60,7 @@ it.each([
   vi.stubGlobal('fetch', vi.fn(async () => response));
   const user = userEvent.setup(); show();
   await user.click(kind === 'star' ? star() : palace());
-  expect(await screen.findByRole('alert')).toHaveTextContent('Không tải được thông tin. Vui lòng thử lại.');
+  expect(await screen.findByRole('alert')).toHaveTextContent('Unable to load this information. Please try again.');
   expect(document.body.textContent).not.toContain('Private');
   expect(screen.getByRole('button', { name: 'Thiên Cơ' })).toBeInTheDocument();
 });
@@ -239,4 +239,29 @@ it('accepts normalized Vietnamese context without changing original text', async
   vi.stubGlobal('fetch', vi.fn(async () => success(meaning(original))));
   const user = userEvent.setup(); show(info); await user.click(star());
   expect(await screen.findByText(original)).toBeVisible();
+});
+
+
+it.each(['star', 'palace'])('shows deliberate withholding for %s without retry or raw server text', async kind => {
+  vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 403, json: async () => ({ code: 'INTERPRETATION_WITHHELD', error: 'PRIVATE-CLAIM-DO-NOT-SHOW' }) })));
+  const user = userEvent.setup(); show();
+  const origin = kind === 'star' ? star() : palace();
+  await user.click(origin);
+  expect(await screen.findByRole('heading', { name: 'Interpretation not available' })).toBeVisible();
+  expect(screen.getByText(/You can still explore the chart/)).toBeVisible();
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Thử lại' })).not.toBeInTheDocument();
+  expect(document.body.textContent).not.toContain('PRIVATE-CLAIM');
+  await user.click(screen.getByRole('button', { name: 'Đóng thông tin' }));
+  expect(origin).toHaveFocus();
+});
+
+it('shows a bounded quota hint and permits an explicit retry without exposing raw errors', async () => {
+  const fetch = vi.fn().mockResolvedValueOnce({ ok: false, status: 429, headers: { get: () => '12' }, json: async () => ({ error: 'PRIVATE' }) }).mockResolvedValueOnce(success(meaning('Retained reference contract')));
+  vi.stubGlobal('fetch', fetch);
+  const user = userEvent.setup(); show(); await user.click(star());
+  expect(await screen.findByRole('alert')).toHaveTextContent('Please wait 12 seconds');
+  await user.click(screen.getByRole('button', { name: 'Thử lại' }));
+  expect(await screen.findByText('Retained reference contract')).toBeVisible();
+  expect(fetch).toHaveBeenCalledTimes(2);
 });

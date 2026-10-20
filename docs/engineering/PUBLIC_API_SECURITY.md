@@ -31,7 +31,7 @@ Existing safe loggers emit fixed route/operation labels, never bodies, questions
 
 ## Rate limits and deployment
 
-- Non-numerology `/api` requests share **120 requests / 60 seconds / socket address**, before body parsing and expensive handlers. Configure positive integer `API_RATE_LIMIT` and `API_RATE_WINDOW_MS`; invalid values fall back to safe existing defaults.
+- Non-numerology `/api` requests share **120 requests / 60 seconds / socket address**, before body parsing and expensive handlers. Configure positive integer `API_RATE_LIMIT` and `API_RATE_WINDOW_MS`; the follow-up [configuration contract](PUBLIC_API_COMPATIBILITY.md) rejects malformed explicit settings at startup (unset settings retain defaults).
 - Numerology retains `NUMEROLOGY_*` configuration and its existing dedicated budget. It is not charged twice.
 - Reuse the existing bounded fixed-window limiter: maximum 4,096 live keys, expired-key cleanup, no active-budget eviction, fail-closed admission at capacity, monotonic clock handling. Synchronous counter updates are atomic only within one Node process.
 - Non-numerology identity uses the socket address **only**. `X-Forwarded-For`, Express proxy configuration and numerology proxy tokens cannot create alternative public API identities. A reverse proxy therefore shares its socket budget across clients; this is intentionally conservative.

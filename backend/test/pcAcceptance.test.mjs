@@ -131,7 +131,8 @@ test('PC-001 scope: LF-enforcing research packets keep LF bytes on a CRLF checko
 });
 
 // ---------------------------------------------------------------------------------------------
-// PC-008 — meaning lookups over real HTTP with an isolated temporary SQLite file.
+// PC-008 — retained private lookup contracts and the production withholding boundary.
+// The legacy handlers are tested in isolation, never enabled on the public application.
 // ---------------------------------------------------------------------------------------------
 
 const userDbFiles = ['tuvi.sqlite', 'tuvi.sqlite-wal'].map((name) => path.join(repoRoot, 'backend/data', name));
@@ -143,12 +144,9 @@ process.env.SQLITE_PATH = testDbPath;
 const sqlite = await import('../src/db/sqlite.js');
 const repo = await import('../src/db/repositories.js');
 const { createApp } = await import('../src/app.js');
-// Since PR #120 the public app answers /api/meanings with 403 (no public grant). PC-008 is about the lookup
-// routes' parameter handling, so it runs them in an isolated harness, as meaningRouteCompat does.
 const { default: express } = await import('express');
 const { default: meaningRoutes } = await import('../src/routes/meaningRoutes.js');
 const { apiErrorHandler } = await import('../src/http/apiErrors.js');
-function createMeaningHarness() { const app = express(); app.use('/api/meanings', meaningRoutes); app.use(apiErrorHandler); return app; }
 sqlite.initDatabase();
 repo.upsertStar({ name: 'Tử Vi', basic_meaning: 'Sao chủ.', palace_meanings: { Mệnh: 'Tại Mệnh.', 'Phụ Mẫu': 'Tại Phụ Mẫu.' } });
 repo.upsertStar({ name: 'Sao A', basic_meaning: 'Decoded A star.', palace_meanings: {} });
@@ -160,15 +158,20 @@ repo.upsertPalace({ palace_name: 'A', short_name: 'A', core_meaning: 'Decoded A 
 repo.upsertPalace({ palace_name: '%41', short_name: '%41', core_meaning: 'Literal percent-41 palace.' });
 const horoscopesBefore = repo.countHoroscopes();
 
-const server = await new Promise((resolve) => { const s = createMeaningHarness().listen(0, '127.0.0.1', () => resolve(s)); });
+const legacyApp = express();
+legacyApp.use((req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
+legacyApp.use('/api/meanings', meaningRoutes);
+legacyApp.use(apiErrorHandler);
+const listen = (app) => new Promise((resolve) => { const s = app.listen(0, '127.0.0.1', () => resolve(s)); });
+const server = await listen(legacyApp);
+const publicServer = await listen(createApp());
 const base = `http://127.0.0.1:${server.address().port}`;
-const publicServer = await new Promise((resolve) => { const s = createApp().listen(0, '127.0.0.1', () => resolve(s)); });
 const publicBase = `http://127.0.0.1:${publicServer.address().port}`;
 const quietLogs = () => { const saved = [console.log, console.error, console.warn]; console.log = console.error = console.warn = () => {}; return () => { [console.log, console.error, console.warn] = saved; }; };
-async function get(pathname) {
+async function get(pathname, origin = base) {
     const restore = quietLogs();
     try {
-        const response = await fetch(`${base}${pathname}`);
+        const response = await fetch(`${origin}${pathname}`);
         const raw = await response.text();
         let body = null;
         try { body = JSON.parse(raw); } catch { /* keep null */ }
@@ -182,6 +185,31 @@ test.after(async () => {
     await new Promise((resolve) => publicServer.close(resolve));
     sqlite.closeDatabase();
     for (const suffix of ['', '-wal', '-shm']) fs.rmSync(testDbPath + suffix, { force: true });
+});
+
+test('PC-008 public boundary: malformed, repeated and encoded lookup names remain withheld', async () => {
+    const cases = [
+        '/api/meanings/star/%E0%A4',
+        '/api/meanings/palace/%',
+        '/api/meanings/star/%zz',
+        `/api/meanings/star/${enc('Tử Vi')}?palace=a&palace=b`,
+        `/api/meanings/v2/star/${enc('Tử Vi')}?palace=a&palace=b`,
+        `/api/meanings/star/${enc('Tử Vi')}?palace[a]=${enc('Mệnh')}`,
+        `/api/meanings/star/${enc('Sao %41')}`,
+        `/api/meanings/palace/${enc('%41')}`,
+        `/api/meanings/v2/star/${enc('100%')}`,
+        `/api/meanings/v2/palace/${enc('Mệnh / Thân')}`
+    ];
+    for (const route of cases) {
+        const res = await get(route, publicBase);
+        assert.equal(res.status, 403, route);
+        assert.equal(res.cache, 'no-store', route);
+        assert.match(res.type, /application\/json/, route);
+        assert.deepEqual(res.body, {
+            error: 'Interpretation content is not publicly released.', code: 'INTERPRETATION_WITHHELD'
+        }, route);
+        assert.doesNotMatch(res.raw, /Literal|Decoded|URIError|node_modules/, route);
+    }
 });
 
 test('PC-008: repeated palace query on the legacy star route rejects with a clean 400 JSON body', async () => {
@@ -283,14 +311,6 @@ test('PC-008: Vietnamese names and palace aliases still resolve', async () => {
     assert.equal(v2.status, 200);
     assert.equal(v2.body.meta.requestedPalace, 'Mệnh / Thân');
     assert.equal(v2.body.meta.resolvedPalace, 'Mệnh');
-});
-
-test('PC-008 boundary: the public app withholds every meaning route the harness exercises', async () => {
-    for (const pathname of ['/api/meanings/star/T%E1%BB%AD%20Vi', '/api/meanings/palace/M%E1%BB%86NH', '/api/meanings/v2/star/T%E1%BB%AD%20Vi?palace=a&palace=b']) {
-        const response = await fetch(`${publicBase}${pathname}`);
-        assert.equal(response.status, 403, pathname);
-        assert.equal((await response.json()).code, 'INTERPRETATION_WITHHELD', pathname);
-    }
 });
 
 test('PC-008: lookups write no user SQLite and no horoscope rows', () => {
