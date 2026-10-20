@@ -449,13 +449,13 @@ it('exports the committed cycle snapshot while loading, after failure and during
     expect(exported.pinnacles.asOf).toBe(expected);
   };
   await exportSnapshot('2026-10-13');
-  finishYear({ ok: false, status: 503, json: async () => ({ ok: false, error: { code: 'CALCULATION_FAILED', message: 'Thử lại sau.', fields: [] } }) });
+  await act(async () => { finishYear({ ok: false, status: 503, json: async () => ({ ok: false, error: { code: 'CALCULATION_FAILED', message: 'Thử lại sau.', fields: [] } }) }); });
   await screen.findByRole('heading', { name: 'Chưa thể tính chỉ số' });
   await exportSnapshot('2026-10-13');
   await user.click(screen.getByRole('button', { name: 'Thử lại' }));
   expect(JSON.parse(fetch.mock.calls[2][1].body).targetDate).toBe('2027-10-01');
   await exportSnapshot('2026-10-13');
-  finishRetry(success(second));
+  await act(async () => { finishRetry(success(second)); });
   await waitFor(() => expect(screen.queryByText(/Đang tính các chỉ số/)).not.toBeInTheDocument());
   expect(screen.getByRole('heading', { name: 'Các chỉ số của bạn' })).toHaveFocus();
   await exportSnapshot('2027-10-01');
@@ -656,4 +656,28 @@ it.each([
   await user.click(screen.getByRole('button', { name: 'Xem kết quả' }));
   expect(await screen.findByRole('alert')).toHaveTextContent('Phản hồi chưa đầy đủ');
   expect(screen.queryByText('Lời luận tham khảo · Đường đời')).not.toBeInTheDocument();
+});
+
+it('imports during a pending calculation and ignores its late aborted response', async () => {
+  let finishOld;
+  const fetch = vi.fn().mockImplementationOnce(() => new Promise(resolve => { finishOld = resolve; }))
+    .mockResolvedValueOnce(success(result(5)));
+  vi.stubGlobal('fetch', fetch);
+  const blobs = [];
+  vi.stubGlobal('URL', { createObjectURL: blob => { blobs.push(blob); return 'blob:report'; }, revokeObjectURL: vi.fn() });
+  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+  const user = userEvent.setup();
+  render(<NumerologyPage />);
+  await fillDate(user);
+  await user.click(screen.getByRole('button', { name: 'Xem kết quả' }));
+  await user.upload(screen.getByLabelText('Chọn tệp JSON đã xuất'), savedFile(16));
+  expect(await screen.findByRole('status', { name: 'Đường đời', exact: true })).toHaveTextContent('5');
+  expect(fetch.mock.calls[0][1].signal.aborted).toBe(true);
+  expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual({ birthDate: { year: 1990, month: 6, day: 16 } });
+  await act(async () => { finishOld(success(result(4))); });
+  expect(screen.getByRole('status', { name: 'Đường đời', exact: true })).toHaveTextContent('5');
+  await user.click(screen.getByRole('button', { name: 'Tải JSON' }));
+  const report = JSON.parse(await blobText(blobs[0]));
+  expect(report.birthDate).toEqual({ year: 1990, month: 6, day: 16 });
+  expect(report.metrics.lifePath.value).toBe(5);
 });

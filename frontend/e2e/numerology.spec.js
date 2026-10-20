@@ -386,6 +386,9 @@ test('download includes the complete report and shares name traces only when opt
   };
   const hidden = await downloadReport();
   expect(hidden.exportVersion).toBe('1.0.0');
+  for (const key of ['profile', 'capabilities', 'warnings', 'birthGrid', 'cycles', 'pinnacles', 'referenceDate', 'schemaVersion', 'contentVersion', 'metrics']) {
+    expect(hidden[key]).toEqual(calculated[key]);
+  }
   expect(hidden.fullName).toBeNull();
   expect(hidden.nameAnalysis).toBeUndefined();
   expect(hidden.nameChart.counts).toEqual(calculated.nameChart.counts);
@@ -407,13 +410,18 @@ test('download includes the complete report and shares name traces only when opt
   await expect(page).toHaveURL(/\/than-so-hoc$/);
   shared.metrics.lifePath.value = 33;
   shared.indicators.balance.value = 99;
+  shared.metrics.lifePath.meaning = { summary: 'FORGED_PRIVATE_TEXT' };
+  shared.profile.lifePathMethod = 'forged';
   await page.reload();
   await expect(page.locator('.num-results')).toHaveCount(0);
   const reimporting = page.waitForResponse(response => response.url().endsWith('/api/numerology/calculate'));
   await page.getByLabel('Chọn tệp JSON đã xuất').setInputFiles({ name: 'report.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(shared)) });
-  expect((await reimporting).request().postDataJSON()).toEqual({ birthDate: { year: 1990, month: 6, day: 15 }, fullName: 'Nguyễn Văn An', targetDate: calculated.cycles.targetDate });
+  const recalculated = await reimporting;
+  expect((await recalculated.json()).profile).toEqual(calculated.profile);
+  expect(recalculated.request().postDataJSON()).toEqual({ birthDate: { year: 1990, month: 6, day: 15 }, fullName: 'Nguyễn Văn An', targetDate: calculated.cycles.targetDate });
   await expect(output(page, 'Đường đời')).toHaveText('4');
   await expect(output(page, 'Biểu đạt')).toHaveText('3');
+  await expect(page.getByText('FORGED_PRIVATE_TEXT')).toHaveCount(0);
 });
 
 test('informational numerology page stays indexable without a birth-data canonical', async ({ page }) => {
@@ -436,4 +444,58 @@ test('master33 stays numeric with a clear unavailable-reading reason', async ({ 
   await expect(card).toContainText('Số đặc biệt · Gốc 6');
   await expect(card).toContainText('Chưa có lời luận đủ căn cứ cho số 33.');
   await expect(card.locator('.num-reading')).toHaveCount(0);
+});
+
+
+test('retained cycle exports and print keep the completed snapshot through failure and retry', async ({ page }) => {
+  const captured = deferred(), release = deferred();
+  let refreshes = 0;
+  await page.route(endpoint, async route => {
+    const input = route.request().postDataJSON();
+    if (input.targetDate !== '2027-10-01') return route.continue();
+    refreshes += 1;
+    if (refreshes > 1) return route.continue();
+    // Obtain a real backend response before holding the browser request.
+    await route.fetch();
+    captured.resolve();
+    await release.promise;
+    await route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ ok: false, error: { message: 'Thử lại sau.', fields: [] } }) });
+  });
+  const exported = async target => {
+    const downloading = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Tải JSON', exact: true }).click();
+    const chunks = [];
+    for await (const chunk of await (await downloading).createReadStream()) chunks.push(chunk);
+    const report = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    expect(report.birthDate).toEqual({ year: 1990, month: 6, day: 15 });
+    expect(report.targetDate).toBe(target);
+    expect(report.cycles.targetDate).toBe(target);
+    expect(report.pinnacles.asOf).toBe(target);
+    expect(report.fullName).toBeNull();
+  };
+  try {
+    await page.goto('/than-so-hoc');
+    await fill(page, { name: 'Nguyễn Văn An' });
+    await page.locator('#num-target').fill('2026-10-13');
+    await submit(page);
+    await expect(output(page, 'Đường đời')).toHaveText('4');
+    await page.getByRole('button', { name: /^2027/ }).click();
+    await captured.promise;
+    await page.locator('#num-day').fill('16');
+    await exported('2026-10-13');
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('.num-results-heading')).toContainText('15/6/1990');
+    await expect(page.locator('.num-results-heading').getByText('Nguyễn Văn An · 15/6/1990')).toBeHidden();
+    await page.emulateMedia({ media: 'screen' });
+    release.resolve();
+    await expect(page.getByRole('alert')).toContainText('Thử lại sau.');
+    await exported('2026-10-13');
+    const retried = page.waitForResponse(response => response.url().endsWith('/api/numerology/calculate'));
+    await page.getByRole('button', { name: 'Thử lại', exact: true }).click();
+    const response = await retried;
+    expect(response.request().postDataJSON()).toEqual({ birthDate: { year: 1990, month: 6, day: 15 }, fullName: 'Nguyễn Văn An', targetDate: '2027-10-01' });
+    await expect(page.locator('.num-cycle-date')).toContainText('01/10/2027');
+    await exported('2027-10-01');
+    await expect(page.locator('#num-day')).toHaveValue('16');
+  } finally { release.resolve(); }
 });
