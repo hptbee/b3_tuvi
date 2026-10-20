@@ -5,7 +5,8 @@
 // claim ids in analyze/ask bodies and logs (publicApiSecurity.integration).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mkdtempSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 import path from 'node:path';
 
@@ -30,17 +31,27 @@ async function capture(fn) {
         saved[m] = console[m];
         console[m] = (...a) => out.push(`console.${m}: ${a.map(String).join(' ')}`);
     }
-    const w = { o: process.stdout.write, e: process.stderr.write };
-    // Runner IPC frames are Buffers: pass them through; capture only string writes (console output).
-    process.stdout.write = (c, ...r) => typeof c === 'string' ? (out.push(`stdout: ${c}`), true) : w.o.call(process.stdout, c, ...r);
-    process.stderr.write = (c, ...r) => typeof c === 'string' ? (out.push(`stderr: ${c}`), true) : w.e.call(process.stderr, c, ...r);
+    // console.* only: the node:test reporter writes to process.stdout in-process under `node file.mjs`.
+    // Capturing console alone is sufficient because the static test below proves backend/src has no direct stream writes.
     try { await fn(); await new Promise(r => setImmediate(r)); }
     finally {
-        process.stdout.write = w.o; process.stderr.write = w.e;
         for (const m of Object.keys(saved)) console[m] = saved[m];
     }
     return out;
 }
+
+await test('backend runtime source has no direct process.stdout/stderr writes (justifies console-only capture)', () => {
+    const root = fileURLToPath(new URL('../src/', import.meta.url));
+    const offenders = [];
+    for (const f of readdirSync(root, { recursive: true })) {
+        const file = path.join(root, f);
+        if (!/\.(m?js)$/.test(f) || f.split(path.sep)[0] === 'scripts' || !statSync(file).isFile()) continue;
+        if (/process\s*\.\s*(stdout|stderr)|\bfs\.writeSync\(\s*[12]\b/.test(readFileSync(file, 'utf8'))) offenders.push(f);
+    }
+    assert.deepEqual(offenders, []);
+    const server = readFileSync(fileURLToPath(new URL('../server.js', import.meta.url)), 'utf8');
+    assert.doesNotMatch(server, /process\s*\.\s*(stdout|stderr)/);
+});
 
 const server = await listen(createApp({ publicRateLimit: { limit: 1000 } }));
 const base = `http://127.0.0.1:${server.address().port}`;
