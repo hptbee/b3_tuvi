@@ -1,5 +1,7 @@
 # Knowledge integration status
 
+> **Note — 2026-10-20:** the figures below are measured at their stated base (PR #91). Later merges add internal-only layers without changing release grants: #97 and #104 (conditions), #105 (time context), #112 (editorial adjudication) and #113 (marker fix). Current capability status is in [TUVI_ACTIVE_ROADMAP.md](../planning/TUVI_ACTIVE_ROADMAP.md).
+
 V2 Phase A base: `origin/main` 8dee5df (PR #91 merged). Figures come from `npm run knowledge:project:check --prefix backend` and the backend tests at the time of this change. Re-run the command for current values.
 
 ## Research projection

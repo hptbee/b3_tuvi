@@ -1,5 +1,7 @@
 # AutoDev Master Plan V2 — Tử Vi Việt Nam (`b3_tuvi`)
 
+> **Active roadmap — 2026-10-20:** [TUVI_ACTIVE_ROADMAP.md](TUVI_ACTIVE_ROADMAP.md) is now the single active source of Tử Vi status, priorities, dependencies and release gates, verified against `main` `a3e34e2`. The status lines below are historical snapshots; where they differ, the active roadmap wins.
+
 > **Current priority override — 2026-10-17:** the [Knowledge-First Research Strategy](ROADMAP_KNOWLEDGE_RESEARCH.md) is the canonical active research roadmap/backlog. Build multi-source knowledge, contextual comparisons and interpretation methodology before scheduling more application features. This file remains the engineering history and future engineering backlog; older `READY`, auto-merge or continuation wording below is historical context, not authorization to resume AutoDev, implement, merge or deploy in this research phase. T030–T038, all source decisions/evidence and unresolved T034 are preserved without reclassification. Public interpretation and AI narration remain closed. No AutoDev checkpoint or review budget is changed by this documentation update.
 
 - version: 2
@@ -395,6 +397,8 @@ Hong Kong Observatory supplies the earthly-branch order. With that convention, b
 Both reviews accept 月德星從子上起子 as the year branch itself, using the same forward count as Thiên Đức. The chart UI can select a view-year branch. Interpretation stays blocked. Decision: `docs/knowledge/research/fortune/nguyet-duc-decision.json`.
 
 ## 30. Autonomous product completion — current audit and ordered milestones (2026-10-14)
+
+> **Status correction — 2026-10-20 (evidence in [TUVI_ACTIVE_ROADMAP.md §6](TUVI_ACTIVE_ROADMAP.md#6-task-status-corrections-verified-against-main)):** PC-002, PC-003, PC-004 and PC-007 are merged. PC-001, PC-005, PC-006 and PC-008 are merged, but their acceptance is not independently confirmed. PC-009 is not started. The READY / IN_PROGRESS labels below are historical.
 
 Fresh baseline: `main 45615a48d0c75b90138cfc618320ffae6e9c34e0` (PR #38), fetched from origin. Earlier sprint evidence above is historical. Current frontend baseline: 57 tests pass on Node 22.23.2 / Windows. Backend replay initially fails: `core.autocrlf=true` changes reviewed LF passage/prompt bytes to CRLF; tracked passage bytes still match the recorded digest. This is a checkout defect, not evidence for changing formulas, hashes, or review decisions.
 
