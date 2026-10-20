@@ -11,7 +11,10 @@ process.env.SQLITE_PATH = path.join(dir, 'compat.sqlite');
 const sqlite = await import('../src/db/sqlite.js');
 const repo = await import('../src/db/repositories.js');
 const { seedLegacyMeanings } = await import('../src/db/legacyMeaningSeed.js');
-const { createApp } = await import('../src/app.js');
+// Isolated legacy compatibility harness; these routes are not mounted publicly.
+const { default: express } = await import('express');
+const { default: meaningRoutes } = await import('../src/routes/meaningRoutes.js');
+function createApp() { const app = express(); app.use((req, res, next) => { res.set('Cache-Control', 'no-store'); next(); }); app.use('/api/meanings', meaningRoutes); return app; }
 const { CUNG_CHUC } = await import('../src/engine/constants.js');
 
 // ---- Oracle: the 30c439a route bodies, verbatim logic ----

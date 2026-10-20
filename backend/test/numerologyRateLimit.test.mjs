@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { mock } from 'node:test';
 import { mkdtempSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -133,6 +134,8 @@ process.env.NUMEROLOGY_TRUST_PROXY = '0';
 const { initDatabase } = await import('../src/db/sqlite.js');
 const { createApp } = await import('../src/app.js');
 initDatabase();
+// Keep exact Retry-After assertions independent of real chart/CI latency.
+const wallClock = mock.method(Date, 'now', () => clock);
 const server = await new Promise(resolve => {
     const instance = createApp().listen(0, '127.0.0.1', () => resolve(instance));
 });
@@ -154,6 +157,12 @@ try {
     assert.equal(blocked.headers.get('cache-control'), 'no-store');
     assert.equal(blocked.headers.get('retry-after'), '60');
     assert.equal((await blocked.json()).error.code, 'RATE_LIMITED');
+    clock += 1000;
+    const later = await fetch(`${base}/api/numerology/profiles`);
+    assert.equal(later.status, 429);
+    assert.equal(later.headers.get('retry-after'), '59');
+    clock += 59000;
+    assert.equal((await fetch(`${base}/api/numerology/profiles`)).status, 200);
     const chart = await fetch(`${base}/api/charts/generate`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ day: 15, month: 6, year: 1990, hour: 8, gender: 1 })
@@ -163,6 +172,7 @@ try {
     assert.ok(logs.some(line => line === 'GET /api/numerology/meanings/:metricId/:value'));
 } finally {
     console.log = original;
+    wallClock.mock.restore();
     await new Promise(resolve => server.close(resolve));
 }
 console.log('numerology rate limit: shared socket key, proxy token, reset and HTTP 429 passed');

@@ -74,7 +74,7 @@ try {
             });
             await t.test('malformed paths and unknown routes/methods are safe JSON', async () => {
                 for (const [url, method, status, code] of [
-                    ['/api/meanings/star/%E0%A4%A', 'GET', 400, 'INVALID_PATH'],
+                    ['/api/meanings/star/%E0%A4%A', 'GET', 403, 'INTERPRETATION_WITHHELD'],
                     ['/api/numerology/meanings/%E0%A4%A/4', 'GET', 400, 'INVALID_PATH'],
                     [`/api/${privateValue}`, 'GET', 404, 'NOT_FOUND'],
                     [`/api/numerology/${privateValue}`, 'GET', 404, 'NOT_FOUND'],

@@ -10,7 +10,10 @@ const repo = await import('../src/db/repositories.js');
 const { seedLegacyMeanings } = await import('../src/db/legacyMeaningSeed.js');
 const { loadLegacyMeaningContent } = await import('../src/db/legacyMeaningContent.js');
 const { listFunctionPalaces } = await import('../src/engine/palaceCatalog.js');
-const { createApp } = await import('../src/app.js');
+// Isolated legacy compatibility harness; these routes are not mounted publicly.
+const { default: express } = await import('express');
+const { default: meaningRoutes } = await import('../src/routes/meaningRoutes.js');
+function createApp() { const app = express(); app.use((req, res, next) => { res.set('Cache-Control', 'no-store'); next(); }); app.use('/api/meanings', meaningRoutes); return app; }
 let server;
 try {
     sqlite.initDatabase();

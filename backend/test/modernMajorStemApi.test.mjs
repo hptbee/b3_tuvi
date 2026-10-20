@@ -10,7 +10,8 @@ const repo=await import('../src/db/repositories.js');
 sqlite.initDatabase();const before=repo.countHoroscopes();
 const logs=[],originalLog=console.log,originalError=console.error;
 console.log=(...items)=>logs.push(items.join(' '));console.error=(...items)=>logs.push(items.join(' '));
-const server=await new Promise(resolve=>{const instance=createApp().listen(0,'127.0.0.1',()=>resolve(instance));});
+// This source-comparative replay exceeds the production per-minute request budget.
+const server=await new Promise(resolve=>{const instance=createApp({ publicRateLimit: { limit: 1000 } }).listen(0,'127.0.0.1',()=>resolve(instance));});
 const base=`http://127.0.0.1:${server.address().port}/api/interpretations`;
 const profile='iztro-pinned-menh-cuc-decadal-stem',oldProfile='iztro-pinned-menh-cuc-decadal';
 const fixtures=JSON.parse(readFileSync(new URL('../../docs/knowledge/research/fortune/modern-decadal-stem/fixtures.json',import.meta.url),'utf8')).fixtures;

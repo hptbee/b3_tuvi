@@ -121,8 +121,8 @@ try {
         }
     }
     const badPath = await fetch(`${base}/api/meanings/star/%E0%A4%A`);
-    assert.strictEqual(badPath.status, 400);
-    assert.strictEqual((await badPath.json()).code, 'INVALID_PATH');
+    assert.strictEqual(badPath.status, 403);
+    assert.strictEqual((await badPath.json()).code, 'INTERPRETATION_WITHHELD');
     assert.strictEqual(badPath.headers.get('cache-control'), 'no-store');
     const unknown = await fetch(`${base}/api/private-name-1990`);
     assert.strictEqual(unknown.status, 404);
@@ -146,31 +146,11 @@ try {
     assert.ok(matchBody.combinations.every((item) => item.verification_status !== 'disabled'));
     assert.ok(matchBody.combinations.every((item) => !String(item.summary).startsWith('Luận giải')));
 
-    const star = await fetch(`${base}/api/meanings/star/${encodeURIComponent('Tử Vi')}?palace=Mệnh`);
-    const starBody = await star.json();
-    assert.strictEqual(star.status, 200);
-    assert.strictEqual(starBody.text, 'Tại Mệnh.');
-    const alias = await fetch(`${base}/api/meanings/star/${encodeURIComponent('Tử Vi')}?palace=${encodeURIComponent('mệnh / Thân')}`);
-    assert.strictEqual(alias.status, 200);
-    assert.strictEqual((await alias.json()).text, 'Tại Mệnh.');
-    for (const starName of ['Tử Vi', 'Không Có']) {
-        const repeated = await fetch(`${base}/api/meanings/star/${encodeURIComponent(starName)}?palace=Mệnh&palace=Tài`);
-        assert.strictEqual(repeated.status, 400);
-        assert.deepStrictEqual(await repeated.json(), { error: 'Tên cung phải là một chuỗi.', code: 'INVALID_PALACE' });
-        assert.strictEqual(repeated.headers.get('cache-control'), 'no-store');
+    for (const route of ['/star/Tử%20Vi', '/palace/Mệnh', '/v2/star/Tử%20Vi', '/v2/palace/Mệnh']) {
+        const response = await fetch(`${base}/api/meanings${route}`);
+        assert.strictEqual(response.status, 403);
+        assert.strictEqual((await response.json()).code, 'INTERPRETATION_WITHHELD');
     }
-    const percentStar = await fetch(`${base}/api/meanings/star/${encodeURIComponent('Sao 100%')}`);
-    assert.strictEqual(percentStar.status, 200);
-    assert.match((await percentStar.json()).text, /Literal percent star/);
-    const percentPalace = await fetch(`${base}/api/meanings/palace/${encodeURIComponent('Cung 100%')}`);
-    assert.strictEqual(percentPalace.status, 200);
-    assert.deepStrictEqual(await percentPalace.json(), [{ title: 'Cung 100%', desc: 'Literal percent palace.' }]);
-    const palace = await fetch(`${base}/api/meanings/palace/${encodeURIComponent('Mệnh')}`);
-    const palaceBody = await palace.json();
-    assert.strictEqual(palace.status, 200);
-    assert.strictEqual(palaceBody[0].desc, 'Cung mệnh.');
-    const missingStar = await fetch(`${base}/api/meanings/star/${encodeURIComponent('Không Có')}`);
-    assert.match((await missingStar.json()).text, /Chưa có dữ liệu/);
 
     const health = await fetch(`${base}/api/health?year=1990`, { headers: { 'x-request-id': 'req-1' } });
     assert.strictEqual(health.status, 200);

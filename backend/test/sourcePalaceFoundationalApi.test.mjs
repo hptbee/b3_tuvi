@@ -17,12 +17,13 @@ console.error = (...items) => logs.push(items.join(' '));
 let server, sqlite, requests = 0;
 try {
     const { createApp } = await import('../src/app.js');
+    const { analyzeChartRequest } = await import('../src/interpretation/analyze.js');
     sqlite = await import('../src/db/sqlite.js');
     sqlite.initDatabase();
     const changes = () => sqlite.getDb().prepare('SELECT total_changes() AS changes').get().changes;
     const before = changes();
     server = await new Promise((resolve, reject) => {
-        const instance = createApp().listen(0, '127.0.0.1', () => resolve(instance));
+        const instance = createApp({ publicRateLimit: { limit: 1000 } }).listen(0, '127.0.0.1', () => resolve(instance));
         instance.once('error', reject);
     });
     const base = `http://127.0.0.1:${server.address().port}/api/interpretations`;
@@ -49,7 +50,12 @@ try {
             assert.equal(validMajorResponse(body, null), true);
             assert.equal(validMinorResponse(body, null), true);
             const statement = body.statements.find(s => !s.thanOverlay && s.functionId === candidate.target);
-            assert.equal(statement.claimApplicability.find(g => g.claimId === candidate.claimId).eligible, fixture.expected, fixture.id);
+            // Historical applicability remains tested internally; HTTP must not reveal it.
+            const internal = analyzeChartRequest(fixture.input).body.statements.find(s => !s.thanOverlay && s.functionId === candidate.target);
+            assert.equal(internal.claimApplicability.find(g => g.claimId === candidate.claimId).eligible, fixture.expected, fixture.id);
+            assert.deepEqual(statement.claimApplicability, []);
+            assert.deepEqual(statement.claimIds, []);
+            assert.equal(JSON.stringify(body).includes(candidate.claimId), false);
             assert(body.statements.every(s => s.prose === null && s.publicInterpretationReleased === false
                 && s.claimApplicability.every(g => g.publicRelease === false)));
             assert(body.wholeChart.topics.every(t => t.prose === null));
