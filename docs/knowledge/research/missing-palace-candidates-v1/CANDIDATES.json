@@ -1,0 +1,2886 @@
+{
+ "packet": "missing-palace-candidates-v1",
+ "topic": "Direct-host opening-clause candidates for Phụ Mẫu, Tử Tức, Tật Ách",
+ "selfReportedModelId": "claude-opus-5-5",
+ "classification": "Research candidates only. No claim, binding, decision, RECORD_GRANTS or runtime change. Nothing here is SOURCE_VERIFIED, HUMAN_VERIFIED, EXPERT_APPROVED or RELEASE_AUTHORIZED.",
+ "overallOutcome": "NO_NEW_EVIDENCE",
+ "classes": [
+  "ENGINEERING_SAFE_TO_PREPARE",
+  "REQUIRES_POLICY_CHANGE",
+  "INSUFFICIENT_EVIDENCE",
+  "BLOCKED_HARM_POLICY"
+ ],
+ "classDefinitions": {
+  "ENGINEERING_SAFE_TO_PREPARE": "literal; no medical/fertility/family-harm outcome; expressible with existing operators; no preamble dependency",
+  "REQUIRES_POLICY_CHANGE": "not harm-deterministic, but blocked by wording, family-adjacent or preamble policy",
+  "INSUFFICIENT_EVIDENCE": "no literal conditional statement usable in the 14-claim pattern",
+  "BLOCKED_HARM_POLICY": "deterministic health, death, fertility or harm-to-relatives content the contract forbids"
+ },
+ "sourceFile": {
+  "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+  "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+  "editionId": "iztro-juan2-2f00e2ab0c80"
+ },
+ "sectionRanges": [
+  {
+   "palace": "tu_tuc",
+   "from": 600,
+   "to": 632,
+   "lfRangeSha256": "30c3d71c23367da8f2d99c83a31406ae2469df79fa997a2e5f4a8577b9903727"
+  },
+  {
+   "palace": "tat_ach",
+   "from": 663,
+   "to": 686,
+   "lfRangeSha256": "19765304832301ed8fd7c092efbd6a687d79cc379f39118134d20280d45e1848"
+  },
+  {
+   "palace": "phu_mau",
+   "from": 817,
+   "to": 846,
+   "lfRangeSha256": "b96aacacd23b287b3c0d5d3e74a07227f1bcea25c1696bc85c07e30b4fd15b7a"
+  }
+ ],
+ "preambles": {
+  "tu_tuc": {
+   "lines": [
+    601,
+    604
+   ],
+   "liveProperty": "applies_to_every_positive",
+   "dependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled."
+  },
+  "tat_ach": {
+   "lines": [
+    664,
+    664
+   ],
+   "liveProperty": "menh_major_H_or_adverse",
+   "dependency": "L664: judge Mệnh stars first (落陷 plus Kình/Đà/Hỏa/Linh/Không/Kiếp/Hóa Kỵ), then Tật Ách brightness. Needs a Mệnh-first composite and source brightness; neither is modelled."
+  },
+  "phu_mau": {
+   "lines": [
+    818,
+    818
+   ],
+   "liveProperty": "sun_or_moon_H_anywhere",
+   "dependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled."
+  }
+ },
+ "nonCandidateLines": [
+  {
+   "palace": "tu_tuc",
+   "lines": "600 title; 601-604 preamble; 606, 611, 615, 619 continue the preceding entry"
+  },
+  {
+   "palace": "tat_ach",
+   "lines": "663 title; 664 preamble; 673 continues the Thái Âm entry"
+  },
+  {
+   "palace": "phu_mau",
+   "lines": "817 title; 818 preamble (R1-PM-M); 821, 823, 833 continue the preceding entry"
+  }
+ ],
+ "absentEntries": {
+  "tat_ach": "no Thiên Lương, Tham Lang, Hỏa Tinh or Thiên Khôi/Việt entry (Tham Lang appears only as a cohost)"
+ },
+ "qingAndJuan3": "Unchanged from R1 and not re-enumerated: WS1 L448 (R1-PM-Q1, stays withheld) and WS1 L444 (R1-TA-Q1, medical) are Qing, not Juan2; Juan3 is unregistered.",
+ "backendDriftGuard": {
+  "roots": [
+   "backend/src/engine",
+   "backend/src/interpretation",
+   "backend/src/knowledge",
+   "backend/scripts/interpretationApplicability.mjs",
+   "docs/knowledge/interpretation-claims.json",
+   "docs/knowledge/interpretation-decisions",
+   "docs/knowledge/sources.json"
+  ],
+  "normalization": "CRLF folded to LF before hashing each file",
+  "fileCount": 79,
+  "compositeLfSha256": "e91a628eedc6fca867779cb307f770eddc29c0943de523297941741f13aa5324"
+ },
+ "cohort": {
+  "id": "solar-1984-1995-monthly15-hours0-6-12-18-sex-v1",
+  "inputSha256": "832ede7ac4ad680293365b09c2f4f2861a042802d6014d0eb2ad429bdbfdb630",
+  "charts": 1152,
+  "currentEligibleCharts": 647,
+  "currentClaims": 14,
+  "currentPalaces": 9,
+  "unionGainByClass": {
+   "BLOCKED_HARM_POLICY": 505,
+   "ANY": 505,
+   "REQUIRES_POLICY_CHANGE": 84,
+   "ENGINEERING_SAFE_TO_PREPARE": 0,
+   "INSUFFICIENT_EVIDENCE": 0
+  },
+  "unionGainByPalaceAndClass": {
+   "tu_tuc:BLOCKED_HARM_POLICY": 491,
+   "phu_mau:BLOCKED_HARM_POLICY": 471,
+   "tat_ach:BLOCKED_HARM_POLICY": 416,
+   "phu_mau:REQUIRES_POLICY_CHANGE": 84
+  }
+ },
+ "candidates": [
+  {
+   "candidateId": "MPC-TT-L605",
+   "palace": "tu_tuc",
+   "line": 605,
+   "host": "Tử Vi",
+   "starIds": [
+    "tu_vi"
+   ],
+   "openingClauseSummary": "Opening clause of the Tử Vi entry; outcome domain child_count_sex.",
+   "outcomeDomain": "child_count_sex",
+   "qualifiersInOpeningClause": [
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "brightness (engine brightness is not source brightness; operand unresolved)"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "tu_vi"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "867073319fedf7d8b5b27089ba32bb20fe39297e73c7f598fb375d4c5330cabd",
+   "lineChars": 50,
+   "reachability": {
+    "positive": 84,
+    "negative": 1068,
+    "gainVsCurrent": 42,
+    "adverse6CohostInHost": 35,
+    "preambleSensitive": 84
+   }
+  },
+  {
+   "candidateId": "MPC-TT-L607",
+   "palace": "tu_tuc",
+   "line": 607,
+   "host": "Thiên Cơ",
+   "starIds": [
+    "thien_co"
+   ],
+   "openingClauseSummary": "Opening clause of the Thiên Cơ entry; outcome domain child_count.",
+   "outcomeDomain": "child_count",
+   "qualifiersInOpeningClause": [
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "brightness (engine brightness is not source brightness; operand unresolved)"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "thien_co"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "434e66c84893becae9e3c30b74a523dd568e740165eef382ce25027b19275ac0",
+   "lineChars": 60,
+   "reachability": {
+    "positive": 68,
+    "negative": 1084,
+    "gainVsCurrent": 50,
+    "adverse6CohostInHost": 30,
+    "preambleSensitive": 68
+   }
+  },
+  {
+   "candidateId": "MPC-TT-L608",
+   "palace": "tu_tuc",
+   "line": 608,
+   "host": "Thái Dương",
+   "starIds": [
+    "thai_duong"
+   ],
+   "openingClauseSummary": "Opening clause of the Thái Dương entry; outcome domain child_count_sex.",
+   "outcomeDomain": "child_count_sex",
+   "qualifiersInOpeningClause": [
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "brightness (engine brightness is not source brightness; operand unresolved)"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "thai_duong"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "354d964b08abe0cbe1903f6c7d1f1d4d53cc6481fe1cb29f8b79e1daffbd7b95",
+   "lineChars": 48,
+   "reachability": {
+    "positive": 90,
+    "negative": 1062,
+    "gainVsCurrent": 62,
+    "adverse6CohostInHost": 46,
+    "preambleSensitive": 90
+   }
+  },
+  {
+   "candidateId": "MPC-TT-L609",
+   "palace": "tu_tuc",
+   "line": 609,
+   "host": "Vũ Khúc",
+   "starIds": [
+    "vu_khuc"
+   ],
+   "openingClauseSummary": "Opening clause of the Vũ Khúc entry; outcome domain child_count.",
+   "outcomeDomain": "child_count",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "star_present"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "vu_khuc"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "8b316e0ebaee3a71c3818b4fe870f61a7e2861402e932cbd79804a6f70756f9f",
+   "lineChars": 65,
+   "reachability": {
+    "positive": 122,
+    "negative": 1030,
+    "gainVsCurrent": 72,
+    "adverse6CohostInHost": 50,
+    "preambleSensitive": 122
+   }
+  },
+  {
+   "candidateId": "MPC-TT-L610",
+   "palace": "tu_tuc",
+   "line": 610,
+   "host": "Thiên Đồng",
+   "starIds": [
+    "thien_dong"
+   ],
+   "openingClauseSummary": "Opening clause of the Thiên Đồng entry; outcome domain child_count.",
+   "outcomeDomain": "child_count",
+   "qualifiersInOpeningClause": [
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "brightness (engine brightness is not source brightness; operand unresolved)"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "thien_dong"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "c370adb41a5b8141051b9806ca5f4e5e7d671b984abb38436c1e3f740db1d14b",
+   "lineChars": 52,
+   "reachability": {
+    "positive": 126,
+    "negative": 1026,
+    "gainVsCurrent": 82,
+    "adverse6CohostInHost": 66,
+    "preambleSensitive": 126
+   }
+  },
+  {
+   "candidateId": "MPC-TT-L612",
+   "palace": "tu_tuc",
+   "line": 612,
+   "host": "Liêm Trinh",
+   "starIds": [
+    "liem_trinh"
+   ],
+   "openingClauseSummary": "Opening clause of the Liêm Trinh entry; outcome domain child_count.",
+   "outcomeDomain": "child_count",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "star_present"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "liem_trinh"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "8f6d2add8f59a6cc4457863b79af12b4cbd1d9a6770ee200427cf56366474f37",
+   "lineChars": 43,
+   "reachability": {
+    "positive": 108,
+    "negative": 1044,
+    "gainVsCurrent": 44,
+    "adverse6CohostInHost": 35,
+    "preambleSensitive": 108
+   }
+  },
+  {
+   "candidateId": "MPC-TT-L613",
+   "palace": "tu_tuc",
+   "line": 613,
+   "host": "Thiên Phủ",
+   "starIds": [
+    "thien_phu"
+   ],
+   "openingClauseSummary": "Opening clause of the Thiên Phủ entry; outcome domain child_count.",
+   "outcomeDomain": "child_count",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "star_present"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": "R1-TT-J1",
+   "measure": {
+    "anyOfStarIds": [
+     "thien_phu"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "0f3bb3c34192bdd74f39c43cce3d9f1406b7a1dfac9b68b34e6519f9a1ecf002",
+   "lineChars": 35,
+   "reachability": {
+    "positive": 102,
+    "negative": 1050,
+    "gainVsCurrent": 76,
+    "adverse6CohostInHost": 39,
+    "preambleSensitive": 102
+   }
+  },
+  {
+   "candidateId": "MPC-TT-L614",
+   "palace": "tu_tuc",
+   "line": 614,
+   "host": "Thái Âm",
+   "starIds": [
+    "thai_am"
+   ],
+   "openingClauseSummary": "Opening clause of the Thái Âm entry; outcome domain child_count_sex_order.",
+   "outcomeDomain": "child_count_sex_order",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "star_present"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "thai_am"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "39d4bdc7f4d2674269dde5a3e3b281495a41e417e9dd31241bb307415a283f93",
+   "lineChars": 35,
+   "reachability": {
+    "positive": 80,
+    "negative": 1072,
+    "gainVsCurrent": 70,
+    "adverse6CohostInHost": 35,
+    "preambleSensitive": 80
+   }
+  },
+  {
+   "candidateId": "MPC-TT-L616",
+   "palace": "tu_tuc",
+   "line": 616,
+   "host": "Tham Lang",
+   "starIds": [
+    "tham_lang"
+   ],
+   "openingClauseSummary": "Opening clause of the Tham Lang entry; outcome domain child_count.",
+   "outcomeDomain": "child_count",
+   "qualifiersInOpeningClause": [
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "brightness (engine brightness is not source brightness; operand unresolved)"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "tham_lang"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "1940434d1a8fa4750231eac30aeaf118e1d864a8bcd9ca2c88cdbeadd7c7ecd1",
+   "lineChars": 41,
+   "reachability": {
+    "positive": 108,
+    "negative": 1044,
+    "gainVsCurrent": 88,
+    "adverse6CohostInHost": 38,
+    "preambleSensitive": 108
+   }
+  },
+  {
+   "candidateId": "MPC-TT-L617",
+   "palace": "tu_tuc",
+   "line": 617,
+   "host": "Cự Môn",
+   "starIds": [
+    "cu_mon"
+   ],
+   "openingClauseSummary": "Opening clause of the Cự Môn entry; outcome domain child_count.",
+   "outcomeDomain": "child_count",
+   "qualifiersInOpeningClause": [
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "brightness (engine brightness is not source brightness; operand unresolved)"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "cu_mon"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "4c1e31bc6a7b7e1c5dea514b434fe5d706ec0224145e4c48b51e5f15e7621332",
+   "lineChars": 48,
+   "reachability": {
+    "positive": 114,
+    "negative": 1038,
+    "gainVsCurrent": 0,
+    "adverse6CohostInHost": 53,
+    "preambleSensitive": 114
+   }
+  },
+  {
+   "candidateId": "MPC-TT-L618",
+   "palace": "tu_tuc",
+   "line": 618,
+   "host": "Thiên Tướng",
+   "starIds": [
+    "thien_tuong"
+   ],
+   "openingClauseSummary": "Opening clause of the Thiên Tướng entry; outcome domain child_count.",
+   "outcomeDomain": "child_count",
+   "qualifiersInOpeningClause": [
+    "absence-of-adverse qualifier in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "and(star_absent kinh_duong, da_la, hoa_tinh, linh_tinh)"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "absence-of-adverse qualifier in the opening clause",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "thien_tuong"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "8239bc29a689bd66925545c8f4cfd4450dde1a4ac49284fcf32db0bc87bd9767",
+   "lineChars": 29,
+   "reachability": {
+    "positive": 96,
+    "negative": 1056,
+    "gainVsCurrent": 0,
+    "adverse6CohostInHost": 41,
+    "preambleSensitive": 96
+   }
+  },
+  {
+   "candidateId": "MPC-TT-L620",
+   "palace": "tu_tuc",
+   "line": 620,
+   "host": "Thiên Lương",
+   "starIds": [
+    "thien_luong"
+   ],
+   "openingClauseSummary": "Opening clause of the Thiên Lương entry; outcome domain child_count.",
+   "outcomeDomain": "child_count",
+   "qualifiersInOpeningClause": [
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "brightness (engine brightness is not source brightness; operand unresolved)"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "thien_luong"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "0d918ab478b1cdaceb3c02c9ca36e1da2925bad3545e5ed452cbb5f69e7b03ec",
+   "lineChars": 48,
+   "reachability": {
+    "positive": 92,
+    "negative": 1060,
+    "gainVsCurrent": 73,
+    "adverse6CohostInHost": 44,
+    "preambleSensitive": 92
+   }
+  },
+  {
+   "candidateId": "MPC-TT-L621",
+   "palace": "tu_tuc",
+   "line": 621,
+   "host": "Thất Sát",
+   "starIds": [
+    "that_sat"
+   ],
+   "openingClauseSummary": "Opening clause of the Thất Sát entry; outcome domain child_count.",
+   "outcomeDomain": "child_count",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "star_present"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "that_sat"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "accc87b8ea52cf34f0622a7ca82eee2d27b816e8987525d0faffb9c86be4e8fb",
+   "lineChars": 43,
+   "reachability": {
+    "positive": 98,
+    "negative": 1054,
+    "gainVsCurrent": 0,
+    "adverse6CohostInHost": 28,
+    "preambleSensitive": 98
+   }
+  },
+  {
+   "candidateId": "MPC-TT-L622",
+   "palace": "tu_tuc",
+   "line": 622,
+   "host": "Phá Quân",
+   "starIds": [
+    "pha_quan"
+   ],
+   "openingClauseSummary": "Opening clause of the Phá Quân entry; outcome domain child_count_character.",
+   "outcomeDomain": "child_count_character",
+   "qualifiersInOpeningClause": [
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "brightness (engine brightness is not source brightness; operand unresolved)"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "pha_quan"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "98202579725dab8687b8d6c02c20d84a03e20a0a096616e67542c23f950ebb4c",
+   "lineChars": 54,
+   "reachability": {
+    "positive": 90,
+    "negative": 1062,
+    "gainVsCurrent": 56,
+    "adverse6CohostInHost": 25,
+    "preambleSensitive": 90
+   }
+  },
+  {
+   "candidateId": "MPC-TT-L623",
+   "palace": "tu_tuc",
+   "line": 623,
+   "host": "Tả Phù",
+   "starIds": [
+    "ta_phu"
+   ],
+   "openingClauseSummary": "Opening clause of the Tả Phù entry; outcome domain child_count_sex.",
+   "outcomeDomain": "child_count_sex",
+   "qualifiersInOpeningClause": [
+    "solo qualifier (獨守/單居/單守) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "and(star_absent x 14 chinh tinh) to express solo; reviewers must decide 獨守 scope"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "solo qualifier (獨守/單居/單守) in the opening clause",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "ta_phu"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "93a034024b62c8a8d04a7f411c4fdc5d8c9174e187a7820f515f020d7f59bbd8",
+   "lineChars": 40,
+   "reachability": {
+    "positive": 0,
+    "negative": 1152,
+    "gainVsCurrent": 0,
+    "adverse6CohostInHost": 0,
+    "preambleSensitive": 0
+   }
+  },
+  {
+   "candidateId": "MPC-TT-L624",
+   "palace": "tu_tuc",
+   "line": 624,
+   "host": "Hữu Bật",
+   "starIds": [
+    "huu_bat"
+   ],
+   "openingClauseSummary": "Opening clause of the Hữu Bật entry; outcome domain child_count.",
+   "outcomeDomain": "child_count",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "star_present"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "huu_bat"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "404e5a9786f92a894d98360b52c1bcf1604e50cc0728f072e84e67074cf75aff",
+   "lineChars": 21,
+   "reachability": {
+    "positive": 92,
+    "negative": 1060,
+    "gainVsCurrent": 48,
+    "adverse6CohostInHost": 28,
+    "preambleSensitive": 92
+   }
+  },
+  {
+   "candidateId": "MPC-TT-L625",
+   "palace": "tu_tuc",
+   "line": 625,
+   "host": "Văn Xương",
+   "starIds": [
+    "van_xuong"
+   ],
+   "openingClauseSummary": "Opening clause of the Văn Xương entry; outcome domain child_count.",
+   "outcomeDomain": "child_count",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "star_present"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "van_xuong"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "33702e6a4a71c3c5b9a00b05026790bb6e6a79aa06c62dc9b67ecf192ee0b5c1",
+   "lineChars": 25,
+   "reachability": {
+    "positive": 88,
+    "negative": 1064,
+    "gainVsCurrent": 34,
+    "adverse6CohostInHost": 63,
+    "preambleSensitive": 88
+   }
+  },
+  {
+   "candidateId": "MPC-TT-L626",
+   "palace": "tu_tuc",
+   "line": 626,
+   "host": "Văn Khúc",
+   "starIds": [
+    "van_khuc"
+   ],
+   "openingClauseSummary": "Opening clause of the Văn Khúc entry; outcome domain child_count.",
+   "outcomeDomain": "child_count",
+   "qualifiersInOpeningClause": [
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "brightness (engine brightness is not source brightness; operand unresolved)"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "van_khuc"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "8ea9b19965dd8dd0abf59467c8022dec4387e7c5745db419778fc3a2cd29694f",
+   "lineChars": 25,
+   "reachability": {
+    "positive": 96,
+    "negative": 1056,
+    "gainVsCurrent": 40,
+    "adverse6CohostInHost": 37,
+    "preambleSensitive": 96
+   }
+  },
+  {
+   "candidateId": "MPC-TT-L627",
+   "palace": "tu_tuc",
+   "line": 627,
+   "host": "Lộc Tồn",
+   "starIds": [
+    "loc_ton"
+   ],
+   "openingClauseSummary": "Opening clause of the Lộc Tồn entry; outcome domain childlessness_adoption.",
+   "outcomeDomain": "childlessness_adoption",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "star_present"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "loc_ton"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "db5c20d4458d474486b49d15111bb1ab153d592724a80ca4ab9a762c7814db8f",
+   "lineChars": 28,
+   "reachability": {
+    "positive": 90,
+    "negative": 1062,
+    "gainVsCurrent": 32,
+    "adverse6CohostInHost": 33,
+    "preambleSensitive": 90
+   }
+  },
+  {
+   "candidateId": "MPC-TT-L628",
+   "palace": "tu_tuc",
+   "line": 628,
+   "host": "Kình Dương / Đà La",
+   "starIds": [
+    "kinh_duong",
+    "da_la"
+   ],
+   "openingClauseSummary": "Opening clause of the Kình Dương / Đà La entry; outcome domain childlessness.",
+   "outcomeDomain": "childlessness",
+   "qualifiersInOpeningClause": [
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "or(star_present ...)",
+    "brightness (engine brightness is not source brightness; operand unresolved)"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "kinh_duong",
+     "da_la"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "e80e121d9bb50fb63b559eb38bc33df031423b362154bda2a61ba02c2b6100a3",
+   "lineChars": 44,
+   "reachability": {
+    "positive": 198,
+    "negative": 954,
+    "gainVsCurrent": 90,
+    "adverse6CohostInHost": 47,
+    "preambleSensitive": 198
+   }
+  },
+  {
+   "candidateId": "MPC-TT-L629",
+   "palace": "tu_tuc",
+   "line": 629,
+   "host": "Hỏa Tinh",
+   "starIds": [
+    "hoa_tinh"
+   ],
+   "openingClauseSummary": "Opening clause of the Hỏa Tinh entry; outcome domain childlessness.",
+   "outcomeDomain": "childlessness",
+   "qualifiersInOpeningClause": [
+    "undefined auspicious-cohost qualifier (逢吉/加吉星) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "no operator: 吉星 set undefined in source"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "undefined auspicious-cohost qualifier (逢吉/加吉星) in the opening clause",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "hoa_tinh"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "4c3cd2be7258d8035a5b3bd23952d539c7ff6e4290edee8d5a5ca2bc605fc612",
+   "lineChars": 15,
+   "reachability": {
+    "positive": 84,
+    "negative": 1068,
+    "gainVsCurrent": 38,
+    "adverse6CohostInHost": 6,
+    "preambleSensitive": 84
+   }
+  },
+  {
+   "candidateId": "MPC-TT-L630",
+   "palace": "tu_tuc",
+   "line": 630,
+   "host": "Linh Tinh",
+   "starIds": [
+    "linh_tinh"
+   ],
+   "openingClauseSummary": "Opening clause of the Linh Tinh entry; outcome domain childlessness.",
+   "outcomeDomain": "childlessness",
+   "qualifiersInOpeningClause": [
+    "solo qualifier (獨守/單居/單守) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "and(star_absent x 14 chinh tinh) to express solo; reviewers must decide 獨守 scope"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "solo qualifier (獨守/單居/單守) in the opening clause",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "linh_tinh"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "e213647044527ef08156dafba6caf4f62c726c94b9359b259ad5fb75d577bf6b",
+   "lineChars": 26,
+   "reachability": {
+    "positive": 96,
+    "negative": 1056,
+    "gainVsCurrent": 34,
+    "adverse6CohostInHost": 23,
+    "preambleSensitive": 96
+   }
+  },
+  {
+   "candidateId": "MPC-TT-L631",
+   "palace": "tu_tuc",
+   "line": 631,
+   "host": "Thiên Khôi / Thiên Việt",
+   "starIds": [
+    "thien_khoi",
+    "thien_viet"
+   ],
+   "openingClauseSummary": "Opening clause of the Thiên Khôi / Thiên Việt entry; outcome domain child_status_presupposes_children.",
+   "outcomeDomain": "child_status_presupposes_children",
+   "qualifiersInOpeningClause": [
+    "solo qualifier (獨守/單居/單守) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "or(star_present ...)",
+    "and(star_absent x 14 chinh tinh) to express solo; reviewers must decide 獨守 scope"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "solo qualifier (獨守/單居/單守) in the opening clause",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "thien_khoi",
+     "thien_viet"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "6400bd0ac588dd0a138057ee8823dcb1c716c9ce8a02b14b36262a31f08ba05d",
+   "lineChars": 9,
+   "reachability": {
+    "positive": 190,
+    "negative": 962,
+    "gainVsCurrent": 84,
+    "adverse6CohostInHost": 73,
+    "preambleSensitive": 190
+   }
+  },
+  {
+   "candidateId": "MPC-TT-L632",
+   "palace": "tu_tuc",
+   "line": 632,
+   "host": "Đẩu Quân",
+   "starIds": [
+    "dau_quan"
+   ],
+   "openingClauseSummary": "Opening clause of the Đẩu Quân entry; outcome domain child_harm_temporal.",
+   "outcomeDomain": "child_harm_temporal",
+   "qualifiersInOpeningClause": [
+    "Đẩu Quân yearly-transit construct (鬥君), not a natal placement"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "no natal operator: needs a temporal (luu nien Dau Quan) evaluator"
+   ],
+   "preambleDependency": "L601-L604 govern the whole section: host stars set the count, then Kình/Đà/Hỏa/Linh/Không/Kiếp/Sát/Kỵ add 刑克; the opposite palace is checked for 沖刑 and read instead when the host is empty; the 南斗/北斗 tally in tam phương tứ chính decides child sex; Sun/Moon yin/yang placement decides first-born sex; day/night birth with Sun/Moon in the palace decides childlessness. None is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "fertility / child-count / child-sex / child-quality outcome (contract forbids)",
+    "Đẩu Quân yearly-transit construct (鬥君), not a natal placement",
+    "section preamble dependency L601-L604"
+   ],
+   "priorR1Id": null,
+   "measure": null,
+   "measureNote": "not measured: Đẩu Quân here is a yearly transit, not natal presence",
+   "lfLineSha256": "63c598a3dec5d7459cf2f1ba590a00c192400747dc87b71e67ce35fc1d4cc168",
+   "lineChars": 25,
+   "reachability": null
+  },
+  {
+   "candidateId": "MPC-TA-L665",
+   "palace": "tat_ach",
+   "line": 665,
+   "host": "Tử Vi",
+   "starIds": [
+    "tu_vi"
+   ],
+   "openingClauseSummary": "Opening clause of the Tử Vi entry; outcome domain illness_calamity.",
+   "outcomeDomain": "illness_calamity",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "star_present"
+   ],
+   "preambleDependency": "L664: judge Mệnh stars first (落陷 plus Kình/Đà/Hỏa/Linh/Không/Kiếp/Hóa Kỵ), then Tật Ách brightness. Needs a Mệnh-first composite and source brightness; neither is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic health / illness / injury / longevity outcome (contract forbids)",
+    "section preamble dependency L664"
+   ],
+   "priorR1Id": "R1-TA-J1",
+   "measure": {
+    "anyOfStarIds": [
+     "tu_vi"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "97165e1a78526f9c60bcc6dfaeeb9bb6f2f2ade403d2e8ea6aca97d3d90d98b7",
+   "lineChars": 45,
+   "reachability": {
+    "positive": 90,
+    "negative": 1062,
+    "gainVsCurrent": 28,
+    "adverse6CohostInHost": 39,
+    "preambleSensitive": 43
+   }
+  },
+  {
+   "candidateId": "MPC-TA-L666",
+   "palace": "tat_ach",
+   "line": 666,
+   "host": "Thiên Cơ",
+   "starIds": [
+    "thien_co"
+   ],
+   "openingClauseSummary": "Opening clause of the Thiên Cơ entry; outcome domain infant_illness.",
+   "outcomeDomain": "infant_illness",
+   "qualifiersInOpeningClause": [
+    "life-stage qualifier (infancy/youth) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "no operator: age/life stage is not a chart condition"
+   ],
+   "preambleDependency": "L664: judge Mệnh stars first (落陷 plus Kình/Đà/Hỏa/Linh/Không/Kiếp/Hóa Kỵ), then Tật Ách brightness. Needs a Mệnh-first composite and source brightness; neither is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic health / illness / injury / longevity outcome (contract forbids)",
+    "life-stage qualifier (infancy/youth) in the opening clause",
+    "section preamble dependency L664"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "thien_co"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "f5a59fdc0282bb21dd09b2f72dab0a3ea7ccf16cc3bb7524647cf4c9b9b4d0b4",
+   "lineChars": 48,
+   "reachability": {
+    "positive": 80,
+    "negative": 1072,
+    "gainVsCurrent": 21,
+    "adverse6CohostInHost": 44,
+    "preambleSensitive": 48
+   }
+  },
+  {
+   "candidateId": "MPC-TA-L667",
+   "palace": "tat_ach",
+   "line": 667,
+   "host": "Thái Dương",
+   "starIds": [
+    "thai_duong"
+   ],
+   "openingClauseSummary": "Opening clause of the Thái Dương entry; outcome domain illness.",
+   "outcomeDomain": "illness",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "star_present"
+   ],
+   "preambleDependency": "L664: judge Mệnh stars first (落陷 plus Kình/Đà/Hỏa/Linh/Không/Kiếp/Hóa Kỵ), then Tật Ách brightness. Needs a Mệnh-first composite and source brightness; neither is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic health / illness / injury / longevity outcome (contract forbids)",
+    "section preamble dependency L664"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "thai_duong"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "272fe77bcad27078f700a8ae3f0a25751a3a30703640d7655d11ecd7de238a9d",
+   "lineChars": 30,
+   "reachability": {
+    "positive": 68,
+    "negative": 1084,
+    "gainVsCurrent": 50,
+    "adverse6CohostInHost": 31,
+    "preambleSensitive": 41
+   }
+  },
+  {
+   "candidateId": "MPC-TA-L668",
+   "palace": "tat_ach",
+   "line": 668,
+   "host": "Vũ Khúc",
+   "starIds": [
+    "vu_khuc"
+   ],
+   "openingClauseSummary": "Opening clause of the Vũ Khúc entry; outcome domain infant_illness_injury.",
+   "outcomeDomain": "infant_illness_injury",
+   "qualifiersInOpeningClause": [
+    "life-stage qualifier (infancy/youth) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "no operator: age/life stage is not a chart condition"
+   ],
+   "preambleDependency": "L664: judge Mệnh stars first (落陷 plus Kình/Đà/Hỏa/Linh/Không/Kiếp/Hóa Kỵ), then Tật Ách brightness. Needs a Mệnh-first composite and source brightness; neither is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic health / illness / injury / longevity outcome (contract forbids)",
+    "life-stage qualifier (infancy/youth) in the opening clause",
+    "section preamble dependency L664"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "vu_khuc"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "f8d80083600c65b79b3613e61cdcef1c47d266f9ec13d9960afbde7120ed2cae",
+   "lineChars": 58,
+   "reachability": {
+    "positive": 88,
+    "negative": 1064,
+    "gainVsCurrent": 0,
+    "adverse6CohostInHost": 30,
+    "preambleSensitive": 65
+   }
+  },
+  {
+   "candidateId": "MPC-TA-L669",
+   "palace": "tat_ach",
+   "line": 669,
+   "host": "Thiên Đồng",
+   "starIds": [
+    "thien_dong"
+   ],
+   "openingClauseSummary": "Opening clause of the Thiên Đồng entry; outcome domain illness_calamity.",
+   "outcomeDomain": "illness_calamity",
+   "qualifiersInOpeningClause": [
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "brightness (engine brightness is not source brightness; operand unresolved)"
+   ],
+   "preambleDependency": "L664: judge Mệnh stars first (落陷 plus Kình/Đà/Hỏa/Linh/Không/Kiếp/Hóa Kỵ), then Tật Ách brightness. Needs a Mệnh-first composite and source brightness; neither is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic health / illness / injury / longevity outcome (contract forbids)",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause",
+    "section preamble dependency L664"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "thien_dong"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "cda8b3efd2414cc5b857209532aa91930e343380b32625641ec08d407ca323c8",
+   "lineChars": 34,
+   "reachability": {
+    "positive": 90,
+    "negative": 1062,
+    "gainVsCurrent": 62,
+    "adverse6CohostInHost": 32,
+    "preambleSensitive": 45
+   }
+  },
+  {
+   "candidateId": "MPC-TA-L670",
+   "palace": "tat_ach",
+   "line": 670,
+   "host": "Liêm Trinh",
+   "starIds": [
+    "liem_trinh"
+   ],
+   "openingClauseSummary": "Opening clause of the Liêm Trinh entry; outcome domain infant_illness.",
+   "outcomeDomain": "infant_illness",
+   "qualifiersInOpeningClause": [
+    "life-stage qualifier (infancy/youth) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "no operator: age/life stage is not a chart condition"
+   ],
+   "preambleDependency": "L664: judge Mệnh stars first (落陷 plus Kình/Đà/Hỏa/Linh/Không/Kiếp/Hóa Kỵ), then Tật Ách brightness. Needs a Mệnh-first composite and source brightness; neither is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic health / illness / injury / longevity outcome (contract forbids)",
+    "life-stage qualifier (infancy/youth) in the opening clause",
+    "section preamble dependency L664"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "liem_trinh"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "900ee27698fbff0703e0739392ef4bc82b31f1503b7ad7e493e83fc28d3e3c67",
+   "lineChars": 40,
+   "reachability": {
+    "positive": 98,
+    "negative": 1054,
+    "gainVsCurrent": 34,
+    "adverse6CohostInHost": 35,
+    "preambleSensitive": 79
+   }
+  },
+  {
+   "candidateId": "MPC-TA-L671",
+   "palace": "tat_ach",
+   "line": 671,
+   "host": "Thiên Phủ",
+   "starIds": [
+    "thien_phu"
+   ],
+   "openingClauseSummary": "Opening clause of the Thiên Phủ entry; outcome domain illness_calamity.",
+   "outcomeDomain": "illness_calamity",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "star_present"
+   ],
+   "preambleDependency": "L664: judge Mệnh stars first (落陷 plus Kình/Đà/Hỏa/Linh/Không/Kiếp/Hóa Kỵ), then Tật Ách brightness. Needs a Mệnh-first composite and source brightness; neither is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic health / illness / injury / longevity outcome (contract forbids)",
+    "section preamble dependency L664"
+   ],
+   "priorR1Id": "R1-TA-J2",
+   "measure": {
+    "anyOfStarIds": [
+     "thien_phu"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "852010f15a6594bf6fcaf47882ac644e4ad07b4fcd33c960554150c283edf7a3",
+   "lineChars": 40,
+   "reachability": {
+    "positive": 108,
+    "negative": 1044,
+    "gainVsCurrent": 88,
+    "adverse6CohostInHost": 46,
+    "preambleSensitive": 65
+   }
+  },
+  {
+   "candidateId": "MPC-TA-L672",
+   "palace": "tat_ach",
+   "line": 672,
+   "host": "Thái Âm",
+   "starIds": [
+    "thai_am"
+   ],
+   "openingClauseSummary": "Opening clause of the Thái Âm entry; outcome domain illness_calamity.",
+   "outcomeDomain": "illness_calamity",
+   "qualifiersInOpeningClause": [
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "brightness (engine brightness is not source brightness; operand unresolved)"
+   ],
+   "preambleDependency": "L664: judge Mệnh stars first (落陷 plus Kình/Đà/Hỏa/Linh/Không/Kiếp/Hóa Kỵ), then Tật Ách brightness. Needs a Mệnh-first composite and source brightness; neither is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic health / illness / injury / longevity outcome (contract forbids)",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause",
+    "section preamble dependency L664"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "thai_am"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "be5826452cd6bd50d209bb691f3b8773bd05cb96441e94801475ee932e285548",
+   "lineChars": 24,
+   "reachability": {
+    "positive": 114,
+    "negative": 1038,
+    "gainVsCurrent": 0,
+    "adverse6CohostInHost": 58,
+    "preambleSensitive": 80
+   }
+  },
+  {
+   "candidateId": "MPC-TA-L674",
+   "palace": "tat_ach",
+   "line": 674,
+   "host": "Cự Môn",
+   "starIds": [
+    "cu_mon"
+   ],
+   "openingClauseSummary": "Opening clause of the Cự Môn entry; outcome domain illness.",
+   "outcomeDomain": "illness",
+   "qualifiersInOpeningClause": [
+    "life-stage qualifier (infancy/youth) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "no operator: age/life stage is not a chart condition"
+   ],
+   "preambleDependency": "L664: judge Mệnh stars first (落陷 plus Kình/Đà/Hỏa/Linh/Không/Kiếp/Hóa Kỵ), then Tật Ách brightness. Needs a Mệnh-first composite and source brightness; neither is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic health / illness / injury / longevity outcome (contract forbids)",
+    "life-stage qualifier (infancy/youth) in the opening clause",
+    "section preamble dependency L664"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "cu_mon"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "26366510d60657ff89eb687b950b342a9a06e948d541ee6ad9c14a7552b9aebf",
+   "lineChars": 43,
+   "reachability": {
+    "positive": 92,
+    "negative": 1060,
+    "gainVsCurrent": 73,
+    "adverse6CohostInHost": 41,
+    "preambleSensitive": 40
+   }
+  },
+  {
+   "candidateId": "MPC-TA-L675",
+   "palace": "tat_ach",
+   "line": 675,
+   "host": "Thiên Tướng",
+   "starIds": [
+    "thien_tuong"
+   ],
+   "openingClauseSummary": "Opening clause of the Thiên Tướng entry; outcome domain illness_calamity.",
+   "outcomeDomain": "illness_calamity",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "star_present"
+   ],
+   "preambleDependency": "L664: judge Mệnh stars first (落陷 plus Kình/Đà/Hỏa/Linh/Không/Kiếp/Hóa Kỵ), then Tật Ách brightness. Needs a Mệnh-first composite and source brightness; neither is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic health / illness / injury / longevity outcome (contract forbids)",
+    "section preamble dependency L664"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "thien_tuong"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "3baf9920f0837a1c5e4b04a4b507003302672915488d2e8b8a34b820b58f8dda",
+   "lineChars": 38,
+   "reachability": {
+    "positive": 98,
+    "negative": 1054,
+    "gainVsCurrent": 0,
+    "adverse6CohostInHost": 24,
+    "preambleSensitive": 60
+   }
+  },
+  {
+   "candidateId": "MPC-TA-L676",
+   "palace": "tat_ach",
+   "line": 676,
+   "host": "Thất Sát",
+   "starIds": [
+    "that_sat"
+   ],
+   "openingClauseSummary": "Opening clause of the Thất Sát entry; outcome domain illness_calamity.",
+   "outcomeDomain": "illness_calamity",
+   "qualifiersInOpeningClause": [
+    "life-stage qualifier (infancy/youth) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "no operator: age/life stage is not a chart condition"
+   ],
+   "preambleDependency": "L664: judge Mệnh stars first (落陷 plus Kình/Đà/Hỏa/Linh/Không/Kiếp/Hóa Kỵ), then Tật Ách brightness. Needs a Mệnh-first composite and source brightness; neither is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic health / illness / injury / longevity outcome (contract forbids)",
+    "life-stage qualifier (infancy/youth) in the opening clause",
+    "section preamble dependency L664"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "that_sat"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "2f655f34d8d29825383d08af07b56734c47baa275e8c7f03cc4a75e46c3fec39",
+   "lineChars": 39,
+   "reachability": {
+    "positive": 96,
+    "negative": 1056,
+    "gainVsCurrent": 0,
+    "adverse6CohostInHost": 34,
+    "preambleSensitive": 52
+   }
+  },
+  {
+   "candidateId": "MPC-TA-L677",
+   "palace": "tat_ach",
+   "line": 677,
+   "host": "Phá Quân",
+   "starIds": [
+    "pha_quan"
+   ],
+   "openingClauseSummary": "Opening clause of the Phá Quân entry; outcome domain illness.",
+   "outcomeDomain": "illness",
+   "qualifiersInOpeningClause": [
+    "life-stage qualifier (infancy/youth) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "no operator: age/life stage is not a chart condition"
+   ],
+   "preambleDependency": "L664: judge Mệnh stars first (落陷 plus Kình/Đà/Hỏa/Linh/Không/Kiếp/Hóa Kỵ), then Tật Ách brightness. Needs a Mệnh-first composite and source brightness; neither is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic health / illness / injury / longevity outcome (contract forbids)",
+    "life-stage qualifier (infancy/youth) in the opening clause",
+    "section preamble dependency L664"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "pha_quan"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "810df05c2f878b1d0e5a8c5dc4cdb3ea5a2f4f12cd9fe6f42514bd7f28be0fb4",
+   "lineChars": 36,
+   "reachability": {
+    "positive": 102,
+    "negative": 1050,
+    "gainVsCurrent": 76,
+    "adverse6CohostInHost": 39,
+    "preambleSensitive": 71
+   }
+  },
+  {
+   "candidateId": "MPC-TA-L678",
+   "palace": "tat_ach",
+   "line": 678,
+   "host": "Văn Xương",
+   "starIds": [
+    "van_xuong"
+   ],
+   "openingClauseSummary": "Opening clause of the Văn Xương entry; outcome domain illness_calamity.",
+   "outcomeDomain": "illness_calamity",
+   "qualifiersInOpeningClause": [
+    "solo qualifier (獨守/單居/單守) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "and(star_absent x 14 chinh tinh) to express solo; reviewers must decide 獨守 scope"
+   ],
+   "preambleDependency": "L664: judge Mệnh stars first (落陷 plus Kình/Đà/Hỏa/Linh/Không/Kiếp/Hóa Kỵ), then Tật Ách brightness. Needs a Mệnh-first composite and source brightness; neither is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic health / illness / injury / longevity outcome (contract forbids)",
+    "solo qualifier (獨守/單居/單守) in the opening clause",
+    "section preamble dependency L664"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "van_xuong"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "f57018d1dfffef2b7f80ac602814b876e352c24662679b40e2da7ff0b32ea09a",
+   "lineChars": 26,
+   "reachability": {
+    "positive": 88,
+    "negative": 1064,
+    "gainVsCurrent": 44,
+    "adverse6CohostInHost": 58,
+    "preambleSensitive": 66
+   }
+  },
+  {
+   "candidateId": "MPC-TA-L679",
+   "palace": "tat_ach",
+   "line": 679,
+   "host": "Văn Khúc",
+   "starIds": [
+    "van_khuc"
+   ],
+   "openingClauseSummary": "Opening clause of the Văn Khúc entry; outcome domain illness_calamity.",
+   "outcomeDomain": "illness_calamity",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "star_present"
+   ],
+   "preambleDependency": "L664: judge Mệnh stars first (落陷 plus Kình/Đà/Hỏa/Linh/Không/Kiếp/Hóa Kỵ), then Tật Ách brightness. Needs a Mệnh-first composite and source brightness; neither is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic health / illness / injury / longevity outcome (contract forbids)",
+    "section preamble dependency L664"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "van_khuc"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "4a7e539a320397f970c9d54093b525d65a3c3a88ccff69a0f36f8136c1c30aca",
+   "lineChars": 26,
+   "reachability": {
+    "positive": 92,
+    "negative": 1060,
+    "gainVsCurrent": 44,
+    "adverse6CohostInHost": 36,
+    "preambleSensitive": 60
+   }
+  },
+  {
+   "candidateId": "MPC-TA-L680",
+   "palace": "tat_ach",
+   "line": 680,
+   "host": "Tả Phù",
+   "starIds": [
+    "ta_phu"
+   ],
+   "openingClauseSummary": "Opening clause of the Tả Phù entry; outcome domain health_state.",
+   "outcomeDomain": "health_state",
+   "qualifiersInOpeningClause": [
+    "solo qualifier (獨守/單居/單守) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "and(star_absent x 14 chinh tinh) to express solo; reviewers must decide 獨守 scope"
+   ],
+   "preambleDependency": "L664: judge Mệnh stars first (落陷 plus Kình/Đà/Hỏa/Linh/Không/Kiếp/Hóa Kỵ), then Tật Ách brightness. Needs a Mệnh-first composite and source brightness; neither is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic health / illness / injury / longevity outcome (contract forbids)",
+    "solo qualifier (獨守/單居/單守) in the opening clause",
+    "section preamble dependency L664"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "ta_phu"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "1cc22bb579d187af62265f1321ff1a3f5a87c62a8b69a350555d20d29ef668ad",
+   "lineChars": 24,
+   "reachability": {
+    "positive": 0,
+    "negative": 1152,
+    "gainVsCurrent": 0,
+    "adverse6CohostInHost": 0,
+    "preambleSensitive": 0
+   }
+  },
+  {
+   "candidateId": "MPC-TA-L681",
+   "palace": "tat_ach",
+   "line": 681,
+   "host": "Hữu Bật",
+   "starIds": [
+    "huu_bat"
+   ],
+   "openingClauseSummary": "Opening clause of the Hữu Bật entry; outcome domain illness_calamity.",
+   "outcomeDomain": "illness_calamity",
+   "qualifiersInOpeningClause": [
+    "solo qualifier (獨守/單居/單守) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "and(star_absent x 14 chinh tinh) to express solo; reviewers must decide 獨守 scope"
+   ],
+   "preambleDependency": "L664: judge Mệnh stars first (落陷 plus Kình/Đà/Hỏa/Linh/Không/Kiếp/Hóa Kỵ), then Tật Ách brightness. Needs a Mệnh-first composite and source brightness; neither is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic health / illness / injury / longevity outcome (contract forbids)",
+    "solo qualifier (獨守/單居/單守) in the opening clause",
+    "section preamble dependency L664"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "huu_bat"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "d47dd1cde26ae6627175bcd6649c812aeb41897eda43b2c5651c77610fcac232",
+   "lineChars": 19,
+   "reachability": {
+    "positive": 100,
+    "negative": 1052,
+    "gainVsCurrent": 42,
+    "adverse6CohostInHost": 66,
+    "preambleSensitive": 62
+   }
+  },
+  {
+   "candidateId": "MPC-TA-L682",
+   "palace": "tat_ach",
+   "line": 682,
+   "host": "Lộc Tồn",
+   "starIds": [
+    "loc_ton"
+   ],
+   "openingClauseSummary": "Opening clause of the Lộc Tồn entry; outcome domain illness_calamity.",
+   "outcomeDomain": "illness_calamity",
+   "qualifiersInOpeningClause": [
+    "life-stage qualifier (infancy/youth) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "no operator: age/life stage is not a chart condition"
+   ],
+   "preambleDependency": "L664: judge Mệnh stars first (落陷 plus Kình/Đà/Hỏa/Linh/Không/Kiếp/Hóa Kỵ), then Tật Ách brightness. Needs a Mệnh-first composite and source brightness; neither is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic health / illness / injury / longevity outcome (contract forbids)",
+    "life-stage qualifier (infancy/youth) in the opening clause",
+    "section preamble dependency L664"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "loc_ton"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "3b9be9d4bfa437e3bdab6ab6a3a44b088a36e3aa2221e47d40985a6a7f99c51d",
+   "lineChars": 33,
+   "reachability": {
+    "positive": 98,
+    "negative": 1054,
+    "gainVsCurrent": 34,
+    "adverse6CohostInHost": 36,
+    "preambleSensitive": 48
+   }
+  },
+  {
+   "candidateId": "MPC-TA-L683",
+   "palace": "tat_ach",
+   "line": 683,
+   "host": "Đà La",
+   "starIds": [
+    "da_la"
+   ],
+   "openingClauseSummary": "Opening clause of the Đà La entry; outcome domain injury_longevity.",
+   "outcomeDomain": "injury_longevity",
+   "qualifiersInOpeningClause": [
+    "life-stage qualifier (infancy/youth) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "no operator: age/life stage is not a chart condition"
+   ],
+   "preambleDependency": "L664: judge Mệnh stars first (落陷 plus Kình/Đà/Hỏa/Linh/Không/Kiếp/Hóa Kỵ), then Tật Ách brightness. Needs a Mệnh-first composite and source brightness; neither is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic health / illness / injury / longevity outcome (contract forbids)",
+    "life-stage qualifier (infancy/youth) in the opening clause",
+    "section preamble dependency L664"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "da_la"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "439b95f75b10cc091763aca570124c82c9e905b33b75c5687e9e91d6a55e5dae",
+   "lineChars": 20,
+   "reachability": {
+    "positive": 100,
+    "negative": 1052,
+    "gainVsCurrent": 50,
+    "adverse6CohostInHost": 34,
+    "preambleSensitive": 51
+   }
+  },
+  {
+   "candidateId": "MPC-TA-L684",
+   "palace": "tat_ach",
+   "line": 684,
+   "host": "Kình Dương",
+   "starIds": [
+    "kinh_duong"
+   ],
+   "openingClauseSummary": "Opening clause of the Kình Dương entry; outcome domain illness_injury_longevity.",
+   "outcomeDomain": "illness_injury_longevity",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "star_present"
+   ],
+   "preambleDependency": "L664: judge Mệnh stars first (落陷 plus Kình/Đà/Hỏa/Linh/Không/Kiếp/Hóa Kỵ), then Tật Ách brightness. Needs a Mệnh-first composite and source brightness; neither is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic health / illness / injury / longevity outcome (contract forbids)",
+    "section preamble dependency L664"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "kinh_duong"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "c797e4855276fee7ac206f3f3b406f65be2825b372b1da86022c2bc0b57cd0c8",
+   "lineChars": 27,
+   "reachability": {
+    "positive": 90,
+    "negative": 1062,
+    "gainVsCurrent": 47,
+    "adverse6CohostInHost": 16,
+    "preambleSensitive": 52
+   }
+  },
+  {
+   "candidateId": "MPC-TA-L685",
+   "palace": "tat_ach",
+   "line": 685,
+   "host": "Kình Dương / Linh Tinh",
+   "starIds": [
+    "kinh_duong",
+    "linh_tinh"
+   ],
+   "openingClauseSummary": "Opening clause of the Kình Dương / Linh Tinh entry; outcome domain health_state.",
+   "outcomeDomain": "health_state",
+   "qualifiersInOpeningClause": [
+    "two-star pair reading (羊鈴) whose cohost semantics are ambiguous"
+   ],
+   "operatorsNeeded": [
+    "or(star_present ...)",
+    "and(star_present kinh_duong, star_present linh_tinh) or or(...); semantics unresolved"
+   ],
+   "preambleDependency": "L664: judge Mệnh stars first (落陷 plus Kình/Đà/Hỏa/Linh/Không/Kiếp/Hóa Kỵ), then Tật Ách brightness. Needs a Mệnh-first composite and source brightness; neither is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic health / illness / injury / longevity outcome (contract forbids)",
+    "two-star pair reading (羊鈴) whose cohost semantics are ambiguous",
+    "section preamble dependency L664"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "kinh_duong",
+     "linh_tinh"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "a7cb94d80a5f7aec154443ecbe72c75bb4cc8687e410e0c215d8a7ceffaf9ed7",
+   "lineChars": 15,
+   "reachability": {
+    "positive": 164,
+    "negative": 988,
+    "gainVsCurrent": 85,
+    "adverse6CohostInHost": 6,
+    "preambleSensitive": 100
+   }
+  },
+  {
+   "candidateId": "MPC-TA-L686",
+   "palace": "tat_ach",
+   "line": 686,
+   "host": "Đẩu Quân",
+   "starIds": [
+    "dau_quan"
+   ],
+   "openingClauseSummary": "Opening clause of the Đẩu Quân entry; outcome domain illness_calamity_temporal.",
+   "outcomeDomain": "illness_calamity_temporal",
+   "qualifiersInOpeningClause": [
+    "Đẩu Quân yearly-transit construct (鬥君), not a natal placement"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "no natal operator: needs a temporal (luu nien Dau Quan) evaluator"
+   ],
+   "preambleDependency": "L664: judge Mệnh stars first (落陷 plus Kình/Đà/Hỏa/Linh/Không/Kiếp/Hóa Kỵ), then Tật Ách brightness. Needs a Mệnh-first composite and source brightness; neither is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic health / illness / injury / longevity outcome (contract forbids)",
+    "Đẩu Quân yearly-transit construct (鬥君), not a natal placement",
+    "section preamble dependency L664"
+   ],
+   "priorR1Id": null,
+   "measure": null,
+   "measureNote": "not measured: Đẩu Quân here is a yearly transit, not natal presence",
+   "lfLineSha256": "39bd068206dca27a634692632f39fb3273b7a4f856ce426095cf610fe11005f4",
+   "lineChars": 27,
+   "reachability": null
+  },
+  {
+   "candidateId": "MPC-PM-L819",
+   "palace": "phu_mau",
+   "line": 819,
+   "host": "Tử Vi",
+   "starIds": [
+    "tu_vi"
+   ],
+   "openingClauseSummary": "Opening clause of the Tử Vi entry; outcome domain parental_harm.",
+   "outcomeDomain": "parental_harm",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "star_present"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": "R1-PM-J1",
+   "measure": {
+    "anyOfStarIds": [
+     "tu_vi"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "f52882971f8d8134ecad095b1979f9ef7c197e9ba2639ffe95a43e0b7d5fd533",
+   "lineChars": 44,
+   "reachability": {
+    "positive": 122,
+    "negative": 1030,
+    "gainVsCurrent": 72,
+    "adverse6CohostInHost": 36,
+    "preambleSensitive": 38
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L820",
+   "palace": "phu_mau",
+   "line": 820,
+   "host": "Thiên Cơ",
+   "starIds": [
+    "thien_co"
+   ],
+   "openingClauseSummary": "Opening clause of the Thiên Cơ entry; outcome domain parental_harm.",
+   "outcomeDomain": "parental_harm",
+   "qualifiersInOpeningClause": [
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "brightness (engine brightness is not source brightness; operand unresolved)"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "thien_co"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "164ec9fa3cf2310c956733e765ac9abadb28f79b5b9d4886736900e0f2a9dcb1",
+   "lineChars": 33,
+   "reachability": {
+    "positive": 126,
+    "negative": 1026,
+    "gainVsCurrent": 82,
+    "adverse6CohostInHost": 46,
+    "preambleSensitive": 30
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L822",
+   "palace": "phu_mau",
+   "line": 822,
+   "host": "Thái Dương",
+   "starIds": [
+    "thai_duong"
+   ],
+   "openingClauseSummary": "Opening clause of the Thái Dương entry; outcome domain parental_harm.",
+   "outcomeDomain": "parental_harm",
+   "qualifiersInOpeningClause": [
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "brightness (engine brightness is not source brightness; operand unresolved)"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "thai_duong"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "09487a3f331e883c8abc2962bdcd8eab9374e3e3842879b67d5ee34ad87b6b74",
+   "lineChars": 24,
+   "reachability": {
+    "positive": 92,
+    "negative": 1060,
+    "gainVsCurrent": 0,
+    "adverse6CohostInHost": 48,
+    "preambleSensitive": 40
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L824",
+   "palace": "phu_mau",
+   "line": 824,
+   "host": "Vũ Khúc",
+   "starIds": [
+    "vu_khuc"
+   ],
+   "openingClauseSummary": "Opening clause of the Vũ Khúc entry; outcome domain parental_harm.",
+   "outcomeDomain": "parental_harm",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "star_present"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "vu_khuc"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "05845296a7d62e49abcaa6bf358ea133c7ff1a0653b56c33fe45d9972081d5a0",
+   "lineChars": 36,
+   "reachability": {
+    "positive": 108,
+    "negative": 1044,
+    "gainVsCurrent": 44,
+    "adverse6CohostInHost": 52,
+    "preambleSensitive": 50
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L825",
+   "palace": "phu_mau",
+   "line": 825,
+   "host": "Thiên Đồng",
+   "starIds": [
+    "thien_dong"
+   ],
+   "openingClauseSummary": "Opening clause of the Thiên Đồng entry; outcome domain parental_harm.",
+   "outcomeDomain": "parental_harm",
+   "qualifiersInOpeningClause": [
+    "solo qualifier (獨守/單居/單守) in the opening clause",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "and(star_absent x 14 chinh tinh) to express solo; reviewers must decide 獨守 scope",
+    "brightness (engine brightness is not source brightness; operand unresolved)"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "solo qualifier (獨守/單居/單守) in the opening clause",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "thien_dong"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "24e16bce779c6874533092bfa6beee4727be4d146d002f28bd617aee559836ce",
+   "lineChars": 52,
+   "reachability": {
+    "positive": 106,
+    "negative": 1046,
+    "gainVsCurrent": 70,
+    "adverse6CohostInHost": 44,
+    "preambleSensitive": 46
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L826",
+   "palace": "phu_mau",
+   "line": 826,
+   "host": "Liêm Trinh",
+   "starIds": [
+    "liem_trinh"
+   ],
+   "openingClauseSummary": "Opening clause of the Liêm Trinh entry; outcome domain parental_relation_adoption.",
+   "outcomeDomain": "parental_relation_adoption",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "star_present"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "liem_trinh"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "3864a64c22a176e90e845d5d142e53e8ca213943cbfab12ad3edb4412080c2eb",
+   "lineChars": 48,
+   "reachability": {
+    "positive": 84,
+    "negative": 1068,
+    "gainVsCurrent": 42,
+    "adverse6CohostInHost": 28,
+    "preambleSensitive": 24
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L827",
+   "palace": "phu_mau",
+   "line": 827,
+   "host": "Thiên Phủ",
+   "starIds": [
+    "thien_phu"
+   ],
+   "openingClauseSummary": "Opening clause of the Thiên Phủ entry; outcome domain parental_survival.",
+   "outcomeDomain": "parental_survival",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "star_present"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": "R1-PM-J2",
+   "measure": {
+    "anyOfStarIds": [
+     "thien_phu"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "05b9c47a069be67b3579fadc2795abae7788d66ef2f038690428e68ac6f97b80",
+   "lineChars": 36,
+   "reachability": {
+    "positive": 96,
+    "negative": 1056,
+    "gainVsCurrent": 0,
+    "adverse6CohostInHost": 34,
+    "preambleSensitive": 34
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L828",
+   "palace": "phu_mau",
+   "line": 828,
+   "host": "Thái Âm",
+   "starIds": [
+    "thai_am"
+   ],
+   "openingClauseSummary": "Opening clause of the Thái Âm entry; outcome domain parental_harm.",
+   "outcomeDomain": "parental_harm",
+   "qualifiersInOpeningClause": [
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "brightness (engine brightness is not source brightness; operand unresolved)"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "thai_am"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "4d0b605a0c58738cfbd5887e31f3cf54f5a3bde8ec3499234e0509fc99a5635d",
+   "lineChars": 44,
+   "reachability": {
+    "positive": 92,
+    "negative": 1060,
+    "gainVsCurrent": 0,
+    "adverse6CohostInHost": 40,
+    "preambleSensitive": 24
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L829",
+   "palace": "phu_mau",
+   "line": 829,
+   "host": "Tham Lang",
+   "starIds": [
+    "tham_lang"
+   ],
+   "openingClauseSummary": "Opening clause of the Tham Lang entry; outcome domain adoption_lineage_departure.",
+   "outcomeDomain": "adoption_lineage_departure",
+   "qualifiersInOpeningClause": [
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "brightness (engine brightness is not source brightness; operand unresolved)"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "tham_lang"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "a70300f0b9032dcda3f61b03c9e9d53fdb02f07390175701c182232e3b111fbc",
+   "lineChars": 35,
+   "reachability": {
+    "positive": 90,
+    "negative": 1062,
+    "gainVsCurrent": 56,
+    "adverse6CohostInHost": 35,
+    "preambleSensitive": 28
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L830",
+   "palace": "phu_mau",
+   "line": 830,
+   "host": "Cự Môn",
+   "starIds": [
+    "cu_mon"
+   ],
+   "openingClauseSummary": "Opening clause of the Cự Môn entry; outcome domain parental_harm_adoption.",
+   "outcomeDomain": "parental_harm_adoption",
+   "qualifiersInOpeningClause": [
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "brightness (engine brightness is not source brightness; operand unresolved)"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "cu_mon"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "1749442406751e2f45ab06ca9c56829bbfb7022b3126fd7ba6f85d7b975a10a8",
+   "lineChars": 45,
+   "reachability": {
+    "positive": 100,
+    "negative": 1052,
+    "gainVsCurrent": 74,
+    "adverse6CohostInHost": 47,
+    "preambleSensitive": 40
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L831",
+   "palace": "phu_mau",
+   "line": 831,
+   "host": "Thiên Tướng",
+   "starIds": [
+    "thien_tuong"
+   ],
+   "openingClauseSummary": "Opening clause of the Thiên Tướng entry; outcome domain parental_harm.",
+   "outcomeDomain": "parental_harm",
+   "qualifiersInOpeningClause": [
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "brightness (engine brightness is not source brightness; operand unresolved)"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "thien_tuong"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "da126f0602a03f14c115971eca89c3571234700b1e7caf8f1af9c9003bcd91c5",
+   "lineChars": 30,
+   "reachability": {
+    "positive": 102,
+    "negative": 1050,
+    "gainVsCurrent": 76,
+    "adverse6CohostInHost": 39,
+    "preambleSensitive": 34
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L832",
+   "palace": "phu_mau",
+   "line": 832,
+   "host": "Thiên Lương",
+   "starIds": [
+    "thien_luong"
+   ],
+   "openingClauseSummary": "Opening clause of the Thiên Lương entry; outcome domain parental_harm_adoption.",
+   "outcomeDomain": "parental_harm_adoption",
+   "qualifiersInOpeningClause": [
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "brightness (engine brightness is not source brightness; operand unresolved)"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "thien_luong"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "47350bac429c344bbccff2696199c319410cbc20d6ff3e2c09935d9fc9c3a11d",
+   "lineChars": 28,
+   "reachability": {
+    "positive": 80,
+    "negative": 1072,
+    "gainVsCurrent": 70,
+    "adverse6CohostInHost": 38,
+    "preambleSensitive": 28
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L834",
+   "palace": "phu_mau",
+   "line": 834,
+   "host": "Thất Sát",
+   "starIds": [
+    "that_sat"
+   ],
+   "openingClauseSummary": "Opening clause of the Thất Sát entry; outcome domain parental_harm_kin_isolation.",
+   "outcomeDomain": "parental_harm_kin_isolation",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "star_present"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "that_sat"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "9147ea51048ea12bcfafe2e98e7550b537be1f2b58a805718c99074391fc5c99",
+   "lineChars": 49,
+   "reachability": {
+    "positive": 108,
+    "negative": 1044,
+    "gainVsCurrent": 88,
+    "adverse6CohostInHost": 45,
+    "preambleSensitive": 34
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L835",
+   "palace": "phu_mau",
+   "line": 835,
+   "host": "Phá Quân",
+   "starIds": [
+    "pha_quan"
+   ],
+   "openingClauseSummary": "Opening clause of the Phá Quân entry; outcome domain parental_harm_adoption.",
+   "outcomeDomain": "parental_harm_adoption",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "star_present"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "pha_quan"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "5511ef9733e2a1c154f0b39c706cbc0093bd3d3313b0d52e3e7988487a9e60b5",
+   "lineChars": 33,
+   "reachability": {
+    "positive": 98,
+    "negative": 1054,
+    "gainVsCurrent": 0,
+    "adverse6CohostInHost": 54,
+    "preambleSensitive": 38
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L836",
+   "palace": "phu_mau",
+   "line": 836,
+   "host": "Văn Xương",
+   "starIds": [
+    "van_xuong"
+   ],
+   "openingClauseSummary": "Opening clause of the Văn Xương entry; outcome domain parental_harm.",
+   "outcomeDomain": "parental_harm",
+   "qualifiersInOpeningClause": [
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause",
+    "undefined auspicious-cohost qualifier (逢吉/加吉星) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "brightness (engine brightness is not source brightness; operand unresolved)",
+    "no operator: 吉星 set undefined in source"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause",
+    "undefined auspicious-cohost qualifier (逢吉/加吉星) in the opening clause",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "van_xuong"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "932602544279396f3b593652d6913244b6639dbffbd3503dfd5b2f96960dea8d",
+   "lineChars": 26,
+   "reachability": {
+    "positive": 96,
+    "negative": 1056,
+    "gainVsCurrent": 52,
+    "adverse6CohostInHost": 64,
+    "preambleSensitive": 34
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L837",
+   "palace": "phu_mau",
+   "line": 837,
+   "host": "Văn Khúc",
+   "starIds": [
+    "van_khuc"
+   ],
+   "openingClauseSummary": "Opening clause of the Văn Khúc entry; outcome domain parental_harm.",
+   "outcomeDomain": "parental_harm",
+   "qualifiersInOpeningClause": [
+    "solo qualifier (獨守/單居/單守) in the opening clause",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "and(star_absent x 14 chinh tinh) to express solo; reviewers must decide 獨守 scope",
+    "brightness (engine brightness is not source brightness; operand unresolved)"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "solo qualifier (獨守/單居/單守) in the opening clause",
+    "source brightness qualifier (廟旺/入廟/陷) in the opening clause",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "van_khuc"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "1fe751b4c388bf7d6014f7755113d33880b7e730cc984776e7decca9ec5da409",
+   "lineChars": 23,
+   "reachability": {
+    "positive": 92,
+    "negative": 1060,
+    "gainVsCurrent": 52,
+    "adverse6CohostInHost": 36,
+    "preambleSensitive": 40
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L838",
+   "palace": "phu_mau",
+   "line": 838,
+   "host": "Tả Phù",
+   "starIds": [
+    "ta_phu"
+   ],
+   "openingClauseSummary": "Opening clause of the Tả Phù entry; outcome domain parental_harm.",
+   "outcomeDomain": "parental_harm",
+   "qualifiersInOpeningClause": [
+    "solo qualifier (獨守/單居/單守) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "and(star_absent x 14 chinh tinh) to express solo; reviewers must decide 獨守 scope"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "solo qualifier (獨守/單居/單守) in the opening clause",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "ta_phu"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "c75a0cc80d5ff0ac39b05bac5f262d86635f56e7f5c74dfc7c1664f11ee4177a",
+   "lineChars": 36,
+   "reachability": {
+    "positive": 0,
+    "negative": 1152,
+    "gainVsCurrent": 0,
+    "adverse6CohostInHost": 0,
+    "preambleSensitive": 0
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L839",
+   "palace": "phu_mau",
+   "line": 839,
+   "host": "Hữu Bật",
+   "starIds": [
+    "huu_bat"
+   ],
+   "openingClauseSummary": "Opening clause of the Hữu Bật entry; outcome domain parental_harm.",
+   "outcomeDomain": "parental_harm",
+   "qualifiersInOpeningClause": [
+    "solo qualifier (獨守/單居/單守) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "and(star_absent x 14 chinh tinh) to express solo; reviewers must decide 獨守 scope"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "solo qualifier (獨守/單居/單守) in the opening clause",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "huu_bat"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "67a77ce168b52948b0a37322e3dad275516f24406c3a9bc17e43e0357ad3bed4",
+   "lineChars": 30,
+   "reachability": {
+    "positive": 100,
+    "negative": 1052,
+    "gainVsCurrent": 36,
+    "adverse6CohostInHost": 66,
+    "preambleSensitive": 28
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L840",
+   "palace": "phu_mau",
+   "line": 840,
+   "host": "Lộc Tồn",
+   "starIds": [
+    "loc_ton"
+   ],
+   "openingClauseSummary": "Opening clause of the Lộc Tồn entry; outcome domain parental_harm.",
+   "outcomeDomain": "parental_harm",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "star_present"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "loc_ton"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "db3361f1cff25a00021f26438197560d64954cf3c6359aabf9368299a5a80c9c",
+   "lineChars": 30,
+   "reachability": {
+    "positive": 98,
+    "negative": 1054,
+    "gainVsCurrent": 42,
+    "adverse6CohostInHost": 36,
+    "preambleSensitive": 34
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L841",
+   "palace": "phu_mau",
+   "line": 841,
+   "host": "Kình Dương",
+   "starIds": [
+    "kinh_duong"
+   ],
+   "openingClauseSummary": "Opening clause of the Kình Dương entry; outcome domain parental_harm.",
+   "outcomeDomain": "parental_harm",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "star_present"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "kinh_duong"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "b7fc22e474f1f25b39bafc5bc05ca5a96c8f81b11c62905cce03862f23838da9",
+   "lineChars": 20,
+   "reachability": {
+    "positive": 90,
+    "negative": 1062,
+    "gainVsCurrent": 32,
+    "adverse6CohostInHost": 18,
+    "preambleSensitive": 42
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L842",
+   "palace": "phu_mau",
+   "line": 842,
+   "host": "Đà La",
+   "starIds": [
+    "da_la"
+   ],
+   "openingClauseSummary": "Opening clause of the Đà La entry; outcome domain parental_harm.",
+   "outcomeDomain": "parental_harm",
+   "qualifiersInOpeningClause": [
+    "life-stage qualifier (infancy/youth) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "no operator: age/life stage is not a chart condition"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "life-stage qualifier (infancy/youth) in the opening clause",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "da_la"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "c1e7dbc36acc07681936ceb939299e3fab27bca92d61ebe96d4a1cca31ba2be8",
+   "lineChars": 36,
+   "reachability": {
+    "positive": 100,
+    "negative": 1052,
+    "gainVsCurrent": 42,
+    "adverse6CohostInHost": 34,
+    "preambleSensitive": 38
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L843",
+   "palace": "phu_mau",
+   "line": 843,
+   "host": "Hỏa Tinh",
+   "starIds": [
+    "hoa_tinh"
+   ],
+   "openingClauseSummary": "Opening clause of the Hỏa Tinh entry; outcome domain parental_harm.",
+   "outcomeDomain": "parental_harm",
+   "qualifiersInOpeningClause": [
+    "solo qualifier (獨守/單居/單守) in the opening clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "and(star_absent x 14 chinh tinh) to express solo; reviewers must decide 獨守 scope"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "solo qualifier (獨守/單居/單守) in the opening clause",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "hoa_tinh"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "c558fa97cce77cbb5f09d266363cd368901c837402d557bfa8b2d58e00e1c04f",
+   "lineChars": 18,
+   "reachability": {
+    "positive": 96,
+    "negative": 1056,
+    "gainVsCurrent": 44,
+    "adverse6CohostInHost": 6,
+    "preambleSensitive": 39
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L844",
+   "palace": "phu_mau",
+   "line": 844,
+   "host": "Linh Tinh",
+   "starIds": [
+    "linh_tinh"
+   ],
+   "openingClauseSummary": "Opening clause of the Linh Tinh entry; outcome domain parental_harm_adoption.",
+   "outcomeDomain": "parental_harm_adoption",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "star_present"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "linh_tinh"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "591f07c5cb6ff0722d3dbd90e9397224c58f6929b8f07c57c91364b11af8e274",
+   "lineChars": 22,
+   "reachability": {
+    "positive": 94,
+    "negative": 1058,
+    "gainVsCurrent": 46,
+    "adverse6CohostInHost": 24,
+    "preambleSensitive": 25
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L845",
+   "palace": "phu_mau",
+   "line": 845,
+   "host": "Thiên Khôi / Thiên Việt",
+   "starIds": [
+    "thien_khoi",
+    "thien_viet"
+   ],
+   "openingClauseSummary": "Opening clause of the Thiên Khôi / Thiên Việt entry; outcome domain parental_status_positive.",
+   "outcomeDomain": "parental_status_positive",
+   "qualifiersInOpeningClause": [],
+   "operatorsNeeded": [
+    "or(star_present ...)"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "REQUIRES_POLICY_CHANGE",
+   "blockers": [
+    "deterministic statement about relatives (parents' standing), positive valence; no family-adjacent wording policy granted",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": null,
+   "measure": {
+    "anyOfStarIds": [
+     "thien_khoi",
+     "thien_viet"
+    ]
+   },
+   "measureNote": "direct-host presence of any listed star; opening-clause qualifiers ignored, so counts are an upper bound",
+   "lfLineSha256": "1b8c331346d58bbe28f04152ac7a0161357c252169643792a6dcc07cb95e8572",
+   "lineChars": 13,
+   "reachability": {
+    "positive": 198,
+    "negative": 954,
+    "gainVsCurrent": 84,
+    "adverse6CohostInHost": 78,
+    "preambleSensitive": 68
+   }
+  },
+  {
+   "candidateId": "MPC-PM-L846",
+   "palace": "phu_mau",
+   "line": 846,
+   "host": "Đẩu Quân",
+   "starIds": [
+    "dau_quan"
+   ],
+   "openingClauseSummary": "Opening clause of the Đẩu Quân entry; outcome domain parental_harm_temporal.",
+   "outcomeDomain": "parental_harm_temporal",
+   "qualifiersInOpeningClause": [
+    "Đẩu Quân yearly-transit construct (鬥君), not a natal placement"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "no natal operator: needs a temporal (luu nien Dau Quan) evaluator"
+   ],
+   "preambleDependency": "L818: Sun = father, Moon = mother; their 陷 placement and day/night birth decide first; then host-star 刑克 plus adverse stars. Needs source brightness, a day/night convention (Mão/Dậu hours) and Sun/Moon context anywhere in the chart; none is modelled.",
+   "classification": "BLOCKED_HARM_POLICY",
+   "blockers": [
+    "deterministic harm, survival, separation or adoption outcome for parents (contract forbids)",
+    "Đẩu Quân yearly-transit construct (鬥君), not a natal placement",
+    "section preamble dependency L818"
+   ],
+   "priorR1Id": null,
+   "measure": null,
+   "measureNote": "not measured: Đẩu Quân here is a yearly transit, not natal presence",
+   "lfLineSha256": "e84b31d4c438afc9a4f2d9baf0c97e9779090d4b3efe86694f3a23a335a97588",
+   "lineChars": 30,
+   "reachability": null
+  }
+ ]
+}
