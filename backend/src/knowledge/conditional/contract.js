@@ -4,6 +4,10 @@ import { DIA_CHI } from '../../engine/constants.js';
 
 export const CONDITION_VERSION = 'b3.internal-condition/1';
 export const LIMITS = Object.freeze({ depth: 8, nodes: 64, children: 8, evidenceRefs: 8 });
+/** Structural leaves: every one is defined purely by branch geometry (palaceRelation.js) plus star placement. */
+export const LEAF_OPERATORS = Object.freeze(['star_present', 'star_absent', 'same_palace', 'opposite', 'branch',
+    'tam_hop', 'tam_phuong_tu_chinh', 'nhi_hop', 'flank_split']);
+const MULTI_STAR = ['same_palace', 'opposite', 'tam_hop', 'tam_phuong_tu_chinh', 'flank_split'];
 const ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
 export const isId = v => typeof v === 'string' && ID.test(v);
 const plain = v => v !== null && typeof v === 'object' && [Object.prototype, null].includes(Object.getPrototypeOf(v));
@@ -66,25 +70,28 @@ export function validateInternalCondition(input) {
                 unsupported.add(`UNRESOLVED_${e.operand.toUpperCase()}`);
                 return null;
             }
-            if (!['star_present', 'star_absent', 'same_palace', 'opposite', 'branch'].includes(e.op)) {
+            if (!LEAF_OPERATORS.includes(e.op)) {
                 if (!exactKeys(e, ['op']) || !isId(e.op)) throw new Error('operator');
                 unsupported.add('UNKNOWN_OPERATOR'); return null;
             }
-            const fields = ['op', 'target', e.op === 'branch' ? 'branchIds' : ['same_palace', 'opposite'].includes(e.op) ? 'starIds' : 'starId'];
+            const multi = MULTI_STAR.includes(e.op);
+            const fields = ['op', 'target', e.op === 'branch' ? 'branchIds' : multi ? 'starIds' : 'starId'];
             if (!exactKeys(e, fields) || getPalaceById(e.target)?.kind !== 'function') throw new Error('palace');
             if (e.op === 'branch') {
                 if (!Array.isArray(e.branchIds) || !e.branchIds.length || e.branchIds.length > 12 || new Set(e.branchIds).size !== e.branchIds.length ||
                     !e.branchIds.every(id => Number.isInteger(id) && id >= 1 && id <= 12)) throw new Error('branch');
                 return { op: 'branch', target: e.target, branches: e.branchIds.map(id => DIA_CHI[id]) };
             }
-            const stars = ['same_palace', 'opposite'].includes(e.op) ? e.starIds : [e.starId];
-            if (!Array.isArray(stars) || !stars.length || stars.length > 8 || new Set(stars).size !== stars.length || !stars.every(id => {
+            const stars = multi ? e.starIds : [e.starId];
+            // flank_split names exactly one star per flank; other multi-star zones accept 1..8 distinct stars.
+            const [min, max] = e.op === 'flank_split' ? [2, 2] : [1, 8];
+            if (!Array.isArray(stars) || stars.length < min || stars.length > max || new Set(stars).size !== stars.length || !stars.every(id => {
                 const star = isId(id) ? getStarById(id) : null;
                 // Tuần/Triệt use chart flags; ordinary-star predicates cannot represent them.
                 return star !== null && star.category !== 'marker';
             })) throw new Error('star');
             const names = stars.map(id => getStarById(id).displayName);
-            return ['same_palace', 'opposite'].includes(e.op) ? { op: e.op, target: e.target, stars: names } : { op: e.op, target: e.target, star: names[0] };
+            return multi ? { op: e.op, target: e.target, stars: names } : { op: e.op, target: e.target, star: names[0] };
         };
         const expression = visit(condition.expression, 1);
         return { ok: true, condition, expression, unsupported: [...unsupported].sort() };

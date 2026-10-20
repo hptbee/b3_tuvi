@@ -1,4 +1,4 @@
-// RN-3 (E-06 boundary pin): which operators each condition evaluator accepts.
+// RN-3 (E-06 boundary pin; E-06 added structural tam_hop/tam_phuong_tu_chinh/nhi_hop/flank_split to the contract): which operators each condition evaluator accepts.
 // - engine/conditionEval.js evaluates the claim conditionTrees directly (interpretation/eligibility.js).
 // - knowledge/conditional/contract.js (Sprint 3B) validates a narrower grammar, then delegates to conditionEval.
 // Any change to either operator set must update this file, so drift between the two stays visible.
@@ -8,11 +8,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { OPERATORS, evaluateCondition } from '../src/engine/conditionEval.js';
-import { CONDITION_VERSION, validateInternalCondition } from '../src/knowledge/conditional/contract.js';
+import { CONDITION_VERSION, LEAF_OPERATORS, validateInternalCondition } from '../src/knowledge/conditional/contract.js';
 
 const ENGINE_OPS = ['and', 'or', 'not', 'same_palace', 'opposite', 'tam_hop', 'tam_phuong_tu_chinh', 'nhi_hop',
     'flank_split', 'star_present', 'star_absent', 'brightness', 'branch', 'marker', 'tu_hoa'];
-const CONTRACT_OPS = ['and', 'or', 'not', 'unresolved', 'star_present', 'star_absent', 'same_palace', 'opposite', 'branch'];
+const CONTRACT_OPS = ['and', 'or', 'not', 'unresolved', 'star_present', 'star_absent', 'same_palace', 'opposite', 'branch',
+    'tam_hop', 'tam_phuong_tu_chinh', 'nhi_hop', 'flank_split'];
 const CLAIM_OPS = ['and', 'branch', 'or', 'same_palace', 'star_present'];
 
 // (a) conditionEval's declared operator list, all executable.
@@ -56,7 +57,9 @@ assert.deepEqual(validateInternalCondition(wrap({ op: 'unresolved', operand: 'br
 
 // The drift, stated as sets.
 assert.deepEqual(ENGINE_OPS.filter((op) => !CONTRACT_OPS.includes(op)),
-    ['tam_hop', 'tam_phuong_tu_chinh', 'nhi_hop', 'flank_split', 'brightness', 'marker', 'tu_hoa']);
+    ['brightness', 'marker', 'tu_hoa']);
+// E-06: the exported leaf list is the contract's grammar; boolean combinators and `unresolved` are the rest.
+assert.deepEqual([...LEAF_OPERATORS, 'and', 'or', 'not', 'unresolved'].sort(), [...CONTRACT_OPS].sort());
 assert.deepEqual(CONTRACT_OPS.filter((op) => !ENGINE_OPS.includes(op)), ['unresolved']);
 
 // (b)/(e) Real claims: conditionTrees use only CLAIM_OPS, which both evaluators know. The trees are in conditionEval
@@ -82,4 +85,4 @@ assert.match(eligibilitySource, /from '\.\.\/engine\/conditionEval\.js'/);
 assert.match(eligibilitySource, /evaluateCondition\(claim\.conditionTree/);
 assert.doesNotMatch(eligibilitySource, /conditional\/contract\.js|validateInternalCondition/);
 
-console.log('evaluator boundary: conditionEval 15 ops, contract 9 ops (8 shared + unresolved), claims use 5 shared ops via conditionEval');
+console.log('evaluator boundary: conditionEval 15 ops, contract 13 ops (12 shared + unresolved; brightness/marker/tu_hoa blocked), claims use 5 shared ops via conditionEval');
