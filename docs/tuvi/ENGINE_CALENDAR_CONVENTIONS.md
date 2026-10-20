@@ -64,7 +64,7 @@ These are reported for an owner or engineering decision. No test pins them, and 
 
 - **L1. Out-of-range sentinel.** Outside the range, `solarToLunar` returns `lunarYear` 0, but it still fills in a Can Chi: `canName` "Canh", `chiName` "Thân". A caller that does not check for 0 would get a wrong year pillar. `chartRoutes.js` does check.
 - **L2. Input gate vs converter range.** `validateChartInput` accepts every date in 1200, but 1–30 January 1200 has no lunar date. `/api/charts/generate` then returns 400 with the conversion error, not the range error.
-- **L3. Data base before 1800.** The header of `lunar.js` says the data base is 1800–2199, while the code accepts dates from 1200. No independent table checks dates before 1800. The provisional historical fixtures are listed in [GOLDEN_TEST_REFERENCE.md](GOLDEN_TEST_REFERENCE.md). For a chart-only release, the owner should decide the supported range ([OD-CHART](../planning/OD_CHART_DECISION_RECORD.md), sub-decision 3).
+- **L3. Data base before 1800.** The header of `lunar.js` says the data base is 1800–2199, while the code accepts dates from 1200. No independent table checks dates before 1800. The provisional historical fixtures are listed in [GOLDEN_TEST_REFERENCE.md](GOLDEN_TEST_REFERENCE.md). For a chart-only release, the owner should decide the supported range (OD-CHART, roadmap R-B0).
 - **L4. Tý terminology.** `schoolProfile.js:23` calls 23:00–00:00 "Tý muộn", while `docs/knowledge/schools.json:58` uses "Tý sớm" for the variant that changes the day at 23:00 (A9-07).
 
 ## Not in scope
