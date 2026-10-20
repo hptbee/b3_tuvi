@@ -2,7 +2,7 @@
 
 This is a recommendation for a **separate** pull request. Nothing here is implemented. No code, test or production formula was edited. The proposal is AI research. It is not source verification and not a release grant.
 
-- **Recommended:** candidate **A1**. Keep the served grade and label it.
+- **Recommended:** candidate **A1**. Keep the served grade and label it. A1 is runtime-neutral but CI-touching (§3).
 - **Owner decision:** the behaviour-changing candidates B, C and D stay UNRESOLVED_CONFLICT.
 
 ## 0. Common facts
@@ -13,7 +13,11 @@ This is a recommendation for a **separate** pull request. Nothing here is implem
 
 **Input notation.** `[can, chi, day, month, hour]` means `calculateTuVi(can, chi, day, month, hour, 1, false)` with `lunarInfo { canIndex: can, chiIndex: chi }`. This is the convention of the section 8 pin. `can` 0 = Giáp … 7 = Tân, 9 = Quý, and `chi` is 1-based (1 = Tý).
 
-**Where flips show.** A flip changes `gradeStatus` in the `POST /api/combinations/match` DTO (`combinationPublic.js:50`). That field is public. At a3e34e2 no `gradeStatus` read was found in `frontend/src`. The interpretation pipeline carries the value only as a diagnostic layer.
+**Where flips show.** A flip changes `gradeStatus` on two public routes:
+- the `POST /api/combinations/match` DTO (`combinationPublic.js:50`);
+- `POST /analyze`, in `statements[].formulaEvaluations[]` (`pipeline.js:139` and `:194-205`; route `interpretationRoutes.js:8`).
+
+At a3e34e2 no `gradeStatus` read was found in `frontend/src`. Inside the pipeline, eligibility uses the value only as a layer and unlocks nothing on `met` (`eligibility.js:163`, `:177`). But it is served, so it is not merely diagnostic.
 
 ## 1. Candidates
 
@@ -72,7 +76,7 @@ Existing tests that a behaviour change would also touch:
 - **`formulaV1.test.mjs:222-234`.** The synthetic chart with Cự Môn and Hóa Lộc in a Tí Mệnh expects `met`. That becomes `not_met` under B, B-p and D1, and stays `met` under C, E1, E2 and E4. Adding Hóa Kỵ gives `not_met` everywhere.
 - **`formulaV1.test.mjs:720-723` and `sprint9Closure.test.mjs:105-109`.** Input [2,0,9,1,9] (Bính, Ngọ) expects `not_met`. Measured: still `not_met` under every candidate except B-po, where it becomes `met`.
 
-## 3. Candidate A1: exact change (recommended)
+## 3. Candidate A1: exact change (recommended; runtime-neutral, CI-touching)
 
 **`backend/src/data/formulaV1.mjs` row 15.** This is a proposal; it has not been applied.
 - Add `basis: 'B3_EDITORIAL_CONVENTION'`, `sourceProfile: 'modern-108s'`, `sourceRef: 'https://www.108s.tw/article/info/227 quý sentence (sprint-9c span sha256 490ffee1…3884)'` and `interpretiveChoices: ['同宮加會 = Mệnh palace itself', '煞 = 6 sát incl. Địa Không/Địa Kiếp, plus Hóa Kỵ']` to the `grade` object.
@@ -87,11 +91,29 @@ Existing tests that a behaviour change would also touch:
 - Add SC-03 and SC-05 as `[true, false]` assertions. They pin the two structural exclusions: Tân by the sát gate, and Hóa outside Mệnh.
 - Replace the comment with: "Pins the served combo_15 grade: a labelled B3 editorial convention encoding the 108s info/227 quý sentence (modern article, identity unresolved). It is not a 紫微斗數全書 reading and must never be cited to 卷一 L663. A change in behaviour needs an owner decision and a deliberate edit of this pin."
 
-**Knock-on effects (not CI-blocking).** Editing `formulaV1.mjs` changes its LF sha256 from `615fe1b5…8af90`.
-- `vietnamese-editorial-adjudication-v1/a8-engine/counts.mjs`, and the a3 and a7 `counts.mjs`, then WARN and exit 0, because they are drift-guarded.
-- `knowledge-first-batch-32/validate-preflight.mjs` pins that hash strictly. It is a checkpoint-bound validator that CI does not run (`ci.yml:32-35`).
-- `formation-engineering-integration.json` records the old hash.
-- Frozen files are not edited. The research CI reports the drift as expected.
+**Knock-on effects.** Editing `formulaV1.mjs` changes its LF sha256 from `615fe1b5…8af90`.
+
+**CI-blocking: must be updated in the same PR.**
+- `backend/test/formationIntegration.test.mjs:15` asserts that every `bindings` entry of `docs/knowledge/formation-engineering-integration.json` matches its file. The `formula` binding (`:5-8`) pins `formulaV1.mjs` to `615fe1b5…`.
+- That test runs in `npm run test:ci`.
+- The A1 PR must set that `sha256` to the new LF hash of `formulaV1.mjs`. The file is outside `frozenScope` and has no freeze-manifest entry, so it may change.
+
+**Drift-guarded: they WARN and exit 0.**
+- `vietnamese-editorial-adjudication-v1/a8-engine/counts.mjs`;
+- the a3 and a7 `counts.mjs`;
+- `human-review-preparation-v1/brightness-adjudication/counts.mjs:26`.
+
+**Not affected by A1.** These import `FORMULAS` but read no grade-object keys:
+- `knowledge-wave-3/formation/counts.mjs:55`;
+- `knowledge-first-batch-29/validate-formations.mjs:3`.
+
+**Strict but not run by CI.** `knowledge-first-batch-32/validate-preflight.mjs` pins the hash strictly. It is checkpoint-bound and CI does not run it (`ci.yml:32-35`).
+
+**Stale by design.** About eight more research JSON files record `615fe1b5…`; a grep of `docs/` finds 9 including `formation-engineering-integration.json`. Most are frozen; they are not edited and simply go stale.
+
+**Confirmed facts.**
+- `gradeStatusFor` (`combinationMatch.js:353-357`) reads only `complete` and `rule`.
+- No test or validator checks the grade object's keys, apart from section 8's `deepEqual` and batch-32's `grade.note`.
 
 **A0 alternative.** Edit only the pin comment and the research docs. `formulaV1.mjs` stays untouched and no hash drifts. The cost is that the label then lives only in prose.
 

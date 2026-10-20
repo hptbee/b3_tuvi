@@ -21,7 +21,9 @@ Machine form: [PROPOSED_REPIN_ADDENDUM.json](PROPOSED_REPIN_ADDENDUM.json). Each
 | R850734-052 | **Chapter level**: 卷一 7913704, 卷二 1963110, 卷三 2268626, no line | all 64 candidate lines (27/29/8); 卷一 L365 is the most relevant but is not selected | SAFE_TO_RECORD (chapter level) |
 | R850734-054 | 卷一 L45 (stored layer); render variant recorded as a display variant | the digest question | **REQUIRES_POLICY_DECISION** |
 
-`SAFE_TO_RECORD` = `SAFE_TO_RECORD_AS_RESEARCH_PROPOSAL`: it means only that writing the row into a new append-only addendum edits nothing existing. It is not a verification. Counts: 11 SAFE, 1 REQUIRES_POLICY_DECISION.
+Vocabulary: `SAFE_TO_RECORD` = `SAFE_TO_RECORD_AS_RESEARCH_PROPOSAL` means only "may be recorded as an append-only research proposal; nothing applied". It edits nothing existing and is not a verification, approval or grant. `REQUIRES_POLICY_DECISION` means the row cannot be recorded or acted on without an owner/policy decision.
+
+**Hash note.** For script-variant spans, `matchedWindowSha256` is computed over the punctuation- and whitespace-stripped line, so the window length can differ from the span length (for example 004/020 span 0: span 16 versus window 15). It is not a hash of the span text; `spanSha256` is. Counts: 11 SAFE, 1 REQUIRES_POLICY_DECISION.
 
 **Why 054 is held.** A6 found that the Sprint 9C `sourceDigest` bound to this record (`de-ngo-hung-do.json:13`) equals the hash of stored L45 only after the variant glyph is substituted, so it is a render-layer digest. The stored-layer locator can be recorded safely, but correcting or re-binding the digest touches a frozen decision file and a test-bound value (TC-02, TXV-07, HQ-B2-02). That is a policy decision, not an addendum row.
 

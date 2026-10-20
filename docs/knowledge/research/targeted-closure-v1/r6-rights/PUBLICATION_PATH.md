@@ -32,7 +32,7 @@ Proposal (`AI_RECOMMENDED_FOR_VN_PROFILE`, method only):
 2. The author does not have the source passage visible while drafting. Record this attestation.
 3. Use a different structure, order, examples and rhythm from the source; no sentence-by-sentence restating.
 4. A second reviewer (human; naming the role is `REQUIRES_POLICY_CHANGE`) compares draft to source using the close-paraphrase test: if the sentence cannot be written without the source sentence in view, treat it as a copy.
-5. Record per text: `wordingId`, `claimId`, author role, reviewer role, date, attestation, `sha256Lf` of the wording, and the source locators it is based on, without source text.
+5. Record per text: `wordingId`, `claimId` (internal only, never exposed with preview content; see section 4 safeguard 13), author role, reviewer role, date, attestation, `sha256Lf` of the wording, and the source locators it is based on, without source text.
 
 **Paraphrase does NOT automatically resolve copyright.** A close paraphrase is a risk and is handled as a copy. The line between independent and close wording is a legal question (RP-10) and stays `UNKNOWN`. Independent wording is only `ENGINEERING_SAFE_TO_PREPARE` as an internal draft, not placed in product. The 139 V1 project-wording rows stay BLOCKED until rewritten by a human editor (RP-08).
 
@@ -41,24 +41,26 @@ Proposal (`AI_RECOMMENDED_FOR_VN_PROFILE`, method only):
 All notice files go in a separate PR, new files only; excerpts and frozen files are not edited. Attribution is a courtesy or a licence condition, never a licence for T1/V1/H1.
 - **Wikisource Qing 全書 (BY-SA):** the notice names the licence (CC BY-SA 4.0, older edits possibly 3.0; GFDL observed), page URL and history URL, and revisions 7913704, 1963110, 2268626. Excerpts remain verbatim and isolated in `source-reproducibility-v3/qing-excerpts/`; no blending into project text, because modified or added content raises share-alike. Reach of share-alike on the repository is a legal question, `UNKNOWN`.
 - **NAJ 子060-0001:** credit string 国立公文書館所蔵; mark any modification (for example "processed by the project"); no claim that modified data is NAJ's; URL plus hash; no NAJ images. Catalogue metadata CC0 per A12. Recording the terms is an owner addendum.
-- **iztro (MIT):** keep the copyright and permission notice with the software; do not use or display its transcription page until the MIT versus all-rights-reserved footer conflict is reconciled.
+- **iztro (MIT):** (owner flag: the inherited "do not use the transcription page" conflicts with all 14 existing claims and R1's Juan2 source, which come from that page; the owner must reconcile this, it is not resolved here) keep the copyright and permission notice with the software; do not use or display its transcription page until the MIT versus all-rights-reserved footer conflict is reconciled.
 - **T1, V1, H1:** cite by id, locator, hash, length only.
 
 ## 4. Optional opt-in "AI-editorial research preview" (proposal)
 
-Status: `REQUIRES_POLICY_CHANGE` and `REQUIRES_RIGHTS_CLEARANCE`. Nothing here is built or authorized. It does not activate public interpretation (`publicRelease` stays withheld; this is a different, separately gated surface) and it adds no release grant.
+Status: `REQUIRES_POLICY_CHANGE` and `REQUIRES_RIGHTS_CLEARANCE`. Nothing here is built or authorized. It does not activate public interpretation (`publicRelease` stays withheld; this is a different, separately gated surface) and it adds no release grant to `RECORD_GRANTS`. **The preview IS a publication channel**: showing AI-drafted text to users is a publication act that needs its own recorded release authorization (a separate owner decision, D-R6-09), distinct from and not implied by any existing gate.
+
+**Prerequisites (do not exist today).** Authentication and an age or adult check do not exist: the backend depends only on express, cors and dotenv. "Authenticated adult" and "per-user opt-in" are therefore prerequisites to be built under a separate decision (`REQUIRES_POLICY_CHANGE`), and "adult" is not testable without such a system. Until then S10 and the audience rule cannot be verified.
 
 **Proposed product policy.**
 - Who may see it: only an authenticated adult user who explicitly opts in on a dedicated screen after reading the notice; default is not visible. Optional narrower first stage: named testers only.
 - Labelling: every item carries the fixed label "AI-drafted editorial text. Not verified by an expert. Not a prediction." (Vietnamese version to be written under section 2) and a visible badge; the label is part of the data, not only the UI.
 - Disclaimers: reflective reading aid; no prediction of events, health, illness, death, fertility or family outcomes; no advice; sources shown as id + locator only, no source sentences.
 - Content: only wording that passed section 2 and is recorded, with no T1/V1/H1 text and no close paraphrase.
-- Owner authorization (separate, written, recorded, not inferred from this document): (a) approve the product policy; (b) accept residual rights risk, or obtain RP-10 legal advice and RP-09/RP-10 clearance for the wording and sources it draws on; (c) approve the reviewer roles; (d) name the kill-switch owner. All are `REQUIRES_POLICY_CHANGE`; items touching source text are also `REQUIRES_RIGHTS_CLEARANCE`.
+- Owner authorization (separate, written, recorded, not inferred from this document): (a) approve the product policy; (b) rights clearance (RP-09/RP-10 legal advice or written grant) for the wording and sources it draws on, which stays `REQUIRES_RIGHTS_CLEARANCE`; an owner choice to proceed despite residual risk is an owner policy choice, not a rights state and not clearance; (c) approve the reviewer roles; (d) name the kill-switch owner. All are `REQUIRES_POLICY_CHANGE`; items touching source text are also `REQUIRES_RIGHTS_CLEARANCE`.
 
 **Testable technical safeguards** (each is an assertion S1-S12 in PROPOSAL.json; to be implemented as tests later, not built now):
 1. Feature flag default off; a missing or unparseable value means off.
-2. Separate route and separate response field (`aiEditorialPreview`); never inside the expert-verified interpretation fields or the meaning API payload.
-3. Never mixed: a response containing preview content has no expert-verified or released content, and the reverse.
+2. Separate route and separate response field (`aiEditorialPreview`); never inside the meaning API payload or any future expert-verified interpretation field (those expert-verified fields do not exist yet; they are future fields).
+3. Never mixed: a response containing preview content has no (future) expert-verified or released content, and the reverse.
 4. Release-grant invariants unchanged: `RECORD_GRANTS` stays empty arrays, `evaluateRecordRelease` output is identical with the flag on or off, `publicAllowed` false for every record.
 5. Preview content must carry `provenance: ai_editorial`, `expertVerified: false`, `releaseAuthorized: false`, the label text and a wording id; a missing field makes the serializer fail closed.
 6. Content gate: no T1/V1/H1 run (hash denylist), no Han run over 4 characters, no deterministic health/illness/death/fertility/family claim type.
@@ -68,6 +70,11 @@ Status: `REQUIRES_POLICY_CHANGE` and `REQUIRES_RIGHTS_CLEARANCE`. Nothing here i
 10. Opt-in is stored per user and revocable; revocation removes the field.
 11. Static denylist of forbidden terms (section 5) over the preview schema, labels and copy.
 12. Distinct id prefix for preview items.
+13. No withheld-claim linkage: no preview item is derived from, keyed to or linkable to any withheld `claimId`; no shared or derivable ids; wording records keep `claimId` internal only.
+14. `evaluateClaimRelease` output is identical with the flag on and off (in addition to `evaluateRecordRelease`).
+15. A test joins `/analyze` output with preview output and finds no shared or derivable ids (claimIds, claimApplicability entries, sourceReferences).
+
+Owner note (pre-existing, not created here): `/analyze` already returns claimIds, claimApplicability (eligible) and sourceReferences for WITHHELD claims publicly (analyze.js spreads the analysis; pipeline.js:140-148). That exposure is itself an open issue for the owner (roadmap E-02) and is why safeguards 13-15 exist.
 
 ## 5. Strict separation from expert-verified interpretation
 
@@ -87,4 +94,4 @@ Status: `REQUIRES_POLICY_CHANGE` and `REQUIRES_RIGHTS_CLEARANCE`. Nothing here i
 
 ## Decisions required
 
-See `requiredDecisions` in PROPOSAL.json: D-R6-01 to D-R6-08.
+See `requiredDecisions` in PROPOSAL.json: D-R6-01 to D-R6-11.

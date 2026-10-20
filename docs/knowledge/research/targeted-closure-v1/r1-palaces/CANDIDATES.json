@@ -63,6 +63,14 @@
   "hypotheticalEligibleIfOnlyProposableApproved": 721,
   "note": "Fixed-cohort engineering reachability of the proposed predicate (production engine, read-only). Hypothetical figures are not approvals, prevalence, accuracy or product completion."
  },
+ "q1StructuralChecks": {
+  "kinhPositives": 90,
+  "kinhWithLocTonInMenh": 90,
+  "kinhWithDaInHuynhDe": 90,
+  "kinhAtMaoDau": 24,
+  "kinhGiapCanhYear": 24,
+  "daAtMaoDau": 0
+ },
  "sectionRanges": [
   {
    "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -109,7 +117,15 @@
    "outcome": "NO_NEW_EVIDENCE",
    "outcomeNote": "Re-reading of a Qing line already committed in source-reproducibility-v3; no new primary evidence was acquired. It does not change the inherited outcome (Phụ Mẫu uncovered) until the policy steps and independent reviews in approvalStillRequired happen.",
    "contentFlags": [
-    "FAMILY_ADJACENT_ATTRIBUTED_ONLY"
+    "FAMILY_ADJACENT_ATTRIBUTED_ONLY",
+    "IMPLIES_ADVERSE_FOR_PARENTS"
+   ],
+   "valenceAssessment": "The clause states no explicit parental outcome, but that understates it. 怕臨 is a negative valuation given in a generic three-palace list inside a Kình/Đà commentary, not a Phụ Mẫu-specific statement. The same line glosses 羊 as 刑 and 陀 as 忌 and has a clause on harming kin (傷親) when they are with Sun/Moon. J2 L818 equates Sun/Moon with the parents, and J2 L841–L842 make the 刑克 reading of Kình/Đà in Phụ Mẫu explicit. Any annotation therefore implies \"adverse for parents\" and must be treated as family-adjacent negative content.",
+   "wordingRules": [
+    "Attribute only: name the commentary, the list and the term 怕臨; do not translate it into an effect.",
+    "FORBIDDEN: any paraphrase of harm, loss, death, illness, separation, conflict or misfortune for parents or family (including 刑, 克, 傷親 or \"bad for parents\"), in any language.",
+    "FORBIDDEN: presenting the three-palace list as a Phụ Mẫu-specific judgment.",
+    "Must state that the Juan2 Phụ Mẫu preamble, birth-region/birth-year/branch/stem exceptions and cohosts are unevaluated."
    ],
    "source": {
     "sourceId": "ziwei-quanshu-tradition",
@@ -158,7 +174,9 @@
     "the remaining clauses of WS1 L448 (Mệnh triad, Sun/Moon, limits, illness wording)",
     "any statement about real parents, parental health, death or separation",
     "Juan2 Phụ Mẫu preamble rule (Thái Dương/Thái Âm brightness, day/night birth) — not evaluated",
-    "year-branch exceptions in WS1 L440/L444 — not evaluated (no year-branch operator in the condition contract)",
+    "WS1 L440 Kình exceptions — 北方生人 (birth region; not chart-derivable) and 四墓 birth years — and WS1 L444 Đà 辰戌丑未 birth years: not evaluated (no birth-region or year-branch operator)",
+    "WS1 L440 卯酉 placement clause (Kình at Mão/Dậu: severe 刑克) — omitted; expressible with the existing palace `branch` op, but its content is harm-deterministic",
+    "WS1 L440 六甲六庚 stem clause — omitted; claim-level yearStem holds a single stem and is not an exclusion, so it needs a new operator",
     "not_an_integrated_palace_judgment",
     "not_a_whole_chart_judgment",
     "no_public_release",
@@ -170,7 +188,9 @@
     "Negative: neither Kình Dương nor Đà La in the Phụ Mẫu palace (962/1152 on the cohort).",
     "Negative: Kình Dương or Đà La only in Huynh Đệ, Điền Trạch or Tật Ách (wrong host).",
     "Negative: Lộc Tồn (not Kình/Đà) in Phụ Mẫu (98 charts).",
-    "Structural property: on this engine every Kình-at-Phụ-Mẫu chart has Lộc Tồn in Mệnh (90/90); Đà-at-Phụ-Mẫu never does (0/100).",
+    "Structural confound: every Kình positive (90/90) is a Lộc Tồn-in-Mệnh chart, which also places Đà in Huynh Đệ (90/90), since Kình/Đà flank Lộc Tồn. Kình positives are therefore not independent of the Lộc Tồn placement, and fixtures cannot separate them. Đà-at-Phụ-Mẫu never has Lộc Tồn in Mệnh (0/100).",
+    "Boundary (WS1 L440 卯酉 clause): Kình in Phụ Mẫu at Mão/Dậu on 24/90 positives; Đà never sits there (0/100).",
+    "Boundary (WS1 L440 六甲六庚 clause): Kình positives in Giáp/Canh years 24/90. These coincide structurally with the Mão/Dậu cell, because Giáp puts Lộc Tồn in Dần and Canh puts it in Thân.",
     "Boundary: positive host in a 四墓 birth year (Kình 28/90, Đà 34/100) — the WS1 L440/L444 exceptions would plausibly turn these into non-dread cases if \"生人\" is read as birth-year branch; unresolved.",
     "Boundary: positive host with a major star cohost (164/190) or without (26/190); with any of the six adverse stars besides the target."
    ],
@@ -258,7 +278,7 @@
       "lfLineSha256": "7d81728d455c4e23148f0b98a01c3c7c546cb9ed060bd12dddec7b6378f78ec4",
       "fileSha256": "82af8a3840e2b0dab93b8faff58ac9ce40afe64691bfdcf6887ca624dd1fe7f3"
      },
-     "description": "Same 卷一 Q&A, Kình Dương entry: birth-region and 四墓 birth exceptions to its adversity, and positive traits when 入廟. Qualifies an unconditional \"dread\" reading."
+     "description": "Same 卷一 Q&A, Kình Dương entry. It has two exceptions: 北方生人 (birth region, not chart-derivable) and 四墓 birth years. It gives positive traits when 入廟. It has a 卯酉 placement clause (severe harm; expressible with the palace branch op) and a 六甲六庚 stem clause (needs a new exclusion operator). Qualifies and intensifies an unconditional \"dread\" reading."
     },
     {
      "locator": {
@@ -311,10 +331,11 @@
    ],
    "draftWordingVi": {
     "status": "AI_DRAFT_NOT_REVIEWED",
-    "text": "Trong phần hỏi đáp ở 卷一 của bản Wikisource 紫微斗數全書 (lời gán cho 玉蟾先生), cung Phụ Mẫu được liệt kê cùng Huynh Đệ và Điền Trạch là ba cung mà Kình Dương, Đà La “sợ lâm” (怕臨). Đây là ghi chú lời văn truyền thống về vị trí sao, không phải dự đoán về cha mẹ, sức khỏe hay quan hệ gia đình của người thật; ngoại lệ theo năm sinh, độ sáng, sao đồng cung và quy tắc Thái Dương/Thái Âm ở mục Phụ Mẫu của 卷二 chưa được đánh giá."
+    "text": "Trong phần hỏi đáp ở 卷一 của bản Wikisource 紫微斗數全書 (lời gán cho 玉蟾先生), cung Phụ Mẫu nằm trong danh sách chung ba cung (cùng Huynh Đệ và Điền Trạch) mà Kình Dương, Đà La “sợ lâm” (怕臨). Đây là ghi chú lời văn truyền thống về vị trí sao, không phải nhận định riêng về cung Phụ Mẫu hay dự đoán về cha mẹ, sức khỏe hay quan hệ gia đình của người thật; ngoại lệ theo nơi sinh, năm sinh, cung Mão/Dậu, can năm, độ sáng, sao đồng cung và quy tắc Thái Dương/Thái Âm ở mục Phụ Mẫu của 卷二 chưa được đánh giá."
    },
    "rightsStatus": "UNKNOWN — Wikisource licence facts are recorded in qing-excerpts/LICENSE_AND_ATTRIBUTION.md without a legal conclusion; any public use REQUIRES_RIGHTS_CLEARANCE.",
    "approvalStillRequired": [
+    "A wording-policy decision on whether family-adjacent negative valuation may be annotated at all, with the harm-paraphrase prohibition in wordingRules.",
     "Owner/Lead policy decision allowing a Qing-witness source-palace claim (today sourcePalaceBinding.js pins the iztro Juan2 edition) and a sources.json edition entry for WS1 rev 7913704 or for a committed, pinned iztro Juan1 transcription (not committed today).",
     "A second committed witness of the same line (e.g. pinned iztro ancientBook-1) to check transcription and traditional/simplified variance; none is committed.",
     "A frozen proposal packet in the foundational-packet format: span/context files, full 卷一 Kình/Đà Q&A context (WS1 L440, L444, L448), condition-tree and wording digests, manifest.",

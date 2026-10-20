@@ -63,7 +63,9 @@ All paths are under `docs/knowledge/research/targeted-closure-v1/`.
 **Protected text.**
 - T1, V1 and H1 passages never appear. Use ids, locators, LF sha256 and lengths, with at most 4 differing characters.
 - Qing text may appear only as committed in `source-reproducibility-v3/qing-excerpts/`, cited by file and line.
-- Han runs longer than 4 characters do not appear outside the titles 紫微斗數全書.
+- Han runs longer than 4 characters do not appear, with two exceptions:
+  - the title 紫微斗數全書;
+  - the NAJ institution credit 国立公文書館所蔵, which NAJ's reuse terms require as attribution. This exception was added by the Lead during review (V2 minor 5).
 
 **No forced content.**
 - Do not invent sources or content to reach coverage.

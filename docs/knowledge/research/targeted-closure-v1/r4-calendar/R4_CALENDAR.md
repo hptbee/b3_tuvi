@@ -4,11 +4,11 @@ Inherited decisions are in `vietnamese-editorial-adjudication-v1/a9-fortune/` (A
 
 ## Result
 
-`NO_NEW_EVIDENCE` for all four conventions. Every inherited outcome stands. `ESCALATIONS.json` is empty because no conflicting classical reading was found.
+`NO_NEW_EVIDENCE` for all four conventions, scoped to the sources actually searched: the T1 and V1 text layers and the committed repo files. Every inherited outcome stands. `ESCALATIONS.json` is empty because no conflicting classical reading was found.
 
 ## What was searched
 
-Case-insensitive greps of the T1 text layer (644 lines on disk; sha256 of the file in README) and the V1 text layer, plus the repo files. Counts are hits per file; T1 first, then V1.
+Case-insensitive greps of the T1 text layer (T1: 10,414 lines by `grep -c ""`; V1: 7,538; sha256 in README) and the V1 text layer, plus the repo files. Counts are hits per file; T1 first, then V1.
 
 | Term | T1 | V1 | Reading |
 | --- | --- | --- | --- |
@@ -39,3 +39,7 @@ Not performed. Nothing in the local layers pointed to a specific citable primary
 ## Not claimed
 
 No human or expert verification, no `SOURCE_VERIFIED`, no change to runtime, release grants or `RECORD_GRANTS`.
+
+## Open follow-up (not a finding)
+
+The Vietnamese manuals newly identified in `r2-tuhoa/` (Thiên Lương, Tử Vi Nghiệm Lý Toàn Thư; Hoàng Thường and Hàm Chương, Tử Vi Khảo Luận) were not searched by R4. They may state leap-month, Tý-hour or age conventions. Until they are searched, the NO_NEW_EVIDENCE result does not cover them.

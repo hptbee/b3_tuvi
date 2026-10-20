@@ -18,7 +18,7 @@ Sprint-9c committed the 108s info/227 span on 2026-10-13, before #112.
 - **Basic condition:** Cự Môn sits in Mệnh at 子 or 午.
 - **Noble grade (貴格):** 子 only. In the same palace, 祿, 權 or 祿存 is added (wording 同宮加會). No 煞忌 inside 三方四正.
 
-**The served grade matches the noble-grade sentence condition for condition** (`formulaV1.mjs:378-387`):
+**The served grade encodes the noble-grade sentence** (`formulaV1.mjs:378-387`). Five conditions are explicit in the sentence, and two are B3 choices:
 
 | Grade condition | In the span |
 | --- | --- |
@@ -39,10 +39,10 @@ Locators and line hashes are in `FINDINGS.json` `layerSupport`. No Qing, T1, V1 
 | --- | --- | --- | --- | --- | --- | --- |
 | 108s basic sentence | 子, 午 | Mệnh | Cự Môn | - | - | formation only (exact) |
 | 108s noble sentence | 子 | Mệnh | 祿, 權, 祿存 (any) | same palace (narrow) | 煞忌 in 三方四正 | **yes** |
-| 卷一 L594 | 子, 午 | - | 明祿/暗祿 enhancement | - | - | no |
+| 卷一 L594 (Qing layer) | 子, 午 | - | 明祿/暗祿 enhancement | - | - | no; the Ming commentary on this couplet adds 科 and 祿 |
 | 卷一 L661 | 子, 午 | Mệnh | Cự Môn | - | - | formation only |
 | 卷一 L663 | 子, 午 | 身命 | 科 and 祿 | 三方 | none | no (inherited V1 ruling) |
-| Ming commentary (W1 G:117, AI) | 子, 午 | 身命 | 科 and 祿 converging | trine partners | none | no; it is a zone reading for L663 |
+| Ming commentary on the L594 couplet (W1 G:117, AI) | 子, 午 | 身命 | 科 and 祿 from 寅戌申辰 | trine partners | none | no; it is consistent with the L663 三方, but it annotates L594, not L663 |
 | 卷二 L842 | 子, 午 | Mệnh | 丙/戊 stems adverse | - | stem outcome | no |
 | 卷二 L843 | 子, 午 | 身命 | 科, 權, 祿 meeting | 會 (unnamed) | Kình, Đà, Hỏa, Linh, Kỵ (no Không/Kiếp) | partly: 權 and a negative clause |
 | 卷三 L495 | 子, 午 | - | 科, 權, 祿 | - | - | partly: 權; Tân/Quý upper, Đinh/Kỷ next |
@@ -63,7 +63,7 @@ Locators and line hashes are in `FINDINGS.json` `layerSupport`. No Qing, T1, V1 
   - the 三方四正 sát/Kỵ gate.
   The 子-only branch, Lộc Tồn, the missing Khoa and the gate as a grade condition have no 全書 support. Quyền is shared with 卷二 and 卷三.
 - **Engineering choices within 108s:**
-  - 同宮加會 read as the Mệnh palace itself. The wider reading adds 48 charts.
+  - 同宮加會 read as the Mệnh palace itself. The wider reading (加會 = meeting from 三方四正) may be the more natural one; it adds 48 charts.
   - Địa Không and Địa Kiếp counted as 煞. Without them, 36 charts are added. 卷二 L843 names only four sát plus Kỵ.
 - **Labelling choice:** a 108s predicate is attached to a row whose formation profile is `toan-thu`, and it has no own `sourceRef`.
 
@@ -82,6 +82,7 @@ The universe and method are as in A8: 259,200 charts, 3,600 formation charts. To
 | L663, trine partners only | 36 (unreachable: 0 met) |
 | L663, trine partners, either operand | 588 |
 | 卷二 L843 gate | 288 |
+| 卷二 L843 without the gate (C-n) | 2,412 |
 | 卷三 / T1 all three Hóa | 156 |
 | L495 stem grade | 756 (not expressible) |
 | Engineering toggles within 108s | 36 to 48 |
@@ -94,6 +95,8 @@ The A8 range of 126 to 2,844 still brackets these, except the degenerate B-p (36
 No **served** text cites L663 or the 全書 for the grade:
 - the public DTOs omit `sourceRef` and the catalog prose;
 - no `gradeStatus` read was found in `frontend/src`.
+
+`gradeStatus` itself is served on two public routes: `/api/combinations/match` and `POST /analyze` (`formulaEvaluations`).
 
 Internal and documentation issues (`FINDINGS.json` `overAttribution`):
 - **`formulaV1.mjs:377`.** The row `sourceRef` joins "Toàn Thư quyển I" with the 108s URL, and the grade has no ref of its own. This is an internal ambiguity.
@@ -108,9 +111,10 @@ Internal and documentation issues (`FINDINGS.json` `overAttribution`):
 
 ## 6. Recommendation
 
-**Keep the served grade as a labelled B3 editorial convention** (`AI_SELECTED_PROVISIONAL`). The change is candidate A1, a behaviour-neutral separate PR (`ENGINEERING_SAFE_TO_PREPARE`):
+**Keep the served grade as a labelled B3 editorial convention** (`AI_SELECTED_PROVISIONAL`). The change is candidate A1, a runtime-neutral but CI-touching separate PR (`ENGINEERING_SAFE_TO_PREPARE`):
 - label the grade object with `basis`, `sourceProfile: 'modern-108s'`, `sourceRef` and `interpretiveChoices`;
-- rewrite the pin comment.
+- rewrite the pin comment;
+- update the `formulaV1.mjs` sha256 binding in `docs/knowledge/formation-engineering-integration.json`. This is CI-blocking via `formationIntegration.test.mjs:15`.
 
 **Proposed Vietnamese label:** "Mức quý cách theo quy ước biên tập của B3, dựa trên bài viết hiện đại 108s (info/227); không phải câu của Tử Vi Đẩu Số Toàn Thư."
 

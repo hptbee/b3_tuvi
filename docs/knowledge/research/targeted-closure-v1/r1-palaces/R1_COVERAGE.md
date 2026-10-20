@@ -79,7 +79,19 @@ Reachability is measured on the fixed 1,152-chart cohort (input sha256 `832ede7a
 
 ### R1-PM-Q1 in brief
 
-**Statement.** In the 卷一 Q&A commentary attributed to 玉蟾先生, Kình Dương and Đà La are said to "dread" (怕臨) three palaces: Huynh Đệ, Điền Trạch and Phụ Mẫu. This is a placement valuation. It states no explicit parental, health or death outcome.
+**Statement.** In the 卷一 Q&A commentary attributed to 玉蟾先生, Kình Dương and Đà La are said to "dread" (怕臨) three palaces: Huynh Đệ, Điền Trạch and Phụ Mẫu. The clause states no explicit parental, health or death outcome, but that understates it:
+
+- 怕臨 is a negative valuation given in a **generic three-palace list** inside a Kình/Đà commentary. It is not a Phụ Mẫu-specific statement.
+- The same line glosses 羊 as 刑 and 陀 as 忌, and has a clause on harming kin (傷親) when they are with Sun/Moon.
+- J2 L818 equates Sun/Moon with the parents, and J2 L841–L842 make the 刑克 reading of Kình/Đà in Phụ Mẫu explicit.
+
+**Any annotation therefore implies "adverse for parents"** and is flagged `IMPLIES_ADVERSE_FOR_PARENTS`.
+
+**Wording rule (binding on any draft):**
+
+- Attribute only: name the commentary, the list and the term 怕臨.
+- Any paraphrase of harm, loss, death, illness, separation, conflict or misfortune for parents or family is **forbidden**, in any language. This includes 刑, 克, 傷親 and "bad for parents".
+- The list must not be presented as a Phụ Mẫu-specific judgment.
 
 **Predicate.** The predicate is an OR, because the two stars never share a palace on a valid chart (cohort: both 0).
 
@@ -88,11 +100,18 @@ Reachability is measured on the fixed 1,152-chart cohort (input sha256 `832ede7a
 - Positives: Kình 90 and Đà 100, together 190/1152. All 12 host branches and both genders are reached.
 - Major-star cohost: 164 positives have one, 26 do not.
 - Other adverse stars in the host (Hỏa, Linh, Không, Kiếp): 52 positives.
-- Engine structure: every Kình-at-Phụ-Mẫu chart has Lộc Tồn in Mệnh (90/90).
+- **Structural confound:** every Kình positive (90/90) is a Lộc Tồn-in-Mệnh chart. That placement also puts Đà in Huynh Đệ (90/90), because Kình and Đà flank Lộc Tồn, here flanking Mệnh. Kình positives are therefore not independent of the Lộc Tồn placement, and fixtures cannot separate them. No Đà positive has Lộc Tồn in Mệnh (0/100).
 
 **Counterexamples and qualifiers from the same book:**
 
-- **WS1 L440 (Kình) and L444 (Đà)** give birth-year exceptions (四墓 / 辰戌丑未) and favourable 入廟 readings. 62 of the 190 positives fall in 四墓 birth years. The condition contract has no year-branch operator, so these exceptions cannot be executed today.
+- **WS1 L440 (Kình) and L444 (Đà)** give favourable 入廟 readings and these exceptions:
+  - Kình: 北方生人 (birth region; not derivable from a chart) and 四墓 birth years;
+  - Đà: 辰戌丑未 birth years.
+
+  62 of the 190 positives fall in 四墓 birth years. There is no birth-region or year-branch operator, so these exceptions cannot be executed today.
+- **WS1 L440 (excerpt line 32) also has two omitted clauses:**
+  - a **卯酉 placement clause**: Kình at Mão/Dậu, with severe 刑克. It is expressible with the existing palace `branch` op, but its content is harm-deterministic. It covers 24/90 Kình positives; Đà never sits there.
+  - a **六甲六庚 stem clause**: 24/90 Kình positives fall in Giáp/Canh years. These are the same structural cell, because Giáp puts Lộc Tồn in Dần and Canh puts it in Thân. Claim-level `yearStem` holds a single stem and is not an exclusion, so this clause needs a new operator.
 - **J2 L841 and L842** are the Kình and Đà entries of the Juan2 Phụ Mẫu section. They are deterministic family wording that auspicious stars soften. They are cited only as modifiers and are not proposed.
 - **J2 L818**: the Sun/Moon preamble governs the parents palace first. The annotation must state that it is unevaluated.
 
@@ -100,6 +119,7 @@ Reachability is measured on the fixed 1,152-chart cohort (input sha256 `832ede7a
 
 **Still required:**
 
+- A wording-policy decision on whether family-adjacent negative valuation may be annotated at all. The harm-paraphrase prohibition above applies.
 - A Lead or owner policy decision allowing a Qing-witness claim. The binding pins the iztro Juan2 edition only, and `sources.json` has no WS1 edition id.
 - A second committed witness (for example, a pinned iztro Juan1, which is not committed today).
 - Rights: `UNKNOWN`.
@@ -108,7 +128,7 @@ Reachability is measured on the fixed 1,152-chart cohort (input sha256 `832ede7a
   - the translation of 怕臨;
   - the per-star reading of 二星;
   - whether splitting one of the three listed palaces is faithful;
-  - whether the year exceptions must become conditions;
+  - whether the 北方生人, 四墓, 卯酉 and 六甲六庚 qualifiers must become conditions;
   - the family-adjacent framing.
 - A decision record, a binding entry and a before/after run, all by the Lead or engineering.
 

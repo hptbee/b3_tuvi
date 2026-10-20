@@ -97,9 +97,9 @@ Also searched, without a full read:
 
 | sha256 (LF) | Path |
 | --- | --- |
-| `08812cf6d5b4dd77c2deecef4924095a981af9c4cbc4fad6a113d20e03fd8f51` | CANDIDATES.json |
-| `099fa682903c357940df18f4e60796eb3eb26c781b67774c880787c401a994ca` | counts.mjs |
-| `751b36bfb83e2dbc843cbe181b8fe7b226094f2936611e427fdf0da5d8f79ee0` | R1_COVERAGE.md |
+| `6ea98dc8e5c763acbafcf773de314e6e6062ccdeb354a13141b42c107d3b9d1e` | CANDIDATES.json |
+| `94eb5c45811c2245b28fc37f9c49c130798f2f10d9f665e2aace5af6aa553ba9` | counts.mjs |
+| `0bbe861ea09caf1f8712b1d7a6f6c2f3c01a98c84e13e2ef322790dca2faacb0` | R1_COVERAGE.md |
 
 ### Key figures
 
@@ -107,3 +107,16 @@ Also searched, without a full read:
 - **R1-PM-Q1:** 190 positive / 962 negative / 0 unresolved, a gain of 74 charts (hypothetically 721/1152). Of the 190 positives, 62 fall in 四墓 birth years and 80 are preamble-sensitive.
 - **Palaces with no major star:** Phụ Mẫu 170, Tử Tức 186, Tật Ách 210.
 - **Boundary hours:** 576 charts use hour 6 or 18.
+
+### Review fixes (Lead-relayed V1/V2, bounded)
+
+1. **Valence (V1).** R1-PM-Q1 is now flagged `IMPLIES_ADVERSE_FOR_PARENTS`. The 怕臨 item sits in a generic three-palace list. The same line glosses 羊/陀 as 刑/忌 and has a 傷親 clause with Sun/Moon. J2 L818 equates Sun/Moon with the parents, and J2 L841–L842 make the 刑克 reading explicit. A wording rule now forbids any harm paraphrase (`wordingRules` in CANDIDATES.json).
+2. **WS1 L440 qualifiers (V1/V2).**
+   - The 北方生人 exception is added next to 四墓.
+   - The omitted 卯酉 placement clause is recorded. It is expressible with the palace `branch` op and covers 24/90 Kình positives (Đà 0/100).
+   - The 六甲六庚 stem clause is recorded: 24/90 Kình positives fall in Giáp/Canh years, the same structural cell. It needs a new exclusion operator, because `yearStem` holds a single stem.
+3. **Structural confound (V1).** Every Kình positive is a Lộc Tồn-in-Mệnh chart with Đà in Huynh Đệ (90/90 each).
+   - These figures are now in `q1StructuralChecks`, and counts.mjs checks them.
+   - Re-run: `locatorsChecked 27`, `failures []`, `engineRecount true`, exit 0.
+   - The guard composite is unchanged.
+   - No git command was run for these fixes.

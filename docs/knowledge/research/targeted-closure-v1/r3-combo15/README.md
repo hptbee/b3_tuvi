@@ -8,9 +8,9 @@ Worker R3 of [targeted-closure-v1](../CONTRACT.md). AI research only.
 ## Result
 
 `NEW_EVIDENCE_CHANGES_OUTCOME`, scoped to one fact.
-- **The superseded fact.** The 108s source of the grade rule *is* captured. Sprint-9c committed a 56-code-point span of 108s info/227. Its recomputed sha256 equals the recorded `sourceDigest` `490ffee1…3884`. The served grade encodes that span's noble-grade sentence condition for condition, with two narrow interpretive choices.
+- **The superseded fact.** The 108s source of the grade rule *is* captured. Sprint-9c committed a 56-code-point span of 108s info/227. Its recomputed sha256 equals the recorded `sourceDigest` `490ffee1…3884`. The served grade encodes that span's noble-grade sentence: 5 conditions are explicit, and 2 are B3 choices. The wider reading of 加會 may be the more natural one.
 - **What still stands.** The rest of ESC-A8-01: not a transcription of 卷一 L663, never cite L663, owner decision, separate PR.
-- **Recommendation.** Keep the grade as a **labelled B3 editorial convention** (`AI_SELECTED_PROVISIONAL`), via the behaviour-neutral candidate A1 (`ENGINEERING_SAFE_TO_PREPARE`, separate PR).
+- **Recommendation.** Keep the grade as a **labelled B3 editorial convention** (`AI_SELECTED_PROVISIONAL`), via candidate A1 (`ENGINEERING_SAFE_TO_PREPARE`, separate PR). A1 is runtime-neutral, but it is CI-touching: it must also update the `formulaV1.mjs` binding in `docs/knowledge/formation-engineering-integration.json`.
 - **Still for the owner.** Re-specifying the grade from a 全書 layer stays `UNRESOLVED_CONFLICT`. Measured cost: 126 to 2,412 of 3,600 formation charts flip, depending on the reading (36 for the degenerate trine-partner reading B-p, which no chart can meet).
 
 ## Files
@@ -62,6 +62,13 @@ Worker R3 of [targeted-closure-v1](../CONTRACT.md). AI research only.
 | backend/src/interpretation/eligibility.js | 19c8f7733eed8b2715e566448fac59172dc57975e23cbb7d0e93d7dc831a6a99 |
 | backend/test/vnEditorialRecommendation.test.mjs | e8d313c6f43347c68a5de610f31ec80932a6dba440d5a4fb92d1b3c981de7ec6 |
 | backend/test/formulaV1.test.mjs | ce12e3a3c9e5d7f31b4b0a763271d44bca4992387f2e4ef94ad15c05edaaee59 |
+| backend/test/formationIntegration.test.mjs (review-fix round) | b3d68689e7251fb65dbacd2650c22ceeeeee90f2fd51ec48f4d77e8ad5fb0c29 |
+| backend/package.json (review-fix round; `test:ci`) | e012f28b77bb822f4987043db493d3e67980e3a72bb83b6d2066cde5ba6be003 |
+| backend/src/interpretation/pipeline.js (review-fix round) | 3443d5007b5c3dd2c1377cf041c98ffef121cc7fc76dae3904d3c5610fa95023 |
+| backend/src/routes/interpretationRoutes.js (review-fix round) | 7993ec91419131a1da260cb342986219c076ae27df51c71c41587e38f7187fa3 |
+| docs/knowledge/research/human-review-preparation-v1/brightness-adjudication/counts.mjs (review-fix round) | 7b7eb519a7863043d1148cfd75d18d723d18a2ca96c863e1a2fb0fa7c2f0e269 |
+| docs/knowledge/research/knowledge-wave-3/formation/counts.mjs (review-fix round) | 4bfa5de3fa320d72e5fa17777e64602e8030764efbc11047cc69e610e7b5bcdf |
+| docs/knowledge/research/knowledge-first-batch-29/validate-formations.mjs (review-fix round) | 01f8ea1c510d058d9f7974ffc9df41a1c3236ed67d41718b9163ab3a176ad3a2 |
 
 **Stored, uncommitted wikitexts.** These were read, not copied. They live in the session scratchpad `sv2/D/net`, and each raw sha256 equals the pin recorded in `a6-citations/REPRODUCTION.json`:
 - rev7913704 (卷一) `9beb8038…818a`;
@@ -83,6 +90,18 @@ The per-line hashes are in `FINDINGS.json` `layerSupport`. L663 recomputes to `a
 | `node than.mjs` | a24015926e2cc927a4e1e8e4bb56c1915042ca9d6e155518cfc696f6b94b09f9 | 身命 host: formation 6,600, grade 54 |
 
 The 108s span hash was recomputed from `prompt-v1.txt:35` (56 code points → `490ffee1…3884`).
+
+**Review-fix round 1** (Lead relay of V1 and V2 findings). The edits were applied with throwaway scripts `fix1.mjs` and `fix1b.mjs`: exact-string replacements limited to this directory, each failing on 0 or more than 1 match.
+- **V2-M1.** A1 is runtime-neutral but CI-touching. Its PR must update the `formula` binding in `formation-engineering-integration.json`, which is asserted by `formationIntegration.test.mjs:15` under `npm run test:ci`.
+- **V2 minors.**
+  - The knock-on list is completed: the brightness `counts.mjs:26`, wave-3 `counts.mjs:55`, batch-29 `validate-formations.mjs:3`, and the stale-by-design JSON files.
+  - `gradeStatus` is also served by `POST /analyze`.
+- **V1 minors.**
+  - "Condition for condition" is restated as 5 explicit conditions plus 2 B3 choices, noting that the wider reading of 加會 may be the more natural one.
+  - The 科 claim is restricted to L663, L843 and L495.
+  - The Ming commentary is relabelled as annotating the L594 couplet, and the L594 row is marked as the Qing layer.
+  - The C-n row (2,412) is added to the R3_COMBO15.md §4 table.
+- **Measurements.** No measurement changed, and no script in the table above was re-run.
 
 **Not done:**
 - no HTTP fetch;

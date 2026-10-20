@@ -1,5 +1,7 @@
 # R4 calendar convention closure (targeted-closure-v1)
 
+Scope: NO_NEW_EVIDENCE covers only the T1 and V1 text layers and committed repo files. The r2-tuhoa/ manuals (Thiên Lương; Hoàng Thường and Hàm Chương) were not searched; this is an open follow-up, not a finding.
+
 Files: [FINDINGS.json](FINDINGS.json), [R4_CALENDAR.md](R4_CALENDAR.md), [ESCALATIONS.json](ESCALATIONS.json) (empty). Outcome: `NO_NEW_EVIDENCE` for all four conventions; inherited outcomes stand.
 
 ## Evidence receipt

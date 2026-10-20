@@ -71,7 +71,7 @@ n.digests = 2;
 
 // 6. no Han run longer than 4 characters except the title
 const raw = fs.readFileSync(path.join(here, 'PROPOSED_REPIN_ADDENDUM.json'), 'utf8').split('紫微斗數全書').join('');
-ok(!/[一-鿿]{5,}/.test(raw), 'no Han run > 4');
+ok(!/[㐀-鿿豈-﫿]{5,}/.test(raw), 'no Han run > 4');
 ok(raw.endsWith('\n') && !raw.includes('\r'), 'LF + trailing newline');
 
 const safe = add.cases.filter((c) => c.status.startsWith('SAFE')).length;

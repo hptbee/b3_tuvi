@@ -81,6 +81,7 @@ const measured = doc.candidates.filter((c) => c.measure);
 for (const c of measured) got.candidates[c.candidateId] = { positive: 0, negative: 0, gainVsCurrent: 0, adverse6InHost: 0,
     hostBranches: new Set(), genders: new Set(), tombYearPositives: 0, preambleSensitive: 0 };
 let unionAny = 0;
+const q1s = { kinhPositives: 0, kinhWithLocTonInMenh: 0, kinhWithDaInHuynhDe: 0, kinhAtMaoDau: 0, kinhGiapCanhYear: 0, daAtMaoDau: 0 };
 inputs.forEach((input, i) => {
     const l = solarToLunar(input.day, input.month, input.year);
     const chart = normalizeChart({ input: {}, lunarInfo: l, tuviInfo: calculateTuVi(l.canIndex, l.chiIndex,
@@ -96,6 +97,17 @@ inputs.forEach((input, i) => {
     for (const fn of Object.keys(got.palaceWithoutMajorStar)) {
         const p = chart.palaces.find((x) => x.functionId === fn);
         if (!p.stars.some((s) => s.category === 'chinh_tinh')) got.palaceWithoutMajorStar[fn]++;
+    }
+    const P = (fn) => chart.palaces.find((p) => p.functionId === fn);
+    const at = (fn, id) => P(fn).stars.some((s) => s.starId === id);
+    const maoDau = ['Mão', 'Dậu'].includes(P('phu_mau').branchName);
+    if (at('phu_mau', 'da_la') && maoDau) q1s.daAtMaoDau++;
+    if (at('phu_mau', 'kinh_duong')) {
+        q1s.kinhPositives++;
+        if (at('menh', 'loc_ton')) q1s.kinhWithLocTonInMenh++;
+        if (at('huynh_de', 'da_la')) q1s.kinhWithDaInHuynhDe++;
+        if (maoDau) q1s.kinhAtMaoDau++;
+        if (l.canIndex === 0 || l.canIndex === 6) q1s.kinhGiapCanhYear++;
     }
     let any = false;
     for (const c of measured) {
@@ -121,6 +133,7 @@ check(got.currentClaims === doc.cohort.currentClaims && got.currentPalaces === d
 check(got.boundaryHourCharts === doc.cohort.boundaryHourCharts, 'boundary-hour charts');
 check(JSON.stringify(got.palaceWithoutMajorStar) === JSON.stringify(doc.cohort.palaceWithoutMajorStar), 'palaces without major star');
 check(unionAny === doc.cohort.hypotheticalGainIfOnlyProposableApproved, 'hypothetical gain');
+check(JSON.stringify(q1s) === JSON.stringify(doc.q1StructuralChecks), `R1-PM-Q1 structural checks ${JSON.stringify(q1s)}`);
 for (const c of measured) {
     const g = got.candidates[c.candidateId], r = c.reachability;
     for (const key of ['positive', 'negative', 'gainVsCurrent', 'adverse6InHost', 'tombYearPositives', 'preambleSensitive'])

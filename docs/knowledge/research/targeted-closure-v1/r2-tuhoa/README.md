@@ -9,9 +9,15 @@ R2 asked whether there is any new, reproducible evidence on 辛權, 壬科 and �
 
 | Cell | Pass outcome | VN selection | Confidence |
 | --- | --- | --- | --- |
-| 辛權 | `NEW_EVIDENCE_CHANGES_OUTCOME` (confidence and rationale) | 太陽 (unchanged) | MEDIUM → HIGH proposed |
+| 辛權 | `NO_NEW_EVIDENCE` (rationale correction: premise P3 retracted) | 太陽 (unchanged) | MEDIUM (strengthened). HIGH would apply only in VN-convention scope and is left to the Lead. |
 | 壬科 | `NO_NEW_EVIDENCE` (corroboration only) | 左輔 (unchanged) | MEDIUM |
-| 庚科 / 庚忌 | `NEW_EVIDENCE_CHANGES_OUTCOME` (confidence, states, new alternative `P-VN-MANUALS-CANH-SWAP`) | 太陰 / 天同 (unchanged) | HIGH → MEDIUM |
+| 庚科 / 庚忌 | `NEW_EVIDENCE_CHANGES_OUTCOME` (confidence, states, new alternative `P-VN-THIEN-LUONG-CANH`) | 太陰 / 天同 (unchanged) | HIGH → MEDIUM |
+
+**Review revision.** The Lead's review (V1-M1, V1-M2, minor) changed the packet in four ways:
+- **One lineage, not three.** The three new manuals now count as one Thiên Lương lineage: TL itself, plus HTHC and LQL, which may derive from it.
+- **Profile renamed.** `P-VN-MANUALS-CANH-SWAP` is now `P-VN-THIEN-LUONG-CANH`.
+- **辛權 rebased.** The 辛權 rationale now rests on the committed Qing row `ws2-1963110.txt`:25 (rev L80; :24 is its `@@` header), iztro and the TL lineage. Its confidence returns to MEDIUM.
+- **Archive comparison qualified.** The archive-item finding is limited to the §8.23 page of dv01.
 
 The runtime table is unchanged. No code, no `tuHoaMap.json` and no `sources.json` were edited.
 
@@ -35,6 +41,7 @@ R2 ran one read-only `git ls-files` while locating `formulaV1.mjs`. The contract
 | `vietnamese-editorial-adjudication-v1/a2-tuhoa/PROFILE_ALTERNATIVES.json` | `e66f9ba3ca6d82ff0bac93410d5ac0ef6b8b01f0ff7ef5aa57d969e8bd6669ed` |
 | `vietnamese-editorial-adjudication-v1/a2-tuhoa/ESCALATIONS.json` | `9e48eb9b326b229fae34830d98ad7147267acdc384a8b937fa1e0e198d7c51c5` |
 | `vietnamese-editorial-adjudication-v1/reviews/V1_CLASSICAL_TEXTUAL.md` | `92d539fb4cf884b870ecd0e3ee8b21f5da38fd57b298e044b6184048584b0373` |
+| `source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt` (cited :25, :27) | `e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875` |
 | `docs/knowledge/sources.json` (read only) | `15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671` |
 | `backend/src/data/tuHoaMap.json` (read only) | `9701e02c33471ecccdc60b070e6a419b172e9e86928151230fe92979fcbc7494` |
 | `backend/src/engine/tuviRules.mjs` (read only) | `99db0ae45384beb905aa6ecae6c4d1f653ad13d1c31edecbe6227a027e7d1ec1` |
@@ -78,12 +85,13 @@ The commands below ran in the session scratchpad. All scripts were read-only and
 - `curl …_djvu.txt | python -I tools/loc.py` (sha256 `e105fcf3…`). This located the 庚, 辛 and 壬 rows.
 - `curl …_djvu.txt | python -I tools/ctx.py <ranges>` (sha256 `8befca4d…`). This showed OCR context, for locating only.
 - `curl …_djvu.xml | python -I tools/pg2.py` (sha256 `374cf2f1…`). This found the page-image leaf.
-- `node r2/impact.mjs D:/Project/b3_tuvi` (sha256 `3033199454de4db345764d2ddc80fecf6a0f5a5ff1cdadcdab0f2db8420071e6`). This is A2's script with one profile added. Its output (sha256 `1f1f6f0cdb3b23a4763925d7459f2f433733a405e21a9fdb4aed998def1515be`) reproduces every A2 figure and adds `P-VN-MANUALS-CANH-SWAP`.
+- `node r2/impact.mjs D:/Project/b3_tuvi` (sha256 `3033199454de4db345764d2ddc80fecf6a0f5a5ff1cdadcdab0f2db8420071e6`). This is A2's script with one profile added. Its output (sha256 `1f1f6f0cdb3b23a4763925d7459f2f433733a405e21a9fdb4aed998def1515be`) reproduces every A2 figure. It also adds the swapped 庚 profile, named `P-VN-MANUALS-CANH-SWAP` inside the script and `P-VN-THIEN-LUONG-CANH` in this packet.
+- `node r2/fix1.mjs FINDINGS.json` (sha256 `f075866ddd451b85feda8257b12d027b10c02e4cc27d1f0f12f27e49db468b02`) applied the review revision. FINDINGS.json was then hand-edited once (the N-IA-T1-DV `consequence` field). R2_TUHOA.md and this README were rewritten by hand.
 
-### Outputs (LF sha256)
+### Outputs (LF sha256, after the review revision)
 
 | File | LF sha256 |
 | --- | --- |
-| `FINDINGS.json` | `720ee1e2ecb05fb7b5476686a697d8ae975f464a2639ea5481933e6bde2ba008` |
-| `R2_TUHOA.md` | `7d97218bd52febc44a93a44297897d7588003c5f79bc7dac3c00cb096f549436` |
+| `FINDINGS.json` | `e40e409440acdcf2d418a04636102296bbbe664f87bcdae09ea1f324c89cae5f` |
+| `R2_TUHOA.md` | `4528a96afc6468894bb9609c20420bd8313f18aa75268922ac07d8d1a86c8fb7` |
 | `README.md` | this file |

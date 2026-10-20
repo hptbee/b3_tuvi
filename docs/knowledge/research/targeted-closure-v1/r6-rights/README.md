@@ -19,3 +19,5 @@ Inputs (LF sha256):
 Commands: file reads; a Python read of REMEDIATION_MATRIX.json `counts`; `tr -d '\r' | sha256sum` for the hashes. No git commands.
 
 Outputs: the three files in this directory. Strategy counts 1-7 sum to 1,982 (389+339+67+152+123+772+140).
+
+Review fixes applied (V2-M2, V2-M3, iztro flag): safeguards S13-S15, publication-channel statement, prerequisites, accepted-risk wording, decisions D-R6-09 to D-R6-11. Re-run: python rewrite of PUBLICATION_PATH.md and PROPOSAL.json; no git; no other inputs read.
