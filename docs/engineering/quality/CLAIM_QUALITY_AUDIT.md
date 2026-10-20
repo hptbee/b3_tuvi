@@ -51,9 +51,9 @@ Provenance issues (severity in brackets):
 | 9 | 92 | As #8 | 44/92 (no adverse tail in span) | **Cơ 18 (that branch is adverse: 不一心)**, Đồng 4 (22/92); Thái Dương 18; none 52 | H 24, Đ 14, V 32, M 22 | 16 / 14 |
 | 10 | 98 | As #8; adverse opening | **30/98** hit the intensifier tail (`six_adverse_intensifier_retained_not_evaluated`) | none in span (Thái Dương 16, Đồng 12, Cơ 16 have no own clause) | **H 46/98** | 20 / 16 |
 | 11 | 92 | As #8 | 49/92 (no adverse tail in span) | **Cự 22 (Mão 12 favourable, Dậu 10 adverse)**, Lương 16, Thái Âm 12 (50/92); none 42 | M 38, Đ 34, V 8, H 12 | 6 / 18 |
-| 12 | 88 | As #8 | **43/88** hit the harm tail (克害) | Phủ 16, Tướng 20, Phá 20 (56/88, each with a sibling-count clause); Sát 14, Tham 6, none 12 | M 34, V 20, Đ 20, B 14 | 12 / 16 |
+| 12 | 88 | As #8 | **≤ 43/88** may meet the harm tail (克害): upper bound, counting any of the six adverse stars in the host palace | Phủ 16, Tướng 20, Phá 20 (56/88, each with a sibling-count clause); Sát 14, Tham 6, none 12 | M 34, V 20, Đ 20, B 14 | 12 / 16 |
 | 13 | 96 | As #8 | **40/96** hit the discord tail | Đồng 18, Cơ 14 (32/96); Thái Dương 20; none 44 | H 20, Đ 18, V 38, M 20 | 16 / 22 |
-| 14 | 114 | As #8 | **52/114** hit the 刑克 tail | **Vũ 28 (adverse: 少和; 22 of these also have six-adverse)**, Liêm 18 (source clause needs 入廟; engine gives Liêm V 18/18, never M), Tử 14 (60/114) | M 28, V 32, Đ 40, H 14 | 20 / 24 |
+| 14 | 114 | As #8 | **≤ 52/114** may meet the 刑克 tail: upper bound, counting any of the six adverse stars in the host palace | **Vũ 28 (adverse: 少和; 22 of these also have six-adverse)**, Liêm 18 (source clause needs 入廟; engine gives Liêm V 18/18, never M), Tử 14 (60/114) | M 28, V 32, Đ 40, H 14 | 20 / 24 |
 
 Summary of §2:
 
@@ -66,7 +66,7 @@ Summary of §2:
 
 | Measure | Count | Evidence |
 | --- | --- | --- |
-| Claims declaring `contradicts` | **0 of 14** | grep of `interpretation-claims.json`. The contradiction path (`pipeline.js:69`, `:113`; `contradiction.js:2-8`; prose suppression `synthesis.js:14`) therefore never activates for real claims |
+| Claims declaring `contradicts` | **0 of 14** | grep of `interpretation-claims.json`. The contradiction path (`pipeline.js:69`, `:113`; `backend/src/engine/contradiction.js:2-8`; prose suppression `synthesis.js:14`) therefore never activates for real claims |
 | Same-palace claim pairs that co-fire | **1 pair, 2 charts** | Tài Bạch #2 (adverse) + #6 (mixed), both from the same Tử Vi sentence; the source does not say which clause governs when both hold |
 | Same-palace pairs with opposite valence that co-fire | **0 charts** | Structurally exclusive: Phúc Đức #3 (fav) vs #5 (adv) 0; Quan Lộc #7 (fav, Mão) vs #4 (mixed, Dậu) 0; Thiên Di #8 (fav) vs #10 (adv) 0; Phu Thê #13 vs #14 0 |
 | Claim vs formation outcome on the same palace | **2 charts** | #1 (favourable, certainty wording) fires on 2/2 charts where `kinh_da_giap_menh` also matches on Mệnh. #13 2 and #14 2 co-fire `hoa_cai_cu_phu_the`; valence of that formula not assessed here |
@@ -92,9 +92,9 @@ Descriptions only; no wording is proposed. "Framing category" names a kind of sa
 | 9 | Servant-master image; explicitly not a friends/colleagues prediction; 18/92 hits are on an adverse co-host branch | Relationship | Low–medium | Historical-role framing; no relationship prediction |
 | 10 | Opening image of worry abroad and gossip; discloses unevaluated intensifier; 30/98 hits meet it | Interpersonal conflict / reputation | Medium | Non-predictive, attributed; avoid behaviour or conflict forecast |
 | 11 | Leaving ancestral property / founding anew; disclaims property prediction; 10/92 hits fall on an adverse Dậu co-host branch | Property / inheritance | Low–medium | Attributed descriptive; no asset prediction |
-| 12 | Image of relying on an elder brother; disclaims any factual sibling claim; 43/88 hits meet a sibling-harm tail | Family harm (tail) | Medium | Historical-family framing; never surface the harm tail as a forecast |
+| 12 | Image of relying on an elder brother; disclaims any factual sibling claim; up to 43/88 hits may meet a sibling-harm tail (six-adverse proxy) | Family harm (tail) | Medium | Historical-family framing; never surface the harm tail as a forecast |
 | 13 | Reads a 3-character phrase as "wife should be older and beautiful" (the age reading of 大 is an interpretive choice a reviewer should check); historical gender preserved; 5-character Han run; 40/96 hits meet a discord tail | Spouse traits; gender norms; marital discord | Medium | Historical-gender framing; no spouse-trait or marriage claim |
-| 14 | Spouse appearance, husband older, and a kin-marriage phrase (`historical_kin_marriage_phrase_preserved_not_endorsed`); 52/114 hits meet a 刑克 (harm to spouse) tail; 28/114 on an adverse Vũ Khúc branch | Family harm; consanguinity reference; marriage | **Medium–high** | Historical-practice framing with explicit non-endorsement; never surface the harm tail |
+| 14 | Spouse appearance, husband older, and a kin-marriage phrase (`historical_kin_marriage_phrase_preserved_not_endorsed`); up to 52/114 hits may meet a 刑克 (harm to spouse) tail (six-adverse proxy); 28/114 on an adverse Vũ Khúc branch | Family harm; consanguinity reference; marriage | **Medium–high** | Historical-practice framing with explicit non-endorsement; never surface the harm tail |
 
 All 14 carry the "traditional text, not a verified life event" caveat. #1 is the only claim whose surfaced sentence itself states an outcome as certain.
 
@@ -115,15 +115,15 @@ Criteria per batch 36 preflight (`knowledge-first-batch-36/SOURCE_REVIEW_PREFLIG
 | 9 | Present | as #8 | Lương in host | Same palace | none | **Adverse Cơ branch 18/92** | iztro | Cơ co-host boundary case | As #8; historical role |
 | 10 | Present | as #8 | Cự in host | Same palace | Hãm 46/98 (span silent) | Intensifier tail 30/98 | iztro | Tail positive/boundary | Whether intensifier changes scope |
 | 11 | Present | as #8 | Cơ in host | Same palace | Mão/Dậu split of Cự branch | Co-host branches 50/92 | iztro | Mão vs Dậu Cự boundary | Opening vs co-host precedence |
-| 12 | Present | family context file | Tử Vi in host | Same palace | Numeric sibling counts | Harm tail 43/88; co-host 56/88 | iztro | Tail and co-host cases | Opening vs counts vs tail |
+| 12 | Present | family context file | Tử Vi in host | Same palace | Numeric sibling counts | Harm tail ≤ 43/88 (proxy); co-host 56/88 | iztro | Tail and co-host cases | Opening vs counts vs tail |
 | 13 | Present | family context file | Lương in host | Same palace | none | Discord tail 40/96 | iztro | Tail case | Reading of 大; transcription anomaly not emended |
-| 14 | Present | family context file | Tướng in host | Same palace | **Liêm 入廟 (engine V 18/18)** | 刑克 tail 52/114; Vũ branch 28 | iztro | Vũ, Liêm, tail cases | Kin-marriage phrase; source vs engine brightness |
+| 14 | Present | family context file | Tướng in host | Same palace | **Liêm 入廟 (engine V 18/18)** | 刑克 tail ≤ 52/114 (proxy); Vũ branch 28 | iztro | Vũ, Liêm, tail cases | Kin-marriage phrase; source vs engine brightness |
 
 ## 6. Issues ranked by severity
 
 1. **High — #1 deterministic finance/lifelong wording from a downstream commentary**, with the verse's no-sát condition unevaluated and 2/2 cohort hits sitting between Kình and Đà (formula `kinh_da_giap_menh` matched on the same palace).
 2. **High — no claim declares `contradicts`**, so the existing contradiction machinery cannot fire; intra-claim opposite-valence co-firing (#9 18, #11 10, #14 28 charts) and tail co-firing (up to 52 charts for #14) is invisible at runtime.
-3. **Medium–high — #14 and #12 harm tails** (spouse / sibling harm) are met on 52/114 and 43/88 hits; only wording, not predicates, keeps them out.
+3. **Medium–high — #14 and #12 harm tails** (spouse / sibling harm) may be met on up to 52/114 and 43/88 hits (an upper bound: any of the six adverse stars in the host palace, while the tail may require specific stars); only wording, not predicates, keeps them out.
 4. **Medium — #2 under-match** (6 Không/Kiếp-only charts) and clause-attachment ambiguity across co-host branches; overlaps #6 on 2 charts.
 5. **Medium — single-star predicates (#8–#14)** fire across co-host branches with their own clauses (22–60 hits each).
 6. **Medium — brightness clauses** (#4, #7, #14) co-apply or fail under engine brightness without evaluation.
