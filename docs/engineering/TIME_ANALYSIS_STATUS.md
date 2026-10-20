@@ -15,20 +15,20 @@ Analysis only, at main 785fe34. No code, data or runtime behaviour changes. Stat
 
 | # | Capability | Status | Evidence (file:line) |
 | --- | --- | --- | --- |
-| 1 | Đại hạn, classical | BLOCKED_BY_EVIDENCE | `timeEngine.js:31,42,56-62` (`direction_without_age_step`; missing starting_age, years_per_palace, yin_yang_definition) |
+| 1 | Đại hạn, classical | BLOCKED_BY_EVIDENCE | `timeEngine.js:24-30,56-62` (`direction_without_age_step`; missing starting_age, years_per_palace, yin_yang_definition) |
 | 2 | Đại hạn, modern | COMPLETED (scoped) | `modernMajor.js:19-33,89-113`; three profiles: chi only, chi + can, chi + can + Tứ Hóa links; [profile](../tuvi/MODERN_MAJOR_PROFILE.md) |
-| 3 | Tiểu hạn, classical | BLOCKED_BY_EVIDENCE | `timeEngine.js:33,43,60-64` (missing age_on_start_palace, step_size) |
+| 3 | Tiểu hạn, classical | BLOCKED_BY_EVIDENCE | `timeEngine.js:31,43,62` (missing age_on_start_palace, step_size) |
 | 4 | Tiểu hạn, modern | COMPLETED (scoped) | `modernMinor.js:19-26,40-`; [profile](../tuvi/MODERN_MINOR_PROFILE.md) |
-| 5 | Lưu niên (annual palace / Thái Tuế) | BLOCKED_BY_EVIDENCE | `timeEngine.js:34,44`; viewing-year meaning open (HW3-C-12, A9-03). Only the view-year branch is accepted (`thienDuc.js:51-77`) |
-| 6 | Lưu tinh (lưu Lộc/Kình/Đà, Tang Môn, Bạch Hổ, Điếu Khách, Quan Phủ) | BLOCKED_BY_EVIDENCE | `timeEngine.js:35,45-48`; `juan2-annual-star-review.json` decision DO_NOT_IMPLEMENT |
-| 7 | Tứ Hóa hạn / lưu Tứ Hóa | PARTIAL | Đại hạn mutagen links under the modern profile only (`modernMajor.js:93,101,113`); classical `tu_hoa_han` and any annual-stem Tứ Hóa blocked (`timeEngine.js:36,46`) |
+| 5 | Lưu niên (annual palace / Thái Tuế) | BLOCKED_BY_EVIDENCE | `timeEngine.js:33,44`; viewing-year meaning open (HW3-C-12, A9-03). Only the view-year branch is accepted (`thienDuc.js:51-77`) |
+| 6 | Lưu tinh (lưu Lộc/Kình/Đà, Tang Môn, Bạch Hổ, Điếu Khách, Quan Phủ) | BLOCKED_BY_EVIDENCE | `timeEngine.js:34,45-48`; `juan2-annual-star-review.json` decision DO_NOT_IMPLEMENT |
+| 7 | Tứ Hóa hạn / lưu Tứ Hóa | PARTIAL | Đại hạn mutagen links under the modern profile only (`modernMajor.js:93,101,113`); classical `tu_hoa_han` and any annual-stem Tứ Hóa blocked (`timeEngine.js:35,46`) |
 | 8 | Nguyệt hạn / lưu nguyệt | BLOCKED_BY_EVIDENCE | Not in `timeOverlay`; three anchors, none with a leap rule (A9-05, FORTUNE_CONVENTIONS §3.3) |
 | 9 | Thiên Đức / Nguyệt Đức | PARTIAL | Branch + natal palace mapping only (`thienDuc.js:43-49,88-115`; `timeEngine.js:49-50`); `BRANCH_PLACEMENT_ONLY`, interpretation blocked |
 | 10 | Leap-month fortune | BLOCKED_BY_OWNER_DECISION | `timeEngine.js:37`, `timeContext.js:180`; day 15 unresolved, a policy matter (A9-04, A9-05, E1 rulings) |
 | 11 | Time-dependent interpretation | BLOCKED_BY_OWNER_DECISION | `interpretation: null` at every level; needs public-interpretation and public-fortune gates ([roadmap §11](../planning/TUVI_ACTIVE_ROADMAP.md)) |
 | 12 | Multi-palace reasoning over time (flow palace x natal palace x star) | NOT_IMPLEMENTED | No module; would consume rows 2, 4, 5, 6 which are placement-only or blocked |
 | 13 | Explanation / narrative | BLOCKED_BY_OWNER_DECISION | `backend/src/ai/narrator.js:8-55` grounds only on `claimIds` from released analysis; no time claim ids exist; roadmap P5 |
-| 14 | Derived age (tuổi mụ), supporting | NOT_IMPLEMENTED | `timeContext.js:57,148`; `ageDerivation: not_applied`; A9-06 / E-A9-04 allow an internal helper |
+| 14 | Derived age (tuổi mụ), supporting | NOT_IMPLEMENTED | `timeContext.js:39,148,200`; `ageDerivation: not_applied`; A9-06 / E-A9-04 allow an internal helper |
 
 Counts: COMPLETED 2, PARTIAL 2, NOT_IMPLEMENTED 2, BLOCKED_BY_EVIDENCE 5, BLOCKED_BY_OWNER_DECISION 3 (14 rows).
 
