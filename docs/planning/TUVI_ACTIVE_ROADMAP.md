@@ -46,6 +46,22 @@
 | **AI narration** | `narrator.js` always returns `text: null`; tested with a mock provider only | None | All | S13 not started; no provider, key or SDK |
 | **Production release** | CI matrix | `/api/health`. `/api/test-direct` was removed in all environments (#120). | — | No deploy job, Dockerfile or staging on `main` (E-03). Request logs are constant route templates (E-05 review pending). Rate limiting is process-local only (#120). |
 
+## 3a. Domain progress (2026-10-21; no single completion percentage)
+
+Each domain is assessed separately on evidence. Draft PRs are not on `main` until merged.
+
+| Domain | Status | Evidence and open items |
+| --- | --- | --- |
+| Chart calculation | Engineering sound for 1800–2199 | Audit: 23 of 33 areas MATCH their rule, with independent rule-derived tests. L1/L2 are fixed with byte-identical in-range output (#128). **Open (owner):** the pre-1800 lunar tables are corrupt, and pre-1582 dates are read as Julian by the converter but Gregorian by the input gate. The supported range is OD-CHART sub-decision 3. |
+| Formation matching | Structural matching in place; one grade open | 63 formulas, including combo_15 labelled A1 (#117). E-11 still needs R-B3. |
+| Internal interpretation | 14 claims, 647/1152 cohort charts (56.16%), unchanged | Four structural operators were added to the conditional contract (#129); eligibility is unchanged. The quality audit (#133) finds over-match on 11/14 claims, 0 declared contradictions, and claim #1 certainty wording. |
+| Missing palaces | 0 claims; **no safe candidate** | 69 of 70 Juan2 opening clauses are blocked by the harm/fertility/health policy. L845 needs a policy change (#131). |
+| Knowledge / source validation | Source Review 0/19; the claims are unscored | c7/c9 prep (#126); readiness checklist (#133). Human gates are unchanged. |
+| Public interpretation | Not released | No grants; rights holders UNKNOWN. |
+| Time-based analysis | Modern Đại hạn/Tiểu hạn placements; opt-in derived tuổi mụ (#130) | 5 capabilities are blocked by evidence (classical periods, Lưu niên, Lưu tinh, Nguyệt hạn) and 3 by owner decision (`docs/engineering/TIME_ANALYSIS_STATUS.md`, #132). |
+| AI narration | Not started (gated) | `narrator.js` returns `text: null`. |
+| Release readiness | See [CHART_ONLY_RELEASE_READINESS.md](CHART_ONLY_RELEASE_READINESS.md) | OD-CHART is undecided. |
+
 ## 4. Interpretation coverage (internal, fixed cohort)
 
 Source: [INTERPRETATION_COVERAGE.md](../engineering/quality/INTERPRETATION_COVERAGE.md), reproduced at `a3e34e2` with `node backend/scripts/interpretationApplicability.mjs`.
