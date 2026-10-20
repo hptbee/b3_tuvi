@@ -20,6 +20,8 @@ The verdicts below the summary table describe `main @ 669a4fb`, before the fixes
 | PC-006 | **PASS** | D1 fixed: the footer links `/lien-he` ("Góp ý cho dự án", `App.jsx`). Mobile is now evidenced, and the build has been run. | The D1 test passes. The existing `frontend/e2e/landing.spec.js` (7/7, local Chromium) checks all four guide pages, `/lien-he` included, for no horizontal overflow at 320 and 390 px. `npm run lint`, `npm run test:ci` (383/383) and `npm run build` pass. Hosted CI runs browser E2E only when browser scope is selected. |
 | PC-008 | **PASS** | none | unchanged |
 
+**Existing Windows clones.** The attribute affects new checkouts only. A clone made before this change keeps its CRLF research files, and `git status` still shows clean. To pick up LF bytes, re-checkout once, from a clean tree: `git rm --cached -r -q . && git reset --hard`.
+
 **Limits.** These are engineering acceptance results. They are not source, expert or product-owner acceptance. PC-005's minor point is not fixed: the unavailable bridge text (`NumerologyAdvanced.jsx:179`) is generic.
 
 ## Verdict summary
@@ -30,6 +32,8 @@ The verdicts below the summary table describe `main @ 669a4fb`, before the fixes
 | PC-005 | **PASS** | With real calculator output for six names that have no vowels or no consonants, every name metric is either a number or "Chưa tính được" plus the reason. No `null`, `undefined` or `NaN` text appears. |
 | PC-006 | **FAIL** (one criterion). Mobile is **INSUFFICIENT_EVIDENCE**. | The guidance, source links, calculator entry points and keyboard paths work. The issue-tracker page `/lien-he` has no in-app link, so it is unreachable by navigation. |
 | PC-008 | **PASS** | Repeated `palace` gives 400 `{error, code:'INVALID_PALACE'}`. Literal percent names are echoed exactly. `%41` is not double-decoded. Aliases resolve. The user SQLite file is unchanged. |
+
+> **Historical.** All sections from here to the end record the audit as run on `main @ 669a4fb`, before the G1 and D1 fixes. The "not fixed here", todo and pre-registration results below describe that state. The current results are in §Resolution.
 
 ## PC-001: LF knowledge bytes and Windows CI
 
