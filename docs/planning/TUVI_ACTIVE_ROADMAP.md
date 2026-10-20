@@ -82,14 +82,14 @@ Source: [INTERPRETATION_COVERAGE.md](../engineering/quality/INTERPRETATION_COVER
 | PC-006 | Merged (#45); acceptance not independently confirmed | `Pages.test.jsx`, `landing.spec.js` | Depth of keyboard/mobile acceptance not audited |
 | PC-008 | Merged (#44); acceptance not independently confirmed | `httpApi.test.mjs` | No `decodeURIComponent` remains in `backend/src` |
 | PC-009 | Not started | — | Reassess the remaining operational gaps |
-| Sprint 3B | Merged, internal only | #104 | Overlaps the older `conditionEval` (S10-02): two evaluators (E-04) |
+| Sprint 3B | Merged, internal only | #104 | Overlaps the older `conditionEval` (S10-02): two evaluators (E-06) |
 | Sprint 12 Time Context | Merged, internal only | #105 | Does not complete Sprint 12. Same DTO lineage as S12-02 (#35). |
 | Vietnamese editorial adjudication | Merged, internal and AI only | #112 | Recommendations, not approvals |
 | SP-01 | **Done** | #113 | Tuần/Triệt marker predicates rejected |
 | SP-02, SP-03, SP-04, SP-08, SP-11 | Blocked | — | Owner or policy decision (§8) |
 | SP-05 | **Blocked** | — | Needs a policy decision and the human Source Review process (#112 INTERNAL_IMPLEMENTATION_PLAN) |
 | SP-10 | **Blocked** | — | Needs owner rights decisions first (R-B2) |
-| SP-06, SP-09 | Not started | — | Bounded (E-05; R-B5) |
+| SP-06, SP-09 | Not started | — | Bounded (E-07; R-B5) |
 | SP-07 | Not started | — | Front-end terminology PR; owner of the work not assigned |
 | S10-01..07 | Merged (#29), except S10-04 (research re-inventory) and S10-05 (deferred: "No formula correction" per the Sprint 10 final report) | #29 | Earlier documents said "not implemented"; corrected |
 | T030, T032, T033 | Merged | #60 | Earlier note said T030 was not merged; corrected |
@@ -113,7 +113,7 @@ Source: [INTERPRETATION_COVERAGE.md](../engineering/quality/INTERPRETATION_COVER
 | E-05 | S14-06 | Safe observability: no birth data in logs | E-03 | Log review recorded |
 | E-06 | — | Consolidate or document the two condition evaluators (`conditionEval` vs Sprint 3B) | — | One documented internal evaluator, or a documented boundary |
 | E-07 | SP-06 | Relabel the brightness comment (`tuviRules.mjs:28` says Toàn Thư; the table matches Tân Biên for 14 major rows) | — | Comment fixed, no behaviour change (hygiene; not a release gate) |
-| E-08 | — | Document the `DEFAULT_SCHOOL` wiring: 7 keys are descriptive only (pinned by test). Wiring one is SP-11. | — | Docs list the wired keys (hygiene; not a release gate) |
+| E-08 | — | Document the engine and calendar conventions users see: the `DEFAULT_SCHOOL` wiring (7 keys descriptive only, pinned by test; wiring one is SP-11), the Tết year boundary, the day-15 leap-month split and the Tý-hour handling (#112 A9) | — | User-facing and developer docs state each convention as an engine convention. Part of the chart-only gate. |
 | E-09 | SP-07 | Front-end terminology consistency | — | The 10 inconsistencies in #112 A5 resolved |
 | E-10 | PC-009 | Reassess the remaining operational gaps | — | Recorded |
 | E-11 | SP-02 | Re-specify the combo_15 grade | R-B3 (owner reading) | Pin updated deliberately; regression scenarios pass |
@@ -158,7 +158,7 @@ flowchart TD
 | Phase | Scope | Exit criteria |
 | --- | --- | --- |
 | P0 Baseline | This roadmap | Every DONE item has a merged PR; every BLOCKED item names its blocker |
-| P1 Chart-only release (only after OD-CHART) | E-01 to E-05; hygiene E-07, E-08 | Staging, rollback, security review and release matrix green. Exposed routes agreed. Legacy meanings removed or labelled. No interpretation prose. |
+| P1 Chart-only release (only after OD-CHART) | E-01 to E-05, E-08; hygiene E-07 | Staging, rollback, security review and release matrix green. Exposed routes agreed. Legacy meanings removed or labelled. No interpretation prose. |
 | P2 Human review start | R-B1, R-B2, R-B6, R-B7 | Owner records exist (TPL-OWNER); panel appointed; c7 decisions for batch 1 recorded; c9 designer engaged |
 | P3 Internal interpretation expansion | R-B4, E-11, E-12 | New claims pass the existing source binding and review; the cohort report shows no losses |
 | P4 Public interpretation | Scoring addendum, then owner release | Records reach `owner_released` through the policy; rights cleared for any shown text |
@@ -168,7 +168,7 @@ flowchart TD
 
 | Gate | Requires | Does **not** require |
 | --- | --- | --- |
-| **Chart-only** (calculation + structural formation match) | OD-CHART; E-01 (rate limits on chart/interpretation routes, debug endpoint removed); E-02 (exposed routes decided; v1 meaning routes removed or labelled; the claim ids and locators in `/analyze` reviewed); E-03; E-04; E-05; documented engine and calendar conventions | Source Review, release grants, rights clearance for interpretation text |
+| **Chart-only** (calculation + structural formation match) | OD-CHART; E-01 (rate limits on chart/interpretation routes, debug endpoint removed); E-02 (exposed routes decided; v1 meaning routes removed or labelled; the claim ids and locators in `/analyze` reviewed); E-03; E-04; E-05; E-08 (documented engine and calendar conventions) | Source Review, release grants, rights clearance for interpretation text |
 | **Public interpretation** | Source Review c1–c10 per record (incl. c7, c9), the scoring addendum, `owner_released`, rights clearance for any shown text | — |
 | **Public fortune** | The above, plus approved temporal formulas or named modern profiles | — |
 | **AI narration** | The public interpretation gate, plus S13 grounding, evaluation and privacy review | — |
