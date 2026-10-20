@@ -115,7 +115,8 @@ export const integrationTests = [
     'test/narrator.test.mjs',
     'test/chartGenerate.test.mjs',
     'test/httpApi.test.mjs',
-    'test/pcAcceptance.test.mjs'
+    'test/pcAcceptance.test.mjs',
+    'test/logPrivacy.integration.test.mjs'
 ];
 
 const checks = [
