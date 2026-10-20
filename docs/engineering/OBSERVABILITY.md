@@ -48,6 +48,6 @@ Rate limiting is process-local and emits only the route template (section 1). Ca
 
 ## 7. Not verified
 
-- No real log sink, retention or access control was reviewed; no deployed environment (staging or production) was exercised. The checks above run in-process against `createApp` on loopback with captured console and stream writes.
+- No real log sink, retention or access control was reviewed; no deployed environment (staging or production) was exercised. The checks above run in-process against `createApp` on loopback with captured console.* output (the only logging path; a static test guards against direct process.stdout/stderr writes in backend/src).
 - Reverse-proxy, load-balancer, CDN, browser, and frontend logging or analytics are out of scope.
 - Node/Express internal diagnostics outside these code paths (for example `NODE_DEBUG`, `DEBUG`, uncaught-exception output at process level) are not exercised.

@@ -1,4 +1,4 @@
-// E-05 log privacy: real HTTP through createApp; all console and process stream output captured.
+// E-05 log privacy: real HTTP through createApp; console.* output captured (objects deep-inspected).
 // Already covered precisely elsewhere (not repeated here): numerology thrown-error log and 429 template
 // (apiPrivacy.integration), meanings path/query/Authorization (apiPrivacy), shared apiErrorHandler throw and
 // already-sent response (apiPrivacy), logSafeError field/scope allowlist (safeErrorLog.test),
@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { mkdtempSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import util from 'node:util';
 import os from 'node:os';
 import path from 'node:path';
 
@@ -24,12 +25,16 @@ const STACKISH = /\n\s+at |\bat [\w.<>]+ \(|file:\/\/|[A-Za-z]:\\|node_modules|<
 const listen = app => new Promise(resolve => { const s = app.listen(0, '127.0.0.1', () => resolve(s)); });
 const close = async server => { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); };
 
+// Strings via util.format semantics; objects/errors deep-inspected so nested body/query/name values are scanned.
+const render = args => args.map(a => typeof a === 'string' ? util.format(a)
+    : util.inspect(a, { depth: 6, breakLength: Infinity, showHidden: false })).join(' ');
+
 async function capture(fn) {
     const out = [];
     const saved = {};
     for (const m of ['log', 'error', 'warn', 'info', 'debug']) {
         saved[m] = console[m];
-        console[m] = (...a) => out.push(`console.${m}: ${a.map(String).join(' ')}`);
+        console[m] = (...a) => out.push(`console.${m}: ${render(a)}`);
     }
     // console.* only: the node:test reporter writes to process.stdout in-process under `node file.mjs`.
     // Capturing console alone is sufficient because the static test below proves backend/src has no direct stream writes.
@@ -40,17 +45,33 @@ async function capture(fn) {
     return out;
 }
 
+await test('capture helper detects planted nested object, Error and format-string leaks', async () => {
+    const logs = await capture(async () => {
+        console.error('x', { nested: { name: NAME } });
+        console.error(new Error(`boom ${NAME}`));
+        console.log('%s', 'a', { deep: { a: { b: { c: { query: 'ZZQUERY_TOKEN' } } } } });
+    });
+    const joined = logs.join('\n');
+    assert.match(logs.find(l => l.startsWith('console.error: x')) ?? '', /SENTINELNAME/, 'nested object value');
+    assert.match(logs.find(l => /boom/.test(l)) ?? '', /SENTINELNAME/, 'Error message');
+    assert.match(joined, /ZZQUERY_TOKEN/, 'deeply nested value');
+    assert.doesNotMatch(joined, /\[object Object\]/);
+});
+
 await test('backend runtime source has no direct process.stdout/stderr writes (justifies console-only capture)', () => {
+    const direct = /process\s*\.\s*(stdout|stderr)|\bfs\.writeSync\(\s*[12]\b|\b(?:stdout|stderr)\s*\}\s*=\s*process\b|from\s+['"](?:node:)?process['"]|require\(\s*['"](?:node:)?process['"]\s*\)|\bwriteSync\(\s*[12]\b/;
+    // Self-test of the guard on the bypass shapes it must catch.
+    for (const s of ['process.stdout.write(x)', 'const { stdout } = process;', "import { stderr } from 'node:process'", 'fs.writeSync(2, x)', 'const { a, stderr } = process']) assert.match(s, direct, s);
     const root = fileURLToPath(new URL('../src/', import.meta.url));
     const offenders = [];
     for (const f of readdirSync(root, { recursive: true })) {
         const file = path.join(root, f);
         if (!/\.(m?js)$/.test(f) || f.split(path.sep)[0] === 'scripts' || !statSync(file).isFile()) continue;
-        if (/process\s*\.\s*(stdout|stderr)|\bfs\.writeSync\(\s*[12]\b/.test(readFileSync(file, 'utf8'))) offenders.push(f);
+        if (direct.test(readFileSync(file, 'utf8'))) offenders.push(f);
     }
     assert.deepEqual(offenders, []);
     const server = readFileSync(fileURLToPath(new URL('../server.js', import.meta.url)), 'utf8');
-    assert.doesNotMatch(server, /process\s*\.\s*(stdout|stderr)/);
+    assert.doesNotMatch(server, direct);
 });
 
 const server = await listen(createApp({ publicRateLimit: { limit: 1000 } }));
@@ -135,7 +156,8 @@ try {
             a = await fetch(base + '/api/combinations', { headers: { 'x-request-id': okId } }); await a.text();
             b = await fetch(base + '/api/combinations', { headers: { 'x-request-id': tooLong } }); await b.text();
             c = await post('/api/charts/generate', BIRTH, { 'x-request-id': 'ZZRID_short' }); await c.text();
-            d = await post('/api/charts/generate', '{', { 'x-request-id': tooLong }); await d.text();
+            // The id middleware runs after body parsing, so parser failures never echo any id (valid or not).
+            d = await post('/api/charts/generate', '{', { 'x-request-id': 'valid-id-1' }); await d.text();
         });
         assert.equal(okId.length, 80);
         assert.equal(a.headers.get('x-request-id'), okId);
