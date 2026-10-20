@@ -68,6 +68,7 @@ Source: [INTERPRETATION_COVERAGE.md](../engineering/quality/INTERPRETATION_COVER
 - **Public grants:** none. Releasing anything requires the owner process (`owner_released`); tests never upgrade status.
 - **Rights:** T1, V1 and H1 rights holders are UNKNOWN. 1,982 quotation occurrences are inventoried (#103). The recommended working practice (locator + hash, independent wording) is in #112 and is not cleared.
 - **Human and owner decisions pending:** 92 rows (#106; AI dispositions in #112). The human gates are unchanged.
+- **The 14 claims have no Source Review scoring.** c1–c10 was applied only to the 19 candidates; no claim id appears in the readiness or priority matrices. Rights: 13 claims come from the iztro transcription page and 1 (Tử Phủ) from T1. This corrects "all 14" in targeted-closure-v1 D-R6-11 and FINAL_ASSESSMENT. Details: [INTERPRETATION_READINESS.md](../engineering/quality/INTERPRETATION_READINESS.md).
 
 ## 6. Task status corrections (verified against `main`)
 
@@ -123,7 +124,7 @@ Source: [INTERPRETATION_COVERAGE.md](../engineering/quality/INTERPRETATION_COVER
 
 | # | Id | Decision or work | Owner | Blocker |
 | --- | --- | --- | --- | --- |
-| R-B0 | OD-CHART | Whether to start the chart-only release track (§7, §11) | Owner | — |
+| R-B0 | OD-CHART | Whether to start the chart-only release track (§7, §11). Draft record for the owner: [OD_CHART_DECISION_RECORD.md](OD_CHART_DECISION_RECORD.md) (`OWNER_DECISION_PENDING`); gate evidence: [CHART_ONLY_RELEASE_READINESS.md](CHART_ONLY_RELEASE_READINESS.md) | Owner | — |
 | R-B1 | O1 | Standard and process: HW3-C-08, HRP-01, PANEL-APPOINT | Owner | Human decision |
 | R-B2 | O2 | Rights: RP-01..04, R-3/4/5 | Owner, plus legal advisor | Rights holders UNKNOWN |
 | R-B3 | — | combo_15 reading | Owner | Uncaptured 108s source |
