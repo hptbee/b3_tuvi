@@ -1,5 +1,7 @@
 # Tử Vi Đẩu Số — Knowledge-First Research Strategy
 
+> **Active roadmap — 2026-10-20:** current Tử Vi **status**, capability matrix and release gates are in [TUVI_ACTIVE_ROADMAP.md](TUVI_ACTIVE_ROADMAP.md). This document stays authoritative for the research-first **priority**, research method and the detailed research backlog (KR-01..08).
+
 Status: **ACTIVE research roadmap**, adopted 2026-10-17. This is the canonical priority order and research backlog for `b3_tuvi`. The immediate deliverable is a deep, traceable, multi-source knowledge base; additional application features are deferred. This adoption changes documentation only and grants no source, runtime or release approval.
 
 ## Baseline and boundaries

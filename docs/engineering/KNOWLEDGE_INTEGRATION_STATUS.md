@@ -1,5 +1,7 @@
 # Knowledge integration status
 
+> **Note — 2026-10-20:** the figures below are measured at their stated base (PR #91). Later merges change no release grant: #97 (Sprint 3A public meaning API v2, legacy-labelled), #98/#99 (projection freeze and CLI verification), #104 (internal conditional foundation), #105 (internal time context), #112 (internal editorial adjudication) and #113 (marker fix). Current capability status is in [TUVI_ACTIVE_ROADMAP.md](../planning/TUVI_ACTIVE_ROADMAP.md).
+
 V2 Phase A base: `origin/main` 8dee5df (PR #91 merged). Figures come from `npm run knowledge:project:check --prefix backend` and the backend tests at the time of this change. Re-run the command for current values.
 
 ## Research projection
