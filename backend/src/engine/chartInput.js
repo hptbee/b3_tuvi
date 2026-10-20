@@ -1,5 +1,7 @@
 const MIN_YEAR = 1200;
 const MAX_YEAR = 2199;
+// Ngày đầu tiên lunar.js đổi được là 31/01/1200 (FIRST_DAY trong lunar.js).
+const FIRST_DAY_OF_MIN_YEAR_JAN = 31;
 
 function readInt(value) {
     if (typeof value === 'number' && Number.isInteger(value)) return value;
@@ -35,6 +37,9 @@ export function validateChartInput(body) {
     }
     if (year !== null && (year < MIN_YEAR || year > MAX_YEAR)) {
         errors.push(`Năm phải từ ${MIN_YEAR} đến ${MAX_YEAR}`);
+    } else if (year === MIN_YEAR && month === 1 && day !== null && day < FIRST_DAY_OF_MIN_YEAR_JAN) {
+        // E-08 L2: lunar.js chỉ đổi được từ 31/01/1200; cổng nhập khớp đúng phạm vi bộ đổi lịch.
+        errors.push(`Ngày dương lịch phải từ ${FIRST_DAY_OF_MIN_YEAR_JAN}/01/${MIN_YEAR} đến 31/12/${MAX_YEAR}`);
     }
     if (hour === null || hour < 0 || hour > 23) {
         errors.push('Giờ phải là số nguyên từ 0 đến 23');

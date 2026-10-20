@@ -107,7 +107,16 @@ export function solarToLunar(dd, mm, yyyy) {
     // Convert base on Lunar Lib
     let hLunar = getLunarDate(dd, mm, yyyy);
     let lunarYear = hLunar.year;
-    
+
+    // E-08 L1: ngoài phạm vi (31/1/1200–31/12/2199) không có năm âm, nên không có Can Chi.
+    // Trước đây năm 0 cho ra Can Chi giả "Canh Thân" (canIndex 6, chiIndex 9).
+    if (!lunarYear) {
+        return {
+            lunarDay: 0, lunarMonth: 0, lunarYear: 0, isLeapMonth: false,
+            canName: '', chiName: '', canIndex: null, chiIndex: null
+        };
+    }
+
     // Using simple modulo logic for Can Chi of the lunar year
     let canYear = canArr[lunarYear % 10];
     let chiYear = chiArr[lunarYear % 12];
