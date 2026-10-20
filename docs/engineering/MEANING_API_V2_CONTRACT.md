@@ -1,5 +1,7 @@
 # Meaning API V2 — Sprint 3A frozen implementation contract
 
+> Public deployment restriction: [Public API security boundary](PUBLIC_API_SECURITY.md) denies all Tử Vi `/api/meanings/*` routes with 403 `INTERPRETATION_WITHHELD`. The lookup and response schemas below remain internal compatibility contracts; they are not permission to publish legacy content.
+
 Baseline: `3ff5e4e` (PR #91/#92/#94 and typography/print work merged). This contract is frozen before backend/frontend delegation. Lead owns integration/documentation; Agent A owns backend implementation/tests/runner registration and test classification; Agent B owns the existing frontend meaning dialog, its scoped styles, response validator and component tests. Neither edits the other's files. Research packets, projections, release policy, seed data, formulas and numerology are excluded.
 
 ## Transport

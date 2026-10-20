@@ -23,7 +23,7 @@ Không có file expert-verified golden. Chưa có lá số nào được một c
 ## Regression fixture
 
 - `meaningV2.test.mjs`: engineering scope/provenance regressions and synthetic Unicode, validation, stale-content security cases; legacy text remains unverified.
-- `meaningV2.integration.test.mjs`: real HTTP replay of unchanged versioned legacy entries, explicit/general/unavailable scopes, aliases, read-only lookups and V1 stale-content compatibility; invalid parameters and DB failures are synthetic, not source/expert verification.
+- `meaningV2.integration.test.mjs`: isolated-router HTTP replay (not a public deployment) of unchanged versioned legacy entries, explicit/general/unavailable scopes, aliases, read-only lookups and V1 stale-content compatibility; invalid parameters and DB failures are synthetic, not source/expert verification.
 
 - `structuredAnalysisContract.integration.test.mjs`: real HTTP responses pass the same production client validators used by React, with representative frozen source-comparative witnesses covering all 40 cells/15 targets and shared palaces. B3 physical metadata, brightness suffixes (R3501), legacy/closed/combined acceptance and privacy are engineering regressions; forged response mutations are synthetic, not expert-verified charts or new formula approval.
 
@@ -56,13 +56,16 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 - `sourcePalaceInterpretation.test.mjs`: real solar inputs exercise reviewed source-palace predicates and withheld public prose; engineering witnesses, not historical life-outcome goldens.
 - `combinationRoute.integration.test.mjs`
 - `legacyMeaningSeed.test.mjs`: `npm run db:seed` on fresh and existing temporary SQLite files reproduces the exact row digest of the pre-refactor `migrate.js` seed (commit 30c439a); idempotency, preserved user rows, injected-failure rollback and invalid-content rejection are synthetic engineering checks. Legacy text is not source-verified.
-- `meaningRouteCompat.integration.test.mjs`: real HTTP star/palace meaning responses compared with the pre-refactor route logic over the seeded legacy content (case, overlay, whitespace and unknown-input variants); compatibility regression, not interpretation approval.
+- `meaningRouteCompat.integration.test.mjs`: isolated-router HTTP star/palace meaning responses (production access is denied) compared with the pre-refactor route logic over the seeded legacy content (case, overlay, whitespace and unknown-input variants); compatibility regression, not interpretation approval.
 - `legacyMeaningContent.test.mjs`: legacy content schema, catalog-backed star/palace identities (shared palace IDs, research IDs resolvable, no invented aliases) and synthetic negative documents; engineering regression only.
 - `knowledgeProjectionLive.test.mjs`: deterministic research projection over the repository's actual frozen records, counts derived from the canonical index, provenance/profile/conflict retention, declared-input reads only, and zero public release for records and the 14 withheld claims; ingestion is not release approval.
 - `chartGenerate.test.mjs`
 - `httpApi.test.mjs`
 
 ## Synthetic test case
+
+- `publicAnalysis.test.mjs`: synthetic private/future-field denial, claim-independent public availability and immutable input; no domain verification.
+- `publicApiSecurity.integration.test.mjs`: actual engine analysis and public chart regressions, all question paths, withheld meaning/debug denial, spoofed role/forwarding inputs, concurrent process-local quotas and reset/parser boundaries; no release grant or expert golden.
 
 - `numerologyRateCapacity.integration.test.mjs`: production limiter/numerology router over loopback HTTP with synthetic proxy identities and injected clocks, expiry/capacity/header/privacy regressions; no user SQLite or production endpoint.
 
@@ -81,7 +84,7 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 - `apiErrors.test.mjs`: private-message error boundary and headers-sent forwarding; no domain/reference verification.
 
 - `numerologyApi.test.mjs`: real HTTP contract/validation/privacy and unchanged temp SQLite counts for the experimental calculator.
-- `numerologyRateLimit.test.mjs`: per-process window, proxy-token key, reset and HTTP 429. Not a multi-instance production proof.
+- `numerologyRateLimit.test.mjs`: per-process window, proxy-token key, deterministic-clock HTTP Retry-After (60/59 seconds), window reset and HTTP 429. Not a multi-instance production proof.
 
 - `numerologyContent.test.mjs`: versioned original-editorial schema, source/review eligibility and immutable public serializer; community themes not expert formula proof.
 
