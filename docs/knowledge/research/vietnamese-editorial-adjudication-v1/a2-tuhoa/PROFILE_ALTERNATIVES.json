@@ -1,0 +1,532 @@
+{
+  "packet": "vietnamese-editorial-adjudication-v1",
+  "worker": "A2",
+  "file": "PROFILE_ALTERNATIVES.json",
+  "caution": "Named profiles for comparison only. Nothing here changes tuHoaMap.json, selects a runtime default, or is activated. Any table change is SEPARATE_PR_REQUIRED; source-labelled alternative metadata may be INTERNAL_OPT_IN_ONLY. No human or expert verification is claimed.",
+  "runtimeTable": {
+    "path": "backend/src/data/tuHoaMap.json",
+    "sha256Lf": "9701e02c33471ecccdc60b070e6a419b172e9e86928151230fe92979fcbc7494",
+    "keys": "0-9 = 甲-癸; slots 祿, 權, 科, 忌"
+  },
+  "measurement": {
+    "script": "scratchpad a2/impact.mjs (throwaway, read-only; imports backend/src/engine/tuviRules.mjs, lunar.js, starNames.js and tuHoaMap.json; writes nothing)",
+    "method": "Every solar date 1900-01-01..2099-12-31 × 12 hour branches, converted with the runtime solarToLunar (lunar-new-year stem boundary) and charted with calculateTuVi. For each profile and each chart of an affected stem: star-level = some Hóa is hosted by a different star; palace-level = the palace set of some changed Hóa differs; Mệnh-level = the Mệnh palace gains or loses one of the changed Hóa. Gender is fixed because it does not move the stars involved.",
+    "assumption": "Uniform weighting over calendar days and hour branches; real birth distributions are not modelled. Formula-level consumer impact was not executed (the R6 string scan lists combo 15, 16, 18, 22, 24, 25, 37, 43, 50, 51 as Hóa consumers).",
+    "totalCharts": 876588,
+    "chartsPerStem": {
+      "甲 Giáp": 87576,
+      "乙 Ất": 87492,
+      "丙 Bính": 87876,
+      "丁 Đinh": 87516,
+      "戊 Mậu": 87552,
+      "己 Kỷ": 87780,
+      "庚 Canh": 87876,
+      "辛 Tân": 87528,
+      "壬 Nhâm": 87540,
+      "癸 Quý": 87852
+    }
+  },
+  "profiles": [
+    {
+      "profileId": "P-VN-EDITORIAL",
+      "recommended": true,
+      "role": "AI-recommended Vietnamese product convention (natal default; = current runtime)",
+      "family": "EDITORIAL_SYNTHESIS: the T1 Tân Biên table (Vietnamese; 2014 retypeset file, text layer and glyph codes) with the single cell 辛權 taken from every other witness (Qing 全書 WS2 :25, Ming AI K:54, iztro). Cell-for-cell identical to the single-family IZTRO 南派 row.",
+      "labelledSynthesis": true,
+      "synthesisNote": "Labelled synthesis because no single Vietnamese witness in the repository prints this exact table: T1 (the only Vietnamese table witness) differs at 辛權 in the file examined. As a table it coincides with exactly one witness family (iztro, self-labelled 南派), which is a modern software source, not a Vietnamese print.",
+      "conditionalOn": [
+        "HW-10 (OWNER) for any label or default decision; nothing is activated or relabelled by this file"
+      ],
+      "chartImpact": {
+        "measuredOn": "1900-01-01..2099-12-31 solar, 12 hour branches per day, gender fixed (does not move these stars)",
+        "totalCharts": 876588,
+        "starLevelChanged": 0,
+        "palaceLevelChanged": 0,
+        "menhPalaceHoaSetChanged": 0
+      },
+      "cells": {
+        "甲 Giáp": {
+          "祿 Lộc": "Liêm Trinh",
+          "權 Quyền": "Phá Quân",
+          "科 Khoa": "Vũ Khúc",
+          "忌 Kỵ": "Thái Dương"
+        },
+        "乙 Ất": {
+          "祿 Lộc": "Thiên Cơ",
+          "權 Quyền": "Thiên Lương",
+          "科 Khoa": "Tử Vi",
+          "忌 Kỵ": "Thái Âm"
+        },
+        "丙 Bính": {
+          "祿 Lộc": "Thiên Đồng",
+          "權 Quyền": "Thiên Cơ",
+          "科 Khoa": "Văn Xương",
+          "忌 Kỵ": "Liêm Trinh"
+        },
+        "丁 Đinh": {
+          "祿 Lộc": "Thái Âm",
+          "權 Quyền": "Thiên Đồng",
+          "科 Khoa": "Thiên Cơ",
+          "忌 Kỵ": "Cự Môn"
+        },
+        "戊 Mậu": {
+          "祿 Lộc": "Tham Lang",
+          "權 Quyền": "Thái Âm",
+          "科 Khoa": "Hữu Bật",
+          "忌 Kỵ": "Thiên Cơ"
+        },
+        "己 Kỷ": {
+          "祿 Lộc": "Vũ Khúc",
+          "權 Quyền": "Tham Lang",
+          "科 Khoa": "Thiên Lương",
+          "忌 Kỵ": "Văn Khúc"
+        },
+        "庚 Canh": {
+          "祿 Lộc": "Thái Dương",
+          "權 Quyền": "Vũ Khúc",
+          "科 Khoa": "Thái Âm",
+          "忌 Kỵ": "Thiên Đồng"
+        },
+        "辛 Tân": {
+          "祿 Lộc": "Cự Môn",
+          "權 Quyền": "Thái Dương",
+          "科 Khoa": "Văn Khúc",
+          "忌 Kỵ": "Văn Xương"
+        },
+        "壬 Nhâm": {
+          "祿 Lộc": "Thiên Lương",
+          "權 Quyền": "Tử Vi",
+          "科 Khoa": "Tả Phù",
+          "忌 Kỵ": "Vũ Khúc"
+        },
+        "癸 Quý": {
+          "祿 Lộc": "Phá Quân",
+          "權 Quyền": "Cự Môn",
+          "科 Khoa": "Thái Âm",
+          "忌 Kỵ": "Tham Lang"
+        }
+      },
+      "differsFromRuntime": 0,
+      "differingCells": [],
+      "distinctStarsPerSlot": {
+        "祿 Lộc": 10,
+        "權 Quyền": 10,
+        "科 Khoa": 9,
+        "忌 Kỵ": 10
+      }
+    },
+    {
+      "profileId": "P-IZTRO-NANPAI",
+      "recommended": false,
+      "role": "Single-family source profile (modern software; self-labelled 南派)",
+      "family": "IZTRO_DOC + IZTRO_CODE (one profile; review-context.txt:2529-2535, source-span.txt:35-87)",
+      "labelledSynthesis": false,
+      "conditionalOn": [],
+      "chartImpact": {
+        "measuredOn": "1900-01-01..2099-12-31 solar, 12 hour branches per day, gender fixed (does not move these stars)",
+        "totalCharts": 876588,
+        "starLevelChanged": 0,
+        "palaceLevelChanged": 0,
+        "menhPalaceHoaSetChanged": 0
+      },
+      "cells": {
+        "甲 Giáp": {
+          "祿 Lộc": "Liêm Trinh",
+          "權 Quyền": "Phá Quân",
+          "科 Khoa": "Vũ Khúc",
+          "忌 Kỵ": "Thái Dương"
+        },
+        "乙 Ất": {
+          "祿 Lộc": "Thiên Cơ",
+          "權 Quyền": "Thiên Lương",
+          "科 Khoa": "Tử Vi",
+          "忌 Kỵ": "Thái Âm"
+        },
+        "丙 Bính": {
+          "祿 Lộc": "Thiên Đồng",
+          "權 Quyền": "Thiên Cơ",
+          "科 Khoa": "Văn Xương",
+          "忌 Kỵ": "Liêm Trinh"
+        },
+        "丁 Đinh": {
+          "祿 Lộc": "Thái Âm",
+          "權 Quyền": "Thiên Đồng",
+          "科 Khoa": "Thiên Cơ",
+          "忌 Kỵ": "Cự Môn"
+        },
+        "戊 Mậu": {
+          "祿 Lộc": "Tham Lang",
+          "權 Quyền": "Thái Âm",
+          "科 Khoa": "Hữu Bật",
+          "忌 Kỵ": "Thiên Cơ"
+        },
+        "己 Kỷ": {
+          "祿 Lộc": "Vũ Khúc",
+          "權 Quyền": "Tham Lang",
+          "科 Khoa": "Thiên Lương",
+          "忌 Kỵ": "Văn Khúc"
+        },
+        "庚 Canh": {
+          "祿 Lộc": "Thái Dương",
+          "權 Quyền": "Vũ Khúc",
+          "科 Khoa": "Thái Âm",
+          "忌 Kỵ": "Thiên Đồng"
+        },
+        "辛 Tân": {
+          "祿 Lộc": "Cự Môn",
+          "權 Quyền": "Thái Dương",
+          "科 Khoa": "Văn Khúc",
+          "忌 Kỵ": "Văn Xương"
+        },
+        "壬 Nhâm": {
+          "祿 Lộc": "Thiên Lương",
+          "權 Quyền": "Tử Vi",
+          "科 Khoa": "Tả Phù",
+          "忌 Kỵ": "Vũ Khúc"
+        },
+        "癸 Quý": {
+          "祿 Lộc": "Phá Quân",
+          "權 Quyền": "Cự Môn",
+          "科 Khoa": "Thái Âm",
+          "忌 Kỵ": "Tham Lang"
+        }
+      },
+      "differsFromRuntime": 0,
+      "differingCells": [],
+      "distinctStarsPerSlot": {
+        "祿 Lộc": 10,
+        "權 Quyền": 10,
+        "科 Khoa": 9,
+        "忌 Kỵ": 10
+      }
+    },
+    {
+      "profileId": "P-T1-TEXT-LAYER",
+      "recommended": false,
+      "role": "Single-witness source profile: T1 as printed in the 2014 retypeset file",
+      "family": "T1_TANBIEN (tan-bien-retypeset-277-cover-1956; PDF sha256 941b1045…b4458; p.14 text layer L438-447; glyph-code check shows the rendered 辛權 cell equals the rendered 天梁 cells). The 1956 printing is not collated.",
+      "labelledSynthesis": false,
+      "conditionalOn": [
+        "SA-13 (READER_VN, a print copy other than the 2014 rebuild)"
+      ],
+      "chartImpact": {
+        "measuredOn": "1900-01-01..2099-12-31 solar, 12 hour branches per day, gender fixed (does not move these stars)",
+        "totalCharts": 876588,
+        "affectedStemCharts": 87528,
+        "starLevelChanged": 87528,
+        "starLevelFraction": "9.99%",
+        "palaceLevelChanged": 74422,
+        "palaceLevelFraction": "8.49%",
+        "palaceLevelFractionOfAffectedStem": "85.03%",
+        "menhPalaceHoaSetChanged": 11624,
+        "menhPalaceFraction": "1.33%"
+      },
+      "note": "T1 writes Tả Phụ at 壬科; runtime spelling Tả Phù is used here (alias in starNames.js NAME_ALIASES; OD-TH-05, spelling only).",
+      "cells": {
+        "甲 Giáp": {
+          "祿 Lộc": "Liêm Trinh",
+          "權 Quyền": "Phá Quân",
+          "科 Khoa": "Vũ Khúc",
+          "忌 Kỵ": "Thái Dương"
+        },
+        "乙 Ất": {
+          "祿 Lộc": "Thiên Cơ",
+          "權 Quyền": "Thiên Lương",
+          "科 Khoa": "Tử Vi",
+          "忌 Kỵ": "Thái Âm"
+        },
+        "丙 Bính": {
+          "祿 Lộc": "Thiên Đồng",
+          "權 Quyền": "Thiên Cơ",
+          "科 Khoa": "Văn Xương",
+          "忌 Kỵ": "Liêm Trinh"
+        },
+        "丁 Đinh": {
+          "祿 Lộc": "Thái Âm",
+          "權 Quyền": "Thiên Đồng",
+          "科 Khoa": "Thiên Cơ",
+          "忌 Kỵ": "Cự Môn"
+        },
+        "戊 Mậu": {
+          "祿 Lộc": "Tham Lang",
+          "權 Quyền": "Thái Âm",
+          "科 Khoa": "Hữu Bật",
+          "忌 Kỵ": "Thiên Cơ"
+        },
+        "己 Kỷ": {
+          "祿 Lộc": "Vũ Khúc",
+          "權 Quyền": "Tham Lang",
+          "科 Khoa": "Thiên Lương",
+          "忌 Kỵ": "Văn Khúc"
+        },
+        "庚 Canh": {
+          "祿 Lộc": "Thái Dương",
+          "權 Quyền": "Vũ Khúc",
+          "科 Khoa": "Thái Âm",
+          "忌 Kỵ": "Thiên Đồng"
+        },
+        "辛 Tân": {
+          "祿 Lộc": "Cự Môn",
+          "權 Quyền": "Thiên Lương",
+          "科 Khoa": "Văn Khúc",
+          "忌 Kỵ": "Văn Xương"
+        },
+        "壬 Nhâm": {
+          "祿 Lộc": "Thiên Lương",
+          "權 Quyền": "Tử Vi",
+          "科 Khoa": "Tả Phù",
+          "忌 Kỵ": "Vũ Khúc"
+        },
+        "癸 Quý": {
+          "祿 Lộc": "Phá Quân",
+          "權 Quyền": "Cự Môn",
+          "科 Khoa": "Thái Âm",
+          "忌 Kỵ": "Tham Lang"
+        }
+      },
+      "differsFromRuntime": 1,
+      "differingCells": [
+        "辛權: Thiên Lương (runtime Thái Dương)"
+      ],
+      "distinctStarsPerSlot": {
+        "祿 Lộc": 10,
+        "權 Quyền": 9,
+        "科 Khoa": 9,
+        "忌 Kỵ": 10
+      }
+    },
+    {
+      "profileId": "P-QING-QUANSHU",
+      "recommended": false,
+      "role": "Single-family source profile: 全書 Qing family row (VALID_ALTERNATIVE; source-scoped use)",
+      "family": "QING_WS2 (Wikisource 卷二 oldid 1963110; ws2-1963110.txt:21,:23,:25,:27,:29), operands expanded by convention pending TP-OP-01 (府 = 天府).",
+      "labelledSynthesis": false,
+      "conditionalOn": [
+        "TP-OP-01",
+        "HW-10.a",
+        "SA-14"
+      ],
+      "chartImpact": {
+        "measuredOn": "1900-01-01..2099-12-31 solar, 12 hour branches per day, gender fixed (does not move these stars)",
+        "totalCharts": 876588,
+        "affectedStemCharts": 87540,
+        "starLevelChanged": 87540,
+        "starLevelFraction": "9.99%",
+        "palaceLevelChanged": 80264,
+        "palaceLevelFraction": "9.16%",
+        "palaceLevelFractionOfAffectedStem": "91.69%",
+        "menhPalaceHoaSetChanged": 13587,
+        "menhPalaceFraction": "1.55%"
+      },
+      "cells": {
+        "甲 Giáp": {
+          "祿 Lộc": "Liêm Trinh",
+          "權 Quyền": "Phá Quân",
+          "科 Khoa": "Vũ Khúc",
+          "忌 Kỵ": "Thái Dương"
+        },
+        "乙 Ất": {
+          "祿 Lộc": "Thiên Cơ",
+          "權 Quyền": "Thiên Lương",
+          "科 Khoa": "Tử Vi",
+          "忌 Kỵ": "Thái Âm"
+        },
+        "丙 Bính": {
+          "祿 Lộc": "Thiên Đồng",
+          "權 Quyền": "Thiên Cơ",
+          "科 Khoa": "Văn Xương",
+          "忌 Kỵ": "Liêm Trinh"
+        },
+        "丁 Đinh": {
+          "祿 Lộc": "Thái Âm",
+          "權 Quyền": "Thiên Đồng",
+          "科 Khoa": "Thiên Cơ",
+          "忌 Kỵ": "Cự Môn"
+        },
+        "戊 Mậu": {
+          "祿 Lộc": "Tham Lang",
+          "權 Quyền": "Thái Âm",
+          "科 Khoa": "Hữu Bật",
+          "忌 Kỵ": "Thiên Cơ"
+        },
+        "己 Kỷ": {
+          "祿 Lộc": "Vũ Khúc",
+          "權 Quyền": "Tham Lang",
+          "科 Khoa": "Thiên Lương",
+          "忌 Kỵ": "Văn Khúc"
+        },
+        "庚 Canh": {
+          "祿 Lộc": "Thái Dương",
+          "權 Quyền": "Vũ Khúc",
+          "科 Khoa": "Thái Âm",
+          "忌 Kỵ": "Thiên Đồng"
+        },
+        "辛 Tân": {
+          "祿 Lộc": "Cự Môn",
+          "權 Quyền": "Thái Dương",
+          "科 Khoa": "Văn Khúc",
+          "忌 Kỵ": "Văn Xương"
+        },
+        "壬 Nhâm": {
+          "祿 Lộc": "Thiên Lương",
+          "權 Quyền": "Tử Vi",
+          "科 Khoa": "Thiên Phủ",
+          "忌 Kỵ": "Vũ Khúc"
+        },
+        "癸 Quý": {
+          "祿 Lộc": "Phá Quân",
+          "權 Quyền": "Cự Môn",
+          "科 Khoa": "Thái Âm",
+          "忌 Kỵ": "Tham Lang"
+        }
+      },
+      "differsFromRuntime": 1,
+      "differingCells": [
+        "壬科: Thiên Phủ (runtime Tả Phù)"
+      ],
+      "distinctStarsPerSlot": {
+        "祿 Lộc": 10,
+        "權 Quyền": 10,
+        "科 Khoa": 9,
+        "忌 Kỵ": 10
+      }
+    },
+    {
+      "profileId": "P-MING-AI-READ",
+      "recommended": false,
+      "role": "Single-witness profile as AI-read; not usable as a historical claim until HW-01/SA-12",
+      "family": "MING_W1_K (NAJ 子060-0001 冊1 f76L c7-10, f77R c1-3; w1_juan3_K.txt:51-58); AI-only, four reads by one model family; internally inconsistent on 庚 with its own 卷五 戌 list (w1_juan5b_J.txt:178).",
+      "labelledSynthesis": false,
+      "conditionalOn": [
+        "HW-01",
+        "SA-12",
+        "TP-OP-01",
+        "HW-10.a"
+      ],
+      "chartImpact": {
+        "measuredOn": "1900-01-01..2099-12-31 solar, 12 hour branches per day, gender fixed (does not move these stars)",
+        "totalCharts": 876588,
+        "affectedStemCharts": 175416,
+        "starLevelChanged": 175416,
+        "starLevelFraction": "20.01%",
+        "palaceLevelChanged": 168140,
+        "palaceLevelFraction": "19.18%",
+        "palaceLevelFractionOfAffectedStem": "95.85%",
+        "menhPalaceHoaSetChanged": 34199,
+        "menhPalaceFraction": "3.90%"
+      },
+      "cells": {
+        "甲 Giáp": {
+          "祿 Lộc": "Liêm Trinh",
+          "權 Quyền": "Phá Quân",
+          "科 Khoa": "Vũ Khúc",
+          "忌 Kỵ": "Thái Dương"
+        },
+        "乙 Ất": {
+          "祿 Lộc": "Thiên Cơ",
+          "權 Quyền": "Thiên Lương",
+          "科 Khoa": "Tử Vi",
+          "忌 Kỵ": "Thái Âm"
+        },
+        "丙 Bính": {
+          "祿 Lộc": "Thiên Đồng",
+          "權 Quyền": "Thiên Cơ",
+          "科 Khoa": "Văn Xương",
+          "忌 Kỵ": "Liêm Trinh"
+        },
+        "丁 Đinh": {
+          "祿 Lộc": "Thái Âm",
+          "權 Quyền": "Thiên Đồng",
+          "科 Khoa": "Thiên Cơ",
+          "忌 Kỵ": "Cự Môn"
+        },
+        "戊 Mậu": {
+          "祿 Lộc": "Tham Lang",
+          "權 Quyền": "Thái Âm",
+          "科 Khoa": "Hữu Bật",
+          "忌 Kỵ": "Thiên Cơ"
+        },
+        "己 Kỷ": {
+          "祿 Lộc": "Vũ Khúc",
+          "權 Quyền": "Tham Lang",
+          "科 Khoa": "Thiên Lương",
+          "忌 Kỵ": "Văn Khúc"
+        },
+        "庚 Canh": {
+          "祿 Lộc": "Thái Dương",
+          "權 Quyền": "Vũ Khúc",
+          "科 Khoa": "Thiên Đồng",
+          "忌 Kỵ": "Thiên Tướng"
+        },
+        "辛 Tân": {
+          "祿 Lộc": "Cự Môn",
+          "權 Quyền": "Thái Dương",
+          "科 Khoa": "Văn Khúc",
+          "忌 Kỵ": "Văn Xương"
+        },
+        "壬 Nhâm": {
+          "祿 Lộc": "Thiên Lương",
+          "權 Quyền": "Tử Vi",
+          "科 Khoa": "Thiên Phủ",
+          "忌 Kỵ": "Vũ Khúc"
+        },
+        "癸 Quý": {
+          "祿 Lộc": "Phá Quân",
+          "權 Quyền": "Cự Môn",
+          "科 Khoa": "Thái Âm",
+          "忌 Kỵ": "Tham Lang"
+        }
+      },
+      "differsFromRuntime": 3,
+      "differingCells": [
+        "庚科: Thiên Đồng (runtime Thái Âm)",
+        "庚忌: Thiên Tướng (runtime Thiên Đồng)",
+        "壬科: Thiên Phủ (runtime Tả Phù)"
+      ],
+      "distinctStarsPerSlot": {
+        "祿 Lộc": 10,
+        "權 Quyền": 10,
+        "科 Khoa": 10,
+        "忌 Kỵ": 10
+      }
+    },
+    {
+      "profileId": "P-SCOPED-QUANSHU",
+      "recommended": false,
+      "role": "Evaluation mode, not a display table (SA-14 option \"source-scoped\")",
+      "family": "Displayed marks = P-VN-EDITORIAL; only clauses attributed to the 全書 are evaluated against P-QING-QUANSHU, with the profile label on the output.",
+      "labelledSynthesis": false,
+      "displayTable": "P-VN-EDITORIAL",
+      "clauseEvaluationTable": "P-QING-QUANSHU",
+      "conditionalOn": [
+        "HW-10.a",
+        "SA-14",
+        "TP-OP-01",
+        "TP-ENG-01"
+      ],
+      "chartImpact": {
+        "measuredOn": "1900-01-01..2099-12-31 solar, 12 hour branches per day, gender fixed (does not move these stars)",
+        "totalCharts": 876588,
+        "starLevelChanged": 0,
+        "palaceLevelChanged": 0,
+        "menhPalaceHoaSetChanged": 0,
+        "note": "Displayed charts unchanged. Inside 全書-scoped clause evaluation the 壬 化科 host differs exactly as P-QING-QUANSHU (palace-level on 80264 charts)."
+      },
+      "cells": null,
+      "differsFromRuntime": 0,
+      "differingCells": []
+    }
+  ],
+  "notCreated": [
+    "No Ming+Qing or Ming+T1 composite \"historical\" table is offered. Mixing cells across families is allowed only as a labelled editorial synthesis, and the only one here is P-VN-EDITORIAL."
+  ],
+  "counts": {
+    "profiles": 6,
+    "recommended": [
+      "P-VN-EDITORIAL"
+    ],
+    "labelledSyntheses": [
+      "P-VN-EDITORIAL"
+    ]
+  }
+}

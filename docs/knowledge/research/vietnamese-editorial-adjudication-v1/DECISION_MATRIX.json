@@ -1,0 +1,1764 @@
+{
+ "packet": "vietnamese-editorial-adjudication-v1",
+ "file": "DECISION_MATRIX.json",
+ "builtBy": "build-integration.mjs",
+ "rule": "Exactly one disposition per backlog row (92), from the assigned worker or the Lead. Classes and states are AI research and engineering readiness only; humanGateUnchanged is true for every row.",
+ "neverClaimed": [
+  "SOURCE_VERIFIED",
+  "HUMAN_VERIFIED",
+  "EXPERT_APPROVED",
+  "RELEASE_AUTHORIZED",
+  "c7 MET",
+  "c9 MET"
+ ],
+ "counts": {
+  "rows": 92,
+  "byClass": {
+   "LOW_PRIORITY_NO_PRODUCT_IMPACT": 14,
+   "RIGHTS_OR_POLICY_BLOCKER": 24,
+   "SOURCE_SPECIFIC_CHOICE": 21,
+   "UNRESOLVED_EVIDENCE": 18,
+   "VALID_ALTERNATIVE": 1,
+   "VN_EDITORIAL_CHOICE": 14
+  },
+  "byState": {
+   "AI_RECOMMENDED_FOR_VN_PROFILE": 16,
+   "AI_SELECTED_PROVISIONAL": 41,
+   "ENGINEERING_SAFE_TO_PREPARE": 8,
+   "INSUFFICIENT_EVIDENCE": 18,
+   "MULTIPLE_VALID_PROFILES": 18,
+   "REQUIRES_POLICY_CHANGE": 15,
+   "REQUIRES_RIGHTS_CLEARANCE": 12,
+   "TEXTUALLY_SUPPORTED": 34,
+   "UNRESOLVED_CONFLICT": 16
+  },
+  "byWorker": {
+   "Lead": 4,
+   "a10-tuhoa-nham": 1,
+   "a11-nc01": 6,
+   "a12-rights": 17,
+   "a2-tuhoa": 11,
+   "a3-brightness": 4,
+   "a4-r10": 1,
+   "a6-citations": 13,
+   "a7-variants": 30,
+   "a9-fortune": 5
+  }
+ },
+ "rows": [
+  {
+   "id": "C9-DESIGNER",
+   "title": "Engage an independent human c9 case designer for the batch",
+   "priorTier": 1,
+   "assignedTo": "Lead",
+   "worker": "Lead",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "rationale": "A human-process or Source Review standard decision (panel, protocol rules, independent c9 design, scoring standard). AI delegation does not extend to approval policy; a separate policy proposal is required.",
+   "evidence": [
+    "human-review-preparation-v1/HUMAN_REVIEW_PROCESS.md",
+    "human-review-preparation-v1/SOURCE_REVIEW_BATCH_1.md"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "HRP-01",
+   "title": "Adopt (or amend) the PROPOSED rules of the review protocol before any record relies on them",
+   "priorTier": 1,
+   "assignedTo": "Lead",
+   "worker": "Lead",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "rationale": "A human-process or Source Review standard decision (panel, protocol rules, independent c9 design, scoring standard). AI delegation does not extend to approval policy; a separate policy proposal is required.",
+   "evidence": [
+    "human-review-preparation-v1/HUMAN_REVIEW_PROCESS.md",
+    "human-review-preparation-v1/SOURCE_REVIEW_BATCH_1.md"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "HW3-C-06",
+   "title": "Qing reading needed for NC-01 ages or step (S-A; S-C for the step)",
+   "priorTier": 1,
+   "assignedTo": "A11",
+   "worker": "a11-nc01",
+   "class": "UNRESOLVED_EVIDENCE",
+   "states": [
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "rationale": "WS2 181-183 are uncommitted and the Ming lines are AI only; no reading is made. Off NC-01's critical path under S-B; still open for S-A/S-C and SR-C-01 c6. AI consistency note: option (a) lands age 15 on 命 only under an inclusive count (links to HW3-C-04).",
+   "evidence": [
+    "A11-05"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "HW3-C-08",
+   "title": "Rule on the Source Review standard: adopt S1–S6, keep the wave-2 convention, or other; includes what \"independent\" means for c9",
+   "priorTier": 1,
+   "assignedTo": "Lead",
+   "worker": "Lead",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "rationale": "A human-process or Source Review standard decision (panel, protocol rules, independent c9 design, scoring standard). AI delegation does not extend to approval policy; a separate policy proposal is required.",
+   "evidence": [
+    "human-review-preparation-v1/HUMAN_REVIEW_PROCESS.md",
+    "human-review-preparation-v1/SOURCE_REVIEW_BATCH_1.md"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "HW3-C-10",
+   "title": "Year boundary for temporal rules (lunar new year / 立春 / per profile); linked to TP-03, recommended in the same owner session",
+   "priorTier": 1,
+   "assignedTo": "A9",
+   "worker": "a9-fortune",
+   "class": "UNRESOLVED_EVIDENCE",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "rationale": "For the year parity of Dai han/Tieu han the boundary is the natal one (Tet). For any viewing-year layer a Tet switch is a provisional preference only; no witness defines the flow-year boundary and luu_nien/luu_tinh/tu_hoa_han stay blocked. Evidence: A9-03, HUMAN_REVIEW_REQUESTS.md:16, timeContext.js:155-163.",
+   "evidence": [
+    "A9-02",
+    "A9-03"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "NC-01.c7",
+   "title": "Panel c7 decision for NC-01 on the chosen scope",
+   "priorTier": 1,
+   "assignedTo": "A11",
+   "worker": "a11-nc01",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "MULTIPLE_VALID_PROFILES",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "rationale": "AI analysis: the S-B claim is compatible with and separate from iztro-pinned-age1-sex-triad (24/24 anchors and directions at nominalAge 1) and T1. The decision itself needs a PANEL and OWNER prerequisites (HW3-C-08, HW3-C-10, panel appointment); no registered edition exists (A11-08). c7 stays NOT_MET.",
+   "evidence": [
+    "A11-06",
+    "A11-08"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "NC01-AGE-CONV",
+   "title": "Age-on-anchor convention (needed only under S-A)",
+   "priorTier": 1,
+   "assignedTo": "A11",
+   "worker": "a11-nc01",
+   "class": "UNRESOLVED_EVIDENCE",
+   "states": [
+    "INSUFFICIENT_EVIDENCE",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "rationale": "The 全書 lines state no age on the anchor; T1/iztro age 1 is another profile and cannot fill the gap (TEMPORAL_PROFILES.md:3). Under the recommended S-B the OWNER need not decide it for NC-01. A9-06 covers tuổi mụ for the modern profile only.",
+   "evidence": [
+    "A11-04"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "NC01-SCOPE",
+   "title": "NC-01 scope option (S-A ages included, S-B anchor and direction only, S-C step without absolute ages)",
+   "priorTier": 1,
+   "assignedTo": "A11",
+   "worker": "a11-nc01",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "TEXTUALLY_SUPPORTED",
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ],
+   "rationale": "S-B is the widest scope stated by the committed lines without invented values (ws2-1963110.txt:82,84; 0 of 17 age/step probe tokens). S-A needs statements the source lacks (S3); S-C's step is implied only. Candidate internal spec in CANDIDATE_SPEC.json; not activated. The PANEL decides the scope (PQ-NC01-01).",
+   "evidence": [
+    "A11-01",
+    "A11-07",
+    "A11-08"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "NC01-WV-1",
+   "title": "Gloss of witness variant WV-1 (自/起) at the NC-01 governing lines",
+   "priorTier": 1,
+   "assignedTo": "A11",
+   "worker": "a11-nc01",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "rationale": "WS2 自 and W1 起 both name 戌 for 申子辰; parallel construction (ws2-1963110.txt:80,84) supports an inclusive gloss; no witness gives an exclusive reading. AI gloss only; READER_QING ruling still pending (PQ-NC01-04).",
+   "evidence": [
+    "A11-02"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "NC01-WV-2",
+   "title": "Ming reading for witness variant WV-2 (only if the Ming witness W1 is relied on)",
+   "priorTier": 1,
+   "assignedTo": "A11",
+   "worker": "a11-nc01",
+   "class": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "rationale": "WS2 reads 巳 and governs; W1 is not relied on, so WV-2 has no predicate effect. Only 巳 yields a 12-branch partition (structural). A READER_MING reading of 冊1 f80L c2 is needed only if W1 is ever relied on.",
+   "evidence": [
+    "A11-03"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "PANEL-APPOINT",
+   "title": "Appoint the Source Review panel (constitution, members, conflict-of-interest forms)",
+   "priorTier": 1,
+   "assignedTo": "Lead",
+   "worker": "Lead",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "rationale": "A human-process or Source Review standard decision (panel, protocol rules, independent c9 design, scoring standard). AI delegation does not extend to approval policy; a separate policy proposal is required.",
+   "evidence": [
+    "human-review-preparation-v1/HUMAN_REVIEW_PROCESS.md",
+    "human-review-preparation-v1/SOURCE_REVIEW_BATCH_1.md"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R-3",
+   "title": "Record Wikisource attribution and share-alike handling (gate c8)",
+   "priorTier": 1,
+   "assignedTo": "A12",
+   "worker": "a12-rights",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "rationale": "Recommend a labelled notice naming CC BY-SA 4.0 (possibly 3.0) and GFDL with revision and history URLs; keep excerpts isolated; do not adapt Wikisource wording into products. Reach of share-alike and copyrightability of the transcription are legal questions. Gate c8 is not claimed MET.",
+   "evidence": [
+    "A12-REC-05",
+    "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS.md"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R-4",
+   "title": "Record handling of the conflicting iztro transcription notices (gate c8, only if iztro copies are shown to reviewers)",
+   "priorTier": 1,
+   "assignedTo": "A12",
+   "worker": "a12-rights",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "rationale": "Use iztro as MIT software with its notice; do not show or copy its documentation transcription; reconcile the footer conflict only if it is ever shown.",
+   "evidence": [
+    "A12-REC-07",
+    "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS.md"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R-5",
+   "title": "Record the NAJ reuse terms (gate c8); no NAJ image is copied",
+   "priorTier": 1,
+   "assignedTo": "A12",
+   "worker": "a12-rights",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "rationale": "Observed NAJ terms allow reuse with credit and modification marking. Recommend the credit […], no images copied, URL and hash only. Recording the terms is an owner addendum to a frozen file. Gate c8 is not claimed MET.",
+   "evidence": [
+    "A12-REC-06",
+    "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS.md"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "RP-01",
+   "title": "Interim rule: no new T1/V1/H1 text in any new file",
+   "priorTier": 1,
+   "assignedTo": "A12",
+   "worker": "a12-rights",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ],
+   "rationale": "Adopt: no new T1/V1/H1 text; ids, locators, digests, lengths and variants of at most 4 characters. Costs nothing and touches no frozen file. Owner confirmation is still pending.",
+   "evidence": [
+    "A12-REC-11",
+    "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "RP-02",
+   "title": "Default handling per source for T1, V1 and H1 (the R-1 decision)",
+   "priorTier": 1,
+   "assignedTo": "A12",
+   "worker": "a12-rights",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "rationale": "Mixed per source: H1 locator+hash; T1 and V1 consolidate then locator+hash, minimal excerpt only where the wording is the evidence; V1 project wording rewritten independently. Any RETAIN requires rights clearance.",
+   "evidence": [
+    "A12-REC-01",
+    "A12-REC-02",
+    "A12-REC-03"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "RP-03",
+   "title": "Consolidation unit and canonical-copy rule",
+   "priorTier": 1,
+   "assignedTo": "A12",
+   "worker": "a12-rights",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "rationale": "Plan by core hash and require exact NFC equality before any hash is asserted, as in the AI-prepared default of R1.",
+   "evidence": [
+    "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md section 1"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "RP-04",
+   "title": "Mechanism for changing frozen research files",
+   "priorTier": 1,
+   "assignedTo": "A12",
+   "worker": "a12-rights",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "rationale": "Provisional: addendum only, because it changes no frozen file and matches the existing non-Markdown evidence policy; it does not reduce in-tree exposure. Choosing overrides changes frozen-file policy and is left to the owner.",
+   "evidence": [
+    "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md section 1"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R10",
+   "title": "Unit of judgement for legacy star-meaning support: whole palace entry vs individual attribute",
+   "priorTier": 1,
+   "assignedTo": "A4",
+   "worker": "a4-r10",
+   "class": "VN_EDITORIAL_CHOICE",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "rationale": "Methodology for Vietnamese interpretation quality control: keep the attribute class (C) and add the entry flag (P), because C alone has the highest false-approval risk and A alone has the highest false-rejection risk (R10_METHOD.md risk table, IMPACT.json). The TD-08 dependency on the W2:164 scope (SA-02) is escalated, not decided: ESCALATIONS.json E-A4-01.",
+   "evidence": [
+    "A4-R10-METHOD",
+    "A4-R10-SA02",
+    "IMPACT.json",
+    "human-review-preparation-v1/r10-adjudication/R10_DECISION.json"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "Q-BR-01.A",
+   "title": "陷 / 閑宮 coordinated question, part A",
+   "priorTier": 1,
+   "assignedTo": "A3",
+   "worker": "a3-brightness",
+   "class": "UNRESOLVED_EVIDENCE",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "rationale": "The list layer separates 閑 from 陷 (W2:56-60: 0, 1 or 2 陷 cells of 15 by witness; A3-R2), while the verse and commentary layers pair them (W2:229, :552; G:103-104 AI; IZ3:158 / I:175 vs W2:455). No 全書 witness states equivalence; only modern T1 does (L2310, L2475, L3078). AI leaning A4 is recorded, not selected.",
+   "evidence": [
+    "Q-BR-01.A"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "Q-BR-01.B",
+   "title": "陷 / 閑宮 coordinated question, part B",
+   "priorTier": 1,
+   "assignedTo": "A3",
+   "worker": "a3-brightness",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "rationale": "全書 profile: provisional B-c for G1-G3 (W2:183, :349, :803 pair 入廟 and 陷地; no 七殺 or 武曲 陷 in W2:184-189, :350-355, D:182; E:97 only on an interpretation of its separate （無）（陷） brackets). T1 profile: T1 hãm cells, T1 clauses only. G3 is unreachable on every table (丑/未: RT Đ, WQC 利益/庙). The operands stay UNSUPPORTED (OP-05 to OP-07).",
+   "evidence": [
+    "Q-BR-01.B"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "Q-BR-01.C",
+   "title": "陷 / 閑宮 coordinated question, part C",
+   "priorTier": 1,
+   "assignedTo": "A3",
+   "worker": "a3-brightness",
+   "class": "VN_EDITORIAL_CHOICE",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "rationale": "C-STRICT is recommended provisionally. It is the status quo (all ACTIVE brightness rows tan-bien on the T1 table; evaluate.js:21 PROFILE_MISMATCH) and changes 0 served evaluations. LB-LEGACY is provisional for TD-15/TD-17 (legacy-stars.v1.json:75-80). The owner decision stays pending.",
+   "evidence": [
+    "Q-BR-01.C"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "HW-01",
+   "title": "Human reading of the Ming 四化訣 column, NAJ 子060-0001 冊1 f76L c10 (the 庚 and 壬 cells)",
+   "priorTier": 1,
+   "assignedTo": "A2",
+   "worker": "a2-tuhoa",
+   "class": "UNRESOLVED_EVIDENCE",
+   "states": [
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "rationale": "The Ming reading is AI-only and A2 has no image access, so no reading is selected. No HW-01 outcome changes the Vietnamese recommendation (庚 陰同, 壬 左輔).",
+   "evidence": [
+    "w1_juan3_K.txt:54",
+    "w1_juan5b_J.txt:178",
+    "TUHOA_PROFILE_DECISIONS.json M-01, M-07, M-22"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "HW-10",
+   "title": "Tứ Hóa profile policy",
+   "priorTier": 1,
+   "assignedTo": "A2",
+   "worker": "a2-tuhoa",
+   "class": "VN_EDITORIAL_CHOICE",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "MULTIPLE_VALID_PROFILES",
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ],
+   "rationale": "Recommendations: (.a) yes, named source-labelled alternatives as internal opt-in metadata only; (.b) label the row a Vietnamese editorial convention (T1-aligned; 辛權 per all other witnesses; cell-identical to iztro 南派); (.c) keep the current table as the natal default, with 0 cells and 0 of 876,588 charts changed. OWNER decision still pending.",
+   "evidence": [
+    "DECISIONS.json A2-VN-TABLE, HW-10.a/.b/.c",
+    "PROFILE_ALTERNATIVES.json",
+    "review-context.txt:2535"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "SA-14",
+   "title": "Tứ Hóa 壬: binding of 全書 clauses that test 化科 (天府 per the 全書 row vs 左輔 per the runtime)",
+   "priorTier": 1,
+   "assignedTo": "A2",
+   "worker": "a2-tuhoa",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES",
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ],
+   "rationale": "Displayed marks and product formulas use 左輔 (T1 L446, iztro). A 全書 clause is either labelled as a substitution or, after HW-10.a, evaluated source-scoped with 天府 (ws2-1963110.txt:27). That would move the 化科 palace on 91.69% of 壬 charts inside 全書 evaluation only.",
+   "evidence": [
+    "ws2-1963110.txt:27",
+    "T1 L446 (locator)",
+    "source-span.txt:81",
+    "PROFILE_ALTERNATIVES.json P-QING-QUANSHU"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TP-03",
+   "title": "Year boundary for the birth-year stem that keys natal Tứ Hóa",
+   "priorTier": 1,
+   "assignedTo": "A9",
+   "worker": "a9-fortune",
+   "class": "VN_EDITORIAL_CHOICE",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "rationale": "Tet recommended as the Vietnamese default (= engine, lunar.js:93-98); Lap Xuan is a valid named alternative. No witness states the boundary (T1 silent). Differs on 1486 of 73414 days (2.02%). Evidence: A9-02, TEMPORAL_PROFILES.md:69-71, TUHOA_PROFILE_DECISIONS.json TP-03.",
+   "evidence": [
+    "A9-01",
+    "A9-02"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TP-04",
+   "title": "Leap-month convention for the lunar birth month in natal placement",
+   "priorTier": 1,
+   "assignedTo": "A9",
+   "worker": "a9-fortune",
+   "class": "UNRESOLVED_EVIDENCE",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES",
+    "UNRESOLVED_CONFLICT",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "rationale": "Engine day-15 split retained provisionally; no witness (T1, Qing excerpt) states a leap-month rule; day 15 itself differs from the upstream modern profile. Alternatives change 1,776 to 27,216 of 52,080 tested leap-month outputs. Evidence: A9-04, tuviRules.mjs:22-26, schoolProfile.js:21-22 (no reader).",
+   "evidence": [
+    "A9-04"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TP-05",
+   "title": "子-hour and day-rollover convention",
+   "priorTier": 1,
+   "assignedTo": "A9",
+   "worker": "a9-fortune",
+   "class": "VN_EDITORIAL_CHOICE",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "TEXTUALLY_SUPPORTED",
+    "MULTIPLE_VALID_PROFILES",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "rationale": "Candidate A is an engine / Vietnamese-practice convention combining T1's branch with the 全書-family date; kept as default. B and C are named alternatives; the branch meaning of 亥 is unresolved. Evidence: A9-07, ruling E-A9-01.",
+   "evidence": [
+    "A9-07"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TP-ENG-01",
+   "title": "Engineering prerequisites for any Tứ Hóa profile beyond the runtime row",
+   "priorTier": 1,
+   "assignedTo": "A2",
+   "worker": "a2-tuhoa",
+   "class": "VALID_ALTERNATIVE",
+   "states": [
+    "ENGINEERING_SAFE_TO_PREPARE",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "rationale": "Needed only for alternative profiles. Static labelled metadata is INTERNAL_OPT_IN_ONLY; any selector, evaluation path or table change is SEPARATE_PR_REQUIRED. The prerequisite list is in DECISIONS.json.",
+   "evidence": [
+    "DECISIONS.json TP-ENG-01",
+    "modernMajorMutagenBinding.js:389 (via R6 runtimeObservation)",
+    "formulaV1.mjs:522, :537 (via R6)"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TP-OP-01",
+   "title": "Operand expansion of the one-character star abbreviations in the 四化訣 rows",
+   "priorTier": 1,
+   "assignedTo": "A2",
+   "worker": "a2-tuhoa",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "rationale": "Not needed for the VN profile, which uses full names. For 全書 alternatives the R6 conventional expansions are used provisionally. The text glosses only the 甲 row (ws2-1963110.txt:29). T1 full names match the expansions for 15 of the 17 Qing-used abbreviations and iztro for 16; 府 is the contested one. READER_QING / PANEL gate unchanged.",
+   "evidence": [
+    "ws2-1963110.txt:23, :25, :27, :29",
+    "TUHOA_PROFILE_DECISIONS.json §4.1",
+    "T1 L438-447 (locator)",
+    "source-span.txt:35-87"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "tuhoa_nham.c7",
+   "title": "Panel profile-compatibility decision for the named scope 壬 化科 = 天府 (全書 row, natal only)",
+   "priorTier": 1,
+   "assignedTo": "A10",
+   "worker": "a10-tuhoa-nham",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES",
+    "ENGINEERING_SAFE_TO_PREPARE",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "rationale": "The scope is coherent only as a source-specific profile: WS2:82 (ws2-1963110.txt:27) reads 府 in the 壬 科 slot, evaluated only under P-SCOPED-QUANSHU and never as the VN default (A10-R03). A candidate spec is prepared internally (CANDIDATE_SPEC.json, A10-R05), but it cannot be evaluated: no registered edition (A10-R04), no stem fact and no Tứ Hóa operand in Sprint 3B (A10-R06), and HW-10.a, SA-14, TP-OP-01, TP-03 and HW3-C-08 are open. The c7 gate stays NOT_MET.",
+   "evidence": [
+    "ws2-1963110.txt:21, :27, :29",
+    "docs/knowledge/sources.json:7",
+    "backend/src/knowledge/conditional/contract.js:64-66",
+    "a2-tuhoa/DECISIONS.json SA-14",
+    "CANDIDATE_SPEC.json"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "HW3-C-05",
+   "title": "The 斗君 anchor for any monthly layer, and the leap-month rule; linked to TP-04, recommended in the same owner session",
+   "priorTier": 2,
+   "assignedTo": "A9",
+   "worker": "a9-fortune",
+   "class": "UNRESOLVED_EVIDENCE",
+   "states": [
+    "INSUFFICIENT_EVIDENCE",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "rationale": "Three named Dau Quan / luu nguyet anchors (全書 flow-year Thai Tue, T1 8.35 natal Thai Tue, T1 10.4 tieu han palace); no witness gives a leap-month rule for monthly layers. Nothing selected; leap_month_fortune stays not_applied. Evidence: A9-05, TEMPORAL_PROFILES.md:22,85-90. Ruling E-A9-04: a monthly layer is not to be prepared (three incompatible anchors).",
+   "evidence": [
+    "A9-05"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "HWF-05",
+   "title": "Human reading of the Ming frames cited by Q-BR-01 (recommended before parts A and B)",
+   "priorTier": 2,
+   "assignedTo": "A3",
+   "worker": "a3-brightness",
+   "class": "UNRESOLVED_EVIDENCE",
+   "states": [
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "rationale": "A human reading cannot be supplied by AI. The AI-transcription locators were re-hashed (G:103-104, K:30, K:103-105, I:174-175, E:97, E:100). The recommended representation does not depend on the result.",
+   "evidence": [
+    "HWF-05"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "OD-1",
+   "title": "Apply the 850734 re-pin map to frozen records, or keep it as an addendum only",
+   "priorTier": 2,
+   "assignedTo": "A6",
+   "worker": "a6-citations",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ],
+   "rationale": "Owner policy row. Recommended ADDENDUM_ONLY is inside current policy (scripts/research/README.md:136); override options would need RP-04 and, for non-Markdown files, a policy change. Consistent with RP-04 (RIGHTS_POLICY.md:16).",
+   "evidence": [
+    "A6-OD-1"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "RP-05",
+   "title": "Engineering-bound occurrences (D3, D6, S9C)",
+   "priorTier": 2,
+   "assignedTo": "A12",
+   "worker": "a12-rights",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "REQUIRES_POLICY_CHANGE",
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "rationale": "The 308 engineering-bound rows (D3 211, D6 70, S9C 27) cannot change without backend or test changes; leave untouched and schedule after RP-02 and RP-04. Whether any D3 string reaches public output is UNKNOWN.",
+   "evidence": [
+    "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md section 3"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "RP-06",
+   "title": "Term and name sequences (rule C1-R1)",
+   "priorTier": 2,
+   "assignedTo": "A12",
+   "worker": "a12-rights",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "rationale": "Not decided by AI. Short names and variants of at most 4 characters are low risk in practice; long sequences remain a legal question (RP-10). No change recommended before legal advice.",
+   "evidence": [
+    "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md section 3 (PG-04)"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "RP-07",
+   "title": "Wording-comparison rows",
+   "priorTier": 2,
+   "assignedTo": "A12",
+   "worker": "a12-rights",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "rationale": "Replace the compared segment by a diff of at most 4 characters plus hash and locator; needs a domain reviewer per row and the frozen-file mechanism of RP-04.",
+   "evidence": [
+    "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md section 3 (PG-08)"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "RP-08",
+   "title": "Editorial rows and project wording",
+   "priorTier": 2,
+   "assignedTo": "A12",
+   "worker": "a12-rights",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "rationale": "Editorial rows and project wording go to independent Vietnamese rewriting from structured project data, tested against the close-paraphrase criterion; a human is the reviewer. The rewrite method is recommended; the 139 V1 project-wording rows stay blocked until reworded, and any retention needs rights clearance.",
+   "evidence": [
+    "A12-REC-04",
+    "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md section 3 (PG-09)"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "RP-09",
+   "title": "Whether to seek rights-holder permission",
+   "priorTier": 2,
+   "assignedTo": "A12",
+   "worker": "a12-rights",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "rationale": "Whether to seek permission is an owner decision; no holder is identified for any layer. It is not a precondition for the safe defaults. If H1 retention is wanted, H1 is the first target. No contact made.",
+   "evidence": [
+    "A12-REC-03"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "RP-10",
+   "title": "Legal questions",
+   "priorTier": 2,
+   "assignedTo": "A12",
+   "worker": "a12-rights",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "rationale": "Questions for a legal advisor: protection and jurisdiction of T1/V1/H1; quotation exceptions for the inventoried amounts; website terms on text the site did not author; copyrightability of a transcription; which iztro notice governs. AI makes no conclusion.",
+   "evidence": [
+    "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS.md (open decisions)"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "RP-11",
+   "title": "Repository distribution posture",
+   "priorTier": 2,
+   "assignedTo": "A12",
+   "worker": "a12-rights",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "rationale": "The repository is public with no licence. Recommend a NOTICE that third-party material is not licensed by the repository; choosing a licence or going private is an owner decision informed by RP-10.",
+   "evidence": [
+    "A12-REC-09"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "RP-12",
+   "title": "Git history and published copies",
+   "priorTier": 2,
+   "assignedTo": "A12",
+   "worker": "a12-rights",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "rationale": "History persists in clones and forks. Stop growth, do not rewrite history before legal advice; a rewrite is destructive on a public repository and does not recall copies.",
+   "evidence": [
+    "A12-REC-09"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "RP-13",
+   "title": "Copies outside the 1,982-occurrence inventory",
+   "priorTier": 2,
+   "assignedTo": "A12",
+   "worker": "a12-rights",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "rationale": "Extend RP-01 to copies outside the inventory (passage span files, reviews, backend/src/data, frontend/src); scan the product side first. The 3 PNG crops are not used in the product; removal is proposed separately.",
+   "evidence": [
+    "A12-REC-08",
+    "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md section 4"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "RP-14",
+   "title": "Scope of the first migration pilot",
+   "priorTier": 2,
+   "assignedTo": "A12",
+   "worker": "a12-rights",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ],
+   "rationale": "Pilot scope: the 80 P1 rows (35 files, none engineering-bound), as an internal opt-in plan only. 723 of the 795 plannable rows lack offsets, so execution needs engineering work first.",
+   "evidence": [
+    "A12-REC-11",
+    "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md section 2"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-002",
+   "title": "Re-pin case (G1-thach-trung, CLAIM_SCOPE_CONTEXT)",
+   "priorTier": 2,
+   "assignedTo": "A6",
+   "worker": "a6-citations",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "rationale": "Locator re-derived independently (a6-citations/REPRODUCTION.json cases[R850734-002]); claim scope: layered VN wording, 卷二/卷三 as other layers (docs/knowledge/research/citation-readiness-v1/semantic-adjudication/DECISION_TABLES.md:377-393).",
+   "evidence": [
+    "A6-R850734-G1-LOCATOR",
+    "A6-SA-22-VN-SCOPE"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-004",
+   "title": "Re-pin case (G1-thach-trung, CLAIM_SCOPE_CONTEXT)",
+   "priorTier": 2,
+   "assignedTo": "A6",
+   "worker": "a6-citations",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "rationale": "Locator re-derived independently (a6-citations/REPRODUCTION.json cases[R850734-004]); claim scope: layered VN wording, 卷二/卷三 as other layers (docs/knowledge/research/citation-readiness-v1/semantic-adjudication/DECISION_TABLES.md:377-393).",
+   "evidence": [
+    "A6-R850734-G1-LOCATOR",
+    "A6-SA-22-VN-SCOPE"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-009",
+   "title": "Re-pin case (G4-cu-nhat, SOURCE_ATTRIBUTION)",
+   "priorTier": 2,
+   "assignedTo": "A6",
+   "worker": "a6-citations",
+   "class": "UNRESOLVED_EVIDENCE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "INSUFFICIENT_EVIDENCE",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "rationale": "Phrase uniquely at 卷一 L557 (a6-citations/REPRODUCTION.json cases[R850734-009]); record fields name 108s as the phrase's context; reliance not determinable. Product: cite the classical text directly.",
+   "evidence": [
+    "A6-R850734-G4-ATTRIBUTION",
+    "A6-R850734-G4-PRODUCT-CITATION"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-013",
+   "title": "Re-pin case (G2-nhat-le, SHORT_SPAN_COMPETING_LOCATOR_AND_CLAIM_SCOPE)",
+   "priorTier": 2,
+   "assignedTo": "A6",
+   "worker": "a6-citations",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "rationale": "Citing text names Thái Vi Phú (a6-citations/REPRODUCTION.json citingTextProbes); only L39 in that section carries the span; 卷三 L380 is a separate stem-conditioned layer.",
+   "evidence": [
+    "A6-R850734-G2-LOCATOR",
+    "A6-SA-23-VN-SCOPE"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-014",
+   "title": "Re-pin case (G3-thuy-trung, SHORT_SPAN_COMPETING_LOCATOR_AND_CLAIM_SCOPE)",
+   "priorTier": 2,
+   "assignedTo": "A6",
+   "worker": "a6-citations",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "rationale": "Pattern name only on L40; \"only requires\" is false of 卷三 L386; 035 names WS1:40 and its 9C digest equals stored L40[0:23] (a6-citations/REPRODUCTION.json g3).",
+   "evidence": [
+    "A6-R850734-G3-LOCATOR",
+    "A6-SA-24-VN-SCOPE"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-020",
+   "title": "Re-pin case (G1-thach-trung, CLAIM_SCOPE_CONTEXT)",
+   "priorTier": 2,
+   "assignedTo": "A6",
+   "worker": "a6-citations",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "rationale": "Locator re-derived independently (a6-citations/REPRODUCTION.json cases[R850734-020]); claim scope: layered VN wording, 卷二/卷三 as other layers (docs/knowledge/research/citation-readiness-v1/semantic-adjudication/DECISION_TABLES.md:377-393).",
+   "evidence": [
+    "A6-R850734-G1-LOCATOR",
+    "A6-SA-22-VN-SCOPE"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-025",
+   "title": "Re-pin case (G4-cu-nhat, SOURCE_ATTRIBUTION)",
+   "priorTier": 2,
+   "assignedTo": "A6",
+   "worker": "a6-citations",
+   "class": "UNRESOLVED_EVIDENCE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "INSUFFICIENT_EVIDENCE",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "rationale": "Phrase uniquely at 卷一 L557 (a6-citations/REPRODUCTION.json cases[R850734-025]); record fields name 108s as the phrase's context; reliance not determinable. Product: cite the classical text directly.",
+   "evidence": [
+    "A6-R850734-G4-ATTRIBUTION",
+    "A6-R850734-G4-PRODUCT-CITATION"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-029",
+   "title": "Re-pin case (G2-nhat-le, SHORT_SPAN_COMPETING_LOCATOR_AND_CLAIM_SCOPE)",
+   "priorTier": 2,
+   "assignedTo": "A6",
+   "worker": "a6-citations",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "rationale": "Citing text names Thái Vi Phú (a6-citations/REPRODUCTION.json citingTextProbes); only L39 in that section carries the span; 卷三 L380 is a separate stem-conditioned layer.",
+   "evidence": [
+    "A6-R850734-G2-LOCATOR",
+    "A6-SA-23-VN-SCOPE"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-030",
+   "title": "Re-pin case (G3-thuy-trung, SHORT_SPAN_COMPETING_LOCATOR_AND_CLAIM_SCOPE)",
+   "priorTier": 2,
+   "assignedTo": "A6",
+   "worker": "a6-citations",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "rationale": "Pattern name only on L40; \"only requires\" is false of 卷三 L386; 035 names WS1:40 and its 9C digest equals stored L40[0:23] (a6-citations/REPRODUCTION.json g3).",
+   "evidence": [
+    "A6-R850734-G3-LOCATOR",
+    "A6-SA-24-VN-SCOPE"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-035",
+   "title": "Re-pin case (G3-thuy-trung, CLAIM_SCOPE_CONTEXT)",
+   "priorTier": 2,
+   "assignedTo": "A6",
+   "worker": "a6-citations",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "rationale": "Pattern name only on L40; \"only requires\" is false of 卷三 L386; 035 names WS1:40 and its 9C digest equals stored L40[0:23] (a6-citations/REPRODUCTION.json g3).",
+   "evidence": [
+    "A6-R850734-G3-LOCATOR",
+    "A6-SA-24-VN-SCOPE"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-052",
+   "title": "Re-pin case (G5-wenqu, NO_UNIQUE_LINE)",
+   "priorTier": 2,
+   "assignedTo": "A6",
+   "worker": "a6-citations",
+   "class": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "rationale": "Presence and book-level absence of a named Khúc-Ám 格 reproduce (a6-citations/REPRODUCTION.json g5); singular occurrence not determinable; khuc_am_dong_cung is INTERNAL_ONLY.",
+   "evidence": [
+    "A6-R850734-G5-LOCATOR"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-054",
+   "title": "Re-pin case (G6-de-ngo-hung-do, WITNESS_LAYER)",
+   "priorTier": 2,
+   "assignedTo": "A6",
+   "worker": "a6-citations",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "rationale": "Stored L45 has 凶, render has 兇; 9C digest is the render-form L45 (a6-citations/REPRODUCTION.json g6). Pin stored, record both; span/digest change routed to TXV-07 (A7).",
+   "evidence": [
+    "A6-R850734-G6-WITNESS-LAYER"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-01",
+   "title": "諸吉 vs 諸兇/凶 in the 紫微 answer of the 卷一 Q&A",
+   "priorTier": 2,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "UNRESOLVED_EVIDENCE",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "rationale": "UNRESOLVED_CONFLICT: no selection Two partly dependent digital families disagree and no independent witness is in the repo. Product handling meanwhile: no served statement may depend on the polarity of this clause; quotations name the witness and carry the variant note.",
+   "evidence": [
+    "WS1 L222 (zh.wikisource oldid 7913704; stored wikitext in scratch, not committed) sha256 b2a92f1439b8eb77",
+    "knowledge-first-batch-9/qa-ziwei-excerpt.txt:3 sha256 1961cd786f1a4c99",
+    "knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:55 sha256 b7c9c537f662160e",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-01"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-02",
+   "title": "地空 (W2, iztro) vs 天空 (WS2) inside the 卷二 entry on the hour-placed 空 star",
+   "priorTier": 2,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "VN_EDITORIAL_CHOICE",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "rationale": "VN_PRODUCT_HANDLING: Bind the entry to tiankong_hour (runtime Địa Không) by identity; quote each witness in its own form; attribute 天空 as the 全書 name and 地空 as the family-B form. Identity binding makes the name difference harmless and matches the Vietnamese star name.",
+   "evidence": [
+    "juan2-palace/foundational-single-star-packet/derived-juan2.txt:505 sha256 ea29e8c0b0435f9a",
+    "juan2-palace/foundational-single-star-packet/derived-juan2.txt:506 sha256 445497f69094bd71",
+    "juan2-palace/foundational-single-star-packet/derived-juan2.txt:508 sha256 443720c8bc636668",
+    "juan2-palace/foundational-single-star-packet/derived-juan2.txt:509 sha256 278c78fd761b9047",
+    "juan2-palace/foundational-single-star-packet/derived-juan2.txt:510 sha256 f8117c176024b7f8",
+    "juan2-palace/foundational-single-star-packet/derived-juan2.txt:512 sha256 b449d5c4846d51f5",
+    "juan2-palace/foundational-single-star-packet/derived-juan2.txt:511 sha256 57e1d4916daf3e19",
+    "juan2-palace/foundational-single-star-packet/derived-juan2.txt:92 sha256 e038d04f1fc57b02"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-03",
+   "title": "天空: hour-placed star (全書) vs year-placed star (T1/iztro/runtime Thiên Không)",
+   "priorTier": 2,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "VN_EDITORIAL_CHOICE",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "MULTIPLE_VALID_PROFILES",
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "rationale": "VN_PRODUCT_HANDLING: Use the frozen tiankong_hour record (knowledge-wave-3 SUPPORTING_STAR_SEMANTICS) and its recorded runtimeName (Địa Không) for 全書 clauses naming 天空; 天空/地空 stay profile-scoped entries in tiankong_hour.aliases[]; no alias is added to runtime dia_khong. tiankong_year stays Thiên Không (T1/iztro profile). Any executable link from a 全書 clause to a runtime star needs a separate PR. Framing per the ESC-A8-02 ruling (V2). TEXTUALLY_SUPPORTED is scoped to the placement equivalence only (W1 AI + one Qing family); that the 全書 天空 is the same star as Vietnamese Địa Không is an AI inference. PS-A-18 and PS-A-39 already bind 天空 to the hour star.",
+   "evidence": [
+    "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:33 sha256 40c390a27cbde965",
+    "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:35 sha256 f509fe8052e94de4",
+    "knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:61 sha256 9caf0a826eaa941e",
+    "source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt:38 (WS1 L491) sha256 76925f1bf73fc10e",
+    "WS1 L576 (zh.wikisource oldid 7913704; stored wikitext in scratch, not committed) sha256 81e9b0d4d30f4f45",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-03"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-06",
+   "title": "凋 vs 雕 (卷三, pine-and-cypress image)",
+   "priorTier": 2,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "rationale": "Conversion artefact (雕) in the zh_TW-derived IZ3 only; no record, claim or rule cites the sentence. If quoted, use 凋 with a note.",
+   "evidence": [
+    "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:541 sha256 f32639da4f34a52e",
+    "WS3 L633 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed) sha256 70d30dd8276fa2af",
+    "knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt:30 sha256 1ab002c00c1f7c35",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-06"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-08",
+   "title": "日上 (W2 L51, iztro) vs 月上 (WS2 L199): starting point for the hour count in the 鐵蛇關 child-danger method",
+   "priorTier": 2,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "rationale": "SOURCE_SPECIFIC_READING: Read 日上 (W2 L51 / iztro) for the hour step; record WS2 L199 as a dittography of that witness. Internal consistency of WS2 with its own verse; not a copy count.",
+   "evidence": [
+    "WS2 L199 (zh.wikisource oldid 1963110; stored wikitext in scratch, not committed) sha256 144616d533243f84",
+    "juan2-palace/foundational-single-star-packet/derived-juan2.txt:51 sha256 bd75893dc2895af1",
+    "WS2 L197 (zh.wikisource oldid 1963110; stored wikitext in scratch, not committed) sha256 170a03de3f810bb3",
+    "juan2-palace/foundational-single-star-packet/derived-juan2.txt:50 sha256 6bb022e5a4d3a8c3",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-08"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-09",
+   "title": "丙丁 pair of the 魁鉞 placement verse: 狗 (戌, WS2) vs 鷄 (酉, Ming AI)",
+   "priorTier": 2,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "VN_EDITORIAL_CHOICE",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "rationale": "VN_PRODUCT_HANDLING: Keep runtime Thiên Việt at Dậu for Bính/Đinh (vietMap keys 2, 3 = 10), labelled as the Vietnamese editorial convention; record WS2 狗 as the reading of that witness, not emended. The Vietnamese profile (T1) and the runtime agree on Dậu; the Ming edition is internally coherent with it. The choice is a product convention; it does not declare the WS2 reading wrong as a historical fact.",
+   "evidence": [
+    "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:9 sha256 b0c95cdd23a5a2ac",
+    "knowledge-wave-3-1/source-conflicts/w1_frames_75_76R_B.txt:33 sha256 e62cb9ff2c2a6b96",
+    "knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:30 sha256 9c73ab5276174462",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-09"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-10",
+   "title": "辛 pair order in the 魁鉞 verse: 虎馬 (WS2) vs 馬虎 (Ming AI)",
+   "priorTier": 2,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "VN_EDITORIAL_CHOICE",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "rationale": "VN_PRODUCT_HANDLING: Keep runtime Tân: Khôi Ngọ, Việt Dần, labelled editorial; historical order INSUFFICIENT_EVIDENCE. Matches the Vietnamese profile; only readings that distinguish Khôi from Việt are affected.",
+   "evidence": [
+    "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:9 sha256 b0c95cdd23a5a2ac",
+    "knowledge-wave-3-1/source-conflicts/w1_frames_75_76R_B.txt:32 sha256 c7d1abe58630f4ae",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-10"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-11",
+   "title": "右弼 verse end point: 正月 (WS2 L46) vs 生月 (Ming AI)",
+   "priorTier": 2,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "VN_EDITORIAL_CHOICE",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "rationale": "VN_PRODUCT_HANDLING: Keep the birth-month rule for Hữu Bật (runtime tuviRules.mjs: from Tuất counted back by the an-sao month); record WS2 L46 正 as a probable slip of that witness, not emended. Every profile (T1, iztro, runtime) and the WS2 prose use the birth month; the literal 正月 would fix Hữu Bật at Tuất for all births.",
+   "evidence": [
+    "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:7 sha256 267d9170a33827a9",
+    "WS2 L48 (zh.wikisource oldid 1963110; stored wikitext in scratch, not committed) sha256 c561cabc282b1abc",
+    "knowledge-wave-3-1/source-conflicts/w1_frames_75_76R_B.txt:26 sha256 35a43e823246109e",
+    "knowledge-wave-3-1/source-conflicts/w1_frames_75_76R_B.txt:27 sha256 ef9dd6fef44ba0a2",
+    "knowledge-wave-3-1/source-conflicts/w1_frames_75_76R_B.txt:29 sha256 9bc485d6a37487b1",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-11"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-12",
+   "title": "丙戊 (stem pair) vs 丙戌 (one sexagenary year) in the 破軍 子午 note (combo_40) and the 天同 午 verse (combo_41); co-variant 丁巳/丁[己/巳] in the 破軍 note",
+   "priorTier": 2,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "UNRESOLVED_EVIDENCE",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "rationale": "SPLIT: 12a 破軍 note (combo_40): provisional product reading = stem pairs 丙戊 and 丁己, labelled editorial, with the Qing 丙戌/丁巳 kept as the witness reading. 12b 天同 verse (combo_41): UNRESOLVED_CONFLICT; any future spec must expose stem-only vs stem-branch as an explicit switch and default to non-executable. Vietnamese practice grades these notes by year stem (Can) rather than by a single sexagenary year; the 巨門 parallel makes the stem reading the more coherent one for the note, with W2 L367 as ambiguous support. The verse has no such parallel.",
+   "evidence": [
+    "WS3 L530 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed) sha256 6747884ec9eb76a8",
+    "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:460 sha256 0f0b5d8817094c32",
+    "knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:119 sha256 b82d73b4c3c79186",
+    "WS3 L358 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed) sha256 b471933b6b23904e",
+    "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:303 sha256 3fd6a68d7bd28214",
+    "knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:88 sha256 e04a470b73a0b1b0",
+    "knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:109 sha256 4d23191d7f4633ef",
+    "knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:127 sha256 b479c3a2dfe4e1c8"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-13",
+   "title": "帶劍 vs 帶箭 in the 馬頭 formation name (combo_41)",
+   "priorTier": 2,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "VN_EDITORIAL_CHOICE",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "rationale": "VN_PRODUCT_HANDLING: Keep the runtime display name with Tiễn (箭) as the conventional Vietnamese form and keep the formation separate from Kình Dương Nhập Miếu (runtime notASynonymOf); whether the loci name one formation or two stays UNRESOLVED. The spelling does not change sense; the runtime already avoids conflating the formations.",
+   "evidence": [
+    "knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:210 sha256 905876de8de7c7d3",
+    "knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:108 sha256 b1b4b6f4034fdd64",
+    "knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:39 sha256 af6b0a9795ad8639",
+    "knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:79 sha256 4e11ac7d15cd3a0f",
+    "knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:88 sha256 e04a470b73a0b1b0",
+    "knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:132 sha256 5be243d974cfeb48",
+    "WS3 L358 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed) sha256 b471933b6b23904e",
+    "WS3 L542 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed) sha256 da2a06ed91943e63"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-14",
+   "title": "天同 午 verse: 貪 (Qing) vs [貪/會] (Ming AI, uncertain) as the second named star",
+   "priorTier": 2,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "rationale": "SOURCE_SPECIFIC_READING: Read 貪 (Tham Lang is named) in both editions; the relation between Đồng and Tham remains an open METHODOLOGY question for PS-A-33. The Ming commentary names the star explicitly; the uncertain glyph is the only contrary evidence.",
+   "evidence": [
+    "WS3 L358 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed) sha256 b471933b6b23904e",
+    "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:303 sha256 3fd6a68d7bd28214",
+    "knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:88 sha256 e04a470b73a0b1b0",
+    "knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:109 sha256 4d23191d7f4633ef",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-14"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-15",
+   "title": "巨門 子午 (石中隱玉) stem note: 主困 (Ming AI) vs 主男 (Qing) for 丙戊 births (combo_15)",
+   "priorTier": 2,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "rationale": "SOURCE_SPECIFIC_READING: Provisionally read 主困 (W1 E:77) for Bính/Mậu births in this note; record the Qing 主男 as the witness reading. Internal parallelism of the grade list; no copy count is used.",
+   "evidence": [
+    "WS3 L495 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed) sha256 cf32db60aae92402",
+    "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:427 sha256 9d63964ea8233379",
+    "knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:77 sha256 c21ad49589545fad",
+    "WS3 L530 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed) sha256 6747884ec9eb76a8",
+    "knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:119 sha256 b82d73b4c3c79186",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-15"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-16",
+   "title": "巨火 verse (combo_27): 陀 (Qing) vs 防[?] (Ming AI), and 曜 vs 限",
+   "priorTier": 2,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "rationale": "SOURCE_SPECIFIC_READING: 16a: read 陀 (Đà La is an operand), with the Ming glyph presumed 陀 pending image check. 16b: keep 曜/限 UNRESOLVED_CONFLICT; quote per witness. The operand question is the one that matters for combo_27, and the evidence points to the same star in both editions.",
+   "evidence": [
+    "WS3 L507 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed) sha256 1aae5b01b51ee463",
+    "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:439 sha256 13991f1e1dd2abc3",
+    "knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:91 sha256 b7558afef6df6314",
+    "knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:92 sha256 8785e0cafd0fc919",
+    "WS3 L508 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed) sha256 5b0ac5285d9169e3",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-16"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-17",
+   "title": "左右同宮 note (combo_36): birth month for 丑, 十[?] (Ming AI) vs none/四 (Qing); name 緋 vs 羅",
+   "priorTier": 2,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "rationale": "SOURCE_SPECIFIC_READING: Follow the W1 E:170 month list (丑 with month 10, 未 with month 4) as the reading of the note; record the Qing text as an omission; keep the Vietnamese formation name Tả Hữu Đồng Cung (緋/羅 not decided). It is the only reading that keeps the note's own pattern; the runtime predicate already coincides with it.",
+   "evidence": [
+    "WS3 L582 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed) sha256 387e1950c008a5dd",
+    "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:501 sha256 6c29b91fdd7edd6b",
+    "knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:170 sha256 51f998379eea456e",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-17"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-22",
+   "title": "譚星要論 first step: 命主 (Ming AI) vs 命宮 (Qing)",
+   "priorTier": 2,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "UNRESOLVED_EVIDENCE",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "rationale": "UNRESOLVED_CONFLICT: no selection Reading-order guidance only; no rule depends on it.",
+   "evidence": [
+    "WS3 L8 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed) sha256 654a72bbc11e5a2c",
+    "WS3 L9 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed) sha256 55b7156d6118503a",
+    "knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt:9 sha256 ccdfa52b52815fb5",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-22"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-23",
+   "title": "骨髓賦 opening: 次看惡星 (Ming AI) vs 次看眾星 (Qing)",
+   "priorTier": 2,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "UNRESOLVED_EVIDENCE",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "rationale": "UNRESOLVED_CONFLICT: no selection Reading-order guidance only.",
+   "evidence": [
+    "WS1 L533 (zh.wikisource oldid 7913704; stored wikitext in scratch, not committed) sha256 e41c59074d3a6771",
+    "knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:14 sha256 571111fb55e76e01",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-23"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-24",
+   "title": "卷五 female-chart clauses: 為吉/為凶, 不佳/則佳, 七宮/七殺",
+   "priorTier": 2,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "UNRESOLVED_EVIDENCE",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "rationale": "UNRESOLVED_CONFLICT: no selection Opposite verdicts in two editions with no internal tie-breaker; no female-chart rule is specified, so nothing needs a choice now.",
+   "evidence": [
+    "WS3 L79 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed) sha256 922d0c37c9f827f8",
+    "knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt:68 sha256 3aa2ef513cec562b",
+    "knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt:69 sha256 5f57ce4797f5339c",
+    "knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt:71 sha256 517972005b172b31",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-24"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-25",
+   "title": "火星 start for 亥卯未 years: 酉 (全書 Ming AI and Qing; runtime) vs 寅 (T1 text layer)",
+   "priorTier": 2,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "VN_EDITORIAL_CHOICE",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "TEXTUALLY_SUPPORTED",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "rationale": "VN_PRODUCT_HANDLING: Keep runtime Hỏa Tinh start at Dậu for Hợi/Mão/Mùi years (= 全書), labelled editorial; record the 2014 T1 file as printing Dần; route whether T1 intends Dần (or carries a typesetting slip) to READER_VN. The two 全書 editions agree (two editions of one tradition, not two authors) and the runtime already follows them. The T1 value is genuinely printed, but it duplicates the row above and no second T1 printing is available, so it is not adopted as the product rule. This does not declare the T1 reading wrong.",
+   "evidence": [
+    "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:19 sha256 d7d56f9b33ec6bf2",
+    "knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:50 sha256 68ad88d84b86ebec",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-25"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-27",
+   "title": "火鈴夾命 note: 寅申 (Qing) vs 寅宮 (Ming AI) in the worked example",
+   "priorTier": 2,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "rationale": "SOURCE_SPECIFIC_READING: Treat the worked example as Mệnh at 寅 (W1 E:151); define the 火鈴 flank by adjacency to Mệnh, not by the example. Only the Ming wording matches its own stated branches.",
+   "evidence": [
+    "WS3 L560 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed) sha256 fe5af6df9f121165",
+    "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:486 sha256 43c771bded6efe23",
+    "knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:151 sha256 fd854b7bebe94d9b",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-27"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-29",
+   "title": "吉 (Ming AI) vs 言 (WS1 L858) in the gloss on the 君子 condition",
+   "priorTier": 2,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "UNRESOLVED_EVIDENCE",
+   "states": [
+    "UNRESOLVED_CONFLICT"
+   ],
+   "rationale": "UNRESOLVED_CONFLICT: no selection No rule cites the gloss.",
+   "evidence": [
+    "WS1 L858 (zh.wikisource oldid 7913704; stored wikitext in scratch, not committed) sha256 a86d8d724b7fc275",
+    "knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:55 sha256 b7c9c537f662160e",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-29"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-30",
+   "title": "combo_30 retained Sprint 9C span: garbled 同宮 … 同宮 (span) vs a likely 同宮 … 對宮 reading",
+   "priorTier": 2,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "UNRESOLVED_CONFLICT",
+    "REQUIRES_POLICY_CHANGE",
+    "REQUIRES_RIGHTS_CLEARANCE"
+   ],
+   "rationale": "UNRESOLVED_CONFLICT: no selection No second modern author and no human page check (HW3-A-12). Widening the predicate would be a policy change; keeping the never-firing default is the compatible state.",
+   "evidence": [
+    "sprint-9c/passages/nhat-nguyet-tang-huy.txt:1 sha256 d1f16c94bf4e2b1a",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-30"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "SA-12",
+   "title": "Tứ Hóa 庚: Ming 四化訣 row vs Ming 卷五 lists",
+   "priorTier": 2,
+   "assignedTo": "A2",
+   "worker": "a2-tuhoa",
+   "class": "UNRESOLVED_EVIDENCE",
+   "states": [
+    "UNRESOLVED_CONFLICT",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "rationale": "The Ming row (AI) and the Ming 卷五 戌 list (AI) disagree. The structural pattern (ten distinct 科 stars only under the Ming reading) cuts the other way and is not a stated rule. There is no effect on the VN profile.",
+   "evidence": [
+    "w1_juan3_K.txt:54",
+    "w1_juan5b_J.txt:178",
+    "ws2-1963110.txt:25",
+    "PROFILE_ALTERNATIVES.json distinctStarsPerSlot"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "SA-13",
+   "title": "Tứ Hóa 辛: T1 化權 cell (text layer names 天梁; every other witness 太陽)",
+   "priorTier": 2,
+   "assignedTo": "A2",
+   "worker": "a2-tuhoa",
+   "class": "VN_EDITORIAL_CHOICE",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE",
+    "TEXTUALLY_SUPPORTED",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "rationale": "New machine evidence: the pinned 2014 T1 PDF draws 天梁 at 辛權 (font codes identical to the agreed 天梁 cells), so 'text-layer error' is excluded for that file. The VN product keeps 太陽 (all other witnesses; T1's cell is the only repeated 權 star). What the 1956 and other prints show remains READER_VN work.",
+   "evidence": [
+    "T1 PDF 941b1045… page index 13 glyph check",
+    "T1 L445 (sha256 31003825…)",
+    "ws2-1963110.txt:25",
+    "sources.json:54, :294-312"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "SA-15",
+   "title": "Clauses that presuppose a Tứ Hóa cell no table provides (天同戌 + 丁 化忌; 巨門辰 + 辛 化忌; 太陽 化科)",
+   "priorTier": 2,
+   "assignedTo": "A2",
+   "worker": "a2-tuhoa",
+   "class": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "rationale": "No profile table (VN, T1, Qing, Ming AI, iztro) produces 太陽 化科, 丁 天同 化忌 or 辛 巨門 化忌, so no profile choice resolves these clauses. Hold as not computable; the sense of the clauses stays with the DOMAIN_REVIEWER.",
+   "evidence": [
+    "TU_HOA_RESEARCH.md:185-189",
+    "ADJUDICATION_QUESTIONS.json SA-15",
+    "counts.mjs SA-15 check"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TP-02",
+   "title": "Cross-layer coherence: which Tứ Hóa table do non-natal layers use if a natal profile other than the runtime row is named?",
+   "priorTier": 2,
+   "assignedTo": "A2",
+   "worker": "a2-tuhoa",
+   "class": "VN_EDITORIAL_CHOICE",
+   "states": [
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "rationale": "The default natal table is unchanged, so the decadal binding stays intact and TP-02 does not arise for the default. For opt-in alternatives, non-natal layers keep the iztro table with per-layer labels.",
+   "evidence": [
+    "TU_HOA_RESEARCH.md §B1, §C",
+    "TUHOA_PROFILE_DECISIONS.json runtimeObservation.sharedTableCoupling"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "tuhoa_canh.c7",
+   "title": "Panel profile-compatibility decision for a Ming 庚 row scope (科 天同, 忌 天相)",
+   "priorTier": 2,
+   "assignedTo": "A2",
+   "worker": "a2-tuhoa",
+   "class": "UNRESOLVED_EVIDENCE",
+   "states": [
+    "INSUFFICIENT_EVIDENCE",
+    "UNRESOLVED_CONFLICT"
+   ],
+   "rationale": "Depends on HW-01 and SA-12. A2 recommends no Ming 庚 scope for the VN product; any surviving scope must be labelled as an internally inconsistent Ming-print reading. c7 stays NOT_MET.",
+   "evidence": [
+    "w1_juan3_K.txt:54",
+    "w1_juan5b_J.txt:178",
+    "PROFILE_ALTERNATIVES.json P-MING-AI-READ"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-04",
+   "title": "向 (WS2 L88) vs 回 (W1 K:61) in the 天空 placement verse",
+   "priorTier": 3,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "rationale": "Direction is carried by 逆 in both witnesses (committed ws2:33, K:61); 向/回 changes no position.",
+   "evidence": [
+    "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:33 sha256 40c390a27cbde965",
+    "knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:61 sha256 9caf0a826eaa941e",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-04"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-05",
+   "title": "迭 vs 叠 in the 羊陀 doubling term (and the Wave 3 label 疊並)",
+   "priorTier": 3,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "rationale": "SCRIPT_CONVERSION in the zh_TW-derived copies only; the defined term does not depend on the glyph. Quote 迭 outside those copies; 疊並 stays an unattested research label. No runtime doubling logic.",
+   "evidence": [
+    "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:155 sha256 6f1adecb99d87b20",
+    "WS3 L124 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed) sha256 6bd2be3835665cba",
+    "knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt:166 sha256 91bfb5b49b17ab5b",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-05"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-07",
+   "title": "兇 vs 凶 (general, and the de-ngo-hung-do span)",
+   "priorTier": 3,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "rationale": "SCRIPT_CONVERSION (same word). Not a chart-output issue; the literal-form dependency in sprint9cBaseline.js:50/:90-91 is an engineering test-gate hazard for a separate Lead PR, not a textual decision.",
+   "evidence": [
+    "WS1 L45 (zh.wikisource oldid 7913704; stored wikitext in scratch, not committed) sha256 12343640cc414ffa",
+    "knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:217 sha256 4edb80fa2912643a",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-07"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-18",
+   "title": "雙祿 formation name: 重返 (Qing) vs 重逢 (Ming AI)",
+   "priorTier": 3,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "rationale": "重返/重逢 is a name-only difference for a formation defined by palace-stating witnesses (PS-A-14); no operand, branch, stem or relation changes.",
+   "evidence": [
+    "WS3 L594 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed) sha256 2f48b9f38a32d978",
+    "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:512 sha256 3dfff1f1b0324572",
+    "knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:184 sha256 7c153e139404b175",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-18"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-19",
+   "title": "貪武 line of the 骨髓賦: 威鎮 (Qing) vs 威壓 (Ming AI)",
+   "priorTier": 3,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "rationale": "威鎮/威壓 are synonymous verbs; no condition changes.",
+   "evidence": [
+    "WS1 L567 (zh.wikisource oldid 7913704; stored wikitext in scratch, not committed) sha256 81548a43f8677f1b",
+    "knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:163 sha256 3f5d44c3d42d9ecb",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-19"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-20",
+   "title": "combo_37 line of the 骨髓賦: 允矣 (Qing) vs [允/尤]美 (Ming AI)",
+   "priorTier": 3,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "rationale": "矣/美 (Ming glyph before it itself uncertain) changes no condition.",
+   "evidence": [
+    "WS1 L566 (zh.wikisource oldid 7913704; stored wikitext in scratch, not committed) sha256 88f19b3e2c47fc31",
+    "knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt:158 sha256 1a8461a4513bff97",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-20"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-21",
+   "title": "天機 巳/酉 line: 宮 after 酉 present (Ming AI) or absent (Qing)",
+   "priorTier": 3,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "rationale": "Presence of 宮 after 酉 leaves the branches unchanged.",
+   "evidence": [
+    "WS3 L372 (zh.wikisource oldid 2268626; stored wikitext in scratch, not committed) sha256 ff3fc181ccd797cc",
+    "juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:316 sha256 4bdd95e07eed7eb9",
+    "knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:104 sha256 a3cb02e74ed9f7a2",
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-21"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-26",
+   "title": "Ming/Qing placement-verse differences with no rule effect (typos, AI uncertainty marks, rhyme word)",
+   "priorTier": 3,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "rationale": "Thirteen placement-verse slips and AI uncertainty marks; each leaves branch, stem and star unchanged or the Qing value is one of the AI alternatives.",
+   "evidence": [
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-26"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "TXV-28",
+   "title": "Single-family slips with no competing sense (EVIDENCE_AVAILABLE in TC)",
+   "priorTier": 3,
+   "assignedTo": "A7",
+   "worker": "a7-variants",
+   "class": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+   "states": [
+    "TEXTUALLY_SUPPORTED"
+   ],
+   "rationale": "Single-family slips with no competing sense; quoting a slip copy needs a note (TC-06 quote), but no rule or record content changes.",
+   "evidence": [
+    "human-review-preparation-v1/textual-variant-adjudication/TEXTUAL_VARIANT_DECISIONS.json TXV-28"
+   ],
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "HW-11",
+   "title": "Locate a second printed edition of the 全書 (another Ming or early Qing print)",
+   "priorTier": 3,
+   "assignedTo": "A2",
+   "worker": "a2-tuhoa",
+   "class": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+   "states": [
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "rationale": "There is no VN product impact; defer until after HW-01. For the VN profile, collating T1 p.14 against a non-2014 T1 copy has higher value.",
+   "evidence": [
+    "sources.json:294-312",
+    "TUHOA_PROFILE_DECISIONS.json HW-11"
+   ],
+   "humanGateUnchanged": true
+  }
+ ]
+}

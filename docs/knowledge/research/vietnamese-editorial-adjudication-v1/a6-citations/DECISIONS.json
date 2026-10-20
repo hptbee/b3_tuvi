@@ -1,0 +1,904 @@
+{
+ "packet": "vietnamese-editorial-adjudication-v1",
+ "worker": "A6",
+ "file": "a6-citations/DECISIONS.json",
+ "caution": "AI research only. No human or expert review has taken place. Nothing here applies a re-pin, edits a frozen record, changes runtime, scores a gate or authorizes release. Editorial recommendations are labelled EDITORIAL and are not historical findings. No passage text: locators, sha256 and lengths only.",
+ "scope": {
+  "assignedRows": 13,
+  "rows": [
+   "OD-1",
+   "R850734-002",
+   "R850734-004",
+   "R850734-020",
+   "R850734-013",
+   "R850734-029",
+   "R850734-014",
+   "R850734-030",
+   "R850734-035",
+   "R850734-009",
+   "R850734-025",
+   "R850734-052",
+   "R850734-054"
+  ]
+ },
+ "inherits": [
+  "docs/knowledge/research/human-review-preparation-v1/repin-human-review/",
+  "docs/knowledge/research/citation-readiness-v1/repin-adjudication/",
+  "docs/knowledge/research/source-reproducibility-v3/repin-850734/",
+  "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/"
+ ],
+ "counts": {
+  "dispositions": 13,
+  "records": 11,
+  "byClass": {
+   "RIGHTS_OR_POLICY_BLOCKER": 1,
+   "SOURCE_SPECIFIC_CHOICE": 9,
+   "UNRESOLVED_EVIDENCE": 2,
+   "LOW_PRIORITY_NO_PRODUCT_IMPACT": 1
+  },
+  "groupOutcome": {
+   "G1-thach-trung": "RESOLVED_LOCATOR",
+   "G2-nhat-le": "RESOLVED_LOCATOR",
+   "G3-thuy-trung": "RESOLVED_LOCATOR",
+   "G4-cu-nhat": "STILL_MULTIPLE_ATTRIBUTION",
+   "G5-wenqu": "CHAPTER_LEVEL_LOCATOR_LINE_STILL_MULTIPLE",
+   "G6-de-ngo-hung-do": "RESOLVED_BOTH_LAYERS_STORED_PIN"
+  }
+ },
+ "records": [
+  {
+   "id": "A6-R850734-G1-LOCATOR",
+   "topic": "Thạch Trung Ẩn Ngọc re-pin locators (R850734-002, -004, -020)",
+   "question": "Which stored-revision lines do the excerpts cited through 全覽 oldid 850734 come from?",
+   "questionKind": "HISTORICAL_READING",
+   "selected": {
+    "R850734-002": [
+     {
+      "page": "紫微斗數全書/卷一",
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 661
+     },
+     {
+      "page": "紫微斗數全書/卷一",
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 661
+     },
+     {
+      "page": "紫微斗數全書/卷一",
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 657
+     },
+     {
+      "page": "紫微斗數全書/卷一",
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 44
+     },
+     {
+      "page": "紫微斗數全書/卷一",
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 22
+     },
+     {
+      "page": "紫微斗數全書/卷一",
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 39
+     },
+     {
+      "page": "紫微斗數全書/卷一",
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 40
+     }
+    ],
+    "R850734-004": [
+     {
+      "page": "紫微斗數全書/卷一",
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 661
+     },
+     {
+      "page": "紫微斗數全書/卷一",
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 663,
+      "note": "spanIndex 1 begins mid-clause: record as a partial clause"
+     }
+    ],
+    "R850734-020": [
+     {
+      "page": "紫微斗數全書/卷一",
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 661
+     },
+     {
+      "page": "紫微斗數全書/卷一",
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 663,
+      "note": "spanIndex 1 begins mid-clause: record as a partial clause"
+     }
+    ]
+   },
+   "alternatives": [
+    {
+     "option": "卷二 1963110 L843",
+     "status": "REJECTED_AS_LOCATOR",
+     "why": "Nearest non-variant near-hit of 002 spanIndex 0 (Hamming 2 after stripping; one differing pair is not a script pair). A parallel formulation, not the cited excerpt."
+    },
+    {
+     "option": "卷三 2268626 L515 / L603",
+     "status": "REJECTED_AS_LOCATOR",
+     "why": "Folded, unpunctuated parallels of 002 spanIndex 3-4; the cited forms carry a full-width comma that only 卷一 L44/L22 have (render count 1 each)."
+    }
+   ],
+   "evidence": [
+    "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md:15",
+    "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md:17-22",
+    "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md:55-57",
+    "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json:76 ($.records[4])",
+    "a6-citations/REPRODUCTION.json cases[R850734-002|004|020]",
+    "a6-citations/REPRODUCTION.json patternNameHits[name:thach-trung]"
+   ],
+   "sourceFamily": "紫微斗數全書 (Qing-era Wikisource transcription; WS1/WS2/WS3)",
+   "edition": "Wikisource 紫微斗數全書, stored wikitext revisions 卷一 7913704 / 卷二 1963110 / 卷三 2268626 (cited through the transclusion page 全覽 oldid 850734, which pins no text)",
+   "whyFitsVietnameseUsage": "Not a Vietnamese-convention question. A line-level locator lets Vietnamese-facing text cite \"Toàn Thư quyển 1\" precisely instead of an unpinned web page.",
+   "strongestCounterargument": "The citers read the zh-hant render, not the stored wikitext, so the stored line is an inference about what they saw. Answer: every chapter revision predates the 2026-10-13 citations and was still current on 2026-10-19 (v2 REVISION_EVIDENCE), and each span is unique in the render too (renderZhHantCountOfCitedForm = 1).",
+   "confidence": {
+    "level": "HIGH",
+    "prose": "Each of the 11 span instances re-located independently: unique literal hit or unique all-script-variant near hit; no other window within Hamming floor(n/3) except the non-variant 卷二 L843 hit and the punctuation-less 卷三 parallels."
+   },
+   "uncertainty": "Whether a qualified reviewer accepts recording the lines before SA-22 is answered (R4 options A/B). The stored revision is not a print edition. Structure: the wiki heading at 卷一 L618 covers L618-L739, but its poem closes at L637 (</poem>); L641-L739 are separate 論…格 entries under the same heading, so L657 and L661/L663 belong to the 論…格 entries headed at L657 and L661, not to the poem. Whether the printed book places these entries under that 賦 needs a human check.",
+   "runtimeImpact": "NONE. A citation locator and record-scope wording only; no formula, star table, profile or API output changes.",
+   "chartOutputImpact": "NONE (no chart field is computed from a citation locator).",
+   "compatibilityStrategy": "Recorded only in an append-only re-pin addendum (see A6-OD-1); frozen citing files keep their oldid 850734 URL.",
+   "implementationPermittedNow": "NONE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "humanGate": "Human gates unchanged: the R4 reviewer question stays HUMAN_REVIEW_PENDING for a DOMAIN_REVIEWER and OD-1 stays OWNER_DECISION_PENDING; this record is AI research only and applies nothing."
+  },
+  {
+   "id": "A6-SA-22-VN-SCOPE",
+   "topic": "Thạch Trung Ẩn Ngọc claim scope (SA-22) for Vietnamese product text",
+   "question": "How should Vietnamese product text scope the base/advanced (\"two-tier\") claim, given the other in-book formulations?",
+   "questionKind": "VN_PRODUCT_CONVENTION",
+   "selected": {
+    "outcome": "LAYERED (SA-22 table row \"Layered\")",
+    "handling": "Cite 卷一 L661 (base: Cự Môn thủ Mệnh tại Tý/Ngọ) and 卷一 L663 (upgrade: Khoa/Lộc chiếu từ tam phương) as the source of the two-tier wording, with 卷一 L594 as a consistent second 卷一 statement. Name 卷二 L842-L843 and 卷三 L495 as other formulations inside the same book that add conditions (sát tinh/Hóa Kỵ outcome, birth-stem grades), shown as a separate layer and never as required conditions of the base form.",
+    "vnWordingDraft": "Thạch Trung Ẩn Ngọc — điều kiện nền: Cự Môn thủ Mệnh tại Tý hoặc Ngọ (Toàn Thư, quyển 1). Sách Tử Vi tiếng Việt được dùng làm nguồn (T1) chép câu phú theo dạng đưa ba sao Hóa Khoa, Hóa Quyền và Hóa Lộc vào ngay trong câu (tương ứng Toàn Thư quyển 3); quyển 2 thêm điều kiện về sát tinh, Hóa Kỵ và can năm sinh. Sản phẩm nêu rõ cả hai cách chép; Khoa/Quyền/Lộc dùng để luận mức độ (quý cách), không dùng để loại trừ việc nhận diện cách.",
+    "label": "EDITORIAL (AI), not a historical finding and not expert-verified"
+   },
+   "alternatives": [
+    {
+     "option": "Two-tier framing survives unchanged",
+     "why": "Ignores 卷二/卷三 statements a reader of the same book will meet."
+    },
+    {
+     "option": "Narrowed: 卷二 L843 negative clause as an exclusion of the base form",
+     "why": "Would need the 殺 roster (SA-18) and is a reading of one layer, not of 卷一."
+    },
+    {
+     "option": "Narrowed: 卷二 L843 as a grade detail",
+     "why": "Plausible; the layered wording does not foreclose it."
+    }
+   ],
+   "evidence": [
+    "docs/knowledge/research/citation-readiness-v1/semantic-adjudication/DECISION_TABLES.md:377-393",
+    "a6-citations/REPRODUCTION.json contextLines.G1 (卷一 L594/L661/L663, 卷二 L842/L843, 卷三 L495)",
+    "T1 L3277 (PAGE 90; lineSha256 44198fd8…): the only Thạch Trung aphorism found in T1; it has the 卷三 L495 form (Khoa/Quyền/Lộc inside the statement), not the 卷一 L661/L663 form",
+    "T1 text layer <scratch>/sv2/t1/tb_pypdf_regenerated.txt (raw sha256 7f1b3195…, the v2/v3 pinned text layer; LF sha256 38b89087…); line numbers are LF lines, lineSha256 over the LF line without its newline",
+    "docs/knowledge/research/human-review-preparation-v1/repin-human-review/REPIN_REVIEW_CASES.json cases[R850734-002].evidenceAgainst",
+    "backend/src/data/formulaV1.mjs:369-394 (combo_15)"
+   ],
+   "sourceFamily": "紫微斗數全書 (Qing-era Wikisource transcription; WS1/WS2/WS3)",
+   "edition": "Wikisource 紫微斗數全書, stored wikitext revisions 卷一 7913704 / 卷二 1963110 / 卷三 2268626 (cited through the transclusion page 全覽 oldid 850734, which pins no text)",
+   "whyFitsVietnameseUsage": "Located in the Vietnamese manual T1 (not general knowledge): T1 transmits only one Thạch Trung aphorism, at L3277, and it is the 卷三 L495 form with Khoa/Quyền/Lộc inside the statement; A6 found no T1 counterpart of 卷一 L661/L663 (search on the pattern name; OCR spelling variants not exhausted). So the Vietnamese manual presents Khoa/Quyền/Lộc as part of the named aphorism. The draft therefore names the T1/卷三 form explicitly as the form Vietnamese readers meet, while keeping identification on the 卷一 base (non-gating), which is what runtime combo_15 already does.",
+   "strongestCounterargument": "The Vietnamese manual (T1 L3277) transmits only the 卷三 form, in which Khoa/Quyền/Lộc are part of the aphorism; a Vietnamese-convention profile could therefore reasonably require them for the named cách, which the non-gating draft does not do. 卷二 L842 (new here, adjacent to L843) also gives a stem-specific negative outcome for Cự Môn at Tý/Ngọ.",
+   "confidence": {
+    "level": "LOW",
+    "prose": "The 卷一 support is textual and reproducible, but the Vietnamese manual transmits the other (卷三) form; keeping Khoa/Quyền/Lộc non-gating is an editorial choice that the T1 evidence does not favour."
+   },
+   "uncertainty": "SA-22 human answer; whether 卷二 L843 is an exclusion or a grade; SA-18 roster.",
+   "runtimeImpact": "NONE now. Measured read-only: combo_15 (formulaV1.mjs:369-394) encodes base Cự Môn Mệnh Tý/Ngọ plus a grade rule; that grade rule is not a transcription of 卷一 L663 (see ESC-A6-01), so product text must not present L663 as the source of the exact grade predicate.",
+   "chartOutputImpact": "NONE (wording/citation only).",
+   "compatibilityStrategy": "Wording lives in a later VN text layer; combo_15 and its sourceRef stay as they are.",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "humanGate": "Human gates unchanged: the R4 reviewer question stays HUMAN_REVIEW_PENDING for a DOMAIN_REVIEWER and OD-1 stays OWNER_DECISION_PENDING; this record is AI research only and applies nothing. SA-22 stays HUMAN_REVIEW_NEEDED."
+  },
+  {
+   "id": "A6-R850734-G2-LOCATOR",
+   "topic": "Nhật Lệ Trung Thiên re-pin locator (R850734-013, -029)",
+   "question": "Is 卷一 L39 or 卷三 L380 the passage the 4-character span was taken from?",
+   "questionKind": "HISTORICAL_READING",
+   "selected": {
+    "R850734-013": [
+     {
+      "page": "紫微斗數全書/卷一",
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 39
+     }
+    ],
+    "R850734-029": [
+     {
+      "page": "紫微斗數全書/卷一",
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 39
+     }
+    ]
+   },
+   "alternatives": [
+    {
+     "option": "卷三 2268626 L380",
+     "status": "REJECTED_AS_LOCATOR",
+     "why": "Folds to the span via one script pair, but lies in 卷三 section 论诸星同垣各司所宜分别富贵贫贱夭寿 (L295 onward), not in the section the citing text names; it also lacks the pattern name."
+    }
+   ],
+   "evidence": [
+    "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md:161-162",
+    "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md:21",
+    "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json:302-304 ($.records[19].additionalUrl, researchFinding)",
+    "a6-citations/REPRODUCTION.json cases[R850734-013|029]",
+    "a6-citations/REPRODUCTION.json citingTextProbes",
+    "a6-citations/REPRODUCTION.json patternNameHits[name:nhat-le]"
+   ],
+   "sourceFamily": "紫微斗數全書 (Qing-era Wikisource transcription; WS1/WS2/WS3)",
+   "edition": "Wikisource 紫微斗數全書, stored wikitext revisions 卷一 7913704 / 卷二 1963110 / 卷三 2268626 (cited through the transclusion page 全覽 oldid 850734, which pins no text)",
+   "whyFitsVietnameseUsage": "Not a Vietnamese-convention question.",
+   "strongestCounterargument": "The 4-character span occurs twice in the zh-hant render (L39 and L380 fold together), so the span alone cannot decide. Answer: the citing text itself names the section (Thái Vi Phú; probe true for 013 block L162 and for 029 researchFinding); that section is 卷一 L10-L61 and contains the span only on L39. Independently, the same document quotes the longer sentence from L39 at L21, which is unique even after folding.",
+   "confidence": {
+    "level": "HIGH",
+    "prose": "Decided by the record's own section attribution plus heading structure, not by B1/R4 reasoning; reproducible from REPRODUCTION.json."
+   },
+   "uncertainty": "None for the locator beyond the render-vs-stored inference shared by all cases.",
+   "runtimeImpact": "NONE. A citation locator and record-scope wording only; no formula, star table, profile or API output changes.",
+   "chartOutputImpact": "NONE (no chart field is computed from a citation locator).",
+   "compatibilityStrategy": "Append-only re-pin addendum only.",
+   "implementationPermittedNow": "NONE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "humanGate": "Human gates unchanged: the R4 reviewer question stays HUMAN_REVIEW_PENDING for a DOMAIN_REVIEWER and OD-1 stays OWNER_DECISION_PENDING; this record is AI research only and applies nothing."
+  },
+  {
+   "id": "A6-SA-23-VN-SCOPE",
+   "topic": "Nhật Lệ Trung Thiên claim scope (SA-23) for Vietnamese product text",
+   "question": "Should the stem-conditioned 卷三 L380 formulation enter the base/grade split?",
+   "questionKind": "VN_PRODUCT_CONVENTION",
+   "selected": {
+    "outcome": "OUT_OF_SCOPE for the record (SA-23 row \"Out of scope\"), with L380 named as a separate 卷三 layer",
+    "handling": "The record already scopes its claim to Thái Vi Phú, so cite 卷一 L39 for the base form. A second 卷一 statement, 卷一 L276 (諸星問答論, 問太陽所主若何), also names the pattern for Thái Dương at Ngọ with no stem condition (new context found here). Show 卷三 L380 (birth-stem condition) as a separate source variant, never as an identification gate.",
+    "vnWordingDraft": "Nhật Lệ Trung Thiên — Thái Dương thủ Mệnh tại Ngọ (Thái Vi Phú, Toàn Thư quyển 1). Toàn Thư quyển 3, và sách Tử Vi tiếng Việt được dùng làm nguồn (T1), chép thành một câu phú riêng, nêu thêm rằng can năm sinh Canh/Tân/Đinh/Kỷ được luận là hưởng phúc lộc ở mức cao. Sản phẩm trình bày câu này như một tầng luận mức độ theo can năm sinh, không dùng làm điều kiện để nhận diện cách.",
+    "label": "EDITORIAL (AI), not a historical finding and not expert-verified"
+   },
+   "alternatives": [
+    {
+     "option": "Grade detail: add the 卷三 stems to the record grade tier",
+     "why": "Possible; it mixes a 卷三 statement into a 卷一-scoped record."
+    },
+    {
+     "option": "Separate 卷三 condition as its own proposal",
+     "why": "Compatible with the selected handling; activation would be a separate decision."
+    }
+   ],
+   "evidence": [
+    "docs/knowledge/research/citation-readiness-v1/semantic-adjudication/DECISION_TABLES.md:394-408",
+    "a6-citations/REPRODUCTION.json contextLines.G2 (卷一 L39/L276, 卷三 L380)",
+    "T1 L2455 (PAGE 70; lineSha256 af725bea…, 39 cp): aphorism heading corresponding to 卷一 L39",
+    "T1 L2460-L2461 (PAGE 70; lineSha256 70ef323b… / ad6c510b…): separate aphorism with the birth-stem condition, corresponding to 卷三 L380",
+    "T1 text layer <scratch>/sv2/t1/tb_pypdf_regenerated.txt (raw sha256 7f1b3195…, the v2/v3 pinned text layer; LF sha256 38b89087…); line numbers are LF lines, lineSha256 over the LF line without its newline",
+    "a6-citations/REPRODUCTION.json patternNameHits[name:nhat-le]",
+    "backend/src/data/formulaV1.mjs:1146-1161 (combo_55)"
+   ],
+   "sourceFamily": "紫微斗數全書 (Qing-era Wikisource transcription; WS1/WS2/WS3)",
+   "edition": "Wikisource 紫微斗數全書, stored wikitext revisions 卷一 7913704 / 卷二 1963110 / 卷三 2268626 (cited through the transclusion page 全覽 oldid 850734, which pins no text)",
+   "whyFitsVietnameseUsage": "Located in the Vietnamese manual T1 (not general knowledge): T1 transmits both layers as separate aphorisms, the 卷一 L39 form at L2455 and the 卷三 L380 stem form at L2460-L2461. T1's own gloss under L2455 (L2456-L2459, paraphrased) treats the stems as raising the degree while other stems still prosper, which supports presenting the stems as a grade layer rather than a gate. Two 卷一 statements of the same compilation (L39, L276) also give a stem-free base.",
+   "strongestCounterargument": "The Vietnamese manual transmits the stem aphorism as an aphorism in its own right, so a Vietnamese-convention profile could treat Canh/Tân/Đinh/Kỷ as part of a distinct named form; calling it a mere source variant would understate it, and gating by stem remains a legitimate school reading.",
+   "confidence": {
+    "level": "MEDIUM",
+    "prose": "Textual base is HIGH; presenting L380 as non-gating is editorial."
+   },
+   "uncertainty": "SA-23 human answer; SA-06 brightness profile.",
+   "runtimeImpact": "NONE. combo_55 (formulaV1.mjs:1146-1161) has no stem condition and stays so.",
+   "chartOutputImpact": "NONE.",
+   "compatibilityStrategy": "Wording only, in a later VN text layer.",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "humanGate": "Human gates unchanged: the R4 reviewer question stays HUMAN_REVIEW_PENDING for a DOMAIN_REVIEWER and OD-1 stays OWNER_DECISION_PENDING; this record is AI research only and applies nothing. SA-23 stays HUMAN_REVIEW_NEEDED."
+  },
+  {
+   "id": "A6-R850734-G3-LOCATOR",
+   "topic": "Thủy Trừng Quế Ngạc re-pin locator (R850734-014, -030, -035)",
+   "question": "Is 卷一 L40 or 卷三 L386 the passage relied on, and does the inherited 035 span identify L40?",
+   "questionKind": "HISTORICAL_READING",
+   "selected": {
+    "R850734-014": [
+     {
+      "page": "紫微斗數全書/卷一",
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 40
+     }
+    ],
+    "R850734-030": [
+     {
+      "page": "紫微斗數全書/卷一",
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 40
+     }
+    ],
+    "R850734-035": [
+     {
+      "page": "紫微斗數全書/卷一",
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 40
+     }
+    ]
+   },
+   "alternatives": [
+    {
+     "option": "卷三 2268626 L386",
+     "status": "REJECTED_AS_LOCATOR",
+     "why": "Folds to the 4-character span via one script pair but carries birth-stem conditions and a night-birth note, so it cannot be the passage the record describes as needing only Thái Âm at Tý; it also lacks the pattern name."
+    }
+   ],
+   "evidence": [
+    "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md:22",
+    "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md:175",
+    "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json:331-332 ($.supplementalWarnings[0])",
+    "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json:9604",
+    "docs/knowledge/research/sprint-9c/decisions/thuy-trung-que-ngac.json:12-13",
+    "a6-citations/REPRODUCTION.json cases[R850734-014|030|035]",
+    "a6-citations/REPRODUCTION.json g3",
+    "a6-citations/REPRODUCTION.json patternNameHits[name:thuy-trung]"
+   ],
+   "sourceFamily": "紫微斗數全書 (Qing-era Wikisource transcription; WS1/WS2/WS3)",
+   "edition": "Wikisource 紫微斗數全書, stored wikitext revisions 卷一 7913704 / 卷二 1963110 / 卷三 2268626 (cited through the transclusion page 全覽 oldid 850734, which pins no text)",
+   "whyFitsVietnameseUsage": "Not a Vietnamese-convention question.",
+   "strongestCounterargument": "014 and 030 do not name the section, and the 4-character span occurs twice in the render. Answer: three independent grounds point to L40 only: (1) the pattern name of the record occurs on L40 only (folded, all three chapters); (2) the record's description (\"only requires\" the Moon at Tý) is false of L386 and true of L40; (3) the same document binds the bullet to the same section as L21 (Thái Vi Phú), and 035 names that sentence and WS1:40, with the Sprint 9C decision locator 1.taivi-phu and sourceDigest equal to sha256 of stored L40 code points 0-23.",
+   "confidence": {
+    "level": "HIGH",
+    "prose": "Three independent textual grounds; reproduced from stored text and frozen decision files."
+   },
+   "uncertainty": "None for the locator beyond the shared render inference.",
+   "runtimeImpact": "NONE. A citation locator and record-scope wording only; no formula, star table, profile or API output changes.",
+   "chartOutputImpact": "NONE (no chart field is computed from a citation locator).",
+   "compatibilityStrategy": "Append-only re-pin addendum only; 035 sourceDigest untouched.",
+   "implementationPermittedNow": "NONE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "humanGate": "Human gates unchanged: the R4 reviewer question stays HUMAN_REVIEW_PENDING for a DOMAIN_REVIEWER and OD-1 stays OWNER_DECISION_PENDING; this record is AI research only and applies nothing."
+  },
+  {
+   "id": "A6-SA-24-VN-SCOPE",
+   "topic": "Thủy Trừng Quế Ngạc \"needs only\" scope (SA-24) for Vietnamese product text",
+   "question": "How should product text treat 卷三 L386 (stems and night-birth note) relative to the \"needs only\" wording?",
+   "questionKind": "VN_PRODUCT_CONVENTION",
+   "selected": {
+    "outcome": "\"Needs only\" holds, scoped to 卷一 Thái Vi Phú, AND 卷三 L386 is named as a further formulation (SA-24 rows 1 and 2 combined)",
+    "handling": "Replace the unscoped \"Wikisource aphorism only requires\" with a 卷一-scoped statement; name 卷三 L386 (stems, night birth) and the modern gloss adding Thiên Đồng as further formulations. No night gate: the day/night boundary is undefined (SA-11).",
+    "vnWordingDraft": "Thủy Trừng Quế Ngạc — theo Thái Vi Phú (Toàn Thư quyển 1), chỉ cần Thái Âm thủ Mệnh tại Tý. Toàn Thư quyển 3, và sách Tử Vi tiếng Việt được dùng làm nguồn (T1), chép thêm một câu phú riêng về người tuổi Bính, Đinh; Toàn Thư quyển 3 còn ghi chú sinh ban đêm. Một cách giải hiện đại thêm Thiên Đồng. Sản phẩm trình bày các câu này như tầng luận mức độ, không áp làm điều kiện bắt buộc để nhận diện cách.",
+    "label": "EDITORIAL (AI), not a historical finding and not expert-verified"
+   },
+   "alternatives": [
+    {
+     "option": "Condition of the formation (stems + night)",
+     "why": "Not executable before SA-11; would change chart output."
+    },
+    {
+     "option": "Grade note only",
+     "why": "Compatible reading of L386; the selected wording does not foreclose it."
+    }
+   ],
+   "evidence": [
+    "docs/knowledge/research/citation-readiness-v1/semantic-adjudication/DECISION_TABLES.md:409-424",
+    "a6-citations/REPRODUCTION.json contextLines.G3 (卷一 L40, 卷三 L386)",
+    "T1 L2860-L2861 (PAGE 80; lineSha256 16183661… / 5e2d44d9…): aphorism corresponding to 卷一 L40",
+    "T1 L2865 (PAGE 80; lineSha256 8faed0c9…): separate aphorism with the Bính/Đinh stem condition, corresponding to 卷三 L386",
+    "T1 text layer <scratch>/sv2/t1/tb_pypdf_regenerated.txt (raw sha256 7f1b3195…, the v2/v3 pinned text layer; LF sha256 38b89087…); line numbers are LF lines, lineSha256 over the LF line without its newline",
+    "backend/src/data/formulaV1.mjs:1241-1256 (combo_61)"
+   ],
+   "sourceFamily": "紫微斗數全書 (Qing-era Wikisource transcription; WS1/WS2/WS3)",
+   "edition": "Wikisource 紫微斗數全書, stored wikitext revisions 卷一 7913704 / 卷二 1963110 / 卷三 2268626 (cited through the transclusion page 全覽 oldid 850734, which pins no text)",
+   "whyFitsVietnameseUsage": "Located in the Vietnamese manual T1 (not general knowledge): T1 transmits both layers as separate aphorisms, the 卷一 L40 sentence at L2860-L2861 and the 卷三 L386 Bính/Đinh form at L2865. A6 did not see the 卷三 night-birth note in T1 L2865-L2868 (absence elsewhere in T1 not checked). The draft names the T1-transmitted stem aphorism explicitly and keeps it non-gating.",
+   "strongestCounterargument": "Both the book (卷三 L386) and the Vietnamese manual (T1 L2865) transmit the Bính/Đinh aphorism, and T1's gloss under it calls those births fitting the cách; a Vietnamese-convention profile could treat the stems as a condition. A school reading the 卷三 night note as a condition would also call the 卷一-scoped wording incomplete.",
+   "confidence": {
+    "level": "MEDIUM",
+    "prose": "Textual scope HIGH; non-gating treatment editorial."
+   },
+   "uncertainty": "SA-24 and SA-11 human answers; PS-A-42 NIGHT stays tied to the 卷三 layer.",
+   "runtimeImpact": "NONE. combo_61 (formulaV1.mjs:1241-1256) tests Thái Âm same palace at Mệnh Tý with no stem/birth-time operand and stays so.",
+   "chartOutputImpact": "NONE.",
+   "compatibilityStrategy": "Wording only, in a later VN text layer.",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "humanGate": "Human gates unchanged: the R4 reviewer question stays HUMAN_REVIEW_PENDING for a DOMAIN_REVIEWER and OD-1 stays OWNER_DECISION_PENDING; this record is AI research only and applies nothing. SA-24 and SA-11 stay HUMAN_REVIEW_NEEDED."
+  },
+  {
+   "id": "A6-R850734-G4-ATTRIBUTION",
+   "topic": "Cự Nhật Đồng Cung: which witness the frozen record relied on for the classical phrase (R850734-009, -025)",
+   "question": "Did $.records[12] take the phrase from Wikisource (additionalUrl 850734) or from 108s article 223?",
+   "questionKind": "HISTORICAL_READING",
+   "selected": null,
+   "alternatives": [
+    {
+     "option": "Wikisource via additionalUrl",
+     "support": "The phrase does occur in the cited book, uniquely at 卷一 L557 (斗数骨髓赋), one script pair; the record's chineseSearchTerm also folds uniquely to L557."
+    },
+    {
+     "option": "108s article 223",
+     "support": "sourceUrl is 108s 223; the researchFinding names 108s, says the phrase \"is cited\" in the 108s context and never names Wikisource; the prompt labels Wikisource \"Second source/contrast\" (L112) under a 108s \"Primary lead\" (L111)."
+    }
+   ],
+   "evidence": [
+    "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md:110-115",
+    "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json:197 ($.records[12])",
+    "a6-citations/REPRODUCTION.json cases[R850734-009|025]",
+    "a6-citations/REPRODUCTION.json citingTextProbes",
+    "a6-citations/REPRODUCTION.json patternNameHits[term:cu-nhat-dong-cung]",
+    "a6-citations/REPRODUCTION.json cuNhatAdjacentLines"
+   ],
+   "sourceFamily": "紫微斗數全書 (Qing-era Wikisource transcription; WS1/WS2/WS3); 108s article 223 (modern secondary, not re-read)",
+   "edition": "Wikisource 紫微斗數全書, stored wikitext revisions 卷一 7913704 / 卷二 1963110 / 卷三 2268626 (cited through the transclusion page 全覽 oldid 850734, which pins no text)",
+   "whyFitsVietnameseUsage": "Not a Vietnamese-convention question.",
+   "strongestCounterargument": "The record is the author's own pairing of a primary lead and a contrast source; the author may well have confirmed the phrase on Wikisource. Nothing in the record says so, and 108s was not re-read, so neither reading is excluded.",
+   "confidence": {
+    "level": "LOW",
+    "prose": "The record's fields lean towards 108s as the source of the phrase, but reliance is not textually determinable."
+   },
+   "uncertainty": "What the author read; 108s page content at citation time (no pinned capture).",
+   "runtimeImpact": "NONE. cu_nhat_dong_cung (formulaV1.mjs:199-214) is sourced to Tân Biên and unaffected.",
+   "chartOutputImpact": "NONE.",
+   "compatibilityStrategy": "Addendum records L557 as the 850734 locator of this URL occurrence with attribution UNKNOWN.",
+   "implementationPermittedNow": "NONE",
+   "states": [
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "humanGate": "Human gates unchanged: the R4 reviewer question stays HUMAN_REVIEW_PENDING for a DOMAIN_REVIEWER and OD-1 stays OWNER_DECISION_PENDING; this record is AI research only and applies nothing."
+  },
+  {
+   "id": "A6-R850734-G4-PRODUCT-CITATION",
+   "topic": "Cự Nhật Đồng Cung: how Vietnamese product text should cite the classical phrase",
+   "question": "Which witness should product text cite for the classical phrase, independent of what the frozen record relied on?",
+   "questionKind": "VN_PRODUCT_CONVENTION",
+   "selected": {
+    "locatorForThe850734Occurrence": [
+     {
+      "page": "紫微斗數全書/卷一",
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 557
+     }
+    ],
+    "handling": "Cite the phrase to Toàn Thư quyển 1, 斗数骨髓赋, 卷一 L557 (pinned stored revision, script-variant match). Cite 108s 223 only as modern commentary, after a pinned capture exists. State that the phrase says nothing about the disputed branches (Dần/Thân/Mùi); 卷三 lines with the same star pair (L492-L494, L496, L499) are context for the separate branch question, not locators here.",
+    "label": "EDITORIAL (AI); a citation-practice choice, not a finding about the frozen record's attribution"
+   },
+   "alternatives": [
+    {
+     "option": "Cite 108s as the source of the phrase",
+     "why": "Unpinned modern page; it is a dependent copy at best and adds no independent corroboration."
+    }
+   ],
+   "evidence": [
+    "a6-citations/REPRODUCTION.json cases[R850734-009|025].spans[0]",
+    "a6-citations/REPRODUCTION.json contextLines.G4"
+   ],
+   "sourceFamily": "紫微斗數全書 (Qing-era Wikisource transcription; WS1/WS2/WS3)",
+   "edition": "Wikisource 紫微斗數全書, stored wikitext revisions 卷一 7913704 / 卷二 1963110 / 卷三 2268626 (cited through the transclusion page 全覽 oldid 850734, which pins no text)",
+   "whyFitsVietnameseUsage": "The Vietnamese manual T1 transmits the saying as its own aphorism heading (T1 L3180, PAGE 88, lineSha256 74564da7…; located, not copied), so Vietnamese readers meet it; citing the pinned classical line beside it is the conservative practice for phú sayings.",
+   "strongestCounterargument": "If the frozen record actually relied on 108s, recording L557 for this occurrence could read as re-attributing it; the addendum must keep attribution UNKNOWN beside the locator.",
+   "confidence": {
+    "level": "HIGH",
+    "prose": "For the locator text match (unique folded hit, render count 1). The citation practice itself is editorial."
+   },
+   "uncertainty": "Attribution of the frozen record (A6-R850734-G4-ATTRIBUTION).",
+   "runtimeImpact": "NONE. A citation locator and record-scope wording only; no formula, star table, profile or API output changes.",
+   "chartOutputImpact": "NONE (no chart field is computed from a citation locator).",
+   "compatibilityStrategy": "Append-only addendum; no frozen edit.",
+   "implementationPermittedNow": "NONE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "humanGate": "Human gates unchanged: the R4 reviewer question stays HUMAN_REVIEW_PENDING for a DOMAIN_REVIEWER and OD-1 stays OWNER_DECISION_PENDING; this record is AI research only and applies nothing."
+  },
+  {
+   "id": "A6-R850734-G5-LOCATOR",
+   "topic": "Presence claim for Văn Khúc in the whole book (R850734-052)",
+   "question": "Can the bare \"Wikisource oldid 850734 ... contains 文曲. That occurrence ...\" be re-pinned to a line?",
+   "questionKind": "METHODOLOGY",
+   "selected": {
+    "locator": "CHAPTER_LEVEL: 卷一 7913704 + 卷二 1963110 + 卷三 2268626 (sha1 and sha256 as in v2 REVISION_EVIDENCE), no line; candidate list of 64 lines (27/29/8) recorded by sha256 0f907e20… in REPRODUCTION.json",
+    "negativeHalf": "TEXTUALLY_SUPPORTED at book level: no clause in the three revisions contains both Văn Khúc and Cự Môn (folded), no line carries a Khúc-Ám compound, and the four lines that pair Văn Khúc with a named 格 name other configurations (Văn Khúc with Vũ Khúc; Thất Sát; Vũ Tham; a stem note).",
+    "singularOccurrence": "NOT_DETERMINABLE. The five lines with both strings (卷一 L102, L306, L352, L365; 卷二 L187) remain candidates; 卷一 L365 (問文曲星所主若何, L363-L368) is the most relevant one (Văn Khúc meeting Cự Môn in the Văn Khúc section) but nothing in the observation identifies it."
+   },
+   "alternatives": [
+    {
+     "option": "A specific line",
+     "why": "No evidence identifies the line examined; choosing L365 would be a guess."
+    }
+   ],
+   "evidence": [
+    "docs/knowledge/research/sprint-9c-search-exhaustion.json:19 ($.rows[1].observation)",
+    "a6-citations/REPRODUCTION.json g5",
+    "backend/src/data/formulaV1.mjs:983-998 (khuc_am_dong_cung, INTERNAL_ONLY, UNRESOLVED_IDENTITY)"
+   ],
+   "sourceFamily": "紫微斗數全書 (Qing-era Wikisource transcription; WS1/WS2/WS3)",
+   "edition": "Wikisource 紫微斗數全書, stored wikitext revisions 卷一 7913704 / 卷二 1963110 / 卷三 2268626 (cited through the transclusion page 全覽 oldid 850734, which pins no text)",
+   "whyFitsVietnameseUsage": "Not a Vietnamese-convention question; Khúc Ám Đồng Cung stays an internal structural pattern with no historical name established.",
+   "strongestCounterargument": "A chapter-level locator is weak: it proves presence but cannot show which occurrence the author meant by \"that occurrence\".",
+   "confidence": {
+    "level": "HIGH",
+    "prose": "For presence (64 lines) and for the book-level absence of a named Khúc-Ám 格 in these revisions. LOW for any single line."
+   },
+   "uncertainty": "Which occurrence the author looked at; absence is only for these stored revisions, not for print editions.",
+   "runtimeImpact": "NONE. khuc_am_dong_cung (formulaV1.mjs:983-998) is INTERNAL_ONLY and not public-eligible; nothing changes.",
+   "chartOutputImpact": "NONE.",
+   "compatibilityStrategy": "Addendum records the chapter-level locator and the candidate-list hash; status stays MULTIPLE_POSSIBLE_LOCATORS for the singular occurrence.",
+   "implementationPermittedNow": "NONE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "statesScope": {
+    "TEXTUALLY_SUPPORTED": "presence on 64 lines and the book-level absence of a named Khúc-Ám 格 (selected.negativeHalf)",
+    "AI_SELECTED_PROVISIONAL": "the chapter-level locator (selected.locator)",
+    "INSUFFICIENT_EVIDENCE": "which single occurrence the observation meant (selected.singularOccurrence)"
+   },
+   "humanGate": "Human gates unchanged: the R4 reviewer question stays HUMAN_REVIEW_PENDING for a DOMAIN_REVIEWER and OD-1 stays OWNER_DECISION_PENDING; this record is AI research only and applies nothing."
+  },
+  {
+   "id": "A6-R850734-G6-WITNESS-LAYER",
+   "topic": "Đế Ngộ Hung Đồ identity note: stored vs rendered character (R850734-054)",
+   "question": "Which layer should the note and its re-pin describe: stored wikitext (凶) or zh-hant render (兇)?",
+   "questionKind": "HISTORICAL_READING",
+   "selected": {
+    "locator": [
+     {
+      "page": "紫微斗數全書/卷一",
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 45
+     }
+    ],
+    "layer": "BOTH LAYERS recorded (R4 option C), with the stored revision as the pin",
+    "facts": [
+     "Stored 卷一 L45 carries 凶 at the span position; the variant 兇 occurs 0 times in all three stored chapters.",
+     "The zh-hant render of 850734 shows the 兇 form of the 4-character span once and the 凶 form zero times (render has 29 兇 vs 324 凶 overall): a converter effect.",
+     "The note's negative half (\"not the 凶 form\") is true of the render and false of the stored revision.",
+     "The Sprint 9C decision sourceDigest (de-ngo-hung-do.json:13) equals sha256 of the whole stored L45 with 凶 replaced by 兇, and does not equal sha256 of stored L45: the bound digest is a render-layer digest."
+    ],
+    "handling": "Pin to stored L45; record the render form as a display variant. Do not alter the span or sourceDigest here: that belongs to TXV-07 (A7) / HQ-B2-02 because of the TC-02 test-gate hazard."
+   },
+   "alternatives": [
+    {
+     "option": "Stored only (option A)",
+     "why": "Hides that the citer's statement was true of what they saw."
+    },
+    {
+     "option": "Render only (option B)",
+     "why": "The render is not a pin and changes with conversion tables."
+    }
+   ],
+   "evidence": [
+    "docs/knowledge/research/sprint-9c-url-verification.json:406",
+    "docs/knowledge/research/sprint-9c/decisions/de-ngo-hung-do.json:12-13",
+    "a6-citations/REPRODUCTION.json g6",
+    "a6-citations/REPRODUCTION.json cases[R850734-054]"
+   ],
+   "sourceFamily": "紫微斗數全書 (Qing-era Wikisource transcription; WS1/WS2/WS3)",
+   "edition": "Wikisource 紫微斗數全書, stored wikitext revisions 卷一 7913704 / 卷二 1963110 / 卷三 2268626 (cited through the transclusion page 全覽 oldid 850734, which pins no text)",
+   "whyFitsVietnameseUsage": "Both characters read \"hung\" in Hán-Việt; the Vietnamese name Đế Ngộ Hung Đồ is unaffected. Any Hán-tự display should follow the pinned stored form.",
+   "strongestCounterargument": "Recording \"both layers\" keeps a statement that is false of the pin in circulation; a strict archive would mark the note simply wrong for the stored text.",
+   "confidence": {
+    "level": "HIGH",
+    "prose": "All four facts recomputed from the stored text, the render and the frozen decision file."
+   },
+   "uncertainty": "Owner choices HQ-B-02, OD-3, HQ-B2-02 (unchanged).",
+   "runtimeImpact": "NONE. de_ngo_hung_do (formulaV1.mjs:956-966) is DISABLED and unaffected.",
+   "chartOutputImpact": "NONE.",
+   "compatibilityStrategy": "Addendum only; the frozen identityNote and the test-bound digest stay byte-identical.",
+   "implementationPermittedNow": "NONE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "humanGate": "Human gates unchanged: the R4 reviewer question stays HUMAN_REVIEW_PENDING for a DOMAIN_REVIEWER and OD-1 stays OWNER_DECISION_PENDING; this record is AI research only and applies nothing. HQ-B-02, OD-3, TC-02 and HQ-B2-02 stay with their owners."
+  },
+  {
+   "id": "A6-OD-1",
+   "topic": "Applying the 850734 re-pin map: frozen overrides vs addendum only",
+   "question": "Should re-pin locators be written into the frozen citing records (overrides), or kept in an addendum?",
+   "questionKind": "METHODOLOGY",
+   "selected": {
+    "option": "ADDENDUM_ONLY",
+    "shape": "A new, versioned, append-only re-pin addendum directory at the research root (own scope, own validator and tests; not inside any historical packet). One entry per occurrence id (137 in REPIN_MAP): old pin (全覽 850734, sha1 2c7366e0…, \"pins no text\"), new locator (chapter revid + line, matched sha256, line sha256), layer (stored/render), match class, attribution status (e.g. G4 UNKNOWN), reviewer status (HUMAN_REVIEW_PENDING until a TPL record exists) and a supersedes chain for later corrections. Readers resolve a citation through the addendum; the frozen bytes stay as historical evidence of what was cited.",
+    "rp04Consistency": "Requires RP-04 = ADDENDUM_ONLY (or any RP-04 option, since addendum-only needs no override). It does not need a policy change."
+   },
+   "alternatives": [
+    {
+     "option": "ADDENDUM_PLUS_MARKDOWN_OVERRIDES",
+     "status": "POSSIBLE_UNDER_CURRENT_POLICY_BUT_NOT_RECOMMENDED",
+     "why": "An exact frozenOverrides hash, reason and review declaration per Markdown file (scripts/research/README.md:133-137). Would touch 5 of the 12 open occurrences (002/004/009/013/014, all in one archived prompt) and gain nothing an addendum lacks."
+    },
+    {
+     "option": "ADDENDUM_PLUS_ALL_OVERRIDES",
+     "status": "REQUIRES_POLICY_CHANGE",
+     "why": "Explicit exception to \"Non-Markdown evidence must use an addendum\" (scripts/research/README.md:136). Would edit canonical B3_S9 JSON (020/025/029/030), FORMATION_EVIDENCE_DELTA (035), sprint-9c JSON (052/054), Sprint 9C decision/review files, backend/test/sprint9cDiscovery.test.mjs and the freeze manifest (REPIN_MAP files list), and would break the 054 test-bound digest (TC-02)."
+    }
+   ],
+   "evidence": [
+    "docs/knowledge/research/source-reproducibility-v3/HUMAN_VERIFICATION_QUEUE.md:25",
+    "docs/knowledge/research/human-review-preparation-v1/rights-policy/RIGHTS_POLICY.md:16",
+    "scripts/research/README.md:125-138",
+    "docs/engineering/CITATION_REMEDIATION_PLAN.md:69-70",
+    "docs/knowledge/research/human-review-preparation-v1/human-review-protocol/PROCESS.md:189",
+    "docs/knowledge/research/source-reproducibility-v3/repin-850734/REPIN_MAP.json counts/files"
+   ],
+   "sourceFamily": "n/a (provenance method)",
+   "edition": "n/a",
+   "whyFitsVietnameseUsage": "Indirect: Vietnamese-facing text can cite precise quyển/line locators from the addendum without rewriting evidence.",
+   "strongestCounterargument": "Two places to read (frozen file + addendum) invite readers to keep using the unpinned URL; overrides would make the frozen file self-sufficient. Mitigation: the addendum validator can fail when a new consumer cites 850734 without an addendum entry.",
+   "confidence": {
+    "level": "HIGH",
+    "prose": "Follows directly from the written policy and from the file mix of REPIN_MAP; no frozen exception is needed."
+   },
+   "uncertainty": "Owner decision OD-1 and RP-04 (A12) remain the owner's.",
+   "runtimeImpact": "NONE.",
+   "chartOutputImpact": "NONE.",
+   "compatibilityStrategy": "Frozen files, hash pins and the 054 digest stay byte-identical; the addendum is additive.",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ],
+   "humanGate": "OD-1 stays OWNER_DECISION_PENDING; RP-04 stays with A12/owner. Nothing is applied."
+  }
+ ],
+ "dispositions": [
+  {
+   "id": "OD-1",
+   "class": "RIGHTS_OR_POLICY_BLOCKER",
+   "states": [
+    "AI_SELECTED_PROVISIONAL",
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ],
+   "records": [
+    "A6-OD-1"
+   ],
+   "outcome": "Recommend append-only re-pin addendum; no frozen overrides.",
+   "rationale": "Owner policy row. Recommended ADDENDUM_ONLY is inside current policy (scripts/research/README.md:136); override options would need RP-04 and, for non-Markdown files, a policy change. Consistent with RP-04 (RIGHTS_POLICY.md:16).",
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-002",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "records": [
+    "A6-R850734-G1-LOCATOR",
+    "A6-SA-22-VN-SCOPE"
+   ],
+   "outcome": "RESOLVED (locator); scope: editorial layered handling",
+   "rationale": "Locator re-derived independently (a6-citations/REPRODUCTION.json cases[R850734-002]); claim scope: layered VN wording, 卷二/卷三 as other layers (docs/knowledge/research/citation-readiness-v1/semantic-adjudication/DECISION_TABLES.md:377-393).",
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-004",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "records": [
+    "A6-R850734-G1-LOCATOR",
+    "A6-SA-22-VN-SCOPE"
+   ],
+   "outcome": "RESOLVED (locator); scope: editorial layered handling",
+   "rationale": "Locator re-derived independently (a6-citations/REPRODUCTION.json cases[R850734-004]); claim scope: layered VN wording, 卷二/卷三 as other layers (docs/knowledge/research/citation-readiness-v1/semantic-adjudication/DECISION_TABLES.md:377-393).",
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-020",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "records": [
+    "A6-R850734-G1-LOCATOR",
+    "A6-SA-22-VN-SCOPE"
+   ],
+   "outcome": "RESOLVED (locator); scope: editorial layered handling",
+   "rationale": "Locator re-derived independently (a6-citations/REPRODUCTION.json cases[R850734-020]); claim scope: layered VN wording, 卷二/卷三 as other layers (docs/knowledge/research/citation-readiness-v1/semantic-adjudication/DECISION_TABLES.md:377-393).",
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-013",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "records": [
+    "A6-R850734-G2-LOCATOR",
+    "A6-SA-23-VN-SCOPE"
+   ],
+   "outcome": "RESOLVED (locator 卷一 L39); scope: 卷一-scoped, 卷三 separate",
+   "rationale": "Citing text names Thái Vi Phú (a6-citations/REPRODUCTION.json citingTextProbes); only L39 in that section carries the span; 卷三 L380 is a separate stem-conditioned layer.",
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-029",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "records": [
+    "A6-R850734-G2-LOCATOR",
+    "A6-SA-23-VN-SCOPE"
+   ],
+   "outcome": "RESOLVED (locator 卷一 L39); scope: 卷一-scoped, 卷三 separate",
+   "rationale": "Citing text names Thái Vi Phú (a6-citations/REPRODUCTION.json citingTextProbes); only L39 in that section carries the span; 卷三 L380 is a separate stem-conditioned layer.",
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-014",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "records": [
+    "A6-R850734-G3-LOCATOR",
+    "A6-SA-24-VN-SCOPE"
+   ],
+   "outcome": "RESOLVED (locator 卷一 L40); scope: 卷一-scoped, 卷三 L386 named",
+   "rationale": "Pattern name only on L40; \"only requires\" is false of 卷三 L386; 035 names WS1:40 and its 9C digest equals stored L40[0:23] (a6-citations/REPRODUCTION.json g3).",
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-030",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "records": [
+    "A6-R850734-G3-LOCATOR",
+    "A6-SA-24-VN-SCOPE"
+   ],
+   "outcome": "RESOLVED (locator 卷一 L40); scope: 卷一-scoped, 卷三 L386 named",
+   "rationale": "Pattern name only on L40; \"only requires\" is false of 卷三 L386; 035 names WS1:40 and its 9C digest equals stored L40[0:23] (a6-citations/REPRODUCTION.json g3).",
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-035",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "MULTIPLE_VALID_PROFILES"
+   ],
+   "records": [
+    "A6-R850734-G3-LOCATOR",
+    "A6-SA-24-VN-SCOPE"
+   ],
+   "outcome": "RESOLVED (locator 卷一 L40); scope: 卷一-scoped, 卷三 L386 named",
+   "rationale": "Pattern name only on L40; \"only requires\" is false of 卷三 L386; 035 names WS1:40 and its 9C digest equals stored L40[0:23] (a6-citations/REPRODUCTION.json g3).",
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-009",
+   "class": "UNRESOLVED_EVIDENCE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "INSUFFICIENT_EVIDENCE",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "statesScope": {
+    "TEXTUALLY_SUPPORTED": "the phrase occurs uniquely at 卷一 L557",
+    "INSUFFICIENT_EVIDENCE": "which witness the frozen record relied on",
+    "AI_SELECTED_PROVISIONAL": "product citation practice (cite 卷一 L557 directly)"
+   },
+   "records": [
+    "A6-R850734-G4-ATTRIBUTION",
+    "A6-R850734-G4-PRODUCT-CITATION"
+   ],
+   "outcome": "STILL MULTIPLE (attribution); locator text match resolved",
+   "rationale": "Phrase uniquely at 卷一 L557 (a6-citations/REPRODUCTION.json cases[R850734-009]); record fields name 108s as the phrase's context; reliance not determinable. Product: cite the classical text directly.",
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-025",
+   "class": "UNRESOLVED_EVIDENCE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "INSUFFICIENT_EVIDENCE",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "statesScope": {
+    "TEXTUALLY_SUPPORTED": "the phrase occurs uniquely at 卷一 L557",
+    "INSUFFICIENT_EVIDENCE": "which witness the frozen record relied on",
+    "AI_SELECTED_PROVISIONAL": "product citation practice (cite 卷一 L557 directly)"
+   },
+   "records": [
+    "A6-R850734-G4-ATTRIBUTION",
+    "A6-R850734-G4-PRODUCT-CITATION"
+   ],
+   "outcome": "STILL MULTIPLE (attribution); locator text match resolved",
+   "rationale": "Phrase uniquely at 卷一 L557 (a6-citations/REPRODUCTION.json cases[R850734-025]); record fields name 108s as the phrase's context; reliance not determinable. Product: cite the classical text directly.",
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-052",
+   "class": "LOW_PRIORITY_NO_PRODUCT_IMPACT",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "statesScope": {
+    "TEXTUALLY_SUPPORTED": "presence and book-level absence of a named Khúc-Ám 格",
+    "AI_SELECTED_PROVISIONAL": "the chapter-level locator",
+    "INSUFFICIENT_EVIDENCE": "the single occurrence meant"
+   },
+   "records": [
+    "A6-R850734-G5-LOCATOR"
+   ],
+   "outcome": "Chapter-level locator recommended; line STILL MULTIPLE",
+   "rationale": "Presence and book-level absence of a named Khúc-Ám 格 reproduce (a6-citations/REPRODUCTION.json g5); singular occurrence not determinable; khuc_am_dong_cung is INTERNAL_ONLY.",
+   "humanGateUnchanged": true
+  },
+  {
+   "id": "R850734-054",
+   "class": "SOURCE_SPECIFIC_CHOICE",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "AI_SELECTED_PROVISIONAL"
+   ],
+   "records": [
+    "A6-R850734-G6-WITNESS-LAYER"
+   ],
+   "outcome": "RESOLVED (both layers, stored pin)",
+   "rationale": "Stored L45 has 凶, render has 兇; 9C digest is the render-form L45 (a6-citations/REPRODUCTION.json g6). Pin stored, record both; span/digest change routed to TXV-07 (A7).",
+   "humanGateUnchanged": true
+  }
+ ]
+}

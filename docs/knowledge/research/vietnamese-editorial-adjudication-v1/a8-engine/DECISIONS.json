@@ -1,0 +1,466 @@
+{
+ "packet": "vietnamese-editorial-adjudication-v1",
+ "worker": "A8",
+ "schemaVersion": 1,
+ "baselineCommit": "5188410",
+ "selfReportedModelId": "claude-sonnet-5-5",
+ "humanGateUnchanged": true,
+ "note": "A8 owns no backlog rows. dispositions is therefore empty. No code, table, frozen packet or protected text was changed or reproduced.",
+ "rankedUnlocks": [
+  {
+   "rank": 1,
+   "unlock": "Zone operators (tam hop, tam phuong tu chinh, flank) in the 3B contract",
+   "gatedByDecision": "none of A1-A7 (not decision-gated)",
+   "clausesAlone": 11,
+   "clausesWithOtherUnlocks": "up to 15 with the id link (ZN+ID 3) and stem fact (ST+ZN 1)",
+   "operandNeeded": "new contract operators; semantics already exist in engine/conditionEval.js and palaceRelation.js",
+   "caution": "Which Han/Vietnamese relation word maps to which zone is itself an interpretive choice. ESC-A6-01 shows the choice moves the combo_15 grade verdict by 126 to 588 of 3600 formation charts. A reviewed per-clause zone definition is required before any use."
+  },
+  {
+   "rank": 2,
+   "unlock": "T1-scoped brightness operand (A3-R7 + Q-BR-01.C C-STRICT)",
+   "gatedByDecision": "A3-R7, A3-Q-BR-01.C (provisional, owner decides)",
+   "clausesAlone": 6,
+   "clausesWithOtherUnlocks": "7 with zones (CIS-A-04 c3 is T1 BR+ZN)",
+   "operandNeeded": "new profile-scoped brightness operand reading the M/V/D/B/H table; replaces hand-copied branch lists (the 6 clauses otherwise need a grade table copied into branch lists, which this report does not recommend)",
+   "caution": "The 14 source-text brightness clauses stay blocked by the same decision (same-profile binding). Served rows 33, 34, 54, 59 already use the scale and do not change."
+  },
+  {
+   "rank": 3,
+   "unlock": "Identity-by-id link for the two kong stars (A7 TXV-03 / TXV-02)",
+   "gatedByDecision": "A7-TXV-03, A7-TXV-02; blocked by policy conflict ESC-A8-02",
+   "clausesAlone": 2,
+   "clausesWithOtherUnlocks": "5 with zones",
+   "operandNeeded": "none in the evaluator (thien_khong and dia_khong exist); needs a reviewed binding table that KNOWLEDGE_PROJECTION_CONTRACT.md:291 currently forbids inside the adapter",
+   "caution": "Must not become an alias merge."
+  },
+  {
+   "rank": 4,
+   "unlock": "Year-stem / year-branch fact class",
+   "gatedByDecision": "none (touches A2 table keys and A7 TXV-12a stem readings)",
+   "clausesAlone": 8,
+   "clausesWithOtherUnlocks": "9 with zones",
+   "operandNeeded": "new fact in chartFacts.js; the public fact view deliberately exposes no birth data",
+   "caution": "Privacy-reviewed design first; keeps the stem pair vs one-year dispute (TXV-12a) open."
+  },
+  {
+   "rank": 5,
+   "unlock": "Explicit per-spec adverse/auspicious rosters (sat tinh, cat tinh)",
+   "gatedByDecision": "none (policy: no universal roster, contract.js docs)",
+   "clausesAlone": 5,
+   "clausesWithOtherUnlocks": "13 with stems, 18 with zones, 27 with brightness",
+   "operandNeeded": "none in the evaluator (or/and of star_present); each spec must list its own stars",
+   "caution": "A5 terminology owns the wording; engine cannot choose the list."
+  },
+  {
+   "rank": 6,
+   "unlock": "A2 HW-10 (keep runtime table as P-VN-EDITORIAL; alternatives separate)",
+   "gatedByDecision": "A2-VN-TABLE, HW-10.a/b/c",
+   "clausesAlone": 0,
+   "clausesWithOtherUnlocks": "1 (CIS-A-05 c0, with zones)",
+   "operandNeeded": "none: Hoa stars are catalog ids, so presence on the runtime table is already expressible",
+   "caution": "tu_hoa association stays unresolved and unreachable (no canIndex in the adapter). A profile-scoped table needs a second fact source and is not recommended now."
+  },
+  {
+   "rank": 7,
+   "unlock": "A4 R10 (position P), A6 wording decisions, A7 placement keep-decisions, A1 default retention",
+   "gatedByDecision": "A4-R10-METHOD, A6-SA-22..24, A7-TXV-09/10/11/25, A1-R01",
+   "clausesAlone": 0,
+   "clausesWithOtherUnlocks": "0",
+   "operandNeeded": "none",
+   "caution": "These protect current behaviour; their value is that no row changes. Measured 0."
+  }
+ ],
+ "records": [
+  {
+   "sourceFamily": "engineering (repo code and committed research packets)",
+   "id": "A8-01-unlock-ranking",
+   "topic": "Which sibling decisions unlock useful conditional interpretation, in rank order",
+   "question": "Given A1-A7, what does the 3B conditional evaluator newly make expressible, and what stays unresolved?",
+   "questionKind": "METHODOLOGY",
+   "selected": "Rank as rankedUnlocks. Headline: 43 of 111 clauses in the 26 candidate specs are already structurally expressible with the five 3B structural operators; the engine is not the bottleneck for them, the missing evidence binding is. The largest remaining engine unlock (zone operators, 11 clauses alone) is not gated by any of A1-A7. Of the decisions themselves, only A3-R7/C-STRICT (6 to 7 clauses) and A7 TXV-03 (2 to 5) unlock anything; the rest protect current behaviour.",
+   "alternatives": [
+    "Rank by number of rows touched (misleading: most decisions touch rows without unlocking)",
+    "Rank by owner priority (not evidence-based)"
+   ],
+   "evidence": [
+    "RUNTIME_IMPACT_MATRIX.json specClauseClassification (111 clauses, per-clause tags in the throwaway cis-classification, reproducible from CONDITIONAL_INTERPRETATION_SPECS.json when/profile fields)",
+    "backend/src/knowledge/conditional/contract.js:64-66 (operand allowlist)",
+    "a3-brightness/OPERAND_SUPPORT.json counts (SUPPORTED_VN_GRADE 7 of 33 brightness-keyed clauses over 19 linked specs)"
+   ],
+   "edition": "CONDITIONAL_INTERPRETATION_SPECS.json (knowledge-wave-3-1/major-stars, 26 specs); contract.js sha256 734aa075e8b2d1f8732ecddcd4b57f91a3c86fe7878d3ab47415dd5025ce1552",
+   "whyFitsVietnameseUsage": "Shows the product team where engineering effort would actually buy interpretive coverage, without overstating what an editorial convention unlocks.",
+   "strongestCounterargument": "The clause tags are an AI reading of the short \"when\" field of each clause, not a reading of the source text. Ambiguous words (cung with, gap, hoi) can move a clause between expressible and zone-blocked. The counts are approximate by a few clauses.",
+   "confidence": "MEDIUM. Tags are hand-assigned from the when/profile fields; the tallies are reproducible from the recorded tags, but the tags themselves are a judgement.",
+   "uncertainty": "Same-palace vs zone reading of \"+ star\" in a handful of clauses (CIS-A-16 c1, CIS-A-23 c1, CIS-A-25 c3). Not reviewed by a human reader.",
+   "runtimeImpact": "None. No code or table touched.",
+   "chartOutputImpact": "None.",
+   "compatibilityStrategy": "Ranking only. Any operand addition is a separate approved PR.",
+   "implementationPermittedNow": "NONE",
+   "states": [
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ]
+  },
+  {
+   "sourceFamily": "engineering (repo code and committed research packets)",
+   "id": "A8-02-esc-a6-01-combo15-grade",
+   "topic": "combo_15 Thach Trung An Ngoc grade rule against 卷一 L663",
+   "question": "Does the formulaV1 grade rule (formulaV1.mjs:378-387) transcribe the 卷一 L663 reading, and how many charts differ?",
+   "questionKind": "HISTORICAL_READING",
+   "selected": "The grade rule is NOT a transcription of 卷一 L663. Per V1 (ESC-A8-01) it is a B3 engineering predicate whose 108s source is uncaptured. Product text must never cite L663 for it; cite L663 only for the base formation and the two-tier statement. No runtime change. Which reading the product follows is UNRESOLVED_CONFLICT (owner).",
+   "alternatives": [
+    "Keep the rule, relabel as 108s-derived (documentation; the file is not editable by workers)",
+    "Re-specify from 卷一 L663 (tam phuong location, both Ty and Ngo, Khoa and Loc named): a runtime change, SEPARATE_PR_REQUIRED",
+    "Re-specify from the 卷二 L843 layer (adds Quyen; negative layer with sat tinh and Hoa Ky): also a runtime change"
+   ],
+   "evidence": [
+    "backend/src/data/formulaV1.mjs:369-394 (base: Cu Mon sole palace Menh Ty/Ngo; grade: branches Ty only, sat group absent over tam phuong tu chinh, Hoa Loc / Hoa Quyen / Loc Ton at location target = Menh palace only)",
+    "backend/src/engine/ruleEngine.js zoneIds (zone \"target\" is the single palace) and absentHits (absent clause semantics)",
+    "docs/knowledge/research/source-reproducibility-v3/repin-850734/REPIN_MAP.json: R850734-004 and -020 spanIndex 1 on 卷一 L663 rev 7913704: committed span is 6 code points, textSha256 c3cc961b20a571e012b38db6005c3f31b64caa24bcd5ed6afdc28d2fe039efd8; it names Khoa and Loc and the tam phuong zone, and names no Quyen",
+    "a6-citations/REPRODUCTION.json contextLines.G1: L663 lineSha256 ab5a363c3f6c6627a12b9e196e390f0afe2de6fff32a368ae2553a4e0891fb7a, length 35 code points, section heading 女命骨髓賦 (L618-L739)",
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt line 292 (committed 卷二 layer; read for structure only): names Khoa/Quyen/Loc meeting for the grade and a separate negative layer with sat tinh and Hoa Ky",
+    "A8 measurement: scratchpad a8/esc.mjs, 259200 grid charts"
+   ],
+   "edition": "紫微斗數全書 卷一 Wikisource rev 7913704 (stored wikitext not committed; only the 6-code-point span and line hash are committed); 卷二 layer via committed derived text",
+   "whyFitsVietnameseUsage": "The Vietnamese product text for this formation is a layered wording (A6 SA-22). Attributing the engine grade to a line it does not encode would overclaim a source basis.",
+   "strongestCounterargument": "Only 6 of 35 code points of L663 are committed here; the stored L663 is out of repo. V1 read it: it covers both 子 and 午, places the host in 身命 and names no 權, 祿存 or sát clause, which supports the difference. From committed evidence alone, only the zone (tam phuong versus Menh palace only) and the missing Khoa operand are firm; Ngọ comes from L661, and the absence of a sát clause rests on V1's reading, not on committed text. The 108s article was never captured, so the rule's own basis cannot be checked.",
+   "confidence": "MEDIUM. The structural differences are measured and reproducible; the attribution of the unseen remainder of L663 is not.",
+   "uncertainty": "Whether the tam-phuong word means tam hop or tam phuong tu chinh; whether the 女命 section heading limits the clause; the uncaptured 108s content.",
+   "runtimeImpact": "None. Measured, 259200 grid charts: formation 3600 (1.4%); code grade met 36 (1.0% of formation). gradeStatus met/not_met is a served field (combinationPublic.js:50) for a public-eligible row.",
+   "chartOutputImpact": "NO change today. If the grade followed a bracketed source reading, gradeStatus would differ on: S_A (Khoa and Loc, tam hop, Ty/Ngo) 126 charts; S_B (same, tam phuong tu chinh) 588; S_C (Khoa or Loc, tam hop) 1638; S_D (any of Khoa/Quyen/Loc, tam hop) 1854; S_E (same, tam phuong tu chinh) 2844; S_F (S_E plus the sat-absent clause) 132 (of 3600 formation charts: 3.5% to 79.0%). Single-difference probes: dropping only the sat clause adds 396; allowing Ngo adds 36; widening only the location to tam hop adds 48. The code verdict is a strict subset of every any-of reading and disjoint from the Khoa-and-Loc readings.",
+   "compatibilityStrategy": "Keep the rule as served. Record the mismatch; correct product text and any sourceRef wording in a Lead-owned PR. Re-specification only after the owner decides the target reading and a reviewer settles the zone word.",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "states": [
+    "TEXTUALLY_SUPPORTED",
+    "UNRESOLVED_CONFLICT",
+    "REQUIRES_POLICY_CHANGE"
+   ],
+   "escalation": "ESC-A8-01",
+   "statesScope": "TEXTUALLY_SUPPORTED covers only the reproducible structural difference (zone and Khoa). UNRESOLVED_CONFLICT covers only which reading the product grade follows.",
+   "rulingNote": "ESC-A8-01 ruled by V1 (escalations/ESCALATION_RULINGS.json (E1; rulings by Opus reviewers V1-V3 as relayed by the Lead))."
+  },
+  {
+   "sourceFamily": "engineering (repo code and committed research packets)",
+   "id": "A8-03-conditional-operand-map",
+   "topic": "Sprint 3B evaluator: which operands are executable, unresolved or absent",
+   "question": "After A1-A7, which operands stay unresolved and which candidate predicates become expressible?",
+   "questionKind": "METHODOLOGY",
+   "selected": "Executable in the contract: star_present, star_absent, same_palace, opposite, branch, and, or, not (12 function palaces as targets). Declared unresolved: brightness, tu_hoa, formation, r10, xian_gong. Not in the contract at all (bare names give UNKNOWN_OPERATOR, with operands INVALID_CONDITION), although conditionEval.js implements them: tam_hop, tam_phuong_tu_chinh, nhi_hop, flank_split, marker, and the brightness/tu_hoa leaves. No sibling decision moves any operand from unresolved to executable; they only decide which future scoped version could be approved. Nothing here approves a predicate.",
+   "alternatives": [
+    "Add profile-scoped brightness and tu_hoa operands now (out of scope; needs approval)",
+    "Treat structural MATCH as interpretive support (rejected: result.release.allowed stays false)"
+   ],
+   "evidence": [
+    "backend/src/knowledge/conditional/contract.js:64-80",
+    "backend/src/knowledge/conditional/evaluate.js:21-37",
+    "backend/src/engine/conditionEval.js:5-21 (operator table)",
+    "backend/test/conditionalFoundation.test.mjs:37-41 (each unresolved operand returns UNSUPPORTED)",
+    "A8 probe: marker ids, tam_hop and brightness, unresolved-inside-OR (scratchpad a8/probe3b.mjs, probe3f.mjs)"
+   ],
+   "edition": "contract.js sha256 734aa075...1552; evaluate.js sha256 6484c808f3968c16306698e35f82d241f18e6696d4f02aaf2e2756b5d6de9c01",
+   "whyFitsVietnameseUsage": "Keeps unsupported readings visibly unsupported instead of silently mapped to M/V/D/B/H or to a default Tu Hoa table.",
+   "strongestCounterargument": "A bare op name for an old-evaluator operator is rejected as UNKNOWN_OPERATOR only when no operand keys are present; with operand keys it is INVALID_CONDITION. Both are fail-closed, but the reason code differs, so a test must not pin only one.",
+   "confidence": "HIGH. Read from code and probed on real charts.",
+   "uncertainty": "None material for the operand map.",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None.",
+   "compatibilityStrategy": "Pin by test (SIC-01, SIC-03). No contract edit.",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "states": [
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ],
+   "rulingNote": "ESC-A8-04 ruled by V3: no second Hoa view; source-scoped Hoa clauses stay unresolved:tu_hoa; a tu_hoa_profile operand is REQUIRES_POLICY_CHANGE."
+  },
+  {
+   "sourceFamily": "engineering (repo code and committed research packets)",
+   "id": "A8-04-tuhoa-alternatives-formula-level",
+   "topic": "Formula-level effect of the A2 alternative Tu Hoa profiles (A2 left this unexecuted)",
+   "question": "Which formula rows change if an alternative Tu Hoa table were applied, and by how much?",
+   "questionKind": "METHODOLOGY",
+   "selected": "Recommended profile P-VN-EDITORIAL: 0 rows change. Alternatives, measured on the grid with default formula profiles: P-T1-TEXT-LAYER changes rows 16 and 43 (1650 charts, 0.64%); P-QING-QUANSHU rows 18 and 43 (4476, 1.73%); P-MING-AI-READ rows 18, 24, 43 and the row-37 grade (6354, 2.45%). Rows 8, 15, 17, 19, 22, 33 consume Hoa stars and do not change under any alternative; rows consuming no Hoa star cannot change. Alternatives stay separate named profiles, never default, and are not selectable at runtime today.",
+   "alternatives": [
+    "P-QING-QUANSHU",
+    "P-T1-TEXT-LAYER",
+    "P-MING-AI-READ",
+    "P-SCOPED-QUANSHU (display unchanged)"
+   ],
+   "evidence": [
+    "a2-tuhoa/PROFILE_ALTERNATIVES.json profiles[].cells (cells applied in memory to the tuHoaMap object only)",
+    "backend/src/engine/tuviRules.mjs (tuHoaMap lookup near line 250)",
+    "A8 measurement: scratchpad a8/measure.mjs and measure2.mjs; counts.mjs reproduces a 5-day grid"
+   ],
+   "edition": "tuHoaMap.json sha256 9701e02c33471ecccdc60b070e6a419b172e9e86928151230fe92979fcbc7494",
+   "whyFitsVietnameseUsage": "A formula-level view is what a Vietnamese reader of the formation list would actually see; display-level percentages (8.5% to 19.2%) overstate it by roughly 5 to 13 times.",
+   "strongestCounterargument": "The grid is uniform over lunar parameters, not over births, and A2 measured display impact on a different universe (solar calendar). The two percentages are indicative, not comparable cell for cell.",
+   "confidence": "HIGH for the counts on the stated grid; MEDIUM for their relevance to real birth distributions.",
+   "uncertainty": "Real birth weighting; formulas not covered because they are DISABLED or have no default profile are measured only through their runnable variants (67 variants).",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None under the recommendation.",
+   "compatibilityStrategy": "Alternatives stay metadata. If ever selectable, each needs its own profile id, an explicit selector, and a test that the default never changes.",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "states": [
+    "MULTIPLE_VALID_PROFILES",
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ]
+  },
+  {
+   "sourceFamily": "engineering (repo code and committed research packets)",
+   "id": "A8-05-brightness-operands",
+   "topic": "Brightness operands and served brightness rows after A3",
+   "question": "Which formula rows depend on the brightness scale, and do A3 decisions change any?",
+   "questionKind": "METHODOLOGY",
+   "selected": "Four active rows read the M/V/D marks of starStatus.json: combo_33 am_loc (brightHost at ruleEngine.js:294-297, and Hoa Loc), 34 tu_phu_trieu_vien, 54 phu_tuong_trieu_vien, 59 quan_than_khanh_hoi. All are T1/Tan Bien profile, same-profile bound, unchanged under every A3 option. rulesV2 brightness rules and the legacy require_ham never run. The unresolved:brightness and unresolved:xian_gong operands stay unresolved.",
+   "alternatives": [
+    "Add a T1-scoped brightness operand (rank 2 unlock)",
+    "Crosswalk source-text grades to M/V/D/B/H (rejected by A3)"
+   ],
+   "evidence": [
+    "a3-brightness/OPERAND_SUPPORT.json runtimeClauses",
+    "backend/src/engine/ruleEngine.js:294-297",
+    "A8 static scan (scratchpad a8/static2.mjs): brightness-bearing variant rules = 33, 34, 54, 59"
+   ],
+   "edition": "starStatus.json untouched (not edited, per CONTRACT)",
+   "whyFitsVietnameseUsage": "M/V/D/B/H is the scale Vietnamese users see; mixing in source-text grades would silently change meanings.",
+   "strongestCounterargument": "A3 labels the T1 equality as inherited (168 of 168), not independently re-checked by A8.",
+   "confidence": "HIGH for which rows read brightness; MEDIUM for scale equality (inherited).",
+   "uncertainty": "Brightness letters are also attached to Hoa stars in chart output (for example a Hoa Loc entry carries a letter); not examined by A2 or A3, noted only.",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None.",
+   "compatibilityStrategy": "Keep. Any brightness operand must carry its profile.",
+   "implementationPermittedNow": "NONE",
+   "states": [
+    "ENGINEERING_SAFE_TO_PREPARE",
+    "MULTIPLE_VALID_PROFILES"
+   ]
+  },
+  {
+   "sourceFamily": "engineering (repo code and committed research packets)",
+   "id": "A8-06-identity-linking-tiankong",
+   "topic": "TXV-03 identity linking: formula rows versus the projection contract",
+   "question": "Does keeping the two kong stars separate and linking source-text 天空 by id change any formation identity, and does the link collide with an existing rule?",
+   "questionKind": "METHODOLOGY",
+   "selected": "No formation identity changes; formula rows already bind by catalog star id. Per V2 (ESC-A8-02) frame TXV-03 as 'use the record's recorded runtimeName': no alias merge and no star-id equivalence in the adapter. Any executable binding is SEPARATE_PR_REQUIRED.",
+   "alternatives": [
+    "Add the equivalence to the adapter (contradicts the contract line)",
+    "New reviewed binding table (requires a policy change)",
+    "No link; every source-text 天空 clause stays unbound"
+   ],
+   "evidence": [
+    "docs/engineering/KNOWLEDGE_PROJECTION_CONTRACT.md:291",
+    "backend/src/knowledge/projection/wave3Supporting.js:64 (tiankong_hour and tiankong_year are record ids, not runtime star ids)",
+    "a7-variants/DECISIONS.json TXV-03 and TXV-02",
+    "backend/test/conditionalFoundation.test.mjs:20-21 (thien_khong and dia_khong distinct)"
+   ],
+   "edition": "engineering (repo docs and code)",
+   "whyFitsVietnameseUsage": "Vietnamese users see Dia Khong; the source name 天空 appears only in research text. An id link keeps the display name stable.",
+   "strongestCounterargument": "A binding table may be exactly the \"reviewed code change\" the contract already allows; the contract line forbids creating the link inside the adapter, not forbidding a reviewed link elsewhere.",
+   "confidence": "HIGH that the two statements conflict as written; LOW on the intended reading of the contract line.",
+   "uncertainty": "Whether the contract author meant to forbid any future link or only an implicit one.",
+   "runtimeImpact": "None. A7 measured a name-bound mistake would change only the non-public row 63 (1848 of 103680).",
+   "chartOutputImpact": "None.",
+   "compatibilityStrategy": "Keep both ids; keep row 63 on thien_khong and non-public.",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "states": [
+    "AI_RECOMMENDED_FOR_VN_PROFILE"
+   ],
+   "escalation": "ESC-A8-02",
+   "statesScope": "Applies to the framing only. V2 ruled it is not a policy change; the executable link is SEPARATE_PR_REQUIRED.",
+   "rulingNote": "ESC-A8-02 ruled by V2 (escalations/ESCALATION_RULINGS.json (E1; rulings by Opus reviewers V1-V3 as relayed by the Lead))."
+  },
+  {
+   "sourceFamily": "engineering (repo code and committed research packets)",
+   "id": "A8-07-formation-identities",
+   "topic": "The 63 formation identities after A1-A7",
+   "question": "Does any decision change a formation id, name, state or profile?",
+   "questionKind": "METHODOLOGY",
+   "selected": "No identity change. 63 rows: ACTIVE 29, VARIANT 24, DISABLED 8, INTERNAL_ONLY 2; 68 variant entries, 67 runnable. The eight DISABLED rows (20, 25, 31, 42, 44, 52, 53, 56) and nine rows without a default profile (20, 22, 25, 31, 42, 44, 52, 53, 56) are not evaluated by default. combo_63 stays UNRESOLVED_IDENTITY and non-public; combo_41 keeps notASynonymOf; combo_30 stays sprint9c-span. Row 15 is the only row where a sibling finding (ESC-A6-01) concerns the served grade.",
+   "alternatives": [
+    "Rename or merge rows to match source names (rejected: product and runtime labelling are separate questions)"
+   ],
+   "evidence": [
+    "backend/src/data/formulaV1.mjs (FORMULAS, formulaInventory)",
+    "RUNTIME_IMPACT_MATRIX.json formulaRows (63 entries with categories)"
+   ],
+   "edition": "formulaV1.mjs sha256 615fe1b579a113eac74b084eccb8e78088fd3acd2a818c59ebf6965b23d8af90",
+   "whyFitsVietnameseUsage": "Stable ids let Vietnamese product text and tests keep referring to the same formation.",
+   "strongestCounterargument": "Several rows are MODERN_VARIANT or UNRESOLVED_IDENTITY, so an id is stable but its historical identity is not.",
+   "confidence": "HIGH. Basis: inventory counted directly from FORMULAS and formulaInventory(); counts.mjs re-derives it.",
+   "uncertainty": "None for the inventory.",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None.",
+   "compatibilityStrategy": "Keep; pin the inventory (SIC-03).",
+   "implementationPermittedNow": "NONE",
+   "states": [
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ]
+  },
+  {
+   "sourceFamily": "engineering (repo code and committed research packets)",
+   "id": "A8-08-rulesv2-legacy-shadow",
+   "topic": "rulesV2 and the legacy matcher",
+   "question": "Does any decision reach rulesV2 or the legacy path?",
+   "questionKind": "METHODOLOGY",
+   "selected": "No. All 63 catalog names resolve through formulaByName, so matchCombinations takes the formula branch first for every row (DISABLED rows return no match, not a fallback). rulesV2.json (58 rules) and the legacy require_ham path run only when a caller passes useV2:false to matchCombinations/matchLegacyCombinations, which the combination route does not do (routes/combinationRoutes.js POST /match). Decisions about brightness or Tu Hoa therefore cannot reach those code paths.",
+   "alternatives": [],
+   "evidence": [
+    "backend/src/engine/combinationMatch.js matchCombinations (formula branch is taken first and continues)",
+    "backend/src/routes/combinationRoutes.js (POST /match handler)",
+    "A8 static check: all 63 FORMULAS names are in combinations.json"
+   ],
+   "edition": "combinationMatch.js sha256 d524b699254af55ed72bc68c8b7f827bc4d4f8d8ea8a27252fc86f285208b758; rulesV2.json sha256 d0fba077e3c00e1f7e114184a3de022985b0e460c31deab1ae351690905a4858",
+   "whyFitsVietnameseUsage": "n/a (engineering).",
+   "strongestCounterargument": "Tests call the legacy path directly; a future route could expose it.",
+   "confidence": "HIGH. Basis: counts.mjs checks all 63 catalog names resolve to a formula and all 58 rulesV2 rules name catalog rows; route code has no useV2.",
+   "uncertainty": "Callers outside backend/src/routes were not enumerated beyond tests and scripts.",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None.",
+   "compatibilityStrategy": "Leave shadowed.",
+   "implementationPermittedNow": "NONE",
+   "states": [
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ]
+  },
+  {
+   "sourceFamily": "engineering (repo code and committed research packets)",
+   "id": "A8-09-school-key-wiring",
+   "topic": "Which schoolProfile keys are wired (A1-R02 re-measured against formula output)",
+   "question": "Which of the 9 DEFAULT_SCHOOL keys change any chart or any formula result?",
+   "questionKind": "METHODOLOGY",
+   "selected": "Only vanTinhNham (boxes change on 8640 of 86400 charts) and chuMenhBy (chuMenh label on 73200) affect any chart; id only sets schoolId. None of the 11 keys changes any formula output. The other seven (chuThanNgo, ducBy, phaToaiBy, duongPhuBy, leapMonth, tyHour, thienThuongSwap) are inert labels. Pin this by test so a future wiring is a deliberate, visible change.",
+   "alternatives": [
+    "Wire the keys (new engine work)",
+    "Documentation-only correction (A1 ESC-A1-04)"
+   ],
+   "evidence": [
+    "backend/src/engine/schoolProfile.js:6-27",
+    "backend/src/engine/tuviRules.mjs:219-221,268,273",
+    "A8 measurement scratchpad a8/school.mjs (86400 charts: 5-day grid x leap false/true)"
+   ],
+   "edition": "schoolProfile.js sha256 a828a2a63abd5ffb9b17fb84b07e5a339510205a4be41eab44fa763f76be6890; tuviRules.mjs sha256 99db0ae45384beb905aa6ecae6c4d1f653ad13d1c31edecbe6227a027e7d1ec1",
+   "whyFitsVietnameseUsage": "Prevents implying that Vietnamese schools can be toggled when most toggles do nothing.",
+   "strongestCounterargument": "The alternate values chosen for the seven keys are arbitrary strings; a key could be read by a future code branch keyed on a specific value.",
+   "confidence": "HIGH. Basis: 86,400 charts re-measured per key, matching A1's 172,800-input result.",
+   "uncertainty": "Values other than the one tested per key.",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None.",
+   "compatibilityStrategy": "Characterization test only (SIC-02).",
+   "implementationPermittedNow": "INTERNAL_OPT_IN_ONLY",
+   "states": [
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ]
+  },
+  {
+   "sourceFamily": "engineering (repo code and committed research packets)",
+   "id": "A8-10-evidence-profile-gates",
+   "topic": "Evidence and profile gates versus editorial profiles",
+   "question": "Can an editorial convention (for example P-VN-EDITORIAL) be used as a conditional profile or release input?",
+   "questionKind": "METHODOLOGY",
+   "selected": "No. A condition profile must be a registered {sourceId, editionId, schoolId} that the loaded evidence records reference (evidence.js assessEvidence); an editorial synthesis has none, so selecting it yields PROFILE_MISMATCH or PROFILE_AMBIGUOUS. Every result still carries CONDITION_EVIDENCE_BINDING_MISSING for non-staging uses, and release.allowed stays false. A structural MATCH is diagnostic only and never interpretive approval. c7 and c9 stay NOT_MET; RECORD_GRANTS and publicRelease are untouched.",
+   "alternatives": [
+    "Register an editorial pseudo-source (rejected: would blur provenance)"
+   ],
+   "evidence": [
+    "backend/src/knowledge/conditional/evidence.js assessEvidence",
+    "backend/src/knowledge/conditional/evaluate.js evaluateInternalCondition",
+    "docs/engineering/SPRINT_3B_CONDITIONAL_FOUNDATION.md profile and release sections"
+   ],
+   "edition": "evidence.js sha256 27935fe4cfc2204673d48d8c189eaf9faf01f48ea314d4f24eed70511abb08e1",
+   "whyFitsVietnameseUsage": "Keeps \"Vietnamese editorial convention\" visibly different from \"a source says so\".",
+   "strongestCounterargument": "None found.",
+   "confidence": "HIGH. Basis: read directly from evidence.js assessEvidence and evaluate.js; existing tests cover mismatch and withheld release.",
+   "uncertainty": "None.",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None.",
+   "compatibilityStrategy": "No change. Existing tests cover mismatch, ambiguity and withheld release.",
+   "implementationPermittedNow": "NONE",
+   "states": [
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ]
+  },
+  {
+   "sourceFamily": "engineering (repo code and committed research packets)",
+   "id": "A8-11-interpretation-conflicts",
+   "topic": "Interpretation conflicts: does the engine pick a winner?",
+   "question": "Do editorial selections propagate into the engine as a resolved conflict?",
+   "questionKind": "METHODOLOGY",
+   "selected": "No. contradictionResolution returns status unresolved with winner null whenever contradictory pairs exist (engine/contradiction.js), and SOURCE_CONFLICT fails release closed. A1/A3/A4/A7 UNRESOLVED_CONFLICT items (Chu Menh, 閑宮 referent, R10 scope SA-02, TXV-09/13/15) stay unresolved in the engine; VN editorial picks are labels in research, not engine state.",
+   "alternatives": [],
+   "evidence": [
+    "backend/src/engine/contradiction.js",
+    "backend/src/knowledge/conditional/evidence.js assessEvidence (SOURCE_CONFLICT)"
+   ],
+   "edition": "engineering (repo code)",
+   "whyFitsVietnameseUsage": "Avoids presenting a contested reading as the settled Vietnamese one.",
+   "strongestCounterargument": "None.",
+   "confidence": "HIGH. Basis: contradiction.js returns status unresolved with winner null; read directly, no execution needed.",
+   "uncertainty": "None.",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None.",
+   "compatibilityStrategy": "No change.",
+   "implementationPermittedNow": "NONE",
+   "states": [
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ]
+  },
+  {
+   "sourceFamily": "engineering (repo code and committed research packets)",
+   "id": "A8-12-marker-id-hazard",
+   "topic": "Marker ids (tuan, triet) accepted by the 3B contract but not backed by chart facts",
+   "question": "Does star_present / star_absent on tuan or triet evaluate correctly?",
+   "questionKind": "METHODOLOGY",
+   "selected": "No. validateInternalCondition accepts tuan and triet as star ids (they are catalog entries with category marker), but the chart-fact star index is built from the star lists and ignores the isTuan/isTriet flags. On real charts whose Menh carries the marker: star_present returns NO_MATCH and star_absent returns MATCH, both wrong (probe: Menh isTriet true and isTuan true cases). Hoa stars behave correctly (star_present MATCH). This is an internal defect with no production consumer; it is not a classical question.",
+   "alternatives": [
+    "Reject marker ids as INVALID_CONDITION or UNSUPPORTED (behaviour change of an unconsumed internal API)",
+    "Add a marker operand (new operand, needs approval)",
+    "Leave and pin a warning test"
+   ],
+   "evidence": [
+    "backend/src/knowledge/conditional/contract.js validateInternalCondition (star ids are checked with getStarById only)",
+    "backend/src/knowledge/conditional/chartFacts.js:36 (index built from lists)",
+    "A8 probe scratchpad a8/probe3f.mjs"
+   ],
+   "edition": "chartFacts.js sha256 176577319bf7021f63e396904ddbb7deab88bb1091f22f1ad4b6ee8d02770240",
+   "whyFitsVietnameseUsage": "Tuan/Triet are central to Vietnamese reading; a silent false negative would be a worse failure than an explicit unsupported.",
+   "strongestCounterargument": "Nothing calls the evaluator in production, so the defect is latent.",
+   "confidence": "HIGH. Reproduced on real charts.",
+   "uncertainty": "Whether the 3B authors intended marker ids to be rejected; the doc says only that unknown ids are invalid.",
+   "runtimeImpact": "None (no consumer).",
+   "chartOutputImpact": "None.",
+   "compatibilityStrategy": "Report to the Lead; fix in a separate internal PR with a test.",
+   "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+   "states": [
+    "ENGINEERING_SAFE_TO_PREPARE"
+   ],
+   "escalation": "ESC-A8-03",
+   "rulingNote": "ESC-A8-03 ruled by V3: real defect; separate small PR rejecting marker-category ids in contract.js; not in this PR (escalations/ESCALATION_RULINGS.json (E1; rulings by Opus reviewers V1-V3 as relayed by the Lead))."
+  },
+  {
+   "sourceFamily": "engineering (repo code and committed research packets)",
+   "id": "A8-13-served-selector-and-grade-field",
+   "topic": "Observation: client-selectable formula profile and public gradeStatus",
+   "question": "What profile switch and grade field are actually reachable by a client?",
+   "questionKind": "METHODOLOGY",
+   "selected": "POST /match reads sourceProfile from the request body and passes it as the formula profile (routes/combinationRoutes.js POST /match), so any formula variant name is client-selectable among public-eligible rows; it is not a Tu Hoa or school selector. gradeStatus (met, not_met, not_certified, not_applicable) is a field of the public DTO (combinationPublic.js:50). Only rows 15 and 37 carry a computed grade (met/not_met) in the served path; the others are not_certified or not_applicable. These are observations for the Lead; routes and http are not changed by this packet.",
+   "alternatives": [],
+   "evidence": [
+    "backend/src/routes/combinationRoutes.js (POST /match handler)",
+    "backend/src/engine/combinationPublic.js:50",
+    "A8 baseline occurrence: gradeStatus met/not_met only on thach_trung_an_ngoc and van_tinh_cung_menh"
+   ],
+   "edition": "combinationRoutes.js sha256 797fdf1bd2c7bb51f8ba8001b47b0fc356d823c4ac157e5a9c96fc21f6d260a9",
+   "whyFitsVietnameseUsage": "n/a (engineering).",
+   "strongestCounterargument": "Not an issue if the UI never renders gradeStatus; the frontend was not inspected.",
+   "confidence": "MEDIUM. Code read; no request executed.",
+   "uncertainty": "Whether any client renders gradeStatus.",
+   "runtimeImpact": "None.",
+   "chartOutputImpact": "None.",
+   "compatibilityStrategy": "No change. Routes and API tests belong to Codex scope.",
+   "implementationPermittedNow": "NONE",
+   "states": [
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "statesScope": "INSUFFICIENT_EVIDENCE applies only to whether any client renders gradeStatus; the code facts recorded in selected are read directly from the repository."
+  }
+ ],
+ "dispositions": []
+}

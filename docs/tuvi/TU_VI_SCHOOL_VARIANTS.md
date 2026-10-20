@@ -30,6 +30,18 @@ Không được trộn hai cột “mặc định” và “dị bản” trong 
 | Khôi Việt can Canh | Sửu / Mùi (bảng JSON hiện tại) | Ngọ / Dần | Chưa sửa vì chưa đủ nguồn thống nhất. |
 | Lưu Hà can Đinh, Canh, Tân | Bảng `lHMap` hiện tại | Bảng Kabala khác vài can | P1. |
 
+**Khóa nào thật sự đổi lá số.**
+- `calculateTuVi` chỉ đọc hai khóa của `schoolProfile`: `chuMenhBy` và `vanTinhNham`.
+- Các khóa còn lại của `DEFAULT_SCHOOL` chỉ **mô tả** quy tắc đã cài cứng trong engine: `chuThanNgo`, `ducBy`, `phaToaiBy`, `duongPhuBy`, `leapMonth`, `tyHour`, `thienThuongSwap`. Ví dụ: tháng nhuận nằm ở `tuviRules.mjs` (`resolveAnSaoMonth`), giờ Tý ở `hourBranch.js`. Truyền giá trị khác cho các khóa này **không** đổi lá số.
+- `backend/test/vnEditorialRecommendation.test.mjs` khóa chặt điều này.
+- Muốn biến một khóa thành tùy chọn thật thì cần một PR engine riêng.
+
+Với Khôi Việt can Canh và Lưu Hà, Tân Biên (T1 §8.10, §8.31) cũng khác engine.
+- Khôi Việt can Canh: giá trị engine (Sửu/Mùi) trùng Toàn Thư (bản Thanh, cùng bản Minh do AI đọc). Tân Biên là ngoại lệ.
+- Chủ Mệnh: Toàn Thư tính theo cung Mệnh (`menhChi`), còn engine mặc định tính theo chi năm. Cả hai thuyết đều được ghi nhận.
+
+Chi tiết trong `docs/knowledge/research/vietnamese-editorial-adjudication-v1/escalations/`.
+
 ## Ngoài phạm vi P0
 
 - Tứ Hóa phái / Phi Tinh / Khâm Thiên Môn: thiên bàn, địa bàn, nhân bàn, phi hóa.

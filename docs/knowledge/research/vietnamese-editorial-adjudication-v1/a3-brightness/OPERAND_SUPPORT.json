@@ -1,0 +1,1136 @@
+{
+  "packet": "vietnamese-editorial-adjudication-v1",
+  "worker": "A3",
+  "file": "OPERAND_SUPPORT.json",
+  "vocabulary": {
+    "SUPPORTED_VN_GRADE": "Evaluable on the runtime VN grade table under same-profile binding (T1 = RT).",
+    "SOURCE_SPECIFIC": "Defined by a named witness inside its own profile; may be carried only as source-labelled metadata; never written into starStatus.json or crosswalked.",
+    "UNSUPPORTED": "No cited locator defines the operand for the clause's own profile. Clauses keyed to it stay blocked (no match, no adverse text). Unsupported does not mean false.",
+    "NOT_BRIGHTNESS_KEYED": "Listed for completeness: the clause is keyed on branch, stem, co-star or birth time only and needs no brightness operand."
+  },
+  "classificationRule": "A clause is brightness-keyed when its condition names a grade term (陷, 陷地, 陷宮, 廟, 入廟, 旺, 旺地, 閑, hãm) or depends on a grade set (CIS-A-06 c0, CIS-A-07 c2, CIS-A-01 c4). T1-profile keyed clauses -> SUPPORTED_VN_GRADE. 全書 keyed clauses -> SOURCE_SPECIFIC when the bound witness defines that grade for that star at one or more branches, otherwise UNSUPPORTED; any 閑 or 閑-conflict operand -> UNSUPPORTED.",
+  "operands": [
+    {
+      "id": "OP-01",
+      "operand": "Runtime VN grade code M/V/Đ/B/H read from starStatus.json (Tân Biên / T1 profile; equals T1 §3 per inherited BRIGHTNESS_PROVENANCE §1)",
+      "support": "SUPPORTED_VN_GRADE",
+      "profile": "T1 (= RT)",
+      "reason": "Same-profile binding: every served brightness clause is sourced to Tân Biên and is evaluated on the T1-equal table. The display scale (starCatalog.js:38-44, TuViChart.jsx:101) is this scale.",
+      "evidence": [
+        "backend/src/data/starStatus.json",
+        "backend/src/engine/starNames.js:37",
+        "backend/src/engine/starCatalog.js:38-44",
+        "frontend/src/components/TuViChart.jsx:101"
+      ],
+      "affectedRules": [
+        "combo_33 am_loc (formulaV1.mjs:755-756, brightHost)",
+        "combo_34 tu_phu_trieu_vien (formulaV1.mjs:773-776)",
+        "combo_54 phu_tuong_trieu_vien (formulaV1.mjs:1139-1142)",
+        "combo_59 quan_than_khanh_hoi (formulaV1.mjs:1219)",
+        "rulesV2.json nhat_nguyet_tang_huy :198-199, nhat_nguyet_tinh_minh :255-256, hoa_tham :310, linh_tham :320 (shadowed by formulaV1; not consulted in the served path)",
+        "combinations.json:1116 require_ham (catalog entry nhat_nguyet_tang_huy) (legacy path only; formula row takes precedence)",
+        "legacy-stars.v1.json TV-23, TV-24, TD-15, TD-17 (NOT_SERVED_BY_API; label sub-question of Part C)",
+        "T1-profile CIS clauses listed in clauses[] with support SUPPORTED_VN_GRADE"
+      ]
+    },
+    {
+      "id": "OP-02",
+      "operand": "全書 witness grade term (廟/旺/得地/利益/平和/不得地/落陷, or W2 branch-line 入廟/陷) read from the bound witness table, for a star whose bound table defines that grade at one or more branches",
+      "support": "SOURCE_SPECIFIC",
+      "profile": "QUANSHU_QING_W2 | QUANSHU_QING_WQC | QUANSHU_QING_WS3 | QUANSHU_MING_W1_AI (each separately)",
+      "reason": "The operand is defined by the witness itself, so it is textually evaluable inside that profile. It is not the VN grade: the WQC table differs from RT at 16 hard-polarity cells and 32 RT H cells are not 落陷 in WQC. It may be carried only as source-labelled metadata; it is never written into starStatus.json and never crosswalked.",
+      "evidence": [
+        "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:112-160",
+        "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt grade lines",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt, w1_tongyuan_E.txt (AI)"
+      ],
+      "affectedRules": [
+        "全書 CIS clauses listed in clauses[] with support SOURCE_SPECIFIC"
+      ]
+    },
+    {
+      "id": "OP-03",
+      "operand": "閑 list membership (W2:56-60; Ming K:30 heading, K:103-105 tail): 15 star x branch cells for 8 stars, as a label",
+      "support": "SOURCE_SPECIFIC",
+      "profile": "QUANSHU_QING_W2 (list layer); Ming list head untranscribed",
+      "reason": "The 15 cells are reproducible from W2:57-60 (re-parsed). The list gives no polarity and no rank among the grades, so it may be carried only as a source-labelled label. It never yields a VN grade and never satisfies a 陷 or Hãm operand.",
+      "evidence": [
+        "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:56-60",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:30, :103-105 (AI)"
+      ],
+      "affectedRules": [
+        "none served; candidate referent named in CIS-A-01, CIS-A-03, CIS-A-15, CIS-A-22"
+      ]
+    },
+    {
+      "id": "OP-04",
+      "operand": "Verse condition 閑宮 / 落閑宮 / 入閑宮 / 在閑宮 in a 全書 clause (9 W2 verse lines; IZ3:158; WS1:590), including stars that are not on the list (天同, 廉貞, 擎羊, 火鈴, 忌星)",
+      "support": "UNSUPPORTED",
+      "profile": "QUANSHU_*",
+      "reason": "Part A is unresolved: the list layer separates 閑 from 陷, while the verse/commentary layer pairs them (W2:229, :552; G:103-104 AI; I:175 AI vs W2:455). No witness defines a cell set for unlisted stars.",
+      "evidence": [
+        "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:156, :211, :228, :229, :342, :359, :459, :491, :552",
+        "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:158"
+      ],
+      "affectedRules": [
+        "CIS-A-03 c0",
+        "TV-24 (under a 全書 reading)",
+        "any future clause keyed on 閑宮"
+      ]
+    },
+    {
+      "id": "OP-05",
+      "operand": "陷地 for 七殺 (Part B group G1: W2:349, :358, :803)",
+      "support": "UNSUPPORTED",
+      "profile": "QUANSHU_*",
+      "reason": "No 七殺 陷 cell exists in the Qing grade rows (W2:350-355, 0 occurrences; WS3:511 無陷) or, on an interpretation, the Ming 卷五 row (E:97, AI: prints （無）（陷） as two separate brackets; reading them as 無陷 is an interpretation). W2:349 and W2:803 use 入廟 and 陷地 as a paired contrast inside the same paragraph, which reads as a generic sense (B-c) and yields no branch set.",
+      "evidence": [
+        "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:349, :350-355, :358, :803",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:97 (AI)"
+      ],
+      "affectedRules": [
+        "CIS-A-01 c0, c1, c4",
+        "CIS-A-22 c1"
+      ]
+    },
+    {
+      "id": "OP-06",
+      "operand": "陷地 / 陷宮 for 武曲 (Part B group G2: W2:183, W2:742 continuing W2:741)",
+      "support": "UNSUPPORTED",
+      "profile": "QUANSHU_*",
+      "reason": "No 武曲 陷 cell in W2:184-189 (0 occurrences) or in the Ming 卷五 row (D:182, AI, 無失陷). The list gives 申 (W2:60); the Ming commentary gives 巳亥 for 武曲 閑宮 (G:104, AI); T1/RT hãm is 巳亥. The three candidate sets disagree.",
+      "evidence": [
+        "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:183, :184-189, :741-742, :60",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:182 (AI)",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt:103-104 (AI)"
+      ],
+      "affectedRules": [
+        "CIS-A-03 c0",
+        "CIS-A-15 c3"
+      ]
+    },
+    {
+      "id": "OP-07",
+      "operand": "路上埋屍 note: 陷地 + 化忌 as an aggravator of 廉貞 + 七殺 同位 (Part B group G3: WS3:515; W1 E:100 AI)",
+      "support": "UNSUPPORTED",
+      "profile": "QUANSHU_*",
+      "reason": "The note names no branch. 廉貞 and 七殺 share a palace only at 丑 and 未, where no witness grades either star 陷 (T06 re-checked on RT: both Đ at 丑 and 未; WQC: 廉貞 利益, 七殺 庙). The aggravator is unreachable on every table, RT included.",
+      "evidence": [
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:100 (AI)",
+        "WS3:515 (locator only)",
+        "backend/src/data/starStatus.json (Liêm Trinh / Thất Sát positions 2 and 8)"
+      ],
+      "affectedRules": [
+        "CIS-A-08 (G3 link via SA-05)",
+        "PS-A-17 (combo_20 hung_tu_trieu_vien, DISABLED, formulaV1.mjs:480-490)",
+        "PS-A-45 (combo_50 lo_bang_mai_thi, INTERNAL_ONLY, formulaV1.mjs:1072-1089)"
+      ]
+    },
+    {
+      "id": "OP-08",
+      "operand": "紫微 陷 (presupposed by QA:ziwei:3 = WS1 L222; TV-24 \"Hãm Địa\" for Tử Vi)",
+      "support": "UNSUPPORTED",
+      "profile": "QUANSHU_* ; RT",
+      "reason": "No 全書 table grades 紫微 陷 (WQC: none; Ming D:17 AI prints 無陷). RT has 0 H cells for Tử Vi, so TV-24 is vacuous on the VN table too. Only an A3 ruling would create 3 紫微 cells (子, 辰, 亥) from the list.",
+      "evidence": [
+        "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:112-160",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:17 (AI)",
+        "backend/src/data/starStatus.json (Tử Vi row)",
+        "backend/src/data/meanings/legacy-stars.v1.json:42-43"
+      ],
+      "affectedRules": [
+        "TV-24 (legacy-stars.v1.json:42-43)",
+        "TV-23 (linked pair, :38-39)"
+      ]
+    },
+    {
+      "id": "OP-09",
+      "operand": "全書 陷 clause for a star whose bound table has no 陷 cell other than 七殺/武曲/紫微 (巨門 in W2 and in the Ming 卷五 row)",
+      "support": "UNSUPPORTED",
+      "profile": "QUANSHU_QING_W2 ; QUANSHU_MING_W1_AI",
+      "reason": "W2 grades no 巨門 branch 陷 (lowest 不得地) and the Ming row E:72 (AI) has no 陷; the WS3 and WQC tables do (辰戌). Scope belongs to SA-16; A3 only records that the operand has no referent in those two witnesses.",
+      "evidence": [
+        "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:294-299",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:72 (AI)"
+      ],
+      "affectedRules": [
+        "CIS-A-05 c5, c6"
+      ]
+    },
+    {
+      "id": "OP-10",
+      "operand": "Conflict cells that are both on the 閑 list and strong in the W2 grade rows (貪狼 辰, 七殺 辰, 紫微 亥; KC-01/KC-02)",
+      "support": "UNSUPPORTED",
+      "profile": "QUANSHU_QING_W2",
+      "reason": "The cell is simultaneously 閑 (list), 入廟/旺 (W2 rows :277, :352, :132) and, for 七殺 辰, a candidate 陷地 referent (W2:349). The CC answer of Part A is open.",
+      "evidence": [
+        "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt:57-58, :132, :277, :349, :352"
+      ],
+      "affectedRules": [
+        "CIS-A-01 c4"
+      ]
+    },
+    {
+      "id": "OP-11",
+      "operand": "T1 hãm cells used to evaluate a 全書 clause (Part B option B-d; cross-profile)",
+      "support": "UNSUPPORTED",
+      "profile": "cross-profile",
+      "reason": "Never a 全書 reading. Under the recommended C-STRICT binding it is closed; T1 clauses that carry their own T1 text stay under OP-01.",
+      "evidence": [
+        "T1 L3492, L3494-3496, L2259, L2311 vs L2312/L2318 (locators only)"
+      ],
+      "affectedRules": [
+        "CIS-A-01 c0, CIS-A-03 c0, CIS-A-15 c3, CIS-A-22 c1 (if re-bound to T1)"
+      ]
+    },
+    {
+      "id": "OP-12",
+      "operand": "T1's own nhàn cung clauses resolved to T1 hãm cells (T1 glosses nhàn cung as hãm địa at each of its 3 occurrences: L2309-2310, L2474-2475, L3076-3078)",
+      "support": "SUPPORTED_VN_GRADE",
+      "profile": "T1 (= RT)",
+      "reason": "Inside T1 the equivalence is stated by the witness, and T1 hãm cells are the RT H cells. Valid only for clauses sourced and labelled to T1; never transferred to a 全書 clause.",
+      "evidence": [
+        "T1 L2309-2310, L2474-2475, L3076-3078 (locators only; text-layer sha256 recorded in README)"
+      ],
+      "affectedRules": [
+        "none served today; CIS-A-03 c1 is the nearest T1 clause (T1 L2259, L2312)"
+      ]
+    }
+  ],
+  "clauses": [
+    {
+      "spec": "CIS-A-01",
+      "clause": 0,
+      "profile": "QUANSHU_QING_W2",
+      "polarity": "held",
+      "src": "W2:358, 58, 349; WS3:511",
+      "support": "UNSUPPORTED",
+      "operand": "OP-05",
+      "note": "全書 陷 branch for 七殺; no grade-row referent"
+    },
+    {
+      "spec": "CIS-A-01",
+      "clause": 1,
+      "profile": "QUANSHU_MING_W1_AI",
+      "polarity": "held",
+      "src": "W1 E:97",
+      "support": "UNSUPPORTED",
+      "operand": "OP-05",
+      "note": "Ming 卷五 row E:97 (AI) prints （無）（陷） as two separate brackets; reading them as 無陷 is an interpretation"
+    },
+    {
+      "spec": "CIS-A-01",
+      "clause": 2,
+      "profile": "T1",
+      "polarity": "-",
+      "src": "T1 L3492",
+      "support": "SUPPORTED_VN_GRADE",
+      "operand": "OP-01",
+      "note": "T1 hãm 卯酉辰戌 = RT H set; T1 stem exception L3494-3496 must be modelled or the result withheld"
+    },
+    {
+      "spec": "CIS-A-01",
+      "clause": 3,
+      "profile": "ALL",
+      "polarity": "+",
+      "src": "W2:357; W1 E:98 (AI); T1 L3530",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "branch-only (寅申子午)"
+    },
+    {
+      "spec": "CIS-A-01",
+      "clause": 4,
+      "profile": "QUANSHU_QING_W2",
+      "polarity": "held",
+      "src": "W2:352, 58, 349",
+      "support": "UNSUPPORTED",
+      "operand": "OP-10",
+      "note": "辰 is list 閑, W2 入廟 and candidate 陷地 at once (KC-02)"
+    },
+    {
+      "spec": "CIS-A-02",
+      "clause": 0,
+      "profile": "QUANSHU_QING",
+      "polarity": "-",
+      "src": "W2:370, 378; WS3:528",
+      "support": "SOURCE_SPECIFIC",
+      "operand": "OP-02",
+      "note": "W2/WQC 陷 卯酉 for 破軍 (WQC 落陷 卯酉)"
+    },
+    {
+      "spec": "CIS-A-02",
+      "clause": 1,
+      "profile": "QUANSHU_QING",
+      "polarity": "+",
+      "src": "W2:373",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "branch-only 寅申; note WQC 得地 vs RT H at both cells"
+    },
+    {
+      "spec": "CIS-A-02",
+      "clause": 2,
+      "profile": "QUANSHU_MING_W1_AI",
+      "polarity": "held",
+      "src": "W1 E:116",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "branch-only, held (Ming AI)"
+    },
+    {
+      "spec": "CIS-A-02",
+      "clause": 3,
+      "profile": "T1",
+      "polarity": "-",
+      "src": "T1 L3633",
+      "support": "SUPPORTED_VN_GRADE",
+      "operand": "OP-01",
+      "note": "T1 卯酉寅申巳亥 = RT H set exactly"
+    },
+    {
+      "spec": "CIS-A-02",
+      "clause": 4,
+      "profile": "ALL",
+      "polarity": "+",
+      "src": "W2:367; W1 E:119 (AI); WS3:530",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "branch-only 子午"
+    },
+    {
+      "spec": "CIS-A-03",
+      "clause": 0,
+      "profile": "QUANSHU_QING_W2",
+      "polarity": "held",
+      "src": "W2:183, 60; WS1:590",
+      "support": "UNSUPPORTED",
+      "operand": "OP-06",
+      "note": "陷/閑 branch for 武曲; no 全書 referent (also OP-04)"
+    },
+    {
+      "spec": "CIS-A-03",
+      "clause": 1,
+      "profile": "T1",
+      "polarity": "-",
+      "src": "T1 L2259, L2312",
+      "support": "SUPPORTED_VN_GRADE",
+      "operand": "OP-01",
+      "note": "T1 巳亥 = RT H; T1 verse/gloss gap L2311 vs L2312/L2318"
+    },
+    {
+      "spec": "CIS-A-03",
+      "clause": 2,
+      "profile": "QUANSHU_QING",
+      "polarity": "-",
+      "src": "W2:183",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "co-star 沖破"
+    },
+    {
+      "spec": "CIS-A-04",
+      "clause": 0,
+      "profile": "QUANSHU_QING_WS3",
+      "polarity": "-",
+      "src": "WS3:458 note; W2:273",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "branch + birth-year triad"
+    },
+    {
+      "spec": "CIS-A-04",
+      "clause": 1,
+      "profile": "QUANSHU_MING_W1_AI",
+      "polarity": "-",
+      "src": "W1 E:32",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "same as c0 (Ming AI)"
+    },
+    {
+      "spec": "CIS-A-04",
+      "clause": 2,
+      "profile": "QUANSHU_QING",
+      "polarity": "-",
+      "src": "WS1:50; W1 G:223 (AI)",
+      "support": "SOURCE_SPECIFIC",
+      "operand": "OP-02",
+      "note": "會 旺宮 with no branch; which 全書 table binds is open (C-STRICT residual)"
+    },
+    {
+      "spec": "CIS-A-04",
+      "clause": 3,
+      "profile": "T1",
+      "polarity": "-",
+      "src": "T1 L2954",
+      "support": "SUPPORTED_VN_GRADE",
+      "operand": "OP-01",
+      "note": "T1 grades 子午卯酉 hãm = RT H subset"
+    },
+    {
+      "spec": "CIS-A-04",
+      "clause": 4,
+      "profile": "ALL",
+      "polarity": "+",
+      "src": "W2:280; WS3:455; W1 E:29 (AI)",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "四墓 branch + 火鈴"
+    },
+    {
+      "spec": "CIS-A-05",
+      "clause": 0,
+      "profile": "ALL",
+      "polarity": "+",
+      "src": "W2:292; W1 E:77 (AI); WS3:495; T1 L3277",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "branch + 科權祿"
+    },
+    {
+      "spec": "CIS-A-05",
+      "clause": 1,
+      "profile": "QUANSHU_QING_W2",
+      "polarity": "+",
+      "src": "W2:298",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "branch + stem"
+    },
+    {
+      "spec": "CIS-A-05",
+      "clause": 2,
+      "profile": "QUANSHU_QING_W2",
+      "polarity": "-",
+      "src": "W2:298",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "branch + stem"
+    },
+    {
+      "spec": "CIS-A-05",
+      "clause": 3,
+      "profile": "T1",
+      "polarity": "+",
+      "src": "T1 L3171, L3173",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "branch + stem; RT 辰戌 H consistent"
+    },
+    {
+      "spec": "CIS-A-05",
+      "clause": 4,
+      "profile": "QUANSHU_QING_WS3",
+      "polarity": "-",
+      "src": "WS3:506, 490",
+      "support": "SOURCE_SPECIFIC",
+      "operand": "OP-02",
+      "note": "WS3 陷 辰戌 (WQC 落陷 辰戌)"
+    },
+    {
+      "spec": "CIS-A-05",
+      "clause": 5,
+      "profile": "QUANSHU_QING_W2",
+      "polarity": "held",
+      "src": "W2:294-299",
+      "support": "UNSUPPORTED",
+      "operand": "OP-09",
+      "note": "W2 has no 巨門 陷 cell (SA-16)"
+    },
+    {
+      "spec": "CIS-A-05",
+      "clause": 6,
+      "profile": "QUANSHU_MING_W1_AI",
+      "polarity": "held",
+      "src": "W1 E:72, E:90",
+      "support": "UNSUPPORTED",
+      "operand": "OP-09",
+      "note": "Ming row has no 巨門 陷 (SA-16)"
+    },
+    {
+      "spec": "CIS-A-06",
+      "clause": 0,
+      "profile": "QUANSHU_QING",
+      "polarity": "-",
+      "src": "W2:164-170",
+      "support": "SOURCE_SPECIFIC",
+      "operand": "OP-02",
+      "note": "W2 branch lines 子亥戌丑 (WQC 落陷 子亥; RT H 子申酉戌亥, RT 丑 = Đ)"
+    },
+    {
+      "spec": "CIS-A-06",
+      "clause": 1,
+      "profile": "QUANSHU_QING",
+      "polarity": "held",
+      "src": "W2:164",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "night birth (HW31-A-07)"
+    },
+    {
+      "spec": "CIS-A-06",
+      "clause": 2,
+      "profile": "T1",
+      "polarity": "-",
+      "src": "T1 L2402",
+      "support": "SUPPORTED_VN_GRADE",
+      "operand": "OP-01",
+      "note": "T1 申酉戌亥子 = RT H set exactly"
+    },
+    {
+      "spec": "CIS-A-06",
+      "clause": 3,
+      "profile": "ALL",
+      "polarity": "-",
+      "src": "W1 D:114 (AI); WS3:379; T1 L2467",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "branch-only 未申"
+    },
+    {
+      "spec": "CIS-A-07",
+      "clause": 0,
+      "profile": "ALL",
+      "polarity": "+",
+      "src": "W1 D:125 (AI); T1 L2854",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "branch-only 亥"
+    },
+    {
+      "spec": "CIS-A-07",
+      "clause": 1,
+      "profile": "ALL",
+      "polarity": "+",
+      "src": "W1 D:121 (AI); WS3:386; T1 L2865",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "branch + stem"
+    },
+    {
+      "spec": "CIS-A-07",
+      "clause": 2,
+      "profile": "QUANSHU_QING",
+      "polarity": "held",
+      "src": "W2:255, 262; WS3:384",
+      "support": "SOURCE_SPECIFIC",
+      "operand": "OP-02",
+      "note": "太陰 寅 grade differs W2 vs WS3; WQC 旺 vs RT H (HW31-A-11)"
+    },
+    {
+      "spec": "CIS-A-07",
+      "clause": 3,
+      "profile": "QUANSHU_QING",
+      "polarity": "-",
+      "src": "W2:254, 256",
+      "support": "SOURCE_SPECIFIC",
+      "operand": "OP-02",
+      "note": "卯辰巳 陷 = WQC 落陷 set exactly; RT H 寅卯辰巳午"
+    },
+    {
+      "spec": "CIS-A-08",
+      "clause": 0,
+      "profile": "ALL",
+      "polarity": "+",
+      "src": "W1 E:53 (AI); WS3:476; T1 L2088",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "branch + no 殺"
+    },
+    {
+      "spec": "CIS-A-08",
+      "clause": 1,
+      "profile": "ALL",
+      "polarity": "-",
+      "src": "W1 E:54 (AI); T1 L2098",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "branch + 殺"
+    },
+    {
+      "spec": "CIS-A-08",
+      "clause": 2,
+      "profile": "QUANSHU_QING",
+      "polarity": "-",
+      "src": "W2:219",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "branch-only 巳亥 (graded 陷 in every witness)"
+    },
+    {
+      "spec": "CIS-A-09",
+      "clause": 0,
+      "profile": "QUANSHU_QING",
+      "polarity": "+",
+      "src": "WS3:360; WS1:597; W1 G:128 (AI)",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "branch + stem"
+    },
+    {
+      "spec": "CIS-A-09",
+      "clause": 1,
+      "profile": "QUANSHU_MING_W1_AI",
+      "polarity": "held",
+      "src": "W1 D:90; TU_HOA_VARIANT_MATRIX.md:52-55",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "held on Tứ Hóa wording"
+    },
+    {
+      "spec": "CIS-A-09",
+      "clause": 2,
+      "profile": "QUANSHU_QING",
+      "polarity": "+",
+      "src": "W2:201",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "branch + stem + co-stars"
+    },
+    {
+      "spec": "CIS-A-11",
+      "clause": 0,
+      "profile": "QUANSHU_QING",
+      "polarity": "+",
+      "src": "W2:740",
+      "support": "SOURCE_SPECIFIC",
+      "operand": "OP-02",
+      "note": "入廟 on the W2 table"
+    },
+    {
+      "spec": "CIS-A-11",
+      "clause": 1,
+      "profile": "QUANSHU_QING",
+      "polarity": "+",
+      "src": "WS1:47; WS3:378",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "co-star"
+    },
+    {
+      "spec": "CIS-A-11",
+      "clause": 2,
+      "profile": "QUANSHU_MING_W1_AI",
+      "polarity": "+",
+      "src": "W1 D:112, H:80, G:219",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "co-star (Ming AI)"
+    },
+    {
+      "spec": "CIS-A-11",
+      "clause": 3,
+      "profile": "T1",
+      "polarity": "held",
+      "src": "T1 L5973, L5976",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "held; T1 by branch / co-host"
+    },
+    {
+      "spec": "CIS-A-13",
+      "clause": 0,
+      "profile": "QUANSHU_QING",
+      "polarity": "+",
+      "src": "W2:753; WS3:511",
+      "support": "SOURCE_SPECIFIC",
+      "operand": "OP-02",
+      "note": "廟旺 incl. 辰戌 (W2/WS3); RT H at 辰戌 = hard polarity"
+    },
+    {
+      "spec": "CIS-A-13",
+      "clause": 1,
+      "profile": "T1",
+      "polarity": "+",
+      "src": "T1 L6106, L6109",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "T1 branch-only"
+    },
+    {
+      "spec": "CIS-A-13",
+      "clause": 2,
+      "profile": "T1",
+      "polarity": "-",
+      "src": "T1 L6114",
+      "support": "SUPPORTED_VN_GRADE",
+      "operand": "OP-01",
+      "note": "T1 辰戌 hãm = RT H"
+    },
+    {
+      "spec": "CIS-A-14",
+      "clause": 0,
+      "profile": "QUANSHU_QING",
+      "polarity": "+",
+      "src": "W2:747",
+      "support": "SOURCE_SPECIFIC",
+      "operand": "OP-02",
+      "note": "入廟"
+    },
+    {
+      "spec": "CIS-A-14",
+      "clause": 1,
+      "profile": "QUANSHU_QING",
+      "polarity": "+",
+      "src": "W2:747",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "co-star"
+    },
+    {
+      "spec": "CIS-A-14",
+      "clause": 2,
+      "profile": "T1",
+      "polarity": "-",
+      "src": "T1 L6048",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "co-star"
+    },
+    {
+      "spec": "CIS-A-14",
+      "clause": 3,
+      "profile": "QUANSHU_QING",
+      "polarity": "-",
+      "src": "W2:747",
+      "support": "SOURCE_SPECIFIC",
+      "operand": "OP-02",
+      "note": "巳亥 陷 (WQC 落陷 巳亥; RT H too)"
+    },
+    {
+      "spec": "CIS-A-14",
+      "clause": 4,
+      "profile": "T1",
+      "polarity": "-",
+      "src": "T1 L6046",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "T1 branch-only"
+    },
+    {
+      "spec": "CIS-A-15",
+      "clause": 0,
+      "profile": "QUANSHU_QING",
+      "polarity": "+",
+      "src": "W2:741",
+      "support": "SOURCE_SPECIFIC",
+      "operand": "OP-02",
+      "note": "入廟"
+    },
+    {
+      "spec": "CIS-A-15",
+      "clause": 1,
+      "profile": "QUANSHU_QING",
+      "polarity": "-",
+      "src": "W2:741",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "co-star"
+    },
+    {
+      "spec": "CIS-A-15",
+      "clause": 2,
+      "profile": "T1",
+      "polarity": "+",
+      "src": "T1 L5968",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "co-star"
+    },
+    {
+      "spec": "CIS-A-15",
+      "clause": 3,
+      "profile": "QUANSHU_QING_W2",
+      "polarity": "held",
+      "src": "W2:742, 60",
+      "support": "UNSUPPORTED",
+      "operand": "OP-06",
+      "note": "陷宮 for 武曲 (W2:742 continues W2:741); list W2:60 gives 申"
+    },
+    {
+      "spec": "CIS-A-16",
+      "clause": 0,
+      "profile": "QUANSHU_QING",
+      "polarity": "+",
+      "src": "W2:754",
+      "support": "SOURCE_SPECIFIC",
+      "operand": "OP-02",
+      "note": "廟旺"
+    },
+    {
+      "spec": "CIS-A-16",
+      "clause": 1,
+      "profile": "QUANSHU_QING",
+      "polarity": "0",
+      "src": "W2:754",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "co-stars"
+    },
+    {
+      "spec": "CIS-A-16",
+      "clause": 2,
+      "profile": "ALL_QUANSHU",
+      "polarity": "-",
+      "src": "IZ3:465; WS3:535; W1 E:124 (AI)",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "co-stars"
+    },
+    {
+      "spec": "CIS-A-16",
+      "clause": 3,
+      "profile": "T1",
+      "polarity": "-",
+      "src": "T1 L6131",
+      "support": "SUPPORTED_VN_GRADE",
+      "operand": "OP-01",
+      "note": "T1 寅申 hãm = RT H; WQC 得地 = hard polarity"
+    },
+    {
+      "spec": "CIS-A-18",
+      "clause": 0,
+      "profile": "QUANSHU_QING",
+      "polarity": "mixed",
+      "src": "W2:644",
+      "support": "SOURCE_SPECIFIC",
+      "operand": "OP-02",
+      "note": "入廟 / 陷宮 for 太陰 (bound table defines 太陰 陷 cells)"
+    },
+    {
+      "spec": "CIS-A-18",
+      "clause": 1,
+      "profile": "QUANSHU_QING",
+      "polarity": "+",
+      "src": "W2:644",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "co-star at 寅/申"
+    },
+    {
+      "spec": "CIS-A-18",
+      "clause": 2,
+      "profile": "T1",
+      "polarity": "-",
+      "src": "T1 L7132",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "T1 branch + co-star"
+    },
+    {
+      "spec": "CIS-A-18",
+      "clause": 3,
+      "profile": "T1",
+      "polarity": "+",
+      "src": "T1 L7131",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "T1 branch + co-star"
+    },
+    {
+      "spec": "CIS-A-19",
+      "clause": 0,
+      "profile": "QUANSHU_QING",
+      "polarity": "mixed",
+      "src": "W2:637",
+      "support": "SOURCE_SPECIFIC",
+      "operand": "OP-02",
+      "note": "入廟 / 陷宮 for 太陽"
+    },
+    {
+      "spec": "CIS-A-19",
+      "clause": 1,
+      "profile": "QUANSHU_QING",
+      "polarity": "-",
+      "src": "W2:637",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "co-star"
+    },
+    {
+      "spec": "CIS-A-19",
+      "clause": 2,
+      "profile": "QUANSHU_QING_QA",
+      "polarity": "+",
+      "src": "WS1:266",
+      "support": "SOURCE_SPECIFIC",
+      "operand": "OP-02",
+      "note": "旺地 (Q&A layer)"
+    },
+    {
+      "spec": "CIS-A-19",
+      "clause": 3,
+      "profile": "T1",
+      "polarity": "mixed",
+      "src": "T1 L7099, L7100",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "T1 branch ranges"
+    },
+    {
+      "spec": "CIS-A-20",
+      "clause": 0,
+      "profile": "QUANSHU_QING",
+      "polarity": "mixed",
+      "src": "W2:645",
+      "support": "SOURCE_SPECIFIC",
+      "operand": "OP-02",
+      "note": "廟旺 / 陷 巳亥"
+    },
+    {
+      "spec": "CIS-A-20",
+      "clause": 1,
+      "profile": "T1",
+      "polarity": "-",
+      "src": "T1 L7137",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "T1 branch-only"
+    },
+    {
+      "spec": "CIS-A-20",
+      "clause": 2,
+      "profile": "QUANSHU_QING",
+      "polarity": "+",
+      "src": "W2:645",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "co-star"
+    },
+    {
+      "spec": "CIS-A-20",
+      "clause": 3,
+      "profile": "T1",
+      "polarity": "-",
+      "src": "T1 L7139",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "co-star"
+    },
+    {
+      "spec": "CIS-A-20",
+      "clause": 4,
+      "profile": "QUANSHU_QING",
+      "polarity": "mixed",
+      "src": "W2:645",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "火星"
+    },
+    {
+      "spec": "CIS-A-22",
+      "clause": 0,
+      "profile": "QUANSHU_QING",
+      "polarity": "+",
+      "src": "W2:803",
+      "support": "SOURCE_SPECIFIC",
+      "operand": "OP-02",
+      "note": "入廟"
+    },
+    {
+      "spec": "CIS-A-22",
+      "clause": 1,
+      "profile": "QUANSHU_QING_W2",
+      "polarity": "held",
+      "src": "W2:803, 58; WS3:511",
+      "support": "UNSUPPORTED",
+      "operand": "OP-05",
+      "note": "陷地 for 七殺 (G1)"
+    },
+    {
+      "spec": "CIS-A-22",
+      "clause": 2,
+      "profile": "T1",
+      "polarity": "-",
+      "src": "T1 L5126",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "T1 branch-only"
+    },
+    {
+      "spec": "CIS-A-26",
+      "clause": 0,
+      "profile": "QUANSHU_QING_W2",
+      "polarity": "0",
+      "src": "W2:586",
+      "support": "SOURCE_SPECIFIC",
+      "operand": "OP-02",
+      "note": "廟 branch (辰戌丑未)"
+    },
+    {
+      "spec": "CIS-A-26",
+      "clause": 1,
+      "profile": "T1",
+      "polarity": "0",
+      "src": "T1 L7825, L7828, L7830",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "T1 branch-only"
+    },
+    {
+      "spec": "CIS-A-26",
+      "clause": 2,
+      "profile": "QUANSHU_QING+T1",
+      "polarity": "-",
+      "src": "W2:586; T1 L7834",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "co-star"
+    },
+    {
+      "spec": "CIS-A-26",
+      "clause": 3,
+      "profile": "QUANSHU_QING",
+      "polarity": "0",
+      "src": "W2:586",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "co-star"
+    },
+    {
+      "spec": "CIS-A-26",
+      "clause": 4,
+      "profile": "T1",
+      "polarity": "0",
+      "src": "T1 L7831",
+      "support": "NOT_BRIGHTNESS_KEYED",
+      "operand": null,
+      "note": "co-star"
+    },
+    {
+      "spec": "CIS-A-08",
+      "clause": "G3-link",
+      "profile": "QUANSHU_*",
+      "polarity": "held",
+      "src": "WS3:515; W1 E:100 (AI)",
+      "support": "UNSUPPORTED",
+      "operand": "OP-07",
+      "note": "SA-05 link: 路上埋屍 陷地 + 化忌 aggravator (not one of the spec clauses)"
+    }
+  ],
+  "runtimeClauses": [
+    {
+      "id": "combo_33",
+      "where": "backend/src/data/formulaV1.mjs:744-758 (brightHost :755-756; evaluated at ruleEngine.js:294-297)",
+      "state": "ACTIVE",
+      "profile": "tan-bien",
+      "operand": "OP-01",
+      "instances": 2,
+      "changesUnderRecommended": 0,
+      "note": "Not in the R3 \"checked not affected\" list; added here. Same-profile binding under every Part C option."
+    },
+    {
+      "id": "combo_34",
+      "where": "backend/src/data/formulaV1.mjs:761-776 (BRIGHT :8, hostAspect :21)",
+      "state": "ACTIVE",
+      "profile": "tan-bien",
+      "operand": "OP-01",
+      "instances": 4,
+      "changesUnderRecommended": 0
+    },
+    {
+      "id": "combo_54",
+      "where": "backend/src/data/formulaV1.mjs:1128-1142",
+      "state": "ACTIVE",
+      "profile": "tan-bien",
+      "operand": "OP-01",
+      "instances": 4,
+      "changesUnderRecommended": 0
+    },
+    {
+      "id": "combo_59",
+      "where": "backend/src/data/formulaV1.mjs:1205-1223 (brightness :1219, mapped over menh and quan_loc)",
+      "state": "ACTIVE",
+      "profile": "tan-bien",
+      "operand": "OP-01",
+      "instances": 2,
+      "changesUnderRecommended": 0
+    },
+    {
+      "id": "combo_20",
+      "where": "backend/src/data/formulaV1.mjs:480-490",
+      "state": "DISABLED",
+      "profile": null,
+      "operand": "OP-07 (PS-A-17)",
+      "instances": 0,
+      "changesUnderRecommended": 0,
+      "note": "Row tests no brightness, 閑 or 化忌."
+    },
+    {
+      "id": "combo_50",
+      "where": "backend/src/data/formulaV1.mjs:1072-1089",
+      "state": "INTERNAL_ONLY",
+      "profile": "structural",
+      "operand": "OP-07 (PS-A-45)",
+      "instances": 0,
+      "changesUnderRecommended": 0,
+      "note": "Row tests 同位 only."
+    },
+    {
+      "id": "rulesV2 brightness rules",
+      "where": "backend/src/data/rulesV2.json:198-199, :255-256, :310, :320",
+      "state": "SHADOWED",
+      "profile": null,
+      "operand": "OP-01",
+      "instances": 6,
+      "changesUnderRecommended": 0,
+      "note": "All 4 combinations have a formulaV1 row; combinationMatch.js:240-245 returns the formula result before RULES_V2 is read (:248)."
+    },
+    {
+      "id": "catalog require_ham",
+      "where": "backend/src/data/combinations.json:1116-1119; combinationMatch.js:117-129, :274-290",
+      "state": "LEGACY_PATH_ONLY",
+      "profile": null,
+      "operand": "OP-01",
+      "instances": 2,
+      "changesUnderRecommended": 0,
+      "note": "Reached only with useV2 false (matchLegacyCombinations, combinationMatch.js:298); no other caller in backend/src."
+    },
+    {
+      "id": "legacy TV-23/TV-24/TD-15/TD-17",
+      "where": "backend/src/data/meanings/legacy-stars.v1.json:38-43, :75-80",
+      "state": "NOT_SERVED_BY_API",
+      "profile": "unlabelled (Part C sub-question)",
+      "operand": "OP-01; TV-24 also OP-08",
+      "instances": 4,
+      "changesUnderRecommended": 0,
+      "note": "RT has 0 H cells for Tử Vi, so TV-24 never fires on RT."
+    },
+    {
+      "id": "internal conditional engine",
+      "where": "backend/src/knowledge/conditional/contract.js:64-66; evaluate.js:21, :25",
+      "state": "INTERNAL",
+      "profile": "per-condition {sourceId, editionId, schoolId}",
+      "operand": "unresolved brightness / xian_gong",
+      "instances": 0,
+      "changesUnderRecommended": 0,
+      "note": "The grammar has no executable brightness operator; brightness and xian_gong exist only as unresolved operands that return UNSUPPORTED_OPERAND. A profile mismatch returns PROFILE_MISMATCH. Every CIS brightness clause is therefore UNSUPPORTED in the engine today, whatever its class here."
+    }
+  ],
+  "counts": {
+    "specs": 19,
+    "specClauses": 80,
+    "bySupport": {
+      "NOT_BRIGHTNESS_KEYED": 47,
+      "SOURCE_SPECIFIC": 18,
+      "SUPPORTED_VN_GRADE": 7,
+      "UNSUPPORTED": 8
+    },
+    "unsupportedSpecs": [
+      "CIS-A-01",
+      "CIS-A-03",
+      "CIS-A-05",
+      "CIS-A-08",
+      "CIS-A-15",
+      "CIS-A-22"
+    ],
+    "operandsBySupport": {
+      "SOURCE_SPECIFIC": 2,
+      "SUPPORTED_VN_GRADE": 2,
+      "UNSUPPORTED": 8
+    },
+    "activeBrightnessFormulaRows": 4,
+    "activeBrightnessClauseInstances": 12
+  }
+}

@@ -1,0 +1,1301 @@
+{
+  "packet": "vietnamese-editorial-adjudication-v1",
+  "worker": "A11",
+  "file": "AI_DESIGNED_CASES.json",
+  "scope": "S-B (CANDIDATE_SPEC.json A11-NC01-SB-CANDIDATE-1)",
+  "label": "AI_DESIGNED_NOT_C9",
+  "caution": "Every case here is AI-designed by the same agent that wrote the research and the candidate spec. None is a criterion-9 design, a TPL-C9 record, a golden, or expert-verified. Expected values are read from WS2 177/179 through a lookup table, not from any runtime. The existing converter is used only to state the lunar year of each input (reachability). A human DESIGNER must not see these before designing (IND-05).",
+  "conventionsRef": "a9-fortune/DECISIONS.json A9-02, A9-03 (Tết), A9-07 (Tý hour, 00:00 day change). The A9-06 age convention is not used: S-B has no age.",
+  "coverage": {
+    "positivesAllTriadsBothSexes": true,
+    "branchesCoveredByPositives": 12,
+    "counts": {
+      "positive": 12,
+      "negative": 6,
+      "boundary": 8
+    },
+    "requiredPartitionsNotCovered": [
+      {
+        "property": "SP-B2 wrap across the 12-branch cycle",
+        "reason": "S-B emits no palace after the start palace"
+      },
+      {
+        "property": "SP-B3 age on the start palace",
+        "reason": "scoped out; the source is silent"
+      },
+      {
+        "property": "SP-B4 童限 handover",
+        "reason": "scoped out; WS2 181-183 not committed; HW3-C-06 open"
+      }
+    ]
+  },
+  "runtimeObservation": "Not an oracle (IND-07). counts.mjs reports, for information only, how many start-branch expectations equal the opt-in modern profile at nominalAge 1.",
+  "cases": [
+    {
+      "caseId": "A11-P-01",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "positive",
+      "scope": "S-B",
+      "property": "SP-P1, SP-P2",
+      "partialInput": {
+        "birthYearBranch": "Dần",
+        "sex": "male"
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "1986-07-01",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "male"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 1986,
+        "lunarYearStemBranch": "Bính Dần",
+        "lunarMonth": 5,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 25,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "operandsSatisfied": [
+        "birthYearBranch Dần in 寅午戌",
+        "sex male"
+      ],
+      "expectedValue": {
+        "startBranch": "Thìn",
+        "startBranchId": 5,
+        "direction": "順",
+        "directionVi": "thuận"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 1 (寅午戌 -> start Thìn)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": null
+    },
+    {
+      "caseId": "A11-P-02",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "positive",
+      "scope": "S-B",
+      "property": "SP-P1, SP-P2",
+      "partialInput": {
+        "birthYearBranch": "Ngọ",
+        "sex": "female"
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "1990-09-01",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "female"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 1990,
+        "lunarYearStemBranch": "Canh Ngọ",
+        "lunarMonth": 7,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 13,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "operandsSatisfied": [
+        "birthYearBranch Ngọ in 寅午戌",
+        "sex female"
+      ],
+      "expectedValue": {
+        "startBranch": "Thìn",
+        "startBranchId": 5,
+        "direction": "逆",
+        "directionVi": "nghịch"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 1 (寅午戌 -> start Thìn)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": null
+    },
+    {
+      "caseId": "A11-P-03",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "positive",
+      "scope": "S-B",
+      "property": "SP-P1, SP-P2",
+      "partialInput": {
+        "birthYearBranch": "Tuất",
+        "sex": "male"
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "1994-07-01",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "male"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 1994,
+        "lunarYearStemBranch": "Giáp Tuất",
+        "lunarMonth": 5,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 23,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "operandsSatisfied": [
+        "birthYearBranch Tuất in 寅午戌",
+        "sex male"
+      ],
+      "expectedValue": {
+        "startBranch": "Thìn",
+        "startBranchId": 5,
+        "direction": "順",
+        "directionVi": "thuận"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 1 (寅午戌 -> start Thìn)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": null
+    },
+    {
+      "caseId": "A11-P-04",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "positive",
+      "scope": "S-B",
+      "property": "SP-P1, SP-P2",
+      "partialInput": {
+        "birthYearBranch": "Thân",
+        "sex": "female"
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "1992-07-01",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "female"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 1992,
+        "lunarYearStemBranch": "Nhâm Thân",
+        "lunarMonth": 6,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 2,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "operandsSatisfied": [
+        "birthYearBranch Thân in 申子辰",
+        "sex female"
+      ],
+      "expectedValue": {
+        "startBranch": "Tuất",
+        "startBranchId": 11,
+        "direction": "逆",
+        "directionVi": "nghịch"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 2 (申子辰 -> start Tuất)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": null
+    },
+    {
+      "caseId": "A11-P-05",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "positive",
+      "scope": "S-B",
+      "property": "SP-P1, SP-P2",
+      "partialInput": {
+        "birthYearBranch": "Tí",
+        "sex": "male"
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "1984-07-01",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "male"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 1984,
+        "lunarYearStemBranch": "Giáp Tí",
+        "lunarMonth": 6,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 3,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "operandsSatisfied": [
+        "birthYearBranch Tí in 申子辰",
+        "sex male"
+      ],
+      "expectedValue": {
+        "startBranch": "Tuất",
+        "startBranchId": 11,
+        "direction": "順",
+        "directionVi": "thuận"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 2 (申子辰 -> start Tuất)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": null
+    },
+    {
+      "caseId": "A11-P-06",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "positive",
+      "scope": "S-B",
+      "property": "SP-P1, SP-P2",
+      "partialInput": {
+        "birthYearBranch": "Thìn",
+        "sex": "female"
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "1988-07-01",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "female"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 1988,
+        "lunarYearStemBranch": "Mậu Thìn",
+        "lunarMonth": 5,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 18,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "operandsSatisfied": [
+        "birthYearBranch Thìn in 申子辰",
+        "sex female"
+      ],
+      "expectedValue": {
+        "startBranch": "Tuất",
+        "startBranchId": 11,
+        "direction": "逆",
+        "directionVi": "nghịch"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 2 (申子辰 -> start Tuất)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": null
+    },
+    {
+      "caseId": "A11-P-07",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "positive",
+      "scope": "S-B",
+      "property": "SP-P1, SP-P2",
+      "partialInput": {
+        "birthYearBranch": "Tị",
+        "sex": "male"
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "1989-07-01",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "male"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 1989,
+        "lunarYearStemBranch": "Kỷ Tị",
+        "lunarMonth": 5,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 28,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "operandsSatisfied": [
+        "birthYearBranch Tị in 巳酉丑",
+        "sex male"
+      ],
+      "expectedValue": {
+        "startBranch": "Mùi",
+        "startBranchId": 8,
+        "direction": "順",
+        "directionVi": "thuận"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 3 (巳酉丑 -> start Mùi)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": null
+    },
+    {
+      "caseId": "A11-P-08",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "positive",
+      "scope": "S-B",
+      "property": "SP-P1, SP-P2",
+      "partialInput": {
+        "birthYearBranch": "Dậu",
+        "sex": "female"
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "1993-07-01",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "female"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 1993,
+        "lunarYearStemBranch": "Quý Dậu",
+        "lunarMonth": 5,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 12,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "operandsSatisfied": [
+        "birthYearBranch Dậu in 巳酉丑",
+        "sex female"
+      ],
+      "expectedValue": {
+        "startBranch": "Mùi",
+        "startBranchId": 8,
+        "direction": "逆",
+        "directionVi": "nghịch"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 3 (巳酉丑 -> start Mùi)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": null
+    },
+    {
+      "caseId": "A11-P-09",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "positive",
+      "scope": "S-B",
+      "property": "SP-P1, SP-P2",
+      "partialInput": {
+        "birthYearBranch": "Sửu",
+        "sex": "male"
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "1985-07-01",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "male"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 1985,
+        "lunarYearStemBranch": "Ất Sửu",
+        "lunarMonth": 5,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 14,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "operandsSatisfied": [
+        "birthYearBranch Sửu in 巳酉丑",
+        "sex male"
+      ],
+      "expectedValue": {
+        "startBranch": "Mùi",
+        "startBranchId": 8,
+        "direction": "順",
+        "directionVi": "thuận"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 3 (巳酉丑 -> start Mùi)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": null
+    },
+    {
+      "caseId": "A11-P-10",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "positive",
+      "scope": "S-B",
+      "property": "SP-P1, SP-P2",
+      "partialInput": {
+        "birthYearBranch": "Hợi",
+        "sex": "female"
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "1995-07-01",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "female"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 1995,
+        "lunarYearStemBranch": "Ất Hợi",
+        "lunarMonth": 6,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 4,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "operandsSatisfied": [
+        "birthYearBranch Hợi in 亥卯未",
+        "sex female"
+      ],
+      "expectedValue": {
+        "startBranch": "Sửu",
+        "startBranchId": 2,
+        "direction": "逆",
+        "directionVi": "nghịch"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 4 (亥卯未 -> start Sửu)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": null
+    },
+    {
+      "caseId": "A11-P-11",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "positive",
+      "scope": "S-B",
+      "property": "SP-P1, SP-P2",
+      "partialInput": {
+        "birthYearBranch": "Mão",
+        "sex": "male"
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "1987-07-01",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "male"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 1987,
+        "lunarYearStemBranch": "Đinh Mão",
+        "lunarMonth": 6,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 6,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "operandsSatisfied": [
+        "birthYearBranch Mão in 亥卯未",
+        "sex male"
+      ],
+      "expectedValue": {
+        "startBranch": "Sửu",
+        "startBranchId": 2,
+        "direction": "順",
+        "directionVi": "thuận"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 4 (亥卯未 -> start Sửu)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": null
+    },
+    {
+      "caseId": "A11-P-12",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "positive",
+      "scope": "S-B",
+      "property": "SP-P1, SP-P2",
+      "partialInput": {
+        "birthYearBranch": "Mùi",
+        "sex": "female"
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "1991-07-01",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "female"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 1991,
+        "lunarYearStemBranch": "Tân Mùi",
+        "lunarMonth": 5,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 20,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "operandsSatisfied": [
+        "birthYearBranch Mùi in 亥卯未",
+        "sex female"
+      ],
+      "expectedValue": {
+        "startBranch": "Sửu",
+        "startBranchId": 2,
+        "direction": "逆",
+        "directionVi": "nghịch"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 4 (亥卯未 -> start Sửu)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": null
+    },
+    {
+      "caseId": "A11-N-01",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "negative",
+      "scope": "S-B",
+      "property": "SP-N1",
+      "partialInput": {
+        "birthYearBranch": "Tị",
+        "sex": "male"
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "1989-07-01",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "male"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 1989,
+        "lunarYearStemBranch": "Kỷ Tị",
+        "lunarMonth": 5,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 28,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "operandVaried": "yin year (Kỷ Tị), male",
+      "expectedValue": {
+        "startBranch": "Mùi",
+        "startBranchId": 8,
+        "direction": "順",
+        "directionVi": "thuận"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 3 (巳酉丑 -> start Mùi)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": {
+        "rivalId": "DAIHAN_STYLE_YINYANG_DIRECTION",
+        "basis": "the 陰陽-sensitive direction of the adjacent 大限 line (source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:80, committed bytes: 阴男 … 逆行); WS2 177 rejects it for 小限",
+        "expectedValueUnderRival": {
+          "startBranch": "Mùi",
+          "direction": "逆"
+        }
+      },
+      "note": "Discriminates only in yin years: all members of a triad share parity, and in yang years both rules agree."
+    },
+    {
+      "caseId": "A11-N-02",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "negative",
+      "scope": "S-B",
+      "property": "SP-N1",
+      "partialInput": {
+        "birthYearBranch": "Sửu",
+        "sex": "female"
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "1985-07-01",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "female"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 1985,
+        "lunarYearStemBranch": "Ất Sửu",
+        "lunarMonth": 5,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 14,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "operandVaried": "yin year (Ất Sửu), female",
+      "expectedValue": {
+        "startBranch": "Mùi",
+        "startBranchId": 8,
+        "direction": "逆",
+        "directionVi": "nghịch"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 3 (巳酉丑 -> start Mùi)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": {
+        "rivalId": "DAIHAN_STYLE_YINYANG_DIRECTION",
+        "basis": "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:80 (committed bytes: 阴女 … 顺行, the 大限 line); WS2 177 rejects it for 小限",
+        "expectedValueUnderRival": {
+          "startBranch": "Mùi",
+          "direction": "順"
+        }
+      }
+    },
+    {
+      "caseId": "A11-N-03",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "negative",
+      "scope": "S-B",
+      "property": "SP-N2",
+      "partialInput": {
+        "birthYearBranch": "Tị",
+        "sex": "female"
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "1989-07-01",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "female"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 1989,
+        "lunarYearStemBranch": "Kỷ Tị",
+        "lunarMonth": 5,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 28,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "operandVaried": "birth-year branch Tị, the member affected by WV-2",
+      "expectedValue": {
+        "startBranch": "Mùi",
+        "startBranchId": 8,
+        "direction": "逆",
+        "directionVi": "nghịch"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 3 (巳酉丑 -> start Mùi)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": {
+        "rivalId": "W1_GLYPH_READ_AS_STEM_己",
+        "basis": "knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:84 [己/巳] (AI transcription). Read as the stem 己, the clause names no branch for Tị and the triads no longer cover 12 branches.",
+        "expectedValueUnderRival": {
+          "startBranch": null,
+          "direction": null,
+          "reason": "Tị in no triad"
+        }
+      }
+    },
+    {
+      "caseId": "A11-N-04",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "negative",
+      "scope": "S-B",
+      "property": "WV-1",
+      "partialInput": {
+        "birthYearBranch": "Tí",
+        "sex": "male"
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "1984-07-01",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "male"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 1984,
+        "lunarYearStemBranch": "Giáp Tí",
+        "lunarMonth": 6,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 3,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "operandVaried": "the 申子辰 clause where WS2 reads 自 and W1 reads 起",
+      "expectedValue": {
+        "startBranch": "Tuất",
+        "startBranchId": 11,
+        "direction": "順",
+        "directionVi": "thuận"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 2 (申子辰 -> start Tuất)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": {
+        "rivalId": "AI_CONSTRUCTED_EXCLUSIVE_自",
+        "basis": "AI-constructed rival with NO witness: 自 read as \"after 戌\" (exclusive). Every witness and profile that names this anchor gives 戌 (TC-10..13).",
+        "expectedValueUnderRival": {
+          "startBranch": "Hợi",
+          "direction": "順"
+        }
+      }
+    },
+    {
+      "caseId": "A11-N-05",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "negative",
+      "scope": "S-B",
+      "property": "SP-N3",
+      "partialInput": {
+        "birthYearBranch": "Tí",
+        "sex": "female",
+        "nominalAge": 30,
+        "viewingYear": 2013
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "1984-07-01",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "female"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 1984,
+        "lunarYearStemBranch": "Giáp Tí",
+        "lunarMonth": 6,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 3,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "operandVaried": "request carries an age and a viewing year (out of S-B scope)",
+      "expectedValue": {
+        "startBranch": "Tuất",
+        "startBranchId": 11,
+        "direction": "逆",
+        "directionVi": "nghịch",
+        "ageIndexedPalace": null,
+        "status": "AGE_AND_VIEWING_YEAR_OUT_OF_SCOPE"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 2 (申子辰 -> start Tuất)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": {
+        "rivalId": "iztro-pinned-age1-sex-triad",
+        "basis": "the opt-in modern profile returns an age-indexed palace (backend/src/time/modernMinor.js:19-26); that is another profile (S-X), not NC-01",
+        "expectedValueUnderRival": "an age-indexed palace (value not stated here; not part of NC-01)"
+      }
+    },
+    {
+      "caseId": "A11-N-06",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "negative",
+      "scope": "S-B",
+      "property": "SA-4 fail closed",
+      "partialInput": {
+        "birthYearBranch": "Tí",
+        "sex": null
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "1984-07-01",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": null
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 1984,
+        "lunarYearStemBranch": "Giáp Tí",
+        "lunarMonth": 6,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 3,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "operandVaried": "sex missing",
+      "expectedValue": {
+        "startBranch": null,
+        "direction": null,
+        "status": "NO_OUTPUT_SEX_MISSING"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (direction is defined only for 男 and 女)"
+      ],
+      "rivalOutcome": null,
+      "note": "The start palace alone is defined by the triad, but the claim is the pair; a partial answer is not emitted."
+    },
+    {
+      "caseId": "A11-B-01",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "boundary",
+      "scope": "S-B",
+      "property": "SP-B1",
+      "partialInput": {
+        "birthYearBranch": "Mão",
+        "sex": "male"
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "2024-02-09",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "male"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 2023,
+        "lunarYearStemBranch": "Quý Mão",
+        "lunarMonth": 12,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 30,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "partition": "last day before Tết 2024 (lunar 12/30 Quý Mão)",
+      "expectedValue": {
+        "startBranch": "Sửu",
+        "startBranchId": 2,
+        "direction": "順",
+        "directionVi": "thuận"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 4 (亥卯未 -> start Sửu)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": {
+        "rivalId": "CIVIL_YEAR_LABEL",
+        "basis": "labelling the birth year by the civil year 2024 (Giáp Thìn); not a recorded school, a common input error",
+        "expectedValueUnderRival": {
+          "startBranch": "Tuất",
+          "direction": "順"
+        }
+      }
+    },
+    {
+      "caseId": "A11-B-02",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "boundary",
+      "scope": "S-B",
+      "property": "SP-B1",
+      "partialInput": {
+        "birthYearBranch": "Thìn",
+        "sex": "male"
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "2024-02-10",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "male"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 2024,
+        "lunarYearStemBranch": "Giáp Thìn",
+        "lunarMonth": 1,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 1,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "partition": "Tết day 2024 (lunar 1/1 Giáp Thìn); other side of A11-B-01",
+      "expectedValue": {
+        "startBranch": "Tuất",
+        "startBranchId": 11,
+        "direction": "順",
+        "directionVi": "thuận"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 2 (申子辰 -> start Tuất)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": null,
+      "note": "Tết, 立春 and the civil year agree here (Giáp Thìn), so no rival discriminates."
+    },
+    {
+      "caseId": "A11-B-03",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "boundary",
+      "scope": "S-B",
+      "property": "SP-B1",
+      "partialInput": {
+        "birthYearBranch": "Mão",
+        "sex": "female"
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "2024-02-05",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "female"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 2023,
+        "lunarYearStemBranch": "Quý Mão",
+        "lunarMonth": 12,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 26,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "partition": "after 立春 (about 2024-02-04 15:22 UTC+7, low-precision estimate as in a9-fortune/counts.mjs) and before Tết",
+      "expectedValue": {
+        "startBranch": "Sửu",
+        "startBranchId": 2,
+        "direction": "逆",
+        "directionVi": "nghịch"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 4 (亥卯未 -> start Sửu)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": {
+        "rivalId": "LICHUN_YEAR_BOUNDARY",
+        "basis": "A9-02 named non-default alternative (立春)",
+        "expectedValueUnderRival": {
+          "startBranch": "Tuất",
+          "direction": "逆"
+        }
+      }
+    },
+    {
+      "caseId": "A11-B-04",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "boundary",
+      "scope": "S-B",
+      "property": "SP-B1 via hour rollover",
+      "partialInput": {
+        "birthYearBranch": "Mão",
+        "sex": "female"
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "2024-02-09",
+        "time": "23:30",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "female"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 2023,
+        "lunarYearStemBranch": "Quý Mão",
+        "lunarMonth": 12,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 30,
+        "hourBranchIndex": 1
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        },
+        {
+          "conventionId": "dayRollover",
+          "valueUsed": "calendar day changes at 00:00; 23:00-00:59 is Tý (engine)",
+          "decisionRecordId": "A9-07 (a9-fortune/DECISIONS.json); TP-05"
+        }
+      ],
+      "partition": "Tý hour on the eve of Tết",
+      "expectedValue": {
+        "startBranch": "Sửu",
+        "startBranchId": 2,
+        "direction": "逆",
+        "directionVi": "nghịch"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 4 (亥卯未 -> start Sửu)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": {
+        "rivalId": "DAY_ROLLS_AT_2300",
+        "basis": "A9-07 alternative B: 23:xx belongs to the next calendar day (10 Feb 2024 = Giáp Thìn)",
+        "expectedValueUnderRival": {
+          "startBranch": "Tuất",
+          "direction": "逆"
+        }
+      }
+    },
+    {
+      "caseId": "A11-B-05",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "boundary",
+      "scope": "S-B",
+      "property": "leap month is not an operand",
+      "partialInput": {
+        "birthYearBranch": "Ngọ",
+        "sex": "male"
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "1990-07-01",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "male"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 1990,
+        "lunarYearStemBranch": "Canh Ngọ",
+        "lunarMonth": 5,
+        "lunarMonthIsLeap": true,
+        "lunarDay": 9,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "partition": "leap 5th month, day 9, Canh Ngọ; pair with A11-B-06",
+      "expectedValue": {
+        "startBranch": "Thìn",
+        "startBranchId": 5,
+        "direction": "順",
+        "directionVi": "thuận"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 1 (寅午戌 -> start Thìn)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": null
+    },
+    {
+      "caseId": "A11-B-06",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "boundary",
+      "scope": "S-B",
+      "property": "leap month is not an operand",
+      "partialInput": {
+        "birthYearBranch": "Ngọ",
+        "sex": "male"
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "1990-06-01",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "male"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 1990,
+        "lunarYearStemBranch": "Canh Ngọ",
+        "lunarMonth": 5,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 9,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "partition": "ordinary 5th month, day 9, Canh Ngọ; same output as A11-B-05",
+      "expectedValue": {
+        "startBranch": "Thìn",
+        "startBranchId": 5,
+        "direction": "順",
+        "directionVi": "thuận"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 1 (寅午戌 -> start Thìn)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": null
+    },
+    {
+      "caseId": "A11-B-07",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "boundary",
+      "scope": "S-B",
+      "property": "supported converter range (engineering)",
+      "partialInput": {
+        "birthYearBranch": "Thân",
+        "sex": "male"
+      },
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "1200-01-31",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "male"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 1200,
+        "lunarYearStemBranch": "Canh Thân",
+        "lunarMonth": 1,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 14,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "partition": "first supported date (backend/src/time/timeContext.js:14)",
+      "expectedValue": {
+        "startBranch": "Tuất",
+        "startBranchId": 11,
+        "direction": "順",
+        "directionVi": "thuận"
+      },
+      "sourceJustification": [
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:84 clause 2 (申子辰 -> start Tuất)",
+        "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:82 (男 順 / 女 逆; 陰陽 irrelevant)"
+      ],
+      "rivalOutcome": null
+    },
+    {
+      "caseId": "A11-B-08",
+      "label": "AI_DESIGNED_NOT_C9",
+      "kind": "boundary",
+      "scope": "S-B",
+      "property": "supported converter range (engineering)",
+      "partialInput": null,
+      "fullInput": {
+        "calendar": "SOLAR",
+        "solarDate": "1200-01-30",
+        "time": "10:00",
+        "timeZone": "Asia/Ho_Chi_Minh",
+        "sex": "male"
+      },
+      "derivedByExistingConverter": {
+        "lunarYear": 0,
+        "lunarYearStemBranch": "Canh Thân",
+        "lunarMonth": 0,
+        "lunarMonthIsLeap": false,
+        "lunarDay": 0,
+        "hourBranchIndex": 6
+      },
+      "conventionsApplied": [
+        {
+          "conventionId": "yearBoundary",
+          "valueUsed": "Tết (lunar new year), existing converter",
+          "decisionRecordId": "A9-02, A9-03 (a9-fortune/DECISIONS.json); OWNER HW3-C-10 pending"
+        }
+      ],
+      "partition": "one day before the supported range",
+      "expectedValue": {
+        "startBranch": null,
+        "direction": null,
+        "status": "NO_OUTPUT_OUTSIDE_SUPPORTED_RANGE"
+      },
+      "sourceJustification": [
+        "backend/src/time/timeContext.js:14 (TIME_CALENDAR_RANGE min 1200-01-31)"
+      ],
+      "rivalOutcome": null,
+      "note": "Measured: the raw converter returns lunarYear 0, month 0, day 0 and still a branch name here (OBS-A11-3). A consumer must range-check and not trust that branch."
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+[
+ {
+  "id": "ESC-A8-01",
+  "followsUp": "ESC-A6-01",
+  "routeTo": "Lead -> Opus 5.5 high reviewer",
+  "kind": "RUNTIME_CALCULATION_AND_CLASSICAL_READING",
+  "state": "UNRESOLVED_CONFLICT",
+  "question": "The combo_15 grade rule (formulaV1.mjs:378-387) is measured to differ from the 卷一 L663 reading. Should the served gradeStatus for Thach Trung An Ngoc stay as the B3 engineering predicate, be re-specified from 卷一 L663, or be re-specified from the 卷二 layer? And what does the tam-phuong word in L663 mean as a zone?",
+  "evidence": [
+   "backend/src/data/formulaV1.mjs:369-394",
+   "backend/src/engine/combinationPublic.js:50 (gradeStatus is a public DTO field)",
+   "source-reproducibility-v3/repin-850734/REPIN_MAP.json R850734-004 and -020 spanIndex 1 (卷一 L663 rev 7913704, 6 code points, textSha256 c3cc961b20a571e012b38db6005c3f31b64caa24bcd5ed6afdc28d2fe039efd8)",
+   "a6-citations/REPRODUCTION.json contextLines.G1 (L663 lineSha256 ab5a363c3f6c6627a12b9e196e390f0afe2de6fff32a368ae2553a4e0891fb7a, 35 code points, section 女命骨髓賦 L618-L739)",
+   "a8-engine/RUNTIME_IMPACT_MATRIX.json esc_a6_01 (259200 grid charts; formation 3600; code grade met 36)"
+  ],
+  "candidates": [
+   "Keep the rule; document it as a B3 engineering predicate sourced to 108s, never to L663 (no runtime change)",
+   "Re-specify from L663: tam phuong zone, Khoa and Loc, Ty and Ngo (runtime change; verdict differs on 126 (tam hop) to 588 (tam phuong tu chinh) of 3600 formation charts if both Khoa and Loc are required, and on 1638 if either suffices)",
+   "Re-specify from the 卷二 layer: any of Khoa/Quyen/Loc meeting, plus a negative sat-tinh/Hoa Ky layer (runtime change; differs on 1854 to 2844 of 3600 for the any-of readings)"
+  ],
+  "strongestCounterargument": "Only 6 of 35 code points of L663 are committed, and nobody in this packet re-read the 108s article that the rule cites. The rule may faithfully transcribe 108s, and L663's unseen remainder may contain the sat-tinh clause. The difference in location (Menh palace only versus tam phuong), the missing Khoa operand and the Ty-only branch are firm; attribution of the rest is not.",
+  "alsoUnresolved": "The committed section heading of L663 is the female-chart rhapsody; the runtime grade has no gender condition. Whether that heading limits the clause is a reading question for a human reviewer.",
+  "currentState": "RULED (V1). Which reading to follow: UNRESOLVED_CONFLICT (owner). No change; SEPARATE_PR_REQUIRED.",
+  "needs": "Opus 5.5 high review of the zone word; a human reading of the unseen part of L663 (stored wikitext is not committed); a decision by the owner on which reading the product follows.",
+  "states": [
+   "UNRESOLVED_CONFLICT"
+  ],
+  "statesScope": "UNRESOLVED_CONFLICT applies only to which reading the product grade follows (owner decision). The factual ruling is settled: the combo_15 grade rule is a B3 engineering predicate whose 108s source is uncaptured.",
+  "ruling": "V1: combo_15 grade rule is a B3 engineering predicate; its 108s source is uncaptured. Product text must never cite 卷一 L663 for it. The stored L663 (out of repo) covers both 子 and 午, places the host in 身命, and names no 權, 祿存 or sát clause. Which reading the product follows stays UNRESOLVED_CONFLICT (owner). Any change: SEPARATE_PR_REQUIRED.",
+  "rulingSource": "escalations/ESCALATION_RULINGS.json (E1; rulings by Opus reviewers V1-V3 as relayed by the Lead)"
+ },
+ {
+  "id": "ESC-A8-02",
+  "routeTo": "Lead (owner decision) -> Opus 5.5 high reviewer",
+  "kind": "IDENTITY_FRAMING",
+  "state": "UNRESOLVED_CONFLICT",
+  "question": "A7 TXV-03/02 select the equivalence tiankong_hour = runtime Dia Khong (bind by id). docs/engineering/KNOWLEDGE_PROJECTION_CONTRACT.md:291 says the adapter creates no runtime star ID, alias merge or tiankong-to-dia_khong mapping. May the equivalence exist outside the adapter as a reviewed binding table?",
+  "evidence": [
+   "docs/engineering/KNOWLEDGE_PROJECTION_CONTRACT.md:291",
+   "backend/src/knowledge/projection/wave3Supporting.js:64",
+   "a7-variants/DECISIONS.json TXV-03, TXV-02",
+   "a8-engine/DECISIONS.json A8-06-identity-linking-tiankong"
+  ],
+  "candidates": [
+   "Allow a separate, reviewed binding table (a policy change; versioned, human-approved, never an alias merge)",
+   "Forbid any link; source-text clauses naming 天空 stay unbound until the contract is revised"
+  ],
+  "strongestCounterargument": "The contract sentence may forbid only an implicit link created by the adapter, in which case a reviewed table is already allowed and no policy change is needed.",
+  "currentState": "RULED (V2). Executable binding SEPARATE_PR_REQUIRED.",
+  "needs": "Lead/owner reading of the contract intent.",
+  "states": [
+   "AI_RECOMMENDED_FOR_VN_PROFILE"
+  ],
+  "statesScope": "Applies to the framing only (\"use the record's recorded runtimeName\"). V2 ruled this is NOT a policy change. The executable link is implementationPermittedNow SEPARATE_PR_REQUIRED.",
+  "ruling": "V2: frame TXV-03 as 'use the record's recorded runtimeName' (no alias merge, no star-id equivalence in the adapter). Any executable binding is SEPARATE_PR_REQUIRED.",
+  "rulingSource": "escalations/ESCALATION_RULINGS.json (E1; rulings by Opus reviewers V1-V3 as relayed by the Lead)",
+  "implementationPermittedNow": "SEPARATE_PR_REQUIRED"
+ },
+ {
+  "id": "ESC-A8-03",
+  "routeTo": "Lead",
+  "kind": "ENGINEERING_DEFECT",
+  "state": "ENGINEERING_SAFE_TO_PREPARE",
+  "question": "The 3B contract accepts tuan and triet as star ids but the chart-fact star index ignores the isTuan/isTriet flags, so star_present returns NO_MATCH and star_absent returns MATCH when Menh carries the marker. Fix by rejecting marker ids, or by adding a marker operand?",
+  "evidence": [
+   "backend/src/knowledge/conditional/contract.js validateInternalCondition (getStarById only)",
+   "backend/src/knowledge/conditional/chartFacts.js:36",
+   "A8 probe: Menh isTriet and Menh isTuan real charts; Hoa Loc control behaves correctly"
+  ],
+  "candidates": [
+   "Reject marker-category ids as INVALID_CONDITION (internal API behaviour change, no consumer)",
+   "Add an approved marker operand with a fact source for the flags (new operand)"
+  ],
+  "strongestCounterargument": "No production consumer exists, so the defect is latent; a silent false negative would matter only when a consumer is added.",
+  "currentState": "RULED (V3). Separate small PR.",
+  "needs": "Lead decision.",
+  "states": [
+   "ENGINEERING_SAFE_TO_PREPARE"
+  ],
+  "statesScope": "Applies to a separate small PR; not this PR.",
+  "ruling": "V3: real defect. Fix in a separate small PR that rejects marker-category ids in contract.js. Not in this PR.",
+  "rulingSource": "escalations/ESCALATION_RULINGS.json (E1; rulings by Opus reviewers V1-V3 as relayed by the Lead)"
+ },
+ {
+  "id": "ESC-A8-04",
+  "routeTo": "Lead (owner decision)",
+  "kind": "ARCHITECTURE_POLICY",
+  "state": "REQUIRES_POLICY_CHANGE",
+  "question": "A2 SA-14 and P-SCOPED-QUANSHU imply a clause-evaluation Tu Hoa table that differs from the displayed table. The 3B fact view has exactly one table. Should chart facts ever carry a second, profile-scoped Hoa view, or must every Hoa-keyed clause run on the runtime table?",
+  "evidence": [
+   "a2-tuhoa/DECISIONS.json SA-14, TP-ENG-01",
+   "backend/src/knowledge/conditional/chartFacts.js:36 (normalizeChart without lunarInfo)",
+   "a8-engine/RUNTIME_IMPACT_MATRIX.json tuhoaAlternativesFormulaLevel"
+  ],
+  "candidates": [
+   "Keep one table; Hoa-keyed clauses run only on the runtime table and carry the editorial label",
+   "Add a profile-scoped fact view (second fact source, new operand, separate approved PR)"
+  ],
+  "strongestCounterargument": "Formula-level sensitivity is small (0.64% to 2.45% of grid charts under any alternative), which argues for the single table; but a source-scoped evaluation of a source-text clause would then silently use a Vietnamese editorial cell.",
+  "currentState": "RULED (V3). Operand stays unresolved:tu_hoa.",
+  "needs": "Owner decision after HW-10.",
+  "states": [
+   "AI_SELECTED_PROVISIONAL",
+   "REQUIRES_POLICY_CHANGE"
+  ],
+  "statesScope": "No second Hoa view is selected; a tu_hoa_profile operand would need a policy change.",
+  "ruling": "V3: no second Hoa view. Source-scoped Hoa clauses stay unresolved:tu_hoa. A tu_hoa_profile operand is REQUIRES_POLICY_CHANGE.",
+  "rulingSource": "escalations/ESCALATION_RULINGS.json (E1; rulings by Opus reviewers V1-V3 as relayed by the Lead)"
+ }
+]

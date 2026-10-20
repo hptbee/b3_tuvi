@@ -1,0 +1,353 @@
+{
+  "schema": "a5-decisions/1",
+  "worker": "A5",
+  "scope": "Vietnamese interpretation terminology",
+  "noBacklogRows": true,
+  "humanGateUnchanged": true,
+  "records": [
+    {
+      "questionKind": "VN_PRODUCT_CONVENTION",
+      "sourceFamily": "none (product-internal terminology; Chinese terms kept as metadata only)",
+      "edition": "n/a",
+      "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+      "runtimeImpact": "None from this packet (documentation only). Any label change in code is a later Lead-owned PR.",
+      "chartOutputImpact": "None. No file outside a5-terminology/ was modified; chart output unchanged.",
+      "compatibilityStrategy": "Keep stable ids and engine display strings; add aliases or UI label maps only; never rename engine star names without an alias and a separate PR.",
+      "id": "A5-T01",
+      "topic": "12 function palaces",
+      "question": "Which Vietnamese form is canonical for the 12 palace names across UI, API and prose?",
+      "selected": "Title Case from palaceCatalog.canonicalName: Mệnh, Phụ Mẫu, Phúc Đức, Điền Trạch, Quan Lộc, Nô Bộc, Thiên Di, Tật Ách, Tài Bạch, Tử Tức, Phu Thê, Huynh Đệ. ALL CAPS chartLabel stays a presentation/key form only. Per E-A5-03 (ruled by E1): Nô Bộc and Tử Tức stay canonical; Giao Hữu (modern, unattested in repo witnesses) and Tử Nữ may appear only as labelled aliases.",
+      "alternatives": [
+        "sentence case (frontend PALACE_LABELS: Phụ mẫu, Quan lộc, ...)",
+        "ALL CAPS chartLabel in prose",
+        "Giao Hữu for Nô Bộc; Con cái for Tử Tức (modern relabels)"
+      ],
+      "evidence": [
+        "backend/src/engine/palaceCatalog.js:12-23",
+        "frontend/src/components/structuredAnalysisContract.js:2-15",
+        "backend/src/engine/constants.js:8-11",
+        "TERMS.json palace.*"
+      ],
+      "whyFitsVietnameseUsage": "The 12 names are fixed proper-noun-like terms in Vietnamese Tử Vi practice; the backend catalog already uses Title Case and is the declared single source for palaceId.",
+      "strongestCounterargument": "Sentence case reads more naturally inside running UI text and the frontend already ships it (structuredAnalysisContract.js:4-14), so a rename touches tests.",
+      "confidence": "HIGH",
+      "uncertainty": "Not checked against a printed Vietnamese style reference; only against product code.",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE",
+        "TEXTUALLY_SUPPORTED",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "confidenceBasis": "Basis: backend catalog is the declared single source and all 12 names match across backend and frontend; only case differs.",
+      "statesScope": {
+        "AI_RECOMMENDED_FOR_VN_PROFILE": "VN_PRODUCT_CONVENTION: Title Case canonical names; labelled aliases only",
+        "TEXTUALLY_SUPPORTED": "HISTORICAL_READING: 子女 = 子息 and 奴仆/奴僕 as classical names (E-A5-03)",
+        "INSUFFICIENT_EVIDENCE": "HISTORICAL_READING: attestation of 交友 / Giao Hữu in repo witnesses"
+      }
+    },
+    {
+      "questionKind": "VN_PRODUCT_CONVENTION",
+      "sourceFamily": "none (product-internal terminology; Chinese terms kept as metadata only)",
+      "edition": "n/a",
+      "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+      "runtimeImpact": "None from this packet (documentation only). Any label change in code is a later Lead-owned PR.",
+      "chartOutputImpact": "None. No file outside a5-terminology/ was modified; chart output unchanged.",
+      "compatibilityStrategy": "Keep stable ids and engine display strings; add aliases or UI label maps only; never rename engine star names without an alias and a separate PR.",
+      "id": "A5-T02",
+      "topic": "Mệnh and Thân",
+      "question": "How should Mệnh and Thân be named, given Thân is an overlay on a function palace?",
+      "selected": "\"Cung Mệnh\" (or \"Mệnh\") for the palace; Thân shown as an overlay: \"Thân cư <tên cung>\" or \"Thân (lớp phủ, không phải cung thứ 13)\". Avoid \"Cung Thân\" as if it were a 13th palace.",
+      "alternatives": [
+        "\"Cung Thân\" as a palace (legacy meanings shortName)",
+        "\"Mệnh / Thân\" as one double label (kept only as an accepted input form in meaningRoutes)"
+      ],
+      "evidence": [
+        "backend/src/engine/palaceCatalog.js:6",
+        "backend/src/engine/palaceCatalog.js:24",
+        "frontend/src/components/StructuredAnalysis.jsx:44",
+        "backend/src/data/meanings/legacy-palaces.v1.json:204-205",
+        "backend/src/routes/meaningRoutes.js:63-85"
+      ],
+      "whyFitsVietnameseUsage": "Vietnamese practice speaks of \"Thân cư ...\" (body placed in a palace); the engine models Thân as an overlay, so the label should not contradict the model.",
+      "strongestCounterargument": "Many Vietnamese books and the legacy seed say \"Cung Thân\" as a topic in its own right (legacy-palaces.v1.json:204); readers may expect that heading.",
+      "confidence": "MEDIUM",
+      "uncertainty": "The legacy seed text is unreviewed (legacy_unverified); relabelling its shortName is a content PR.",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE"
+      ],
+      "confidenceBasis": "Basis: engine model (overlay) is explicit, but legacy seed and common Vietnamese books disagree on \"Cung Thân\" wording."
+    },
+    {
+      "questionKind": "VN_PRODUCT_CONVENTION",
+      "sourceFamily": "none (product-internal terminology; Chinese terms kept as metadata only)",
+      "edition": "n/a",
+      "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+      "runtimeImpact": "None from this packet (documentation only). Any label change in code is a later Lead-owned PR.",
+      "chartOutputImpact": "None. No file outside a5-terminology/ was modified; chart output unchanged.",
+      "compatibilityStrategy": "Keep stable ids and engine display strings; add aliases or UI label maps only; never rename engine star names without an alias and a separate PR.",
+      "id": "A5-T03",
+      "topic": "chính tinh, phụ tinh and good/bad groupings",
+      "question": "What are the canonical names for star classes, and how should engine goodStars/badStars/minorStars be shown?",
+      "selected": "\"Chính tinh\" (14 stars, SEEDED_GROUP chinh_tinh) and \"Phụ tinh\" as UI class names. Engine arrays goodStars/badStars/minorStars stay internal field names; in UI avoid \"sao tốt/sao xấu\". \"Cát tinh\", \"Sát tinh\", \"Bại tinh\" are used only as labelled traditional classification names, never as a verdict. Tứ Hóa is its own class, not folded into phụ tinh.",
+      "alternatives": [
+        "\"sao tốt / sao xấu\"",
+        "\"Bàng tinh\" / \"Trung tinh\" (unused today)",
+        "legacy group code hoa_tinh vs catalog tu_hoa (internal id mismatch, documented in a starCatalog.js comment)"
+      ],
+      "evidence": [
+        "backend/src/engine/starCatalog.js:13-33",
+        "backend/src/engine/normalizeChart.js:16-18",
+        "backend/src/engine/tuviRules.mjs:115-116",
+        "frontend/src/components/TuViChart.jsx:101",
+        "frontend/src/components/CachCucPanel.jsx:134",
+        "backend/src/knowledge/combinationBatch.js:58"
+      ],
+      "whyFitsVietnameseUsage": "\"Chính tinh / phụ tinh\" is the near-universal Vietnamese split; Cát/Sát/Hung are traditional class names, and the product already labels them as classification, not interpretation (CachCucPanel.jsx:134).",
+      "strongestCounterargument": "Engine membership of badStars is code-defined and may not equal the traditional Sát/Bại tinh sets, so even the traditional names could mislead; membership was not audited star by star.",
+      "confidence": "MEDIUM",
+      "uncertainty": "goodStars/badStars membership versus traditional classes was not audited. \"Sát tinh\" appears in both cases and \"Hung tinh\" once.",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE"
+      ],
+      "confidenceBasis": "Basis: class names are standard and already used with disclaimers; engine group membership against traditional sets was not audited."
+    },
+    {
+      "questionKind": "VN_PRODUCT_CONVENTION",
+      "sourceFamily": "none (product-internal terminology; Chinese terms kept as metadata only)",
+      "edition": "n/a",
+      "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+      "runtimeImpact": "None from this packet (documentation only). Any label change in code is a later Lead-owned PR.",
+      "chartOutputImpact": "None. No file outside a5-terminology/ was modified; chart output unchanged.",
+      "compatibilityStrategy": "Keep stable ids and engine display strings; add aliases or UI label maps only; never rename engine star names without an alias and a separate PR.",
+      "id": "A5-T04",
+      "topic": "brightness grade labels (Vietnamese side)",
+      "question": "What Vietnamese labels and code letters represent the runtime brightness grades?",
+      "selected": "Runtime codes M V Đ B H are labelled Miếu, Vượng, Đắc, Bình, Hãm (starCatalog BRIGHTNESS_LABEL and the chart legend). Short forms are canonical in UI. \"Đắc địa\" and \"Hãm địa\" are accepted prose variants; \"Nhập Miếu\" is a formation-title idiom, not a grade label. A missing code means \"no grade recorded\", not Bình.",
+      "alternatives": [
+        "Đắc địa / Hãm địa as canonical long forms (used in combinations.json context strings and legacy seed \"Đắc Địa\"/\"Hãm Địa\")",
+        "adding further grade codes (no runtime evidence)"
+      ],
+      "evidence": [
+        "backend/src/engine/starCatalog.js:38-44",
+        "backend/src/data/starStatus.json:1-23",
+        "backend/src/engine/starNames.js:35-39",
+        "frontend/src/components/TuViChart.jsx:101",
+        "backend/src/data/combinations.json:146,265,422,494,529,1046,1110,1523,1744",
+        "backend/src/data/meanings/legacy-stars.v1.json:38,42,75,79"
+      ],
+      "whyFitsVietnameseUsage": "Single-word grades are how the product legend presents them, and the legend already says that no code is not a specific grade.",
+      "strongestCounterargument": "Vietnamese prose widely says \"đắc địa/hãm địa\" and the existing catalog text already mixes both, so forcing the short form may read abrupt.",
+      "confidence": "HIGH",
+      "uncertainty": "Only the five codes present in starStatus.json were observed; no other grade code exists in the runtime.",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE"
+      ],
+      "confidenceBasis": "Basis: all five codes and their labels are read directly from starCatalog.js and starStatus.json; the legend already states the missing-code rule."
+    },
+    {
+      "questionKind": "VN_PRODUCT_CONVENTION",
+      "sourceFamily": "none (product-internal terminology; Chinese terms kept as metadata only)",
+      "edition": "n/a",
+      "implementationPermittedNow": "NONE",
+      "runtimeImpact": "None from this packet (documentation only). Any label change in code is a later Lead-owned PR.",
+      "chartOutputImpact": "None. No file outside a5-terminology/ was modified; chart output unchanged.",
+      "compatibilityStrategy": "Keep stable ids and engine display strings; add aliases or UI label maps only; never rename engine star names without an alias and a separate PR.",
+      "id": "A5-T04b",
+      "topic": "brightness grades vs Chinese terms",
+      "question": "How do the VN display terms Miếu/Vượng/Đắc/Bình/Hãm relate to source-specific Chinese grade terms (廟/旺/得地/平和/落陷, and 閑/閑宮)?",
+      "selected": "The VN display terms map to the runtime scale M/V/Đ/B/H only (starStatus.json: matches T1 (Tân Biên) for the 14 major-star rows; minor-star rows undocumented), which stays the only display/evaluation scale. Chinese grade terms (廟/旺/得地/平和/落陷/閑) are source-labelled metadata per witness; NO one-to-one crosswalk is asserted. 閑/閑宮 is not mapped to any VN grade, except as the T1-specific gloss \"hãm địa\", which must be labelled T1-specific.",
+      "alternatives": [
+        "one-to-one 廟旺得平陷 crosswalk (rejected: 陷 vs Hãm overlaps only partially, 18 of 21 落陷 cells vs 50 H cells)",
+        "閑 as Bình or Hãm (rejected as general mapping)",
+        "T1 gloss nhàn cung = hãm địa (kept only as labelled T1-specific metadata)"
+      ],
+      "evidence": [
+        "a3-brightness/DECISIONS.json and BRIGHTNESS_RESOLUTION.md (A3-R1, A3-R2, A3-R4, A3-R7, Q-BR-01.A)",
+        "a3-brightness counts as reported by A3: WQC 21 落陷 cells vs runtime 50 H; 18 both, 3 落陷-only, 32 H-only; 閑 list W2:57-60 is a separate 15-cell set; T1 glosses at L2310, L2475, L3078 (locators only, no text)",
+        "backend/src/data/starStatus.json:1-23"
+      ],
+      "whyFitsVietnameseUsage": "Keeps one Vietnamese display scale while preventing a Hán-Việt homophone (陷 = Hãm) from implying cell-level equality.",
+      "strongestCounterargument": "Hãm is literally the Hán-Việt reading of 陷, so users will assume equality; per-witness labelling adds UI complexity.",
+      "confidence": "MEDIUM",
+      "uncertainty": "Verse 閑宮 vs 陷 stays unresolved in A3 (Q-BR-01.A); human review required. Not re-derived by A5.",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE",
+        "TEXTUALLY_SUPPORTED",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "alignedWithA3": true,
+      "confidenceBasis": "Basis: rests on A3 measured overlap counts and locators; the verse 閑宮 vs 陷 conflict stays open in A3.",
+      "statesScope": {
+        "AI_RECOMMENDED_FOR_VN_PROFILE": "VN_PRODUCT_CONVENTION: runtime M/V/Đ/B/H is the only display scale; no crosswalk",
+        "TEXTUALLY_SUPPORTED": "HISTORICAL_READING: 陷 vs Hãm partial overlap and separate 閑 list (A3 counts)",
+        "INSUFFICIENT_EVIDENCE": "HISTORICAL_READING: verse/commentary 閑宮 vs 陷 stays unresolved in A3 (Q-BR-01.A)"
+      }
+    },
+    {
+      "questionKind": "VN_PRODUCT_CONVENTION",
+      "sourceFamily": "none (product-internal terminology; Chinese terms kept as metadata only)",
+      "edition": "n/a",
+      "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+      "runtimeImpact": "None from this packet (documentation only). Any label change in code is a later Lead-owned PR.",
+      "chartOutputImpact": "None. No file outside a5-terminology/ was modified; chart output unchanged.",
+      "compatibilityStrategy": "Keep stable ids and engine display strings; add aliases or UI label maps only; never rename engine star names without an alias and a separate PR.",
+      "id": "A5-T05",
+      "topic": "cách cục, thành cách, phá cách",
+      "question": "What do the three terms mean in product copy and how should they be written?",
+      "selected": "\"cách cục\" = named star configuration (heading form \"Cách cục\"). \"Thành cách\" = formation conditions satisfied per a named source; \"phá cách\" = breaking conditions per a named source. A runtime pattern match proves neither; copy says \"khớp mẫu\" unless source conditions are implemented. Category labels Cát Cách / Hung Bại Cách / Đặc biệt cách stay as traditional class names.",
+      "alternatives": [
+        "\"cách\" alone",
+        "\"bị phá cách\" as a status without implemented breaking conditions",
+        "\"cách tốt / cách xấu\""
+      ],
+      "evidence": [
+        "backend/src/engine/evidenceV3.js:67",
+        "frontend/src/components/StructuredAnalysis.jsx:84",
+        "frontend/src/components/CachCucPanel.jsx:7-9,134,190",
+        "backend/src/engine/combinationMatch.js:30-31"
+      ],
+      "whyFitsVietnameseUsage": "The trio cách cục / thành cách / phá cách is the standard Vietnamese vocabulary, and the product already refuses to equate a match with formation.",
+      "strongestCounterargument": "StructuredAnalysis.jsx:84 renders English status tokens (unknown, not_implemented) next to the Vietnamese terms; inconsistent, though intentionally machine-facing.",
+      "confidence": "MEDIUM",
+      "uncertainty": "How individual formations define thành/phá is source-specific and belongs to A8/A7, not terminology.",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE"
+      ],
+      "confidenceBasis": "Basis: product copy already separates match from formation; per-formation conditions are not checked here."
+    },
+    {
+      "questionKind": "VN_PRODUCT_CONVENTION",
+      "sourceFamily": "none (product-internal terminology; Chinese terms kept as metadata only)",
+      "edition": "n/a",
+      "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+      "runtimeImpact": "None from this packet (documentation only). Any label change in code is a later Lead-owned PR.",
+      "chartOutputImpact": "None. No file outside a5-terminology/ was modified; chart output unchanged.",
+      "compatibilityStrategy": "Keep stable ids and engine display strings; add aliases or UI label maps only; never rename engine star names without an alias and a separate PR.",
+      "id": "A5-T06",
+      "topic": "Tứ Hóa",
+      "question": "Canonical spelling and casing for Tứ Hóa and its four members?",
+      "selected": "\"Tứ Hóa\" (capital H as a named system); members \"Hóa Lộc\", \"Hóa Quyền\", \"Hóa Khoa\", \"Hóa Kỵ\". Accepted prose variants: \"tứ hóa\", \"Hoá\", \"Hóa Kị\". Which stems map to which stars is A2 profile work and is not decided here.",
+      "alternatives": [
+        "Hoá (old tone placement)",
+        "Hóa Kị",
+        "\"Tứ hóa\" lowercase h in UI labels"
+      ],
+      "evidence": [
+        "backend/src/engine/constants.js:28-29",
+        "frontend/src/components/StructuredAnalysis.jsx:28,406,432",
+        "backend/src/data/formulaV1.mjs (lowercase tứ hóa; counts in TERMS.json)",
+        "backend/src/engine/starCatalog.js:30-33"
+      ],
+      "whyFitsVietnameseUsage": "Hóa with the tone on o matches product star names (no Hoá found in backend/src or frontend/src) and Kỵ matches all star data.",
+      "strongestCounterargument": "Old orthography Hoá/Kị is common in classical-Vietnamese print; switching would not be wrong, only inconsistent with the data.",
+      "confidence": "HIGH",
+      "uncertainty": "None for spelling. \"Tứ hóa hạn\" (StructuredAnalysis.jsx:28) is a cycle label whose meaning is outside this packet.",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE"
+      ],
+      "confidenceBasis": "Basis: spelling is uniform in data (no Hoá/Kị found); only UI casing varies."
+    },
+    {
+      "questionKind": "VN_PRODUCT_CONVENTION",
+      "sourceFamily": "none (product-internal terminology; Chinese terms kept as metadata only)",
+      "edition": "n/a",
+      "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+      "runtimeImpact": "None from this packet (documentation only). Any label change in code is a later Lead-owned PR.",
+      "chartOutputImpact": "None. No file outside a5-terminology/ was modified; chart output unchanged.",
+      "compatibilityStrategy": "Keep stable ids and engine display strings; add aliases or UI label maps only; never rename engine star names without an alias and a separate PR.",
+      "id": "A5-T07",
+      "topic": "Đại hạn / Tiểu hạn / lưu niên / tuổi mụ",
+      "question": "Canonical period terms and how to keep them apart?",
+      "selected": "\"Đại hạn\", \"Tiểu hạn\", \"Lưu niên\" (lowercase after the first word) and \"tuổi mụ\" for nominal age. They are distinct terms: per E-A5-02 (ruled by E1) 小限 and 流年 are distinct and never aliased. Avoid the umbrella \"vận hạn\" as a prediction; use \"hạn\" only generically. Lowercase \"đại hạn\" in PalaceBox is a casing variant.",
+      "alternatives": [
+        "\"Đại vận / Tiểu vận\" (0 occurrences)",
+        "\"Đại Hạn\" title case (0)",
+        "Tiểu hạn = Lưu niên (rejected by E1, E-A5-02)"
+      ],
+      "evidence": [
+        "frontend/src/components/StructuredAnalysis.jsx:25-28,363,396-433",
+        "frontend/src/components/PalaceBox.jsx:47",
+        "frontend/src/components/TuViChart.jsx:101",
+        "backend/src/interpretation/analyze.js:61,65"
+      ],
+      "whyFitsVietnameseUsage": "The product uses Đại hạn / Tiểu hạn consistently, and \"tuổi mụ\" matches Vietnamese age counting.",
+      "strongestCounterargument": "Tiểu hạn placement here is a software-profile (iztro) convention, so the shared Vietnamese name may over-suggest one classical method.",
+      "confidence": "MEDIUM",
+      "uncertainty": "Resolved for label separation by E1 (E-A5-02). Tiểu hạn placement used by the product is still a software-profile (iztro) convention.",
+      "states": [
+        "TEXTUALLY_SUPPORTED",
+        "AI_RECOMMENDED_FOR_VN_PROFILE"
+      ],
+      "confidenceBasis": "Basis: product labels are consistent and E1 (E-A5-02) ruled 小限 and 流年 distinct from committed witnesses; tuổi mụ and tiểu hạn placement remain software-profile conventions.",
+      "statesScope": {
+        "TEXTUALLY_SUPPORTED": "HISTORICAL_READING: 小限 and 流年 are distinct pointers in the 全書 family (E-A5-02)",
+        "AI_RECOMMENDED_FOR_VN_PROFILE": "VN_PRODUCT_CONVENTION: separate labels, no alias"
+      }
+    },
+    {
+      "questionKind": "VN_PRODUCT_CONVENTION",
+      "sourceFamily": "none (product-internal terminology; Chinese terms kept as metadata only)",
+      "edition": "n/a",
+      "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+      "runtimeImpact": "None from this packet (documentation only). Any label change in code is a later Lead-owned PR.",
+      "chartOutputImpact": "None. No file outside a5-terminology/ was modified; chart output unchanged.",
+      "compatibilityStrategy": "Keep stable ids and engine display strings; add aliases or UI label maps only; never rename engine star names without an alias and a separate PR.",
+      "id": "A5-T08",
+      "topic": "Phù/Phụ and other spelling variants",
+      "question": "Which spellings are canonical where Phù/Phụ, Hỷ/Hỉ, Tí/Tý and Tị/Tỵ vary?",
+      "selected": "Keep engine strings: Tả Phù (alias Tả Phụ, already mapped), Thai Phụ, Phụ Mẫu, and the Phù stars Quan/Tử/Bệnh/Trực/Đường Phù. Do not auto-normalise Phù and Phụ across stars. Hỉ Thần vs Thiên Hỷ is a real internal inconsistency: recommend Hỷ for both; chi stay Tí/Tị with Tý/Tỵ accepted as prose variants.",
+      "alternatives": [
+        "Hỉ for both (modern i)",
+        "Tả Phụ as canonical",
+        "Tý/Tỵ as canonical chi spellings (still used in prose)"
+      ],
+      "evidence": [
+        "backend/src/engine/starNames.js:5,23-26",
+        "backend/src/engine/constants.js:50,57",
+        "backend/src/data/bsArray.json:9",
+        "backend/src/engine/conditionEval.js:15,20",
+        "backend/src/data/rulesV2.json:28"
+      ],
+      "whyFitsVietnameseUsage": "Tả Phù is the dominant Vietnamese form; Hỷ matches Thiên Hỷ already in data.",
+      "strongestCounterargument": "Renaming Hỉ Thần changes a bsArray.json key and star id suffix, risking stored charts; renaming Thiên Hỷ to Thiên Hỉ is equally valid.",
+      "confidence": "MEDIUM",
+      "uncertainty": "User expectation was not surveyed; the Phù vs Phụ choice for the 輔 stars is a reading convention not tested against sources.",
+      "states": [
+        "AI_SELECTED_PROVISIONAL"
+      ],
+      "confidenceBasis": "Basis: variants are counted in code, but no user survey and no source test of Phù vs Phụ for 輔 stars."
+    },
+    {
+      "questionKind": "METHODOLOGY",
+      "sourceFamily": "none (product-internal terminology; Chinese terms kept as metadata only)",
+      "edition": "n/a",
+      "implementationPermittedNow": "SEPARATE_PR_REQUIRED",
+      "runtimeImpact": "None from this packet (documentation only). Any label change in code is a later Lead-owned PR.",
+      "chartOutputImpact": "None. No file outside a5-terminology/ was modified; chart output unchanged.",
+      "compatibilityStrategy": "Keep stable ids and engine display strings; add aliases or UI label maps only; never rename engine star names without an alias and a separate PR.",
+      "id": "A5-T09",
+      "topic": "confidence and uncertainty language",
+      "question": "How should conditional interpretation be phrased?",
+      "selected": "Attribute, condition, hedge: \"Theo [nguồn], khi [điều kiện] thì thường được luận là [ý]\"; \"Công thức này mô tả cấu trúc sao, không phải dự đoán\"; \"Chưa đủ dữ kiện để luận\"; \"Một số trường phái luận khác\". See TERMINOLOGY.md section 6 for permitted and forbidden phrases.",
+      "alternatives": [
+        "numeric confidence percentages (uncalibrated; forbidden by CONTRACT)",
+        "unattributed declaratives (\"bạn sẽ ...\")"
+      ],
+      "evidence": [
+        "backend/src/engine/combinationMatch.js:30-31",
+        "frontend/src/components/CachCucPanel.jsx:190",
+        "frontend/src/components/StructuredAnalysis.jsx:69,292",
+        "frontend/src/components/TuViChart.jsx:121",
+        "backend/src/data/combinations.json:587,809"
+      ],
+      "whyFitsVietnameseUsage": "Matches the existing product disclaimers and avoids health, financial and personal claims.",
+      "strongestCounterargument": "Heavy hedging can read as evasive to users who expect a direct reading.",
+      "confidence": "MEDIUM",
+      "uncertainty": "Not user-tested; legacy catalog descriptions still contain stronger wording and are out of scope.",
+      "states": [
+        "AI_RECOMMENDED_FOR_VN_PROFILE"
+      ],
+      "confidenceBasis": "Basis: mirrors existing disclaimers in code; not user-tested and legacy descriptions are stronger."
+    }
+  ],
+  "dispositions": []
+}

@@ -1,0 +1,30 @@
+{
+  "packet": "vietnamese-editorial-adjudication-v1",
+  "worker": "A2",
+  "file": "ESCALATIONS.json",
+  "note": "A2 runs as Opus 5.5 (self-reported). These items cannot be settled by any AI reviewer, because each needs a human reading of a physical or image witness. They stay UNRESOLVED_CONFLICT or INSUFFICIENT_EVIDENCE for the historical question. The Vietnamese product recommendation in DECISIONS.json does not wait on them.",
+  "escalations": [
+    {
+      "id": "A2-ESC-01",
+      "relatesTo": ["SA-13", "A2-CELL-TAN-QUYEN"],
+      "question": "Does any T1 copy other than the 2014 InDesign rebuild (tan-bien-nxb-thoi-dai-2012, VV 3328/2012; tan-bien-archive-2017-multipart) print 天梁 or 太陽 as 辛 化權 at §8.23?",
+      "evidenceIds": ["E-T1-GLYPH", "E-T1-TL", "E-T1-EDITIONS", "E-QING-25", "E-DISTINCT"],
+      "locators": ["T1 2014 PDF sha256 941b1045…b4458, page index 13 (p.14), text layer L445 (line sha256 31003825…)", "docs/knowledge/sources.json:54, :294-312", "ws2-1963110.txt:25"],
+      "candidateConclusions": ["The 2014 rebuild introduced 天梁 (T1 erratum; the VN convention 太陽 is then consistent with T1)", "Earlier prints also carry 天梁 (a T1 school variant; P-T1-TEXT-LAYER becomes a genuine Vietnamese profile and the VN recommendation departs from it knowingly)"],
+      "strongestCounterargument": "The recommended Vietnamese convention currently rests on Chinese-family and software witnesses against the only Vietnamese table witness.",
+      "routeTo": "READER_VN (human); not resolvable by an AI reviewer from repository evidence",
+      "state": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "id": "A2-ESC-02",
+      "relatesTo": ["SA-14", "A2-CELL-NHAM-KHOA", "HW-10.b"],
+      "question": "Is 壬 化科 = 左輔 in T1 a Vietnamese reading independent of modern Chinese-language practice, or a shared later substitution for the 全書's 府 (天府)?",
+      "evidenceIds": ["E-QING-27", "E-MING-K", "E-T1-TL", "E-IZ-DOC", "E-IZ-CODE"],
+      "locators": ["ws2-1963110.txt:27", "w1_juan3_K.txt:54", "T1 L446 (locator only)", "review-context.txt:2533, :2535"],
+      "candidateConclusions": ["Keep 左輔 as the Vietnamese convention and 天府 as the labelled 全書 profile (A2 recommendation; MULTIPLE_VALID_PROFILES)", "Treat 左輔 as a modern-school convention and label the VN row accordingly"],
+      "strongestCounterargument": "Both 全書 editions agree on 府, and the only Vietnamese evidence is one retypeset file whose text layer cannot be cross-checked at font-code level for this cell.",
+      "routeTo": "OWNER (label, HW-10.b) and DOMAIN_REVIEWER (Vietnamese manual survey; A1 scope)",
+      "state": "UNRESOLVED_CONFLICT"
+    }
+  ]
+}

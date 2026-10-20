@@ -1,0 +1,30 @@
+{
+ "packet": "vietnamese-editorial-adjudication-v1",
+ "worker": "A10",
+ "file": "ESCALATIONS.json",
+ "note": "A10 runs as Opus 5.5 (self-reported). These are owner/Lead questions that block evaluation of the candidate spec; no AI reviewer can settle them. They do not change any gate.",
+ "escalations": [
+  {
+   "id": "A10-ESC-01",
+   "relatesTo": ["tuhoa_nham.c7", "A10-R04", "PQ-NHAM-02"],
+   "question": "Should Wikisource 紫微斗數全書/卷二 revid 1963110 be registered as an edition of ziwei-quanshu-tradition (sources.json editions[]), and with what authentication scope, so that a source-scoped profile identity can exist?",
+   "evidenceIds": ["E-REGISTRY", "E-W2-NO-SIHUA", "E-3B-EVIDENCE"],
+   "locators": ["docs/knowledge/sources.json:7", "source-reproducibility-v2/conflict-reassessment/CONFLICT_REASSESSMENT.json:257", "backend/src/knowledge/conditional/evidence.js:40-42"],
+   "candidateConclusions": ["Register it with a digital-transcription scope (print base UNKNOWN), which unblocks the identity only", "Do not register it; the spec stays non-evaluable"],
+   "strongestCounterargument": "Registration may be read as authenticating a transcription whose print base is unknown.",
+   "routeTo": "OWNER (registry authentication) and Lead (SEPARATE_PR_REQUIRED)",
+   "state": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "id": "A10-ESC-02",
+   "relatesTo": ["A10-R06", "SA-14", "TP-ENG-01"],
+   "question": "May a source-scoped Tứ Hóa rule ever be lowered into structural predicates (化科 palace = 天府 palace, plus a stem fact), or must it wait for an explicit profile-keyed tu_hoa operand and a birth-stem fact?",
+   "evidenceIds": ["E-3B-GRAMMAR", "E-3B-FACTS", "E-RUNTIME-HOA", "E-A10-MEASURE"],
+   "locators": ["docs/engineering/SPRINT_3B_CONDITIONAL_FOUNDATION.md:48, :56, :77", "CANDIDATE_SPEC.json expression.loweredDiagnosticForm"],
+   "candidateConclusions": ["Explicit operand only (A10 recommendation; keeps the Tứ Hóa choice visible and labelled)", "Allow lowering for single-row scopes, with a stem fact replacing the 祿存 proxy"],
+   "strongestCounterargument": "The lowered form already reproduces every AI case; an operand adds engineering surface for one cell.",
+   "routeTo": "Lead / OWNER (engineering policy; SEPARATE_PR_REQUIRED)",
+   "state": "REQUIRES_POLICY_CHANGE"
+  }
+ ]
+}

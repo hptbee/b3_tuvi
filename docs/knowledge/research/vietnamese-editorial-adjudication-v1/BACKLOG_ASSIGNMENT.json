@@ -1,0 +1,1452 @@
+{
+ "packet": "vietnamese-editorial-adjudication-v1",
+ "file": "BACKLOG_ASSIGNMENT.json",
+ "source": "human-review-preparation-v1/HUMAN_REVIEW_PRIORITY_MATRIX.json",
+ "rule": "Each of the 92 canonical rows receives exactly one disposition from the assigned worker (or the Lead).",
+ "counts": {
+  "rows": 92,
+  "byAssignee": {
+   "A10": 1,
+   "A11": 6,
+   "A12": 17,
+   "A2": 11,
+   "A3": 4,
+   "A4": 1,
+   "A6": 13,
+   "A7": 30,
+   "A9": 5,
+   "Lead": 4
+  }
+ },
+ "rows": [
+  {
+   "id": "C9-DESIGNER",
+   "aliases": [],
+   "title": "Engage an independent human c9 case designer for the batch",
+   "priorWorker": "Lead",
+   "tier": 1,
+   "decisionOwner": [
+    "OWNER",
+    "PANEL"
+   ],
+   "states": [
+    "INDEPENDENT_CASE_DESIGN_PENDING"
+   ],
+   "assignedTo": "Lead"
+  },
+  {
+   "id": "HRP-01",
+   "aliases": [],
+   "title": "Adopt (or amend) the PROPOSED rules of the review protocol before any record relies on them",
+   "priorWorker": "Lead",
+   "tier": 1,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "assignedTo": "Lead"
+  },
+  {
+   "id": "HW3-C-06",
+   "aliases": [],
+   "title": "Qing reading needed for NC-01 ages or step (S-A; S-C for the step)",
+   "priorWorker": "Lead",
+   "tier": 1,
+   "decisionOwner": [
+    "READER_QING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A11"
+  },
+  {
+   "id": "HW3-C-08",
+   "aliases": [],
+   "title": "Rule on the Source Review standard: adopt S1–S6, keep the wave-2 convention, or other; includes what \"independent\" means for c9",
+   "priorWorker": "Lead",
+   "tier": 1,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "assignedTo": "Lead"
+  },
+  {
+   "id": "HW3-C-10",
+   "aliases": [],
+   "title": "Year boundary for temporal rules (lunar new year / 立春 / per profile); linked to TP-03, recommended in the same owner session",
+   "priorWorker": "Lead",
+   "tier": 1,
+   "decisionOwner": [
+    "OWNER",
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "assignedTo": "A9"
+  },
+  {
+   "id": "NC-01.c7",
+   "aliases": [],
+   "title": "Panel c7 decision for NC-01 on the chosen scope",
+   "priorWorker": "Lead",
+   "tier": 1,
+   "decisionOwner": [
+    "PANEL"
+   ],
+   "states": [
+    "PANEL_DECISION_PENDING"
+   ],
+   "assignedTo": "A11"
+  },
+  {
+   "id": "NC01-AGE-CONV",
+   "aliases": [],
+   "title": "Age-on-anchor convention (needed only under S-A)",
+   "priorWorker": "Lead",
+   "tier": 1,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "assignedTo": "A11"
+  },
+  {
+   "id": "NC01-SCOPE",
+   "aliases": [],
+   "title": "NC-01 scope option (S-A ages included, S-B anchor and direction only, S-C step without absolute ages)",
+   "priorWorker": "Lead",
+   "tier": 1,
+   "decisionOwner": [
+    "PANEL"
+   ],
+   "states": [
+    "PANEL_DECISION_PENDING"
+   ],
+   "assignedTo": "A11"
+  },
+  {
+   "id": "NC01-WV-1",
+   "aliases": [],
+   "title": "Gloss of witness variant WV-1 (自/起) at the NC-01 governing lines",
+   "priorWorker": "Lead",
+   "tier": 1,
+   "decisionOwner": [
+    "READER_QING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A11"
+  },
+  {
+   "id": "NC01-WV-2",
+   "aliases": [],
+   "title": "Ming reading for witness variant WV-2 (only if the Ming witness W1 is relied on)",
+   "priorWorker": "Lead",
+   "tier": 1,
+   "decisionOwner": [
+    "READER_MING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A11"
+  },
+  {
+   "id": "PANEL-APPOINT",
+   "aliases": [],
+   "title": "Appoint the Source Review panel (constitution, members, conflict-of-interest forms)",
+   "priorWorker": "Lead",
+   "tier": 1,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "assignedTo": "Lead"
+  },
+  {
+   "id": "R-3",
+   "aliases": [],
+   "title": "Record Wikisource attribution and share-alike handling (gate c8)",
+   "priorWorker": "Lead",
+   "tier": 1,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "assignedTo": "A12"
+  },
+  {
+   "id": "R-4",
+   "aliases": [],
+   "title": "Record handling of the conflicting iztro transcription notices (gate c8, only if iztro copies are shown to reviewers)",
+   "priorWorker": "Lead",
+   "tier": 1,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "assignedTo": "A12"
+  },
+  {
+   "id": "R-5",
+   "aliases": [
+    "OD-5"
+   ],
+   "title": "Record the NAJ reuse terms (gate c8); no NAJ image is copied",
+   "priorWorker": "Lead",
+   "tier": 1,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "assignedTo": "A12"
+  },
+  {
+   "id": "RP-01",
+   "aliases": [],
+   "title": "Interim rule: no new T1/V1/H1 text in any new file",
+   "priorWorker": "R1",
+   "tier": 1,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "assignedTo": "A12"
+  },
+  {
+   "id": "RP-02",
+   "aliases": [
+    "OD-2",
+    "R-1"
+   ],
+   "title": "Default handling per source for T1, V1 and H1 (the R-1 decision)",
+   "priorWorker": "R1",
+   "tier": 1,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "assignedTo": "A12"
+  },
+  {
+   "id": "RP-03",
+   "aliases": [],
+   "title": "Consolidation unit and canonical-copy rule",
+   "priorWorker": "R1",
+   "tier": 1,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "assignedTo": "A12"
+  },
+  {
+   "id": "RP-04",
+   "aliases": [],
+   "title": "Mechanism for changing frozen research files",
+   "priorWorker": "R1",
+   "tier": 1,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "ENGINEERING_PENDING"
+   ],
+   "assignedTo": "A12"
+  },
+  {
+   "id": "R10",
+   "aliases": [
+    "SA-01"
+   ],
+   "title": "Unit of judgement for legacy star-meaning support: whole palace entry vs individual attribute",
+   "priorWorker": "R2",
+   "tier": 1,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "OWNER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING"
+   ],
+   "assignedTo": "A4"
+  },
+  {
+   "id": "Q-BR-01.A",
+   "aliases": [
+    "HW31-C-12(a)",
+    "HWF-04",
+    "SA-04",
+    "reconciliation R1"
+   ],
+   "title": "陷 / 閑宮 coordinated question, part A",
+   "priorWorker": "R3",
+   "tier": 1,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A3"
+  },
+  {
+   "id": "Q-BR-01.B",
+   "aliases": [
+    "HW31-A-10",
+    "HW31-B-06",
+    "HWF-06",
+    "SA-05"
+   ],
+   "title": "陷 / 閑宮 coordinated question, part B",
+   "priorWorker": "R3",
+   "tier": 1,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A3"
+  },
+  {
+   "id": "Q-BR-01.C",
+   "aliases": [
+    "HW31-C-12(b)",
+    "SA-06"
+   ],
+   "title": "陷 / 閑宮 coordinated question, part C",
+   "priorWorker": "R3",
+   "tier": 1,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "assignedTo": "A3"
+  },
+  {
+   "id": "HW-01",
+   "aliases": [],
+   "title": "Human reading of the Ming 四化訣 column, NAJ 子060-0001 冊1 f76L c10 (the 庚 and 壬 cells)",
+   "priorWorker": "R6",
+   "tier": 1,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "READER_MING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A2"
+  },
+  {
+   "id": "HW-10",
+   "aliases": [],
+   "title": "Tứ Hóa profile policy",
+   "priorWorker": "R6",
+   "tier": 1,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "assignedTo": "A2"
+  },
+  {
+   "id": "SA-14",
+   "aliases": [
+    "T07"
+   ],
+   "title": "Tứ Hóa 壬: binding of 全書 clauses that test 化科 (天府 per the 全書 row vs 左輔 per the runtime)",
+   "priorWorker": "R6",
+   "tier": 1,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "assignedTo": "A2"
+  },
+  {
+   "id": "TP-03",
+   "aliases": [],
+   "title": "Year boundary for the birth-year stem that keys natal Tứ Hóa",
+   "priorWorker": "R6",
+   "tier": 1,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "assignedTo": "A9"
+  },
+  {
+   "id": "TP-04",
+   "aliases": [],
+   "title": "Leap-month convention for the lunar birth month in natal placement",
+   "priorWorker": "R6",
+   "tier": 1,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "assignedTo": "A9"
+  },
+  {
+   "id": "TP-05",
+   "aliases": [],
+   "title": "子-hour and day-rollover convention",
+   "priorWorker": "R6",
+   "tier": 1,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "assignedTo": "A9"
+  },
+  {
+   "id": "TP-ENG-01",
+   "aliases": [
+    "ENG-SELECTOR"
+   ],
+   "title": "Engineering prerequisites for any Tứ Hóa profile beyond the runtime row",
+   "priorWorker": "R6",
+   "tier": 1,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "ENGINEERING_PENDING"
+   ],
+   "assignedTo": "A2"
+  },
+  {
+   "id": "TP-OP-01",
+   "aliases": [
+    "c3-gloss",
+    "tuhoa_canh.c3",
+    "tuhoa_nham.c3"
+   ],
+   "title": "Operand expansion of the one-character star abbreviations in the 四化訣 rows",
+   "priorWorker": "R6",
+   "tier": 1,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "READER_QING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A2"
+  },
+  {
+   "id": "tuhoa_nham.c7",
+   "aliases": [],
+   "title": "Panel profile-compatibility decision for the named scope 壬 化科 = 天府 (全書 row, natal only)",
+   "priorWorker": "R6",
+   "tier": 1,
+   "decisionOwner": [
+    "PANEL"
+   ],
+   "states": [
+    "PANEL_DECISION_PENDING"
+   ],
+   "assignedTo": "A10"
+  },
+  {
+   "id": "HW3-C-05",
+   "aliases": [],
+   "title": "The 斗君 anchor for any monthly layer, and the leap-month rule; linked to TP-04, recommended in the same owner session",
+   "priorWorker": "Lead",
+   "tier": 2,
+   "decisionOwner": [
+    "OWNER",
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "assignedTo": "A9"
+  },
+  {
+   "id": "HWF-05",
+   "aliases": [],
+   "title": "Human reading of the Ming frames cited by Q-BR-01 (recommended before parts A and B)",
+   "priorWorker": "Lead",
+   "tier": 2,
+   "decisionOwner": [
+    "READER_MING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A3"
+  },
+  {
+   "id": "OD-1",
+   "aliases": [],
+   "title": "Apply the 850734 re-pin map to frozen records, or keep it as an addendum only",
+   "priorWorker": "Lead",
+   "tier": 2,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "assignedTo": "A6"
+  },
+  {
+   "id": "RP-05",
+   "aliases": [],
+   "title": "Engineering-bound occurrences (D3, D6, S9C)",
+   "priorWorker": "R1",
+   "tier": 2,
+   "decisionOwner": [
+    "OWNER",
+    "ENGINEERING_OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "ENGINEERING_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "assignedTo": "A12"
+  },
+  {
+   "id": "RP-06",
+   "aliases": [],
+   "title": "Term and name sequences (rule C1-R1)",
+   "priorWorker": "R1",
+   "tier": 2,
+   "decisionOwner": [
+    "OWNER",
+    "LEGAL_ADVISOR"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "assignedTo": "A12"
+  },
+  {
+   "id": "RP-07",
+   "aliases": [],
+   "title": "Wording-comparison rows",
+   "priorWorker": "R1",
+   "tier": 2,
+   "decisionOwner": [
+    "OWNER",
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "assignedTo": "A12"
+  },
+  {
+   "id": "RP-08",
+   "aliases": [],
+   "title": "Editorial rows and project wording",
+   "priorWorker": "R1",
+   "tier": 2,
+   "decisionOwner": [
+    "OWNER",
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING"
+   ],
+   "assignedTo": "A12"
+  },
+  {
+   "id": "RP-09",
+   "aliases": [],
+   "title": "Whether to seek rights-holder permission",
+   "priorWorker": "R1",
+   "tier": 2,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "assignedTo": "A12"
+  },
+  {
+   "id": "RP-10",
+   "aliases": [],
+   "title": "Legal questions",
+   "priorWorker": "R1",
+   "tier": 2,
+   "decisionOwner": [
+    "LEGAL_ADVISOR"
+   ],
+   "states": [
+    "RIGHTS_PENDING"
+   ],
+   "assignedTo": "A12"
+  },
+  {
+   "id": "RP-11",
+   "aliases": [],
+   "title": "Repository distribution posture",
+   "priorWorker": "R1",
+   "tier": 2,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "assignedTo": "A12"
+  },
+  {
+   "id": "RP-12",
+   "aliases": [],
+   "title": "Git history and published copies",
+   "priorWorker": "R1",
+   "tier": 2,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "assignedTo": "A12"
+  },
+  {
+   "id": "RP-13",
+   "aliases": [],
+   "title": "Copies outside the 1,982-occurrence inventory",
+   "priorWorker": "R1",
+   "tier": 2,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "assignedTo": "A12"
+  },
+  {
+   "id": "RP-14",
+   "aliases": [],
+   "title": "Scope of the first migration pilot",
+   "priorWorker": "R1",
+   "tier": 2,
+   "decisionOwner": [
+    "OWNER",
+    "ENGINEERING_OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "ENGINEERING_PENDING"
+   ],
+   "assignedTo": "A12"
+  },
+  {
+   "id": "R850734-002",
+   "aliases": [],
+   "title": "Re-pin case (G1-thach-trung, CLAIM_SCOPE_CONTEXT)",
+   "priorWorker": "R4",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A6"
+  },
+  {
+   "id": "R850734-004",
+   "aliases": [],
+   "title": "Re-pin case (G1-thach-trung, CLAIM_SCOPE_CONTEXT)",
+   "priorWorker": "R4",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A6"
+  },
+  {
+   "id": "R850734-009",
+   "aliases": [],
+   "title": "Re-pin case (G4-cu-nhat, SOURCE_ATTRIBUTION)",
+   "priorWorker": "R4",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A6"
+  },
+  {
+   "id": "R850734-013",
+   "aliases": [],
+   "title": "Re-pin case (G2-nhat-le, SHORT_SPAN_COMPETING_LOCATOR_AND_CLAIM_SCOPE)",
+   "priorWorker": "R4",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A6"
+  },
+  {
+   "id": "R850734-014",
+   "aliases": [],
+   "title": "Re-pin case (G3-thuy-trung, SHORT_SPAN_COMPETING_LOCATOR_AND_CLAIM_SCOPE)",
+   "priorWorker": "R4",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A6"
+  },
+  {
+   "id": "R850734-020",
+   "aliases": [],
+   "title": "Re-pin case (G1-thach-trung, CLAIM_SCOPE_CONTEXT)",
+   "priorWorker": "R4",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A6"
+  },
+  {
+   "id": "R850734-025",
+   "aliases": [],
+   "title": "Re-pin case (G4-cu-nhat, SOURCE_ATTRIBUTION)",
+   "priorWorker": "R4",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A6"
+  },
+  {
+   "id": "R850734-029",
+   "aliases": [],
+   "title": "Re-pin case (G2-nhat-le, SHORT_SPAN_COMPETING_LOCATOR_AND_CLAIM_SCOPE)",
+   "priorWorker": "R4",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A6"
+  },
+  {
+   "id": "R850734-030",
+   "aliases": [],
+   "title": "Re-pin case (G3-thuy-trung, SHORT_SPAN_COMPETING_LOCATOR_AND_CLAIM_SCOPE)",
+   "priorWorker": "R4",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A6"
+  },
+  {
+   "id": "R850734-035",
+   "aliases": [],
+   "title": "Re-pin case (G3-thuy-trung, CLAIM_SCOPE_CONTEXT)",
+   "priorWorker": "R4",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A6"
+  },
+  {
+   "id": "R850734-052",
+   "aliases": [],
+   "title": "Re-pin case (G5-wenqu, NO_UNIQUE_LINE)",
+   "priorWorker": "R4",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A6"
+  },
+  {
+   "id": "R850734-054",
+   "aliases": [],
+   "title": "Re-pin case (G6-de-ngo-hung-do, WITNESS_LAYER)",
+   "priorWorker": "R4",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A6"
+  },
+  {
+   "id": "TXV-01",
+   "aliases": [
+    "HQ-B-01",
+    "TC-01"
+   ],
+   "title": "諸吉 vs 諸兇/凶 in the 紫微 answer of the 卷一 Q&A",
+   "priorWorker": "R5",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-02",
+   "aliases": [
+    "HQ-B2-04",
+    "TC-04"
+   ],
+   "title": "地空 (W2, iztro) vs 天空 (WS2) inside the 卷二 entry on the hour-placed 空 star",
+   "priorWorker": "R5",
+   "tier": 2,
+   "decisionOwner": [
+    "OWNER",
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-03",
+   "aliases": [
+    "CP-B4",
+    "HW3-B-02",
+    "HW3-B-09",
+    "SA-21",
+    "TC-05",
+    "W3-S1",
+    "X-02"
+   ],
+   "title": "天空: hour-placed star (全書) vs year-placed star (T1/iztro/runtime Thiên Không)",
+   "priorWorker": "R5",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "ENGINEERING_OWNER",
+    "OWNER",
+    "READER_MING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING",
+    "ENGINEERING_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-06",
+   "aliases": [
+    "TC-07"
+   ],
+   "title": "凋 vs 雕 (卷三, pine-and-cypress image)",
+   "priorWorker": "R5",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-08",
+   "aliases": [],
+   "title": "日上 (W2 L51, iztro) vs 月上 (WS2 L199): starting point for the hour count in the 鐵蛇關 child-danger method",
+   "priorWorker": "R5",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "READER_MING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-09",
+   "aliases": [
+    "CP-B3",
+    "HW31-B-01",
+    "X-07"
+   ],
+   "title": "丙丁 pair of the 魁鉞 placement verse: 狗 (戌, WS2) vs 鷄 (酉, Ming AI)",
+   "priorWorker": "R5",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "READER_MING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-10",
+   "aliases": [],
+   "title": "辛 pair order in the 魁鉞 verse: 虎馬 (WS2) vs 馬虎 (Ming AI)",
+   "priorWorker": "R5",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-11",
+   "aliases": [],
+   "title": "右弼 verse end point: 正月 (WS2 L46) vs 生月 (Ming AI)",
+   "priorWorker": "R5",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-12",
+   "aliases": [
+    "CIS-A-02",
+    "HW3-A-04",
+    "PS-A-31",
+    "PS-A-33"
+   ],
+   "title": "丙戊 (stem pair) vs 丙戌 (one sexagenary year) in the 破軍 子午 note (combo_40) and the 天同 午 verse (combo_41); co-variant 丁巳/丁[己/巳] in the 破軍 note",
+   "priorWorker": "R5",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "READER_MING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-13",
+   "aliases": [
+    "HQ-10",
+    "HW3-A-04"
+   ],
+   "title": "帶劍 vs 帶箭 in the 馬頭 formation name (combo_41)",
+   "priorWorker": "R5",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "OWNER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-14",
+   "aliases": [],
+   "title": "天同 午 verse: 貪 (Qing) vs [貪/會] (Ming AI, uncertain) as the second named star",
+   "priorWorker": "R5",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "READER_MING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-15",
+   "aliases": [
+    "CIS-A-05",
+    "PS-A-12"
+   ],
+   "title": "巨門 子午 (石中隱玉) stem note: 主困 (Ming AI) vs 主男 (Qing) for 丙戊 births (combo_15)",
+   "priorWorker": "R5",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "READER_MING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-16",
+   "aliases": [
+    "HW3-A-08"
+   ],
+   "title": "巨火 verse (combo_27): 陀 (Qing) vs 防[?] (Ming AI), and 曜 vs 限",
+   "priorWorker": "R5",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "READER_MING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-17",
+   "aliases": [
+    "HW3-B-05"
+   ],
+   "title": "左右同宮 note (combo_36): birth month for 丑, 十[?] (Ming AI) vs none/四 (Qing); name 緋 vs 羅",
+   "priorWorker": "R5",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "READER_MING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-22",
+   "aliases": [],
+   "title": "譚星要論 first step: 命主 (Ming AI) vs 命宮 (Qing)",
+   "priorWorker": "R5",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "READER_MING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-23",
+   "aliases": [],
+   "title": "骨髓賦 opening: 次看惡星 (Ming AI) vs 次看眾星 (Qing)",
+   "priorWorker": "R5",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "READER_MING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-24",
+   "aliases": [],
+   "title": "卷五 female-chart clauses: 為吉/為凶, 不佳/則佳, 七宮/七殺",
+   "priorWorker": "R5",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "READER_MING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-25",
+   "aliases": [
+    "HW3-B-04"
+   ],
+   "title": "火星 start for 亥卯未 years: 酉 (全書 Ming AI and Qing; runtime) vs 寅 (T1 text layer)",
+   "priorWorker": "R5",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-27",
+   "aliases": [],
+   "title": "火鈴夾命 note: 寅申 (Qing) vs 寅宮 (Ming AI) in the worked example",
+   "priorWorker": "R5",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-29",
+   "aliases": [
+    "TC-12"
+   ],
+   "title": "吉 (Ming AI) vs 言 (WS1 L858) in the gloss on the 君子 condition",
+   "priorWorker": "R5",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "READER_MING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-30",
+   "aliases": [
+    "HW3-A-12",
+    "HW31-B-04",
+    "SA-20"
+   ],
+   "title": "combo_30 retained Sprint 9C span: garbled 同宮 … 同宮 (span) vs a likely 同宮 … 對宮 reading",
+   "priorWorker": "R5",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "OWNER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING",
+    "RIGHTS_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "SA-12",
+   "aliases": [
+    "HW31-B-03",
+    "HWF-13",
+    "reconciliation R4"
+   ],
+   "title": "Tứ Hóa 庚: Ming 四化訣 row vs Ming 卷五 lists",
+   "priorWorker": "R6",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "READER_MING"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A2"
+  },
+  {
+   "id": "SA-13",
+   "aliases": [
+    "HW-09"
+   ],
+   "title": "Tứ Hóa 辛: T1 化權 cell (text layer names 天梁; every other witness 太陽)",
+   "priorWorker": "R6",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "READER_VN"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A2"
+  },
+  {
+   "id": "SA-15",
+   "aliases": [
+    "HW31-A-02(b)",
+    "reconciliation R5"
+   ],
+   "title": "Clauses that presuppose a Tứ Hóa cell no table provides (天同戌 + 丁 化忌; 巨門辰 + 辛 化忌; 太陽 化科)",
+   "priorWorker": "R6",
+   "tier": 2,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A2"
+  },
+  {
+   "id": "TP-02",
+   "aliases": [],
+   "title": "Cross-layer coherence: which Tứ Hóa table do non-natal layers use if a natal profile other than the runtime row is named?",
+   "priorWorker": "R6",
+   "tier": 2,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "assignedTo": "A2"
+  },
+  {
+   "id": "tuhoa_canh.c7",
+   "aliases": [],
+   "title": "Panel profile-compatibility decision for a Ming 庚 row scope (科 天同, 忌 天相)",
+   "priorWorker": "R6",
+   "tier": 2,
+   "decisionOwner": [
+    "PANEL"
+   ],
+   "states": [
+    "PANEL_DECISION_PENDING"
+   ],
+   "assignedTo": "A2"
+  },
+  {
+   "id": "TXV-04",
+   "aliases": [
+    "TC-13"
+   ],
+   "title": "向 (WS2 L88) vs 回 (W1 K:61) in the 天空 placement verse",
+   "priorWorker": "R5",
+   "tier": 3,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER"
+   ],
+   "states": [
+    "RESEARCH_PREPARED",
+    "HUMAN_REVIEW_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-05",
+   "aliases": [
+    "HQ-B2-03",
+    "NT-09",
+    "TC-03",
+    "TI-13"
+   ],
+   "title": "迭 vs 叠 in the 羊陀 doubling term (and the Wave 3 label 疊並)",
+   "priorWorker": "R5",
+   "tier": 3,
+   "decisionOwner": [
+    "DOMAIN_REVIEWER",
+    "OWNER"
+   ],
+   "states": [
+    "HUMAN_REVIEW_PENDING",
+    "OWNER_DECISION_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-07",
+   "aliases": [
+    "HQ-B2-02",
+    "TC-02"
+   ],
+   "title": "兇 vs 凶 (general, and the de-ngo-hung-do span)",
+   "priorWorker": "R5",
+   "tier": 3,
+   "decisionOwner": [
+    "OWNER",
+    "ENGINEERING_OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING",
+    "ENGINEERING_PENDING"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-18",
+   "aliases": [],
+   "title": "雙祿 formation name: 重返 (Qing) vs 重逢 (Ming AI)",
+   "priorWorker": "R5",
+   "tier": 3,
+   "decisionOwner": [],
+   "states": [
+    "RESEARCH_PREPARED"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-19",
+   "aliases": [],
+   "title": "貪武 line of the 骨髓賦: 威鎮 (Qing) vs 威壓 (Ming AI)",
+   "priorWorker": "R5",
+   "tier": 3,
+   "decisionOwner": [],
+   "states": [
+    "RESEARCH_PREPARED"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-20",
+   "aliases": [],
+   "title": "combo_37 line of the 骨髓賦: 允矣 (Qing) vs [允/尤]美 (Ming AI)",
+   "priorWorker": "R5",
+   "tier": 3,
+   "decisionOwner": [],
+   "states": [
+    "RESEARCH_PREPARED"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-21",
+   "aliases": [],
+   "title": "天機 巳/酉 line: 宮 after 酉 present (Ming AI) or absent (Qing)",
+   "priorWorker": "R5",
+   "tier": 3,
+   "decisionOwner": [],
+   "states": [
+    "RESEARCH_PREPARED"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-26",
+   "aliases": [],
+   "title": "Ming/Qing placement-verse differences with no rule effect (typos, AI uncertainty marks, rhyme word)",
+   "priorWorker": "R5",
+   "tier": 3,
+   "decisionOwner": [],
+   "states": [
+    "RESEARCH_PREPARED"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "TXV-28",
+   "aliases": [
+    "TC-06",
+    "TC-08",
+    "TC-09",
+    "TC-10",
+    "TC-11",
+    "TC-14"
+   ],
+   "title": "Single-family slips with no competing sense (EVIDENCE_AVAILABLE in TC)",
+   "priorWorker": "R5",
+   "tier": 3,
+   "decisionOwner": [],
+   "states": [
+    "RESEARCH_PREPARED"
+   ],
+   "assignedTo": "A7"
+  },
+  {
+   "id": "HW-11",
+   "aliases": [],
+   "title": "Locate a second printed edition of the 全書 (another Ming or early Qing print)",
+   "priorWorker": "R6",
+   "tier": 3,
+   "decisionOwner": [
+    "OWNER"
+   ],
+   "states": [
+    "OWNER_DECISION_PENDING"
+   ],
+   "assignedTo": "A2"
+  }
+ ]
+}

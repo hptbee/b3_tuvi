@@ -1,0 +1,316 @@
+{
+ "packet": "vietnamese-editorial-adjudication-v1",
+ "worker": "A4",
+ "file": "IMPACT.json",
+ "item": "R10",
+ "note": "Methodology impact list. No historical status is rewritten; this file only shows what each methodology WOULD report. Unit: one current audit statement (LEGACY_MEANING_AUDIT.json stars[].statements[], storeStatus PRESENT) unless stated. Class under A is the entry class because A has no per-statement class.",
+ "units": {
+  "statement": "current audit statement",
+  "entry": "legacy-stars.v1.json palace string, by line"
+ },
+ "baseline": {
+  "statements": 178,
+  "sourceSupported": 69
+ },
+ "scopes": {
+  "recordedR10": {
+   "entries": 2,
+   "storeLines": [
+    68,
+    91
+   ],
+   "statements": 7,
+   "sourceSupported": 5,
+   "sourceSupportedIds": [
+    "TD-07",
+    "TD-08",
+    "TD-09",
+    "TA-07",
+    "TA-08"
+   ],
+   "namedByR10": 4
+  },
+  "allAFlagged": {
+   "entries": 5,
+   "storeLines": [
+    68,
+    91,
+    69,
+    106,
+    93
+   ],
+   "statements": 14,
+   "sourceSupported": 7,
+   "sourceSupportedIds": [
+    "TD-07",
+    "TD-08",
+    "TD-09",
+    "TA-07",
+    "TA-08",
+    "TA-14",
+    "VK-11"
+   ]
+  }
+ },
+ "ssPopulation": {
+  "total": 69,
+  "inAFlaggedEntries": 7,
+  "palaceEntryJudgedByAButNotFlagged": 13,
+  "palaceEntryWithNoAResult": 8,
+  "notPalaceEntry": 41,
+  "note": "69 = 7 + 13 + 8 + 41. The 49 in the last two groups (8 + 41) have no entry-level reading by Track A. Under A they cannot be given a class until read; under P they cannot be marked flag-free, only flag-not-assessed."
+ },
+ "totalsIfApplied": {
+  "A_recordedScope": {
+   "ssAfter": 64,
+   "ssLost": 5
+  },
+  "A_allFlagged": {
+   "ssAfter": 62,
+   "ssLost": 7,
+   "incompleteBecauseUnreadSS": 49
+  },
+  "C": {
+   "ssAfter": 69,
+   "ssLost": 0,
+   "note": "unchanged; HW31-C-02 and SA-02 are separate and could move up to 3 of the 4 named"
+  },
+  "P_recordedScope": {
+   "ssAfter": 69,
+   "flaggedEntries": 2,
+   "ssInFlaggedEntries": 5
+  },
+  "P_allFlagged": {
+   "ssAfter": 69,
+   "flaggedEntries": 5,
+   "ssInFlaggedEntries": 7,
+   "ssNotAssessedForFlag": 49
+  }
+ },
+ "statements": [
+  {
+   "statementId": "TD-07",
+   "storeLine": 68,
+   "cellId": "menh:thai_duong",
+   "contentKind": "STAR_SYMBOLISM",
+   "namedInR10": false,
+   "inRecordedR10Entry": true,
+   "currentClass": "SOURCE_SUPPORTED",
+   "classUnderA": "LEGACY_FLATTENS_CONDITIONS (entry class; per-statement class not reported)",
+   "classUnderC": "SOURCE_SUPPORTED",
+   "classUnderP": "SOURCE_SUPPORTED + entry flag ENTRY_OMITS_ADVERSE_BRANCH",
+   "supportClaimLostUnderA": true,
+   "supportClaimLostUnderC": false,
+   "supportClaimQualifiedUnderP": true,
+   "pendingNote": null
+  },
+  {
+   "statementId": "TD-08",
+   "storeLine": 68,
+   "cellId": "menh:thai_duong",
+   "contentKind": "TRAIT_DESCRIPTION",
+   "namedInR10": true,
+   "inRecordedR10Entry": true,
+   "currentClass": "SOURCE_SUPPORTED",
+   "classUnderA": "LEGACY_FLATTENS_CONDITIONS (entry class; per-statement class not reported)",
+   "classUnderC": "SOURCE_SUPPORTED",
+   "classUnderP": "SOURCE_SUPPORTED + entry flag ENTRY_OMITS_ADVERSE_BRANCH",
+   "supportClaimLostUnderA": true,
+   "supportClaimLostUnderC": false,
+   "supportClaimQualifiedUnderP": true,
+   "pendingNote": "SA-02 (scope of W2:164 入廟 clause) and HW31-C-02 could move this to SOURCE_SUPPORTED_WITH_CONDITIONS; not decided here"
+  },
+  {
+   "statementId": "TD-09",
+   "storeLine": 68,
+   "cellId": "menh:thai_duong",
+   "contentKind": "TRAIT_DESCRIPTION",
+   "namedInR10": true,
+   "inRecordedR10Entry": true,
+   "currentClass": "SOURCE_SUPPORTED",
+   "classUnderA": "LEGACY_FLATTENS_CONDITIONS (entry class; per-statement class not reported)",
+   "classUnderC": "SOURCE_SUPPORTED",
+   "classUnderP": "SOURCE_SUPPORTED + entry flag ENTRY_OMITS_ADVERSE_BRANCH",
+   "supportClaimLostUnderA": true,
+   "supportClaimLostUnderC": false,
+   "supportClaimQualifiedUnderP": true,
+   "pendingNote": "HW31-C-02 could move this to WITH_CONDITIONS; mapping is inference"
+  },
+  {
+   "statementId": "TD-09b",
+   "storeLine": 68,
+   "cellId": "menh:thai_duong",
+   "contentKind": "TRAIT_DESCRIPTION",
+   "namedInR10": false,
+   "inRecordedR10Entry": true,
+   "currentClass": "LEGACY_UNATTRIBUTED",
+   "classUnderA": "LEGACY_FLATTENS_CONDITIONS (entry class; per-statement class not reported)",
+   "classUnderC": "LEGACY_UNATTRIBUTED",
+   "classUnderP": "LEGACY_UNATTRIBUTED + entry flag ENTRY_OMITS_ADVERSE_BRANCH",
+   "supportClaimLostUnderA": false,
+   "supportClaimLostUnderC": false,
+   "supportClaimQualifiedUnderP": false,
+   "pendingNote": null
+  },
+  {
+   "statementId": "TD-10",
+   "storeLine": 69,
+   "cellId": "quan_loc:thai_duong",
+   "contentKind": "LIFE_OUTCOME",
+   "namedInR10": false,
+   "inRecordedR10Entry": false,
+   "currentClass": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+   "classUnderA": "LEGACY_FLATTENS_CONDITIONS (entry class; per-statement class not reported)",
+   "classUnderC": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+   "classUnderP": "SOURCE_SUPPORTED_WITH_CONDITIONS + entry flag ENTRY_OMITS_ADVERSE_BRANCH",
+   "supportClaimLostUnderA": false,
+   "supportClaimLostUnderC": false,
+   "supportClaimQualifiedUnderP": false,
+   "pendingNote": null
+  },
+  {
+   "statementId": "TD-11",
+   "storeLine": 69,
+   "cellId": "quan_loc:thai_duong",
+   "contentKind": "CAREER_MAPPING",
+   "namedInR10": false,
+   "inRecordedR10Entry": false,
+   "currentClass": "INSUFFICIENT_EVIDENCE",
+   "classUnderA": "LEGACY_FLATTENS_CONDITIONS (entry class; per-statement class not reported)",
+   "classUnderC": "INSUFFICIENT_EVIDENCE",
+   "classUnderP": "INSUFFICIENT_EVIDENCE + entry flag ENTRY_OMITS_ADVERSE_BRANCH",
+   "supportClaimLostUnderA": false,
+   "supportClaimLostUnderC": false,
+   "supportClaimQualifiedUnderP": false,
+   "pendingNote": null
+  },
+  {
+   "statementId": "TA-07",
+   "storeLine": 91,
+   "cellId": "menh:thai_am",
+   "contentKind": "STAR_SYMBOLISM",
+   "namedInR10": true,
+   "inRecordedR10Entry": true,
+   "currentClass": "SOURCE_SUPPORTED",
+   "classUnderA": "LEGACY_FLATTENS_CONDITIONS (entry class; per-statement class not reported)",
+   "classUnderC": "SOURCE_SUPPORTED",
+   "classUnderP": "SOURCE_SUPPORTED + entry flag ENTRY_OMITS_ADVERSE_BRANCH",
+   "supportClaimLostUnderA": true,
+   "supportClaimLostUnderC": false,
+   "supportClaimQualifiedUnderP": true,
+   "pendingNote": "SA-03 (locator W2:74 does not state it) is open"
+  },
+  {
+   "statementId": "TA-08",
+   "storeLine": 91,
+   "cellId": "menh:thai_am",
+   "contentKind": "TRAIT_DESCRIPTION",
+   "namedInR10": true,
+   "inRecordedR10Entry": true,
+   "currentClass": "SOURCE_SUPPORTED",
+   "classUnderA": "LEGACY_FLATTENS_CONDITIONS (entry class; per-statement class not reported)",
+   "classUnderC": "SOURCE_SUPPORTED",
+   "classUnderP": "SOURCE_SUPPORTED + entry flag ENTRY_OMITS_ADVERSE_BRANCH",
+   "supportClaimLostUnderA": true,
+   "supportClaimLostUnderC": false,
+   "supportClaimQualifiedUnderP": true,
+   "pendingNote": "HW31-C-02 could move this to WITH_CONDITIONS"
+  },
+  {
+   "statementId": "TA-09",
+   "storeLine": 91,
+   "cellId": "menh:thai_am",
+   "contentKind": "TRAIT_DESCRIPTION",
+   "namedInR10": false,
+   "inRecordedR10Entry": true,
+   "currentClass": "INSUFFICIENT_EVIDENCE",
+   "classUnderA": "LEGACY_FLATTENS_CONDITIONS (entry class; per-statement class not reported)",
+   "classUnderC": "INSUFFICIENT_EVIDENCE",
+   "classUnderP": "INSUFFICIENT_EVIDENCE + entry flag ENTRY_OMITS_ADVERSE_BRANCH",
+   "supportClaimLostUnderA": false,
+   "supportClaimLostUnderC": false,
+   "supportClaimQualifiedUnderP": false,
+   "pendingNote": null
+  },
+  {
+   "statementId": "TA-14",
+   "storeLine": 93,
+   "cellId": "tai_bach:thai_am",
+   "contentKind": "STAR_SYMBOLISM",
+   "namedInR10": false,
+   "inRecordedR10Entry": false,
+   "currentClass": "SOURCE_SUPPORTED",
+   "classUnderA": "LEGACY_FLATTENS_CONDITIONS (entry class; per-statement class not reported)",
+   "classUnderC": "SOURCE_SUPPORTED",
+   "classUnderP": "SOURCE_SUPPORTED + entry flag ENTRY_OMITS_ADVERSE_BRANCH",
+   "supportClaimLostUnderA": true,
+   "supportClaimLostUnderC": false,
+   "supportClaimQualifiedUnderP": true,
+   "pendingNote": null
+  },
+  {
+   "statementId": "TA-15",
+   "storeLine": 93,
+   "cellId": "tai_bach:thai_am",
+   "contentKind": "LIFE_OUTCOME",
+   "namedInR10": false,
+   "inRecordedR10Entry": false,
+   "currentClass": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+   "classUnderA": "LEGACY_FLATTENS_CONDITIONS (entry class; per-statement class not reported)",
+   "classUnderC": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+   "classUnderP": "SOURCE_SUPPORTED_WITH_CONDITIONS + entry flag ENTRY_OMITS_ADVERSE_BRANCH",
+   "supportClaimLostUnderA": false,
+   "supportClaimLostUnderC": false,
+   "supportClaimQualifiedUnderP": false,
+   "pendingNote": null
+  },
+  {
+   "statementId": "VK-11",
+   "storeLine": 106,
+   "cellId": "tai_bach:vu_khuc",
+   "contentKind": "STAR_SYMBOLISM",
+   "namedInR10": false,
+   "inRecordedR10Entry": false,
+   "currentClass": "SOURCE_SUPPORTED",
+   "classUnderA": "LEGACY_FLATTENS_CONDITIONS (entry class; per-statement class not reported)",
+   "classUnderC": "SOURCE_SUPPORTED",
+   "classUnderP": "SOURCE_SUPPORTED + entry flag ENTRY_OMITS_ADVERSE_BRANCH",
+   "supportClaimLostUnderA": true,
+   "supportClaimLostUnderC": false,
+   "supportClaimQualifiedUnderP": true,
+   "pendingNote": null
+  },
+  {
+   "statementId": "VK-12",
+   "storeLine": 106,
+   "cellId": "tai_bach:vu_khuc",
+   "contentKind": "LIFE_OUTCOME",
+   "namedInR10": false,
+   "inRecordedR10Entry": false,
+   "currentClass": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+   "classUnderA": "LEGACY_FLATTENS_CONDITIONS (entry class; per-statement class not reported)",
+   "classUnderC": "SOURCE_SUPPORTED_WITH_CONDITIONS",
+   "classUnderP": "SOURCE_SUPPORTED_WITH_CONDITIONS + entry flag ENTRY_OMITS_ADVERSE_BRANCH",
+   "supportClaimLostUnderA": false,
+   "supportClaimLostUnderC": false,
+   "supportClaimQualifiedUnderP": false,
+   "pendingNote": null
+  },
+  {
+   "statementId": "VK-13",
+   "storeLine": 106,
+   "cellId": "tai_bach:vu_khuc",
+   "contentKind": "TRAIT_DESCRIPTION",
+   "namedInR10": false,
+   "inRecordedR10Entry": false,
+   "currentClass": "LEGACY_UNATTRIBUTED",
+   "classUnderA": "LEGACY_FLATTENS_CONDITIONS (entry class; per-statement class not reported)",
+   "classUnderC": "LEGACY_UNATTRIBUTED",
+   "classUnderP": "LEGACY_UNATTRIBUTED + entry flag ENTRY_OMITS_ADVERSE_BRANCH",
+   "supportClaimLostUnderA": false,
+   "supportClaimLostUnderC": false,
+   "supportClaimQualifiedUnderP": false,
+   "pendingNote": null
+  }
+ ]
+}

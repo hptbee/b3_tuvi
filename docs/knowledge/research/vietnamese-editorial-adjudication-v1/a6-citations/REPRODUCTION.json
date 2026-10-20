@@ -1,0 +1,1775 @@
+{
+ "packet": "vietnamese-editorial-adjudication-v1",
+ "worker": "A6",
+ "file": "a6-citations/REPRODUCTION.json",
+ "caution": "Independent mechanical reproduction by A6. A byte or hash match identifies text in a stored Wikisource revision; it authenticates no print edition and is not human or expert verification. No passage text is stored here: spans and lines appear only as sha256, length and locator; diff pairs are single characters.",
+ "method": {
+  "spanTextSource": "REPIN_MAP.json entries[].spans[].text (committed), each re-checked as a substring of the citing file where the span is quoted there (citingFileLinesContainingSpan); R850734-035 is inherited and is re-checked through the Sprint 9C decision sourceDigest instead.",
+  "hashing": "sha256 over UTF-8; lineSha256 = full stored wikitext line without its LF; raw files have no CR.",
+  "literal": "every substring occurrence on every line of the three stored chapter revisions; colCodePoint0 = 0-based code-point offset.",
+  "near": "independent of REPIN_MAP folding: strip Unicode punctuation and whitespace from span and line, slide a window of span length, keep windows with Hamming distance <= floor(n/3); each differing pair is then classified with A6's own script-pair table (allPairsScriptVariant). A unique literal hit, or else a unique all-variant near hit, is the uniqueLocator.",
+  "render": "rendered_850734_zh-hant.html with HTML tags removed; plain substring count. The render is context, not a pin.",
+  "sections": "nearest preceding wikitext heading (=== / ====); level3Range runs to the line before the next heading of level <= 3.",
+  "lineNumbers": "1-based, as in REPIN_MAP. spanIndex is 0-based (R4 convention)."
+ },
+ "scratchInputs": [
+  {
+   "file": "rev7913704.wikitext",
+   "revid": 7913704,
+   "sha256Raw": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a",
+   "recordedPin": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a",
+   "equalsPin": true,
+   "crCount": 0
+  },
+  {
+   "file": "rev1963110.wikitext",
+   "revid": 1963110,
+   "sha256Raw": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+   "recordedPin": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+   "equalsPin": true,
+   "crCount": 0
+  },
+  {
+   "file": "rev2268626.wikitext",
+   "revid": 2268626,
+   "sha256Raw": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b",
+   "recordedPin": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b",
+   "equalsPin": true,
+   "crCount": 0
+  },
+  {
+   "file": "rev850734.wikitext",
+   "revid": 850734,
+   "sha256Raw": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb",
+   "recordedPin": "6eb372ff69b77069e4604194e0f484338db1a4e3a3512d3922ffd408eea040eb",
+   "equalsPin": true,
+   "crCount": 0
+  }
+ ],
+ "render": {
+  "file": "rendered_850734_zh-hant.html",
+  "sha256Raw": "0f7bed43db5c8f16eebd306ae88be05b9762c213a3c5a492bca77799c1d66d1c",
+  "recordedSha256": "0f7bed43db5c8f16eebd306ae88be05b9762c213a3c5a492bca77799c1d66d1c"
+ },
+ "revisionTiming": {
+  "note": "From committed v2 REVISION_EVIDENCE.json: each chapter revision predates the 2026-10-13 citations and was still current on 2026-10-19, so the render the citers read expanded these revisions (inference from timestamps, as in v2 TRANSCLUSION_850734.json).",
+  "revisions": [
+   {
+    "revid": 7913704,
+    "timestamp": "2026-08-07T05:47:26Z",
+    "isCurrentRevisionAtCheck": true,
+    "checkedAt": "2026-10-19T04:57:42Z"
+   },
+   {
+    "revid": 1963110,
+    "timestamp": "2020-09-04T14:06:27Z",
+    "isCurrentRevisionAtCheck": true,
+    "checkedAt": "2026-10-19T04:57:42Z"
+   },
+   {
+    "revid": 2268626,
+    "timestamp": "2023-03-15T10:18:42Z",
+    "isCurrentRevisionAtCheck": true,
+    "checkedAt": "2026-10-19T04:57:42Z"
+   }
+  ]
+ },
+ "citingTextProbes": {
+  "R850734-013 prompt L162 (researchFinding mirror under the L161 citation)": true,
+  "R850734-029 $.records[19].researchFinding": true,
+  "R850734-014 prompt L175": false,
+  "R850734-014 prompt L175 describes the aphorism as needing only the Moon at Ty": true,
+  "R850734-029 $.records[19].researchFinding wording (Both 108s and Wikisource ...)": true,
+  "R850734-030 $.supplementalWarnings[0]": false,
+  "R850734-035 FORMATION_EVIDENCE_DELTA L9604": true,
+  "prompt L21 (Lộ Bàng bullet, section named)": true,
+  "prompt L22 (Thủy Trừng bullet, \"same section\")": true,
+  "R850734-009 prompt L111 (line above the L112 citation) names 108s 223 as primary lead": true,
+  "R850734-025 $.records[12].sourceUrl is 108s": true,
+  "R850734-025 $.records[12].researchFinding names 108s": true,
+  "R850734-025 $.records[12].researchFinding names Wikisource": false
+ },
+ "cases": [
+  {
+   "id": "R850734-002",
+   "group": "G1-thach-trung",
+   "citing": {
+    "file": "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md",
+    "fileSha256LF": "2ffe580afec37bf6a6866ffcb6e49585d2e5c18cecc27699f64b1c2b9f48b1b6",
+    "line": 15,
+    "recordedColumn": 68,
+    "citationStringSha256": "ee2c870a15b5b805f18910f02fd8bbf9b4a650fdea735e9284b9e6b2534a3379",
+    "foundOnLine": true,
+    "foundColumn1CodePoint": 18,
+    "foundColumn1CodeUnit": 18,
+    "oldidDigitsColumn1CodePoint": 68,
+    "columnConvention": "recordedColumn = 1-based code-point column of the oldid digits 850734 (for URL citations that is citation start + 50)",
+    "columnAgrees": true
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "length": 6,
+     "textSha256": "0ed9ac0db490150560b1df657c459a9c34bfe7cde871bf436c97489126875c53",
+     "textSha256EqualsRepinMap": true,
+     "citingFileLinesContainingSpan": [
+      17,
+      57
+     ],
+     "literalHits": [],
+     "nearHitsStrippedHammingLeqNover3": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 661,
+       "strippedOffset0": 0,
+       "hamming": 2,
+       "diffPairs": [
+        "論/论",
+        "隱/隐"
+       ],
+       "allPairsScriptVariant": true,
+       "windowSha256": "eceb69bac63ece8a028d723a86368eb70cdfbb2e471df9ce316a30042c3ecf53",
+       "lineSha256": "d2305f1773270e44c17e9771363281565767d295b805307a9f2afc5216461993"
+      },
+      {
+       "juan": "卷二",
+       "revision": 1963110,
+       "line": 843,
+       "strippedOffset0": 6,
+       "hamming": 2,
+       "diffPairs": [
+        "論/为",
+        "隱/隐"
+       ],
+       "allPairsScriptVariant": false,
+       "windowSha256": "61b00ca233b02903ad2c5c162977560a884c492e7555a7e93d2cb4f889281dca",
+       "lineSha256": "661a70430b4402956bf8a1311f84050feaa144fecb78b66ec2242257de718b9e"
+      }
+     ],
+     "foldedVariantHitCount": 1,
+     "renderZhHantCountOfCitedForm": 1,
+     "uniqueLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 661,
+      "basis": "UNIQUE_SCRIPT_VARIANT"
+     },
+     "section": {
+      "heading": "女命骨髓赋",
+      "headingLine": 618,
+      "level3": "女命骨髓赋",
+      "level3Range": [
+       618,
+       739
+      ]
+     },
+     "agreesWithRepinMapNewLocator": true
+    },
+    {
+     "spanIndex": 1,
+     "length": 9,
+     "textSha256": "ba547482413d5a60e0145c16028ab6a519c99f89f04913bdda414c8eaf2425fc",
+     "textSha256EqualsRepinMap": true,
+     "citingFileLinesContainingSpan": [
+      17,
+      57
+     ],
+     "literalHits": [],
+     "nearHitsStrippedHammingLeqNover3": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 661,
+       "strippedOffset0": 6,
+       "hamming": 1,
+       "diffPairs": [
+        "門/门"
+       ],
+       "allPairsScriptVariant": true,
+       "windowSha256": "3cbd5ddce08304664caebd43404106675ffc51046ec41239f25aee3df9ea5ea6",
+       "lineSha256": "d2305f1773270e44c17e9771363281565767d295b805307a9f2afc5216461993"
+      }
+     ],
+     "foldedVariantHitCount": 1,
+     "renderZhHantCountOfCitedForm": 1,
+     "uniqueLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 661,
+      "basis": "UNIQUE_SCRIPT_VARIANT"
+     },
+     "section": {
+      "heading": "女命骨髓赋",
+      "headingLine": 618,
+      "level3": "女命骨髓赋",
+      "level3Range": [
+       618,
+       739
+      ]
+     },
+     "agreesWithRepinMapNewLocator": true
+    },
+    {
+     "spanIndex": 2,
+     "length": 6,
+     "textSha256": "1a233f829470912ae94931e3f1d73738e127c75b095b7e802f96b839cdd1e354",
+     "textSha256EqualsRepinMap": true,
+     "citingFileLinesContainingSpan": [
+      18,
+      78
+     ],
+     "literalHits": [],
+     "nearHitsStrippedHammingLeqNover3": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 657,
+       "strippedOffset0": 0,
+       "hamming": 1,
+       "diffPairs": [
+        "論/论"
+       ],
+       "allPairsScriptVariant": true,
+       "windowSha256": "5601f65ce6cfed38bd7da7f92d04d5fd3c6b7ec3ed1423e1e7cd36a4dea82f79",
+       "lineSha256": "5601f65ce6cfed38bd7da7f92d04d5fd3c6b7ec3ed1423e1e7cd36a4dea82f79"
+      }
+     ],
+     "foldedVariantHitCount": 1,
+     "renderZhHantCountOfCitedForm": 1,
+     "uniqueLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 657,
+      "basis": "UNIQUE_SCRIPT_VARIANT"
+     },
+     "section": {
+      "heading": "女命骨髓赋",
+      "headingLine": 618,
+      "level3": "女命骨髓赋",
+      "level3Range": [
+       618,
+       739
+      ]
+     },
+     "agreesWithRepinMapNewLocator": true
+    },
+    {
+     "spanIndex": 3,
+     "length": 11,
+     "textSha256": "b07ec7aafc0bd02f9c32993230da29869549e07fc131e12df285177ecdddad50",
+     "textSha256EqualsRepinMap": true,
+     "citingFileLinesContainingSpan": [
+      19,
+      92
+     ],
+     "literalHits": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 44,
+       "colCodePoint0": 0,
+       "lineSha256": "34757c6d34d6bad5b7c3d3612951c8408d34bbde41e01654f8b2ce8dd6bac1bf",
+       "matchedSha256": "b07ec7aafc0bd02f9c32993230da29869549e07fc131e12df285177ecdddad50"
+      }
+     ],
+     "nearHitsStrippedHammingLeqNover3": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 44,
+       "strippedOffset0": 0,
+       "hamming": 0,
+       "diffPairs": [],
+       "allPairsScriptVariant": true,
+       "windowSha256": "0320c2c71c8cbd3f51569d4e24799c1c493893163193267a008f82057ce0ec89",
+       "lineSha256": "34757c6d34d6bad5b7c3d3612951c8408d34bbde41e01654f8b2ce8dd6bac1bf"
+      },
+      {
+       "juan": "卷三",
+       "revision": 2268626,
+       "line": 515,
+       "strippedOffset0": 0,
+       "hamming": 3,
+       "diffPairs": [
+        "殺/杀",
+        "貞/贞",
+        "屍/尸"
+       ],
+       "allPairsScriptVariant": true,
+       "windowSha256": "60f6ed487b0f3037fc43f6f9bcc8523832954a1691eeda18ae5b199bcbcd7993",
+       "lineSha256": "9f7023f79d12214b53b69528783f6033dea4bfb8799b4ec109cd8d7b710fc594"
+      }
+     ],
+     "foldedVariantHitCount": 2,
+     "renderZhHantCountOfCitedForm": 1,
+     "uniqueLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 44,
+      "basis": "UNIQUE_LITERAL"
+     },
+     "section": {
+      "heading": "太微賦",
+      "headingLine": 10,
+      "level3": "太微賦",
+      "level3Range": [
+       10,
+       61
+      ]
+     },
+     "agreesWithRepinMapNewLocator": true
+    },
+    {
+     "spanIndex": 4,
+     "length": 9,
+     "textSha256": "d0ba45904b12261702644e286f13569fbeb1c86ea42f22f01b085a71e7c0c591",
+     "textSha256EqualsRepinMap": true,
+     "citingFileLinesContainingSpan": [
+      20,
+      134
+     ],
+     "literalHits": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 22,
+       "colCodePoint0": 10,
+       "lineSha256": "a2c081961df8e1b841688678fbc48ffabd27236232a586371ead7385d3685ce9",
+       "matchedSha256": "d0ba45904b12261702644e286f13569fbeb1c86ea42f22f01b085a71e7c0c591"
+      }
+     ],
+     "nearHitsStrippedHammingLeqNover3": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 22,
+       "strippedOffset0": 8,
+       "hamming": 0,
+       "diffPairs": [],
+       "allPairsScriptVariant": true,
+       "windowSha256": "87727f6bcbbfe9fad05db4cb178174b3931c0a1b5d7a11eef011ef81ee8a241a",
+       "lineSha256": "a2c081961df8e1b841688678fbc48ffabd27236232a586371ead7385d3685ce9"
+      },
+      {
+       "juan": "卷三",
+       "revision": 2268626,
+       "line": 603,
+       "strippedOffset0": 0,
+       "hamming": 2,
+       "diffPairs": [
+        "馬/马",
+        "終/终"
+       ],
+       "allPairsScriptVariant": true,
+       "windowSha256": "3a25459fefdbb00afd0b93923fc62f4f610a8fb40fd5ccb0c0593dd0c20fcba4",
+       "lineSha256": "3a25459fefdbb00afd0b93923fc62f4f610a8fb40fd5ccb0c0593dd0c20fcba4"
+      }
+     ],
+     "foldedVariantHitCount": 2,
+     "renderZhHantCountOfCitedForm": 1,
+     "uniqueLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 22,
+      "basis": "UNIQUE_LITERAL"
+     },
+     "section": {
+      "heading": "太微賦",
+      "headingLine": 10,
+      "level3": "太微賦",
+      "level3Range": [
+       10,
+       61
+      ]
+     },
+     "agreesWithRepinMapNewLocator": true
+    },
+    {
+     "spanIndex": 5,
+     "length": 11,
+     "textSha256": "b09b038fd954d1dcd923806fea4e615ebceed5580d741369cab5a87ff1abb5c8",
+     "textSha256EqualsRepinMap": true,
+     "citingFileLinesContainingSpan": [
+      21
+     ],
+     "literalHits": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 39,
+       "colCodePoint0": 0,
+       "lineSha256": "4e9b08e81266bf4950b13f25b9c78ae3c8d2ef757bb47ee08e1c8629c07cb1e2",
+       "matchedSha256": "b09b038fd954d1dcd923806fea4e615ebceed5580d741369cab5a87ff1abb5c8"
+      }
+     ],
+     "nearHitsStrippedHammingLeqNover3": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 39,
+       "strippedOffset0": 0,
+       "hamming": 0,
+       "diffPairs": [],
+       "allPairsScriptVariant": true,
+       "windowSha256": "bc871a683e8a28398c70cdddc9199d3d7f6a5b69b070c59159207d70e7d1c8ad",
+       "lineSha256": "4e9b08e81266bf4950b13f25b9c78ae3c8d2ef757bb47ee08e1c8629c07cb1e2"
+      }
+     ],
+     "foldedVariantHitCount": 1,
+     "renderZhHantCountOfCitedForm": 1,
+     "uniqueLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 39,
+      "basis": "UNIQUE_LITERAL"
+     },
+     "section": {
+      "heading": "太微賦",
+      "headingLine": 10,
+      "level3": "太微賦",
+      "level3Range": [
+       10,
+       61
+      ]
+     },
+     "agreesWithRepinMapNewLocator": true
+    },
+    {
+     "spanIndex": 6,
+     "length": 11,
+     "textSha256": "4b8055557f3eb60dbb5cac18e26245460a8555264d89310ad40efd1ee4631940",
+     "textSha256EqualsRepinMap": true,
+     "citingFileLinesContainingSpan": [
+      22
+     ],
+     "literalHits": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 40,
+       "colCodePoint0": 0,
+       "lineSha256": "8a625e411c7edb8d407b15ccd2340c06e5498f49b4a8c42059f86473ebc9ff5a",
+       "matchedSha256": "4b8055557f3eb60dbb5cac18e26245460a8555264d89310ad40efd1ee4631940"
+      }
+     ],
+     "nearHitsStrippedHammingLeqNover3": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 40,
+       "strippedOffset0": 0,
+       "hamming": 0,
+       "diffPairs": [],
+       "allPairsScriptVariant": true,
+       "windowSha256": "a2bdd085c246003f0a24ef786d05aae130fd3076cbca79d7fe3a06fef7427951",
+       "lineSha256": "8a625e411c7edb8d407b15ccd2340c06e5498f49b4a8c42059f86473ebc9ff5a"
+      }
+     ],
+     "foldedVariantHitCount": 1,
+     "renderZhHantCountOfCitedForm": 1,
+     "uniqueLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 40,
+      "basis": "UNIQUE_LITERAL"
+     },
+     "section": {
+      "heading": "太微賦",
+      "headingLine": 10,
+      "level3": "太微賦",
+      "level3Range": [
+       10,
+       61
+      ]
+     },
+     "agreesWithRepinMapNewLocator": true
+    }
+   ]
+  },
+  {
+   "id": "R850734-004",
+   "group": "G1-thach-trung",
+   "citing": {
+    "file": "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md",
+    "fileSha256LF": "2ffe580afec37bf6a6866ffcb6e49585d2e5c18cecc27699f64b1c2b9f48b1b6",
+    "line": 55,
+    "recordedColumn": 71,
+    "citationStringSha256": "ee2c870a15b5b805f18910f02fd8bbf9b4a650fdea735e9284b9e6b2534a3379",
+    "foundOnLine": true,
+    "foundColumn1CodePoint": 21,
+    "foundColumn1CodeUnit": 21,
+    "oldidDigitsColumn1CodePoint": 71,
+    "columnConvention": "recordedColumn = 1-based code-point column of the oldid digits 850734 (for URL citations that is citation start + 50)",
+    "columnAgrees": true
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "length": 16,
+     "textSha256": "f5216b8ed4453b4aa6ae623bdd77b829ab5b6c7351d6b46031091fd9f571e80c",
+     "textSha256EqualsRepinMap": true,
+     "citingFileLinesContainingSpan": [
+      57
+     ],
+     "literalHits": [],
+     "nearHitsStrippedHammingLeqNover3": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 661,
+       "strippedOffset0": 0,
+       "hamming": 3,
+       "diffPairs": [
+        "論/论",
+        "隱/隐",
+        "門/门"
+       ],
+       "allPairsScriptVariant": true,
+       "windowSha256": "240506f2a677780e6a60f657a3b4a35e5b2acdbfc908c2097daa02db0aa4a6a6",
+       "lineSha256": "d2305f1773270e44c17e9771363281565767d295b805307a9f2afc5216461993"
+      }
+     ],
+     "foldedVariantHitCount": 1,
+     "renderZhHantCountOfCitedForm": 1,
+     "uniqueLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 661,
+      "basis": "UNIQUE_SCRIPT_VARIANT"
+     },
+     "section": {
+      "heading": "女命骨髓赋",
+      "headingLine": 618,
+      "level3": "女命骨髓赋",
+      "level3Range": [
+       618,
+       739
+      ]
+     },
+     "agreesWithRepinMapNewLocator": true
+    },
+    {
+     "spanIndex": 1,
+     "length": 6,
+     "textSha256": "c3cc961b20a571e012b38db6005c3f31b64caa24bcd5ed6afdc28d2fe039efd8",
+     "textSha256EqualsRepinMap": true,
+     "citingFileLinesContainingSpan": [
+      57
+     ],
+     "literalHits": [],
+     "nearHitsStrippedHammingLeqNover3": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 663,
+       "strippedOffset0": 17,
+       "hamming": 1,
+       "diffPairs": [
+        "祿/禄"
+       ],
+       "allPairsScriptVariant": true,
+       "windowSha256": "1ce7ea62d47f8adf2f3bcba9cf4e0552238761756d801105ee2dfe06d3377be9",
+       "lineSha256": "ab5a363c3f6c6627a12b9e196e390f0afe2de6fff32a368ae2553a4e0891fb7a"
+      }
+     ],
+     "foldedVariantHitCount": 1,
+     "renderZhHantCountOfCitedForm": 1,
+     "uniqueLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 663,
+      "basis": "UNIQUE_SCRIPT_VARIANT"
+     },
+     "section": {
+      "heading": "女命骨髓赋",
+      "headingLine": 618,
+      "level3": "女命骨髓赋",
+      "level3Range": [
+       618,
+       739
+      ]
+     },
+     "agreesWithRepinMapNewLocator": true
+    }
+   ]
+  },
+  {
+   "id": "R850734-020",
+   "group": "G1-thach-trung",
+   "citing": {
+    "file": "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json",
+    "fileSha256LF": "92f101f0f675b2e0fdd7fa5242c2437ec2f6b84371e3976a6102bf1f713889cf",
+    "line": 76,
+    "recordedColumn": 71,
+    "citationStringSha256": "ee2c870a15b5b805f18910f02fd8bbf9b4a650fdea735e9284b9e6b2534a3379",
+    "foundOnLine": true,
+    "foundColumn1CodePoint": 21,
+    "foundColumn1CodeUnit": 21,
+    "oldidDigitsColumn1CodePoint": 71,
+    "columnConvention": "recordedColumn = 1-based code-point column of the oldid digits 850734 (for URL citations that is citation start + 50)",
+    "columnAgrees": true
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "length": 16,
+     "textSha256": "f5216b8ed4453b4aa6ae623bdd77b829ab5b6c7351d6b46031091fd9f571e80c",
+     "textSha256EqualsRepinMap": true,
+     "citingFileLinesContainingSpan": [
+      79
+     ],
+     "literalHits": [],
+     "nearHitsStrippedHammingLeqNover3": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 661,
+       "strippedOffset0": 0,
+       "hamming": 3,
+       "diffPairs": [
+        "論/论",
+        "隱/隐",
+        "門/门"
+       ],
+       "allPairsScriptVariant": true,
+       "windowSha256": "240506f2a677780e6a60f657a3b4a35e5b2acdbfc908c2097daa02db0aa4a6a6",
+       "lineSha256": "d2305f1773270e44c17e9771363281565767d295b805307a9f2afc5216461993"
+      }
+     ],
+     "foldedVariantHitCount": 1,
+     "renderZhHantCountOfCitedForm": 1,
+     "uniqueLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 661,
+      "basis": "UNIQUE_SCRIPT_VARIANT"
+     },
+     "section": {
+      "heading": "女命骨髓赋",
+      "headingLine": 618,
+      "level3": "女命骨髓赋",
+      "level3Range": [
+       618,
+       739
+      ]
+     },
+     "agreesWithRepinMapNewLocator": true
+    },
+    {
+     "spanIndex": 1,
+     "length": 6,
+     "textSha256": "c3cc961b20a571e012b38db6005c3f31b64caa24bcd5ed6afdc28d2fe039efd8",
+     "textSha256EqualsRepinMap": true,
+     "citingFileLinesContainingSpan": [
+      79
+     ],
+     "literalHits": [],
+     "nearHitsStrippedHammingLeqNover3": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 663,
+       "strippedOffset0": 17,
+       "hamming": 1,
+       "diffPairs": [
+        "祿/禄"
+       ],
+       "allPairsScriptVariant": true,
+       "windowSha256": "1ce7ea62d47f8adf2f3bcba9cf4e0552238761756d801105ee2dfe06d3377be9",
+       "lineSha256": "ab5a363c3f6c6627a12b9e196e390f0afe2de6fff32a368ae2553a4e0891fb7a"
+      }
+     ],
+     "foldedVariantHitCount": 1,
+     "renderZhHantCountOfCitedForm": 1,
+     "uniqueLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 663,
+      "basis": "UNIQUE_SCRIPT_VARIANT"
+     },
+     "section": {
+      "heading": "女命骨髓赋",
+      "headingLine": 618,
+      "level3": "女命骨髓赋",
+      "level3Range": [
+       618,
+       739
+      ]
+     },
+     "agreesWithRepinMapNewLocator": true
+    }
+   ]
+  },
+  {
+   "id": "R850734-013",
+   "group": "G2-nhat-le",
+   "citing": {
+    "file": "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md",
+    "fileSha256LF": "2ffe580afec37bf6a6866ffcb6e49585d2e5c18cecc27699f64b1c2b9f48b1b6",
+    "line": 161,
+    "recordedColumn": 81,
+    "citationStringSha256": "ee2c870a15b5b805f18910f02fd8bbf9b4a650fdea735e9284b9e6b2534a3379",
+    "foundOnLine": true,
+    "foundColumn1CodePoint": 31,
+    "foundColumn1CodeUnit": 31,
+    "oldidDigitsColumn1CodePoint": 81,
+    "columnConvention": "recordedColumn = 1-based code-point column of the oldid digits 850734 (for URL citations that is citation start + 50)",
+    "columnAgrees": true
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "length": 4,
+     "textSha256": "37b0f430d2d9f2682ec108fe095e73dedb0b8b8eeede9bb055694f3a371c08a2",
+     "textSha256EqualsRepinMap": true,
+     "citingFileLinesContainingSpan": [
+      21,
+      162
+     ],
+     "literalHits": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 39,
+       "colCodePoint0": 0,
+       "lineSha256": "4e9b08e81266bf4950b13f25b9c78ae3c8d2ef757bb47ee08e1c8629c07cb1e2",
+       "matchedSha256": "37b0f430d2d9f2682ec108fe095e73dedb0b8b8eeede9bb055694f3a371c08a2"
+      }
+     ],
+     "nearHitsStrippedHammingLeqNover3": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 39,
+       "strippedOffset0": 0,
+       "hamming": 0,
+       "diffPairs": [],
+       "allPairsScriptVariant": true,
+       "windowSha256": "37b0f430d2d9f2682ec108fe095e73dedb0b8b8eeede9bb055694f3a371c08a2",
+       "lineSha256": "4e9b08e81266bf4950b13f25b9c78ae3c8d2ef757bb47ee08e1c8629c07cb1e2"
+      },
+      {
+       "juan": "卷三",
+       "revision": 2268626,
+       "line": 380,
+       "strippedOffset0": 0,
+       "hamming": 1,
+       "diffPairs": [
+        "陽/阳"
+       ],
+       "allPairsScriptVariant": true,
+       "windowSha256": "c6b2ae0d9767a95dd2e54b2d4d5d57bdaa2e758fcb546a1d6b1d2e915f71eb64",
+       "lineSha256": "4ee69fbb9d73f03a2311f813803bd9521741f9422e282c780c9ad3bf4fc00226"
+      }
+     ],
+     "foldedVariantHitCount": 2,
+     "renderZhHantCountOfCitedForm": 2,
+     "uniqueLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 39,
+      "basis": "UNIQUE_LITERAL"
+     },
+     "section": {
+      "heading": "太微賦",
+      "headingLine": 10,
+      "level3": "太微賦",
+      "level3Range": [
+       10,
+       61
+      ]
+     },
+     "agreesWithRepinMapNewLocator": true
+    }
+   ]
+  },
+  {
+   "id": "R850734-029",
+   "group": "G2-nhat-le",
+   "citing": {
+    "file": "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json",
+    "fileSha256LF": "92f101f0f675b2e0fdd7fa5242c2437ec2f6b84371e3976a6102bf1f713889cf",
+    "line": 302,
+    "recordedColumn": 75,
+    "citationStringSha256": "ee2c870a15b5b805f18910f02fd8bbf9b4a650fdea735e9284b9e6b2534a3379",
+    "foundOnLine": true,
+    "foundColumn1CodePoint": 25,
+    "foundColumn1CodeUnit": 25,
+    "oldidDigitsColumn1CodePoint": 75,
+    "columnConvention": "recordedColumn = 1-based code-point column of the oldid digits 850734 (for URL citations that is citation start + 50)",
+    "columnAgrees": true
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "length": 4,
+     "textSha256": "37b0f430d2d9f2682ec108fe095e73dedb0b8b8eeede9bb055694f3a371c08a2",
+     "textSha256EqualsRepinMap": true,
+     "citingFileLinesContainingSpan": [
+      304
+     ],
+     "literalHits": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 39,
+       "colCodePoint0": 0,
+       "lineSha256": "4e9b08e81266bf4950b13f25b9c78ae3c8d2ef757bb47ee08e1c8629c07cb1e2",
+       "matchedSha256": "37b0f430d2d9f2682ec108fe095e73dedb0b8b8eeede9bb055694f3a371c08a2"
+      }
+     ],
+     "nearHitsStrippedHammingLeqNover3": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 39,
+       "strippedOffset0": 0,
+       "hamming": 0,
+       "diffPairs": [],
+       "allPairsScriptVariant": true,
+       "windowSha256": "37b0f430d2d9f2682ec108fe095e73dedb0b8b8eeede9bb055694f3a371c08a2",
+       "lineSha256": "4e9b08e81266bf4950b13f25b9c78ae3c8d2ef757bb47ee08e1c8629c07cb1e2"
+      },
+      {
+       "juan": "卷三",
+       "revision": 2268626,
+       "line": 380,
+       "strippedOffset0": 0,
+       "hamming": 1,
+       "diffPairs": [
+        "陽/阳"
+       ],
+       "allPairsScriptVariant": true,
+       "windowSha256": "c6b2ae0d9767a95dd2e54b2d4d5d57bdaa2e758fcb546a1d6b1d2e915f71eb64",
+       "lineSha256": "4ee69fbb9d73f03a2311f813803bd9521741f9422e282c780c9ad3bf4fc00226"
+      }
+     ],
+     "foldedVariantHitCount": 2,
+     "renderZhHantCountOfCitedForm": 2,
+     "uniqueLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 39,
+      "basis": "UNIQUE_LITERAL"
+     },
+     "section": {
+      "heading": "太微賦",
+      "headingLine": 10,
+      "level3": "太微賦",
+      "level3Range": [
+       10,
+       61
+      ]
+     },
+     "agreesWithRepinMapNewLocator": true
+    }
+   ]
+  },
+  {
+   "id": "R850734-014",
+   "group": "G3-thuy-trung",
+   "citing": {
+    "file": "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md",
+    "fileSha256LF": "2ffe580afec37bf6a6866ffcb6e49585d2e5c18cecc27699f64b1c2b9f48b1b6",
+    "line": 175,
+    "recordedColumn": 288,
+    "citationStringSha256": "ee2c870a15b5b805f18910f02fd8bbf9b4a650fdea735e9284b9e6b2534a3379",
+    "foundOnLine": true,
+    "foundColumn1CodePoint": 238,
+    "foundColumn1CodeUnit": 238,
+    "oldidDigitsColumn1CodePoint": 288,
+    "columnConvention": "recordedColumn = 1-based code-point column of the oldid digits 850734 (for URL citations that is citation start + 50)",
+    "columnAgrees": true
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "length": 4,
+     "textSha256": "03689a8cdb2cac9df4eaecaa7f5e58563e511718a8b54c84c6375f2157416011",
+     "textSha256EqualsRepinMap": true,
+     "citingFileLinesContainingSpan": [
+      22,
+      175
+     ],
+     "literalHits": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 40,
+       "colCodePoint0": 0,
+       "lineSha256": "8a625e411c7edb8d407b15ccd2340c06e5498f49b4a8c42059f86473ebc9ff5a",
+       "matchedSha256": "03689a8cdb2cac9df4eaecaa7f5e58563e511718a8b54c84c6375f2157416011"
+      }
+     ],
+     "nearHitsStrippedHammingLeqNover3": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 40,
+       "strippedOffset0": 0,
+       "hamming": 0,
+       "diffPairs": [],
+       "allPairsScriptVariant": true,
+       "windowSha256": "03689a8cdb2cac9df4eaecaa7f5e58563e511718a8b54c84c6375f2157416011",
+       "lineSha256": "8a625e411c7edb8d407b15ccd2340c06e5498f49b4a8c42059f86473ebc9ff5a"
+      },
+      {
+       "juan": "卷三",
+       "revision": 2268626,
+       "line": 386,
+       "strippedOffset0": 0,
+       "hamming": 1,
+       "diffPairs": [
+        "陰/阴"
+       ],
+       "allPairsScriptVariant": true,
+       "windowSha256": "9a9ff3cacdc737f7a04b61091f841124db016026f5abd53521e93f7ad3396c45",
+       "lineSha256": "15ea171c325c3fd4fa88e90e5a253f66d50878c177a65cb96c92428c44e9bc57"
+      }
+     ],
+     "foldedVariantHitCount": 2,
+     "renderZhHantCountOfCitedForm": 2,
+     "uniqueLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 40,
+      "basis": "UNIQUE_LITERAL"
+     },
+     "section": {
+      "heading": "太微賦",
+      "headingLine": 10,
+      "level3": "太微賦",
+      "level3Range": [
+       10,
+       61
+      ]
+     },
+     "agreesWithRepinMapNewLocator": true
+    }
+   ]
+  },
+  {
+   "id": "R850734-030",
+   "group": "G3-thuy-trung",
+   "citing": {
+    "file": "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json",
+    "fileSha256LF": "92f101f0f675b2e0fdd7fa5242c2437ec2f6b84371e3976a6102bf1f713889cf",
+    "line": 332,
+    "recordedColumn": 71,
+    "citationStringSha256": "ee2c870a15b5b805f18910f02fd8bbf9b4a650fdea735e9284b9e6b2534a3379",
+    "foundOnLine": true,
+    "foundColumn1CodePoint": 21,
+    "foundColumn1CodeUnit": 21,
+    "oldidDigitsColumn1CodePoint": 71,
+    "columnConvention": "recordedColumn = 1-based code-point column of the oldid digits 850734 (for URL citations that is citation start + 50)",
+    "columnAgrees": true
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "length": 4,
+     "textSha256": "03689a8cdb2cac9df4eaecaa7f5e58563e511718a8b54c84c6375f2157416011",
+     "textSha256EqualsRepinMap": true,
+     "citingFileLinesContainingSpan": [
+      331
+     ],
+     "literalHits": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 40,
+       "colCodePoint0": 0,
+       "lineSha256": "8a625e411c7edb8d407b15ccd2340c06e5498f49b4a8c42059f86473ebc9ff5a",
+       "matchedSha256": "03689a8cdb2cac9df4eaecaa7f5e58563e511718a8b54c84c6375f2157416011"
+      }
+     ],
+     "nearHitsStrippedHammingLeqNover3": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 40,
+       "strippedOffset0": 0,
+       "hamming": 0,
+       "diffPairs": [],
+       "allPairsScriptVariant": true,
+       "windowSha256": "03689a8cdb2cac9df4eaecaa7f5e58563e511718a8b54c84c6375f2157416011",
+       "lineSha256": "8a625e411c7edb8d407b15ccd2340c06e5498f49b4a8c42059f86473ebc9ff5a"
+      },
+      {
+       "juan": "卷三",
+       "revision": 2268626,
+       "line": 386,
+       "strippedOffset0": 0,
+       "hamming": 1,
+       "diffPairs": [
+        "陰/阴"
+       ],
+       "allPairsScriptVariant": true,
+       "windowSha256": "9a9ff3cacdc737f7a04b61091f841124db016026f5abd53521e93f7ad3396c45",
+       "lineSha256": "15ea171c325c3fd4fa88e90e5a253f66d50878c177a65cb96c92428c44e9bc57"
+      }
+     ],
+     "foldedVariantHitCount": 2,
+     "renderZhHantCountOfCitedForm": 2,
+     "uniqueLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 40,
+      "basis": "UNIQUE_LITERAL"
+     },
+     "section": {
+      "heading": "太微賦",
+      "headingLine": 10,
+      "level3": "太微賦",
+      "level3Range": [
+       10,
+       61
+      ]
+     },
+     "agreesWithRepinMapNewLocator": true
+    }
+   ]
+  },
+  {
+   "id": "R850734-035",
+   "group": "G3-thuy-trung",
+   "citing": {
+    "file": "docs/knowledge/research/knowledge-wave-2/FORMATION_EVIDENCE_DELTA.json",
+    "fileSha256LF": "e0f928d1c75869e444f5150bfb893e61c19068e65a78cd930631e34025fd4790",
+    "line": 9604,
+    "recordedColumn": 100,
+    "citationStringSha256": "ecb19eb9e7f263dcea2608aff69c2afc5fdfd41ef304b26e3dcc67f7eb3fb752",
+    "foundOnLine": true,
+    "foundColumn1CodePoint": 100,
+    "foundColumn1CodeUnit": 100,
+    "oldidDigitsColumn1CodePoint": 100,
+    "columnConvention": "recordedColumn = 1-based code-point column of the oldid digits 850734 (for URL citations that is citation start + 50)",
+    "columnAgrees": true
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "length": 23,
+     "textSha256": "8a625e411c7edb8d407b15ccd2340c06e5498f49b4a8c42059f86473ebc9ff5a",
+     "textSha256EqualsRepinMap": true,
+     "citingFileLinesContainingSpan": [],
+     "literalHits": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 40,
+       "colCodePoint0": 0,
+       "lineSha256": "8a625e411c7edb8d407b15ccd2340c06e5498f49b4a8c42059f86473ebc9ff5a",
+       "matchedSha256": "8a625e411c7edb8d407b15ccd2340c06e5498f49b4a8c42059f86473ebc9ff5a"
+      }
+     ],
+     "nearHitsStrippedHammingLeqNover3": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 40,
+       "strippedOffset0": 0,
+       "hamming": 0,
+       "diffPairs": [],
+       "allPairsScriptVariant": true,
+       "windowSha256": "dbc8339602c86f1c2d4686063945f6f6061ab6b2861a611457fb44c3d1680727",
+       "lineSha256": "8a625e411c7edb8d407b15ccd2340c06e5498f49b4a8c42059f86473ebc9ff5a"
+      }
+     ],
+     "foldedVariantHitCount": 1,
+     "renderZhHantCountOfCitedForm": 1,
+     "uniqueLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 40,
+      "basis": "UNIQUE_LITERAL"
+     },
+     "section": {
+      "heading": "太微賦",
+      "headingLine": 10,
+      "level3": "太微賦",
+      "level3Range": [
+       10,
+       61
+      ]
+     },
+     "agreesWithRepinMapNewLocator": true
+    }
+   ]
+  },
+  {
+   "id": "R850734-009",
+   "group": "G4-cu-nhat",
+   "citing": {
+    "file": "docs/archive/prompts/B3_S9_ADJUDICATION_EVIDENCE_21.md",
+    "fileSha256LF": "2ffe580afec37bf6a6866ffcb6e49585d2e5c18cecc27699f64b1c2b9f48b1b6",
+    "line": 112,
+    "recordedColumn": 81,
+    "citationStringSha256": "ee2c870a15b5b805f18910f02fd8bbf9b4a650fdea735e9284b9e6b2534a3379",
+    "foundOnLine": true,
+    "foundColumn1CodePoint": 31,
+    "foundColumn1CodeUnit": 31,
+    "oldidDigitsColumn1CodePoint": 81,
+    "columnConvention": "recordedColumn = 1-based code-point column of the oldid digits 850734 (for URL citations that is citation start + 50)",
+    "columnAgrees": true
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "length": 8,
+     "textSha256": "a733ca10d2f1f67078dc78926af207177f6b18ab9002cf7a49df9685a3bb5465",
+     "textSha256EqualsRepinMap": true,
+     "citingFileLinesContainingSpan": [
+      113
+     ],
+     "literalHits": [],
+     "nearHitsStrippedHammingLeqNover3": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 557,
+       "strippedOffset0": 0,
+       "hamming": 1,
+       "diffPairs": [
+        "宮/宫"
+       ],
+       "allPairsScriptVariant": true,
+       "windowSha256": "87ef43d5c461723178a8fb251763afaa1cbafe8badd4c99834925edafdd1d2bf",
+       "lineSha256": "7f3218ffbda0f058238e05b578da6757e425a5d8c37ce80217ce59643d4e888e"
+      }
+     ],
+     "foldedVariantHitCount": 1,
+     "renderZhHantCountOfCitedForm": 1,
+     "uniqueLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 557,
+      "basis": "UNIQUE_SCRIPT_VARIANT"
+     },
+     "section": {
+      "heading": "斗数骨髓赋",
+      "headingLine": 530,
+      "level3": "斗数骨髓赋",
+      "level3Range": [
+       530,
+       617
+      ]
+     },
+     "agreesWithRepinMapNewLocator": true
+    }
+   ]
+  },
+  {
+   "id": "R850734-025",
+   "group": "G4-cu-nhat",
+   "citing": {
+    "file": "docs/knowledge/research/B3_S9_ADJUDICATION_EVIDENCE_21.json",
+    "fileSha256LF": "92f101f0f675b2e0fdd7fa5242c2437ec2f6b84371e3976a6102bf1f713889cf",
+    "line": 197,
+    "recordedColumn": 75,
+    "citationStringSha256": "ee2c870a15b5b805f18910f02fd8bbf9b4a650fdea735e9284b9e6b2534a3379",
+    "foundOnLine": true,
+    "foundColumn1CodePoint": 25,
+    "foundColumn1CodeUnit": 25,
+    "oldidDigitsColumn1CodePoint": 75,
+    "columnConvention": "recordedColumn = 1-based code-point column of the oldid digits 850734 (for URL citations that is citation start + 50)",
+    "columnAgrees": true
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "length": 8,
+     "textSha256": "a733ca10d2f1f67078dc78926af207177f6b18ab9002cf7a49df9685a3bb5465",
+     "textSha256EqualsRepinMap": true,
+     "citingFileLinesContainingSpan": [
+      199
+     ],
+     "literalHits": [],
+     "nearHitsStrippedHammingLeqNover3": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 557,
+       "strippedOffset0": 0,
+       "hamming": 1,
+       "diffPairs": [
+        "宮/宫"
+       ],
+       "allPairsScriptVariant": true,
+       "windowSha256": "87ef43d5c461723178a8fb251763afaa1cbafe8badd4c99834925edafdd1d2bf",
+       "lineSha256": "7f3218ffbda0f058238e05b578da6757e425a5d8c37ce80217ce59643d4e888e"
+      }
+     ],
+     "foldedVariantHitCount": 1,
+     "renderZhHantCountOfCitedForm": 1,
+     "uniqueLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 557,
+      "basis": "UNIQUE_SCRIPT_VARIANT"
+     },
+     "section": {
+      "heading": "斗数骨髓赋",
+      "headingLine": 530,
+      "level3": "斗数骨髓赋",
+      "level3Range": [
+       530,
+       617
+      ]
+     },
+     "agreesWithRepinMapNewLocator": true
+    }
+   ]
+  },
+  {
+   "id": "R850734-052",
+   "group": "G5-wenqu",
+   "citing": {
+    "file": "docs/knowledge/research/sprint-9c-search-exhaustion.json",
+    "fileSha256LF": "8808ad6d7da0c5f7c39e6aec62dda0189734195f8011b588082ea2c5cd0af63f",
+    "line": 19,
+    "recordedColumn": 40,
+    "citationStringSha256": "ecb19eb9e7f263dcea2608aff69c2afc5fdfd41ef304b26e3dcc67f7eb3fb752",
+    "foundOnLine": true,
+    "foundColumn1CodePoint": 40,
+    "foundColumn1CodeUnit": 40,
+    "oldidDigitsColumn1CodePoint": 40,
+    "columnConvention": "recordedColumn = 1-based code-point column of the oldid digits 850734 (for URL citations that is citation start + 50)",
+    "columnAgrees": true
+   },
+   "spans": []
+  },
+  {
+   "id": "R850734-054",
+   "group": "G6-de-ngo-hung-do",
+   "citing": {
+    "file": "docs/knowledge/research/sprint-9c-url-verification.json",
+    "fileSha256LF": "6d2c35fe527d5e358e7fa19a7fad46fa6f0d8d0d9086cdbbf3079b23d3ae2dac",
+    "line": 406,
+    "recordedColumn": 69,
+    "citationStringSha256": "ecb19eb9e7f263dcea2608aff69c2afc5fdfd41ef304b26e3dcc67f7eb3fb752",
+    "foundOnLine": true,
+    "foundColumn1CodePoint": 69,
+    "foundColumn1CodeUnit": 69,
+    "oldidDigitsColumn1CodePoint": 69,
+    "columnConvention": "recordedColumn = 1-based code-point column of the oldid digits 850734 (for URL citations that is citation start + 50)",
+    "columnAgrees": true
+   },
+   "spans": [
+    {
+     "spanIndex": 0,
+     "length": 4,
+     "textSha256": "cf98fc6fc223469a2f2c956350cc7376b0b4f78ce7ab6671c04a990f2f9304ce",
+     "textSha256EqualsRepinMap": true,
+     "citingFileLinesContainingSpan": [
+      406
+     ],
+     "literalHits": [],
+     "nearHitsStrippedHammingLeqNover3": [
+      {
+       "juan": "卷一",
+       "revision": 7913704,
+       "line": 45,
+       "strippedOffset0": 10,
+       "hamming": 1,
+       "diffPairs": [
+        "兇/凶"
+       ],
+       "allPairsScriptVariant": true,
+       "windowSha256": "67d64ef427ebd5990ad3f61efbac0a1ea584c18202a09f39a3c0f2fa0392befb",
+       "lineSha256": "12343640cc414ffa906157233415f0d9d957ae8ce7498664f77372f4a0c7a14f"
+      }
+     ],
+     "foldedVariantHitCount": 1,
+     "renderZhHantCountOfCitedForm": 1,
+     "uniqueLocator": {
+      "juan": "卷一",
+      "revision": 7913704,
+      "line": 45,
+      "basis": "UNIQUE_SCRIPT_VARIANT"
+     },
+     "section": {
+      "heading": "太微賦",
+      "headingLine": 10,
+      "level3": "太微賦",
+      "level3Range": [
+       10,
+       61
+      ]
+     },
+     "agreesWithRepinMapNewLocator": true
+    }
+   ]
+  }
+ ],
+ "patternNameHits": {
+  "name:thach-trung": {
+   "termSha256": "5f9a4bc1cea37ef65b2d9b0dc8f9c7dc0fee9ba6b6edf594c7b0285d6353a475",
+   "lengthCodePoints": 4,
+   "foldedLineHits": [
+    {
+     "juan": "卷一",
+     "line": 594
+    },
+    {
+     "juan": "卷一",
+     "line": 661
+    },
+    {
+     "juan": "卷一",
+     "line": 663
+    },
+    {
+     "juan": "卷二",
+     "line": 843
+    },
+    {
+     "juan": "卷三",
+     "line": 495
+    }
+   ],
+   "renderCount": 5
+  },
+  "name:nhat-le": {
+   "termSha256": "d8ba611a2e37d3786a6c592c82706dede39ff9257514673df00f44a177906ea2",
+   "lengthCodePoints": 4,
+   "foldedLineHits": [
+    {
+     "juan": "卷一",
+     "line": 39
+    },
+    {
+     "juan": "卷一",
+     "line": 276
+    }
+   ],
+   "renderCount": 2
+  },
+  "name:thuy-trung": {
+   "termSha256": "ccd7cde2fb82ebb2e1f48eb0d35c0e161ad0b188efe901b17efe232988972b05",
+   "lengthCodePoints": 4,
+   "foldedLineHits": [
+    {
+     "juan": "卷一",
+     "line": 40
+    }
+   ],
+   "renderCount": 1
+  },
+  "term:cu-nhat-dong-cung": {
+   "termSha256": "cb61d6c298ef85648aa5595e9cac489d983c4f7a83db708b9ad6f8636b4b4bdf",
+   "lengthCodePoints": 4,
+   "foldedLineHits": [
+    {
+     "juan": "卷一",
+     "line": 557
+    }
+   ],
+   "renderCount": 1
+  }
+ },
+ "contextLines": {
+  "G1": [
+   {
+    "juan": "卷一",
+    "revision": 7913704,
+    "line": 594,
+    "lineSha256": "dd0c978cf0a4530852479bf34336f3ac29d5cb7021b02f0e9956c70fcfe7e1bc",
+    "lengthCodePoints": 18,
+    "section": {
+     "heading": "斗数骨髓赋",
+     "headingLine": 530,
+     "level3": "斗数骨髓赋",
+     "level3Range": [
+      530,
+      617
+     ]
+    }
+   },
+   {
+    "juan": "卷一",
+    "revision": 7913704,
+    "line": 661,
+    "lineSha256": "d2305f1773270e44c17e9771363281565767d295b805307a9f2afc5216461993",
+    "lengthCodePoints": 16,
+    "section": {
+     "heading": "女命骨髓赋",
+     "headingLine": 618,
+     "level3": "女命骨髓赋",
+     "level3Range": [
+      618,
+      739
+     ]
+    }
+   },
+   {
+    "juan": "卷一",
+    "revision": 7913704,
+    "line": 663,
+    "lineSha256": "ab5a363c3f6c6627a12b9e196e390f0afe2de6fff32a368ae2553a4e0891fb7a",
+    "lengthCodePoints": 35,
+    "section": {
+     "heading": "女命骨髓赋",
+     "headingLine": 618,
+     "level3": "女命骨髓赋",
+     "level3Range": [
+      618,
+      739
+     ]
+    }
+   },
+   {
+    "juan": "卷二",
+    "revision": 1963110,
+    "line": 842,
+    "lineSha256": "fa1f57d3ffb5fc4feb1c14e74f9903751e57a41a36161d48d9819dd199736c3c",
+    "lengthCodePoints": 37,
+    "section": {
+     "heading": "一 命宫",
+     "headingLine": 568,
+     "level3": "一 命宫",
+     "level3Range": [
+      568,
+      1319
+     ]
+    }
+   },
+   {
+    "juan": "卷二",
+    "revision": 1963110,
+    "line": 843,
+    "lineSha256": "661a70430b4402956bf8a1311f84050feaa144fecb78b66ec2242257de718b9e",
+    "lengthCodePoints": 42,
+    "section": {
+     "heading": "一 命宫",
+     "headingLine": 568,
+     "level3": "一 命宫",
+     "level3Range": [
+      568,
+      1319
+     ]
+    }
+   },
+   {
+    "juan": "卷三",
+    "revision": 2268626,
+    "line": 495,
+    "lineSha256": "cf32db60aae9240207fbb400d487bddb425430c928c8e4cf1791d0df59a06abe",
+    "lengthCodePoints": 38,
+    "section": {
+     "heading": "论诸星同垣各司所宜分别富贵贫贱夭寿",
+     "headingLine": 295,
+     "level3": "论诸星同垣各司所宜分别富贵贫贱夭寿",
+     "level3Range": [
+      295,
+      671
+     ]
+    }
+   }
+  ],
+  "G2": [
+   {
+    "juan": "卷一",
+    "revision": 7913704,
+    "line": 39,
+    "lineSha256": "4e9b08e81266bf4950b13f25b9c78ae3c8d2ef757bb47ee08e1c8629c07cb1e2",
+    "lengthCodePoints": 23,
+    "section": {
+     "heading": "太微賦",
+     "headingLine": 10,
+     "level3": "太微賦",
+     "level3Range": [
+      10,
+      61
+     ]
+    }
+   },
+   {
+    "juan": "卷一",
+    "revision": 7913704,
+    "line": 276,
+    "lineSha256": "e282f2723b978be22e98c998efbc8defed3db4e6ce90c13fc8f84c1fc27b453b",
+    "lengthCodePoints": 188,
+    "section": {
+     "heading": "問太陽所主若何？",
+     "headingLine": 264,
+     "level3": "諸星問答論",
+     "level3Range": [
+      213,
+      529
+     ]
+    }
+   },
+   {
+    "juan": "卷三",
+    "revision": 2268626,
+    "line": 380,
+    "lineSha256": "4ee69fbb9d73f03a2311f813803bd9521741f9422e282c780c9ad3bf4fc00226",
+    "lengthCodePoints": 13,
+    "section": {
+     "heading": "论诸星同垣各司所宜分别富贵贫贱夭寿",
+     "headingLine": 295,
+     "level3": "论诸星同垣各司所宜分别富贵贫贱夭寿",
+     "level3Range": [
+      295,
+      671
+     ]
+    }
+   }
+  ],
+  "G3": [
+   {
+    "juan": "卷一",
+    "revision": 7913704,
+    "line": 40,
+    "lineSha256": "8a625e411c7edb8d407b15ccd2340c06e5498f49b4a8c42059f86473ebc9ff5a",
+    "lengthCodePoints": 23,
+    "section": {
+     "heading": "太微賦",
+     "headingLine": 10,
+     "level3": "太微賦",
+     "level3Range": [
+      10,
+      61
+     ]
+    }
+   },
+   {
+    "juan": "卷三",
+    "revision": 2268626,
+    "line": 386,
+    "lineSha256": "15ea171c325c3fd4fa88e90e5a253f66d50878c177a65cb96c92428c44e9bc57",
+    "lengthCodePoints": 18,
+    "section": {
+     "heading": "论诸星同垣各司所宜分别富贵贫贱夭寿",
+     "headingLine": 295,
+     "level3": "论诸星同垣各司所宜分别富贵贫贱夭寿",
+     "level3Range": [
+      295,
+      671
+     ]
+    }
+   }
+  ],
+  "G4": [
+   {
+    "juan": "卷一",
+    "revision": 7913704,
+    "line": 557,
+    "lineSha256": "7f3218ffbda0f058238e05b578da6757e425a5d8c37ce80217ce59643d4e888e",
+    "lengthCodePoints": 18,
+    "section": {
+     "heading": "斗数骨髓赋",
+     "headingLine": 530,
+     "level3": "斗数骨髓赋",
+     "level3Range": [
+      530,
+      617
+     ]
+    }
+   },
+   {
+    "juan": "卷三",
+    "revision": 2268626,
+    "line": 493,
+    "lineSha256": "992650aa9ba054c62e230b3d1651ea76b30fb42f55a21b842873e9f33cddb65e",
+    "lengthCodePoints": 10,
+    "section": {
+     "heading": "论诸星同垣各司所宜分别富贵贫贱夭寿",
+     "headingLine": 295,
+     "level3": "论诸星同垣各司所宜分别富贵贫贱夭寿",
+     "level3Range": [
+      295,
+      671
+     ]
+    }
+   },
+   {
+    "juan": "卷三",
+    "revision": 2268626,
+    "line": 494,
+    "lineSha256": "3bf4964602773e3429dafde1dfed7d1a9113cf05c6573e6734ca265fabd5f135",
+    "lengthCodePoints": 11,
+    "section": {
+     "heading": "论诸星同垣各司所宜分别富贵贫贱夭寿",
+     "headingLine": 295,
+     "level3": "论诸星同垣各司所宜分别富贵贫贱夭寿",
+     "level3Range": [
+      295,
+      671
+     ]
+    }
+   },
+   {
+    "juan": "卷三",
+    "revision": 2268626,
+    "line": 496,
+    "lineSha256": "aa63adc8739716bf8a193975815b30200033ee745ac5ba614a58f504ac966638",
+    "lengthCodePoints": 8,
+    "section": {
+     "heading": "论诸星同垣各司所宜分别富贵贫贱夭寿",
+     "headingLine": 295,
+     "level3": "论诸星同垣各司所宜分别富贵贫贱夭寿",
+     "level3Range": [
+      295,
+      671
+     ]
+    }
+   }
+  ],
+  "G6": [
+   {
+    "juan": "卷一",
+    "revision": 7913704,
+    "line": 45,
+    "lineSha256": "12343640cc414ffa906157233415f0d9d957ae8ce7498664f77372f4a0c7a14f",
+    "lengthCodePoints": 22,
+    "section": {
+     "heading": "太微賦",
+     "headingLine": 10,
+     "level3": "太微賦",
+     "level3Range": [
+      10,
+      61
+     ]
+    }
+   }
+  ]
+ },
+ "cuNhatAdjacentLines": [
+  {
+   "juan": "卷一",
+   "line": 557
+  },
+  {
+   "juan": "卷一",
+   "line": 671
+  },
+  {
+   "juan": "卷一",
+   "line": 758
+  },
+  {
+   "juan": "卷一",
+   "line": 765
+  },
+  {
+   "juan": "卷一",
+   "line": 802
+  },
+  {
+   "juan": "卷三",
+   "line": 492
+  },
+  {
+   "juan": "卷三",
+   "line": 493
+  },
+  {
+   "juan": "卷三",
+   "line": 494
+  },
+  {
+   "juan": "卷三",
+   "line": 496
+  },
+  {
+   "juan": "卷三",
+   "line": 499
+  }
+ ],
+ "g3": {
+  "sprint9cThuyTrungDecisionLocator": "1.taivi-phu",
+  "sprint9cThuyTrungSourceDigest": "8a625e411c7edb8d407b15ccd2340c06e5498f49b4a8c42059f86473ebc9ff5a",
+  "digestFoundAsSubstringOfStoredL40": {
+   "fromCodePoint0": 0,
+   "toCodePoint0": 23
+  }
+ },
+ "g5": {
+  "linesContainingTerm": {
+   "卷一": 27,
+   "卷二": 29,
+   "卷三": 8
+  },
+  "total": 64,
+  "candidateListSha256": "0f907e2064cf6595e795b9ba21a2d28faaabf93798d812644f954a5e8ccf62d5",
+  "linesAlsoContainingCuMon": [
+   {
+    "juan": "卷一",
+    "line": 102
+   },
+   {
+    "juan": "卷一",
+    "line": 306
+   },
+   {
+    "juan": "卷一",
+    "line": 352
+   },
+   {
+    "juan": "卷一",
+    "line": 365
+   },
+   {
+    "juan": "卷二",
+    "line": 187
+   }
+  ],
+  "clausesContainingBothFolded": 0,
+  "linesWithKhucAmCompound": 0,
+  "linesWithTermAndGeCharacter": [
+   {
+    "juan": "卷一",
+    "line": 352
+   },
+   {
+    "juan": "卷一",
+    "line": 366
+   },
+   {
+    "juan": "卷一",
+    "line": 653
+   },
+   {
+    "juan": "卷一",
+    "line": 789
+   }
+  ],
+  "wenquQaSection": {
+   "headingLine": 363,
+   "range": [
+    363,
+    368
+   ],
+   "linesInSectionMentioningCuMon": [
+    365,
+    367
+   ]
+  }
+ },
+ "g6": {
+  "storedL45Sha256": "12343640cc414ffa906157233415f0d9d957ae8ce7498664f77372f4a0c7a14f",
+  "storedL45ContainsXiongPlain": true,
+  "storedL45ContainsXiongVariant": false,
+  "storedVariantFormCount": {
+   "卷一": 0,
+   "卷二": 0,
+   "卷三": 0
+  },
+  "storedPlainFormCount": {
+   "卷一": 92,
+   "卷二": 146,
+   "卷三": 112
+  },
+  "renderVariantFormCount": 29,
+  "renderPlainFormCount": 324,
+  "renderCountCitedSpan": 1,
+  "renderCountStoredSpan": 0,
+  "sprint9cDecisionSourceDigest": "06ebecafaf87c38ad7b1cb093f3698700166ecaa5fb9485d4b2d35fdcc499d47",
+  "sprint9cDecisionLocator": "1.taivi-phu",
+  "digestEqualsStoredL45": false,
+  "digestEqualsL45WithVariantSubstituted": true
+ }
+}

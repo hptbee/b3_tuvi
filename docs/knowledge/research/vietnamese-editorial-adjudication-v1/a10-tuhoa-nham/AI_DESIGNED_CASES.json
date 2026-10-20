@@ -1,0 +1,1383 @@
+{
+ "packet": "vietnamese-editorial-adjudication-v1",
+ "worker": "A10",
+ "file": "AI_DESIGNED_CASES.json",
+ "label": "AI_DESIGNED_NOT_C9",
+ "caution": "Every case is AI-designed by the same worker that wrote the candidate spec. None is a c9 case, none is human-designed, none is golden, and none satisfies IND-01..IND-10. Expected outputs are derived from the committed WS2 lines plus an independent AI placement algebra, never from the runtime Tứ Hóa table. The runtime observation is recorded separately for reachability only. sourceDefinesThisBoundary is NO for every boundary case except A10-BND-4 (FAMILY_TEXT_EXISTS_AI_UNVERIFIED).",
+ "scope": "tuhoa_nham: 壬 natal row of the 全書 四化訣 (WS2 rev 1963110 L82), evaluated only inside the source-scoped profile P-SCOPED-QUANSHU. Not a change to the Vietnamese default P-VN-EDITORIAL.",
+ "derivationMethod": {
+  "algebra": "scratch alg.mjs (A10 session; not committed). Independent of tuHoaMap.json and of the runtime Hóa placement.",
+  "placementCrossCheck": {
+   "runtimeCharts": 87540,
+   "mismatches": 0
+  },
+  "note": "Agreement of placements with the runtime shows the algebra matches the runtime placement conventions; it does not validate those conventions historically."
+ },
+ "coverage": {
+  "positive": [
+   "A10-POS-1",
+   "A10-POS-2",
+   "A10-POS-3"
+  ],
+  "negative": [
+   "A10-NEG-1",
+   "A10-NEG-2",
+   "A10-NEG-3",
+   "A10-NEG-4"
+  ],
+  "boundary": [
+   "A10-BND-1",
+   "A10-BND-2a",
+   "A10-BND-2b",
+   "A10-BND-3",
+   "A10-BND-4",
+   "A10-BND-5"
+  ],
+  "discriminatingPositive": [
+   "A10-POS-1",
+   "A10-POS-2",
+   "A10-BND-5"
+  ],
+  "scenarioPropertiesCovered": {
+   "SP-POS-1": [
+    "A10-POS-1",
+    "A10-POS-2"
+   ],
+   "SP-POS-2": [
+    "A10-POS-3"
+   ],
+   "SP-NEG-1": [
+    "A10-NEG-1"
+   ],
+   "SP-NEG-2": [
+    "A10-NEG-4"
+   ],
+   "SP-NEG-3": [
+    "A10-NEG-2",
+    "A10-NEG-3"
+   ],
+   "SP-BND-1": [
+    "A10-BND-1"
+   ],
+   "SP-BND-2": [
+    "A10-BND-2a",
+    "A10-BND-2b"
+   ],
+   "SP-BND-3": [
+    "A10-BND-3"
+   ],
+   "SP-BND-4": [
+    "A10-BND-4"
+   ],
+   "SP-BND-5": [
+    "A10-BND-5"
+   ]
+  }
+ },
+ "cases": [
+  {
+   "caseId": "A10-POS-1",
+   "label": "AI_DESIGNED_NOT_C9",
+   "designer": "AI worker A10 (self-reported Opus 5.5); not a human DESIGNER; must be withheld from any c9 designer like P1/N1/B1/B2/N2 (IND-05 analogue)",
+   "golden": false,
+   "sourceDefinesThisBoundary": "NO",
+   "kind": "positive",
+   "discriminating": "yes (palace level and Mệnh level)",
+   "purpose": "壬 birth stem; 天府 in Mệnh, 左輔 elsewhere. 化科 falls on 天府, so Mệnh holds 化科 under the 全書 row.",
+   "input": {
+    "runtimeForm": {
+     "solarDate": "1992-05-10",
+     "clockHour": 8,
+     "gender": "male (1)",
+     "note": "gender does not move 天府, 左輔 or Mệnh"
+    },
+    "lunarForm": {
+     "yearStemBranch": "Nhâm Thân",
+     "lunarYear": 1992,
+     "month": 4,
+     "leap": false,
+     "day": 8,
+     "hourBranch": "辰",
+     "placementMonth": 4,
+     "calendar": "Vietnamese lunar calendar as computed by the repository calendar conversion (solarToLunar, UTC+7). Used for date conversion only; no Tứ Hóa output of the runtime is used as an expectation."
+    }
+   },
+   "conventions": {
+    "TP-03 year boundary": "not engaged: the solar date is far from both 正月初一 and 立春, so both candidate boundaries give the same stem (Nhâm Thân)",
+    "TP-04 leap month": "not engaged: non-leap month",
+    "TP-05 子 hour": "not engaged: clock hour 8 is not 23 or 0"
+   },
+   "sourceLocators": [
+    "ws2-1963110.txt:21 (WS2 L76 heading: keyed to 生年干, the birth-year stem)",
+    "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:27 (WS2 rev 1963110 L82, 壬 row, third glyph 府 in the 科 slot)",
+    "ws2-1963110.txt:29 (WS2 L84: worked 甲 example fixes the slot order 祿 權 科 忌; PQ-NHAM-04 pending)",
+    "ws2-1963110.txt:7 (WS2 L46: 左輔 starts at 辰 in month 1 and moves forward by placement month)"
+   ],
+   "operandRecord": "TP-OP-01 (pending; A2 a2-tuhoa/DECISIONS.json record TP-OP-01 uses 府 = 天府 provisionally; AI_SELECTED_PROVISIONAL, not a human gloss)",
+   "placementDerivation": {
+    "facts": {
+     "menh": "丑",
+     "menhStemBranch": "癸丑",
+     "cuc": 3,
+     "ziwei": "卯/phuc_duc",
+     "tianfu": "丑/menh",
+     "zuofu": "未/thien_di",
+     "tianliang": "午/no_boc",
+     "wuqu": "亥/phu_the",
+     "format": "branch/functionPalaceId"
+    },
+    "note": "Mệnh (安命), the Mệnh stem by 五虎遁, the 納音 五行局, the 紫微 day/局 position and the 天府 mirror on the 寅–申 axis are conventional placement rules with no committed Qing line; they are applied by an independent AI algebra (scratch alg.mjs), not by the runtime."
+   },
+   "expectedUnderSourceRow": {
+    "hoaKhoa": {
+     "star": "天府",
+     "branch": "丑",
+     "functionPalace": "menh"
+    },
+    "menhHoldsHoaKhoa": true,
+    "zuofuCarriesHoaKhoa": false
+   },
+   "rivalRowOutcome": {
+    "profile": "P-VN-EDITORIAL (runtime row, 左輔)",
+    "hoaKhoa": {
+     "star": "左輔",
+     "branch": "未",
+     "functionPalace": "thien_di"
+    },
+    "menhHoldsHoaKhoa": false,
+    "separatingFact": "DF-1/DF-6: 天府 (丑, Mệnh) and 左輔 (未) are in different palaces"
+   },
+   "runtimeObservation": {
+    "label": "RUNTIME_OBSERVATION_NOT_ORACLE",
+    "purpose": "reachability and placement agreement only (IND-02, IND-07 analogue)",
+    "menh": "丑",
+    "tianfu": "丑",
+    "zuofu": "未",
+    "runtimeHoaKhoaBranch": "未",
+    "placementsAgreeWithAlgebra": true,
+    "sprint3bProbe": {
+     "starPresentMenhThienPhu": "MATCH",
+     "starPresentMenhHoaKhoa_RUNTIME_BOUND": "NO_MATCH",
+     "unresolvedTuHoa": "UNSUPPORTED"
+    }
+   },
+   "doesNotTest": [
+    "the meaning of 化科",
+    "formation consumers combo_16/18/43",
+    "temporal 四化",
+    "brightness"
+   ]
+  },
+  {
+   "caseId": "A10-POS-2",
+   "label": "AI_DESIGNED_NOT_C9",
+   "designer": "AI worker A10 (self-reported Opus 5.5); not a human DESIGNER; must be withheld from any c9 designer like P1/N1/B1/B2/N2 (IND-05 analogue)",
+   "golden": false,
+   "sourceDefinesThisBoundary": "NO",
+   "kind": "positive",
+   "discriminating": "yes (palace level)",
+   "purpose": "壬 birth stem; 天府 and 左輔 in different palaces, neither in Mệnh.",
+   "input": {
+    "runtimeForm": {
+     "solarDate": "2032-06-15",
+     "clockHour": 13,
+     "gender": "female (-1)",
+     "note": "gender does not move 天府, 左輔 or Mệnh"
+    },
+    "lunarForm": {
+     "yearStemBranch": "Nhâm Tí",
+     "lunarYear": 2032,
+     "month": 5,
+     "leap": false,
+     "day": 8,
+     "hourBranch": "未",
+     "placementMonth": 5,
+     "calendar": "Vietnamese lunar calendar as computed by the repository calendar conversion (solarToLunar, UTC+7). Used for date conversion only; no Tứ Hóa output of the runtime is used as an expectation."
+    }
+   },
+   "conventions": {
+    "TP-03 year boundary": "not engaged: the solar date is far from both 正月初一 and 立春, so both candidate boundaries give the same stem (Nhâm Tí)",
+    "TP-04 leap month": "not engaged: non-leap month",
+    "TP-05 子 hour": "not engaged: clock hour 13 is not 23 or 0"
+   },
+   "sourceLocators": [
+    "ws2-1963110.txt:21 (WS2 L76 heading: keyed to 生年干, the birth-year stem)",
+    "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:27 (WS2 rev 1963110 L82, 壬 row, third glyph 府 in the 科 slot)",
+    "ws2-1963110.txt:29 (WS2 L84: worked 甲 example fixes the slot order 祿 權 科 忌; PQ-NHAM-04 pending)",
+    "ws2-1963110.txt:7 (WS2 L46: 左輔 starts at 辰 in month 1 and moves forward by placement month)"
+   ],
+   "operandRecord": "TP-OP-01 (pending; A2 a2-tuhoa/DECISIONS.json record TP-OP-01 uses 府 = 天府 provisionally; AI_SELECTED_PROVISIONAL, not a human gloss)",
+   "placementDerivation": {
+    "facts": {
+     "menh": "亥",
+     "menhStemBranch": "辛亥",
+     "cuc": 4,
+     "ziwei": "卯/quan_loc",
+     "tianfu": "丑/phuc_duc",
+     "zuofu": "申/tu_tuc",
+     "tianliang": "午/tat_ach",
+     "wuqu": "亥/menh",
+     "format": "branch/functionPalaceId"
+    },
+    "note": "Mệnh (安命), the Mệnh stem by 五虎遁, the 納音 五行局, the 紫微 day/局 position and the 天府 mirror on the 寅–申 axis are conventional placement rules with no committed Qing line; they are applied by an independent AI algebra (scratch alg.mjs), not by the runtime."
+   },
+   "expectedUnderSourceRow": {
+    "hoaKhoa": {
+     "star": "天府",
+     "branch": "丑",
+     "functionPalace": "phuc_duc"
+    },
+    "menhHoldsHoaKhoa": false,
+    "zuofuCarriesHoaKhoa": false
+   },
+   "rivalRowOutcome": {
+    "profile": "P-VN-EDITORIAL",
+    "hoaKhoa": {
+     "star": "左輔",
+     "branch": "申",
+     "functionPalace": "tu_tuc"
+    },
+    "menhHoldsHoaKhoa": false,
+    "separatingFact": "DF-1: 化科 palace 丑/phuc_duc vs 申/tu_tuc"
+   },
+   "runtimeObservation": {
+    "label": "RUNTIME_OBSERVATION_NOT_ORACLE",
+    "purpose": "reachability and placement agreement only (IND-02, IND-07 analogue)",
+    "menh": "亥",
+    "tianfu": "丑",
+    "zuofu": "申",
+    "runtimeHoaKhoaBranch": "申",
+    "placementsAgreeWithAlgebra": true,
+    "sprint3bProbe": {
+     "starPresentMenhThienPhu": "NO_MATCH",
+     "starPresentMenhHoaKhoa_RUNTIME_BOUND": "NO_MATCH",
+     "unresolvedTuHoa": "UNSUPPORTED"
+    }
+   },
+   "doesNotTest": [
+    "the meaning of 化科",
+    "formation consumers combo_16/18/43",
+    "temporal 四化",
+    "brightness"
+   ]
+  },
+  {
+   "caseId": "A10-POS-3",
+   "label": "AI_DESIGNED_NOT_C9",
+   "designer": "AI worker A10 (self-reported Opus 5.5); not a human DESIGNER; must be withheld from any c9 designer like P1/N1/B1/B2/N2 (IND-05 analogue)",
+   "golden": false,
+   "sourceDefinesThisBoundary": "NO",
+   "kind": "positive (whole row; only if PQ-NHAM-01 puts the whole 壬 row in scope)",
+   "discriminating": "only in the 科 cell; the 祿, 權 and 忌 cells equal the rival row",
+   "purpose": "Same input as A10-POS-2. All four 化 of the 壬 row. The expansions 梁→天梁, 紫→紫微, 武→武曲 are conventions pending TP-OP-01.",
+   "input": {
+    "runtimeForm": {
+     "solarDate": "2032-06-15",
+     "clockHour": 13,
+     "gender": "female (-1)",
+     "note": "gender does not move 天府, 左輔 or Mệnh"
+    },
+    "lunarForm": {
+     "yearStemBranch": "Nhâm Tí",
+     "lunarYear": 2032,
+     "month": 5,
+     "leap": false,
+     "day": 8,
+     "hourBranch": "未",
+     "placementMonth": 5,
+     "calendar": "Vietnamese lunar calendar as computed by the repository calendar conversion (solarToLunar, UTC+7). Used for date conversion only; no Tứ Hóa output of the runtime is used as an expectation."
+    }
+   },
+   "conventions": {
+    "TP-03 year boundary": "not engaged: the solar date is far from both 正月初一 and 立春, so both candidate boundaries give the same stem (Nhâm Tí)",
+    "TP-04 leap month": "not engaged: non-leap month",
+    "TP-05 子 hour": "not engaged: clock hour 13 is not 23 or 0"
+   },
+   "sourceLocators": [
+    "ws2-1963110.txt:21 (WS2 L76 heading: keyed to 生年干, the birth-year stem)",
+    "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:27 (WS2 rev 1963110 L82, 壬 row, third glyph 府 in the 科 slot)",
+    "ws2-1963110.txt:29 (WS2 L84: worked 甲 example fixes the slot order 祿 權 科 忌; PQ-NHAM-04 pending)",
+    "ws2-1963110.txt:7 (WS2 L46: 左輔 starts at 辰 in month 1 and moves forward by placement month)",
+    "ws2-1963110.txt:2-3 (WS2 L33-34: 紫微 and 天府 series order; used for 天梁 and 武曲 in whole-row cases)"
+   ],
+   "operandRecord": "TP-OP-01 (pending; A2 a2-tuhoa/DECISIONS.json record TP-OP-01 uses 府 = 天府 provisionally; AI_SELECTED_PROVISIONAL, not a human gloss)",
+   "placementDerivation": {
+    "facts": {
+     "menh": "亥",
+     "menhStemBranch": "辛亥",
+     "cuc": 4,
+     "ziwei": "卯/quan_loc",
+     "tianfu": "丑/phuc_duc",
+     "zuofu": "申/tu_tuc",
+     "tianliang": "午/tat_ach",
+     "wuqu": "亥/menh",
+     "format": "branch/functionPalaceId"
+    },
+    "note": "Mệnh (安命), the Mệnh stem by 五虎遁, the 納音 五行局, the 紫微 day/局 position and the 天府 mirror on the 寅–申 axis are conventional placement rules with no committed Qing line; they are applied by an independent AI algebra (scratch alg.mjs), not by the runtime."
+   },
+   "expectedUnderSourceRow": {
+    "hoaLoc": {
+     "star": "天梁",
+     "branch": "午",
+     "functionPalace": "tat_ach"
+    },
+    "hoaQuyen": {
+     "star": "紫微",
+     "branch": "卯",
+     "functionPalace": "quan_loc"
+    },
+    "hoaKhoa": {
+     "star": "天府",
+     "branch": "丑",
+     "functionPalace": "phuc_duc"
+    },
+    "hoaKy": {
+     "star": "武曲",
+     "branch": "亥",
+     "functionPalace": "menh"
+    }
+   },
+   "rivalRowOutcome": {
+    "profile": "P-VN-EDITORIAL",
+    "differs": "hoaKhoa only (左輔 at 申/tu_tuc)"
+   },
+   "runtimeObservation": {
+    "label": "RUNTIME_OBSERVATION_NOT_ORACLE",
+    "purpose": "reachability and placement agreement only (IND-02, IND-07 analogue)",
+    "menh": "亥",
+    "tianfu": "丑",
+    "zuofu": "申",
+    "runtimeHoaKhoaBranch": "申",
+    "placementsAgreeWithAlgebra": true,
+    "sprint3bProbe": {
+     "starPresentMenhThienPhu": "NO_MATCH",
+     "starPresentMenhHoaKhoa_RUNTIME_BOUND": "NO_MATCH",
+     "unresolvedTuHoa": "UNSUPPORTED"
+    }
+   },
+   "doesNotTest": [
+    "the meaning of 化科",
+    "formation consumers combo_16/18/43",
+    "temporal 四化",
+    "brightness"
+   ]
+  },
+  {
+   "caseId": "A10-NEG-1",
+   "label": "AI_DESIGNED_NOT_C9",
+   "designer": "AI worker A10 (self-reported Opus 5.5); not a human DESIGNER; must be withheld from any c9 designer like P1/N1/B1/B2/N2 (IND-05 analogue)",
+   "golden": false,
+   "sourceDefinesThisBoundary": "NO",
+   "kind": "negative",
+   "discriminating": "yes (star level and Mệnh level)",
+   "purpose": "壬 birth stem; 左輔 in Mệnh, 天府 elsewhere. Under the 全書 row 左輔 carries no 化科 and Mệnh holds no 化科.",
+   "input": {
+    "runtimeForm": {
+     "solarDate": "1992-05-10",
+     "clockHour": 20,
+     "gender": "male (1)",
+     "note": "gender does not move 天府, 左輔 or Mệnh"
+    },
+    "lunarForm": {
+     "yearStemBranch": "Nhâm Thân",
+     "lunarYear": 1992,
+     "month": 4,
+     "leap": false,
+     "day": 8,
+     "hourBranch": "戌",
+     "placementMonth": 4,
+     "calendar": "Vietnamese lunar calendar as computed by the repository calendar conversion (solarToLunar, UTC+7). Used for date conversion only; no Tứ Hóa output of the runtime is used as an expectation."
+    }
+   },
+   "conventions": {
+    "TP-03 year boundary": "not engaged: the solar date is far from both 正月初一 and 立春, so both candidate boundaries give the same stem (Nhâm Thân)",
+    "TP-04 leap month": "not engaged: non-leap month",
+    "TP-05 子 hour": "not engaged: clock hour 20 is not 23 or 0"
+   },
+   "sourceLocators": [
+    "ws2-1963110.txt:21 (WS2 L76 heading: keyed to 生年干, the birth-year stem)",
+    "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:27 (WS2 rev 1963110 L82, 壬 row, third glyph 府 in the 科 slot)",
+    "ws2-1963110.txt:29 (WS2 L84: worked 甲 example fixes the slot order 祿 權 科 忌; PQ-NHAM-04 pending)",
+    "ws2-1963110.txt:7 (WS2 L46: 左輔 starts at 辰 in month 1 and moves forward by placement month)"
+   ],
+   "operandRecord": "TP-OP-01 (pending; A2 a2-tuhoa/DECISIONS.json record TP-OP-01 uses 府 = 天府 provisionally; AI_SELECTED_PROVISIONAL, not a human gloss)",
+   "placementDerivation": {
+    "facts": {
+     "menh": "未",
+     "menhStemBranch": "丁未",
+     "cuc": 2,
+     "ziwei": "巳/phu_the",
+     "tianfu": "亥/quan_loc",
+     "zuofu": "未/menh",
+     "tianliang": "辰/tu_tuc",
+     "wuqu": "丑/thien_di",
+     "format": "branch/functionPalaceId"
+    },
+    "note": "Mệnh (安命), the Mệnh stem by 五虎遁, the 納音 五行局, the 紫微 day/局 position and the 天府 mirror on the 寅–申 axis are conventional placement rules with no committed Qing line; they are applied by an independent AI algebra (scratch alg.mjs), not by the runtime."
+   },
+   "expectedUnderSourceRow": {
+    "hoaKhoa": {
+     "star": "天府",
+     "branch": "亥",
+     "functionPalace": "quan_loc"
+    },
+    "menhHoldsHoaKhoa": false,
+    "zuofuCarriesHoaKhoa": false
+   },
+   "rivalRowOutcome": {
+    "profile": "P-VN-EDITORIAL",
+    "hoaKhoa": {
+     "star": "左輔",
+     "branch": "未",
+     "functionPalace": "menh"
+    },
+    "menhHoldsHoaKhoa": true,
+    "separatingFact": "DF-6 reverse: 左輔 in Mệnh (未), 天府 in 亥"
+   },
+   "runtimeObservation": {
+    "label": "RUNTIME_OBSERVATION_NOT_ORACLE",
+    "purpose": "reachability and placement agreement only (IND-02, IND-07 analogue)",
+    "menh": "未",
+    "tianfu": "亥",
+    "zuofu": "未",
+    "runtimeHoaKhoaBranch": "未",
+    "placementsAgreeWithAlgebra": true,
+    "sprint3bProbe": {
+     "starPresentMenhThienPhu": "NO_MATCH",
+     "starPresentMenhHoaKhoa_RUNTIME_BOUND": "MATCH",
+     "unresolvedTuHoa": "UNSUPPORTED"
+    }
+   },
+   "doesNotTest": [
+    "the meaning of 化科",
+    "formation consumers combo_16/18/43",
+    "temporal 四化",
+    "brightness"
+   ]
+  },
+  {
+   "caseId": "A10-NEG-2",
+   "label": "AI_DESIGNED_NOT_C9",
+   "designer": "AI worker A10 (self-reported Opus 5.5); not a human DESIGNER; must be withheld from any c9 designer like P1/N1/B1/B2/N2 (IND-05 analogue)",
+   "golden": false,
+   "sourceDefinesThisBoundary": "NO",
+   "kind": "negative",
+   "discriminating": "no",
+   "purpose": "癸 birth stem (adjacent stem); 天府 in Mệnh. The 壬 row does not fire, so 天府 carries no 化科 from it.",
+   "input": {
+    "runtimeForm": {
+     "solarDate": "1993-05-28",
+     "clockHour": 8,
+     "gender": "male (1)",
+     "note": "gender does not move 天府, 左輔 or Mệnh"
+    },
+    "lunarForm": {
+     "yearStemBranch": "Quý Dậu",
+     "lunarYear": 1993,
+     "month": 4,
+     "leap": false,
+     "day": 8,
+     "hourBranch": "辰",
+     "placementMonth": 4,
+     "calendar": "Vietnamese lunar calendar as computed by the repository calendar conversion (solarToLunar, UTC+7). Used for date conversion only; no Tứ Hóa output of the runtime is used as an expectation."
+    }
+   },
+   "conventions": {
+    "TP-03 year boundary": "not engaged: the solar date is far from both 正月初一 and 立春, so both candidate boundaries give the same stem (Quý Dậu)",
+    "TP-04 leap month": "not engaged: non-leap month",
+    "TP-05 子 hour": "not engaged: clock hour 8 is not 23 or 0"
+   },
+   "sourceLocators": [
+    "ws2-1963110.txt:21 (WS2 L76 heading: keyed to 生年干, the birth-year stem)",
+    "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:27 (WS2 rev 1963110 L82, 壬 row, third glyph 府 in the 科 slot)",
+    "ws2-1963110.txt:29 (WS2 L84: worked 甲 example fixes the slot order 祿 權 科 忌; PQ-NHAM-04 pending)",
+    "ws2-1963110.txt:7 (WS2 L46: 左輔 starts at 辰 in month 1 and moves forward by placement month)"
+   ],
+   "operandRecord": "TP-OP-01 (pending; A2 a2-tuhoa/DECISIONS.json record TP-OP-01 uses 府 = 天府 provisionally; AI_SELECTED_PROVISIONAL, not a human gloss)",
+   "placementDerivation": {
+    "facts": {
+     "menh": "丑",
+     "menhStemBranch": "乙丑",
+     "cuc": 4,
+     "ziwei": "卯/phuc_duc",
+     "tianfu": "丑/menh",
+     "zuofu": "未/thien_di",
+     "tianliang": "午/no_boc",
+     "wuqu": "亥/phu_the",
+     "format": "branch/functionPalaceId"
+    },
+    "note": "Mệnh (安命), the Mệnh stem by 五虎遁, the 納音 五行局, the 紫微 day/局 position and the 天府 mirror on the 寅–申 axis are conventional placement rules with no committed Qing line; they are applied by an independent AI algebra (scratch alg.mjs), not by the runtime."
+   },
+   "expectedUnderSourceRow": {
+    "rowApplies": false,
+    "tianfuCarriesHoaKhoaFromRenRow": false,
+    "note": "The 癸 row (same line WS2:82) governs this chart and is outside this spec."
+   },
+   "rivalRowOutcome": {
+    "profile": "P-VN-EDITORIAL",
+    "rowApplies": false,
+    "note": "Both rows agree that the 壬 row does not apply."
+   },
+   "runtimeObservation": {
+    "label": "RUNTIME_OBSERVATION_NOT_ORACLE",
+    "purpose": "reachability and placement agreement only (IND-02, IND-07 analogue)",
+    "menh": "丑",
+    "tianfu": "丑",
+    "zuofu": "未",
+    "runtimeHoaKhoaBranch": "寅",
+    "placementsAgreeWithAlgebra": true,
+    "sprint3bProbe": {
+     "starPresentMenhThienPhu": "MATCH",
+     "starPresentMenhHoaKhoa_RUNTIME_BOUND": "NO_MATCH",
+     "unresolvedTuHoa": "UNSUPPORTED"
+    }
+   },
+   "doesNotTest": [
+    "the meaning of 化科",
+    "formation consumers combo_16/18/43",
+    "temporal 四化",
+    "brightness"
+   ]
+  },
+  {
+   "caseId": "A10-NEG-3",
+   "label": "AI_DESIGNED_NOT_C9",
+   "designer": "AI worker A10 (self-reported Opus 5.5); not a human DESIGNER; must be withheld from any c9 designer like P1/N1/B1/B2/N2 (IND-05 analogue)",
+   "golden": false,
+   "sourceDefinesThisBoundary": "NO",
+   "kind": "negative",
+   "discriminating": "no",
+   "purpose": "辛 birth stem; 天府 in Mệnh. The 壬 row does not fire.",
+   "input": {
+    "runtimeForm": {
+     "solarDate": "1991-05-21",
+     "clockHour": 16,
+     "gender": "female (-1)",
+     "note": "gender does not move 天府, 左輔 or Mệnh"
+    },
+    "lunarForm": {
+     "yearStemBranch": "Tân Mùi",
+     "lunarYear": 1991,
+     "month": 4,
+     "leap": false,
+     "day": 8,
+     "hourBranch": "申",
+     "placementMonth": 4,
+     "calendar": "Vietnamese lunar calendar as computed by the repository calendar conversion (solarToLunar, UTC+7). Used for date conversion only; no Tứ Hóa output of the runtime is used as an expectation."
+    }
+   },
+   "conventions": {
+    "TP-03 year boundary": "not engaged: the solar date is far from both 正月初一 and 立春, so both candidate boundaries give the same stem (Tân Mùi)",
+    "TP-04 leap month": "not engaged: non-leap month",
+    "TP-05 子 hour": "not engaged: clock hour 16 is not 23 or 0"
+   },
+   "sourceLocators": [
+    "ws2-1963110.txt:21 (WS2 L76 heading: keyed to 生年干, the birth-year stem)",
+    "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:27 (WS2 rev 1963110 L82, 壬 row, third glyph 府 in the 科 slot)",
+    "ws2-1963110.txt:29 (WS2 L84: worked 甲 example fixes the slot order 祿 權 科 忌; PQ-NHAM-04 pending)",
+    "ws2-1963110.txt:7 (WS2 L46: 左輔 starts at 辰 in month 1 and moves forward by placement month)"
+   ],
+   "operandRecord": "TP-OP-01 (pending; A2 a2-tuhoa/DECISIONS.json record TP-OP-01 uses 府 = 天府 provisionally; AI_SELECTED_PROVISIONAL, not a human gloss)",
+   "placementDerivation": {
+    "facts": {
+     "menh": "酉",
+     "menhStemBranch": "丁酉",
+     "cuc": 6,
+     "ziwei": "未/phu_the",
+     "tianfu": "酉/menh",
+     "zuofu": "未/phu_the",
+     "tianliang": "寅/no_boc",
+     "wuqu": "卯/thien_di",
+     "format": "branch/functionPalaceId"
+    },
+    "note": "Mệnh (安命), the Mệnh stem by 五虎遁, the 納音 五行局, the 紫微 day/局 position and the 天府 mirror on the 寅–申 axis are conventional placement rules with no committed Qing line; they are applied by an independent AI algebra (scratch alg.mjs), not by the runtime."
+   },
+   "expectedUnderSourceRow": {
+    "rowApplies": false,
+    "tianfuCarriesHoaKhoaFromRenRow": false,
+    "note": "The 辛 row (WS2:80) governs this chart and is outside this spec."
+   },
+   "rivalRowOutcome": {
+    "profile": "P-VN-EDITORIAL",
+    "rowApplies": false
+   },
+   "runtimeObservation": {
+    "label": "RUNTIME_OBSERVATION_NOT_ORACLE",
+    "purpose": "reachability and placement agreement only (IND-02, IND-07 analogue)",
+    "menh": "酉",
+    "tianfu": "酉",
+    "zuofu": "未",
+    "runtimeHoaKhoaBranch": "子",
+    "placementsAgreeWithAlgebra": true,
+    "sprint3bProbe": {
+     "starPresentMenhThienPhu": "MATCH",
+     "starPresentMenhHoaKhoa_RUNTIME_BOUND": "NO_MATCH",
+     "unresolvedTuHoa": "UNSUPPORTED"
+    }
+   },
+   "doesNotTest": [
+    "the meaning of 化科",
+    "formation consumers combo_16/18/43",
+    "temporal 四化",
+    "brightness"
+   ]
+  },
+  {
+   "caseId": "A10-NEG-4",
+   "label": "AI_DESIGNED_NOT_C9",
+   "designer": "AI worker A10 (self-reported Opus 5.5); not a human DESIGNER; must be withheld from any c9 designer like P1/N1/B1/B2/N2 (IND-05 analogue)",
+   "golden": false,
+   "sourceDefinesThisBoundary": "NO",
+   "kind": "negative (natal-only scope)",
+   "discriminating": "no",
+   "purpose": "Non-壬 birth stem (庚午 1990) viewed in a 壬 flowing year (壬子 2032). The natal profile applies no 化 from a flowing-year or decadal stem.",
+   "input": {
+    "runtimeForm": {
+     "solarDate": "1990-08-15",
+     "clockHour": 10,
+     "gender": "male (1)",
+     "note": "gender does not move 天府, 左輔 or Mệnh"
+    },
+    "lunarForm": {
+     "yearStemBranch": "Canh Ngọ",
+     "lunarYear": 1990,
+     "month": 6,
+     "leap": false,
+     "day": 25,
+     "hourBranch": "巳",
+     "placementMonth": 6,
+     "calendar": "Vietnamese lunar calendar as computed by the repository calendar conversion (solarToLunar, UTC+7). Used for date conversion only; no Tứ Hóa output of the runtime is used as an expectation."
+    }
+   },
+   "conventions": {
+    "TP-03 year boundary": "not engaged: the solar date is far from both 正月初一 and 立春, so both candidate boundaries give the same stem (Canh Ngọ)",
+    "TP-04 leap month": "not engaged: non-leap month",
+    "TP-05 子 hour": "not engaged: clock hour 10 is not 23 or 0"
+   },
+   "sourceLocators": [
+    "ws2-1963110.txt:21 (WS2 L76 heading: keyed to 生年干, the birth-year stem)",
+    "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:27 (WS2 rev 1963110 L82, 壬 row, third glyph 府 in the 科 slot)",
+    "ws2-1963110.txt:29 (WS2 L84: worked 甲 example fixes the slot order 祿 權 科 忌; PQ-NHAM-04 pending)",
+    "ws2-1963110.txt:7 (WS2 L46: 左輔 starts at 辰 in month 1 and moves forward by placement month)"
+   ],
+   "operandRecord": "TP-OP-01 (pending; A2 a2-tuhoa/DECISIONS.json record TP-OP-01 uses 府 = 天府 provisionally; AI_SELECTED_PROVISIONAL, not a human gloss)",
+   "placementDerivation": {
+    "facts": {
+     "menh": "寅",
+     "menhStemBranch": "戊寅",
+     "cuc": 5,
+     "ziwei": "午/quan_loc",
+     "tianfu": "戌/tai_bach",
+     "zuofu": "酉/tat_ach",
+     "tianliang": "卯/phu_mau",
+     "wuqu": "寅/menh",
+     "format": "branch/functionPalaceId"
+    },
+    "note": "Mệnh (安命), the Mệnh stem by 五虎遁, the 納音 五行局, the 紫微 day/局 position and the 天府 mirror on the 寅–申 axis are conventional placement rules with no committed Qing line; they are applied by an independent AI algebra (scratch alg.mjs), not by the runtime."
+   },
+   "expectedUnderSourceRow": {
+    "rowApplies": false,
+    "natalRow": "庚 (WS2:80; outside this spec)",
+    "flowingYearStem": "壬 (2032) — applies no 化 under this profile",
+    "tianfuCarriesHoaKhoaFromRenRow": false
+   },
+   "rivalRowOutcome": {
+    "profile": "P-VN-EDITORIAL natal",
+    "rowApplies": false,
+    "caution": "Do not confuse with the runtime modern decadal projection, which reads tuHoaMap by decadal stem (backend/src/time/modernMajor.js:72); that layer is out of scope."
+   },
+   "runtimeObservation": {
+    "label": "RUNTIME_OBSERVATION_NOT_ORACLE",
+    "purpose": "reachability and placement agreement only (IND-02, IND-07 analogue)",
+    "menh": "寅",
+    "tianfu": "戌",
+    "zuofu": "酉",
+    "runtimeHoaKhoaBranch": "亥",
+    "placementsAgreeWithAlgebra": true,
+    "sprint3bProbe": {
+     "starPresentMenhThienPhu": "NO_MATCH",
+     "starPresentMenhHoaKhoa_RUNTIME_BOUND": "NO_MATCH",
+     "unresolvedTuHoa": "UNSUPPORTED"
+    }
+   },
+   "doesNotTest": [
+    "temporal 四化 of any school",
+    "the 庚 row",
+    "decadal stems"
+   ]
+  },
+  {
+   "caseId": "A10-BND-1",
+   "label": "AI_DESIGNED_NOT_C9",
+   "designer": "AI worker A10 (self-reported Opus 5.5); not a human DESIGNER; must be withheld from any c9 designer like P1/N1/B1/B2/N2 (IND-05 analogue)",
+   "golden": false,
+   "sourceDefinesThisBoundary": "NO",
+   "kind": "boundary (placement-derived co-location; sourceDefinesThisBoundary NO)",
+   "discriminating": "star level only",
+   "purpose": "壬 birth stem; 天府 and 左輔 both in Mệnh. The palace-level 化科 location is the same under both rows; only the carrying star differs.",
+   "input": {
+    "runtimeForm": {
+     "solarDate": "1992-05-18",
+     "clockHour": 20,
+     "gender": "female (-1)",
+     "note": "gender does not move 天府, 左輔 or Mệnh"
+    },
+    "lunarForm": {
+     "yearStemBranch": "Nhâm Thân",
+     "lunarYear": 1992,
+     "month": 4,
+     "leap": false,
+     "day": 16,
+     "hourBranch": "戌",
+     "placementMonth": 4,
+     "calendar": "Vietnamese lunar calendar as computed by the repository calendar conversion (solarToLunar, UTC+7). Used for date conversion only; no Tứ Hóa output of the runtime is used as an expectation."
+    }
+   },
+   "conventions": {
+    "TP-03 year boundary": "not engaged: the solar date is far from both 正月初一 and 立春, so both candidate boundaries give the same stem (Nhâm Thân)",
+    "TP-04 leap month": "not engaged: non-leap month",
+    "TP-05 子 hour": "not engaged: clock hour 20 is not 23 or 0"
+   },
+   "sourceLocators": [
+    "ws2-1963110.txt:21 (WS2 L76 heading: keyed to 生年干, the birth-year stem)",
+    "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:27 (WS2 rev 1963110 L82, 壬 row, third glyph 府 in the 科 slot)",
+    "ws2-1963110.txt:29 (WS2 L84: worked 甲 example fixes the slot order 祿 權 科 忌; PQ-NHAM-04 pending)",
+    "ws2-1963110.txt:7 (WS2 L46: 左輔 starts at 辰 in month 1 and moves forward by placement month)"
+   ],
+   "operandRecord": "TP-OP-01 (pending; A2 a2-tuhoa/DECISIONS.json record TP-OP-01 uses 府 = 天府 provisionally; AI_SELECTED_PROVISIONAL, not a human gloss)",
+   "placementDerivation": {
+    "facts": {
+     "menh": "未",
+     "menhStemBranch": "丁未",
+     "cuc": 2,
+     "ziwei": "酉/phuc_duc",
+     "tianfu": "未/menh",
+     "zuofu": "未/menh",
+     "tianliang": "子/no_boc",
+     "wuqu": "巳/phu_the",
+     "format": "branch/functionPalaceId"
+    },
+    "note": "Mệnh (安命), the Mệnh stem by 五虎遁, the 納音 五行局, the 紫微 day/局 position and the 天府 mirror on the 寅–申 axis are conventional placement rules with no committed Qing line; they are applied by an independent AI algebra (scratch alg.mjs), not by the runtime."
+   },
+   "expectedUnderSourceRow": {
+    "hoaKhoa": {
+     "star": "天府",
+     "branch": "未",
+     "functionPalace": "menh"
+    },
+    "menhHoldsHoaKhoa": true,
+    "zuofuCarriesHoaKhoa": false
+   },
+   "rivalRowOutcome": {
+    "profile": "P-VN-EDITORIAL",
+    "hoaKhoa": {
+     "star": "左輔",
+     "branch": "未",
+     "functionPalace": "menh"
+    },
+    "menhHoldsHoaKhoa": true,
+    "separatingFact": "DF-2: star association only"
+   },
+   "runtimeObservation": {
+    "label": "RUNTIME_OBSERVATION_NOT_ORACLE",
+    "purpose": "reachability and placement agreement only (IND-02, IND-07 analogue)",
+    "menh": "未",
+    "tianfu": "未",
+    "zuofu": "未",
+    "runtimeHoaKhoaBranch": "未",
+    "placementsAgreeWithAlgebra": true,
+    "sprint3bProbe": {
+     "starPresentMenhThienPhu": "MATCH",
+     "starPresentMenhHoaKhoa_RUNTIME_BOUND": "MATCH",
+     "unresolvedTuHoa": "UNSUPPORTED"
+    }
+   },
+   "doesNotTest": [
+    "the meaning of 化科",
+    "formation consumers combo_16/18/43",
+    "temporal 四化",
+    "brightness"
+   ]
+  },
+  {
+   "caseId": "A10-BND-2a",
+   "label": "AI_DESIGNED_NOT_C9",
+   "designer": "AI worker A10 (self-reported Opus 5.5); not a human DESIGNER; must be withheld from any c9 designer like P1/N1/B1/B2/N2 (IND-05 analogue)",
+   "golden": false,
+   "sourceDefinesThisBoundary": "NO",
+   "kind": "boundary (convention partition TP-03; sourceDefinesThisBoundary NO)",
+   "discriminating": "depends on TP-03",
+   "purpose": "Birth after 正月初一 but before 立春 of 2022. Lunar-new-year boundary: 壬; 立春 boundary: 辛.",
+   "input": {
+    "runtimeForm": {
+     "solarDate": "2022-02-02",
+     "clockHour": 10,
+     "gender": "male (1)",
+     "note": "gender does not move 天府, 左輔 or Mệnh"
+    },
+    "lunarForm": {
+     "yearStemBranch": "Nhâm Dần",
+     "lunarYear": 2022,
+     "month": 1,
+     "leap": false,
+     "day": 2,
+     "hourBranch": "巳",
+     "placementMonth": 1,
+     "calendar": "Vietnamese lunar calendar as computed by the repository calendar conversion (solarToLunar, UTC+7). Used for date conversion only; no Tứ Hóa output of the runtime is used as an expectation."
+    }
+   },
+   "conventions": {
+    "TP-03 year boundary": "ENGAGED. 正月初一 2022 = 2022-02-01 (repository calendar); 立春 2022 = 2022-02-04 (AI-recalled astronomical date, not computed in the repository; a reviewer must confirm it).",
+    "TP-04 leap month": "not engaged: non-leap month",
+    "TP-05 子 hour": "not engaged: clock hour 10 is not 23 or 0"
+   },
+   "sourceLocators": [
+    "ws2-1963110.txt:21 (WS2 L76 heading: keyed to 生年干, the birth-year stem)",
+    "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:27 (WS2 rev 1963110 L82, 壬 row, third glyph 府 in the 科 slot)",
+    "ws2-1963110.txt:29 (WS2 L84: worked 甲 example fixes the slot order 祿 權 科 忌; PQ-NHAM-04 pending)",
+    "ws2-1963110.txt:7 (WS2 L46: 左輔 starts at 辰 in month 1 and moves forward by placement month)"
+   ],
+   "operandRecord": "TP-OP-01 (pending; A2 a2-tuhoa/DECISIONS.json record TP-OP-01 uses 府 = 天府 provisionally; AI_SELECTED_PROVISIONAL, not a human gloss)",
+   "placementDerivation": {
+    "facts": {
+     "menh": "酉",
+     "menhStemBranch": "己酉",
+     "cuc": 5,
+     "ziwei": "亥/phuc_duc",
+     "tianfu": "巳/tai_bach",
+     "zuofu": "辰/tat_ach",
+     "tianliang": "戌/phu_mau",
+     "wuqu": "未/phu_the",
+     "format": "branch/functionPalaceId"
+    },
+    "note": "Mệnh (安命), the Mệnh stem by 五虎遁, the 納音 五行局, the 紫微 day/局 position and the 天府 mirror on the 寅–申 axis are conventional placement rules with no committed Qing line; they are applied by an independent AI algebra (scratch alg.mjs), not by the runtime.",
+    "partitions": {
+     "lichunStemOnlySubstitution": {
+      "stem": "辛",
+      "menhStemBranch": "丁酉",
+      "tianfu": "戌/phu_mau",
+      "note": "Stem substituted only; whether month and day also switch to solar-term reckoning is part of TP-03 / HW3-C-10 and is not assumed."
+     }
+    }
+   },
+   "expectedUnderSourceRow": {
+    "outcome": "NOT_DETERMINED until TP-03 is recorded",
+    "ifLunarNewYearBoundary": {
+     "stem": "壬",
+     "hoaKhoa": {
+      "star": "天府",
+      "branch": "巳",
+      "functionPalace": "tai_bach"
+     }
+    },
+    "ifLichunBoundary": {
+     "stem": "辛",
+     "rowApplies": false
+    }
+   },
+   "rivalRowOutcome": {
+    "profile": "P-VN-EDITORIAL",
+    "ifLunarNewYearBoundary": {
+     "hoaKhoa": {
+      "star": "左輔",
+      "branch": "辰",
+      "functionPalace": "tat_ach"
+     }
+    }
+   },
+   "runtimeObservation": {
+    "label": "RUNTIME_OBSERVATION_NOT_ORACLE",
+    "purpose": "reachability and placement agreement only (IND-02, IND-07 analogue)",
+    "menh": "酉",
+    "tianfu": "巳",
+    "zuofu": "辰",
+    "runtimeHoaKhoaBranch": "辰",
+    "placementsAgreeWithAlgebra": true,
+    "sprint3bProbe": {
+     "starPresentMenhThienPhu": "NO_MATCH",
+     "starPresentMenhHoaKhoa_RUNTIME_BOUND": "NO_MATCH",
+     "unresolvedTuHoa": "UNSUPPORTED"
+    }
+   },
+   "doesNotTest": [
+    "the meaning of 化科",
+    "formation consumers combo_16/18/43",
+    "temporal 四化",
+    "brightness"
+   ]
+  },
+  {
+   "caseId": "A10-BND-2b",
+   "label": "AI_DESIGNED_NOT_C9",
+   "designer": "AI worker A10 (self-reported Opus 5.5); not a human DESIGNER; must be withheld from any c9 designer like P1/N1/B1/B2/N2 (IND-05 analogue)",
+   "golden": false,
+   "sourceDefinesThisBoundary": "NO",
+   "kind": "boundary (convention partition TP-03; sourceDefinesThisBoundary NO)",
+   "discriminating": "depends on TP-03",
+   "purpose": "Birth after 正月初一 2023 but before 立春 2023. Lunar-new-year boundary: 癸 (row does not apply); 立春 boundary: still 壬.",
+   "input": {
+    "runtimeForm": {
+     "solarDate": "2023-01-25",
+     "clockHour": 10,
+     "gender": "male (1)",
+     "note": "gender does not move 天府, 左輔 or Mệnh"
+    },
+    "lunarForm": {
+     "yearStemBranch": "Quý Mão",
+     "lunarYear": 2023,
+     "month": 1,
+     "leap": false,
+     "day": 4,
+     "hourBranch": "巳",
+     "placementMonth": 1,
+     "calendar": "Vietnamese lunar calendar as computed by the repository calendar conversion (solarToLunar, UTC+7). Used for date conversion only; no Tứ Hóa output of the runtime is used as an expectation."
+    }
+   },
+   "conventions": {
+    "TP-03 year boundary": "ENGAGED. 正月初一 2023 = 2023-01-22 (repository calendar); 立春 2023 = 2023-02-04 (AI-recalled, not computed in the repository).",
+    "TP-04 leap month": "not engaged: non-leap month",
+    "TP-05 子 hour": "not engaged: clock hour 10 is not 23 or 0"
+   },
+   "sourceLocators": [
+    "ws2-1963110.txt:21 (WS2 L76 heading: keyed to 生年干, the birth-year stem)",
+    "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:27 (WS2 rev 1963110 L82, 壬 row, third glyph 府 in the 科 slot)",
+    "ws2-1963110.txt:29 (WS2 L84: worked 甲 example fixes the slot order 祿 權 科 忌; PQ-NHAM-04 pending)",
+    "ws2-1963110.txt:7 (WS2 L46: 左輔 starts at 辰 in month 1 and moves forward by placement month)"
+   ],
+   "operandRecord": "TP-OP-01 (pending; A2 a2-tuhoa/DECISIONS.json record TP-OP-01 uses 府 = 天府 provisionally; AI_SELECTED_PROVISIONAL, not a human gloss)",
+   "placementDerivation": {
+    "facts": {
+     "menh": "酉",
+     "menhStemBranch": "辛酉",
+     "cuc": 3,
+     "ziwei": "巳/tai_bach",
+     "tianfu": "亥/phuc_duc",
+     "zuofu": "辰/tat_ach",
+     "tianliang": "辰/tat_ach",
+     "wuqu": "丑/quan_loc",
+     "format": "branch/functionPalaceId"
+    },
+    "note": "Mệnh (安命), the Mệnh stem by 五虎遁, the 納音 五行局, the 紫微 day/局 position and the 天府 mirror on the 寅–申 axis are conventional placement rules with no committed Qing line; they are applied by an independent AI algebra (scratch alg.mjs), not by the runtime.",
+    "partitions": {
+     "lichunStemOnlySubstitution": {
+      "stem": "壬",
+      "menhStemBranch": "己酉",
+      "cuc": 5,
+      "tianfu": "卯/thien_di",
+      "zuofu": "辰/tat_ach"
+     }
+    }
+   },
+   "expectedUnderSourceRow": {
+    "outcome": "NOT_DETERMINED until TP-03 is recorded",
+    "ifLunarNewYearBoundary": {
+     "stem": "癸",
+     "rowApplies": false
+    },
+    "ifLichunBoundary": {
+     "stem": "壬",
+     "hoaKhoa": {
+      "star": "天府",
+      "branch": "卯",
+      "functionPalace": "thien_di"
+     },
+     "caveat": "stem-only substitution; see partitions"
+    }
+   },
+   "rivalRowOutcome": {
+    "profile": "P-VN-EDITORIAL",
+    "ifLunarNewYearBoundary": {
+     "rowApplies": false
+    }
+   },
+   "runtimeObservation": {
+    "label": "RUNTIME_OBSERVATION_NOT_ORACLE",
+    "purpose": "reachability and placement agreement only (IND-02, IND-07 analogue)",
+    "menh": "酉",
+    "tianfu": "亥",
+    "zuofu": "辰",
+    "runtimeHoaKhoaBranch": "子",
+    "placementsAgreeWithAlgebra": true,
+    "sprint3bProbe": {
+     "starPresentMenhThienPhu": "NO_MATCH",
+     "starPresentMenhHoaKhoa_RUNTIME_BOUND": "NO_MATCH",
+     "unresolvedTuHoa": "UNSUPPORTED"
+    }
+   },
+   "doesNotTest": [
+    "the meaning of 化科",
+    "formation consumers combo_16/18/43",
+    "temporal 四化",
+    "brightness"
+   ]
+  },
+  {
+   "caseId": "A10-BND-3",
+   "label": "AI_DESIGNED_NOT_C9",
+   "designer": "AI worker A10 (self-reported Opus 5.5); not a human DESIGNER; must be withheld from any c9 designer like P1/N1/B1/B2/N2 (IND-05 analogue)",
+   "golden": false,
+   "sourceDefinesThisBoundary": "NO",
+   "kind": "boundary (convention partition TP-04; sourceDefinesThisBoundary NO)",
+   "discriminating": "depends on TP-04: discriminating at palace level under the day-15 rule, co-located under leap-as-normal",
+   "purpose": "壬辰 2012, leap 4th month, day 16. The placement month is 5 under the runtime day-15 rule and 4 under the registered variant calc-leap-month-as-normal (docs/knowledge/schools.json).",
+   "input": {
+    "runtimeForm": {
+     "solarDate": "2012-06-05",
+     "clockHour": 10,
+     "gender": "male (1)",
+     "note": "gender does not move 天府, 左輔 or Mệnh"
+    },
+    "lunarForm": {
+     "yearStemBranch": "Nhâm Thìn",
+     "lunarYear": 2012,
+     "month": 4,
+     "leap": true,
+     "day": 16,
+     "hourBranch": "巳",
+     "placementMonth": 5,
+     "calendar": "Vietnamese lunar calendar as computed by the repository calendar conversion (solarToLunar, UTC+7). Used for date conversion only; no Tứ Hóa output of the runtime is used as an expectation."
+    }
+   },
+   "conventions": {
+    "TP-03 year boundary": "not engaged: the solar date is far from both 正月初一 and 立春, so both candidate boundaries give the same stem (Nhâm Thìn)",
+    "TP-04 leap month": "ENGAGED (leap month, day ≥ 15)",
+    "TP-05 子 hour": "not engaged: clock hour 10 is not 23 or 0"
+   },
+   "sourceLocators": [
+    "ws2-1963110.txt:21 (WS2 L76 heading: keyed to 生年干, the birth-year stem)",
+    "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:27 (WS2 rev 1963110 L82, 壬 row, third glyph 府 in the 科 slot)",
+    "ws2-1963110.txt:29 (WS2 L84: worked 甲 example fixes the slot order 祿 權 科 忌; PQ-NHAM-04 pending)",
+    "ws2-1963110.txt:7 (WS2 L46: 左輔 starts at 辰 in month 1 and moves forward by placement month)"
+   ],
+   "operandRecord": "TP-OP-01 (pending; A2 a2-tuhoa/DECISIONS.json record TP-OP-01 uses 府 = 天府 provisionally; AI_SELECTED_PROVISIONAL, not a human gloss)",
+   "placementDerivation": {
+    "facts": {
+     "menh": "丑",
+     "menhStemBranch": "癸丑",
+     "cuc": 3,
+     "ziwei": "酉/tai_bach",
+     "tianfu": "未/thien_di",
+     "zuofu": "申/tat_ach",
+     "tianliang": "子/huynh_de",
+     "wuqu": "巳/quan_loc",
+     "format": "branch/functionPalaceId"
+    },
+    "note": "Mệnh (安命), the Mệnh stem by 五虎遁, the 納音 五行局, the 紫微 day/局 position and the 天府 mirror on the 寅–申 axis are conventional placement rules with no committed Qing line; they are applied by an independent AI algebra (scratch alg.mjs), not by the runtime.",
+    "partitions": {
+     "placementMonth5": {
+      "menh": "丑",
+      "menhStemBranch": "癸丑",
+      "cuc": 3
+     },
+     "placementMonth4": {
+      "menh": "子",
+      "menhStemBranch": "壬子",
+      "cuc": 3
+     }
+    }
+   },
+   "expectedUnderSourceRow": {
+    "outcome": "NOT_DETERMINED until TP-04 is recorded",
+    "ifDay15Rule_placementMonth5": {
+     "hoaKhoa": {
+      "star": "天府",
+      "branch": "未",
+      "functionPalace": "thien_di"
+     },
+     "zuofu": "申/tat_ach"
+    },
+    "ifLeapAsNormal_placementMonth4": {
+     "hoaKhoa": {
+      "star": "天府",
+      "branch": "未",
+      "functionPalace": "tat_ach"
+     },
+     "zuofu": "未/tat_ach",
+     "note": "天府 and 左輔 co-locate: palace-level non-discriminating"
+    }
+   },
+   "rivalRowOutcome": {
+    "profile": "P-VN-EDITORIAL",
+    "ifDay15Rule_placementMonth5": {
+     "hoaKhoa": {
+      "star": "左輔",
+      "branch": "申",
+      "functionPalace": "tat_ach"
+     }
+    },
+    "ifLeapAsNormal_placementMonth4": {
+     "hoaKhoa": {
+      "star": "左輔",
+      "branch": "未",
+      "functionPalace": "tat_ach"
+     }
+    }
+   },
+   "runtimeObservation": {
+    "label": "RUNTIME_OBSERVATION_NOT_ORACLE",
+    "purpose": "reachability and placement agreement only (IND-02, IND-07 analogue)",
+    "menh": "丑",
+    "tianfu": "未",
+    "zuofu": "申",
+    "runtimeHoaKhoaBranch": "申",
+    "placementsAgreeWithAlgebra": true,
+    "sprint3bProbe": {
+     "starPresentMenhThienPhu": "NO_MATCH",
+     "starPresentMenhHoaKhoa_RUNTIME_BOUND": "NO_MATCH",
+     "unresolvedTuHoa": "UNSUPPORTED"
+    }
+   },
+   "doesNotTest": [
+    "the meaning of 化科",
+    "formation consumers combo_16/18/43",
+    "temporal 四化",
+    "brightness"
+   ]
+  },
+  {
+   "caseId": "A10-BND-4",
+   "label": "AI_DESIGNED_NOT_C9",
+   "designer": "AI worker A10 (self-reported Opus 5.5); not a human DESIGNER; must be withheld from any c9 designer like P1/N1/B1/B2/N2 (IND-05 analogue)",
+   "golden": false,
+   "sourceDefinesThisBoundary": "FAMILY_TEXT_EXISTS_AI_UNVERIFIED",
+   "kind": "boundary (convention partition TP-05; the 全書 family has text for reading C, AI-read only)",
+   "discriminating": "depends on TP-05 (the 化科 palace moves with the convention)",
+   "purpose": "壬申 1992-05-10 at clock 23. Three partitions: (A) 子 of the same date, lunar 4/8 (runtime); (B) 子 with day rollover, lunar 4/9 (registered variant calc-ty-hour-next-day); (C) 亥 of the same date, lunar 4/8 (全書-family reading, AI-read only).",
+   "input": {
+    "runtimeForm": {
+     "solarDate": "1992-05-10",
+     "clockHour": 23,
+     "gender": "male (1)",
+     "note": "gender does not move 天府, 左輔 or Mệnh"
+    },
+    "lunarForm": {
+     "yearStemBranch": "Nhâm Thân",
+     "lunarYear": 1992,
+     "month": 4,
+     "leap": false,
+     "day": 8,
+     "hourBranch": "子",
+     "placementMonth": 4,
+     "calendar": "Vietnamese lunar calendar as computed by the repository calendar conversion (solarToLunar, UTC+7). Used for date conversion only; no Tứ Hóa output of the runtime is used as an expectation."
+    }
+   },
+   "conventions": {
+    "TP-03 year boundary": "not engaged: the solar date is far from both 正月初一 and 立春, so both candidate boundaries give the same stem (Nhâm Thân)",
+    "TP-04 leap month": "not engaged: non-leap month",
+    "TP-05 子 hour": "ENGAGED (clock hour 23). Partitions A (子, no rollover), B (子, rollover), C (亥, same date; 全書-family text, AI-unverified)."
+   },
+   "sourceLocators": [
+    "ws2-1963110.txt:21 (WS2 L76 heading: keyed to 生年干, the birth-year stem)",
+    "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:27 (WS2 rev 1963110 L82, 壬 row, third glyph 府 in the 科 slot)",
+    "ws2-1963110.txt:29 (WS2 L84: worked 甲 example fixes the slot order 祿 權 科 忌; PQ-NHAM-04 pending)",
+    "ws2-1963110.txt:7 (WS2 L46: 左輔 starts at 辰 in month 1 and moves forward by placement month)"
+   ],
+   "operandRecord": "TP-OP-01 (pending; A2 a2-tuhoa/DECISIONS.json record TP-OP-01 uses 府 = 天府 provisionally; AI_SELECTED_PROVISIONAL, not a human gloss)",
+   "placementDerivation": {
+    "facts": {
+     "menh": "巳",
+     "menhStemBranch": "乙巳",
+     "cuc": 6,
+     "ziwei": "未/phuc_duc",
+     "tianfu": "酉/quan_loc",
+     "zuofu": "未/phuc_duc",
+     "tianliang": "寅/tu_tuc",
+     "wuqu": "卯/phu_the",
+     "format": "branch/functionPalaceId"
+    },
+    "note": "Mệnh (安命), the Mệnh stem by 五虎遁, the 納音 五行局, the 紫微 day/局 position and the 天府 mirror on the 寅–申 axis are conventional placement rules with no committed Qing line; they are applied by an independent AI algebra (scratch alg.mjs), not by the runtime.",
+    "partitions": {
+     "day8": {
+      "menh": "巳",
+      "cuc": 6,
+      "ziwei": "未"
+     },
+     "day9": {
+      "menh": "巳",
+      "cuc": 6,
+      "ziwei": "子"
+     },
+     "hourHaiSameDate_C": {
+      "menh": "午",
+      "menhStemBranch": "丙午",
+      "cuc": 2,
+      "ziwei": "巳",
+      "note": "placement month 4, lunar day 8, hour branch 亥 (index 12); A10 algebra, not runtime"
+     }
+    }
+   },
+   "expectedUnderSourceRow": {
+    "outcome": "NOT_DETERMINED until TP-05 is recorded",
+    "ifNoRollover_day8": {
+     "hoaKhoa": {
+      "star": "天府",
+      "branch": "酉",
+      "functionPalace": "quan_loc"
+     }
+    },
+    "ifRollover_day9": {
+     "hoaKhoa": {
+      "star": "天府",
+      "branch": "辰",
+      "functionPalace": "huynh_de"
+     }
+    },
+    "ifHaiSameDate_C": {
+     "hoaKhoa": {
+      "star": "天府",
+      "branch": "亥",
+      "functionPalace": "no_boc"
+     },
+     "menhHoldsHoaKhoa": false
+    }
+   },
+   "rivalRowOutcome": {
+    "profile": "P-VN-EDITORIAL",
+    "ifNoRollover_day8": {
+     "hoaKhoa": {
+      "star": "左輔",
+      "branch": "未",
+      "functionPalace": "phuc_duc"
+     }
+    },
+    "ifRollover_day9": {
+     "hoaKhoa": {
+      "star": "左輔",
+      "branch": "未",
+      "functionPalace": "phuc_duc"
+     }
+    },
+    "ifHaiSameDate_C": {
+     "hoaKhoa": {
+      "star": "左輔",
+      "branch": "未",
+      "functionPalace": "phu_mau"
+     }
+    },
+    "note": "左輔 depends on the month only, so its branch stays 未; under C the Mệnh moves to 午, so the function palace of 未 becomes phu_mau."
+   },
+   "runtimeObservation": {
+    "label": "RUNTIME_OBSERVATION_NOT_ORACLE",
+    "purpose": "reachability and placement agreement only (IND-02, IND-07 analogue)",
+    "menh": "巳",
+    "tianfu": "酉",
+    "zuofu": "未",
+    "runtimeHoaKhoaBranch": "未",
+    "placementsAgreeWithAlgebra": true,
+    "sprint3bProbe": {
+     "starPresentMenhThienPhu": "NO_MATCH",
+     "starPresentMenhHoaKhoa_RUNTIME_BOUND": "NO_MATCH",
+     "unresolvedTuHoa": "UNSUPPORTED"
+    },
+    "note": "The runtime implements partition A only; B and C are not observable in the runtime."
+   },
+   "doesNotTest": [
+    "the meaning of 化科",
+    "formation consumers combo_16/18/43",
+    "temporal 四化",
+    "brightness"
+   ],
+   "sourceDefinesThisBoundaryNote": "The 全書 family has text placing 23:xx in 亥 of the same date (reading C): Ming knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt:95-96 (AI transcription only); stored WS3 rev 2268626 L96; juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt:112 (IZ3, a dependent copy). No human has read these; the 壬 四化 row itself states no hour boundary."
+  },
+  {
+   "caseId": "A10-BND-5",
+   "label": "AI_DESIGNED_NOT_C9",
+   "designer": "AI worker A10 (self-reported Opus 5.5); not a human DESIGNER; must be withheld from any c9 designer like P1/N1/B1/B2/N2 (IND-05 analogue)",
+   "golden": false,
+   "sourceDefinesThisBoundary": "NO",
+   "kind": "boundary (calendar partition: lunar day 30; sourceDefinesThisBoundary NO)",
+   "discriminating": "yes (palace level and Mệnh level)",
+   "purpose": "壬申 1992, lunar 2/30 — outside the 29-day algebra space used by R7/EV-P07; reachability comes from the real calendar.",
+   "input": {
+    "runtimeForm": {
+     "solarDate": "1992-04-02",
+     "clockHour": 12,
+     "gender": "female (-1)",
+     "note": "gender does not move 天府, 左輔 or Mệnh"
+    },
+    "lunarForm": {
+     "yearStemBranch": "Nhâm Thân",
+     "lunarYear": 1992,
+     "month": 2,
+     "leap": false,
+     "day": 30,
+     "hourBranch": "午",
+     "placementMonth": 2,
+     "calendar": "Vietnamese lunar calendar as computed by the repository calendar conversion (solarToLunar, UTC+7). Used for date conversion only; no Tứ Hóa output of the runtime is used as an expectation."
+    }
+   },
+   "conventions": {
+    "TP-03 year boundary": "not engaged: the solar date is far from both 正月初一 and 立春, so both candidate boundaries give the same stem (Nhâm Thân)",
+    "TP-04 leap month": "not engaged: non-leap month",
+    "TP-05 子 hour": "not engaged: clock hour 12 is not 23 or 0"
+   },
+   "sourceLocators": [
+    "ws2-1963110.txt:21 (WS2 L76 heading: keyed to 生年干, the birth-year stem)",
+    "source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:27 (WS2 rev 1963110 L82, 壬 row, third glyph 府 in the 科 slot)",
+    "ws2-1963110.txt:29 (WS2 L84: worked 甲 example fixes the slot order 祿 權 科 忌; PQ-NHAM-04 pending)",
+    "ws2-1963110.txt:7 (WS2 L46: 左輔 starts at 辰 in month 1 and moves forward by placement month)"
+   ],
+   "operandRecord": "TP-OP-01 (pending; A2 a2-tuhoa/DECISIONS.json record TP-OP-01 uses 府 = 天府 provisionally; AI_SELECTED_PROVISIONAL, not a human gloss)",
+   "placementDerivation": {
+    "facts": {
+     "menh": "酉",
+     "menhStemBranch": "己酉",
+     "cuc": 5,
+     "ziwei": "未/phu_the",
+     "tianfu": "酉/menh",
+     "zuofu": "巳/tai_bach",
+     "tianliang": "寅/no_boc",
+     "wuqu": "卯/thien_di",
+     "format": "branch/functionPalaceId"
+    },
+    "note": "Mệnh (安命), the Mệnh stem by 五虎遁, the 納音 五行局, the 紫微 day/局 position and the 天府 mirror on the 寅–申 axis are conventional placement rules with no committed Qing line; they are applied by an independent AI algebra (scratch alg.mjs), not by the runtime."
+   },
+   "expectedUnderSourceRow": {
+    "hoaKhoa": {
+     "star": "天府",
+     "branch": "酉",
+     "functionPalace": "menh"
+    },
+    "menhHoldsHoaKhoa": true,
+    "zuofuCarriesHoaKhoa": false
+   },
+   "rivalRowOutcome": {
+    "profile": "P-VN-EDITORIAL",
+    "hoaKhoa": {
+     "star": "左輔",
+     "branch": "巳",
+     "functionPalace": "tai_bach"
+    },
+    "menhHoldsHoaKhoa": false
+   },
+   "runtimeObservation": {
+    "label": "RUNTIME_OBSERVATION_NOT_ORACLE",
+    "purpose": "reachability and placement agreement only (IND-02, IND-07 analogue)",
+    "menh": "酉",
+    "tianfu": "酉",
+    "zuofu": "巳",
+    "runtimeHoaKhoaBranch": "巳",
+    "placementsAgreeWithAlgebra": true,
+    "sprint3bProbe": {
+     "starPresentMenhThienPhu": "MATCH",
+     "starPresentMenhHoaKhoa_RUNTIME_BOUND": "NO_MATCH",
+     "unresolvedTuHoa": "UNSUPPORTED"
+    }
+   },
+   "doesNotTest": [
+    "the meaning of 化科",
+    "formation consumers combo_16/18/43",
+    "temporal 四化",
+    "brightness"
+   ]
+  }
+ ],
+ "counts": {
+  "cases": 13,
+  "positive": 3,
+  "negative": 4,
+  "boundary": 6,
+  "labelledAiDesignedNotC9": 13,
+  "humanDesigned": 0
+ }
+}
