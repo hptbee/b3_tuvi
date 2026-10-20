@@ -1,6 +1,10 @@
 # Source digests and extraction prompts bind to these exact LF text bytes.
 docs/knowledge/**/*.txt text eol=lf
 
+# Research packets hash and validate exact LF bytes (PC-001 scope, audit gap G1). text=auto keeps binaries untouched;
+# later -text lines keep the few reviewed CRLF files verbatim.
+docs/knowledge/research/** text=auto eol=lf
+
 # Modern profile fixtures are approved as exact LF bytes, including JSON formatting.
 docs/knowledge/research/fortune/modern-minor/fixtures.json text eol=lf
 
