@@ -22,7 +22,6 @@ Không có file expert-verified golden. Chưa có lá số nào được một c
 
 ## Regression fixture
 
-- `claimReleaseInvariant.test.mjs`: release invariant over the 14 real claims (binding ok, internal allowed, public withheld with exactly `PUBLIC_RELEASE_WITHHELD`, empty frozen `RECORD_GRANTS`); a regression of the current state, not a release decision.
 - `pcAcceptance.test.mjs`: independent acceptance checks for PC-001 (stored decisions replay on a forced CRLF clone; LF-enforcing research packets keep LF bytes) and PC-008 (repeated and literal-percent meaning parameters over real HTTP on an isolated meaning-router harness with a temporary SQLite file, plus the public app's 403 boundary since PR #120); engineering acceptance, not source or expert verification ([PC_ACCEPTANCE_AUDIT.md](quality/PC_ACCEPTANCE_AUDIT.md)).
 - `meaningV2.test.mjs`: engineering scope/provenance regressions and synthetic Unicode, validation, stale-content security cases; legacy text remains unverified.
 - `meaningV2.integration.test.mjs`: isolated-router HTTP replay (not a public deployment) of unchanged versioned legacy entries, explicit/general/unavailable scopes, aliases, read-only lookups and V1 stale-content compatibility; invalid parameters and DB failures are synthetic, not source/expert verification.
@@ -40,6 +39,7 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 - `ruleEngine.test.mjs`
 - `interpretationBinding.test.mjs`: existing interpretation evidence binding and unreviewed-clone regressions; no new source approval or expert verification.
 - `interpretationApplicability.test.mjs`: fixed 1,152-chart engineering applicability regression, full 14-claim and 12-palace snapshot (including the three zero palaces), overlap and local baseline validation. Synthetic snapshots test comparison only; no source or expert approval.
+- `claimReleaseInvariant.test.mjs`: release invariant over the 14 real claims (binding ok, internal allowed, public withheld with exactly `PUBLIC_RELEASE_WITHHELD`, empty frozen `RECORD_GRANTS`); a regression of the current state, not a release decision.
 - `modernMajorBinding.test.mjs`: separately approved immutable modern Đại hạn evidence, actual distinct-model decision replay and tamper withholding; not inherited minor approval or historical authentication.
 - `modernMajor.test.mjs`: independent real natal witnesses and finite decade boundaries, strict server metadata and adapter negatives; engineering/source-comparative fixtures, not life-outcome goldens.
 - `modernMajorStemBinding.test.mjs`: separately approved can–chi profile, immutable actual reviews and frozen artifacts, coherent forgery rejection, old-gate prerequisite and cached fixed-loader failures; no historical authentication.
