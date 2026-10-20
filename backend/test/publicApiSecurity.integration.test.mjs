@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createApp } from '../src/app.js';
+import { validAnalysisBody } from '../../frontend/src/components/structuredAnalysisContract.js';
 import { analyzeChartRequest } from '../src/interpretation/analyze.js';
 import { readFileSync } from 'node:fs';
 const catalog = JSON.parse(readFileSync(new URL('../../docs/knowledge/interpretation-claims.json', import.meta.url)));
@@ -21,6 +22,12 @@ try {
         assert.equal(response.status, 200);
         const body = await response.json();
         assert.equal(body.statements.length, 13);
+        assert.equal(validAnalysisBody(body), true, 'real public projection is accepted by the reading client');
+        for (const field of ['claimIds', 'claimApplicability', 'ruleEvidence', 'sourceReferences', 'supportingEvidence', 'contradictoryEvidence']) {
+            const forged = structuredClone(body);
+            forged.statements[0][field] = [{ claimId: 'PRIVATE-CLAIM', ruleId: 'PRIVATE-CLAIM' }];
+            assert.equal(validAnalysisBody(forged), false, field);
+        }
         assert(body.statements.every(s => s.claimIds.length === 0 && s.claimApplicability.length === 0 && s.sourceReferences.length === 0 && s.ruleEvidence.length === 0 && s.prose === null));
         assert(body.wholeChart.topics.every(t => t.availabilityStatus === 'insufficient_evidence'));
         for (const claim of catalog.claims) assert(!JSON.stringify(body).includes(claim.claimId));
@@ -75,3 +82,9 @@ try {
     }
 } finally { if (previousEnv === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = previousEnv; }
 console.log('Public API security regressions passed');
+
+const priorLimit = process.env.API_RATE_LIMIT;
+try {
+    process.env.API_RATE_LIMIT = 'secret-invalid-value';
+    assert.throws(() => createApp(), error => error.message.includes('API_RATE_LIMIT') && !error.message.includes('secret-invalid-value'));
+} finally { if (priorLimit === undefined) delete process.env.API_RATE_LIMIT; else process.env.API_RATE_LIMIT = priorLimit; }

@@ -4,6 +4,7 @@ import CenterInfo from './CenterInfo';
 import { API_BASE } from '../apiBase';
 import { validMeaningResponse } from '../utils/meaningResponse';
 import './Chart.css';
+import { publicApiFailure, WITHHELD_MESSAGE } from '../utils/publicApiFailure';
 
 function TuViChart({ lunarInfo, tuviInfo, userInfo }) {
     const [lookup, setLookup] = useState(null);
@@ -43,15 +44,20 @@ function TuViChart({ lunarInfo, tuviInfo, userInfo }) {
                 ? `${API_BASE}/api/meanings/v2/star/${encodeURIComponent(starName)}?palace=${encodeURIComponent(cungName)}`
                 : `${API_BASE}/api/meanings/v2/palace/${encodeURIComponent(cungName)}`;
             const response = await fetch(url, { signal: next.signal, cache: 'no-store' });
-            if (!response.ok) throw new Error('Meaning unavailable');
             const data = await response.json();
+            if (next.signal.aborted || id !== sequence.current) return;
+            if (!response.ok) {
+                const failure = publicApiFailure(response, data);
+                setLookup({ ...intent, status: failure.kind, message: failure.message, data: null });
+                return;
+            }
             const valid = validMeaningResponse(data, intent);
             if (!valid) throw new Error('Invalid meaning response');
             if (next.signal.aborted || id !== sequence.current) return;
             setLookup({ ...intent, status: 'ready', data });
         } catch (error) {
             if (next.signal.aborted || id !== sequence.current || error?.name === 'AbortError') return;
-            setLookup({ ...intent, status: 'error', data: null });
+            setLookup({ ...intent, status: 'error', message: publicApiFailure({}).message, data: null });
         }
     };
     const handleStarClick = (starName, cungName) => loadInfo({ kind: 'star', starName, cungName });
@@ -120,7 +126,8 @@ function TuViChart({ lunarInfo, tuviInfo, userInfo }) {
                     {current.kind === 'star' && <p className="cung-subtitle">Cung đang chọn trên lá số: <strong>{current.cungName}</strong></p>}
                     <p className="chart-reference-note">Thông tin tra cứu chung, không phải luận giải cá nhân hay dự đoán đã được xác minh. Vị trí trên lá số không xác nhận các nhận định trong tài liệu.</p>
                     {current.status === 'loading' && <p role="status">Đang tải thông tin…</p>}
-                    {current.status === 'error' && <div><p role="alert">Không tải được thông tin. Vui lòng thử lại.</p><button type="button" onClick={() => { heading.current?.focus(); loadInfo(current, false); }}>Thử lại</button></div>}
+                    {current.status === 'withheld' && <div role="status"><h3>Interpretation not available</h3><p>{WITHHELD_MESSAGE}</p><p>This restriction is intentional; retrying will not unlock the content.</p></div>}
+                    {current.status === 'error' && <div><p role="alert">{current.message}</p><button type="button" onClick={() => { heading.current?.focus(); loadInfo(current, false); }}>Thử lại</button></div>}
                     {current.status === 'ready' && <div className="star-meaning-body">
                         {current.kind === 'star' ? <>
                             <h3 className="meaning-scope-heading">{current.data.meta.kind === 'PALACE_SPECIFIC_MEANING' ? `Ý nghĩa sao tại cung ${current.data.meta.resolvedPalace}` : current.data.meta.kind === 'GENERAL_STAR_MEANING' ? 'Ý nghĩa chung của sao' : 'Chưa có nội dung tra cứu'}</h3>

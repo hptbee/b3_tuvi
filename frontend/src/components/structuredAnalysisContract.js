@@ -138,14 +138,15 @@ function boundedString(value, max) {
   return typeof value === 'string' && value.length > 0 && value.length <= max;
 }
 
-function validStringList(value) {
-  return Array.isArray(value) && value.every((item) => typeof item === 'string');
-}
-
 function validStatement(statement) {
   if (!statement || typeof statement !== 'object') return false;
   if (!boundedString(statement.statementId, 200) || !boundedString(statement.functionId, 200)) return false;
   if (!boundedString(statement.availabilityStatus, 1000)) return false;
+  // Public #120 responses cannot contain private claim/evidence associations.
+  for (const field of ['claimIds', 'claimApplicability', 'ruleEvidence', 'sourceReferences', 'supportingEvidence', 'contradictoryEvidence']) {
+    if (statement[field] !== undefined && (!Array.isArray(statement[field]) || statement[field].length !== 0)) return false;
+  }
+  if (statement.internalProse != null || statement.prose != null || statement.publicInterpretationReleased === true) return false;
   if (statement.stars !== undefined) {
     if (!Array.isArray(statement.stars)) return false;
     if (!statement.stars.every((star) => (
@@ -163,32 +164,9 @@ function validStatement(statement) {
     if (relations.tamHop !== undefined && !Array.isArray(relations.tamHop)) return false;
     if (relations.xungChieu !== undefined && relations.xungChieu !== null && typeof relations.xungChieu !== 'number') return false;
   }
-  if (statement.ruleEvidence !== undefined) {
-    if (!Array.isArray(statement.ruleEvidence)) return false;
-    if (!statement.ruleEvidence.every((item) => item && typeof item === 'object' && boundedString(item.ruleId, 500))) return false;
-  }
-  if (statement.claimApplicability !== undefined) {
-    if (!Array.isArray(statement.claimApplicability)) return false;
-    if (!statement.claimApplicability.every((item) => {
-      if (!item || typeof item !== 'object' || !boundedString(item.claimId, 200)) return false;
-      if (item.reasons !== undefined && !validStringList(item.reasons)) return false;
-      if (item.layers !== undefined) {
-        if (!item.layers || typeof item.layers !== 'object') return false;
-        if (!Object.values(item.layers).every((layer) => typeof layer === 'string')) return false;
-      }
-      return true;
-    })) return false;
-  }
-  if (statement.sourceReferences !== undefined) {
-    if (!Array.isArray(statement.sourceReferences)) return false;
-    if (!statement.sourceReferences.every((item) => (
-      item && typeof item === 'object' && (item.sourceId === undefined || typeof item.sourceId === 'string')
-    ))) return false;
-  }
-  if (statement.contradictoryEvidence !== undefined) {
-    if (!Array.isArray(statement.contradictoryEvidence)) return false;
-    if (!statement.contradictoryEvidence.every((item) => item && typeof item === 'object')) return false;
-  }
+
+  if (statement.formulaEvaluations !== undefined && (!Array.isArray(statement.formulaEvaluations)
+    || !statement.formulaEvaluations.every(item => item && boundedString(item.name, 200)))) return false;
   return true;
 }
 

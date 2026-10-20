@@ -1,18 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { API_BASE } from '../apiBase';
 import './StructuredAnalysis.css';
+import { publicApiFailure, WITHHELD_MESSAGE } from '../utils/publicApiFailure';
 import {
   PALACE_LABELS, YEAR_BRANCHES, MINOR_PROFILE, MINOR_PIN,
   MAJOR_PROFILE, MAJOR_STEM_PROFILE, MAJOR_MUTAGEN_PROFILE, MAJOR_PROFILES,
   validAnalysisBody, validMinorResponse, validMajorResponse
 } from './structuredAnalysisContract.js';
-
-const AVAILABILITY_LABELS = {
-  insufficient_evidence: 'Chưa đủ chứng cứ',
-  eligible_claims_present: 'Có claim đủ điều kiện — chưa phải lời luận',
-  contradiction: 'Các claim mâu thuẫn',
-  missing_palace: 'Thiếu cung'
-};
 
 const ANNUAL_STARS = ['thien_duc', 'nguyet_duc'];
 const EMPTY_MINOR_DRAFT = { profile: '', age: '' };
@@ -33,7 +27,6 @@ const CYCLE_LABELS = {
 
 const INVALID_ANALYSIS_MESSAGE = 'Phản hồi trạng thái chứng cứ không hợp lệ. Vui lòng thử lại.';
 const UNREADABLE_ANALYSIS_MESSAGE = 'Phản hồi trạng thái chứng cứ không hợp lệ';
-const DEFAULT_SERVER_ERROR = 'Không đọc được trạng thái chứng cứ';
 
 function labelFrom(map, id, fallback) {
   if (typeof id !== 'string' || id.length === 0) return fallback;
@@ -55,17 +48,11 @@ function relationText(relations) {
   return `Tam hợp: ${join(relations.tamHop)}. Xung chiếu: ${relations.xungChieu ?? 'không có'}.`;
 }
 
-function serverErrorMessage(error) {
-  if (typeof error !== 'string' || error.length === 0 || error.length > 500) return DEFAULT_SERVER_ERROR;
-  return error;
-}
-
 function Detail({ statement }) {
-  const claims = statement.claimApplicability || [];
   return (
     <div className="evidence-detail">
       <h3>{palaceLabel(statement)}</h3>
-      <p>{labelFrom(AVAILABILITY_LABELS, statement.availabilityStatus, statement.availabilityStatus)}</p>
+      <p>Interpretation withheld</p>
       <p>Nhận diện vị trí sao và khớp rule là việc của engine. Công thức chưa được duyệt nguồn thì không phải luận giải.</p>
       <h4>Sao trong cung</h4>
       {(statement.stars || []).length === 0 && <p>Không có sao trong dữ liệu cung này.</p>}
@@ -83,38 +70,11 @@ function Detail({ statement }) {
       <h4>Khớp rule lúc chạy</h4>
       <p>Trạng thái runtime: {statement.runtimeMatchStatus || 'không có'}. Thành cách theo nguồn: {statement.formationConditions || 'unknown'}. Phá cách: {statement.breakingConditions || 'not_implemented'}.</p>
       <ul>
-        {(statement.ruleEvidence || []).map((item) => (
-          <li key={item.ruleId}>{item.ruleId}</li>
+        {(statement.formulaEvaluations || []).map((item, index) => (
+          <li key={index}>{item.name} — structural match only, not an interpretation.</li>
         ))}
       </ul>
-      {(statement.ruleEvidence || []).length === 0 && <p>Không có rule khớp cung này.</p>}
-      <h4>Claim</h4>
-      {claims.length === 0 && <p>Không có claim áp vào cung này.</p>}
-      <ul>
-        {claims.map((item) => (
-          <li key={item.claimId}>
-            {item.claimId}: {item.eligible ? 'đủ điều kiện nội bộ, lời luận công khai vẫn bị giữ' : `chưa đủ (${(item.reasons || []).join(', ')})`}
-            {item.layers ? ` — nguồn ${item.layers.sourceReview}, công thức ${item.layers.formulaComparison}, điều kiện ${item.layers.runtimeConditions}, duyệt luận ${item.layers.interpretationApproval}, phát hành ${item.layers.releasePermission}` : ''}
-          </li>
-        ))}
-      </ul>
-      <h4>Nguồn</h4>
-      {(statement.sourceReferences || []).length === 0 && <p>Chưa gắn nguồn.</p>}
-      <ul>
-        {(statement.sourceReferences || []).map((item) => (
-          <li key={`${item.claimId}-${item.sourceId}`}>{item.sourceId || 'thiếu sourceId'} {item.section || ''}</li>
-        ))}
-      </ul>
-      {(statement.contradictoryEvidence || []).length > 0 && (
-        <>
-          <h4>Mâu thuẫn</h4>
-          <ul>
-            {statement.contradictoryEvidence.map((item) => (
-              <li key={`${item.fromClaimId}-${item.toClaimId}`}>{item.fromClaimId} mâu thuẫn {item.toClaimId}</li>
-            ))}
-          </ul>
-        </>
-      )}
+      <p>Internal claims and source associations are not part of this public response. Empty public lists do not establish that no internal claim applies.</p>
       </details>
     </div>
   );
@@ -195,7 +155,8 @@ export default function StructuredAnalysis({ userInfo }) {
         }
         if (!mounted.current || id !== sequence.current || activeKey.current !== nextRequestKey) return;
         if (!response.ok) {
-          setState({ key: nextRequestKey, status: 'error', body: null, error: serverErrorMessage(body?.error) });
+          const failure = publicApiFailure(response, body);
+          setState({ key: nextRequestKey, status: failure.kind, body: null, error: failure.message });
           return;
         }
         if (!validAnalysisBody(body) || !validMinorResponse(body, minorOption) || !validMajorResponse(body, majorOption)) {
@@ -222,7 +183,7 @@ export default function StructuredAnalysis({ userInfo }) {
       focusAfterRetry.current = null;
       return;
     }
-    if (state.key !== requestKey || (state.status !== 'error' && state.status !== 'ready')) return;
+    if (state.key !== requestKey || !['error', 'ready', 'withheld'].includes(state.status)) return;
     focusAfterRetry.current = null;
     (state.status === 'error' ? retryButton.current : heading.current)?.focus();
   }, [state, requestKey]);
@@ -290,9 +251,11 @@ export default function StructuredAnalysis({ userInfo }) {
       <div className="panel-header evidence-header">
         <h2 id="evidence-heading" ref={heading} tabIndex={-1}>Trạng thái chứng cứ</h2>
         <p>Không phải luận giải đã duyệt. Không có lời luận và không có điểm cuộc đời.</p>
-        <p>Chọn một cung để xem sao và quan hệ trên lá số. Thông tin nguồn và công cụ đối chiếu nằm ở phần chi tiết.</p>
+        <p>Chọn một cung để xem sao và quan hệ trên lá số. Công cụ đối chiếu vị trí nằm ở phần chi tiết.</p>
       </div>
       <div className="evidence-body">
+        <p className="evidence-note">{WITHHELD_MESSAGE}</p>
+        {current.status === 'withheld' && <p role="status">Public analysis is currently unavailable. Your chart remains available.</p>}
         {loading && <p role="status">Đang đọc trạng thái chứng cứ...</p>}
         {current.status === 'error' && (
           <>
@@ -314,7 +277,7 @@ export default function StructuredAnalysis({ userInfo }) {
                   aria-pressed={statement.statementId === selectedId}
                   onClick={() => setSelectedId(statement.statementId)}
                 >
-                  {palaceLabel(statement)}: {labelFrom(AVAILABILITY_LABELS, statement.availabilityStatus, statement.availabilityStatus)}
+                  {palaceLabel(statement)}: Interpretation withheld
                 </button>
               ))}
             </div>
