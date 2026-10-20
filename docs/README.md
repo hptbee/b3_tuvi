@@ -46,6 +46,7 @@ Do not create a competing “Master Plan V3”. Completed sprint **reports** liv
 | --- | --- |
 | [DOMAIN_KNOWLEDGE.md](tuvi/DOMAIN_KNOWLEDGE.md) | Domain terminology and rules |
 | [TU_VI_SCHOOL_VARIANTS.md](tuvi/TU_VI_SCHOOL_VARIANTS.md) | School variants |
+| [ENGINE_CALENDAR_CONVENTIONS.md](tuvi/ENGINE_CALENDAR_CONVENTIONS.md) | Engine calendar and hour conventions (E-08) |
 | [KNOWLEDGE_CLAIM_MODEL.md](tuvi/KNOWLEDGE_CLAIM_MODEL.md) | Claim and provenance model |
 | [knowledge/](knowledge/) | Sources, matrix, decisions, research evidence (includes runtime JSON) |
 

@@ -8,6 +8,7 @@ export const unitTests = [
     'test/publicAnalysis.test.mjs',
     'test/numerologyRateStorage.test.mjs',
     'test/timeContext.test.mjs',
+    'test/calendarConventions.test.mjs',
     'test/conditionalFoundation.test.mjs',
     'test/vnEditorialRecommendation.test.mjs',
     'test/legacyMeaningContent.test.mjs',
