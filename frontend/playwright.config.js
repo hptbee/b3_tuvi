@@ -1,3 +1,4 @@
+import process from 'node:process';
 import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
@@ -13,6 +14,9 @@ export default defineConfig({
       command: 'npm start',
       cwd: '../backend',
       url: 'http://127.0.0.1:5000/api/health',
+      // The browser suite drives every test from one loopback socket; the production default
+      // (#120: 120 requests / 60 s per socket) would throttle it. Test harness only.
+      env: { ...process.env, API_RATE_LIMIT: '100000' },
       reuseExistingServer: true,
       timeout: 30000
     },
