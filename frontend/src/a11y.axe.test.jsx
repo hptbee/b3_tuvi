@@ -38,6 +38,9 @@ function stubFetch() {
     return { ok: false, status: 404, json: async () => ({ ok: false, error: { code: 'NOT_FOUND', message: 'not found' } }) };
   }));
 }
+async function violationIdsAt(path) {
+  return [...new Set((await violationsAt(path)).map(v => v.split(' ')[0]))].sort();
+}
 async function violationsAt(path) {
   stubFetch();
   const { container } = render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
@@ -54,24 +57,25 @@ const CLEAN_ROUTES = [
   ['lien-he', '/lien-he']
 ];
 
-// Real findings, recorded in RELEASE_QUALITY_MATRIX.md (A11Y-1..3). Components are owned by the UI owners, so these
-// stay skipped (not hidden): un-skip each once its component is fixed.
+// Real findings, recorded in RELEASE_QUALITY_MATRIX.md (A11Y-1..3). Components are owned by the UI owners, so each
+// route's violation id set is PINNED to exactly the known finding: any new or different violation still fails.
+// When the UI owners fix a finding, tighten its expectation to [] (and move the route to CLEAN_ROUTES).
 const KNOWN_FINDINGS = [
   // A11Y-1: landmark-unique (moderate) - section#tinh-chi-so (aria-labelledby="num-form-heading") has the same
   // accessible name as its nested section.form-container (aria-labelledby="num-form-heading"): duplicate region name.
-  ['than-so-hoc [A11Y-1 landmark-unique]', '/than-so-hoc'],
+  ['than-so-hoc [A11Y-1 landmark-unique]', '/than-so-hoc', ['landmark-unique']],
   // A11Y-2: landmark-complementary-is-top-level (moderate) - aside.guide-note[aria-label="Dữ liệu riêng tư"] is
   // nested inside <main>/<article>; a complementary landmark must be top level.
-  ['kien-thuc [A11Y-2 landmark-complementary-is-top-level]', '/kien-thuc'],
+  ['kien-thuc [A11Y-2 landmark-complementary-is-top-level]', '/kien-thuc', ['landmark-complementary-is-top-level']],
   // A11Y-3: same rule - aside.guide-note[aria-label="Trạng thái kiểm chứng"] nested inside <main>.
-  ['tai-lieu [A11Y-3 landmark-complementary-is-top-level]', '/tai-lieu']
+  ['tai-lieu [A11Y-3 landmark-complementary-is-top-level]', '/tai-lieu', ['landmark-complementary-is-top-level']]
 ];
 
 describe('axe-core: zero violations on the main routes (jsdom-meaningful rules)', () => {
   it.each(CLEAN_ROUTES)('%s', async (_name, path) => {
     expect(await violationsAt(path)).toEqual([]);
   }, 30000);
-  it.skip.each(KNOWN_FINDINGS)('%s', async (_name, path) => {
-    expect(await violationsAt(path)).toEqual([]);
+  it.each(KNOWN_FINDINGS)('%s (pinned)', async (_name, path, ids) => {
+    expect(await violationIdsAt(path)).toEqual(ids);
   }, 30000);
 });
