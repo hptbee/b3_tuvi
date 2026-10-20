@@ -62,6 +62,13 @@ function checkApiHeaders(name, res) {
     record(`${name}: Server header has no version`, !server || !/\d/.test(server), server || '');
 }
 
+// Echo check uses the name patterns only: structural responses legitimately carry the computed solar/lunar year.
+const NAME_PATTERNS = LEAK_PATTERNS.slice(0, 2);
+function checkNoEcho(name, res) {
+    const leaked = NAME_PATTERNS.filter(pattern => pattern.test(res.text));
+    record(`${name}: response does not echo the sentinel name`, leaked.length === 0, leaked.map(String).join(', '));
+}
+
 async function check(name, fn) {
     try { await fn(); } catch (error) { record(name, false, `${error.name}: ${error.message}`); }
 }
@@ -119,6 +126,7 @@ async function runSmoke(baseInput) {
         record('analyze exposes no claim ids', Boolean(statements) && statements.every(s => Array.isArray(s.claimIds) && s.claimIds.length === 0),
             statements ? `${statements.length} statements` : 'no statements array');
         checkApiHeaders('POST /api/interpretations/analyze', res);
+        checkNoEcho('POST /api/interpretations/analyze', res);
     });
 
     await check('POST /api/interpretations/analyze (modern minor)', async () => {
@@ -128,6 +136,29 @@ async function runSmoke(baseInput) {
         const cap = res.json?.time?.capabilities?.tieu_han_modern;
         record('modern minor evidence present in image', res.status === 200 && cap?.palaceMapping === 'mapped',
             `http ${res.status} status=${cap?.status} reason=${cap?.reason ?? null} palaceMapping=${cap?.palaceMapping}`);
+    });
+
+    await check('GET /api/combinations', async () => {
+        const res = await request(base, '/api/combinations');
+        record('GET /api/combinations is 200', res.status === 200, `status ${res.status}`);
+        checkApiHeaders('GET /api/combinations', res);
+    });
+
+    await check('POST /api/combinations/match', async () => {
+        const res = await request(base, '/api/combinations/match', { method: 'POST', body: birth });
+        record('POST /api/combinations/match is 200', res.status === 200, `status ${res.status}`);
+        checkApiHeaders('POST /api/combinations/match', res);
+        checkNoEcho('POST /api/combinations/match', res);
+    });
+
+    await check('POST /api/interpretations/ask', async () => {
+        const res = await request(base, '/api/interpretations/ask', {
+            method: 'POST', body: { ...birth, fullName: SENTINEL.name, questionId: 'why_menh', topic: 'menh' }
+        });
+        record('POST /api/interpretations/ask is 200', res.status === 200, `status ${res.status}`);
+        record('ask returns no prose', res.json?.prose === null, `prose=${typeof res.json?.prose}`);
+        checkApiHeaders('POST /api/interpretations/ask', res);
+        checkNoEcho('POST /api/interpretations/ask', res);
     });
 
     await check('POST /api/numerology/calculate', async () => {
@@ -159,9 +190,11 @@ async function runSmoke(baseInput) {
     });
 
     // SPA checks when the target is the frontend proxy.
+    let spaTarget = false;
     await check('SPA', async () => {
         const root = await request(base, '/');
         const html = root.status === 200 && /text\/html/i.test(root.headers.get('content-type') || '');
+        spaTarget = html;
         if (!html) {
             if (process.env.SMOKE_EXPECT_API_BASE) record('target serves the SPA at /', false, `status ${root.status}`);
             else console.log('info  "/" is not a 200 HTML page: backend-only target, SPA checks skipped');
@@ -190,11 +223,20 @@ async function runSmoke(baseInput) {
         try { return readLogs(); } catch (error) { record('read service logs', false, error.message); return undefined; }
     })();
     if (logs === null) {
-        record('service logs scanned for birth inputs', process.env.SMOKE_REQUIRE_LOGS !== '1',
-            'no SMOKE_LOG_COMMAND / SMOKE_LOG_FILE configured; log scan skipped');
+        if (process.env.SMOKE_REQUIRE_LOGS === '1') {
+            record('service logs scanned for birth inputs', false, 'SMOKE_REQUIRE_LOGS=1 but no SMOKE_LOG_COMMAND / SMOKE_LOG_FILE configured');
+        } else {
+            console.log('SKIP  service log scan  -- no SMOKE_LOG_COMMAND / SMOKE_LOG_FILE configured (not counted)');
+        }
     } else if (logs !== undefined) {
-        record('service logs were captured (contain the chart route line)', /POST \/api\/charts\/generate/.test(logs),
+        record('service logs were captured (contain the backend chart route line)', /POST \/api\/charts\/generate/.test(logs),
             `${logs.length} bytes read`);
+        // Proxy target: the nginx access log (privacy format "<time> GET /* 200 ...") must be in the scanned
+        // logs too, so a rerouted nginx log cannot pass unscanned.
+        if (spaTarget) {
+            record('service logs include nginx access lines', /\sGET \/\* 200\s/.test(logs) && /\sPOST \/api\/\* 200\s/.test(logs),
+                'expected "GET /* 200" and "POST /api/* 200" route-class lines');
+        }
         const leaks = logs.split(/\r?\n/).filter(line => LEAK_PATTERNS.some(pattern => pattern.test(line)));
         // Never print the leaking line itself: report its position and the matching pattern only.
         record('service logs contain no sentinel birth inputs', leaks.length === 0,

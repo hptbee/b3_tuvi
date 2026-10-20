@@ -126,8 +126,11 @@ jobs:
           be="tuvi-backend:$TUVI_IMAGE_TAG"; fe="tuvi-frontend:$TUVI_IMAGE_TAG"
           for img in "$be" "$fe"; do
             user=$(docker image inspect -f '{{.Config.User}}' "$img")
-            echo "$img user=$user"; test -n "$user" && test "$user" != root && test "$user" != 0
-            docker image inspect -f '{{json .Config.Healthcheck.Test}}' "$img" | grep -q CMD
+            echo "$img user=$user"
+            test -n "$user" || { echo "::error::$img has no USER"; exit 1; }
+            test "$user" != root || { echo "::error::$img runs as root"; exit 1; }
+            test "$user" != 0 || { echo "::error::$img runs as uid 0"; exit 1; }
+            docker image inspect -f '{{json .Config.Healthcheck.Test}}' "$img" | grep -q CMD || { echo "::error::$img has no HEALTHCHECK"; exit 1; }
           done
           docker image inspect -f '{{json .Config.Env}}' "$be" | grep -q '"NODE_ENV=production"'
           docker run --rm --entrypoint sh "$be" -c '
@@ -176,8 +179,10 @@ jobs:
           $COMPOSE logs --no-color > compose.log 2>&1
           echo "captured $(wc -l < compose.log) log lines"
           grep -q 'POST /api/charts/generate' compose.log || { echo "::error::backend route log line not captured"; exit 1; }
+          grep -q ' GET /\* 200 ' compose.log || { echo "::error::nginx access log line not captured"; exit 1; }
           # Sentinels sent by deploy/smoke.mjs (name "Smoke Sentinel Qzxw", birth 29/03/1937).
-          pat='smoke[^a-z]{0,3}sentinel|qzxw|year[^0-9]{0,6}1937|1937-0?3-29|29[/.-]0?3[/.-]1937'
+          # Same set as LEAK_PATTERNS in deploy/smoke.mjs.
+          pat='smoke[^a-z]{0,3}sentinel|qzxw|year[^0-9]{0,6}1937|1937-0?3-29|29[/.-]0?3[/.-]1937|day[^0-9]{0,6}29[^0-9]{1,12}month[^0-9]{0,6}3([^0-9]|$)'
           if grep -Eiq "$pat" compose.log; then
             echo "::error::sentinel birth input found in container logs (line numbers below; content withheld)"
             grep -Ein "$pat" compose.log | cut -d: -f1 | head

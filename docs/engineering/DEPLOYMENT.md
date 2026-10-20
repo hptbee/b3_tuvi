@@ -63,7 +63,9 @@ docker build -f deploy/backend.Dockerfile  -t tuvi-backend:<tag> .
 docker build -f deploy/frontend.Dockerfile --build-arg VITE_API_BASE_URL=http://localhost:8080 -t tuvi-frontend:<tag> .
 ```
 
-Image properties: pinned bases (`node:22.23.2-alpine`, `nginx:1.28.0-alpine`; overridable through the `NODE_IMAGE` / `NGINX_IMAGE` build args, and a digest pin is the next hardening step), `NODE_ENV=production`, `npm ci --omit=dev --ignore-scripts`, root-owned code that the runtime user cannot write, runtime user `node` (backend) and `nginx` (frontend), `HEALTHCHECK` in both, and no secrets or env files in the context.
+Image properties: base images pinned by **tag, not digest** (`node:22.23.2-alpine`, `nginx:1.28.0-alpine`; overridable through the `NODE_IMAGE` / `NGINX_IMAGE` build args). A tag can be re-pushed upstream, so builds are not bit-reproducible until a `@sha256:` digest pin is added. Further properties: `NODE_ENV=production`, `npm ci --omit=dev --ignore-scripts`, root-owned code that the runtime user cannot write, runtime user `node` (backend) and `nginx` (frontend), `HEALTHCHECK` in both, and no secrets or env files in the context.
+
+The backend image copies all of `backend/src`, so it also contains the tooling under `backend/src/scripts/` (for example the `db:seed` migration and combination seeding). No route or startup path runs them. Under the read-only root and tmpfs-only database they could not persist anything, so they are harmless but present. `backend/scripts/` and `backend/test/` are excluded.
 
 ### Frontend build-arg contract
 
@@ -109,6 +111,21 @@ From [PUBLIC_API_SECURITY.md](PUBLIC_API_SECURITY.md) "Rate limits and deploymen
 
 A production ingress still has to provide a shared, multi-instance quota, TLS, and the trusted client identity that nginx gets from the socket here. None of that is configured.
 
+**Availability blocker (MEDIUM): fine for one tester, not for real staging.** The backend sees every request as coming from the nginx container's socket address. All clients therefore share one 120-requests-per-minute budget for the non-numerology API, plus one numerology budget (`NUMEROLOGY_RATE_LIMIT`). One chart view makes several API calls, so a few concurrent users, or one abusive client, can push every other user into 429. Raising `API_RATE_LIMIT` only moves the cap and weakens the per-socket protection. A staging environment with more than one concurrent user needs Codex's trusted-ingress identity contract ([Contracts needed](#contracts-needed) item 3) first, so the backend can key on a client identity vouched for by a specific ingress.
+
+**nginx upstream resolution.** `backend:5000` is resolved once, when nginx starts. If the backend container is recreated and its IP changes, restart the frontend container too, for example with `docker compose ... up -d --force-recreate frontend` or `restart frontend`. Otherwise nginx keeps proxying to the old address and returns 502.
+
+## Browser security headers
+
+nginx sets `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY` and a minimal `Permissions-Policy`. **Content-Security-Policy and Cross-Origin-Opener-Policy are not set yet.** The candidate policy for follow-up is:
+
+```
+Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'
+Cross-Origin-Opener-Policy: same-origin
+```
+
+It is deliberately not added here. Before enabling it, a real-browser check must confirm the chart page, numerology page, fonts, chart export and any inline styles or `data:` and `blob:` URLs still work under it. That check needs a browser E2E run, which is out of scope for this change.
+
 ## Privacy of logs
 
 - **Backend:** request lines are `METHOD /route/template` only (`http/requestLog.js`). Errors use fixed labels.
@@ -132,11 +149,12 @@ It checks the following:
 - `/api/health` returns 200 and reports SQLite initialized.
 - Chart generate returns 200 with `lunarInfo`, `tuviInfo` and `normalizedChart`, and invalid input returns 400.
 - Analyze exposes no claim ids, and the evidence-in-image checks above pass.
+- `GET /api/combinations`, `POST /api/combinations/match` and `POST /api/interpretations/ask` return 200 with `no-store`. Match, analyze and ask do not echo the sentinel name, and ask returns no prose.
 - Numerology returns 200.
 - `/api/meanings/*` (V1 and V2) returns 403 `INTERPRETATION_WITHHELD`, `/api/test-direct` returns 404 for GET and POST, and an unknown `/api` route returns a JSON 404.
 - API responses carry `no-store`, no `X-Powered-By` and no versioned `Server` header.
 - On the proxy, the SPA root and the `/la-so?…` fallback work, `/healthz` responds, the security headers are present and the bundle uses the expected API base.
-- The log scan finds no sentinel input.
+- The log scan finds no sentinel input. It first confirms the backend route line was captured and, on the proxy, that nginx access lines (`GET /* 200`, `POST /api/* 200`) were captured too, so a rerouted log cannot pass unscanned. With no log source configured the scan is reported as `SKIP` and not counted. With `SMOKE_REQUIRE_LOGS=1` it fails instead.
 
 ## CI job `images`
 
@@ -145,12 +163,12 @@ The `images` job runs on `ubuntu-latest`, in parallel with the other jobs. It ta
 1. Render the compose config.
 2. Build the backend image, then build the frontend image.
 3. Check that an empty `VITE_API_BASE_URL` fails the build.
-4. Check image contracts: non-root user, `NODE_ENV=production`, healthcheck present, and code not writable by the runtime user. No tests, scripts, `.git`, `.env`, dev dependencies or non-runtime research packets are in the image, and the runtime evidence is present.
+4. Check image contracts: non-root user, `NODE_ENV=production`, healthcheck present, and code not writable by the runtime user. No tests, `backend/scripts/`, root `scripts/`, `.git`, `.env`, dev dependencies or non-runtime research packets are in the image, and the runtime evidence is present.
 5. Run `compose up --wait`.
 6. Check runtime contracts: read-only root filesystem and healthy containers.
 7. Smoke through the proxy with a required log scan.
 8. Smoke directly against `backend:5000` from inside the compose network, using the backend image as a read-only, non-root client.
-9. Run a separate `grep` of `docker compose logs` for the sentinels, after confirming the route log line was captured.
+9. Run a separate `grep` of `docker compose logs` for the sentinels, using the same patterns as the smoke script. It first confirms that the backend route line and an nginx access line were captured.
 10. On failure, dump container state and the last 200 log lines.
 11. Always tear down.
 
@@ -171,7 +189,9 @@ A registry, digest-pinned promotion, and a rehearsal of these steps on a real st
 - No shared or distributed rate-limit store, and no multi-instance quota.
 - No staging environment, and no rollback rehearsal on infrastructure.
 - No observability stack (E-05), no release matrix (E-04), no a11y/print/e2e against staging.
-- No base-image digest pinning or image vulnerability scanning.
+- No base-image digest pinning (tags only) and no image vulnerability scanning.
+- No Content-Security-Policy or Cross-Origin-Opener-Policy (see [Browser security headers](#browser-security-headers)).
+- No trusted-ingress client identity, so all proxied clients share one backend budget (the availability blocker above).
 - No local image build: the Docker daemon was unavailable where this baseline was written. The CI `images` job is the first real build.
 
 ## Contracts needed
