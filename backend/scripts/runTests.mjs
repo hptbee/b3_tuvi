@@ -26,6 +26,7 @@ export const unitTests = [
     'test/numerologyIndicators.test.mjs',
     'test/numerologyContent.test.mjs',
     'test/engine.test.mjs',
+    'test/calculationAudit.test.mjs',
     'test/placement.tables.test.mjs',
     'test/combinationMatch.test.mjs',
     'test/palaceRelation.test.mjs',

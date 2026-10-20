@@ -4,6 +4,7 @@ Các file trong `backend/test` được xếp một lần. Regression fixture kh
 
 ## Independent domain reference
 
+- `calculationAudit.test.mjs`: rule-derived oracles (an-sao mnemonics, Nạp Âm, sexagenary cycle, `placementReference.json`) for palaces, Cục, the 14 majors, minor stars, Tứ Hóa (P-VN-EDITORIAL), Tuần/Triệt, relations, two Formula V1 predicates and 1800–2199 calendar continuity; plus E-08 L1/L2 regressions ([CALCULATION_AUDIT.md](quality/CALCULATION_AUDIT.md)).
 Bảng hoặc quan hệ có thể đối chiếu với quy ước đã ghi trong repo, không phải lá số của một người.
 
 - `placement.tables.test.mjs`
