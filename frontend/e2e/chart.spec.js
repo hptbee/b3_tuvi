@@ -39,10 +39,12 @@ test('shows a safe message when analysis fails', async ({ page }) => {
   await page.route('**/api/interpretations/analyze', (route) => route.fulfill({
     status: 500,
     contentType: 'application/json',
-    body: JSON.stringify({ error: 'Lỗi phân tích lá số' })
+    body: JSON.stringify({ error: 'PRIVATE-SERVER-ERROR' })
   }));
   await page.goto('/la-so?day=15&month=6&year=1990&hour=8&gender=1');
-  await expect(page.getByRole('alert')).toContainText('Lỗi phân tích lá số');
+  // The UI shows its own message and never echoes server error text.
+  await expect(page.getByRole('alert')).toContainText('Unable to load this information');
+  await expect(page.locator('body')).not.toContainText('PRIVATE-SERVER-ERROR');
   await expect(page.getByRole('heading', { name: 'Lá số Tử Vi' })).toBeVisible();
 });
 
