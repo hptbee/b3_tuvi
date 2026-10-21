@@ -4,6 +4,11 @@ Các file trong `backend/test` được xếp một lần. Regression fixture kh
 
 ## Independent domain reference
 
+- `independentFormation.test.mjs`: RULE_DERIVED_ORACLE for two explicit host-star conjunctions on 1,152 real charts; both, first-only, second-only and neither boundaries. Placements are observations; no source or formula approval.
+
+- `independentEligibility.test.mjs`: RULE_DERIVED_ORACLE for 14 literal approved predicate contracts on 1,152 real cohort charts (positive and negative each); source modifiers outside approved scope remain gaps. Chart placements are observations, not independently verified by eligibility checks.
+- `independentProperties.test.mjs`: eight selected HKO 2024 calendar cells (INDEPENDENT_SOURCE_ORACLE limited to Hong Kong calendar), mathematical age examples (RULE_DERIVED_ORACLE), deterministic 1,600-chart structure/purity/default/JSON checks (SELF_CONSISTENCY_ONLY except literal cardinality contracts) and synthetic invalid-input boundaries. Not expert verification or a support-range decision.
+
 - `calculationAudit.test.mjs`: rule-derived oracles (an-sao mnemonics, Nạp Âm, sexagenary cycle, `placementReference.json`) for palaces, Cục, the 14 majors, minor stars, Tứ Hóa (P-VN-EDITORIAL), Tuần/Triệt, relations, two Formula V1 predicates and 1800–2199 calendar continuity; plus E-08 L1/L2 regressions ([CALCULATION_AUDIT.md](quality/CALCULATION_AUDIT.md)).
 Bảng hoặc quan hệ có thể đối chiếu với quy ước đã ghi trong repo, không phải lá số của một người.
 
@@ -67,6 +72,8 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 - `httpApi.test.mjs`
 
 ## Synthetic test case
+
+- `verificationMutationHarness.test.mjs`: synthetic classification and real loader controls for assertion kills, survivors, absent hooks, runtime/syntax errors and timeouts. No domain validation is implied.
 
 - `publicRateConfig.test.mjs`: deterministic configuration validation, safe defaults and rejected malformed server settings; no distributed quota claim.
 
