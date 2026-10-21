@@ -129,7 +129,8 @@ export function validateBrightnessProfile(p) {
             }
         }
     }
-    const text = JSON.stringify(p);
+    let text;
+    try { text = JSON.stringify(p); } catch { err('profile must be acyclic plain JSON data'); return errors; }
     if (FORBIDDEN_WITNESS_CODES.test(text)) err('profile must not carry witness codes T1, V1 or H1');
     if (LONG_HAN_RUN.test(text)) err('profile must not carry a Han run longer than 4 characters');
     if (typeof p.contentSha256 !== 'string' || !SHA256.test(p.contentSha256)) err('contentSha256 malformed');
@@ -183,7 +184,10 @@ function clauseMatches(p, expected) {
 }
 
 /** Approval pinned to content: the approval must name this exact version and the content hash recomputed from the profile. */
-const approvalIsCurrent = (p) => p.approval.version === p.version && p.approval.contentSha256 === profileContentSha256(p);
+const approvalIsCurrent = (p) => {
+    // A caller-supplied profile that cannot be hashed (cyclic or absurdly deep data) is never current.
+    try { return p.approval.version === p.version && p.approval.contentSha256 === profileContentSha256(p); } catch { return false; }
+};
 
 /** Profile-level blockers, in a fixed order. Empty means the profile may serve cells. */
 function profileBlockers(p) {

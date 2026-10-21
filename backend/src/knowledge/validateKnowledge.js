@@ -296,8 +296,18 @@ export function validateKnowledgeBundle(bundle) {
                 errors.push(issue('mismatched_edition', 'edition belongs to another source', claim.claimId));
             }
         }
-        for (const link of [...(claim.contradicts || []), ...(claim.supports || [])]) {
-            if (!claimIds.has(link)) errors.push(issue('broken_reference', 'claim link target is missing', claim.claimId));
+        for (const field of ['contradicts', 'supports']) {
+            const links = claim[field];
+            if (links === undefined) continue;
+            // A provided relation field must be a list of non-blank claim ids; anything else is rejected
+            // structurally instead of being iterated (or silently treated as empty when falsy).
+            if (!Array.isArray(links) || blankStrings(links)) {
+                errors.push(issue('malformed_json', `${field} must be a list of claim ids`, claim.claimId));
+                continue;
+            }
+            for (const link of links) {
+                if (!claimIds.has(link)) errors.push(issue('broken_reference', 'claim link target is missing', claim.claimId));
+            }
         }
         const status = provenanceOf(claim);
         if (status && contract) {
