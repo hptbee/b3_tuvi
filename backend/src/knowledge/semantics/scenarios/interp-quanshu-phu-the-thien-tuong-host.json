@@ -1,0 +1,1181 @@
+{
+  "schemaVersion": "semantic-scenario/v1",
+  "label": "EXPERIMENTAL_NOT_APPROVED",
+  "status": "AI engineering diagnostic input (model claude-opus-5-5). Not an owner decision, panel decision, Source Review score, approval or release. Every qualifier is inactive; R-CO and R-ZONE are not applied as defaults.",
+  "claimId": "interp-quanshu-phu-the-thien-tuong-host",
+  "n": 14,
+  "palace": "phu_the",
+  "sourceProfile": "quanshu-iztro-2f00e2ab",
+  "sourceRef": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "locator": "juan2/夫妻宮/天相"
+  },
+  "sourceEdition": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "editionId": "iztro-juan2-2f00e2ab0c80"
+  },
+  "composition": "REPLACES_CONDITION_TREE",
+  "adjudication": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
+  "baselineReadingId": "14A",
+  "readings": [
+    {
+      "id": "14A",
+      "description": "Ignore the tail for eligibility (status quo; tail stays a retained, unevaluated limitation)",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/夫妻宮/天相"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/14/interpretations/14A",
+      "dependsOnDecisions": [
+        "D-11"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "star_present",
+        "target": "phu_the",
+        "starId": "thien_tuong"
+      },
+      "qualifiers": [],
+      "witnesses": {
+        "positive": [
+          "1984-01-15 h18 g1",
+          "1984-02-15 h0 g1",
+          "1984-02-15 h18 g1"
+        ],
+        "negative": [
+          "1985-01-15 h18 g1",
+          "1985-04-15 h18 g1"
+        ]
+      }
+    },
+    {
+      "id": "14B-host",
+      "description": "Tail as EXCLUSION, scope host palace, Không = Địa Không",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/夫妻宮/天相"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/14/interpretations/14B-host",
+      "dependsOnDecisions": [
+        "D-11",
+        "X-01",
+        "X-02"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "star_present",
+        "target": "phu_the",
+        "starId": "thien_tuong"
+      },
+      "qualifiers": [
+        {
+          "id": "tail-six-host",
+          "kind": "EXCLUSION",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "dia_kiep"
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/夫妻宮/天相"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1984-02-15 h0 g1",
+          "1984-07-15 h12 g1",
+          "1985-02-15 h6 g1"
+        ],
+        "negative": [
+          "1984-01-15 h18 g1",
+          "1984-02-15 h18 g1"
+        ]
+      }
+    },
+    {
+      "id": "14B-hostTK",
+      "description": "Tail as EXCLUSION, scope host palace, Không includes Thiên Không",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/夫妻宮/天相"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/14/interpretations/14B-hostTK",
+      "dependsOnDecisions": [
+        "D-11",
+        "X-01",
+        "X-02"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "star_present",
+        "target": "phu_the",
+        "starId": "thien_tuong"
+      },
+      "qualifiers": [
+        {
+          "id": "tail-six-host-thien-khong",
+          "kind": "EXCLUSION",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "dia_kiep"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "thien_khong"
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/夫妻宮/天相"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1984-02-15 h0 g1",
+          "1984-07-15 h12 g1",
+          "1985-02-15 h6 g1"
+        ],
+        "negative": [
+          "1993-07-15 h12 g1",
+          "1984-01-15 h18 g1"
+        ]
+      }
+    },
+    {
+      "id": "14B-tptc",
+      "description": "Tail as EXCLUSION, scope tam phương tứ chính (加 reaches the three-and-four)",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/夫妻宮/天相"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/14/interpretations/14B-tptc",
+      "dependsOnDecisions": [
+        "D-11",
+        "X-01",
+        "X-02"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "star_present",
+        "target": "phu_the",
+        "starId": "thien_tuong"
+      },
+      "qualifiers": [
+        {
+          "id": "tail-six-tptc",
+          "kind": "EXCLUSION",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "phu_the",
+                "starIds": [
+                  "kinh_duong"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "phu_the",
+                "starIds": [
+                  "da_la"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "phu_the",
+                "starIds": [
+                  "hoa_tinh"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "phu_the",
+                "starIds": [
+                  "linh_tinh"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "phu_the",
+                "starIds": [
+                  "dia_khong"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "phu_the",
+                "starIds": [
+                  "dia_kiep"
+                ]
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/夫妻宮/天相"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1984-02-15 h0 g1",
+          "1985-03-15 h12 g1",
+          "1990-04-15 h0 g1"
+        ],
+        "negative": [
+          "1984-07-15 h12 g1",
+          "1985-02-15 h6 g1"
+        ]
+      }
+    },
+    {
+      "id": "14C-host",
+      "description": "Tail as ALTERNATIVE_CASE note: opening unchanged, separate tail note (host scope)",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/夫妻宮/天相"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/14/interpretations/14C-host",
+      "dependsOnDecisions": [
+        "D-11",
+        "X-01",
+        "X-02",
+        "X-03"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "star_present",
+        "target": "phu_the",
+        "starId": "thien_tuong"
+      },
+      "qualifiers": [
+        {
+          "id": "tail-note-six-host",
+          "kind": "ALTERNATIVE_CASE",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "dia_kiep"
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/夫妻宮/天相"
+          },
+          "precedence": {
+            "decision": "BASE_PREVAILS",
+            "sourceId": "ziwei-quanshu-iztro-transcription"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1984-01-15 h18 g1",
+          "1984-02-15 h18 g1",
+          "1984-02-15 h0 g1"
+        ],
+        "negative": [
+          "1985-01-15 h18 g1",
+          "1985-04-15 h18 g1"
+        ]
+      }
+    },
+    {
+      "id": "14C-hostTK",
+      "description": "Tail as ALTERNATIVE_CASE note (host scope incl. Thiên Không)",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/夫妻宮/天相"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/14/interpretations/14C-hostTK",
+      "dependsOnDecisions": [
+        "D-11",
+        "X-01",
+        "X-02",
+        "X-03"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "star_present",
+        "target": "phu_the",
+        "starId": "thien_tuong"
+      },
+      "qualifiers": [
+        {
+          "id": "tail-note-six-host-thien-khong",
+          "kind": "ALTERNATIVE_CASE",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "dia_kiep"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "thien_khong"
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/夫妻宮/天相"
+          },
+          "precedence": {
+            "decision": "BASE_PREVAILS",
+            "sourceId": "ziwei-quanshu-iztro-transcription"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1984-01-15 h18 g1",
+          "1984-02-15 h18 g1",
+          "1984-02-15 h0 g1"
+        ],
+        "negative": [
+          "1985-01-15 h18 g1",
+          "1985-04-15 h18 g1"
+        ]
+      }
+    },
+    {
+      "id": "14C-tptc",
+      "description": "Tail as ALTERNATIVE_CASE note (tam phương tứ chính scope)",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/夫妻宮/天相"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/14/interpretations/14C-tptc",
+      "dependsOnDecisions": [
+        "D-11",
+        "X-01",
+        "X-02",
+        "X-03"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "star_present",
+        "target": "phu_the",
+        "starId": "thien_tuong"
+      },
+      "qualifiers": [
+        {
+          "id": "tail-note-six-tptc",
+          "kind": "ALTERNATIVE_CASE",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "phu_the",
+                "starIds": [
+                  "kinh_duong"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "phu_the",
+                "starIds": [
+                  "da_la"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "phu_the",
+                "starIds": [
+                  "hoa_tinh"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "phu_the",
+                "starIds": [
+                  "linh_tinh"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "phu_the",
+                "starIds": [
+                  "dia_khong"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "phu_the",
+                "starIds": [
+                  "dia_kiep"
+                ]
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/夫妻宮/天相"
+          },
+          "precedence": {
+            "decision": "BASE_PREVAILS",
+            "sourceId": "ziwei-quanshu-iztro-transcription"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1984-01-15 h18 g1",
+          "1984-02-15 h18 g1",
+          "1984-02-15 h0 g1"
+        ],
+        "negative": [
+          "1985-01-15 h18 g1",
+          "1985-04-15 h18 g1"
+        ]
+      }
+    },
+    {
+      "id": "14G-neutral",
+      "description": "Gender-neutral reframing of the wording; predicate unchanged",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/夫妻宮/天相"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/14/interpretations/14G-neutral",
+      "dependsOnDecisions": [
+        "D-14",
+        "X-05"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "star_present",
+        "target": "phu_the",
+        "starId": "thien_tuong"
+      },
+      "qualifiers": [],
+      "encodingNote": "Wording-only reading; predicate unchanged.",
+      "witnesses": {
+        "positive": [
+          "1984-01-15 h18 g-1",
+          "1984-02-15 h0 g-1",
+          "1984-02-15 h18 g-1"
+        ],
+        "negative": [
+          "1985-01-15 h18 g1",
+          "1985-04-15 h18 g1"
+        ]
+      }
+    },
+    {
+      "id": "14G-keep",
+      "description": "Keep historical gendered wording on both owner sexes (status quo)",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/夫妻宮/天相"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/14/interpretations/14G-keep",
+      "dependsOnDecisions": [
+        "D-14",
+        "X-05"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "star_present",
+        "target": "phu_the",
+        "starId": "thien_tuong"
+      },
+      "qualifiers": [],
+      "encodingNote": "Wording-only reading; predicate unchanged.",
+      "witnesses": {
+        "positive": [
+          "1984-01-15 h18 g-1",
+          "1984-02-15 h0 g-1",
+          "1984-02-15 h18 g-1"
+        ],
+        "negative": [
+          "1985-01-15 h18 g1",
+          "1985-04-15 h18 g1"
+        ]
+      }
+    },
+    {
+      "id": "14V",
+      "description": "Vũ Khúc co-host clause overrides the opening (ALTERNATIVE_CASE exclusion)",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/夫妻宮/天相"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/14/interpretations/14V",
+      "dependsOnDecisions": [
+        "D-12",
+        "X-01",
+        "X-04"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "star_present",
+        "target": "phu_the",
+        "starId": "thien_tuong"
+      },
+      "qualifiers": [
+        {
+          "id": "vu-khuc-clause",
+          "kind": "ALTERNATIVE_CASE",
+          "condition": {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "vu_khuc"
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/夫妻宮/天相"
+          },
+          "precedence": {
+            "decision": "ALTERNATIVE_OVERRIDES",
+            "sourceId": "ziwei-quanshu-iztro-transcription"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1984-02-15 h0 g1",
+          "1984-02-15 h18 g1",
+          "1984-07-15 h12 g1"
+        ],
+        "negative": [
+          "1984-01-15 h18 g1",
+          "1990-01-15 h6 g1"
+        ]
+      }
+    },
+    {
+      "id": "14L",
+      "description": "Reading L (入廟 qualifies Liêm Trinh): W2 never temple at the shared seats, exemption fails, Liêm co-host is opposite-direction -> exclude",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/夫妻宮/天相"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/14/interpretations/14L",
+      "dependsOnDecisions": [
+        "D-13",
+        "Q-BR-04"
+      ],
+      "representable": true,
+      "brightnessProfile": "w2-iztro-juan2",
+      "condition": {
+        "op": "star_present",
+        "target": "phu_the",
+        "starId": "thien_tuong"
+      },
+      "qualifiers": [
+        {
+          "id": "liem-trinh-clause-L",
+          "kind": "ALTERNATIVE_CASE",
+          "condition": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "liem_trinh"
+              },
+              {
+                "op": "not",
+                "item": {
+                  "op": "brightness_in",
+                  "target": "phu_the",
+                  "star": "liem_trinh",
+                  "grades": [
+                    "廟"
+                  ]
+                }
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/夫妻宮/天相"
+          },
+          "precedence": {
+            "decision": "ALTERNATIVE_OVERRIDES",
+            "sourceId": "ziwei-quanshu-iztro-transcription"
+          }
+        }
+      ],
+      "encodingNote": "The adjudication folded the W2 grades into a structural predicate (Liêm 平和, Tướng 廟 on all 18 shared seats). Here the exemption is a brightness_in leaf on the w2-iztro-juan2 profile, which is unapproved (Q-BR-04 open), so the Liêm co-host charts come out UNRESOLVED.",
+      "witnesses": {
+        "positive": [
+          "1984-01-15 h18 g1",
+          "1984-02-15 h18 g1",
+          "1984-07-15 h12 g1"
+        ],
+        "negative": [
+          "1984-02-15 h0 g1",
+          "1985-02-15 h12 g1"
+        ]
+      }
+    },
+    {
+      "id": "14T",
+      "description": "Reading T (入廟 qualifies the shared palace / Thiên Tướng): W2 temple at the shared seats, exemption holds, no Liêm exclusion",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/夫妻宮/天相"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/14/interpretations/14T",
+      "dependsOnDecisions": [
+        "D-13",
+        "Q-BR-04"
+      ],
+      "representable": true,
+      "brightnessProfile": "w2-iztro-juan2",
+      "condition": {
+        "op": "star_present",
+        "target": "phu_the",
+        "starId": "thien_tuong"
+      },
+      "qualifiers": [
+        {
+          "id": "liem-trinh-clause-T",
+          "kind": "ALTERNATIVE_CASE",
+          "condition": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "liem_trinh"
+              },
+              {
+                "op": "not",
+                "item": {
+                  "op": "brightness_in",
+                  "target": "phu_the",
+                  "star": "thien_tuong",
+                  "grades": [
+                    "廟"
+                  ]
+                }
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/夫妻宮/天相"
+          },
+          "precedence": {
+            "decision": "ALTERNATIVE_OVERRIDES",
+            "sourceId": "ziwei-quanshu-iztro-transcription"
+          }
+        }
+      ],
+      "encodingNote": "The adjudication folded the W2 grades into a structural predicate (Liêm 平和, Tướng 廟 on all 18 shared seats). Here the exemption is a brightness_in leaf on the w2-iztro-juan2 profile, which is unapproved (Q-BR-04 open), so the Liêm co-host charts come out UNRESOLVED.",
+      "witnesses": {
+        "positive": [
+          "1984-01-15 h18 g1",
+          "1984-02-15 h0 g1",
+          "1984-02-15 h18 g1"
+        ],
+        "negative": [
+          "1985-01-15 h18 g1",
+          "1985-04-15 h18 g1"
+        ]
+      }
+    },
+    {
+      "id": "14P-T",
+      "description": "Full specific-over-general precedence under reading T: exclude host tail and Vũ Khúc",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/夫妻宮/天相"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/14/interpretations/14P-T",
+      "dependsOnDecisions": [
+        "D-11",
+        "D-12",
+        "D-13",
+        "Q-BR-04",
+        "X-01",
+        "X-02",
+        "X-04"
+      ],
+      "representable": true,
+      "brightnessProfile": "w2-iztro-juan2",
+      "condition": {
+        "op": "star_present",
+        "target": "phu_the",
+        "starId": "thien_tuong"
+      },
+      "qualifiers": [
+        {
+          "id": "vu-khuc-clause",
+          "kind": "ALTERNATIVE_CASE",
+          "condition": {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "vu_khuc"
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/夫妻宮/天相"
+          },
+          "precedence": {
+            "decision": "ALTERNATIVE_OVERRIDES",
+            "sourceId": "ziwei-quanshu-iztro-transcription"
+          }
+        },
+        {
+          "id": "tail-six-host",
+          "kind": "EXCLUSION",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "dia_kiep"
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/夫妻宮/天相"
+          }
+        },
+        {
+          "id": "liem-trinh-clause-T",
+          "kind": "ALTERNATIVE_CASE",
+          "condition": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "liem_trinh"
+              },
+              {
+                "op": "not",
+                "item": {
+                  "op": "brightness_in",
+                  "target": "phu_the",
+                  "star": "thien_tuong",
+                  "grades": [
+                    "廟"
+                  ]
+                }
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/夫妻宮/天相"
+          },
+          "precedence": {
+            "decision": "ALTERNATIVE_OVERRIDES",
+            "sourceId": "ziwei-quanshu-iztro-transcription"
+          }
+        }
+      ],
+      "encodingNote": "The adjudication folded the W2 grades into a structural predicate (Liêm 平和, Tướng 廟 on all 18 shared seats). Here the exemption is a brightness_in leaf on the w2-iztro-juan2 profile, which is unapproved (Q-BR-04 open), so the Liêm co-host charts come out UNRESOLVED.",
+      "witnesses": {
+        "positive": [
+          "1984-02-15 h0 g1",
+          "1984-07-15 h12 g1",
+          "1985-02-15 h6 g1"
+        ],
+        "negative": [
+          "1984-01-15 h18 g1",
+          "1984-02-15 h18 g1"
+        ]
+      }
+    },
+    {
+      "id": "14P-L",
+      "description": "Full specific-over-general precedence under reading L: exclude host tail, Vũ Khúc and Liêm Trinh",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/夫妻宮/天相"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/14/interpretations/14P-L",
+      "dependsOnDecisions": [
+        "D-11",
+        "D-12",
+        "D-13",
+        "Q-BR-04",
+        "X-01",
+        "X-02",
+        "X-04"
+      ],
+      "representable": true,
+      "brightnessProfile": "w2-iztro-juan2",
+      "condition": {
+        "op": "star_present",
+        "target": "phu_the",
+        "starId": "thien_tuong"
+      },
+      "qualifiers": [
+        {
+          "id": "vu-khuc-clause",
+          "kind": "ALTERNATIVE_CASE",
+          "condition": {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "vu_khuc"
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/夫妻宮/天相"
+          },
+          "precedence": {
+            "decision": "ALTERNATIVE_OVERRIDES",
+            "sourceId": "ziwei-quanshu-iztro-transcription"
+          }
+        },
+        {
+          "id": "tail-six-host",
+          "kind": "EXCLUSION",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "dia_kiep"
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/夫妻宮/天相"
+          }
+        },
+        {
+          "id": "liem-trinh-clause-L",
+          "kind": "ALTERNATIVE_CASE",
+          "condition": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "liem_trinh"
+              },
+              {
+                "op": "not",
+                "item": {
+                  "op": "brightness_in",
+                  "target": "phu_the",
+                  "star": "liem_trinh",
+                  "grades": [
+                    "廟"
+                  ]
+                }
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/夫妻宮/天相"
+          },
+          "precedence": {
+            "decision": "ALTERNATIVE_OVERRIDES",
+            "sourceId": "ziwei-quanshu-iztro-transcription"
+          }
+        }
+      ],
+      "encodingNote": "The adjudication folded the W2 grades into a structural predicate (Liêm 平和, Tướng 廟 on all 18 shared seats). Here the exemption is a brightness_in leaf on the w2-iztro-juan2 profile, which is unapproved (Q-BR-04 open), so the Liêm co-host charts come out UNRESOLVED.",
+      "witnesses": {
+        "positive": [
+          "1984-07-15 h12 g1",
+          "1985-02-15 h6 g1",
+          "1985-03-15 h12 g1"
+        ],
+        "negative": [
+          "1984-02-15 h0 g1",
+          "1985-02-15 h12 g1"
+        ]
+      }
+    }
+  ],
+  "unrepresentableReadings": [
+    {
+      "id": "14G-male",
+      "description": "Restrict to male-owner charts (historical owner-as-husband reading); NOT expressible in the current grammar",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/夫妻宮/天相"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/14/interpretations/14G-male",
+      "dependsOnDecisions": [
+        "D-14",
+        "X-05"
+      ],
+      "representable": false,
+      "unsupportedOperand": "owner_sex",
+      "reason": "Needs the chart owner sex as a condition operand; chart sex is not an operand of the semantic grammar (contract) and the adjudication marks this reading not expressible.",
+      "witnesses": {
+        "positive": [
+          "1984-01-15 h18 g1",
+          "1984-02-15 h0 g1",
+          "1984-02-15 h18 g1"
+        ],
+        "negative": [
+          "1984-01-15 h18 g-1",
+          "1984-02-15 h0 g-1"
+        ]
+      }
+    },
+    {
+      "id": "14G-male+B-host",
+      "description": "Combined: male-owner restriction and host-scope tail exclusion",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/夫妻宮/天相"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/14/interpretations/14G-male+B-host",
+      "dependsOnDecisions": [
+        "D-11",
+        "D-14",
+        "X-05"
+      ],
+      "representable": false,
+      "unsupportedOperand": "owner_sex",
+      "reason": "Needs the chart owner sex as a condition operand; chart sex is not an operand of the semantic grammar (contract) and the adjudication marks this reading not expressible.",
+      "witnesses": {
+        "positive": [
+          "1984-02-15 h0 g1",
+          "1984-07-15 h12 g1",
+          "1985-02-15 h6 g1"
+        ],
+        "negative": [
+          "1984-01-15 h18 g1",
+          "1984-02-15 h18 g1"
+        ]
+      }
+    },
+    {
+      "id": "14P-T+male",
+      "description": "Reading T precedence combined with the male-owner restriction",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/夫妻宮/天相"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/14/interpretations/14P-T+male",
+      "dependsOnDecisions": [
+        "D-11",
+        "D-12",
+        "D-13",
+        "D-14",
+        "X-05"
+      ],
+      "representable": false,
+      "unsupportedOperand": "owner_sex",
+      "reason": "Needs the chart owner sex as a condition operand; chart sex is not an operand of the semantic grammar (contract) and the adjudication marks this reading not expressible.",
+      "witnesses": {
+        "positive": [
+          "1984-02-15 h0 g1",
+          "1984-07-15 h12 g1",
+          "1985-02-15 h6 g1"
+        ],
+        "negative": [
+          "1984-01-15 h18 g1",
+          "1984-02-15 h18 g1"
+        ]
+      }
+    }
+  ]
+}

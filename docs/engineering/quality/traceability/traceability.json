@@ -1,0 +1,5322 @@
+{
+  "schema": "claim-traceability/v1",
+  "note": "AI tooling output. Records links between committed files only. No decision, approval or score is recorded; every claim stays releasePermission withheld.",
+  "scenarioHook": "backend/src/knowledge/semantics/scenarios/<claimId>.json (readings listed there are marked DIAGNOSTIC_ONLY)",
+  "summary": {
+    "claims": 14,
+    "disputed": 7,
+    "registerRows": 27,
+    "registerDistinct": 26,
+    "links": 471,
+    "broken": 0
+  },
+  "register": [
+    {
+      "id": "D-01",
+      "aliases": [],
+      "duplicateOf": null,
+      "section": "A. Claim decisions",
+      "claim": 1,
+      "status": "OPEN",
+      "line": 15
+    },
+    {
+      "id": "D-02",
+      "aliases": [],
+      "duplicateOf": null,
+      "section": "A. Claim decisions",
+      "claim": 1,
+      "status": "OPEN",
+      "line": 16
+    },
+    {
+      "id": "D-03",
+      "aliases": [],
+      "duplicateOf": null,
+      "section": "A. Claim decisions",
+      "claim": 1,
+      "status": "OPEN",
+      "line": 17
+    },
+    {
+      "id": "D-04",
+      "aliases": [],
+      "duplicateOf": null,
+      "section": "A. Claim decisions",
+      "claim": 2,
+      "status": "OPEN",
+      "line": 18
+    },
+    {
+      "id": "D-05",
+      "aliases": [],
+      "duplicateOf": null,
+      "section": "A. Claim decisions",
+      "claim": 2,
+      "status": "OPEN",
+      "line": 19
+    },
+    {
+      "id": "D-06",
+      "aliases": [],
+      "duplicateOf": null,
+      "section": "A. Claim decisions",
+      "claim": 7,
+      "status": "OPEN",
+      "line": 20
+    },
+    {
+      "id": "D-07",
+      "aliases": [],
+      "duplicateOf": null,
+      "section": "A. Claim decisions",
+      "claim": 9,
+      "status": "OPEN",
+      "line": 21
+    },
+    {
+      "id": "D-08",
+      "aliases": [],
+      "duplicateOf": null,
+      "section": "A. Claim decisions",
+      "claim": 12,
+      "status": "OPEN",
+      "line": 22
+    },
+    {
+      "id": "D-09",
+      "aliases": [],
+      "duplicateOf": null,
+      "section": "A. Claim decisions",
+      "claim": 13,
+      "status": "OPEN",
+      "line": 23
+    },
+    {
+      "id": "D-10",
+      "aliases": [],
+      "duplicateOf": null,
+      "section": "A. Claim decisions",
+      "claim": 13,
+      "status": "OPEN",
+      "line": 24
+    },
+    {
+      "id": "D-11",
+      "aliases": [],
+      "duplicateOf": null,
+      "section": "A. Claim decisions",
+      "claim": 14,
+      "status": "OPEN",
+      "line": 25
+    },
+    {
+      "id": "D-12",
+      "aliases": [],
+      "duplicateOf": null,
+      "section": "A. Claim decisions",
+      "claim": 14,
+      "status": "OPEN",
+      "line": 26
+    },
+    {
+      "id": "D-13",
+      "aliases": [
+        "Q-BR-05"
+      ],
+      "duplicateOf": null,
+      "section": "A. Claim decisions",
+      "claim": 14,
+      "status": "OPEN",
+      "line": 27
+    },
+    {
+      "id": "D-14",
+      "aliases": [],
+      "duplicateOf": null,
+      "section": "A. Claim decisions",
+      "claim": 14,
+      "status": "OPEN",
+      "line": 28
+    },
+    {
+      "id": "Q-BR-02",
+      "aliases": [],
+      "duplicateOf": null,
+      "section": "B. Brightness decisions",
+      "claim": null,
+      "status": "OPEN",
+      "line": 38
+    },
+    {
+      "id": "Q-BR-03",
+      "aliases": [],
+      "duplicateOf": null,
+      "section": "B. Brightness decisions",
+      "claim": null,
+      "status": "OPEN",
+      "line": 39
+    },
+    {
+      "id": "Q-BR-04",
+      "aliases": [],
+      "duplicateOf": null,
+      "section": "B. Brightness decisions",
+      "claim": null,
+      "status": "OPEN",
+      "line": 40
+    },
+    {
+      "id": "Q-BR-05",
+      "aliases": [],
+      "duplicateOf": "D-13",
+      "section": "B. Brightness decisions",
+      "claim": null,
+      "status": "OPEN",
+      "line": 41
+    },
+    {
+      "id": "X-01",
+      "aliases": [
+        "R-CO"
+      ],
+      "duplicateOf": null,
+      "section": "C. Cross-cutting policies",
+      "claim": null,
+      "status": "OPEN",
+      "line": 47
+    },
+    {
+      "id": "X-02",
+      "aliases": [
+        "R-ZONE"
+      ],
+      "duplicateOf": null,
+      "section": "C. Cross-cutting policies",
+      "claim": null,
+      "status": "OPEN",
+      "line": 48
+    },
+    {
+      "id": "X-03",
+      "aliases": [],
+      "duplicateOf": null,
+      "section": "C. Cross-cutting policies",
+      "claim": null,
+      "status": "OPEN",
+      "line": 49
+    },
+    {
+      "id": "X-04",
+      "aliases": [],
+      "duplicateOf": null,
+      "section": "C. Cross-cutting policies",
+      "claim": null,
+      "status": "OPEN",
+      "line": 50
+    },
+    {
+      "id": "X-05",
+      "aliases": [],
+      "duplicateOf": null,
+      "section": "C. Cross-cutting policies",
+      "claim": null,
+      "status": "OPEN",
+      "line": 51
+    },
+    {
+      "id": "X-06",
+      "aliases": [],
+      "duplicateOf": null,
+      "section": "C. Cross-cutting policies",
+      "claim": null,
+      "status": "OPEN",
+      "line": 52
+    },
+    {
+      "id": "X-07",
+      "aliases": [],
+      "duplicateOf": null,
+      "section": "C. Cross-cutting policies",
+      "claim": null,
+      "status": "OPEN",
+      "line": 53
+    },
+    {
+      "id": "X-08",
+      "aliases": [],
+      "duplicateOf": null,
+      "section": "C. Cross-cutting policies",
+      "claim": null,
+      "status": "OPEN",
+      "line": 54
+    },
+    {
+      "id": "X-09",
+      "aliases": [],
+      "duplicateOf": null,
+      "section": "C. Cross-cutting policies",
+      "claim": null,
+      "status": "OPEN",
+      "line": 55
+    }
+  ],
+  "brokenLinks": [],
+  "claims": [
+    {
+      "claimId": "interp-tu-phu-dong-cung-giap-menh",
+      "n": 1,
+      "links": [
+        {
+          "kind": "claim-record",
+          "to": "docs/knowledge/interpretation-claims.json#interp-tu-phu-dong-cung-giap-menh",
+          "status": "OK"
+        },
+        {
+          "kind": "decision-record",
+          "to": "docs/knowledge/interpretation-decisions/tu-phu-dong-cung.json",
+          "status": "OK"
+        },
+        {
+          "kind": "identity",
+          "to": "docs/knowledge/interpretation-decisions/tu-phu-dong-cung.json vs docs/knowledge/interpretation-claims.json",
+          "status": "OK"
+        },
+        {
+          "kind": "semantic-audit",
+          "to": "docs/engineering/quality/claim-semantics/claims_01_07.json#interp-tu-phu-dong-cung-giap-menh",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-claim-line",
+          "to": "docs/knowledge/interpretation-claims.json:6-32",
+          "status": "OK"
+        },
+        {
+          "kind": "adjudication-claim-line",
+          "to": "docs/knowledge/interpretation-claims.json:5-32",
+          "status": "OK"
+        },
+        {
+          "kind": "span-file",
+          "to": "docs/knowledge/passages/tu-phu-dong-cung/span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-span-file",
+          "to": "docs/knowledge/passages/tu-phu-dong-cung/span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "adjudication-span-file",
+          "to": "docs/knowledge/passages/tu-phu-dong-cung/span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "audit.spanSha256",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "adjudication.span",
+          "status": "OK"
+        },
+        {
+          "kind": "span-length",
+          "to": "adjudication.span",
+          "status": "OK"
+        },
+        {
+          "kind": "formula-bound",
+          "to": "formulaCatalogId",
+          "status": "OK"
+        },
+        {
+          "kind": "contract-row",
+          "to": "docs/engineering/CLAIM_SEMANTICS_CONTRACT.md:151",
+          "status": "OK"
+        },
+        {
+          "kind": "binding-ref",
+          "to": "backend/src/knowledge/interpretationBinding.js:10-37",
+          "status": "OK"
+        },
+        {
+          "kind": "review-file",
+          "to": "docs/knowledge/reviews/tu-phu-dong-cung-interpretation/review-a.json",
+          "status": "OK"
+        },
+        {
+          "kind": "review-file",
+          "to": "docs/knowledge/reviews/tu-phu-dong-cung-interpretation/review-b.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-file",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json",
+          "status": "OK"
+        },
+        {
+          "kind": "baseline-reading",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json",
+          "status": "OK"
+        },
+        {
+          "kind": "recommended-reading",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json#I1-A",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json#I1-B4",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json#I1-B6",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json#I1-C4",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json#I1-C6",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json#I1-D4",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json#I1-D6",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json#I1-X",
+          "status": "OK"
+        },
+        {
+          "kind": "packet-file",
+          "to": "docs/engineering/quality/decision-packets/PACKET_01.md",
+          "status": "OK"
+        },
+        {
+          "kind": "packet-register-rows",
+          "to": "docs/engineering/quality/decision-packets/PACKET_01.md",
+          "status": "OK"
+        },
+        {
+          "kind": "register-claim-column",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#D-01",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#D-02",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#D-03",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#X-09",
+          "status": "OK"
+        },
+        {
+          "kind": "open-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md",
+          "status": "OK"
+        },
+        {
+          "kind": "source-review-package",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_01_tu-phu-giap-menh.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-claim-id",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_01_tu-phu-giap-menh.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-criteria",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_01_tu-phu-giap-menh.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-counts",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_01_tu-phu-giap-menh.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-readme-counts",
+          "to": "docs/engineering/quality/source-review-packages/README.md",
+          "status": "OK"
+        }
+      ],
+      "palace": "menh",
+      "claimRecord": {
+        "file": "docs/knowledge/interpretation-claims.json",
+        "line": 6
+      },
+      "disputed": true,
+      "releasePermission": "withheld",
+      "source": {
+        "sourceId": "thai-thu-lang-tan-bien",
+        "editionId": "tan-bien-retypeset-277-cover-1956",
+        "locator": "phu-giai/57",
+        "spanFile": "docs/knowledge/passages/tu-phu-dong-cung/span.txt",
+        "spanSha256": "107476e3995c1079965e52f718cd90696e226a9dcab0ca27b43d1c0f4b6b559b",
+        "length": 293,
+        "contextFile": null
+      },
+      "predicate": {
+        "kind": "FORMULA_BOUND",
+        "conditionTreeSha256": null,
+        "operators": [],
+        "conditionIds": [],
+        "formulaCatalogId": "tu_phu_dong_cung",
+        "yearStem": "Giáp",
+        "contractHostClass": "FORMULA_BOUND"
+      },
+      "modifiers": [
+        {
+          "kind": "MODIFIER",
+          "text": "grade (not_certified)",
+          "spanRef": "docs/knowledge/passages/tu-phu-dong-cung/span.txt:1-2",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/0/unevaluatedModifiers/0"
+        },
+        {
+          "kind": "MODIFIER",
+          "text": "breaking (not_implemented)",
+          "spanRef": "docs/knowledge/passages/tu-phu-dong-cung/span.txt:1-2",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/0/unevaluatedModifiers/1"
+        },
+        {
+          "kind": "EXCLUSION",
+          "text": "verse 'vô Sát' (no adverse star) - no operand in the predicate; scope (host / tam phương / flanks) and membership (four vs six stars) undefined",
+          "spanRef": "docs/knowledge/passages/tu-phu-dong-cung/span.txt:1-2",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/0/unevaluatedExclusions/0"
+        }
+      ],
+      "semanticClassification": {
+        "classification": "REQUIRES_OWNER_DECISION",
+        "secondaryFlags": [],
+        "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/0"
+      },
+      "scenarioFile": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json",
+      "adjudication": {
+        "file": "docs/engineering/quality/adjudication/claims_01_02_07.json",
+        "readings": [
+          {
+            "id": "I1-A",
+            "label": "commentary sentence stands alone; verse no-Sat does not govern (current runtime)",
+            "firesBefore": 2,
+            "firesAfter": 2,
+            "recommended": false
+          },
+          {
+            "id": "I1-B4",
+            "label": "no-Sat governs; Sat = Kinh/Da/Hoa/Linh; host palace only",
+            "firesBefore": 2,
+            "firesAfter": 2,
+            "recommended": false
+          },
+          {
+            "id": "I1-B6",
+            "label": "no-Sat governs; Sat = six (adds Dia Khong/Dia Kiep); host palace only",
+            "firesBefore": 2,
+            "firesAfter": 2,
+            "recommended": true
+          },
+          {
+            "id": "I1-C4",
+            "label": "no-Sat governs; four; tam phuong tu chinh (host+opposite+tam hop)",
+            "firesBefore": 2,
+            "firesAfter": 2,
+            "recommended": false
+          },
+          {
+            "id": "I1-C6",
+            "label": "no-Sat governs; six; tam phuong tu chinh",
+            "firesBefore": 2,
+            "firesAfter": 2,
+            "recommended": false
+          },
+          {
+            "id": "I1-D4",
+            "label": "no-Sat governs; four; tam phuong tu chinh plus both flanking palaces",
+            "firesBefore": 2,
+            "firesAfter": 0,
+            "recommended": false
+          },
+          {
+            "id": "I1-D6",
+            "label": "no-Sat governs; six; tam phuong tu chinh plus both flanking palaces",
+            "firesBefore": 2,
+            "firesAfter": 0,
+            "recommended": false
+          },
+          {
+            "id": "I1-X",
+            "label": "structural check only (not proposed): Sat read as the major star That Sat in tam phuong tu chinh",
+            "firesBefore": 2,
+            "firesAfter": 0,
+            "recommended": false
+          }
+        ]
+      },
+      "witnesses": {
+        "I1-A": {
+          "positive": [
+            "1994-02-15 h0 g-1",
+            "1994-02-15 h0 g1"
+          ],
+          "negative": [
+            "1986-11-15 h6 g-1",
+            "1989-05-15 h6 g-1",
+            "1989-11-15 h6 g-1"
+          ]
+        },
+        "I1-B4": {
+          "positive": [
+            "1994-02-15 h0 g-1",
+            "1994-02-15 h0 g1"
+          ],
+          "negative": [
+            "1986-11-15 h6 g-1",
+            "1989-05-15 h6 g-1",
+            "1989-11-15 h6 g-1"
+          ]
+        },
+        "I1-B6": {
+          "positive": [
+            "1994-02-15 h0 g-1",
+            "1994-02-15 h0 g1"
+          ],
+          "negative": [
+            "1986-11-15 h6 g-1",
+            "1989-05-15 h6 g-1",
+            "1989-11-15 h6 g-1"
+          ]
+        },
+        "I1-C4": {
+          "positive": [
+            "1994-02-15 h0 g-1",
+            "1994-02-15 h0 g1"
+          ],
+          "negative": [
+            "1986-11-15 h6 g-1",
+            "1989-05-15 h6 g-1",
+            "1989-11-15 h6 g-1"
+          ]
+        },
+        "I1-C6": {
+          "positive": [
+            "1994-02-15 h0 g-1",
+            "1994-02-15 h0 g1"
+          ],
+          "negative": [
+            "1986-11-15 h6 g-1",
+            "1989-05-15 h6 g-1",
+            "1989-11-15 h6 g-1"
+          ]
+        },
+        "I1-D4": {
+          "positive": [],
+          "negative": [
+            "1994-02-15 h0 g-1",
+            "1986-11-15 h6 g-1",
+            "1989-05-15 h6 g-1"
+          ]
+        },
+        "I1-D6": {
+          "positive": [],
+          "negative": [
+            "1994-02-15 h0 g-1",
+            "1986-11-15 h6 g-1",
+            "1989-05-15 h6 g-1"
+          ]
+        },
+        "I1-X": {
+          "positive": [],
+          "negative": [
+            "1994-02-15 h0 g-1",
+            "1986-11-15 h6 g-1",
+            "1989-05-15 h6 g-1"
+          ]
+        }
+      },
+      "implementationStatus": [
+        {
+          "reading": "I1-A",
+          "status": "RUNTIME_CURRENT"
+        },
+        {
+          "reading": "I1-B4",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "I1-B6",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "I1-C4",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "I1-C6",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "I1-D4",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "I1-D6",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "I1-X",
+          "status": "DIAGNOSTIC_ONLY"
+        }
+      ],
+      "ownerDecisions": [
+        {
+          "id": "D-01",
+          "role": "PRIMARY",
+          "status": "OPEN",
+          "registerLine": 15
+        },
+        {
+          "id": "D-02",
+          "role": "PRIMARY",
+          "status": "OPEN",
+          "registerLine": 16
+        },
+        {
+          "id": "D-03",
+          "role": "PRIMARY",
+          "status": "OPEN",
+          "registerLine": 17
+        },
+        {
+          "id": "X-09",
+          "role": "PRIMARY",
+          "status": "OPEN",
+          "registerLine": 55
+        }
+      ],
+      "packet": "docs/engineering/quality/decision-packets/PACKET_01.md",
+      "sourceReview": {
+        "file": "docs/engineering/quality/source-review-packages/CLAIM_01_tu-phu-giap-menh.md",
+        "c1": "EVIDENCE_PARTIAL",
+        "c2": "EVIDENCE_PARTIAL",
+        "c3": "EVIDENCE_PARTIAL",
+        "c4": "EVIDENCE_PARTIAL",
+        "c5": "EVIDENCE_PARTIAL",
+        "c6": "HUMAN_DECISION_REQUIRED",
+        "c7": "HUMAN_DECISION_REQUIRED",
+        "c8": "EVIDENCE_PARTIAL",
+        "c9": "EVIDENCE_MISSING",
+        "c10": "HUMAN_DECISION_REQUIRED"
+      },
+      "brokenLinks": 0
+    },
+    {
+      "claimId": "interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+      "n": 2,
+      "links": [
+        {
+          "kind": "claim-record",
+          "to": "docs/knowledge/interpretation-claims.json#interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+          "status": "OK"
+        },
+        {
+          "kind": "decision-record",
+          "to": "docs/knowledge/interpretation-decisions/juan2-tai-tuvi.json",
+          "status": "OK"
+        },
+        {
+          "kind": "identity",
+          "to": "docs/knowledge/interpretation-decisions/juan2-tai-tuvi.json vs docs/knowledge/interpretation-claims.json",
+          "status": "OK"
+        },
+        {
+          "kind": "semantic-audit",
+          "to": "docs/engineering/quality/claim-semantics/claims_01_07.json#interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-claim-line",
+          "to": "docs/knowledge/interpretation-claims.json:33-104",
+          "status": "OK"
+        },
+        {
+          "kind": "adjudication-claim-line",
+          "to": "docs/knowledge/interpretation-claims.json:33-104 (conditionTree :53-87)",
+          "status": "OK"
+        },
+        {
+          "kind": "span-file",
+          "to": "docs/knowledge/research/juan2-palace/tai-tuvi-span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-span-file",
+          "to": "docs/knowledge/research/juan2-palace/tai-tuvi-span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "adjudication-span-file",
+          "to": "docs/knowledge/research/juan2-palace/tai-tuvi-span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "decision.sourceDigest",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "audit.spanSha256",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "adjudication.span",
+          "status": "OK"
+        },
+        {
+          "kind": "span-length",
+          "to": "adjudication.span",
+          "status": "OK"
+        },
+        {
+          "kind": "context-file",
+          "to": "docs/knowledge/research/juan2-palace/I02-full-section.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "context-digest",
+          "to": "docs/knowledge/research/juan2-palace/I02-full-section.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-tree-digest",
+          "to": "docs/knowledge/interpretation-decisions/juan2-tai-tuvi.json",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-ids",
+          "to": "docs/knowledge/interpretation-decisions/juan2-tai-tuvi.json",
+          "status": "OK"
+        },
+        {
+          "kind": "contract-row",
+          "to": "docs/engineering/CLAIM_SEMANTICS_CONTRACT.md:152",
+          "status": "OK"
+        },
+        {
+          "kind": "review-file",
+          "to": "docs/knowledge/reviews/juan2-palace/review-a.json",
+          "status": "OK"
+        },
+        {
+          "kind": "review-file",
+          "to": "docs/knowledge/reviews/juan2-palace/review-b.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-file",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "baseline-reading",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json",
+          "status": "OK"
+        },
+        {
+          "kind": "recommended-reading",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json#I2-A",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json#I2-B",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json#I2-C",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json#I2-C2",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json#I2-D4",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json#I2-D6",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json#I2-E4",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json#I2-E6",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json#I2-Z6",
+          "status": "OK"
+        },
+        {
+          "kind": "packet-file",
+          "to": "docs/engineering/quality/decision-packets/PACKET_02.md",
+          "status": "OK"
+        },
+        {
+          "kind": "packet-register-rows",
+          "to": "docs/engineering/quality/decision-packets/PACKET_02.md",
+          "status": "OK"
+        },
+        {
+          "kind": "register-claim-column",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#D-04",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#D-05",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#X-04",
+          "status": "OK"
+        },
+        {
+          "kind": "open-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md",
+          "status": "OK"
+        },
+        {
+          "kind": "source-review-package",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_02_tai-bach-tu-vi.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-claim-id",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_02_tai-bach-tu-vi.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-criteria",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_02_tai-bach-tu-vi.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-counts",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_02_tai-bach-tu-vi.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-readme-counts",
+          "to": "docs/engineering/quality/source-review-packages/README.md",
+          "status": "OK"
+        }
+      ],
+      "palace": "tai_bach",
+      "claimRecord": {
+        "file": "docs/knowledge/interpretation-claims.json",
+        "line": 34
+      },
+      "disputed": true,
+      "releasePermission": "withheld",
+      "source": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "locator": "juan2/財帛宮/紫微",
+        "spanFile": "docs/knowledge/research/juan2-palace/tai-tuvi-span.txt",
+        "spanSha256": "e1775da2696c9c9069a6f6229b7bb606bfebad004c9e41dc38bab1eb6928599c",
+        "length": 63,
+        "contextFile": "docs/knowledge/research/juan2-palace/I02-full-section.txt"
+      },
+      "predicate": {
+        "kind": "CONDITION_TREE",
+        "conditionTreeSha256": "7d3498099f34478b9faeaad33abcfe3ed10f0f29a1a797141e579807d31d3d72",
+        "operators": [
+          "and",
+          "or",
+          "star_present"
+        ],
+        "conditionIds": [
+          "palace_tai_bach",
+          "tu_vi_in_host",
+          "any_kinh_da_hoa_linh_in_host",
+          "direct_host_only"
+        ],
+        "formulaCatalogId": null,
+        "contractHostClass": "SINGLE_STAR_HOST_WITH_REQUIRED_MODIFIER"
+      },
+      "modifiers": [
+        {
+          "kind": "MODIFIER",
+          "text": "co-host branch clauses (Phủ favourable 2/22, Thất Sát needs auspicious rider 4/22, Phá 2, Tướng 3); Tử+Tham 6/22 has no own branch in the entry",
+          "spanRef": "docs/knowledge/research/juan2-palace/tai-tuvi-span.txt:1-2",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/1/unevaluatedModifiers/0"
+        },
+        {
+          "kind": "EXCLUSION",
+          "text": "Không/Kiếp members of the same alternative list (khong_kiep_aliases_not_implemented)",
+          "spanRef": "docs/knowledge/research/juan2-palace/tai-tuvi-span.txt:1-2",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/1/unevaluatedExclusions/0"
+        }
+      ],
+      "semanticClassification": {
+        "classification": "REQUIRES_OWNER_DECISION",
+        "secondaryFlags": [
+          "UNDERMATCH (conditional, not confirmed): 6 cohort charts; holds only if (a) the not-prosperous clause governs co-host branches and (b) 空劫 = Địa Không/Địa Kiếp"
+        ],
+        "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/1"
+      },
+      "scenarioFile": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json",
+      "adjudication": {
+        "file": "docs/engineering/quality/adjudication/claims_01_02_07.json",
+        "readings": [
+          {
+            "id": "I2-A",
+            "label": "four adverse, every co-host (current runtime)",
+            "firesBefore": 22,
+            "firesAfter": 22,
+            "recommended": false
+          },
+          {
+            "id": "I2-B",
+            "label": "six adverse (空劫 = Dia Khong + Dia Kiep), every co-host",
+            "firesBefore": 22,
+            "firesAfter": 28,
+            "recommended": true
+          },
+          {
+            "id": "I2-C",
+            "label": "six with 空 = Thien Khong (Thien Khong + Dia Kiep), every co-host",
+            "firesBefore": 22,
+            "firesAfter": 34,
+            "recommended": false
+          },
+          {
+            "id": "I2-C2",
+            "label": "空 = Dia Khong or Thien Khong (seven stars), every co-host",
+            "firesBefore": 22,
+            "firesAfter": 34,
+            "recommended": false
+          },
+          {
+            "id": "I2-D4",
+            "label": "four; 不旺 governs only charts without a co-host that has its own branch (Pha/Tuong/Phu/Sat)",
+            "firesBefore": 22,
+            "firesAfter": 11,
+            "recommended": false
+          },
+          {
+            "id": "I2-D6",
+            "label": "six; same co-host restriction as I2-D4",
+            "firesBefore": 22,
+            "firesAfter": 11,
+            "recommended": false
+          },
+          {
+            "id": "I2-E4",
+            "label": "four; 不旺 governs solo Tu Vi only (no co-host major)",
+            "firesBefore": 22,
+            "firesAfter": 5,
+            "recommended": false
+          },
+          {
+            "id": "I2-E6",
+            "label": "six; solo Tu Vi only",
+            "firesBefore": 22,
+            "firesAfter": 5,
+            "recommended": false
+          },
+          {
+            "id": "I2-Z6",
+            "label": "zone broadening (low plausibility): six anywhere in tam phuong tu chinh, every co-host",
+            "firesBefore": 22,
+            "firesAfter": 72,
+            "recommended": false
+          }
+        ]
+      },
+      "witnesses": {
+        "I2-A": {
+          "positive": [
+            "1984-06-15 h0 g-1",
+            "1985-08-15 h18 g1",
+            "1986-04-15 h12 g-1"
+          ],
+          "negative": [
+            "1984-03-15 h0 g-1",
+            "1984-05-15 h18 g-1",
+            "1984-07-15 h12 g-1"
+          ]
+        },
+        "I2-B": {
+          "positive": [
+            "1984-03-15 h0 g-1",
+            "1987-09-15 h18 g-1",
+            "1987-10-15 h18 g-1"
+          ],
+          "negative": [
+            "1984-05-15 h18 g-1",
+            "1984-07-15 h12 g-1",
+            "1985-01-15 h18 g-1"
+          ]
+        },
+        "I2-C": {
+          "positive": [
+            "1984-03-15 h0 g-1",
+            "1987-09-15 h18 g-1",
+            "1987-10-15 h18 g-1"
+          ],
+          "negative": [
+            "1984-05-15 h18 g-1",
+            "1984-07-15 h12 g-1",
+            "1985-01-15 h18 g-1"
+          ]
+        },
+        "I2-C2": {
+          "positive": [
+            "1984-03-15 h0 g-1",
+            "1987-09-15 h18 g-1",
+            "1987-10-15 h18 g-1"
+          ],
+          "negative": [
+            "1984-05-15 h18 g-1",
+            "1984-07-15 h12 g-1",
+            "1985-01-15 h18 g-1"
+          ]
+        },
+        "I2-D4": {
+          "positive": [
+            "1985-08-15 h18 g1",
+            "1986-04-15 h12 g-1",
+            "1987-07-15 h18 g-1"
+          ],
+          "negative": [
+            "1984-06-15 h0 g-1",
+            "1987-06-15 h18 g-1",
+            "1988-08-15 h6 g-1"
+          ]
+        },
+        "I2-D6": {
+          "positive": [
+            "1985-08-15 h18 g1",
+            "1986-04-15 h12 g-1",
+            "1987-07-15 h18 g-1"
+          ],
+          "negative": [
+            "1984-06-15 h0 g-1",
+            "1987-06-15 h18 g-1",
+            "1988-08-15 h6 g-1"
+          ]
+        },
+        "I2-E4": {
+          "positive": [
+            "1985-08-15 h18 g1",
+            "1986-04-15 h12 g-1",
+            "1987-07-15 h18 g-1"
+          ],
+          "negative": [
+            "1984-06-15 h0 g-1",
+            "1987-06-15 h18 g-1",
+            "1988-02-15 h12 g-1"
+          ]
+        },
+        "I2-E6": {
+          "positive": [
+            "1985-08-15 h18 g1",
+            "1986-04-15 h12 g-1",
+            "1987-07-15 h18 g-1"
+          ],
+          "negative": [
+            "1984-06-15 h0 g-1",
+            "1987-06-15 h18 g-1",
+            "1988-02-15 h12 g-1"
+          ]
+        },
+        "I2-Z6": {
+          "positive": [
+            "1984-03-15 h0 g-1",
+            "1984-05-15 h18 g-1",
+            "1984-07-15 h12 g-1"
+          ],
+          "negative": [
+            "1986-08-15 h18 g-1",
+            "1988-01-15 h12 g-1",
+            "1990-11-15 h0 g-1"
+          ]
+        }
+      },
+      "implementationStatus": [
+        {
+          "reading": "I2-A",
+          "status": "RUNTIME_CURRENT"
+        },
+        {
+          "reading": "I2-B",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "I2-C",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "I2-C2",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "I2-D4",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "I2-D6",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "I2-E4",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "I2-E6",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "I2-Z6",
+          "status": "DIAGNOSTIC_ONLY"
+        }
+      ],
+      "ownerDecisions": [
+        {
+          "id": "D-04",
+          "role": "PRIMARY",
+          "status": "OPEN",
+          "registerLine": 18
+        },
+        {
+          "id": "D-05",
+          "role": "PRIMARY",
+          "status": "OPEN",
+          "registerLine": 19
+        },
+        {
+          "id": "X-04",
+          "role": "RELATED",
+          "status": "OPEN",
+          "registerLine": 50
+        }
+      ],
+      "packet": "docs/engineering/quality/decision-packets/PACKET_02.md",
+      "sourceReview": {
+        "file": "docs/engineering/quality/source-review-packages/CLAIM_02_tai-bach-tu-vi.md",
+        "c1": "EVIDENCE_AVAILABLE",
+        "c2": "EVIDENCE_AVAILABLE",
+        "c3": "EVIDENCE_PARTIAL",
+        "c4": "EVIDENCE_AVAILABLE",
+        "c5": "EVIDENCE_PARTIAL",
+        "c6": "HUMAN_DECISION_REQUIRED",
+        "c7": "HUMAN_DECISION_REQUIRED",
+        "c8": "EVIDENCE_PARTIAL",
+        "c9": "EVIDENCE_MISSING",
+        "c10": "HUMAN_DECISION_REQUIRED"
+      },
+      "brokenLinks": 0
+    },
+    {
+      "claimId": "interp-quanshu-phuc-duc-dong-luong-host",
+      "n": 3,
+      "links": [
+        {
+          "kind": "claim-record",
+          "to": "docs/knowledge/interpretation-claims.json#interp-quanshu-phuc-duc-dong-luong-host",
+          "status": "OK"
+        },
+        {
+          "kind": "decision-record",
+          "to": "docs/knowledge/interpretation-decisions/juan2-phuc-dong-luong.json",
+          "status": "OK"
+        },
+        {
+          "kind": "identity",
+          "to": "docs/knowledge/interpretation-decisions/juan2-phuc-dong-luong.json vs docs/knowledge/interpretation-claims.json",
+          "status": "OK"
+        },
+        {
+          "kind": "semantic-audit",
+          "to": "docs/engineering/quality/claim-semantics/claims_01_07.json#interp-quanshu-phuc-duc-dong-luong-host",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-claim-line",
+          "to": "docs/knowledge/interpretation-claims.json:105-149",
+          "status": "OK"
+        },
+        {
+          "kind": "span-file",
+          "to": "docs/knowledge/research/juan2-palace/phuc-dong-span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-span-file",
+          "to": "docs/knowledge/research/juan2-palace/phuc-dong-span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "decision.sourceDigest",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "audit.spanSha256",
+          "status": "OK"
+        },
+        {
+          "kind": "context-file",
+          "to": "docs/knowledge/research/juan2-palace/I04-full-section.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "context-digest",
+          "to": "docs/knowledge/research/juan2-palace/I04-full-section.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-tree-digest",
+          "to": "docs/knowledge/interpretation-decisions/juan2-phuc-dong-luong.json",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-ids",
+          "to": "docs/knowledge/interpretation-decisions/juan2-phuc-dong-luong.json",
+          "status": "OK"
+        },
+        {
+          "kind": "contract-row",
+          "to": "docs/engineering/CLAIM_SEMANTICS_CONTRACT.md:153",
+          "status": "OK"
+        },
+        {
+          "kind": "review-file",
+          "to": "docs/knowledge/reviews/juan2-palace/review-a.json",
+          "status": "OK"
+        },
+        {
+          "kind": "review-file",
+          "to": "docs/knowledge/reviews/juan2-palace/review-b.json",
+          "status": "OK"
+        },
+        {
+          "kind": "source-review-package",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_03_phuc-duc-dong-luong.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-claim-id",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_03_phuc-duc-dong-luong.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-criteria",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_03_phuc-duc-dong-luong.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-counts",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_03_phuc-duc-dong-luong.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-readme-counts",
+          "to": "docs/engineering/quality/source-review-packages/README.md",
+          "status": "OK"
+        }
+      ],
+      "palace": "phuc_duc",
+      "claimRecord": {
+        "file": "docs/knowledge/interpretation-claims.json",
+        "line": 106
+      },
+      "disputed": false,
+      "releasePermission": "withheld",
+      "source": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "locator": "juan2/福德宮/天同",
+        "spanFile": "docs/knowledge/research/juan2-palace/phuc-dong-span.txt",
+        "spanSha256": "d0ef3ada30bc2f7c5a9ec33e3d94ad295a05ba621db929c8812b11cffe711798",
+        "length": 31,
+        "contextFile": "docs/knowledge/research/juan2-palace/I04-full-section.txt"
+      },
+      "predicate": {
+        "kind": "CONDITION_TREE",
+        "conditionTreeSha256": "37aec8b410db5dcb291c5574446b87577d966104f2386fca9b8b6434590cd5e8",
+        "operators": [
+          "same_palace"
+        ],
+        "conditionIds": [
+          "palace_phuc_duc",
+          "thien_dong_in_host",
+          "thien_luong_in_host",
+          "direct_host_only"
+        ],
+        "formulaCatalogId": null,
+        "contractHostClass": "MULTI_STAR_HOST"
+      },
+      "modifiers": [
+        {
+          "kind": "MODIFIER",
+          "text": "opening clause longevity (wording disclaims it)",
+          "spanRef": "docs/knowledge/research/juan2-palace/phuc-dong-span.txt:1",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/2/unevaluatedModifiers/0"
+        }
+      ],
+      "semanticClassification": {
+        "classification": "SEMANTICALLY_ALIGNED",
+        "secondaryFlags": [],
+        "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/2"
+      },
+      "scenarioFile": null,
+      "adjudication": null,
+      "witnesses": null,
+      "implementationStatus": [
+        {
+          "reading": "CURRENT",
+          "status": "RUNTIME_CURRENT"
+        }
+      ],
+      "ownerDecisions": [],
+      "packet": null,
+      "sourceReview": {
+        "file": "docs/engineering/quality/source-review-packages/CLAIM_03_phuc-duc-dong-luong.md",
+        "c1": "EVIDENCE_AVAILABLE",
+        "c2": "EVIDENCE_AVAILABLE",
+        "c3": "EVIDENCE_AVAILABLE",
+        "c4": "EVIDENCE_AVAILABLE",
+        "c5": "EVIDENCE_AVAILABLE",
+        "c6": "EVIDENCE_PARTIAL",
+        "c7": "HUMAN_DECISION_REQUIRED",
+        "c8": "EVIDENCE_PARTIAL",
+        "c9": "EVIDENCE_MISSING",
+        "c10": "HUMAN_DECISION_REQUIRED"
+      },
+      "brokenLinks": 0
+    },
+    {
+      "claimId": "interp-quanshu-quan-loc-co-cu-dau-host",
+      "n": 4,
+      "links": [
+        {
+          "kind": "claim-record",
+          "to": "docs/knowledge/interpretation-claims.json#interp-quanshu-quan-loc-co-cu-dau-host",
+          "status": "OK"
+        },
+        {
+          "kind": "decision-record",
+          "to": "docs/knowledge/interpretation-decisions/juan2-quan-co-cu-dau.json",
+          "status": "OK"
+        },
+        {
+          "kind": "identity",
+          "to": "docs/knowledge/interpretation-decisions/juan2-quan-co-cu-dau.json vs docs/knowledge/interpretation-claims.json",
+          "status": "OK"
+        },
+        {
+          "kind": "semantic-audit",
+          "to": "docs/engineering/quality/claim-semantics/claims_01_07.json#interp-quanshu-quan-loc-co-cu-dau-host",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-claim-line",
+          "to": "docs/knowledge/interpretation-claims.json:150-211",
+          "status": "OK"
+        },
+        {
+          "kind": "span-file",
+          "to": "docs/knowledge/research/juan2-palace/quan-co-cu-dau-source-span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-span-file",
+          "to": "docs/knowledge/research/juan2-palace/quan-co-cu-dau-source-span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "decision.sourceDigest",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "audit.spanSha256",
+          "status": "OK"
+        },
+        {
+          "kind": "context-file",
+          "to": "docs/knowledge/research/juan2-palace/quan-co-cu-dau-review-context.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "context-digest",
+          "to": "docs/knowledge/research/juan2-palace/quan-co-cu-dau-review-context.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-tree-digest",
+          "to": "docs/knowledge/interpretation-decisions/juan2-quan-co-cu-dau.json",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-ids",
+          "to": "docs/knowledge/interpretation-decisions/juan2-quan-co-cu-dau.json",
+          "status": "OK"
+        },
+        {
+          "kind": "contract-row",
+          "to": "docs/engineering/CLAIM_SEMANTICS_CONTRACT.md:154",
+          "status": "OK"
+        },
+        {
+          "kind": "review-file",
+          "to": "docs/knowledge/reviews/juan2-palace/review-quan-a.json",
+          "status": "OK"
+        },
+        {
+          "kind": "review-file",
+          "to": "docs/knowledge/reviews/juan2-palace/review-quan-b.json",
+          "status": "OK"
+        },
+        {
+          "kind": "source-review-package",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_04_quan-loc-co-cu-dau.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-claim-id",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_04_quan-loc-co-cu-dau.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-criteria",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_04_quan-loc-co-cu-dau.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-counts",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_04_quan-loc-co-cu-dau.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-readme-counts",
+          "to": "docs/engineering/quality/source-review-packages/README.md",
+          "status": "OK"
+        }
+      ],
+      "palace": "quan_loc",
+      "claimRecord": {
+        "file": "docs/knowledge/interpretation-claims.json",
+        "line": 151
+      },
+      "disputed": false,
+      "releasePermission": "withheld",
+      "source": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "locator": "juan2/官祿宮/巨門",
+        "spanFile": "docs/knowledge/research/juan2-palace/quan-co-cu-dau-source-span.txt",
+        "spanSha256": "fbc4fea90b59869622d5fc3a06dd1ecdbb69060d3d7226135cb0af4d23f60f77",
+        "length": 69,
+        "contextFile": "docs/knowledge/research/juan2-palace/quan-co-cu-dau-review-context.txt"
+      },
+      "predicate": {
+        "kind": "CONDITION_TREE",
+        "conditionTreeSha256": "360c7d7f9919725e2acce8bb17613b7bb9829fdcde52b8ca995fb5c6083d5f62",
+        "operators": [
+          "and",
+          "branch",
+          "same_palace"
+        ],
+        "conditionIds": [
+          "palace_quan_loc",
+          "thien_co_in_host",
+          "cu_mon_in_host",
+          "host_branch_dau",
+          "direct_host_only"
+        ],
+        "formulaCatalogId": null,
+        "contractHostClass": "MULTI_STAR_HOST_BRANCH"
+      },
+      "modifiers": [
+        {
+          "kind": "MODIFIER",
+          "text": "入廟 opening clause co-applies (Juan2 Cự block gives Mão/Dậu 入廟; engine Cự M 4/4)",
+          "spanRef": "docs/knowledge/research/juan2-palace/quan-co-cu-dau-source-span.txt:1-2",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/3/unevaluatedModifiers/0"
+        },
+        {
+          "kind": "EXCLUSION",
+          "text": "six-adverse tail (0/4 cohort hits have any in host)",
+          "spanRef": "docs/knowledge/research/juan2-palace/quan-co-cu-dau-source-span.txt:1-2",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/3/unevaluatedExclusions/0"
+        }
+      ],
+      "semanticClassification": {
+        "classification": "SEMANTICALLY_ALIGNED",
+        "secondaryFlags": [],
+        "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/3"
+      },
+      "scenarioFile": null,
+      "adjudication": null,
+      "witnesses": null,
+      "implementationStatus": [
+        {
+          "reading": "CURRENT",
+          "status": "RUNTIME_CURRENT"
+        }
+      ],
+      "ownerDecisions": [],
+      "packet": null,
+      "sourceReview": {
+        "file": "docs/engineering/quality/source-review-packages/CLAIM_04_quan-loc-co-cu-dau.md",
+        "c1": "EVIDENCE_AVAILABLE",
+        "c2": "EVIDENCE_AVAILABLE",
+        "c3": "EVIDENCE_AVAILABLE",
+        "c4": "EVIDENCE_AVAILABLE",
+        "c5": "EVIDENCE_PARTIAL",
+        "c6": "HUMAN_DECISION_REQUIRED",
+        "c7": "HUMAN_DECISION_REQUIRED",
+        "c8": "EVIDENCE_PARTIAL",
+        "c9": "EVIDENCE_MISSING",
+        "c10": "HUMAN_DECISION_REQUIRED"
+      },
+      "brokenLinks": 0
+    },
+    {
+      "claimId": "interp-quanshu-phuc-co-cu-host",
+      "n": 5,
+      "links": [
+        {
+          "kind": "claim-record",
+          "to": "docs/knowledge/interpretation-claims.json#interp-quanshu-phuc-co-cu-host",
+          "status": "OK"
+        },
+        {
+          "kind": "decision-record",
+          "to": "docs/knowledge/interpretation-decisions/juan2-phuc-co-cu.json",
+          "status": "OK"
+        },
+        {
+          "kind": "identity",
+          "to": "docs/knowledge/interpretation-decisions/juan2-phuc-co-cu.json vs docs/knowledge/interpretation-claims.json",
+          "status": "OK"
+        },
+        {
+          "kind": "semantic-audit",
+          "to": "docs/engineering/quality/claim-semantics/claims_01_07.json#interp-quanshu-phuc-co-cu-host",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-claim-line",
+          "to": "docs/knowledge/interpretation-claims.json:212-260",
+          "status": "OK"
+        },
+        {
+          "kind": "span-file",
+          "to": "docs/knowledge/research/juan2-palace/phuc-co-cu-complete-spans.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-span-file",
+          "to": "docs/knowledge/research/juan2-palace/phuc-co-cu-complete-spans.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "decision.sourceDigest",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "audit.spanSha256",
+          "status": "OK"
+        },
+        {
+          "kind": "context-file",
+          "to": "docs/knowledge/research/juan2-palace/phuc-full-section.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "context-digest",
+          "to": "docs/knowledge/research/juan2-palace/phuc-full-section.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-tree-digest",
+          "to": "docs/knowledge/interpretation-decisions/juan2-phuc-co-cu.json",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-ids",
+          "to": "docs/knowledge/interpretation-decisions/juan2-phuc-co-cu.json",
+          "status": "OK"
+        },
+        {
+          "kind": "contract-row",
+          "to": "docs/engineering/CLAIM_SEMANTICS_CONTRACT.md:155",
+          "status": "OK"
+        },
+        {
+          "kind": "review-file",
+          "to": "docs/knowledge/reviews/juan2-palace/review-phuc-co-cu-a.json",
+          "status": "OK"
+        },
+        {
+          "kind": "review-file",
+          "to": "docs/knowledge/reviews/juan2-palace/review-phuc-co-cu-b.json",
+          "status": "OK"
+        },
+        {
+          "kind": "source-review-package",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_05_phuc-duc-co-cu.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-claim-id",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_05_phuc-duc-co-cu.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-criteria",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_05_phuc-duc-co-cu.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-counts",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_05_phuc-duc-co-cu.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-readme-counts",
+          "to": "docs/engineering/quality/source-review-packages/README.md",
+          "status": "OK"
+        }
+      ],
+      "palace": "phuc_duc",
+      "claimRecord": {
+        "file": "docs/knowledge/interpretation-claims.json",
+        "line": 213
+      },
+      "disputed": false,
+      "releasePermission": "withheld",
+      "source": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "locator": "juan2/福德宮/天機+巨門",
+        "spanFile": "docs/knowledge/research/juan2-palace/phuc-co-cu-complete-spans.txt",
+        "spanSha256": "ecab3739a743b233911914a43ef297847c2328b60254bddbed4e69c559f7b186",
+        "length": 84,
+        "contextFile": "docs/knowledge/research/juan2-palace/phuc-full-section.txt"
+      },
+      "predicate": {
+        "kind": "CONDITION_TREE",
+        "conditionTreeSha256": "2b53a285d252dc8a7183322d9bd76fe1891fb8ec980ecc50b13118428c5e61b8",
+        "operators": [
+          "same_palace"
+        ],
+        "conditionIds": [
+          "palace_phuc_duc",
+          "thien_co_in_host",
+          "cu_mon_in_host",
+          "direct_host_only"
+        ],
+        "formulaCatalogId": null,
+        "contractHostClass": "MULTI_STAR_HOST"
+      },
+      "modifiers": [
+        {
+          "kind": "MODIFIER",
+          "text": "six-adverse tails of both entries (intensifiers, same valence)",
+          "spanRef": "docs/knowledge/research/juan2-palace/phuc-co-cu-complete-spans.txt:1-2",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/4/unevaluatedModifiers/0"
+        }
+      ],
+      "semanticClassification": {
+        "classification": "SEMANTICALLY_ALIGNED",
+        "secondaryFlags": [],
+        "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/4"
+      },
+      "scenarioFile": null,
+      "adjudication": null,
+      "witnesses": null,
+      "implementationStatus": [
+        {
+          "reading": "CURRENT",
+          "status": "RUNTIME_CURRENT"
+        }
+      ],
+      "ownerDecisions": [],
+      "packet": null,
+      "sourceReview": {
+        "file": "docs/engineering/quality/source-review-packages/CLAIM_05_phuc-duc-co-cu.md",
+        "c1": "EVIDENCE_AVAILABLE",
+        "c2": "EVIDENCE_AVAILABLE",
+        "c3": "EVIDENCE_AVAILABLE",
+        "c4": "EVIDENCE_AVAILABLE",
+        "c5": "EVIDENCE_PARTIAL",
+        "c6": "HUMAN_DECISION_REQUIRED",
+        "c7": "HUMAN_DECISION_REQUIRED",
+        "c8": "EVIDENCE_PARTIAL",
+        "c9": "EVIDENCE_MISSING",
+        "c10": "HUMAN_DECISION_REQUIRED"
+      },
+      "brokenLinks": 0
+    },
+    {
+      "claimId": "interp-quanshu-tai-tuvi-pha-quan-host",
+      "n": 6,
+      "links": [
+        {
+          "kind": "claim-record",
+          "to": "docs/knowledge/interpretation-claims.json#interp-quanshu-tai-tuvi-pha-quan-host",
+          "status": "OK"
+        },
+        {
+          "kind": "decision-record",
+          "to": "docs/knowledge/interpretation-decisions/juan2-tai-tuvi-pha.json",
+          "status": "OK"
+        },
+        {
+          "kind": "identity",
+          "to": "docs/knowledge/interpretation-decisions/juan2-tai-tuvi-pha.json vs docs/knowledge/interpretation-claims.json",
+          "status": "OK"
+        },
+        {
+          "kind": "semantic-audit",
+          "to": "docs/engineering/quality/claim-semantics/claims_01_07.json#interp-quanshu-tai-tuvi-pha-quan-host",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-claim-line",
+          "to": "docs/knowledge/interpretation-claims.json:261-310",
+          "status": "OK"
+        },
+        {
+          "kind": "span-file",
+          "to": "docs/knowledge/research/juan2-palace/tai-tuvi-pha-complete-spans.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-span-file",
+          "to": "docs/knowledge/research/juan2-palace/tai-tuvi-pha-complete-spans.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "decision.sourceDigest",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "audit.spanSha256",
+          "status": "OK"
+        },
+        {
+          "kind": "context-file",
+          "to": "docs/knowledge/research/juan2-palace/tai-full-section.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "context-digest",
+          "to": "docs/knowledge/research/juan2-palace/tai-full-section.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-tree-digest",
+          "to": "docs/knowledge/interpretation-decisions/juan2-tai-tuvi-pha.json",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-ids",
+          "to": "docs/knowledge/interpretation-decisions/juan2-tai-tuvi-pha.json",
+          "status": "OK"
+        },
+        {
+          "kind": "contract-row",
+          "to": "docs/engineering/CLAIM_SEMANTICS_CONTRACT.md:156",
+          "status": "OK"
+        },
+        {
+          "kind": "review-file",
+          "to": "docs/knowledge/reviews/juan2-palace/review-tai-tuvi-pha-a.json",
+          "status": "OK"
+        },
+        {
+          "kind": "review-file",
+          "to": "docs/knowledge/reviews/juan2-palace/review-tai-tuvi-pha-b.json",
+          "status": "OK"
+        },
+        {
+          "kind": "source-review-package",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_06_tai-bach-tu-vi-pha-quan.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-claim-id",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_06_tai-bach-tu-vi-pha-quan.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-criteria",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_06_tai-bach-tu-vi-pha-quan.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-counts",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_06_tai-bach-tu-vi-pha-quan.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-readme-counts",
+          "to": "docs/engineering/quality/source-review-packages/README.md",
+          "status": "OK"
+        }
+      ],
+      "palace": "tai_bach",
+      "claimRecord": {
+        "file": "docs/knowledge/interpretation-claims.json",
+        "line": 262
+      },
+      "disputed": false,
+      "releasePermission": "withheld",
+      "source": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "locator": "juan2/財帛宮/紫微+破軍",
+        "spanFile": "docs/knowledge/research/juan2-palace/tai-tuvi-pha-complete-spans.txt",
+        "spanSha256": "97c498dbad297a90345a1817af3c8ec19d8793ec67fb1802f88972123efc5df5",
+        "length": 136,
+        "contextFile": "docs/knowledge/research/juan2-palace/tai-full-section.txt"
+      },
+      "predicate": {
+        "kind": "CONDITION_TREE",
+        "conditionTreeSha256": "c1c9dd401e41bca4fb5dcceeacc06c38b0531b5e191765f700302790d0dab7b3",
+        "operators": [
+          "same_palace"
+        ],
+        "conditionIds": [
+          "palace_tai_bach",
+          "tu_vi_in_host",
+          "pha_quan_in_host",
+          "direct_host_only"
+        ],
+        "formulaCatalogId": null,
+        "contractHostClass": "MULTI_STAR_HOST"
+      },
+      "modifiers": [
+        {
+          "kind": "MODIFIER",
+          "text": "Tử Vi entry's not-prosperous clause (2/10 have one of the four in host)",
+          "spanRef": "docs/knowledge/research/juan2-palace/tai-tuvi-pha-complete-spans.txt:1-4",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/5/unevaluatedModifiers/0"
+        },
+        {
+          "kind": "MODIFIER",
+          "text": "Phá entry 陷宮 clause (not applicable: packet branch-brightness-context gives Phá 旺 at Sửu/Mùi; engine Phá V 10/10)",
+          "spanRef": "docs/knowledge/research/juan2-palace/tai-tuvi-pha-complete-spans.txt:1-4",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/5/unevaluatedModifiers/1"
+        },
+        {
+          "kind": "EXCLUSION",
+          "text": "Phá entry 空劫 tail (0/10 in host)",
+          "spanRef": "docs/knowledge/research/juan2-palace/tai-tuvi-pha-complete-spans.txt:1-4",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/5/unevaluatedExclusions/0"
+        }
+      ],
+      "semanticClassification": {
+        "classification": "SEMANTICALLY_ALIGNED",
+        "secondaryFlags": [
+          "REQUIRES_OWNER_DECISION (inter-claim): precedence vs #2 on 2 cohort charts"
+        ],
+        "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/5"
+      },
+      "scenarioFile": null,
+      "adjudication": null,
+      "witnesses": null,
+      "implementationStatus": [
+        {
+          "reading": "CURRENT",
+          "status": "RUNTIME_CURRENT"
+        }
+      ],
+      "ownerDecisions": [],
+      "packet": null,
+      "sourceReview": {
+        "file": "docs/engineering/quality/source-review-packages/CLAIM_06_tai-bach-tu-vi-pha-quan.md",
+        "c1": "EVIDENCE_AVAILABLE",
+        "c2": "EVIDENCE_AVAILABLE",
+        "c3": "EVIDENCE_AVAILABLE",
+        "c4": "EVIDENCE_AVAILABLE",
+        "c5": "EVIDENCE_PARTIAL",
+        "c6": "HUMAN_DECISION_REQUIRED",
+        "c7": "HUMAN_DECISION_REQUIRED",
+        "c8": "EVIDENCE_PARTIAL",
+        "c9": "EVIDENCE_MISSING",
+        "c10": "HUMAN_DECISION_REQUIRED"
+      },
+      "brokenLinks": 0
+    },
+    {
+      "claimId": "interp-quanshu-quan-co-cu-mao-host",
+      "n": 7,
+      "links": [
+        {
+          "kind": "claim-record",
+          "to": "docs/knowledge/interpretation-claims.json#interp-quanshu-quan-co-cu-mao-host",
+          "status": "OK"
+        },
+        {
+          "kind": "decision-record",
+          "to": "docs/knowledge/interpretation-decisions/juan2-quan-co-cu-mao.json",
+          "status": "OK"
+        },
+        {
+          "kind": "identity",
+          "to": "docs/knowledge/interpretation-decisions/juan2-quan-co-cu-mao.json vs docs/knowledge/interpretation-claims.json",
+          "status": "OK"
+        },
+        {
+          "kind": "semantic-audit",
+          "to": "docs/engineering/quality/claim-semantics/claims_01_07.json#interp-quanshu-quan-co-cu-mao-host",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-claim-line",
+          "to": "docs/knowledge/interpretation-claims.json:311-372",
+          "status": "OK"
+        },
+        {
+          "kind": "adjudication-claim-line",
+          "to": "docs/knowledge/interpretation-claims.json:311-372 (conditionTree :331-350)",
+          "status": "OK"
+        },
+        {
+          "kind": "span-file",
+          "to": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-source-span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-span-file",
+          "to": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-source-span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "adjudication-span-file",
+          "to": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-source-span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "decision.sourceDigest",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "audit.spanSha256",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "adjudication.span",
+          "status": "OK"
+        },
+        {
+          "kind": "span-length",
+          "to": "adjudication.span",
+          "status": "OK"
+        },
+        {
+          "kind": "context-file",
+          "to": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-context.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "context-digest",
+          "to": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-context.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-tree-digest",
+          "to": "docs/knowledge/interpretation-decisions/juan2-quan-co-cu-mao.json",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-ids",
+          "to": "docs/knowledge/interpretation-decisions/juan2-quan-co-cu-mao.json",
+          "status": "OK"
+        },
+        {
+          "kind": "contract-row",
+          "to": "docs/engineering/CLAIM_SEMANTICS_CONTRACT.md:157",
+          "status": "OK"
+        },
+        {
+          "kind": "review-file",
+          "to": "docs/knowledge/reviews/juan2-palace/review-quan-mao-a.json",
+          "status": "OK"
+        },
+        {
+          "kind": "review-file",
+          "to": "docs/knowledge/reviews/juan2-palace/review-quan-mao-b.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-file",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "baseline-reading",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json",
+          "status": "OK"
+        },
+        {
+          "kind": "recommended-reading",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json#I7-A",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json#I7-B6",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json#I7-B4",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json#I7-Bz",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_01_02_07.json#I7-G",
+          "status": "OK"
+        },
+        {
+          "kind": "packet-file",
+          "to": "docs/engineering/quality/decision-packets/PACKET_07.md",
+          "status": "OK"
+        },
+        {
+          "kind": "packet-register-rows",
+          "to": "docs/engineering/quality/decision-packets/PACKET_07.md",
+          "status": "OK"
+        },
+        {
+          "kind": "register-claim-column",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#D-06",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#X-01",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#X-02",
+          "status": "OK"
+        },
+        {
+          "kind": "open-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md",
+          "status": "OK"
+        },
+        {
+          "kind": "source-review-package",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_07_quan-loc-co-cu-mao.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-claim-id",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_07_quan-loc-co-cu-mao.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-criteria",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_07_quan-loc-co-cu-mao.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-counts",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_07_quan-loc-co-cu-mao.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-readme-counts",
+          "to": "docs/engineering/quality/source-review-packages/README.md",
+          "status": "OK"
+        }
+      ],
+      "palace": "quan_loc",
+      "claimRecord": {
+        "file": "docs/knowledge/interpretation-claims.json",
+        "line": 312
+      },
+      "disputed": true,
+      "releasePermission": "withheld",
+      "source": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "locator": "juan2/官祿宮/巨門",
+        "spanFile": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-source-span.txt",
+        "spanSha256": "ae7aec7a8cb175d88b956f6562e7ccc138b45c65268c7bd0f7a7aba5a0966443",
+        "length": 68,
+        "contextFile": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-context.txt"
+      },
+      "predicate": {
+        "kind": "CONDITION_TREE",
+        "conditionTreeSha256": "712cb19572c1e5e54708fdc1055c14c6b1cda46e38bd34d7273e1f79aba05e51",
+        "operators": [
+          "and",
+          "branch",
+          "same_palace"
+        ],
+        "conditionIds": [
+          "palace_quan_loc",
+          "thien_co_in_host",
+          "cu_mon_in_host",
+          "host_branch_mao",
+          "direct_host_only"
+        ],
+        "formulaCatalogId": null,
+        "contractHostClass": "MULTI_STAR_HOST_BRANCH"
+      },
+      "modifiers": [
+        {
+          "kind": "MODIFIER",
+          "text": "入廟 opening clause co-applies 18/18",
+          "spanRef": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-source-span.txt:1-2",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/6/unevaluatedModifiers/0"
+        },
+        {
+          "kind": "EXCLUSION",
+          "text": "six-adverse tail of opposite valence - met in host on 4/18 hits",
+          "spanRef": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-source-span.txt:1-2",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/6/unevaluatedExclusions/0"
+        }
+      ],
+      "semanticClassification": {
+        "classification": "REQUIRES_OWNER_DECISION",
+        "secondaryFlags": [],
+        "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/6"
+      },
+      "scenarioFile": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json",
+      "adjudication": {
+        "file": "docs/engineering/quality/adjudication/claims_01_02_07.json",
+        "readings": [
+          {
+            "id": "I7-A",
+            "label": "adverse tail is a separate statement (or scoped to the 陷宮 clause); predicate unchanged (current runtime)",
+            "firesBefore": 18,
+            "firesAfter": 18,
+            "recommended": false
+          },
+          {
+            "id": "I7-B6",
+            "label": "tail is an exclusion on the whole Co co-host clause; six adverse in host",
+            "firesBefore": 18,
+            "firesAfter": 14,
+            "recommended": true
+          },
+          {
+            "id": "I7-B4",
+            "label": "tail exclusion with four only (空劫 aliases not adopted)",
+            "firesBefore": 18,
+            "firesAfter": 14,
+            "recommended": false
+          },
+          {
+            "id": "I7-Bz",
+            "label": "tail exclusion, six, zone tam phuong tu chinh (low plausibility)",
+            "firesBefore": 18,
+            "firesAfter": 1,
+            "recommended": false
+          },
+          {
+            "id": "I7-G",
+            "label": "import of the Menh-section Cu Mon note (Giap-born, Kinh in palace = broken); not a Quan qualifier by its own label",
+            "firesBefore": 18,
+            "firesAfter": 16,
+            "recommended": false
+          }
+        ]
+      },
+      "witnesses": {
+        "I7-A": {
+          "positive": [
+            "1984-11-15 h0 g-1",
+            "1985-06-15 h12 g-1",
+            "1987-08-15 h18 g-1"
+          ],
+          "negative": [
+            "1984-08-15 h6 g-1",
+            "1985-02-15 h18 g-1",
+            "1984-08-15 h6 g1"
+          ]
+        },
+        "I7-B6": {
+          "positive": [
+            "1985-06-15 h12 g-1",
+            "1987-08-15 h18 g-1",
+            "1988-11-15 h0 g-1"
+          ],
+          "negative": [
+            "1984-11-15 h0 g-1",
+            "1989-11-15 h0 g-1",
+            "1984-08-15 h6 g-1"
+          ]
+        },
+        "I7-B4": {
+          "positive": [
+            "1985-06-15 h12 g-1",
+            "1987-08-15 h18 g-1",
+            "1988-11-15 h0 g-1"
+          ],
+          "negative": [
+            "1984-11-15 h0 g-1",
+            "1989-11-15 h0 g-1",
+            "1984-08-15 h6 g-1"
+          ]
+        },
+        "I7-Bz": {
+          "positive": [
+            "1991-02-15 h6 g1"
+          ],
+          "negative": [
+            "1984-11-15 h0 g-1",
+            "1985-06-15 h12 g-1",
+            "1987-08-15 h18 g-1"
+          ]
+        },
+        "I7-G": {
+          "positive": [
+            "1985-06-15 h12 g-1",
+            "1987-08-15 h18 g-1",
+            "1988-11-15 h0 g-1"
+          ],
+          "negative": [
+            "1984-11-15 h0 g-1",
+            "1984-08-15 h6 g-1",
+            "1985-02-15 h18 g-1"
+          ]
+        }
+      },
+      "implementationStatus": [
+        {
+          "reading": "I7-A",
+          "status": "RUNTIME_CURRENT"
+        },
+        {
+          "reading": "I7-B6",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "I7-B4",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "I7-Bz",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "I7-G",
+          "status": "NOT_IMPLEMENTED"
+        }
+      ],
+      "ownerDecisions": [
+        {
+          "id": "D-06",
+          "role": "PRIMARY",
+          "status": "OPEN",
+          "registerLine": 20
+        },
+        {
+          "id": "X-01",
+          "role": "RELATED",
+          "status": "OPEN",
+          "registerLine": 47
+        },
+        {
+          "id": "X-02",
+          "role": "RELATED",
+          "status": "OPEN",
+          "registerLine": 48
+        }
+      ],
+      "packet": "docs/engineering/quality/decision-packets/PACKET_07.md",
+      "sourceReview": {
+        "file": "docs/engineering/quality/source-review-packages/CLAIM_07_quan-loc-co-cu-mao.md",
+        "c1": "EVIDENCE_AVAILABLE",
+        "c2": "EVIDENCE_AVAILABLE",
+        "c3": "EVIDENCE_AVAILABLE",
+        "c4": "EVIDENCE_AVAILABLE",
+        "c5": "EVIDENCE_PARTIAL",
+        "c6": "HUMAN_DECISION_REQUIRED",
+        "c7": "HUMAN_DECISION_REQUIRED",
+        "c8": "EVIDENCE_PARTIAL",
+        "c9": "EVIDENCE_MISSING",
+        "c10": "HUMAN_DECISION_REQUIRED"
+      },
+      "brokenLinks": 0
+    },
+    {
+      "claimId": "interp-quanshu-thien-di-thien-luong-host",
+      "n": 8,
+      "links": [
+        {
+          "kind": "claim-record",
+          "to": "docs/knowledge/interpretation-claims.json#interp-quanshu-thien-di-thien-luong-host",
+          "status": "OK"
+        },
+        {
+          "kind": "decision-record",
+          "to": "docs/knowledge/interpretation-decisions/juan2-foundational-thien-di-thien-luong.json",
+          "status": "OK"
+        },
+        {
+          "kind": "identity",
+          "to": "docs/knowledge/interpretation-decisions/juan2-foundational-thien-di-thien-luong.json vs docs/knowledge/interpretation-claims.json",
+          "status": "OK"
+        },
+        {
+          "kind": "semantic-audit",
+          "to": "docs/engineering/quality/claim-semantics/claims_08_14.json#interp-quanshu-thien-di-thien-luong-host",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-claim-line",
+          "to": "docs/knowledge/interpretation-claims.json:374",
+          "status": "OK"
+        },
+        {
+          "kind": "span-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-thien-luong-span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-span-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-thien-luong-span.txt:1",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "decision.sourceDigest",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "audit.sourceDigest(prefix)",
+          "status": "OK"
+        },
+        {
+          "kind": "context-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-thien-luong-context.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "context-digest",
+          "to": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-thien-luong-context.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-context-ref",
+          "to": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-thien-luong-context.txt:13",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-tree-digest",
+          "to": "docs/knowledge/interpretation-decisions/juan2-foundational-thien-di-thien-luong.json",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-ids",
+          "to": "docs/knowledge/interpretation-decisions/juan2-foundational-thien-di-thien-luong.json",
+          "status": "OK"
+        },
+        {
+          "kind": "contract-row",
+          "to": "docs/engineering/CLAIM_SEMANTICS_CONTRACT.md:158",
+          "status": "OK"
+        },
+        {
+          "kind": "binding-ref",
+          "to": "backend/src/knowledge/sourcePalaceBinding.js:91",
+          "status": "OK"
+        },
+        {
+          "kind": "source-review-package",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_08_thien-di-thien-luong.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-claim-id",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_08_thien-di-thien-luong.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-criteria",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_08_thien-di-thien-luong.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-counts",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_08_thien-di-thien-luong.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-readme-counts",
+          "to": "docs/engineering/quality/source-review-packages/README.md",
+          "status": "OK"
+        }
+      ],
+      "palace": "thien_di",
+      "claimRecord": {
+        "file": "docs/knowledge/interpretation-claims.json",
+        "line": 374
+      },
+      "disputed": false,
+      "releasePermission": "withheld",
+      "source": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "locator": "juan2/遷移宮/天梁",
+        "spanFile": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-thien-luong-span.txt",
+        "spanSha256": "dd94a7c808ecefcfe95c66fd8f6c3ec2e6b61a6bb23f604a56a4b9e64be8b217",
+        "length": 26,
+        "contextFile": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-thien-luong-context.txt"
+      },
+      "predicate": {
+        "kind": "CONDITION_TREE",
+        "conditionTreeSha256": "f09f1fe7b4476fa3b3991eb6a7129b9c1bfce1d459e74d180cb9617422605869",
+        "operators": [
+          "star_present"
+        ],
+        "conditionIds": [
+          "palace_thien_di",
+          "thien_luong_in_host",
+          "direct_host_only"
+        ],
+        "formulaCatalogId": null,
+        "contractHostClass": "SINGLE_STAR_HOST"
+      },
+      "modifiers": [
+        {
+          "kind": "MODIFIER",
+          "text": "Thiên Đồng co-host clause (20 hits)",
+          "spanRef": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-thien-luong-span.txt:1",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/0/unevaluatedModifiers/0"
+        },
+        {
+          "kind": "MODIFIER",
+          "text": "Thiên Cơ co-host clause (16 hits)",
+          "spanRef": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-thien-luong-span.txt:1",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/0/unevaluatedModifiers/1"
+        }
+      ],
+      "semanticClassification": {
+        "classification": "SEMANTICALLY_ALIGNED",
+        "secondaryFlags": [],
+        "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/0"
+      },
+      "scenarioFile": null,
+      "adjudication": null,
+      "witnesses": null,
+      "implementationStatus": [
+        {
+          "reading": "CURRENT",
+          "status": "RUNTIME_CURRENT"
+        }
+      ],
+      "ownerDecisions": [],
+      "packet": null,
+      "sourceReview": {
+        "file": "docs/engineering/quality/source-review-packages/CLAIM_08_thien-di-thien-luong.md",
+        "c1": "EVIDENCE_AVAILABLE",
+        "c2": "EVIDENCE_AVAILABLE",
+        "c3": "EVIDENCE_AVAILABLE",
+        "c4": "EVIDENCE_AVAILABLE",
+        "c5": "EVIDENCE_PARTIAL",
+        "c6": "HUMAN_DECISION_REQUIRED",
+        "c7": "HUMAN_DECISION_REQUIRED",
+        "c8": "EVIDENCE_PARTIAL",
+        "c9": "EVIDENCE_MISSING",
+        "c10": "HUMAN_DECISION_REQUIRED"
+      },
+      "brokenLinks": 0
+    },
+    {
+      "claimId": "interp-quanshu-no-boc-thien-luong-host",
+      "n": 9,
+      "links": [
+        {
+          "kind": "claim-record",
+          "to": "docs/knowledge/interpretation-claims.json#interp-quanshu-no-boc-thien-luong-host",
+          "status": "OK"
+        },
+        {
+          "kind": "decision-record",
+          "to": "docs/knowledge/interpretation-decisions/juan2-foundational-no-boc-thien-luong.json",
+          "status": "OK"
+        },
+        {
+          "kind": "identity",
+          "to": "docs/knowledge/interpretation-decisions/juan2-foundational-no-boc-thien-luong.json vs docs/knowledge/interpretation-claims.json",
+          "status": "OK"
+        },
+        {
+          "kind": "semantic-audit",
+          "to": "docs/engineering/quality/claim-semantics/claims_08_14.json#interp-quanshu-no-boc-thien-luong-host",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-claim-line",
+          "to": "docs/knowledge/interpretation-claims.json:420",
+          "status": "OK"
+        },
+        {
+          "kind": "adjudication-claim-line",
+          "to": "docs/knowledge/interpretation-claims.json:420",
+          "status": "OK"
+        },
+        {
+          "kind": "span-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-span-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-span.txt:1",
+          "status": "OK"
+        },
+        {
+          "kind": "adjudication-span-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "decision.sourceDigest",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "audit.sourceDigest(prefix)",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "adjudication.span",
+          "status": "OK"
+        },
+        {
+          "kind": "span-length",
+          "to": "adjudication.span",
+          "status": "OK"
+        },
+        {
+          "kind": "context-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-context.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "context-digest",
+          "to": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-context.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-context-ref",
+          "to": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-context.txt:13",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-tree-digest",
+          "to": "docs/knowledge/interpretation-decisions/juan2-foundational-no-boc-thien-luong.json",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-ids",
+          "to": "docs/knowledge/interpretation-decisions/juan2-foundational-no-boc-thien-luong.json",
+          "status": "OK"
+        },
+        {
+          "kind": "contract-row",
+          "to": "docs/engineering/CLAIM_SEMANTICS_CONTRACT.md:159",
+          "status": "OK"
+        },
+        {
+          "kind": "binding-ref",
+          "to": "backend/src/knowledge/sourcePalaceBinding.js:105",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-file",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "baseline-reading",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
+          "status": "OK"
+        },
+        {
+          "kind": "recommended-reading",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
+          "status": "OK"
+        },
+        {
+          "kind": "recommended-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#9A",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#9B",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#9C",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#9D",
+          "status": "OK"
+        },
+        {
+          "kind": "packet-file",
+          "to": "docs/engineering/quality/decision-packets/PACKET_09.md",
+          "status": "OK"
+        },
+        {
+          "kind": "packet-register-rows",
+          "to": "docs/engineering/quality/decision-packets/PACKET_09.md",
+          "status": "OK"
+        },
+        {
+          "kind": "register-claim-column",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#D-07",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#X-01",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#X-04",
+          "status": "OK"
+        },
+        {
+          "kind": "open-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md",
+          "status": "OK"
+        },
+        {
+          "kind": "source-review-package",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_09_no-boc-thien-luong.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-claim-id",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_09_no-boc-thien-luong.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-criteria",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_09_no-boc-thien-luong.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-counts",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_09_no-boc-thien-luong.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-readme-counts",
+          "to": "docs/engineering/quality/source-review-packages/README.md",
+          "status": "OK"
+        }
+      ],
+      "palace": "no_boc",
+      "claimRecord": {
+        "file": "docs/knowledge/interpretation-claims.json",
+        "line": 420
+      },
+      "disputed": true,
+      "releasePermission": "withheld",
+      "source": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "locator": "juan2/奴仆宮/天梁",
+        "spanFile": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-span.txt",
+        "spanSha256": "525f6d99ce9ea7241944b550fe9587f318eaad1e32c4d24bca43bc6380549989",
+        "length": 23,
+        "contextFile": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-context.txt"
+      },
+      "predicate": {
+        "kind": "CONDITION_TREE",
+        "conditionTreeSha256": "d4d3437aa6b1cddeebf08546b61fc59e8be95b854194d6cd60786b01690c4b50",
+        "operators": [
+          "star_present"
+        ],
+        "conditionIds": [
+          "palace_no_boc",
+          "thien_luong_in_host",
+          "direct_host_only"
+        ],
+        "formulaCatalogId": null,
+        "contractHostClass": "SINGLE_STAR_HOST"
+      },
+      "modifiers": [
+        {
+          "kind": "MODIFIER",
+          "text": "Thiên Đồng co-host clause (4 hits, same direction)",
+          "spanRef": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-span.txt:1",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/1/unevaluatedModifiers/0"
+        },
+        {
+          "kind": "EXCLUSION",
+          "text": "Thiên Cơ co-host clause, opposite direction to the opening's loyalty image (18 hits: Thìn 12, Tuất 6)",
+          "spanRef": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-span.txt:1",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/1/unevaluatedExclusions/0"
+        }
+      ],
+      "semanticClassification": {
+        "classification": "REQUIRES_OWNER_DECISION",
+        "secondaryFlags": [],
+        "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/1"
+      },
+      "scenarioFile": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json",
+      "adjudication": {
+        "file": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
+        "readings": [
+          {
+            "id": "9A",
+            "label": "Both apply: opening is a textual attribution on every Thiên Lương host chart (status quo)",
+            "firesBefore": 92,
+            "firesAfter": 92,
+            "recommended": false
+          },
+          {
+            "id": "9B",
+            "label": "Thiên Cơ co-host clause overrides the opening (ALTERNATIVE_CASE exclusion)",
+            "firesBefore": 92,
+            "firesAfter": 74,
+            "recommended": true
+          },
+          {
+            "id": "9C",
+            "label": "Both apply, plus a separate alternative-case note on Thiên Cơ co-host charts",
+            "firesBefore": 92,
+            "firesAfter": 92,
+            "recommended": false
+          },
+          {
+            "id": "9D",
+            "label": "Every co-host clause (Thiên Đồng and Thiên Cơ) replaces the opening",
+            "firesBefore": 92,
+            "firesAfter": 70,
+            "recommended": false
+          }
+        ]
+      },
+      "witnesses": {
+        "9A": {
+          "positive": [
+            "1985-01-15 h18 g1",
+            "1985-04-15 h18 g1",
+            "1985-08-15 h18 g1"
+          ],
+          "negative": [
+            "1984-01-15 h18 g1",
+            "1984-02-15 h0 g1"
+          ]
+        },
+        "9B": {
+          "positive": [
+            "1985-01-15 h18 g1",
+            "1985-04-15 h18 g1",
+            "1985-08-15 h18 g1"
+          ],
+          "negative": [
+            "1986-11-15 h0 g1",
+            "1987-12-15 h0 g1"
+          ]
+        },
+        "9C": {
+          "positive": [
+            "1986-11-15 h0 g1",
+            "1987-12-15 h0 g1",
+            "1985-01-15 h18 g1"
+          ],
+          "negative": [
+            "1984-01-15 h18 g1",
+            "1984-02-15 h0 g1"
+          ]
+        },
+        "9D": {
+          "positive": [
+            "1985-01-15 h18 g1",
+            "1985-04-15 h18 g1",
+            "1985-08-15 h18 g1"
+          ],
+          "negative": [
+            "1985-12-15 h18 g1",
+            "1991-09-15 h0 g1"
+          ]
+        }
+      },
+      "implementationStatus": [
+        {
+          "reading": "9A",
+          "status": "RUNTIME_CURRENT"
+        },
+        {
+          "reading": "9B",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "9C",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "9D",
+          "status": "DIAGNOSTIC_ONLY"
+        }
+      ],
+      "ownerDecisions": [
+        {
+          "id": "D-07",
+          "role": "PRIMARY",
+          "status": "OPEN",
+          "registerLine": 21
+        },
+        {
+          "id": "X-01",
+          "role": "RELATED",
+          "status": "OPEN",
+          "registerLine": 47
+        },
+        {
+          "id": "X-04",
+          "role": "RELATED",
+          "status": "OPEN",
+          "registerLine": 50
+        }
+      ],
+      "packet": "docs/engineering/quality/decision-packets/PACKET_09.md",
+      "sourceReview": {
+        "file": "docs/engineering/quality/source-review-packages/CLAIM_09_no-boc-thien-luong.md",
+        "c1": "EVIDENCE_AVAILABLE",
+        "c2": "EVIDENCE_AVAILABLE",
+        "c3": "EVIDENCE_AVAILABLE",
+        "c4": "EVIDENCE_AVAILABLE",
+        "c5": "EVIDENCE_PARTIAL",
+        "c6": "HUMAN_DECISION_REQUIRED",
+        "c7": "HUMAN_DECISION_REQUIRED",
+        "c8": "EVIDENCE_PARTIAL",
+        "c9": "EVIDENCE_MISSING",
+        "c10": "HUMAN_DECISION_REQUIRED"
+      },
+      "brokenLinks": 0
+    },
+    {
+      "claimId": "interp-quanshu-thien-di-cu-mon-host",
+      "n": 10,
+      "links": [
+        {
+          "kind": "claim-record",
+          "to": "docs/knowledge/interpretation-claims.json#interp-quanshu-thien-di-cu-mon-host",
+          "status": "OK"
+        },
+        {
+          "kind": "decision-record",
+          "to": "docs/knowledge/interpretation-decisions/juan2-foundational-thien-di-cu-mon.json",
+          "status": "OK"
+        },
+        {
+          "kind": "identity",
+          "to": "docs/knowledge/interpretation-decisions/juan2-foundational-thien-di-cu-mon.json vs docs/knowledge/interpretation-claims.json",
+          "status": "OK"
+        },
+        {
+          "kind": "semantic-audit",
+          "to": "docs/engineering/quality/claim-semantics/claims_08_14.json#interp-quanshu-thien-di-cu-mon-host",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-claim-line",
+          "to": "docs/knowledge/interpretation-claims.json:468",
+          "status": "OK"
+        },
+        {
+          "kind": "span-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-cu-mon-span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-span-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-cu-mon-span.txt:1",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "decision.sourceDigest",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "audit.sourceDigest(prefix)",
+          "status": "OK"
+        },
+        {
+          "kind": "context-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-cu-mon-context.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "context-digest",
+          "to": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-cu-mon-context.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-context-ref",
+          "to": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-cu-mon-context.txt:11",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-tree-digest",
+          "to": "docs/knowledge/interpretation-decisions/juan2-foundational-thien-di-cu-mon.json",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-ids",
+          "to": "docs/knowledge/interpretation-decisions/juan2-foundational-thien-di-cu-mon.json",
+          "status": "OK"
+        },
+        {
+          "kind": "contract-row",
+          "to": "docs/engineering/CLAIM_SEMANTICS_CONTRACT.md:160",
+          "status": "OK"
+        },
+        {
+          "kind": "binding-ref",
+          "to": "backend/src/knowledge/sourcePalaceBinding.js:119",
+          "status": "OK"
+        },
+        {
+          "kind": "source-review-package",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_10_thien-di-cu-mon.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-claim-id",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_10_thien-di-cu-mon.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-criteria",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_10_thien-di-cu-mon.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-counts",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_10_thien-di-cu-mon.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-readme-counts",
+          "to": "docs/engineering/quality/source-review-packages/README.md",
+          "status": "OK"
+        }
+      ],
+      "palace": "thien_di",
+      "claimRecord": {
+        "file": "docs/knowledge/interpretation-claims.json",
+        "line": 468
+      },
+      "disputed": false,
+      "releasePermission": "withheld",
+      "source": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "locator": "juan2/遷移宮/巨門",
+        "spanFile": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-cu-mon-span.txt",
+        "spanSha256": "07a3061d21a4bbc92d6d0f06d8915ea3a6a52b87f1a74d7f5a537ff04dd7bce7",
+        "length": 27,
+        "contextFile": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-cu-mon-context.txt"
+      },
+      "predicate": {
+        "kind": "CONDITION_TREE",
+        "conditionTreeSha256": "47a77add0f31e36965310131185d13fbf825a6823ba3138e38c0c957cc25f833",
+        "operators": [
+          "star_present"
+        ],
+        "conditionIds": [
+          "palace_thien_di",
+          "cu_mon_in_host",
+          "direct_host_only"
+        ],
+        "formulaCatalogId": null,
+        "contractHostClass": "SINGLE_STAR_HOST"
+      },
+      "modifiers": [
+        {
+          "kind": "MODIFIER",
+          "text": "Six-adverse intensifier, same direction as the opening (30 hits host palace; 36 if Thiên Không counted; 91 if the tam phương tứ chính is counted)",
+          "spanRef": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-cu-mon-span.txt:1",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/2/unevaluatedModifiers/0"
+        }
+      ],
+      "semanticClassification": {
+        "classification": "SEMANTICALLY_ALIGNED",
+        "secondaryFlags": [],
+        "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/2"
+      },
+      "scenarioFile": null,
+      "adjudication": null,
+      "witnesses": null,
+      "implementationStatus": [
+        {
+          "reading": "CURRENT",
+          "status": "RUNTIME_CURRENT"
+        }
+      ],
+      "ownerDecisions": [],
+      "packet": null,
+      "sourceReview": {
+        "file": "docs/engineering/quality/source-review-packages/CLAIM_10_thien-di-cu-mon.md",
+        "c1": "EVIDENCE_AVAILABLE",
+        "c2": "EVIDENCE_AVAILABLE",
+        "c3": "EVIDENCE_AVAILABLE",
+        "c4": "EVIDENCE_AVAILABLE",
+        "c5": "EVIDENCE_PARTIAL",
+        "c6": "HUMAN_DECISION_REQUIRED",
+        "c7": "HUMAN_DECISION_REQUIRED",
+        "c8": "EVIDENCE_PARTIAL",
+        "c9": "EVIDENCE_MISSING",
+        "c10": "HUMAN_DECISION_REQUIRED"
+      },
+      "brokenLinks": 0
+    },
+    {
+      "claimId": "interp-quanshu-dien-trach-thien-co-host",
+      "n": 11,
+      "links": [
+        {
+          "kind": "claim-record",
+          "to": "docs/knowledge/interpretation-claims.json#interp-quanshu-dien-trach-thien-co-host",
+          "status": "OK"
+        },
+        {
+          "kind": "decision-record",
+          "to": "docs/knowledge/interpretation-decisions/juan2-foundational-dien-trach-thien-co.json",
+          "status": "OK"
+        },
+        {
+          "kind": "identity",
+          "to": "docs/knowledge/interpretation-decisions/juan2-foundational-dien-trach-thien-co.json vs docs/knowledge/interpretation-claims.json",
+          "status": "OK"
+        },
+        {
+          "kind": "semantic-audit",
+          "to": "docs/engineering/quality/claim-semantics/claims_08_14.json#interp-quanshu-dien-trach-thien-co-host",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-claim-line",
+          "to": "docs/knowledge/interpretation-claims.json:516",
+          "status": "OK"
+        },
+        {
+          "kind": "span-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/dien-trach-thien-co-span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-span-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/dien-trach-thien-co-span.txt:1",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "decision.sourceDigest",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "audit.sourceDigest(prefix)",
+          "status": "OK"
+        },
+        {
+          "kind": "context-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/dien-trach-thien-co-context.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "context-digest",
+          "to": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/dien-trach-thien-co-context.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-context-ref",
+          "to": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/dien-trach-thien-co-context.txt:3",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-tree-digest",
+          "to": "docs/knowledge/interpretation-decisions/juan2-foundational-dien-trach-thien-co.json",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-ids",
+          "to": "docs/knowledge/interpretation-decisions/juan2-foundational-dien-trach-thien-co.json",
+          "status": "OK"
+        },
+        {
+          "kind": "contract-row",
+          "to": "docs/engineering/CLAIM_SEMANTICS_CONTRACT.md:161",
+          "status": "OK"
+        },
+        {
+          "kind": "binding-ref",
+          "to": "backend/src/knowledge/sourcePalaceBinding.js:133",
+          "status": "OK"
+        },
+        {
+          "kind": "source-review-package",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_11_dien-trach-thien-co.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-claim-id",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_11_dien-trach-thien-co.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-criteria",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_11_dien-trach-thien-co.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-counts",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_11_dien-trach-thien-co.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-readme-counts",
+          "to": "docs/engineering/quality/source-review-packages/README.md",
+          "status": "OK"
+        }
+      ],
+      "palace": "dien_trach",
+      "claimRecord": {
+        "file": "docs/knowledge/interpretation-claims.json",
+        "line": 516
+      },
+      "disputed": false,
+      "releasePermission": "withheld",
+      "source": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "locator": "juan2/田宅宮/天機",
+        "spanFile": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/dien-trach-thien-co-span.txt",
+        "spanSha256": "4aeb0c94263499259240be3230a90c6aa9227135c49131029c638d834fadecdd",
+        "length": 48,
+        "contextFile": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/dien-trach-thien-co-context.txt"
+      },
+      "predicate": {
+        "kind": "CONDITION_TREE",
+        "conditionTreeSha256": "b29b13f211f2928407a4ef7c6ac77a7b8b4cf64db177ca3bb1c2981fa7557b9e",
+        "operators": [
+          "star_present"
+        ],
+        "conditionIds": [
+          "palace_dien_trach",
+          "thien_co_in_host",
+          "direct_host_only"
+        ],
+        "formulaCatalogId": null,
+        "contractHostClass": "SINGLE_STAR_HOST"
+      },
+      "modifiers": [
+        {
+          "kind": "MODIFIER",
+          "text": "Cự Môn Mão clause (12 hits)",
+          "spanRef": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/dien-trach-thien-co-span.txt:1",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/3/unevaluatedModifiers/0"
+        },
+        {
+          "kind": "MODIFIER",
+          "text": "Cự Môn Dậu clause (10 hits)",
+          "spanRef": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/dien-trach-thien-co-span.txt:1",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/3/unevaluatedModifiers/1"
+        },
+        {
+          "kind": "MODIFIER",
+          "text": "Thiên Lương clause (16 hits)",
+          "spanRef": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/dien-trach-thien-co-span.txt:1",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/3/unevaluatedModifiers/2"
+        },
+        {
+          "kind": "MODIFIER",
+          "text": "Thái Âm clause (12 hits)",
+          "spanRef": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/dien-trach-thien-co-span.txt:1",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/3/unevaluatedModifiers/3"
+        }
+      ],
+      "semanticClassification": {
+        "classification": "SEMANTICALLY_ALIGNED",
+        "secondaryFlags": [],
+        "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/3"
+      },
+      "scenarioFile": null,
+      "adjudication": null,
+      "witnesses": null,
+      "implementationStatus": [
+        {
+          "reading": "CURRENT",
+          "status": "RUNTIME_CURRENT"
+        }
+      ],
+      "ownerDecisions": [],
+      "packet": null,
+      "sourceReview": {
+        "file": "docs/engineering/quality/source-review-packages/CLAIM_11_dien-trach-thien-co.md",
+        "c1": "EVIDENCE_AVAILABLE",
+        "c2": "EVIDENCE_AVAILABLE",
+        "c3": "EVIDENCE_AVAILABLE",
+        "c4": "EVIDENCE_AVAILABLE",
+        "c5": "EVIDENCE_PARTIAL",
+        "c6": "HUMAN_DECISION_REQUIRED",
+        "c7": "HUMAN_DECISION_REQUIRED",
+        "c8": "EVIDENCE_PARTIAL",
+        "c9": "EVIDENCE_MISSING",
+        "c10": "HUMAN_DECISION_REQUIRED"
+      },
+      "brokenLinks": 0
+    },
+    {
+      "claimId": "interp-quanshu-huynh-de-tu-vi-host",
+      "n": 12,
+      "links": [
+        {
+          "kind": "claim-record",
+          "to": "docs/knowledge/interpretation-claims.json#interp-quanshu-huynh-de-tu-vi-host",
+          "status": "OK"
+        },
+        {
+          "kind": "decision-record",
+          "to": "docs/knowledge/interpretation-decisions/juan2-family-huynh-de-tu-vi.json",
+          "status": "OK"
+        },
+        {
+          "kind": "identity",
+          "to": "docs/knowledge/interpretation-decisions/juan2-family-huynh-de-tu-vi.json vs docs/knowledge/interpretation-claims.json",
+          "status": "OK"
+        },
+        {
+          "kind": "semantic-audit",
+          "to": "docs/engineering/quality/claim-semantics/claims_08_14.json#interp-quanshu-huynh-de-tu-vi-host",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-claim-line",
+          "to": "docs/knowledge/interpretation-claims.json:564",
+          "status": "OK"
+        },
+        {
+          "kind": "adjudication-claim-line",
+          "to": "docs/knowledge/interpretation-claims.json:564",
+          "status": "OK"
+        },
+        {
+          "kind": "span-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-span-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-span.txt:1",
+          "status": "OK"
+        },
+        {
+          "kind": "adjudication-span-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "decision.sourceDigest",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "audit.sourceDigest(prefix)",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "adjudication.span",
+          "status": "OK"
+        },
+        {
+          "kind": "span-length",
+          "to": "adjudication.span",
+          "status": "OK"
+        },
+        {
+          "kind": "context-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-context.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "context-digest",
+          "to": "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-context.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-context-ref",
+          "to": "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-context.txt:2",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-tree-digest",
+          "to": "docs/knowledge/interpretation-decisions/juan2-family-huynh-de-tu-vi.json",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-ids",
+          "to": "docs/knowledge/interpretation-decisions/juan2-family-huynh-de-tu-vi.json",
+          "status": "OK"
+        },
+        {
+          "kind": "contract-row",
+          "to": "docs/engineering/CLAIM_SEMANTICS_CONTRACT.md:162",
+          "status": "OK"
+        },
+        {
+          "kind": "binding-ref",
+          "to": "backend/src/knowledge/sourcePalaceBinding.js:52",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-file",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "baseline-reading",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
+          "status": "OK"
+        },
+        {
+          "kind": "recommended-reading",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
+          "status": "OK"
+        },
+        {
+          "kind": "recommended-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#12A",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#12B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#12B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#12B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#12C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#12C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#12C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "packet-file",
+          "to": "docs/engineering/quality/decision-packets/PACKET_12.md",
+          "status": "OK"
+        },
+        {
+          "kind": "packet-register-rows",
+          "to": "docs/engineering/quality/decision-packets/PACKET_12.md",
+          "status": "OK"
+        },
+        {
+          "kind": "register-claim-column",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#D-08",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#X-01",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#X-02",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#X-03",
+          "status": "OK"
+        },
+        {
+          "kind": "open-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md",
+          "status": "OK"
+        },
+        {
+          "kind": "source-review-package",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_12_huynh-de-tu-vi.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-claim-id",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_12_huynh-de-tu-vi.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-criteria",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_12_huynh-de-tu-vi.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-counts",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_12_huynh-de-tu-vi.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-readme-counts",
+          "to": "docs/engineering/quality/source-review-packages/README.md",
+          "status": "OK"
+        }
+      ],
+      "palace": "huynh_de",
+      "claimRecord": {
+        "file": "docs/knowledge/interpretation-claims.json",
+        "line": 564
+      },
+      "disputed": true,
+      "releasePermission": "withheld",
+      "source": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "locator": "juan2/兄弟宮/紫微",
+        "spanFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-span.txt",
+        "spanSha256": "fe1d0cd0683232fa5ab9bf3cfd9e81608314f94f9195e673bce0622ee8183e5a",
+        "length": 50,
+        "contextFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-context.txt"
+      },
+      "predicate": {
+        "kind": "CONDITION_TREE",
+        "conditionTreeSha256": "47de012421ba8b852ebd5c8ac4864f7e00b047320cb5ee601ea0cf24b3f95bc2",
+        "operators": [
+          "star_present"
+        ],
+        "conditionIds": [
+          "palace_huynh_de",
+          "tu_vi_in_host",
+          "direct_host_only"
+        ],
+        "formulaCatalogId": null,
+        "contractHostClass": "SINGLE_STAR_HOST"
+      },
+      "modifiers": [
+        {
+          "kind": "MODIFIER",
+          "text": "Numeric co-host clauses: Thiên Phủ 16, Thiên Tướng 20, Phá Quân 20 hits",
+          "spanRef": "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-span.txt:1",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/4/unevaluatedModifiers/0"
+        },
+        {
+          "kind": "EXCLUSION",
+          "text": "Closing harm/disharmony clause, opposite direction to the reliance image: 43/88 hits (exact, host palace, six named stars)",
+          "spanRef": "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-span.txt:1",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/4/unevaluatedExclusions/0"
+        }
+      ],
+      "semanticClassification": {
+        "classification": "REQUIRES_OWNER_DECISION",
+        "secondaryFlags": [],
+        "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/4"
+      },
+      "scenarioFile": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json",
+      "adjudication": {
+        "file": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
+        "readings": [
+          {
+            "id": "12A",
+            "label": "Ignore the tail for eligibility (status quo; tail stays a retained, unevaluated limitation)",
+            "firesBefore": 88,
+            "firesAfter": 88,
+            "recommended": false
+          },
+          {
+            "id": "12B-host",
+            "label": "Tail as EXCLUSION, scope host palace, Không = Địa Không",
+            "firesBefore": 88,
+            "firesAfter": 45,
+            "recommended": true
+          },
+          {
+            "id": "12B-hostTK",
+            "label": "Tail as EXCLUSION, scope host palace, Không includes Thiên Không",
+            "firesBefore": 88,
+            "firesAfter": 38,
+            "recommended": false
+          },
+          {
+            "id": "12B-tptc",
+            "label": "Tail as EXCLUSION, scope tam phương tứ chính (加 reaches the three-and-four)",
+            "firesBefore": 88,
+            "firesAfter": 15,
+            "recommended": false
+          },
+          {
+            "id": "12C-host",
+            "label": "Tail as ALTERNATIVE_CASE note: opening unchanged, separate tail note (host scope)",
+            "firesBefore": 88,
+            "firesAfter": 88,
+            "recommended": false
+          },
+          {
+            "id": "12C-hostTK",
+            "label": "Tail as ALTERNATIVE_CASE note (host scope incl. Thiên Không)",
+            "firesBefore": 88,
+            "firesAfter": 88,
+            "recommended": false
+          },
+          {
+            "id": "12C-tptc",
+            "label": "Tail as ALTERNATIVE_CASE note (tam phương tứ chính scope)",
+            "firesBefore": 88,
+            "firesAfter": 88,
+            "recommended": false
+          }
+        ]
+      },
+      "witnesses": {
+        "12A": {
+          "positive": [
+            "1984-02-15 h12 g1",
+            "1984-05-15 h6 g1",
+            "1984-09-15 h6 g1"
+          ],
+          "negative": [
+            "1984-03-15 h12 g1",
+            "1984-07-15 h18 g1"
+          ]
+        },
+        "12B-host": {
+          "positive": [
+            "1984-02-15 h12 g1",
+            "1985-01-15 h12 g1",
+            "1985-11-15 h18 g1"
+          ],
+          "negative": [
+            "1984-05-15 h6 g1",
+            "1984-09-15 h6 g1"
+          ]
+        },
+        "12B-hostTK": {
+          "positive": [
+            "1984-02-15 h12 g1",
+            "1985-01-15 h12 g1",
+            "1985-11-15 h18 g1"
+          ],
+          "negative": [
+            "1987-02-15 h18 g1",
+            "1988-04-15 h18 g1"
+          ]
+        },
+        "12B-tptc": {
+          "positive": [
+            "1985-01-15 h12 g1",
+            "1986-03-15 h18 g1",
+            "1987-01-15 h6 g1"
+          ],
+          "negative": [
+            "1984-02-15 h12 g1",
+            "1985-11-15 h18 g1"
+          ]
+        },
+        "12C-host": {
+          "positive": [
+            "1984-05-15 h6 g1",
+            "1984-09-15 h6 g1",
+            "1984-02-15 h12 g1"
+          ],
+          "negative": [
+            "1984-03-15 h12 g1",
+            "1984-07-15 h18 g1"
+          ]
+        },
+        "12C-hostTK": {
+          "positive": [
+            "1984-05-15 h6 g1",
+            "1984-09-15 h6 g1",
+            "1984-02-15 h12 g1"
+          ],
+          "negative": [
+            "1984-03-15 h12 g1",
+            "1984-07-15 h18 g1"
+          ]
+        },
+        "12C-tptc": {
+          "positive": [
+            "1984-02-15 h12 g1",
+            "1984-05-15 h6 g1",
+            "1985-01-15 h12 g1"
+          ],
+          "negative": [
+            "1984-03-15 h12 g1",
+            "1984-07-15 h18 g1"
+          ]
+        }
+      },
+      "implementationStatus": [
+        {
+          "reading": "12A",
+          "status": "RUNTIME_CURRENT"
+        },
+        {
+          "reading": "12B-host",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "12B-hostTK",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "12B-tptc",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "12C-host",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "12C-hostTK",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "12C-tptc",
+          "status": "DIAGNOSTIC_ONLY"
+        }
+      ],
+      "ownerDecisions": [
+        {
+          "id": "D-08",
+          "role": "PRIMARY",
+          "status": "OPEN",
+          "registerLine": 22
+        },
+        {
+          "id": "X-01",
+          "role": "RELATED",
+          "status": "OPEN",
+          "registerLine": 47
+        },
+        {
+          "id": "X-02",
+          "role": "RELATED",
+          "status": "OPEN",
+          "registerLine": 48
+        },
+        {
+          "id": "X-03",
+          "role": "RELATED",
+          "status": "OPEN",
+          "registerLine": 49
+        }
+      ],
+      "packet": "docs/engineering/quality/decision-packets/PACKET_12.md",
+      "sourceReview": {
+        "file": "docs/engineering/quality/source-review-packages/CLAIM_12_huynh-de-tu-vi.md",
+        "c1": "EVIDENCE_AVAILABLE",
+        "c2": "EVIDENCE_AVAILABLE",
+        "c3": "EVIDENCE_AVAILABLE",
+        "c4": "EVIDENCE_AVAILABLE",
+        "c5": "EVIDENCE_PARTIAL",
+        "c6": "HUMAN_DECISION_REQUIRED",
+        "c7": "HUMAN_DECISION_REQUIRED",
+        "c8": "EVIDENCE_PARTIAL",
+        "c9": "EVIDENCE_MISSING",
+        "c10": "HUMAN_DECISION_REQUIRED"
+      },
+      "brokenLinks": 0
+    },
+    {
+      "claimId": "interp-quanshu-phu-the-thien-luong-host",
+      "n": 13,
+      "links": [
+        {
+          "kind": "claim-record",
+          "to": "docs/knowledge/interpretation-claims.json#interp-quanshu-phu-the-thien-luong-host",
+          "status": "OK"
+        },
+        {
+          "kind": "decision-record",
+          "to": "docs/knowledge/interpretation-decisions/juan2-family-phu-the-thien-luong.json",
+          "status": "OK"
+        },
+        {
+          "kind": "identity",
+          "to": "docs/knowledge/interpretation-decisions/juan2-family-phu-the-thien-luong.json vs docs/knowledge/interpretation-claims.json",
+          "status": "OK"
+        },
+        {
+          "kind": "semantic-audit",
+          "to": "docs/engineering/quality/claim-semantics/claims_08_14.json#interp-quanshu-phu-the-thien-luong-host",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-claim-line",
+          "to": "docs/knowledge/interpretation-claims.json:613",
+          "status": "OK"
+        },
+        {
+          "kind": "adjudication-claim-line",
+          "to": "docs/knowledge/interpretation-claims.json:613",
+          "status": "OK"
+        },
+        {
+          "kind": "span-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-span-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-span.txt:1",
+          "status": "OK"
+        },
+        {
+          "kind": "adjudication-span-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "decision.sourceDigest",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "audit.sourceDigest(prefix)",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "adjudication.span",
+          "status": "OK"
+        },
+        {
+          "kind": "span-length",
+          "to": "adjudication.span",
+          "status": "OK"
+        },
+        {
+          "kind": "context-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-context.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "context-digest",
+          "to": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-context.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-context-ref",
+          "to": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-context.txt:14",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-tree-digest",
+          "to": "docs/knowledge/interpretation-decisions/juan2-family-phu-the-thien-luong.json",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-ids",
+          "to": "docs/knowledge/interpretation-decisions/juan2-family-phu-the-thien-luong.json",
+          "status": "OK"
+        },
+        {
+          "kind": "contract-row",
+          "to": "docs/engineering/CLAIM_SEMANTICS_CONTRACT.md:163",
+          "status": "OK"
+        },
+        {
+          "kind": "binding-ref",
+          "to": "backend/src/knowledge/sourcePalaceBinding.js:65",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-file",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "baseline-reading",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
+          "status": "OK"
+        },
+        {
+          "kind": "recommended-reading",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
+          "status": "OK"
+        },
+        {
+          "kind": "recommended-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#13A",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#13B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#13B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#13B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#13C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#13C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#13C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#13G-male",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#13G-neutral",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#13G-keep",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#13G-male+B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "packet-file",
+          "to": "docs/engineering/quality/decision-packets/PACKET_13.md",
+          "status": "OK"
+        },
+        {
+          "kind": "packet-register-rows",
+          "to": "docs/engineering/quality/decision-packets/PACKET_13.md",
+          "status": "OK"
+        },
+        {
+          "kind": "register-claim-column",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#D-09",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#D-10",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#X-01",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#X-02",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#X-03",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#X-05",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#X-06",
+          "status": "OK"
+        },
+        {
+          "kind": "open-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md",
+          "status": "OK"
+        },
+        {
+          "kind": "source-review-package",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_13_phu-the-thien-luong.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-claim-id",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_13_phu-the-thien-luong.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-criteria",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_13_phu-the-thien-luong.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-counts",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_13_phu-the-thien-luong.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-readme-counts",
+          "to": "docs/engineering/quality/source-review-packages/README.md",
+          "status": "OK"
+        }
+      ],
+      "palace": "phu_the",
+      "claimRecord": {
+        "file": "docs/knowledge/interpretation-claims.json",
+        "line": 613
+      },
+      "disputed": true,
+      "releasePermission": "withheld",
+      "source": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "locator": "juan2/夫妻宮/天梁",
+        "spanFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-span.txt",
+        "spanSha256": "c241087fa39c77a40db731dec371f0e141a00c79c80652ce877fd560baa41aed",
+        "length": 32,
+        "contextFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-context.txt"
+      },
+      "predicate": {
+        "kind": "CONDITION_TREE",
+        "conditionTreeSha256": "804531a61b034b0787d853d1b94a38bff8de91d48fd7d47d27d9e8328b04f9ee",
+        "operators": [
+          "star_present"
+        ],
+        "conditionIds": [
+          "palace_phu_the",
+          "thien_luong_in_host",
+          "direct_host_only"
+        ],
+        "formulaCatalogId": null,
+        "contractHostClass": "SINGLE_STAR_HOST"
+      },
+      "modifiers": [
+        {
+          "kind": "MODIFIER",
+          "text": "Thiên Đồng clause (18 hits)",
+          "spanRef": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-span.txt:1",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/5/unevaluatedModifiers/0"
+        },
+        {
+          "kind": "MODIFIER",
+          "text": "Thiên Cơ clause (14 hits)",
+          "spanRef": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-span.txt:1",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/5/unevaluatedModifiers/1"
+        },
+        {
+          "kind": "EXCLUSION",
+          "text": "Closing discord clause: 40/96 hits (host palace; 46 with Thiên Không; 85 tam phương tứ chính)",
+          "spanRef": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-span.txt:1",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/5/unevaluatedExclusions/0"
+        }
+      ],
+      "semanticClassification": {
+        "classification": "REQUIRES_OWNER_DECISION",
+        "secondaryFlags": [],
+        "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/5"
+      },
+      "scenarioFile": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json",
+      "adjudication": {
+        "file": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
+        "readings": [
+          {
+            "id": "13A",
+            "label": "Ignore the tail for eligibility (status quo; tail stays a retained, unevaluated limitation)",
+            "firesBefore": 96,
+            "firesAfter": 96,
+            "recommended": false
+          },
+          {
+            "id": "13B-host",
+            "label": "Tail as EXCLUSION, scope host palace, Không = Địa Không",
+            "firesBefore": 96,
+            "firesAfter": 56,
+            "recommended": false
+          },
+          {
+            "id": "13B-hostTK",
+            "label": "Tail as EXCLUSION, scope host palace, Không includes Thiên Không",
+            "firesBefore": 96,
+            "firesAfter": 50,
+            "recommended": false
+          },
+          {
+            "id": "13B-tptc",
+            "label": "Tail as EXCLUSION, scope tam phương tứ chính (加 reaches the three-and-four)",
+            "firesBefore": 96,
+            "firesAfter": 11,
+            "recommended": false
+          },
+          {
+            "id": "13C-host",
+            "label": "Tail as ALTERNATIVE_CASE note: opening unchanged, separate tail note (host scope)",
+            "firesBefore": 96,
+            "firesAfter": 96,
+            "recommended": false
+          },
+          {
+            "id": "13C-hostTK",
+            "label": "Tail as ALTERNATIVE_CASE note (host scope incl. Thiên Không)",
+            "firesBefore": 96,
+            "firesAfter": 96,
+            "recommended": false
+          },
+          {
+            "id": "13C-tptc",
+            "label": "Tail as ALTERNATIVE_CASE note (tam phương tứ chính scope)",
+            "firesBefore": 96,
+            "firesAfter": 96,
+            "recommended": false
+          },
+          {
+            "id": "13G-male",
+            "label": "Restrict to male-owner charts (historical owner-as-husband reading); NOT expressible in the current grammar",
+            "firesBefore": 96,
+            "firesAfter": 48,
+            "recommended": false
+          },
+          {
+            "id": "13G-neutral",
+            "label": "Gender-neutral reframing of the wording; predicate unchanged",
+            "firesBefore": 96,
+            "firesAfter": 96,
+            "recommended": false
+          },
+          {
+            "id": "13G-keep",
+            "label": "Keep historical gendered wording on both owner sexes (status quo)",
+            "firesBefore": 96,
+            "firesAfter": 96,
+            "recommended": false
+          },
+          {
+            "id": "13G-male+B-host",
+            "label": "Combined: male-owner restriction and host-scope tail exclusion",
+            "firesBefore": 96,
+            "firesAfter": 30,
+            "recommended": true
+          }
+        ]
+      },
+      "witnesses": {
+        "13A": {
+          "positive": [
+            "1984-03-15 h12 g1",
+            "1984-04-15 h12 g1",
+            "1984-04-15 h18 g1"
+          ],
+          "negative": [
+            "1984-01-15 h6 g1",
+            "1984-10-15 h6 g1"
+          ]
+        },
+        "13B-host": {
+          "positive": [
+            "1984-03-15 h12 g1",
+            "1984-04-15 h18 g1",
+            "1984-08-15 h18 g1"
+          ],
+          "negative": [
+            "1984-04-15 h12 g1",
+            "1984-05-15 h0 g1"
+          ]
+        },
+        "13B-hostTK": {
+          "positive": [
+            "1984-03-15 h12 g1",
+            "1984-04-15 h18 g1",
+            "1984-08-15 h18 g1"
+          ],
+          "negative": [
+            "1986-08-15 h6 g1",
+            "1995-02-15 h0 g1"
+          ]
+        },
+        "13B-tptc": {
+          "positive": [
+            "1985-04-15 h6 g1",
+            "1986-08-15 h6 g1",
+            "1986-10-15 h6 g1"
+          ],
+          "negative": [
+            "1984-03-15 h12 g1",
+            "1984-04-15 h18 g1"
+          ]
+        },
+        "13C-host": {
+          "positive": [
+            "1984-04-15 h12 g1",
+            "1984-05-15 h0 g1",
+            "1984-03-15 h12 g1"
+          ],
+          "negative": [
+            "1984-01-15 h6 g1",
+            "1984-10-15 h6 g1"
+          ]
+        },
+        "13C-hostTK": {
+          "positive": [
+            "1984-04-15 h12 g1",
+            "1984-05-15 h0 g1",
+            "1984-03-15 h12 g1"
+          ],
+          "negative": [
+            "1984-01-15 h6 g1",
+            "1984-10-15 h6 g1"
+          ]
+        },
+        "13C-tptc": {
+          "positive": [
+            "1984-03-15 h12 g1",
+            "1984-04-15 h12 g1",
+            "1985-04-15 h6 g1"
+          ],
+          "negative": [
+            "1984-01-15 h6 g1",
+            "1984-10-15 h6 g1"
+          ]
+        },
+        "13G-male": {
+          "positive": [
+            "1984-03-15 h12 g1",
+            "1984-04-15 h12 g1",
+            "1984-04-15 h18 g1"
+          ],
+          "negative": [
+            "1984-03-15 h12 g-1",
+            "1984-04-15 h12 g-1"
+          ]
+        },
+        "13G-neutral": {
+          "positive": [
+            "1984-03-15 h12 g-1",
+            "1984-04-15 h12 g-1",
+            "1984-04-15 h18 g-1"
+          ],
+          "negative": [
+            "1984-01-15 h6 g1",
+            "1984-10-15 h6 g1"
+          ]
+        },
+        "13G-keep": {
+          "positive": [
+            "1984-03-15 h12 g-1",
+            "1984-04-15 h12 g-1",
+            "1984-04-15 h18 g-1"
+          ],
+          "negative": [
+            "1984-01-15 h6 g1",
+            "1984-10-15 h6 g1"
+          ]
+        },
+        "13G-male+B-host": {
+          "positive": [
+            "1984-03-15 h12 g1",
+            "1984-04-15 h18 g1",
+            "1984-08-15 h18 g1"
+          ],
+          "negative": [
+            "1984-04-15 h12 g1",
+            "1984-05-15 h0 g1"
+          ]
+        }
+      },
+      "implementationStatus": [
+        {
+          "reading": "13A",
+          "status": "RUNTIME_CURRENT"
+        },
+        {
+          "reading": "13B-host",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "13B-hostTK",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "13B-tptc",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "13C-host",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "13C-hostTK",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "13C-tptc",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "13G-male",
+          "status": "NOT_IMPLEMENTED"
+        },
+        {
+          "reading": "13G-neutral",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "13G-keep",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "13G-male+B-host",
+          "status": "NOT_IMPLEMENTED"
+        }
+      ],
+      "ownerDecisions": [
+        {
+          "id": "D-09",
+          "role": "PRIMARY",
+          "status": "OPEN",
+          "registerLine": 23
+        },
+        {
+          "id": "D-10",
+          "role": "PRIMARY",
+          "status": "OPEN",
+          "registerLine": 24
+        },
+        {
+          "id": "X-01",
+          "role": "RELATED",
+          "status": "OPEN",
+          "registerLine": 47
+        },
+        {
+          "id": "X-02",
+          "role": "RELATED",
+          "status": "OPEN",
+          "registerLine": 48
+        },
+        {
+          "id": "X-03",
+          "role": "RELATED",
+          "status": "OPEN",
+          "registerLine": 49
+        },
+        {
+          "id": "X-05",
+          "role": "RELATED",
+          "status": "OPEN",
+          "registerLine": 51
+        },
+        {
+          "id": "X-06",
+          "role": "RELATED",
+          "status": "OPEN",
+          "registerLine": 52
+        }
+      ],
+      "packet": "docs/engineering/quality/decision-packets/PACKET_13.md",
+      "sourceReview": {
+        "file": "docs/engineering/quality/source-review-packages/CLAIM_13_phu-the-thien-luong.md",
+        "c1": "EVIDENCE_AVAILABLE",
+        "c2": "EVIDENCE_AVAILABLE",
+        "c3": "EVIDENCE_AVAILABLE",
+        "c4": "EVIDENCE_AVAILABLE",
+        "c5": "EVIDENCE_PARTIAL",
+        "c6": "HUMAN_DECISION_REQUIRED",
+        "c7": "HUMAN_DECISION_REQUIRED",
+        "c8": "EVIDENCE_PARTIAL",
+        "c9": "EVIDENCE_MISSING",
+        "c10": "HUMAN_DECISION_REQUIRED"
+      },
+      "brokenLinks": 0
+    },
+    {
+      "claimId": "interp-quanshu-phu-the-thien-tuong-host",
+      "n": 14,
+      "links": [
+        {
+          "kind": "claim-record",
+          "to": "docs/knowledge/interpretation-claims.json#interp-quanshu-phu-the-thien-tuong-host",
+          "status": "OK"
+        },
+        {
+          "kind": "decision-record",
+          "to": "docs/knowledge/interpretation-decisions/juan2-family-phu-the-thien-tuong.json",
+          "status": "OK"
+        },
+        {
+          "kind": "identity",
+          "to": "docs/knowledge/interpretation-decisions/juan2-family-phu-the-thien-tuong.json vs docs/knowledge/interpretation-claims.json",
+          "status": "OK"
+        },
+        {
+          "kind": "semantic-audit",
+          "to": "docs/engineering/quality/claim-semantics/claims_08_14.json#interp-quanshu-phu-the-thien-tuong-host",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-claim-line",
+          "to": "docs/knowledge/interpretation-claims.json:664",
+          "status": "OK"
+        },
+        {
+          "kind": "adjudication-claim-line",
+          "to": "docs/knowledge/interpretation-claims.json:664",
+          "status": "OK"
+        },
+        {
+          "kind": "span-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-span-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-span.txt:1",
+          "status": "OK"
+        },
+        {
+          "kind": "adjudication-span-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-span.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "decision.sourceDigest",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "audit.sourceDigest(prefix)",
+          "status": "OK"
+        },
+        {
+          "kind": "span-digest",
+          "to": "adjudication.span",
+          "status": "OK"
+        },
+        {
+          "kind": "span-length",
+          "to": "adjudication.span",
+          "status": "OK"
+        },
+        {
+          "kind": "context-file",
+          "to": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-context.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "context-digest",
+          "to": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-context.txt",
+          "status": "OK"
+        },
+        {
+          "kind": "audit-context-ref",
+          "to": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-context.txt:13",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-tree-digest",
+          "to": "docs/knowledge/interpretation-decisions/juan2-family-phu-the-thien-tuong.json",
+          "status": "OK"
+        },
+        {
+          "kind": "condition-ids",
+          "to": "docs/knowledge/interpretation-decisions/juan2-family-phu-the-thien-tuong.json",
+          "status": "OK"
+        },
+        {
+          "kind": "contract-row",
+          "to": "docs/engineering/CLAIM_SEMANTICS_CONTRACT.md:164",
+          "status": "OK"
+        },
+        {
+          "kind": "binding-ref",
+          "to": "backend/src/knowledge/sourcePalaceBinding.js:78",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-file",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "baseline-reading",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
+          "status": "OK"
+        },
+        {
+          "kind": "recommended-reading",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
+          "status": "OK"
+        },
+        {
+          "kind": "recommended-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#14A",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#14B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#14B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#14B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#14C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#14C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#14C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#14G-male",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#14G-neutral",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#14G-keep",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#14G-male+B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#14V",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#14L",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#14T",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#14P-T",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#14P-L",
+          "status": "OK"
+        },
+        {
+          "kind": "reading-fires",
+          "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#14P-T+male",
+          "status": "OK"
+        },
+        {
+          "kind": "packet-file",
+          "to": "docs/engineering/quality/decision-packets/PACKET_14.md",
+          "status": "OK"
+        },
+        {
+          "kind": "packet-register-rows",
+          "to": "docs/engineering/quality/decision-packets/PACKET_14.md",
+          "status": "OK"
+        },
+        {
+          "kind": "register-claim-column",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#D-11",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#D-12",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#D-13",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#D-14",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#X-01",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#X-02",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#X-03",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#X-04",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#X-05",
+          "status": "OK"
+        },
+        {
+          "kind": "owner-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md#X-07",
+          "status": "OK"
+        },
+        {
+          "kind": "open-decision",
+          "to": "docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md",
+          "status": "OK"
+        },
+        {
+          "kind": "source-review-package",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_14_phu-the-thien-tuong.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-claim-id",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_14_phu-the-thien-tuong.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-criteria",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_14_phu-the-thien-tuong.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-counts",
+          "to": "docs/engineering/quality/source-review-packages/CLAIM_14_phu-the-thien-tuong.md",
+          "status": "OK"
+        },
+        {
+          "kind": "package-readme-counts",
+          "to": "docs/engineering/quality/source-review-packages/README.md",
+          "status": "OK"
+        }
+      ],
+      "palace": "phu_the",
+      "claimRecord": {
+        "file": "docs/knowledge/interpretation-claims.json",
+        "line": 664
+      },
+      "disputed": true,
+      "releasePermission": "withheld",
+      "source": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "locator": "juan2/夫妻宮/天相",
+        "spanFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-span.txt",
+        "spanSha256": "37ecb598f32da2f117340fa258b14e6c262a6004079f7b42e38b80e52e0fca73",
+        "length": 45,
+        "contextFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-context.txt"
+      },
+      "predicate": {
+        "kind": "CONDITION_TREE",
+        "conditionTreeSha256": "8e9d9aefb12e6ce2aa8758170ad76d36558bbaad7ea50980a0651a085664fcef",
+        "operators": [
+          "star_present"
+        ],
+        "conditionIds": [
+          "palace_phu_the",
+          "thien_tuong_in_host",
+          "direct_host_only"
+        ],
+        "formulaCatalogId": null,
+        "contractHostClass": "SINGLE_STAR_HOST"
+      },
+      "modifiers": [
+        {
+          "kind": "MODIFIER",
+          "text": "Tử Vi clause (14 hits, same direction)",
+          "spanRef": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-span.txt:1",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/6/unevaluatedModifiers/0"
+        },
+        {
+          "kind": "MODIFIER",
+          "text": "Liêm Trinh 入廟 condition (18 hits: Tí 6, Ngọ 12). Blocker is the textual reading: reading L (qualifies Liêm) W2 temple 0/18, exemption fails; reading T (qualifies shared palace/Thiên Tướng) W2 temple 18/18, exemption holds. Engine Liêm V 18/18 answers neither.",
+          "spanRef": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-span.txt:1",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/6/unevaluatedModifiers/1"
+        },
+        {
+          "kind": "EXCLUSION",
+          "text": "Vũ Khúc little-harmony clause (28 hits; 22 also meet the tail)",
+          "spanRef": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-span.txt:1",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/6/unevaluatedExclusions/0"
+        },
+        {
+          "kind": "EXCLUSION",
+          "text": "Closing harm clause: 52/114 hits (exact, host palace, six named stars; 54 with Thiên Không; 93 tam phương tứ chính)",
+          "spanRef": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-span.txt:1",
+          "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/6/unevaluatedExclusions/1"
+        }
+      ],
+      "semanticClassification": {
+        "classification": "REQUIRES_OWNER_DECISION",
+        "secondaryFlags": [],
+        "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/6"
+      },
+      "scenarioFile": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json",
+      "adjudication": {
+        "file": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
+        "readings": [
+          {
+            "id": "14A",
+            "label": "Ignore the tail for eligibility (status quo; tail stays a retained, unevaluated limitation)",
+            "firesBefore": 114,
+            "firesAfter": 114,
+            "recommended": false
+          },
+          {
+            "id": "14B-host",
+            "label": "Tail as EXCLUSION, scope host palace, Không = Địa Không",
+            "firesBefore": 114,
+            "firesAfter": 62,
+            "recommended": false
+          },
+          {
+            "id": "14B-hostTK",
+            "label": "Tail as EXCLUSION, scope host palace, Không includes Thiên Không",
+            "firesBefore": 114,
+            "firesAfter": 60,
+            "recommended": false
+          },
+          {
+            "id": "14B-tptc",
+            "label": "Tail as EXCLUSION, scope tam phương tứ chính (加 reaches the three-and-four)",
+            "firesBefore": 114,
+            "firesAfter": 21,
+            "recommended": false
+          },
+          {
+            "id": "14C-host",
+            "label": "Tail as ALTERNATIVE_CASE note: opening unchanged, separate tail note (host scope)",
+            "firesBefore": 114,
+            "firesAfter": 114,
+            "recommended": false
+          },
+          {
+            "id": "14C-hostTK",
+            "label": "Tail as ALTERNATIVE_CASE note (host scope incl. Thiên Không)",
+            "firesBefore": 114,
+            "firesAfter": 114,
+            "recommended": false
+          },
+          {
+            "id": "14C-tptc",
+            "label": "Tail as ALTERNATIVE_CASE note (tam phương tứ chính scope)",
+            "firesBefore": 114,
+            "firesAfter": 114,
+            "recommended": false
+          },
+          {
+            "id": "14G-male",
+            "label": "Restrict to male-owner charts (historical owner-as-husband reading); NOT expressible in the current grammar",
+            "firesBefore": 114,
+            "firesAfter": 57,
+            "recommended": false
+          },
+          {
+            "id": "14G-neutral",
+            "label": "Gender-neutral reframing of the wording; predicate unchanged",
+            "firesBefore": 114,
+            "firesAfter": 114,
+            "recommended": false
+          },
+          {
+            "id": "14G-keep",
+            "label": "Keep historical gendered wording on both owner sexes (status quo)",
+            "firesBefore": 114,
+            "firesAfter": 114,
+            "recommended": false
+          },
+          {
+            "id": "14G-male+B-host",
+            "label": "Combined: male-owner restriction and host-scope tail exclusion",
+            "firesBefore": 114,
+            "firesAfter": 32,
+            "recommended": false
+          },
+          {
+            "id": "14V",
+            "label": "Vũ Khúc co-host clause overrides the opening (ALTERNATIVE_CASE exclusion)",
+            "firesBefore": 114,
+            "firesAfter": 86,
+            "recommended": false
+          },
+          {
+            "id": "14L",
+            "label": "Reading L (入廟 qualifies Liêm Trinh): W2 never temple at the shared seats, exemption fails, Liêm co-host is opposite-direction -> exclude",
+            "firesBefore": 114,
+            "firesAfter": 96,
+            "recommended": false
+          },
+          {
+            "id": "14T",
+            "label": "Reading T (入廟 qualifies the shared palace / Thiên Tướng): W2 temple at the shared seats, exemption holds, no Liêm exclusion",
+            "firesBefore": 114,
+            "firesAfter": 114,
+            "recommended": false
+          },
+          {
+            "id": "14P-T",
+            "label": "Full specific-over-general precedence under reading T: exclude host tail and Vũ Khúc",
+            "firesBefore": 114,
+            "firesAfter": 56,
+            "recommended": true
+          },
+          {
+            "id": "14P-L",
+            "label": "Full specific-over-general precedence under reading L: exclude host tail, Vũ Khúc and Liêm Trinh",
+            "firesBefore": 114,
+            "firesAfter": 41,
+            "recommended": false
+          },
+          {
+            "id": "14P-T+male",
+            "label": "Reading T precedence combined with the male-owner restriction",
+            "firesBefore": 114,
+            "firesAfter": 29,
+            "recommended": false
+          }
+        ]
+      },
+      "witnesses": {
+        "14A": {
+          "positive": [
+            "1984-01-15 h18 g1",
+            "1984-02-15 h0 g1",
+            "1984-02-15 h18 g1"
+          ],
+          "negative": [
+            "1985-01-15 h18 g1",
+            "1985-04-15 h18 g1"
+          ]
+        },
+        "14B-host": {
+          "positive": [
+            "1984-02-15 h0 g1",
+            "1984-07-15 h12 g1",
+            "1985-02-15 h6 g1"
+          ],
+          "negative": [
+            "1984-01-15 h18 g1",
+            "1984-02-15 h18 g1"
+          ]
+        },
+        "14B-hostTK": {
+          "positive": [
+            "1984-02-15 h0 g1",
+            "1984-07-15 h12 g1",
+            "1985-02-15 h6 g1"
+          ],
+          "negative": [
+            "1993-07-15 h12 g1",
+            "1984-01-15 h18 g1"
+          ]
+        },
+        "14B-tptc": {
+          "positive": [
+            "1984-02-15 h0 g1",
+            "1985-03-15 h12 g1",
+            "1990-04-15 h0 g1"
+          ],
+          "negative": [
+            "1984-07-15 h12 g1",
+            "1985-02-15 h6 g1"
+          ]
+        },
+        "14C-host": {
+          "positive": [
+            "1984-01-15 h18 g1",
+            "1984-02-15 h18 g1",
+            "1984-02-15 h0 g1"
+          ],
+          "negative": [
+            "1985-01-15 h18 g1",
+            "1985-04-15 h18 g1"
+          ]
+        },
+        "14C-hostTK": {
+          "positive": [
+            "1984-01-15 h18 g1",
+            "1984-02-15 h18 g1",
+            "1984-02-15 h0 g1"
+          ],
+          "negative": [
+            "1985-01-15 h18 g1",
+            "1985-04-15 h18 g1"
+          ]
+        },
+        "14C-tptc": {
+          "positive": [
+            "1984-01-15 h18 g1",
+            "1984-02-15 h18 g1",
+            "1984-02-15 h0 g1"
+          ],
+          "negative": [
+            "1985-01-15 h18 g1",
+            "1985-04-15 h18 g1"
+          ]
+        },
+        "14G-male": {
+          "positive": [
+            "1984-01-15 h18 g1",
+            "1984-02-15 h0 g1",
+            "1984-02-15 h18 g1"
+          ],
+          "negative": [
+            "1984-01-15 h18 g-1",
+            "1984-02-15 h0 g-1"
+          ]
+        },
+        "14G-neutral": {
+          "positive": [
+            "1984-01-15 h18 g-1",
+            "1984-02-15 h0 g-1",
+            "1984-02-15 h18 g-1"
+          ],
+          "negative": [
+            "1985-01-15 h18 g1",
+            "1985-04-15 h18 g1"
+          ]
+        },
+        "14G-keep": {
+          "positive": [
+            "1984-01-15 h18 g-1",
+            "1984-02-15 h0 g-1",
+            "1984-02-15 h18 g-1"
+          ],
+          "negative": [
+            "1985-01-15 h18 g1",
+            "1985-04-15 h18 g1"
+          ]
+        },
+        "14G-male+B-host": {
+          "positive": [
+            "1984-02-15 h0 g1",
+            "1984-07-15 h12 g1",
+            "1985-02-15 h6 g1"
+          ],
+          "negative": [
+            "1984-01-15 h18 g1",
+            "1984-02-15 h18 g1"
+          ]
+        },
+        "14V": {
+          "positive": [
+            "1984-02-15 h0 g1",
+            "1984-02-15 h18 g1",
+            "1984-07-15 h12 g1"
+          ],
+          "negative": [
+            "1984-01-15 h18 g1",
+            "1990-01-15 h6 g1"
+          ]
+        },
+        "14L": {
+          "positive": [
+            "1984-01-15 h18 g1",
+            "1984-02-15 h18 g1",
+            "1984-07-15 h12 g1"
+          ],
+          "negative": [
+            "1984-02-15 h0 g1",
+            "1985-02-15 h12 g1"
+          ]
+        },
+        "14T": {
+          "positive": [
+            "1984-01-15 h18 g1",
+            "1984-02-15 h0 g1",
+            "1984-02-15 h18 g1"
+          ],
+          "negative": [
+            "1985-01-15 h18 g1",
+            "1985-04-15 h18 g1"
+          ]
+        },
+        "14P-T": {
+          "positive": [
+            "1984-02-15 h0 g1",
+            "1984-07-15 h12 g1",
+            "1985-02-15 h6 g1"
+          ],
+          "negative": [
+            "1984-01-15 h18 g1",
+            "1984-02-15 h18 g1"
+          ]
+        },
+        "14P-L": {
+          "positive": [
+            "1984-07-15 h12 g1",
+            "1985-02-15 h6 g1",
+            "1985-03-15 h12 g1"
+          ],
+          "negative": [
+            "1984-02-15 h0 g1",
+            "1985-02-15 h12 g1"
+          ]
+        },
+        "14P-T+male": {
+          "positive": [
+            "1984-02-15 h0 g1",
+            "1984-07-15 h12 g1",
+            "1985-02-15 h6 g1"
+          ],
+          "negative": [
+            "1984-01-15 h18 g1",
+            "1984-02-15 h18 g1"
+          ]
+        }
+      },
+      "implementationStatus": [
+        {
+          "reading": "14A",
+          "status": "RUNTIME_CURRENT"
+        },
+        {
+          "reading": "14B-host",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "14B-hostTK",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "14B-tptc",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "14C-host",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "14C-hostTK",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "14C-tptc",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "14G-male",
+          "status": "NOT_IMPLEMENTED"
+        },
+        {
+          "reading": "14G-neutral",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "14G-keep",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "14G-male+B-host",
+          "status": "NOT_IMPLEMENTED"
+        },
+        {
+          "reading": "14V",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "14L",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "14T",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "14P-T",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "14P-L",
+          "status": "DIAGNOSTIC_ONLY"
+        },
+        {
+          "reading": "14P-T+male",
+          "status": "NOT_IMPLEMENTED"
+        }
+      ],
+      "ownerDecisions": [
+        {
+          "id": "D-11",
+          "role": "PRIMARY",
+          "status": "OPEN",
+          "registerLine": 25
+        },
+        {
+          "id": "D-12",
+          "role": "PRIMARY",
+          "status": "OPEN",
+          "registerLine": 26
+        },
+        {
+          "id": "D-13",
+          "role": "PRIMARY",
+          "status": "OPEN",
+          "registerLine": 27
+        },
+        {
+          "id": "D-14",
+          "role": "PRIMARY",
+          "status": "OPEN",
+          "registerLine": 28
+        },
+        {
+          "id": "X-01",
+          "role": "RELATED",
+          "status": "OPEN",
+          "registerLine": 47
+        },
+        {
+          "id": "X-02",
+          "role": "RELATED",
+          "status": "OPEN",
+          "registerLine": 48
+        },
+        {
+          "id": "X-03",
+          "role": "RELATED",
+          "status": "OPEN",
+          "registerLine": 49
+        },
+        {
+          "id": "X-04",
+          "role": "RELATED",
+          "status": "OPEN",
+          "registerLine": 50
+        },
+        {
+          "id": "X-05",
+          "role": "RELATED",
+          "status": "OPEN",
+          "registerLine": 51
+        },
+        {
+          "id": "X-07",
+          "role": "RELATED",
+          "status": "OPEN",
+          "registerLine": 53
+        }
+      ],
+      "packet": "docs/engineering/quality/decision-packets/PACKET_14.md",
+      "sourceReview": {
+        "file": "docs/engineering/quality/source-review-packages/CLAIM_14_phu-the-thien-tuong.md",
+        "c1": "EVIDENCE_AVAILABLE",
+        "c2": "EVIDENCE_AVAILABLE",
+        "c3": "EVIDENCE_AVAILABLE",
+        "c4": "EVIDENCE_AVAILABLE",
+        "c5": "EVIDENCE_PARTIAL",
+        "c6": "HUMAN_DECISION_REQUIRED",
+        "c7": "HUMAN_DECISION_REQUIRED",
+        "c8": "EVIDENCE_PARTIAL",
+        "c9": "EVIDENCE_MISSING",
+        "c10": "HUMAN_DECISION_REQUIRED"
+      },
+      "brokenLinks": 0
+    }
+  ]
+}

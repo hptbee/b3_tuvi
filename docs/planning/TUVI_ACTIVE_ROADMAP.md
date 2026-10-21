@@ -48,7 +48,7 @@
 
 ## 3a. Domain progress (2026-10-21; no single completion percentage)
 
-**Latest sprint report:** [Source Adjudication & Claim Semantics V1](progress/2026-10-21_SOURCE_ADJUDICATION_V1.md), with 26 distinct open owner decisions in its decision register (27 rows; D-13 and Q-BR-05 are the same question). Its Draft PRs are not on `main` until merged.
+**Latest sprint report:** [Semantic Engine V1](progress/2026-10-22_SEMANTIC_ENGINE_V1.md) (Draft PR #148; internal infrastructure, nothing activated). Previous: [Source Adjudication & Claim Semantics V1](progress/2026-10-21_SOURCE_ADJUDICATION_V1.md), with 26 distinct open owner decisions in its decision register (27 rows; D-13 and Q-BR-05 are the same question). Its Draft PRs are not on `main` until merged.
 
 Each domain is assessed separately on evidence. Draft PRs are not on `main` until merged.
 
@@ -56,7 +56,7 @@ Each domain is assessed separately on evidence. Draft PRs are not on `main` unti
 | --- | --- | --- |
 | Chart calculation | Engineering sound for 1800–2199 | Audit: 23 of 33 areas MATCH their rule, with independent rule-derived tests. L1/L2 are fixed with byte-identical in-range output (#128). **Open (owner):** the pre-1800 lunar tables are corrupt, and pre-1582 dates are read as Julian by the converter but Gregorian by the input gate. The supported range is OD-CHART sub-decision 3. |
 | Formation matching | Structural matching in place; one grade open | 63 formulas, including combo_15 labelled A1 (#117). E-11 still needs R-B3. |
-| Internal interpretation | 14 claims, 647/1152 cohort charts (56.16%), unchanged | Four structural operators were added to the conditional contract (#129); eligibility is unchanged. The quality audit (#133) finds over-match on 11/14 claims, 0 declared contradictions, and claim #1 certainty wording. |
+| Internal interpretation | 14 claims, 647/1152 cohort charts (56.16%), unchanged; an internal semantic engine v1 is in Draft PR #148, gated and inactive | Four structural operators were added to the conditional contract (#129); eligibility is unchanged. The quality audit (#133) finds over-match on 11/14 claims, 0 declared contradictions, and claim #1 certainty wording. |
 | Missing palaces | 0 claims; **no safe candidate** | 69 of 70 Juan2 opening clauses are blocked by the harm/fertility/health policy. L845 needs a policy change (#131). |
 | Knowledge / source validation | Source Review 0/19; the claims are unscored | c7/c9 prep (#126); readiness checklist (#133). Human gates are unchanged. |
 | Public interpretation | Not released | No grants; rights holders UNKNOWN. |

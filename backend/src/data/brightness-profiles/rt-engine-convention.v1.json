@@ -1,0 +1,749 @@
+{
+  "schemaVersion": "brightness-profile/v1",
+  "profileId": "rt-engine-convention",
+  "version": 1,
+  "kind": "ENGINE_CONVENTION",
+  "source": {
+    "sourceId": null,
+    "editionId": null,
+    "registered": false,
+    "label": "Runtime star status table (14 major stars x 12 branches), generated from backend/src/data/starStatus.json",
+    "provenance": [
+      {
+        "ref": "backend/src/data/starStatus.json",
+        "sha256": "2e354de35dd18d3157ba197b0f2339bcc094247987ad3a0bef043f1276b8be3f",
+        "role": "runtime table read by getStarStatus in tuviRules.mjs"
+      },
+      {
+        "ref": "docs/engineering/BRIGHTNESS_ADJUDICATION.md",
+        "sha256": "25ccb1c1644a8abe638361ce2bd402641fbd9ce11e622acfc96605a9615af687",
+        "role": "cell classes and the statement that no approval covers the runtime table"
+      }
+    ]
+  },
+  "approval": {
+    "status": "unapproved",
+    "ref": null,
+    "decisionRef": null,
+    "reviewers": [],
+    "version": null,
+    "contentSha256": null,
+    "covers": [],
+    "note": "No approval of this table is recorded in the repository (BRIGHTNESS_ADJUDICATION section 1: HUMAN_APPROVED_CONVENTION is empty for every profile). This profile IS the default engine output; it is not a source and is never a fallback for a source-scoped profile."
+  },
+  "gradeVocabulary": [
+    "M",
+    "V",
+    "Đ",
+    "B",
+    "H"
+  ],
+  "normalisation": {
+    "scriptFolds": {},
+    "gradeFolds": {},
+    "dropOverlays": []
+  },
+  "cells": {
+    "tu_vi": {
+      "1": {
+        "grade": "B",
+        "status": "ENGINE_CONVENTION"
+      },
+      "2": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "3": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "4": {
+        "grade": "B",
+        "status": "ENGINE_CONVENTION"
+      },
+      "5": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "6": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "7": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "8": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "9": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "10": {
+        "grade": "B",
+        "status": "ENGINE_CONVENTION"
+      },
+      "11": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "12": {
+        "grade": "B",
+        "status": "ENGINE_CONVENTION"
+      }
+    },
+    "thien_co": {
+      "1": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "2": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "3": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "4": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "5": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "6": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "7": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "8": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "9": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "10": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "11": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "12": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      }
+    },
+    "thai_duong": {
+      "1": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "2": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "3": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "4": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "5": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "6": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "7": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "8": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "9": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "10": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "11": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "12": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      }
+    },
+    "vu_khuc": {
+      "1": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "2": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "3": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "4": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "5": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "6": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "7": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "8": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "9": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "10": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "11": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "12": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      }
+    },
+    "thien_dong": {
+      "1": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "2": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "3": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "4": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "5": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "6": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "7": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "8": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "9": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "10": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "11": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "12": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      }
+    },
+    "liem_trinh": {
+      "1": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "2": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "3": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "4": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "5": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "6": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "7": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "8": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "9": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "10": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "11": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "12": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      }
+    },
+    "thien_phu": {
+      "1": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "2": {
+        "grade": "B",
+        "status": "ENGINE_CONVENTION"
+      },
+      "3": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "4": {
+        "grade": "B",
+        "status": "ENGINE_CONVENTION"
+      },
+      "5": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "6": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "7": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "8": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "9": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "10": {
+        "grade": "B",
+        "status": "ENGINE_CONVENTION"
+      },
+      "11": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "12": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      }
+    },
+    "thai_am": {
+      "1": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "2": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "3": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "4": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "5": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "6": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "7": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "8": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "9": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "10": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "11": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "12": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      }
+    },
+    "tham_lang": {
+      "1": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "2": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "3": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "4": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "5": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "6": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "7": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "8": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "9": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "10": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "11": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "12": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      }
+    },
+    "cu_mon": {
+      "1": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "2": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "3": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "4": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "5": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "6": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "7": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "8": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "9": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "10": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "11": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "12": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      }
+    },
+    "thien_tuong": {
+      "1": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "2": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "3": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "4": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "5": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "6": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "7": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "8": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "9": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "10": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "11": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "12": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      }
+    },
+    "thien_luong": {
+      "1": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "2": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "3": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "4": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "5": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "6": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "7": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "8": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "9": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "10": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "11": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "12": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      }
+    },
+    "that_sat": {
+      "1": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "2": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "3": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "4": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "5": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "6": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "7": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "8": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "9": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "10": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "11": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "12": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      }
+    },
+    "pha_quan": {
+      "1": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "2": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "3": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "4": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "5": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "6": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "7": {
+        "grade": "M",
+        "status": "ENGINE_CONVENTION"
+      },
+      "8": {
+        "grade": "V",
+        "status": "ENGINE_CONVENTION"
+      },
+      "9": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "10": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      },
+      "11": {
+        "grade": "Đ",
+        "status": "ENGINE_CONVENTION"
+      },
+      "12": {
+        "grade": "H",
+        "status": "ENGINE_CONVENTION"
+      }
+    }
+  },
+  "contentSha256": "0714eccb0d6e6840eb3f9f02aa0570c1b54b2c64086a00a0fc931f9edd5cc226"
+}

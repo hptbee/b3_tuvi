@@ -1,0 +1,227 @@
+{
+  "schemaVersion": "semantic-scenario/v1",
+  "label": "EXPERIMENTAL_NOT_APPROVED",
+  "status": "AI engineering diagnostic input (model claude-opus-5-5). Not an owner decision, panel decision, Source Review score, approval or release. Every qualifier is inactive; R-CO and R-ZONE are not applied as defaults.",
+  "claimId": "interp-quanshu-no-boc-thien-luong-host",
+  "n": 9,
+  "palace": "no_boc",
+  "sourceProfile": "quanshu-iztro-2f00e2ab",
+  "sourceRef": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "locator": "juan2/奴仆宮/天梁"
+  },
+  "sourceEdition": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "editionId": "iztro-juan2-2f00e2ab0c80"
+  },
+  "composition": "REPLACES_CONDITION_TREE",
+  "adjudication": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
+  "baselineReadingId": "9A",
+  "readings": [
+    {
+      "id": "9A",
+      "description": "Both apply: opening is a textual attribution on every Thiên Lương host chart (status quo)",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/奴仆宮/天梁"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/9/interpretations/9A",
+      "dependsOnDecisions": [
+        "D-07"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "star_present",
+        "target": "no_boc",
+        "starId": "thien_luong"
+      },
+      "qualifiers": [],
+      "witnesses": {
+        "positive": [
+          "1985-01-15 h18 g1",
+          "1985-04-15 h18 g1",
+          "1985-08-15 h18 g1"
+        ],
+        "negative": [
+          "1984-01-15 h18 g1",
+          "1984-02-15 h0 g1"
+        ]
+      }
+    },
+    {
+      "id": "9B",
+      "description": "Thiên Cơ co-host clause overrides the opening (ALTERNATIVE_CASE exclusion)",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/奴仆宮/天梁"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/9/interpretations/9B",
+      "dependsOnDecisions": [
+        "D-07",
+        "X-01",
+        "X-04"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "star_present",
+        "target": "no_boc",
+        "starId": "thien_luong"
+      },
+      "qualifiers": [
+        {
+          "id": "thien-co-clause",
+          "kind": "ALTERNATIVE_CASE",
+          "condition": {
+            "op": "star_present",
+            "target": "no_boc",
+            "starId": "thien_co"
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/奴仆宮/天梁"
+          },
+          "precedence": {
+            "decision": "ALTERNATIVE_OVERRIDES",
+            "sourceId": "ziwei-quanshu-iztro-transcription"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1985-01-15 h18 g1",
+          "1985-04-15 h18 g1",
+          "1985-08-15 h18 g1"
+        ],
+        "negative": [
+          "1986-11-15 h0 g1",
+          "1987-12-15 h0 g1"
+        ]
+      }
+    },
+    {
+      "id": "9C",
+      "description": "Both apply, plus a separate alternative-case note on Thiên Cơ co-host charts",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/奴仆宮/天梁"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/9/interpretations/9C",
+      "dependsOnDecisions": [
+        "D-07",
+        "X-03"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "star_present",
+        "target": "no_boc",
+        "starId": "thien_luong"
+      },
+      "qualifiers": [
+        {
+          "id": "thien-co-clause-note",
+          "kind": "ALTERNATIVE_CASE",
+          "condition": {
+            "op": "star_present",
+            "target": "no_boc",
+            "starId": "thien_co"
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/奴仆宮/天梁"
+          },
+          "precedence": {
+            "decision": "BASE_PREVAILS",
+            "sourceId": "ziwei-quanshu-iztro-transcription"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1986-11-15 h0 g1",
+          "1987-12-15 h0 g1",
+          "1985-01-15 h18 g1"
+        ],
+        "negative": [
+          "1984-01-15 h18 g1",
+          "1984-02-15 h0 g1"
+        ]
+      }
+    },
+    {
+      "id": "9D",
+      "description": "Every co-host clause (Thiên Đồng and Thiên Cơ) replaces the opening",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/奴仆宮/天梁"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/9/interpretations/9D",
+      "dependsOnDecisions": [
+        "D-07",
+        "X-01",
+        "X-04"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "star_present",
+        "target": "no_boc",
+        "starId": "thien_luong"
+      },
+      "qualifiers": [
+        {
+          "id": "thien-co-clause",
+          "kind": "ALTERNATIVE_CASE",
+          "condition": {
+            "op": "star_present",
+            "target": "no_boc",
+            "starId": "thien_co"
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/奴仆宮/天梁"
+          },
+          "precedence": {
+            "decision": "ALTERNATIVE_OVERRIDES",
+            "sourceId": "ziwei-quanshu-iztro-transcription"
+          }
+        },
+        {
+          "id": "thien-dong-clause",
+          "kind": "ALTERNATIVE_CASE",
+          "condition": {
+            "op": "star_present",
+            "target": "no_boc",
+            "starId": "thien_dong"
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/奴仆宮/天梁"
+          },
+          "precedence": {
+            "decision": "ALTERNATIVE_OVERRIDES",
+            "sourceId": "ziwei-quanshu-iztro-transcription"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1985-01-15 h18 g1",
+          "1985-04-15 h18 g1",
+          "1985-08-15 h18 g1"
+        ],
+        "negative": [
+          "1985-12-15 h18 g1",
+          "1991-09-15 h0 g1"
+        ]
+      }
+    }
+  ],
+  "unrepresentableReadings": []
+}
