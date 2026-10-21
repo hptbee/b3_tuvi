@@ -1,0 +1,653 @@
+{
+  "member": "C",
+  "role": "CLASSICAL_TUVI_DOMAIN_INTERPRETER",
+  "round": 1,
+  "model": "claude-sonnet-5-5",
+  "branch": "claude/board-c",
+  "baseCommit": "fc7278b",
+  "label": "AI_BOARD_PROVISIONAL_INTERNAL_NOT_HUMAN_OR_EXPERT_APPROVAL",
+  "cohort": "solar-1984-1995-monthly15-hours0-6-12-18-sex-v1 (1152 charts, engineering grid, not prevalence)",
+  "notes": "Vietnamese star and palace names are ASCII-folded in this JSON (diacritics are in the markdown). Han runs <= 4 except the title. Evidence tags in the markdown: TEXT, INFER, CONV. Line hashes are in the markdown locator table. Counts copied from E16, not recomputed. All claims stay releasePermission withheld.",
+  "evidence": {
+    "E01": {
+      "file": "docs/knowledge/interpretation-claims.json",
+      "sha256": "46b0a0143570bbf1dd1a945eeed44532a5d88a8b8e7a164038240ed3d323f509",
+      "lines": {
+        "#1": 6,
+        "#2": 34,
+        "#7": 312,
+        "#9": 420,
+        "#12": 564,
+        "#13": 613,
+        "#14": 664
+      }
+    },
+    "E02": {
+      "file": "docs/knowledge/research/juan2-palace/I02-full-section.txt",
+      "sha256": "d01cdb3c1b04aefd5a835d6829c416cab5ccdb46a257d55c4466dfb4288430f5"
+    },
+    "E03": {
+      "file": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-context.txt",
+      "sha256": "bc5cb3737a70e083f983b4498af51281a266ae35ba2df71aa75fa46e7ad42ba4"
+    },
+    "E04": {
+      "file": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-context.txt",
+      "sha256": "5c5f7a54b37ec1695bd08f0b6c8691760955c3c3c1bdc33cae4569838986acf2"
+    },
+    "E05": {
+      "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-context.txt",
+      "sha256": "942fc38de490d0204a85ed272da3f982db415162f69da9ae74623930ecfe2c97"
+    },
+    "E06": {
+      "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-context.txt",
+      "sha256": "edc5f04d128d12cadd447f093e983621b177c61bdf80a7b048bf42fdcfa3ce38"
+    },
+    "E07": {
+      "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-context.txt",
+      "sha256": "d889dcd19caabb150b5b371fbf20b3bc33d1aed2b7a9e36db4bf03e7b0060104"
+    },
+    "E08": {
+      "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "sha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    "E09": {
+      "file": "docs/knowledge/passages/tu-phu-dong-cung/span.txt",
+      "sha256": "107476e3995c1079965e52f718cd90696e226a9dcab0ca27b43d1c0f4b6b559b"
+    },
+    "E10": {
+      "file": "docs/knowledge/passages/tu-phu-trieu-vien/span.txt",
+      "sha256": "d965b6f2e74eb901d2017cbb15ad4d9d19ce36e6c69aa976eefcc8f2bbdc528a"
+    },
+    "E11": {
+      "file": "docs/knowledge/research/knowledge-wave-2/OPERAND_TERMINOLOGY_COLLATION.md",
+      "sha256": "efaeb65128b9fbad821e31ab1edb0ee3f3fe7d2eeaa513d1ad3ef80f136398c3"
+    },
+    "E12": {
+      "file": "docs/knowledge/research/knowledge-wave-2/INTERPRETATION_METHOD_COMPARISON.md",
+      "sha256": "97c374e54f9100df437b920f541a600b1cac85d1d75b50c5576bb1e2e84aa66b"
+    },
+    "E13": {
+      "file": "docs/knowledge/research/full-knowledge-audit/TERMINOLOGY_STANDARD.md",
+      "sha256": "c295352286e84b5d176a790773e8118bc52f1be10f899b1656aa1a339776ff08"
+    },
+    "E14": {
+      "file": "docs/engineering/BRIGHTNESS_ADJUDICATION.md",
+      "sha256": "92516d4de5b39c15307dc26ad3fbdf745cf6d14bc83131861cfc487181656ddf"
+    },
+    "E15": {
+      "file": "docs/engineering/BRIGHTNESS_PROFILES.md",
+      "sha256": "2fb0911723c504eb550b9c63a523ccfcf0033312a48110a7f7e23c55be3a6b6d"
+    },
+    "E16": {
+      "file": "docs/engineering/semantic-engine/diagnostics-report.json",
+      "sha256": "caacefee6413c70a20c285589b73a91f9d29f7168d9eda76ff90a9e670d951e0"
+    },
+    "E17": {
+      "file": "docs/engineering/quality/adjudication/claims_01_02_07.json",
+      "sha256": "175743a7e31ed4ff43889c3d1ad49f066ca50868402a85a14ed85359e32e67e0"
+    },
+    "E18": {
+      "file": "docs/engineering/quality/decision-packets/*",
+      "note": "prior AI hypotheses, not evidence"
+    },
+    "E19": {
+      "file": "docs/knowledge/passages/that-sat-trieu-dau/span.txt",
+      "sha256": "10854d5d06bb786cf649d41002d2c5db16144424ae833b7a22387512b3aa819a"
+    }
+  },
+  "items": [
+    {
+      "id": "Q1.rule.R-CO",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "Adopt R-CO only as a narrow, internal, fail-closed editorial device: withhold a claim opening when the same entry states an adverse clause whose condition is met on the host palace AND that clause negates or sours the proposition the claim wording asserts. Text states the branch and sat lists but no precedence [TEXT]; pair-branch-refines-headline and sat-degrades are practitioner convention [CONV], and sat is not uniformly adverse in the same source (Co entry, Tham Lang with Hoa or Linh, Kinh in a temple seat). Never import sat effects an entry does not state, and never use the Menh-section notes as Quan Loc qualifiers.",
+      "confidence": 0.6,
+      "evidenceRefs": [
+        "E03:L3",
+        "E03:L11",
+        "E03:L24",
+        "E03:L30",
+        "E02:L2",
+        "E05:L2",
+        "E06:L14",
+        "E07:L13",
+        "E18:OWNER_DECISION_REGISTER X-01/X-04"
+      ],
+      "cohortImpact": "Rule-level; per-claim counts in the Q1.# items.",
+      "reversalConditions": "Owner chooses attribution-only for all claims (X-01 fallback) or the strict negation-only form; or a qualified reader shows pre-branch and trailing sat clauses have different scope in this text family."
+    },
+    {
+      "id": "Q1.#2.cohost",
+      "verdict": "KEEP_CURRENT",
+      "reading": "Every co-host stays in scope of the not-prosperous (Tu Vi, Tai Bach) note. The clause sits before the branches like the Thien Phu entry own sat clause, so it reads as a star-level modifier [INFER]; reciprocal entries for Phu, Tuong and Pha Quan carry same-direction sat clauses for the six stars [TEXT]; the product sentence is a cautionary attribution, so narrowing (D or E) would remove a caution where reciprocal entries corroborate it. Residual: Tu Vi plus That Sat with both auspicious and adverse stars is unresolved.",
+      "confidence": 0.6,
+      "evidenceRefs": [
+        "E02:L2",
+        "E02:L3",
+        "E02:L11",
+        "E02:L16",
+        "E02:L19-L20",
+        "E01:L34",
+        "E16:claim2"
+      ],
+      "cohortImpact": "I2-A 22 -> 22. REJECT narrowing: I2-D4/D6 22 -> 11 (11 excluded), I2-E4/E6 22 -> 5.",
+      "reversalConditions": "A qualified reader shows a pre-branch sat clause is solo-only in this section, or the owner rules R-CO covers only trailing tails."
+    },
+    {
+      "id": "Q1.#9.cohostCo",
+      "verdict": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+      "reading": "The Thien Co branch of the Thien Luong (No Boc) entry is a mild unity qualifier (not of one heart) in the same dimension as the opening (servants help the master) but milder than lacks-strength or betray in the same section [INFER]. Pair-branch-refines-headline [CONV] favours withholding; mildness and both prior AI reviews reading it as a qualification favour keeping the opening with its disclosure. The entry has no sat tail and none may be imported. If the Lead needs one answer, 9B is the minimum-regret fail-closed choice.",
+      "confidence": 0.45,
+      "evidenceRefs": [
+        "E04:L13",
+        "E04:L3",
+        "E04:L2-L24",
+        "E16:claim9",
+        "E18:PACKET_09"
+      ],
+      "cohortImpact": "9A 92; 9B 74 (18 excluded); 9D 70 (22 excluded).",
+      "reversalConditions": "Toward 9B: a reader judges the Co clause negates the help proposition. Toward KEEP: owner restricts exclusion to negation-only."
+    },
+    {
+      "id": "Q1.#12.tail",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "The six-sat tail (harm; where siblings exist, lack of harmony) is a section-wide structural modifier and negates the reliance-on-an-elder-brother proposition, so it withholds the opening when a sat is in the host. Sibling-count branches (Phu, Tuong, Pha) are not opposite and stay as disclosed unevaluated branches.",
+      "confidence": 0.6,
+      "evidenceRefs": [
+        "E05:L2",
+        "E05:L3",
+        "E05:L4",
+        "E05:L16",
+        "E01:L564",
+        "E16:claim12"
+      ],
+      "cohortImpact": "12A 88 -> 12B-host 45 (43 excluded).",
+      "reversalConditions": "Owner rules attribution-only (X-01 fallback), or a reader ties the tail only to the Pha Quan clause that precedes it."
+    },
+    {
+      "id": "Q1.#13.tail",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "The six-sat discord tail follows the Dong and Co clauses and the section ends nearly every entry with the same device; discord does not literally negate older-and-fine-looking, so the principle is weaker than for #12. Withheld as a fail-closed editorial caution because a Phu The portrait shown beside an explicit met discord clause is a selective picture in practice reading [CONV].",
+      "confidence": 0.55,
+      "evidenceRefs": [
+        "E06:L14",
+        "E06:L2-L22",
+        "E01:L613",
+        "E16:claim13"
+      ],
+      "cohortImpact": "13A 96 -> 13B-host 56 (40 excluded).",
+      "reversalConditions": "Owner adopts strict negation-only; #13 and #14 then revert to current with disclosure."
+    },
+    {
+      "id": "Q1.#14.tail",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "The six-sat spouse-harm tail follows the Liem clause (no harm) and has no chaining word, unlike the Pha Quan tail in the Tu Vi entry; entry-wide is the more natural reading [INFER] though antithesis to the Liem clause is possible. Same weakness as #13 on negation. The product never states the harm; only the opening is withheld.",
+      "confidence": 0.55,
+      "evidenceRefs": [
+        "E07:L13",
+        "E07:L2",
+        "E01:L664",
+        "E16:claim14"
+      ],
+      "cohortImpact": "14A 114 -> 14B-host 62 (52 excluded).",
+      "reversalConditions": "Owner adopts strict negation-only; or a reader ties the tail only to the Liem clause."
+    },
+    {
+      "id": "Q1.#14.vuKhuc",
+      "verdict": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+      "reading": "The Vu Khuc clause (little harmony) is a harmony qualifier in a dimension the opening does not assert (looks, virtue, husband older, kin-marriage phrase) and milder than the tail. Pair-branch-refines-headline would support exclusion; mildness and different dimension oppose it.",
+      "confidence": 0.4,
+      "evidenceRefs": [
+        "E07:L13",
+        "E16:claim14 14V and 14P-T"
+      ],
+      "cohortImpact": "14V 114 -> 86 (28 excluded). Composite without Vu Khuc: 14B-host 62; with it (14P-T, synthetic approval) 56, report-as-run 41 applies plus 15 unresolved.",
+      "reversalConditions": "Owner adopts the all-branch form of X-04, or the Lead wants maximal fail-closed."
+    },
+    {
+      "id": "Q2.rule.hostSufficientSubset",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "All tails use the bare particle 加 and name six stars [TEXT]; no zone is stated. Palace entries use 加 for 153 of 199 sat lead-ins (E08 L553-L850) and have 會 and 三方 for wider meetings [INFER]; Chinese glossaries read 加 as same palace [CONV], while the repo terminology standard glosses Vietnamese gia as any relation [E13]. The host is the only zone every reading includes, so excluding on any of the six in the host is a sufficient-subset gate; it does not establish the tail is absent in wider zones, so the not-evaluated disclosure must remain.",
+      "confidence": 0.6,
+      "evidenceRefs": [
+        "E02:L2",
+        "E03:L13",
+        "E05:L2",
+        "E05:L16",
+        "E06:L14",
+        "E07:L13",
+        "E08:L553-L850",
+        "E13:L85",
+        "E01:L34"
+      ],
+      "cohortImpact": "Host-six: #12 88->45, #13 96->56, #14 114->62 (E16).",
+      "reversalConditions": "A classical reader cites a convention that 加 in a palace-star entry covers tam phuong tu chinh: then host becomes the sufficient subset of a wider zone, not a replacement."
+    },
+    {
+      "id": "Q2.#1.zone",
+      "verdict": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+      "reading": "Tan Bien (a Menh formation in a tam hop school) may judge no-Sat by hoi hop; a literal adjacency reading gives the host palace; neither is stated. If forced, the wider zone is the fail-closed direction for a high-certainty lifelong-promise sentence and costs nothing in the cohort. See Q7.#1.zone.",
+      "confidence": 0.4,
+      "evidenceRefs": [
+        "E09:L1",
+        "E09:L2",
+        "E10:L4",
+        "E12:L140",
+        "E13:L85",
+        "E17:L97"
+      ],
+      "cohortImpact": "Cohort 2 -> 2 for B4, B6, C4, C6. Outside scan (labelled, 120 charts): host six 85; tam phuong six 35.",
+      "reversalConditions": "A Tan Bien reader cites the verse zone."
+    },
+    {
+      "id": "Q2.#2.zone",
+      "verdict": "KEEP_CURRENT",
+      "reading": "Keep host scope; widen the star set to six (Q3). The claim already declares direct_host_sufficient_subset_only.",
+      "confidence": 0.65,
+      "evidenceRefs": [
+        "E01:L34",
+        "E02:L2"
+      ],
+      "cohortImpact": "I2-A 22; I2-B 28.",
+      "reversalConditions": "Reader cites a wider-zone convention for 加 (then host stays the sufficient subset)."
+    },
+    {
+      "id": "Q2.#7.zone",
+      "verdict": "REJECT_PROPOSAL",
+      "reading": "Reject the tam phuong tu chinh exclusion (I7-Bz): it leaves 1 of 18 charts on a zone the tail does not state. Zone is otherwise moot under Q4 (tail does not reach Mao).",
+      "confidence": 0.8,
+      "evidenceRefs": [
+        "E03:L13",
+        "E16:claim7"
+      ],
+      "cohortImpact": "I7-Bz 18 -> 1 (17 excluded).",
+      "reversalConditions": "A reader shows the 更 clause is entry-wide AND the entry zone is tam phuong."
+    },
+    {
+      "id": "Q2.#12.zone",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "Host palace, six stars. REJECT adding Thien Khong (tail names 空 only in the six-name run; the section writes 天空 in full for that star) and REJECT tam phuong (leaves 15 of 88).",
+      "confidence": 0.6,
+      "evidenceRefs": [
+        "E05:L2",
+        "E02:L10",
+        "E16:claim12"
+      ],
+      "cohortImpact": "12B-host 45; 12B-hostTK 38; 12B-tptc 15.",
+      "reversalConditions": "Reader shows 空 here can denote Thien Khong, or a wider-zone convention is cited."
+    },
+    {
+      "id": "Q2.#13.zone",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "Host palace, six stars. REJECT Thien Khong addition and tam phuong (leaves 11 of 96).",
+      "confidence": 0.6,
+      "evidenceRefs": [
+        "E06:L14",
+        "E02:L10",
+        "E16:claim13"
+      ],
+      "cohortImpact": "13B-host 56; 13B-hostTK 50; 13B-tptc 11.",
+      "reversalConditions": "As Q2.#12.zone."
+    },
+    {
+      "id": "Q2.#14.zone",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "Host palace, six stars. REJECT Thien Khong addition and tam phuong (leaves 21 of 114).",
+      "confidence": 0.6,
+      "evidenceRefs": [
+        "E07:L13",
+        "E02:L10",
+        "E16:claim14"
+      ],
+      "cohortImpact": "14B-host 62; 14B-hostTK 60; 14B-tptc 21.",
+      "reversalConditions": "As Q2.#12.zone."
+    },
+    {
+      "id": "Q2.thienKhong",
+      "verdict": "REJECT_PROPOSAL",
+      "reading": "Do not add Thien Khong to any exclusion or membership set from a bare 空: the section writes 天空 in full when it means that star and lists 空劫 as a separate pair beyond 四殺.",
+      "confidence": 0.75,
+      "evidenceRefs": [
+        "E02:L8",
+        "E02:L10",
+        "E11:L50",
+        "E11:L60"
+      ],
+      "cohortImpact": "I2-C/C2 22 -> 34 (+12) rejected; 12B-hostTK, 13B-hostTK, 14B-hostTK rejected.",
+      "reversalConditions": "Reader shows 空 in these runs can denote Thien Khong."
+    },
+    {
+      "id": "Q3.#2.aliases",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "Read 空劫 as Dia Khong plus Dia Kiep, six-star set, not Thien Khong. Text lists 空劫 as a group beyond 四殺 (L8), names 天空 in full separately (L10), repeats the six-name run on 9 lines; repo collation shows the 全書 commentary glossing 四殺 as the four with 劫空 beside it, and Tan Bien defining its Luc Sat as six (its own Tu Sat use varies). Needs a new claim version with six leaves, six-naming wording, and removal of khong_kiep_aliases_not_implemented.",
+      "confidence": 0.85,
+      "evidenceRefs": [
+        "E02:L2",
+        "E02:L4",
+        "E02:L8",
+        "E02:L10",
+        "E02:L21",
+        "E11:L50",
+        "E11:L57",
+        "E11:L59",
+        "E11:L60",
+        "E16:claim2"
+      ],
+      "cohortImpact": "I2-A 22 -> I2-B 28 (+6, all co-host charts). REJECT I2-C/C2 (34).",
+      "reversalConditions": "Reader shows 空 in the Tai Bach run can denote Thien Khong or Triet Khong; or owner keeps four-star scope deliberately."
+    },
+    {
+      "id": "Q3.#2.cohost",
+      "verdict": "KEEP_CURRENT",
+      "reading": "Same as Q1.#2.cohost: every co-host stays in scope. Residual unresolved: Tu Vi plus That Sat with both auspicious and adverse stars present (the That Sat branch is conditioned on added auspicious stars).",
+      "confidence": 0.6,
+      "evidenceRefs": [
+        "E02:L2",
+        "E02:L3",
+        "E02:L11",
+        "E02:L16"
+      ],
+      "cohortImpact": "22 -> 22 (E16 I2-A); D/E rejected.",
+      "reversalConditions": "As Q1.#2.cohost."
+    },
+    {
+      "id": "Q4.#7.tail",
+      "verdict": "KEEP_CURRENT",
+      "reading": "The 加...更不美 clause is best read as chained to the immediately preceding 陷宮 clause: 更 presupposes an unfavourable antecedent and the Mao note (吉美) is its opposite [INFER]. Practice would caution against showing the Mao note beside Kinh in the host (the Menh-section note on Giap-born Cu Mon with Kinh, E03 L49, but E03 L30 labels those blocks not Quan Loc qualifiers). The existing disclosure that sat conditions are not evaluated is accurate under the current reading and becomes inaccurate under I7-B6. I7-B6 is acceptable to the Lead only as a fail-closed caution, not as what the text says.",
+      "confidence": 0.55,
+      "evidenceRefs": [
+        "E03:L12",
+        "E03:L13",
+        "E03:L30",
+        "E03:L49",
+        "E03:L59",
+        "E14:section6",
+        "E01:L312",
+        "E16:claim7"
+      ],
+      "cohortImpact": "I7-A 18 -> 18. I7-B6/B4 18 -> 14 (4 excluded: 1984-11-15 h0 g+-1 Kinh in host; 1989-11-15 h0 g+-1 Hoa in host). Sibling #4 unaffected.",
+      "reversalConditions": "A reader shows 更 elsewhere takes a non-adjacent antecedent, or owner prefers fail-closed over textual fidelity."
+    },
+    {
+      "id": "Q4.#7.importMenhNote",
+      "verdict": "REJECT_PROPOSAL",
+      "reading": "Reject importing the Menh-section Giap plus Kinh note (I7-G): its own file labels the block not a Quan Loc qualifier and it needs a stem operand that does not exist.",
+      "confidence": 0.8,
+      "evidenceRefs": [
+        "E03:L30",
+        "E03:L49",
+        "E16:claim7 I7-G not representable"
+      ],
+      "cohortImpact": "I7-G 18 -> 16 per packet; not representable in the engine.",
+      "reversalConditions": "Owner approves a stem operand and treats the Menh note as in scope."
+    },
+    {
+      "id": "Q5.#9.precedence",
+      "verdict": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+      "reading": "See Q1.#9.cohostCo. Fallback: 9B (74 of 92) is the minimum-regret choice, expressible today with star_absent.",
+      "confidence": 0.45,
+      "evidenceRefs": [
+        "E04:L13",
+        "E04:L3",
+        "E16:claim9"
+      ],
+      "cohortImpact": "9A 92; 9B 74; 9D 70.",
+      "reversalConditions": "As Q1.#9.cohostCo."
+    },
+    {
+      "id": "Q5.#9.9C9D",
+      "verdict": "REJECT_PROPOSAL",
+      "reading": "Reject 9D (every branch displaces: 22 excluded, also drops the same-direction Dong clause that reinforces the opening; beyond R-CO) and 9C (adds a negative relationship note on 18 charts).",
+      "confidence": 0.68,
+      "evidenceRefs": [
+        "E04:L13",
+        "E16:claim9"
+      ],
+      "cohortImpact": "9D 92 -> 70; 9C 92 with a note on 18.",
+      "reversalConditions": "Owner adopts the all-branch form of X-04 (then 9D)."
+    },
+    {
+      "id": "Q6.notes",
+      "verdict": "REJECT_PROPOSAL",
+      "reading": "Reject the C options (12C, 13C, 14C): new sentences about sibling harm, spouse discord or spouse harm conflict with the never-surface-the-harm-tail mitigation and the no deterministic harm-to-relative policy. Withholding the opening is the safe form.",
+      "confidence": 0.8,
+      "evidenceRefs": [
+        "E18:OWNER_DECISION_REGISTER X-03",
+        "E16:claims 12,13,14"
+      ],
+      "cohortImpact": "Fires unchanged; notes would appear on 43/50/73 (#12), 40/46/85 (#13), 52/54/93 (#14).",
+      "reversalConditions": "Owner explicitly allows harm notes (X-03)."
+    },
+    {
+      "id": "Q6.#12.wording",
+      "verdict": "KEEP_CURRENT",
+      "reading": "Keep the opening annotation wording. After host-six exclusion the sentence about unevaluated adverse branches stays true for the wider zone and co-host branches; the owner should narrow it to outside the same palace so it does not imply the tail was ignored.",
+      "confidence": 0.6,
+      "evidenceRefs": [
+        "E01:L564",
+        "E05:L2"
+      ],
+      "cohortImpact": "Wording only; no cohort effect.",
+      "reversalConditions": "Owner prefers a different disclosure."
+    },
+    {
+      "id": "Q6.#13.wording",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "Split the 5-character opening quote (妻宜大 plus 美容 as one run) into two quotes or shorten to a 4-character piece (X-06). Read 大 as older only as a hedged translation: reciprocal Co entry says with Thien Luong suitable older [INFER] but 大 could be an intensifier before 美容. Keep the 朵 transcription unemended.",
+      "confidence": 0.6,
+      "evidenceRefs": [
+        "E06:L14",
+        "E06:L3",
+        "E06:L7",
+        "E01:L613"
+      ],
+      "cohortImpact": "Wording only; no cohort effect.",
+      "reversalConditions": "A reader fixes the reading of 大 either way."
+    },
+    {
+      "id": "Q6.sexGate",
+      "verdict": "REJECT_PROPOSAL",
+      "reading": "Reject 13G-male and 14G-male (and the male-plus-tail composites): chart sex is not an operand under the stated policy, and the gate is not representable in the engine.",
+      "confidence": 0.7,
+      "evidenceRefs": [
+        "E16:13G-male 14G-male not representable",
+        "E18:PACKET_13 PACKET_14"
+      ],
+      "cohortImpact": "Would have been 96 -> 48 (#13) and 114 -> 57 (#14); not representable, not adopted.",
+      "reversalConditions": "Owner changes the no-sex-operand policy."
+    },
+    {
+      "id": "Q6.#13.voice",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "Keep the predicate for all charts and add one sex-agnostic source-voice sentence: the passage speaks from a husband viewpoint about a wife and is not converted for other readers. Evidence: unmarked entries speak of wife and husband from a male side while three entries add 男女 explicitly [INFER]; the same volume names the spouse palace 夫君 for 女命 and has separate female verses [TEXT]; symmetric reading of the spouse palace is practitioner extension [CONV].",
+      "confidence": 0.55,
+      "evidenceRefs": [
+        "E06:L10",
+        "E06:L11",
+        "E06:L16",
+        "E06:L14",
+        "E08:L55",
+        "E08:L142",
+        "E01:L613"
+      ],
+      "cohortImpact": "Wording only; predicate unchanged (96 before; 56 after host-six exclusion).",
+      "reversalConditions": "Owner wants a sex gate (policy change) or a rewritten neutral claim."
+    },
+    {
+      "id": "Q6.#14.voice",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "Same as Q6.#13.voice; weaker case because the husband-should-be-older clause is relational and reads the same from either side.",
+      "confidence": 0.5,
+      "evidenceRefs": [
+        "E07:L13",
+        "E08:L55",
+        "E08:L142",
+        "E01:L664"
+      ],
+      "cohortImpact": "Wording only; predicate unchanged.",
+      "reversalConditions": "As Q6.#13.voice."
+    },
+    {
+      "id": "Q6.#14.kin",
+      "verdict": "KEEP_CURRENT",
+      "reading": "Keep 親上成親 with the existing historical-not-endorsed framing: it is a literal feature of the opening. Dropping it is a defensible owner or safety simplification, but then the sentence is no longer a full opening annotation. No domain objection either way.",
+      "confidence": 0.5,
+      "evidenceRefs": [
+        "E07:L13",
+        "E01:L664"
+      ],
+      "cohortImpact": "Wording only.",
+      "reversalConditions": "Owner or safety reviewer prefers describing the phrase instead of quoting it."
+    },
+    {
+      "id": "Q7.#1.verseGoverns",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "The verse (line 1, carries the no-Sat condition) governs the commentary (line 2) that glosses it: adjacent lines of one span, the commentary refers to this configuration, and the claim limitation verse_vo_sat_not_in_approved_sentence concedes the gap [TEXT/INFER]. Counter: the Tan Bien method elsewhere is softer than a hard filter (bright stars meeting Sat tinh not worrying; many bright stars plus many Sat tinh stay prosperous but unstable), and Tu Vi and Thien Phu at Dan or Than are bright seats.",
+      "confidence": 0.6,
+      "evidenceRefs": [
+        "E09:L1",
+        "E09:L2",
+        "E12:L78",
+        "E12:L140",
+        "E01:L6"
+      ],
+      "cohortImpact": "Cohort 2 -> 2 under all verse-governs options; outside scan 120 -> 85 (host six).",
+      "reversalConditions": "Owner or reader rules the commentary stands alone."
+    },
+    {
+      "id": "Q7.#1.starSet",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "Read Sat as the six sat tinh (Kinh, Da, Hoa, Linh, Dia Khong, Dia Kiep). Tan Bien defines its Luc Sat as six; bare Sat means That Sat in a neighbouring formation, but That Sat reading is geometrically inert (always opposite a Tu-Phu Menh, so unsatisfiable in tam phuong tu chinh and trivially absent in the host).",
+      "confidence": 0.65,
+      "evidenceRefs": [
+        "E09:L1",
+        "E10:L4",
+        "E11:L59",
+        "E11:L60",
+        "E12:L141",
+        "E19:L2"
+      ],
+      "cohortImpact": "B4 vs B6: cohort 2 -> 2 both; outside scan 105 vs 85.",
+      "reversalConditions": "Reader shows the verse uses the four-star sense."
+    },
+    {
+      "id": "Q7.#1.zone",
+      "verdict": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+      "reading": "Host (adjacency) versus tam phuong tu chinh (hoi hop, tam hop school) is not decided by either source. Fail-closed asymmetry favours the wider zone for this high-certainty sentence; not decided.",
+      "confidence": 0.4,
+      "evidenceRefs": [
+        "E09:L1",
+        "E10:L4",
+        "E12:L140",
+        "E13:L85",
+        "E17:L97"
+      ],
+      "cohortImpact": "Cohort 2 -> 2 either way. Outside scan: host six 85, tam phuong six 35.",
+      "reversalConditions": "A Tan Bien reader cites the verse zone."
+    },
+    {
+      "id": "Q7.#1.flanks",
+      "verdict": "REJECT_PROPOSAL",
+      "reading": "Reject counting a Kinh-Da flank (I1-D4/D6). For Giap the Loc Ton is at Dan, so Kinh and Da flank every Giap Menh at Dan (72 of 72 outside scan); counting flanks removes the Dan half for the verse own featured stem while the commentary states Dan and Than. The flank relation (giap) is a separate relation in the source vocabulary and the verse does not use it.",
+      "confidence": 0.65,
+      "evidenceRefs": [
+        "E17:L68",
+        "E13:L71-L86",
+        "E09:L2"
+      ],
+      "cohortImpact": "I1-D4/D6 cohort 2 -> 0; outside scan 18 / 2.",
+      "reversalConditions": "Reader shows the verse intends flank sat."
+    },
+    {
+      "id": "Q7.#1.wording",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "Send the certainty wording back to owner wording review (X-09): the sentence repeats the commentator certainty markers, a lifelong blessing and a wealth-and-rank promise, which is rhetorical emphasis not a general principle and stronger than the same book own hedged method. Attribute (the book says), drop absolutes, state the no-Sat condition if the verse is adopted, keep the not-verified-life-event line. No fires change.",
+      "confidence": 0.7,
+      "evidenceRefs": [
+        "E01:L6",
+        "E09:L2",
+        "E12:L78",
+        "E12:L140"
+      ],
+      "cohortImpact": "None on fires.",
+      "reversalConditions": "Owner rules the sentence a verbatim attribution only."
+    },
+    {
+      "id": "Q8.#14.ruping",
+      "verdict": "KEEP_CURRENT",
+      "reading": "Retain the Liem clause as unevaluated (option U), with a recorded lean to T (the shared palace or Tuong). Evidence: the Tuong natal context says Tuong neutralizes Liem malignancy (E07 L27; E08 L219), which is the agent of 免刑; the natal context ties Tuong temple to the only seats where Liem shares the palace (E07 L29); parallels outside #14 are one pair each way. Reading L makes the clause unreachable on W2 (Liem is balanced at Ty and Ngo), T makes it redundant; classical lists carry redundant glosses more often than never-applicable conditions [INFER]. Operationally identical to T and needs no brightness operand.",
+      "confidence": 0.58,
+      "evidenceRefs": [
+        "E07:L13",
+        "E07:L27",
+        "E07:L29",
+        "E08:L219",
+        "E14:section5",
+        "E16:claim14 14L 14T 14P-T 14P-L"
+      ],
+      "cohortImpact": "14L and 14T show 18 UNRESOLVED while the W2 profile is unapproved; under synthetic approval 14L 96 / 14T 114; 14P-T 56 / 14P-L 41 (report as run: 41 applies plus 15 unresolved).",
+      "reversalConditions": "A qualified reader rules L (then 14P-L, 41) or cites a co-star-slot 入廟 parallel in Phu The."
+    },
+    {
+      "id": "Q8.#14.runtimeTable",
+      "verdict": "REJECT_PROPOSAL",
+      "reading": "Reject evaluating the Liem 入廟 clause on the runtime (Tan Bien) table, where Tuong and Liem are both V at Ty and Ngo; C-STRICT requires the claim own W2 edition.",
+      "confidence": 0.6,
+      "evidenceRefs": [
+        "E14:section8 Q-BR-05",
+        "E15:L111"
+      ],
+      "cohortImpact": "No served change.",
+      "reversalConditions": "Owner approves cross-edition substitution (Q-BR-01 C-LABELLED)."
+    },
+    {
+      "id": "Q9.profileSelection",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "C-STRICT: a clause reads only its own edition table. Chinese tabular witnesses conflict with the Vietnamese table on 10 to 17 cells with a stable set of stars, a profile difference not noise [TEXT in audit]; brightness tables are school-specific [CONV]. juan2 claims read W2 only; the Tan Bien table (equal to the runtime table) serves Tan Bien claims such as #1; no WQC substitution for W2 claims (WQC differs from W2 on 10 real grades including Cu Mon at Thin and Tuat). REJECT 03-D.",
+      "confidence": 0.8,
+      "evidenceRefs": [
+        "E15:L105-L111",
+        "E14:section7",
+        "E14:section8"
+      ],
+      "cohortImpact": "No change: no current predicate uses brightness.",
+      "reversalConditions": "Owner approves labelled cross-edition substitution (Q-BR-01 C-LABELLED)."
+    },
+    {
+      "id": "Q9.folds",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "Accept only the listed folds, with the raw label stored beside the grade in a versioned fold list: 入廟 to 廟, 旺地 and 旺宮 to 旺, 陷地 and 陷宮 to 陷, 和平 to 平和, 庙 to 廟 [CONV]. Do not fold 不得地 into 陷, 得地 into 利益, or the 閑 overlay into any grade.",
+      "confidence": 0.7,
+      "evidenceRefs": [
+        "E14:section2",
+        "E15:L104",
+        "E08:L57-L60"
+      ],
+      "cohortImpact": "No served change.",
+      "reversalConditions": "A reader shows a folded pair is a distinct grade in this edition."
+    },
+    {
+      "id": "Q9.gaps",
+      "verdict": "KEEP_CURRENT",
+      "reading": "Leave the 9 unresolved W2 cells null (INDETERMINATE); do not fill from co-host lines (grade matches the co-star own grade 11 of 68 times), from WQC, or from outside memory. Seven 無標 cells mean printed without grade, which is not balanced or fallen. None of the 9 cells touches a current claim.",
+      "confidence": 0.8,
+      "evidenceRefs": [
+        "E14:section3"
+      ],
+      "cohortImpact": "None.",
+      "reversalConditions": "Owner approves cross-edition substitution for gaps only (03-C)."
+    },
+    {
+      "id": "Q9.cuMonXian",
+      "verdict": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+      "reading": "W2 has no fallen-class cell for Cu Mon although the Quan Loc entry has a 陷宮 clause, so the compiler table had one that W2 partial table lacks. The referent cannot be supplied from W2 and may not be taken from WQC for a W2 clause. Do not use the gap as evidence for or against any reading of the #7 tail.",
+      "confidence": 0.7,
+      "evidenceRefs": [
+        "E14:section6",
+        "E15:L111",
+        "E03:L13"
+      ],
+      "cohortImpact": "Not reached at Mao or Dau under any profile.",
+      "reversalConditions": "Owner approves WQC substitution for this cell (03-C) or a reader supplies a W2-internal referent."
+    }
+  ]
+}

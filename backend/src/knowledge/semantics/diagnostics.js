@@ -17,6 +17,8 @@ import { interpretChart } from '../../interpretation/pipeline.js';
 import { evaluateSemanticCondition, factsForChart } from './condition.js';
 import { applyQualifiers, validateQualifier } from './qualifiers.js';
 import { evaluateBrightnessLeaf } from './brightnessProfiles.js';
+import { ownData, snapshotData } from './plainSnapshot.js';
+import { types } from 'node:util';
 
 export const DIAGNOSTICS_GATE = 'internal-semantic-diagnostics/v1';
 export const SCENARIO_SCHEMA_VERSION = 'semantic-scenario/v1';
@@ -46,11 +48,23 @@ const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isStr = (v) => typeof v === 'string' && v.trim().length > 0;
 const sortedUnique = (items) => [...new Set(items)].sort();
 
-function treeOps(node, out = new Set()) {
-    if (Array.isArray(node)) node.forEach((n) => treeOps(n, out));
-    else if (isObj(node)) {
-        if (typeof node.op === 'string') out.add(node.op);
-        Object.values(node).forEach((v) => { if (v && typeof v === 'object') treeOps(v, out); });
+// Scenario documents are bounded plain data: a scenario file is ~600-900 nodes at depth ~10, so these limits leave
+// ample headroom while keeping validator cost independent of caller input. The condition engine applies its own,
+// tighter, tree limits later (condition.js / conditional/contract.js LIMITS).
+export const SCENARIO_LIMITS = Object.freeze({ nodes: 65536, depth: 48, keys: 8192, string: 1 << 16 });
+export const INVALID_SCENARIO_DATA = 'scenario must be acyclic bounded data: plain data with no accessors, Proxies, holes, symbols, cycles or over-limit size';
+
+// Operator discovery over an already-snapshotted (bounded, acyclic, accessor-free) tree: iterative, no recursion.
+function treeOps(root) {
+    const out = new Set();
+    const stack = [root];
+    while (stack.length) {
+        const node = stack.pop();
+        if (Array.isArray(node)) stack.push(...node);
+        else if (isObj(node)) {
+            if (typeof node.op === 'string') out.add(node.op);
+            for (const v of Object.values(node)) if (v && typeof v === 'object') stack.push(v);
+        }
     }
     return out;
 }
@@ -68,10 +82,15 @@ function validWitnesses(w) {
  * Structural validation of one scenario document. Returns { ok, errors[] }.
  * A scenario may not carry an approved qualifier: diagnostics never activate anything.
  */
-export function validateScenario(doc) {
+export function validateScenario(input) {
     const errors = [];
     const err = (m) => errors.push(m);
-    if (!isObj(doc)) return { ok: false, errors: ['scenario must be an object'] };
+    if (!isObj(input)) return { ok: false, errors: ['scenario must be an object'] };
+    // Snapshot first: nothing below reads the caller's object, so no getter, Proxy trap or deep/cyclic structure
+    // can run or recurse before the resource limits apply.
+    const snap = snapshotData(input, SCENARIO_LIMITS);
+    if (!snap.ok) return { ok: false, errors: [INVALID_SCENARIO_DATA] };
+    const doc = snap.value;
     for (const k of Object.keys(doc)) if (!FILE_KEYS.includes(k)) err(`unknown key: ${k}`);
     if (doc.schemaVersion !== SCENARIO_SCHEMA_VERSION) err(`schemaVersion must be ${SCENARIO_SCHEMA_VERSION}`);
     if (doc.label !== DIAGNOSTIC_LABEL) err(`label must be ${DIAGNOSTIC_LABEL}`);
@@ -110,9 +129,8 @@ export function validateScenario(doc) {
                 if (isObj(q)) qids.add(q.id);
             });
         }
-        let ops = null;
-        try { ops = treeOps([r.condition, ...(Array.isArray(r.qualifiers) ? r.qualifiers.map((q) => q?.condition) : [])]); } catch { err(`${at} conditions must be acyclic bounded data`); }
-        const usesBrightness = ops !== null && ops.has('brightness_in');
+        const ops = treeOps([r.condition, ...(Array.isArray(r.qualifiers) ? r.qualifiers.map((q) => q?.condition) : [])]);
+        const usesBrightness = ops.has('brightness_in');
         if (usesBrightness && !isStr(r.brightnessProfile)) err(`${at} uses brightness_in without a brightnessProfile`);
         if (!usesBrightness && r.brightnessProfile !== null) err(`${at} names a brightnessProfile but has no brightness_in leaf`);
         if (!validWitnesses(r.witnesses)) err(`${at}.witnesses must be {positive[], negative[]} of tuples`);
@@ -277,12 +295,24 @@ export function runClaimDiagnostics(claimId, normalizedChart, options = {}) {
     if (!isObj(options) || Object.getOwnPropertyDescriptor(options, 'enabled')?.value !== true) {
         return { enabled: false, gate: DIAGNOSTICS_GATE };
     }
-    const { scenarios, profiles } = options;
+    // Options are read as own data properties only: a getter or Proxy on the options, the scenario map or the
+    // scenario never runs, and an unreadable one is an INVALID_SCENARIO, not a throw.
+    const scenariosProp = ownData(options, 'scenarios');
+    const profilesProp = ownData(options, 'profiles');
+    const profiles = profilesProp.data ? profilesProp.value : undefined;
+    const scenarios = scenariosProp.data ? scenariosProp.value : undefined;
     const out = { enabled: true, gate: DIAGNOSTICS_GATE, claimId, label: DIAGNOSTIC_LABEL, ok: false, errors: [], baseline: null, records: [] };
-    const doc = isObj(scenarios) && typeof claimId === 'string' && Object.hasOwn(scenarios, claimId) ? scenarios[claimId] : null;
-    if (!doc) { out.errors.push('NO_SCENARIO'); return out; }
-    const v = validateScenario(doc);
-    if (!v.ok || doc.claimId !== claimId) { out.errors.push('INVALID_SCENARIO', ...v.errors); return out; }
+    const invalid = (...more) => { out.errors.push('INVALID_SCENARIO', ...more); return out; };
+    if (types.isProxy(options) || (scenariosProp.found && !scenariosProp.data) || (isObj(scenarios) && types.isProxy(scenarios))) return invalid(INVALID_SCENARIO_DATA);
+    const entry = isObj(scenarios) && typeof claimId === 'string' ? ownData(scenarios, claimId) : null;
+    if (!entry || !entry.found) { out.errors.push('NO_SCENARIO'); return out; }
+    if (!entry.data) return invalid(INVALID_SCENARIO_DATA);
+    if (!entry.value) { out.errors.push('NO_SCENARIO'); return out; }
+    const v = validateScenario(entry.value);
+    if (!v.ok) return invalid(...v.errors);
+    // Evaluate the validated snapshot, never the caller's live object.
+    const doc = snapshotData(entry.value, SCENARIO_LIMITS).value;
+    if (doc.claimId !== claimId) return invalid(...v.errors);
     const gate = runtimeGate(claimId, doc.palace, normalizedChart);
     const facts = factsForChart(normalizedChart);
     out.ok = true;

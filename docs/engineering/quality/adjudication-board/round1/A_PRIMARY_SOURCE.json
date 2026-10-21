@@ -1,0 +1,207 @@
+{
+  "schema": "adjudication-board-member/v1",
+  "round": 1,
+  "member": "A",
+  "role": "PRIMARY_SOURCE_ANALYST",
+  "model": "claude-opus-5-5",
+  "label": "AI_ASSESSMENT_NOT_A_DECISION",
+  "note": "Provisional internal B3 editorial assessment by an AI board member. Not human or expert approval, not an owner decision, not a Source Review score, not a release. All claims stay releasePermission withheld. No runtime, scenario, profile or claim file changed. Counts are on the fixed 1152-chart engineering cohort (eligible for internal evaluation, not prevalence).",
+  "cohort": {
+    "id": "solar-1984-1995-monthly15-hours0-6-12-18-sex-v1",
+    "charts": 1152,
+    "report": "docs/engineering/semantic-engine/diagnostics-report.json",
+    "reportSha256Lf": "23b5b7059e93f1733fe1dae8b72e4ed856bf00f319c6b60a53cbb452f0bfbeac",
+    "verification": "node backend/scripts/semanticDiagnosticsReport.mjs --check -> exit 0 (61 readings; MATCH 51, BOUNDED_UNRESOLVED 4, NOT_REPRESENTABLE 6, MISMATCH 0)",
+    "extraInMemoryReadings": {
+      "method": "runClaimDiagnostics over fixedCoverageInputs() with in-memory scenario clones; nothing written",
+      "12B-hostOpp": 22,
+      "13B-hostOpp": 34,
+      "14B-hostOpp": 36,
+      "14B-host+V": 56,
+      "14B-hostOpp+V": 30
+    }
+  },
+  "evidence": {
+    "W2": { "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt", "sha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7", "edition": "iztro-juan2-2f00e2ab0c80", "authenticated": false },
+    "span2": { "path": "docs/knowledge/research/juan2-palace/tai-tuvi-span.txt", "sha256": "e1775da2696c9c9069a6f6229b7bb606bfebad004c9e41dc38bab1eb6928599c", "w2Lines": "634-635" },
+    "section2": { "path": "docs/knowledge/research/juan2-palace/I02-full-section.txt", "sha256": "d01cdb3c1b04aefd5a835d6829c416cab5ccdb46a257d55c4466dfb4288430f5", "w2Lines": "633-662" },
+    "span7": { "path": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-source-span.txt", "sha256": "ae7aec7a8cb175d88b956f6562e7ccc138b45c65268c7bd0f7a7aba5a0966443", "w2Lines": "748-749" },
+    "context7": { "path": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-context.txt", "sha256": "bc5cb3737a70e083f983b4498af51281a266ae35ba2df71aa75fa46e7ad42ba4" },
+    "span9": { "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-span.txt", "sha256": "525f6d99ce9ea7241944b550fe9587f318eaad1e32c4d24bca43bc6380549989", "w2Lines": "724" },
+    "context9": { "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-context.txt", "sha256": "5c5f7a54b37ec1695bd08f0b6c8691760955c3c3c1bdc33cae4569838986acf2" },
+    "span12": { "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-span.txt", "sha256": "fe1d0cd0683232fa5ab9bf3cfd9e81608314f94f9195e673bce0622ee8183e5a", "w2Lines": "554" },
+    "context12": { "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-context.txt", "sha256": "942fc38de490d0204a85ed272da3f982db415162f69da9ae74623930ecfe2c97" },
+    "span13": { "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-span.txt", "sha256": "c241087fa39c77a40db731dec371f0e141a00c79c80652ce877fd560baa41aed", "w2Lines": "589" },
+    "span14": { "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-span.txt", "sha256": "37ecb598f32da2f117340fa258b14e6c262a6004079f7b42e38b80e52e0fca73", "w2Lines": "588" },
+    "context14": { "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-context.txt", "sha256": "d889dcd19caabb150b5b371fbf20b3bc33d1aed2b7a9e36db4bf03e7b0060104" },
+    "span1": { "path": "docs/knowledge/passages/tu-phu-dong-cung/span.txt", "sha256": "107476e3995c1079965e52f718cd90696e226a9dcab0ca27b43d1c0f4b6b559b", "edition": "tan-bien-retypeset-277-cover-1956", "locator": "phu-giai/57", "quoted": false },
+    "claims": { "path": "docs/knowledge/interpretation-claims.json", "sha256Lf": "3b3f4587a8850c44b57953a783f404663bdd429aaa5fc75e518241e614ec4b7d" },
+    "profileW2": { "path": "backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json", "sha256Lf": "854d53a49313f471b3ef9f632b542fe24ec984d139f7474bec5eda094a3b1ef7" },
+    "profileRT": { "path": "backend/src/data/brightness-profiles/rt-engine-convention.v1.json", "sha256Lf": "b6d90e0574d777b243541abd3e83a60d5b8811540a494b65b1fbb69d3d40b63d" },
+    "profileWQC": { "path": "backend/src/data/brightness-profiles/wqc-qing-ws2.v1.json", "sha256Lf": "560e7e3dde1fa80c05792e220b347985a4e24e5bc1828d35eec456185b772bdb" },
+    "brightnessAdjudication": { "path": "docs/engineering/BRIGHTNESS_ADJUDICATION.md", "sha256Lf": "25ccb1c1644a8abe638361ce2bd402641fbd9ce11e622acfc96605a9615af687" },
+    "contract": { "path": "docs/engineering/CLAIM_SEMANTICS_CONTRACT.md", "sha256Lf": "80bb4a4455380b9f51f1aaf3b46b1379f9693ba7d04e8ab150ec2796102f8e69", "lines": "82-85 (G-1..G-4)" },
+    "terminology": { "path": "docs/knowledge/research/knowledge-wave-2/OPERAND_TERMINOLOGY_COLLATION.md", "sha256": "efaeb65128b9fbad821e31ab1edb0ee3f3fe7d2eeaa513d1ad3ef80f136398c3", "lines": "87-127" }
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "topic": "X-01 R-CO co-host / opposite-clause precedence",
+      "claims": ["#2", "#9", "#12", "#13", "#14"],
+      "rule": "Per claim, not global: a later clause suppresses the opening only if its condition is strictly more specific, met at host, and its outcome conflicts in the same domain; reciprocal entries break ties.",
+      "perClaim": [
+        { "claim": "#2", "claimId": "interp-quanshu-tai-bach-tu-vi-four-adverse-host", "verdict": "KEEP_CURRENT", "reading": "every co-host (reject I2-D, I2-E)", "confidence": "MEDIUM", "evidenceRefs": ["W2:634", "W2:643", "W2:645", "W2:648", "W2:652"], "cohortImpact": "I2-A 22 / I2-B 28 kept; I2-D 11 and I2-E 5 rejected" },
+        { "claim": "#9", "claimId": "interp-quanshu-no-boc-thien-luong-host", "verdict": "PROVISIONAL_B3_EDITORIAL", "reading": "9B (Thien Co co-host overrides; Thien Dong does not)", "confidence": "MEDIUM", "evidenceRefs": ["W2:724", "W2:714", "W2:717"], "cohortImpact": "92 -> 74 (9D 70 and 9C note 18 rejected)" },
+        { "claim": "#12", "claimId": "interp-quanshu-huynh-de-tu-vi-host", "verdict": "PROVISIONAL_B3_EDITORIAL", "reading": "12B-host (tail exclusion; no co-host conflict)", "confidence": "MEDIUM", "evidenceRefs": ["W2:554", "W2:560", "W2:562", "W2:564", "W2:567"], "cohortImpact": "88 -> 45" },
+        { "claim": "#13", "claimId": "interp-quanshu-phu-the-thien-luong-host", "verdict": "PROVISIONAL_B3_EDITORIAL", "reading": "13B-host (tail exclusion; co-hosts same direction)", "confidence": "LOW", "evidenceRefs": ["W2:589", "W2:578", "W2:582"], "cohortImpact": "96 -> 56" },
+        { "claim": "#14", "claimId": "interp-quanshu-phu-the-thien-tuong-host", "verdict": "PROVISIONAL_B3_EDITORIAL", "reading": "14B-host+V (tail and Vu Khuc exclusion; Tu Vi kept; Liem per Q8-T)", "confidence": "MEDIUM", "evidenceRefs": ["W2:588", "W2:581", "W2:583"], "cohortImpact": "114 -> 56 (computed without brightness leaf; equals 14P-T under synthetic W2 approval)" }
+      ],
+      "reversalConditions": [
+        "Reader or edition showing Juan2 co-host clauses are additive glosses that never displace the opening (restores 9A, drops 14V)",
+        "Ruling that entry-final tails scope only the immediately preceding clause (restores 12A/13A/14A)",
+        "Ruling that spouse-trait and discord clauses are independent dimensions (restores 13A)"
+      ],
+      "anticipatedDissent": "Attribution-only (R0): wording already discloses unevaluated branches; symmetric specific-over-general would also drop #2 on co-host charts (I2-D)."
+    },
+    {
+      "id": "Q2",
+      "topic": "X-02 R-ZONE qualifier scope",
+      "claims": ["#2", "#7", "#12", "#13", "#14"],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "host palace for bare 加 tails; reject tam phuong tu chinh, flanks and Thien Khong; host+opposite named as strongest alternative",
+      "confidence": "MEDIUM",
+      "confidenceNote": "MEDIUM against tptc/flanks (explicit contrary vocabulary in W2); LOW-MEDIUM for host vs host+opposite (single explicit precedent W2:601)",
+      "evidenceRefs": ["W2:601", "W2:602", "W2:603", "W2:628", "W2:630", "W2:664", "W2:477", "W2:499"],
+      "cohortImpact": {
+        "#2": { "host": 28, "tptc": 72 },
+        "#7": { "host": 14, "tptc": 1, "note": "only if Q4 resolves to exclusion" },
+        "#12": { "host": 45, "hostOpp": 22, "tptc": 15, "hostTK": 38 },
+        "#13": { "host": 56, "hostOpp": 34, "tptc": 11, "hostTK": 50 },
+        "#14": { "host": 62, "hostOpp": 36, "tptc": 21, "hostTK": 60, "hostWithV": 56, "hostOppWithV": 30 }
+      },
+      "reversalConditions": [
+        "Juan2-family statement that palace 加 includes 對宮 or 三方",
+        "Qualified reader citing a convention for these palace lists"
+      ],
+      "anticipatedDissent": "Vietnamese tam-phuong practice would read host+opposite or tptc."
+    },
+    {
+      "id": "Q3",
+      "topic": "#2 Khong/Kiep identity and co-host applicability",
+      "claims": ["#2"],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "I2-B: 空劫 = Dia Khong + Dia Kiep; every co-host; host",
+      "confidence": "MEDIUM",
+      "evidenceRefs": ["W2:92", "W2:505", "W2:506", "W2:511", "W2:512", "W2:536", "W2:642", "W2:634", "OPERAND_TERMINOLOGY_COLLATION.md:94-127"],
+      "directVsInference": "Direct: W2 uses 地空 and 天空 for one star paired with 地劫, separate from 截路空亡/旬空. Inference: engine dia_khong is the operand for that star (no 全書 placement rule committed).",
+      "cohortImpact": "22 -> 28 (+6); C/C2 34 (C2 = C, so B's gains are a subset of C's; the extra 6 under C come from Thien Khong alone); D 11 and E 5 rejected",
+      "safety": "Adopting B requires a wording update naming Dia Khong/Dia Kiep (limitation khong_kiep_aliases_not_implemented); Pha Quan reciprocal extreme-poverty clause never surfaces.",
+      "reversalConditions": [
+        "全書-family placement rule tying 天空 to the year branch",
+        "Reader ruling that W2's 地空 heading is an iztro modernisation"
+      ],
+      "anticipatedDissent": "V1-based view that the 全書 roster lacks Dia Khong (reading C)."
+    },
+    {
+      "id": "Q4",
+      "topic": "#7 adverse-tail applicability",
+      "claims": ["#7"],
+      "verdict": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+      "reading": "lean I7-A (tail tied to the 陷宮 clause, unreachable at Mao on W2); fail-closed fallback I7-B6 host if a value is required; I7-Bz rejected",
+      "confidence": "LOW",
+      "evidenceRefs": ["W2:748", "W2:749", "W2:294-299", "W2:739", "W2:556", "W2:292"],
+      "cohortImpact": "I7-A 18; I7-B6 14; I7-B4 14; I7-Bz 1; I7-G not representable",
+      "reversalConditions": [
+        "Reader ruling on the scope of 更 in this list genre",
+        "A second Juan2-family witness with different clause order"
+      ],
+      "anticipatedDissent": "Malefics always damage a career note (natal Giap-Kinh line W2:292); prior AI recommendation B6."
+    },
+    {
+      "id": "Q5",
+      "topic": "#9 Thien Co co-host precedence",
+      "claims": ["#9"],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "9B",
+      "confidence": "MEDIUM",
+      "evidenceRefs": ["W2:724", "W2:714", "W2:717"],
+      "cohortImpact": "92 -> 74 (9A 92; 9C 92 with note on 18; 9D 70)",
+      "reversalConditions": ["Ruling that Juan2 co-host clauses are additive glosses (restores 9A)"],
+      "anticipatedDissent": "Claim is only an annotation of the opening; withholding on 18 charts hides a source sentence."
+    },
+    {
+      "id": "Q6",
+      "topic": "#12-#14 adverse tails, contextual wording, gender",
+      "claims": ["#12", "#13", "#14"],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "exclusion at host for all three tails (12B-host, 13B-host, 14B-host+V); no note sentences; revise the 'not evaluated' disclosure to 'evaluated in host palace only'",
+      "confidence": "MEDIUM",
+      "confidenceNote": "MEDIUM for #12 and #14; LOW for #13",
+      "gender": {
+        "verdict": "KEEP_CURRENT",
+        "reading": "Contract G-3(A): attribute to both sexes with existing disclosures",
+        "rejected": { "verdict": "REJECT_PROPOSAL", "readings": ["13G-male (48)", "13G-male+B-host (30)", "14G-male (57)", "14G-male+B-host (32)", "14P-T+male (29)", "13G-neutral", "14G-neutral"], "basis": "chart sex is not an operand (contract G-2, hard policy); neutral reframing barred by G-1" },
+        "confidence": "HIGH"
+      },
+      "evidenceRefs": ["W2:554", "W2:588", "W2:589", "CLAIM_SEMANTICS_CONTRACT.md:82-85"],
+      "cohortImpact": { "#12": "88 -> 45 (note option 43)", "#13": "96 -> 56 (note option 40)", "#14": "114 -> 56 (tail only 62; note option 52)" },
+      "safety": "Notes would surface harm-to-relative (#12, #14) or discord (#13) language; exclusion adds no text. Kin-marriage phrase (X-07) untouched.",
+      "reversalConditions": ["As Q1 and Q2", "Owner-admitted sex operator under the contract admission path (this member would still not recommend it)"],
+      "anticipatedDissent": "13A: discord does not contradict a spouse-trait description."
+    },
+    {
+      "id": "Q7",
+      "topic": "#1 no-Sat condition and certainty wording",
+      "claims": ["#1"],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "verse no-Sat governs the commentary (I1-B family); flanking Kinh/Da are not Sat (reject I1-D4/D6) and Sat is not That Sat (reject I1-X); star set and zone ABSTAIN_INSUFFICIENT_EVIDENCE; certainty wording sent back for attributed paraphrase without a certainty adverb in B3's voice",
+      "confidence": "MEDIUM",
+      "subVerdicts": [
+        { "item": "verse governs", "verdict": "PROVISIONAL_B3_EDITORIAL", "confidence": "MEDIUM" },
+        { "item": "star set four/six and zone host/tptc", "verdict": "ABSTAIN_INSUFFICIENT_EVIDENCE", "confidence": "LOW" },
+        { "item": "flanks count as Sat", "verdict": "REJECT_PROPOSAL", "confidence": "MEDIUM" },
+        { "item": "certainty wording", "verdict": "PROVISIONAL_B3_EDITORIAL", "reading": "send back for rewording", "confidence": "MEDIUM" }
+      ],
+      "evidenceRefs": ["docs/knowledge/passages/tu-phu-dong-cung/span.txt:1-2", "docs/knowledge/interpretation-decisions/tu-phu-dong-cung.json#disagreement", "W2:477"],
+      "cohortImpact": "fires 2 under A/B4/B6/C4/C6; 0 under D4/D6/X; adopted items change 0 charts (outside-scan 105/85/75/35 copied from the register, not recomputed)",
+      "reversalConditions": ["Tan Bien passage defining the vo Sat zone or star set", "Reader ruling that phu commentary stands alone"],
+      "anticipatedDissent": "Review B: commentary sentence stands alone (I1-A)."
+    },
+    {
+      "id": "Q8",
+      "topic": "#14 referent of 入廟 in the Liem Trinh clause",
+      "claims": ["#14"],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "T (shared palace / Thien Tuong)",
+      "confidence": "LOW",
+      "confidenceNote": "LOW-MEDIUM: W2-internal consistency evidence is direct (L vacuous on W2, WQC and RT), grammar leans L",
+      "evidenceRefs": ["W2:588", "W2:220", "W2:314", "W2:219", "W2:312", "W2:748"],
+      "cohortImpact": "14T 114 vs 14L 96; combined with tail and Vu Khuc: T 56 vs L 41 (no runtime brightness leaf needed on W2)",
+      "reversalConditions": ["Any Juan2-family or Qing witness grading Liem Trinh 廟 at Ty/Ngo", "Reader ruling on the grammar (L is the fail-closed fallback, 41)"],
+      "anticipatedDissent": "Subject of 入廟 is the star just named: take L or ABSTAIN (U)."
+    },
+    {
+      "id": "Q9",
+      "topic": "brightness profile selection and unresolved cells",
+      "claims": ["#4", "#6", "#7", "#14"],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "W2 profile, cell-scoped, raw labels only (04-B in substance) for the six needed cells; 9 W2 UNRESOLVED cells stay unresolved with no substitution; RT unfit for W2-bound clauses; WQC corroboration only",
+      "confidence": "MEDIUM",
+      "cells": [
+        { "cell": "cu_mon Mao/Dau", "W2": "入廟", "WQC": "廟", "RT": "M", "w2Line": 295 },
+        { "cell": "thien_co Mao/Dau", "W2": "旺地", "WQC": "旺", "RT": "M", "w2Line": 149 },
+        { "cell": "tu_vi Suu/Mui", "W2": "入廟", "WQC": "廟", "RT": "Đ", "w2Line": 134 },
+        { "cell": "pha_quan Suu/Mui", "W2": "旺地", "WQC": "旺", "RT": "V", "w2Line": 372 },
+        { "cell": "thien_tuong Ty/Ngo", "W2": "入廟", "WQC": "廟", "RT": "V", "w2Line": 314 },
+        { "cell": "liem_trinh Ty/Ngo", "W2": "和平", "WQC": "平和", "RT": "V", "w2Line": 220 }
+      ],
+      "unresolvedW2Cells": ["tu_vi Ty", "tu_vi Mao", "tu_vi Dau", "thien_phu Ty", "thien_phu Ngo", "thien_luong Ti", "thien_luong Hoi", "pha_quan Ti", "pha_quan Hoi"],
+      "unresolvedTouchCurrentClaims": false,
+      "foldInferenceRequired": false,
+      "evidenceRefs": ["backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json", "backend/src/data/brightness-profiles/wqc-qing-ws2.v1.json", "backend/src/data/brightness-profiles/rt-engine-convention.v1.json", "BRIGHTNESS_ADJUDICATION.md:58", "BRIGHTNESS_ADJUDICATION.md:184", "W2:294-299"],
+      "cohortImpact": "#4/#7 陷宮 clause reached on 0 charts at Mao/Dau under any profile; #6 0; #14 T 56 / L 41 (RT would silently fail the T premise: Thien Tuong V not M at Ty/Ngo)",
+      "reversalConditions": ["Authentication or collation of W2 changing any tabled cell", "Q-BR-01 resolving against single-edition reading"],
+      "anticipatedDissent": "Do not use a partial AI-read table until a human reads all 168 cells (02-B / 04-D)."
+    }
+  ]
+}
