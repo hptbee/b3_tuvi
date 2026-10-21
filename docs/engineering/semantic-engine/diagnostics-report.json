@@ -2,7 +2,7 @@
   "schema": "semantic-diagnostics-report/v1",
   "label": "EXPERIMENTAL_NOT_APPROVED",
   "gate": "internal-semantic-diagnostics/v1",
-  "note": "Internal engineering diagnostics. Counts are on the fixed engineering cohort, not prevalence. No reading is an owner decision, approval, Source Review score or release; every scenario qualifier is inactive and no brightness profile is approved. \"fires\" counts hypotheticalApplicability APPLIES; \"expected\" is copied from the adjudication JSON.",
+  "note": "Internal engineering diagnostics. Counts are on the fixed engineering cohort, not prevalence. No reading is an owner decision, approval, Source Review score or release; every scenario qualifier is inactive and no brightness profile is approved. \"fires\" counts hypotheticalApplicability APPLIES; \"expected\" is copied from the adjudication JSON. \"syntheticApprovalCheck\" re-runs brightness-gated readings against an in-memory copy of the profile with a fixture approval (SYNTHETIC_IN_MEMORY_APPROVAL_NOT_A_DECISION) only to pin exact counts; it is not an approval and is never written to a profile.",
   "cohort": {
     "id": "solar-1984-1995-monthly15-hours0-6-12-18-sex-v1",
     "charts": 1152,
@@ -18,6 +18,12 @@
       "MISMATCH": 0,
       "NOT_REPRESENTABLE": 6,
       "NO_EXPECTATION": 0
+    },
+    "syntheticApprovalCheck": {
+      "label": "SYNTHETIC_IN_MEMORY_APPROVAL_NOT_A_DECISION",
+      "readings": 4,
+      "MATCH": 4,
+      "MISMATCH": 0
     }
   },
   "claims": [
@@ -2554,7 +2560,14 @@
             "gained": 0,
             "lost": 18
           },
-          "parity": "BOUNDED_UNRESOLVED"
+          "parity": "BOUNDED_UNRESOLVED",
+          "syntheticApprovalCheck": {
+            "label": "SYNTHETIC_IN_MEMORY_APPROVAL_NOT_A_DECISION",
+            "profileId": "w2-iztro-juan2",
+            "fires": 96,
+            "unresolved": 0,
+            "parity": "MATCH"
+          }
         },
         {
           "id": "14T",
@@ -2603,7 +2616,14 @@
             "gained": 0,
             "lost": 0
           },
-          "parity": "BOUNDED_UNRESOLVED"
+          "parity": "BOUNDED_UNRESOLVED",
+          "syntheticApprovalCheck": {
+            "label": "SYNTHETIC_IN_MEMORY_APPROVAL_NOT_A_DECISION",
+            "profileId": "w2-iztro-juan2",
+            "fires": 114,
+            "unresolved": 0,
+            "parity": "MATCH"
+          }
         },
         {
           "id": "14P-T",
@@ -2708,7 +2728,14 @@
             "gained": 0,
             "lost": 58
           },
-          "parity": "BOUNDED_UNRESOLVED"
+          "parity": "BOUNDED_UNRESOLVED",
+          "syntheticApprovalCheck": {
+            "label": "SYNTHETIC_IN_MEMORY_APPROVAL_NOT_A_DECISION",
+            "profileId": "w2-iztro-juan2",
+            "fires": 56,
+            "unresolved": 0,
+            "parity": "MATCH"
+          }
         },
         {
           "id": "14P-L",
@@ -2813,7 +2840,14 @@
             "gained": 0,
             "lost": 73
           },
-          "parity": "BOUNDED_UNRESOLVED"
+          "parity": "BOUNDED_UNRESOLVED",
+          "syntheticApprovalCheck": {
+            "label": "SYNTHETIC_IN_MEMORY_APPROVAL_NOT_A_DECISION",
+            "profileId": "w2-iztro-juan2",
+            "fires": 41,
+            "unresolved": 0,
+            "parity": "MATCH"
+          }
         },
         {
           "id": "14G-male",

@@ -14,7 +14,9 @@ import { loadBrightnessProfiles, profileContentSha256 } from '../src/knowledge/s
 import {
     COMPARISONS, DIAGNOSTICS_GATE, DIAGNOSTIC_LABEL, DEFAULT_SCENARIO_DIR, loadScenarios, runClaimDiagnostics, validateScenario
 } from '../src/knowledge/semantics/diagnostics.js';
-import { buildDiagnosticsReport, castChart, parseTuple, renderReport, REPORT_PATH, tupleOf } from '../scripts/semanticDiagnosticsReport.mjs';
+import {
+    buildDiagnosticsReport, castChart, parseTuple, renderReport, REPORT_PATH, SYNTHETIC_LABEL, syntheticApprovalProfiles, tupleOf
+} from '../scripts/semanticDiagnosticsReport.mjs';
 import { fixedCoverageInputs, interpretationApplicabilityReport } from '../scripts/interpretationApplicability.mjs';
 import { parseRegister } from '../scripts/claimTraceability.mjs';
 
@@ -55,12 +57,12 @@ const allReadings = (doc) => [...doc.readings, ...doc.unrepresentableReadings];
 const sample = fixedCoverageInputs()[100];
 
 // A W2 copy whose approval (pinned to version and content hash, covering the grade-fold inference) is set in memory.
-// TEST FIXTURE ONLY: not a decision, no real reviewers, never written to disk.
+// The same helper the report's --check uses. FIXTURE ONLY: not a decision, no real reviewers, never written to disk.
 function syntheticallyApproved({ covers = ['INF-W2-FOLD-01'] } = {}) {
-    const copy = structuredClone(profiles);
-    const w2 = copy['w2-iztro-juan2'];
-    w2.approval = { status: 'approved', ref: 'TEST-FIXTURE-NOT-A-DECISION', decisionRef: 'Q-BR-04', reviewers: ['test-fixture-a', 'test-fixture-b'],
-        version: w2.version, contentSha256: profileContentSha256(w2), covers };
+    const copy = syntheticApprovalProfiles(profiles, ['w2-iztro-juan2'], { covers });
+    assert.equal(copy['w2-iztro-juan2'].approval.ref, SYNTHETIC_LABEL);
+    assert.equal(profiles['w2-iztro-juan2'].approval.status, 'unapproved', 'the loaded profile is untouched');
+    assert.equal(copy['w2-iztro-juan2'].approval.contentSha256, profileContentSha256(profiles['w2-iztro-juan2']));
     return copy;
 }
 function deepFreeze(v) { if (v && typeof v === 'object') { Object.values(v).forEach(deepFreeze); Object.freeze(v); } return v; }
@@ -257,6 +259,77 @@ test('brightness-gated readings: UNRESOLVED with the unapproved W2 profile, reco
     assert.ok(mismatch.reasonCodes.includes('PROFILE_MISMATCH'));
 });
 
+test('report check pins brightness-gated readings exactly under the synthetic approval; a star swap fails it', () => {
+    const id = 'interp-quanshu-phu-the-thien-tuong-host';
+    const summary = report().summary.syntheticApprovalCheck;
+    assert.deepEqual(summary, { label: SYNTHETIC_LABEL, readings: 4, MATCH: 4, MISMATCH: 0 });
+    for (const r of BRIGHTNESS_GATED) {
+        const c = readingRow(id, r).syntheticApprovalCheck;
+        assert.deepEqual(c, { label: SYNTHETIC_LABEL, profileId: 'w2-iztro-juan2', fires: ORACLE[id][r].firesAfter, unresolved: 0, parity: 'MATCH' }, r);
+    }
+    // Swap the 入廟 star of 14L (Liêm Trinh -> Thiên Tướng): the bounded parity cannot see it, the synthetic check does.
+    const swapped = structuredClone(scenarios[id]);
+    const leaf = swapped.readings.find((x) => x.id === '14L').qualifiers[0].condition.items[1].item;
+    assert.equal(leaf.star, 'liem_trinh');
+    leaf.star = 'thien_tuong';
+    const doc = buildDiagnosticsReport({ scenarios: { [id]: swapped }, profiles });
+    const row = doc.claims[0].readings.find((x) => x.id === '14L');
+    assert.equal(row.parity, 'BOUNDED_UNRESOLVED', '96 <= 96 <= 114 still holds');
+    assert.equal(row.syntheticApprovalCheck.fires, 114);
+    assert.equal(row.syntheticApprovalCheck.parity, 'MISMATCH');
+    assert.equal(doc.summary.syntheticApprovalCheck.MISMATCH, 1);
+});
+
+test('REPLACES_CONDITION_TREE keeps every non-condition runtime reason (school mismatch -> NOT_APPLICABLE)', () => {
+    // Chart fixture through the existing input seam: the claims carry schoolId vn-tam-hop-default, so another schoolId
+    // makes eligibility add school_mismatch (a non-condition reason) while the structural facts are unchanged.
+    const id = 'interp-quanshu-no-boc-thien-luong-host';
+    const chart = castChart(parseTuple(scenarios[id].readings[0].witnesses.positive[0]));
+    const real = runClaimDiagnostics(id, chart, { enabled: true, scenarios, profiles });
+    assert.equal(real.baseline.eligible, true);
+    assert.ok(real.records.every((r) => r.hypotheticalApplicability === 'APPLIES'));
+    const other = runClaimDiagnostics(id, { ...chart, schoolId: 'synthetic-other-school' }, { enabled: true, scenarios, profiles });
+    assert.deepEqual(other.baseline, { eligible: false, reasons: ['school_mismatch'] });
+    for (const rec of other.records) {
+        assert.equal(rec.baseStatus, 'MATCH', `${rec.readingId}: the reading condition itself still matches`);
+        assert.equal(rec.hypotheticalApplicability, 'NOT_APPLICABLE', rec.readingId);
+        assert.equal(rec.comparison, 'SAME', rec.readingId);
+        assert.ok(rec.reasonCodes.includes('NON_CONDITION_GATE_FAILED') && rec.reasonCodes.includes('school_mismatch'), rec.readingId);
+    }
+});
+
+test('runtime conditions_not_evaluated (data-integrity failure) is never overridden: UNRESOLVED', () => {
+    const id = 'interp-quanshu-no-boc-thien-luong-host';
+    const chart = castChart(parseTuple(scenarios[id].readings[0].witnesses.positive[0]));
+    const fixtures = {
+        // inconsistent_star_index: one host star dropped from the star index only (palaces unchanged)
+        inconsistentStarIndex: (() => {
+            const c = structuredClone(chart);
+            const star = c.palaces.find((p) => p.functionId === 'no_boc').stars.find((s) => s.starId && s.starId !== 'thien_luong').starId;
+            delete c.byStarId[star];
+            return c;
+        })(),
+        // missing_or_ambiguous_palace: host palace function status not known
+        unknownPalace: (() => {
+            const c = structuredClone(chart);
+            c.palaces.find((p) => p.functionId === 'no_boc').functionStatus = 'unknown';
+            return c;
+        })()
+    };
+    for (const [name, c] of Object.entries(fixtures)) {
+        const res = runClaimDiagnostics(id, c, { enabled: true, scenarios, profiles });
+        assert.deepEqual(res.baseline, { eligible: false, reasons: ['conditions_not_evaluated'] }, name);
+        for (const rec of res.records) {
+            assert.equal(rec.hypotheticalApplicability, 'UNRESOLVED', `${name} ${rec.readingId}`);
+            assert.equal(rec.comparison, 'UNRESOLVED');
+            assert.ok(rec.reasonCodes.includes('RUNTIME_CONDITIONS_NOT_EVALUATED'));
+        }
+    }
+    // The star-index fixture leaves the semantic facts intact, so without the fail-closed rule it would read as GAINED.
+    const rec = runClaimDiagnostics(id, fixtures.inconsistentStarIndex, { enabled: true, scenarios, profiles }).records[0];
+    assert.equal(rec.baseStatus, 'MATCH');
+});
+
 test('witnesses behave as recorded', () => {
     const synthetic = syntheticallyApproved();
     let n = 0;
@@ -400,13 +473,15 @@ test('pipeline, whole-chart and public outputs are byte-identical with diagnosti
 test('no runtime file imports the diagnostics runner or the scenario files', () => {
     const backend = fileURLToPath(BACKEND);
     const files = [];
-    const walk = (dir) => { for (const name of readdirSync(dir)) {
-        // Generated/tooling directories (c8 coverage output, dot-directories) are not runtime code.
-        if (name === 'node_modules' || name === 'test' || name === 'coverage' || name.startsWith('.')) continue;
+    // Skipped at the backend top level only: the test suite, c8 coverage output, installed packages and dot-directories.
+    // A directory named `test`, `coverage` or `.x` deeper inside src/ or scripts/ is still scanned.
+    const TOP_SKIP = new Set(['node_modules', 'test', 'coverage']);
+    const walk = (dir, top) => { for (const name of readdirSync(dir)) {
+        if (top && (TOP_SKIP.has(name) || name.startsWith('.'))) continue;
         const full = join(dir, name);
-        if (statSync(full).isDirectory()) walk(full); else if (/\.(m?js|cjs|json)$/.test(name)) files.push(full);
+        if (statSync(full).isDirectory()) walk(full, false); else if (/\.(m?js|cjs|json)$/.test(name)) files.push(full);
     } };
-    walk(backend);
+    walk(backend, true);
     const src = join(backend, 'src') + sep;
     const self = join(backend, 'src', 'knowledge', 'semantics', 'diagnostics.js');
     const scenarioDir = join(backend, 'src', 'knowledge', 'semantics', 'scenarios') + sep;
