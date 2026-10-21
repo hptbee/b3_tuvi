@@ -56,7 +56,10 @@ const A = 'interp-quanshu-tai-bach-tu-vi-four-adverse-host';
 const B = 'interp-quanshu-tai-tuvi-pha-quan-host';
 const base = () => ({ version: RELATION_DECLARATION_VERSION, id: 'rel-test', claims: [A, B], state: 'COMPLEMENTARY',
     sourceProfile: 'quanshu-iztro-2f00e2ab', evidenceRefs: ['docs/engineering/CLAIM_SEMANTICS_CONTRACT.md#C1'], activation: 'inactive' });
-const codes = (d, options) => validateRelationDeclaration(d, options).errors.map((e) => e.code);
+// Synthetic approval record (contract §4.2/§4.3): owner decision id, two reviewers, c9 tuple.
+const APPROVAL = Object.freeze({ decisionRef: 'D-99', reviewers: ['synthetic-reviewer-a', 'synthetic-reviewer-b'], evidenceTuple: [1988, 8, 15, 6, -1] });
+const approval = (over = {}) => ({ ...APPROVAL, reviewers: [...APPROVAL.reviewers], evidenceTuple: [...APPROVAL.evidenceTuple], ...over });
+const approved = (over = {}) => ({ activation: 'approved', approval: approval(), ...over });
 
 // ---------------------------------------------------------------- (a) schema
 test('(a) RELATION_STATES is the fixed four-state list', () => {
@@ -68,8 +71,10 @@ test('(a) schema accept table', () => {
     const accept = [
         ['minimal inactive', base()],
         ...RELATION_STATES.filter((s) => s !== 'APPROVED_CONTRADICTION').map((state) => [`inactive ${state}`, { ...base(), state }]),
-        ['approved contradiction with approvalRef', { ...base(), state: 'APPROVED_CONTRADICTION', activation: 'approved', approvalRef: 'docs/knowledge/decisions/x.json' }],
-        ['approved complementary', { ...base(), activation: 'approved', approvalRef: 'docs/knowledge/decisions/x.json' }],
+        ['approved contradiction with full approval', { ...base(), state: 'APPROVED_CONTRADICTION', ...approved() }],
+        ['approved complementary', { ...base(), ...approved() }],
+        ['X- decision, three reviewers', { ...base(), ...approved({ approval: approval({ decisionRef: 'X-03', reviewers: ['r1', 'r2', 'r3'] }) }) }],
+        ['Q-BR- decision', { ...base(), ...approved({ approval: approval({ decisionRef: 'Q-BR-05' }) }) }],
         ['source-scoped precedence on DISTINCT_CONTEXT', { ...base(), state: 'DISTINCT_CONTEXT',
             precedence: { winner: B, scope: { sourceProfile: 'quanshu-iztro-2f00e2ab' } } }]
     ];
@@ -101,11 +106,24 @@ test('(a) schema reject table', () => {
         ['no evidence', { ...base(), evidenceRefs: [] }, ['bad_evidence_refs']],
         ['duplicate evidence', { ...base(), evidenceRefs: ['x', 'x'] }, ['bad_evidence_refs']],
         ['bad activation', { ...base(), activation: 'active' }, ['bad_activation']],
-        ['approved without approvalRef', { ...base(), activation: 'approved' }, ['approval_ref_required']],
-        ['approved with empty approvalRef', { ...base(), activation: 'approved', approvalRef: ' ' }, ['bad_approval_ref']],
-        ['inactive with approvalRef', { ...base(), approvalRef: 'docs/x.json' }, ['approval_ref_forbidden']],
+        ['approved without approval', { ...base(), activation: 'approved' }, ['approval_required']],
+        ['legacy approvalRef string', { ...base(), activation: 'approved', approvalRef: 'docs/knowledge/decisions/x.json' }, ['unknown_key', 'approval_required']],
+        ['approval not object', { ...base(), activation: 'approved', approval: 'D-01' }, ['bad_approval']],
+        ['approval missing reviewers', { ...base(), activation: 'approved', approval: { decisionRef: 'D-01', evidenceTuple: [1988, 8, 15, 6, -1] } },
+            ['missing_field']],
+        ['approval extra key', { ...base(), ...approved({ approval: approval({ note: 'x' }) }) }, ['unknown_key']],
+        ['decisionRef is a path', { ...base(), ...approved({ approval: approval({ decisionRef: 'docs/x.json' }) }) }, ['bad_decision_ref']],
+        ['decisionRef lower case', { ...base(), ...approved({ approval: approval({ decisionRef: 'd-01' }) }) }, ['bad_decision_ref']],
+        ['one reviewer', { ...base(), ...approved({ approval: approval({ reviewers: ['r1'] }) }) }, ['bad_reviewers']],
+        ['same reviewer twice', { ...base(), ...approved({ approval: approval({ reviewers: ['r1', 'r1'] }) }) }, ['bad_reviewers']],
+        ['blank reviewer', { ...base(), ...approved({ approval: approval({ reviewers: ['r1', ' '] }) }) }, ['bad_reviewers']],
+        ['tuple too short', { ...base(), ...approved({ approval: approval({ evidenceTuple: [1988, 8, 15, 6] }) }) }, ['bad_evidence_tuple']],
+        ['tuple bad gender', { ...base(), ...approved({ approval: approval({ evidenceTuple: [1988, 8, 15, 6, 0] }) }) }, ['bad_evidence_tuple']],
+        ['tuple bad month', { ...base(), ...approved({ approval: approval({ evidenceTuple: [1988, 13, 15, 6, 1] }) }) }, ['bad_evidence_tuple']],
+        ['tuple as object', { ...base(), ...approved({ approval: approval({ evidenceTuple: { year: 1988 } }) }) }, ['bad_evidence_tuple']],
+        ['inactive with approval', { ...base(), approval: approval() }, ['approval_forbidden']],
         ['contradiction not approved', { ...base(), state: 'APPROVED_CONTRADICTION' }, ['contradiction_requires_approval']],
-        ['precedence on contradiction', { ...base(), state: 'APPROVED_CONTRADICTION', activation: 'approved', approvalRef: 'd.json',
+        ['precedence on contradiction', { ...base(), state: 'APPROVED_CONTRADICTION', ...approved(),
             precedence: { winner: A, scope: { sourceProfile: 'quanshu-iztro-2f00e2ab' } } }, ['precedence_not_allowed_for_state']],
         ['precedence on complementary', { ...base(), precedence: { winner: A, scope: { sourceProfile: 'quanshu-iztro-2f00e2ab' } } },
             ['precedence_not_allowed_for_state']],
@@ -150,21 +168,25 @@ test('(b) structure only: same palace UNRESOLVED, different palace DISTINCT_CONT
     assert.deepEqual(diagnoseCoFiring([], [], { knownClaimIds: SYN }), []);
 });
 
+// Claim metadata: both synthetic claims belong to profile p1 (synthetic-c to p2).
+const SYN_CLAIMS = [{ claimId: 'synthetic-a', sourceProfile: 'p1' }, { claimId: 'synthetic-b', sourceProfile: 'p1' },
+    { claimId: 'synthetic-c', sourceProfile: 'p2' }];
+
 test('(b) declarations: inactive shows declaredState only; only approved APPROVED_CONTRADICTION on one palace is active', () => {
     const same = [P('synthetic-a', 'tai_bach'), P('synthetic-b', 'tai_bach')];
     const cross = [P('synthetic-a', 'tai_bach'), P('synthetic-b', 'menh')];
-    const run = (firings, d, options = {}) => diagnoseCoFiring(firings, [d], { knownClaimIds: SYN, ...options })[0];
+    const run = (firings, d, options = {}) => diagnoseCoFiring(firings, [d], { knownClaimIds: SYN, claims: SYN_CLAIMS, ...options })[0];
     for (const state of ['COMPLEMENTARY', 'DISTINCT_CONTEXT', 'UNRESOLVED']) {
         const r = run(same, syn({ state }));
         assert.equal(r.declaredState, state);
         assert.equal(r.structuralState, 'UNRESOLVED', 'structure never adopts the declared state');
         assert.equal(r.activeEffect, 'NONE');
         assert.deepEqual(r.reasons, ['same_palace_cofire', 'declaration_inactive_no_effect']);
-        const approved = run(same, syn({ state, activation: 'approved', approvalRef: 'd.json' }));
-        assert.equal(approved.activeEffect, 'NONE', state);
-        assert.ok(approved.reasons.includes('approved_declaration_no_contradiction_effect'));
+        const approvedState = run(same, syn({ state, ...approved() }));
+        assert.equal(approvedState.activeEffect, 'NONE', state);
+        assert.ok(approvedState.reasons.includes('approved_declaration_no_contradiction_effect'));
     }
-    const contradiction = syn({ state: 'APPROVED_CONTRADICTION', activation: 'approved', approvalRef: 'd.json' });
+    const contradiction = syn({ state: 'APPROVED_CONTRADICTION', ...approved() });
     const active = run(same, contradiction);
     assert.equal(active.activeEffect, 'CONTRADICTION');
     assert.equal(active.declarationId, 'rel-syn');
@@ -179,13 +201,45 @@ test('(b) declarations: inactive shows declaredState only; only approved APPROVE
     assert.ok(scoped.reasons.includes('declaration_outside_profile_scope_ignored'));
     assert.equal(run(same, contradiction, { sourceProfile: 'p1' }).activeEffect, 'CONTRADICTION');
     // Two profiles for one pair: no profile selected, so neither is chosen.
-    const two = diagnoseCoFiring(same, [syn({ id: 'rel-p1' }), syn({ id: 'rel-p2', sourceProfile: 'p2' })], { knownClaimIds: SYN })[0];
+    const two = diagnoseCoFiring(same, [syn({ id: 'rel-p1' }), syn({ id: 'rel-p2', sourceProfile: 'p2' })], { knownClaimIds: SYN, claims: SYN_CLAIMS })[0];
     assert.equal(two.declaredState, null);
     assert.ok(two.reasons.includes('several_profile_declarations_select_a_profile'));
     // Precedence is recorded, never applied.
     const prec = run(same, syn({ state: 'DISTINCT_CONTEXT', precedence: { winner: 'synthetic-a', scope: { sourceProfile: 'p1' } } }));
     assert.equal(prec.activeEffect, 'NONE');
     assert.ok(prec.reasons.includes('precedence_recorded_no_runtime_effect'));
+});
+
+test('(b) source scope: an approved contradiction is never active across or outside its profile', () => {
+    const contradiction = (over = {}) => syn({ state: 'APPROVED_CONTRADICTION', ...approved(), ...over });
+    const run = (firings, d, claims) => diagnoseCoFiring(firings, [d], { knownClaimIds: SYN, claims })[0];
+    const ac = [P('synthetic-a', 'tai_bach'), P('synthetic-c', 'tai_bach')];
+    // Cross-profile pair (p1 x p2): a SOURCE_PROFILE_DISAGREEMENT, whichever profile the declaration names.
+    for (const sourceProfile of ['p1', 'p2', 'p3']) {
+        const r = run(ac, contradiction({ claims: ['synthetic-a', 'synthetic-c'], sourceProfile }), SYN_CLAIMS);
+        assert.equal(r.activeEffect, 'NONE', sourceProfile);
+        assert.equal(r.declaredState, 'APPROVED_CONTRADICTION');
+        assert.deepEqual(r.reasons, ['same_palace_cofire', 'different_source_profiles_not_compared', 'PROFILE_MISMATCH',
+            'approved_contradiction_profile_mismatch_no_effect'], sourceProfile);
+    }
+    // Same-profile pair, declaration in another profile.
+    const ab = [P('synthetic-a', 'tai_bach'), P('synthetic-b', 'tai_bach')];
+    const other = run(ab, contradiction({ sourceProfile: 'p2' }), SYN_CLAIMS);
+    assert.equal(other.activeEffect, 'NONE');
+    assert.deepEqual(other.reasons, ['same_palace_cofire', 'PROFILE_MISMATCH', 'approved_contradiction_profile_mismatch_no_effect']);
+    // One claim's profile unknown, the other mismatched: still a mismatch.
+    assert.ok(run(ab, contradiction({ sourceProfile: 'p2' }), [SYN_CLAIMS[0]]).reasons.includes('PROFILE_MISMATCH'));
+    // Inactive declarations also report the mismatch, with no effect.
+    assert.deepEqual(run(ab, syn({ sourceProfile: 'p2' }), SYN_CLAIMS).reasons,
+        ['same_palace_cofire', 'PROFILE_MISMATCH', 'declaration_inactive_no_effect']);
+    // Profiles not supplied (or only one known): fail closed.
+    for (const claims of [undefined, [SYN_CLAIMS[0]], [{ claimId: 'synthetic-a' }, { claimId: 'synthetic-b' }]]) {
+        const r = run(ab, contradiction(), claims);
+        assert.equal(r.activeEffect, 'NONE', JSON.stringify(claims));
+        assert.deepEqual(r.reasons, ['same_palace_cofire', 'PROFILE_UNVERIFIED']);
+    }
+    // Matching profiles: active.
+    assert.equal(run(ab, contradiction(), SYN_CLAIMS).activeEffect, 'CONTRADICTION');
 });
 
 test('(b) palace lookup from claims, profile reason, and fail-closed input errors', () => {
@@ -200,7 +254,7 @@ test('(b) palace lookup from claims, profile reason, and fail-closed input error
     assert.throws(() => diagnoseCoFiring([{ palace: 'menh' }], [], { knownClaimIds: SYN }), /claimId/);
     assert.throws(() => diagnoseCoFiring([], {}, { knownClaimIds: SYN }), /declarations/);
     const invalid = (() => { try { diagnoseCoFiring([], [syn({ activation: 'approved' })], { knownClaimIds: SYN }); } catch (e) { return e; } })();
-    assert.deepEqual(invalid.errors.map((e) => e.code), ['approval_ref_required']);
+    assert.deepEqual(invalid.errors.map((e) => e.code), ['approval_required']);
     assert.throws(() => diagnoseCoFiring([], [syn(), syn()], { knownClaimIds: SYN }), /duplicate/);
     assert.throws(() => diagnoseCoFiring([], [syn(), syn({ id: 'rel-other' })], { knownClaimIds: SYN }), /one pair and profile/);
 });
@@ -215,7 +269,7 @@ test('(c) the proposed file validates, approves nothing, and covers every sectio
     for (const d of PROPOSED.declarations) {
         assert.deepEqual(validateRelationDeclaration(d, { knownClaimIds: KNOWN }), { ok: true, errors: [] }, d.id);
         assert.equal(d.activation, 'inactive');
-        assert.equal(Object.hasOwn(d, 'approvalRef'), false);
+        assert.equal(Object.hasOwn(d, 'approval'), false);
         // Source-scoped: both claims belong to the declaration's profile.
         for (const id of d.claims) assert.equal(CLAIMS.find((c) => c.claimId === id).sourceProfile, d.sourceProfile, d.id);
     }
@@ -249,6 +303,9 @@ test('(c) the proposed file validates, approves nothing, and covers every sectio
     const count = (list) => list.reduce((acc, r) => ({ ...acc, [r.state]: (acc[r.state] || 0) + 1 }), {});
     assert.deepEqual(count(PROPOSED.declarations), { COMPLEMENTARY: 1 });
     assert.deepEqual(count(PROPOSED.claimFormationCandidates), { UNRESOLVED: 3 });
+    // UNRESOLVED there is a layer limitation, not the relation class (C17/C18 keep DIFFERENT_CONTEXT).
+    assert.ok(PROPOSED.claimFormationCandidates.every((c) => c.stateReason === 'NO_FORMATION_EDGE_TYPE'));
+    assert.deepEqual(PROPOSED.claimFormationCandidates.map((c) => c.contractClass), ['UNRESOLVED', 'DIFFERENT_CONTEXT', 'DIFFERENT_CONTEXT']);
     assert.deepEqual(count(PROPOSED.claimClauseCandidates), { COMPLEMENTARY: 5, DISTINCT_CONTEXT: 2, UNRESOLVED: 7 });
     // The C20 pairs are the contract's zero-co-fire same-palace pairs.
     const zero = machineBlock('cofire').filter((r) => r.charts === 0).map((r) => [...r.pair].sort());
@@ -261,13 +318,17 @@ test('(c) proposed-file validator rejects approval, wrong formation state and br
     const clone = () => JSON.parse(JSON.stringify(PROPOSED));
     const errs = (doc) => validateProposedRelations(doc, OPTS).errors.map((e) => e.code);
     let doc = clone();
-    Object.assign(doc.declarations[0], { activation: 'approved', approvalRef: 'd.json' });
+    Object.assign(doc.declarations[0], approved());
     assert.deepEqual(errs(doc), ['proposed_must_be_inactive']);
     doc = clone();
-    Object.assign(doc.declarations[0], { state: 'APPROVED_CONTRADICTION', activation: 'approved', approvalRef: 'd.json' });
+    Object.assign(doc.declarations[0], { state: 'APPROVED_CONTRADICTION', ...approved() });
     assert.deepEqual(errs(doc), ['proposed_must_be_inactive', 'proposed_cannot_be_contradiction']);
     doc = clone(); doc.claimFormationCandidates[1].state = 'DISTINCT_CONTEXT';
     assert.deepEqual(errs(doc), ['formation_candidate_must_be_unresolved']);
+    doc = clone(); doc.claimFormationCandidates[1].stateReason = 'DIFFERENT_CONTEXT';
+    assert.deepEqual(errs(doc), ['bad_state_reason']);
+    doc = clone(); delete doc.claimFormationCandidates[2].stateReason;
+    assert.deepEqual(errs(doc), ['missing_field', 'bad_state_reason']);
     doc = clone(); doc.claimFormationCandidates[0].formation = 'synthetic_formation';
     assert.deepEqual(errs(doc), ['unknown_formation']);
     doc = clone(); doc.claimClauseCandidates[0].claim = 'synthetic-unknown';
@@ -323,7 +384,7 @@ test('(e) 1152 cohort charts: activeEffect NONE everywhere; structural states an
     const pairs = new Set();
     const byState = {}, declared = {}, formation = {};
     let charts = 0, chartsWithAny = 0, hits = 0, chartsWithPair = 0, records = 0;
-    const approvedC1 = PROPOSED.declarations.map((d) => ({ ...d, state: 'APPROVED_CONTRADICTION', activation: 'approved', approvalRef: 'synthetic' }));
+    const approvedC1 = PROPOSED.declarations.map((d) => ({ ...d, state: 'APPROVED_CONTRADICTION', ...approved() }));
     let syntheticActive = 0;
     for (const input of fixedCoverageInputs()) {
         const analysis = interpretChart(cast([input.year, input.month, input.day, input.hour, input.gender]), { includeInternal: true });
