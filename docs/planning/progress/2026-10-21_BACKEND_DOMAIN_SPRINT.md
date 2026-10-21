@@ -35,7 +35,7 @@ See [FRONTEND_API_HANDOFF.md](../../engineering/FRONTEND_API_HANDOFF.md):
 - the contract and its field mapping;
 - G3: a 429 response shows `[object Object]` in `App.jsx`;
 - G3 applies to both the backend 429 and the nginx 429;
-- 4 pre-existing E2E failures. They fail identically on `main` and this branch.
+- E2E: the 4 failures that were on `main` at `760c76b` were fixed by #155. This branch merged with `ce214d8` passes 60/60.
 
 ## Remaining policy and source blockers
 
