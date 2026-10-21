@@ -332,7 +332,7 @@ function reproduceWitnesses({ claimId, scenario, profiles, tuplesByReading, root
 }
 
 // ------------------------------------------------------------------ builder
-export function buildTraceability({ root = DEFAULT_ROOT, profiles = null } = {}) {
+export function buildTraceability({ root = DEFAULT_ROOT, profiles = null, witnessCache = null } = {}) {
     const fsx = makeFs(root);
     const links = [];
     const fileMissing = new Set();
@@ -411,20 +411,34 @@ export function buildTraceability({ root = DEFAULT_ROOT, profiles = null } = {})
             tuplesByReading.set(reading.id, { positive: pick('positive'), negative: pick('negative') });
         }
         // Validity is decided by the diagnostics builder itself (it validates the scenario before running it): one probe chart.
-        let schemaOk = false;
-        let probeError = 'no profiles';
-        if (profileSet) {
-            try {
-                batchCounts({ claimId, scenario: scenarioDoc, profiles: profileSet, root, tuples: ['1984-01-15 h0 g1'] });
-                schemaOk = true;
-            } catch (error) {
-                probeError = String(error.message).replace(/\s+/g, ' ').slice(0, 160);
+        // The probe and the witness re-run depend only on the scenario, the witness tuples and the profile approvals, so an
+        // injected cache (options.witnessCache, a Map) can share them between builds without changing any output.
+        const evaluate = () => {
+            let schemaOk = false;
+            let probeError = 'no profiles';
+            if (profileSet) {
+                try {
+                    batchCounts({ claimId, scenario: scenarioDoc, profiles: profileSet, root, tuples: ['1984-01-15 h0 g1'] });
+                    schemaOk = true;
+                } catch (error) {
+                    probeError = String(error.message).replace(/\s+/g, ' ').slice(0, 160);
+                }
             }
+            const run = schemaOk
+                ? (() => { try { return reproduceWitnesses({ claimId, scenario: scenarioDoc, profiles: profileSet, tuplesByReading, root }); } catch (error) { return new Map([['*', { checked: 0, failures: [`diagnostics error: ${String(error.message).slice(0, 80)}`] }]]); } })()
+                : null;
+            return { schemaOk, probeError, run };
+        };
+        let outcome;
+        if (witnessCache) {
+            const key = sha256(JSON.stringify([claimId, scenarioDoc, [...tuplesByReading], Object.entries(profileSet || {}).map(([k, v]) => [k, v?.contentSha256, v?.approval?.status])]));
+            if (!witnessCache.has(key)) witnessCache.set(key, evaluate());
+            outcome = witnessCache.get(key);
+        } else {
+            outcome = evaluate();
         }
+        const { schemaOk, probeError, run: witnessRun } = outcome;
         ok('scenario-valid', scenarioRel, schemaOk, probeError);
-        const witnessRun = schemaOk
-            ? (() => { try { return reproduceWitnesses({ claimId, scenario: scenarioDoc, profiles: profileSet, tuplesByReading, root }); } catch (error) { return new Map([['*', { checked: 0, failures: [`diagnostics error: ${String(error.message).slice(0, 80)}`] }]]); } })()
-            : null;
         if (witnessRun?.has('*')) ok('witness-reproduce', scenarioRel, false, witnessRun.get('*').failures.join('; '));
         for (const reading of all) {
             const at = `${scenarioRel}#${reading.id}`;
@@ -953,7 +967,7 @@ export function renderJson(doc) {
 }
 
 // ------------------------------------------------------------------ CLI
-function main(argv) {
+export function main(argv) {
     const write = argv.includes('--write');
     const check = argv.includes('--check');
     if (write && check) {
