@@ -64,3 +64,25 @@ A link is `BROKEN` when its target does not exist or does not match what the ref
 ## Inputs
 
 `docs/knowledge/interpretation-claims.json`, the interpretation decision records, the span, context and review files they name, `docs/engineering/quality/adjudication/*.json`, `docs/engineering/quality/claim-semantics/*.json`, `docs/engineering/quality/decision-packets/`, `docs/engineering/quality/source-review-packages/`, `docs/engineering/CLAIM_SEMANTICS_CONTRACT.md` (section 6), the binding source files cited by the audits, and the optional scenario files.
+
+## Candidate-reading checks (added with the decision queue)
+
+`--check` also reads the diagnostic scenario files (`backend/src/knowledge/semantics/scenarios/<claimId>.json`), the committed diagnostics report and the brightness profiles, and fails (`BROKEN`) on each of the following. None of these checks decides anything; they only stop a candidate reading from drifting away from its evidence.
+
+| Kind | Fails when |
+| --- | --- |
+| `scenario-adjudication-map` | a scenario reading's `adjudicationRef` does not resolve (JSON pointer) to a reading of the same claim and id in the adjudication JSON, and the reading has no `label` starting with `PROPOSAL` |
+| `scenario-decision` | a reading depends on no register row, or on an id that is not in the register |
+| `brightness-edition-profile` | a reading uses a brightness condition (`brightness_in`) without a named profile, without a scenario source edition, with an unknown profile, or with a profile of another edition (the engine-convention profile has no edition) |
+| `decision-reading-map` | a distinct register row is mapped by no reading's `dependsOnDecisions` and is not in `CROSS_CUTTING` (exported by `claimTraceability.mjs`, with a reason) |
+| `cross-cutting-declared` / `cross-cutting-known` | a row declared cross-cutting now has a reading, or is not a distinct register row |
+| `witness-reproduce` | a stored witness tuple (the union of the scenario's and the adjudication's) does not behave as recorded when re-run through `runClaimDiagnostics`: a positive tuple must APPLY, a negative one must not, an unrepresentable reading must stay UNRESOLVED. Brightness-gated readings are decided on an in-memory fixture approval of the profile (the method of the diagnostics report); that approval is never written and is not a decision |
+| `witness-parity` | the scenario's witnesses differ from the adjudication's for the same reading |
+| `unresolved-not-boolean` | an UNRESOLVED or ambiguous reading is recorded as a decided value: the report gives a reading with unresolved charts any parity other than `BOUNDED_UNRESOLVED`, an unrepresentable reading is decided on some chart or carries a condition, or any condition contains a boolean constant (a boolean node or a `true`/`false`/`literal` operator) |
+| `candidate-status` / `scenario-label` | a reading carries `approval`, `approved`, `decision`, `status`, `activation` or `grant`, has a qualifier that is not `inactive` or has an `approval`, or a scenario is not labelled `EXPERIMENTAL_NOT_APPROVED` |
+| `register-status-open` / `queue-status-open` / `profile-unapproved` / `report-label` | a register row, a decision-queue entry or a brightness profile has any status other than `OPEN` / `unapproved`, or the diagnostics report is not labelled `EXPERIMENTAL_NOT_APPROVED` |
+| `scenario-valid` / `scenario-edition` | a scenario fails `validateScenario`, or its source edition or locator differs from the claim record |
+
+Output additions: each claim carries `scenarioReadings` (maps to, decisions, profile, `determinacy` of `DETERMINATE`, `UNRESOLVED_BOUNDED` with a fires range, or `NOT_REPRESENTABLE`, witness counts and whether they reproduced), and the document carries `decisionMapping` (each distinct register row with its readings or its cross-cutting reason).
+
+The ordered owner view of the register is generated separately by `backend/scripts/decisionQueue.mjs` into [DECISION_QUEUE.md](../decision-packets/DECISION_QUEUE.md); `claimTraceability.mjs --check` also requires every entry there to be `OPEN`.
