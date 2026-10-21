@@ -73,6 +73,10 @@ function assertNoPrivateMetadata(body, label) {
     for (const id of CLAIM_IDS) assert(!text.includes(id), `${label}: claim id ${id} leaked`);
     assert(!/experimental/i.test(text), `${label}: experimental metadata leaked`);
     assert(!text.includes('internalProse'), `${label}: internalProse leaked`);
+    // Value scan: no repository path or research file name in any public string (source-locator boundary).
+    walk(body, (key, child, path) => {
+        if (typeof child === 'string') assert(!/(^|[\s"'(])(docs|backend|frontend)\/|\.(txt|md|json|mjs)/i.test(child), `${label}: repository locator in ${path}`);
+    });
 }
 
 const STAR_LISTS = ['major', 'good', 'bad', 'minor'];
