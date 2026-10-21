@@ -1,0 +1,2030 @@
+{
+  "schemaVersion": 1,
+  "baseline": "0161af342d5b2fb962c12c8a491dc8f5f2afa80c",
+  "classification": "independent literal selection mathematics relative to engine placements; not expert/source approval",
+  "current": {
+    "claims": 14,
+    "decisions": 16128,
+    "charts": 1152,
+    "anyEligible": 647,
+    "claimHits": 770,
+    "released": 0
+  },
+  "scenarioCount": 69,
+  "executableReadings": 61,
+  "unresolvedRecords": 8,
+  "failclosedBoundaries": {
+    "malformedOperandCases": 9,
+    "relabelledCurrentCases": 4
+  },
+  "packetComparisons": {
+    "countMismatches": 0,
+    "packetCaseChecks": 311,
+    "optionalNoteCountsChecked": 10
+  },
+  "sourceDigests": [
+    {
+      "file": "docs/engineering/quality/adjudication/claims_01_02_07.json",
+      "sha256": "cd7dddc1bf03dc9a99865b315c3be81cae872f3445216499c8008313d18bc663"
+    },
+    {
+      "file": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
+      "sha256": "1faf56155316510207c4cd6c7d99ce3b2109d449f934b6425d59b25642ed67a2"
+    }
+  ],
+  "scenarios": {
+    "I1-A": {
+      "claimNumber": 1,
+      "state": "CURRENT_APPROVED_BEHAVIOR",
+      "before": 2,
+      "after": 2,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 0,
+      "bySex": {
+        "male": 1,
+        "female": 1
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1994,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "I1-B4": {
+      "claimNumber": 1,
+      "state": "EXPERIMENTAL_READING",
+      "before": 2,
+      "after": 2,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 0,
+      "bySex": {
+        "male": 1,
+        "female": 1
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1994,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "I1-B6": {
+      "claimNumber": 1,
+      "state": "EXPERIMENTAL_READING",
+      "before": 2,
+      "after": 2,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 0,
+      "bySex": {
+        "male": 1,
+        "female": 1
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1994,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "I1-C4": {
+      "claimNumber": 1,
+      "state": "EXPERIMENTAL_READING",
+      "before": 2,
+      "after": 2,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 0,
+      "bySex": {
+        "male": 1,
+        "female": 1
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1994,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "I1-C6": {
+      "claimNumber": 1,
+      "state": "EXPERIMENTAL_READING",
+      "before": 2,
+      "after": 2,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 0,
+      "bySex": {
+        "male": 1,
+        "female": 1
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1994,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "I1-D4": {
+      "claimNumber": 1,
+      "state": "EXPERIMENTAL_READING",
+      "before": 2,
+      "after": 0,
+      "gained": 0,
+      "lost": 2,
+      "noteFires": 0,
+      "bySex": {
+        "male": 0,
+        "female": 0
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 2,
+          "year": 1994,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "I1-D6": {
+      "claimNumber": 1,
+      "state": "EXPERIMENTAL_READING",
+      "before": 2,
+      "after": 0,
+      "gained": 0,
+      "lost": 2,
+      "noteFires": 0,
+      "bySex": {
+        "male": 0,
+        "female": 0
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 2,
+          "year": 1994,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "I1-X": {
+      "claimNumber": 1,
+      "state": "EXPERIMENTAL_READING",
+      "before": 2,
+      "after": 0,
+      "gained": 0,
+      "lost": 2,
+      "noteFires": 0,
+      "bySex": {
+        "male": 0,
+        "female": 0
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 2,
+          "year": 1994,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "I2-A": {
+      "claimNumber": 2,
+      "state": "CURRENT_APPROVED_BEHAVIOR",
+      "before": 22,
+      "after": 22,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 0,
+      "bySex": {
+        "male": 10,
+        "female": 12
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 6,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "I2-B": {
+      "claimNumber": 2,
+      "state": "EXPERIMENTAL_READING",
+      "before": 22,
+      "after": 28,
+      "gained": 6,
+      "lost": 0,
+      "noteFires": 0,
+      "bySex": {
+        "male": 13,
+        "female": 15
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "gained": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 6,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "I2-C": {
+      "claimNumber": 2,
+      "state": "EXPERIMENTAL_READING",
+      "before": 22,
+      "after": 34,
+      "gained": 12,
+      "lost": 0,
+      "noteFires": 0,
+      "bySex": {
+        "male": 16,
+        "female": 18
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "gained": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 6,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "I2-C2": {
+      "claimNumber": 2,
+      "state": "EXPERIMENTAL_READING",
+      "before": 22,
+      "after": 34,
+      "gained": 12,
+      "lost": 0,
+      "noteFires": 0,
+      "bySex": {
+        "male": 16,
+        "female": 18
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "gained": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 6,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "I2-D4": {
+      "claimNumber": 2,
+      "state": "EXPERIMENTAL_READING",
+      "before": 22,
+      "after": 11,
+      "gained": 0,
+      "lost": 11,
+      "noteFires": 0,
+      "bySex": {
+        "male": 6,
+        "female": 5
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 6,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 8,
+          "year": 1985,
+          "hour": 18,
+          "gender": 1
+        }
+      }
+    },
+    "I2-D6": {
+      "claimNumber": 2,
+      "state": "EXPERIMENTAL_READING",
+      "before": 22,
+      "after": 11,
+      "gained": 0,
+      "lost": 11,
+      "noteFires": 0,
+      "bySex": {
+        "male": 6,
+        "female": 5
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 6,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 8,
+          "year": 1985,
+          "hour": 18,
+          "gender": 1
+        }
+      }
+    },
+    "I2-E4": {
+      "claimNumber": 2,
+      "state": "EXPERIMENTAL_READING",
+      "before": 22,
+      "after": 5,
+      "gained": 0,
+      "lost": 17,
+      "noteFires": 0,
+      "bySex": {
+        "male": 3,
+        "female": 2
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 6,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 8,
+          "year": 1985,
+          "hour": 18,
+          "gender": 1
+        }
+      }
+    },
+    "I2-E6": {
+      "claimNumber": 2,
+      "state": "EXPERIMENTAL_READING",
+      "before": 22,
+      "after": 5,
+      "gained": 0,
+      "lost": 17,
+      "noteFires": 0,
+      "bySex": {
+        "male": 3,
+        "female": 2
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 6,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 8,
+          "year": 1985,
+          "hour": 18,
+          "gender": 1
+        }
+      }
+    },
+    "I2-Z6": {
+      "claimNumber": 2,
+      "state": "EXPERIMENTAL_READING",
+      "before": 22,
+      "after": 72,
+      "gained": 50,
+      "lost": 0,
+      "noteFires": 0,
+      "bySex": {
+        "male": 36,
+        "female": 36
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "gained": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 6,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "I7-A": {
+      "claimNumber": 7,
+      "state": "CURRENT_APPROVED_BEHAVIOR",
+      "before": 18,
+      "after": 18,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 0,
+      "bySex": {
+        "male": 9,
+        "female": 9
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 11,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "I7-B6": {
+      "claimNumber": 7,
+      "state": "EXPERIMENTAL_READING",
+      "before": 18,
+      "after": 14,
+      "gained": 0,
+      "lost": 4,
+      "noteFires": 0,
+      "bySex": {
+        "male": 7,
+        "female": 7
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 11,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 6,
+          "year": 1985,
+          "hour": 12,
+          "gender": -1
+        }
+      }
+    },
+    "I7-B4": {
+      "claimNumber": 7,
+      "state": "EXPERIMENTAL_READING",
+      "before": 18,
+      "after": 14,
+      "gained": 0,
+      "lost": 4,
+      "noteFires": 0,
+      "bySex": {
+        "male": 7,
+        "female": 7
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 11,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 6,
+          "year": 1985,
+          "hour": 12,
+          "gender": -1
+        }
+      }
+    },
+    "I7-Bz": {
+      "claimNumber": 7,
+      "state": "EXPERIMENTAL_READING",
+      "before": 18,
+      "after": 1,
+      "gained": 0,
+      "lost": 17,
+      "noteFires": 0,
+      "bySex": {
+        "male": 1,
+        "female": 0
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 11,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1991,
+          "hour": 6,
+          "gender": 1
+        }
+      }
+    },
+    "I7-G": {
+      "claimNumber": 7,
+      "state": "EXPERIMENTAL_READING",
+      "before": 18,
+      "after": 16,
+      "gained": 0,
+      "lost": 2,
+      "noteFires": 0,
+      "bySex": {
+        "male": 8,
+        "female": 8
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 11,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 6,
+          "year": 1985,
+          "hour": 12,
+          "gender": -1
+        }
+      }
+    },
+    "9A": {
+      "claimNumber": 9,
+      "state": "CURRENT_APPROVED_BEHAVIOR",
+      "before": 92,
+      "after": 92,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 0,
+      "bySex": {
+        "male": 46,
+        "female": 46
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1985,
+          "hour": 18,
+          "gender": -1
+        }
+      }
+    },
+    "9B": {
+      "claimNumber": 9,
+      "state": "EXPERIMENTAL_READING",
+      "before": 92,
+      "after": 74,
+      "gained": 0,
+      "lost": 18,
+      "noteFires": 0,
+      "bySex": {
+        "male": 37,
+        "female": 37
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1985,
+          "hour": 18,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 11,
+          "year": 1986,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "9C": {
+      "claimNumber": 9,
+      "state": "EXPERIMENTAL_READING",
+      "before": 92,
+      "after": 92,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 18,
+      "bySex": {
+        "male": 46,
+        "female": 46
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1985,
+          "hour": 18,
+          "gender": -1
+        }
+      }
+    },
+    "9D": {
+      "claimNumber": 9,
+      "state": "EXPERIMENTAL_READING",
+      "before": 92,
+      "after": 70,
+      "gained": 0,
+      "lost": 22,
+      "noteFires": 0,
+      "bySex": {
+        "male": 35,
+        "female": 35
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1985,
+          "hour": 18,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 12,
+          "year": 1985,
+          "hour": 18,
+          "gender": -1
+        }
+      }
+    },
+    "12A": {
+      "claimNumber": 12,
+      "state": "CURRENT_APPROVED_BEHAVIOR",
+      "before": 88,
+      "after": 88,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 0,
+      "bySex": {
+        "male": 44,
+        "female": 44
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        }
+      }
+    },
+    "12B-host": {
+      "claimNumber": 12,
+      "state": "EXPERIMENTAL_READING",
+      "before": 88,
+      "after": 45,
+      "gained": 0,
+      "lost": 43,
+      "noteFires": 0,
+      "bySex": {
+        "male": 21,
+        "female": 24
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 5,
+          "year": 1984,
+          "hour": 6,
+          "gender": -1
+        }
+      }
+    },
+    "12C-host": {
+      "claimNumber": 12,
+      "state": "EXPERIMENTAL_READING",
+      "before": 88,
+      "after": 88,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 43,
+      "bySex": {
+        "male": 44,
+        "female": 44
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        }
+      }
+    },
+    "12B-hostTK": {
+      "claimNumber": 12,
+      "state": "EXPERIMENTAL_READING",
+      "before": 88,
+      "after": 38,
+      "gained": 0,
+      "lost": 50,
+      "noteFires": 0,
+      "bySex": {
+        "male": 17,
+        "female": 21
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 5,
+          "year": 1984,
+          "hour": 6,
+          "gender": -1
+        }
+      }
+    },
+    "12C-hostTK": {
+      "claimNumber": 12,
+      "state": "EXPERIMENTAL_READING",
+      "before": 88,
+      "after": 88,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 50,
+      "bySex": {
+        "male": 44,
+        "female": 44
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        }
+      }
+    },
+    "12B-tptc": {
+      "claimNumber": 12,
+      "state": "EXPERIMENTAL_READING",
+      "before": 88,
+      "after": 15,
+      "gained": 0,
+      "lost": 73,
+      "noteFires": 0,
+      "bySex": {
+        "male": 8,
+        "female": 7
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1985,
+          "hour": 12,
+          "gender": -1
+        }
+      }
+    },
+    "12C-tptc": {
+      "claimNumber": 12,
+      "state": "EXPERIMENTAL_READING",
+      "before": 88,
+      "after": 88,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 73,
+      "bySex": {
+        "male": 44,
+        "female": 44
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        }
+      }
+    },
+    "13A": {
+      "claimNumber": 13,
+      "state": "CURRENT_APPROVED_BEHAVIOR",
+      "before": 96,
+      "after": 96,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 0,
+      "bySex": {
+        "male": 48,
+        "female": 48
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        }
+      }
+    },
+    "13B-host": {
+      "claimNumber": 13,
+      "state": "EXPERIMENTAL_READING",
+      "before": 96,
+      "after": 56,
+      "gained": 0,
+      "lost": 40,
+      "noteFires": 0,
+      "bySex": {
+        "male": 30,
+        "female": 26
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 4,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        }
+      }
+    },
+    "13C-host": {
+      "claimNumber": 13,
+      "state": "EXPERIMENTAL_READING",
+      "before": 96,
+      "after": 96,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 40,
+      "bySex": {
+        "male": 48,
+        "female": 48
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        }
+      }
+    },
+    "13B-hostTK": {
+      "claimNumber": 13,
+      "state": "EXPERIMENTAL_READING",
+      "before": 96,
+      "after": 50,
+      "gained": 0,
+      "lost": 46,
+      "noteFires": 0,
+      "bySex": {
+        "male": 27,
+        "female": 23
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 4,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        }
+      }
+    },
+    "13C-hostTK": {
+      "claimNumber": 13,
+      "state": "EXPERIMENTAL_READING",
+      "before": 96,
+      "after": 96,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 46,
+      "bySex": {
+        "male": 48,
+        "female": 48
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        }
+      }
+    },
+    "13B-tptc": {
+      "claimNumber": 13,
+      "state": "EXPERIMENTAL_READING",
+      "before": 96,
+      "after": 11,
+      "gained": 0,
+      "lost": 85,
+      "noteFires": 0,
+      "bySex": {
+        "male": 7,
+        "female": 4
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 4,
+          "year": 1985,
+          "hour": 6,
+          "gender": 1
+        }
+      }
+    },
+    "13C-tptc": {
+      "claimNumber": 13,
+      "state": "EXPERIMENTAL_READING",
+      "before": 96,
+      "after": 96,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 85,
+      "bySex": {
+        "male": 48,
+        "female": 48
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        }
+      }
+    },
+    "13G-male": {
+      "claimNumber": 13,
+      "state": "EXPERIMENTAL_READING",
+      "before": 96,
+      "after": 48,
+      "gained": 0,
+      "lost": 48,
+      "noteFires": 0,
+      "bySex": {
+        "male": 48,
+        "female": 0
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": 1
+        }
+      }
+    },
+    "13G-neutral": {
+      "claimNumber": 13,
+      "state": "EXPERIMENTAL_READING",
+      "before": 96,
+      "after": 96,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 0,
+      "bySex": {
+        "male": 48,
+        "female": 48
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        }
+      }
+    },
+    "13G-keep": {
+      "claimNumber": 13,
+      "state": "EXPERIMENTAL_READING",
+      "before": 96,
+      "after": 96,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 0,
+      "bySex": {
+        "male": 48,
+        "female": 48
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        }
+      }
+    },
+    "13G-male+B-host": {
+      "claimNumber": 13,
+      "state": "EXPERIMENTAL_READING",
+      "before": 96,
+      "after": 30,
+      "gained": 0,
+      "lost": 66,
+      "noteFires": 0,
+      "bySex": {
+        "male": 30,
+        "female": 0
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": 1
+        }
+      }
+    },
+    "14A": {
+      "claimNumber": 14,
+      "state": "CURRENT_APPROVED_BEHAVIOR",
+      "before": 114,
+      "after": 114,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 0,
+      "bySex": {
+        "male": 57,
+        "female": 57
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        }
+      }
+    },
+    "14B-host": {
+      "claimNumber": 14,
+      "state": "EXPERIMENTAL_READING",
+      "before": 114,
+      "after": 62,
+      "gained": 0,
+      "lost": 52,
+      "noteFires": 0,
+      "bySex": {
+        "male": 32,
+        "female": 30
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "14C-host": {
+      "claimNumber": 14,
+      "state": "EXPERIMENTAL_READING",
+      "before": 114,
+      "after": 114,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 52,
+      "bySex": {
+        "male": 57,
+        "female": 57
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        }
+      }
+    },
+    "14B-hostTK": {
+      "claimNumber": 14,
+      "state": "EXPERIMENTAL_READING",
+      "before": 114,
+      "after": 60,
+      "gained": 0,
+      "lost": 54,
+      "noteFires": 0,
+      "bySex": {
+        "male": 31,
+        "female": 29
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "14C-hostTK": {
+      "claimNumber": 14,
+      "state": "EXPERIMENTAL_READING",
+      "before": 114,
+      "after": 114,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 54,
+      "bySex": {
+        "male": 57,
+        "female": 57
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        }
+      }
+    },
+    "14B-tptc": {
+      "claimNumber": 14,
+      "state": "EXPERIMENTAL_READING",
+      "before": 114,
+      "after": 21,
+      "gained": 0,
+      "lost": 93,
+      "noteFires": 0,
+      "bySex": {
+        "male": 9,
+        "female": 12
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "14C-tptc": {
+      "claimNumber": 14,
+      "state": "EXPERIMENTAL_READING",
+      "before": 114,
+      "after": 114,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 93,
+      "bySex": {
+        "male": 57,
+        "female": 57
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        }
+      }
+    },
+    "14G-male": {
+      "claimNumber": 14,
+      "state": "EXPERIMENTAL_READING",
+      "before": 114,
+      "after": 57,
+      "gained": 0,
+      "lost": 57,
+      "noteFires": 0,
+      "bySex": {
+        "male": 57,
+        "female": 0
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": 1
+        }
+      }
+    },
+    "14G-neutral": {
+      "claimNumber": 14,
+      "state": "EXPERIMENTAL_READING",
+      "before": 114,
+      "after": 114,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 0,
+      "bySex": {
+        "male": 57,
+        "female": 57
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        }
+      }
+    },
+    "14G-keep": {
+      "claimNumber": 14,
+      "state": "EXPERIMENTAL_READING",
+      "before": 114,
+      "after": 114,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 0,
+      "bySex": {
+        "male": 57,
+        "female": 57
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        }
+      }
+    },
+    "14G-male+B-host": {
+      "claimNumber": 14,
+      "state": "EXPERIMENTAL_READING",
+      "before": 114,
+      "after": 32,
+      "gained": 0,
+      "lost": 82,
+      "noteFires": 0,
+      "bySex": {
+        "male": 32,
+        "female": 0
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 0,
+          "gender": 1
+        }
+      }
+    },
+    "14V": {
+      "claimNumber": 14,
+      "state": "EXPERIMENTAL_READING",
+      "before": 114,
+      "after": 86,
+      "gained": 0,
+      "lost": 28,
+      "noteFires": 0,
+      "bySex": {
+        "male": 43,
+        "female": 43
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "14L": {
+      "claimNumber": 14,
+      "state": "EXPERIMENTAL_READING",
+      "before": 114,
+      "after": 96,
+      "gained": 0,
+      "lost": 18,
+      "noteFires": 0,
+      "bySex": {
+        "male": 48,
+        "female": 48
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "14T": {
+      "claimNumber": 14,
+      "state": "EXPERIMENTAL_READING",
+      "before": 114,
+      "after": 114,
+      "gained": 0,
+      "lost": 0,
+      "noteFires": 0,
+      "bySex": {
+        "male": 57,
+        "female": 57
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        }
+      }
+    },
+    "14P-T": {
+      "claimNumber": 14,
+      "state": "EXPERIMENTAL_READING",
+      "before": 114,
+      "after": 56,
+      "gained": 0,
+      "lost": 58,
+      "noteFires": 0,
+      "bySex": {
+        "male": 29,
+        "female": 27
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "14P-L": {
+      "claimNumber": 14,
+      "state": "EXPERIMENTAL_READING",
+      "before": 114,
+      "after": 41,
+      "gained": 0,
+      "lost": 73,
+      "noteFires": 0,
+      "bySex": {
+        "male": 21,
+        "female": 20
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 7,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        }
+      }
+    },
+    "14P-T+male": {
+      "claimNumber": 14,
+      "state": "EXPERIMENTAL_READING",
+      "before": 114,
+      "after": 29,
+      "gained": 0,
+      "lost": 85,
+      "noteFires": 0,
+      "bySex": {
+        "male": 29,
+        "female": 0
+      },
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 0,
+          "gender": 1
+        }
+      }
+    }
+  }
+}

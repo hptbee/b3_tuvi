@@ -4,6 +4,9 @@ Các file trong `backend/test` được xếp một lần. Regression fixture kh
 
 ## Independent domain reference
 
+- `calendarBoundaryExtensionV1.test.mjs`: six new published 2025/2030 astronomical instants support 16 UTC+7 adjacent-day expectations (RULE_DERIVED_ORACLE), including a +7/+8 disagreement; two exact Vietnamese New Year event dates are INDEPENDENT_SOURCE_ORACLE for modern public dating only. No independent leap label or historical/full-chart proof.
+- `semanticScenarioV1.test.mjs`: reusable current/experimental/owner/unresolved scenario fixtures; literal current predicates and independent packet-selection mathematics, not source adjudication. Real cohort witnesses, disputed-claim and source/decision limitations stay explicit.
+
 - `calendarUtc7Oracle.test.mjs`: 24 published AstroPixels new-moon instants (INDEPENDENT_SOURCE_ORACLE for astronomy), 70 UTC+7 day-one/adjacent-day expectations derived from the new-moon-day rule (RULE_DERIVED_ORACLE). No independent month/year/leap labels, historical legal-time verification or full-range golden chart.
 - `semanticRegressionV2.test.mjs`: 16,128 independent literal current-predicate decisions plus 16 test-only hypothetical selection filters for seven pending claims. Real cohost/branch/stem and exclusion witnesses; candidate semantics require owner decisions, never source approval or production activation.
 
@@ -75,6 +78,8 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 - `httpApi.test.mjs`
 
 ## Synthetic test case
+
+- `semanticReliabilityV1.test.mjs`: bounded synthetic semantic trees, reserved-field rejection, opaque-fact/profile boundaries and seeded Boolean/metamorphic expectations; design metadata never supplies executable truth. This is structural logic evidence, not an expert/source oracle.
 
 - `contradictionRegressionV2.test.mjs`: synthetic complementary/support/context metadata and declared unresolved edges, four palace/public-projection invariance cases and validated dangling pilot links. No real declarations or semantic adjudication; malformed-type desired-contract failures are separately reported by the read-only diagnostic CLI.
 - `conditionalBoundariesV2.test.mjs`: explicit four-state Boolean tables and synthetic nested star/exclusion rules; source/edition/school isolation and blocked brightness operands. RULE_DERIVED_ORACLE for structural logic, not source semantics.

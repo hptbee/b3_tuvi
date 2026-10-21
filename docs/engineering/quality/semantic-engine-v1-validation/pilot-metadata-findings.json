@@ -1,0 +1,89 @@
+{
+  "scope": "synthetic malformed metadata; not a real contradiction or source judgment",
+  "probes": [
+    {
+      "field": "pilot.claims[0].contradicts",
+      "value": 1,
+      "outcome": "FAIL",
+      "expected": "structured validation rejection",
+      "actual": "TypeError: (claim.contradicts || []) is not iterable"
+    },
+    {
+      "field": "pilot.claims[0].contradicts",
+      "value": {},
+      "outcome": "FAIL",
+      "expected": "structured validation rejection",
+      "actual": "TypeError: (claim.contradicts || []) is not iterable"
+    },
+    {
+      "field": "pilot.claims[0].contradicts",
+      "value": true,
+      "outcome": "FAIL",
+      "expected": "structured validation rejection",
+      "actual": "TypeError: (claim.contradicts || []) is not iterable"
+    },
+    {
+      "field": "pilot.claims[0].contradicts",
+      "value": 0,
+      "outcome": "FAIL",
+      "expected": "structured validation rejection",
+      "actual": "accepted"
+    },
+    {
+      "field": "pilot.claims[0].contradicts",
+      "value": false,
+      "outcome": "FAIL",
+      "expected": "structured validation rejection",
+      "actual": "accepted"
+    },
+    {
+      "field": "pilot.claims[0].contradicts",
+      "value": "",
+      "outcome": "FAIL",
+      "expected": "structured validation rejection",
+      "actual": "accepted"
+    },
+    {
+      "field": "pilot.claims[0].supports",
+      "value": 1,
+      "outcome": "FAIL",
+      "expected": "structured validation rejection",
+      "actual": "TypeError: (claim.supports || []) is not iterable"
+    },
+    {
+      "field": "pilot.claims[0].supports",
+      "value": {},
+      "outcome": "FAIL",
+      "expected": "structured validation rejection",
+      "actual": "TypeError: (claim.supports || []) is not iterable"
+    },
+    {
+      "field": "pilot.claims[0].supports",
+      "value": true,
+      "outcome": "FAIL",
+      "expected": "structured validation rejection",
+      "actual": "TypeError: (claim.supports || []) is not iterable"
+    },
+    {
+      "field": "pilot.claims[0].supports",
+      "value": 0,
+      "outcome": "FAIL",
+      "expected": "structured validation rejection",
+      "actual": "accepted"
+    },
+    {
+      "field": "pilot.claims[0].supports",
+      "value": false,
+      "outcome": "FAIL",
+      "expected": "structured validation rejection",
+      "actual": "accepted"
+    },
+    {
+      "field": "pilot.claims[0].supports",
+      "value": "",
+      "outcome": "FAIL",
+      "expected": "structured validation rejection",
+      "actual": "accepted"
+    }
+  ]
+}

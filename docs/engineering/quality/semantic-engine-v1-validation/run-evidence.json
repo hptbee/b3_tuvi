@@ -1,0 +1,220 @@
+{
+  "observed": "2026-10-21",
+  "node": "v22.23.2",
+  "baseline": "0161af342d5b2fb962c12c8a491dc8f5f2afa80c",
+  "integration": [
+    {
+      "pr": 128,
+      "mainIntegrated": true,
+      "mainMerge": "681fcdbeb80673b3c1f875f71ee3c7c7ae8e4d2f"
+    },
+    {
+      "pr": 129,
+      "mainIntegrated": true,
+      "mainMerge": "7d98d6c3cba1a1de8cc820e8fdc283692fcfdcda"
+    },
+    {
+      "pr": 130,
+      "mainIntegrated": true,
+      "mainMerge": "823c462b1111c4c958dbce7efb653be741b2674a"
+    },
+    {
+      "pr": 131,
+      "mainIntegrated": true,
+      "mainMerge": "8b81c2ffb6493ad877dd408ece40542f0f6716b6"
+    },
+    {
+      "pr": 132,
+      "mainIntegrated": true,
+      "mainMerge": "8d910ccddb9df0ff6cf9e971f2a762a24505985c"
+    },
+    {
+      "pr": 133,
+      "mainIntegrated": true,
+      "mainMerge": "87b8360be71af491d2dd71770ed3f694d8effe35"
+    },
+    {
+      "pr": 134,
+      "mainIntegrated": true,
+      "mainMerge": "0d26da81b6a598bb57a26c83ac5523b0cb7665eb"
+    },
+    {
+      "pr": 135,
+      "mainIntegrated": true,
+      "mainMerge": "18ec93764cc0798679c8026c724e8c1b60baaa90"
+    },
+    {
+      "pr": 136,
+      "mainIntegrated": true,
+      "mainMerge": "26e9329be944401fd6c0ca31a7c20593eb359220"
+    },
+    {
+      "pr": 137,
+      "mainIntegrated": true,
+      "mainMerge": "1dd37c048c1622733f8bd0c2234e995242c11094"
+    },
+    {
+      "pr": 138,
+      "mainIntegrated": true,
+      "mainMerge": "46ee226ae0d77b1e88e8e5c17fb7402b13516913"
+    },
+    {
+      "pr": 139,
+      "mainIntegrated": true,
+      "head": "9b0d7e2a995416e3015aa542a4127416b1a2c33b",
+      "via": "5003106 / PR141",
+      "note": "head is an ancestor; original stacked merge ecc0c03 is not; framework/test bytes identical"
+    },
+    {
+      "pr": 140,
+      "mainIntegrated": true,
+      "mainMerge": "1e82fb9e19eabecdae6b2ea4703ccf4c6740410d"
+    },
+    {
+      "pr": 141,
+      "mainIntegrated": true,
+      "mainMerge": "cc944a358cda815e147b950aff8d9613b6950b46"
+    },
+    {
+      "pr": 142,
+      "mainIntegrated": true,
+      "mainMerge": "eff1c9f6b9650d8c02abe388e955e83e2dd74208"
+    },
+    {
+      "pr": 143,
+      "mainIntegrated": true,
+      "mainMerge": "b2197e1e6a3ee9b68b006c6854d9bebe86b819f7"
+    },
+    {
+      "pr": 144,
+      "mainIntegrated": true,
+      "mainMerge": "0161af342d5b2fb962c12c8a491dc8f5f2afa80c"
+    }
+  ],
+  "pr145": {
+    "mainIntegrated": false,
+    "base": "claude/land-contradiction-framework",
+    "snapshot": "536be447fea0c012b61f33df91bd7fbe2112fc6e",
+    "fullBackendCI": {
+      "exitCode": 0,
+      "coverage": {
+        "lines": {
+          "total": 12838,
+          "covered": 12247,
+          "skipped": 0,
+          "pct": 95.39
+        },
+        "statements": {
+          "total": 12838,
+          "covered": 12247,
+          "skipped": 0,
+          "pct": 95.39
+        },
+        "functions": {
+          "total": 626,
+          "covered": 597,
+          "skipped": 0,
+          "pct": 95.36
+        },
+        "branches": {
+          "total": 6109,
+          "covered": 5584,
+          "skipped": 0,
+          "pct": 91.4
+        },
+        "branchesTrue": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 100
+        }
+      }
+    },
+    "contractTests": {
+      "pass": 10
+    },
+    "explicitCompatibilityCLI": {
+      "malformedSelfDanglingBoundaries": 26,
+      "pass": true
+    },
+    "limitation": "exact detached snapshot plus copied compatibility CLI; not a combined-main overlay or a claim that the new V1 suite ran on PR145"
+  },
+  "checks": {
+    "backendCI": {
+      "exitCode": 0,
+      "coverage": {
+        "lines": {
+          "total": 12798,
+          "covered": 12209,
+          "skipped": 0,
+          "pct": 95.39
+        },
+        "statements": {
+          "total": 12798,
+          "covered": 12209,
+          "skipped": 0,
+          "pct": 95.39
+        },
+        "functions": {
+          "total": 625,
+          "covered": 596,
+          "skipped": 0,
+          "pct": 95.36
+        },
+        "branches": {
+          "total": 6089,
+          "covered": 5572,
+          "skipped": 0,
+          "pct": 91.5
+        },
+        "branchesTrue": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 100
+        }
+      }
+    },
+    "frontend": {
+      "testExit": 0,
+      "files": 17,
+      "tests": 413,
+      "lintExit": 0,
+      "buildExit": 0
+    },
+    "researchRegression": {
+      "total": 85,
+      "pass": 84,
+      "fail": 0,
+      "skipped": 1,
+      "skip": "Windows symlink generated-directory case"
+    },
+    "researchIntegrity": {
+      "base": "0161af342d5b2fb962c12c8a491dc8f5f2afa80c",
+      "frozenFiles": 2169,
+      "records": 187,
+      "comparisons": 182,
+      "problems": 0,
+      "policyChanges": 0
+    },
+    "freeze": {
+      "wouldAdd": 0,
+      "changedExisting": 0
+    },
+    "docsLinksTests": "PASS",
+    "docsLinks": "PASS",
+    "desiredPilotRelationContract": {
+      "exitCode": 1,
+      "failedCases": 12,
+      "verdict": "FAIL: existing owner defect"
+    }
+  },
+  "review": {
+    "agents": 2,
+    "crossReview": "PASS after fixture correction",
+    "parentReview": "PASS for delivered changes",
+    "sourceSemanticApproval": "UNRESOLVED",
+    "historicalCalendarTruth": "UNVERIFIED",
+    "hostedCI": "observe after PR creation; local results do not imply success"
+  }
+}
