@@ -32,7 +32,7 @@ const FUNCTION_PALACES = new Set(['menh', 'phu_mau', 'phuc_duc', 'dien_trach', '
     'thien_di', 'tat_ach', 'tai_bach', 'tu_tuc', 'phu_the', 'huynh_de']);
 const TUPLE = /^\d{4}-\d{2}-\d{2} h\d{1,2} g-?1$/;
 const DECISION_ID = /^(?:D-\d{2}|X-\d{2}|Q-BR-\d{2})$/;
-const FILE_KEYS = ['schemaVersion', 'label', 'status', 'claimId', 'n', 'palace', 'sourceProfile', 'sourceRef', 'composition',
+const FILE_KEYS = ['schemaVersion', 'label', 'status', 'claimId', 'n', 'palace', 'sourceProfile', 'sourceRef', 'sourceEdition', 'composition',
     'compositionNote', 'adjudication', 'baselineReadingId', 'readings', 'unrepresentableReadings'];
 const READING_KEYS = ['id', 'description', 'sourceRef', 'adjudicationRef', 'dependsOnDecisions', 'representable', 'brightnessProfile',
     'condition', 'qualifiers', 'encodingNote', 'witnesses'];
@@ -76,6 +76,10 @@ export function validateScenario(doc) {
     if (!FUNCTION_PALACES.has(doc.palace)) err('palace must be a function palace id');
     if (!isStr(doc.sourceProfile)) err('sourceProfile required');
     if (!validSourceRef(doc.sourceRef)) err('sourceRef must be {sourceId, locator}');
+    // The claim's own source and edition: a brightness_in leaf may read only a profile of exactly this edition.
+    if (!(isObj(doc.sourceEdition) && Object.keys(doc.sourceEdition).sort().join() === 'editionId,sourceId'
+        && isStr(doc.sourceEdition.sourceId) && isStr(doc.sourceEdition.editionId))) err('sourceEdition must be {sourceId, editionId}');
+    else if (validSourceRef(doc.sourceRef) && doc.sourceEdition.sourceId !== doc.sourceRef.sourceId) err('sourceEdition.sourceId must equal sourceRef.sourceId');
     if (!COMPOSITIONS.includes(doc.composition)) err(`composition must be one of ${COMPOSITIONS.join('|')}`);
     if (!Array.isArray(doc.readings) || doc.readings.length === 0) err('readings must be a non-empty array');
     if (!Array.isArray(doc.unrepresentableReadings)) err('unrepresentableReadings must be an array');
@@ -151,13 +155,16 @@ function runtimeGate(claimId, palace, chart) {
     return { eligible: gate.eligible, reasons: [...gate.reasons] };
 }
 
-/** Evaluate one tree; brightness_in leaves go to the reading's single named profile (no fallback). */
-function evaluateTree(node, facts, profileId, profiles, scope) {
+/**
+ * Evaluate one tree; brightness_in leaves go to the reading's single named profile (no fallback), bound to the
+ * claim's source edition (`expected`), so a profile of any other edition is PROFILE_MISMATCH.
+ */
+function evaluateTree(node, facts, profileId, profiles, expected, scope) {
     const brightness = [];
     const ctx = profileId ? {
         resolvers: {
             brightness_in: (leaf, f, info) => {
-                const r = evaluateBrightnessLeaf(profileId, leaf, f, { profiles });
+                const r = evaluateBrightnessLeaf(profileId, leaf, f, { profiles, expected });
                 if (r.result === 'UNRESOLVED') brightness.push({ path: info.path, reasons: [...r.reasons] });
                 return r.result;
             }
@@ -202,12 +209,13 @@ function diagnoseReading(doc, reading, gate, facts, profiles) {
         };
     }
     const profileId = reading.brightnessProfile ?? null;
-    const cond = evaluateTree(reading.condition, facts, profileId, profiles, 'condition');
+    const expected = { sourceId: doc.sourceEdition.sourceId, editionId: doc.sourceEdition.editionId };
+    const cond = evaluateTree(reading.condition, facts, profileId, profiles, expected, 'condition');
     const evaluated = [...cond.evaluated];
     const unresolved = [...cond.unresolved];
     // Qualifier traces: each condition is evaluated once more on its own for the trace (pure, same result).
     for (const q of reading.qualifiers) {
-        const t = evaluateTree(q.condition, facts, profileId, profiles, q.id);
+        const t = evaluateTree(q.condition, facts, profileId, profiles, expected, q.id);
         evaluated.push(...t.evaluated);
         unresolved.push(...t.unresolved);
     }

@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { interpretChart } from '../src/interpretation/pipeline.js';
 import { synthesize } from '../src/interpretation/wholeChart.js';
 import { publicAnalysis } from '../src/interpretation/publicAnalysis.js';
-import { loadBrightnessProfiles } from '../src/knowledge/semantics/brightnessProfiles.js';
+import { loadBrightnessProfiles, profileContentSha256 } from '../src/knowledge/semantics/brightnessProfiles.js';
 import {
     COMPARISONS, DIAGNOSTICS_GATE, DIAGNOSTIC_LABEL, DEFAULT_SCENARIO_DIR, loadScenarios, runClaimDiagnostics, validateScenario
 } from '../src/knowledge/semantics/diagnostics.js';
@@ -54,10 +54,13 @@ const readingRow = (claimId, id) => report().claims.find((c) => c.claimId === cl
 const allReadings = (doc) => [...doc.readings, ...doc.unrepresentableReadings];
 const sample = fixedCoverageInputs()[100];
 
-// A W2 copy whose approval is set in memory. TEST FIXTURE ONLY: not a decision, never written to disk.
-function syntheticallyApproved() {
+// A W2 copy whose approval (pinned to version and content hash, covering the grade-fold inference) is set in memory.
+// TEST FIXTURE ONLY: not a decision, no real reviewers, never written to disk.
+function syntheticallyApproved({ covers = ['INF-W2-FOLD-01'] } = {}) {
     const copy = structuredClone(profiles);
-    copy['w2-iztro-juan2'].approval = { status: 'approved', ref: 'TEST-FIXTURE-NOT-A-DECISION', covers: [] };
+    const w2 = copy['w2-iztro-juan2'];
+    w2.approval = { status: 'approved', ref: 'TEST-FIXTURE-NOT-A-DECISION', decisionRef: 'Q-BR-04', reviewers: ['test-fixture-a', 'test-fixture-b'],
+        version: w2.version, contentSha256: profileContentSha256(w2), covers };
     return copy;
 }
 function deepFreeze(v) { if (v && typeof v === 'object') { Object.values(v).forEach(deepFreeze); Object.freeze(v); } return v; }
@@ -242,6 +245,16 @@ test('brightness-gated readings: UNRESOLVED with the unapproved W2 profile, reco
     const none = runClaimDiagnostics(id, chart, { enabled: true, scenarios, profiles: {} }).records.find((x) => x.readingId === '14T');
     assert.equal(none.hypotheticalApplicability, 'UNRESOLVED');
     assert.ok(none.reasonCodes.includes('PROFILE_NOT_FOUND'), 'no fallback to another profile');
+    // Even an approved W2 serves nothing when the fold inference is not covered (both Liêm and Tướng cells are folded labels).
+    const noFold = runClaimDiagnostics(id, chart, { enabled: true, scenarios, profiles: syntheticallyApproved({ covers: [] }) }).records.find((x) => x.readingId === '14T');
+    assert.equal(noFold.hypotheticalApplicability, 'UNRESOLVED');
+    assert.ok(noFold.reasonCodes.includes('FOLD_NOT_APPROVED'));
+    // The leaf is bound to the claim's edition: a scenario naming another edition cannot read W2 (PROFILE_MISMATCH).
+    const other = structuredClone(scenarios[id]);
+    other.sourceEdition.editionId = 'some-other-edition';
+    const mismatch = runClaimDiagnostics(id, chart, { enabled: true, scenarios: { [id]: other }, profiles: syntheticallyApproved() }).records.find((x) => x.readingId === '14T');
+    assert.equal(mismatch.hypotheticalApplicability, 'UNRESOLVED');
+    assert.ok(mismatch.reasonCodes.includes('PROFILE_MISMATCH'));
 });
 
 test('witnesses behave as recorded', () => {

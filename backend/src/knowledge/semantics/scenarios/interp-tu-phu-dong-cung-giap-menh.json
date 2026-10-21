@@ -10,6 +10,10 @@
     "sourceId": "thai-thu-lang-tan-bien",
     "locator": "phu-giai/57"
   },
+  "sourceEdition": {
+    "sourceId": "thai-thu-lang-tan-bien",
+    "editionId": "tan-bien-retypeset-277-cover-1956"
+  },
   "composition": "CONJOINS_RUNTIME_GATE",
   "compositionNote": "The claim is FORMULA_BOUND (tu_phu_dong_cung plus year stem Giáp). The semantic grammar has no formula or year-stem operand, so the unchanged runtime gate (eligibility.js, called through the pipeline) is required and the reading condition is a conjunct over it. The condition restates the structural core of the formula (Tử Vi and Thiên Phủ in Mệnh at Dần or Thân); the year stem and formula binding stay with the runtime gate.",
   "adjudication": "docs/engineering/quality/adjudication/claims_01_02_07.json",

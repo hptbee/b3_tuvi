@@ -1,6 +1,6 @@
 # Codex handoff: semantic diagnostics (F)
 
-**AI engineering handoff (model `claude-opus-5-5`), branch `claude/se-diagnostics` from `claude/semantic-engine-v1`, 2026-10-21.** Nothing here is an owner decision, approval, Source Review score or release. Every scenario qualifier is `inactive`, no brightness profile is approved, and R-CO / R-ZONE are not defaults. Purpose: give Codex enough to build **independent** oracles for the diagnostics runner without reading its code. Design: [F_DIAGNOSTICS.md](F_DIAGNOSTICS.md).
+**AI engineering handoff (model `claude-opus-5-5`), branch `claude/se-diagnostics` from `claude/semantic-engine-v1` (merged up to `bf458aa`), 2026-10-21.** Nothing here is an owner decision, approval, Source Review score or release. Every scenario qualifier is `inactive`, no brightness profile is approved, and R-CO / R-ZONE are not defaults. Purpose: give Codex enough to build **independent** oracles for the diagnostics runner without reading its code. Design: [F_DIAGNOSTICS.md](F_DIAGNOSTICS.md).
 
 ## 1. Contracts and versions
 
@@ -22,7 +22,7 @@ Oracle rules an independent implementation should reproduce:
 1. `fires` counts charts whose `hypotheticalApplicability` is `APPLIES`. `comparison` is `UNRESOLVED` whenever the applicability is `UNRESOLVED`; otherwise `SAME`, `GAINED` or `LOST` against the runtime `eligible` flag.
 2. `REPLACES_CONDITION_TREE`: the reading condition replaces the stored tree, and any runtime reason other than `conditions_not_met` or `conditions_not_evaluated` forces `NOT_APPLICABLE`. `CONJOINS_RUNTIME_GATE` (#1 only): the full runtime gate must hold, then the reading condition and qualifiers decide.
 3. Qualifiers (hypothetical view, all inactive): a determinate exclusion (EXCLUSION with condition MATCH, or ALTERNATIVE_CASE MATCH with `ALTERNATIVE_OVERRIDES`) gives `EXCLUDED`. Otherwise any unresolved qualifier gives `UNRESOLVED`. `BASE_PREVAILS` only adds a note.
-4. `brightness_in` on an unapproved profile is `UNRESOLVED` (`PROFILE_NOT_APPROVED`). There is no fallback profile.
+4. `brightness_in` on an unapproved profile is `UNRESOLVED` (`PROFILE_NOT_APPROVED`). There is no fallback profile. The leaf is bound to the scenario's `sourceEdition` (passed as `expected`; another edition gives `PROFILE_MISMATCH`), and a folded W2 cell needs the fold inference `INF-W2-FOLD-01` covered by the approval (`FOLD_NOT_APPROVED` otherwise).
 5. An unrepresentable reading is `UNRESOLVED` on every chart.
 
 ## 2. Scenario ids
@@ -114,7 +114,7 @@ Other checked facts an independent oracle can target:
 - #1, #2, #7: the computed lost and gained chart lists equal `cohort.lost` and `cohort.gained` in `claims_01_02_07.json` exactly.
 - #9 to #14: the lost lists split by owner sex equal `removedBySex`.
 - 14L and 14T: the 18 `UNRESOLVED` charts are exactly the charts with Liêm Trinh and Thiên Tướng together in Phu Thê. 14P-T and 14P-L: 15 of those 18 (the other 3 are already excluded by the host tail).
-- With W2 approved **in memory only** (test fixture ref `TEST-FIXTURE-NOT-A-DECISION`), 14L, 14T, 14P-T and 14P-L give 96, 114, 56 and 41 with no `UNRESOLVED`.
+- With W2 approved **in memory only** (test fixture ref `TEST-FIXTURE-NOT-A-DECISION`, pinned to version and content hash, two fixture reviewers, covers `INF-W2-FOLD-01`), 14L, 14T, 14P-T and 14P-L give 96, 114, 56 and 41 with no `UNRESOLVED`. Without the fold covered they stay `UNRESOLVED` (`FOLD_NOT_APPROVED`).
 
 ## 4. Unresolved assumptions
 
