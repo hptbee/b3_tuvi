@@ -26,14 +26,14 @@ Classification rules (also in the JSON):
 | # | Claim | Fires | Class | Confirmed or suspected |
 | --- | --- | --- | --- | --- |
 | 1 | Tử Phủ Giáp Mệnh | 2 | `REQUIRES_OWNER_DECISION` | Over-match **suspected**, not confirmed: the no-Sát condition fails in the cohort only if flanking palaces count |
-| 2 | Tài Bạch Tử Vi + four adverse | 22 | `UNDERMATCH_CONFIRMED` | **Confirmed**, 6 cohort charts (Không/Kiếp only); co-host scope suspected |
+| 2 | Tài Bạch Tử Vi + four adverse | 22 | `REQUIRES_OWNER_DECISION` | Under-match **suspected**, not confirmed: 6 cohort charts have Không/Kiếp only, but all 6 are co-host charts, so the under-match depends on co-host scope and on what 空劫 refers to |
 | 3 | Phúc Đức Đồng + Lương | 20 | `SEMANTICALLY_ALIGNED` | none |
 | 4 | Quan Lộc Cơ + Cự at Dậu | 4 | `SEMANTICALLY_ALIGNED` | tail suspected; 0/4 meet it |
 | 5 | Phúc Đức Cơ + Cự | 18 | `SEMANTICALLY_ALIGNED` | tails have the same valence (6/18 meet them) |
 | 6 | Tài Bạch Tử Vi + Phá | 10 | `SEMANTICALLY_ALIGNED` | overlap with #2 on 2 charts (an inter-claim precedence question) |
 | 7 | Quan Lộc Cơ + Cự at Mão | 18 | `REQUIRES_OWNER_DECISION` | opposite-valence tail met on 4/18; not an over-match by rule (a) |
 
-Hypotheses from the claim quality audit that this audit **does not** uphold as over-matches: #2's co-host attachment, #4's and #7's co-applying 入廟 clause (it is a separate opening clause, not a qualifier of the Cơ branch), #5's and #6's tails. None meets rule (a).
+Hypotheses from the claim quality audit that this audit **does not** uphold as over-matches: #2's co-host attachment, #4's and #7's co-applying 入廟 clause (it is a separate opening clause, not a qualifier of the Cơ branch), #5's and #6's tails. None meets rule (a). #2's under-match is also not confirmed, because every one of its 6 cases is a co-host chart.
 
 ## 2. Per-claim findings
 
@@ -56,21 +56,21 @@ Hypotheses from the claim quality audit that this audit **does not** uphold as o
 | 1984-02-07 h0 g1 | **outside** | Mệnh / Dần | yes | Hỏa Tinh in host |
 | 1984-05-06 h6 g1 | **outside** | Mệnh / Dần | yes | Địa Kiếp in host |
 
-### #2 `interp-quanshu-tai-bach-tu-vi-four-adverse-host` — `UNDERMATCH_CONFIRMED`
+### #2 `interp-quanshu-tai-bach-tu-vi-four-adverse-host` — `REQUIRES_OWNER_DECISION`
 
 - **Provenance.** iztro Juan2 transcription → `iztro-juan2-2f00e2ab0c80` (pin `2f00e2ab0c80…`) → `juan2/財帛宮/紫微`. Span [`tai-tuvi-span.txt`](../../../knowledge/research/juan2-palace/tai-tuvi-span.txt) `e1775da2…`. Context [`I02-full-section.txt`](../../../knowledge/research/juan2-palace/I02-full-section.txt) `d01cdb3c…`. Wording `9547777c…`. All match [`juan2-tai-tuvi.json`](../../../knowledge/interpretation-decisions/juan2-tai-tuvi.json):11, 35, 37. Reviews are shared with #3.
-- **Governing statement.** In the Tử Vi entry (context line 634), a favourable opening is followed by one clause: adding any of six listed adverse stars (Kình, Đà, Hỏa, Linh, Không, Kiếp) makes it 不旺. Five co-host branches follow: Phá, Tướng, Phủ (with a Tả/Hữu rider), Thất Sát (with an auspicious rider).
+- **Governing statement.** In the Tử Vi entry (span line 1; context file line 2, which carries the embedded derived-line prefix `634:`), a favourable opening is followed by one clause: adding any of six listed adverse stars (Kình, Đà, Hỏa, Linh, Không, Kiếp) makes it 不旺. Four co-host branches follow: Phá; Tướng; Phủ, followed by a Tả/Hữu rider; and Thất Sát, with an auspicious rider. Tham Lang has no branch in this entry.
 - **Predicate.** `and(star_present Tử Vi, or(Kình | Đà | Hỏa | Linh))` on `tai_bach`, direct host (`claims.json:53-87`; `eligibility.js:85-111`).
-- **Under-match.** Không and Kiếp belong to the same alternative list of the same clause. **6 cohort charts** have Tử Vi in Tài Bạch with Địa Không and/or Địa Kiếp and none of the four, and the predicate does not fire on them. This is confirmed under the reading 空劫 = Địa Không/Địa Kiếp, and it is disclosed by design (`direct_host_sufficient_subset_only`, `khong_kiep_aliases_not_implemented`).
-- **Suspected, not confirmed.** Whether the 不旺 clause governs every co-host branch. 17/22 hits have a co-host major, and 2/22 are Tử + Phủ, whose own branch is favourable. The clause precedes the branches as a separate clause, so rule (a) is not met → owner decision.
+- **Under-match.** Không and Kiếp belong to the same alternative list of the same clause. **6 cohort charts** have Tử Vi in Tài Bạch with Địa Không and/or Địa Kiếp and none of the four, and the predicate does not fire on them. **All 6 are co-host charts**: Tử + Sát at Hợi (2) and Tử + Phủ at Thân (4). Each of those co-host branches has its own clause, so the under-match holds only if (a) the 不旺 clause governs co-host branches and (b) 空劫 means Địa Không/Địa Kiếp. Because neither is settled, it is **not confirmed**. The gap is disclosed by design (`direct_host_sufficient_subset_only`, `khong_kiep_aliases_not_implemented`).
+- **Owner decision (decides both directions).** Whether the 不旺 clause governs every co-host branch. 17/22 hits have a co-host major, and 2/22 are Tử + Phủ, whose own branch is favourable. The clause precedes the branches as a separate clause, so rule (a) is not met → owner decision.
 - **Risk.** Wording medium (finance, names the four stars). Runtime false positive medium. Source Review not ready (c3 must settle four vs six). Validation: model-derived fixtures (`506cd41c…`), batch-shared reviews.
 
 | Input tuple | Palace / branch | Fires | Condition |
 | --- | --- | --- | --- |
-| 1984-03-15 h0 g-1 | Tài Bạch / Hợi | no | UNDERMATCH: Tử + Sát, Không and Kiếp in host |
-| 1984-03-15 h0 g1 | Tài Bạch / Hợi | no | UNDERMATCH: same |
-| 1987-09-15 h18 g-1 | Tài Bạch / Thân | no | UNDERMATCH: Tử + Phủ, Kiếp in host |
-| 1987-10-15 h18 g1 | Tài Bạch / Thân | no | UNDERMATCH: Tử + Phủ, Kiếp in host |
+| 1984-03-15 h0 g-1 | Tài Bạch / Hợi | no | CONDITIONAL UNDERMATCH (co-host chart): Tử + Sát, Không and Kiếp in host |
+| 1984-03-15 h0 g1 | Tài Bạch / Hợi | no | CONDITIONAL UNDERMATCH (co-host chart): same |
+| 1987-09-15 h18 g-1 | Tài Bạch / Thân | no | CONDITIONAL UNDERMATCH (co-host chart): Tử + Phủ, Kiếp in host |
+| 1987-10-15 h18 g1 | Tài Bạch / Thân | no | CONDITIONAL UNDERMATCH (co-host chart): Tử + Phủ, Kiếp in host |
 | 1984-06-15 h0 g-1 | Tài Bạch / Dần | yes | SCOPE: Tử + Phủ + Hỏa; Phủ branch favourable |
 
 ### #3 `interp-quanshu-phuc-duc-dong-luong-host` — `SEMANTICALLY_ALIGNED`

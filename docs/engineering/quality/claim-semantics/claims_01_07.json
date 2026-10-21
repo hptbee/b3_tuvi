@@ -76,8 +76,8 @@
       "n": 2,
       "claimId": "interp-quanshu-tai-bach-tu-vi-four-adverse-host",
       "claimRecord": "docs/knowledge/interpretation-claims.json:33-104",
-      "classification": "UNDERMATCH_CONFIRMED",
-      "secondaryFlags": ["REQUIRES_OWNER_DECISION: scope of the not-prosperous clause over co-host branches"],
+      "classification": "REQUIRES_OWNER_DECISION",
+      "secondaryFlags": ["UNDERMATCH (conditional, not confirmed): 6 cohort charts; holds only if (a) the not-prosperous clause governs co-host branches and (b) 空劫 = Địa Không/Địa Kiếp"],
       "provenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription", "editionId": "iztro-juan2-2f00e2ab0c80", "locator": "juan2/財帛宮/紫微",
         "spanFile": "docs/knowledge/research/juan2-palace/tai-tuvi-span.txt", "spanSha256": "e1775da2696c9c9069a6f6229b7bb606bfebad004c9e41dc38bab1eb6928599c",
@@ -87,11 +87,11 @@
         "reviews": ["docs/knowledge/reviews/juan2-palace/review-a.json", "docs/knowledge/reviews/juan2-palace/review-b.json"],
         "sourcePin": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb"
       },
-      "governingStatement": "Tử Vi entry of the Tài Bạch section (context line 634): opening favourable image; then one clause 'add [list of six adverse stars: Kình, Đà, Hỏa, Linh, Không, Kiếp] -> 不旺'; then five co-host branches (Phá, Tướng, Phủ with a Tả/Hữu rider, Thất Sát with an auspicious rider).",
+      "governingStatement": "Tử Vi entry of the Tài Bạch section (I02-full-section.txt file line 2, embedded derived-line prefix 634; also span line 1): opening favourable image; then one clause 'add [list of six adverse stars: Kình, Đà, Hỏa, Linh, Không, Kiếp] -> 不旺'; then four co-host branches (Phá; Tướng; Phủ, followed by a Tả/Hữu rider; Thất Sát with an auspicious rider). Tham Lang has no branch in this entry.",
       "runtimePredicate": {"conditionTree": "and(star_present tai_bach Tử Vi, or(star_present Kình Dương | Đà La | Hỏa Tinh | Linh Tinh)) - claims.json:53-87; evaluated direct host via eligibility.js:85-111"},
       "positiveConditions": ["palace=tai_bach", "tu_vi in host", "any of kinh_duong, da_la, hoa_tinh, linh_tinh in host"],
       "negativeConditions": [],
-      "unevaluatedModifiers": ["co-host branch clauses (Phủ favourable 2/22, Thất Sát needs auspicious rider 4/22, Tham 6, Phá 2, Tướng 3)"],
+      "unevaluatedModifiers": ["co-host branch clauses (Phủ favourable 2/22, Thất Sát needs auspicious rider 4/22, Phá 2, Tướng 3); Tử+Tham 6/22 has no own branch in the entry"],
       "unevaluatedExclusions": ["Không/Kiếp members of the same alternative list (khong_kiep_aliases_not_implemented)"],
       "unresolvedAmbiguities": ["Whether the not-prosperous clause governs only the solo opening or every co-host branch", "Alias of 空 (Địa Không vs Thiên Không)"],
       "conflicts": ["co-fires with #6 on 2 cohort charts (same sentence, different clause)"],
@@ -99,13 +99,13 @@
       "sourceReviewReadiness": "NOT_READY - shared owner gates; c3 must settle four vs six stars",
       "runtimeFalsePositiveRisk": "MEDIUM - 17/22 hits have a co-host major whose own branch may govern; 2/22 are Tử+Phủ with a favourable branch",
       "independentValidation": "model-derived fixtures (fixturesDigest 506cd41c...); batch-shared AI reviews with #3; single iztro witness",
-      "undermatchTest": {"sourceClauseSatisfied": "Tử Vi in host + Địa Không or Địa Kiếp, none of the four", "cohortCases": 6, "confirmed": true, "note": "disclosed by design (direct_host_sufficient_subset_only); confirmation assumes 空劫 = Địa Không/Địa Kiếp"},
+      "undermatchTest": {"sourceClauseSatisfied": "Tử Vi in host + Địa Không or Địa Kiếp, none of the four", "cohortCases": 6, "confirmed": false, "note": "all 6 are co-host charts (Tử+Sát at Hợi x2; Tử+Phủ at Thân x4) whose co-host branches carry their own clauses; under-match holds only if (a) the not-prosperous clause governs co-host branches and (b) 空劫 = Địa Không/Địa Kiếp. Gap is disclosed by design (direct_host_sufficient_subset_only)"},
       "cohortCounts": {"fires": 22, "fourInHost": 22, "khongKiepInHost": 0, "coHostMajor": 17, "undermatchCharts": 6},
       "cases": [
-        {"input": {"year": 1984, "month": 3, "day": 15, "hour": 0, "gender": -1}, "palace": "tai_bach", "branch": "Hợi", "fires": false, "condition": "UNDERMATCH: Tử Vi + Thất Sát with Địa Không and Địa Kiếp in host, none of the four"},
-        {"input": {"year": 1984, "month": 3, "day": 15, "hour": 0, "gender": 1}, "palace": "tai_bach", "branch": "Hợi", "fires": false, "condition": "UNDERMATCH: as above"},
-        {"input": {"year": 1987, "month": 9, "day": 15, "hour": 18, "gender": -1}, "palace": "tai_bach", "branch": "Thân", "fires": false, "condition": "UNDERMATCH: Tử Vi + Thiên Phủ with Địa Kiếp in host"},
-        {"input": {"year": 1987, "month": 10, "day": 15, "hour": 18, "gender": 1}, "palace": "tai_bach", "branch": "Thân", "fires": false, "condition": "UNDERMATCH: Tử Vi + Thiên Phủ with Địa Kiếp in host"},
+        {"input": {"year": 1984, "month": 3, "day": 15, "hour": 0, "gender": -1}, "palace": "tai_bach", "branch": "Hợi", "fires": false, "condition": "CONDITIONAL UNDERMATCH (co-host chart): Tử Vi + Thất Sát with Địa Không and Địa Kiếp in host, none of the four"},
+        {"input": {"year": 1984, "month": 3, "day": 15, "hour": 0, "gender": 1}, "palace": "tai_bach", "branch": "Hợi", "fires": false, "condition": "CONDITIONAL UNDERMATCH (co-host chart): as above"},
+        {"input": {"year": 1987, "month": 9, "day": 15, "hour": 18, "gender": -1}, "palace": "tai_bach", "branch": "Thân", "fires": false, "condition": "CONDITIONAL UNDERMATCH (co-host chart): Tử Vi + Thiên Phủ with Địa Kiếp in host"},
+        {"input": {"year": 1987, "month": 10, "day": 15, "hour": 18, "gender": 1}, "palace": "tai_bach", "branch": "Thân", "fires": false, "condition": "CONDITIONAL UNDERMATCH (co-host chart): Tử Vi + Thiên Phủ with Địa Kiếp in host"},
         {"input": {"year": 1984, "month": 6, "day": 15, "hour": 0, "gender": -1}, "palace": "tai_bach", "branch": "Dần", "fires": true, "condition": "SCOPE: Tử Vi + Thiên Phủ + Hỏa Tinh; Phủ co-host branch is favourable; whether the not-prosperous clause governs is unresolved"}
       ]
     },
@@ -272,5 +272,5 @@
       ]
     }
   ],
-  "totals": {"OVERMATCH_CONFIRMED": 0, "UNDERMATCH_CONFIRMED": 1, "SEMANTICALLY_ALIGNED": 4, "REQUIRES_OWNER_DECISION": 2, "INSUFFICIENT_EVIDENCE": 0}
+  "totals": {"OVERMATCH_CONFIRMED": 0, "UNDERMATCH_CONFIRMED": 0, "SEMANTICALLY_ALIGNED": 4, "REQUIRES_OWNER_DECISION": 3, "INSUFFICIENT_EVIDENCE": 0}
 }
