@@ -177,8 +177,8 @@ function docsOf(input) {
  * major star the reading requires in the leaf's target palace can sit together (the leaf star, the positive host
  * leaves of the enclosing `and`s, and those of the reading condition, since a base NO_MATCH is NOT_APPLICABLE
  * whatever the qualifiers say). Returns { version, readings: [...] } sorted by claimId, then reading order.
- * shadowStatus is UNRESOLVED unless every touched cell would be served (approved, current, registered profile of
- * the claim's edition; folds and inferences covered); otherwise RESOLVABLE. Nothing here makes it servable.
+ * shadowStatus is RESOLVABLE only when every touched cell would be served (approved, current, registered profile of
+ * the claim's edition; folds and inferences covered); otherwise UNRESOLVED. Nothing here makes it servable.
  */
 export function brightnessDependencies(scenarioDocs, { profiles } = {}) {
     const docs = docsOf(scenarioDocs);
