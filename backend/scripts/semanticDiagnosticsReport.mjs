@@ -9,7 +9,9 @@
 // Modes
 //   (default)  print the per claim x reading table; writes nothing
 //   --write    write docs/engineering/semantic-engine/diagnostics-report.json
-//   --check    exit 1 if the committed report is stale or any parity is MISMATCH; writes nothing
+//   --check    exit 1 if the committed report is stale, any parity is MISMATCH, or a brightness-gated reading
+//              misses its exact firesAfter under the SYNTHETIC in-memory approval (syntheticApprovalProfiles);
+//              writes nothing
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -18,7 +20,7 @@ import { solarToLunar } from '../src/engine/lunar.js';
 import { hourBranchIndex } from '../src/engine/hourBranch.js';
 import { calculateTuVi } from '../src/engine/tuviRules.mjs';
 import { normalizeChart } from '../src/engine/normalizeChart.js';
-import { loadBrightnessProfiles } from '../src/knowledge/semantics/brightnessProfiles.js';
+import { loadBrightnessProfiles, profileContentSha256 } from '../src/knowledge/semantics/brightnessProfiles.js';
 import { DIAGNOSTICS_GATE, DIAGNOSTIC_LABEL, loadScenarios, runClaimDiagnostics } from '../src/knowledge/semantics/diagnostics.js';
 import { fixedCoverageInputs } from './interpretationApplicability.mjs';
 
@@ -65,6 +67,25 @@ export function adjudicationExpectations(root = ROOT) {
         }]));
     }
     return out;
+}
+
+export const SYNTHETIC_LABEL = 'SYNTHETIC_IN_MEMORY_APPROVAL_NOT_A_DECISION';
+
+/**
+ * In-memory copy of `profiles` in which each named profile carries a structurally valid approval (pinned to its
+ * version and content hash, two fixture reviewers, covering all of its inference ids unless `covers` is given).
+ * TEST AND CHECK FIXTURE ONLY: it is not a decision, names no real reviewer and is never written to disk. It exists
+ * so exact counts can be checked for readings that are honestly UNRESOLVED on the real (unapproved) profile.
+ */
+export function syntheticApprovalProfiles(profiles, profileIds, { covers } = {}) {
+    const copy = structuredClone(profiles);
+    for (const id of profileIds) {
+        const p = copy[id];
+        if (!p) throw new Error(`unknown brightness profile ${id}`);
+        p.approval = { status: 'approved', ref: SYNTHETIC_LABEL, decisionRef: 'Q-BR-04', reviewers: ['synthetic-fixture-a', 'synthetic-fixture-b'],
+            version: p.version, contentSha256: profileContentSha256(p), covers: covers ?? (p.inferences ?? []).map((x) => x.id) };
+    }
+    return copy;
 }
 
 export function parityOf(row, expected) {
@@ -119,6 +140,27 @@ export function buildDiagnosticsReport({ scenarios = loadScenarios(), profiles =
             }
         }
     }
+    // Second pass, brightness-gated readings only, with the SYNTHETIC in-memory approval (never written as an approval).
+    // A BOUNDED_UNRESOLVED range can hold two readings at once (14L and 14T both lie in [96, 114]); this pins each one.
+    const gated = claimIds.filter((id) => scenarios[id].readings.some((r) => r.brightnessProfile));
+    const synthetic = {};
+    if (gated.length) {
+        const ids = [...new Set(gated.flatMap((id) => scenarios[id].readings.map((r) => r.brightnessProfile).filter(Boolean)))].sort();
+        const synthProfiles = syntheticApprovalProfiles(profiles, ids);
+        for (const id of gated) synthetic[id] = new Map(scenarios[id].readings.filter((r) => r.brightnessProfile).map((r) => [r.id, { fires: 0, unresolved: 0 }]));
+        for (const input of inputs) {
+            const chart = castChart(input);
+            for (const id of gated) {
+                const res = runClaimDiagnostics(id, chart, { enabled: true, scenarios, profiles: synthProfiles });
+                for (const rec of res.records) {
+                    const s = synthetic[id].get(rec.readingId);
+                    if (!s) continue;
+                    if (rec.hypotheticalApplicability === 'APPLIES') s.fires++;
+                    if (rec.hypotheticalApplicability === 'UNRESOLVED') s.unresolved++;
+                }
+            }
+        }
+    }
     const claims = claimIds.map((id) => {
         const doc = scenarios[id];
         const readings = [...rows[id].readings.values()].map((row) => {
@@ -129,6 +171,13 @@ export function buildDiagnosticsReport({ scenarios = loadScenarios(), profiles =
             };
             if (!row.representable) { delete out.gained; delete out.lost; delete out.unresolved; }
             out.parity = parityOf(row, exp);
+            const s = synthetic[id]?.get(row.id);
+            if (s) {
+                out.syntheticApprovalCheck = {
+                    label: SYNTHETIC_LABEL, profileId: row.brightnessProfile, fires: s.fires, unresolved: s.unresolved,
+                    parity: exp && s.unresolved === 0 && s.fires === exp.firesAfter ? 'MATCH' : 'MISMATCH'
+                };
+            }
             return out;
         });
         return {
@@ -139,13 +188,17 @@ export function buildDiagnosticsReport({ scenarios = loadScenarios(), profiles =
     const all = claims.flatMap((c) => c.readings);
     const parity = Object.fromEntries(['MATCH', 'BOUNDED_UNRESOLVED', 'MISMATCH', 'NOT_REPRESENTABLE', 'NO_EXPECTATION']
         .map((p) => [p, all.filter((r) => r.parity === p).length]));
+    const checks = all.filter((r) => r.syntheticApprovalCheck);
+    const syntheticApprovalCheck = { label: SYNTHETIC_LABEL, readings: checks.length,
+        MATCH: checks.filter((r) => r.syntheticApprovalCheck.parity === 'MATCH').length,
+        MISMATCH: checks.filter((r) => r.syntheticApprovalCheck.parity === 'MISMATCH').length };
     return {
         schema: REPORT_SCHEMA,
         label: DIAGNOSTIC_LABEL,
         gate: DIAGNOSTICS_GATE,
-        note: 'Internal engineering diagnostics. Counts are on the fixed engineering cohort, not prevalence. No reading is an owner decision, approval, Source Review score or release; every scenario qualifier is inactive and no brightness profile is approved. "fires" counts hypotheticalApplicability APPLIES; "expected" is copied from the adjudication JSON.',
+        note: 'Internal engineering diagnostics. Counts are on the fixed engineering cohort, not prevalence. No reading is an owner decision, approval, Source Review score or release; every scenario qualifier is inactive and no brightness profile is approved. "fires" counts hypotheticalApplicability APPLIES; "expected" is copied from the adjudication JSON. "syntheticApprovalCheck" re-runs brightness-gated readings against an in-memory copy of the profile with a fixture approval (SYNTHETIC_IN_MEMORY_APPROVAL_NOT_A_DECISION) only to pin exact counts; it is not an approval and is never written to a profile.',
         cohort: { id: COHORT_ID, charts: inputs.length, inputSha256: createHash('sha256').update(JSON.stringify(inputs)).digest('hex') },
-        summary: { claims: claims.length, readings: all.length, representable: all.filter((r) => r.representable).length, parity },
+        summary: { claims: claims.length, readings: all.length, representable: all.filter((r) => r.representable).length, parity, syntheticApprovalCheck },
         claims
     };
 }
@@ -159,11 +212,14 @@ function table(doc) {
         for (const r of c.readings) {
             const exp = r.expected ? `${r.expected.firesBefore}->${r.expected.firesAfter}` : '-';
             const note = r.expected?.noteFires !== null && r.expected?.noteFires !== undefined ? ` note ${r.noteFires}/${r.expected.noteFires}` : '';
-            lines.push(`  ${r.id.padEnd(16)} fires ${String(r.fires).padStart(4)}  +${r.comparison.GAINED} -${r.comparison.LOST} ?${r.comparison.UNRESOLVED}  expected ${exp}${note}  ${r.parity}`);
+            const s = r.syntheticApprovalCheck ? `  [synthetic approval: fires ${r.syntheticApprovalCheck.fires} ?${r.syntheticApprovalCheck.unresolved} ${r.syntheticApprovalCheck.parity}]` : '';
+            lines.push(`  ${r.id.padEnd(16)} fires ${String(r.fires).padStart(4)}  +${r.comparison.GAINED} -${r.comparison.LOST} ?${r.comparison.UNRESOLVED}  expected ${exp}${note}  ${r.parity}${s}`);
         }
     }
     const p = doc.summary.parity;
+    const sc = doc.summary.syntheticApprovalCheck;
     lines.push(`readings ${doc.summary.readings} (representable ${doc.summary.representable}); MATCH ${p.MATCH}, BOUNDED_UNRESOLVED ${p.BOUNDED_UNRESOLVED}, MISMATCH ${p.MISMATCH}, NOT_REPRESENTABLE ${p.NOT_REPRESENTABLE}, NO_EXPECTATION ${p.NO_EXPECTATION}`);
+    lines.push(`${sc.label}: ${sc.readings} brightness-gated readings, MATCH ${sc.MATCH}, MISMATCH ${sc.MISMATCH}`);
     return lines.join('\n');
 }
 
@@ -173,7 +229,7 @@ function main(argv) {
     if (write && check) { console.error('Use either --write or --check, not both.'); return 2; }
     const doc = buildDiagnosticsReport();
     const text = renderReport(doc);
-    const bad = doc.summary.parity.MISMATCH + doc.summary.parity.NO_EXPECTATION;
+    const bad = doc.summary.parity.MISMATCH + doc.summary.parity.NO_EXPECTATION + doc.summary.syntheticApprovalCheck.MISMATCH;
     console.log(table(doc));
     if (write) {
         writeFileSync(join(ROOT, REPORT_PATH), text);
@@ -185,7 +241,7 @@ function main(argv) {
         const problems = [];
         if (!existsSync(file)) problems.push(`${REPORT_PATH}: missing (run --write)`);
         else if (readFileSync(file, 'utf8').replace(/\r\n?/g, '\n') !== text) problems.push(`${REPORT_PATH}: stale (run --write)`);
-        if (bad) problems.push(`${bad} reading(s) with parity MISMATCH or NO_EXPECTATION`);
+        if (bad) problems.push(`${bad} reading(s) with parity MISMATCH or NO_EXPECTATION (including the synthetic-approval check)`);
         if (problems.length) { console.error(problems.join('\n')); return 1; }
         console.log('semantic diagnostics report OK');
         return 0;

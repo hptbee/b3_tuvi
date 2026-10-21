@@ -25,9 +25,12 @@ export const COMPOSITIONS = Object.freeze(['REPLACES_CONDITION_TREE', 'CONJOINS_
 export const COMPARISONS = Object.freeze(['SAME', 'GAINED', 'LOST', 'UNRESOLVED']);
 export const DEFAULT_SCENARIO_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'scenarios');
 
-// Eligibility reasons that belong to the condition gate. Under REPLACES_CONDITION_TREE the reading's
-// condition stands in for that gate; every other runtime reason still applies unchanged.
-const CONDITION_GATE_REASONS = new Set(['conditions_not_met', 'conditions_not_evaluated']);
+// Eligibility reasons of the condition gate. Under REPLACES_CONDITION_TREE the reading's condition stands in for
+// `conditions_not_met` only; every other runtime reason still applies unchanged (NOT_APPLICABLE).
+// `conditions_not_evaluated` is also emitted for data-integrity failures (eligibility.js sourcePalaceConditions:
+// missing_or_ambiguous_palace, inconsistent_star_index), so it is never overridden: the reading is UNRESOLVED.
+const RUNTIME_NOT_EVALUATED = 'conditions_not_evaluated';
+const CONDITION_GATE_REASONS = new Set(['conditions_not_met', RUNTIME_NOT_EVALUATED]);
 const FUNCTION_PALACES = new Set(['menh', 'phu_mau', 'phuc_duc', 'dien_trach', 'quan_loc', 'no_boc',
     'thien_di', 'tat_ach', 'tai_bach', 'tu_tuc', 'phu_the', 'huynh_de']);
 const TUPLE = /^\d{4}-\d{2}-\d{2} h\d{1,2} g-?1$/;
@@ -233,6 +236,12 @@ function diagnoseReading(doc, reading, gate, facts, profiles) {
     } else {
         const other = gate.reasons.filter((r) => !CONDITION_GATE_REASONS.has(r));
         if (other.length) { applicability = 'NOT_APPLICABLE'; reasons.push('NON_CONDITION_GATE_FAILED', ...other); }
+        else if (gate.reasons.includes(RUNTIME_NOT_EVALUATED)) {
+            // The runtime could not evaluate the source predicate on this chart (missing or ambiguous palace,
+            // inconsistent star index, ...). That is a data-integrity failure, not a condition outcome: fail closed.
+            applicability = 'UNRESOLVED';
+            reasons.push('RUNTIME_CONDITIONS_NOT_EVALUATED');
+        }
     }
     const alternativeNotes = applicability === 'APPLIES'
         ? reading.qualifiers.filter((x, i) => x.kind === 'ALTERNATIVE_CASE' && x.precedence?.decision === 'BASE_PREVAILS'
