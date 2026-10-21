@@ -1,0 +1,46 @@
+{
+  "observedLocalDate": "2026-10-21",
+  "timezone": "Asia/Saigon",
+  "originalBaseline": "0161af342d5b2fb962c12c8a491dc8f5f2afa80c",
+  "implementationCommit": "7b4239b8bd6fee4b13f14aee94f5a569e53a666a",
+  "implementationPR": "https://github.com/hptbee/b3_tuvi/pull/147",
+  "createdAsDraft": true,
+  "initialHostedRun": {
+    "id": 39583132117,
+    "conclusion": "failure",
+    "failedJob": "backend (windows-latest)",
+    "failedJobId": 119165508764,
+    "test": "backend/test/verificationMutationHarness.test.mjs:32",
+    "actual": "INCOMPLETE",
+    "expected": "KILLED",
+    "cause": "asynchronous loader-thread stderr marker could be lost on child assertion exit"
+  },
+  "externalCorrection": {
+    "commit": "fa54aa7190c7eeaf7ef24b7d1a1c6dac291c1b48",
+    "file": "backend/scripts/verificationMutationHook.mjs",
+    "change": "synchronous fs.writeSync(2, marker) replaces asynchronous process.stderr.write"
+  },
+  "correctedPRHeadHostedRun": {
+    "id": 39592840789,
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      { "name": "frontend", "conclusion": "success" },
+      { "name": "e2e", "conclusion": "success" },
+      { "name": "docs (windows-latest)", "conclusion": "success" },
+      { "name": "docs (ubuntu-latest)", "conclusion": "success" },
+      { "name": "images", "conclusion": "success" },
+      { "name": "research", "conclusion": "success" },
+      { "name": "backend (ubuntu-latest)", "conclusion": "success" },
+      { "name": "backend (windows-latest)", "conclusion": "success" }
+    ],
+    "limitation": "job statuses do not establish that optional browser E2E ran"
+  },
+  "externallyObservedMerge": {
+    "sha": "29d9f56a12e15c08cf4d6de0b31a4f643e30c17a",
+    "mergedAtUTC": "2026-10-21T11:48:30Z",
+    "performedByThisAgent": false
+  },
+  "followupBranch": "codex/semantic-v1-delivery",
+  "scope": "documentation of observed delivery; original validation evidence remains anchored to its original SHA"
+}
