@@ -1,0 +1,1081 @@
+{
+  "schemaVersion": "brightness-profile/v1",
+  "profileId": "wqc-qing-ws2",
+  "version": 1,
+  "kind": "SOURCE_TABLE",
+  "source": {
+    "sourceId": null,
+    "editionId": null,
+    "registered": false,
+    "proposedEditionId": "wikisource-quanshu-juan2-1963110",
+    "label": "Qing 12-palace brightness chart, Wikisource revision 1963110 lines 517-565; no sources.json edition exists (BRIGHTNESS_ADJUDICATION 4.2). Not a substitute for the W2 profile.",
+    "provenance": [
+      {
+        "ref": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+        "sha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+        "role": "committed bounded excerpt; chart range sha256 ed5647a4a59fdfaeba236e62b5efaeecf12894f8ef4419e9b6d1d0d53fbb19f9"
+      },
+      {
+        "ref": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/EXCERPT_INDEX.json",
+        "sha256": "f9a2f776180bd9abf2b9acd6e15af31fcf12c22ef33c370151aad72c65a16443",
+        "role": "excerpt index (revision id, range hash)"
+      },
+      {
+        "ref": "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.json",
+        "sha256": "1b9a65110fb8a051978d96786902af6b6f56cfc92d1868ab56b130e89d8fca86",
+        "role": "WQC column cross-checked against the re-derivation"
+      },
+      {
+        "ref": "docs/engineering/BRIGHTNESS_ADJUDICATION.md",
+        "sha256": "25ccb1c1644a8abe638361ce2bd402641fbd9ce11e622acfc96605a9615af687",
+        "role": "cell classes and INF-WQC-01"
+      }
+    ]
+  },
+  "approval": {
+    "status": "unapproved",
+    "ref": null,
+    "covers": [],
+    "note": "The edition is not registered and INF-WQC-01 is not approved. Q-BR-03 is an open draft decision."
+  },
+  "gradeVocabulary": [
+    "不得地",
+    "利益",
+    "平和",
+    "廟",
+    "得地",
+    "旺",
+    "落陷"
+  ],
+  "normalisation": {
+    "scriptFolds": {
+      "庙": "廟"
+    },
+    "gradeFolds": {
+      "庙": "廟"
+    },
+    "dropOverlays": []
+  },
+  "starIdentity": {
+    "紫": {
+      "starId": "tu_vi",
+      "basis": "UNIQUE_CHARACTER_OF_NAME"
+    },
+    "机": {
+      "starId": "thien_co",
+      "basis": "UNIQUE_CHARACTER_OF_NAME"
+    },
+    "日": {
+      "starId": "thai_duong",
+      "basis": "INFERRED"
+    },
+    "武": {
+      "starId": "vu_khuc",
+      "basis": "UNIQUE_CHARACTER_OF_NAME"
+    },
+    "同": {
+      "starId": "thien_dong",
+      "basis": "UNIQUE_CHARACTER_OF_NAME"
+    },
+    "廉": {
+      "starId": "liem_trinh",
+      "basis": "UNIQUE_CHARACTER_OF_NAME"
+    },
+    "府": {
+      "starId": "thien_phu",
+      "basis": "UNIQUE_CHARACTER_OF_NAME"
+    },
+    "月": {
+      "starId": "thai_am",
+      "basis": "INFERRED"
+    },
+    "贪": {
+      "starId": "tham_lang",
+      "basis": "UNIQUE_CHARACTER_OF_NAME"
+    },
+    "巨": {
+      "starId": "cu_mon",
+      "basis": "UNIQUE_CHARACTER_OF_NAME"
+    },
+    "相": {
+      "starId": "thien_tuong",
+      "basis": "UNIQUE_CHARACTER_OF_NAME"
+    },
+    "梁": {
+      "starId": "thien_luong",
+      "basis": "UNIQUE_CHARACTER_OF_NAME"
+    },
+    "杀": {
+      "starId": "that_sat",
+      "basis": "UNIQUE_CHARACTER_OF_NAME"
+    },
+    "破": {
+      "starId": "pha_quan",
+      "basis": "UNIQUE_CHARACTER_OF_NAME"
+    }
+  },
+  "inferences": [
+    {
+      "id": "INF-WQC-01",
+      "kind": "STAR_IDENTITY",
+      "statement": "The chart prints 日 and 月 as one-character star tokens that are a character of no major-star name. They are read as the two remaining majors (太陽 and 太陰) by elimination; the pairing (not swapped) is corroborated by star-named witnesses but not glossed in the excerpt.",
+      "affectedCells": 24,
+      "evidence": [
+        "Each of the 14 major tokens occurs exactly once in each of the 12 branch rows.",
+        "Swapping the two tokens gives hard conflicts against star-named witnesses; the as-read pairing gives none against the W2 table."
+      ],
+      "gradeColumns": [
+        "庙",
+        "旺",
+        "得地",
+        "利益",
+        "平和",
+        "不得地",
+        "落陷"
+      ]
+    }
+  ],
+  "cells": {
+    "tu_vi": {
+      "1": {
+        "grade": "平和",
+        "status": "DOCUMENTED",
+        "rawLabel": "平和"
+      },
+      "2": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "3": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "4": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "5": {
+        "grade": "得地",
+        "status": "DOCUMENTED",
+        "rawLabel": "得地"
+      },
+      "6": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "7": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "8": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "9": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "10": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "11": {
+        "grade": "得地",
+        "status": "DOCUMENTED",
+        "rawLabel": "得地"
+      },
+      "12": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      }
+    },
+    "thien_co": {
+      "1": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "2": {
+        "grade": "落陷",
+        "status": "DOCUMENTED",
+        "rawLabel": "落陷"
+      },
+      "3": {
+        "grade": "得地",
+        "status": "DOCUMENTED",
+        "rawLabel": "得地"
+      },
+      "4": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "5": {
+        "grade": "利益",
+        "status": "DOCUMENTED",
+        "rawLabel": "利益"
+      },
+      "6": {
+        "grade": "平和",
+        "status": "DOCUMENTED",
+        "rawLabel": "平和"
+      },
+      "7": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "8": {
+        "grade": "落陷",
+        "status": "DOCUMENTED",
+        "rawLabel": "落陷"
+      },
+      "9": {
+        "grade": "得地",
+        "status": "DOCUMENTED",
+        "rawLabel": "得地"
+      },
+      "10": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "11": {
+        "grade": "利益",
+        "status": "DOCUMENTED",
+        "rawLabel": "利益"
+      },
+      "12": {
+        "grade": "平和",
+        "status": "DOCUMENTED",
+        "rawLabel": "平和"
+      }
+    },
+    "thai_duong": {
+      "1": {
+        "grade": "落陷",
+        "status": "INFERRED",
+        "rawLabel": "落陷",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      },
+      "2": {
+        "grade": "不得地",
+        "status": "INFERRED",
+        "rawLabel": "不得地",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      },
+      "3": {
+        "grade": "旺",
+        "status": "INFERRED",
+        "rawLabel": "旺",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      },
+      "4": {
+        "grade": "廟",
+        "status": "INFERRED",
+        "rawLabel": "庙",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      },
+      "5": {
+        "grade": "旺",
+        "status": "INFERRED",
+        "rawLabel": "旺",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      },
+      "6": {
+        "grade": "旺",
+        "status": "INFERRED",
+        "rawLabel": "旺",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      },
+      "7": {
+        "grade": "旺",
+        "status": "INFERRED",
+        "rawLabel": "旺",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      },
+      "8": {
+        "grade": "得地",
+        "status": "INFERRED",
+        "rawLabel": "得地",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      },
+      "9": {
+        "grade": "得地",
+        "status": "INFERRED",
+        "rawLabel": "得地",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      },
+      "10": {
+        "grade": "平和",
+        "status": "INFERRED",
+        "rawLabel": "平和",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      },
+      "11": {
+        "grade": "不得地",
+        "status": "INFERRED",
+        "rawLabel": "不得地",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      },
+      "12": {
+        "grade": "落陷",
+        "status": "INFERRED",
+        "rawLabel": "落陷",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      }
+    },
+    "vu_khuc": {
+      "1": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "2": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "3": {
+        "grade": "得地",
+        "status": "DOCUMENTED",
+        "rawLabel": "得地"
+      },
+      "4": {
+        "grade": "利益",
+        "status": "DOCUMENTED",
+        "rawLabel": "利益"
+      },
+      "5": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "6": {
+        "grade": "平和",
+        "status": "DOCUMENTED",
+        "rawLabel": "平和"
+      },
+      "7": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "8": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "9": {
+        "grade": "得地",
+        "status": "DOCUMENTED",
+        "rawLabel": "得地"
+      },
+      "10": {
+        "grade": "利益",
+        "status": "DOCUMENTED",
+        "rawLabel": "利益"
+      },
+      "11": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "12": {
+        "grade": "平和",
+        "status": "DOCUMENTED",
+        "rawLabel": "平和"
+      }
+    },
+    "thien_dong": {
+      "1": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "2": {
+        "grade": "不得地",
+        "status": "DOCUMENTED",
+        "rawLabel": "不得地"
+      },
+      "3": {
+        "grade": "利益",
+        "status": "DOCUMENTED",
+        "rawLabel": "利益"
+      },
+      "4": {
+        "grade": "平和",
+        "status": "DOCUMENTED",
+        "rawLabel": "平和"
+      },
+      "5": {
+        "grade": "平和",
+        "status": "DOCUMENTED",
+        "rawLabel": "平和"
+      },
+      "6": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "7": {
+        "grade": "落陷",
+        "status": "DOCUMENTED",
+        "rawLabel": "落陷"
+      },
+      "8": {
+        "grade": "不得地",
+        "status": "DOCUMENTED",
+        "rawLabel": "不得地"
+      },
+      "9": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "10": {
+        "grade": "平和",
+        "status": "DOCUMENTED",
+        "rawLabel": "平和"
+      },
+      "11": {
+        "grade": "平和",
+        "status": "DOCUMENTED",
+        "rawLabel": "平和"
+      },
+      "12": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      }
+    },
+    "liem_trinh": {
+      "1": {
+        "grade": "平和",
+        "status": "DOCUMENTED",
+        "rawLabel": "平和"
+      },
+      "2": {
+        "grade": "利益",
+        "status": "DOCUMENTED",
+        "rawLabel": "利益"
+      },
+      "3": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "4": {
+        "grade": "平和",
+        "status": "DOCUMENTED",
+        "rawLabel": "平和"
+      },
+      "5": {
+        "grade": "利益",
+        "status": "DOCUMENTED",
+        "rawLabel": "利益"
+      },
+      "6": {
+        "grade": "落陷",
+        "status": "DOCUMENTED",
+        "rawLabel": "落陷"
+      },
+      "7": {
+        "grade": "平和",
+        "status": "DOCUMENTED",
+        "rawLabel": "平和"
+      },
+      "8": {
+        "grade": "利益",
+        "status": "DOCUMENTED",
+        "rawLabel": "利益"
+      },
+      "9": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "10": {
+        "grade": "平和",
+        "status": "DOCUMENTED",
+        "rawLabel": "平和"
+      },
+      "11": {
+        "grade": "利益",
+        "status": "DOCUMENTED",
+        "rawLabel": "利益"
+      },
+      "12": {
+        "grade": "落陷",
+        "status": "DOCUMENTED",
+        "rawLabel": "落陷"
+      }
+    },
+    "thien_phu": {
+      "1": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "2": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "3": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "4": {
+        "grade": "得地",
+        "status": "DOCUMENTED",
+        "rawLabel": "得地"
+      },
+      "5": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "6": {
+        "grade": "得地",
+        "status": "DOCUMENTED",
+        "rawLabel": "得地"
+      },
+      "7": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "8": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "9": {
+        "grade": "得地",
+        "status": "DOCUMENTED",
+        "rawLabel": "得地"
+      },
+      "10": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "11": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "12": {
+        "grade": "得地",
+        "status": "DOCUMENTED",
+        "rawLabel": "得地"
+      }
+    },
+    "thai_am": {
+      "1": {
+        "grade": "廟",
+        "status": "INFERRED",
+        "rawLabel": "庙",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      },
+      "2": {
+        "grade": "廟",
+        "status": "INFERRED",
+        "rawLabel": "庙",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      },
+      "3": {
+        "grade": "旺",
+        "status": "INFERRED",
+        "rawLabel": "旺",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      },
+      "4": {
+        "grade": "落陷",
+        "status": "INFERRED",
+        "rawLabel": "落陷",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      },
+      "5": {
+        "grade": "落陷",
+        "status": "INFERRED",
+        "rawLabel": "落陷",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      },
+      "6": {
+        "grade": "落陷",
+        "status": "INFERRED",
+        "rawLabel": "落陷",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      },
+      "7": {
+        "grade": "不得地",
+        "status": "INFERRED",
+        "rawLabel": "不得地",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      },
+      "8": {
+        "grade": "不得地",
+        "status": "INFERRED",
+        "rawLabel": "不得地",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      },
+      "9": {
+        "grade": "利益",
+        "status": "INFERRED",
+        "rawLabel": "利益",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      },
+      "10": {
+        "grade": "旺",
+        "status": "INFERRED",
+        "rawLabel": "旺",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      },
+      "11": {
+        "grade": "旺",
+        "status": "INFERRED",
+        "rawLabel": "旺",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      },
+      "12": {
+        "grade": "廟",
+        "status": "INFERRED",
+        "rawLabel": "庙",
+        "inferenceIds": [
+          "INF-WQC-01"
+        ]
+      }
+    },
+    "tham_lang": {
+      "1": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "2": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "3": {
+        "grade": "平和",
+        "status": "DOCUMENTED",
+        "rawLabel": "平和"
+      },
+      "4": {
+        "grade": "利益",
+        "status": "DOCUMENTED",
+        "rawLabel": "利益"
+      },
+      "5": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "6": {
+        "grade": "落陷",
+        "status": "DOCUMENTED",
+        "rawLabel": "落陷"
+      },
+      "7": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "8": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "9": {
+        "grade": "平和",
+        "status": "DOCUMENTED",
+        "rawLabel": "平和"
+      },
+      "10": {
+        "grade": "利益",
+        "status": "DOCUMENTED",
+        "rawLabel": "利益"
+      },
+      "11": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "12": {
+        "grade": "落陷",
+        "status": "DOCUMENTED",
+        "rawLabel": "落陷"
+      }
+    },
+    "cu_mon": {
+      "1": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "2": {
+        "grade": "不得地",
+        "status": "DOCUMENTED",
+        "rawLabel": "不得地"
+      },
+      "3": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "4": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "5": {
+        "grade": "落陷",
+        "status": "DOCUMENTED",
+        "rawLabel": "落陷"
+      },
+      "6": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "7": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "8": {
+        "grade": "不得地",
+        "status": "DOCUMENTED",
+        "rawLabel": "不得地"
+      },
+      "9": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "10": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "11": {
+        "grade": "落陷",
+        "status": "DOCUMENTED",
+        "rawLabel": "落陷"
+      },
+      "12": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      }
+    },
+    "thien_tuong": {
+      "1": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "2": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "3": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "4": {
+        "grade": "落陷",
+        "status": "DOCUMENTED",
+        "rawLabel": "落陷"
+      },
+      "5": {
+        "grade": "得地",
+        "status": "DOCUMENTED",
+        "rawLabel": "得地"
+      },
+      "6": {
+        "grade": "得地",
+        "status": "DOCUMENTED",
+        "rawLabel": "得地"
+      },
+      "7": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "8": {
+        "grade": "得地",
+        "status": "DOCUMENTED",
+        "rawLabel": "得地"
+      },
+      "9": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "10": {
+        "grade": "落陷",
+        "status": "DOCUMENTED",
+        "rawLabel": "落陷"
+      },
+      "11": {
+        "grade": "得地",
+        "status": "DOCUMENTED",
+        "rawLabel": "得地"
+      },
+      "12": {
+        "grade": "得地",
+        "status": "DOCUMENTED",
+        "rawLabel": "得地"
+      }
+    },
+    "thien_luong": {
+      "1": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "2": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "3": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "4": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "5": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "6": {
+        "grade": "落陷",
+        "status": "DOCUMENTED",
+        "rawLabel": "落陷"
+      },
+      "7": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "8": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "9": {
+        "grade": "落陷",
+        "status": "DOCUMENTED",
+        "rawLabel": "落陷"
+      },
+      "10": {
+        "grade": "得地",
+        "status": "DOCUMENTED",
+        "rawLabel": "得地"
+      },
+      "11": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "12": {
+        "grade": "落陷",
+        "status": "DOCUMENTED",
+        "rawLabel": "落陷"
+      }
+    },
+    "that_sat": {
+      "1": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "2": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "3": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "4": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "5": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "6": {
+        "grade": "平和",
+        "status": "DOCUMENTED",
+        "rawLabel": "平和"
+      },
+      "7": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "8": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "9": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "10": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "11": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "12": {
+        "grade": "平和",
+        "status": "DOCUMENTED",
+        "rawLabel": "平和"
+      }
+    },
+    "pha_quan": {
+      "1": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "2": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "3": {
+        "grade": "得地",
+        "status": "DOCUMENTED",
+        "rawLabel": "得地"
+      },
+      "4": {
+        "grade": "落陷",
+        "status": "DOCUMENTED",
+        "rawLabel": "落陷"
+      },
+      "5": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "6": {
+        "grade": "平和",
+        "status": "DOCUMENTED",
+        "rawLabel": "平和"
+      },
+      "7": {
+        "grade": "廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "庙"
+      },
+      "8": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "9": {
+        "grade": "得地",
+        "status": "DOCUMENTED",
+        "rawLabel": "得地"
+      },
+      "10": {
+        "grade": "落陷",
+        "status": "DOCUMENTED",
+        "rawLabel": "落陷"
+      },
+      "11": {
+        "grade": "旺",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺"
+      },
+      "12": {
+        "grade": "平和",
+        "status": "DOCUMENTED",
+        "rawLabel": "平和"
+      }
+    }
+  },
+  "contentSha256": "46366f42b2dd41c25db1687848af797af12e676c09a7f7aba5b86b2a5a89ef75"
+}
