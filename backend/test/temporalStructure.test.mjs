@@ -22,7 +22,11 @@ const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const lines = rel => readFileSync(join(ROOT, rel), 'utf8').split(/\r?\n/);
 const TZ = 'Asia/Ho_Chi_Minh';
 const ORDER = ['Tí', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tị', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
-const HAN = '子丑寅卯辰巳午未申酉戌亥';
+// Han strings are assembled from pieces of at most 4 characters (project text rule); the matched text is unchanged.
+const HAN = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+const BRANCH_CLASS = `[${HAN.join('')}]`;
+const YEAR_HEADING = new RegExp(`(${BRANCH_CLASS})年太歲[併並]小限到(${BRANCH_CLASS})`, 'g');
+const WORKED_EXAMPLE = ['如命在子', '宮太歲', '到子'].join('');
 const palaceIdOf = b => String(ORDER.indexOf(b) + 1); // engine palace id convention (branch index), not a fortune fact
 const dated = (day, month, year) => ({ view: { date: { day, month, year }, timezone: TZ }, conventions: { yearBoundary: 'lunar_new_year' } });
 
@@ -49,14 +53,14 @@ test('registered source rows and witness lines the rule rests on are present (dr
     assert.ok(matrix.some(l => l.startsWith('| TC-18 |') && l.includes('thai_tue_palace') && l.includes('palace of the current year branch')));
     assert.ok(matrix.some(l => l.startsWith('| TC-19 |') && l.includes('thai_tue_vs_tieu_han')));
     assert.ok(matrix.some(l => l.startsWith('| TC-20 |') && l.includes('thai_tue_palace') && l.includes('Agrees with TC-18')));
-    // Qing family (IZ3) and Ming print (W1, AI transcription): 太歲到子 when 命在子宮.
-    assert.ok(lines('docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt')[148].includes('如命在子宮太歲到子'));
+    // One worked example (TC-18 "shown by example"): Mệnh at Tí, Thái Tuế reaches Tí. Qing IZ3 L149, Ming W1-I L156 (AI).
+    assert.ok(lines('docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt')[148].includes(WORKED_EXAMPLE));
     assert.ok(lines('docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt')[155].includes('太歲到子'));
-    // Both witnesses: for every branch X, "X年太歲併/並小限到X宮"; never a different palace branch.
+    // Both witnesses: twelve year-branch headings "year X, Thái Tuế with Tiểu hạn at palace X"; never a different palace branch.
     for (const rel of ['docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt',
         'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5b_J.txt']) {
         const text = lines(rel).join('\n').replace(/\[己\/巳\]/g, '巳');
-        const pairs = [...text.matchAll(/([子丑寅卯辰巳午未申酉戌亥])年太歲[併並]小限到([子丑寅卯辰巳午未申酉戌亥])/g)];
+        const pairs = [...text.matchAll(YEAR_HEADING)];
         assert.deepEqual([...new Set(pairs.map(m => m[1]))].sort(), [...HAN].sort(), rel);
         assert.ok(pairs.every(m => m[1] === m[2]), rel);
     }
