@@ -5,6 +5,7 @@
   "main": "server.js",
   "type": "module",
   "scripts": {
+    "test:mutation:v2": "node scripts/verificationMutation.mjs --v2",
     "test:mutation:verification": "node scripts/verificationMutation.mjs",
     "report:interpretations": "node scripts/interpretationApplicability.mjs",
     "start": "node server.js",

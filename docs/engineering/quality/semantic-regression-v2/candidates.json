@@ -1,0 +1,499 @@
+{
+  "classification": "RULE_DERIVED_ORACLE for current predicate execution; counterfactual filters require owner decisions",
+  "decisions": 16128,
+  "charts": 1152,
+  "complementaryCharts": 2,
+  "candidates": {
+    "c1-no-six-host": {
+      "claimNumber": 1,
+      "before": 2,
+      "after": 2,
+      "gained": 0,
+      "lost": 0,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "retained": {
+          "day": 15,
+          "month": 2,
+          "year": 1994,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "requiresOwnerDecision": true,
+      "productionActivated": false
+    },
+    "c1-no-six-flanks": {
+      "claimNumber": 1,
+      "before": 2,
+      "after": 0,
+      "gained": 0,
+      "lost": 2,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 2,
+          "year": 1994,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "requiresOwnerDecision": true,
+      "productionActivated": false
+    },
+    "c1-no-six-tam-phuong": {
+      "claimNumber": 1,
+      "before": 2,
+      "after": 2,
+      "gained": 0,
+      "lost": 0,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "retained": {
+          "day": 15,
+          "month": 2,
+          "year": 1994,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "requiresOwnerDecision": true,
+      "productionActivated": false
+    },
+    "c2-six-host-alias-hypothesis": {
+      "claimNumber": 2,
+      "before": 22,
+      "after": 28,
+      "gained": 6,
+      "lost": 0,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "gained": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "retained": {
+          "day": 15,
+          "month": 6,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "requiresOwnerDecision": true,
+      "productionActivated": false
+    },
+    "c2-sole-major-scope-hypothesis": {
+      "claimNumber": 2,
+      "before": 22,
+      "after": 5,
+      "gained": 0,
+      "lost": 17,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 6,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "retained": {
+          "day": 15,
+          "month": 8,
+          "year": 1985,
+          "hour": 18,
+          "gender": 1
+        }
+      },
+      "requiresOwnerDecision": true,
+      "productionActivated": false
+    },
+    "c7-no-six-host": {
+      "claimNumber": 7,
+      "before": 18,
+      "after": 14,
+      "gained": 0,
+      "lost": 4,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 11,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "retained": {
+          "day": 15,
+          "month": 6,
+          "year": 1985,
+          "hour": 12,
+          "gender": -1
+        }
+      },
+      "requiresOwnerDecision": true,
+      "productionActivated": false
+    },
+    "c9-no-cohost-co": {
+      "claimNumber": 9,
+      "before": 92,
+      "after": 74,
+      "gained": 0,
+      "lost": 18,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "retained": {
+          "day": 15,
+          "month": 1,
+          "year": 1985,
+          "hour": 18,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 11,
+          "year": 1986,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "requiresOwnerDecision": true,
+      "productionActivated": false
+    },
+    "c12-no-six-host": {
+      "claimNumber": 12,
+      "before": 88,
+      "after": 45,
+      "gained": 0,
+      "lost": 43,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "retained": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 5,
+          "year": 1984,
+          "hour": 6,
+          "gender": -1
+        }
+      },
+      "requiresOwnerDecision": true,
+      "productionActivated": false
+    },
+    "c12-no-six-plus-thien-khong": {
+      "claimNumber": 12,
+      "before": 88,
+      "after": 38,
+      "gained": 0,
+      "lost": 50,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "retained": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 5,
+          "year": 1984,
+          "hour": 6,
+          "gender": -1
+        }
+      },
+      "requiresOwnerDecision": true,
+      "productionActivated": false
+    },
+    "c12-no-six-tam-phuong": {
+      "claimNumber": 12,
+      "before": 88,
+      "after": 15,
+      "gained": 0,
+      "lost": 73,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "retained": {
+          "day": 15,
+          "month": 1,
+          "year": 1985,
+          "hour": 12,
+          "gender": -1
+        }
+      },
+      "requiresOwnerDecision": true,
+      "productionActivated": false
+    },
+    "c13-no-six-host": {
+      "claimNumber": 13,
+      "before": 96,
+      "after": 56,
+      "gained": 0,
+      "lost": 40,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "retained": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 4,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        }
+      },
+      "requiresOwnerDecision": true,
+      "productionActivated": false
+    },
+    "c13-male-perspective-only": {
+      "claimNumber": 13,
+      "before": 96,
+      "after": 48,
+      "gained": 0,
+      "lost": 48,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "retained": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": 1
+        }
+      },
+      "requiresOwnerDecision": true,
+      "productionActivated": false
+    },
+    "c14-no-six-host": {
+      "claimNumber": 14,
+      "before": 114,
+      "after": 62,
+      "gained": 0,
+      "lost": 52,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "retained": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "requiresOwnerDecision": true,
+      "productionActivated": false
+    },
+    "c14-no-six-or-vu-liem-exempt": {
+      "claimNumber": 14,
+      "before": 114,
+      "after": 56,
+      "gained": 0,
+      "lost": 58,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "retained": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "requiresOwnerDecision": true,
+      "productionActivated": false
+    },
+    "c14-no-six-or-vu-or-liem": {
+      "claimNumber": 14,
+      "before": 114,
+      "after": 41,
+      "gained": 0,
+      "lost": 73,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "retained": {
+          "day": 15,
+          "month": 7,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        }
+      },
+      "requiresOwnerDecision": true,
+      "productionActivated": false
+    },
+    "c14-male-perspective-only": {
+      "claimNumber": 14,
+      "before": 114,
+      "after": 57,
+      "gained": 0,
+      "lost": 57,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "lost": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "retained": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": 1
+        }
+      },
+      "requiresOwnerDecision": true,
+      "productionActivated": false
+    }
+  }
+}

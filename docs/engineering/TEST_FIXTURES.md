@@ -4,6 +4,9 @@ Các file trong `backend/test` được xếp một lần. Regression fixture kh
 
 ## Independent domain reference
 
+- `calendarUtc7Oracle.test.mjs`: 24 published AstroPixels new-moon instants (INDEPENDENT_SOURCE_ORACLE for astronomy), 70 UTC+7 day-one/adjacent-day expectations derived from the new-moon-day rule (RULE_DERIVED_ORACLE). No independent month/year/leap labels, historical legal-time verification or full-range golden chart.
+- `semanticRegressionV2.test.mjs`: 16,128 independent literal current-predicate decisions plus 16 test-only hypothetical selection filters for seven pending claims. Real cohost/branch/stem and exclusion witnesses; candidate semantics require owner decisions, never source approval or production activation.
+
 - `independentFormation.test.mjs`: RULE_DERIVED_ORACLE for two explicit host-star conjunctions on 1,152 real charts; both, first-only, second-only and neither boundaries. Placements are observations; no source or formula approval.
 
 - `independentEligibility.test.mjs`: RULE_DERIVED_ORACLE for 14 literal approved predicate contracts on 1,152 real cohort charts (positive and negative each); source modifiers outside approved scope remain gaps. Chart placements are observations, not independently verified by eligibility checks.
@@ -72,6 +75,9 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 - `httpApi.test.mjs`
 
 ## Synthetic test case
+
+- `contradictionRegressionV2.test.mjs`: synthetic complementary/support/context metadata and declared unresolved edges, four palace/public-projection invariance cases and validated dangling pilot links. No real declarations or semantic adjudication; malformed-type desired-contract failures are separately reported by the read-only diagnostic CLI.
+- `conditionalBoundariesV2.test.mjs`: explicit four-state Boolean tables and synthetic nested star/exclusion rules; source/edition/school isolation and blocked brightness operands. RULE_DERIVED_ORACLE for structural logic, not source semantics.
 
 - `verificationMutationHarness.test.mjs`: synthetic classification and real loader controls for assertion kills, survivors, absent hooks, runtime/syntax errors and timeouts. No domain validation is implied.
 

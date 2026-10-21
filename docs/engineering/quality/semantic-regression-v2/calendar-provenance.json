@@ -1,0 +1,156 @@
+{
+  "accessed": "2026-10-21",
+  "sourceIdentity": "Fred Espenak, AstroPixels, Phases of the Moon tables",
+  "classes": [
+    "INDEPENDENT_SOURCE_ORACLE for instants",
+    "RULE_DERIVED_ORACLE for day expectations"
+  ],
+  "confidence": "high for selected modern day boundaries; no historical or leap-label claim",
+  "checks": 70,
+  "rows": [
+    {
+      "utc": "2007-01-19T04:01:00Z",
+      "utc7CivilDay": "2007-01-19",
+      "utc8CivilDay": "2007-01-19",
+      "source": "https://www.astropixels.com/almanac/almanac01/almanac2007gmt.html"
+    },
+    {
+      "utc": "2007-02-17T16:14:00Z",
+      "utc7CivilDay": "2007-02-17",
+      "utc8CivilDay": "2007-02-18",
+      "source": "https://www.astropixels.com/almanac/almanac01/almanac2007gmt.html"
+    },
+    {
+      "utc": "2007-03-19T02:43:00Z",
+      "utc7CivilDay": "2007-03-19",
+      "utc8CivilDay": "2007-03-19",
+      "source": "https://www.astropixels.com/almanac/almanac01/almanac2007gmt.html"
+    },
+    {
+      "utc": "2007-04-17T11:36:00Z",
+      "utc7CivilDay": "2007-04-17",
+      "utc8CivilDay": "2007-04-17",
+      "source": "https://www.astropixels.com/almanac/almanac01/almanac2007gmt.html"
+    },
+    {
+      "utc": "2007-05-16T19:27:00Z",
+      "utc7CivilDay": "2007-05-17",
+      "utc8CivilDay": "2007-05-17",
+      "source": "https://www.astropixels.com/almanac/almanac01/almanac2007gmt.html"
+    },
+    {
+      "utc": "2007-06-15T03:13:00Z",
+      "utc7CivilDay": "2007-06-15",
+      "utc8CivilDay": "2007-06-15",
+      "source": "https://www.astropixels.com/almanac/almanac01/almanac2007gmt.html"
+    },
+    {
+      "utc": "2007-07-14T12:04:00Z",
+      "utc7CivilDay": "2007-07-14",
+      "utc8CivilDay": "2007-07-14",
+      "source": "https://www.astropixels.com/almanac/almanac01/almanac2007gmt.html"
+    },
+    {
+      "utc": "2007-08-12T23:03:00Z",
+      "utc7CivilDay": "2007-08-13",
+      "utc8CivilDay": "2007-08-13",
+      "source": "https://www.astropixels.com/almanac/almanac01/almanac2007gmt.html"
+    },
+    {
+      "utc": "2007-09-11T12:44:00Z",
+      "utc7CivilDay": "2007-09-11",
+      "utc8CivilDay": "2007-09-11",
+      "source": "https://www.astropixels.com/almanac/almanac01/almanac2007gmt.html"
+    },
+    {
+      "utc": "2007-10-11T05:01:00Z",
+      "utc7CivilDay": "2007-10-11",
+      "utc8CivilDay": "2007-10-11",
+      "source": "https://www.astropixels.com/almanac/almanac01/almanac2007gmt.html"
+    },
+    {
+      "utc": "2007-11-09T23:03:00Z",
+      "utc7CivilDay": "2007-11-10",
+      "utc8CivilDay": "2007-11-10",
+      "source": "https://www.astropixels.com/almanac/almanac01/almanac2007gmt.html"
+    },
+    {
+      "utc": "2007-12-09T17:40:00Z",
+      "utc7CivilDay": "2007-12-10",
+      "utc8CivilDay": "2007-12-10",
+      "source": "https://www.astropixels.com/almanac/almanac01/almanac2007gmt.html"
+    },
+    {
+      "utc": "2023-01-21T20:53:00Z",
+      "utc7CivilDay": "2023-01-22",
+      "utc8CivilDay": "2023-01-22",
+      "source": "https://www.astropixels.com/almanac/almanac21/almanac2023gmt.html"
+    },
+    {
+      "utc": "2023-02-20T07:06:00Z",
+      "utc7CivilDay": "2023-02-20",
+      "utc8CivilDay": "2023-02-20",
+      "source": "https://www.astropixels.com/almanac/almanac21/almanac2023gmt.html"
+    },
+    {
+      "utc": "2023-03-21T17:23:00Z",
+      "utc7CivilDay": "2023-03-22",
+      "utc8CivilDay": "2023-03-22",
+      "source": "https://www.astropixels.com/almanac/almanac21/almanac2023gmt.html"
+    },
+    {
+      "utc": "2023-04-20T04:12:00Z",
+      "utc7CivilDay": "2023-04-20",
+      "utc8CivilDay": "2023-04-20",
+      "source": "https://www.astropixels.com/almanac/almanac21/almanac2023gmt.html"
+    },
+    {
+      "utc": "2023-05-19T15:53:00Z",
+      "utc7CivilDay": "2023-05-19",
+      "utc8CivilDay": "2023-05-19",
+      "source": "https://www.astropixels.com/almanac/almanac21/almanac2023gmt.html"
+    },
+    {
+      "utc": "2023-06-18T04:37:00Z",
+      "utc7CivilDay": "2023-06-18",
+      "utc8CivilDay": "2023-06-18",
+      "source": "https://www.astropixels.com/almanac/almanac21/almanac2023gmt.html"
+    },
+    {
+      "utc": "2023-07-17T18:32:00Z",
+      "utc7CivilDay": "2023-07-18",
+      "utc8CivilDay": "2023-07-18",
+      "source": "https://www.astropixels.com/almanac/almanac21/almanac2023gmt.html"
+    },
+    {
+      "utc": "2023-08-16T09:38:00Z",
+      "utc7CivilDay": "2023-08-16",
+      "utc8CivilDay": "2023-08-16",
+      "source": "https://www.astropixels.com/almanac/almanac21/almanac2023gmt.html"
+    },
+    {
+      "utc": "2023-09-15T01:40:00Z",
+      "utc7CivilDay": "2023-09-15",
+      "utc8CivilDay": "2023-09-15",
+      "source": "https://www.astropixels.com/almanac/almanac21/almanac2023gmt.html"
+    },
+    {
+      "utc": "2023-10-14T17:55:00Z",
+      "utc7CivilDay": "2023-10-15",
+      "utc8CivilDay": "2023-10-15",
+      "source": "https://www.astropixels.com/almanac/almanac21/almanac2023gmt.html"
+    },
+    {
+      "utc": "2023-11-13T09:27:00Z",
+      "utc7CivilDay": "2023-11-13",
+      "utc8CivilDay": "2023-11-13",
+      "source": "https://www.astropixels.com/almanac/almanac21/almanac2023gmt.html"
+    },
+    {
+      "utc": "2023-12-12T23:32:00Z",
+      "utc7CivilDay": "2023-12-13",
+      "utc8CivilDay": "2023-12-13",
+      "source": "https://www.astropixels.com/almanac/almanac21/almanac2023gmt.html"
+    }
+  ]
+}

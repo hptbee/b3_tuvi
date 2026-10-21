@@ -1,0 +1,69 @@
+{
+  "baseline": "1e82fb9e19eabecdae6b2ea4703ccf4c6740410d",
+  "node": "v22.23.2",
+  "classification": "execution coverage only",
+  "backend": {
+    "lines": {
+      "total": 12798,
+      "covered": 12209,
+      "skipped": 0,
+      "pct": 95.39
+    },
+    "statements": {
+      "total": 12798,
+      "covered": 12209,
+      "skipped": 0,
+      "pct": 95.39
+    },
+    "functions": {
+      "total": 625,
+      "covered": 596,
+      "skipped": 0,
+      "pct": 95.36
+    },
+    "branches": {
+      "total": 6089,
+      "covered": 5571,
+      "skipped": 0,
+      "pct": 91.49
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "frontend": {
+    "lines": {
+      "total": 2162,
+      "covered": 2123,
+      "skipped": 0,
+      "pct": 98.19
+    },
+    "statements": {
+      "total": 2162,
+      "covered": 2123,
+      "skipped": 0,
+      "pct": 98.19
+    },
+    "functions": {
+      "total": 142,
+      "covered": 130,
+      "skipped": 0,
+      "pct": 91.54
+    },
+    "branches": {
+      "total": 1434,
+      "covered": 1329,
+      "skipped": 0,
+      "pct": 92.67
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  }
+}
