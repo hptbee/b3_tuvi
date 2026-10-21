@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { normalizedFacts } from '../conditional/chartFacts.js';
 
 export const PROFILE_SCHEMA_VERSION = 'brightness-profile/v1';
 export const PROFILE_KINDS = Object.freeze(['ENGINE_CONVENTION', 'SOURCE_TABLE']);
@@ -35,6 +36,30 @@ export function profileContentSha256(profile) {
     return createHash('sha256').update(canonicalJson(subset)).digest('hex');
 }
 
+/** Shape errors of an approval record (also used at lookup time on caller-supplied profiles). */
+export function approvalErrors(a) {
+    const errors = [];
+    const err = (m) => errors.push(m);
+    if (!isObj(a)) return ['approval must be an object'];
+    if (!APPROVAL_STATUSES.includes(a.status)) err('approval.status must be approved or unapproved');
+    if (!(a.ref === null || (typeof a.ref === 'string' && a.ref))) err('approval.ref must be a string or null');
+    if (!Array.isArray(a.covers) || !a.covers.every((c) => typeof c === 'string')) err('approval.covers must be string[]');
+    if (!Array.isArray(a.reviewers) || !a.reviewers.every((r) => typeof r === 'string' && r)) err('approval.reviewers must be string[]');
+    if (a.status === 'approved') {
+        // Same shape as CLAIM_SEMANTICS_CONTRACT 4.3: a decision record reference and two independent reviewers,
+        // plus the table version and content hash the approval is pinned to (BRIGHTNESS_ADJUDICATION section 9).
+        if (!a.ref) err('an approved profile needs approval.ref (an approval with no record does not count)');
+        if (typeof a.decisionRef !== 'string' || !DECISION_REF.test(a.decisionRef)) err('approval.decisionRef must look like Q-BR-nn');
+        if (!Array.isArray(a.reviewers) || a.reviewers.length < 2 || new Set(a.reviewers).size !== a.reviewers.length) err('approval.reviewers needs at least 2 distinct reviewers');
+        if (!Number.isInteger(a.version) || a.version < 1) err('approval.version must be a positive integer');
+        if (typeof a.contentSha256 !== 'string' || !SHA256.test(a.contentSha256)) err('approval.contentSha256 must be a sha256');
+    } else if (a.status === 'unapproved') {
+        if (a.ref !== null) err('an unapproved profile must have approval.ref null');
+        if (a.decisionRef !== null || a.contentSha256 !== null || a.version !== null || (Array.isArray(a.reviewers) && a.reviewers.length) || (Array.isArray(a.covers) && a.covers.length)) err('an unapproved profile carries no decisionRef, reviewers, version, contentSha256 or covers');
+    }
+    return errors;
+}
+
 /** Returns an array of error strings; empty means the profile is structurally valid. */
 export function validateBrightnessProfile(p) {
     const errors = [];
@@ -59,24 +84,7 @@ export function validateBrightnessProfile(p) {
     }
     const a = p.approval;
     if (!isObj(a)) err('approval must be an object');
-    else {
-        if (!APPROVAL_STATUSES.includes(a.status)) err('approval.status must be approved or unapproved');
-        if (!(a.ref === null || (typeof a.ref === 'string' && a.ref))) err('approval.ref must be a string or null');
-        if (!Array.isArray(a.covers) || !a.covers.every((c) => typeof c === 'string')) err('approval.covers must be string[]');
-        if (!Array.isArray(a.reviewers) || !a.reviewers.every((r) => typeof r === 'string' && r)) err('approval.reviewers must be string[]');
-        if (a.status === 'approved') {
-            // Same shape as CLAIM_SEMANTICS_CONTRACT 4.3: a decision record reference and two independent reviewers,
-            // plus the table version and content hash the approval is pinned to (BRIGHTNESS_ADJUDICATION section 9).
-            if (!a.ref) err('an approved profile needs approval.ref (an approval with no record does not count)');
-            if (typeof a.decisionRef !== 'string' || !DECISION_REF.test(a.decisionRef)) err('approval.decisionRef must look like Q-BR-nn');
-            if (!Array.isArray(a.reviewers) || a.reviewers.length < 2 || new Set(a.reviewers).size !== a.reviewers.length) err('approval.reviewers needs at least 2 distinct reviewers');
-            if (!Number.isInteger(a.version) || a.version < 1) err('approval.version must be a positive integer');
-            if (typeof a.contentSha256 !== 'string' || !SHA256.test(a.contentSha256)) err('approval.contentSha256 must be a sha256');
-        } else if (a.status === 'unapproved') {
-            if (a.ref !== null) err('an unapproved profile must have approval.ref null');
-            if (a.decisionRef !== null || a.contentSha256 !== null || a.version !== null || (Array.isArray(a.reviewers) && a.reviewers.length) || (Array.isArray(a.covers) && a.covers.length)) err('an unapproved profile carries no decisionRef, reviewers, version, contentSha256 or covers');
-        }
-    }
+    else approvalErrors(a).forEach(err);
     const vocab = p.gradeVocabulary;
     if (!Array.isArray(vocab) || vocab.length === 0 || !vocab.every((g) => typeof g === 'string' && g) || new Set(vocab).size !== vocab.length) err('gradeVocabulary must be a non-empty unique string[]');
     if (!isObj(p.normalisation)) err('normalisation must be an object');
@@ -149,6 +157,21 @@ function profileOf(profiles, profileId) {
     return Object.hasOwn(profiles, profileId) ? profiles[profileId] : null;
 }
 
+/**
+ * Caller-supplied profiles are not trusted to be loader-validated: a profile without the structure lookup relies on
+ * (including the full approval object when approved) is PROFILE_INVALID, never a TypeError and never usable.
+ */
+function usableProfile(p) {
+    return isObj(p) && typeof p.profileId === 'string' && Number.isInteger(p.version) && PROFILE_KINDS.includes(p.kind) &&
+        isObj(p.source) && typeof p.source.registered === 'boolean' && isObj(p.cells) &&
+        isObj(p.approval) && approvalErrors(p.approval).length === 0;
+}
+const usableCell = (c) => isObj(c) && CELL_STATUSES.includes(c.status) &&
+    (c.status !== 'UNRESOLVED' || typeof c.reason === 'string') &&
+    (c.foldedGrade === undefined || (c.status === 'DOCUMENTED' && Array.isArray(c.inferenceIds) && typeof c.rawLabel === 'string')) &&
+    (c.status !== 'INFERRED' || Array.isArray(c.inferenceIds));
+const BRANCH_TEXT = /^(?:[1-9]|1[0-2])$/;
+
 const meta = (p) => ({ id: p.profileId, version: p.version, kind: p.kind, registered: p.source.registered, approval: { status: p.approval.status, ref: p.approval.ref } });
 
 /** A clause names the profile it is bound to; a profile may be read only by a clause whose source and edition equal its own. */
@@ -185,16 +208,19 @@ function profileBlockers(p) {
  */
 export function lookupBrightness({ profileId, starId, branch, version, expected, useRawLabel } = {}, { profiles } = {}) {
     const p = profileOf(profiles, profileId);
-    if (!p) return { status: 'UNRESOLVED', grade: null, profile: { id: profileId ?? null, version: null, kind: null, registered: null, approval: null }, reasons: ['PROFILE_NOT_FOUND'] };
+    const unknown = (reason) => ({ status: 'UNRESOLVED', grade: null, profile: { id: profileId ?? null, version: null, kind: null, registered: null, approval: null }, reasons: [reason] });
+    if (!p) return unknown('PROFILE_NOT_FOUND');
+    if (!usableProfile(p)) return unknown('PROFILE_INVALID');
     const base = { profile: meta(p) };
     const fail = (reason) => ({ status: 'UNRESOLVED', grade: null, ...base, reasons: [reason] });
     if (version !== undefined && version !== p.version) return fail('PROFILE_VERSION_MISMATCH');
     if (!clauseMatches(p, expected)) return fail('PROFILE_MISMATCH');
-    const b = typeof branch === 'string' && /^\d+$/.test(branch) ? Number(branch) : branch;
+    const b = typeof branch === 'string' && BRANCH_TEXT.test(branch) ? Number(branch) : branch;
     if (!Number.isInteger(b) || b < 1 || b > 12) return fail('INVALID_BRANCH');
     const row = typeof starId === 'string' && Object.hasOwn(p.cells, starId) ? p.cells[starId] : null;
     if (!row) return fail('STAR_NOT_IN_PROFILE');
-    const cell = row[String(b)];
+    const cell = isObj(row) && Object.hasOwn(row, String(b)) ? row[String(b)] : undefined;
+    if (!usableCell(cell)) return fail('PROFILE_INVALID');
     const blocking = profileBlockers(p);
     const folded = cell.foldedGrade !== undefined;
     const diagnose = (out) => {
@@ -213,25 +239,39 @@ export function lookupBrightness({ profileId, starId, branch, version, expected,
     return { status: cell.status, grade: cell.grade, ...base, reasons: cell.status === 'INFERRED' ? ['CELL_INFERRED'] : [] };
 }
 
+const LEAF_KEYS = ['op', 'star', 'grades'];
+/** Exact keys: op, star, grades, and optionally target. Anything else makes the leaf invalid. */
+function validLeaf(leaf) {
+    if (!isObj(leaf) || leaf.op !== 'brightness_in') return false;
+    const keys = Object.keys(leaf);
+    const hasTarget = Object.hasOwn(leaf, 'target');
+    if (keys.length !== LEAF_KEYS.length + (hasTarget ? 1 : 0) || !LEAF_KEYS.every((k) => Object.hasOwn(leaf, k))) return false;
+    return typeof leaf.star === 'string' && leaf.star !== '' && (!hasTarget || (typeof leaf.target === 'string' && leaf.target !== '')) &&
+        Array.isArray(leaf.grades) && leaf.grades.length > 0 && leaf.grades.every((g) => typeof g === 'string' && g !== '');
+}
+
 /**
  * Detailed evaluation of a `brightness_in` leaf { op, target?, star, grades[] } against chart facts shaped like
- * conditional/chartFacts.js output ({ ok, palaces:[{ functionId, branchId, starIds }] }). `star` is an engine starId;
+ * conditional/chartFacts.js output: the snapshot must be one that adaptChartFacts produced (the same gate condition.js applies);
+ * plain objects shaped like it are INSUFFICIENT_FACTS. `star` is an engine starId;
  * `target`, when present, is a palace functionId and the star must sit in that palace. `expected` is the clause's
  * {sourceId, editionId}; see lookupBrightness.
  * Returns { result: 'MATCH'|'NO_MATCH'|'UNRESOLVED', lookup, reasons[] }.
  */
 export function evaluateBrightnessLeaf(profileId, leaf, facts, { profiles, expected } = {}) {
     const unresolved = (reasons, lookup = null) => ({ result: 'UNRESOLVED', lookup, reasons });
-    if (!isObj(leaf) || leaf.op !== 'brightness_in' || typeof leaf.star !== 'string' || !leaf.star ||
-        !Array.isArray(leaf.grades) || leaf.grades.length === 0 || !leaf.grades.every((g) => typeof g === 'string') ||
-        (leaf.target !== undefined && typeof leaf.target !== 'string')) return unresolved(['INVALID_LEAF']);
+    if (!validLeaf(leaf)) return unresolved(['INVALID_LEAF']);
     const p = profileOf(profiles, profileId);
     if (!p) return unresolved(['PROFILE_NOT_FOUND']);
+    if (!usableProfile(p)) return unresolved(['PROFILE_INVALID']);
     if (!clauseMatches(p, expected)) return unresolved(['PROFILE_MISMATCH']);
     const blocking = profileBlockers(p);
     if (blocking.length) return unresolved(blocking);
-    if (!isObj(facts) || facts.ok !== true || !Array.isArray(facts.palaces)) return unresolved(['INSUFFICIENT_FACTS']);
-    const palace = facts.palaces.find((pl) => (leaf.target === undefined || pl.functionId === leaf.target) && Array.isArray(pl.starIds) && pl.starIds.includes(leaf.star));
+    // Same gate as the semantic condition evaluator: only a snapshot made by adaptChartFacts counts. A plain object that
+    // merely looks like one (forged, deserialized, hand-built) is never evidence, so it can never MATCH.
+    const chart = isObj(facts) ? normalizedFacts(facts) : null;
+    if (!chart) return unresolved(['INSUFFICIENT_FACTS']);
+    const palace = chart.palaces.find((pl) => (leaf.target === undefined || pl.functionId === leaf.target) && pl.stars.some((st) => st.starId === leaf.star));
     if (!palace) return { result: 'NO_MATCH', lookup: null, reasons: ['STAR_NOT_IN_TARGET'] };
     const lookup = lookupBrightness({ profileId, starId: leaf.star, branch: palace.branchId, expected }, { profiles });
     if (lookup.status === 'UNRESOLVED') return unresolved(lookup.reasons, lookup);

@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { calculateTuVi } from '../src/engine/tuviRules.mjs';
@@ -380,7 +380,129 @@ test('default chart brightness path is untouched', () => {
         const lf = readFileSync(path.join(backend, f), 'utf8').replace(/\r/g, '');
         assert.equal(createHash('sha256').update(lf).digest('hex'), expected, `${f} changed`);
     }
-    const walk = (dir) => spawnSync('git', ['grep', '-l', 'brightnessProfiles', '--', 'backend/src/engine', 'backend/src/routes', 'backend/src/http', 'backend/src/app.js'], { cwd: repo, encoding: 'utf8' });
-    const g = walk();
-    if (!g.error && [0, 1].includes(g.status)) assert.equal(g.stdout.trim(), '', 'no engine or route code imports the profiles');
+    // Import-graph reachability from the server entry: neither the profiles module nor the generator is reachable.
+    const reached = reachableFiles(path.join(backend, 'server.js'));
+    assert.ok(reached.size > 20 && [...reached].some((f) => f.endsWith(path.join('src', 'app.js'))) && [...reached].some((f) => f.endsWith('tuviRules.mjs')), 'the walk sees the real server graph');
+    for (const f of reached) {
+        assert.ok(!/brightnessProfiles|buildBrightnessProfiles/.test(f), `${f} is reachable from server.js`);
+        assert.ok(!f.includes(`${path.sep}brightness-profiles${path.sep}`), `${f} is reachable from server.js`);
+    }
+});
+
+// Static + literal dynamic imports of relative specifiers, followed transitively.
+function reachableFiles(entry) {
+    const seen = new Set();
+    const stack = [entry];
+    const spec = /(?:\bimport|\bexport)\b[^'";]*?\bfrom\s*['"]([^'"]+)['"]|\bimport\s*['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]\s*\)/g;
+    while (stack.length) {
+        const file = stack.pop();
+        if (seen.has(file)) continue;
+        seen.add(file);
+        if (!/\.(m?js)$/.test(file)) continue;
+        const text = readFileSync(file, 'utf8');
+        for (const m of text.matchAll(spec)) {
+            const s = m[1] ?? m[2] ?? m[3];
+            if (!s.startsWith('.')) continue;
+            const base = path.resolve(path.dirname(file), s);
+            const hit = [base, `${base}.js`, `${base}.mjs`, path.join(base, 'index.js')].find((c) => { try { return statSync(c).isFile(); } catch { return false; } });
+            if (hit) stack.push(hit);
+        }
+    }
+    return seen;
+}
+
+test('literal grade samples per profile catch a generator transcription error', () => {
+    // Literal values typed from the sources, not computed from the generator:
+    // RT from starStatus.json; W2 and WQC from BRIGHTNESS_SOURCE_MATRIX.json (W2 and WQC columns).
+    const rt = [['tu_vi', 1, 'B'], ['tu_vi', 2, 'Đ'], ['tu_vi', 3, 'M'], ['tu_vi', 5, 'V'], ['thien_co', 3, 'H'], ['thien_co', 4, 'M'], ['thai_duong', 1, 'H'], ['thai_duong', 6, 'M'], ['vu_khuc', 2, 'M'], ['vu_khuc', 6, 'H']];
+    for (const [s, b, g] of rt) assert.equal(profiles['rt-engine-convention'].cells[s][b].grade, g, `rt ${s}@${b}`);
+    // [starId, branch, printed label, folded grade or null, overlay]
+    const w2 = [
+        ['tu_vi', 3, '旺地', '旺'], ['tu_vi', 7, '入廟', '廟'], ['tu_vi', 5, '得地', null, ['閑']], ['thien_co', 4, '旺地', '旺'], ['thai_duong', 5, '旺', null],
+        ['thai_duong', 1, '陷', null], ['vu_khuc', 2, '入廟', '廟'], ['liem_trinh', 1, '和平', '平和'], ['cu_mon', 1, '旺地', '旺'], ['pha_quan', 2, '旺地', '旺'],
+        ['thai_am', 10, '入廟', '廟'], ['thien_luong', 1, '入廟', '廟'], ['that_sat', 6, '和平', '平和']
+    ];
+    for (const [s, b, raw, folded, overlay] of w2) {
+        const c = profiles['w2-iztro-juan2'].cells[s][b];
+        assert.deepEqual([c.status, c.grade, c.rawLabel, c.foldedGrade ?? null, c.overlay], ['DOCUMENTED', raw, raw, folded, overlay], `w2 ${s}@${b}`);
+    }
+    assert.deepEqual(profiles['w2-iztro-juan2'].cells.tu_vi[1], { grade: null, status: 'UNRESOLVED', reason: 'UNMARKED_IN_SOURCE', overlay: ['閑'] });
+    // [starId, branch, grade, printed label, status]; the Sun and Moon rows are inferred (INF-WQC-01)
+    const wqc = [
+        ['tu_vi', 3, '旺', '旺', 'DOCUMENTED'], ['tu_vi', 7, '廟', '庙', 'DOCUMENTED'], ['tu_vi', 5, '得地', '得地', 'DOCUMENTED'], ['thien_co', 4, '旺', '旺', 'DOCUMENTED'],
+        ['liem_trinh', 1, '平和', '平和', 'DOCUMENTED'], ['that_sat', 6, '平和', '平和', 'DOCUMENTED'], ['thien_luong', 1, '廟', '庙', 'DOCUMENTED'], ['pha_quan', 2, '旺', '旺', 'DOCUMENTED'],
+        ['thai_duong', 1, '落陷', '落陷', 'INFERRED'], ['thai_duong', 5, '旺', '旺', 'INFERRED'], ['thai_am', 10, '旺', '旺', 'INFERRED']
+    ];
+    for (const [s, b, grade, raw, status] of wqc) {
+        const c = profiles['wqc-qing-ws2'].cells[s][b];
+        assert.deepEqual([c.status, c.grade, c.rawLabel], [status, grade, raw], `wqc ${s}@${b}`);
+    }
+});
+
+test('forged or hand-built chart facts never MATCH', () => {
+    const P = approve(profiles['rt-engine-convention']);
+    const resolve = brightnessResolver('rt-engine-convention', { profiles: { 'rt-engine-convention': P } });
+    const res = run(CHARTS[0]);
+    const real = adaptChartFacts({ tuviInfo: res });
+    // a major star in the chart and its grade in the (synthetically approved) convention
+    const star = real.palaces.flatMap((p) => p.starIds.filter((s) => MAJORS.some(([id]) => id === s)).map((s) => [s, p.branchId]))[0];
+    const trueGrade = P.cells[star[0]][star[1]].grade;
+    const leaf = { op: 'brightness_in', star: star[0], grades: [trueGrade] };
+    assert.equal(resolve(leaf, real), 'MATCH');
+    const forgedShapes = [
+        JSON.parse(JSON.stringify(real)), // deserialized copy of a genuine snapshot
+        { ...real }, // spread copy
+        { formatVersion: 'b3.chart-facts/1', ok: true, reasonCodes: [], palaces: real.palaces.map((p) => ({ ...p })) },
+        Object.freeze({ ok: true, palaces: Object.freeze([Object.freeze({ functionId: 'menh', branchId: star[1], starIds: Object.freeze([star[0]]) })]) }),
+        { ok: true, palaces: [{ functionId: 'menh', branchId: star[1], starIds: [star[0]] }] }
+    ];
+    for (const forged of forgedShapes) {
+        assert.equal(resolve(leaf, forged), 'UNRESOLVED');
+        assert.deepEqual(evaluateBrightnessLeaf('rt-engine-convention', leaf, forged, { profiles: { 'rt-engine-convention': P } }).reasons, ['INSUFFICIENT_FACTS']);
+        // and a forged snapshot cannot produce NO_MATCH either: it is not evidence in either direction
+        assert.equal(resolve({ ...leaf, grades: ['zz'] }, forged), 'UNRESOLVED');
+    }
+    assert.equal(resolve(leaf, adaptChartFacts({})), 'UNRESOLVED');
+});
+
+test('caller-supplied profiles are checked at lookup time; leaf keys and branch text are exact', () => {
+    const w2 = approve(profiles['w2-iztro-juan2'], [FOLD]);
+    const q = { profileId: 'w2-iztro-juan2', starId: PLAIN.s, branch: PLAIN.b };
+    const look = (p) => lookupBrightness(q, { profiles: { 'w2-iztro-juan2': p } });
+    assert.equal(look(w2).status, 'DOCUMENTED');
+    // approved without the full approval object
+    for (const mut of [(p) => { p.approval = { status: 'approved', ref: 'x' }; }, (p) => { delete p.approval; }, (p) => { p.approval = null; },
+        (p) => { p.approval.reviewers = ['one']; }, (p) => { p.approval.decisionRef = 'Q-BR-1'; }, (p) => { delete p.approval.contentSha256; }]) {
+        const p = clone(w2); mut(p);
+        const r = look(p);
+        assert.deepEqual([r.status, r.grade, r.reasons], ['UNRESOLVED', null, ['PROFILE_INVALID']]);
+    }
+    // missing structure: no TypeError, UNRESOLVED
+    for (const mut of [(p) => { delete p.cells[PLAIN.s][PLAIN.b]; }, (p) => { p.cells[PLAIN.s][PLAIN.b] = null; }, (p) => { p.cells[PLAIN.s][PLAIN.b] = { grade: 'x' }; },
+        (p) => { p.cells[PLAIN.s] = null; }, (p) => { delete p.source; }, (p) => { p.cells = null; }, (p) => { p.kind = 'X'; },
+        (p) => { delete p.cells[FOLDED.s][FOLDED.b].inferenceIds; }]) {
+        const p = clone(w2); mut(p);
+        const r = lookupBrightness(q.starId === FOLDED.s ? { ...q, branch: FOLDED.b } : q, { profiles: { 'w2-iztro-juan2': p } });
+        assert.equal(r.status, 'UNRESOLVED');
+        assert.equal(r.grade, null);
+    }
+    assert.equal(lookupBrightness({ ...q, starId: FOLDED.s, branch: FOLDED.b }, { profiles: { 'w2-iztro-juan2': (() => { const p = clone(w2); delete p.cells[FOLDED.s][FOLDED.b].inferenceIds; return p; })() } }).status, 'UNRESOLVED');
+    assert.equal(lookupBrightness(q, { profiles: { 'w2-iztro-juan2': 'not a profile' } }).status, 'UNRESOLVED');
+    assert.equal(lookupBrightness(q, { profiles: [null, 1, w2] }).status, 'DOCUMENTED');
+    // branch: integer 1..12 or its canonical decimal text only
+    for (const branch of ['01', '1.0', ' 1', '1 ', '+1', '0x1', '013', '00', '1e0', [1], true]) assert.deepEqual(lookupBrightness({ ...q, branch }, { profiles: { 'w2-iztro-juan2': w2 } }).reasons, ['INVALID_BRANCH'], String(branch));
+    assert.equal(lookupBrightness({ ...q, branch: String(PLAIN.b) }, { profiles: { 'w2-iztro-juan2': w2 } }).status, 'DOCUMENTED');
+    // leaf: exact keys
+    const facts = adaptChartFacts({ tuviInfo: run(CHARTS[0]) });
+    const A = { profiles: { 'rt-engine-convention': approve(profiles['rt-engine-convention']) } };
+    const resolve = brightnessResolver('rt-engine-convention', A);
+    const star = facts.palaces.flatMap((p) => p.starIds.filter((s) => MAJORS.some(([id]) => id === s)).map((s) => [s, p]))[0];
+    const grade = A.profiles['rt-engine-convention'].cells[star[0]][star[1].branchId].grade;
+    const leaf = { op: 'brightness_in', star: star[0], grades: [grade] };
+    assert.equal(resolve(leaf, facts), 'MATCH');
+    assert.equal(resolve({ ...leaf, target: star[1].functionId }, facts), 'MATCH');
+    for (const bad of [{ ...leaf, extra: 1 }, { ...leaf, expected: W2_EXPECTED }, { ...leaf, target: undefined }, { ...leaf, target: '' }, { op: leaf.op, star: leaf.star }, { ...leaf, grades: [''] },
+        { ...leaf, branch: 1 }, Object.assign(Object.create({ star: star[0] }), { op: leaf.op, grades: [grade], x: 1 })]) {
+        assert.equal(resolve(bad, facts), 'UNRESOLVED', JSON.stringify(bad));
+    }
 });
