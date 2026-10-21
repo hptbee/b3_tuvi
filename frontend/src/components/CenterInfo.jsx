@@ -1,6 +1,8 @@
 import React from 'react';
 
-function CenterInfo({ lunarInfo, tuviInfo, userInfo = {} }) {
+const placeOf = palace => palace && [palace.branchName, palace.functionLabel].filter(Boolean).join(' · ');
+
+function CenterInfo({ lunarInfo, tuviInfo, userInfo = {}, chart = null }) {
     if (!lunarInfo || !tuviInfo) return null;
 
     const mapCanh = ['Tí', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tị', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
@@ -22,6 +24,8 @@ function CenterInfo({ lunarInfo, tuviInfo, userInfo = {} }) {
                 <div className="info-row info-row-divider"><dt className="label">Âm dương</dt><dd className="value">{tuviInfo.textAmDuong}</dd></div>
                 <div className="info-row"><dt className="label">Bản mệnh</dt><dd className="value">{tuviInfo.nguHanhBanMenh}</dd></div>
                 <div className="info-row"><dt className="label">Cục</dt><dd className="value">{tuviInfo.cucInfo}</dd></div>
+                {placeOf(chart?.palaces[chart.menhId]) && <div className="info-row"><dt className="label">Cung Mệnh</dt><dd className="value">{placeOf(chart.palaces[chart.menhId])}</dd></div>}
+                {placeOf(chart?.palaces[chart.thanId]) && <div className="info-row"><dt className="label">Thân cư</dt><dd className="value">{placeOf(chart.palaces[chart.thanId])}</dd></div>}
                 <div className="info-row"><dt className="label">Chủ Mệnh</dt><dd className="value">{tuviInfo.chuMenh}</dd></div>
                 <div className="info-row"><dt className="label">Chủ Thân</dt><dd className="value">{tuviInfo.chuThan}</dd></div>
             </dl>

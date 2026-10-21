@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { API_BASE } from '../apiBase';
+import { FORMATION_TYPES, certaintyLabel, gradeLabel, mapFormations, palacePhrase, palaceText } from '../tuvi/formationModel';
 import './CachCucPanel.css';
 
 // Presentation tones only; the type classification itself comes from the API.
@@ -9,16 +10,6 @@ const TYPE_CONFIG = {
   hung_bai_cach:   { label: 'Hung Bại Cách', color: '#674339', bg: '#f7f0eb', icon: '◇' },
 };
 const toneStyle = cfg => ({ '--tone': cfg.color, '--tone-soft': cfg.bg });
-
-function validCombinations(data) {
-  return Array.isArray(data?.combinations) && data.combinations.every(combo => (
-    combo && typeof combo.name === 'string' && combo.name.trim().length > 0
-    && Object.hasOwn(TYPE_CONFIG, combo.type)
-    && ['description', 'formula_text', 'summary', 'verification_status'].every(field => typeof combo[field] === 'string')
-    && (combo.disclaimer === undefined || typeof combo.disclaimer === 'string')
-    && (combo.tags === undefined || Array.isArray(combo.tags) && combo.tags.every(tag => typeof tag === 'string'))
-  ));
-}
 
 function chartFingerprint(chartData, userInfo) {
   const tv = chartData?.tuviInfo;
@@ -46,17 +37,28 @@ function chartFingerprint(chartData, userInfo) {
   ].join('#');
 }
 
-export default function CachCucPanel({ chartData, userInfo }) {
+function sourceLine(formation) {
+  const profile = formation.sourceProfile ?? 'chưa khai báo';
+  return formation.formulaVersion
+    ? `Hồ sơ nguồn: ${profile} · phiên bản công thức ${formation.formulaVersion}`
+    : `Hồ sơ nguồn: ${profile}`;
+}
+
+export default function CachCucPanel({ chartData, userInfo, onFormations, highlightedId = null, onHighlight }) {
   const chartKey = chartFingerprint(chartData, userInfo);
   const instanceId = useId();
   const [retry, setRetry] = useState(0);
   const requestKey = `${chartKey}:${retry}`;
-  const [result, setResult] = useState({ key: '', combinations: [], error: '' });
+  const [result, setResult] = useState({ key: '', formations: [], error: '' });
   const [expanded, setExpanded] = useState(null);
+  const [palaceFilter, setPalaceFilter] = useState({ key: '', value: '' });
   const heading = useRef(null);
   const retryButton = useRef(null);
   const focusAfterRetry = useRef(null);
+  const onFormationsRef = useRef(onFormations);
   const loading = Boolean(chartData?.tuviInfo?.boxes) && result.key !== requestKey;
+
+  useEffect(() => { onFormationsRef.current = onFormations; }, [onFormations]);
 
   useEffect(() => {
     if (focusAfterRetry.current !== requestKey) {
@@ -81,6 +83,7 @@ export default function CachCucPanel({ chartData, userInfo }) {
 
     const key = requestKey;
     const controller = new AbortController();
+    onFormationsRef.current?.([]);
     fetch(`${API_BASE}/api/combinations/match`, {
       method: 'POST',
       signal: controller.signal,
@@ -93,31 +96,35 @@ export default function CachCucPanel({ chartData, userInfo }) {
     })
       .then(async response => {
         const data = await response.json();
-        if (!response.ok || !validCombinations(data)) throw new Error('Invalid combination response');
-        return data;
+        if (!response.ok) throw new Error('Invalid combination response');
+        return mapFormations(data);
       })
-      .then(data => {
+      .then(formations => {
         if (controller.signal.aborted) return;
-        setResult({ key, combinations: data.combinations, error: '' });
+        setResult({ key, formations, error: '' });
         setExpanded(null);
+        onFormationsRef.current?.(formations);
       })
       .catch(() => {
         if (controller.signal.aborted) return;
-        setResult({ key, combinations: [], error: 'Không tải được cách cục. Vui lòng thử lại.' });
+        setResult({ key, formations: [], error: 'Không tải được cách cục. Vui lòng thử lại.' });
+        onFormationsRef.current?.([]);
       });
     return () => controller.abort();
   }, [chartData, requestKey]);
 
-  const combinations = result.key === requestKey ? result.combinations : [];
+  const formations = result.key === requestKey ? result.formations : [];
   const error = result.key === requestKey ? result.error : '';
 
   if (!chartData) return null;
 
-  const grouped = {
-    cat_cach: combinations.filter(c => c.type === 'cat_cach'),
-    dac_biet_cach: combinations.filter(c => c.type === 'dac_biet_cach'),
-    hung_bai_cach: combinations.filter(c => c.type === 'hung_bai_cach'),
-  };
+  const palaceOptions = [...new Set(formations.flatMap(f => f.palaceIds))].sort((a, b) => a - b);
+  const chosen = palaceFilter.key === chartKey ? Number(palaceFilter.value) : 0;
+  const activePalace = palaceOptions.includes(chosen) ? chosen : 0;
+  const visible = activePalace ? formations.filter(f => f.palaceIds.includes(activePalace)) : formations;
+  const filterId = `${instanceId}-palace-filter`;
+
+  const grouped = Object.fromEntries(FORMATION_TYPES.map(type => [type, formations.filter(f => f.type === type)]));
 
   return (
     <div className="panel cach-cuc-panel">
@@ -143,27 +150,38 @@ export default function CachCucPanel({ chartData, userInfo }) {
         focusAfterRetry.current = `${chartKey}:${retry + 1}`;
         setRetry(value => value + 1);
       }}>Thử lại cách cục</button></div>}
-      {!loading && !error && combinations.length === 0 && (
+      {!loading && !error && formations.length === 0 && (
         <div className="cach-cuc-empty" role="status">
           Chưa có tổ hợp sao khớp trong phạm vi đang hỗ trợ. Điều này không đánh giá lá số tốt hay xấu.
         </div>
       )}
 
-      {!loading && combinations.length > 0 && (
+      {!loading && formations.length > 0 && (
         <div className="cach-cuc-summary-bar">
-          {Object.entries(grouped).map(([type, list]) =>
-            list.length > 0 ? (
+          {FORMATION_TYPES.map(type =>
+            grouped[type].length > 0 ? (
               <span key={type} className="summary-badge" style={toneStyle(TYPE_CONFIG[type])}>
-                {TYPE_CONFIG[type].icon} {TYPE_CONFIG[type].label}: <strong>{list.length}</strong>
+                {TYPE_CONFIG[type].icon} {TYPE_CONFIG[type].label}: <strong>{grouped[type].length}</strong>
               </span>
             ) : null
           )}
-          <span className="summary-total">Tổng: <strong>{combinations.length}</strong> cách cục</span>
+          <span className="summary-total">Tổng: <strong>{formations.length}</strong> cách cục</span>
         </div>
       )}
 
-      {['cat_cach', 'dac_biet_cach', 'hung_bai_cach'].map(type => {
-        const list = grouped[type];
+      {!loading && palaceOptions.length > 0 && (
+        <div className="cach-cuc-filter">
+          <label htmlFor={filterId}>Lọc theo cung</label>
+          <select id={filterId} value={activePalace || ''} onChange={event => setPalaceFilter({ key: chartKey, value: event.target.value })}>
+            <option value="">Tất cả cung</option>
+            {palaceOptions.map(id => <option key={id} value={id}>{palaceText(chartData, id)}</option>)}
+          </select>
+          {activePalace > 0 && <span className="cach-cuc-filter-count" role="status">Đang hiển thị {visible.length} / {formations.length} cách cục</span>}
+        </div>
+      )}
+
+      {FORMATION_TYPES.map(type => {
+        const list = visible.filter(f => f.type === type);
         if (list.length === 0) return null;
         const cfg = TYPE_CONFIG[type];
         return (
@@ -172,45 +190,49 @@ export default function CachCucPanel({ chartData, userInfo }) {
               {cfg.icon} {cfg.label} ({list.length})
             </h3>
             <div className="cach-cuc-grid">
-              {list.map((combo, index) => {
+              {list.map(formation => {
+                const index = grouped[type].indexOf(formation);
                 const detailId = `${instanceId}-${type}-${index}`;
+                const starsId = `${detailId}-stars`;
                 const isExpanded = expanded?.key === requestKey && expanded?.id === detailId;
+                const isHighlighted = highlightedId != null && highlightedId === formation.id;
                 return (
                 <div
-                  key={index}
-                  className={`cach-cuc-card ${isExpanded ? 'expanded' : ''}`}
+                  key={formation.id}
+                  className={`cach-cuc-card ${isExpanded ? 'expanded' : ''} ${isHighlighted ? 'highlighted' : ''}`}
                 >
                   <button type="button" className="card-top cach-cuc-toggle" aria-expanded={isExpanded} aria-controls={detailId} onClick={() => setExpanded(isExpanded ? null : { key: requestKey, id: detailId })}>
                     <span className="card-icon" aria-hidden="true">{cfg.icon}</span>
-                    <strong className="card-name">{combo.name}</strong>
+                    <strong className="card-name">{formation.name}</strong>
                     <span className="card-arrow" aria-hidden="true">{isExpanded ? '▲' : '▼'}</span>
                   </button>
-                  <p className="card-desc">{combo.description}</p>
-                  {combo.verification_status !== 'matching_ok' && (
-                    <p className="card-desc card-status">Chưa xác thực — không phải kết luận chắc chắn về cuộc đời.</p>
+                  {formation.placements.length > 0 && (
+                    <div className="card-stars">
+                      <p className="formula-label" id={starsId}>Sao tham gia</p>
+                      <ul aria-labelledby={starsId}>
+                        {formation.placements.map((placement, placementIndex) => (
+                          <li key={`${placement.starId ?? placement.star}-${placementIndex}`}>
+                            {placement.star}
+                            {placement.palaces.length > 0 && ` — ${placement.palaces.map(id => palacePhrase(chartData, id)).join(', ')}`}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   )}
-                  {combo.verification_status === 'matching_ok' && (
-                    <p className="card-desc card-status">Chỉ khớp điều kiện sao đã khai báo.</p>
+                  {formation.anchorPalaceId && (
+                    <p className="card-desc card-anchor">Cung đối chiếu: {palaceText(chartData, formation.anchorPalaceId, { withBranch: false })}</p>
+                  )}
+                  <p className="card-desc card-grade">{gradeLabel(formation.gradeStatus)}</p>
+                  <p className="card-desc card-status">{certaintyLabel(formation.certainty)}</p>
+                  <p className="card-desc card-withheld">Lời luận cho cách cục này chưa được phát hành.</p>
+                  {typeof onHighlight === 'function' && (
+                    <button type="button" className="cach-cuc-highlight" aria-pressed={isHighlighted} aria-label={`Xem trên lá số: ${formation.name}`} onClick={() => onHighlight(isHighlighted ? null : formation.id)}>
+                      Xem trên lá số
+                    </button>
                   )}
                     <div className="card-detail" id={detailId} hidden={!isExpanded}>
-                      <div className="card-formula">
-                        <span className="formula-label">Điều kiện:</span>
-                        <span>{combo.formula_text}</span>
-                      </div>
-                      <div className="card-meaning">
-                        <span className="formula-label">Thông tin hiển thị:</span>
-                        <span>{combo.summary}</span>
-                      </div>
-                      {combo.disclaimer && (
-                        <p className="card-desc card-disclaimer">{combo.disclaimer}</p>
-                      )}
-                      {combo.tags?.length > 0 && (
-                        <div className="card-tags">
-                          {combo.tags.filter(t => t !== combo.type).map((t, tagIndex) => (
-                            <span key={tagIndex} className="tag">#{t}</span>
-                          ))}
-                        </div>
-                      )}
+                      <span className="formula-label">Chi tiết kỹ thuật</span>
+                      <span className="card-source">{sourceLine(formation)}</span>
                     </div>
                 </div>
               ); })}
