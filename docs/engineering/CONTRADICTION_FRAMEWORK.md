@@ -98,7 +98,8 @@ The 13 accepted grammar operators are `and`, `or`, `not`, `star_present`, `star_
 - Baseline: #2 and #6 co-fire and both render on the cohort chart 1988-08-15 06h (gender −1).
 - Declared synthetic pair on Tài Bạch: `contradiction` outranks eligible real claims, prose null, only Tài Bạch and its topics affected; ineligible fixtures still raise the conflict.
 - Edges are directional and not de-duplicated; a synthetic declaration against a real claim withholds that palace; cross-palace and dangling targets give no edge.
-- `approvedSentence` returns null for a declared claim, and the binding mismatch independently forces that today.
+- `approvedSentence` returns null for a claim carrying `contradicts`, but the binding mismatch already forces that; the `synthesis.js:14` guard itself is defence-in-depth and **not separately tested** (removing it still passes; no existing seam can bypass the binding without a production change).
+- Topic roll-up uses "any statement": a multi-palace topic (`quan_he`) becomes `contradiction` when only `no_boc` is contradicted.
 - The validator rejects a dangling target in the pilot bundle.
 
 No defect was found that needs a code change: every behaviour above matches the documented contract. Two design observations, not changed: the prose gate (`synthesis.js:14`) is stricter than edge detection (it ignores whether the target is co-applicable), and `options.claims` injected at runtime bypass the validator.

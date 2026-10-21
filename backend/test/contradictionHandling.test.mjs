@@ -148,7 +148,11 @@ test('no edge when the target is not applicable to the same statement (cross-pal
     }
 });
 
-test('approvedSentence: a contradicts declaration blocks prose; today that is also forced by the binding', () => {
+// synthesis.js:14 (the `contradicts` prose guard) is defence-in-depth and is NOT separately
+// tested here: no claim can carry the key and still pass the exact stored-record binding, and
+// there is no existing test seam to stub the binding. This test pins only the end-to-end outcome
+// (prose null) and that the binding alone already forces it.
+test('approvedSentence: a claim carrying contradicts yields no prose (binding mismatch; guard is defence-in-depth)', () => {
     const real = claimsDoc.claims.find((c) => c.claimId === TAI_2);
     assert.equal(typeof approvedSentence(real), 'string');
     for (const contradicts of [['synthetic-contra-b'], []]) {
@@ -157,6 +161,20 @@ test('approvedSentence: a contradicts declaration blocks prose; today that is al
         assert.equal(verifyInterpretationBinding(declared).ok, false);
         assert.equal(approvedSentence(declared), null);
     }
+});
+
+test('topic roll-up: one contradicted statement makes a multi-palace topic contradiction (any, not every)', () => {
+    const quanHe = TOPICS.find((t) => t.id === 'quan_he');
+    assert.deepEqual([...quanHe.palaceTopics].sort(), ['no_boc', 'thien_di']);
+    const result = interpretChart(coFireChart, { claims: [
+        synthetic('synthetic-contra-nb-a', ['no_boc'], ['synthetic-contra-nb-b']),
+        synthetic('synthetic-contra-nb-b', ['no_boc'])
+    ] });
+    assert.equal(physical(result, 'no_boc').availabilityStatus, 'contradiction');
+    assert.notEqual(physical(result, 'thien_di').availabilityStatus, 'contradiction');
+    const topic = synthesize(result).topics.find((t) => t.topicId === 'quan_he');
+    assert.equal(topic.statementIds.length >= 2, true);
+    assert.equal(topic.availabilityStatus, 'contradiction');
 });
 
 test('validator rejects a dangling contradicts target in the pilot bundle (interpretation claims are not in its scope)', () => {
