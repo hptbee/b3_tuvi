@@ -7,6 +7,7 @@ import { validateMajorPeriod } from './modernMajor.js';
 import { validateMinorPeriod } from './modernMinor.js';
 import { mapAnnualStarToPalace } from './thienDuc.js';
 import { timeOverlay } from './timeEngine.js';
+import { deriveNominalAge, DERIVED_AGE_CONVENTION } from './derivedAge.js';
 
 export const TIME_CONTEXT_VERSION = 'b3.fortune-time-context/1';
 export const VIETNAM_TIMEZONE = 'Asia/Ho_Chi_Minh';
@@ -60,8 +61,18 @@ function parseOptions(raw) {
     if (present(view, 'timezone') && typeof view.timezone !== 'string') rejectInput('INVALID_TIMEZONE');
     if (Object.values(conventions).some(v => v !== null && typeof v !== 'string')) rejectInput('INVALID_CONVENTION');
     if (present(opts, 'gender') && ![1, -1].includes(opts.gender)) rejectInput('INVALID_GENDER');
-    if (present(opts, 'majorPeriod') && !validateMajorPeriod(opts.majorPeriod)) rejectInput('INVALID_MAJOR_PERIOD');
-    if (present(opts, 'minorPeriod') && !validateMinorPeriod(opts.minorPeriod)) rejectInput('INVALID_MINOR_PERIOD');
+    // Opt-in derived age only: a period may omit nominalAge. The strict public validator still runs on the
+    // filled shape (placeholder age); the derived age is inserted at the adapter boundary later.
+    const deriving = conventions.ageConvention === DERIVED_AGE_CONVENTION;
+    const pending = [];
+    for (const [field, validate, code] of [['majorPeriod', validateMajorPeriod, 'INVALID_MAJOR_PERIOD'], ['minorPeriod', validateMinorPeriod, 'INVALID_MINOR_PERIOD']]) {
+        if (!present(opts, field)) continue;
+        const p = opts[field];
+        if (deriving && object(p) && Object.keys(p).length === 1 && present(p, 'profile')) {
+            if (!validate({ ...p, nominalAge: 1 })) rejectInput(code);
+            pending.push(field);
+        } else if (!validate(p)) rejectInput(code);
+    }
     if (present(view, 'date')) {
         const d = view.date;
         if (!keys(d, ['day', 'month', 'year']) || Object.keys(d).length !== 3 || ![d.day, d.month, d.year].every(Number.isInteger) ||
@@ -79,7 +90,7 @@ function parseOptions(raw) {
         if (!candidates.some(l => l.lunarYear && (!view.yearStem || view.yearStem === l.canName) &&
             (!view.yearBranch || view.yearBranch === l.chiName))) rejectInput('CONFLICTING_VIEW_CAN_CHI');
     }
-    return { opts, view, conventions };
+    return { opts, view, conventions, pending };
 }
 
 /** Validate only facts used by this time boundary; downstream capabilities retain their additional checks. */
@@ -127,7 +138,8 @@ export function createFortuneTimeContext(normalizedChart, rawOptions = {}) {
     }
     try { chart = copyData(normalizedChart, { nodes: 12000, depth: 16 }); }
     catch { return invalid(dto, 'INVALID_NATAL_DATA'); }
-    const { opts, view, conventions } = parsed;
+    const { opts, view, conventions, pending } = parsed;
+    const deriving = conventions.ageConvention === DERIVED_AGE_CONVENTION;
     const problem = chartProblem(chart, opts.gender);
     if (problem) {
         if (!problem.startsWith('MISSING_')) return invalid(dto, problem);
@@ -147,10 +159,12 @@ export function createFortuneTimeContext(normalizedChart, rawOptions = {}) {
     ]);
     dto.provenance.ageOrigin = present(view, 'nominalAge') ? 'view.nominalAge' : opts.majorPeriod ? 'majorPeriod.nominalAge' : opts.minorPeriod ? 'minorPeriod.nominalAge' : 'not_supplied';
     if (dto.view.year !== null && dto.view.year < chart.lunar.lunarYear) return invalid(dto, 'VIEW_YEAR_BEFORE_NATAL_YEAR');
+    // A9-06: a derived age needs a dated view; a bare civil view.year is never turned into an age.
+    if (deriving && !view.date) return invalid(dto, 'DERIVED_AGE_REQUIRES_VIEW_DATE');
     const conventionReasons = [];
     const timezoneOK = view.timezone === VIETNAM_TIMEZONE;
     if (!timezoneOK) conventionReasons.push(view.timezone === undefined ? 'TIMEZONE_UNSPECIFIED' : 'UNSUPPORTED_TIMEZONE');
-    if (conventions.ageConvention != null && conventions.ageConvention !== 'caller_supplied_nominal_age') conventionReasons.push('UNSUPPORTED_AGE_CONVENTION');
+    if (conventions.ageConvention != null && !['caller_supplied_nominal_age', DERIVED_AGE_CONVENTION].includes(conventions.ageConvention)) conventionReasons.push('UNSUPPORTED_AGE_CONVENTION');
     if (dto.view.nominalAge !== null && !conventions.ageConvention) conventionReasons.push('AGE_CONVENTION_UNSPECIFIED');
     if (conventions.yearBoundary != null && conventions.yearBoundary !== 'lunar_new_year') conventionReasons.push('UNSUPPORTED_YEAR_BOUNDARY');
     if (dto.view.year !== null && !conventions.yearBoundary) conventionReasons.push('YEAR_BOUNDARY_UNSPECIFIED');
@@ -164,8 +178,23 @@ export function createFortuneTimeContext(normalizedChart, rawOptions = {}) {
         dto.view.yearStem ??= lunar.canName; dto.view.yearBranch ??= lunar.chiName;
         dto.provenance.derivedFields = ['derived.viewLunarCalendar', ...(!view.yearStem ? ['view.yearStem'] : []), ...(!view.yearBranch ? ['view.yearBranch'] : [])].sort();
     }
+    let derivedAgeReason = null;
+    if (deriving) {
+        if (!dto.derived.viewLunarCalendar) derivedAgeReason = 'DERIVED_AGE_REQUIRES_LUNAR_VIEW_YEAR';
+        else {
+            const { age, reason } = deriveNominalAge({ natalLunarYear: chart.lunar.lunarYear, viewLunarYear: dto.derived.viewLunarCalendar.lunarYear });
+            derivedAgeReason = reason;
+            if (age !== null) {
+                if (dto.view.nominalAge !== null && dto.view.nominalAge !== age) return invalid(dto, 'CONFLICTING_EXPLICIT_AGES');
+                dto.derived.age = age; dto.provenance.ageDerivation = DERIVED_AGE_CONVENTION;
+                dto.provenance.derivedFields = unique([...dto.provenance.derivedFields, 'derived.age']);
+                for (const field of pending) opts[field] = { ...opts[field], nominalAge: age };
+            }
+        }
+    }
     const ageGate = !timezoneOK ? conventionReasons.find(r => r.includes('TIMEZONE')) :
-        conventions.ageConvention !== 'caller_supplied_nominal_age' ? (conventions.ageConvention ? 'UNSUPPORTED_AGE_CONVENTION' : 'AGE_CONVENTION_UNSPECIFIED') :
+        derivedAgeReason ? derivedAgeReason :
+        !['caller_supplied_nominal_age', DERIVED_AGE_CONVENTION].includes(conventions.ageConvention) ? (conventions.ageConvention ? 'UNSUPPORTED_AGE_CONVENTION' : 'AGE_CONVENTION_UNSPECIFIED') :
             conventionReasons.find(r => ['UNSUPPORTED_YEAR_BOUNDARY', 'UNSUPPORTED_LEAP_MONTH_CONVENTION'].includes(r));
     const nativeOptions = { ...(opts.gender === undefined ? {} : { gender: opts.gender }),
         ...(timezoneOK && dto.view.yearBranch ? { viewYearBranch: dto.view.yearBranch } : {}) };
@@ -178,7 +207,7 @@ export function createFortuneTimeContext(normalizedChart, rawOptions = {}) {
         else if (ageGate || opts.gender === undefined) dto.capabilities[id] = { ...closed(ageGate ? 'UNSUPPORTED_CONVENTION' : 'INSUFFICIENT_INPUT', ageGate ?? 'MISSING_GENDER', overlay.capabilities[id].status), profile: opts[field].profile, nominalAge: opts[field].nominalAge };
     }
     if (dto.derived.viewLunarCalendar?.isLeapMonth) dto.capabilities.leap_month_fortune = closed('UNSUPPORTED_CONVENTION', 'NO_APPROVED_LEAP_MONTH_FORTUNE');
-    dto.reasons = unique([...conventionReasons, ...(dto.view.year === null ? ['MISSING_VIEW_YEAR'] : []),
+    dto.reasons = unique([...conventionReasons, ...(derivedAgeReason ? [derivedAgeReason] : []), ...(dto.view.year === null ? ['MISSING_VIEW_YEAR'] : []),
         ...(opts.gender === undefined && (opts.majorPeriod || opts.minorPeriod) ? ['MISSING_GENDER'] : [])]);
     dto.status = conventionReasons.length ? 'UNSUPPORTED_CONVENTION' : dto.reasons.length ? 'INSUFFICIENT_INPUT' : 'SUPPORTED';
     if (Object.values(dto.capabilities).some(c => c.status === 'INVALID_INPUT')) return invalid(dto, 'INVALID_CAPABILITY_CHART_FACTS');
@@ -197,5 +226,5 @@ export function timeContextDiagnostics(dto) {
             return [id, { status: cap.status, reason: cap.reason, required }];
         })),
         calendarDerivation: dto.derived.viewLunarCalendar ? 'solarToLunar' : 'not_applied',
-        ageDerivation: 'not_applied', interpretation: null, interpretationPermission: 'separate_approval_required', publicRelease: 'withheld' };
+        ageDerivation: dto.provenance.ageDerivation, interpretation: null, interpretationPermission: 'separate_approval_required', publicRelease: 'withheld' };
 }

@@ -106,6 +106,7 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 Dữ liệu dựng trong test, database tạm, hoặc lỗi giả. Không dùng cho luận giải người dùng.
 
 - `timeContext.test.mjs`: engineering calendar/range regressions, synthetic strict-input/privacy/identity mutations and no age derivation; boundary facts come from the existing converter contract, not expert-verified fortune goldens.
+- `derivedAge.test.mjs`: opt-in tuổi mụ (A9-06): Tết-boundary, leap-month, range and conflict cases, with ages hand-derived from the independent `tetDates` table; default-convention outputs are hash-snapshotted against the pre-change code. Not expert-verified fortune goldens.
 - `calendarConventions.test.mjs`: pins the current engine calendar conventions (leap-month day-15 split, Tý hour without a day change, Tết year boundary, caller-supplied nominal age, 1200–2199 range, `DEFAULT_SCHOOL` wiring) at their edges; engine conventions, not expert-verified calendar goldens ([ENGINE_CALENDAR_CONVENTIONS.md](../tuvi/ENGINE_CALENDAR_CONVENTIONS.md)).
 - `timeContext.integration.test.mjs`: engineering parity with existing major/minor capabilities over their current source-comparative natal fixtures, unchanged public response/label checks and synthetic convention blockers; no new formula or approval.
 
