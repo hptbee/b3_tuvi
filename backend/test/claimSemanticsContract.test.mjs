@@ -39,7 +39,7 @@ function machineBlock(name) {
     const marker = `<!-- machine:${name} -->`;
     const at = CONTRACT_DOC.indexOf(marker);
     assert.notEqual(at, -1, `contract block ${name} missing`);
-    const match = /```json\n([\s\S]*?)\n```/.exec(CONTRACT_DOC.slice(at));
+    const match = /```json\r?\n([\s\S]*?)\r?\n```/.exec(CONTRACT_DOC.slice(at));
     assert.ok(match, `contract block ${name} has no json fence`);
     return JSON.parse(match[1]);
 }
