@@ -49,6 +49,16 @@ const get = (route) => call(route, { method: 'GET' });
 const keysOf = (value) => Object.keys(value).sort();
 const sameKeys = (value, expected, label) => assert.deepEqual(keysOf(value), [...expected].sort(), label);
 const isInt = (v) => Number.isInteger(v);
+// Error text is display copy (not contractual): pin status, machine code and shape only.
+const assertCoded = (json, code, label = code) => {
+    sameKeys(json, ['error', 'code'], label);
+    assert(typeof json.error === 'string' && json.error.length > 0, label);
+    assert.equal(json.code, code, label);
+};
+const assertTextOnly = (json, label) => {
+    sameKeys(json, ['error'], label);
+    assert(typeof json.error === 'string' && json.error.length > 0, label);
+};
 const isNullableString = (v) => v === null || typeof v === 'string';
 
 function walk(value, visit, path = '$') {
@@ -225,10 +235,9 @@ test('POST /api/charts/generate: input bounds and error envelope', async () => {
         assert.equal(response.status, 400, message);
         assertNoStoreJson(response, message);
         sameKeys(response.json, ['error', 'details'], message);
-        assert.equal(response.json.error, 'Dữ liệu lập lá số không hợp lệ');
+        assert(typeof response.json.error === 'string' && response.json.error.length > 0);
         assert(Array.isArray(response.json.details) && response.json.details.length >= 1);
         assert(response.json.details.every((d) => typeof d === 'string'));
-        assert(response.json.details.includes(message), `${message} in ${JSON.stringify(response.json.details)}`);
     }
     // Edge values at the accepted boundary are valid.
     for (const body of [{ ...BIRTH, hour: 0 }, { ...BIRTH, hour: 23 }, { ...BIRTH, name: 'x'.repeat(100) }]) {
@@ -244,16 +253,16 @@ test('POST /api/charts/generate: malformed JSON, oversize body and wrong method 
     const malformed = await call('/api/charts/generate', { raw: '{bad' });
     assert.equal(malformed.status, 400);
     assertNoStoreJson(malformed, 'malformed');
-    assert.deepEqual(malformed.json, { error: 'JSON không hợp lệ' });
+    assertTextOnly(malformed.json, 'malformed');
 
     const huge = await call('/api/charts/generate', { raw: JSON.stringify({ ...BIRTH, pad: 'x'.repeat(300_000) }) });
     assert.equal(huge.status, 413);
     assertNoStoreJson(huge, 'oversize');
-    assert.deepEqual(huge.json, { error: 'Dữ liệu gửi lên quá lớn' });
+    assertTextOnly(huge.json, 'oversize');
 
     const wrongMethod = await get('/api/charts/generate');
     assert.equal(wrongMethod.status, 404);
-    assert.deepEqual(wrongMethod.json, { error: 'Endpoint không tồn tại.', code: 'NOT_FOUND' });
+    assertCoded(wrongMethod.json, 'NOT_FOUND', 'wrong method');
 });
 
 // ---------------------------------------------------------------- /api/interpretations/analyze
@@ -394,7 +403,7 @@ test('POST /api/interpretations/analyze: forged client fields never enable priva
 test('POST /api/interpretations/analyze: client-supplied charts are rejected', async () => {
     const response = await post('/api/interpretations/analyze', { ...BIRTH, normalizedChart: { ok: true } });
     assert.equal(response.status, 400);
-    assert.deepEqual(response.json, { error: 'Lá số phải được tính từ ngày giờ sinh', code: 'client_chart_rejected' });
+    assertCoded(response.json, 'client_chart_rejected');
 });
 
 test('POST /api/interpretations/analyze: optional time parameters, bounds and typed errors', async () => {
@@ -480,11 +489,11 @@ test('POST /api/interpretations/analyze: optional time parameters, bounds and ty
         [{ majorPeriod: { profile: 'x', nominalAge: 30 } }, 'Tùy chọn Đại hạn không hợp lệ', 'invalid_major_period'],
         [{ viewYearBranch: 5 }, 'Chi năm xem không hợp lệ', 'invalid_view_year_branch']
     ];
-    for (const [extra, error, code] of typedErrors) {
+    for (const [extra, , code] of typedErrors) {
         const response = await post('/api/interpretations/analyze', { ...BIRTH, ...extra });
         assert.equal(response.status, 400, JSON.stringify(extra));
         assertNoStoreJson(response, code);
-        assert.deepEqual(response.json, { error, code });
+        assertCoded(response.json, code);
     }
 });
 
@@ -492,7 +501,7 @@ test('POST /api/interpretations/analyze: invalid birth input uses the chart vali
     const response = await post('/api/interpretations/analyze', { ...BIRTH, month: 13 });
     assert.equal(response.status, 400);
     sameKeys(response.json, ['error', 'details'], 'analyze invalid birth');
-    assert.equal(response.json.error, 'Dữ liệu lập lá số không hợp lệ');
+    assert(typeof response.json.error === 'string' && Array.isArray(response.json.details));
     assert((await call('/api/interpretations/analyze', { raw: '{bad' })).status === 400);
 });
 
@@ -647,15 +656,14 @@ test('Meaning routes are withheld for every method and path; debug route and unk
             const response = await call(route, { method, body: {}, headers: { Authorization: 'Bearer forged', 'x-role': 'admin' } });
             assert.equal(response.status, 403, `${method} ${route}`);
             assertNoStoreJson(response, route);
-            assert.deepEqual(response.json, { error: 'Interpretation content is not publicly released.', code: 'INTERPRETATION_WITHHELD' });
+            assertCoded(response.json, 'INTERPRETATION_WITHHELD');
         }
     }
-    const notFound = { error: 'Endpoint không tồn tại.', code: 'NOT_FOUND' };
     for (const route of ['/api/test-direct', '/api/nope', '/api/charts', '/api/interpretations']) {
         const response = await get(route);
         assert.equal(response.status, 404, route);
         assertNoStoreJson(response, route);
-        assert.deepEqual(response.json, notFound);
+        assertCoded(response.json, 'NOT_FOUND', route);
     }
 });
 
@@ -715,10 +723,11 @@ test('429 envelope and headers are shared by all non-numerology routes; successe
         const denied = await call('/api/charts/generate', { body: BIRTH, origin });
         assert.equal(denied.status, 429);
         assertNoStoreJson(denied, '429');
-        assert.deepEqual(denied.json, {
-            ok: false,
-            error: { code: 'RATE_LIMITED', message: 'Bạn đã gửi quá nhiều yêu cầu. Vui lòng chờ một lúc rồi thử lại.', fields: [] }
-        });
+        assert.equal(denied.json.ok, false);
+        sameKeys(denied.json.error, ['code', 'message', 'fields'], '429 error');
+        assert.equal(denied.json.error.code, 'RATE_LIMITED');
+        assert.equal(typeof denied.json.error.message, 'string');
+        assert.deepEqual(denied.json.error.fields, []);
         assert.equal(denied.headers.get('ratelimit-limit'), '2');
         assert.equal(denied.headers.get('ratelimit-remaining'), '0');
         assert(Number(denied.headers.get('retry-after')) >= 1);
@@ -762,6 +771,48 @@ test('Error envelope inventory: five documented shapes, never HTML, never echoin
     assert.deepEqual([...shapes].sort(), ['E1:{error}', 'E2:{error,code}', 'E3:{error,details}', 'E4:{ok,error{code,message,fields}}', 'E5:{ok,error,prose}'].sort());
 });
 
+// ---------------------------------------------------------------- response hardening
+
+test('Hardening headers on success, error, preflight and non-/api 404; terminal JSON 404 outside /api', async () => {
+    const expected = {
+        'x-content-type-options': 'nosniff',
+        'referrer-policy': 'no-referrer',
+        'x-frame-options': 'DENY',
+        'content-security-policy': "default-src 'none'; frame-ancestors 'none'",
+        'cross-origin-resource-policy': 'same-site',
+        'cache-control': 'no-store'
+    };
+    const responses = [
+        await post('/api/charts/generate', BIRTH),
+        await post('/api/charts/generate', { ...BIRTH, hour: 99 }),
+        await call('/api/charts/generate', { raw: '{bad' }),
+        await get('/api/combinations'),
+        await get('/api/meanings/star/x'),
+        await get('/api/nope'),
+        await call('/api/charts/generate', { method: 'OPTIONS', headers: { Origin: 'http://example.test', 'Access-Control-Request-Method': 'POST' } }),
+        await get('/not-an-api-path'),
+        await get('/')
+    ];
+    for (const response of responses) {
+        for (const [name, value] of Object.entries(expected)) assert.equal(response.headers.get(name), value, `${response.status} ${name}`);
+    }
+    for (const route of ['/not-an-api-path', '/']) {
+        const response = await get(route);
+        assert.equal(response.status, 404, route);
+        assertCoded(response.json, 'NOT_FOUND', route);
+        assert(!/<html|Cannot GET/i.test(response.text), `${route}: no HTML`);
+        assert(!response.text.includes('not-an-api-path'), `${route}: constant body, path not echoed`);
+    }
+});
+
+test('analysis time.research keeps status enums only: no repository paths or excerpt keys', async () => {
+    const research = (await post('/api/interpretations/analyze', BIRTH)).json.time.research;
+    assert.deepEqual(Object.keys(research).sort(), ['annualStarReasons', 'blockReason', 'dai_han', 'luu_loc', 'luu_nien', 'luu_tinh', 'missingParameters', 'nguyet_duc', 'tang_mon', 'thien_duc', 'tieu_han', 'tu_hoa_han']);
+    for (const key of ['dai_han', 'tieu_han', 'luu_nien', 'luu_tinh', 'tu_hoa_han', 'luu_loc', 'tang_mon', 'thien_duc', 'nguyet_duc']) {
+        assert.match(research[key], /^[A-Z_]+$/, key);
+    }
+});
+
 // ---------------------------------------------------------------- numerology (own contract; shape smoke only)
 
 test('Numerology routes keep their own envelope and share no-store', async () => {
@@ -772,7 +823,10 @@ test('Numerology routes keep their own envelope and share no-store', async () =>
     assert(Array.isArray(profiles.json.profiles));
     const missing = await get('/api/numerology/nope');
     assert.equal(missing.status, 404);
-    assert.deepEqual(missing.json, { ok: false, error: { code: 'NOT_FOUND', message: 'Endpoint không tồn tại.', fields: [] } });
+    assert.equal(missing.json.ok, false);
+    sameKeys(missing.json.error, ['code', 'message', 'fields'], 'numerology 404');
+    assert.equal(missing.json.error.code, 'NOT_FOUND');
+    assert.deepEqual(missing.json.error.fields, []);
     const invalid = await post('/api/numerology/calculate', {});
     assert.equal(invalid.status, 400);
     assert.equal(invalid.json.ok, false);
