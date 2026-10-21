@@ -7,7 +7,11 @@
     "disputed": 7,
     "registerRows": 27,
     "registerDistinct": 26,
-    "links": 471,
+    "scenarioReadings": 61,
+    "witnessTuples": 311,
+    "decisionsMapped": 20,
+    "decisionsCrossCutting": 6,
+    "links": 1059,
     "broken": 0
   },
   "register": [
@@ -261,6 +265,323 @@
       "line": 55
     }
   ],
+  "decisionMapping": [
+    {
+      "id": "D-01",
+      "readings": [
+        "interp-tu-phu-dong-cung-giap-menh#I1-A",
+        "interp-tu-phu-dong-cung-giap-menh#I1-B4",
+        "interp-tu-phu-dong-cung-giap-menh#I1-B6",
+        "interp-tu-phu-dong-cung-giap-menh#I1-C4",
+        "interp-tu-phu-dong-cung-giap-menh#I1-C6",
+        "interp-tu-phu-dong-cung-giap-menh#I1-D4",
+        "interp-tu-phu-dong-cung-giap-menh#I1-D6",
+        "interp-tu-phu-dong-cung-giap-menh#I1-X"
+      ],
+      "crossCutting": null
+    },
+    {
+      "id": "D-02",
+      "readings": [
+        "interp-tu-phu-dong-cung-giap-menh#I1-B4",
+        "interp-tu-phu-dong-cung-giap-menh#I1-B6",
+        "interp-tu-phu-dong-cung-giap-menh#I1-C4",
+        "interp-tu-phu-dong-cung-giap-menh#I1-C6",
+        "interp-tu-phu-dong-cung-giap-menh#I1-D4",
+        "interp-tu-phu-dong-cung-giap-menh#I1-D6",
+        "interp-tu-phu-dong-cung-giap-menh#I1-X"
+      ],
+      "crossCutting": null
+    },
+    {
+      "id": "D-03",
+      "readings": [
+        "interp-tu-phu-dong-cung-giap-menh#I1-D4",
+        "interp-tu-phu-dong-cung-giap-menh#I1-D6"
+      ],
+      "crossCutting": null
+    },
+    {
+      "id": "D-04",
+      "readings": [
+        "interp-quanshu-quan-co-cu-mao-host#I7-B6",
+        "interp-quanshu-tai-bach-tu-vi-four-adverse-host#I2-A",
+        "interp-quanshu-tai-bach-tu-vi-four-adverse-host#I2-B",
+        "interp-quanshu-tai-bach-tu-vi-four-adverse-host#I2-C",
+        "interp-quanshu-tai-bach-tu-vi-four-adverse-host#I2-C2",
+        "interp-quanshu-tai-bach-tu-vi-four-adverse-host#I2-D6",
+        "interp-quanshu-tai-bach-tu-vi-four-adverse-host#I2-E6",
+        "interp-quanshu-tai-bach-tu-vi-four-adverse-host#I2-Z6"
+      ],
+      "crossCutting": null
+    },
+    {
+      "id": "D-05",
+      "readings": [
+        "interp-quanshu-tai-bach-tu-vi-four-adverse-host#I2-A",
+        "interp-quanshu-tai-bach-tu-vi-four-adverse-host#I2-D4",
+        "interp-quanshu-tai-bach-tu-vi-four-adverse-host#I2-D6",
+        "interp-quanshu-tai-bach-tu-vi-four-adverse-host#I2-E4",
+        "interp-quanshu-tai-bach-tu-vi-four-adverse-host#I2-E6"
+      ],
+      "crossCutting": null
+    },
+    {
+      "id": "D-06",
+      "readings": [
+        "interp-quanshu-quan-co-cu-mao-host#I7-A",
+        "interp-quanshu-quan-co-cu-mao-host#I7-B4",
+        "interp-quanshu-quan-co-cu-mao-host#I7-B6",
+        "interp-quanshu-quan-co-cu-mao-host#I7-Bz",
+        "interp-quanshu-quan-co-cu-mao-host#I7-G"
+      ],
+      "crossCutting": null
+    },
+    {
+      "id": "D-07",
+      "readings": [
+        "interp-quanshu-no-boc-thien-luong-host#9A",
+        "interp-quanshu-no-boc-thien-luong-host#9B",
+        "interp-quanshu-no-boc-thien-luong-host#9C",
+        "interp-quanshu-no-boc-thien-luong-host#9D"
+      ],
+      "crossCutting": null
+    },
+    {
+      "id": "D-08",
+      "readings": [
+        "interp-quanshu-huynh-de-tu-vi-host#12A",
+        "interp-quanshu-huynh-de-tu-vi-host#12B-host",
+        "interp-quanshu-huynh-de-tu-vi-host#12B-hostTK",
+        "interp-quanshu-huynh-de-tu-vi-host#12B-tptc",
+        "interp-quanshu-huynh-de-tu-vi-host#12C-host",
+        "interp-quanshu-huynh-de-tu-vi-host#12C-hostTK",
+        "interp-quanshu-huynh-de-tu-vi-host#12C-tptc"
+      ],
+      "crossCutting": null
+    },
+    {
+      "id": "D-09",
+      "readings": [
+        "interp-quanshu-phu-the-thien-luong-host#13A",
+        "interp-quanshu-phu-the-thien-luong-host#13B-host",
+        "interp-quanshu-phu-the-thien-luong-host#13B-hostTK",
+        "interp-quanshu-phu-the-thien-luong-host#13B-tptc",
+        "interp-quanshu-phu-the-thien-luong-host#13C-host",
+        "interp-quanshu-phu-the-thien-luong-host#13C-hostTK",
+        "interp-quanshu-phu-the-thien-luong-host#13C-tptc",
+        "interp-quanshu-phu-the-thien-luong-host#13G-male+B-host"
+      ],
+      "crossCutting": null
+    },
+    {
+      "id": "D-10",
+      "readings": [
+        "interp-quanshu-phu-the-thien-luong-host#13G-keep",
+        "interp-quanshu-phu-the-thien-luong-host#13G-male",
+        "interp-quanshu-phu-the-thien-luong-host#13G-male+B-host",
+        "interp-quanshu-phu-the-thien-luong-host#13G-neutral"
+      ],
+      "crossCutting": null
+    },
+    {
+      "id": "D-11",
+      "readings": [
+        "interp-quanshu-phu-the-thien-tuong-host#14A",
+        "interp-quanshu-phu-the-thien-tuong-host#14B-host",
+        "interp-quanshu-phu-the-thien-tuong-host#14B-hostTK",
+        "interp-quanshu-phu-the-thien-tuong-host#14B-tptc",
+        "interp-quanshu-phu-the-thien-tuong-host#14C-host",
+        "interp-quanshu-phu-the-thien-tuong-host#14C-hostTK",
+        "interp-quanshu-phu-the-thien-tuong-host#14C-tptc",
+        "interp-quanshu-phu-the-thien-tuong-host#14G-male+B-host",
+        "interp-quanshu-phu-the-thien-tuong-host#14P-L",
+        "interp-quanshu-phu-the-thien-tuong-host#14P-T",
+        "interp-quanshu-phu-the-thien-tuong-host#14P-T+male"
+      ],
+      "crossCutting": null
+    },
+    {
+      "id": "D-12",
+      "readings": [
+        "interp-quanshu-phu-the-thien-tuong-host#14P-L",
+        "interp-quanshu-phu-the-thien-tuong-host#14P-T",
+        "interp-quanshu-phu-the-thien-tuong-host#14P-T+male",
+        "interp-quanshu-phu-the-thien-tuong-host#14V"
+      ],
+      "crossCutting": null
+    },
+    {
+      "id": "D-13",
+      "readings": [
+        "interp-quanshu-phu-the-thien-tuong-host#14L",
+        "interp-quanshu-phu-the-thien-tuong-host#14P-L",
+        "interp-quanshu-phu-the-thien-tuong-host#14P-T",
+        "interp-quanshu-phu-the-thien-tuong-host#14P-T+male",
+        "interp-quanshu-phu-the-thien-tuong-host#14T"
+      ],
+      "crossCutting": null
+    },
+    {
+      "id": "D-14",
+      "readings": [
+        "interp-quanshu-phu-the-thien-tuong-host#14G-keep",
+        "interp-quanshu-phu-the-thien-tuong-host#14G-male",
+        "interp-quanshu-phu-the-thien-tuong-host#14G-male+B-host",
+        "interp-quanshu-phu-the-thien-tuong-host#14G-neutral",
+        "interp-quanshu-phu-the-thien-tuong-host#14P-T+male"
+      ],
+      "crossCutting": null
+    },
+    {
+      "id": "Q-BR-02",
+      "readings": [],
+      "crossCutting": "brightness registration (metadata only): changes no served evaluation and no candidate reading"
+    },
+    {
+      "id": "Q-BR-03",
+      "readings": [],
+      "crossCutting": "brightness registration of a second edition: changes no served evaluation and no candidate reading"
+    },
+    {
+      "id": "Q-BR-04",
+      "readings": [
+        "interp-quanshu-phu-the-thien-tuong-host#14L",
+        "interp-quanshu-phu-the-thien-tuong-host#14P-L",
+        "interp-quanshu-phu-the-thien-tuong-host#14P-T",
+        "interp-quanshu-phu-the-thien-tuong-host#14T"
+      ],
+      "crossCutting": null
+    },
+    {
+      "id": "X-01",
+      "readings": [
+        "interp-quanshu-huynh-de-tu-vi-host#12B-host",
+        "interp-quanshu-huynh-de-tu-vi-host#12B-hostTK",
+        "interp-quanshu-huynh-de-tu-vi-host#12B-tptc",
+        "interp-quanshu-huynh-de-tu-vi-host#12C-host",
+        "interp-quanshu-huynh-de-tu-vi-host#12C-hostTK",
+        "interp-quanshu-huynh-de-tu-vi-host#12C-tptc",
+        "interp-quanshu-no-boc-thien-luong-host#9B",
+        "interp-quanshu-no-boc-thien-luong-host#9D",
+        "interp-quanshu-phu-the-thien-luong-host#13B-host",
+        "interp-quanshu-phu-the-thien-luong-host#13B-hostTK",
+        "interp-quanshu-phu-the-thien-luong-host#13B-tptc",
+        "interp-quanshu-phu-the-thien-luong-host#13C-host",
+        "interp-quanshu-phu-the-thien-luong-host#13C-hostTK",
+        "interp-quanshu-phu-the-thien-luong-host#13C-tptc",
+        "interp-quanshu-phu-the-thien-tuong-host#14B-host",
+        "interp-quanshu-phu-the-thien-tuong-host#14B-hostTK",
+        "interp-quanshu-phu-the-thien-tuong-host#14B-tptc",
+        "interp-quanshu-phu-the-thien-tuong-host#14C-host",
+        "interp-quanshu-phu-the-thien-tuong-host#14C-hostTK",
+        "interp-quanshu-phu-the-thien-tuong-host#14C-tptc",
+        "interp-quanshu-phu-the-thien-tuong-host#14P-L",
+        "interp-quanshu-phu-the-thien-tuong-host#14P-T",
+        "interp-quanshu-phu-the-thien-tuong-host#14V",
+        "interp-quanshu-quan-co-cu-mao-host#I7-B4",
+        "interp-quanshu-quan-co-cu-mao-host#I7-B6",
+        "interp-quanshu-quan-co-cu-mao-host#I7-Bz"
+      ],
+      "crossCutting": null
+    },
+    {
+      "id": "X-02",
+      "readings": [
+        "interp-quanshu-huynh-de-tu-vi-host#12B-host",
+        "interp-quanshu-huynh-de-tu-vi-host#12B-hostTK",
+        "interp-quanshu-huynh-de-tu-vi-host#12B-tptc",
+        "interp-quanshu-huynh-de-tu-vi-host#12C-host",
+        "interp-quanshu-huynh-de-tu-vi-host#12C-hostTK",
+        "interp-quanshu-huynh-de-tu-vi-host#12C-tptc",
+        "interp-quanshu-phu-the-thien-luong-host#13B-host",
+        "interp-quanshu-phu-the-thien-luong-host#13B-hostTK",
+        "interp-quanshu-phu-the-thien-luong-host#13B-tptc",
+        "interp-quanshu-phu-the-thien-luong-host#13C-host",
+        "interp-quanshu-phu-the-thien-luong-host#13C-hostTK",
+        "interp-quanshu-phu-the-thien-luong-host#13C-tptc",
+        "interp-quanshu-phu-the-thien-tuong-host#14B-host",
+        "interp-quanshu-phu-the-thien-tuong-host#14B-hostTK",
+        "interp-quanshu-phu-the-thien-tuong-host#14B-tptc",
+        "interp-quanshu-phu-the-thien-tuong-host#14C-host",
+        "interp-quanshu-phu-the-thien-tuong-host#14C-hostTK",
+        "interp-quanshu-phu-the-thien-tuong-host#14C-tptc",
+        "interp-quanshu-phu-the-thien-tuong-host#14P-L",
+        "interp-quanshu-phu-the-thien-tuong-host#14P-T",
+        "interp-quanshu-quan-co-cu-mao-host#I7-B4",
+        "interp-quanshu-quan-co-cu-mao-host#I7-B6",
+        "interp-quanshu-quan-co-cu-mao-host#I7-Bz",
+        "interp-quanshu-tai-bach-tu-vi-four-adverse-host#I2-Z6"
+      ],
+      "crossCutting": null
+    },
+    {
+      "id": "X-03",
+      "readings": [
+        "interp-quanshu-huynh-de-tu-vi-host#12C-host",
+        "interp-quanshu-huynh-de-tu-vi-host#12C-hostTK",
+        "interp-quanshu-huynh-de-tu-vi-host#12C-tptc",
+        "interp-quanshu-no-boc-thien-luong-host#9C",
+        "interp-quanshu-phu-the-thien-luong-host#13C-host",
+        "interp-quanshu-phu-the-thien-luong-host#13C-hostTK",
+        "interp-quanshu-phu-the-thien-luong-host#13C-tptc",
+        "interp-quanshu-phu-the-thien-tuong-host#14C-host",
+        "interp-quanshu-phu-the-thien-tuong-host#14C-hostTK",
+        "interp-quanshu-phu-the-thien-tuong-host#14C-tptc"
+      ],
+      "crossCutting": null
+    },
+    {
+      "id": "X-04",
+      "readings": [
+        "interp-quanshu-no-boc-thien-luong-host#9B",
+        "interp-quanshu-no-boc-thien-luong-host#9D",
+        "interp-quanshu-phu-the-thien-tuong-host#14P-L",
+        "interp-quanshu-phu-the-thien-tuong-host#14P-T",
+        "interp-quanshu-phu-the-thien-tuong-host#14V",
+        "interp-quanshu-tai-bach-tu-vi-four-adverse-host#I2-D4",
+        "interp-quanshu-tai-bach-tu-vi-four-adverse-host#I2-D6",
+        "interp-quanshu-tai-bach-tu-vi-four-adverse-host#I2-E4",
+        "interp-quanshu-tai-bach-tu-vi-four-adverse-host#I2-E6"
+      ],
+      "crossCutting": null
+    },
+    {
+      "id": "X-05",
+      "readings": [
+        "interp-quanshu-phu-the-thien-luong-host#13G-keep",
+        "interp-quanshu-phu-the-thien-luong-host#13G-male",
+        "interp-quanshu-phu-the-thien-luong-host#13G-male+B-host",
+        "interp-quanshu-phu-the-thien-luong-host#13G-neutral",
+        "interp-quanshu-phu-the-thien-tuong-host#14G-keep",
+        "interp-quanshu-phu-the-thien-tuong-host#14G-male",
+        "interp-quanshu-phu-the-thien-tuong-host#14G-male+B-host",
+        "interp-quanshu-phu-the-thien-tuong-host#14G-neutral",
+        "interp-quanshu-phu-the-thien-tuong-host#14P-T+male"
+      ],
+      "crossCutting": null
+    },
+    {
+      "id": "X-06",
+      "readings": [],
+      "crossCutting": "approved-wording Han-run policy: wording only, independent of every predicate reading"
+    },
+    {
+      "id": "X-07",
+      "readings": [],
+      "crossCutting": "kin-marriage phrase policy: wording and safety only, independent of every predicate reading"
+    },
+    {
+      "id": "X-08",
+      "readings": [],
+      "crossCutting": "delivery route (claim version, decision record, review, pins, sex-gate PR): process, no predicate reading"
+    },
+    {
+      "id": "X-09",
+      "readings": [],
+      "crossCutting": "certainty wording of claim 1: wording review, independent of the predicate readings"
+    }
+  ],
   "brokenLinks": [],
   "claims": [
     {
@@ -408,6 +729,341 @@
           "status": "OK"
         },
         {
+          "kind": "scenario-label",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-edition",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-valid",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-A",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-A",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-A",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-A",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-A",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-A",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-A",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-A",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-B4",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-B4",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-B4",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-B4",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-B4",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-B4",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-B4",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-B4",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-B6",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-B6",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-B6",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-B6",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-B6",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-B6",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-B6",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-B6",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-C4",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-C4",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-C4",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-C4",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-C4",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-C4",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-C4",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-C4",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-C6",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-C6",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-C6",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-C6",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-C6",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-C6",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-C6",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-C6",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-D4",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-D4",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-D4",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-D4",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-D4",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-D4",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-D4",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-D4",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-D6",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-D6",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-D6",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-D6",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-D6",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-D6",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-D6",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-D6",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-X",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-X",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-X",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-X",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-X",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-X",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-X",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json#I1-X",
+          "status": "OK"
+        },
+        {
           "kind": "packet-file",
           "to": "docs/engineering/quality/decision-packets/PACKET_01.md",
           "status": "OK"
@@ -524,6 +1180,137 @@
         "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/0"
       },
       "scenarioFile": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json",
+      "scenarioReadings": [
+        {
+          "id": "I1-A",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-01"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 2,
+            "negative": 3,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "I1-B4",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-01",
+            "D-02"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 2,
+            "negative": 3,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "I1-B6",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-01",
+            "D-02"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 2,
+            "negative": 3,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "I1-C4",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-01",
+            "D-02"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 2,
+            "negative": 3,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "I1-C6",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-01",
+            "D-02"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 2,
+            "negative": 3,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "I1-D4",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-01",
+            "D-02",
+            "D-03"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 0,
+            "negative": 3,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "I1-D6",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-01",
+            "D-02",
+            "D-03"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 0,
+            "negative": 3,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "I1-X",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-01",
+            "D-02"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 0,
+            "negative": 3,
+            "reproduced": true
+          }
+        }
+      ],
       "adjudication": {
         "file": "docs/engineering/quality/adjudication/claims_01_02_07.json",
         "readings": [
@@ -907,6 +1694,381 @@
           "status": "OK"
         },
         {
+          "kind": "scenario-label",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-edition",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-valid",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-A",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-A",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-A",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-A",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-A",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-A",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-A",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-A",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-B",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-B",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-B",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-B",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-B",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-B",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-B",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-B",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-C",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-C",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-C",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-C",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-C",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-C",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-C",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-C",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-C2",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-C2",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-C2",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-C2",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-C2",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-C2",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-C2",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-C2",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-D4",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-D4",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-D4",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-D4",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-D4",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-D4",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-D4",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-D4",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-D6",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-D6",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-D6",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-D6",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-D6",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-D6",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-D6",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-D6",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-E4",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-E4",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-E4",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-E4",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-E4",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-E4",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-E4",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-E4",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-E6",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-E6",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-E6",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-E6",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-E6",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-E6",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-E6",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-E6",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-Z6",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-Z6",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-Z6",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-Z6",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-Z6",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-Z6",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-Z6",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json#I2-Z6",
+          "status": "OK"
+        },
+        {
           "kind": "packet-file",
           "to": "docs/engineering/quality/decision-packets/PACKET_02.md",
           "status": "OK"
@@ -1022,6 +2184,151 @@
         "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/1"
       },
       "scenarioFile": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json",
+      "scenarioReadings": [
+        {
+          "id": "I2-A",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-04",
+            "D-05"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 3,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "I2-B",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-04"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 3,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "I2-C",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-04"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 3,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "I2-C2",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-04"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 3,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "I2-D4",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-05",
+            "X-04"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 3,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "I2-D6",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-04",
+            "D-05",
+            "X-04"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 3,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "I2-E4",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-05",
+            "X-04"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 3,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "I2-E6",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-04",
+            "D-05",
+            "X-04"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 3,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "I2-Z6",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-04",
+            "X-02"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 3,
+            "reproduced": true
+          }
+        }
+      ],
       "adjudication": {
         "file": "docs/engineering/quality/adjudication/claims_01_02_07.json",
         "readings": [
@@ -1429,6 +2736,7 @@
         "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/2"
       },
       "scenarioFile": null,
+      "scenarioReadings": [],
       "adjudication": null,
       "witnesses": null,
       "implementationStatus": [
@@ -1618,6 +2926,7 @@
         "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/3"
       },
       "scenarioFile": null,
+      "scenarioReadings": [],
       "adjudication": null,
       "witnesses": null,
       "implementationStatus": [
@@ -1798,6 +3107,7 @@
         "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/4"
       },
       "scenarioFile": null,
+      "scenarioReadings": [],
       "adjudication": null,
       "witnesses": null,
       "implementationStatus": [
@@ -1992,6 +3302,7 @@
         "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/5"
       },
       "scenarioFile": null,
+      "scenarioReadings": [],
       "adjudication": null,
       "witnesses": null,
       "implementationStatus": [
@@ -2162,6 +3473,226 @@
           "status": "OK"
         },
         {
+          "kind": "scenario-label",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-edition",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-valid",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-A",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-A",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-A",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-A",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-A",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-A",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-A",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-A",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-B6",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-B6",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-B6",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-B6",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-B6",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-B6",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-B6",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-B6",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-B4",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-B4",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-B4",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-B4",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-B4",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-B4",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-B4",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-B4",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-Bz",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-Bz",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-Bz",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-Bz",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-Bz",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-Bz",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-Bz",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-Bz",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-G",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-G",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-G",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-G",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-G",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-G",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-G",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-G",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json#I7-G",
+          "status": "OK"
+        },
+        {
           "kind": "packet-file",
           "to": "docs/engineering/quality/decision-packets/PACKET_07.md",
           "status": "OK"
@@ -2276,6 +3807,90 @@
         "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/6"
       },
       "scenarioFile": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json",
+      "scenarioReadings": [
+        {
+          "id": "I7-A",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-06"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 3,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "I7-B6",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-04",
+            "D-06",
+            "X-01",
+            "X-02"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 3,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "I7-B4",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-06",
+            "X-01",
+            "X-02"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 3,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "I7-Bz",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-06",
+            "X-01",
+            "X-02"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 1,
+            "negative": 3,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "I7-G",
+          "representable": false,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-06"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "NOT_REPRESENTABLE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 3,
+            "reproduced": true
+          }
+        }
+      ],
       "adjudication": {
         "file": "docs/engineering/quality/adjudication/claims_01_02_07.json",
         "readings": [
@@ -2594,6 +4209,7 @@
         "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/0"
       },
       "scenarioFile": null,
+      "scenarioReadings": [],
       "adjudication": null,
       "witnesses": null,
       "implementationStatus": [
@@ -2764,6 +4380,181 @@
           "status": "OK"
         },
         {
+          "kind": "scenario-label",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-edition",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-valid",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9A",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9A",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9A",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9A",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9A",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9A",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9A",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9A",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9B",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9B",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9B",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9B",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9B",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9B",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9B",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9B",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9C",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9C",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9C",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9C",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9C",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9C",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9C",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9C",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9D",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9D",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9D",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9D",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9D",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9D",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9D",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json#9D",
+          "status": "OK"
+        },
+        {
           "kind": "packet-file",
           "to": "docs/engineering/quality/decision-packets/PACKET_09.md",
           "status": "OK"
@@ -2874,6 +4665,73 @@
         "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/1"
       },
       "scenarioFile": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json",
+      "scenarioReadings": [
+        {
+          "id": "9A",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-07"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "9B",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-07",
+            "X-01",
+            "X-04"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "9C",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-07",
+            "X-03"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "9D",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-07",
+            "X-01",
+            "X-04"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        }
+      ],
       "adjudication": {
         "file": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
         "readings": [
@@ -3161,6 +5019,7 @@
         "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/2"
       },
       "scenarioFile": null,
+      "scenarioReadings": [],
       "adjudication": null,
       "witnesses": null,
       "implementationStatus": [
@@ -3358,6 +5217,7 @@
         "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/3"
       },
       "scenarioFile": null,
+      "scenarioReadings": [],
       "adjudication": null,
       "witnesses": null,
       "implementationStatus": [
@@ -3543,6 +5403,301 @@
           "status": "OK"
         },
         {
+          "kind": "scenario-label",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-edition",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-valid",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12A",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12A",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12A",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12A",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12A",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12A",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12A",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12A",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json#12C-tptc",
+          "status": "OK"
+        },
+        {
           "kind": "packet-file",
           "to": "docs/engineering/quality/decision-packets/PACKET_12.md",
           "status": "OK"
@@ -3658,6 +5813,128 @@
         "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/4"
       },
       "scenarioFile": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json",
+      "scenarioReadings": [
+        {
+          "id": "12A",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-08"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "12B-host",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-08",
+            "X-01",
+            "X-02"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "12B-hostTK",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-08",
+            "X-01",
+            "X-02"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "12B-tptc",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-08",
+            "X-01",
+            "X-02"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "12C-host",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-08",
+            "X-01",
+            "X-02",
+            "X-03"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "12C-hostTK",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-08",
+            "X-01",
+            "X-02",
+            "X-03"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "12C-tptc",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-08",
+            "X-01",
+            "X-02",
+            "X-03"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        }
+      ],
       "adjudication": {
         "file": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
         "readings": [
@@ -4043,6 +6320,471 @@
           "status": "OK"
         },
         {
+          "kind": "scenario-label",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-edition",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-valid",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13A",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13A",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13A",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13A",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13A",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13A",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13A",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13A",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-neutral",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-neutral",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-neutral",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-neutral",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-neutral",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-neutral",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-neutral",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-neutral",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-keep",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-keep",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-keep",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-keep",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-keep",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-keep",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-keep",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-keep",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-male",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-male",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-male",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-male",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-male",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-male",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-male",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-male",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-male",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-male+B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-male+B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-male+B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-male+B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-male+B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-male+B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-male+B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-male+B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json#13G-male+B-host",
+          "status": "OK"
+        },
+        {
           "kind": "packet-file",
           "to": "docs/engineering/quality/decision-packets/PACKET_13.md",
           "status": "OK"
@@ -4179,6 +6921,193 @@
         "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/5"
       },
       "scenarioFile": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json",
+      "scenarioReadings": [
+        {
+          "id": "13A",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-09"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "13B-host",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-09",
+            "X-01",
+            "X-02"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "13B-hostTK",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-09",
+            "X-01",
+            "X-02"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "13B-tptc",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-09",
+            "X-01",
+            "X-02"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "13C-host",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-09",
+            "X-01",
+            "X-02",
+            "X-03"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "13C-hostTK",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-09",
+            "X-01",
+            "X-02",
+            "X-03"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "13C-tptc",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-09",
+            "X-01",
+            "X-02",
+            "X-03"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "13G-neutral",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-10",
+            "X-05"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "13G-keep",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-10",
+            "X-05"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "13G-male",
+          "representable": false,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-10",
+            "X-05"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "NOT_REPRESENTABLE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "13G-male+B-host",
+          "representable": false,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-09",
+            "D-10",
+            "X-05"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "NOT_REPRESENTABLE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        }
+      ],
       "adjudication": {
         "file": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
         "readings": [
@@ -4700,6 +7629,736 @@
           "status": "OK"
         },
         {
+          "kind": "scenario-label",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-edition",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-valid",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14A",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14A",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14A",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14A",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14A",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14A",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14A",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14A",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14B-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-host",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-hostTK",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14C-tptc",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-neutral",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-neutral",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-neutral",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-neutral",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-neutral",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-neutral",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-neutral",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-neutral",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-keep",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-keep",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-keep",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-keep",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-keep",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-keep",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-keep",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-keep",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14V",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14V",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14V",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14V",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14V",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14V",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14V",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14V",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14L",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14L",
+          "status": "OK"
+        },
+        {
+          "kind": "brightness-edition-profile",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14L",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14L",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14L",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14L",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14L",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14L",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14L",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14T",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14T",
+          "status": "OK"
+        },
+        {
+          "kind": "brightness-edition-profile",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14T",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14T",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14T",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14T",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14T",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14T",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14T",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-T",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-T",
+          "status": "OK"
+        },
+        {
+          "kind": "brightness-edition-profile",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-T",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-T",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-T",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-T",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-T",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-T",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-T",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-L",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-L",
+          "status": "OK"
+        },
+        {
+          "kind": "brightness-edition-profile",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-L",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-L",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-L",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-L",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-L",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-L",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-L",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-male",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-male",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-male",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-male",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-male",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-male",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-male",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-male",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-male",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-male+B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-male+B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-male+B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-male+B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-male+B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-male+B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-male+B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-male+B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14G-male+B-host",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-adjudication-map",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-T+male",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-decision",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-T+male",
+          "status": "OK"
+        },
+        {
+          "kind": "candidate-status",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-T+male",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-T+male",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-T+male",
+          "status": "OK"
+        },
+        {
+          "kind": "diagnostics-report-reading",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-T+male",
+          "status": "OK"
+        },
+        {
+          "kind": "unresolved-not-boolean",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-T+male",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-parity",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-T+male",
+          "status": "OK"
+        },
+        {
+          "kind": "witness-reproduce",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json#14P-T+male",
+          "status": "OK"
+        },
+        {
           "kind": "packet-file",
           "to": "docs/engineering/quality/decision-packets/PACKET_14.md",
           "status": "OK"
@@ -4857,6 +8516,319 @@
         "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/6"
       },
       "scenarioFile": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json",
+      "scenarioReadings": [
+        {
+          "id": "14A",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-11"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "14B-host",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-11",
+            "X-01",
+            "X-02"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "14B-hostTK",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-11",
+            "X-01",
+            "X-02"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "14B-tptc",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-11",
+            "X-01",
+            "X-02"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "14C-host",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-11",
+            "X-01",
+            "X-02",
+            "X-03"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "14C-hostTK",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-11",
+            "X-01",
+            "X-02",
+            "X-03"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "14C-tptc",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-11",
+            "X-01",
+            "X-02",
+            "X-03"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "14G-neutral",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-14",
+            "X-05"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "14G-keep",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-14",
+            "X-05"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "14V",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-12",
+            "X-01",
+            "X-04"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "DETERMINATE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "14L",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-13",
+            "Q-BR-04"
+          ],
+          "brightnessProfile": "w2-iztro-juan2",
+          "determinacy": "UNRESOLVED_BOUNDED",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          },
+          "firesRange": [
+            96,
+            114
+          ]
+        },
+        {
+          "id": "14T",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-13",
+            "Q-BR-04"
+          ],
+          "brightnessProfile": "w2-iztro-juan2",
+          "determinacy": "UNRESOLVED_BOUNDED",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          },
+          "firesRange": [
+            96,
+            114
+          ]
+        },
+        {
+          "id": "14P-T",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-11",
+            "D-12",
+            "D-13",
+            "Q-BR-04",
+            "X-01",
+            "X-02",
+            "X-04"
+          ],
+          "brightnessProfile": "w2-iztro-juan2",
+          "determinacy": "UNRESOLVED_BOUNDED",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          },
+          "firesRange": [
+            41,
+            56
+          ]
+        },
+        {
+          "id": "14P-L",
+          "representable": true,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-11",
+            "D-12",
+            "D-13",
+            "Q-BR-04",
+            "X-01",
+            "X-02",
+            "X-04"
+          ],
+          "brightnessProfile": "w2-iztro-juan2",
+          "determinacy": "UNRESOLVED_BOUNDED",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          },
+          "firesRange": [
+            41,
+            56
+          ]
+        },
+        {
+          "id": "14G-male",
+          "representable": false,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-14",
+            "X-05"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "NOT_REPRESENTABLE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "14G-male+B-host",
+          "representable": false,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-11",
+            "D-14",
+            "X-05"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "NOT_REPRESENTABLE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        },
+        {
+          "id": "14P-T+male",
+          "representable": false,
+          "maps": "ADJUDICATION",
+          "decisions": [
+            "D-11",
+            "D-12",
+            "D-13",
+            "D-14",
+            "X-05"
+          ],
+          "brightnessProfile": null,
+          "determinacy": "NOT_REPRESENTABLE",
+          "witnesses": {
+            "positive": 3,
+            "negative": 2,
+            "reproduced": true
+          }
+        }
+      ],
       "adjudication": {
         "file": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
         "readings": [
