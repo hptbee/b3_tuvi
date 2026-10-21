@@ -34,7 +34,7 @@ Rate limiting is process-local and emits only the route template (section 1). Ca
 
 ## 5. Known limits and open items
 
-- **Non-API paths (open, low severity):** a request outside `/api` reaches the Express default 404, which returns HTML `Cannot GET /<path>` (path echoed, query not) without `Cache-Control`. Not a log leak. Pinned as a `todo` LEAK test in `logPrivacy.integration.test.mjs`; the fix belongs in `app.js` (a terminal JSON 404).
+- **Non-API paths (fixed):** every method and path outside `/api` now gets a terminal JSON 404 (`NOT_FOUND`) with no path echo, `Cache-Control: no-store` and the shared security headers ([PUBLIC_API_SECURITY.md](PUBLIC_API_SECURITY.md)). It is asserted in `logPrivacy.integration.test.mjs` and `backendHardening.test.mjs`.
 - **SQLite path:** `SQLite ready at <absolute path>` prints a server filesystem path once at startup. It is operator configuration, not request data, but it reveals host layout to anyone who can read the log. If the log sink is broader than operators, drop the path or print the basename. The test pins the line shape. `SQLite init error: <message>` may also contain the path; startup-only and fatal.
 - The 413 and parser branches log nothing, so oversized or malformed traffic is invisible operationally except via client status codes. Add counters only with no body content.
 

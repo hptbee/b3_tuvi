@@ -154,7 +154,8 @@ export const integrationTests = [
     'test/httpApi.test.mjs',
     'test/publicApiContract.test.mjs',
     'test/pcAcceptance.test.mjs',
-    'test/logPrivacy.integration.test.mjs'
+    'test/logPrivacy.integration.test.mjs',
+    'test/backendHardening.test.mjs'
 ];
 
 const checks = [
