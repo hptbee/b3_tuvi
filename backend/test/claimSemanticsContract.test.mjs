@@ -1,4 +1,4 @@
-// Internal-only contract tests for docs/engineering/CLAIM_SEMANTICS_CONTRACT.md (v1, design only).
+// Internal-only contract tests for docs/engineering/CLAIM_SEMANTICS_CONTRACT.md (`claim-semantics-contract/v1`, design only).
 // They activate no semantics: no claim, decision, binding or runtime path is changed.
 // Expected values come from committed claims, decision records, span files and the contract
 // document; the function under test is never re-called to produce its own expected value.
@@ -329,6 +329,18 @@ test('(d) every §7 contradiction-candidate tuple re-casts to its documented fac
 // ---------------------------------------------------------------- (e) validator regression
 const BASE = { sources: sourcesDoc, matrix: matrixDoc, pilot, contract, combinationNames: combinations.map((c) => c.name) };
 
+test('(e) option absent: live-bundle output equals the fixed pre-change result (measured on main 1e82fb9)', () => {
+    const out = validateKnowledgeBundle(BASE);
+    assert.equal(out.ok, true);
+    assert.deepEqual(out.errors, []);
+    assert.deepEqual(out.levels, { schemaValid: true, sourceLinked: true, bibliographicallyVerified: false,
+        formulaVerified: false, approvedForInterpretation: false });
+    assert.equal(out.gaps.length, 39);
+    assert.ok(out.gaps.every((g) => g.code === 'missing_citation' && g.sourceVerificationStatus === 'passage_not_located_in_edition'));
+    assert.equal(sha(JSON.stringify(out.gaps)), '9fca5d66286c5c9686091b1f7a1a7c2655846d5370c2fefb09c4779dc4b05a0b');
+    assert.equal(sha(JSON.stringify(out)), 'd7ef211550a3351c6ef3c5e9d56fd29e64ebe65d500d250bd5363411187038e0');
+});
+
 test('(e) opt-in interpretation-claim link check: unchanged without the option, passes on live data', () => {
     const without = validateKnowledgeBundle(BASE);
     assert.equal(without.ok, true);
@@ -345,7 +357,16 @@ test('(e) opt-in interpretation-claim link check rejects dangling, self and malf
     const dangling = run([{ ...first, contradicts: ['synthetic-missing-target'] }, second]);
     assert.equal(dangling.ok, false);
     assert.deepEqual(codes(dangling, first.claimId), ['broken_reference']);
-    assert.deepEqual(codes(run([{ ...first, supports: [first.claimId] }, second]), first.claimId), ['broken_reference']);
+    // Self links get their own code (the pilot path does not reject them; this path is stricter).
+    const self = run([{ ...first, supports: [first.claimId] }, second]);
+    assert.equal(self.ok, false);
+    assert.deepEqual(codes(self, first.claimId), ['self_link']);
+    // Non-object entries are reported, not silently dropped (as the pilot path reports them).
+    for (const junk of [null, 'interp-x', 7, []]) {
+        const bad = run([first, junk, second]);
+        assert.equal(bad.ok, false, JSON.stringify(junk));
+        assert.ok(bad.errors.some((e) => e.code === 'malformed_json' && e.subject === null), JSON.stringify(junk));
+    }
     // A string would otherwise be iterated character by character.
     assert.deepEqual(codes(run([{ ...first, contradicts: second.claimId }, second]), first.claimId), ['malformed_json']);
     assert.deepEqual(codes(run([{ ...first, contradicts: [''] }, second]), first.claimId), ['malformed_json']);

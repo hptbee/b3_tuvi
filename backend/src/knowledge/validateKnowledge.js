@@ -343,7 +343,10 @@ function checkInterpretationClaimLinks(input, pilotClaimIds, errors) {
         errors.push(issue('malformed_json', 'interpretation claims must be an array'));
         return;
     }
-    const records = list.filter((claim) => claim && typeof claim === 'object');
+    const records = list.filter((claim) => claim && typeof claim === 'object' && !Array.isArray(claim));
+    if (records.length !== list.length) {
+        errors.push(issue('malformed_json', 'interpretation claim must be an object'));
+    }
     const known = new Set([...pilotClaimIds, ...records.map((claim) => claim.claimId)]);
     for (const claim of records) {
         for (const field of ['contradicts', 'supports']) {
@@ -354,7 +357,10 @@ function checkInterpretationClaimLinks(input, pilotClaimIds, errors) {
                 continue;
             }
             for (const link of links) {
-                if (link === claim.claimId || !known.has(link)) {
+                // Stricter than the pilot path above, which accepts a link to the claim itself.
+                if (link === claim.claimId) {
+                    errors.push(issue('self_link', 'interpretation claim links to itself', claim.claimId || null));
+                } else if (!known.has(link)) {
                     errors.push(issue('broken_reference', 'interpretation claim link target is missing', claim.claimId || null));
                 }
             }

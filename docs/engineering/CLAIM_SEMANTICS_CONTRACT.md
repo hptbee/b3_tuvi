@@ -24,7 +24,7 @@ The host is `relatedPalaces[0]`. Every claim has exactly one, and every leaf in 
 | `MULTI_STAR_HOST_BRANCH` | `and(same_palace(host, [X, Y]), branch(host, [B]))` | As above, restricted to the host branch B that the branch clause names. | The other branch clause of the same sentence. |
 | `FORMULA_BOUND` | no `conditionTree`; formula `formulaCatalogId` bound on the same palace, plus `yearStem` | The formula's palace, branch and same-palace stars, and the year stem. | The verse's own exclusion (#1: no Sát). |
 
-Rules (v1):
+Rules (this contract):
 
 1. **H-1 (operand traceability).** The locator's star or stars are required positive operands, not under `or`/`not`. Every star and branch operand occurs in the decision's span file. The locator's palace equals the host. The claim's `conditionIds` equal the decision's `conditions`. Checked in `claimSemanticsContract.test.mjs` (a).
 2. **H-2 (single-star openings).** A co-host clause in the same entry is a further statement about a star pair, not a condition of the opening (CLAIMS_08_14 §2). A single-star claim must therefore **not** gain `star_absent(co-host)` by inference. It may be narrowed only by an owner ruling of specific-over-general, as an ALTERNATIVE_CASE (§2) in a new claim version. Solitary markers (獨守, 單居) in the same section are weak evidence and do not settle this alone.
@@ -77,19 +77,19 @@ Several Juan2 spouse entries are written from one sex's side (#13 speaks of the 
 
 Reserved claim field: `wordingPerspective: { ownerSex: 'male' | 'female' | 'any', basis: 'source_text' | 'owner_ruling', disclosure: string }`.
 
-| Rule | v1 contract |
+| Rule | Contract rule |
 | --- | --- |
 | G-1 Preserve | The source's gender and relative-age wording is preserved and attributed (`historical_gender_and_relative_age_preserved`). It is never silently re-targeted to the chart owner's sex or neutralized. |
-| G-2 Not a predicate | Chart sex is not an operand of the accepted grammar (13 operators; no `sex`). The perspective cannot gate eligibility in v1. A sex operand would need a new operator through the CONDITIONAL_OPERATORS admission path. |
+| G-2 Not a predicate | Chart sex is not an operand of the accepted grammar (13 operators; no `sex`). The perspective cannot gate eligibility under this contract. A sex operand would need a new operator through the CONDITIONAL_OPERATORS admission path. |
 | G-3 Owner options | (A) attribute to both sexes with disclosure (current behaviour; review B of the family packet records it as deliberate); (B) restrict to the stated side, which needs G-2's operator; (C) withhold on charts of the other sex. Choosing is an owner decision. |
 | G-4 Never a trait | The wording never asserts the real spouse's traits or a marriage event (`no_factual_spouse_traits_or_marriage_event_claim`, `not_personal_marriage_advice`). |
 | Unresolved | #13: 48 female-owner hits of 96 (22 also meet the discord tail). #14: 57 female-owner hits of 114 (27 meet the tail). Cohort tuple: `[1984,3,15,12,-1]` (#13 fires on a female-owner chart). Counts are from CLAIMS_08_14. |
 
 ## 4. Contradiction declarations
 
-### 4.1 Classes (v1 labels)
+### 4.1 Classes (contract labels)
 
-| v1 label | Framework class (§3.1) | Declared as |
+| Contract label | Framework class (§3.1) | Declared as |
 | --- | --- | --- |
 | `COMPLEMENTARY` | COMPLEMENTARY | Nothing, or optionally `supports`. Never `contradicts`. |
 | `DIFFERENT_CONTEXT` | DIFFERENT_CONTEXT | Never `contradicts`. After a specific-over-general ruling: an ALTERNATIVE_CASE (§2). |
@@ -146,7 +146,7 @@ Reserved claim field: `ambiguityMarkers: [{ markerId, axis, options: string[], a
 
 Kinds: MC = MANDATORY_CONDITION, OI = OPTIONAL_INTENSIFIER, EX = EXCLUSION, AC = ALTERNATIVE_CASE, CN = CONTEXTUAL_NOTE, SA = SOURCE_AMBIGUITY. "Candidate" means proposed, never ruled. The host-class column is machine-checked against the stored `conditionTree` by test (c).
 
-| # | Claim | Host class | Kinds that apply (v1 reading) | Stays unresolved |
+| # | Claim | Host class | Kinds that apply (contract reading) | Stays unresolved |
 | --- | --- | --- | --- | --- |
 | 1 | `interp-tu-phu-dong-cung-giap-menh` | `FORMULA_BOUND` | MC (formula, Giáp); EX candidate (verse no-Sát); SA A4, A8; CN certainty is the commentator's | No-Sát scope and membership; verse vs commentary authority; certainty wording; relation to `kinh_da_giap_menh` (§7 C2) |
 | 2 | `interp-quanshu-tai-bach-tu-vi-four-adverse-host` | `SINGLE_STAR_HOST_WITH_REQUIRED_MODIFIER` | MC (Tử Vi + any of four); SA A2, A3; AC candidates (co-host Phủ/Sát branches with own clauses) | 6 Không/Kiếp-only charts; 不旺 attachment over 17/22 co-host hits; precedence vs #6 (COMPLEMENTARY, §7 C1) |
@@ -165,7 +165,7 @@ Kinds: MC = MANDATORY_CONDITION, OI = OPTIONAL_INTENSIFIER, EX = EXCLUSION, AC =
 
 No claim has a ruled EX, AC or SA, and no claim's predicate contains `not`, `star_absent` or `unresolved` (pinned).
 
-## 7. Contradiction semantics V1: candidate evaluation
+## 7. Contradiction semantics: candidate evaluation
 
 Every overlapping pair or candidate named in CLAIM_QUALITY_AUDIT §3, CLAIMS_01_07, CLAIMS_08_14 and CONTRADICTION_FRAMEWORK §2 is classified. The tuple is `[year, month, day, hour, gender]` (solar; gender 1 male, −1 female), cast as in `interpretationApplicability.mjs:34-36`. Test (d) re-casts every tuple and checks the stated facts: palace, eligible claims, host stars, host branch and formula hits. No declaration is written to any claim.
 
@@ -252,6 +252,6 @@ Activating any reserved field, or narrowing any predicate, requires all of:
 - **(a) Source-to-predicate traceability.** For #2–#14: the locator palace equals the host; every leaf targets the host; locator stars are required positives; every star and branch operand occurs in the span file (full or abbreviated Han form); `conditionIds` equal the decision's `conditions`; the decision's `claimId`, `locator`, `target`, source, edition, school and profile match the claim; span, context, wording and condition-tree digests re-hash; every `requiredAnchors` entry occurs in the span. For #1: the decision locator matches; the span re-hashes to the formula decision's `sourceDigest` (without the final LF); the approved sentence minus the standard caveat occurs verbatim in the span; the bound formula is Mệnh, Dần/Thân, Tử Vi + Thiên Phủ under `tan-bien`; the (Vietnamese) span names the pair, both branches and the Giáp stem.
 - **(b) Withheld semantics cannot surface publicly.** On all 1152 cohort charts, `publicAnalysis(interpretChart(chart, { includeInternal: true }))` contains no claim id, `interp-` prefix, approved wording, required anchor, claim-specific limitation or condition id, reserved key, `contradiction` status or claim source id. Every statement has the fixed withheld shape. Non-vacuous: internal eligibility reaches 647 charts (CLAIM_QUALITY_AUDIT §0). A synthetic declared contradiction carrying reserved metadata is withheld internally and invisible publicly.
 - **(c) Activation must be deliberate.** No claim (interpretation or pilot) or interpretation decision carries a reserved key. Every predicate uses only `and`, `or`, `star_present`, `same_palace` and `branch`. The §6 host-class column equals the class derived from each stored predicate.
-- **(d) §7 evidence.** Every tuple re-casts to the stated facts; the classes use only the five v1 labels, with GENUINE_CONTRADICTION and SOURCE_PROFILE_DISAGREEMENT at 0; the same-palace co-fire counts equal the §7 machine block.
+- **(d) §7 evidence.** Every tuple re-casts to the stated facts; the classes use only the five contract labels, with GENUINE_CONTRADICTION and SOURCE_PROFILE_DISAGREEMENT at 0; the same-palace co-fire counts equal the §7 machine block.
 
-**Defect found and fixed (non-semantic).** `validateKnowledgeBundle` validated `contradicts`/`supports` targets only for `pilot.claims` (`validateKnowledge.js:299-301`). `interpretation-claims.json` was never in its scope, so a dangling or malformed link there (for example a string instead of a list, which would be iterated character by character) passed silently. Fix: an **opt-in** `bundle.interpretationClaims` input (array or `{ claims }`). When present, each interpretation claim's `contradicts`/`supports` must be an array of non-empty strings naming a claim in the interpretation or pilot set, other than itself; errors are `malformed_json` or `broken_reference`. When absent (every current caller, including the pipeline's default bundle), behaviour is byte-for-byte unchanged. The live data passes with the option on (no links exist). Regression tests are in test (e). Wiring the option into `pipeline.js` `defaultKnowledgeBundle()` is left to the Lead (it changes a runtime file outside this task's ownership); with today's data it would change nothing.
+**Defect found and fixed (non-semantic).** `validateKnowledgeBundle` validated `contradicts`/`supports` targets only for `pilot.claims` (`validateKnowledge.js:299-301`). `interpretation-claims.json` was never in its scope, so a dangling or malformed link there (for example a string instead of a list, which would be iterated character by character) passed silently. Fix: an **opt-in** `bundle.interpretationClaims` input (array or `{ claims }`). When present, each interpretation claim's `contradicts`/`supports` must be an array of non-empty strings naming a claim in the interpretation or pilot set; errors are `malformed_json` (non-object entry or non-list link field), `broken_reference` (unknown target) or `self_link`. The self-link rejection is stricter than the pilot path, which accepts a link to the claim itself (left unchanged). When absent (every current caller, including the pipeline's default bundle), behaviour is byte-for-byte unchanged. The live data passes with the option on (no links exist). Regression tests are in test (e). Wiring the option into `pipeline.js` `defaultKnowledgeBundle()` is left to the Lead (it changes a runtime file outside this task's ownership); with today's data it would change nothing.
