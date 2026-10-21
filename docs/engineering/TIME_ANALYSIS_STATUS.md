@@ -149,3 +149,21 @@ Profile id `luu_thai_tue_position`, input `view.date` (or explicit lunar year pl
 
 ## 7. Release restrictions (all rows)
 `publicFortune: false` and `interpretation: null` stay everywhere. Nothing in this document is human or expert verified. Modern profiles show software-to-software structural agreement, not life-outcome validity. No capability here may be exposed on a public route without the public-fortune gate in [roadmap §11](../planning/TUVI_ACTIVE_ROADMAP.md).
+
+## 8. Update: temporal structure v1 (branch `claude/temporal-structure`, from 760c76b)
+
+Evidence was re-read for each candidate; details and locators are in [TEMPORAL_STRUCTURE_V1.md](TEMPORAL_STRUCTURE_V1.md). Rows not listed are unchanged.
+
+| # | Capability | Status now | Change |
+| --- | --- | --- | --- |
+| 5 | Lưu niên (Thái Tuế palace) | PARTIAL (positional pointer, internal opt-in) | New id `luu_thai_tue_position_quanshu`, profile `quanshu-ming-qing-year-branch-palace-v1`, in `backend/src/time/temporalStructure.js`. Rule: year branch X gives the natal palace of branch X (TEMPORAL_MATRIX TC-18/19/20; Ming W1-I L155-156 and W1-J "X年太歲併小限到X宮" for all 12 branches; Qing IZ3 L149, L176 ff.; ruling E-A9-04 item 2). Not wired: `luu_nien` stays `blocked`, and there is no route, overlay, `/analyze` or time-context field. Oracle: the published VN Tết table (`placementReference.json` `tetDates`, including the VN-only 1968, 1985 and 2007 dates) plus hand-derived Mệnh. `publicFortune: false`, `interpretation: null`. |
+| 1 | Đại hạn, classical | BLOCKED_BY_EVIDENCE (re-confirmed) | Ming W1-K L77-79 and Qing limits.txt L6-7 give only the adjacent first palace (父母/兄弟). No start age anywhere (U-04). Ten years per palace is only implied (U-05). 陰陽 is undefined. |
+| 3 | Tiểu hạn, classical | BLOCKED_BY_EVIDENCE (re-confirmed) | Triad start and sex direction only (W1-K L83-85, ws2 file L82-84). 童限 (W1-K L86-88) leaves the start age and handover undefined (U-12). |
+| 7 | Lưu Tứ Hóa | PARTIAL (unchanged) | Annual-stem Tứ Hóa is not source-backed: 四化 is keyed "論生年干" (TC-45), no witness gives a year stem (U-01), and the natal table variants are open. |
+| 8 | Nguyệt hạn | BLOCKED_BY_EVIDENCE (unchanged) | E-A9-04 item 3: do not prepare (three anchors, no leap rule, U-06). |
+| 6 | Lưu tinh | BLOCKED_BY_EVIDENCE (unchanged) | Lưu Lộc/Kình/Đà: two examples, no rule (U-08). Tang Môn group: 前二位 count open (U-07, HW3-C-04). |
+| 14 | Derived age (tuổi mụ) | COMPLETED (scoped, internal opt-in) | Observed on main: `backend/src/time/derivedAge.js` and the `lunar_year_difference_plus_one` convention in `createFortuneTimeContext` (`backend/test/derivedAge.test.mjs`). Recorded here only; not part of this change. |
+
+Counts after update: COMPLETED 3, PARTIAL 3, NOT_IMPLEMENTED 1, BLOCKED_BY_EVIDENCE 4, BLOCKED_BY_OWNER_DECISION 3 (14 rows).
+
+Verification: the cohort applicability sha256 `f6ba17c8…` is unchanged, and a 258-request `/analyze` sample hash is identical before and after. The change only adds files. `backend/test/temporalStructure.test.mjs` passes 10/10. Owner follow-ups: register the test in `backend/scripts/runTests.mjs` and classify it in `docs/engineering/TEST_FIXTURES.md` (exact lines in TEMPORAL_STRUCTURE_V1.md §4). Until the TEST_FIXTURES line exists, `fixtureClasses.test.mjs` fails.
