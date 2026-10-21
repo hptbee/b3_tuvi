@@ -10,7 +10,6 @@
 import { resolveStar } from '../../engine/starCatalog.js';
 import { getPalaceById } from '../../engine/palaceCatalog.js';
 import { DIA_CHI, THIEN_CAN } from '../../engine/constants.js';
-import { normalizeChi } from '../../engine/starNames.js';
 import { LIMITS, copyData, isId } from '../conditional/contract.js';
 import { adaptChartFacts } from '../conditional/chartFacts.js';
 import { evaluateSemanticCondition } from './condition.js';
@@ -52,10 +51,16 @@ function starIdOf(name) {
     return { id: r.starId };
 }
 
-/** A branch name of DIA_CHI, or one of the runtime's explicit alias entries (Tý, Tỵ, ...). Never trimmed. */
+// Unambiguous accented spellings of Tí and Tị only. The runtime alias table also maps unaccented `Ty` (and `Tỵ.`),
+// but `Ty` can be read as Tý (1) or Tỵ (6), so it is not accepted: an ambiguous name is never resolved.
+const BRANCH_SPELLINGS = Object.freeze({ 'Tý': 1, 'Tỵ': 6 });
+const AMBIGUOUS_BRANCH = new Set(['Ty']);
+
+/** Exact DIA_CHI name or an unambiguous accented spelling; otherwise null. Never trimmed or normalized. */
 function branchIdOf(name) {
-    if (typeof name !== 'string' || name !== name.trim()) return null;
-    const i = DIA_CHI.indexOf(normalizeChi(name));
+    if (typeof name !== 'string' || AMBIGUOUS_BRANCH.has(name)) return null;
+    if (Object.hasOwn(BRANCH_SPELLINGS, name)) return BRANCH_SPELLINGS[name];
+    const i = DIA_CHI.indexOf(name);
     return i >= 1 ? i : null;
 }
 
@@ -115,6 +120,7 @@ function translate(root) {
             if (!Array.isArray(node.branches) || node.branches.length < 1 || node.branches.length > 12) return fail(path, op, 'OPERAND_COUNT');
             const t = target(node, path, op);
             const ids = node.branches.map(branchIdOf);
+            if (node.branches.some((b) => AMBIGUOUS_BRANCH.has(b))) return fail(path, op, 'AMBIGUOUS_BRANCH_NAME');
             if (ids.includes(null)) return fail(path, op, 'UNKNOWN_BRANCH_NAME');
             if (new Set(ids).size !== ids.length) return fail(path, op, 'DUPLICATE_OPERAND');
             return t ? { op, target: t, branchIds: ids } : null;

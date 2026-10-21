@@ -17,6 +17,8 @@ import { CLAIM_CONDITION_ADAPTER_VERSION, adaptClaimCondition } from './claimCon
 
 export const SHADOW_GATE = 'internal-shadow-evaluation/v1';
 export const SHADOW_CLASSIFICATIONS = Object.freeze(['PARITY', 'EXPECTED_UNRESOLVED', 'CONTRACT_GAP', 'IMPLEMENTATION_DEFECT', 'SOURCE_DECISION_REQUIRED']);
+/** Basis of a PARITY record: an independent semantic comparison, or delegation to the formula runtime. */
+export const PARITY_BASES = Object.freeze(['ADAPTED_PARITY', 'FORMULA_DELEGATED']);
 
 // Runtime eligibility reasons of the condition layer (eligibility.js). Every other reason is a non-condition gate.
 const CONDITION_REASONS = new Set(['conditions_not_met', 'conditions_not_evaluated']);
@@ -134,10 +136,12 @@ function classifyAdapted(semantic, gate) {
             : { classification: 'IMPLEMENTATION_DEFECT', codes: ['CONDITION_DISAGREEMENT'] };
     }
     if (layer === 'not_evaluated') {
-        // The runtime did not evaluate the condition. With a non-condition gate also failing, the outcome agrees
-        // (withheld either way); without one it is a data-integrity disagreement between the two fact paths.
+        // The runtime did not evaluate the condition, so the two condition layers were never compared. With a
+        // non-condition gate also failing (for example an unverified binding, which makes eligibility.js skip the
+        // tree) this is NOT_COMPARABLE, never PARITY; without one it is a data-integrity disagreement between the
+        // two fact paths.
         return nonCondition
-            ? { classification: 'PARITY', codes: ['NON_CONDITION_GATE', 'LEGACY_CONDITIONS_NOT_EVALUATED'] }
+            ? { classification: 'EXPECTED_UNRESOLVED', codes: ['NOT_COMPARABLE', 'NON_CONDITION_GATE', 'LEGACY_CONDITIONS_NOT_EVALUATED'] }
             : { classification: 'IMPLEMENTATION_DEFECT', codes: ['LEGACY_NOT_EVALUATED_SEMANTIC_RESOLVED'] };
     }
     // MATCH vs conditions_not_met, or NO_MATCH vs an eligible claim.
@@ -213,6 +217,9 @@ export function runShadowEvaluation(normalizedChart, options = {}) {
         out.records.push({
             claimId: stringOrNull(ownValue(claim, 'claimId')),
             adapterStatus: adapted.status,
+            // What a PARITY rests on: the semantic engine on an adapted tree, or delegation to the formula runtime
+            // (which restates the runtime's own formula + year-stem gate, so it is not an independent comparison).
+            parityBasis: verdict.classification !== 'PARITY' ? null : adapted.status === 'FORMULA_BOUND' ? 'FORMULA_DELEGATED' : 'ADAPTED_PARITY',
             legacyEligible: gate ? gate.eligible : null,
             legacyReasons: gate ? [...gate.reasons] : [],
             semanticStatus,

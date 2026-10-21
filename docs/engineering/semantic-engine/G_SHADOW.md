@@ -50,7 +50,7 @@ Pure and deterministic. It reads own data properties only, copies every value wi
 | anything else | `UNKNOWN_OPERATOR` |
 
 - **Star names** must be an exact catalog display name (`resolveStar` known, `canonicalName === name`, no brightness suffix, no trimming). Aliases, `Tử Vi (M)`, ids in the `star` field and marker "stars" (Tuần, Triệt) are rejected (`UNKNOWN_STAR_NAME`, `MARKER_NOT_A_STAR`).
-- **Branch names** must be a `DIA_CHI` entry or a key of the runtime's explicit alias table `CHI_ALIASES` (Tý, Tỵ, Ty), untrimmed.
+- **Branch names** must be a `DIA_CHI` entry or one of the two unambiguous accented spellings `Tý` (1) and `Tỵ` (6), untrimmed. The runtime alias table `CHI_ALIASES` also maps unaccented `Ty` and `Tỵ.`; the adapter does not use that table. `Ty` can be read as Tý or Tỵ, so it is UNSUPPORTED `AMBIGUOUS_BRANCH_NAME`; `Tỵ.` and every other spelling are `UNKNOWN_BRANCH_NAME`.
 - **Target** must be present and a function palace id. The runtime defaults a missing target to `menh`; the adapter does not (`MISSING_TARGET`).
 - Extra keys (for example the runtime's scope keys `schoolId`, `profile`) give `UNEXPECTED_KEYS`; duplicates give `DUPLICATE_OPERAND`; counts outside the contract give `OPERAND_COUNT`; more than 8 levels or 64 nodes give `TREE_LIMIT`.
 - Every problem in the tree is collected. One problem anywhere makes the whole claim UNSUPPORTED; no partial tree is returned.
@@ -82,6 +82,7 @@ runShadowEvaluation(normalizedChart, { enabled: true, claims?, legacyEvaluate? }
 | `legacyReasons` | runtime reason codes (copy) |
 | `semanticStatus` | `MATCH` / `NO_MATCH` / `UNRESOLVED`; for FORMULA_BOUND the delegated gate; `null` when UNSUPPORTED |
 | `classification` | one of the five below |
+| `parityBasis` | for a PARITY record: `ADAPTED_PARITY` (semantic engine on an adapted tree, an independent comparison) or `FORMULA_DELEGATED` (FORMULA_BOUND: the delegated gate restates the runtime's own formula + year-stem check, eligibility.js lines 151-161, so it is not an independent comparison); `null` for every other classification |
 | `unresolvedConditions` | `[{ path, op, reason }]` from the semantic engine (no names, no values) |
 | `sourceProfile` | claim source profile or `null` |
 | `reasonCodes` | sorted: classification codes, semantic reasons, `ADAPTER_<code>` for UNSUPPORTED |
@@ -104,7 +105,7 @@ ADAPTED:
 | NO_MATCH | `unsatisfied` | PARITY | - |
 | MATCH | not eligible, `satisfied` (only non-condition reasons) | PARITY | `NON_CONDITION_GATE` |
 | NO_MATCH | not eligible, `satisfied` | IMPLEMENTATION_DEFECT | `CONDITION_DISAGREEMENT` (the runtime condition held; a gate only hid the disagreement) |
-| MATCH / NO_MATCH | `not_evaluated` plus a non-condition reason | PARITY | `NON_CONDITION_GATE`, `LEGACY_CONDITIONS_NOT_EVALUATED` (withheld either way, for example an unverified binding makes the runtime skip the tree) |
+| MATCH / NO_MATCH | `not_evaluated` plus a non-condition reason | EXPECTED_UNRESOLVED | `NOT_COMPARABLE`, `NON_CONDITION_GATE`, `LEGACY_CONDITIONS_NOT_EVALUATED`. The runtime never evaluated the condition (for example an unverified binding makes eligibility.js skip the tree, lines 143-147), so the condition layers were not compared. Never PARITY |
 | MATCH / NO_MATCH | `not_evaluated` alone | IMPLEMENTATION_DEFECT | `LEGACY_NOT_EVALUATED_SEMANTIC_RESOLVED` (data-integrity disagreement between the two fact paths) |
 | MATCH | `unsatisfied` | IMPLEMENTATION_DEFECT | `CONDITION_DISAGREEMENT` |
 | NO_MATCH | eligible | IMPLEMENTATION_DEFECT | `CONDITION_DISAGREEMENT` |
@@ -122,7 +123,7 @@ FORMULA_BOUND (every record carries `FORMULA_BOUND_DELEGATED`):
 
 UNSUPPORTED: always CONTRACT_GAP (`ADAPTER_UNSUPPORTED` plus `ADAPTER_<code>`), whatever the legacy says.
 
-The rules are strict on the condition layer: a NO_MATCH that disagrees with a runtime condition that held is a defect even when a non-condition gate withholds the claim anyway. Nothing is forced to PARITY.
+The rules are strict on the condition layer: PARITY needs the two condition layers to have actually been compared. A NO_MATCH that disagrees with a runtime condition that held is a defect even when a non-condition gate withholds the claim anyway, and a runtime that never evaluated the condition is NOT_COMPARABLE, not PARITY. Nothing is forced to PARITY.
 
 ## 4. Results on the 1152-chart cohort
 
@@ -130,9 +131,11 @@ The rules are strict on the condition layer: a NO_MATCH that disagrees with a ru
 
 | Adapter | Classification | Codes | Decisions |
 | --- | --- | --- | --- |
-| ADAPTED (13 claims) | PARITY | - | 14,976 |
-| FORMULA_BOUND (#1) | PARITY | `FORMULA_BOUND_DELEGATED` | 1,152 |
+| ADAPTED (13 claims) | PARITY, `parityBasis` **ADAPTED_PARITY** | - | 14,976 |
+| FORMULA_BOUND (#1) | PARITY, `parityBasis` **FORMULA_DELEGATED** | `FORMULA_BOUND_DELEGATED` | 1,152 |
 | | EXPECTED_UNRESOLVED, CONTRACT_GAP, IMPLEMENTATION_DEFECT, SOURCE_DECISION_REQUIRED | | 0 |
+
+Headline: **ADAPTED_PARITY 14,976** (an independent semantic comparison) and **FORMULA_DELEGATED 1,152** (#1: the delegated gate restates the runtime's own formula + year-stem check, so these decisions compare the runtime with itself). They are reported separately everywhere: the record field `parityBasis`, this table, and `parityBasis` in [shadow-parity-report.json](shadow-parity-report.json) (top level and per claim). No decision is `NOT_COMPARABLE` on the cohort.
 
 `semanticStatus === 'MATCH'` equals `legacyEligible` on every record; every non-eligible ADAPTED record has exactly `['conditions_not_met']`; no record has an unresolved condition. Runtime fires per claim equal the handoff (#1 2, #2 22, #7 18, #9 92, #12 88, #13 96, #14 114), every claim has both outcomes, and the cohort totals stay 647 charts and 770 claim hits. No finding: no expected value was changed to obtain this.
 
@@ -142,7 +145,7 @@ The other classes are exercised synthetically (injected legacy gates, a brightne
 
 `cd backend && node --test test/shadowEvaluation.test.mjs` (11 tests): adapter exact on the 14 real claims; adapter negatives (names, aliases, ops, keys, zones, counts, duplicates, limits, cycles, getters, claim shapes); cohort parity and counts; gate off with recording proxies; output privacy scan; determinism, deep-frozen output, deep-frozen chart / claims / injected legacy results; every classification rule; FORMULA_BOUND delegation (fire, stem-only miss, formula-only miss, each disagreement); default legacy evaluator (school mismatch, extra claim, ambiguous id); byte-identical `interpretChart` / `synthesize` / `publicAnalysis` output with the shadow running (144-chart sample in child processes, plus same process); no file under `backend/src` or `backend/scripts` outside the two modules refers to them.
 
-Not yet registered: `test/shadowEvaluation.test.mjs` needs its line in `backend/scripts/runTests.mjs` `unitTests` and in `docs/engineering/TEST_FIXTURES.md` (section "Synthetic test case", next to `semanticDiagnostics.test.mjs`); until then `fixtureClasses.test.mjs` reports it as unclassified.
+Registered in `backend/scripts/runTests.mjs` `unitTests` and `docs/engineering/TEST_FIXTURES.md`. The committed parity report is regenerated with `node backend/scripts/shadowParityReport.mjs --write` and checked with `--check`.
 
 ## 6. Limits
 

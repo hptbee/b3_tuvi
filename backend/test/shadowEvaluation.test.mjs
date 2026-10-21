@@ -16,7 +16,7 @@ import { synthesize } from '../src/interpretation/wholeChart.js';
 import { publicAnalysis } from '../src/interpretation/publicAnalysis.js';
 import { fixedCoverageInputs } from '../scripts/interpretationApplicability.mjs';
 import { CLAIM_CONDITION_ADAPTER_VERSION, adaptClaimCondition, adaptConditionTree } from '../src/knowledge/semantics/claimConditionAdapter.js';
-import { SHADOW_GATE, SHADOW_CLASSIFICATIONS, runShadowEvaluation } from '../src/knowledge/semantics/shadow.js';
+import { PARITY_BASES, SHADOW_GATE, SHADOW_CLASSIFICATIONS, runShadowEvaluation } from '../src/knowledge/semantics/shadow.js';
 
 const BACKEND = new URL('../', import.meta.url);
 const CLAIMS = claimsDoc.claims;
@@ -91,6 +91,10 @@ test('adapter: unknown names, ops and shapes are UNSUPPORTED, never guessed', ()
         [{ op: 'same_palace', target: 'tai_bach', stars: [] }, 'OPERAND_COUNT'],
         [{ op: 'flank_split', target: 'tai_bach', stars: ['Kình Dương', 'Đà La', 'Tử Vi'] }, 'OPERAND_COUNT'],
         [{ op: 'branch', target: 'quan_loc', branches: ['Dau'] }, 'UNKNOWN_BRANCH_NAME'],
+        [{ op: 'branch', target: 'quan_loc', branches: ['Ty'] }, 'AMBIGUOUS_BRANCH_NAME'],
+        [{ op: 'branch', target: 'quan_loc', branches: ['Dậu', 'Ty'] }, 'AMBIGUOUS_BRANCH_NAME'],
+        [{ op: 'branch', target: 'quan_loc', branches: ['Tỵ.'] }, 'UNKNOWN_BRANCH_NAME'],
+        [{ op: 'branch', target: 'quan_loc', branches: [' Dậu'] }, 'UNKNOWN_BRANCH_NAME'],
         [{ op: 'branch', target: 'quan_loc', branches: ['Tí', 'Tý'] }, 'DUPLICATE_OPERAND'],
         [{ op: 'and', items: [] }, 'MALFORMED_NODE'],
         [{ op: 'and', items: [t(), null] }, 'MALFORMED_NODE'],
@@ -155,7 +159,7 @@ test('adapter: unknown names, ops and shapes are UNSUPPORTED, never guessed', ()
 // ---------------------------------------------------------------- shadow on the cohort
 // Runtime fires per claim on the 1152 cohort (CODEX_HANDOFF.md section 3 and interpretationApplicability.mjs).
 const KNOWN_FIRES = { [ID[1]]: 2, [ID[2]]: 22, [ID[7]]: 18, [ID[9]]: 92, [ID[12]]: 88, [ID[13]]: 96, [ID[14]]: 114 };
-const RECORD_KEYS = ['adapterStatus', 'claimId', 'classification', 'legacyEligible', 'legacyReasons', 'reasonCodes', 'semanticStatus', 'sourceProfile', 'unresolvedConditions'];
+const RECORD_KEYS = ['adapterStatus', 'claimId', 'classification', 'legacyEligible', 'legacyReasons', 'parityBasis', 'reasonCodes', 'semanticStatus', 'sourceProfile', 'unresolvedConditions'];
 const OUT_KEYS = ['adapterVersion', 'conditionVersion', 'enabled', 'errors', 'gate', 'ok', 'records'];
 let cohortCharts = null;
 function cohort() {
@@ -168,6 +172,7 @@ test('cohort: 16,128 decisions, every one PARITY (#1 through formula delegation)
     assert.equal(charts.length, 1152);
     const classes = Object.fromEntries(SHADOW_CLASSIFICATIONS.map((c) => [c, 0]));
     const byReason = {};
+    const bases = {};
     const fires = Object.fromEntries(CLAIMS.map((c) => [c.claimId, 0]));
     const semanticMatch = Object.fromEntries(CLAIMS.map((c) => [c.claimId, 0]));
     let decisions = 0, chartsWithAny = 0, hits = 0;
@@ -185,6 +190,7 @@ test('cohort: 16,128 decisions, every one PARITY (#1 through formula delegation)
             assert.equal(typeof rec.legacyEligible, 'boolean');
             assert.deepEqual(rec.unresolvedConditions, []);
             classes[rec.classification]++;
+            bases[rec.parityBasis] = (bases[rec.parityBasis] || 0) + 1;
             const key = `${rec.adapterStatus}|${rec.classification}|${rec.reasonCodes.join(',')}`;
             byReason[key] = (byReason[key] || 0) + 1;
             assert.equal(rec.semanticStatus === 'MATCH', rec.legacyEligible, `${rec.claimId}: MATCH <=> eligible`);
@@ -199,6 +205,9 @@ test('cohort: 16,128 decisions, every one PARITY (#1 through formula delegation)
     assert.equal(decisions, 16128);
     assert.deepEqual(classes, { PARITY: 16128, EXPECTED_UNRESOLVED: 0, CONTRACT_GAP: 0, IMPLEMENTATION_DEFECT: 0, SOURCE_DECISION_REQUIRED: 0 });
     assert.deepEqual(byReason, { 'ADAPTED|PARITY|': 13 * 1152, 'FORMULA_BOUND|PARITY|FORMULA_BOUND_DELEGATED': 1152 });
+    // Headline split: only the adapted claims are an independent semantic comparison; #1 restates the runtime's own gate.
+    assert.deepEqual(bases, { ADAPTED_PARITY: 14976, FORMULA_DELEGATED: 1152 });
+    assert.deepEqual([...PARITY_BASES], ['ADAPTED_PARITY', 'FORMULA_DELEGATED']);
     assert.equal(chartsWithAny, 647);
     assert.equal(hits, 770);
     for (const [id, n] of Object.entries(KNOWN_FIRES)) assert.equal(fires[id], n, id);
@@ -329,7 +338,14 @@ test('classification rules: every class is reachable and fails closed', () => {
     expect(one(yes, [claim9], gate(true, [])), 'PARITY', []);
     expect(one(no, [claim9], gate(false, ['conditions_not_met'])), 'PARITY', []);
     expect(one(yes, [claim9], gate(false, ['school_mismatch'])), 'PARITY', ['NON_CONDITION_GATE']);
-    expect(one(yes, [claim9], gate(false, ['interpretation_binding_mismatch', 'conditions_not_evaluated'])), 'PARITY', ['NON_CONDITION_GATE', 'LEGACY_CONDITIONS_NOT_EVALUATED']);
+    assert.equal(one(yes, [claim9], gate(true, [])).parityBasis, 'ADAPTED_PARITY');
+    // Runtime skipped the tree (unverified binding): the condition layers were never compared, so never PARITY.
+    for (const chart of [yes, no]) {
+        const rec = one(chart, [claim9], gate(false, ['interpretation_binding_mismatch', 'conditions_not_evaluated']));
+        expect(rec, 'EXPECTED_UNRESOLVED', ['NOT_COMPARABLE', 'NON_CONDITION_GATE', 'LEGACY_CONDITIONS_NOT_EVALUATED']);
+        assert.equal(rec.parityBasis, null);
+    }
+    assert.equal(one(no, [claim9], gate(true, [])).parityBasis, null, 'no basis for a non-PARITY record');
     // IMPLEMENTATION_DEFECT
     expect(one(no, [claim9], gate(true, [])), 'IMPLEMENTATION_DEFECT', ['CONDITION_DISAGREEMENT']);
     expect(one(yes, [claim9], gate(false, ['conditions_not_met'])), 'IMPLEMENTATION_DEFECT', ['CONDITION_DISAGREEMENT']);
@@ -380,6 +396,8 @@ test('FORMULA_BOUND (#1): delegated to the formula runtime and year stem, compar
     const one = (chart, legacy) => runShadowEvaluation(chart, { enabled: true, claims: [claim1], legacyEvaluate: () => legacy }).records[0];
     assert.equal(one(fire, { eligible: true, reasons: [] }).classification, 'PARITY');
     assert.equal(one(fire, { eligible: true, reasons: [] }).semanticStatus, 'MATCH');
+    assert.equal(one(fire, { eligible: true, reasons: [] }).parityBasis, 'FORMULA_DELEGATED');
+    assert.equal(one(stemOnly, { eligible: true, reasons: [] }).parityBasis, null);
     assert.deepEqual(one(fire, { eligible: false, reasons: ['breaking_not_evaluated'] }).reasonCodes, ['FORMULA_BOUND_DELEGATED', 'NON_CONDITION_GATE']);
     assert.equal(one(stemOnly, { eligible: false, reasons: ['year_stem_not_met'] }).classification, 'PARITY');
     assert.equal(one(stemOnly, { eligible: false, reasons: ['year_stem_not_met'] }).semanticStatus, 'NO_MATCH');
@@ -414,8 +432,9 @@ test('default legacy evaluator: real non-condition gates, extra claims and ambig
     assert.equal(recExtra.semanticStatus, 'MATCH');
     assert.equal(recExtra.legacyEligible, false);
     assert.ok(recExtra.legacyReasons.includes('conditions_not_evaluated'));
-    assert.equal(recExtra.classification, 'PARITY');
-    assert.deepEqual(recExtra.reasonCodes, ['LEGACY_CONDITIONS_NOT_EVALUATED', 'NON_CONDITION_GATE']);
+    assert.equal(recExtra.classification, 'EXPECTED_UNRESOLVED');
+    assert.deepEqual(recExtra.reasonCodes, ['LEGACY_CONDITIONS_NOT_EVALUATED', 'NON_CONDITION_GATE', 'NOT_COMPARABLE']);
+    assert.equal(recExtra.parityBasis, null);
     // A catalog id with different content cannot be read from the pipeline unambiguously.
     const changed = { ...CLAIMS[8], conditionTree: { op: 'star_present', target: 'no_boc', star: 'Tử Vi' } };
     const recChanged = runShadowEvaluation(chart, { enabled: true, claims: [changed] }).records[0];

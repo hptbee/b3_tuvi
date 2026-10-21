@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 import claimsDoc from '../../docs/knowledge/interpretation-claims.json' with { type: 'json' };
 import { interpretChart } from '../src/interpretation/pipeline.js';
 import { adaptClaimCondition } from '../src/knowledge/semantics/claimConditionAdapter.js';
-import { SHADOW_CLASSIFICATIONS, SHADOW_GATE, runShadowEvaluation } from '../src/knowledge/semantics/shadow.js';
+import { PARITY_BASES, SHADOW_CLASSIFICATIONS, SHADOW_GATE, runShadowEvaluation } from '../src/knowledge/semantics/shadow.js';
 import { fixedCoverageInputs, interpretationApplicabilityReport } from './interpretationApplicability.mjs';
 import { castChart, tupleOf } from './semanticDiagnosticsReport.mjs';
 
@@ -93,11 +93,15 @@ export function computeShadowParity() {
     const per = CLAIMS.map((claim, i) => ({
         claimId: claim.claimId, n: i + 1, adapterStatus: adapted[i].status, sourceProfile: claim.sourceProfile ?? null,
         decisions: 0, legacyEligible: 0, legacyNotEligible: 0, semanticMatch: 0, semanticNoMatch: 0, semanticUnresolved: 0,
-        classifications: Object.fromEntries(SHADOW_CLASSIFICATIONS.map((c) => [c, 0])), reasonCodes: {}, legacyNotEligibleReasons: {}
+        classifications: Object.fromEntries(SHADOW_CLASSIFICATIONS.map((c) => [c, 0])), parityBasis: Object.fromEntries(PARITY_BASES.map((b) => [b, 0])),
+        reasonCodes: {}, legacyNotEligibleReasons: {}
     }));
     const witness = CLAIMS.map(() => ({ positive: [], negative: [], boundaryCandidates: [] }));
     const total = { decisions: 0, claimHits: 0, chartsWithAnyClaim: 0 };
     const classifications = Object.fromEntries(SHADOW_CLASSIFICATIONS.map((c) => [c, 0]));
+    // PARITY split by basis: ADAPTED_PARITY is an independent semantic comparison; FORMULA_DELEGATED (#1) restates the
+    // runtime's own formula + year-stem gate and is labelled separately everywhere.
+    const parityBasis = Object.fromEntries(PARITY_BASES.map((b) => [b, 0]));
 
     inputs.forEach((input, index) => {
         const chart = castChart(input);
@@ -112,6 +116,7 @@ export function computeShadowParity() {
             if (rec.claimId !== claim.claimId) throw new Error('record order changed');
             row.decisions++; total.decisions++;
             row.classifications[rec.classification]++; classifications[rec.classification]++;
+            if (rec.parityBasis) { row.parityBasis[rec.parityBasis]++; parityBasis[rec.parityBasis]++; }
             rec.reasonCodes.forEach((code) => tally(row.reasonCodes, code));
             if (rec.semanticStatus === 'MATCH') row.semanticMatch++;
             else if (rec.semanticStatus === 'NO_MATCH') row.semanticNoMatch++;
@@ -160,6 +165,7 @@ export function computeShadowParity() {
             applicabilityOutputSha256: sha256(`${JSON.stringify(applicability, null, 2)}\n`) },
         totals: { claims: CLAIMS.length, charts: inputs.length, chartsWithAnyClaim: total.chartsWithAnyClaim, claimHits: total.claimHits,
             decisions: total.decisions, classifications },
+        parityBasis,
         claims: per.map((row) => ({
             ...row,
             reasonCodes: sortedObject(row.reasonCodes),
@@ -191,6 +197,7 @@ function summary({ report, fixtures }) {
     const t = report.totals;
     lines.push(`claims ${t.claims}, charts ${t.charts} (with any claim ${t.chartsWithAnyClaim}), claim hits ${t.claimHits}, decisions ${t.decisions}`);
     lines.push(`classifications ${JSON.stringify(t.classifications)}`);
+    lines.push(`parity basis ${JSON.stringify(report.parityBasis)} (FORMULA_DELEGATED restates the runtime formula gate)`);
     lines.push(`cohort inputSha256 ${report.cohort.inputSha256}; applicability output sha256 ${report.cohort.applicabilityOutputSha256}`);
     return lines.join('\n');
 }
