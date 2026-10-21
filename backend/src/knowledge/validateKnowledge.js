@@ -324,8 +324,42 @@ export function validateKnowledgeBundle(bundle) {
         }
     }
 
+    if (bundle.interpretationClaims !== undefined) {
+        checkInterpretationClaimLinks(bundle.interpretationClaims, claimIds, errors);
+    }
+
     const gatesHold = provenanceGatesHold(claims, pilot, editionById, contract);
     return finish(errors, gaps, claims, bundle, gatesHold);
+}
+
+/**
+ * Opt-in link check for interpretation claims (docs/engineering/CLAIM_SEMANTICS_CONTRACT.md §9).
+ * They are not pilot claims, so the loop above never saw their `contradicts`/`supports`.
+ * Structure only: a link must name another known claim. It never declares or resolves a relation.
+ */
+function checkInterpretationClaimLinks(input, pilotClaimIds, errors) {
+    const list = Array.isArray(input) ? input : input?.claims;
+    if (!Array.isArray(list)) {
+        errors.push(issue('malformed_json', 'interpretation claims must be an array'));
+        return;
+    }
+    const records = list.filter((claim) => claim && typeof claim === 'object');
+    const known = new Set([...pilotClaimIds, ...records.map((claim) => claim.claimId)]);
+    for (const claim of records) {
+        for (const field of ['contradicts', 'supports']) {
+            if (!Object.hasOwn(claim, field)) continue;
+            const links = claim[field];
+            if (!Array.isArray(links) || blankStrings(links)) {
+                errors.push(issue('malformed_json', `${field} must be a list of claim ids`, claim.claimId || null));
+                continue;
+            }
+            for (const link of links) {
+                if (link === claim.claimId || !known.has(link)) {
+                    errors.push(issue('broken_reference', 'interpretation claim link target is missing', claim.claimId || null));
+                }
+            }
+        }
+    }
 }
 
 function provenanceGatesHold(claims, pilot, editionById, contract) {
