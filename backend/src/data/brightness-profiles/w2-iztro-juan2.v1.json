@@ -34,18 +34,27 @@
   "approval": {
     "status": "unapproved",
     "ref": null,
+    "decisionRef": null,
+    "reviewers": [],
+    "version": null,
+    "contentSha256": null,
     "covers": [],
     "note": "Preparation data only. No owner or qualified-reader approval of this table, its fold list or its use for any claim qualifier is recorded (Q-BR-04 is an open draft decision)."
   },
   "gradeVocabulary": [
     "不得地",
+    "入廟",
     "利",
     "利益",
+    "和平",
     "平和",
     "廟",
     "得地",
     "旺",
-    "陷"
+    "旺地",
+    "旺宮",
+    "陷",
+    "陷地"
   ],
   "normalisation": {
     "scriptFolds": {
@@ -68,7 +77,7 @@
     {
       "id": "INF-W2-FOLD-01",
       "kind": "GRADE_FOLD",
-      "statement": "Long printed labels are treated as the same grade as the short label (fold list in normalisation.gradeFolds). No witness glosses this; rawLabel keeps the printed label.",
+      "statement": "Long printed labels are treated as the same grade as the short label (fold list in normalisation.gradeFolds). No witness glosses this; A folded cell keeps its printed label as grade and rawLabel, and foldedGrade is served only when an approval covers this id.",
       "affectedCells": 111
     }
   ],
@@ -83,14 +92,22 @@
         ]
       },
       "2": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "3": {
-        "grade": "旺",
+        "grade": "旺地",
         "status": "DOCUMENTED",
-        "rawLabel": "旺地"
+        "rawLabel": "旺地",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "4": {
         "grade": null,
@@ -106,24 +123,40 @@
         ]
       },
       "6": {
-        "grade": "旺",
+        "grade": "旺地",
         "status": "DOCUMENTED",
-        "rawLabel": "旺地"
+        "rawLabel": "旺地",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "7": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "8": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "9": {
-        "grade": "旺",
+        "grade": "旺地",
         "status": "DOCUMENTED",
-        "rawLabel": "旺地"
+        "rawLabel": "旺地",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "10": {
         "grade": null,
@@ -136,9 +169,13 @@
         "rawLabel": "得地"
       },
       "12": {
-        "grade": "旺",
+        "grade": "旺地",
         "status": "DOCUMENTED",
         "rawLabel": "旺地",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ],
         "overlay": [
           "閑"
         ]
@@ -146,14 +183,22 @@
     },
     "thien_co": {
       "1": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "2": {
-        "grade": "陷",
+        "grade": "陷地",
         "status": "DOCUMENTED",
-        "rawLabel": "陷地"
+        "rawLabel": "陷地",
+        "foldedGrade": "陷",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "3": {
         "grade": "得地",
@@ -161,9 +206,13 @@
         "rawLabel": "得地"
       },
       "4": {
-        "grade": "旺",
+        "grade": "旺地",
         "status": "DOCUMENTED",
-        "rawLabel": "旺地"
+        "rawLabel": "旺地",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "5": {
         "grade": "利益",
@@ -171,22 +220,34 @@
         "rawLabel": "利益"
       },
       "6": {
-        "grade": "平和",
+        "grade": "和平",
         "status": "DOCUMENTED",
         "rawLabel": "和平",
+        "foldedGrade": "平和",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ],
         "overlay": [
           "閑"
         ]
       },
       "7": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "8": {
-        "grade": "陷",
+        "grade": "陷地",
         "status": "DOCUMENTED",
-        "rawLabel": "陷地"
+        "rawLabel": "陷地",
+        "foldedGrade": "陷",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "9": {
         "grade": "得地",
@@ -194,9 +255,13 @@
         "rawLabel": "得地"
       },
       "10": {
-        "grade": "旺",
+        "grade": "旺地",
         "status": "DOCUMENTED",
-        "rawLabel": "旺地"
+        "rawLabel": "旺地",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "11": {
         "grade": "利益",
@@ -204,9 +269,13 @@
         "rawLabel": "利益"
       },
       "12": {
-        "grade": "平和",
+        "grade": "和平",
         "status": "DOCUMENTED",
-        "rawLabel": "和平"
+        "rawLabel": "和平",
+        "foldedGrade": "平和",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       }
     },
     "thai_duong": {
@@ -256,9 +325,13 @@
         "rawLabel": "得地"
       },
       "10": {
-        "grade": "平和",
+        "grade": "和平",
         "status": "DOCUMENTED",
-        "rawLabel": "和平"
+        "rawLabel": "和平",
+        "foldedGrade": "平和",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "11": {
         "grade": "陷",
@@ -273,14 +346,22 @@
     },
     "vu_khuc": {
       "1": {
-        "grade": "旺",
+        "grade": "旺地",
         "status": "DOCUMENTED",
-        "rawLabel": "旺地"
+        "rawLabel": "旺地",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "2": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "3": {
         "grade": "得地",
@@ -293,24 +374,40 @@
         "rawLabel": "利益"
       },
       "5": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "6": {
-        "grade": "平和",
+        "grade": "和平",
         "status": "DOCUMENTED",
-        "rawLabel": "和平"
+        "rawLabel": "和平",
+        "foldedGrade": "平和",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "7": {
-        "grade": "旺",
+        "grade": "旺地",
         "status": "DOCUMENTED",
-        "rawLabel": "旺地"
+        "rawLabel": "旺地",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "8": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "9": {
         "grade": "得地",
@@ -326,21 +423,33 @@
         "rawLabel": "利益"
       },
       "11": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "12": {
-        "grade": "平和",
+        "grade": "和平",
         "status": "DOCUMENTED",
-        "rawLabel": "和平"
+        "rawLabel": "和平",
+        "foldedGrade": "平和",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       }
     },
     "thien_dong": {
       "1": {
-        "grade": "旺",
+        "grade": "旺地",
         "status": "DOCUMENTED",
-        "rawLabel": "旺地"
+        "rawLabel": "旺地",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "2": {
         "grade": "不得地",
@@ -353,19 +462,31 @@
         "rawLabel": "利"
       },
       "4": {
-        "grade": "平和",
+        "grade": "和平",
         "status": "DOCUMENTED",
-        "rawLabel": "和平"
+        "rawLabel": "和平",
+        "foldedGrade": "平和",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "5": {
-        "grade": "平和",
+        "grade": "和平",
         "status": "DOCUMENTED",
-        "rawLabel": "和平"
+        "rawLabel": "和平",
+        "foldedGrade": "平和",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "6": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "7": {
         "grade": "陷",
@@ -383,26 +504,42 @@
         "rawLabel": "旺"
       },
       "10": {
-        "grade": "平和",
+        "grade": "和平",
         "status": "DOCUMENTED",
-        "rawLabel": "和平"
+        "rawLabel": "和平",
+        "foldedGrade": "平和",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "11": {
-        "grade": "平和",
+        "grade": "和平",
         "status": "DOCUMENTED",
-        "rawLabel": "和平"
+        "rawLabel": "和平",
+        "foldedGrade": "平和",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "12": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       }
     },
     "liem_trinh": {
       "1": {
-        "grade": "平和",
+        "grade": "和平",
         "status": "DOCUMENTED",
-        "rawLabel": "和平"
+        "rawLabel": "和平",
+        "foldedGrade": "平和",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "2": {
         "grade": "利益",
@@ -410,14 +547,22 @@
         "rawLabel": "利益"
       },
       "3": {
-        "grade": "平和",
+        "grade": "和平",
         "status": "DOCUMENTED",
-        "rawLabel": "和平"
+        "rawLabel": "和平",
+        "foldedGrade": "平和",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "4": {
-        "grade": "平和",
+        "grade": "和平",
         "status": "DOCUMENTED",
-        "rawLabel": "和平"
+        "rawLabel": "和平",
+        "foldedGrade": "平和",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "5": {
         "grade": "利益",
@@ -425,14 +570,22 @@
         "rawLabel": "利益"
       },
       "6": {
-        "grade": "陷",
+        "grade": "陷地",
         "status": "DOCUMENTED",
-        "rawLabel": "陷地"
+        "rawLabel": "陷地",
+        "foldedGrade": "陷",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "7": {
-        "grade": "平和",
+        "grade": "和平",
         "status": "DOCUMENTED",
-        "rawLabel": "和平"
+        "rawLabel": "和平",
+        "foldedGrade": "平和",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "8": {
         "grade": "利益",
@@ -440,14 +593,22 @@
         "rawLabel": "利益"
       },
       "9": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "10": {
-        "grade": "平和",
+        "grade": "和平",
         "status": "DOCUMENTED",
-        "rawLabel": "和平"
+        "rawLabel": "和平",
+        "foldedGrade": "平和",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "11": {
         "grade": "利益",
@@ -455,9 +616,13 @@
         "rawLabel": "利益"
       },
       "12": {
-        "grade": "陷",
+        "grade": "陷地",
         "status": "DOCUMENTED",
-        "rawLabel": "陷地"
+        "rawLabel": "陷地",
+        "foldedGrade": "陷",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       }
     },
     "thien_phu": {
@@ -467,24 +632,40 @@
         "reason": "UNMARKED_IN_SOURCE"
       },
       "2": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "3": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "4": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "5": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "6": {
         "grade": "得地",
@@ -497,9 +678,13 @@
         "reason": "UNMARKED_IN_SOURCE"
       },
       "8": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "9": {
         "grade": "得地",
@@ -507,14 +692,22 @@
         "rawLabel": "得地"
       },
       "10": {
-        "grade": "旺",
+        "grade": "旺地",
         "status": "DOCUMENTED",
-        "rawLabel": "旺地"
+        "rawLabel": "旺地",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "11": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "12": {
         "grade": "得地",
@@ -524,34 +717,58 @@
     },
     "thai_am": {
       "1": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "2": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "3": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "4": {
-        "grade": "陷",
+        "grade": "陷地",
         "status": "DOCUMENTED",
-        "rawLabel": "陷地"
+        "rawLabel": "陷地",
+        "foldedGrade": "陷",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "5": {
-        "grade": "陷",
+        "grade": "陷地",
         "status": "DOCUMENTED",
-        "rawLabel": "陷地"
+        "rawLabel": "陷地",
+        "foldedGrade": "陷",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "6": {
-        "grade": "陷",
+        "grade": "陷地",
         "status": "DOCUMENTED",
-        "rawLabel": "陷地"
+        "rawLabel": "陷地",
+        "foldedGrade": "陷",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "7": {
         "grade": "陷",
@@ -569,36 +786,60 @@
         "rawLabel": "利益"
       },
       "10": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "11": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "12": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       }
     },
     "tham_lang": {
       "1": {
-        "grade": "旺",
+        "grade": "旺地",
         "status": "DOCUMENTED",
-        "rawLabel": "旺地"
+        "rawLabel": "旺地",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "2": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "3": {
-        "grade": "平和",
+        "grade": "和平",
         "status": "DOCUMENTED",
         "rawLabel": "和平",
+        "foldedGrade": "平和",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ],
         "overlay": [
           "閑"
         ]
@@ -609,32 +850,52 @@
         "rawLabel": "利益"
       },
       "5": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
         "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ],
         "overlay": [
           "閑"
         ]
       },
       "6": {
-        "grade": "陷",
+        "grade": "陷地",
         "status": "DOCUMENTED",
-        "rawLabel": "陷地"
+        "rawLabel": "陷地",
+        "foldedGrade": "陷",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "7": {
-        "grade": "旺",
+        "grade": "旺地",
         "status": "DOCUMENTED",
-        "rawLabel": "旺地"
+        "rawLabel": "旺地",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "8": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "9": {
-        "grade": "平和",
+        "grade": "和平",
         "status": "DOCUMENTED",
-        "rawLabel": "和平"
+        "rawLabel": "和平",
+        "foldedGrade": "平和",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "10": {
         "grade": "利益",
@@ -642,21 +903,33 @@
         "rawLabel": "利益"
       },
       "11": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "12": {
-        "grade": "陷",
+        "grade": "陷地",
         "status": "DOCUMENTED",
-        "rawLabel": "陷地"
+        "rawLabel": "陷地",
+        "foldedGrade": "陷",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       }
     },
     "cu_mon": {
       "1": {
-        "grade": "旺",
+        "grade": "旺地",
         "status": "DOCUMENTED",
-        "rawLabel": "旺地"
+        "rawLabel": "旺地",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "2": {
         "grade": "不得地",
@@ -664,29 +937,49 @@
         "rawLabel": "不得地"
       },
       "3": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "4": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "5": {
-        "grade": "平和",
+        "grade": "和平",
         "status": "DOCUMENTED",
-        "rawLabel": "和平"
+        "rawLabel": "和平",
+        "foldedGrade": "平和",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "6": {
-        "grade": "旺",
+        "grade": "旺宮",
         "status": "DOCUMENTED",
-        "rawLabel": "旺宮"
+        "rawLabel": "旺宮",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "7": {
-        "grade": "旺",
+        "grade": "旺地",
         "status": "DOCUMENTED",
-        "rawLabel": "旺地"
+        "rawLabel": "旺地",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "8": {
         "grade": "不得地",
@@ -694,46 +987,78 @@
         "rawLabel": "不得地"
       },
       "9": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "10": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "11": {
-        "grade": "平和",
+        "grade": "和平",
         "status": "DOCUMENTED",
-        "rawLabel": "和平"
+        "rawLabel": "和平",
+        "foldedGrade": "平和",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "12": {
-        "grade": "旺",
+        "grade": "旺宮",
         "status": "DOCUMENTED",
-        "rawLabel": "旺宮"
+        "rawLabel": "旺宮",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       }
     },
     "thien_tuong": {
       "1": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "2": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "3": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "4": {
-        "grade": "陷",
+        "grade": "陷地",
         "status": "DOCUMENTED",
-        "rawLabel": "陷地"
+        "rawLabel": "陷地",
+        "foldedGrade": "陷",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "5": {
         "grade": "得地",
@@ -749,9 +1074,13 @@
         "rawLabel": "得地"
       },
       "7": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "8": {
         "grade": "得地",
@@ -759,14 +1088,22 @@
         "rawLabel": "得地"
       },
       "9": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "10": {
-        "grade": "陷",
+        "grade": "陷地",
         "status": "DOCUMENTED",
-        "rawLabel": "陷地"
+        "rawLabel": "陷地",
+        "foldedGrade": "陷",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "11": {
         "grade": "得地",
@@ -784,29 +1121,49 @@
     },
     "thien_luong": {
       "1": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "2": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "3": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "4": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "5": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "6": {
         "grade": null,
@@ -817,19 +1174,31 @@
         ]
       },
       "7": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "8": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "9": {
-        "grade": "陷",
+        "grade": "陷地",
         "status": "DOCUMENTED",
-        "rawLabel": "陷地"
+        "rawLabel": "陷地",
+        "foldedGrade": "陷",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "10": {
         "grade": "得地",
@@ -840,9 +1209,13 @@
         ]
       },
       "11": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "12": {
         "grade": null,
@@ -852,67 +1225,115 @@
     },
     "that_sat": {
       "1": {
-        "grade": "旺",
+        "grade": "旺地",
         "status": "DOCUMENTED",
-        "rawLabel": "旺地"
+        "rawLabel": "旺地",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "2": {
-        "grade": "廟",
-        "status": "DOCUMENTED",
-        "rawLabel": "入廟"
-      },
-      "3": {
-        "grade": "廟",
-        "status": "DOCUMENTED",
-        "rawLabel": "入廟"
-      },
-      "4": {
-        "grade": "旺",
-        "status": "DOCUMENTED",
-        "rawLabel": "旺地"
-      },
-      "5": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
         "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
+      },
+      "3": {
+        "grade": "入廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
+      },
+      "4": {
+        "grade": "旺地",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺地",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
+      },
+      "5": {
+        "grade": "入廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ],
         "overlay": [
           "閑"
         ]
       },
       "6": {
-        "grade": "平和",
-        "status": "DOCUMENTED",
-        "rawLabel": "和平"
-      },
-      "7": {
-        "grade": "旺",
-        "status": "DOCUMENTED",
-        "rawLabel": "旺地"
-      },
-      "8": {
-        "grade": "廟",
-        "status": "DOCUMENTED",
-        "rawLabel": "入廟"
-      },
-      "9": {
-        "grade": "廟",
-        "status": "DOCUMENTED",
-        "rawLabel": "入廟"
-      },
-      "10": {
-        "grade": "旺",
-        "status": "DOCUMENTED",
-        "rawLabel": "旺地"
-      },
-      "11": {
-        "grade": "廟",
-        "status": "DOCUMENTED",
-        "rawLabel": "入廟"
-      },
-      "12": {
-        "grade": "平和",
+        "grade": "和平",
         "status": "DOCUMENTED",
         "rawLabel": "和平",
+        "foldedGrade": "平和",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
+      },
+      "7": {
+        "grade": "旺地",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺地",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
+      },
+      "8": {
+        "grade": "入廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
+      },
+      "9": {
+        "grade": "入廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
+      },
+      "10": {
+        "grade": "旺地",
+        "status": "DOCUMENTED",
+        "rawLabel": "旺地",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
+      },
+      "11": {
+        "grade": "入廟",
+        "status": "DOCUMENTED",
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
+      },
+      "12": {
+        "grade": "和平",
+        "status": "DOCUMENTED",
+        "rawLabel": "和平",
+        "foldedGrade": "平和",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ],
         "overlay": [
           "閑"
         ]
@@ -920,14 +1341,22 @@
     },
     "pha_quan": {
       "1": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "2": {
-        "grade": "旺",
+        "grade": "旺地",
         "status": "DOCUMENTED",
-        "rawLabel": "旺地"
+        "rawLabel": "旺地",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "3": {
         "grade": "得地",
@@ -935,14 +1364,22 @@
         "rawLabel": "得地"
       },
       "4": {
-        "grade": "陷",
+        "grade": "陷地",
         "status": "DOCUMENTED",
-        "rawLabel": "陷地"
+        "rawLabel": "陷地",
+        "foldedGrade": "陷",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "5": {
-        "grade": "旺",
+        "grade": "旺地",
         "status": "DOCUMENTED",
-        "rawLabel": "旺地"
+        "rawLabel": "旺地",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "6": {
         "grade": null,
@@ -953,14 +1390,22 @@
         ]
       },
       "7": {
-        "grade": "廟",
+        "grade": "入廟",
         "status": "DOCUMENTED",
-        "rawLabel": "入廟"
+        "rawLabel": "入廟",
+        "foldedGrade": "廟",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "8": {
-        "grade": "旺",
+        "grade": "旺地",
         "status": "DOCUMENTED",
-        "rawLabel": "旺地"
+        "rawLabel": "旺地",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "9": {
         "grade": "得地",
@@ -971,14 +1416,22 @@
         ]
       },
       "10": {
-        "grade": "陷",
+        "grade": "陷地",
         "status": "DOCUMENTED",
-        "rawLabel": "陷地"
+        "rawLabel": "陷地",
+        "foldedGrade": "陷",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "11": {
-        "grade": "旺",
+        "grade": "旺地",
         "status": "DOCUMENTED",
-        "rawLabel": "旺地"
+        "rawLabel": "旺地",
+        "foldedGrade": "旺",
+        "inferenceIds": [
+          "INF-W2-FOLD-01"
+        ]
       },
       "12": {
         "grade": null,
@@ -987,5 +1440,5 @@
       }
     }
   },
-  "contentSha256": "43ff635900165692b4ab512238b802dec1551d48e1f98fc1da308a05b42a3276"
+  "contentSha256": "f5bfb1c5202d5c0e2de2a4195cdb29b7aa799f3d2b51a3ca4aaab8fe45399555"
 }
