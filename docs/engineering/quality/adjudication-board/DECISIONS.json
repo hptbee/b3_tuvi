@@ -1,16 +1,18 @@
 {
   "version": "b3-adjudication-board/v1",
-  "date": "2026-10-22",
+  "date": "2026-10-21",
   "baseline": "main fc7278b",
   "board": {
     "A": "primary source analyst - claude-opus-5-5",
     "B": "edition critic - claude-opus-5-5",
     "C": "classical domain interpreter - claude-sonnet-5-5",
     "Lead": "synthesis - claude-opus-5-5",
-    "note": "All members are Claude models (Opus/Sonnet). Independence = separate contexts with no access to each other's round-1 files or the Lead's view; NOT independent model families."
+    "note": "All members are Claude models (Opus/Sonnet). Independence = separate contexts with no access to each other's round-1 files or the Lead's view; NOT independent model families.",
+    "F": "safety, ethics & copyright reviewer (round 2) - claude-opus-5-5",
+    "G": "adversarial domain reviewer (round 2) - claude-opus-5-5"
   },
   "rule": "PROVISIONAL requires at least 2 of 3 members choosing the same reading and no member rejecting it; 2 or more abstentions -> ABSTAIN. Round-2 safety (F) and adversarial (G) reviews may downgrade.",
-  "status": "DRAFT_PENDING_ROUND2",
+  "status": "FINAL_AI_BOARD_V1",
   "decisions": [
     {
       "decisionId": "B3-ADJ-v1-001",
@@ -28,7 +30,8 @@
       "reversalConditions": "A committed source witness assigning the term to Thiên Không, or a registered-edition variant",
       "dissent": "",
       "implementInProvisionalProfile": true,
-      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant",
+      "round2": "G: upheld at MEDIUM; now rests on B evidence (W1/WS2 hour-placement rule matches the engine Địa Không/Địa Kiếp, tuviRules.mjs:163-164; Thiên Không is year-placed, line 226); gain depends on -002. F: implement only with a wording/limitation update naming both stars"
     },
     {
       "decisionId": "B3-ADJ-v1-002",
@@ -90,7 +93,7 @@
       "claims": "#13",
       "verdict": "PROVISIONAL_B3_EDITORIAL",
       "reading": "13B-host: the six named sát in the host palace withhold the opening (exclusion; no note)",
-      "confidence": "LOW-MEDIUM",
+      "confidence": "LOW",
       "boardPositions": {
         "A": "PROVISIONAL host exclusion (LOW)",
         "B": "PROVISIONAL host exclusion (medium)",
@@ -100,7 +103,8 @@
       "reversalConditions": "Evidence the discord tail does not oppose the opening",
       "dissent": "A: the discord tail does not strictly contradict the spouse image (LOW)",
       "implementInProvisionalProfile": true,
-      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant",
+      "round2": "G: A and C each say their own test is not met; basis recorded as an editorial anti-selectivity rule (withhold favourable notes when a stated opposite-direction clause is met), not source-stated precedence; stands or falls with -007"
     },
     {
       "decisionId": "B3-ADJ-v1-006",
@@ -108,17 +112,18 @@
       "claims": "#14",
       "verdict": "PROVISIONAL_B3_EDITORIAL",
       "reading": "14B-host: the six named sát in the host palace withhold the opening",
-      "confidence": "MEDIUM",
+      "confidence": "LOW-MEDIUM",
       "boardPositions": {
         "A": "PROVISIONAL",
         "B": "PROVISIONAL",
         "C": "PROVISIONAL (0.55)"
       },
       "cohortImpact": "with B3-ADJ-v1-007: #14 fires 114 -> 56",
-      "reversalConditions": "As B3-ADJ-v1-004",
+      "reversalConditions": "Named reversal: the Liêm-only tail reading (unpunctuated W1 chains the tail to the Liêm clause, cf. 亦-chained tails at W2:577/582): 114 -> 111, or 83 with -007",
       "dissent": "",
       "implementInProvisionalProfile": true,
-      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant",
+      "round2": "G: only place among -003..-007 where the W2-punctuation finding matters"
     },
     {
       "decisionId": "B3-ADJ-v1-007",
@@ -136,7 +141,8 @@
       "reversalConditions": "A witness with an explicit same-palace marker reading otherwise",
       "dissent": "C abstains; B notes the missing same-palace marker",
       "implementInProvisionalProfile": true,
-      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant",
+      "round2": "G: most echo-like decision; new support: this volume drops the same-palace marker in co-host clauses elsewhere (W2:583, W2:609)"
     },
     {
       "decisionId": "B3-ADJ-v1-008",
@@ -160,8 +166,8 @@
       "decisionId": "B3-ADJ-v1-009",
       "question": "Q4 #7: adverse tail",
       "claims": "#7",
-      "verdict": "KEEP_CURRENT",
-      "reading": "tail chained to the trapped-position clause; Mão note unaffected (I7-A)",
+      "verdict": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+      "reading": "ABSTAIN; interim behaviour = current (I7-A, Mão note unaffected); fail-closed fallback recorded: I7-B6 (18 -> 14); keep the existing not-evaluated disclosure",
       "confidence": "LOW",
       "boardPositions": {
         "A": "ABSTAIN (lean I7-A)",
@@ -172,7 +178,8 @@
       "reversalConditions": "A ruling on the Ming/W2 split; if forced fail-closed, I7-B6 (18 -> 14)",
       "dissent": "",
       "implementInProvisionalProfile": false,
-      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant",
+      "round2": "F DOWNGRADE and G: A and B abstained, so the board rule gives ABSTAIN, not KEEP_CURRENT"
     },
     {
       "decisionId": "B3-ADJ-v1-010",
@@ -226,15 +233,16 @@
       "reversalConditions": "n/a",
       "dissent": "",
       "implementInProvisionalProfile": false,
-      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant",
+      "round2": "F: #1 wording is deterministic and near-verbatim T1; must not stay renderable; quarantine (see -020)"
     },
     {
       "decisionId": "B3-ADJ-v1-013",
       "question": "Q6 #13/#14: owner-sex gate",
       "claims": "#13,#14",
       "verdict": "REJECT_PROPOSAL",
-      "reading": "reject 13G-male / 14G-male / 14P-T+male (chart sex is not an operand, contract G-1/G-2)",
-      "confidence": "HIGH",
+      "reading": "not implemented: owner-reserved under contract G-3 (chart sex is not an operand); no merits ruling",
+      "confidence": "n/a (owner-reserved)",
       "boardPositions": {
         "A": "REJECT",
         "B": "REJECT",
@@ -244,14 +252,15 @@
       "reversalConditions": "An owner policy change to the contract's gender rules",
       "dissent": "",
       "implementInProvisionalProfile": false,
-      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant",
+      "round2": "G: relabel as owner-reserved, not a HIGH-confidence rejection"
     },
     {
       "decisionId": "B3-ADJ-v1-014",
       "question": "Q6 #13/#14: gendered historical wording",
       "claims": "#13,#14",
       "verdict": "PROVISIONAL_B3_EDITORIAL",
-      "reading": "keep the predicate for all charts; keep wording as attributed historical perspective with a perspective disclosure; no gender-neutral rewrite",
+      "reading": "RECOMMENDATION only (owner-reserved under G-3): keep the predicate for all charts; claim-specific perspective disclosure; no gender-neutral rewrite; see INTERNAL_WORDING_PROPOSALS.md",
       "confidence": "MEDIUM",
       "boardPositions": {
         "A": "KEEP current per G-3(A)",
@@ -262,7 +271,8 @@
       "reversalConditions": "n/a",
       "dissent": "",
       "implementInProvisionalProfile": false,
-      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant",
+      "round2": "G: owner-reserved; F: no address by sex, no prescriptive voice, hedge the meaning of 大 for #13; kin-marriage phrase for #14 should be omitted from served wording pending owner/legal review"
     },
     {
       "decisionId": "B3-ADJ-v1-015",
@@ -287,7 +297,7 @@
       "question": "Q2 R-ZONE: zone for bare 加 tails",
       "claims": "#12,#13,#14",
       "verdict": "PROVISIONAL_B3_EDITORIAL",
-      "reading": "host palace; reject tam phương and adding Thiên Không",
+      "reading": "host palace recorded as a SUFFICIENT gate for bare 加 tails (not an established zone); tam phương and Thiên Không rejected; host+opposite UNRESOLVED (W2:601 checks the opposite palace as a second step): #12 22, #13 34, #14 30 if adopted; the wider-zone not-evaluated disclosure stays",
       "confidence": "MEDIUM",
       "boardPositions": {
         "A": "PROVISIONAL host",
@@ -298,7 +308,8 @@
       "reversalConditions": "Text naming a wider zone for these tails",
       "dissent": "",
       "implementInProvisionalProfile": false,
-      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant",
+      "round2": "G: narrow the record"
     },
     {
       "decisionId": "B3-ADJ-v1-017",
@@ -316,7 +327,8 @@
       "reversalConditions": "n/a",
       "dissent": "",
       "implementInProvisionalProfile": false,
-      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant",
+      "round2": "G: every per-claim outcome matches the prior global R-CO recommendation; recorded for transparency"
     },
     {
       "decisionId": "B3-ADJ-v1-018",
@@ -353,6 +365,28 @@
       "dissent": "",
       "implementInProvisionalProfile": false,
       "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "decisionId": "B3-ADJ-v1-020",
+      "question": "F safety condition: #1 wording quarantine",
+      "claims": "#1",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "in the provisional profile, #1 renders nothing (provisionalEligible false, reason WORDING_QUARANTINED) until replacement wording is approved; default behaviour unchanged",
+      "confidence": "HIGH (safety)",
+      "boardPositions": {
+        "F": "AGREE-with-condition: quarantine #1",
+        "G": "n/a",
+        "Lead": "accept"
+      },
+      "cohortImpact": "provisional profile #1: 2 -> 0; default unchanged",
+      "reversalConditions": "Approved non-deterministic replacement wording",
+      "dissent": "",
+      "implementInProvisionalProfile": true,
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
     }
-  ]
+  ],
+  "round2": {
+    "F": "round2/F_SAFETY_REVIEW.md - 18 AGREE (conditions), 1 DOWNGRADE (-009), 0 BLOCK",
+    "G": "round2/G_ADVERSARIAL_REVIEW.md - all 11 PROVISIONAL upheld; confidence/record adjustments; cohort counts independently reproduced"
+  }
 }
