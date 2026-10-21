@@ -9,17 +9,25 @@
 // A pair's activeEffect is 'CONTRADICTION' only for an approved APPROVED_CONTRADICTION
 // declaration (owner decision, two reviewers, c9 tuple) on a same-palace co-fire whose two claims
 // both belong to the declaration's sourceProfile; every other combination is 'NONE'.
+// SOURCE_PROFILE_DISAGREEMENT (contract §4.1, framework MULTIPLE_TRADITIONS) is inactive-only:
+// it is resolved by profile selection and never yields 'CONTRADICTION', even when approved-shaped.
 
 export const RELATION_DECLARATION_VERSION = 'claim-relation/v1';
 export const PROPOSED_RELATIONS_VERSION = 'claim-relations-proposed/v1';
-export const RELATION_STATES = Object.freeze(['COMPLEMENTARY', 'DISTINCT_CONTEXT', 'UNRESOLVED', 'APPROVED_CONTRADICTION']);
+// SOURCE_PROFILE_DISAGREEMENT was added after the first four. The version stays claim-relation/v1:
+// every record that validated before validates identically, and a reader that predates the state
+// rejects it as bad_state (fail closed), so no stored meaning changes (C_CONTRADICTION.md §2.1).
+export const RELATION_STATES = Object.freeze(['COMPLEMENTARY', 'DISTINCT_CONTEXT', 'UNRESOLVED', 'SOURCE_PROFILE_DISAGREEMENT', 'APPROVED_CONTRADICTION']);
+// States that can never produce an active effect, whatever their activation.
+export const INACTIVE_ONLY_STATES = Object.freeze(['SOURCE_PROFILE_DISAGREEMENT']);
+const SPD = 'SOURCE_PROFILE_DISAGREEMENT';
 export const ACTIVATIONS = Object.freeze(['inactive', 'approved']);
 export const ACTIVE_EFFECTS = Object.freeze(['NONE', 'CONTRADICTION']);
 // Upper bound on firing entries per chart (pairs grow quadratically). The catalog has 14
 // interpretation claims, so 64 leaves headroom; more is a caller error and throws (fail closed).
 export const MAX_FIRINGS = 64;
 
-const DECLARATION_KEYS = new Set(['version', 'id', 'claims', 'state', 'sourceProfile', 'evidenceRefs', 'activation', 'approval', 'precedence']);
+const DECLARATION_KEYS = new Set(['version', 'id', 'claims', 'state', 'sourceProfile', 'evidenceRefs', 'activation', 'approval', 'precedence', 'claimProfiles']);
 const REQUIRED_KEYS = ['version', 'id', 'claims', 'state', 'sourceProfile', 'evidenceRefs', 'activation'];
 // Approval = an owner decision on a reviewed record, two independent reviewers and a c9 chart on
 // which both units hold (CLAIM_SEMANTICS_CONTRACT §4.2, §4.3 decisionRef/reviewers/evidenceTuple).
@@ -70,9 +78,21 @@ function checkApproval(a, fail) {
     return undefined;
 }
 
+function claimProfileMap(claims) {
+    const out = new Map();
+    if (claims === undefined || claims === null) return out;
+    if (!Array.isArray(claims)) throw new TypeError('claims must be an array');
+    for (const claim of claims) {
+        if (isObject(claim) && typeof claim.claimId === 'string' && isNonEmptyString(claim.sourceProfile)) out.set(claim.claimId, claim.sourceProfile);
+    }
+    return out;
+}
+
 /**
  * Validate one relation declaration. Returns { ok, errors: [{ code, path }] } in check order.
  * options.knownClaimIds (array or Set), when given, must contain both claims and the winner.
+ * options.claims (claim records with sourceProfile), when given, checks a SOURCE_PROFILE_DISAGREEMENT
+ * against the claims' real profiles.
  */
 export function validateRelationDeclaration(d, options = {}) {
     const errors = [];
@@ -102,6 +122,23 @@ export function validateRelationDeclaration(d, options = {}) {
     const stateOk = Object.hasOwn(d, 'state') && RELATION_STATES.includes(d.state);
     if (Object.hasOwn(d, 'state') && !stateOk) fail('bad_state', 'state');
     if (Object.hasOwn(d, 'sourceProfile') && !isNonEmptyString(d.sourceProfile)) fail('bad_source_profile', 'sourceProfile');
+    // A SOURCE_PROFILE_DISAGREEMENT spans two profiles, so it names both (aligned with `claims`);
+    // they must differ and the recording profile must be one of them. No other state carries them.
+    const isSpd = stateOk && d.state === SPD;
+    if (isSpd && !Object.hasOwn(d, 'claimProfiles')) fail('missing_field', 'claimProfiles');
+    if (Object.hasOwn(d, 'claimProfiles')) {
+        const cp = d.claimProfiles;
+        if (stateOk && !isSpd) fail('claim_profiles_only_for_source_profile_disagreement', 'claimProfiles');
+        else if (!Array.isArray(cp) || cp.length !== 2 || !cp.every(isNonEmptyString)) fail('bad_claim_profiles', 'claimProfiles');
+        else if (cp[0] === cp[1]) fail('source_profile_disagreement_needs_two_profiles', 'claimProfiles');
+        else {
+            if (isNonEmptyString(d.sourceProfile) && !cp.includes(d.sourceProfile)) fail('source_profile_not_in_claim_profiles', 'sourceProfile');
+            const actual = claimProfileMap(options.claims);
+            if (claimsOk) d.claims.forEach((id, i) => {
+                if (actual.has(id) && actual.get(id) !== cp[i]) fail('claim_profile_mismatch', `claimProfiles[${i}]`);
+            });
+        }
+    }
     if (Object.hasOwn(d, 'evidenceRefs')) {
         const refs = d.evidenceRefs;
         if (!Array.isArray(refs) || refs.length === 0 || !refs.every(isNonEmptyString) || new Set(refs).size !== refs.length) {
@@ -202,6 +239,9 @@ export function diagnoseCoFiring(firings, declarations, options = {}) {
     for (const claim of options.claims || []) {
         if (isObject(claim) && typeof claim.claimId === 'string') profileOf.set(claim.claimId, claim.sourceProfile);
     }
+    // options.knownProfiles (optional): only these source profiles count as known; any other is unverified.
+    const knownProfiles = asIdSet(options.knownProfiles);
+    if (knownProfiles) for (const [id, profile] of [...profileOf]) if (!knownProfiles.has(profile)) profileOf.delete(id);
     const byClaim = normalizeFirings(firings, known, options.claims);
     const byPair = indexDeclarations(declarations, known);
     const ids = [...byClaim.keys()].sort(compare);
@@ -228,7 +268,13 @@ export function diagnoseCoFiring(firings, declarations, options = {}) {
             else declaration = candidates[0];
 
             let activeEffect = 'NONE';
-            if (declaration) {
+            if (declaration && declaration.state === SPD) {
+                // Resolved by profile selection (contract §4.4), never by an edge: no effect, ever.
+                const profileMismatch = pair.some((id, i) => Boolean(profileOf.get(id)) && profileOf.get(id) !== declaration.claimProfiles[i]);
+                if (profileMismatch) reasons.push('PROFILE_MISMATCH');
+                if (declaration.activation !== 'approved') reasons.push('declaration_inactive_no_effect');
+                reasons.push('source_profile_disagreement_never_active');
+            } else if (declaration) {
                 // A relation is source-scoped (contract §0, §4.1): it binds only when both claims are
                 // known to belong to the declaration's profile. A cross-profile pair is a
                 // SOURCE_PROFILE_DISAGREEMENT, which never yields a contradiction.
@@ -245,8 +291,8 @@ export function diagnoseCoFiring(firings, declarations, options = {}) {
                     activeEffect = 'CONTRADICTION';
                     reasons.push('approved_contradiction_active');
                 }
-                if (declaration.precedence) reasons.push('precedence_recorded_no_runtime_effect');
             }
+            if (declaration && declaration.precedence) reasons.push('precedence_recorded_no_runtime_effect');
             records.push({
                 pair,
                 sharedPalaces,
@@ -335,6 +381,8 @@ export function validateProposedRelations(doc, options = {}) {
         for (const key of ['claimSourceProfile', 'formationSourceProfile']) if (!isNonEmptyString(c[key])) fail('bad_source_profile', `${path}.${key}`);
     });
     candidate('claimClauseCandidates', CLAUSE_KEYS, (c, path) => {
+        // A clause of the claim's own source entry shares its profile: no disagreement across profiles.
+        if (c.state === SPD) fail('clause_candidate_single_profile', `${path}.state`);
         if (!(typeof c.clause === 'string' && ID_PATTERN.test(c.clause))) fail('bad_clause', `${path}.clause`);
         if (!isNonEmptyString(c.sourceProfile)) fail('bad_source_profile', `${path}.sourceProfile`);
     });
