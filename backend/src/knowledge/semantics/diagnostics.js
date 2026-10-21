@@ -52,7 +52,7 @@ const sortedUnique = (items) => [...new Set(items)].sort();
 // ample headroom while keeping validator cost independent of caller input. The condition engine applies its own,
 // tighter, tree limits later (condition.js / conditional/contract.js LIMITS).
 export const SCENARIO_LIMITS = Object.freeze({ nodes: 65536, depth: 48, keys: 8192, string: 1 << 16 });
-export const INVALID_SCENARIO_DATA = 'scenario must be bounded plain data (no accessors, Proxies, holes, symbols, cycles or over-limit size)';
+export const INVALID_SCENARIO_DATA = 'scenario must be acyclic bounded data: plain data with no accessors, Proxies, holes, symbols, cycles or over-limit size';
 
 // Operator discovery over an already-snapshotted (bounded, acyclic, accessor-free) tree: iterative, no recursion.
 function treeOps(root) {

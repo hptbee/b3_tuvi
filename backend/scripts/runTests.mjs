@@ -65,6 +65,8 @@ export const unitTests = [
     'test/semanticContradiction.test.mjs',
     'test/semanticDiagnostics.test.mjs',
     'test/semanticHardening.test.mjs',
+    'test/semanticHardeningV2.test.mjs',
+    'test/provisionalProfile.test.mjs',
     'test/shadowEvaluation.test.mjs',
     'test/shadowRelations.test.mjs',
     'test/shadowDifferential.test.mjs',
