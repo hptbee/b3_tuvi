@@ -1,0 +1,5698 @@
+{
+  "schemaVersion": 1,
+  "status": "AI adjudication preparation; not an owner decision, not Source Review scoring, not a panel decision, not c9 cases, not expert verification, not a rights conclusion, not a release. Claims stay withheld; no runtime/claim/wording change.",
+  "base": "main 1e82fb9",
+  "branch": "claude/adjudication-01-02-07",
+  "model": "claude-opus-5-5",
+  "date": "2026-10-21",
+  "cohort": {
+    "id": "solar-1984-1995-monthly15-hours0-6-12-18-sex-v1",
+    "charts": 1152,
+    "inputTuple": "{year, month, day:15, hour, gender} cast by backend/scripts/interpretationApplicability.mjs:32-38"
+  },
+  "reproducer": "docs/engineering/quality/adjudication/repro_01_02_07.mjs (flag --cases)",
+  "method": {
+    "before": "interpretChart -> claimEligibility (runtime gate)",
+    "after": "non-condition gates of the runtime gate AND hypothetical predicate evaluated by backend/src/engine/conditionEval.js evaluateCondition",
+    "selfChecks": [
+      "registered tree reproduces runtime gate on all 1152 charts (#2, #7)",
+      "baseline interpretation equals runtime",
+      "no fire outside structural pool"
+    ],
+    "outsideCohortScan": "OUTSIDE COHORT: solar 1984-01-01..1985-02-28 and 1994-01-01..1995-02-28, every day, hours 0..22 step 2, gender 1, lunar year stem Giáp, Tử Vi+Thiên Phủ in Mệnh — counts and examples only, never confirmation"
+  },
+  "sixAdverse": [
+    "kinh_duong",
+    "da_la",
+    "hoa_tinh",
+    "linh_tinh",
+    "dia_khong",
+    "dia_kiep"
+  ],
+  "claims": [
+    {
+      "n": 1,
+      "claimId": "interp-tu-phu-dong-cung-giap-menh",
+      "palace": "menh",
+      "claimRecord": "docs/knowledge/interpretation-claims.json:5-32",
+      "source": {
+        "sourceId": "thai-thu-lang-tan-bien",
+        "editionId": "tan-bien-retypeset-277-cover-1956",
+        "locator": "phu-giai/57",
+        "formulaDecisionSourceDigest": "f58dc4692312e3b8e17dedf7ce2bc33b540716fdc4c72959d47be3572e80f384 (span without final LF; docs/knowledge/decisions/tu-phu-dong-cung.json:13)",
+        "lineRoles": {
+          "span:1": "verse; carries the no-Sat condition",
+          "span:2": "modern commentary; source of the approved sentence; omits no-Sat"
+        },
+        "decision": "docs/knowledge/interpretation-decisions/tu-phu-dong-cung.json:27 (disagreement field); no sourceDigest/contextFile/wordingDigest"
+      },
+      "runtimeContract": {
+        "conditionTree": null,
+        "formula": "tu_phu_dong_cung (backend/src/data/formulaV1.mjs:94-99): menh, branch Dan|Than, same palace Tu Vi + Thien Phu, profile tan-bien",
+        "gates": [
+          "eligibility.js:148 formulaIsCondition",
+          "eligibility.js:151-154 yearStem Giap",
+          "eligibility.js:155-161 bound formula hit same palace/profile"
+        ],
+        "wordingScope": "commentary Giap sentence (certainty, lifelong, wealth and rank) plus attribution disclaimer; near-verbatim T1, not reproduced"
+      },
+      "disputed": [
+        "authority: does the verse no-Sat govern the commentary sentence",
+        "membership of Sat: four / six / (That Sat, structural check only)",
+        "zone: host / tam phuong tu chinh / plus flanks",
+        "structural: Giap => Loc Ton at Dan => Kinh at Mao, Da at Suu flank every Menh at Dan (72/72 outside scan); co-fires kinh_da_giap_menh",
+        "structural: at Than, Kinh/Da never in host, tam phuong or flanks for Giap (0/48); That Sat always opposite Tu-Phu (120/120)"
+      ],
+      "wordingImpact": {
+        "I1-A": "certainty wording keeps showing with adverse stars in host (outside scan 35/120)",
+        "I1-B/C": "wording would need to disclose the verse condition it now depends on",
+        "I1-D": "claim becomes Than-only for Giap; wording states no branch"
+      },
+      "notes": {
+        "provenance": "T1 retypeset; originalEditionAuthenticated false; rights holder UNKNOWN; display BLOCKED pending R-B2",
+        "safety": "High wording severity (certainty, lifelong, wealth)",
+        "sourceConfidence": "low-medium: single digital witness; AI reviews diverge on this point",
+        "implementation": "no conditionTree exists; any narrowing needs a new reviewed claim version and binding update (not done)"
+      },
+      "aiRecommendation": {
+        "label": "AI recommendation — not an owner decision",
+        "choice": "I1-C6",
+        "alternative": "I1-D6 if the owner counts flanking Kinh/Da as Sat",
+        "rationale": [
+          "commentary glosses the verse directly above it; reading \"this configuration\" as the full verse configuration is the conservative reading",
+          "six: Vietnamese sat-tinh group commonly six (domain reading; span does not list the stars)",
+          "tam phuong tu chinh: conventional zone for vo Sat of a named cach (domain reading)",
+          "flanks excluded by default: flanking Kinh/Da is a separately named formation, structurally always present at Dan for Giap; decide that relation explicitly",
+          "certainty wording should go back to owner review before any release"
+        ],
+        "cohortEffect": "2 -> 2 (outside scan 120 -> 35)"
+      },
+      "provenanceDigests": {
+        "span": {
+          "file": "docs/knowledge/passages/tu-phu-dong-cung/span.txt",
+          "sha256": "107476e3995c1079965e52f718cd90696e226a9dcab0ca27b43d1c0f4b6b559b",
+          "chars": 293,
+          "bytesLf": 394
+        },
+        "lines": [
+          {
+            "locator": "docs/knowledge/passages/tu-phu-dong-cung/span.txt:1",
+            "sha256": "62999b1b889612f8754e805a43707859911f17727767f41537a13932236ea110",
+            "chars": 57,
+            "bytes": 73
+          },
+          {
+            "locator": "docs/knowledge/passages/tu-phu-dong-cung/span.txt:2",
+            "sha256": "f9984f6c7f8bd2a36497587658db0b3f6a85bf1a2d202ba780e56e683ad1e2f1",
+            "chars": 234,
+            "bytes": 319
+          }
+        ],
+        "wordingSha256": "59501bc9c1bbffbc59ffdaa0c2658d9ceb96d71dde9262f4d63c7ad2734f034b",
+        "wordingChars": 172
+      },
+      "pool": {
+        "definition": "Tử Vi + Thiên Phủ in Mệnh (any stem)",
+        "pool": 14,
+        "byBranch": {
+          "Thân": 4,
+          "Dần": 10
+        },
+        "byHostMajors": {
+          "tu_vi+thien_phu": 14
+        }
+      },
+      "interpretations": [
+        {
+          "id": "I1-A",
+          "reading": "commentary sentence stands alone; verse no-Sat does not govern (current runtime)",
+          "predicate": {
+            "runtimeGate": "unchanged"
+          },
+          "positives": [
+            {
+              "tuple": "1994-02-15 h0 g-1",
+              "yearStem": "Giáp",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "da_la@Sửu",
+                "hoa_tinh@Sửu",
+                "kinh_duong@Mão",
+                "linh_tinh@Mão"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1994-02-15 h0 g1",
+              "yearStem": "Giáp",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "da_la@Sửu",
+                "hoa_tinh@Sửu",
+                "kinh_duong@Mão",
+                "linh_tinh@Mão"
+              ],
+              "locTonBranch": "Dần"
+            }
+          ],
+          "negatives": [
+            {
+              "tuple": "1986-11-15 h6 g-1",
+              "yearStem": "Bính",
+              "branch": "Thân",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_khong"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_kiep"
+              ],
+              "sixInTamHop": [
+                "da_la"
+              ],
+              "sixInFlanks": [],
+              "locTonBranch": "Tị"
+            },
+            {
+              "tuple": "1989-05-15 h6 g-1",
+              "yearStem": "Kỷ",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_kiep"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_khong"
+              ],
+              "sixInTamHop": [
+                "hoa_tinh"
+              ],
+              "sixInFlanks": [],
+              "locTonBranch": "Ngọ"
+            },
+            {
+              "tuple": "1989-11-15 h6 g-1",
+              "yearStem": "Kỷ",
+              "branch": "Thân",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_khong"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_kiep"
+              ],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "kinh_duong@Mùi",
+                "linh_tinh@Mùi"
+              ],
+              "locTonBranch": "Ngọ"
+            }
+          ],
+          "cohort": {
+            "firesBefore": 2,
+            "firesAfter": 2,
+            "gained": [],
+            "lost": []
+          }
+        },
+        {
+          "id": "I1-B4",
+          "reading": "no-Sat governs; Sat = Kinh/Da/Hoa/Linh; host palace only",
+          "predicate": {
+            "runtimeGate": "unchanged",
+            "extraConjunct": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "star_absent",
+                  "target": "menh",
+                  "star": "Kình Dương",
+                  "zone": "target"
+                },
+                {
+                  "op": "star_absent",
+                  "target": "menh",
+                  "star": "Đà La",
+                  "zone": "target"
+                },
+                {
+                  "op": "star_absent",
+                  "target": "menh",
+                  "star": "Hỏa Tinh",
+                  "zone": "target"
+                },
+                {
+                  "op": "star_absent",
+                  "target": "menh",
+                  "star": "Linh Tinh",
+                  "zone": "target"
+                }
+              ]
+            }
+          },
+          "positives": [
+            {
+              "tuple": "1994-02-15 h0 g-1",
+              "yearStem": "Giáp",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "da_la@Sửu",
+                "hoa_tinh@Sửu",
+                "kinh_duong@Mão",
+                "linh_tinh@Mão"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1994-02-15 h0 g1",
+              "yearStem": "Giáp",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "da_la@Sửu",
+                "hoa_tinh@Sửu",
+                "kinh_duong@Mão",
+                "linh_tinh@Mão"
+              ],
+              "locTonBranch": "Dần"
+            }
+          ],
+          "negatives": [
+            {
+              "tuple": "1986-11-15 h6 g-1",
+              "yearStem": "Bính",
+              "branch": "Thân",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_khong"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_kiep"
+              ],
+              "sixInTamHop": [
+                "da_la"
+              ],
+              "sixInFlanks": [],
+              "locTonBranch": "Tị"
+            },
+            {
+              "tuple": "1989-05-15 h6 g-1",
+              "yearStem": "Kỷ",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_kiep"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_khong"
+              ],
+              "sixInTamHop": [
+                "hoa_tinh"
+              ],
+              "sixInFlanks": [],
+              "locTonBranch": "Ngọ"
+            },
+            {
+              "tuple": "1989-11-15 h6 g-1",
+              "yearStem": "Kỷ",
+              "branch": "Thân",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_khong"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_kiep"
+              ],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "kinh_duong@Mùi",
+                "linh_tinh@Mùi"
+              ],
+              "locTonBranch": "Ngọ"
+            }
+          ],
+          "cohort": {
+            "firesBefore": 2,
+            "firesAfter": 2,
+            "gained": [],
+            "lost": []
+          }
+        },
+        {
+          "id": "I1-B6",
+          "reading": "no-Sat governs; Sat = six (adds Dia Khong/Dia Kiep); host palace only",
+          "predicate": {
+            "runtimeGate": "unchanged",
+            "extraConjunct": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "star_absent",
+                  "target": "menh",
+                  "star": "Kình Dương",
+                  "zone": "target"
+                },
+                {
+                  "op": "star_absent",
+                  "target": "menh",
+                  "star": "Đà La",
+                  "zone": "target"
+                },
+                {
+                  "op": "star_absent",
+                  "target": "menh",
+                  "star": "Hỏa Tinh",
+                  "zone": "target"
+                },
+                {
+                  "op": "star_absent",
+                  "target": "menh",
+                  "star": "Linh Tinh",
+                  "zone": "target"
+                },
+                {
+                  "op": "star_absent",
+                  "target": "menh",
+                  "star": "Địa Không",
+                  "zone": "target"
+                },
+                {
+                  "op": "star_absent",
+                  "target": "menh",
+                  "star": "Địa Kiếp",
+                  "zone": "target"
+                }
+              ]
+            }
+          },
+          "positives": [
+            {
+              "tuple": "1994-02-15 h0 g-1",
+              "yearStem": "Giáp",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "da_la@Sửu",
+                "hoa_tinh@Sửu",
+                "kinh_duong@Mão",
+                "linh_tinh@Mão"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1994-02-15 h0 g1",
+              "yearStem": "Giáp",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "da_la@Sửu",
+                "hoa_tinh@Sửu",
+                "kinh_duong@Mão",
+                "linh_tinh@Mão"
+              ],
+              "locTonBranch": "Dần"
+            }
+          ],
+          "negatives": [
+            {
+              "tuple": "1986-11-15 h6 g-1",
+              "yearStem": "Bính",
+              "branch": "Thân",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_khong"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_kiep"
+              ],
+              "sixInTamHop": [
+                "da_la"
+              ],
+              "sixInFlanks": [],
+              "locTonBranch": "Tị"
+            },
+            {
+              "tuple": "1989-05-15 h6 g-1",
+              "yearStem": "Kỷ",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_kiep"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_khong"
+              ],
+              "sixInTamHop": [
+                "hoa_tinh"
+              ],
+              "sixInFlanks": [],
+              "locTonBranch": "Ngọ"
+            },
+            {
+              "tuple": "1989-11-15 h6 g-1",
+              "yearStem": "Kỷ",
+              "branch": "Thân",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_khong"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_kiep"
+              ],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "kinh_duong@Mùi",
+                "linh_tinh@Mùi"
+              ],
+              "locTonBranch": "Ngọ"
+            }
+          ],
+          "cohort": {
+            "firesBefore": 2,
+            "firesAfter": 2,
+            "gained": [],
+            "lost": []
+          }
+        },
+        {
+          "id": "I1-C4",
+          "reading": "no-Sat governs; four; tam phuong tu chinh (host+opposite+tam hop)",
+          "predicate": {
+            "runtimeGate": "unchanged",
+            "extraConjunct": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "star_absent",
+                  "target": "menh",
+                  "star": "Kình Dương",
+                  "zone": "tam_phuong_tu_chinh"
+                },
+                {
+                  "op": "star_absent",
+                  "target": "menh",
+                  "star": "Đà La",
+                  "zone": "tam_phuong_tu_chinh"
+                },
+                {
+                  "op": "star_absent",
+                  "target": "menh",
+                  "star": "Hỏa Tinh",
+                  "zone": "tam_phuong_tu_chinh"
+                },
+                {
+                  "op": "star_absent",
+                  "target": "menh",
+                  "star": "Linh Tinh",
+                  "zone": "tam_phuong_tu_chinh"
+                }
+              ]
+            }
+          },
+          "positives": [
+            {
+              "tuple": "1994-02-15 h0 g-1",
+              "yearStem": "Giáp",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "da_la@Sửu",
+                "hoa_tinh@Sửu",
+                "kinh_duong@Mão",
+                "linh_tinh@Mão"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1994-02-15 h0 g1",
+              "yearStem": "Giáp",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "da_la@Sửu",
+                "hoa_tinh@Sửu",
+                "kinh_duong@Mão",
+                "linh_tinh@Mão"
+              ],
+              "locTonBranch": "Dần"
+            }
+          ],
+          "negatives": [
+            {
+              "tuple": "1986-11-15 h6 g-1",
+              "yearStem": "Bính",
+              "branch": "Thân",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_khong"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_kiep"
+              ],
+              "sixInTamHop": [
+                "da_la"
+              ],
+              "sixInFlanks": [],
+              "locTonBranch": "Tị"
+            },
+            {
+              "tuple": "1989-05-15 h6 g-1",
+              "yearStem": "Kỷ",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_kiep"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_khong"
+              ],
+              "sixInTamHop": [
+                "hoa_tinh"
+              ],
+              "sixInFlanks": [],
+              "locTonBranch": "Ngọ"
+            },
+            {
+              "tuple": "1989-11-15 h6 g-1",
+              "yearStem": "Kỷ",
+              "branch": "Thân",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_khong"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_kiep"
+              ],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "kinh_duong@Mùi",
+                "linh_tinh@Mùi"
+              ],
+              "locTonBranch": "Ngọ"
+            }
+          ],
+          "cohort": {
+            "firesBefore": 2,
+            "firesAfter": 2,
+            "gained": [],
+            "lost": []
+          }
+        },
+        {
+          "id": "I1-C6",
+          "reading": "no-Sat governs; six; tam phuong tu chinh",
+          "predicate": {
+            "runtimeGate": "unchanged",
+            "extraConjunct": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "star_absent",
+                  "target": "menh",
+                  "star": "Kình Dương",
+                  "zone": "tam_phuong_tu_chinh"
+                },
+                {
+                  "op": "star_absent",
+                  "target": "menh",
+                  "star": "Đà La",
+                  "zone": "tam_phuong_tu_chinh"
+                },
+                {
+                  "op": "star_absent",
+                  "target": "menh",
+                  "star": "Hỏa Tinh",
+                  "zone": "tam_phuong_tu_chinh"
+                },
+                {
+                  "op": "star_absent",
+                  "target": "menh",
+                  "star": "Linh Tinh",
+                  "zone": "tam_phuong_tu_chinh"
+                },
+                {
+                  "op": "star_absent",
+                  "target": "menh",
+                  "star": "Địa Không",
+                  "zone": "tam_phuong_tu_chinh"
+                },
+                {
+                  "op": "star_absent",
+                  "target": "menh",
+                  "star": "Địa Kiếp",
+                  "zone": "tam_phuong_tu_chinh"
+                }
+              ]
+            }
+          },
+          "positives": [
+            {
+              "tuple": "1994-02-15 h0 g-1",
+              "yearStem": "Giáp",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "da_la@Sửu",
+                "hoa_tinh@Sửu",
+                "kinh_duong@Mão",
+                "linh_tinh@Mão"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1994-02-15 h0 g1",
+              "yearStem": "Giáp",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "da_la@Sửu",
+                "hoa_tinh@Sửu",
+                "kinh_duong@Mão",
+                "linh_tinh@Mão"
+              ],
+              "locTonBranch": "Dần"
+            }
+          ],
+          "negatives": [
+            {
+              "tuple": "1986-11-15 h6 g-1",
+              "yearStem": "Bính",
+              "branch": "Thân",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_khong"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_kiep"
+              ],
+              "sixInTamHop": [
+                "da_la"
+              ],
+              "sixInFlanks": [],
+              "locTonBranch": "Tị"
+            },
+            {
+              "tuple": "1989-05-15 h6 g-1",
+              "yearStem": "Kỷ",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_kiep"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_khong"
+              ],
+              "sixInTamHop": [
+                "hoa_tinh"
+              ],
+              "sixInFlanks": [],
+              "locTonBranch": "Ngọ"
+            },
+            {
+              "tuple": "1989-11-15 h6 g-1",
+              "yearStem": "Kỷ",
+              "branch": "Thân",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_khong"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_kiep"
+              ],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "kinh_duong@Mùi",
+                "linh_tinh@Mùi"
+              ],
+              "locTonBranch": "Ngọ"
+            }
+          ],
+          "cohort": {
+            "firesBefore": 2,
+            "firesAfter": 2,
+            "gained": [],
+            "lost": []
+          }
+        },
+        {
+          "id": "I1-D4",
+          "reading": "no-Sat governs; four; tam phuong tu chinh plus both flanking palaces",
+          "predicate": {
+            "runtimeGate": "unchanged",
+            "extraConjunct": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "star_absent",
+                      "target": "menh",
+                      "star": "Kình Dương",
+                      "zone": "tam_phuong_tu_chinh"
+                    },
+                    {
+                      "op": "star_absent",
+                      "target": "menh",
+                      "star": "Đà La",
+                      "zone": "tam_phuong_tu_chinh"
+                    },
+                    {
+                      "op": "star_absent",
+                      "target": "menh",
+                      "star": "Hỏa Tinh",
+                      "zone": "tam_phuong_tu_chinh"
+                    },
+                    {
+                      "op": "star_absent",
+                      "target": "menh",
+                      "star": "Linh Tinh",
+                      "zone": "tam_phuong_tu_chinh"
+                    }
+                  ]
+                },
+                {
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "star_absent",
+                      "target": "menh",
+                      "star": "Kình Dương",
+                      "zone": "flanks"
+                    },
+                    {
+                      "op": "star_absent",
+                      "target": "menh",
+                      "star": "Đà La",
+                      "zone": "flanks"
+                    },
+                    {
+                      "op": "star_absent",
+                      "target": "menh",
+                      "star": "Hỏa Tinh",
+                      "zone": "flanks"
+                    },
+                    {
+                      "op": "star_absent",
+                      "target": "menh",
+                      "star": "Linh Tinh",
+                      "zone": "flanks"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "positives": [],
+          "negatives": [
+            {
+              "tuple": "1994-02-15 h0 g-1",
+              "yearStem": "Giáp",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "da_la@Sửu",
+                "hoa_tinh@Sửu",
+                "kinh_duong@Mão",
+                "linh_tinh@Mão"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1986-11-15 h6 g-1",
+              "yearStem": "Bính",
+              "branch": "Thân",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_khong"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_kiep"
+              ],
+              "sixInTamHop": [
+                "da_la"
+              ],
+              "sixInFlanks": [],
+              "locTonBranch": "Tị"
+            },
+            {
+              "tuple": "1989-05-15 h6 g-1",
+              "yearStem": "Kỷ",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_kiep"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_khong"
+              ],
+              "sixInTamHop": [
+                "hoa_tinh"
+              ],
+              "sixInFlanks": [],
+              "locTonBranch": "Ngọ"
+            }
+          ],
+          "cohort": {
+            "firesBefore": 2,
+            "firesAfter": 0,
+            "gained": [],
+            "lost": [
+              "1994-02-15 h0 g-1",
+              "1994-02-15 h0 g1"
+            ]
+          }
+        },
+        {
+          "id": "I1-D6",
+          "reading": "no-Sat governs; six; tam phuong tu chinh plus both flanking palaces",
+          "predicate": {
+            "runtimeGate": "unchanged",
+            "extraConjunct": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "star_absent",
+                      "target": "menh",
+                      "star": "Kình Dương",
+                      "zone": "tam_phuong_tu_chinh"
+                    },
+                    {
+                      "op": "star_absent",
+                      "target": "menh",
+                      "star": "Đà La",
+                      "zone": "tam_phuong_tu_chinh"
+                    },
+                    {
+                      "op": "star_absent",
+                      "target": "menh",
+                      "star": "Hỏa Tinh",
+                      "zone": "tam_phuong_tu_chinh"
+                    },
+                    {
+                      "op": "star_absent",
+                      "target": "menh",
+                      "star": "Linh Tinh",
+                      "zone": "tam_phuong_tu_chinh"
+                    },
+                    {
+                      "op": "star_absent",
+                      "target": "menh",
+                      "star": "Địa Không",
+                      "zone": "tam_phuong_tu_chinh"
+                    },
+                    {
+                      "op": "star_absent",
+                      "target": "menh",
+                      "star": "Địa Kiếp",
+                      "zone": "tam_phuong_tu_chinh"
+                    }
+                  ]
+                },
+                {
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "star_absent",
+                      "target": "menh",
+                      "star": "Kình Dương",
+                      "zone": "flanks"
+                    },
+                    {
+                      "op": "star_absent",
+                      "target": "menh",
+                      "star": "Đà La",
+                      "zone": "flanks"
+                    },
+                    {
+                      "op": "star_absent",
+                      "target": "menh",
+                      "star": "Hỏa Tinh",
+                      "zone": "flanks"
+                    },
+                    {
+                      "op": "star_absent",
+                      "target": "menh",
+                      "star": "Linh Tinh",
+                      "zone": "flanks"
+                    },
+                    {
+                      "op": "star_absent",
+                      "target": "menh",
+                      "star": "Địa Không",
+                      "zone": "flanks"
+                    },
+                    {
+                      "op": "star_absent",
+                      "target": "menh",
+                      "star": "Địa Kiếp",
+                      "zone": "flanks"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "positives": [],
+          "negatives": [
+            {
+              "tuple": "1994-02-15 h0 g-1",
+              "yearStem": "Giáp",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "da_la@Sửu",
+                "hoa_tinh@Sửu",
+                "kinh_duong@Mão",
+                "linh_tinh@Mão"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1986-11-15 h6 g-1",
+              "yearStem": "Bính",
+              "branch": "Thân",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_khong"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_kiep"
+              ],
+              "sixInTamHop": [
+                "da_la"
+              ],
+              "sixInFlanks": [],
+              "locTonBranch": "Tị"
+            },
+            {
+              "tuple": "1989-05-15 h6 g-1",
+              "yearStem": "Kỷ",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_kiep"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_khong"
+              ],
+              "sixInTamHop": [
+                "hoa_tinh"
+              ],
+              "sixInFlanks": [],
+              "locTonBranch": "Ngọ"
+            }
+          ],
+          "cohort": {
+            "firesBefore": 2,
+            "firesAfter": 0,
+            "gained": [],
+            "lost": [
+              "1994-02-15 h0 g-1",
+              "1994-02-15 h0 g1"
+            ]
+          }
+        },
+        {
+          "id": "I1-X",
+          "reading": "structural check only (not proposed): Sat read as the major star That Sat in tam phuong tu chinh",
+          "predicate": {
+            "runtimeGate": "unchanged",
+            "extraConjunct": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "star_absent",
+                  "target": "menh",
+                  "star": "Thất Sát",
+                  "zone": "tam_phuong_tu_chinh"
+                }
+              ]
+            }
+          },
+          "positives": [],
+          "negatives": [
+            {
+              "tuple": "1994-02-15 h0 g-1",
+              "yearStem": "Giáp",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "da_la@Sửu",
+                "hoa_tinh@Sửu",
+                "kinh_duong@Mão",
+                "linh_tinh@Mão"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1986-11-15 h6 g-1",
+              "yearStem": "Bính",
+              "branch": "Thân",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_khong"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_kiep"
+              ],
+              "sixInTamHop": [
+                "da_la"
+              ],
+              "sixInFlanks": [],
+              "locTonBranch": "Tị"
+            },
+            {
+              "tuple": "1989-05-15 h6 g-1",
+              "yearStem": "Kỷ",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_kiep"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_khong"
+              ],
+              "sixInTamHop": [
+                "hoa_tinh"
+              ],
+              "sixInFlanks": [],
+              "locTonBranch": "Ngọ"
+            }
+          ],
+          "cohort": {
+            "firesBefore": 2,
+            "firesAfter": 0,
+            "gained": [],
+            "lost": [
+              "1994-02-15 h0 g-1",
+              "1994-02-15 h0 g1"
+            ]
+          }
+        }
+      ],
+      "outsideCohort": {
+        "scope": "OUTSIDE COHORT: solar 1984-01-01..1985-02-28 and 1994-01-01..1995-02-28, every day, hours 0..22 step 2, gender 1, lunar year stem Giáp, Tử Vi+Thiên Phủ in Mệnh",
+        "charts": 120,
+        "poolStats": {
+          "pool": 120,
+          "byBranch": {
+            "Dần": 72,
+            "Thân": 48
+          },
+          "byHostMajors": {
+            "tu_vi+thien_phu": 120
+          }
+        },
+        "structural": {
+          "locTonBranches": [
+            "Dần"
+          ],
+          "dan": {
+            "charts": 72,
+            "kinhDaBothFlank": 72
+          },
+          "than": {
+            "charts": 48,
+            "kinhOrDaInTptcOrFlanks": 0
+          },
+          "thatSatInTptc": 120
+        },
+        "interpretations": [
+          {
+            "id": "I1-A",
+            "reading": "commentary sentence stands alone; verse no-Sat does not govern (current runtime)",
+            "predicate": {
+              "runtimeGate": "unchanged"
+            },
+            "firesBefore": 120,
+            "firesAfter": 120,
+            "positives": [
+              {
+                "tuple": "1984-02-07 h0 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "kinh_duong@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-02-12 h0 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "kinh_duong@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-02-19 h12 g1",
+                "yearStem": "Giáp",
+                "branch": "Thân",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [],
+                "locTonBranch": "Dần"
+              }
+            ],
+            "negatives": [],
+            "gainedCount": 0,
+            "lostCount": 0
+          },
+          {
+            "id": "I1-B4",
+            "reading": "no-Sat governs; Sat = Kinh/Da/Hoa/Linh; host palace only",
+            "predicate": {
+              "runtimeGate": "unchanged",
+              "extraConjunct": {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "star_absent",
+                    "target": "menh",
+                    "star": "Kình Dương",
+                    "zone": "target"
+                  },
+                  {
+                    "op": "star_absent",
+                    "target": "menh",
+                    "star": "Đà La",
+                    "zone": "target"
+                  },
+                  {
+                    "op": "star_absent",
+                    "target": "menh",
+                    "star": "Hỏa Tinh",
+                    "zone": "target"
+                  },
+                  {
+                    "op": "star_absent",
+                    "target": "menh",
+                    "star": "Linh Tinh",
+                    "zone": "target"
+                  }
+                ]
+              }
+            },
+            "firesBefore": 120,
+            "firesAfter": 105,
+            "positives": [
+              {
+                "tuple": "1984-03-08 h2 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "dia_khong"
+                ],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "kinh_duong@Mão",
+                  "hoa_tinh@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-03-13 h2 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "dia_khong"
+                ],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "kinh_duong@Mão",
+                  "hoa_tinh@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-03-20 h14 g1",
+                "yearStem": "Giáp",
+                "branch": "Thân",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "dia_khong"
+                ],
+                "sixInFlanks": [
+                  "hoa_tinh@Dậu"
+                ],
+                "locTonBranch": "Dần"
+              }
+            ],
+            "negatives": [
+              {
+                "tuple": "1984-02-07 h0 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "kinh_duong@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-02-12 h0 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "kinh_duong@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-02-19 h12 g1",
+                "yearStem": "Giáp",
+                "branch": "Thân",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [],
+                "locTonBranch": "Dần"
+              }
+            ],
+            "gainedCount": 0,
+            "lostCount": 15
+          },
+          {
+            "id": "I1-B6",
+            "reading": "no-Sat governs; Sat = six (adds Dia Khong/Dia Kiep); host palace only",
+            "predicate": {
+              "runtimeGate": "unchanged",
+              "extraConjunct": {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "star_absent",
+                    "target": "menh",
+                    "star": "Kình Dương",
+                    "zone": "target"
+                  },
+                  {
+                    "op": "star_absent",
+                    "target": "menh",
+                    "star": "Đà La",
+                    "zone": "target"
+                  },
+                  {
+                    "op": "star_absent",
+                    "target": "menh",
+                    "star": "Hỏa Tinh",
+                    "zone": "target"
+                  },
+                  {
+                    "op": "star_absent",
+                    "target": "menh",
+                    "star": "Linh Tinh",
+                    "zone": "target"
+                  },
+                  {
+                    "op": "star_absent",
+                    "target": "menh",
+                    "star": "Địa Không",
+                    "zone": "target"
+                  },
+                  {
+                    "op": "star_absent",
+                    "target": "menh",
+                    "star": "Địa Kiếp",
+                    "zone": "target"
+                  }
+                ]
+              }
+            },
+            "firesBefore": 120,
+            "firesAfter": 85,
+            "positives": [
+              {
+                "tuple": "1984-03-08 h2 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "dia_khong"
+                ],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "kinh_duong@Mão",
+                  "hoa_tinh@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-03-13 h2 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "dia_khong"
+                ],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "kinh_duong@Mão",
+                  "hoa_tinh@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-03-20 h14 g1",
+                "yearStem": "Giáp",
+                "branch": "Thân",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "dia_khong"
+                ],
+                "sixInFlanks": [
+                  "hoa_tinh@Dậu"
+                ],
+                "locTonBranch": "Dần"
+              }
+            ],
+            "negatives": [
+              {
+                "tuple": "1984-02-07 h0 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "kinh_duong@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-02-12 h0 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "kinh_duong@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-02-19 h12 g1",
+                "yearStem": "Giáp",
+                "branch": "Thân",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [],
+                "locTonBranch": "Dần"
+              }
+            ],
+            "gainedCount": 0,
+            "lostCount": 35
+          },
+          {
+            "id": "I1-C4",
+            "reading": "no-Sat governs; four; tam phuong tu chinh (host+opposite+tam hop)",
+            "predicate": {
+              "runtimeGate": "unchanged",
+              "extraConjunct": {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "star_absent",
+                    "target": "menh",
+                    "star": "Kình Dương",
+                    "zone": "tam_phuong_tu_chinh"
+                  },
+                  {
+                    "op": "star_absent",
+                    "target": "menh",
+                    "star": "Đà La",
+                    "zone": "tam_phuong_tu_chinh"
+                  },
+                  {
+                    "op": "star_absent",
+                    "target": "menh",
+                    "star": "Hỏa Tinh",
+                    "zone": "tam_phuong_tu_chinh"
+                  },
+                  {
+                    "op": "star_absent",
+                    "target": "menh",
+                    "star": "Linh Tinh",
+                    "zone": "tam_phuong_tu_chinh"
+                  }
+                ]
+              }
+            },
+            "firesBefore": 120,
+            "firesAfter": 75,
+            "positives": [
+              {
+                "tuple": "1984-03-08 h2 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "dia_khong"
+                ],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "kinh_duong@Mão",
+                  "hoa_tinh@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-03-13 h2 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "dia_khong"
+                ],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "kinh_duong@Mão",
+                  "hoa_tinh@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-03-20 h14 g1",
+                "yearStem": "Giáp",
+                "branch": "Thân",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "dia_khong"
+                ],
+                "sixInFlanks": [
+                  "hoa_tinh@Dậu"
+                ],
+                "locTonBranch": "Dần"
+              }
+            ],
+            "negatives": [
+              {
+                "tuple": "1984-02-07 h0 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "kinh_duong@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-02-12 h0 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "kinh_duong@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-02-19 h12 g1",
+                "yearStem": "Giáp",
+                "branch": "Thân",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [],
+                "locTonBranch": "Dần"
+              }
+            ],
+            "gainedCount": 0,
+            "lostCount": 45
+          },
+          {
+            "id": "I1-C6",
+            "reading": "no-Sat governs; six; tam phuong tu chinh",
+            "predicate": {
+              "runtimeGate": "unchanged",
+              "extraConjunct": {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "star_absent",
+                    "target": "menh",
+                    "star": "Kình Dương",
+                    "zone": "tam_phuong_tu_chinh"
+                  },
+                  {
+                    "op": "star_absent",
+                    "target": "menh",
+                    "star": "Đà La",
+                    "zone": "tam_phuong_tu_chinh"
+                  },
+                  {
+                    "op": "star_absent",
+                    "target": "menh",
+                    "star": "Hỏa Tinh",
+                    "zone": "tam_phuong_tu_chinh"
+                  },
+                  {
+                    "op": "star_absent",
+                    "target": "menh",
+                    "star": "Linh Tinh",
+                    "zone": "tam_phuong_tu_chinh"
+                  },
+                  {
+                    "op": "star_absent",
+                    "target": "menh",
+                    "star": "Địa Không",
+                    "zone": "tam_phuong_tu_chinh"
+                  },
+                  {
+                    "op": "star_absent",
+                    "target": "menh",
+                    "star": "Địa Kiếp",
+                    "zone": "tam_phuong_tu_chinh"
+                  }
+                ]
+              }
+            },
+            "firesBefore": 120,
+            "firesAfter": 35,
+            "positives": [
+              {
+                "tuple": "1984-11-28 h20 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "dia_khong@Sửu",
+                  "kinh_duong@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-12-03 h20 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "dia_khong@Sửu",
+                  "kinh_duong@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-12-10 h8 g1",
+                "yearStem": "Giáp",
+                "branch": "Thân",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [],
+                "sixInFlanks": [
+                  "dia_khong@Mùi"
+                ],
+                "locTonBranch": "Dần"
+              }
+            ],
+            "negatives": [
+              {
+                "tuple": "1984-02-07 h0 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "kinh_duong@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-02-12 h0 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "kinh_duong@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-02-19 h12 g1",
+                "yearStem": "Giáp",
+                "branch": "Thân",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [],
+                "locTonBranch": "Dần"
+              }
+            ],
+            "gainedCount": 0,
+            "lostCount": 85
+          },
+          {
+            "id": "I1-D4",
+            "reading": "no-Sat governs; four; tam phuong tu chinh plus both flanking palaces",
+            "predicate": {
+              "runtimeGate": "unchanged",
+              "extraConjunct": {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "star_absent",
+                        "target": "menh",
+                        "star": "Kình Dương",
+                        "zone": "tam_phuong_tu_chinh"
+                      },
+                      {
+                        "op": "star_absent",
+                        "target": "menh",
+                        "star": "Đà La",
+                        "zone": "tam_phuong_tu_chinh"
+                      },
+                      {
+                        "op": "star_absent",
+                        "target": "menh",
+                        "star": "Hỏa Tinh",
+                        "zone": "tam_phuong_tu_chinh"
+                      },
+                      {
+                        "op": "star_absent",
+                        "target": "menh",
+                        "star": "Linh Tinh",
+                        "zone": "tam_phuong_tu_chinh"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "star_absent",
+                        "target": "menh",
+                        "star": "Kình Dương",
+                        "zone": "flanks"
+                      },
+                      {
+                        "op": "star_absent",
+                        "target": "menh",
+                        "star": "Đà La",
+                        "zone": "flanks"
+                      },
+                      {
+                        "op": "star_absent",
+                        "target": "menh",
+                        "star": "Hỏa Tinh",
+                        "zone": "flanks"
+                      },
+                      {
+                        "op": "star_absent",
+                        "target": "menh",
+                        "star": "Linh Tinh",
+                        "zone": "flanks"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "firesBefore": 120,
+            "firesAfter": 18,
+            "positives": [
+              {
+                "tuple": "1984-05-18 h18 g1",
+                "yearStem": "Giáp",
+                "branch": "Thân",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "dia_kiep"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [
+                  "dia_khong"
+                ],
+                "sixInTamHop": [],
+                "sixInFlanks": [],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-05-28 h18 g1",
+                "yearStem": "Giáp",
+                "branch": "Thân",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "dia_kiep"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [
+                  "dia_khong"
+                ],
+                "sixInTamHop": [],
+                "sixInFlanks": [],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-07-16 h22 g1",
+                "yearStem": "Giáp",
+                "branch": "Thân",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "dia_khong"
+                ],
+                "sixInFlanks": [],
+                "locTonBranch": "Dần"
+              }
+            ],
+            "negatives": [
+              {
+                "tuple": "1984-02-07 h0 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "kinh_duong@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-02-12 h0 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "kinh_duong@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-02-19 h12 g1",
+                "yearStem": "Giáp",
+                "branch": "Thân",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [],
+                "locTonBranch": "Dần"
+              }
+            ],
+            "gainedCount": 0,
+            "lostCount": 102
+          },
+          {
+            "id": "I1-D6",
+            "reading": "no-Sat governs; six; tam phuong tu chinh plus both flanking palaces",
+            "predicate": {
+              "runtimeGate": "unchanged",
+              "extraConjunct": {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "star_absent",
+                        "target": "menh",
+                        "star": "Kình Dương",
+                        "zone": "tam_phuong_tu_chinh"
+                      },
+                      {
+                        "op": "star_absent",
+                        "target": "menh",
+                        "star": "Đà La",
+                        "zone": "tam_phuong_tu_chinh"
+                      },
+                      {
+                        "op": "star_absent",
+                        "target": "menh",
+                        "star": "Hỏa Tinh",
+                        "zone": "tam_phuong_tu_chinh"
+                      },
+                      {
+                        "op": "star_absent",
+                        "target": "menh",
+                        "star": "Linh Tinh",
+                        "zone": "tam_phuong_tu_chinh"
+                      },
+                      {
+                        "op": "star_absent",
+                        "target": "menh",
+                        "star": "Địa Không",
+                        "zone": "tam_phuong_tu_chinh"
+                      },
+                      {
+                        "op": "star_absent",
+                        "target": "menh",
+                        "star": "Địa Kiếp",
+                        "zone": "tam_phuong_tu_chinh"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "star_absent",
+                        "target": "menh",
+                        "star": "Kình Dương",
+                        "zone": "flanks"
+                      },
+                      {
+                        "op": "star_absent",
+                        "target": "menh",
+                        "star": "Đà La",
+                        "zone": "flanks"
+                      },
+                      {
+                        "op": "star_absent",
+                        "target": "menh",
+                        "star": "Hỏa Tinh",
+                        "zone": "flanks"
+                      },
+                      {
+                        "op": "star_absent",
+                        "target": "menh",
+                        "star": "Linh Tinh",
+                        "zone": "flanks"
+                      },
+                      {
+                        "op": "star_absent",
+                        "target": "menh",
+                        "star": "Địa Không",
+                        "zone": "flanks"
+                      },
+                      {
+                        "op": "star_absent",
+                        "target": "menh",
+                        "star": "Địa Kiếp",
+                        "zone": "flanks"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "firesBefore": 120,
+            "firesAfter": 2,
+            "positives": [
+              {
+                "tuple": "1994-08-24 h0 g1",
+                "yearStem": "Giáp",
+                "branch": "Thân",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [],
+                "sixInFlanks": [],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1994-09-03 h0 g1",
+                "yearStem": "Giáp",
+                "branch": "Thân",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [],
+                "sixInFlanks": [],
+                "locTonBranch": "Dần"
+              }
+            ],
+            "negatives": [
+              {
+                "tuple": "1984-02-07 h0 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "kinh_duong@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-02-12 h0 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "kinh_duong@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-02-19 h12 g1",
+                "yearStem": "Giáp",
+                "branch": "Thân",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [],
+                "locTonBranch": "Dần"
+              }
+            ],
+            "gainedCount": 0,
+            "lostCount": 118
+          },
+          {
+            "id": "I1-X",
+            "reading": "structural check only (not proposed): Sat read as the major star That Sat in tam phuong tu chinh",
+            "predicate": {
+              "runtimeGate": "unchanged",
+              "extraConjunct": {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "star_absent",
+                    "target": "menh",
+                    "star": "Thất Sát",
+                    "zone": "tam_phuong_tu_chinh"
+                  }
+                ]
+              }
+            },
+            "firesBefore": 120,
+            "firesAfter": 0,
+            "positives": [],
+            "negatives": [
+              {
+                "tuple": "1984-02-07 h0 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "kinh_duong@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-02-12 h0 g1",
+                "yearStem": "Giáp",
+                "branch": "Dần",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [
+                  "da_la@Sửu",
+                  "kinh_duong@Mão"
+                ],
+                "locTonBranch": "Dần"
+              },
+              {
+                "tuple": "1984-02-19 h12 g1",
+                "yearStem": "Giáp",
+                "branch": "Thân",
+                "hostMajors": [
+                  "tu_vi",
+                  "thien_phu"
+                ],
+                "sixInHost": [
+                  "hoa_tinh"
+                ],
+                "thienKhongInHost": false,
+                "sixInOpposite": [],
+                "sixInTamHop": [
+                  "linh_tinh"
+                ],
+                "sixInFlanks": [],
+                "locTonBranch": "Dần"
+              }
+            ],
+            "gainedCount": 0,
+            "lostCount": 120
+          }
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "claimId": "interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+      "palace": "tai_bach",
+      "claimRecord": "docs/knowledge/interpretation-claims.json:33-104 (conditionTree :53-87)",
+      "source": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "locator": "juan2/財帛宮/紫微",
+        "pin": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+        "lineRoles": {
+          "I02:2": "Tu Vi entry first part: opening, 不旺 clause, Pha and Tuong branches",
+          "I02:3": "continuation: Phu branch, Ta/Huu rider, That Sat branch with auspicious rider",
+          "I02:10": "Liem entry continuation; separate 2-char term 天空 in a different combination",
+          "I02:11": "reciprocal Thien Phu entry: six-adverse clause and 紫微同 branch",
+          "I02:13": "reciprocal Tham Lang entry: 紫微同 branch",
+          "I02:16": "reciprocal Thien Tuong entry: 紫微同 branch and six-adverse clause",
+          "I02:19-20": "reciprocal Pha Quan entry: 紫微同 branch and terminal 空劫 clause"
+        },
+        "sixRunLines": "I02 lines 2, 4, 11, 15, 16, 18, 22, 23, 24"
+      },
+      "runtimeContract": {
+        "conditionTree": "and(star_present(tai_bach, Tu Vi), or(star_present Kinh | Da | Hoa | Linh))",
+        "path": "source-palace, eligibility.js:85-111, :143-150",
+        "wordingScope": "reports that the entry uses 不旺 with the adverse group; names exactly the four stars; declines abundance opening as conclusion"
+      },
+      "disputed": [
+        "membership: 空劫 = Dia Khong + Dia Kiep vs 空 = Thien Khong (projection contract forbids 天空->地空 merge without record)",
+        "co-host scope of 不旺: every co-host / not with a branched co-host (Pha, Tuong, Phu, Sat) / solo only",
+        "zone: direct host (tam phuong reported as bound only)",
+        "inter-claim: #2 x #6 co-fire on 2 charts (COMPLEMENTARY per framework)"
+      ],
+      "wordingImpact": {
+        "I2-B": "wording names four stars; would need six; retire khong_kiep_aliases_not_implemented",
+        "I2-C": "wording must state a Thien Khong identity choice not allowed by projection contract",
+        "I2-D/E": "wording must say it does not apply when a co-host branch applies; #2/#6 co-fire disappears",
+        "I2-A": "none; under-match disclosed only as limitation"
+      },
+      "notes": {
+        "provenance": "single pinned iztro mirror; bookVerified false; MIT notice vs footer unresolved; D-R6-11",
+        "safety": "medium (finance); Pha reciprocal extreme-poverty clause must not surface",
+        "sourceConfidence": "medium for membership (regular six-run); low for co-host scope (both AI reviews declined to settle)"
+      },
+      "aiRecommendation": {
+        "label": "AI recommendation — not an owner decision",
+        "choice": "I2-B",
+        "rationale": [
+          "six-star run recurs on 9 lines of the section; 空劫 after 羊陀火鈴 is the 地空/地劫 pair; 天空 on I02:10 is a different combination",
+          "reciprocal entries of branched co-hosts (Phu I02:11, Tuong I02:16, Pha I02:20) carry same-direction six-adverse clauses, so keeping co-host charts sets no opposite-valence statement against 不旺",
+          "claim is a textual attribution; framework classes #2 x #6 COMPLEMENTARY; neither supports I2-D/E losses"
+        ],
+        "residual": "Tu+Sat charts with both auspicious rider and adverse stars: precedence unresolved",
+        "cohortEffect": "22 -> 28 (+6, all co-host)"
+      },
+      "provenanceDigests": {
+        "span": {
+          "file": "docs/knowledge/research/juan2-palace/tai-tuvi-span.txt",
+          "sha256": "e1775da2696c9c9069a6f6229b7bb606bfebad004c9e41dc38bab1eb6928599c",
+          "chars": 63,
+          "bytesLf": 187
+        },
+        "context": {
+          "file": "docs/knowledge/research/juan2-palace/I02-full-section.txt",
+          "sha256": "d01cdb3c1b04aefd5a835d6829c416cab5ccdb46a257d55c4466dfb4288430f5",
+          "chars": 1194,
+          "bytesLf": 3220
+        },
+        "lines": [
+          {
+            "locator": "docs/knowledge/research/juan2-palace/I02-full-section.txt:2",
+            "sha256": "5b50961aeced61850790ec65857f704baf5f576f31b4fed7428fd10c2e82f100",
+            "chars": 38,
+            "bytes": 104
+          },
+          {
+            "locator": "docs/knowledge/research/juan2-palace/I02-full-section.txt:3",
+            "sha256": "fec22143479c3860e3a5c40b7d23ecb761b1c590151d71f0c9fcca3616bce306",
+            "chars": 34,
+            "bytes": 92
+          },
+          {
+            "locator": "docs/knowledge/research/juan2-palace/I02-full-section.txt:10",
+            "sha256": "ac69aa2c43cb85f7e7e979ea7238ba25813bc61fcdcfa8b6cc462f27c16debd3",
+            "chars": 33,
+            "bytes": 89
+          },
+          {
+            "locator": "docs/knowledge/research/juan2-palace/I02-full-section.txt:11",
+            "sha256": "7c1b615a8ece7b147c5bacb37c6c18499d810437021185b9548eee0b52b1805d",
+            "chars": 40,
+            "bytes": 110
+          },
+          {
+            "locator": "docs/knowledge/research/juan2-palace/I02-full-section.txt:13",
+            "sha256": "9c634defebda784598d2f70b01a75adb972df497f951217f1068d9dd3d693f4b",
+            "chars": 49,
+            "bytes": 137
+          },
+          {
+            "locator": "docs/knowledge/research/juan2-palace/I02-full-section.txt:16",
+            "sha256": "4ba0f645ced88a7384cf33ed3fdfabaa12aaf2942b7b71c452334b1d868e21a0",
+            "chars": 53,
+            "bytes": 149
+          },
+          {
+            "locator": "docs/knowledge/research/juan2-palace/I02-full-section.txt:19",
+            "sha256": "a79b732b7b3951c0fcb893d34fca410eb82295a087fe6b216c82a3cc10a10cab",
+            "chars": 36,
+            "bytes": 98
+          },
+          {
+            "locator": "docs/knowledge/research/juan2-palace/I02-full-section.txt:20",
+            "sha256": "e9d3b4e2e52f1242b0fc0bd5d7d5ccde77c5908cb33bec643763530a5db8c12b",
+            "chars": 45,
+            "bytes": 125
+          }
+        ],
+        "wordingSha256": "9547777c07d6557d074baf62d5669d78b53f03caaa92ed90604a538f39866067",
+        "wordingChars": 307
+      },
+      "pool": {
+        "definition": "Tử Vi in Tài Bạch",
+        "pool": 80,
+        "byBranch": {
+          "Hợi": 4,
+          "Thìn": 4,
+          "Dần": 6,
+          "Dậu": 12,
+          "Tí": 2,
+          "Thân": 6,
+          "Ngọ": 16,
+          "Mão": 10,
+          "Mùi": 4,
+          "Tị": 6,
+          "Sửu": 6,
+          "Tuất": 4
+        },
+        "byHostMajors": {
+          "tu_vi+that_sat": 10,
+          "tu_vi+thien_tuong": 8,
+          "tu_vi+thien_phu": 12,
+          "tu_vi+tham_lang": 22,
+          "tu_vi": 18,
+          "tu_vi+pha_quan": 10
+        }
+      },
+      "interpretations": [
+        {
+          "id": "I2-A",
+          "reading": "four adverse, every co-host (current runtime)",
+          "predicate": {
+            "tree": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "tai_bach",
+                  "star": "Tử Vi"
+                },
+                {
+                  "op": "or",
+                  "items": [
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Kình Dương"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Đà La"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Hỏa Tinh"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Linh Tinh"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "positives": [
+            {
+              "tuple": "1984-06-15 h0 g-1",
+              "yearStem": "Giáp",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "hoa_tinh"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "linh_tinh"
+              ],
+              "sixInFlanks": [
+                "da_la@Sửu",
+                "kinh_duong@Mão"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1985-08-15 h18 g1",
+              "yearStem": "Ất",
+              "branch": "Ngọ",
+              "hostMajors": [
+                "tu_vi"
+              ],
+              "sixInHost": [
+                "hoa_tinh"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "da_la",
+                "dia_khong"
+              ],
+              "sixInFlanks": [
+                "linh_tinh@Mùi"
+              ],
+              "locTonBranch": "Mão"
+            },
+            {
+              "tuple": "1986-04-15 h12 g-1",
+              "yearStem": "Bính",
+              "branch": "Ngọ",
+              "hostMajors": [
+                "tu_vi"
+              ],
+              "sixInHost": [
+                "kinh_duong"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "dia_khong@Tị",
+                "dia_kiep@Tị",
+                "hoa_tinh@Mùi"
+              ],
+              "locTonBranch": "Tị"
+            }
+          ],
+          "negatives": [
+            {
+              "tuple": "1984-03-15 h0 g-1",
+              "yearStem": "Giáp",
+              "branch": "Hợi",
+              "hostMajors": [
+                "tu_vi",
+                "that_sat"
+              ],
+              "sixInHost": [
+                "dia_khong",
+                "dia_kiep"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "kinh_duong"
+              ],
+              "sixInFlanks": [
+                "linh_tinh@Tuất"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1984-05-15 h18 g-1",
+              "yearStem": "Giáp",
+              "branch": "Thìn",
+              "hostMajors": [
+                "tu_vi",
+                "thien_tuong"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "dia_kiep"
+              ],
+              "sixInFlanks": [
+                "kinh_duong@Mão",
+                "hoa_tinh@Tị"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1984-07-15 h12 g-1",
+              "yearStem": "Giáp",
+              "branch": "Dậu",
+              "hostMajors": [
+                "tu_vi",
+                "tham_lang"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "kinh_duong"
+              ],
+              "sixInTamHop": [
+                "da_la",
+                "dia_khong",
+                "dia_kiep"
+              ],
+              "sixInFlanks": [
+                "hoa_tinh@Thân"
+              ],
+              "locTonBranch": "Dần"
+            }
+          ],
+          "cohort": {
+            "firesBefore": 22,
+            "firesAfter": 22,
+            "gained": [],
+            "lost": []
+          }
+        },
+        {
+          "id": "I2-B",
+          "reading": "six adverse (空劫 = Dia Khong + Dia Kiep), every co-host",
+          "predicate": {
+            "tree": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "tai_bach",
+                  "star": "Tử Vi"
+                },
+                {
+                  "op": "or",
+                  "items": [
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Kình Dương"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Đà La"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Hỏa Tinh"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Linh Tinh"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Địa Không"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Địa Kiếp"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "positives": [
+            {
+              "tuple": "1984-03-15 h0 g-1",
+              "yearStem": "Giáp",
+              "branch": "Hợi",
+              "hostMajors": [
+                "tu_vi",
+                "that_sat"
+              ],
+              "sixInHost": [
+                "dia_khong",
+                "dia_kiep"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "kinh_duong"
+              ],
+              "sixInFlanks": [
+                "linh_tinh@Tuất"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1987-09-15 h18 g-1",
+              "yearStem": "Đinh",
+              "branch": "Thân",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_kiep"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_khong"
+              ],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "kinh_duong@Mùi"
+              ],
+              "locTonBranch": "Ngọ"
+            },
+            {
+              "tuple": "1987-10-15 h18 g-1",
+              "yearStem": "Đinh",
+              "branch": "Thân",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_kiep"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_khong"
+              ],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "kinh_duong@Mùi"
+              ],
+              "locTonBranch": "Ngọ"
+            }
+          ],
+          "negatives": [
+            {
+              "tuple": "1984-05-15 h18 g-1",
+              "yearStem": "Giáp",
+              "branch": "Thìn",
+              "hostMajors": [
+                "tu_vi",
+                "thien_tuong"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "dia_kiep"
+              ],
+              "sixInFlanks": [
+                "kinh_duong@Mão",
+                "hoa_tinh@Tị"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1984-07-15 h12 g-1",
+              "yearStem": "Giáp",
+              "branch": "Dậu",
+              "hostMajors": [
+                "tu_vi",
+                "tham_lang"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "kinh_duong"
+              ],
+              "sixInTamHop": [
+                "da_la",
+                "dia_khong",
+                "dia_kiep"
+              ],
+              "sixInFlanks": [
+                "hoa_tinh@Thân"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1985-01-15 h18 g-1",
+              "yearStem": "Giáp",
+              "branch": "Tí",
+              "hostMajors": [
+                "tu_vi"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "dia_kiep"
+              ],
+              "sixInFlanks": [
+                "da_la@Sửu"
+              ],
+              "locTonBranch": "Dần"
+            }
+          ],
+          "cohort": {
+            "firesBefore": 22,
+            "firesAfter": 28,
+            "gained": [
+              "1984-03-15 h0 g-1",
+              "1984-03-15 h0 g1",
+              "1987-09-15 h18 g-1",
+              "1987-09-15 h18 g1",
+              "1987-10-15 h18 g-1",
+              "1987-10-15 h18 g1"
+            ],
+            "lost": []
+          }
+        },
+        {
+          "id": "I2-C",
+          "reading": "six with 空 = Thien Khong (Thien Khong + Dia Kiep), every co-host",
+          "predicate": {
+            "tree": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "tai_bach",
+                  "star": "Tử Vi"
+                },
+                {
+                  "op": "or",
+                  "items": [
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Kình Dương"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Đà La"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Hỏa Tinh"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Linh Tinh"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Thiên Không"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Địa Kiếp"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "positives": [
+            {
+              "tuple": "1984-03-15 h0 g-1",
+              "yearStem": "Giáp",
+              "branch": "Hợi",
+              "hostMajors": [
+                "tu_vi",
+                "that_sat"
+              ],
+              "sixInHost": [
+                "dia_khong",
+                "dia_kiep"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "kinh_duong"
+              ],
+              "sixInFlanks": [
+                "linh_tinh@Tuất"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1987-09-15 h18 g-1",
+              "yearStem": "Đinh",
+              "branch": "Thân",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_kiep"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_khong"
+              ],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "kinh_duong@Mùi"
+              ],
+              "locTonBranch": "Ngọ"
+            },
+            {
+              "tuple": "1987-10-15 h18 g-1",
+              "yearStem": "Đinh",
+              "branch": "Thân",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_kiep"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_khong"
+              ],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "kinh_duong@Mùi"
+              ],
+              "locTonBranch": "Ngọ"
+            }
+          ],
+          "negatives": [
+            {
+              "tuple": "1984-05-15 h18 g-1",
+              "yearStem": "Giáp",
+              "branch": "Thìn",
+              "hostMajors": [
+                "tu_vi",
+                "thien_tuong"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "dia_kiep"
+              ],
+              "sixInFlanks": [
+                "kinh_duong@Mão",
+                "hoa_tinh@Tị"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1984-07-15 h12 g-1",
+              "yearStem": "Giáp",
+              "branch": "Dậu",
+              "hostMajors": [
+                "tu_vi",
+                "tham_lang"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "kinh_duong"
+              ],
+              "sixInTamHop": [
+                "da_la",
+                "dia_khong",
+                "dia_kiep"
+              ],
+              "sixInFlanks": [
+                "hoa_tinh@Thân"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1985-01-15 h18 g-1",
+              "yearStem": "Giáp",
+              "branch": "Tí",
+              "hostMajors": [
+                "tu_vi"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "dia_kiep"
+              ],
+              "sixInFlanks": [
+                "da_la@Sửu"
+              ],
+              "locTonBranch": "Dần"
+            }
+          ],
+          "cohort": {
+            "firesBefore": 22,
+            "firesAfter": 34,
+            "gained": [
+              "1984-03-15 h0 g-1",
+              "1984-03-15 h0 g1",
+              "1987-09-15 h18 g-1",
+              "1987-09-15 h18 g1",
+              "1987-10-15 h18 g-1",
+              "1987-10-15 h18 g1",
+              "1989-10-15 h0 g-1",
+              "1989-10-15 h0 g1",
+              "1992-07-15 h12 g-1",
+              "1992-07-15 h12 g1",
+              "1994-12-15 h18 g-1",
+              "1994-12-15 h18 g1"
+            ],
+            "lost": []
+          }
+        },
+        {
+          "id": "I2-C2",
+          "reading": "空 = Dia Khong or Thien Khong (seven stars), every co-host",
+          "predicate": {
+            "tree": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "tai_bach",
+                  "star": "Tử Vi"
+                },
+                {
+                  "op": "or",
+                  "items": [
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Kình Dương"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Đà La"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Hỏa Tinh"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Linh Tinh"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Địa Không"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Địa Kiếp"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Thiên Không"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "positives": [
+            {
+              "tuple": "1984-03-15 h0 g-1",
+              "yearStem": "Giáp",
+              "branch": "Hợi",
+              "hostMajors": [
+                "tu_vi",
+                "that_sat"
+              ],
+              "sixInHost": [
+                "dia_khong",
+                "dia_kiep"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "kinh_duong"
+              ],
+              "sixInFlanks": [
+                "linh_tinh@Tuất"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1987-09-15 h18 g-1",
+              "yearStem": "Đinh",
+              "branch": "Thân",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_kiep"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_khong"
+              ],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "kinh_duong@Mùi"
+              ],
+              "locTonBranch": "Ngọ"
+            },
+            {
+              "tuple": "1987-10-15 h18 g-1",
+              "yearStem": "Đinh",
+              "branch": "Thân",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "dia_kiep"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "dia_khong"
+              ],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "kinh_duong@Mùi"
+              ],
+              "locTonBranch": "Ngọ"
+            }
+          ],
+          "negatives": [
+            {
+              "tuple": "1984-05-15 h18 g-1",
+              "yearStem": "Giáp",
+              "branch": "Thìn",
+              "hostMajors": [
+                "tu_vi",
+                "thien_tuong"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "dia_kiep"
+              ],
+              "sixInFlanks": [
+                "kinh_duong@Mão",
+                "hoa_tinh@Tị"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1984-07-15 h12 g-1",
+              "yearStem": "Giáp",
+              "branch": "Dậu",
+              "hostMajors": [
+                "tu_vi",
+                "tham_lang"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "kinh_duong"
+              ],
+              "sixInTamHop": [
+                "da_la",
+                "dia_khong",
+                "dia_kiep"
+              ],
+              "sixInFlanks": [
+                "hoa_tinh@Thân"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1985-01-15 h18 g-1",
+              "yearStem": "Giáp",
+              "branch": "Tí",
+              "hostMajors": [
+                "tu_vi"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "dia_kiep"
+              ],
+              "sixInFlanks": [
+                "da_la@Sửu"
+              ],
+              "locTonBranch": "Dần"
+            }
+          ],
+          "cohort": {
+            "firesBefore": 22,
+            "firesAfter": 34,
+            "gained": [
+              "1984-03-15 h0 g-1",
+              "1984-03-15 h0 g1",
+              "1987-09-15 h18 g-1",
+              "1987-09-15 h18 g1",
+              "1987-10-15 h18 g-1",
+              "1987-10-15 h18 g1",
+              "1989-10-15 h0 g-1",
+              "1989-10-15 h0 g1",
+              "1992-07-15 h12 g-1",
+              "1992-07-15 h12 g1",
+              "1994-12-15 h18 g-1",
+              "1994-12-15 h18 g1"
+            ],
+            "lost": []
+          }
+        },
+        {
+          "id": "I2-D4",
+          "reading": "four; 不旺 governs only charts without a co-host that has its own branch (Pha/Tuong/Phu/Sat)",
+          "predicate": {
+            "tree": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "tai_bach",
+                  "star": "Tử Vi"
+                },
+                {
+                  "op": "or",
+                  "items": [
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Kình Dương"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Đà La"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Hỏa Tinh"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Linh Tinh"
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "item": {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "tai_bach",
+                        "star": "Phá Quân"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tai_bach",
+                        "star": "Thiên Tướng"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tai_bach",
+                        "star": "Thiên Phủ"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tai_bach",
+                        "star": "Thất Sát"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "positives": [
+            {
+              "tuple": "1985-08-15 h18 g1",
+              "yearStem": "Ất",
+              "branch": "Ngọ",
+              "hostMajors": [
+                "tu_vi"
+              ],
+              "sixInHost": [
+                "hoa_tinh"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "da_la",
+                "dia_khong"
+              ],
+              "sixInFlanks": [
+                "linh_tinh@Mùi"
+              ],
+              "locTonBranch": "Mão"
+            },
+            {
+              "tuple": "1986-04-15 h12 g-1",
+              "yearStem": "Bính",
+              "branch": "Ngọ",
+              "hostMajors": [
+                "tu_vi"
+              ],
+              "sixInHost": [
+                "kinh_duong"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "dia_khong@Tị",
+                "dia_kiep@Tị",
+                "hoa_tinh@Mùi"
+              ],
+              "locTonBranch": "Tị"
+            },
+            {
+              "tuple": "1987-07-15 h18 g-1",
+              "yearStem": "Đinh",
+              "branch": "Ngọ",
+              "hostMajors": [
+                "tu_vi"
+              ],
+              "sixInHost": [
+                "hoa_tinh"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "dia_khong"
+              ],
+              "sixInFlanks": [
+                "da_la@Tị",
+                "kinh_duong@Mùi"
+              ],
+              "locTonBranch": "Ngọ"
+            }
+          ],
+          "negatives": [
+            {
+              "tuple": "1984-06-15 h0 g-1",
+              "yearStem": "Giáp",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "hoa_tinh"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "linh_tinh"
+              ],
+              "sixInFlanks": [
+                "da_la@Sửu",
+                "kinh_duong@Mão"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1987-06-15 h18 g-1",
+              "yearStem": "Đinh",
+              "branch": "Tị",
+              "hostMajors": [
+                "tu_vi",
+                "that_sat"
+              ],
+              "sixInHost": [
+                "da_la"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "linh_tinh"
+              ],
+              "sixInFlanks": [
+                "hoa_tinh@Ngọ"
+              ],
+              "locTonBranch": "Ngọ"
+            },
+            {
+              "tuple": "1988-08-15 h6 g-1",
+              "yearStem": "Mậu",
+              "branch": "Sửu",
+              "hostMajors": [
+                "tu_vi",
+                "pha_quan"
+              ],
+              "sixInHost": [
+                "linh_tinh"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "dia_kiep@Dần"
+              ],
+              "locTonBranch": "Tị"
+            }
+          ],
+          "cohort": {
+            "firesBefore": 22,
+            "firesAfter": 11,
+            "gained": [],
+            "lost": [
+              "1984-06-15 h0 g-1",
+              "1984-06-15 h0 g1",
+              "1987-06-15 h18 g-1",
+              "1987-06-15 h18 g1",
+              "1988-08-15 h6 g-1",
+              "1989-09-15 h0 g-1",
+              "1989-09-15 h0 g1",
+              "1990-05-15 h6 g-1",
+              "1991-02-15 h18 g-1",
+              "1991-03-15 h0 g-1",
+              "1991-03-15 h0 g1"
+            ]
+          }
+        },
+        {
+          "id": "I2-D6",
+          "reading": "six; same co-host restriction as I2-D4",
+          "predicate": {
+            "tree": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "tai_bach",
+                  "star": "Tử Vi"
+                },
+                {
+                  "op": "or",
+                  "items": [
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Kình Dương"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Đà La"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Hỏa Tinh"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Linh Tinh"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Địa Không"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Địa Kiếp"
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "item": {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "tai_bach",
+                        "star": "Phá Quân"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tai_bach",
+                        "star": "Thiên Tướng"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tai_bach",
+                        "star": "Thiên Phủ"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tai_bach",
+                        "star": "Thất Sát"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "positives": [
+            {
+              "tuple": "1985-08-15 h18 g1",
+              "yearStem": "Ất",
+              "branch": "Ngọ",
+              "hostMajors": [
+                "tu_vi"
+              ],
+              "sixInHost": [
+                "hoa_tinh"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "da_la",
+                "dia_khong"
+              ],
+              "sixInFlanks": [
+                "linh_tinh@Mùi"
+              ],
+              "locTonBranch": "Mão"
+            },
+            {
+              "tuple": "1986-04-15 h12 g-1",
+              "yearStem": "Bính",
+              "branch": "Ngọ",
+              "hostMajors": [
+                "tu_vi"
+              ],
+              "sixInHost": [
+                "kinh_duong"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "dia_khong@Tị",
+                "dia_kiep@Tị",
+                "hoa_tinh@Mùi"
+              ],
+              "locTonBranch": "Tị"
+            },
+            {
+              "tuple": "1987-07-15 h18 g-1",
+              "yearStem": "Đinh",
+              "branch": "Ngọ",
+              "hostMajors": [
+                "tu_vi"
+              ],
+              "sixInHost": [
+                "hoa_tinh"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "dia_khong"
+              ],
+              "sixInFlanks": [
+                "da_la@Tị",
+                "kinh_duong@Mùi"
+              ],
+              "locTonBranch": "Ngọ"
+            }
+          ],
+          "negatives": [
+            {
+              "tuple": "1984-06-15 h0 g-1",
+              "yearStem": "Giáp",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "hoa_tinh"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "linh_tinh"
+              ],
+              "sixInFlanks": [
+                "da_la@Sửu",
+                "kinh_duong@Mão"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1987-06-15 h18 g-1",
+              "yearStem": "Đinh",
+              "branch": "Tị",
+              "hostMajors": [
+                "tu_vi",
+                "that_sat"
+              ],
+              "sixInHost": [
+                "da_la"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "linh_tinh"
+              ],
+              "sixInFlanks": [
+                "hoa_tinh@Ngọ"
+              ],
+              "locTonBranch": "Ngọ"
+            },
+            {
+              "tuple": "1988-08-15 h6 g-1",
+              "yearStem": "Mậu",
+              "branch": "Sửu",
+              "hostMajors": [
+                "tu_vi",
+                "pha_quan"
+              ],
+              "sixInHost": [
+                "linh_tinh"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "dia_kiep@Dần"
+              ],
+              "locTonBranch": "Tị"
+            }
+          ],
+          "cohort": {
+            "firesBefore": 22,
+            "firesAfter": 11,
+            "gained": [],
+            "lost": [
+              "1984-06-15 h0 g-1",
+              "1984-06-15 h0 g1",
+              "1987-06-15 h18 g-1",
+              "1987-06-15 h18 g1",
+              "1988-08-15 h6 g-1",
+              "1989-09-15 h0 g-1",
+              "1989-09-15 h0 g1",
+              "1990-05-15 h6 g-1",
+              "1991-02-15 h18 g-1",
+              "1991-03-15 h0 g-1",
+              "1991-03-15 h0 g1"
+            ]
+          }
+        },
+        {
+          "id": "I2-E4",
+          "reading": "four; 不旺 governs solo Tu Vi only (no co-host major)",
+          "predicate": {
+            "tree": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "tai_bach",
+                  "star": "Tử Vi"
+                },
+                {
+                  "op": "or",
+                  "items": [
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Kình Dương"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Đà La"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Hỏa Tinh"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Linh Tinh"
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "item": {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "tai_bach",
+                        "star": "Phá Quân"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tai_bach",
+                        "star": "Thiên Tướng"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tai_bach",
+                        "star": "Thiên Phủ"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tai_bach",
+                        "star": "Thất Sát"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tai_bach",
+                        "star": "Tham Lang"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "positives": [
+            {
+              "tuple": "1985-08-15 h18 g1",
+              "yearStem": "Ất",
+              "branch": "Ngọ",
+              "hostMajors": [
+                "tu_vi"
+              ],
+              "sixInHost": [
+                "hoa_tinh"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "da_la",
+                "dia_khong"
+              ],
+              "sixInFlanks": [
+                "linh_tinh@Mùi"
+              ],
+              "locTonBranch": "Mão"
+            },
+            {
+              "tuple": "1986-04-15 h12 g-1",
+              "yearStem": "Bính",
+              "branch": "Ngọ",
+              "hostMajors": [
+                "tu_vi"
+              ],
+              "sixInHost": [
+                "kinh_duong"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "dia_khong@Tị",
+                "dia_kiep@Tị",
+                "hoa_tinh@Mùi"
+              ],
+              "locTonBranch": "Tị"
+            },
+            {
+              "tuple": "1987-07-15 h18 g-1",
+              "yearStem": "Đinh",
+              "branch": "Ngọ",
+              "hostMajors": [
+                "tu_vi"
+              ],
+              "sixInHost": [
+                "hoa_tinh"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "dia_khong"
+              ],
+              "sixInFlanks": [
+                "da_la@Tị",
+                "kinh_duong@Mùi"
+              ],
+              "locTonBranch": "Ngọ"
+            }
+          ],
+          "negatives": [
+            {
+              "tuple": "1984-06-15 h0 g-1",
+              "yearStem": "Giáp",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "hoa_tinh"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "linh_tinh"
+              ],
+              "sixInFlanks": [
+                "da_la@Sửu",
+                "kinh_duong@Mão"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1987-06-15 h18 g-1",
+              "yearStem": "Đinh",
+              "branch": "Tị",
+              "hostMajors": [
+                "tu_vi",
+                "that_sat"
+              ],
+              "sixInHost": [
+                "da_la"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "linh_tinh"
+              ],
+              "sixInFlanks": [
+                "hoa_tinh@Ngọ"
+              ],
+              "locTonBranch": "Ngọ"
+            },
+            {
+              "tuple": "1988-02-15 h12 g-1",
+              "yearStem": "Đinh",
+              "branch": "Mão",
+              "hostMajors": [
+                "tu_vi",
+                "tham_lang"
+              ],
+              "sixInHost": [
+                "hoa_tinh"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "kinh_duong"
+              ],
+              "sixInFlanks": [
+                "linh_tinh@Thìn"
+              ],
+              "locTonBranch": "Ngọ"
+            }
+          ],
+          "cohort": {
+            "firesBefore": 22,
+            "firesAfter": 5,
+            "gained": [],
+            "lost": [
+              "1984-06-15 h0 g-1",
+              "1984-06-15 h0 g1",
+              "1987-06-15 h18 g-1",
+              "1987-06-15 h18 g1",
+              "1988-02-15 h12 g-1",
+              "1988-02-15 h12 g1",
+              "1988-08-15 h6 g-1",
+              "1989-09-15 h0 g-1",
+              "1989-09-15 h0 g1",
+              "1990-04-15 h6 g-1",
+              "1990-04-15 h6 g1",
+              "1990-05-15 h6 g-1",
+              "1991-02-15 h18 g-1",
+              "1991-03-15 h0 g-1",
+              "1991-03-15 h0 g1",
+              "1992-01-15 h12 g-1",
+              "1992-01-15 h12 g1"
+            ]
+          }
+        },
+        {
+          "id": "I2-E6",
+          "reading": "six; solo Tu Vi only",
+          "predicate": {
+            "tree": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "tai_bach",
+                  "star": "Tử Vi"
+                },
+                {
+                  "op": "or",
+                  "items": [
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Kình Dương"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Đà La"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Hỏa Tinh"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Linh Tinh"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Địa Không"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "star": "Địa Kiếp"
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "item": {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "tai_bach",
+                        "star": "Phá Quân"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tai_bach",
+                        "star": "Thiên Tướng"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tai_bach",
+                        "star": "Thiên Phủ"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tai_bach",
+                        "star": "Thất Sát"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tai_bach",
+                        "star": "Tham Lang"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "positives": [
+            {
+              "tuple": "1985-08-15 h18 g1",
+              "yearStem": "Ất",
+              "branch": "Ngọ",
+              "hostMajors": [
+                "tu_vi"
+              ],
+              "sixInHost": [
+                "hoa_tinh"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "da_la",
+                "dia_khong"
+              ],
+              "sixInFlanks": [
+                "linh_tinh@Mùi"
+              ],
+              "locTonBranch": "Mão"
+            },
+            {
+              "tuple": "1986-04-15 h12 g-1",
+              "yearStem": "Bính",
+              "branch": "Ngọ",
+              "hostMajors": [
+                "tu_vi"
+              ],
+              "sixInHost": [
+                "kinh_duong"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "dia_khong@Tị",
+                "dia_kiep@Tị",
+                "hoa_tinh@Mùi"
+              ],
+              "locTonBranch": "Tị"
+            },
+            {
+              "tuple": "1987-07-15 h18 g-1",
+              "yearStem": "Đinh",
+              "branch": "Ngọ",
+              "hostMajors": [
+                "tu_vi"
+              ],
+              "sixInHost": [
+                "hoa_tinh"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "dia_khong"
+              ],
+              "sixInFlanks": [
+                "da_la@Tị",
+                "kinh_duong@Mùi"
+              ],
+              "locTonBranch": "Ngọ"
+            }
+          ],
+          "negatives": [
+            {
+              "tuple": "1984-06-15 h0 g-1",
+              "yearStem": "Giáp",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [
+                "hoa_tinh"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "linh_tinh"
+              ],
+              "sixInFlanks": [
+                "da_la@Sửu",
+                "kinh_duong@Mão"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1987-06-15 h18 g-1",
+              "yearStem": "Đinh",
+              "branch": "Tị",
+              "hostMajors": [
+                "tu_vi",
+                "that_sat"
+              ],
+              "sixInHost": [
+                "da_la"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "linh_tinh"
+              ],
+              "sixInFlanks": [
+                "hoa_tinh@Ngọ"
+              ],
+              "locTonBranch": "Ngọ"
+            },
+            {
+              "tuple": "1988-02-15 h12 g-1",
+              "yearStem": "Đinh",
+              "branch": "Mão",
+              "hostMajors": [
+                "tu_vi",
+                "tham_lang"
+              ],
+              "sixInHost": [
+                "hoa_tinh"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "kinh_duong"
+              ],
+              "sixInFlanks": [
+                "linh_tinh@Thìn"
+              ],
+              "locTonBranch": "Ngọ"
+            }
+          ],
+          "cohort": {
+            "firesBefore": 22,
+            "firesAfter": 5,
+            "gained": [],
+            "lost": [
+              "1984-06-15 h0 g-1",
+              "1984-06-15 h0 g1",
+              "1987-06-15 h18 g-1",
+              "1987-06-15 h18 g1",
+              "1988-02-15 h12 g-1",
+              "1988-02-15 h12 g1",
+              "1988-08-15 h6 g-1",
+              "1989-09-15 h0 g-1",
+              "1989-09-15 h0 g1",
+              "1990-04-15 h6 g-1",
+              "1990-04-15 h6 g1",
+              "1990-05-15 h6 g-1",
+              "1991-02-15 h18 g-1",
+              "1991-03-15 h0 g-1",
+              "1991-03-15 h0 g1",
+              "1992-01-15 h12 g-1",
+              "1992-01-15 h12 g1"
+            ]
+          }
+        },
+        {
+          "id": "I2-Z6",
+          "reading": "zone broadening (low plausibility): six anywhere in tam phuong tu chinh, every co-host",
+          "predicate": {
+            "tree": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "tai_bach",
+                  "star": "Tử Vi"
+                },
+                {
+                  "op": "or",
+                  "items": [
+                    {
+                      "op": "tam_phuong_tu_chinh",
+                      "target": "tai_bach",
+                      "stars": [
+                        "Kình Dương"
+                      ]
+                    },
+                    {
+                      "op": "tam_phuong_tu_chinh",
+                      "target": "tai_bach",
+                      "stars": [
+                        "Đà La"
+                      ]
+                    },
+                    {
+                      "op": "tam_phuong_tu_chinh",
+                      "target": "tai_bach",
+                      "stars": [
+                        "Hỏa Tinh"
+                      ]
+                    },
+                    {
+                      "op": "tam_phuong_tu_chinh",
+                      "target": "tai_bach",
+                      "stars": [
+                        "Linh Tinh"
+                      ]
+                    },
+                    {
+                      "op": "tam_phuong_tu_chinh",
+                      "target": "tai_bach",
+                      "stars": [
+                        "Địa Không"
+                      ]
+                    },
+                    {
+                      "op": "tam_phuong_tu_chinh",
+                      "target": "tai_bach",
+                      "stars": [
+                        "Địa Kiếp"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "positives": [
+            {
+              "tuple": "1984-03-15 h0 g-1",
+              "yearStem": "Giáp",
+              "branch": "Hợi",
+              "hostMajors": [
+                "tu_vi",
+                "that_sat"
+              ],
+              "sixInHost": [
+                "dia_khong",
+                "dia_kiep"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "kinh_duong"
+              ],
+              "sixInFlanks": [
+                "linh_tinh@Tuất"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1984-05-15 h18 g-1",
+              "yearStem": "Giáp",
+              "branch": "Thìn",
+              "hostMajors": [
+                "tu_vi",
+                "thien_tuong"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "dia_kiep"
+              ],
+              "sixInFlanks": [
+                "kinh_duong@Mão",
+                "hoa_tinh@Tị"
+              ],
+              "locTonBranch": "Dần"
+            },
+            {
+              "tuple": "1984-07-15 h12 g-1",
+              "yearStem": "Giáp",
+              "branch": "Dậu",
+              "hostMajors": [
+                "tu_vi",
+                "tham_lang"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "kinh_duong"
+              ],
+              "sixInTamHop": [
+                "da_la",
+                "dia_khong",
+                "dia_kiep"
+              ],
+              "sixInFlanks": [
+                "hoa_tinh@Thân"
+              ],
+              "locTonBranch": "Dần"
+            }
+          ],
+          "negatives": [
+            {
+              "tuple": "1986-08-15 h18 g-1",
+              "yearStem": "Bính",
+              "branch": "Mùi",
+              "hostMajors": [
+                "tu_vi",
+                "pha_quan"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "kinh_duong@Ngọ",
+                "dia_kiep@Thân"
+              ],
+              "locTonBranch": "Tị"
+            },
+            {
+              "tuple": "1988-01-15 h12 g-1",
+              "yearStem": "Đinh",
+              "branch": "Dần",
+              "hostMajors": [
+                "tu_vi",
+                "thien_phu"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "hoa_tinh@Mão"
+              ],
+              "locTonBranch": "Ngọ"
+            },
+            {
+              "tuple": "1990-11-15 h0 g-1",
+              "yearStem": "Canh",
+              "branch": "Ngọ",
+              "hostMajors": [
+                "tu_vi"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "da_la@Mùi"
+              ],
+              "locTonBranch": "Thân"
+            }
+          ],
+          "cohort": {
+            "firesBefore": 22,
+            "firesAfter": 72,
+            "gained": [
+              "1984-03-15 h0 g-1",
+              "1984-03-15 h0 g1",
+              "1984-05-15 h18 g-1",
+              "1984-05-15 h18 g1",
+              "1984-07-15 h12 g-1",
+              "1984-07-15 h12 g1",
+              "1985-01-15 h18 g-1",
+              "1985-01-15 h18 g1",
+              "1985-07-15 h12 g-1",
+              "1985-07-15 h12 g1",
+              "1985-08-15 h18 g-1",
+              "1986-01-15 h12 g-1",
+              "1986-01-15 h12 g1",
+              "1987-01-15 h0 g-1",
+              "1987-01-15 h0 g1",
+              "1987-07-15 h18 g1",
+              "1987-09-15 h18 g-1",
+              "1987-09-15 h18 g1",
+              "1987-10-15 h18 g-1",
+              "1987-10-15 h18 g1",
+              "1987-11-15 h18 g-1",
+              "1987-11-15 h18 g1",
+              "1987-12-15 h12 g-1",
+              "1987-12-15 h12 g1",
+              "1988-08-15 h6 g1",
+              "1989-04-15 h18 g-1",
+              "1989-04-15 h18 g1",
+              "1989-08-15 h0 g-1",
+              "1989-08-15 h0 g1",
+              "1989-10-15 h0 g-1",
+              "1989-10-15 h0 g1",
+              "1989-10-15 h18 g-1",
+              "1989-10-15 h18 g1",
+              "1990-05-15 h6 g1",
+              "1990-08-15 h18 g-1",
+              "1991-02-15 h18 g1",
+              "1991-06-15 h0 g-1",
+              "1991-06-15 h0 g1",
+              "1991-10-15 h6 g-1",
+              "1991-11-15 h0 g-1",
+              "1991-11-15 h0 g1",
+              "1991-12-15 h6 g1",
+              "1992-07-15 h12 g-1",
+              "1992-07-15 h12 g1",
+              "1992-10-15 h0 g-1",
+              "1992-10-15 h0 g1",
+              "1993-01-15 h6 g-1",
+              "1993-01-15 h6 g1",
+              "1994-12-15 h18 g-1",
+              "1994-12-15 h18 g1"
+            ],
+            "lost": []
+          }
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "claimId": "interp-quanshu-quan-co-cu-mao-host",
+      "palace": "quan_loc",
+      "claimRecord": "docs/knowledge/interpretation-claims.json:311-372 (conditionTree :331-350)",
+      "source": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80",
+        "locator": "juan2/官祿宮/巨門",
+        "pin": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+        "lineRoles": {
+          "ctx:3": "Quan Thien Co entry; no Cu branch",
+          "ctx:12": "Cu entry: 入廟 opening, Thai Duong branch, Co branch Mao 吉美 / Dau 雖美",
+          "ctx:13": "陷宮 clause, then 加 six-adverse 更不美 tail, then dismissal phrase",
+          "ctx:30": "label: Menh-section blocks are not blanket Quan qualifiers",
+          "ctx:32": "Menh-section Co: Co + Cu + adverse = lower pattern",
+          "ctx:49": "Menh-section Cu: Giap-born at Mao with Kinh = broken pattern",
+          "ctx:52": "Cu at Mao/Dau 入廟 with Co"
+        },
+        "sixRunLines": "ctx lines 13, 15, 16, 20, 21",
+        "sharedSpanWith": "#4 interp-quanshu-quan-loc-co-cu-dau-host"
+      },
+      "runtimeContract": {
+        "conditionTree": "and(same_palace(quan_loc, [Thien Co, Cu Mon]), branch(quan_loc, [Mao]))",
+        "wordingScope": "attributes 吉美 to the exact branch; states gia-sat conditions are not evaluated"
+      },
+      "disputed": [
+        "tail scope: separate statement / continuation of 陷宮 (unreachable at Mao: Cu temple 18/18 in every profile) vs entry-wide exclusion",
+        "membership four vs six (identical in cohort); zone host vs tam phuong",
+        "structural: Giap => Kinh at Mao, so every Giap Co+Cu Quan Loc Mao chart has Kinh in host (Menh-section note ctx:49, labelled not a Quan qualifier)"
+      ],
+      "wordingImpact": {
+        "I7-A": "none; existing disclosure accurate",
+        "I7-B": "disclosure \"not evaluated\" becomes inaccurate; wording must say note applies only without listed adverse stars in palace",
+        "I7-G": "stem-specific caveat from a block labelled not a Quan qualifier"
+      },
+      "notes": {
+        "provenance": "as #2; span shared with #4, decide together",
+        "safety": "wording low; runtime false positive medium (4/18 favourable note while opposite-valence clause plausibly met)",
+        "sourceConfidence": "medium on branch clause; low on tail scope",
+        "siblingEffect": "#4: 0/4 hits have six in host; no change under I7-B"
+      },
+      "aiRecommendation": {
+        "label": "AI recommendation — not an owner decision",
+        "choice": "I7-B6",
+        "alternative": "I7-A if the owner reads 更 as tying the tail to the 陷宮 clause",
+        "rationale": [
+          "precautionary: same-sentence opposite-valence tail is an EXCLUSION/ALTERNATIVE_CASE candidate, never an intensifier (framework §3.2)",
+          "small cost (-4 of 18); no change on sibling #4",
+          "six for consistency with #2 recommendation (identical in cohort)",
+          "host-only matches direct_host_only; tam-phuong bound erases the claim",
+          "I7-G not recommended: its block is labelled not a Quan qualifier"
+        ],
+        "cohortEffect": "18 -> 14 (-4)"
+      },
+      "provenanceDigests": {
+        "span": {
+          "file": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-source-span.txt",
+          "sha256": "ae7aec7a8cb175d88b956f6562e7ccc138b45c65268c7bd0f7a7aba5a0966443",
+          "chars": 68,
+          "bytesLf": 202
+        },
+        "context": {
+          "file": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-context.txt",
+          "sha256": "bc5cb3737a70e083f983b4498af51281a266ae35ba2df71aa75fa46e7ad42ba4",
+          "chars": 2260,
+          "bytesLf": 6536
+        },
+        "lines": [
+          {
+            "locator": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-context.txt:3",
+            "sha256": "a6a9db731e2c666e49c900c3fe519839a4b04b62e62ea886361388dfb824599c",
+            "chars": 50,
+            "bytes": 150
+          },
+          {
+            "locator": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-context.txt:12",
+            "sha256": "1dd3b02487479b28c56af886e56c56b32276e02cce49949fc8e6c4e3077f1476",
+            "chars": 45,
+            "bytes": 135
+          },
+          {
+            "locator": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-context.txt:13",
+            "sha256": "3047f52f7baddd0a00ef7afcf000157bf833788c09e4426fe83c441684e93911",
+            "chars": 22,
+            "bytes": 66
+          },
+          {
+            "locator": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-context.txt:32",
+            "sha256": "9aa38fe0464983a6975b7087188d125246010fb4d3a28d1b7e4b6299009cb7d5",
+            "chars": 182,
+            "bytes": 538
+          },
+          {
+            "locator": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-context.txt:49",
+            "sha256": "5986a3a4e413484d355c41e277ca6d4c7ef32149e73b4a9edbfbd538a45be4b7",
+            "chars": 177,
+            "bytes": 525
+          },
+          {
+            "locator": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-context.txt:52",
+            "sha256": "ce91e719962438be574af619d813f981a0ca43752a778217b1a74f48c9816d3c",
+            "chars": 30,
+            "bytes": 90
+          }
+        ],
+        "wordingSha256": "4ac9b9acbb853b7c601c5d2df4e13c2b41522eb489125177ad101fc500efbb62",
+        "wordingChars": 266
+      },
+      "pool": {
+        "definition": "Thiên Cơ + Cự Môn in Quan Lộc (any branch)",
+        "pool": 22,
+        "byBranch": {
+          "Dậu": 4,
+          "Mão": 18
+        },
+        "byHostMajors": {
+          "thien_co+cu_mon": 22
+        }
+      },
+      "interpretations": [
+        {
+          "id": "I7-A",
+          "reading": "adverse tail is a separate statement (or scoped to the 陷宮 clause); predicate unchanged (current runtime)",
+          "predicate": {
+            "tree": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "same_palace",
+                  "target": "quan_loc",
+                  "stars": [
+                    "Thiên Cơ",
+                    "Cự Môn"
+                  ]
+                },
+                {
+                  "op": "branch",
+                  "target": "quan_loc",
+                  "branches": [
+                    "Mão"
+                  ]
+                }
+              ]
+            }
+          },
+          "positives": [
+            {
+              "tuple": "1984-11-15 h0 g-1",
+              "yearStem": "Giáp",
+              "branch": "Mão",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [
+                "kinh_duong"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "dia_khong",
+                "dia_kiep"
+              ],
+              "sixInFlanks": [
+                "hoa_tinh@Dần"
+              ],
+              "locTonBranch": "Dần",
+              "cuMonEngineBrightness": "M"
+            },
+            {
+              "tuple": "1985-06-15 h12 g-1",
+              "yearStem": "Ất",
+              "branch": "Mão",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "hoa_tinh"
+              ],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "da_la@Dần",
+                "kinh_duong@Thìn",
+                "linh_tinh@Thìn"
+              ],
+              "locTonBranch": "Mão",
+              "cuMonEngineBrightness": "M"
+            },
+            {
+              "tuple": "1987-08-15 h18 g-1",
+              "yearStem": "Đinh",
+              "branch": "Mão",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "kinh_duong"
+              ],
+              "sixInFlanks": [
+                "dia_khong@Dần"
+              ],
+              "locTonBranch": "Ngọ",
+              "cuMonEngineBrightness": "M"
+            }
+          ],
+          "negatives": [
+            {
+              "tuple": "1984-08-15 h6 g-1",
+              "yearStem": "Giáp",
+              "branch": "Dậu",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "kinh_duong"
+              ],
+              "sixInTamHop": [
+                "da_la",
+                "linh_tinh"
+              ],
+              "sixInFlanks": [
+                "dia_khong@Thân"
+              ],
+              "locTonBranch": "Dần",
+              "cuMonEngineBrightness": "M"
+            },
+            {
+              "tuple": "1985-02-15 h18 g-1",
+              "yearStem": "Ất",
+              "branch": "Dậu",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "linh_tinh"
+              ],
+              "sixInFlanks": [
+                "dia_kiep@Thân"
+              ],
+              "locTonBranch": "Mão",
+              "cuMonEngineBrightness": "M"
+            },
+            {
+              "tuple": "1984-08-15 h6 g1",
+              "yearStem": "Giáp",
+              "branch": "Dậu",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "kinh_duong"
+              ],
+              "sixInTamHop": [
+                "da_la",
+                "hoa_tinh"
+              ],
+              "sixInFlanks": [
+                "dia_khong@Thân"
+              ],
+              "locTonBranch": "Dần",
+              "cuMonEngineBrightness": "M"
+            }
+          ],
+          "cohort": {
+            "firesBefore": 18,
+            "firesAfter": 18,
+            "gained": [],
+            "lost": []
+          }
+        },
+        {
+          "id": "I7-B6",
+          "reading": "tail is an exclusion on the whole Co co-host clause; six adverse in host",
+          "predicate": {
+            "tree": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "same_palace",
+                      "target": "quan_loc",
+                      "stars": [
+                        "Thiên Cơ",
+                        "Cự Môn"
+                      ]
+                    },
+                    {
+                      "op": "branch",
+                      "target": "quan_loc",
+                      "branches": [
+                        "Mão"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "item": {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "star": "Kình Dương"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "star": "Đà La"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "star": "Hỏa Tinh"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "star": "Linh Tinh"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "star": "Địa Không"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "star": "Địa Kiếp"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "positives": [
+            {
+              "tuple": "1985-06-15 h12 g-1",
+              "yearStem": "Ất",
+              "branch": "Mão",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "hoa_tinh"
+              ],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "da_la@Dần",
+                "kinh_duong@Thìn",
+                "linh_tinh@Thìn"
+              ],
+              "locTonBranch": "Mão",
+              "cuMonEngineBrightness": "M"
+            },
+            {
+              "tuple": "1987-08-15 h18 g-1",
+              "yearStem": "Đinh",
+              "branch": "Mão",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "kinh_duong"
+              ],
+              "sixInFlanks": [
+                "dia_khong@Dần"
+              ],
+              "locTonBranch": "Ngọ",
+              "cuMonEngineBrightness": "M"
+            },
+            {
+              "tuple": "1988-11-15 h0 g-1",
+              "yearStem": "Mậu",
+              "branch": "Mão",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "dia_khong",
+                "dia_kiep"
+              ],
+              "sixInFlanks": [
+                "hoa_tinh@Dần",
+                "da_la@Thìn"
+              ],
+              "locTonBranch": "Tị",
+              "cuMonEngineBrightness": "M"
+            }
+          ],
+          "negatives": [
+            {
+              "tuple": "1984-11-15 h0 g-1",
+              "yearStem": "Giáp",
+              "branch": "Mão",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [
+                "kinh_duong"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "dia_khong",
+                "dia_kiep"
+              ],
+              "sixInFlanks": [
+                "hoa_tinh@Dần"
+              ],
+              "locTonBranch": "Dần",
+              "cuMonEngineBrightness": "M"
+            },
+            {
+              "tuple": "1989-11-15 h0 g-1",
+              "yearStem": "Kỷ",
+              "branch": "Mão",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [
+                "hoa_tinh"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "kinh_duong",
+                "dia_khong",
+                "dia_kiep"
+              ],
+              "sixInFlanks": [],
+              "locTonBranch": "Ngọ",
+              "cuMonEngineBrightness": "M"
+            },
+            {
+              "tuple": "1984-08-15 h6 g-1",
+              "yearStem": "Giáp",
+              "branch": "Dậu",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "kinh_duong"
+              ],
+              "sixInTamHop": [
+                "da_la",
+                "linh_tinh"
+              ],
+              "sixInFlanks": [
+                "dia_khong@Thân"
+              ],
+              "locTonBranch": "Dần",
+              "cuMonEngineBrightness": "M"
+            }
+          ],
+          "cohort": {
+            "firesBefore": 18,
+            "firesAfter": 14,
+            "gained": [],
+            "lost": [
+              "1984-11-15 h0 g-1",
+              "1984-11-15 h0 g1",
+              "1989-11-15 h0 g-1",
+              "1989-11-15 h0 g1"
+            ]
+          }
+        },
+        {
+          "id": "I7-B4",
+          "reading": "tail exclusion with four only (空劫 aliases not adopted)",
+          "predicate": {
+            "tree": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "same_palace",
+                      "target": "quan_loc",
+                      "stars": [
+                        "Thiên Cơ",
+                        "Cự Môn"
+                      ]
+                    },
+                    {
+                      "op": "branch",
+                      "target": "quan_loc",
+                      "branches": [
+                        "Mão"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "item": {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "star": "Kình Dương"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "star": "Đà La"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "star": "Hỏa Tinh"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "star": "Linh Tinh"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "positives": [
+            {
+              "tuple": "1985-06-15 h12 g-1",
+              "yearStem": "Ất",
+              "branch": "Mão",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "hoa_tinh"
+              ],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "da_la@Dần",
+                "kinh_duong@Thìn",
+                "linh_tinh@Thìn"
+              ],
+              "locTonBranch": "Mão",
+              "cuMonEngineBrightness": "M"
+            },
+            {
+              "tuple": "1987-08-15 h18 g-1",
+              "yearStem": "Đinh",
+              "branch": "Mão",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "kinh_duong"
+              ],
+              "sixInFlanks": [
+                "dia_khong@Dần"
+              ],
+              "locTonBranch": "Ngọ",
+              "cuMonEngineBrightness": "M"
+            },
+            {
+              "tuple": "1988-11-15 h0 g-1",
+              "yearStem": "Mậu",
+              "branch": "Mão",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "dia_khong",
+                "dia_kiep"
+              ],
+              "sixInFlanks": [
+                "hoa_tinh@Dần",
+                "da_la@Thìn"
+              ],
+              "locTonBranch": "Tị",
+              "cuMonEngineBrightness": "M"
+            }
+          ],
+          "negatives": [
+            {
+              "tuple": "1984-11-15 h0 g-1",
+              "yearStem": "Giáp",
+              "branch": "Mão",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [
+                "kinh_duong"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "dia_khong",
+                "dia_kiep"
+              ],
+              "sixInFlanks": [
+                "hoa_tinh@Dần"
+              ],
+              "locTonBranch": "Dần",
+              "cuMonEngineBrightness": "M"
+            },
+            {
+              "tuple": "1989-11-15 h0 g-1",
+              "yearStem": "Kỷ",
+              "branch": "Mão",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [
+                "hoa_tinh"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "kinh_duong",
+                "dia_khong",
+                "dia_kiep"
+              ],
+              "sixInFlanks": [],
+              "locTonBranch": "Ngọ",
+              "cuMonEngineBrightness": "M"
+            },
+            {
+              "tuple": "1984-08-15 h6 g-1",
+              "yearStem": "Giáp",
+              "branch": "Dậu",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "kinh_duong"
+              ],
+              "sixInTamHop": [
+                "da_la",
+                "linh_tinh"
+              ],
+              "sixInFlanks": [
+                "dia_khong@Thân"
+              ],
+              "locTonBranch": "Dần",
+              "cuMonEngineBrightness": "M"
+            }
+          ],
+          "cohort": {
+            "firesBefore": 18,
+            "firesAfter": 14,
+            "gained": [],
+            "lost": [
+              "1984-11-15 h0 g-1",
+              "1984-11-15 h0 g1",
+              "1989-11-15 h0 g-1",
+              "1989-11-15 h0 g1"
+            ]
+          }
+        },
+        {
+          "id": "I7-Bz",
+          "reading": "tail exclusion, six, zone tam phuong tu chinh (low plausibility)",
+          "predicate": {
+            "tree": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "same_palace",
+                      "target": "quan_loc",
+                      "stars": [
+                        "Thiên Cơ",
+                        "Cự Môn"
+                      ]
+                    },
+                    {
+                      "op": "branch",
+                      "target": "quan_loc",
+                      "branches": [
+                        "Mão"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "item": {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "tam_phuong_tu_chinh",
+                        "target": "quan_loc",
+                        "stars": [
+                          "Kình Dương"
+                        ]
+                      },
+                      {
+                        "op": "tam_phuong_tu_chinh",
+                        "target": "quan_loc",
+                        "stars": [
+                          "Đà La"
+                        ]
+                      },
+                      {
+                        "op": "tam_phuong_tu_chinh",
+                        "target": "quan_loc",
+                        "stars": [
+                          "Hỏa Tinh"
+                        ]
+                      },
+                      {
+                        "op": "tam_phuong_tu_chinh",
+                        "target": "quan_loc",
+                        "stars": [
+                          "Linh Tinh"
+                        ]
+                      },
+                      {
+                        "op": "tam_phuong_tu_chinh",
+                        "target": "quan_loc",
+                        "stars": [
+                          "Địa Không"
+                        ]
+                      },
+                      {
+                        "op": "tam_phuong_tu_chinh",
+                        "target": "quan_loc",
+                        "stars": [
+                          "Địa Kiếp"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "positives": [
+            {
+              "tuple": "1991-02-15 h6 g1",
+              "yearStem": "Tân",
+              "branch": "Mão",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "dia_kiep@Dần"
+              ],
+              "locTonBranch": "Dậu",
+              "cuMonEngineBrightness": "M"
+            }
+          ],
+          "negatives": [
+            {
+              "tuple": "1984-11-15 h0 g-1",
+              "yearStem": "Giáp",
+              "branch": "Mão",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [
+                "kinh_duong"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "dia_khong",
+                "dia_kiep"
+              ],
+              "sixInFlanks": [
+                "hoa_tinh@Dần"
+              ],
+              "locTonBranch": "Dần",
+              "cuMonEngineBrightness": "M"
+            },
+            {
+              "tuple": "1985-06-15 h12 g-1",
+              "yearStem": "Ất",
+              "branch": "Mão",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "hoa_tinh"
+              ],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "da_la@Dần",
+                "kinh_duong@Thìn",
+                "linh_tinh@Thìn"
+              ],
+              "locTonBranch": "Mão",
+              "cuMonEngineBrightness": "M"
+            },
+            {
+              "tuple": "1987-08-15 h18 g-1",
+              "yearStem": "Đinh",
+              "branch": "Mão",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "kinh_duong"
+              ],
+              "sixInFlanks": [
+                "dia_khong@Dần"
+              ],
+              "locTonBranch": "Ngọ",
+              "cuMonEngineBrightness": "M"
+            }
+          ],
+          "cohort": {
+            "firesBefore": 18,
+            "firesAfter": 1,
+            "gained": [],
+            "lost": [
+              "1984-11-15 h0 g-1",
+              "1984-11-15 h0 g1",
+              "1985-06-15 h12 g-1",
+              "1985-06-15 h12 g1",
+              "1987-08-15 h18 g-1",
+              "1987-08-15 h18 g1",
+              "1988-11-15 h0 g-1",
+              "1988-11-15 h0 g1",
+              "1989-11-15 h0 g-1",
+              "1989-11-15 h0 g1",
+              "1990-09-15 h18 g-1",
+              "1990-09-15 h18 g1",
+              "1991-02-15 h6 g-1",
+              "1992-02-15 h6 g-1",
+              "1992-02-15 h6 g1",
+              "1992-11-15 h0 g-1",
+              "1992-11-15 h0 g1"
+            ]
+          }
+        },
+        {
+          "id": "I7-G",
+          "reading": "import of the Menh-section Cu Mon note (Giap-born, Kinh in palace = broken); not a Quan qualifier by its own label",
+          "predicate": {
+            "tree": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "same_palace",
+                  "target": "quan_loc",
+                  "stars": [
+                    "Thiên Cơ",
+                    "Cự Môn"
+                  ]
+                },
+                {
+                  "op": "branch",
+                  "target": "quan_loc",
+                  "branches": [
+                    "Mão"
+                  ]
+                }
+              ]
+            },
+            "extra": "not (lunar year stem Giáp AND Kình Dương in quan_loc)"
+          },
+          "positives": [
+            {
+              "tuple": "1985-06-15 h12 g-1",
+              "yearStem": "Ất",
+              "branch": "Mão",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "hoa_tinh"
+              ],
+              "sixInTamHop": [],
+              "sixInFlanks": [
+                "da_la@Dần",
+                "kinh_duong@Thìn",
+                "linh_tinh@Thìn"
+              ],
+              "locTonBranch": "Mão",
+              "cuMonEngineBrightness": "M"
+            },
+            {
+              "tuple": "1987-08-15 h18 g-1",
+              "yearStem": "Đinh",
+              "branch": "Mão",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "kinh_duong"
+              ],
+              "sixInFlanks": [
+                "dia_khong@Dần"
+              ],
+              "locTonBranch": "Ngọ",
+              "cuMonEngineBrightness": "M"
+            },
+            {
+              "tuple": "1988-11-15 h0 g-1",
+              "yearStem": "Mậu",
+              "branch": "Mão",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "dia_khong",
+                "dia_kiep"
+              ],
+              "sixInFlanks": [
+                "hoa_tinh@Dần",
+                "da_la@Thìn"
+              ],
+              "locTonBranch": "Tị",
+              "cuMonEngineBrightness": "M"
+            }
+          ],
+          "negatives": [
+            {
+              "tuple": "1984-11-15 h0 g-1",
+              "yearStem": "Giáp",
+              "branch": "Mão",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [
+                "kinh_duong"
+              ],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "dia_khong",
+                "dia_kiep"
+              ],
+              "sixInFlanks": [
+                "hoa_tinh@Dần"
+              ],
+              "locTonBranch": "Dần",
+              "cuMonEngineBrightness": "M"
+            },
+            {
+              "tuple": "1984-08-15 h6 g-1",
+              "yearStem": "Giáp",
+              "branch": "Dậu",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [
+                "kinh_duong"
+              ],
+              "sixInTamHop": [
+                "da_la",
+                "linh_tinh"
+              ],
+              "sixInFlanks": [
+                "dia_khong@Thân"
+              ],
+              "locTonBranch": "Dần",
+              "cuMonEngineBrightness": "M"
+            },
+            {
+              "tuple": "1985-02-15 h18 g-1",
+              "yearStem": "Ất",
+              "branch": "Dậu",
+              "hostMajors": [
+                "thien_co",
+                "cu_mon"
+              ],
+              "sixInHost": [],
+              "thienKhongInHost": false,
+              "sixInOpposite": [],
+              "sixInTamHop": [
+                "linh_tinh"
+              ],
+              "sixInFlanks": [
+                "dia_kiep@Thân"
+              ],
+              "locTonBranch": "Mão",
+              "cuMonEngineBrightness": "M"
+            }
+          ],
+          "cohort": {
+            "firesBefore": 18,
+            "firesAfter": 16,
+            "gained": [],
+            "lost": [
+              "1984-11-15 h0 g-1",
+              "1984-11-15 h0 g1"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
