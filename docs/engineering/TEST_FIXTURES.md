@@ -135,6 +135,7 @@ Dữ liệu dựng trong test, database tạm, hoặc lỗi giả. Không dùng 
 - `safeErrorLog.test.mjs`
 - `evidenceV3.test.mjs`
 - `interpretationPipeline.test.mjs`
+- `contradictionHandling.test.mjs`: synthetic contradiction-path fixtures, plus a real-catalog check that 0 contradictions fire over the 1,152 cohort; no claim declarations are changed ([CONTRADICTION_FRAMEWORK.md](CONTRADICTION_FRAMEWORK.md)).
 - `sprint11bInterpretation.test.mjs`
 - `sprint11c12Evidence.test.mjs`
 - `internalSlice.test.mjs`
