@@ -1,0 +1,56 @@
+{
+  "id": "S-PUB-01",
+  "classification": "current public calculation provenance; requirement-scope discrepancy, not a semantic diagnostics leak",
+  "input": {
+    "day": 15,
+    "month": 2,
+    "year": 1994,
+    "hour": 0,
+    "gender": 1
+  },
+  "expected": "no source-identifying fields anywhere in the public DTO under the literal requested guarantee",
+  "outcome": "FAIL",
+  "actual": [
+    {
+      "path": "$.statements.0.formulaEvaluations.0.sourceProfile",
+      "value": "tan-bien"
+    },
+    {
+      "path": "$.statements.0.formulaEvaluations.1.sourceProfile",
+      "value": "tan-bien"
+    },
+    {
+      "path": "$.statements.0.formulaEvaluations.2.sourceProfile",
+      "value": "tan-bien"
+    },
+    {
+      "path": "$.statements.0.formulaEvaluations.3.sourceProfile",
+      "value": "modern-structural"
+    },
+    {
+      "path": "$.statements.12.formulaEvaluations.0.sourceProfile",
+      "value": "tan-bien"
+    },
+    {
+      "path": "$.statements.12.formulaEvaluations.1.sourceProfile",
+      "value": "tan-bien"
+    },
+    {
+      "path": "$.statements.12.formulaEvaluations.2.sourceProfile",
+      "value": "tan-bien"
+    },
+    {
+      "path": "$.statements.12.formulaEvaluations.3.sourceProfile",
+      "value": "modern-structural"
+    },
+    {
+      "path": "$.time.capabilities.dai_han_modern.sourceId",
+      "value": "iztro-modern-software"
+    },
+    {
+      "path": "$.time.capabilities.tieu_han_modern.sourceId",
+      "value": "iztro-modern-software"
+    }
+  ],
+  "recommendation": "owner must distinguish permitted calculation provenance from withheld interpretation/diagnostic sources before any API change"
+}

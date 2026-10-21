@@ -1,0 +1,21 @@
+# Semantic shadow evaluation — independent validation plan
+
+Baseline: latest fetched main `9d3e1e4ec6c7974bc4b013929f0c3fbb84b7f54b`, 2026-10-21. Isolated existing worktree `D:/Project/b3_tuvi-integ`, new branch `codex/semantic-shadow-validation`. Main contains #146/#148 semantic modules and #147/#149 independent validation/delivery. At discovery there is no open Claude PR and no pipeline-integrated shadow adapter; diagnostic-only execution must not be presented as proof of an unavailable integration.
+
+## Ownership
+
+- Agent A: `backend/test/semanticShadowDifferential.test.mjs`, optional `backend/test/fixtures/shadowOracle.mjs`, `semantic-shadow-validation/differential-evidence.json`. Independently compare literal contracts, legacy predicates and semantic conditions over all fourteen claims and 1,152 charts; distinguish unmapped/formula-bound conditions and source-gated readings. Compare actual diagnostics with independent experimental fixtures, retain exact witnesses.
+- Agent B: `backend/test/semanticShadowAdversarial.test.mjs`, `backend/scripts/verificationMutantsShadow.mjs`, optional desired-contract probes in `backend/test/fixtures/semanticShadowFindings.mjs`, `semantic-shadow-validation/adversarial-evidence.json`. Attack gates, approvals, malformed metadata, profiles, multi-star/exclusion behavior and bounds; add bounded transient mutations. Do not hide confirmed unsafe behavior in passing regressions.
+- Parent: focused HTTP release/log/persistence isolation test, shared registration/classification/package/mutation CLI wiring, integration discovery, full validation, plan/report/handoff/delivery. Own no runtime or source-approval implementation.
+
+## Execution and evidence
+
+1. Read roadmap, previous reports, current condition/qualifier/brightness/contradiction/diagnostics architecture, packets and source bindings. Record actual baseline and accessible integration SHA.
+2. Reuse independent literal predicates and previous packet/calendar fixtures. New expected values must not come from the evaluator under test. Missing semantic mappings are `EXPECTED_UNRESOLVED`; unsupported source semantics do not become false parity. Synthetic profile approval is fixture-only and cannot establish a real decision.
+3. Implement the differential cohort, experimental positive/negative witness checks, focused structural/adversarial checks and real HTTP attempts to activate or retrieve diagnostics. Prove public DTOs/prose remain closed, birth sentinels absent from logs/database and public options cannot activate diagnostics. Do not expose a test route or weaken the no-import guard.
+4. Run focused units, then targeted HTTP integration; register tests exactly once. Run meaningful new mutations and the bounded combined sample with independent generated/killed/survived/invalid/incomplete totals. Runtime sources remain untouched.
+5. Run backend CI, relevant existing public/privacy regressions, research integrity/freeze/regression and docs links. Reuse unchanged frontend evidence only as historical context; hosted CI independently exercises frontend. No browser E2E is justified by this backend-only diff.
+6. Agents independently review the other's current changes and parent integration changes. Parent validates findings; original author fixes only confirmed test/tool issues; fresh review follows fixes. Limit to two agents. Parent alone declares scoped PASS/FAIL/INCOMPLETE. Runtime defects become exact repository handoffs to Claude, with desired-contract FAIL evidence.
+7. Fetch again for an available Claude integration PR and main drift; validate an accessible exact branch in a separate checkout if necessary, without importing its production changes. If a shadow adapter remains absent, report its integration coverage incomplete while completing available module/diagnostic checks. Commit, push and open a focused Draft PR to main; observe hosted CI. Do not merge, deploy, activate interpretations or modify approval decisions.
+
+Success preserves fourteen withheld claims, 16,128 current decisions, 647/1,152 charts, 770 internal hits and zero public interpretation releases. Source truth, expert golden charts and arbitrary full-engine coverage claims remain outside the proven scope.

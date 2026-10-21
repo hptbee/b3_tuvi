@@ -1,0 +1,93 @@
+{
+  "scope": "synthetic malformed internal API inputs; no public exploit demonstrated, no source decision",
+  "findings": [
+    {
+      "id": "SHADOW-D01",
+      "input": "One otherwise-valid loaded scenario; readings[0].condition is 10,000 nested {op:not,item} nodes",
+      "inputClass": "JSON-representable acyclic data; explicit isolated child with 5000 ms timeout",
+      "expected": "Bounded structured rejection or UNRESOLVED; no unbounded validator recursion",
+      "actual": "RangeError: Maximum call stack size exceeded",
+      "outcome": "FAIL"
+    },
+    {
+      "id": "SHADOW-D02",
+      "input": "Caller-supplied rt profile with enumerable throwing approval.reviewers getter",
+      "inputClass": "JavaScript caller object; accessor is not JSON-representable",
+      "expected": "Reject malformed approval/profile without invoking accessor; no throw",
+      "actual": "Error: approval getter executed",
+      "outcome": "FAIL"
+    },
+    {
+      "id": "SHADOW-D03",
+      "input": "Synthetic approved relation/profile with reviewers=['ONLY-ONE']; reviewers.length=2 (a sparse hole, not JSON null)",
+      "inputClass": "JavaScript sparse hole; JSON round-trip converts hole to null, which must remain a rejecting control",
+      "expected": "Sparse reviewers cannot satisfy the two-distinct-reviewer approval contract; relation has no active effect and brightness remains UNRESOLVED",
+      "actual": {
+        "validation": {
+          "ok": true,
+          "errors": []
+        },
+        "effects": [
+          {
+            "pair": [
+              "a",
+              "b"
+            ],
+            "sharedPalaces": [
+              "menh"
+            ],
+            "structuralState": "UNRESOLVED",
+            "declarationId": "synthetic-sparse-reviewers",
+            "declaredState": "APPROVED_CONTRADICTION",
+            "activeEffect": "CONTRADICTION",
+            "reasons": [
+              "same_palace_cofire",
+              "approved_contradiction_active"
+            ]
+          }
+        ],
+        "brightness": {
+          "status": "ENGINE_CONVENTION",
+          "grade": "B",
+          "profile": {
+            "id": "rt-engine-convention",
+            "version": 1,
+            "kind": "ENGINE_CONVENTION",
+            "registered": false,
+            "approval": {
+              "status": "approved",
+              "ref": "SYNTHETIC_NOT_A_REAL_DECISION"
+            }
+          },
+          "reasons": []
+        },
+        "jsonNullControl": {
+          "validation": {
+            "ok": false,
+            "errors": [
+              {
+                "code": "bad_reviewers",
+                "path": "approval.reviewers"
+              }
+            ]
+          },
+          "brightness": {
+            "status": "UNRESOLVED",
+            "grade": null,
+            "profile": {
+              "id": "rt-engine-convention",
+              "version": null,
+              "kind": null,
+              "registered": null,
+              "approval": null
+            },
+            "reasons": [
+              "PROFILE_INVALID"
+            ]
+          }
+        }
+      },
+      "outcome": "FAIL"
+    }
+  ]
+}

@@ -38,6 +38,8 @@ export const unitTests = [
     'test/calendarBoundaryExtensionV1.test.mjs',
     'test/semanticScenarioV1.test.mjs',
     'test/semanticReliabilityV1.test.mjs',
+    'test/semanticShadowDifferential.test.mjs',
+    'test/semanticShadowAdversarial.test.mjs',
     'test/verificationMutationHarness.test.mjs',
     'test/placement.tables.test.mjs',
     'test/combinationMatch.test.mjs',
@@ -110,6 +112,7 @@ export const unitTests = [
 ];
 
 export const integrationTests = [
+    'test/semanticShadowIsolation.integration.test.mjs',
     'test/publicApiSecurity.integration.test.mjs',
     'test/numerologyRateCapacity.integration.test.mjs',
     'test/apiPrivacy.integration.test.mjs',
