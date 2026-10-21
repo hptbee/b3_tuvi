@@ -493,6 +493,8 @@ test('isolation: unreachable from server.js; no production module refers to the 
     assert.ok(reached.size > 20 && [...reached].some((f) => f.endsWith(path.join('src', 'app.js'))), 'the walk sees the real server graph');
     for (const f of reached) assert.ok(!/provisionalProfile|b3-provisional-editorial|[\\/]profiles[\\/]/.test(f), `${f} is reachable from server.js`);
     const allowed = new Set([path.join(BACKEND, 'src', 'knowledge', 'semantics', 'provisionalProfile.js'), path.join(BACKEND, 'scripts', 'provisionalProfileReport.mjs'),
+        // Read-only independent audit script (docs/engineering/quality/PROVISIONAL_PROFILE_AUDIT.md); not runtime code.
+        path.join(BACKEND, 'scripts', 'provisionalProfileAudit.mjs'),
         // The test runner registers this test file by name; it is not runtime code.
         path.join(BACKEND, 'scripts', 'runTests.mjs')]);
     for (const f of [...scan(path.join(BACKEND, 'src')), ...scan(path.join(BACKEND, 'scripts')), path.join(BACKEND, 'server.js')].filter((x) => /\.(m?js)$/.test(x))) {
