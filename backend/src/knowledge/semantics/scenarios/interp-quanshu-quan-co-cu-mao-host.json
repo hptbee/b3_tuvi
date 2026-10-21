@@ -1,0 +1,377 @@
+{
+  "schemaVersion": "semantic-scenario/v1",
+  "label": "EXPERIMENTAL_NOT_APPROVED",
+  "status": "AI engineering diagnostic input (model claude-opus-5-5). Not an owner decision, panel decision, Source Review score, approval or release. Every qualifier is inactive; R-CO and R-ZONE are not applied as defaults.",
+  "claimId": "interp-quanshu-quan-co-cu-mao-host",
+  "n": 7,
+  "palace": "quan_loc",
+  "sourceProfile": "quanshu-iztro-2f00e2ab",
+  "sourceRef": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "locator": "juan2/官祿宮/巨門"
+  },
+  "composition": "REPLACES_CONDITION_TREE",
+  "adjudication": "docs/engineering/quality/adjudication/claims_01_02_07.json",
+  "baselineReadingId": "I7-A",
+  "readings": [
+    {
+      "id": "I7-A",
+      "description": "adverse tail is a separate statement (or scoped to the 陷宮 clause); predicate unchanged (current runtime)",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/官祿宮/巨門"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_01_02_07.json#/claims/2/interpretations/0",
+      "dependsOnDecisions": [
+        "D-06"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "quan_loc",
+            "starIds": [
+              "thien_co",
+              "cu_mon"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "quan_loc",
+            "branchIds": [
+              4
+            ]
+          }
+        ]
+      },
+      "qualifiers": [],
+      "witnesses": {
+        "positive": [
+          "1984-11-15 h0 g-1",
+          "1985-06-15 h12 g-1",
+          "1987-08-15 h18 g-1"
+        ],
+        "negative": [
+          "1984-08-15 h6 g-1",
+          "1985-02-15 h18 g-1",
+          "1984-08-15 h6 g1"
+        ]
+      }
+    },
+    {
+      "id": "I7-B6",
+      "description": "tail is an exclusion on the whole Co co-host clause; six adverse in host",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/官祿宮/巨門"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_01_02_07.json#/claims/2/interpretations/1",
+      "dependsOnDecisions": [
+        "D-06",
+        "X-01",
+        "X-02",
+        "D-04"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "quan_loc",
+            "starIds": [
+              "thien_co",
+              "cu_mon"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "quan_loc",
+            "branchIds": [
+              4
+            ]
+          }
+        ]
+      },
+      "qualifiers": [
+        {
+          "id": "tail-six-host",
+          "kind": "EXCLUSION",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "dia_kiep"
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/官祿宮/巨門"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1985-06-15 h12 g-1",
+          "1987-08-15 h18 g-1",
+          "1988-11-15 h0 g-1"
+        ],
+        "negative": [
+          "1984-11-15 h0 g-1",
+          "1989-11-15 h0 g-1",
+          "1984-08-15 h6 g-1"
+        ]
+      }
+    },
+    {
+      "id": "I7-B4",
+      "description": "tail exclusion with four only (空劫 aliases not adopted)",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/官祿宮/巨門"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_01_02_07.json#/claims/2/interpretations/2",
+      "dependsOnDecisions": [
+        "D-06",
+        "X-01",
+        "X-02"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "quan_loc",
+            "starIds": [
+              "thien_co",
+              "cu_mon"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "quan_loc",
+            "branchIds": [
+              4
+            ]
+          }
+        ]
+      },
+      "qualifiers": [
+        {
+          "id": "tail-four-host",
+          "kind": "EXCLUSION",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "linh_tinh"
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/官祿宮/巨門"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1985-06-15 h12 g-1",
+          "1987-08-15 h18 g-1",
+          "1988-11-15 h0 g-1"
+        ],
+        "negative": [
+          "1984-11-15 h0 g-1",
+          "1989-11-15 h0 g-1",
+          "1984-08-15 h6 g-1"
+        ]
+      }
+    },
+    {
+      "id": "I7-Bz",
+      "description": "tail exclusion, six, zone tam phuong tu chinh (low plausibility)",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/官祿宮/巨門"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_01_02_07.json#/claims/2/interpretations/3",
+      "dependsOnDecisions": [
+        "D-06",
+        "X-01",
+        "X-02"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "same_palace",
+            "target": "quan_loc",
+            "starIds": [
+              "thien_co",
+              "cu_mon"
+            ]
+          },
+          {
+            "op": "branch",
+            "target": "quan_loc",
+            "branchIds": [
+              4
+            ]
+          }
+        ]
+      },
+      "qualifiers": [
+        {
+          "id": "tail-six-tptc",
+          "kind": "EXCLUSION",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "quan_loc",
+                "starIds": [
+                  "kinh_duong"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "quan_loc",
+                "starIds": [
+                  "da_la"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "quan_loc",
+                "starIds": [
+                  "hoa_tinh"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "quan_loc",
+                "starIds": [
+                  "linh_tinh"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "quan_loc",
+                "starIds": [
+                  "dia_khong"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "quan_loc",
+                "starIds": [
+                  "dia_kiep"
+                ]
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/官祿宮/巨門"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1991-02-15 h6 g1"
+        ],
+        "negative": [
+          "1984-11-15 h0 g-1",
+          "1985-06-15 h12 g-1",
+          "1987-08-15 h18 g-1"
+        ]
+      }
+    }
+  ],
+  "unrepresentableReadings": [
+    {
+      "id": "I7-G",
+      "description": "import of the Menh-section Cu Mon note (Giap-born, Kinh in palace = broken); not a Quan qualifier by its own label",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/官祿宮/巨門"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_01_02_07.json#/claims/2/interpretations/4",
+      "dependsOnDecisions": [
+        "D-06"
+      ],
+      "representable": false,
+      "unsupportedOperand": "year_stem",
+      "reason": "Needs the lunar year stem (Giáp) as a condition operand; the semantic grammar has no year-stem operand (register D-06: not expressible).",
+      "witnesses": {
+        "positive": [
+          "1985-06-15 h12 g-1",
+          "1987-08-15 h18 g-1",
+          "1988-11-15 h0 g-1"
+        ],
+        "negative": [
+          "1984-11-15 h0 g-1",
+          "1984-08-15 h6 g-1",
+          "1985-02-15 h18 g-1"
+        ]
+      }
+    }
+  ]
+}

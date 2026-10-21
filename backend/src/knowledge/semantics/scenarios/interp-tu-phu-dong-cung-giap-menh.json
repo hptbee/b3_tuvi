@@ -1,0 +1,852 @@
+{
+  "schemaVersion": "semantic-scenario/v1",
+  "label": "EXPERIMENTAL_NOT_APPROVED",
+  "status": "AI engineering diagnostic input (model claude-opus-5-5). Not an owner decision, panel decision, Source Review score, approval or release. Every qualifier is inactive; R-CO and R-ZONE are not applied as defaults.",
+  "claimId": "interp-tu-phu-dong-cung-giap-menh",
+  "n": 1,
+  "palace": "menh",
+  "sourceProfile": "tan-bien",
+  "sourceRef": {
+    "sourceId": "thai-thu-lang-tan-bien",
+    "locator": "phu-giai/57"
+  },
+  "composition": "CONJOINS_RUNTIME_GATE",
+  "compositionNote": "The claim is FORMULA_BOUND (tu_phu_dong_cung plus year stem Giáp). The semantic grammar has no formula or year-stem operand, so the unchanged runtime gate (eligibility.js, called through the pipeline) is required and the reading condition is a conjunct over it. The condition restates the structural core of the formula (Tử Vi and Thiên Phủ in Mệnh at Dần or Thân); the year stem and formula binding stay with the runtime gate.",
+  "adjudication": "docs/engineering/quality/adjudication/claims_01_02_07.json",
+  "baselineReadingId": "I1-A",
+  "readings": [
+    {
+      "id": "I1-A",
+      "description": "commentary sentence stands alone; verse no-Sat does not govern (current runtime)",
+      "sourceRef": {
+        "sourceId": "thai-thu-lang-tan-bien",
+        "locator": "phu-giai/57"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_01_02_07.json#/claims/0/interpretations/0",
+      "dependsOnDecisions": [
+        "D-01"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "tu_vi",
+              "thien_phu"
+            ],
+            "mode": "includes"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              3,
+              9
+            ]
+          }
+        ]
+      },
+      "qualifiers": [],
+      "witnesses": {
+        "positive": [
+          "1994-02-15 h0 g-1",
+          "1994-02-15 h0 g1"
+        ],
+        "negative": [
+          "1986-11-15 h6 g-1",
+          "1989-05-15 h6 g-1",
+          "1989-11-15 h6 g-1"
+        ]
+      }
+    },
+    {
+      "id": "I1-B4",
+      "description": "no-Sat governs; Sat = Kinh/Da/Hoa/Linh; host palace only",
+      "sourceRef": {
+        "sourceId": "thai-thu-lang-tan-bien",
+        "locator": "phu-giai/57"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_01_02_07.json#/claims/0/interpretations/1",
+      "dependsOnDecisions": [
+        "D-01",
+        "D-02"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "tu_vi",
+              "thien_phu"
+            ],
+            "mode": "includes"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              3,
+              9
+            ]
+          }
+        ]
+      },
+      "qualifiers": [
+        {
+          "id": "sat-four-host",
+          "kind": "EXCLUSION",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "linh_tinh"
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "thai-thu-lang-tan-bien",
+            "locator": "phu-giai/57"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1994-02-15 h0 g-1",
+          "1994-02-15 h0 g1"
+        ],
+        "negative": [
+          "1986-11-15 h6 g-1",
+          "1989-05-15 h6 g-1",
+          "1989-11-15 h6 g-1"
+        ]
+      }
+    },
+    {
+      "id": "I1-B6",
+      "description": "no-Sat governs; Sat = six (adds Dia Khong/Dia Kiep); host palace only",
+      "sourceRef": {
+        "sourceId": "thai-thu-lang-tan-bien",
+        "locator": "phu-giai/57"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_01_02_07.json#/claims/0/interpretations/2",
+      "dependsOnDecisions": [
+        "D-01",
+        "D-02"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "tu_vi",
+              "thien_phu"
+            ],
+            "mode": "includes"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              3,
+              9
+            ]
+          }
+        ]
+      },
+      "qualifiers": [
+        {
+          "id": "sat-six-host",
+          "kind": "EXCLUSION",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "dia_kiep"
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "thai-thu-lang-tan-bien",
+            "locator": "phu-giai/57"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1994-02-15 h0 g-1",
+          "1994-02-15 h0 g1"
+        ],
+        "negative": [
+          "1986-11-15 h6 g-1",
+          "1989-05-15 h6 g-1",
+          "1989-11-15 h6 g-1"
+        ]
+      }
+    },
+    {
+      "id": "I1-C4",
+      "description": "no-Sat governs; four; tam phuong tu chinh (host+opposite+tam hop)",
+      "sourceRef": {
+        "sourceId": "thai-thu-lang-tan-bien",
+        "locator": "phu-giai/57"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_01_02_07.json#/claims/0/interpretations/3",
+      "dependsOnDecisions": [
+        "D-01",
+        "D-02"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "tu_vi",
+              "thien_phu"
+            ],
+            "mode": "includes"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              3,
+              9
+            ]
+          }
+        ]
+      },
+      "qualifiers": [
+        {
+          "id": "sat-four-tptc",
+          "kind": "EXCLUSION",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                  "kinh_duong"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                  "da_la"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                  "hoa_tinh"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                  "linh_tinh"
+                ]
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "thai-thu-lang-tan-bien",
+            "locator": "phu-giai/57"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1994-02-15 h0 g-1",
+          "1994-02-15 h0 g1"
+        ],
+        "negative": [
+          "1986-11-15 h6 g-1",
+          "1989-05-15 h6 g-1",
+          "1989-11-15 h6 g-1"
+        ]
+      }
+    },
+    {
+      "id": "I1-C6",
+      "description": "no-Sat governs; six; tam phuong tu chinh",
+      "sourceRef": {
+        "sourceId": "thai-thu-lang-tan-bien",
+        "locator": "phu-giai/57"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_01_02_07.json#/claims/0/interpretations/4",
+      "dependsOnDecisions": [
+        "D-01",
+        "D-02"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "tu_vi",
+              "thien_phu"
+            ],
+            "mode": "includes"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              3,
+              9
+            ]
+          }
+        ]
+      },
+      "qualifiers": [
+        {
+          "id": "sat-six-tptc",
+          "kind": "EXCLUSION",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                  "kinh_duong"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                  "da_la"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                  "hoa_tinh"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                  "linh_tinh"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                  "dia_khong"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                  "dia_kiep"
+                ]
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "thai-thu-lang-tan-bien",
+            "locator": "phu-giai/57"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1994-02-15 h0 g-1",
+          "1994-02-15 h0 g1"
+        ],
+        "negative": [
+          "1986-11-15 h6 g-1",
+          "1989-05-15 h6 g-1",
+          "1989-11-15 h6 g-1"
+        ]
+      }
+    },
+    {
+      "id": "I1-D4",
+      "description": "no-Sat governs; four; tam phuong tu chinh plus both flanking palaces",
+      "sourceRef": {
+        "sourceId": "thai-thu-lang-tan-bien",
+        "locator": "phu-giai/57"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_01_02_07.json#/claims/0/interpretations/5",
+      "dependsOnDecisions": [
+        "D-01",
+        "D-02",
+        "D-03"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "tu_vi",
+              "thien_phu"
+            ],
+            "mode": "includes"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              3,
+              9
+            ]
+          }
+        ]
+      },
+      "qualifiers": [
+        {
+          "id": "sat-four-tptc",
+          "kind": "EXCLUSION",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                  "kinh_duong"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                  "da_la"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                  "hoa_tinh"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                  "linh_tinh"
+                ]
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "thai-thu-lang-tan-bien",
+            "locator": "phu-giai/57"
+          }
+        },
+        {
+          "id": "sat-four-flanks",
+          "kind": "EXCLUSION",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "phu_mau",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_mau",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_mau",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_mau",
+                    "starId": "linh_tinh"
+                  }
+                ]
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "linh_tinh"
+                  }
+                ]
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "thai-thu-lang-tan-bien",
+            "locator": "phu-giai/57"
+          }
+        }
+      ],
+      "encodingNote": "Flanks of Mệnh are encoded as the Phụ Mẫu and Huynh Đệ palaces, which are always the two branch neighbours of Mệnh.",
+      "witnesses": {
+        "positive": [],
+        "negative": [
+          "1994-02-15 h0 g-1",
+          "1986-11-15 h6 g-1",
+          "1989-05-15 h6 g-1"
+        ]
+      }
+    },
+    {
+      "id": "I1-D6",
+      "description": "no-Sat governs; six; tam phuong tu chinh plus both flanking palaces",
+      "sourceRef": {
+        "sourceId": "thai-thu-lang-tan-bien",
+        "locator": "phu-giai/57"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_01_02_07.json#/claims/0/interpretations/6",
+      "dependsOnDecisions": [
+        "D-01",
+        "D-02",
+        "D-03"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "tu_vi",
+              "thien_phu"
+            ],
+            "mode": "includes"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              3,
+              9
+            ]
+          }
+        ]
+      },
+      "qualifiers": [
+        {
+          "id": "sat-six-tptc",
+          "kind": "EXCLUSION",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                  "kinh_duong"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                  "da_la"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                  "hoa_tinh"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                  "linh_tinh"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                  "dia_khong"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "menh",
+                "starIds": [
+                  "dia_kiep"
+                ]
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "thai-thu-lang-tan-bien",
+            "locator": "phu-giai/57"
+          }
+        },
+        {
+          "id": "sat-six-flanks",
+          "kind": "EXCLUSION",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "phu_mau",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_mau",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_mau",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_mau",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_mau",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "phu_mau",
+                    "starId": "dia_kiep"
+                  }
+                ]
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "huynh_de",
+                    "starId": "dia_kiep"
+                  }
+                ]
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "thai-thu-lang-tan-bien",
+            "locator": "phu-giai/57"
+          }
+        }
+      ],
+      "encodingNote": "Flanks of Mệnh are encoded as the Phụ Mẫu and Huynh Đệ palaces, which are always the two branch neighbours of Mệnh.",
+      "witnesses": {
+        "positive": [],
+        "negative": [
+          "1994-02-15 h0 g-1",
+          "1986-11-15 h6 g-1",
+          "1989-05-15 h6 g-1"
+        ]
+      }
+    },
+    {
+      "id": "I1-X",
+      "description": "structural check only (not proposed): Sat read as the major star That Sat in tam phuong tu chinh",
+      "sourceRef": {
+        "sourceId": "thai-thu-lang-tan-bien",
+        "locator": "phu-giai/57"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_01_02_07.json#/claims/0/interpretations/7",
+      "dependsOnDecisions": [
+        "D-01",
+        "D-02"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "host_stars",
+            "target": "menh",
+            "stars": [
+              "tu_vi",
+              "thien_phu"
+            ],
+            "mode": "includes"
+          },
+          {
+            "op": "branch",
+            "target": "menh",
+            "branchIds": [
+              3,
+              9
+            ]
+          }
+        ]
+      },
+      "qualifiers": [
+        {
+          "id": "that-sat-tptc",
+          "kind": "EXCLUSION",
+          "condition": {
+            "op": "tam_phuong_tu_chinh",
+            "target": "menh",
+            "starIds": [
+              "that_sat"
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "thai-thu-lang-tan-bien",
+            "locator": "phu-giai/57"
+          }
+        }
+      ],
+      "encodingNote": "Structural check only in the adjudication (not proposed).",
+      "witnesses": {
+        "positive": [],
+        "negative": [
+          "1994-02-15 h0 g-1",
+          "1986-11-15 h6 g-1",
+          "1989-05-15 h6 g-1"
+        ]
+      }
+    }
+  ],
+  "unrepresentableReadings": []
+}

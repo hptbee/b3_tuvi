@@ -1,0 +1,2905 @@
+{
+  "schema": "semantic-diagnostics-report/v1",
+  "label": "EXPERIMENTAL_NOT_APPROVED",
+  "gate": "internal-semantic-diagnostics/v1",
+  "note": "Internal engineering diagnostics. Counts are on the fixed engineering cohort, not prevalence. No reading is an owner decision, approval, Source Review score or release; every scenario qualifier is inactive and no brightness profile is approved. \"fires\" counts hypotheticalApplicability APPLIES; \"expected\" is copied from the adjudication JSON.",
+  "cohort": {
+    "id": "solar-1984-1995-monthly15-hours0-6-12-18-sex-v1",
+    "charts": 1152,
+    "inputSha256": "832ede7ac4ad680293365b09c2f4f2861a042802d6014d0eb2ad429bdbfdb630"
+  },
+  "summary": {
+    "claims": 7,
+    "readings": 61,
+    "representable": 55,
+    "parity": {
+      "MATCH": 51,
+      "BOUNDED_UNRESOLVED": 4,
+      "MISMATCH": 0,
+      "NOT_REPRESENTABLE": 6,
+      "NO_EXPECTATION": 0
+    }
+  },
+  "claims": [
+    {
+      "claimId": "interp-tu-phu-dong-cung-giap-menh",
+      "n": 1,
+      "palace": "menh",
+      "composition": "CONJOINS_RUNTIME_GATE",
+      "baselineReadingId": "I1-A",
+      "baselineFires": 2,
+      "baselineUnavailable": 0,
+      "readings": [
+        {
+          "id": "I1-A",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 2,
+            "NOT_APPLICABLE": 1150,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 2,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 2,
+            "firesAfter": 2,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "I1-B4",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 2,
+            "NOT_APPLICABLE": 1150,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 2,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 2,
+            "firesAfter": 2,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "I1-B6",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 2,
+            "NOT_APPLICABLE": 1150,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 2,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 2,
+            "firesAfter": 2,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "I1-C4",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 2,
+            "NOT_APPLICABLE": 1150,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 2,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 2,
+            "firesAfter": 2,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "I1-C6",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 2,
+            "NOT_APPLICABLE": 1150,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 2,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 2,
+            "firesAfter": 2,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "I1-D4",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 0,
+            "NOT_APPLICABLE": 1150,
+            "EXCLUDED": 2,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1150,
+            "GAINED": 0,
+            "LOST": 2,
+            "UNRESOLVED": 0
+          },
+          "fires": 0,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1994-02-15 h0 g-1",
+            "1994-02-15 h0 g1"
+          ],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 2,
+            "firesAfter": 0,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 2
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "I1-D6",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 0,
+            "NOT_APPLICABLE": 1150,
+            "EXCLUDED": 2,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1150,
+            "GAINED": 0,
+            "LOST": 2,
+            "UNRESOLVED": 0
+          },
+          "fires": 0,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1994-02-15 h0 g-1",
+            "1994-02-15 h0 g1"
+          ],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 2,
+            "firesAfter": 0,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 2
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "I1-X",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 0,
+            "NOT_APPLICABLE": 1150,
+            "EXCLUDED": 2,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1150,
+            "GAINED": 0,
+            "LOST": 2,
+            "UNRESOLVED": 0
+          },
+          "fires": 0,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1994-02-15 h0 g-1",
+            "1994-02-15 h0 g1"
+          ],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 2,
+            "firesAfter": 0,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 2
+          },
+          "parity": "MATCH"
+        }
+      ]
+    },
+    {
+      "claimId": "interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+      "n": 2,
+      "palace": "tai_bach",
+      "composition": "REPLACES_CONDITION_TREE",
+      "baselineReadingId": "I2-A",
+      "baselineFires": 22,
+      "baselineUnavailable": 0,
+      "readings": [
+        {
+          "id": "I2-A",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 22,
+            "NOT_APPLICABLE": 1130,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 22,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 22,
+            "firesAfter": 22,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "I2-B",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 28,
+            "NOT_APPLICABLE": 1124,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1146,
+            "GAINED": 6,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 28,
+          "noteFires": 0,
+          "gained": [
+            "1984-03-15 h0 g-1",
+            "1984-03-15 h0 g1",
+            "1987-09-15 h18 g-1",
+            "1987-09-15 h18 g1",
+            "1987-10-15 h18 g-1",
+            "1987-10-15 h18 g1"
+          ],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 22,
+            "firesAfter": 28,
+            "noteFires": null,
+            "gained": 6,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "I2-C",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 34,
+            "NOT_APPLICABLE": 1118,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1140,
+            "GAINED": 12,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 34,
+          "noteFires": 0,
+          "gained": [
+            "1984-03-15 h0 g-1",
+            "1984-03-15 h0 g1",
+            "1987-09-15 h18 g-1",
+            "1987-09-15 h18 g1",
+            "1987-10-15 h18 g-1",
+            "1987-10-15 h18 g1",
+            "1989-10-15 h0 g-1",
+            "1989-10-15 h0 g1",
+            "1992-07-15 h12 g-1",
+            "1992-07-15 h12 g1",
+            "1994-12-15 h18 g-1",
+            "1994-12-15 h18 g1"
+          ],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 22,
+            "firesAfter": 34,
+            "noteFires": null,
+            "gained": 12,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "I2-C2",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 34,
+            "NOT_APPLICABLE": 1118,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1140,
+            "GAINED": 12,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 34,
+          "noteFires": 0,
+          "gained": [
+            "1984-03-15 h0 g-1",
+            "1984-03-15 h0 g1",
+            "1987-09-15 h18 g-1",
+            "1987-09-15 h18 g1",
+            "1987-10-15 h18 g-1",
+            "1987-10-15 h18 g1",
+            "1989-10-15 h0 g-1",
+            "1989-10-15 h0 g1",
+            "1992-07-15 h12 g-1",
+            "1992-07-15 h12 g1",
+            "1994-12-15 h18 g-1",
+            "1994-12-15 h18 g1"
+          ],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 22,
+            "firesAfter": 34,
+            "noteFires": null,
+            "gained": 12,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "I2-D4",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 11,
+            "NOT_APPLICABLE": 1130,
+            "EXCLUDED": 11,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1141,
+            "GAINED": 0,
+            "LOST": 11,
+            "UNRESOLVED": 0
+          },
+          "fires": 11,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1984-06-15 h0 g-1",
+            "1984-06-15 h0 g1",
+            "1987-06-15 h18 g-1",
+            "1987-06-15 h18 g1",
+            "1988-08-15 h6 g-1",
+            "1989-09-15 h0 g-1",
+            "1989-09-15 h0 g1",
+            "1990-05-15 h6 g-1",
+            "1991-02-15 h18 g-1",
+            "1991-03-15 h0 g-1",
+            "1991-03-15 h0 g1"
+          ],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 22,
+            "firesAfter": 11,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 11
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "I2-D6",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 11,
+            "NOT_APPLICABLE": 1124,
+            "EXCLUDED": 17,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1141,
+            "GAINED": 0,
+            "LOST": 11,
+            "UNRESOLVED": 0
+          },
+          "fires": 11,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1984-06-15 h0 g-1",
+            "1984-06-15 h0 g1",
+            "1987-06-15 h18 g-1",
+            "1987-06-15 h18 g1",
+            "1988-08-15 h6 g-1",
+            "1989-09-15 h0 g-1",
+            "1989-09-15 h0 g1",
+            "1990-05-15 h6 g-1",
+            "1991-02-15 h18 g-1",
+            "1991-03-15 h0 g-1",
+            "1991-03-15 h0 g1"
+          ],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 22,
+            "firesAfter": 11,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 11
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "I2-E4",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 5,
+            "NOT_APPLICABLE": 1130,
+            "EXCLUDED": 17,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1135,
+            "GAINED": 0,
+            "LOST": 17,
+            "UNRESOLVED": 0
+          },
+          "fires": 5,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1984-06-15 h0 g-1",
+            "1984-06-15 h0 g1",
+            "1987-06-15 h18 g-1",
+            "1987-06-15 h18 g1",
+            "1988-02-15 h12 g-1",
+            "1988-02-15 h12 g1",
+            "1988-08-15 h6 g-1",
+            "1989-09-15 h0 g-1",
+            "1989-09-15 h0 g1",
+            "1990-04-15 h6 g-1",
+            "1990-04-15 h6 g1",
+            "1990-05-15 h6 g-1",
+            "1991-02-15 h18 g-1",
+            "1991-03-15 h0 g-1",
+            "1991-03-15 h0 g1",
+            "1992-01-15 h12 g-1",
+            "1992-01-15 h12 g1"
+          ],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 22,
+            "firesAfter": 5,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 17
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "I2-E6",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 5,
+            "NOT_APPLICABLE": 1124,
+            "EXCLUDED": 23,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1135,
+            "GAINED": 0,
+            "LOST": 17,
+            "UNRESOLVED": 0
+          },
+          "fires": 5,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1984-06-15 h0 g-1",
+            "1984-06-15 h0 g1",
+            "1987-06-15 h18 g-1",
+            "1987-06-15 h18 g1",
+            "1988-02-15 h12 g-1",
+            "1988-02-15 h12 g1",
+            "1988-08-15 h6 g-1",
+            "1989-09-15 h0 g-1",
+            "1989-09-15 h0 g1",
+            "1990-04-15 h6 g-1",
+            "1990-04-15 h6 g1",
+            "1990-05-15 h6 g-1",
+            "1991-02-15 h18 g-1",
+            "1991-03-15 h0 g-1",
+            "1991-03-15 h0 g1",
+            "1992-01-15 h12 g-1",
+            "1992-01-15 h12 g1"
+          ],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 22,
+            "firesAfter": 5,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 17
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "I2-Z6",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 72,
+            "NOT_APPLICABLE": 1080,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1102,
+            "GAINED": 50,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 72,
+          "noteFires": 0,
+          "gained": [
+            "1984-03-15 h0 g-1",
+            "1984-03-15 h0 g1",
+            "1984-05-15 h18 g-1",
+            "1984-05-15 h18 g1",
+            "1984-07-15 h12 g-1",
+            "1984-07-15 h12 g1",
+            "1985-01-15 h18 g-1",
+            "1985-01-15 h18 g1",
+            "1985-07-15 h12 g-1",
+            "1985-07-15 h12 g1",
+            "1985-08-15 h18 g-1",
+            "1986-01-15 h12 g-1",
+            "1986-01-15 h12 g1",
+            "1987-01-15 h0 g-1",
+            "1987-01-15 h0 g1",
+            "1987-07-15 h18 g1",
+            "1987-09-15 h18 g-1",
+            "1987-09-15 h18 g1",
+            "1987-10-15 h18 g-1",
+            "1987-10-15 h18 g1",
+            "1987-11-15 h18 g-1",
+            "1987-11-15 h18 g1",
+            "1987-12-15 h12 g-1",
+            "1987-12-15 h12 g1",
+            "1988-08-15 h6 g1",
+            "1989-04-15 h18 g-1",
+            "1989-04-15 h18 g1",
+            "1989-08-15 h0 g-1",
+            "1989-08-15 h0 g1",
+            "1989-10-15 h0 g-1",
+            "1989-10-15 h0 g1",
+            "1989-10-15 h18 g-1",
+            "1989-10-15 h18 g1",
+            "1990-05-15 h6 g1",
+            "1990-08-15 h18 g-1",
+            "1991-02-15 h18 g1",
+            "1991-06-15 h0 g-1",
+            "1991-06-15 h0 g1",
+            "1991-10-15 h6 g-1",
+            "1991-11-15 h0 g-1",
+            "1991-11-15 h0 g1",
+            "1991-12-15 h6 g1",
+            "1992-07-15 h12 g-1",
+            "1992-07-15 h12 g1",
+            "1992-10-15 h0 g-1",
+            "1992-10-15 h0 g1",
+            "1993-01-15 h6 g-1",
+            "1993-01-15 h6 g1",
+            "1994-12-15 h18 g-1",
+            "1994-12-15 h18 g1"
+          ],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 22,
+            "firesAfter": 72,
+            "noteFires": null,
+            "gained": 50,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        }
+      ]
+    },
+    {
+      "claimId": "interp-quanshu-quan-co-cu-mao-host",
+      "n": 7,
+      "palace": "quan_loc",
+      "composition": "REPLACES_CONDITION_TREE",
+      "baselineReadingId": "I7-A",
+      "baselineFires": 18,
+      "baselineUnavailable": 0,
+      "readings": [
+        {
+          "id": "I7-A",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 18,
+            "NOT_APPLICABLE": 1134,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 18,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 18,
+            "firesAfter": 18,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "I7-B6",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 14,
+            "NOT_APPLICABLE": 1134,
+            "EXCLUDED": 4,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1148,
+            "GAINED": 0,
+            "LOST": 4,
+            "UNRESOLVED": 0
+          },
+          "fires": 14,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1984-11-15 h0 g-1",
+            "1984-11-15 h0 g1",
+            "1989-11-15 h0 g-1",
+            "1989-11-15 h0 g1"
+          ],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 18,
+            "firesAfter": 14,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 4
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "I7-B4",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 14,
+            "NOT_APPLICABLE": 1134,
+            "EXCLUDED": 4,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1148,
+            "GAINED": 0,
+            "LOST": 4,
+            "UNRESOLVED": 0
+          },
+          "fires": 14,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1984-11-15 h0 g-1",
+            "1984-11-15 h0 g1",
+            "1989-11-15 h0 g-1",
+            "1989-11-15 h0 g1"
+          ],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 18,
+            "firesAfter": 14,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 4
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "I7-Bz",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 1,
+            "NOT_APPLICABLE": 1134,
+            "EXCLUDED": 17,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1135,
+            "GAINED": 0,
+            "LOST": 17,
+            "UNRESOLVED": 0
+          },
+          "fires": 1,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1984-11-15 h0 g-1",
+            "1984-11-15 h0 g1",
+            "1985-06-15 h12 g-1",
+            "1985-06-15 h12 g1",
+            "1987-08-15 h18 g-1",
+            "1987-08-15 h18 g1",
+            "1988-11-15 h0 g-1",
+            "1988-11-15 h0 g1",
+            "1989-11-15 h0 g-1",
+            "1989-11-15 h0 g1",
+            "1990-09-15 h18 g-1",
+            "1990-09-15 h18 g1",
+            "1991-02-15 h6 g-1",
+            "1992-02-15 h6 g-1",
+            "1992-02-15 h6 g1",
+            "1992-11-15 h0 g-1",
+            "1992-11-15 h0 g1"
+          ],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 18,
+            "firesAfter": 1,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 17
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "I7-G",
+          "representable": false,
+          "brightnessProfile": null,
+          "unsupportedOperand": "year_stem",
+          "counts": {
+            "APPLIES": 0,
+            "NOT_APPLICABLE": 0,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 1152
+          },
+          "comparison": {
+            "SAME": 0,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 1152
+          },
+          "fires": 0,
+          "noteFires": 0,
+          "expected": {
+            "firesBefore": 18,
+            "firesAfter": 16,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 2
+          },
+          "parity": "NOT_REPRESENTABLE"
+        }
+      ]
+    },
+    {
+      "claimId": "interp-quanshu-no-boc-thien-luong-host",
+      "n": 9,
+      "palace": "no_boc",
+      "composition": "REPLACES_CONDITION_TREE",
+      "baselineReadingId": "9A",
+      "baselineFires": 92,
+      "baselineUnavailable": 0,
+      "readings": [
+        {
+          "id": "9A",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 92,
+            "NOT_APPLICABLE": 1060,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 92,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 92,
+            "firesAfter": 92,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "9B",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 74,
+            "NOT_APPLICABLE": 1060,
+            "EXCLUDED": 18,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1134,
+            "GAINED": 0,
+            "LOST": 18,
+            "UNRESOLVED": 0
+          },
+          "fires": 74,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1986-11-15 h0 g-1",
+            "1986-11-15 h0 g1",
+            "1987-12-15 h0 g-1",
+            "1987-12-15 h0 g1",
+            "1989-02-15 h6 g-1",
+            "1989-02-15 h6 g1",
+            "1990-02-15 h6 g-1",
+            "1990-02-15 h6 g1",
+            "1992-05-15 h0 g-1",
+            "1992-05-15 h0 g1",
+            "1993-06-15 h0 g-1",
+            "1993-06-15 h0 g1",
+            "1993-11-15 h12 g-1",
+            "1993-11-15 h12 g1",
+            "1995-08-15 h18 g-1",
+            "1995-08-15 h18 g1",
+            "1995-12-15 h0 g-1",
+            "1995-12-15 h0 g1"
+          ],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 92,
+            "firesAfter": 74,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 18
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "9C",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 92,
+            "NOT_APPLICABLE": 1060,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 92,
+          "noteFires": 18,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 92,
+            "firesAfter": 92,
+            "noteFires": 18,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "9D",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 70,
+            "NOT_APPLICABLE": 1060,
+            "EXCLUDED": 22,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1130,
+            "GAINED": 0,
+            "LOST": 22,
+            "UNRESOLVED": 0
+          },
+          "fires": 70,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1985-12-15 h18 g-1",
+            "1985-12-15 h18 g1",
+            "1986-11-15 h0 g-1",
+            "1986-11-15 h0 g1",
+            "1987-12-15 h0 g-1",
+            "1987-12-15 h0 g1",
+            "1989-02-15 h6 g-1",
+            "1989-02-15 h6 g1",
+            "1990-02-15 h6 g-1",
+            "1990-02-15 h6 g1",
+            "1991-09-15 h0 g-1",
+            "1991-09-15 h0 g1",
+            "1992-05-15 h0 g-1",
+            "1992-05-15 h0 g1",
+            "1993-06-15 h0 g-1",
+            "1993-06-15 h0 g1",
+            "1993-11-15 h12 g-1",
+            "1993-11-15 h12 g1",
+            "1995-08-15 h18 g-1",
+            "1995-08-15 h18 g1",
+            "1995-12-15 h0 g-1",
+            "1995-12-15 h0 g1"
+          ],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 92,
+            "firesAfter": 70,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 22
+          },
+          "parity": "MATCH"
+        }
+      ]
+    },
+    {
+      "claimId": "interp-quanshu-huynh-de-tu-vi-host",
+      "n": 12,
+      "palace": "huynh_de",
+      "composition": "REPLACES_CONDITION_TREE",
+      "baselineReadingId": "12A",
+      "baselineFires": 88,
+      "baselineUnavailable": 0,
+      "readings": [
+        {
+          "id": "12A",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 88,
+            "NOT_APPLICABLE": 1064,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 88,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 88,
+            "firesAfter": 88,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "12B-host",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 45,
+            "NOT_APPLICABLE": 1064,
+            "EXCLUDED": 43,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1109,
+            "GAINED": 0,
+            "LOST": 43,
+            "UNRESOLVED": 0
+          },
+          "fires": 45,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1984-05-15 h6 g-1",
+            "1984-05-15 h6 g1",
+            "1984-09-15 h6 g1",
+            "1984-09-15 h18 g1",
+            "1985-11-15 h18 g-1",
+            "1985-12-15 h12 g-1",
+            "1985-12-15 h12 g1",
+            "1986-02-15 h18 g-1",
+            "1986-02-15 h18 g1",
+            "1986-04-15 h6 g1",
+            "1986-05-15 h0 g-1",
+            "1986-05-15 h0 g1",
+            "1987-02-15 h12 g-1",
+            "1987-02-15 h12 g1",
+            "1987-05-15 h18 g-1",
+            "1987-05-15 h18 g1",
+            "1988-04-15 h18 g-1",
+            "1988-05-15 h18 g-1",
+            "1988-05-15 h18 g1",
+            "1988-06-15 h6 g-1",
+            "1988-06-15 h6 g1",
+            "1988-07-15 h0 g-1",
+            "1988-07-15 h0 g1",
+            "1989-03-15 h18 g-1",
+            "1989-03-15 h18 g1",
+            "1989-12-15 h6 g-1",
+            "1989-12-15 h6 g1",
+            "1991-03-15 h6 g-1",
+            "1991-03-15 h6 g1",
+            "1991-05-15 h6 g1",
+            "1992-12-15 h0 g-1",
+            "1992-12-15 h0 g1",
+            "1993-02-15 h0 g-1",
+            "1993-02-15 h0 g1",
+            "1993-05-15 h6 g-1",
+            "1993-05-15 h6 g1",
+            "1993-07-15 h6 g-1",
+            "1993-07-15 h6 g1",
+            "1993-12-15 h18 g-1",
+            "1993-12-15 h18 g1",
+            "1994-05-15 h6 g-1",
+            "1994-05-15 h6 g1",
+            "1994-08-15 h6 g1"
+          ],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 88,
+            "firesAfter": 45,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 43
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "12B-hostTK",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 38,
+            "NOT_APPLICABLE": 1064,
+            "EXCLUDED": 50,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1102,
+            "GAINED": 0,
+            "LOST": 50,
+            "UNRESOLVED": 0
+          },
+          "fires": 38,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1984-05-15 h6 g-1",
+            "1984-05-15 h6 g1",
+            "1984-09-15 h6 g1",
+            "1984-09-15 h18 g1",
+            "1985-11-15 h18 g-1",
+            "1985-12-15 h12 g-1",
+            "1985-12-15 h12 g1",
+            "1986-02-15 h18 g-1",
+            "1986-02-15 h18 g1",
+            "1986-04-15 h6 g1",
+            "1986-05-15 h0 g-1",
+            "1986-05-15 h0 g1",
+            "1987-02-15 h12 g-1",
+            "1987-02-15 h12 g1",
+            "1987-02-15 h18 g-1",
+            "1987-02-15 h18 g1",
+            "1987-05-15 h0 g-1",
+            "1987-05-15 h0 g1",
+            "1987-05-15 h18 g-1",
+            "1987-05-15 h18 g1",
+            "1988-04-15 h18 g-1",
+            "1988-04-15 h18 g1",
+            "1988-05-15 h18 g-1",
+            "1988-05-15 h18 g1",
+            "1988-06-15 h6 g-1",
+            "1988-06-15 h6 g1",
+            "1988-07-15 h0 g-1",
+            "1988-07-15 h0 g1",
+            "1989-03-15 h18 g-1",
+            "1989-03-15 h18 g1",
+            "1989-07-15 h0 g-1",
+            "1989-07-15 h0 g1",
+            "1989-12-15 h6 g-1",
+            "1989-12-15 h6 g1",
+            "1991-03-15 h6 g-1",
+            "1991-03-15 h6 g1",
+            "1991-05-15 h6 g1",
+            "1992-12-15 h0 g-1",
+            "1992-12-15 h0 g1",
+            "1993-02-15 h0 g-1",
+            "1993-02-15 h0 g1",
+            "1993-05-15 h6 g-1",
+            "1993-05-15 h6 g1",
+            "1993-07-15 h6 g-1",
+            "1993-07-15 h6 g1",
+            "1993-12-15 h18 g-1",
+            "1993-12-15 h18 g1",
+            "1994-05-15 h6 g-1",
+            "1994-05-15 h6 g1",
+            "1994-08-15 h6 g1"
+          ],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 88,
+            "firesAfter": 38,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 50
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "12B-tptc",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 15,
+            "NOT_APPLICABLE": 1064,
+            "EXCLUDED": 73,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1079,
+            "GAINED": 0,
+            "LOST": 73,
+            "UNRESOLVED": 0
+          },
+          "fires": 15,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1984-02-15 h12 g-1",
+            "1984-02-15 h12 g1",
+            "1984-05-15 h6 g-1",
+            "1984-05-15 h6 g1",
+            "1984-09-15 h6 g-1",
+            "1984-09-15 h6 g1",
+            "1984-09-15 h18 g-1",
+            "1984-09-15 h18 g1",
+            "1985-11-15 h18 g-1",
+            "1985-11-15 h18 g1",
+            "1985-12-15 h12 g-1",
+            "1985-12-15 h12 g1",
+            "1986-02-15 h18 g-1",
+            "1986-02-15 h18 g1",
+            "1986-04-15 h6 g-1",
+            "1986-04-15 h6 g1",
+            "1986-05-15 h0 g-1",
+            "1986-05-15 h0 g1",
+            "1987-02-15 h12 g-1",
+            "1987-02-15 h12 g1",
+            "1987-02-15 h18 g-1",
+            "1987-02-15 h18 g1",
+            "1987-05-15 h0 g-1",
+            "1987-05-15 h0 g1",
+            "1987-05-15 h18 g-1",
+            "1987-05-15 h18 g1",
+            "1988-04-15 h18 g-1",
+            "1988-04-15 h18 g1",
+            "1988-05-15 h18 g-1",
+            "1988-05-15 h18 g1",
+            "1988-06-15 h6 g-1",
+            "1988-06-15 h6 g1",
+            "1988-07-15 h0 g-1",
+            "1988-07-15 h0 g1",
+            "1988-10-15 h18 g-1",
+            "1988-10-15 h18 g1",
+            "1989-03-15 h18 g-1",
+            "1989-03-15 h18 g1",
+            "1989-05-15 h0 g-1",
+            "1989-05-15 h0 g1",
+            "1989-07-15 h0 g-1",
+            "1989-07-15 h0 g1",
+            "1989-08-15 h12 g-1",
+            "1989-08-15 h12 g1",
+            "1989-12-15 h6 g-1",
+            "1989-12-15 h6 g1",
+            "1991-03-15 h6 g-1",
+            "1991-03-15 h6 g1",
+            "1991-05-15 h6 g-1",
+            "1991-05-15 h6 g1",
+            "1991-07-15 h6 g-1",
+            "1991-08-15 h6 g-1",
+            "1991-08-15 h6 g1",
+            "1992-12-15 h0 g-1",
+            "1992-12-15 h0 g1",
+            "1993-02-15 h0 g-1",
+            "1993-02-15 h0 g1",
+            "1993-03-15 h12 g-1",
+            "1993-03-15 h12 g1",
+            "1993-05-15 h6 g-1",
+            "1993-05-15 h6 g1",
+            "1993-07-15 h6 g-1",
+            "1993-07-15 h6 g1",
+            "1993-12-15 h18 g-1",
+            "1993-12-15 h18 g1",
+            "1994-05-15 h6 g-1",
+            "1994-05-15 h6 g1",
+            "1994-08-15 h6 g-1",
+            "1994-08-15 h6 g1",
+            "1995-03-15 h12 g-1",
+            "1995-03-15 h12 g1",
+            "1995-04-15 h12 g-1",
+            "1995-04-15 h12 g1"
+          ],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 88,
+            "firesAfter": 15,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 73
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "12C-host",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 88,
+            "NOT_APPLICABLE": 1064,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 88,
+          "noteFires": 43,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 88,
+            "firesAfter": 88,
+            "noteFires": 43,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "12C-hostTK",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 88,
+            "NOT_APPLICABLE": 1064,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 88,
+          "noteFires": 50,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 88,
+            "firesAfter": 88,
+            "noteFires": 50,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "12C-tptc",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 88,
+            "NOT_APPLICABLE": 1064,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 88,
+          "noteFires": 73,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 88,
+            "firesAfter": 88,
+            "noteFires": 73,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        }
+      ]
+    },
+    {
+      "claimId": "interp-quanshu-phu-the-thien-luong-host",
+      "n": 13,
+      "palace": "phu_the",
+      "composition": "REPLACES_CONDITION_TREE",
+      "baselineReadingId": "13A",
+      "baselineFires": 96,
+      "baselineUnavailable": 0,
+      "readings": [
+        {
+          "id": "13A",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 96,
+            "NOT_APPLICABLE": 1056,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 96,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 96,
+            "firesAfter": 96,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "13B-host",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 56,
+            "NOT_APPLICABLE": 1056,
+            "EXCLUDED": 40,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1112,
+            "GAINED": 0,
+            "LOST": 40,
+            "UNRESOLVED": 0
+          },
+          "fires": 56,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1984-04-15 h12 g-1",
+            "1984-04-15 h12 g1",
+            "1984-04-15 h18 g-1",
+            "1984-05-15 h0 g-1",
+            "1984-05-15 h0 g1",
+            "1985-01-15 h6 g-1",
+            "1985-01-15 h6 g1",
+            "1985-11-15 h6 g-1",
+            "1985-12-15 h12 g-1",
+            "1985-12-15 h12 g1",
+            "1986-03-15 h12 g-1",
+            "1986-03-15 h12 g1",
+            "1986-03-15 h18 g-1",
+            "1986-03-15 h18 g1",
+            "1988-04-15 h18 g-1",
+            "1988-04-15 h18 g1",
+            "1988-05-15 h0 g-1",
+            "1988-05-15 h0 g1",
+            "1989-05-15 h18 g1",
+            "1990-01-15 h0 g-1",
+            "1990-01-15 h0 g1",
+            "1990-01-15 h12 g-1",
+            "1990-01-15 h12 g1",
+            "1990-10-15 h0 g-1",
+            "1990-10-15 h0 g1",
+            "1990-12-15 h6 g-1",
+            "1991-11-15 h12 g-1",
+            "1991-11-15 h12 g1",
+            "1992-12-15 h0 g-1",
+            "1992-12-15 h0 g1",
+            "1993-12-15 h6 g-1",
+            "1994-01-15 h12 g-1",
+            "1994-01-15 h12 g1",
+            "1994-03-15 h12 g-1",
+            "1994-03-15 h12 g1",
+            "1995-01-15 h6 g-1",
+            "1995-01-15 h6 g1",
+            "1995-01-15 h12 g-1",
+            "1995-01-15 h12 g1",
+            "1995-05-15 h6 g-1"
+          ],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 96,
+            "firesAfter": 56,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 40
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "13B-hostTK",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 50,
+            "NOT_APPLICABLE": 1056,
+            "EXCLUDED": 46,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1106,
+            "GAINED": 0,
+            "LOST": 46,
+            "UNRESOLVED": 0
+          },
+          "fires": 50,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1984-04-15 h12 g-1",
+            "1984-04-15 h12 g1",
+            "1984-04-15 h18 g-1",
+            "1984-05-15 h0 g-1",
+            "1984-05-15 h0 g1",
+            "1985-01-15 h6 g-1",
+            "1985-01-15 h6 g1",
+            "1985-11-15 h6 g-1",
+            "1985-12-15 h12 g-1",
+            "1985-12-15 h12 g1",
+            "1986-03-15 h12 g-1",
+            "1986-03-15 h12 g1",
+            "1986-03-15 h18 g-1",
+            "1986-03-15 h18 g1",
+            "1986-08-15 h6 g-1",
+            "1986-08-15 h6 g1",
+            "1988-04-15 h18 g-1",
+            "1988-04-15 h18 g1",
+            "1988-05-15 h0 g-1",
+            "1988-05-15 h0 g1",
+            "1989-05-15 h18 g-1",
+            "1989-05-15 h18 g1",
+            "1990-01-15 h0 g-1",
+            "1990-01-15 h0 g1",
+            "1990-01-15 h12 g-1",
+            "1990-01-15 h12 g1",
+            "1990-10-15 h0 g-1",
+            "1990-10-15 h0 g1",
+            "1990-12-15 h6 g-1",
+            "1991-11-15 h12 g-1",
+            "1991-11-15 h12 g1",
+            "1992-12-15 h0 g-1",
+            "1992-12-15 h0 g1",
+            "1993-12-15 h6 g-1",
+            "1994-01-15 h12 g-1",
+            "1994-01-15 h12 g1",
+            "1994-03-15 h12 g-1",
+            "1994-03-15 h12 g1",
+            "1995-01-15 h6 g-1",
+            "1995-01-15 h6 g1",
+            "1995-01-15 h12 g-1",
+            "1995-01-15 h12 g1",
+            "1995-02-15 h0 g-1",
+            "1995-02-15 h0 g1",
+            "1995-05-15 h6 g-1",
+            "1995-05-15 h6 g1"
+          ],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 96,
+            "firesAfter": 50,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 46
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "13B-tptc",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 11,
+            "NOT_APPLICABLE": 1056,
+            "EXCLUDED": 85,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1067,
+            "GAINED": 0,
+            "LOST": 85,
+            "UNRESOLVED": 0
+          },
+          "fires": 11,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1984-03-15 h12 g-1",
+            "1984-03-15 h12 g1",
+            "1984-04-15 h12 g-1",
+            "1984-04-15 h12 g1",
+            "1984-04-15 h18 g-1",
+            "1984-04-15 h18 g1",
+            "1984-05-15 h0 g-1",
+            "1984-05-15 h0 g1",
+            "1984-08-15 h18 g-1",
+            "1984-08-15 h18 g1",
+            "1984-09-15 h6 g-1",
+            "1984-09-15 h6 g1",
+            "1984-09-15 h18 g-1",
+            "1984-09-15 h18 g1",
+            "1985-01-15 h6 g-1",
+            "1985-01-15 h6 g1",
+            "1985-04-15 h6 g-1",
+            "1985-05-15 h6 g-1",
+            "1985-11-15 h6 g-1",
+            "1985-11-15 h6 g1",
+            "1985-12-15 h12 g-1",
+            "1985-12-15 h12 g1",
+            "1986-03-15 h12 g-1",
+            "1986-03-15 h12 g1",
+            "1986-03-15 h18 g-1",
+            "1986-03-15 h18 g1",
+            "1986-10-15 h12 g-1",
+            "1986-10-15 h12 g1",
+            "1988-04-15 h18 g-1",
+            "1988-04-15 h18 g1",
+            "1988-05-15 h0 g-1",
+            "1988-05-15 h0 g1",
+            "1988-09-15 h0 g-1",
+            "1988-09-15 h0 g1",
+            "1989-03-15 h18 g-1",
+            "1989-03-15 h18 g1",
+            "1989-04-15 h0 g-1",
+            "1989-04-15 h0 g1",
+            "1989-05-15 h18 g-1",
+            "1989-05-15 h18 g1",
+            "1989-08-15 h6 g-1",
+            "1989-08-15 h6 g1",
+            "1990-01-15 h0 g-1",
+            "1990-01-15 h0 g1",
+            "1990-01-15 h12 g-1",
+            "1990-01-15 h12 g1",
+            "1990-02-15 h18 g-1",
+            "1990-02-15 h18 g1",
+            "1990-06-15 h6 g-1",
+            "1990-06-15 h6 g1",
+            "1990-10-15 h0 g-1",
+            "1990-10-15 h0 g1",
+            "1990-12-15 h6 g-1",
+            "1990-12-15 h6 g1",
+            "1990-12-15 h12 g-1",
+            "1990-12-15 h12 g1",
+            "1991-11-15 h12 g-1",
+            "1991-11-15 h12 g1",
+            "1992-12-15 h0 g-1",
+            "1992-12-15 h0 g1",
+            "1993-04-15 h12 g-1",
+            "1993-04-15 h12 g1",
+            "1993-09-15 h6 g-1",
+            "1993-09-15 h6 g1",
+            "1993-12-15 h6 g-1",
+            "1993-12-15 h6 g1",
+            "1994-01-15 h12 g-1",
+            "1994-01-15 h12 g1",
+            "1994-03-15 h12 g-1",
+            "1994-03-15 h12 g1",
+            "1994-06-15 h18 g-1",
+            "1994-06-15 h18 g1",
+            "1994-08-15 h18 g-1",
+            "1994-08-15 h18 g1",
+            "1994-12-15 h6 g-1",
+            "1994-12-15 h6 g1",
+            "1995-01-15 h6 g-1",
+            "1995-01-15 h6 g1",
+            "1995-01-15 h12 g-1",
+            "1995-01-15 h12 g1",
+            "1995-02-15 h0 g-1",
+            "1995-02-15 h0 g1",
+            "1995-05-15 h6 g-1",
+            "1995-05-15 h6 g1",
+            "1995-08-15 h6 g-1"
+          ],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 96,
+            "firesAfter": 11,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 85
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "13C-host",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 96,
+            "NOT_APPLICABLE": 1056,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 96,
+          "noteFires": 40,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 96,
+            "firesAfter": 96,
+            "noteFires": 40,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "13C-hostTK",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 96,
+            "NOT_APPLICABLE": 1056,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 96,
+          "noteFires": 46,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 96,
+            "firesAfter": 96,
+            "noteFires": 46,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "13C-tptc",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 96,
+            "NOT_APPLICABLE": 1056,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 96,
+          "noteFires": 85,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 96,
+            "firesAfter": 96,
+            "noteFires": 85,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "13G-neutral",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 96,
+            "NOT_APPLICABLE": 1056,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 96,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 96,
+            "firesAfter": 96,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "13G-keep",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 96,
+            "NOT_APPLICABLE": 1056,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 96,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 96,
+            "firesAfter": 96,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "13G-male",
+          "representable": false,
+          "brightnessProfile": null,
+          "unsupportedOperand": "owner_sex",
+          "counts": {
+            "APPLIES": 0,
+            "NOT_APPLICABLE": 0,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 1152
+          },
+          "comparison": {
+            "SAME": 0,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 1152
+          },
+          "fires": 0,
+          "noteFires": 0,
+          "expected": {
+            "firesBefore": 96,
+            "firesAfter": 48,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 48
+          },
+          "parity": "NOT_REPRESENTABLE"
+        },
+        {
+          "id": "13G-male+B-host",
+          "representable": false,
+          "brightnessProfile": null,
+          "unsupportedOperand": "owner_sex",
+          "counts": {
+            "APPLIES": 0,
+            "NOT_APPLICABLE": 0,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 1152
+          },
+          "comparison": {
+            "SAME": 0,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 1152
+          },
+          "fires": 0,
+          "noteFires": 0,
+          "expected": {
+            "firesBefore": 96,
+            "firesAfter": 30,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 66
+          },
+          "parity": "NOT_REPRESENTABLE"
+        }
+      ]
+    },
+    {
+      "claimId": "interp-quanshu-phu-the-thien-tuong-host",
+      "n": 14,
+      "palace": "phu_the",
+      "composition": "REPLACES_CONDITION_TREE",
+      "baselineReadingId": "14A",
+      "baselineFires": 114,
+      "baselineUnavailable": 0,
+      "readings": [
+        {
+          "id": "14A",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 114,
+            "NOT_APPLICABLE": 1038,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 114,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 114,
+            "firesAfter": 114,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "14B-host",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 62,
+            "NOT_APPLICABLE": 1038,
+            "EXCLUDED": 52,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1100,
+            "GAINED": 0,
+            "LOST": 52,
+            "UNRESOLVED": 0
+          },
+          "fires": 62,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1984-01-15 h18 g-1",
+            "1984-01-15 h18 g1",
+            "1984-02-15 h18 g-1",
+            "1984-02-15 h18 g1",
+            "1984-04-15 h0 g-1",
+            "1984-04-15 h0 g1",
+            "1984-07-15 h6 g-1",
+            "1984-07-15 h6 g1",
+            "1985-06-15 h18 g1",
+            "1985-08-15 h6 g-1",
+            "1985-08-15 h6 g1",
+            "1985-09-15 h6 g-1",
+            "1985-09-15 h6 g1",
+            "1986-01-15 h12 g-1",
+            "1986-01-15 h12 g1",
+            "1986-09-15 h6 g-1",
+            "1986-09-15 h6 g1",
+            "1986-12-15 h12 g-1",
+            "1986-12-15 h12 g1",
+            "1987-01-15 h0 g-1",
+            "1987-01-15 h0 g1",
+            "1987-05-15 h6 g-1",
+            "1988-02-15 h12 g-1",
+            "1988-02-15 h12 g1",
+            "1988-06-15 h18 g-1",
+            "1989-04-15 h18 g-1",
+            "1989-04-15 h18 g1",
+            "1989-12-15 h0 g-1",
+            "1989-12-15 h0 g1",
+            "1990-01-15 h6 g-1",
+            "1990-01-15 h6 g1",
+            "1990-07-15 h6 g-1",
+            "1990-07-15 h6 g1",
+            "1991-12-15 h18 g-1",
+            "1992-01-15 h12 g-1",
+            "1992-01-15 h12 g1",
+            "1992-01-15 h18 g-1",
+            "1992-01-15 h18 g1",
+            "1992-07-15 h6 g-1",
+            "1992-07-15 h6 g1",
+            "1992-09-15 h18 g-1",
+            "1992-09-15 h18 g1",
+            "1993-05-15 h0 g-1",
+            "1993-05-15 h0 g1",
+            "1994-07-15 h6 g-1",
+            "1994-07-15 h6 g1",
+            "1994-11-15 h6 g-1",
+            "1995-01-15 h18 g-1",
+            "1995-01-15 h18 g1",
+            "1995-06-15 h6 g1",
+            "1995-11-15 h12 g-1",
+            "1995-11-15 h12 g1"
+          ],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 114,
+            "firesAfter": 62,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 52
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "14B-hostTK",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 60,
+            "NOT_APPLICABLE": 1038,
+            "EXCLUDED": 54,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1098,
+            "GAINED": 0,
+            "LOST": 54,
+            "UNRESOLVED": 0
+          },
+          "fires": 60,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1984-01-15 h18 g-1",
+            "1984-01-15 h18 g1",
+            "1984-02-15 h18 g-1",
+            "1984-02-15 h18 g1",
+            "1984-04-15 h0 g-1",
+            "1984-04-15 h0 g1",
+            "1984-07-15 h6 g-1",
+            "1984-07-15 h6 g1",
+            "1985-06-15 h18 g1",
+            "1985-08-15 h6 g-1",
+            "1985-08-15 h6 g1",
+            "1985-09-15 h6 g-1",
+            "1985-09-15 h6 g1",
+            "1986-01-15 h12 g-1",
+            "1986-01-15 h12 g1",
+            "1986-09-15 h6 g-1",
+            "1986-09-15 h6 g1",
+            "1986-12-15 h12 g-1",
+            "1986-12-15 h12 g1",
+            "1987-01-15 h0 g-1",
+            "1987-01-15 h0 g1",
+            "1987-05-15 h6 g-1",
+            "1988-02-15 h12 g-1",
+            "1988-02-15 h12 g1",
+            "1988-06-15 h18 g-1",
+            "1989-04-15 h18 g-1",
+            "1989-04-15 h18 g1",
+            "1989-12-15 h0 g-1",
+            "1989-12-15 h0 g1",
+            "1990-01-15 h6 g-1",
+            "1990-01-15 h6 g1",
+            "1990-07-15 h6 g-1",
+            "1990-07-15 h6 g1",
+            "1991-12-15 h18 g-1",
+            "1992-01-15 h12 g-1",
+            "1992-01-15 h12 g1",
+            "1992-01-15 h18 g-1",
+            "1992-01-15 h18 g1",
+            "1992-07-15 h6 g-1",
+            "1992-07-15 h6 g1",
+            "1992-09-15 h18 g-1",
+            "1992-09-15 h18 g1",
+            "1993-05-15 h0 g-1",
+            "1993-05-15 h0 g1",
+            "1993-07-15 h12 g-1",
+            "1993-07-15 h12 g1",
+            "1994-07-15 h6 g-1",
+            "1994-07-15 h6 g1",
+            "1994-11-15 h6 g-1",
+            "1995-01-15 h18 g-1",
+            "1995-01-15 h18 g1",
+            "1995-06-15 h6 g1",
+            "1995-11-15 h12 g-1",
+            "1995-11-15 h12 g1"
+          ],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 114,
+            "firesAfter": 60,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 54
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "14B-tptc",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 21,
+            "NOT_APPLICABLE": 1038,
+            "EXCLUDED": 93,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1059,
+            "GAINED": 0,
+            "LOST": 93,
+            "UNRESOLVED": 0
+          },
+          "fires": 21,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1984-01-15 h18 g-1",
+            "1984-01-15 h18 g1",
+            "1984-02-15 h18 g-1",
+            "1984-02-15 h18 g1",
+            "1984-04-15 h0 g-1",
+            "1984-04-15 h0 g1",
+            "1984-07-15 h6 g-1",
+            "1984-07-15 h6 g1",
+            "1984-07-15 h12 g-1",
+            "1984-07-15 h12 g1",
+            "1985-02-15 h6 g1",
+            "1985-02-15 h12 g-1",
+            "1985-02-15 h12 g1",
+            "1985-06-15 h18 g-1",
+            "1985-06-15 h18 g1",
+            "1985-08-15 h6 g-1",
+            "1985-08-15 h6 g1",
+            "1985-09-15 h0 g-1",
+            "1985-09-15 h0 g1",
+            "1985-09-15 h6 g-1",
+            "1985-09-15 h6 g1",
+            "1986-01-15 h12 g-1",
+            "1986-01-15 h12 g1",
+            "1986-09-15 h6 g-1",
+            "1986-09-15 h6 g1",
+            "1986-12-15 h12 g-1",
+            "1986-12-15 h12 g1",
+            "1987-01-15 h0 g-1",
+            "1987-01-15 h0 g1",
+            "1987-05-15 h6 g-1",
+            "1987-05-15 h6 g1",
+            "1987-11-15 h18 g-1",
+            "1987-11-15 h18 g1",
+            "1988-02-15 h12 g-1",
+            "1988-02-15 h12 g1",
+            "1988-06-15 h18 g-1",
+            "1988-06-15 h18 g1",
+            "1989-03-15 h0 g-1",
+            "1989-03-15 h0 g1",
+            "1989-04-15 h18 g-1",
+            "1989-04-15 h18 g1",
+            "1989-10-15 h18 g-1",
+            "1989-10-15 h18 g1",
+            "1989-12-15 h0 g-1",
+            "1989-12-15 h0 g1",
+            "1990-01-15 h6 g-1",
+            "1990-01-15 h6 g1",
+            "1990-04-15 h6 g-1",
+            "1990-04-15 h6 g1",
+            "1990-07-15 h6 g-1",
+            "1990-07-15 h6 g1",
+            "1991-01-15 h18 g-1",
+            "1991-01-15 h18 g1",
+            "1991-08-15 h0 g-1",
+            "1991-08-15 h0 g1",
+            "1991-10-15 h6 g1",
+            "1991-12-15 h18 g-1",
+            "1991-12-15 h18 g1",
+            "1992-01-15 h12 g-1",
+            "1992-01-15 h12 g1",
+            "1992-01-15 h18 g-1",
+            "1992-01-15 h18 g1",
+            "1992-07-15 h6 g-1",
+            "1992-07-15 h6 g1",
+            "1992-07-15 h12 g-1",
+            "1992-07-15 h12 g1",
+            "1992-08-15 h0 g-1",
+            "1992-08-15 h0 g1",
+            "1992-09-15 h18 g-1",
+            "1992-09-15 h18 g1",
+            "1993-02-15 h18 g-1",
+            "1993-02-15 h18 g1",
+            "1993-03-15 h18 g-1",
+            "1993-03-15 h18 g1",
+            "1993-05-15 h0 g-1",
+            "1993-05-15 h0 g1",
+            "1993-07-15 h12 g-1",
+            "1993-07-15 h12 g1",
+            "1994-07-15 h6 g-1",
+            "1994-07-15 h6 g1",
+            "1994-11-15 h0 g-1",
+            "1994-11-15 h0 g1",
+            "1994-11-15 h6 g-1",
+            "1994-11-15 h6 g1",
+            "1995-01-15 h18 g-1",
+            "1995-01-15 h18 g1",
+            "1995-02-15 h18 g1",
+            "1995-05-15 h0 g-1",
+            "1995-05-15 h0 g1",
+            "1995-06-15 h6 g-1",
+            "1995-06-15 h6 g1",
+            "1995-11-15 h12 g-1",
+            "1995-11-15 h12 g1"
+          ],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 114,
+            "firesAfter": 21,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 93
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "14C-host",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 114,
+            "NOT_APPLICABLE": 1038,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 114,
+          "noteFires": 52,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 114,
+            "firesAfter": 114,
+            "noteFires": 52,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "14C-hostTK",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 114,
+            "NOT_APPLICABLE": 1038,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 114,
+          "noteFires": 54,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 114,
+            "firesAfter": 114,
+            "noteFires": 54,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "14C-tptc",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 114,
+            "NOT_APPLICABLE": 1038,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 114,
+          "noteFires": 93,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 114,
+            "firesAfter": 114,
+            "noteFires": 93,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "14G-neutral",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 114,
+            "NOT_APPLICABLE": 1038,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 114,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 114,
+            "firesAfter": 114,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "14G-keep",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 114,
+            "NOT_APPLICABLE": 1038,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1152,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 0
+          },
+          "fires": 114,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 114,
+            "firesAfter": 114,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "14V",
+          "representable": true,
+          "brightnessProfile": null,
+          "counts": {
+            "APPLIES": 86,
+            "NOT_APPLICABLE": 1038,
+            "EXCLUDED": 28,
+            "UNRESOLVED": 0
+          },
+          "comparison": {
+            "SAME": 1124,
+            "GAINED": 0,
+            "LOST": 28,
+            "UNRESOLVED": 0
+          },
+          "fires": 86,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1984-01-15 h18 g-1",
+            "1984-01-15 h18 g1",
+            "1984-04-15 h0 g-1",
+            "1984-04-15 h0 g1",
+            "1984-07-15 h6 g-1",
+            "1984-07-15 h6 g1",
+            "1985-08-15 h6 g-1",
+            "1985-08-15 h6 g1",
+            "1990-01-15 h6 g-1",
+            "1990-01-15 h6 g1",
+            "1990-04-15 h0 g-1",
+            "1990-04-15 h0 g1",
+            "1990-07-15 h6 g-1",
+            "1990-07-15 h6 g1",
+            "1990-11-15 h12 g-1",
+            "1990-11-15 h12 g1",
+            "1992-01-15 h18 g-1",
+            "1992-01-15 h18 g1",
+            "1992-07-15 h6 g-1",
+            "1992-07-15 h6 g1",
+            "1993-10-15 h12 g-1",
+            "1993-10-15 h12 g1",
+            "1994-07-15 h6 g-1",
+            "1994-07-15 h6 g1",
+            "1995-01-15 h18 g-1",
+            "1995-01-15 h18 g1",
+            "1995-11-15 h12 g-1",
+            "1995-11-15 h12 g1"
+          ],
+          "unresolved": [],
+          "expected": {
+            "firesBefore": 114,
+            "firesAfter": 86,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 28
+          },
+          "parity": "MATCH"
+        },
+        {
+          "id": "14L",
+          "representable": true,
+          "brightnessProfile": "w2-iztro-juan2",
+          "counts": {
+            "APPLIES": 96,
+            "NOT_APPLICABLE": 1038,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 18
+          },
+          "comparison": {
+            "SAME": 1134,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 18
+          },
+          "fires": 96,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [],
+          "unresolved": [
+            "1984-02-15 h0 g-1",
+            "1984-02-15 h0 g1",
+            "1985-02-15 h12 g-1",
+            "1985-02-15 h12 g1",
+            "1985-06-15 h18 g-1",
+            "1985-06-15 h18 g1",
+            "1987-02-15 h0 g-1",
+            "1987-02-15 h0 g1",
+            "1987-05-15 h6 g-1",
+            "1987-05-15 h6 g1",
+            "1990-09-15 h0 g-1",
+            "1990-09-15 h0 g1",
+            "1991-08-15 h0 g-1",
+            "1991-08-15 h0 g1",
+            "1992-08-15 h0 g-1",
+            "1992-08-15 h0 g1",
+            "1994-11-15 h6 g-1",
+            "1994-11-15 h6 g1"
+          ],
+          "expected": {
+            "firesBefore": 114,
+            "firesAfter": 96,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 18
+          },
+          "parity": "BOUNDED_UNRESOLVED"
+        },
+        {
+          "id": "14T",
+          "representable": true,
+          "brightnessProfile": "w2-iztro-juan2",
+          "counts": {
+            "APPLIES": 96,
+            "NOT_APPLICABLE": 1038,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 18
+          },
+          "comparison": {
+            "SAME": 1134,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 18
+          },
+          "fires": 96,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [],
+          "unresolved": [
+            "1984-02-15 h0 g-1",
+            "1984-02-15 h0 g1",
+            "1985-02-15 h12 g-1",
+            "1985-02-15 h12 g1",
+            "1985-06-15 h18 g-1",
+            "1985-06-15 h18 g1",
+            "1987-02-15 h0 g-1",
+            "1987-02-15 h0 g1",
+            "1987-05-15 h6 g-1",
+            "1987-05-15 h6 g1",
+            "1990-09-15 h0 g-1",
+            "1990-09-15 h0 g1",
+            "1991-08-15 h0 g-1",
+            "1991-08-15 h0 g1",
+            "1992-08-15 h0 g-1",
+            "1992-08-15 h0 g1",
+            "1994-11-15 h6 g-1",
+            "1994-11-15 h6 g1"
+          ],
+          "expected": {
+            "firesBefore": 114,
+            "firesAfter": 114,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 0
+          },
+          "parity": "BOUNDED_UNRESOLVED"
+        },
+        {
+          "id": "14P-T",
+          "representable": true,
+          "brightnessProfile": "w2-iztro-juan2",
+          "counts": {
+            "APPLIES": 41,
+            "NOT_APPLICABLE": 1038,
+            "EXCLUDED": 58,
+            "UNRESOLVED": 15
+          },
+          "comparison": {
+            "SAME": 1079,
+            "GAINED": 0,
+            "LOST": 58,
+            "UNRESOLVED": 15
+          },
+          "fires": 41,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1984-01-15 h18 g-1",
+            "1984-01-15 h18 g1",
+            "1984-02-15 h18 g-1",
+            "1984-02-15 h18 g1",
+            "1984-04-15 h0 g-1",
+            "1984-04-15 h0 g1",
+            "1984-07-15 h6 g-1",
+            "1984-07-15 h6 g1",
+            "1985-06-15 h18 g1",
+            "1985-08-15 h6 g-1",
+            "1985-08-15 h6 g1",
+            "1985-09-15 h6 g-1",
+            "1985-09-15 h6 g1",
+            "1986-01-15 h12 g-1",
+            "1986-01-15 h12 g1",
+            "1986-09-15 h6 g-1",
+            "1986-09-15 h6 g1",
+            "1986-12-15 h12 g-1",
+            "1986-12-15 h12 g1",
+            "1987-01-15 h0 g-1",
+            "1987-01-15 h0 g1",
+            "1987-05-15 h6 g-1",
+            "1988-02-15 h12 g-1",
+            "1988-02-15 h12 g1",
+            "1988-06-15 h18 g-1",
+            "1989-04-15 h18 g-1",
+            "1989-04-15 h18 g1",
+            "1989-12-15 h0 g-1",
+            "1989-12-15 h0 g1",
+            "1990-01-15 h6 g-1",
+            "1990-01-15 h6 g1",
+            "1990-04-15 h0 g-1",
+            "1990-04-15 h0 g1",
+            "1990-07-15 h6 g-1",
+            "1990-07-15 h6 g1",
+            "1990-11-15 h12 g-1",
+            "1990-11-15 h12 g1",
+            "1991-12-15 h18 g-1",
+            "1992-01-15 h12 g-1",
+            "1992-01-15 h12 g1",
+            "1992-01-15 h18 g-1",
+            "1992-01-15 h18 g1",
+            "1992-07-15 h6 g-1",
+            "1992-07-15 h6 g1",
+            "1992-09-15 h18 g-1",
+            "1992-09-15 h18 g1",
+            "1993-05-15 h0 g-1",
+            "1993-05-15 h0 g1",
+            "1993-10-15 h12 g-1",
+            "1993-10-15 h12 g1",
+            "1994-07-15 h6 g-1",
+            "1994-07-15 h6 g1",
+            "1994-11-15 h6 g-1",
+            "1995-01-15 h18 g-1",
+            "1995-01-15 h18 g1",
+            "1995-06-15 h6 g1",
+            "1995-11-15 h12 g-1",
+            "1995-11-15 h12 g1"
+          ],
+          "unresolved": [
+            "1984-02-15 h0 g-1",
+            "1984-02-15 h0 g1",
+            "1985-02-15 h12 g-1",
+            "1985-02-15 h12 g1",
+            "1985-06-15 h18 g-1",
+            "1987-02-15 h0 g-1",
+            "1987-02-15 h0 g1",
+            "1987-05-15 h6 g1",
+            "1990-09-15 h0 g-1",
+            "1990-09-15 h0 g1",
+            "1991-08-15 h0 g-1",
+            "1991-08-15 h0 g1",
+            "1992-08-15 h0 g-1",
+            "1992-08-15 h0 g1",
+            "1994-11-15 h6 g1"
+          ],
+          "expected": {
+            "firesBefore": 114,
+            "firesAfter": 56,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 58
+          },
+          "parity": "BOUNDED_UNRESOLVED"
+        },
+        {
+          "id": "14P-L",
+          "representable": true,
+          "brightnessProfile": "w2-iztro-juan2",
+          "counts": {
+            "APPLIES": 41,
+            "NOT_APPLICABLE": 1038,
+            "EXCLUDED": 58,
+            "UNRESOLVED": 15
+          },
+          "comparison": {
+            "SAME": 1079,
+            "GAINED": 0,
+            "LOST": 58,
+            "UNRESOLVED": 15
+          },
+          "fires": 41,
+          "noteFires": 0,
+          "gained": [],
+          "lost": [
+            "1984-01-15 h18 g-1",
+            "1984-01-15 h18 g1",
+            "1984-02-15 h18 g-1",
+            "1984-02-15 h18 g1",
+            "1984-04-15 h0 g-1",
+            "1984-04-15 h0 g1",
+            "1984-07-15 h6 g-1",
+            "1984-07-15 h6 g1",
+            "1985-06-15 h18 g1",
+            "1985-08-15 h6 g-1",
+            "1985-08-15 h6 g1",
+            "1985-09-15 h6 g-1",
+            "1985-09-15 h6 g1",
+            "1986-01-15 h12 g-1",
+            "1986-01-15 h12 g1",
+            "1986-09-15 h6 g-1",
+            "1986-09-15 h6 g1",
+            "1986-12-15 h12 g-1",
+            "1986-12-15 h12 g1",
+            "1987-01-15 h0 g-1",
+            "1987-01-15 h0 g1",
+            "1987-05-15 h6 g-1",
+            "1988-02-15 h12 g-1",
+            "1988-02-15 h12 g1",
+            "1988-06-15 h18 g-1",
+            "1989-04-15 h18 g-1",
+            "1989-04-15 h18 g1",
+            "1989-12-15 h0 g-1",
+            "1989-12-15 h0 g1",
+            "1990-01-15 h6 g-1",
+            "1990-01-15 h6 g1",
+            "1990-04-15 h0 g-1",
+            "1990-04-15 h0 g1",
+            "1990-07-15 h6 g-1",
+            "1990-07-15 h6 g1",
+            "1990-11-15 h12 g-1",
+            "1990-11-15 h12 g1",
+            "1991-12-15 h18 g-1",
+            "1992-01-15 h12 g-1",
+            "1992-01-15 h12 g1",
+            "1992-01-15 h18 g-1",
+            "1992-01-15 h18 g1",
+            "1992-07-15 h6 g-1",
+            "1992-07-15 h6 g1",
+            "1992-09-15 h18 g-1",
+            "1992-09-15 h18 g1",
+            "1993-05-15 h0 g-1",
+            "1993-05-15 h0 g1",
+            "1993-10-15 h12 g-1",
+            "1993-10-15 h12 g1",
+            "1994-07-15 h6 g-1",
+            "1994-07-15 h6 g1",
+            "1994-11-15 h6 g-1",
+            "1995-01-15 h18 g-1",
+            "1995-01-15 h18 g1",
+            "1995-06-15 h6 g1",
+            "1995-11-15 h12 g-1",
+            "1995-11-15 h12 g1"
+          ],
+          "unresolved": [
+            "1984-02-15 h0 g-1",
+            "1984-02-15 h0 g1",
+            "1985-02-15 h12 g-1",
+            "1985-02-15 h12 g1",
+            "1985-06-15 h18 g-1",
+            "1987-02-15 h0 g-1",
+            "1987-02-15 h0 g1",
+            "1987-05-15 h6 g1",
+            "1990-09-15 h0 g-1",
+            "1990-09-15 h0 g1",
+            "1991-08-15 h0 g-1",
+            "1991-08-15 h0 g1",
+            "1992-08-15 h0 g-1",
+            "1992-08-15 h0 g1",
+            "1994-11-15 h6 g1"
+          ],
+          "expected": {
+            "firesBefore": 114,
+            "firesAfter": 41,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 73
+          },
+          "parity": "BOUNDED_UNRESOLVED"
+        },
+        {
+          "id": "14G-male",
+          "representable": false,
+          "brightnessProfile": null,
+          "unsupportedOperand": "owner_sex",
+          "counts": {
+            "APPLIES": 0,
+            "NOT_APPLICABLE": 0,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 1152
+          },
+          "comparison": {
+            "SAME": 0,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 1152
+          },
+          "fires": 0,
+          "noteFires": 0,
+          "expected": {
+            "firesBefore": 114,
+            "firesAfter": 57,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 57
+          },
+          "parity": "NOT_REPRESENTABLE"
+        },
+        {
+          "id": "14G-male+B-host",
+          "representable": false,
+          "brightnessProfile": null,
+          "unsupportedOperand": "owner_sex",
+          "counts": {
+            "APPLIES": 0,
+            "NOT_APPLICABLE": 0,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 1152
+          },
+          "comparison": {
+            "SAME": 0,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 1152
+          },
+          "fires": 0,
+          "noteFires": 0,
+          "expected": {
+            "firesBefore": 114,
+            "firesAfter": 32,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 82
+          },
+          "parity": "NOT_REPRESENTABLE"
+        },
+        {
+          "id": "14P-T+male",
+          "representable": false,
+          "brightnessProfile": null,
+          "unsupportedOperand": "owner_sex",
+          "counts": {
+            "APPLIES": 0,
+            "NOT_APPLICABLE": 0,
+            "EXCLUDED": 0,
+            "UNRESOLVED": 1152
+          },
+          "comparison": {
+            "SAME": 0,
+            "GAINED": 0,
+            "LOST": 0,
+            "UNRESOLVED": 1152
+          },
+          "fires": 0,
+          "noteFires": 0,
+          "expected": {
+            "firesBefore": 114,
+            "firesAfter": 29,
+            "noteFires": null,
+            "gained": 0,
+            "lost": 85
+          },
+          "parity": "NOT_REPRESENTABLE"
+        }
+      ]
+    }
+  ]
+}

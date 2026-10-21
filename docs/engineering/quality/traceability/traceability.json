@@ -7,7 +7,7 @@
     "disputed": 7,
     "registerRows": 27,
     "registerDistinct": 26,
-    "links": 464,
+    "links": 471,
     "broken": 0
   },
   "register": [
@@ -353,6 +353,11 @@
           "status": "OK"
         },
         {
+          "kind": "scenario-file",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json",
+          "status": "OK"
+        },
+        {
           "kind": "baseline-reading",
           "to": "docs/engineering/quality/adjudication/claims_01_02_07.json",
           "status": "OK"
@@ -518,7 +523,7 @@
         "secondaryFlags": [],
         "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/0"
       },
-      "scenarioFile": null,
+      "scenarioFile": "backend/src/knowledge/semantics/scenarios/interp-tu-phu-dong-cung-giap-menh.json",
       "adjudication": {
         "file": "docs/engineering/quality/adjudication/claims_01_02_07.json",
         "readings": [
@@ -668,31 +673,31 @@
         },
         {
           "reading": "I1-B4",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "I1-B6",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "I1-C4",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "I1-C6",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "I1-D4",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "I1-D6",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "I1-X",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         }
       ],
       "ownerDecisions": [
@@ -839,6 +844,11 @@
         {
           "kind": "review-file",
           "to": "docs/knowledge/reviews/juan2-palace/review-b.json",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-file",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json",
           "status": "OK"
         },
         {
@@ -1011,7 +1021,7 @@
         ],
         "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/1"
       },
-      "scenarioFile": null,
+      "scenarioFile": "backend/src/knowledge/semantics/scenarios/interp-quanshu-tai-bach-tu-vi-four-adverse-host.json",
       "adjudication": {
         "file": "docs/engineering/quality/adjudication/claims_01_02_07.json",
         "readings": [
@@ -1197,35 +1207,35 @@
         },
         {
           "reading": "I2-B",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "I2-C",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "I2-C2",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "I2-D4",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "I2-D6",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "I2-E4",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "I2-E6",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "I2-Z6",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         }
       ],
       "ownerDecisions": [
@@ -2112,6 +2122,11 @@
           "status": "OK"
         },
         {
+          "kind": "scenario-file",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json",
+          "status": "OK"
+        },
+        {
           "kind": "baseline-reading",
           "to": "docs/engineering/quality/adjudication/claims_01_02_07.json",
           "status": "OK"
@@ -2260,7 +2275,7 @@
         "secondaryFlags": [],
         "auditRef": "docs/engineering/quality/claim-semantics/claims_01_07.json#/claims/6"
       },
-      "scenarioFile": null,
+      "scenarioFile": "backend/src/knowledge/semantics/scenarios/interp-quanshu-quan-co-cu-mao-host.json",
       "adjudication": {
         "file": "docs/engineering/quality/adjudication/claims_01_02_07.json",
         "readings": [
@@ -2368,15 +2383,15 @@
         },
         {
           "reading": "I7-B6",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "I7-B4",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "I7-Bz",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "I7-G",
@@ -2709,6 +2724,11 @@
           "status": "OK"
         },
         {
+          "kind": "scenario-file",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json",
+          "status": "OK"
+        },
+        {
           "kind": "baseline-reading",
           "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
           "status": "OK"
@@ -2853,7 +2873,7 @@
         "secondaryFlags": [],
         "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/1"
       },
-      "scenarioFile": null,
+      "scenarioFile": "backend/src/knowledge/semantics/scenarios/interp-quanshu-no-boc-thien-luong-host.json",
       "adjudication": {
         "file": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
         "readings": [
@@ -2940,15 +2960,15 @@
         },
         {
           "reading": "9B",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "9C",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "9D",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         }
       ],
       "ownerDecisions": [
@@ -3468,6 +3488,11 @@
           "status": "OK"
         },
         {
+          "kind": "scenario-file",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json",
+          "status": "OK"
+        },
+        {
           "kind": "baseline-reading",
           "to": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
           "status": "OK"
@@ -3632,7 +3657,7 @@
         "secondaryFlags": [],
         "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/4"
       },
-      "scenarioFile": null,
+      "scenarioFile": "backend/src/knowledge/semantics/scenarios/interp-quanshu-huynh-de-tu-vi-host.json",
       "adjudication": {
         "file": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
         "readings": [
@@ -3773,27 +3798,27 @@
         },
         {
           "reading": "12B-host",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "12B-hostTK",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "12B-tptc",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "12C-host",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "12C-hostTK",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "12C-tptc",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         }
       ],
       "ownerDecisions": [
@@ -3940,6 +3965,11 @@
         {
           "kind": "binding-ref",
           "to": "backend/src/knowledge/sourcePalaceBinding.js:65",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-file",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json",
           "status": "OK"
         },
         {
@@ -4148,7 +4178,7 @@
         "secondaryFlags": [],
         "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/5"
       },
-      "scenarioFile": null,
+      "scenarioFile": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-luong-host.json",
       "adjudication": {
         "file": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
         "readings": [
@@ -4361,27 +4391,27 @@
         },
         {
           "reading": "13B-host",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "13B-hostTK",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "13B-tptc",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "13C-host",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "13C-hostTK",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "13C-tptc",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "13G-male",
@@ -4389,11 +4419,11 @@
         },
         {
           "reading": "13G-neutral",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "13G-keep",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "13G-male+B-host",
@@ -4562,6 +4592,11 @@
         {
           "kind": "binding-ref",
           "to": "backend/src/knowledge/sourcePalaceBinding.js:78",
+          "status": "OK"
+        },
+        {
+          "kind": "scenario-file",
+          "to": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json",
           "status": "OK"
         },
         {
@@ -4821,7 +4856,7 @@
         "secondaryFlags": [],
         "auditRef": "docs/engineering/quality/claim-semantics/claims_08_14.json#/claims/6"
       },
-      "scenarioFile": null,
+      "scenarioFile": "backend/src/knowledge/semantics/scenarios/interp-quanshu-phu-the-thien-tuong-host.json",
       "adjudication": {
         "file": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
         "readings": [
@@ -5142,27 +5177,27 @@
         },
         {
           "reading": "14B-host",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "14B-hostTK",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "14B-tptc",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "14C-host",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "14C-hostTK",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "14C-tptc",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "14G-male",
@@ -5170,11 +5205,11 @@
         },
         {
           "reading": "14G-neutral",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "14G-keep",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "14G-male+B-host",
@@ -5182,23 +5217,23 @@
         },
         {
           "reading": "14V",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "14L",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "14T",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "14P-T",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "14P-L",
-          "status": "NOT_IMPLEMENTED"
+          "status": "DIAGNOSTIC_ONLY"
         },
         {
           "reading": "14P-T+male",

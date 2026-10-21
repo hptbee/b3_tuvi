@@ -147,12 +147,18 @@ test('register parsing: 27 rows, 26 distinct, D-13 equals Q-BR-05, every status 
     assert.deepEqual(ids, ['D-11', 'D-12', 'D-13', 'D-14']);
 });
 
-test('implementation status: current reading is RUNTIME_CURRENT, the rest NOT_IMPLEMENTED without scenarios', () => {
+test('implementation status: current reading is RUNTIME_CURRENT, scenario readings DIAGNOSTIC_ONLY, the rest NOT_IMPLEMENTED', () => {
     for (const n of DISPUTED) {
-        const impl = byN(built.doc, n).implementationStatus;
+        const rec = byN(built.doc, n);
+        const impl = rec.implementationStatus;
+        // Readings listed under `readings` in the committed scenario file (semantics/scenarios, F_DIAGNOSTICS.md);
+        // unrepresentable readings are kept in a separate key and stay NOT_IMPLEMENTED.
+        const scenarioPath = join(ROOT, SCENARIO_DIR, `${rec.claimId}.json`);
+        const named = existsSync(scenarioPath) ? JSON.parse(readFileSync(scenarioPath, 'utf8')).readings.map((r) => r.id) : [];
         assert.equal(impl.filter((s) => s.status === 'RUNTIME_CURRENT').length, 1, `#${n}`);
-        assert.ok(impl.every((s) => s.status !== 'DIAGNOSTIC_ONLY'), `#${n}`);
-        assert.ok(impl.filter((s) => s.status !== 'RUNTIME_CURRENT').every((s) => s.status === 'NOT_IMPLEMENTED'));
+        for (const s of impl.filter((x) => x.status !== 'RUNTIME_CURRENT')) {
+            assert.equal(s.status, named.includes(s.reading) ? 'DIAGNOSTIC_ONLY' : 'NOT_IMPLEMENTED', `#${n} ${s.reading}`);
+        }
     }
     assert.equal(byN(built.doc, 9).implementationStatus.find((s) => s.reading === '9A').status, 'RUNTIME_CURRENT');
     assert.equal(byN(built.doc, 1).implementationStatus.find((s) => s.reading === 'I1-A').status, 'RUNTIME_CURRENT');

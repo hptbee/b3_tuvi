@@ -1,0 +1,792 @@
+{
+  "schemaVersion": "semantic-scenario/v1",
+  "label": "EXPERIMENTAL_NOT_APPROVED",
+  "status": "AI engineering diagnostic input (model claude-opus-5-5). Not an owner decision, panel decision, Source Review score, approval or release. Every qualifier is inactive; R-CO and R-ZONE are not applied as defaults.",
+  "claimId": "interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+  "n": 2,
+  "palace": "tai_bach",
+  "sourceProfile": "quanshu-iztro-2f00e2ab",
+  "sourceRef": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "locator": "juan2/財帛宮/紫微"
+  },
+  "composition": "REPLACES_CONDITION_TREE",
+  "adjudication": "docs/engineering/quality/adjudication/claims_01_02_07.json",
+  "baselineReadingId": "I2-A",
+  "readings": [
+    {
+      "id": "I2-A",
+      "description": "four adverse, every co-host (current runtime)",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/財帛宮/紫微"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_01_02_07.json#/claims/1/interpretations/0",
+      "dependsOnDecisions": [
+        "D-04",
+        "D-05"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "tu_vi"
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "linh_tinh"
+              }
+            ]
+          }
+        ]
+      },
+      "qualifiers": [],
+      "witnesses": {
+        "positive": [
+          "1984-06-15 h0 g-1",
+          "1985-08-15 h18 g1",
+          "1986-04-15 h12 g-1"
+        ],
+        "negative": [
+          "1984-03-15 h0 g-1",
+          "1984-05-15 h18 g-1",
+          "1984-07-15 h12 g-1"
+        ]
+      }
+    },
+    {
+      "id": "I2-B",
+      "description": "six adverse (空劫 = Dia Khong + Dia Kiep), every co-host",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/財帛宮/紫微"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_01_02_07.json#/claims/1/interpretations/1",
+      "dependsOnDecisions": [
+        "D-04"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "tu_vi"
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dia_kiep"
+              }
+            ]
+          }
+        ]
+      },
+      "qualifiers": [],
+      "witnesses": {
+        "positive": [
+          "1984-03-15 h0 g-1",
+          "1987-09-15 h18 g-1",
+          "1987-10-15 h18 g-1"
+        ],
+        "negative": [
+          "1984-05-15 h18 g-1",
+          "1984-07-15 h12 g-1",
+          "1985-01-15 h18 g-1"
+        ]
+      }
+    },
+    {
+      "id": "I2-C",
+      "description": "six with 空 = Thien Khong (Thien Khong + Dia Kiep), every co-host",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/財帛宮/紫微"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_01_02_07.json#/claims/1/interpretations/2",
+      "dependsOnDecisions": [
+        "D-04"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "tu_vi"
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "thien_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dia_kiep"
+              }
+            ]
+          }
+        ]
+      },
+      "qualifiers": [],
+      "witnesses": {
+        "positive": [
+          "1984-03-15 h0 g-1",
+          "1987-09-15 h18 g-1",
+          "1987-10-15 h18 g-1"
+        ],
+        "negative": [
+          "1984-05-15 h18 g-1",
+          "1984-07-15 h12 g-1",
+          "1985-01-15 h18 g-1"
+        ]
+      }
+    },
+    {
+      "id": "I2-C2",
+      "description": "空 = Dia Khong or Thien Khong (seven stars), every co-host",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/財帛宮/紫微"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_01_02_07.json#/claims/1/interpretations/3",
+      "dependsOnDecisions": [
+        "D-04"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "tu_vi"
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dia_kiep"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "thien_khong"
+              }
+            ]
+          }
+        ]
+      },
+      "qualifiers": [],
+      "witnesses": {
+        "positive": [
+          "1984-03-15 h0 g-1",
+          "1987-09-15 h18 g-1",
+          "1987-10-15 h18 g-1"
+        ],
+        "negative": [
+          "1984-05-15 h18 g-1",
+          "1984-07-15 h12 g-1",
+          "1985-01-15 h18 g-1"
+        ]
+      }
+    },
+    {
+      "id": "I2-D4",
+      "description": "four; 不旺 governs only charts without a co-host that has its own branch (Pha/Tuong/Phu/Sat)",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/財帛宮/紫微"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_01_02_07.json#/claims/1/interpretations/4",
+      "dependsOnDecisions": [
+        "D-05",
+        "X-04"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "tu_vi"
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "linh_tinh"
+              }
+            ]
+          }
+        ]
+      },
+      "qualifiers": [
+        {
+          "id": "cohost-own-clause",
+          "kind": "ALTERNATIVE_CASE",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "pha_quan"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "thien_tuong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "thien_phu"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "that_sat"
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/財帛宮/紫微"
+          },
+          "precedence": {
+            "decision": "ALTERNATIVE_OVERRIDES",
+            "sourceId": "ziwei-quanshu-iztro-transcription"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1985-08-15 h18 g1",
+          "1986-04-15 h12 g-1",
+          "1987-07-15 h18 g-1"
+        ],
+        "negative": [
+          "1984-06-15 h0 g-1",
+          "1987-06-15 h18 g-1",
+          "1988-08-15 h6 g-1"
+        ]
+      }
+    },
+    {
+      "id": "I2-D6",
+      "description": "six; same co-host restriction as I2-D4",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/財帛宮/紫微"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_01_02_07.json#/claims/1/interpretations/5",
+      "dependsOnDecisions": [
+        "D-04",
+        "D-05",
+        "X-04"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "tu_vi"
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dia_kiep"
+              }
+            ]
+          }
+        ]
+      },
+      "qualifiers": [
+        {
+          "id": "cohost-own-clause",
+          "kind": "ALTERNATIVE_CASE",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "pha_quan"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "thien_tuong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "thien_phu"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "that_sat"
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/財帛宮/紫微"
+          },
+          "precedence": {
+            "decision": "ALTERNATIVE_OVERRIDES",
+            "sourceId": "ziwei-quanshu-iztro-transcription"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1985-08-15 h18 g1",
+          "1986-04-15 h12 g-1",
+          "1987-07-15 h18 g-1"
+        ],
+        "negative": [
+          "1984-06-15 h0 g-1",
+          "1987-06-15 h18 g-1",
+          "1988-08-15 h6 g-1"
+        ]
+      }
+    },
+    {
+      "id": "I2-E4",
+      "description": "four; 不旺 governs solo Tu Vi only (no co-host major)",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/財帛宮/紫微"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_01_02_07.json#/claims/1/interpretations/6",
+      "dependsOnDecisions": [
+        "D-05",
+        "X-04"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "tu_vi"
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "linh_tinh"
+              }
+            ]
+          }
+        ]
+      },
+      "qualifiers": [
+        {
+          "id": "any-cohost-major",
+          "kind": "ALTERNATIVE_CASE",
+          "condition": {
+            "op": "not",
+            "item": {
+              "op": "host_stars",
+              "target": "tai_bach",
+              "stars": [
+                "tu_vi"
+              ],
+              "mode": "exact"
+            }
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/財帛宮/紫微"
+          },
+          "precedence": {
+            "decision": "ALTERNATIVE_OVERRIDES",
+            "sourceId": "ziwei-quanshu-iztro-transcription"
+          }
+        }
+      ],
+      "encodingNote": "Solo Tử Vi is encoded as host_stars exact [tu_vi]; the adjudication lists the five possible co-host majors instead.",
+      "witnesses": {
+        "positive": [
+          "1985-08-15 h18 g1",
+          "1986-04-15 h12 g-1",
+          "1987-07-15 h18 g-1"
+        ],
+        "negative": [
+          "1984-06-15 h0 g-1",
+          "1987-06-15 h18 g-1",
+          "1988-02-15 h12 g-1"
+        ]
+      }
+    },
+    {
+      "id": "I2-E6",
+      "description": "six; solo Tu Vi only",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/財帛宮/紫微"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_01_02_07.json#/claims/1/interpretations/7",
+      "dependsOnDecisions": [
+        "D-04",
+        "D-05",
+        "X-04"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "tu_vi"
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dia_kiep"
+              }
+            ]
+          }
+        ]
+      },
+      "qualifiers": [
+        {
+          "id": "any-cohost-major",
+          "kind": "ALTERNATIVE_CASE",
+          "condition": {
+            "op": "not",
+            "item": {
+              "op": "host_stars",
+              "target": "tai_bach",
+              "stars": [
+                "tu_vi"
+              ],
+              "mode": "exact"
+            }
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/財帛宮/紫微"
+          },
+          "precedence": {
+            "decision": "ALTERNATIVE_OVERRIDES",
+            "sourceId": "ziwei-quanshu-iztro-transcription"
+          }
+        }
+      ],
+      "encodingNote": "Solo Tử Vi is encoded as host_stars exact [tu_vi]; the adjudication lists the five possible co-host majors instead.",
+      "witnesses": {
+        "positive": [
+          "1985-08-15 h18 g1",
+          "1986-04-15 h12 g-1",
+          "1987-07-15 h18 g-1"
+        ],
+        "negative": [
+          "1984-06-15 h0 g-1",
+          "1987-06-15 h18 g-1",
+          "1988-02-15 h12 g-1"
+        ]
+      }
+    },
+    {
+      "id": "I2-Z6",
+      "description": "zone broadening (low plausibility): six anywhere in tam phuong tu chinh, every co-host",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/財帛宮/紫微"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_01_02_07.json#/claims/1/interpretations/8",
+      "dependsOnDecisions": [
+        "D-04",
+        "X-02"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "tu_vi"
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "tai_bach",
+                "starIds": [
+                  "kinh_duong"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "tai_bach",
+                "starIds": [
+                  "da_la"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "tai_bach",
+                "starIds": [
+                  "hoa_tinh"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "tai_bach",
+                "starIds": [
+                  "linh_tinh"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "tai_bach",
+                "starIds": [
+                  "dia_khong"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "tai_bach",
+                "starIds": [
+                  "dia_kiep"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "qualifiers": [],
+      "witnesses": {
+        "positive": [
+          "1984-03-15 h0 g-1",
+          "1984-05-15 h18 g-1",
+          "1984-07-15 h12 g-1"
+        ],
+        "negative": [
+          "1986-08-15 h18 g-1",
+          "1988-01-15 h12 g-1",
+          "1990-11-15 h0 g-1"
+        ]
+      }
+    }
+  ],
+  "unrepresentableReadings": []
+}

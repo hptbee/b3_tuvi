@@ -1,0 +1,567 @@
+{
+  "schemaVersion": "semantic-scenario/v1",
+  "label": "EXPERIMENTAL_NOT_APPROVED",
+  "status": "AI engineering diagnostic input (model claude-opus-5-5). Not an owner decision, panel decision, Source Review score, approval or release. Every qualifier is inactive; R-CO and R-ZONE are not applied as defaults.",
+  "claimId": "interp-quanshu-huynh-de-tu-vi-host",
+  "n": 12,
+  "palace": "huynh_de",
+  "sourceProfile": "quanshu-iztro-2f00e2ab",
+  "sourceRef": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "locator": "juan2/兄弟宮/紫微"
+  },
+  "composition": "REPLACES_CONDITION_TREE",
+  "adjudication": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
+  "baselineReadingId": "12A",
+  "readings": [
+    {
+      "id": "12A",
+      "description": "Ignore the tail for eligibility (status quo; tail stays a retained, unevaluated limitation)",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/兄弟宮/紫微"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/12/interpretations/12A",
+      "dependsOnDecisions": [
+        "D-08"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "star_present",
+        "target": "huynh_de",
+        "starId": "tu_vi"
+      },
+      "qualifiers": [],
+      "witnesses": {
+        "positive": [
+          "1984-02-15 h12 g1",
+          "1984-05-15 h6 g1",
+          "1984-09-15 h6 g1"
+        ],
+        "negative": [
+          "1984-03-15 h12 g1",
+          "1984-07-15 h18 g1"
+        ]
+      }
+    },
+    {
+      "id": "12B-host",
+      "description": "Tail as EXCLUSION, scope host palace, Không = Địa Không",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/兄弟宮/紫微"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/12/interpretations/12B-host",
+      "dependsOnDecisions": [
+        "D-08",
+        "X-01",
+        "X-02"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "star_present",
+        "target": "huynh_de",
+        "starId": "tu_vi"
+      },
+      "qualifiers": [
+        {
+          "id": "tail-six-host",
+          "kind": "EXCLUSION",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "dia_kiep"
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/兄弟宮/紫微"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1984-02-15 h12 g1",
+          "1985-01-15 h12 g1",
+          "1985-11-15 h18 g1"
+        ],
+        "negative": [
+          "1984-05-15 h6 g1",
+          "1984-09-15 h6 g1"
+        ]
+      }
+    },
+    {
+      "id": "12B-hostTK",
+      "description": "Tail as EXCLUSION, scope host palace, Không includes Thiên Không",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/兄弟宮/紫微"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/12/interpretations/12B-hostTK",
+      "dependsOnDecisions": [
+        "D-08",
+        "X-01",
+        "X-02"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "star_present",
+        "target": "huynh_de",
+        "starId": "tu_vi"
+      },
+      "qualifiers": [
+        {
+          "id": "tail-six-host-thien-khong",
+          "kind": "EXCLUSION",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "dia_kiep"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "thien_khong"
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/兄弟宮/紫微"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1984-02-15 h12 g1",
+          "1985-01-15 h12 g1",
+          "1985-11-15 h18 g1"
+        ],
+        "negative": [
+          "1987-02-15 h18 g1",
+          "1988-04-15 h18 g1"
+        ]
+      }
+    },
+    {
+      "id": "12B-tptc",
+      "description": "Tail as EXCLUSION, scope tam phương tứ chính (加 reaches the three-and-four)",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/兄弟宮/紫微"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/12/interpretations/12B-tptc",
+      "dependsOnDecisions": [
+        "D-08",
+        "X-01",
+        "X-02"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "star_present",
+        "target": "huynh_de",
+        "starId": "tu_vi"
+      },
+      "qualifiers": [
+        {
+          "id": "tail-six-tptc",
+          "kind": "EXCLUSION",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "huynh_de",
+                "starIds": [
+                  "kinh_duong"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "huynh_de",
+                "starIds": [
+                  "da_la"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "huynh_de",
+                "starIds": [
+                  "hoa_tinh"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "huynh_de",
+                "starIds": [
+                  "linh_tinh"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "huynh_de",
+                "starIds": [
+                  "dia_khong"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "huynh_de",
+                "starIds": [
+                  "dia_kiep"
+                ]
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/兄弟宮/紫微"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1985-01-15 h12 g1",
+          "1986-03-15 h18 g1",
+          "1987-01-15 h6 g1"
+        ],
+        "negative": [
+          "1984-02-15 h12 g1",
+          "1985-11-15 h18 g1"
+        ]
+      }
+    },
+    {
+      "id": "12C-host",
+      "description": "Tail as ALTERNATIVE_CASE note: opening unchanged, separate tail note (host scope)",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/兄弟宮/紫微"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/12/interpretations/12C-host",
+      "dependsOnDecisions": [
+        "D-08",
+        "X-01",
+        "X-02",
+        "X-03"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "star_present",
+        "target": "huynh_de",
+        "starId": "tu_vi"
+      },
+      "qualifiers": [
+        {
+          "id": "tail-note-six-host",
+          "kind": "ALTERNATIVE_CASE",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "dia_kiep"
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/兄弟宮/紫微"
+          },
+          "precedence": {
+            "decision": "BASE_PREVAILS",
+            "sourceId": "ziwei-quanshu-iztro-transcription"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1984-05-15 h6 g1",
+          "1984-09-15 h6 g1",
+          "1984-02-15 h12 g1"
+        ],
+        "negative": [
+          "1984-03-15 h12 g1",
+          "1984-07-15 h18 g1"
+        ]
+      }
+    },
+    {
+      "id": "12C-hostTK",
+      "description": "Tail as ALTERNATIVE_CASE note (host scope incl. Thiên Không)",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/兄弟宮/紫微"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/12/interpretations/12C-hostTK",
+      "dependsOnDecisions": [
+        "D-08",
+        "X-01",
+        "X-02",
+        "X-03"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "star_present",
+        "target": "huynh_de",
+        "starId": "tu_vi"
+      },
+      "qualifiers": [
+        {
+          "id": "tail-note-six-host-thien-khong",
+          "kind": "ALTERNATIVE_CASE",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "dia_kiep"
+              },
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "thien_khong"
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/兄弟宮/紫微"
+          },
+          "precedence": {
+            "decision": "BASE_PREVAILS",
+            "sourceId": "ziwei-quanshu-iztro-transcription"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1984-05-15 h6 g1",
+          "1984-09-15 h6 g1",
+          "1984-02-15 h12 g1"
+        ],
+        "negative": [
+          "1984-03-15 h12 g1",
+          "1984-07-15 h18 g1"
+        ]
+      }
+    },
+    {
+      "id": "12C-tptc",
+      "description": "Tail as ALTERNATIVE_CASE note (tam phương tứ chính scope)",
+      "sourceRef": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "locator": "juan2/兄弟宮/紫微"
+      },
+      "adjudicationRef": "docs/engineering/quality/adjudication/claims_09_12_13_14.json#/claims/12/interpretations/12C-tptc",
+      "dependsOnDecisions": [
+        "D-08",
+        "X-01",
+        "X-02",
+        "X-03"
+      ],
+      "representable": true,
+      "brightnessProfile": null,
+      "condition": {
+        "op": "star_present",
+        "target": "huynh_de",
+        "starId": "tu_vi"
+      },
+      "qualifiers": [
+        {
+          "id": "tail-note-six-tptc",
+          "kind": "ALTERNATIVE_CASE",
+          "condition": {
+            "op": "or",
+            "items": [
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "huynh_de",
+                "starIds": [
+                  "kinh_duong"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "huynh_de",
+                "starIds": [
+                  "da_la"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "huynh_de",
+                "starIds": [
+                  "hoa_tinh"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "huynh_de",
+                "starIds": [
+                  "linh_tinh"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "huynh_de",
+                "starIds": [
+                  "dia_khong"
+                ]
+              },
+              {
+                "op": "tam_phuong_tu_chinh",
+                "target": "huynh_de",
+                "starIds": [
+                  "dia_kiep"
+                ]
+              }
+            ]
+          },
+          "activation": "inactive",
+          "sourceRef": {
+            "sourceId": "ziwei-quanshu-iztro-transcription",
+            "locator": "juan2/兄弟宮/紫微"
+          },
+          "precedence": {
+            "decision": "BASE_PREVAILS",
+            "sourceId": "ziwei-quanshu-iztro-transcription"
+          }
+        }
+      ],
+      "witnesses": {
+        "positive": [
+          "1984-02-15 h12 g1",
+          "1984-05-15 h6 g1",
+          "1985-01-15 h12 g1"
+        ],
+        "negative": [
+          "1984-03-15 h12 g1",
+          "1984-07-15 h18 g1"
+        ]
+      }
+    }
+  ],
+  "unrepresentableReadings": []
+}
