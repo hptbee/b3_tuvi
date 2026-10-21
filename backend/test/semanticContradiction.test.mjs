@@ -1,0 +1,442 @@
+// Internal tests for backend/src/knowledge/semantics/contradictionDiagnostics.js and the proposed
+// relation data docs/knowledge/claim-relations.proposed.json
+// (docs/engineering/semantic-engine/C_CONTRADICTION.md). Nothing here is wired into the pipeline.
+// Expected values come from docs/engineering/CLAIM_SEMANTICS_CONTRACT.md machine blocks,
+// CLAIM_QUALITY_AUDIT figures and fixed synthetic inputs; the function under test is never its own oracle.
+//   (a) schema accept/reject table
+//   (b) diagnoseCoFiring on synthetic inputs
+//   (c) the proposed file validates and covers every section 7 candidate once
+//   (d) section 7 tuples reproduce the documented co-fire through the real eligibility machinery
+//   (e) 1152 cohort charts: activeEffect NONE everywhere; documented co-fire counts
+//   (f) pipeline output is byte-identical with and without loading the proposed file
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import claimsDoc from '../../docs/knowledge/interpretation-claims.json' with { type: 'json' };
+import { FORMULAS } from '../src/data/formulaV1.mjs';
+import { solarToLunar } from '../src/engine/lunar.js';
+import { hourBranchIndex } from '../src/engine/hourBranch.js';
+import { calculateTuVi } from '../src/engine/tuviRules.mjs';
+import { normalizeChart } from '../src/engine/normalizeChart.js';
+import { interpretChart } from '../src/interpretation/pipeline.js';
+import { fixedCoverageInputs } from '../scripts/interpretationApplicability.mjs';
+import {
+    RELATION_STATES, RELATION_DECLARATION_VERSION, validateRelationDeclaration, diagnoseCoFiring, validateProposedRelations
+} from '../src/knowledge/semantics/contradictionDiagnostics.js';
+
+const ROOT = new URL('../../', import.meta.url);
+const BACKEND = new URL('../', import.meta.url);
+const PROPOSED_PATH = 'docs/knowledge/claim-relations.proposed.json';
+const readText = (ref) => readFileSync(new URL(ref, ROOT), 'utf8');
+const PROPOSED = JSON.parse(readText(PROPOSED_PATH));
+const CLAIMS = claimsDoc.claims;
+const KNOWN = CLAIMS.map((c) => c.claimId);
+const CONTRACT_DOC = readText('docs/engineering/CLAIM_SEMANTICS_CONTRACT.md');
+
+function machineBlock(name) {
+    const at = CONTRACT_DOC.indexOf(`<!-- machine:${name} -->`);
+    assert.notEqual(at, -1, name);
+    return JSON.parse(/```json\r?\n([\s\S]*?)\r?\n```/.exec(CONTRACT_DOC.slice(at))[1]);
+}
+function cast([year, month, day, hour, gender]) {
+    const l = solarToLunar(day, month, year);
+    return normalizeChart({ input: {}, lunarInfo: l, tuviInfo: calculateTuVi(l.canIndex, l.chiIndex,
+        l.lunarDay, l.lunarMonth, hourBranchIndex(hour), gender, l.isLeapMonth) });
+}
+// Firing set of one chart from the existing eligibility machinery (physical palaces only).
+function firingsOf(analysis) {
+    return analysis.statements.filter((s) => !s.thanOverlay).flatMap((s) => s.claimApplicability
+        .filter((g) => g.eligible && KNOWN.includes(g.claimId)).map((g) => ({ claimId: g.claimId, palace: s.functionId })));
+}
+
+const A = 'interp-quanshu-tai-bach-tu-vi-four-adverse-host';
+const B = 'interp-quanshu-tai-tuvi-pha-quan-host';
+const base = () => ({ version: RELATION_DECLARATION_VERSION, id: 'rel-test', claims: [A, B], state: 'COMPLEMENTARY',
+    sourceProfile: 'quanshu-iztro-2f00e2ab', evidenceRefs: ['docs/engineering/CLAIM_SEMANTICS_CONTRACT.md#C1'], activation: 'inactive' });
+const codes = (d, options) => validateRelationDeclaration(d, options).errors.map((e) => e.code);
+
+// ---------------------------------------------------------------- (a) schema
+test('(a) RELATION_STATES is the fixed four-state list', () => {
+    assert.deepEqual([...RELATION_STATES], ['COMPLEMENTARY', 'DISTINCT_CONTEXT', 'UNRESOLVED', 'APPROVED_CONTRADICTION']);
+    assert.ok(Object.isFrozen(RELATION_STATES));
+});
+
+test('(a) schema accept table', () => {
+    const accept = [
+        ['minimal inactive', base()],
+        ...RELATION_STATES.filter((s) => s !== 'APPROVED_CONTRADICTION').map((state) => [`inactive ${state}`, { ...base(), state }]),
+        ['approved contradiction with approvalRef', { ...base(), state: 'APPROVED_CONTRADICTION', activation: 'approved', approvalRef: 'docs/knowledge/decisions/x.json' }],
+        ['approved complementary', { ...base(), activation: 'approved', approvalRef: 'docs/knowledge/decisions/x.json' }],
+        ['source-scoped precedence on DISTINCT_CONTEXT', { ...base(), state: 'DISTINCT_CONTEXT',
+            precedence: { winner: B, scope: { sourceProfile: 'quanshu-iztro-2f00e2ab' } } }]
+    ];
+    for (const [label, d] of accept) {
+        assert.deepEqual(validateRelationDeclaration(d, { knownClaimIds: KNOWN }), { ok: true, errors: [] }, label);
+    }
+    // knownClaimIds is optional; a Set is accepted.
+    assert.equal(validateRelationDeclaration(base()).ok, true);
+    assert.equal(validateRelationDeclaration(base(), { knownClaimIds: new Set(KNOWN) }).ok, true);
+});
+
+test('(a) schema reject table', () => {
+    const noActivation = base();
+    delete noActivation.activation;
+    const reject = [
+        ['null', null, ['not_object']],
+        ['array', [], ['not_object']],
+        ['unknown key', { ...base(), contradicts: [B] }, ['unknown_key']],
+        ['missing activation', noActivation, ['missing_field']],
+        ['wrong version', { ...base(), version: 'claim-relation/v2' }, ['bad_version']],
+        ['bad id', { ...base(), id: 'Rel Test' }, ['bad_id']],
+        ['self relation', { ...base(), claims: [A, A] }, ['self_relation']],
+        ['unsorted', { ...base(), claims: [B, A] }, ['unsorted_claims']],
+        ['three claims', { ...base(), claims: [A, B, 'x'] }, ['bad_claims']],
+        ['claims not strings', { ...base(), claims: [A, 7] }, ['bad_claims']],
+        ['unknown claim', { ...base(), claims: [A, 'synthetic-unknown'] }, ['unknown_claim']],
+        ['bad state', { ...base(), state: 'GENUINE_CONTRADICTION' }, ['bad_state']],
+        ['empty profile', { ...base(), sourceProfile: '' }, ['bad_source_profile']],
+        ['no evidence', { ...base(), evidenceRefs: [] }, ['bad_evidence_refs']],
+        ['duplicate evidence', { ...base(), evidenceRefs: ['x', 'x'] }, ['bad_evidence_refs']],
+        ['bad activation', { ...base(), activation: 'active' }, ['bad_activation']],
+        ['approved without approvalRef', { ...base(), activation: 'approved' }, ['approval_ref_required']],
+        ['approved with empty approvalRef', { ...base(), activation: 'approved', approvalRef: ' ' }, ['bad_approval_ref']],
+        ['inactive with approvalRef', { ...base(), approvalRef: 'docs/x.json' }, ['approval_ref_forbidden']],
+        ['contradiction not approved', { ...base(), state: 'APPROVED_CONTRADICTION' }, ['contradiction_requires_approval']],
+        ['precedence on contradiction', { ...base(), state: 'APPROVED_CONTRADICTION', activation: 'approved', approvalRef: 'd.json',
+            precedence: { winner: A, scope: { sourceProfile: 'quanshu-iztro-2f00e2ab' } } }, ['precedence_not_allowed_for_state']],
+        ['precedence on complementary', { ...base(), precedence: { winner: A, scope: { sourceProfile: 'quanshu-iztro-2f00e2ab' } } },
+            ['precedence_not_allowed_for_state']],
+        ['winner outside pair', { ...base(), state: 'DISTINCT_CONTEXT', precedence: { winner: 'x', scope: { sourceProfile: 'quanshu-iztro-2f00e2ab' } } },
+            ['precedence_winner_not_in_pair']],
+        ['precedence unscoped', { ...base(), state: 'DISTINCT_CONTEXT', precedence: { winner: A } }, ['bad_precedence']],
+        ['precedence other profile', { ...base(), state: 'DISTINCT_CONTEXT', precedence: { winner: A, scope: { sourceProfile: 'tan-bien' } } },
+            ['precedence_scope_mismatch']],
+        ['precedence extra key', { ...base(), state: 'DISTINCT_CONTEXT', precedence: { winner: A, scope: { sourceProfile: 'quanshu-iztro-2f00e2ab', school: 'x' } } },
+            ['unknown_key']],
+        ['precedence not object', { ...base(), state: 'DISTINCT_CONTEXT', precedence: 'A' }, ['bad_precedence']]
+    ];
+    for (const [label, d, expected] of reject) {
+        const result = validateRelationDeclaration(d, { knownClaimIds: KNOWN });
+        assert.equal(result.ok, false, label);
+        assert.deepEqual(result.errors.map((e) => e.code), expected, label);
+    }
+    assert.throws(() => validateRelationDeclaration(base(), { knownClaimIds: 'x' }), TypeError);
+});
+
+// ---------------------------------------------------------------- (b) synthetic diagnosis
+const P = (claimId, palace) => ({ claimId, palace });
+const SYN = ['synthetic-a', 'synthetic-b', 'synthetic-c'];
+const syn = (over) => ({ version: RELATION_DECLARATION_VERSION, id: 'rel-syn', claims: ['synthetic-a', 'synthetic-b'], state: 'UNRESOLVED',
+    sourceProfile: 'p1', evidenceRefs: ['synthetic'], activation: 'inactive', ...over });
+
+test('(b) structure only: same palace UNRESOLVED, different palace DISTINCT_CONTEXT, never a contradiction', () => {
+    const out = diagnoseCoFiring([P('synthetic-c', 'menh'), P('synthetic-b', 'tai_bach'), P('synthetic-a', 'tai_bach')], [], { knownClaimIds: SYN });
+    assert.deepEqual(out, [
+        { pair: ['synthetic-a', 'synthetic-b'], sharedPalaces: ['tai_bach'], structuralState: 'UNRESOLVED', declarationId: null,
+            declaredState: null, activeEffect: 'NONE', reasons: ['same_palace_cofire', 'no_declaration'] },
+        { pair: ['synthetic-a', 'synthetic-c'], sharedPalaces: [], structuralState: 'DISTINCT_CONTEXT', declarationId: null,
+            declaredState: null, activeEffect: 'NONE', reasons: ['different_palace_cofire', 'no_declaration'] },
+        { pair: ['synthetic-b', 'synthetic-c'], sharedPalaces: [], structuralState: 'DISTINCT_CONTEXT', declarationId: null,
+            declaredState: null, activeEffect: 'NONE', reasons: ['different_palace_cofire', 'no_declaration'] }
+    ]);
+    // Deterministic: input order and duplicate firings do not change the output.
+    const again = diagnoseCoFiring([P('synthetic-a', 'tai_bach'), P('synthetic-c', 'menh'), P('synthetic-b', 'tai_bach'), P('synthetic-a', 'tai_bach')], [],
+        { knownClaimIds: new Set(SYN) });
+    assert.deepEqual(again, out);
+    assert.deepEqual(diagnoseCoFiring([P('synthetic-a', 'menh')], [], { knownClaimIds: SYN }), []);
+    assert.deepEqual(diagnoseCoFiring([], [], { knownClaimIds: SYN }), []);
+});
+
+test('(b) declarations: inactive shows declaredState only; only approved APPROVED_CONTRADICTION on one palace is active', () => {
+    const same = [P('synthetic-a', 'tai_bach'), P('synthetic-b', 'tai_bach')];
+    const cross = [P('synthetic-a', 'tai_bach'), P('synthetic-b', 'menh')];
+    const run = (firings, d, options = {}) => diagnoseCoFiring(firings, [d], { knownClaimIds: SYN, ...options })[0];
+    for (const state of ['COMPLEMENTARY', 'DISTINCT_CONTEXT', 'UNRESOLVED']) {
+        const r = run(same, syn({ state }));
+        assert.equal(r.declaredState, state);
+        assert.equal(r.structuralState, 'UNRESOLVED', 'structure never adopts the declared state');
+        assert.equal(r.activeEffect, 'NONE');
+        assert.deepEqual(r.reasons, ['same_palace_cofire', 'declaration_inactive_no_effect']);
+        const approved = run(same, syn({ state, activation: 'approved', approvalRef: 'd.json' }));
+        assert.equal(approved.activeEffect, 'NONE', state);
+        assert.ok(approved.reasons.includes('approved_declaration_no_contradiction_effect'));
+    }
+    const contradiction = syn({ state: 'APPROVED_CONTRADICTION', activation: 'approved', approvalRef: 'd.json' });
+    const active = run(same, contradiction);
+    assert.equal(active.activeEffect, 'CONTRADICTION');
+    assert.equal(active.declarationId, 'rel-syn');
+    assert.deepEqual(active.reasons, ['same_palace_cofire', 'approved_contradiction_active']);
+    const crossed = run(cross, contradiction);
+    assert.equal(crossed.activeEffect, 'NONE', 'no cross-palace edge, as pipeline.js:69');
+    assert.ok(crossed.reasons.includes('approved_contradiction_cross_palace_no_effect'));
+    // Profile scope: a declaration from another profile is ignored when a profile is selected.
+    const scoped = run(same, contradiction, { sourceProfile: 'p2' });
+    assert.equal(scoped.activeEffect, 'NONE');
+    assert.equal(scoped.declaredState, null);
+    assert.ok(scoped.reasons.includes('declaration_outside_profile_scope_ignored'));
+    assert.equal(run(same, contradiction, { sourceProfile: 'p1' }).activeEffect, 'CONTRADICTION');
+    // Two profiles for one pair: no profile selected, so neither is chosen.
+    const two = diagnoseCoFiring(same, [syn({ id: 'rel-p1' }), syn({ id: 'rel-p2', sourceProfile: 'p2' })], { knownClaimIds: SYN })[0];
+    assert.equal(two.declaredState, null);
+    assert.ok(two.reasons.includes('several_profile_declarations_select_a_profile'));
+    // Precedence is recorded, never applied.
+    const prec = run(same, syn({ state: 'DISTINCT_CONTEXT', precedence: { winner: 'synthetic-a', scope: { sourceProfile: 'p1' } } }));
+    assert.equal(prec.activeEffect, 'NONE');
+    assert.ok(prec.reasons.includes('precedence_recorded_no_runtime_effect'));
+});
+
+test('(b) palace lookup from claims, profile reason, and fail-closed input errors', () => {
+    const claims = [{ claimId: 'synthetic-a', relatedPalaces: ['menh'], sourceProfile: 'p1' },
+        { claimId: 'synthetic-b', relatedPalaces: ['menh'], sourceProfile: 'p2' }];
+    const r = diagnoseCoFiring(['synthetic-a', 'synthetic-b'], [], { knownClaimIds: SYN, claims });
+    assert.deepEqual(r[0].reasons, ['same_palace_cofire', 'different_source_profiles_not_compared', 'no_declaration']);
+    assert.throws(() => diagnoseCoFiring([], []), /knownClaimIds/);
+    assert.throws(() => diagnoseCoFiring('x', [], { knownClaimIds: SYN }), TypeError);
+    assert.throws(() => diagnoseCoFiring([P('synthetic-z', 'menh')], [], { knownClaimIds: SYN }), RangeError);
+    assert.throws(() => diagnoseCoFiring(['synthetic-a'], [], { knownClaimIds: SYN }), /no palace/);
+    assert.throws(() => diagnoseCoFiring([{ palace: 'menh' }], [], { knownClaimIds: SYN }), /claimId/);
+    assert.throws(() => diagnoseCoFiring([], {}, { knownClaimIds: SYN }), /declarations/);
+    const invalid = (() => { try { diagnoseCoFiring([], [syn({ activation: 'approved' })], { knownClaimIds: SYN }); } catch (e) { return e; } })();
+    assert.deepEqual(invalid.errors.map((e) => e.code), ['approval_ref_required']);
+    assert.throws(() => diagnoseCoFiring([], [syn(), syn()], { knownClaimIds: SYN }), /duplicate/);
+    assert.throws(() => diagnoseCoFiring([], [syn(), syn({ id: 'rel-other' })], { knownClaimIds: SYN }), /one pair and profile/);
+});
+
+// ---------------------------------------------------------------- (c) proposed file
+const FORMATION_IDS = FORMULAS.map((f) => f.id);
+const OPTS = { knownClaimIds: KNOWN, knownFormationIds: FORMATION_IDS };
+const refOf = (record) => record.candidateRef ?? /#(C\d+)$/.exec(record.evidenceRefs.find((r) => /#C\d+$/.test(r)))[1];
+
+test('(c) the proposed file validates, approves nothing, and covers every section 7 candidate exactly once', () => {
+    assert.deepEqual(validateProposedRelations(PROPOSED, OPTS), { ok: true, errors: [] });
+    for (const d of PROPOSED.declarations) {
+        assert.deepEqual(validateRelationDeclaration(d, { knownClaimIds: KNOWN }), { ok: true, errors: [] }, d.id);
+        assert.equal(d.activation, 'inactive');
+        assert.equal(Object.hasOwn(d, 'approvalRef'), false);
+        // Source-scoped: both claims belong to the declaration's profile.
+        for (const id of d.claims) assert.equal(CLAIMS.find((c) => c.claimId === id).sourceProfile, d.sourceProfile, d.id);
+    }
+    const all = [...PROPOSED.declarations, ...PROPOSED.claimFormationCandidates, ...PROPOSED.claimClauseCandidates];
+    for (const record of all) assert.notEqual(record.state, 'APPROVED_CONTRADICTION');
+    // Evidence refs resolve to a contract table row or a framework section.
+    for (const record of all) for (const ref of record.evidenceRefs) {
+        const [path, anchor] = ref.split('#');
+        const text = readText(path);
+        assert.ok(/^C\d+$/.test(anchor) ? text.includes(`| ${anchor} |`) : new RegExp(`^## ${anchor}\\. `, 'm').test(text), ref);
+    }
+    // Coverage: C1..C20 once each (C1-C18 rows of the machine block, plus C19 and C20 in notEncoded).
+    const rows = machineBlock('pair-evidence');
+    const refs = [...all.map(refOf), ...PROPOSED.notEncoded.map((n) => n.candidateRef)];
+    assert.deepEqual([...refs].sort(), Array.from({ length: 20 }, (_, i) => `C${i + 1}`).sort());
+    // State per candidate follows the contract class (DIFFERENT_CONTEXT is DISTINCT_CONTEXT here);
+    // a formation target has no edge type, so it stays UNRESOLVED and keeps its contract class.
+    const mapped = { COMPLEMENTARY: 'COMPLEMENTARY', DIFFERENT_CONTEXT: 'DISTINCT_CONTEXT', UNRESOLVED: 'UNRESOLVED' };
+    for (const record of all) {
+        const row = rows.find((r) => r.id === refOf(record));
+        assert.ok(row, refOf(record));
+        if (record.contractClass) assert.equal(record.contractClass, row.class, row.id);
+        const expected = PROPOSED.claimFormationCandidates.includes(record) ? 'UNRESOLVED' : mapped[row.class];
+        assert.equal(record.state, expected, row.id);
+        const units = record.claims ?? [record.claim];
+        assert.deepEqual([...units].sort(), [...units].filter((id) => row.eligible.includes(id)).sort(), `${row.id}: units eligible on the tuple`);
+        if (record.formation) assert.ok(row.formulas.includes(record.formation), row.id);
+    }
+    // Two-claim declarations are exactly the section 7 candidates naming two eligible claims.
+    assert.deepEqual(rows.filter((r) => r.eligible.length === 2).map((r) => r.id), PROPOSED.declarations.map(refOf));
+    const count = (list) => list.reduce((acc, r) => ({ ...acc, [r.state]: (acc[r.state] || 0) + 1 }), {});
+    assert.deepEqual(count(PROPOSED.declarations), { COMPLEMENTARY: 1 });
+    assert.deepEqual(count(PROPOSED.claimFormationCandidates), { UNRESOLVED: 3 });
+    assert.deepEqual(count(PROPOSED.claimClauseCandidates), { COMPLEMENTARY: 5, DISTINCT_CONTEXT: 2, UNRESOLVED: 7 });
+    // The C20 pairs are the contract's zero-co-fire same-palace pairs.
+    const zero = machineBlock('cofire').filter((r) => r.charts === 0).map((r) => [...r.pair].sort());
+    assert.deepEqual(PROPOSED.notEncoded.find((n) => n.candidateRef === 'C20').pairs, zero);
+    // No claim gains a relation field.
+    for (const claim of CLAIMS) for (const key of ['contradicts', 'supports']) assert.equal(Object.hasOwn(claim, key), false, claim.claimId);
+});
+
+test('(c) proposed-file validator rejects approval, wrong formation state and broken structure', () => {
+    const clone = () => JSON.parse(JSON.stringify(PROPOSED));
+    const errs = (doc) => validateProposedRelations(doc, OPTS).errors.map((e) => e.code);
+    let doc = clone();
+    Object.assign(doc.declarations[0], { activation: 'approved', approvalRef: 'd.json' });
+    assert.deepEqual(errs(doc), ['proposed_must_be_inactive']);
+    doc = clone();
+    Object.assign(doc.declarations[0], { state: 'APPROVED_CONTRADICTION', activation: 'approved', approvalRef: 'd.json' });
+    assert.deepEqual(errs(doc), ['proposed_must_be_inactive', 'proposed_cannot_be_contradiction']);
+    doc = clone(); doc.claimFormationCandidates[1].state = 'DISTINCT_CONTEXT';
+    assert.deepEqual(errs(doc), ['formation_candidate_must_be_unresolved']);
+    doc = clone(); doc.claimFormationCandidates[0].formation = 'synthetic_formation';
+    assert.deepEqual(errs(doc), ['unknown_formation']);
+    doc = clone(); doc.claimClauseCandidates[0].claim = 'synthetic-unknown';
+    assert.deepEqual(errs(doc), ['unknown_claim']);
+    doc = clone(); doc.claimClauseCandidates[1].candidateRef = 'C3';
+    assert.deepEqual(errs(doc), ['duplicate_candidate_ref']);
+    doc = clone(); doc.claimClauseCandidates[0].activation = 'approved';
+    assert.deepEqual(errs(doc), ['proposed_must_be_inactive']);
+    doc = clone(); doc.claimClauseCandidates[0].extra = 1;
+    assert.deepEqual(errs(doc), ['unknown_key']);
+    doc = clone(); doc.notEncoded[1].pairs = [['b', 'a']];
+    assert.deepEqual(errs(doc), ['bad_pairs']);
+    doc = clone(); doc.status = 'approved';
+    assert.deepEqual(errs(doc), ['bad_status']);
+    doc = clone(); delete doc.claimClauseCandidates;
+    assert.deepEqual(errs(doc), ['missing_field', 'not_array']);
+    assert.deepEqual(errs(null), ['not_object']);
+});
+
+// ---------------------------------------------------------------- (d) section 7 tuples
+test('(d) section 7 tuples reproduce the documented co-fire through the real eligibility machinery', () => {
+    const rows = machineBlock('pair-evidence');
+    const records = [...PROPOSED.declarations, ...PROPOSED.claimFormationCandidates, ...PROPOSED.claimClauseCandidates];
+    assert.equal(records.length, rows.length);
+    for (const record of records) {
+        const row = rows.find((r) => r.id === refOf(record));
+        const analysis = interpretChart(cast(row.tuple), { includeInternal: true });
+        const firings = firingsOf(analysis);
+        const atPalace = firings.filter((f) => f.palace === row.palace).map((f) => f.claimId).sort();
+        assert.deepEqual(atPalace, [...row.eligible].sort(), `${row.id}: eligible at ${row.palace}`);
+        const diagnosis = diagnoseCoFiring(firings, PROPOSED.declarations, { knownClaimIds: KNOWN, claims: CLAIMS });
+        assert.ok(diagnosis.every((r) => r.activeEffect === 'NONE'), row.id);
+        if (record.claims) {
+            const r = diagnosis.find((x) => x.pair.join() === record.claims.join());
+            assert.deepEqual(r, { pair: record.claims, sharedPalaces: [row.palace], structuralState: 'UNRESOLVED', declarationId: record.id,
+                declaredState: 'COMPLEMENTARY', activeEffect: 'NONE', reasons: ['same_palace_cofire', 'declaration_inactive_no_effect'] }, row.id);
+        }
+        if (record.formation) {
+            const statement = analysis.statements.find((s) => !s.thanOverlay && s.functionId === row.palace);
+            assert.ok(statement.formulaEvaluations.some((f) => f.catalogId === record.formation), `${row.id}: formation co-fires`);
+            const profiles = FORMULAS.find((f) => f.id === record.formation).variants.map((v) => v.profile);
+            assert.ok(profiles.includes(record.formationSourceProfile), row.id);
+            assert.equal(CLAIMS.find((c) => c.claimId === record.claim).sourceProfile, record.claimSourceProfile, row.id);
+        }
+        if (record.clause) assert.equal(CLAIMS.find((c) => c.claimId === record.claim).sourceProfile, record.sourceProfile, row.id);
+    }
+});
+
+// ---------------------------------------------------------------- (e) cohort
+test('(e) 1152 cohort charts: activeEffect NONE everywhere; structural states and co-fire match the audits', () => {
+    const cofire = machineBlock('cofire');
+    const cofireSeen = cofire.map(() => 0);
+    const pairs = new Set();
+    const byState = {}, declared = {}, formation = {};
+    let charts = 0, chartsWithAny = 0, hits = 0, chartsWithPair = 0, records = 0;
+    const approvedC1 = PROPOSED.declarations.map((d) => ({ ...d, state: 'APPROVED_CONTRADICTION', activation: 'approved', approvalRef: 'synthetic' }));
+    let syntheticActive = 0;
+    for (const input of fixedCoverageInputs()) {
+        const analysis = interpretChart(cast([input.year, input.month, input.day, input.hour, input.gender]), { includeInternal: true });
+        assert.equal(analysis.ok, true);
+        const firings = firingsOf(analysis);
+        charts++; hits += firings.length; if (firings.length) chartsWithAny++;
+        const out = diagnoseCoFiring(firings, PROPOSED.declarations, { knownClaimIds: KNOWN, claims: CLAIMS });
+        if (out.length) chartsWithPair++;
+        for (const r of out) {
+            records++;
+            assert.equal(r.activeEffect, 'NONE', JSON.stringify(input));
+            pairs.add(r.pair.join());
+            byState[r.structuralState] = (byState[r.structuralState] || 0) + 1;
+            if (r.declaredState) declared[r.declaredState] = (declared[r.declaredState] || 0) + 1;
+        }
+        const ids = new Set(firings.map((f) => f.claimId));
+        cofire.forEach((row, i) => { if (row.pair.every((id) => ids.has(id))) cofireSeen[i]++; });
+        for (const c of PROPOSED.claimFormationCandidates) {
+            const s = analysis.statements.find((x) => !x.thanOverlay && firings.some((f) => f.claimId === c.claim && f.palace === x.functionId));
+            if (s && s.formulaEvaluations.some((f) => f.catalogId === c.formation)) formation[c.candidateRef] = (formation[c.candidateRef] || 0) + 1;
+        }
+        // Non-vacuity: the same pair with a synthetic approved contradiction is active exactly where it co-fires.
+        syntheticActive += diagnoseCoFiring(firings, approvedC1, { knownClaimIds: KNOWN, claims: CLAIMS }).filter((r) => r.activeEffect === 'CONTRADICTION').length;
+        // The pipeline itself still reports no contradiction anywhere.
+        assert.ok(analysis.statements.every((s) => s.availabilityStatus !== 'contradiction'));
+    }
+    // Cohort invariants (CLAIM_QUALITY_AUDIT section 0): 1152 charts, 14 claims, 647 charts with any claim, 770 hits.
+    assert.equal(charts, 1152);
+    assert.equal(KNOWN.length, 14);
+    assert.equal(chartsWithAny, 647);
+    assert.equal(hits, 770);
+    // CLAIM_QUALITY_AUDIT section 3: 11 co-firing pairs on 123 charts; one same-palace pair on 2 charts.
+    assert.equal(pairs.size, 11);
+    assert.equal(chartsWithPair, 123);
+    assert.deepEqual(cofireSeen, cofire.map((row) => row.charts));
+    assert.equal(byState.UNRESOLVED, cofire.reduce((n, row) => n + row.charts, 0));
+    assert.deepEqual(declared, { COMPLEMENTARY: 2 });
+    assert.equal(records, byState.UNRESOLVED + byState.DISTINCT_CONTEXT);
+    // Formation co-fire: C2 2 charts (CONTRADICTION_FRAMEWORK section 2), C17 4 and C18 2 (contract measurement note).
+    assert.deepEqual(formation, { C2: 2, C17: 4, C18: 2 });
+    assert.equal(syntheticActive, 2);
+});
+
+// ---------------------------------------------------------------- (f) not wired into the pipeline
+const CHILD = `
+const [backend, mode] = process.argv.slice(1);
+const u = (p) => new URL(p, backend).href;
+const { createHash } = await import('node:crypto');
+const { readFileSync } = await import('node:fs');
+let diag = null, relations = null, known = null;
+if (mode === 'with') {
+    diag = await import(u('src/knowledge/semantics/contradictionDiagnostics.js'));
+    relations = JSON.parse(readFileSync(new URL('../${PROPOSED_PATH}', backend), 'utf8'));
+    known = JSON.parse(readFileSync(new URL('../docs/knowledge/interpretation-claims.json', backend), 'utf8')).claims.map((c) => c.claimId);
+}
+const { solarToLunar } = await import(u('src/engine/lunar.js'));
+const { hourBranchIndex } = await import(u('src/engine/hourBranch.js'));
+const { calculateTuVi } = await import(u('src/engine/tuviRules.mjs'));
+const { normalizeChart } = await import(u('src/engine/normalizeChart.js'));
+const { interpretChart } = await import(u('src/interpretation/pipeline.js'));
+const { synthesize } = await import(u('src/interpretation/wholeChart.js'));
+const { publicAnalysis } = await import(u('src/interpretation/publicAnalysis.js'));
+const { fixedCoverageInputs } = await import(u('scripts/interpretationApplicability.mjs'));
+const hash = createHash('sha256');
+let n = 0;
+for (const i of fixedCoverageInputs()) {
+    const l = solarToLunar(i.day, i.month, i.year);
+    const chart = normalizeChart({ input: {}, lunarInfo: l, tuviInfo: calculateTuVi(l.canIndex, l.chiIndex, l.lunarDay, l.lunarMonth, hourBranchIndex(i.hour), i.gender, l.isLeapMonth) });
+    const internal = interpretChart(chart, { includeInternal: true });
+    if (diag) diag.diagnoseCoFiring(internal.statements.filter((s) => !s.thanOverlay).flatMap((s) => s.claimApplicability
+        .filter((g) => g.eligible && known.includes(g.claimId)).map((g) => ({ claimId: g.claimId, palace: s.functionId }))),
+        relations.declarations, { knownClaimIds: known });
+    hash.update(JSON.stringify([internal, interpretChart(chart), synthesize(internal), publicAnalysis(internal)]));
+    n++;
+}
+process.stdout.write(JSON.stringify({ n, sha: hash.digest('hex'), loaded: Boolean(diag && relations) }));
+`;
+
+function child(mode) {
+    const result = spawnSync(process.execPath, ['--input-type=module', '-e', CHILD, BACKEND.href, mode],
+        { cwd: fileURLToPath(BACKEND), encoding: 'utf8', maxBuffer: 1 << 20 });
+    assert.equal(result.status, 0, result.stderr);
+    return JSON.parse(result.stdout);
+}
+
+test('(f) pipeline, whole-chart and public output are byte-identical with and without loading the proposed file', () => {
+    const without = child('without');
+    const withFile = child('with');
+    assert.equal(without.n, 1152);
+    assert.equal(without.loaded, false);
+    assert.equal(withFile.loaded, true);
+    assert.equal(withFile.sha, without.sha);
+});
+
+test('(f) no runtime source references the diagnostics module or the proposed file', () => {
+    const src = fileURLToPath(new URL('src/', BACKEND));
+    const files = [];
+    const walk = (dir) => { for (const name of readdirSync(dir)) {
+        const full = join(dir, name);
+        if (statSync(full).isDirectory()) walk(full); else if (/\.(m?js|json)$/.test(name)) files.push(full);
+    } };
+    walk(src);
+    const self = join(src, 'knowledge', 'semantics', 'contradictionDiagnostics.js');
+    assert.ok(files.includes(self));
+    assert.ok(files.length > 50);
+    for (const file of files) {
+        if (file === self) continue;
+        const text = readFileSync(file, 'utf8');
+        for (const token of ['contradictionDiagnostics', 'claim-relations', 'claim-relation/v1']) {
+            assert.equal(text.includes(token), false, `${file}: ${token}`);
+        }
+    }
+    // The module is pure: it imports nothing.
+    assert.equal(/^\s*import\s/m.test(readFileSync(self, 'utf8')), false);
+    assert.ok(existsSync(new URL(PROPOSED_PATH, ROOT)));
+});

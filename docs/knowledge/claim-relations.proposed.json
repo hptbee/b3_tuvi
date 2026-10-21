@@ -1,0 +1,86 @@
+{
+  "version": "claim-relations-proposed/v1",
+  "status": "proposed_inactive",
+  "note": "AI-proposed relation data (claude-opus-5-5) transcribing docs/engineering/CLAIM_SEMANTICS_CONTRACT.md section 7. Not an owner decision, review score, c9 case or release. Nothing is approved. Not loaded by any runtime path; see docs/engineering/semantic-engine/C_CONTRADICTION.md.",
+  "declarations": [
+    {
+      "version": "claim-relation/v1",
+      "id": "rel-c1-tai-bach-tu-vi-adverse-x-tu-vi-pha-quan",
+      "claims": ["interp-quanshu-tai-bach-tu-vi-four-adverse-host", "interp-quanshu-tai-tuvi-pha-quan-host"],
+      "state": "COMPLEMENTARY",
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "evidenceRefs": ["docs/engineering/CLAIM_SEMANTICS_CONTRACT.md#C1", "docs/engineering/CONTRADICTION_FRAMEWORK.md#2"],
+      "activation": "inactive"
+    }
+  ],
+  "claimFormationCandidates": [
+    {
+      "id": "relf-c2-tu-phu-giap-menh-x-kinh-da-giap-menh",
+      "candidateRef": "C2",
+      "claim": "interp-tu-phu-dong-cung-giap-menh",
+      "formation": "kinh_da_giap_menh",
+      "state": "UNRESOLVED",
+      "contractClass": "UNRESOLVED",
+      "claimSourceProfile": "tan-bien",
+      "formationSourceProfile": "tan-bien",
+      "evidenceRefs": ["docs/engineering/CLAIM_SEMANTICS_CONTRACT.md#C2", "docs/engineering/CONTRADICTION_FRAMEWORK.md#2"],
+      "activation": "inactive"
+    },
+    {
+      "id": "relf-c17-phu-the-thien-luong-x-hoa-cai",
+      "candidateRef": "C17",
+      "claim": "interp-quanshu-phu-the-thien-luong-host",
+      "formation": "hoa_cai_cu_phu_the",
+      "state": "UNRESOLVED",
+      "contractClass": "DIFFERENT_CONTEXT",
+      "claimSourceProfile": "quanshu-iztro-2f00e2ab",
+      "formationSourceProfile": "bound-source",
+      "evidenceRefs": ["docs/engineering/CLAIM_SEMANTICS_CONTRACT.md#C17"],
+      "activation": "inactive"
+    },
+    {
+      "id": "relf-c18-phu-the-thien-tuong-x-hoa-cai",
+      "candidateRef": "C18",
+      "claim": "interp-quanshu-phu-the-thien-tuong-host",
+      "formation": "hoa_cai_cu_phu_the",
+      "state": "UNRESOLVED",
+      "contractClass": "DIFFERENT_CONTEXT",
+      "claimSourceProfile": "quanshu-iztro-2f00e2ab",
+      "formationSourceProfile": "bound-source",
+      "evidenceRefs": ["docs/engineering/CLAIM_SEMANTICS_CONTRACT.md#C18"],
+      "activation": "inactive"
+    }
+  ],
+  "claimClauseCandidates": [
+    { "id": "relc-c3-no-boc-thien-luong-x-thien-co-branch", "candidateRef": "C3", "claim": "interp-quanshu-no-boc-thien-luong-host", "clause": "thien_co_cohost_branch", "state": "DISTINCT_CONTEXT", "contractClass": "DIFFERENT_CONTEXT", "sourceProfile": "quanshu-iztro-2f00e2ab", "evidenceRefs": ["docs/engineering/CLAIM_SEMANTICS_CONTRACT.md#C3"], "activation": "inactive" },
+    { "id": "relc-c4-dien-trach-thien-co-x-cu-mon-dau-branch", "candidateRef": "C4", "claim": "interp-quanshu-dien-trach-thien-co-host", "clause": "cu_mon_dau_branch", "state": "COMPLEMENTARY", "contractClass": "COMPLEMENTARY", "sourceProfile": "quanshu-iztro-2f00e2ab", "evidenceRefs": ["docs/engineering/CLAIM_SEMANTICS_CONTRACT.md#C4"], "activation": "inactive" },
+    { "id": "relc-c5-phu-the-thien-tuong-x-vu-khuc-branch", "candidateRef": "C5", "claim": "interp-quanshu-phu-the-thien-tuong-host", "clause": "vu_khuc_cohost_branch", "state": "DISTINCT_CONTEXT", "contractClass": "DIFFERENT_CONTEXT", "sourceProfile": "quanshu-iztro-2f00e2ab", "evidenceRefs": ["docs/engineering/CLAIM_SEMANTICS_CONTRACT.md#C5"], "activation": "inactive" },
+    { "id": "relc-c6-phu-the-thien-tuong-x-hinh-khac-tail", "candidateRef": "C6", "claim": "interp-quanshu-phu-the-thien-tuong-host", "clause": "hinh_khac_tail", "state": "UNRESOLVED", "contractClass": "UNRESOLVED", "sourceProfile": "quanshu-iztro-2f00e2ab", "evidenceRefs": ["docs/engineering/CLAIM_SEMANTICS_CONTRACT.md#C6"], "activation": "inactive" },
+    { "id": "relc-c7-phu-the-thien-tuong-x-liem-nhap-mieu-branch", "candidateRef": "C7", "claim": "interp-quanshu-phu-the-thien-tuong-host", "clause": "liem_trinh_nhap_mieu_branch", "state": "UNRESOLVED", "contractClass": "UNRESOLVED", "sourceProfile": "quanshu-iztro-2f00e2ab", "evidenceRefs": ["docs/engineering/CLAIM_SEMANTICS_CONTRACT.md#C7"], "activation": "inactive" },
+    { "id": "relc-c8-huynh-de-tu-vi-x-khac-hai-tail", "candidateRef": "C8", "claim": "interp-quanshu-huynh-de-tu-vi-host", "clause": "khac_hai_tail", "state": "UNRESOLVED", "contractClass": "UNRESOLVED", "sourceProfile": "quanshu-iztro-2f00e2ab", "evidenceRefs": ["docs/engineering/CLAIM_SEMANTICS_CONTRACT.md#C8"], "activation": "inactive" },
+    { "id": "relc-c9-phu-the-thien-luong-x-discord-tail", "candidateRef": "C9", "claim": "interp-quanshu-phu-the-thien-luong-host", "clause": "discord_tail", "state": "UNRESOLVED", "contractClass": "UNRESOLVED", "sourceProfile": "quanshu-iztro-2f00e2ab", "evidenceRefs": ["docs/engineering/CLAIM_SEMANTICS_CONTRACT.md#C9"], "activation": "inactive" },
+    { "id": "relc-c10-quan-co-cu-mao-x-canh-bat-my-tail", "candidateRef": "C10", "claim": "interp-quanshu-quan-co-cu-mao-host", "clause": "canh_bat_my_tail", "state": "UNRESOLVED", "contractClass": "UNRESOLVED", "sourceProfile": "quanshu-iztro-2f00e2ab", "evidenceRefs": ["docs/engineering/CLAIM_SEMANTICS_CONTRACT.md#C10"], "activation": "inactive" },
+    { "id": "relc-c11-phuc-co-cu-x-six-adverse-tails", "candidateRef": "C11", "claim": "interp-quanshu-phuc-co-cu-host", "clause": "six_adverse_tails", "state": "COMPLEMENTARY", "contractClass": "COMPLEMENTARY", "sourceProfile": "quanshu-iztro-2f00e2ab", "evidenceRefs": ["docs/engineering/CLAIM_SEMANTICS_CONTRACT.md#C11"], "activation": "inactive" },
+    { "id": "relc-c12-thien-di-cu-mon-x-du-tham-tail", "candidateRef": "C12", "claim": "interp-quanshu-thien-di-cu-mon-host", "clause": "du_tham_tail", "state": "COMPLEMENTARY", "contractClass": "COMPLEMENTARY", "sourceProfile": "quanshu-iztro-2f00e2ab", "evidenceRefs": ["docs/engineering/CLAIM_SEMANTICS_CONTRACT.md#C12"], "activation": "inactive" },
+    { "id": "relc-c13-thien-di-cu-mon-x-reciprocal-thien-co", "candidateRef": "C13", "claim": "interp-quanshu-thien-di-cu-mon-host", "clause": "reciprocal_thien_co_entry", "state": "UNRESOLVED", "contractClass": "UNRESOLVED", "sourceProfile": "quanshu-iztro-2f00e2ab", "evidenceRefs": ["docs/engineering/CLAIM_SEMANTICS_CONTRACT.md#C13"], "activation": "inactive" },
+    { "id": "relc-c14-dien-trach-thien-co-x-reciprocal-thien-luong", "candidateRef": "C14", "claim": "interp-quanshu-dien-trach-thien-co-host", "clause": "reciprocal_thien_luong_entry", "state": "UNRESOLVED", "contractClass": "UNRESOLVED", "sourceProfile": "quanshu-iztro-2f00e2ab", "evidenceRefs": ["docs/engineering/CLAIM_SEMANTICS_CONTRACT.md#C14"], "activation": "inactive" },
+    { "id": "relc-c15-tai-tuvi-pha-quan-x-reciprocal-pha-quan", "candidateRef": "C15", "claim": "interp-quanshu-tai-tuvi-pha-quan-host", "clause": "reciprocal_pha_quan_entry", "state": "COMPLEMENTARY", "contractClass": "COMPLEMENTARY", "sourceProfile": "quanshu-iztro-2f00e2ab", "evidenceRefs": ["docs/engineering/CLAIM_SEMANTICS_CONTRACT.md#C15"], "activation": "inactive" },
+    { "id": "relc-c16-quan-loc-co-cu-dau-x-cu-mon-nhap-mieu-opening", "candidateRef": "C16", "claim": "interp-quanshu-quan-loc-co-cu-dau-host", "clause": "cu_mon_nhap_mieu_opening", "state": "COMPLEMENTARY", "contractClass": "COMPLEMENTARY", "sourceProfile": "quanshu-iztro-2f00e2ab", "evidenceRefs": ["docs/engineering/CLAIM_SEMANTICS_CONTRACT.md#C16"], "activation": "inactive" }
+  ],
+  "notEncoded": [
+    {
+      "candidateRef": "C19",
+      "reason": "Cross-palace co-fire is DISTINCT_CONTEXT by structure; diagnoseCoFiring derives it per chart, so no declaration is stored. One measured pair also crosses source profiles (tan-bien x quanshu), which the contract never compares."
+    },
+    {
+      "candidateRef": "C20",
+      "pairs": [
+        ["interp-quanshu-phuc-co-cu-host", "interp-quanshu-phuc-duc-dong-luong-host"],
+        ["interp-quanshu-quan-co-cu-mao-host", "interp-quanshu-quan-loc-co-cu-dau-host"],
+        ["interp-quanshu-thien-di-cu-mon-host", "interp-quanshu-thien-di-thien-luong-host"],
+        ["interp-quanshu-phu-the-thien-luong-host", "interp-quanshu-phu-the-thien-tuong-host"]
+      ],
+      "reason": "Same-palace opposite-valence pairs that are structurally exclusive (0 cohort co-fire); the contract assigns no class, so nothing is declared. If one ever co-fires, diagnoseCoFiring reports UNRESOLVED with no declaration."
+    }
+  ]
+}
