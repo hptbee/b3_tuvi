@@ -1,6 +1,6 @@
 # Public API contract V1 (Tử Vi routes)
 
-**Status:** documentation of the behaviour on `main` at `760c76b`, pinned by `backend/test/publicApiContract.test.mjs` (real HTTP, `createApp()`). It adds no route, changes no source and releases no interpretation. It is a contract for consumers (frontend, integrators), not a domain claim: nothing here asserts that a computed value is astrologically correct.
+**Status:** documentation of the behaviour on branch `claude/backend-domain-sprint` (backend hardening, security headers, terminal JSON 404, and the public `time.research` projection that omits repository paths), pinned by `backend/test/publicApiContract.test.mjs` (real HTTP, `createApp()`). The contract documents source behaviour but is itself documentation and tests only; it adds no route and releases no interpretation. It is a contract for consumers (frontend, integrators), not a domain claim: nothing here asserts that a computed value is astrologically correct.
 
 Companions: [security boundary](PUBLIC_API_SECURITY.md) (why fields are withheld), [reader compatibility and quota configuration](PUBLIC_API_COMPATIBILITY.md), [frontend handoff](FRONTEND_API_HANDOFF.md) (UI mapping, gaps, proposals). The internal meaning schemas in [MEANING_API_V2_CONTRACT.md](MEANING_API_V2_CONTRACT.md) are **not** public: those routes return 403 (section 3).
 
@@ -8,9 +8,10 @@ Companions: [security boundary](PUBLIC_API_SECURITY.md) (why fields are withheld
 
 | Topic | Contract |
 | --- | --- |
-| Base path | `/api`. Anything else under `/api` that is not listed returns 404 `{error, code:"NOT_FOUND"}`. |
+| Base path | `/api`. Anything else under `/api` that is not listed returns 404 `{error, code:"NOT_FOUND"}`. Paths **outside** `/api` (including `/`) also end in a terminal JSON 404 with the same constant body, never Express's HTML `Cannot GET /<path>`, and the path, method and query are never echoed. |
 | Transport | JSON only. Requests: `Content-Type: application/json`, body limit **256 KB** (413 above). Responses: `application/json; charset=utf-8`. |
-| Caching | Every `/api` response, including errors, 429 and CORS preflight, carries `Cache-Control: no-store`. A weak `ETag` is also emitted by Express; consumers must not rely on it (a conditional request still returns 200 with a body in practice). |
+| Response headers | Every response, including errors, 429, CORS preflight and the non-`/api` 404, carries: `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`, `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'`, `Cross-Origin-Resource-Policy: same-site`, `Cache-Control: no-store`. CORP `same-site` blocks no-cors embedding from other sites; CORS-mode reads by the SPA are governed by the CORS row below. |
+| Caching | Every response, including errors, 429 and CORS preflight, carries `Cache-Control: no-store`. A weak `ETag` is also emitted by Express; consumers must not rely on it (a conditional request still returns 200 with a body in practice). |
 | CORS | `Access-Control-Allow-Origin: *`. No cookies, no credentials, no authentication. Preflight (`OPTIONS`) returns 204 and is exempt from the rate budget. |
 | Statelessness | Nothing about a request is stored. Calculation routes are pure functions of the body (same body, byte-identical response). The server computes the chart itself; client-supplied charts or analyses are rejected (`/analyze`, `/ask`) or treated as untrusted input (`/combinations/match`). |
 | Unknown request fields | Ignored. They cannot enable internal, preview, role or release behaviour (tested with forged `includeInternal`, `claims`, `role`, `approved`, auth-like headers). |
@@ -31,7 +32,7 @@ Five shapes exist today. All are JSON, `no-store`, and free of request data.
 | E4 | `{ ok: false, error: { code, message, fields: [] } }` | 429 `RATE_LIMITED` on **all** routes; every numerology error |
 | E5 | `{ ok: false, error: string, prose: null }` | `/ask` failures: `unknown_question`, `client_analysis_rejected`, `analysis_failed`, `missing_statement` |
 
-Consumers should branch on **HTTP status first**, then on `code` where one exists (E2/E4), and treat `error`/`message` text as non-contractual display text.
+Consumers should branch on **HTTP status first**, then on `code` where one exists (E2/E4), and treat `error`/`message` text as non-contractual display text. The contract test accordingly pins status, `code` and key shape, not message wording (the validation `details` strings in section 4 are advisory display text too).
 
 ## 2. Route inventory
 
@@ -57,6 +58,7 @@ Consumers should branch on **HTTP status first**, then on `code` where one exist
 | Availability | Constant: `availabilityStatus: "insufficient_evidence"`, `limitations: ["public_interpretation_withheld"]` per statement. The value is **not** evidence that a chart is unremarkable. | yes |
 | Whole-chart score | `wholeChart.score: null`; each topic has `limitations` containing `no_numeric_life_score`; `suc_khoe` also `not_a_medical_or_life_event_conclusion`. | yes |
 | Time fortune | `time.interpretation: null`; every capability that can carry it has `interpretation: null`, `publicFortune: false`, `interpretationStatus: "blocked"` (never `true`/released). Blocked stubs: `tieu_han`, `luu_nien`, `luu_tinh`, `tu_hoa_han`. | yes |
+| Repository locators | `time.research` carries status enums only; no repository path or excerpt file name appears in any public string. | yes |
 | Combination prose | Catalog `description`, `formula_text`, `summary`, `disclaimer` are fixed public strings; `interpretationReleased: false`; `expertVerified: false`; `tags: []`. | yes |
 | `/api/test-direct` | 404 in every environment. | yes |
 
@@ -143,7 +145,7 @@ Star in a statement: `starId`, `displayName` (with brightness suffix), `list`, `
 
 These are branch/palace placements under the pinned `iztro-modern-software` source (`sourceId`, `sourcePin`); they are **not** full astrolabe computations and carry no fortune meaning.
 
-`research` is a static block of research-status strings (`BLOCKED_SOURCE`, `BRANCH_PLACEMENT_ONLY`, parameter names, repository-relative excerpt paths). It is diagnostic, not a UI contract, and may be removed (see handoff).
+`research` keeps **status enums only**: `dai_han tieu_han luu_nien luu_tinh tu_hoa_han luu_loc tang_mon thien_duc nguyet_duc` (uppercase tokens such as `BLOCKED_SOURCE`, `BRANCH_PLACEMENT_ONLY`), `blockReason`, `annualStarReasons`, `missingParameters`. The repository excerpt paths (`reviewedExcerpt`, `annualStarExcerpt`) are removed from the public projection because file paths are internal source locators; no public string may contain a repository path (pinned by a value scan in the test). It is diagnostic, not a UI contract.
 
 **`wholeChart`**: `{score: null, topics[8]}`, topic ids in order `ban_than cong_viec tai_chinh gia_dinh hon_nhan quan_he tai_san suc_khoe`; topic keys `topicId`, `statementIds[]` (ids that exist in `statements`), `availabilityStatus: "insufficient_evidence"`, `limitations[]`, `prose: null`.
 
@@ -191,4 +193,4 @@ Formation names and profiles are **source-scoped conventions** (`sourceProfile` 
 
 ## 10. Test coverage map
 
-`backend/test/publicApiContract.test.mjs` (21 tests, 5 cohort inputs including leap month, 23:00 and both date bounds): chart shape and bounds; analysis exact shape, withheld constants and absence of claim ids/locators/approval/experimental metadata (deep key scan plus every claim id from the claim catalog); time-option shapes, ages and typed errors; seven answers; catalog and match DTOs and leniency; meanings 403 across methods and `test-direct` 404; headers, CORS, preflight, request id; privacy (no name echo or logging); 429 envelope and spoof resistance; error-envelope inventory (E1..E5, no request data, no HTML); numerology envelope smoke. Values are never pinned.
+`backend/test/publicApiContract.test.mjs` (23 tests, 5 cohort inputs including leap month, 23:00 and both date bounds): chart shape and bounds; analysis exact shape, withheld constants and absence of claim ids/locators/approval/experimental metadata (deep key scan plus every claim id from the claim catalog); time-option shapes, ages and typed errors; seven answers; catalog and match DTOs and leniency; meanings 403 across methods and `test-direct` 404; headers, CORS, preflight, request id; privacy (no name echo or logging); 429 envelope and spoof resistance; error-envelope inventory (E1..E5, no request data, no HTML); numerology envelope smoke; hardening headers and terminal JSON 404; `time.research` enum-only block; a value scan for repository locators. Values are never pinned.

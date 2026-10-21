@@ -37,11 +37,11 @@ Severity: **A** = can mislead a user or leak intent, **B** = robustness/consiste
 | --- | --- | --- | --- |
 | G1 | A | `/analyze` statements list `formulaEvaluations` that `/combinations/match` would **not** return. In the cohort every evaluation has `publicInterpretationAllowed: false`, whereas `/match` returns only `structuralMatchAllowed: true` items. The UI shows both under "structural match only", so the same formation name can appear in one panel and not in the other, with `sourceProfile`/`engineeringState` metadata (`VARIANT`, `tan-bien-xung`) the UI does not explain. | live response, `publicAnalysis.js` passes `formulaEvaluations` through |
 | G2 | A | Brightness is an **engine convention** (Tân Biên table, school `vn-tam-hop-default`) but the UI prints it as fact: `độ sáng M`, with the same `(M)` already in `displayName`. Statement stars have no `brightnessLabel`. Tứ Hóa (`tuHoa`) is P-VN-EDITORIAL and is not labelled anywhere. | `StructuredAnalysis.jsx` line 62; contract section 4 |
-| G3 | B | 429 is the only error whose `error` is an object (E4) on charts/analyze/ask/combinations. `App.jsx` builds `new Error(body.details?.join(...) \|\| body.error)`, so a rate-limited chart page shows `[object Object]`. `StructuredAnalysis` is fine (`publicApiFailure.js` keys on status). `CachCucPanel` swallows all errors. | `App.jsx` line 150; `numerologyRateLimit.js` |
+| G3 | B | **Confirmed.** 429 is the only error whose `error` is an object (E4) on charts/analyze/ask/combinations. `App.jsx:150` builds `new Error(body.error)` (after `body.details?.join`), so a rate-limited chart page shows `[object Object]`. This happens for both the backend 429 and the nginx `@rate_limited` 429, which return the same E4 object envelope. The fix is frontend-owned (Codex): render `typeof body.error === 'string' ? body.error : body.error?.message`, or reuse `publicApiFailure.js` (P3-UI). `StructuredAnalysis` is fine (`publicApiFailure.js` keys on status). `CachCucPanel` swallows all errors. | `App.jsx` line 150; `numerologyRateLimit.js` |
 | G4 | B | Five error envelopes (E1..E5) with only some carrying `code`. Parse failures, 413 and chart validation have no machine code, so the UI can distinguish them only by status and message text. | contract section 1 |
 | G5 | B | `/combinations/match` never returns 4xx: bad boxes, `menhIndex` 13, unknown `sourceProfile` all give `200 {count:0}`. The panel then shows "no formations" for a malformed chart, indistinguishable from "none apply". It is also a client-supplied-chart endpoint (the only one). | `combinationRoutes.js`; probe |
 | G6 | B | `/ask` silently maps an unknown `topic` to `menh` and gives `statementId: palace:menh`. | `questions.js` |
-| G7 | B | `time.research` exposes internal repository paths (`docs/knowledge/research/...txt`), pin hashes and block reasons to every client. No UI consumer. | `timeEngine.js` |
+| G7 | B | **RESOLVED** (backend commit `0d1c132`): the public `time.research` block now keeps status enums only; `reviewedExcerpt` and `annualStarExcerpt` repository paths are removed and the contract test value-scans every public string for repository locators. No UI consumer was affected (`structuredAnalysisContract.js` does not read `research`). | `publicAnalysis.js` |
 | G8 | C | Chart response is ~47 KB and duplicates every star twice (`tuviInfo.boxes` strings and `normalizedChart.palaces[*].stars`) plus `byStarId`. The UI only reads `tuviInfo`/`lunarInfo`. | live size |
 | G9 | C | `normalizedChart` can be `null` in the contract (normalization failure) but no consumer checks it; harmless today because none reads it. | `chartRoutes.js` |
 | G10 | C | `/api/health` reports `database: "disconnected"` when SQLite is not initialised (the chart and analysis routes do not need it) and shares the throttled budget. | `app.js` |
@@ -50,7 +50,7 @@ Severity: **A** = can mislead a user or leak intent, **B** = robustness/consiste
 
 ## 4. Proposals (smallest safe API change each; none applied)
 
-Each is additive or presentation-neutral, keeps pinned keys backward compatible unless stated, and would need a backend change plus updates to the contract and `publicApiContract.test.mjs`. Owner decision is required for P1 and P5.
+Each is additive or presentation-neutral, keeps pinned keys backward compatible unless stated, and would need a backend change plus updates to the contract and `publicApiContract.test.mjs`. Owner decision is required for P1 (P5 is done).
 
 | Id | Addresses | Proposal | Rationale and risk |
 | --- | --- | --- | --- |
@@ -58,15 +58,20 @@ Each is additive or presentation-neutral, keeps pinned keys backward compatible 
 | P2 | G2 | **No API change needed for labelling.** UI: caption brightness and Tứ Hóa as "theo quy ước của hệ thống (bảng Tân Biên)" / "quy ước biên tập", keep `displayName` as is, and prefer `brightness` code only when `brightnessStatus === "known"`. If a label is wanted in `/analyze`, add `brightnessLabel` to the statement star (additive). | Convention is stated in the contract; the field already exists on `/charts/generate`. Additive key changes the pinned star key set (update test). |
 | P3 | G3, G4 | UI: render only `typeof body.error === 'string' ? body.error : body.error?.message`, or reuse `publicApiFailure` for the chart page. API (optional, additive): add `code` to E1 responses (`INVALID_JSON`, `PAYLOAD_TOO_LARGE`, `INVALID_INPUT`) and to E3 (`INVALID_INPUT`). | The UI fix alone solves G3 with no backend risk. Adding `code` keeps `error` strings unchanged. |
 | P4 | G5 | Return 400 `{error, code:"invalid_combination_input"}` when `boxes` is not an object with 12 palaces or `menhIndex` is outside 1..12; keep 200 for unknown `sourceProfile` (or make it 400 too). Alternative with zero API change: the UI skips the call unless the chart has 12 boxes. | Makes "malformed" distinct from "no match". Existing tests (`combinationRoute.integration.test.mjs`) pin leniency, so they would need updating; hence flagged as a decision. |
-| P5 | G7 | Remove `time.research` from the public response (it has no consumer), or reduce it to the status strings without file paths and pins. | Avoids publishing repository paths. Breaking only for the pinned-key tests; `structuredAnalysisContract.js` does not read `research`. Owner decision because tests such as `timeContext*` may pin it. |
+| P5 | G7 | **DONE.** `time.research` reduced to status enums without file paths (`0d1c132`). | Resolved on `claude/backend-domain-sprint`. |
 | P6 | G6 | Return 400 `{ok:false,error:"unknown_topic",prose:null}` for an unknown non-empty `topic`. | Prevents a wrong-statement answer. No UI consumer today, so lowest priority. |
 | P7 | G8 | Add an opt-out such as `?compact=1` (or a separate field list) to omit `byStarId` and duplicated lists; or document that the UI should not cache the full payload. | Size/latency only; defer until measured. |
 | P8 | G10 | Document or provide a probe that does not use the public budget (already listed as a deployment requirement in [PUBLIC_API_COMPATIBILITY.md](PUBLIC_API_COMPATIBILITY.md)). | Operational, not a contract change. |
 
-Recommended order for Codex: P3-UI and P2-UI first (frontend only, no coordination), then raise P1, P4, P5 with the owner before any backend change.
+Recommended order for Codex: P3-UI and P2-UI first (frontend only, no coordination), then raise P1 and P4 with the owner before any backend change.
 
 ## 5. How to keep this honest
 
 - Any frontend validator change that accepts something new should be mirrored by a contract entry; any backend change that alters a pinned key set must fail `publicApiContract.test.mjs` first.
 - Do not assert on computed values in UI tests derived from this API (star placements, ages, branches); the contract pins shapes only and the engine conventions can change by owner decision.
-- Registration: `backend/scripts/runTests.mjs` (integration list) and `docs/engineering/TEST_FIXTURES.md` classification for `publicApiContract.test.mjs` are left to the integrator.
+- Registration: `backend/scripts/runTests.mjs` and `docs/engineering/TEST_FIXTURES.md` registration for `publicApiContract.test.mjs` is already done by the integrator.
+- The contract test pins HTTP status, machine `code` and key shapes, not message wording, so UI copy changes do not interact with it.
+
+## 6. Known E2E failures on main (not caused by the API contract)
+
+Four Playwright specs fail identically on `main` and on the integration branch: `meaning-dialog.spec.js:13` and `:40`, `chart.spec.js:38`, `modern-minor-placement.spec.js:69`. They assert older Vietnamese error strings that the UI replaced with English locally owned messages after #127 (see `publicApiFailure.js`). The API behaviour they exercise (403 `INTERPRETATION_WITHHELD`, error envelopes) is unchanged and covered by `publicApiContract.test.mjs`; updating the specs' expected strings is frontend-owned (Codex).
