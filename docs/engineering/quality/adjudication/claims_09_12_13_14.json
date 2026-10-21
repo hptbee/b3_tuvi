@@ -21,6 +21,17 @@
   "file": "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.json",
   "sha256": "1b9a65110fb8a051978d96786902af6b6f56cfc92d1868ab56b130e89d8fca86"
  },
+ "sharedRules": {
+  "R-CO": "an opposite-valence co-host clause in the same entry overrides the opening clause; an adverse tail overrides a favourable co-host clause",
+  "R-ZONE": "where the source leaves the zone unstated, the recommended scope is the host palace; a wider zone is offered as an alternative, unless a separate convention for that specific condition is cited and explained",
+  "conformance": {
+   "9B": "R-CO (Thiên Cơ opposite-valence co-host excluded; Thiên Đồng same-direction kept)",
+   "12B-host": "R-ZONE host scope; tail overrides co-host clauses",
+   "13B-host": "R-ZONE host scope; R-CO tail overrides favourable Thiên Đồng/Thiên Cơ clauses",
+   "14P-T": "R-CO Vũ Khúc excluded and tail overrides favourable Tử Vi/Liêm clauses; R-ZONE host scope; Liêm treatment provisional on Q-BR-05"
+  },
+  "source": "lead instruction, adopted verbatim; shared with the #1-#7 adjudication"
+ },
  "sixAdverseSet": [
   "Kình Dương",
   "Đà La",
@@ -706,7 +717,7 @@
     "label": "AI recommendation — not an owner decision",
     "choice": "12B-host",
     "firesAfter": 45,
-    "rationale": "Fail-closed exclusion of the opposite-direction tail at the narrowest defensible scope (host palace, Địa Không/Địa Kiếp). Wider scopes remain a reader question (SOURCE_AMBIGUITY); 12B-tptc would leave 15/88 and is not supported by explicit text.",
+    "rationale": "R-ZONE: host scope (Địa Không/Địa Kiếp); wider zones offered as alternatives. Wider scopes remain a reader question (SOURCE_AMBIGUITY); 12B-tptc would leave 15/88 and is not supported by explicit text.",
     "fallback": "12A unchanged while withheld, if the owner rules textual attribution only."
    },
    "provenance": {
@@ -3580,14 +3591,14 @@
     "14G-keep": "None."
    },
    "safety": "Medium to high. Spouse-harm tail on 52 charts, kin-marriage phrase, gendered roles. Exclusion choices withhold the favourable image where its own sentence predicts spouse harm; the kin-marriage phrase stays a wording/policy question independent of the predicate.",
-   "sourceConfidence": "Medium for tail and Vũ Khúc direction. 入廟 reading: AI leans T (natal Thiên Tướng context line 29 ties temple at Tí/Ngọ to sharing with Liêm Trinh; under L the clause is unreachable at every Liêm–Thiên Tướng seat in W2), but this is a reader question (BRIGHTNESS_PROFILES.md:169). Sex scope: medium-low (husband-older clause is relational).",
+   "sourceConfidence": "Medium for tail and Vũ Khúc direction. 入廟 reading: UNRESOLVED_ALTERNATIVE, evidence leans slightly to T (context line 27: Thiên Tướng transforms Liêm Trinh malefic nature; context line 29: temple at Tí/Ngọ tied to sharing with Liêm Trinh; 免刑 parallel and 3/5 decidable parallels per claude/brightness-adjudication:docs/engineering/BRIGHTNESS_ADJUDICATION.md:170). Vacuity under L and redundancy under T prove nothing (BRIGHTNESS_ADJUDICATION.md:148-151). Reader question Q-BR-05 (BRIGHTNESS_ADJUDICATION.md:234; BRIGHTNESS_PROFILES.md:169). Sex scope: medium-low (husband-older clause is relational).",
    "recommendation": {
     "label": "AI recommendation — not an owner decision",
     "choice": "14P-T (+ male-owner gate if adopted for #13)",
     "firesAfter": 56,
     "firesAfterWithMaleGate": 29,
-    "rationale": "Exclude the host-scope tail and the opposite-direction Vũ Khúc clause; adopt reading T so the Liêm clause is a same-direction modifier (no exclusion). Apply the same owner-sex decision as #13 for consistency, with lower confidence because 夫宜年長 is relational.",
-    "fallback": "14P-L (41/114) if a reader rules reading L."
+    "rationale": "Provisional on Q-BR-05. R-CO: exclude the opposite-valence Vũ Khúc clause; the adverse tail overrides favourable Tử Vi/Liêm co-host clauses. R-ZONE: host-scope tail. The Liêm clause is a same-direction modifier only if Q-BR-05 resolves to T. Apply the same owner-sex decision as #13, with lower confidence because the husband-older clause is relational.",
+    "fallback": "14P-L (41/114) if Q-BR-05 resolves to reading L."
    },
    "provenance": {
     "claimId": "interp-quanshu-phu-the-thien-tuong-host",
