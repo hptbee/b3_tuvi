@@ -15,6 +15,9 @@ export const PROPOSED_RELATIONS_VERSION = 'claim-relations-proposed/v1';
 export const RELATION_STATES = Object.freeze(['COMPLEMENTARY', 'DISTINCT_CONTEXT', 'UNRESOLVED', 'APPROVED_CONTRADICTION']);
 export const ACTIVATIONS = Object.freeze(['inactive', 'approved']);
 export const ACTIVE_EFFECTS = Object.freeze(['NONE', 'CONTRADICTION']);
+// Upper bound on firing entries per chart (pairs grow quadratically). The catalog has 14
+// interpretation claims, so 64 leaves headroom; more is a caller error and throws (fail closed).
+export const MAX_FIRINGS = 64;
 
 const DECLARATION_KEYS = new Set(['version', 'id', 'claims', 'state', 'sourceProfile', 'evidenceRefs', 'activation', 'approval', 'precedence']);
 const REQUIRED_KEYS = ['version', 'id', 'claims', 'state', 'sourceProfile', 'evidenceRefs', 'activation'];
@@ -139,6 +142,7 @@ export function validateRelationDeclaration(d, options = {}) {
 
 function normalizeFirings(firings, known, claims) {
     if (!Array.isArray(firings)) throw new TypeError('firings must be an array');
+    if (firings.length > MAX_FIRINGS) throw new RangeError(`too many firings: ${firings.length} > ${MAX_FIRINGS}`);
     const palaceOf = new Map();
     for (const claim of claims || []) {
         if (isObject(claim) && typeof claim.claimId === 'string') palaceOf.set(claim.claimId, claim.relatedPalaces?.[0]);

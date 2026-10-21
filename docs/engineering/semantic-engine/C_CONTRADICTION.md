@@ -39,7 +39,7 @@ Any other key is rejected. `APPROVED_CONTRADICTION` requires `activation: 'appro
 
 ### 2.2 `diagnoseCoFiring`
 
-Input: the claims that are eligible on one chart, as `{ claimId, palace }`, or as ids whose palace comes from `options.claims`. Unknown ids, missing palaces, invalid declarations, duplicate declaration ids and two declarations for one pair in one profile all throw (fail closed). Output: one record per unordered pair, sorted, independent of input order:
+Input: the claims that are eligible on one chart, as `{ claimId, palace }`, or as ids whose palace comes from `options.claims`. More than `MAX_FIRINGS` (64) firing entries throws a `RangeError`: pairs grow quadratically, and the catalog has 14 claims. Unknown ids, missing palaces, invalid declarations, duplicate declaration ids and two declarations for one pair in one profile all throw (fail closed). Output: one record per unordered pair, sorted, independent of input order:
 
 ```
 { pair, sharedPalaces, structuralState, declarationId, declaredState, activeEffect, reasons }

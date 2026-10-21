@@ -24,7 +24,7 @@ import { normalizeChart } from '../src/engine/normalizeChart.js';
 import { interpretChart } from '../src/interpretation/pipeline.js';
 import { fixedCoverageInputs } from '../scripts/interpretationApplicability.mjs';
 import {
-    RELATION_STATES, RELATION_DECLARATION_VERSION, validateRelationDeclaration, diagnoseCoFiring, validateProposedRelations
+    RELATION_STATES, RELATION_DECLARATION_VERSION, MAX_FIRINGS, validateRelationDeclaration, diagnoseCoFiring, validateProposedRelations
 } from '../src/knowledge/semantics/contradictionDiagnostics.js';
 
 const ROOT = new URL('../../', import.meta.url);
@@ -253,6 +253,12 @@ test('(b) palace lookup from claims, profile reason, and fail-closed input error
     assert.throws(() => diagnoseCoFiring(['synthetic-a'], [], { knownClaimIds: SYN }), /no palace/);
     assert.throws(() => diagnoseCoFiring([{ palace: 'menh' }], [], { knownClaimIds: SYN }), /claimId/);
     assert.throws(() => diagnoseCoFiring([], {}, { knownClaimIds: SYN }), /declarations/);
+    // Bounded input: MAX_FIRINGS entries are accepted, one more throws (no quadratic blow-up).
+    assert.equal(MAX_FIRINGS, 64);
+    const many = Array.from({ length: 2000 }, (_, i) => `synthetic-${i}`);
+    assert.throws(() => diagnoseCoFiring(many.map((id) => P(id, 'menh')), [], { knownClaimIds: many }), /too many firings: 2000 > 64/);
+    assert.throws(() => diagnoseCoFiring(many.slice(0, 65).map((id) => P(id, 'menh')), [], { knownClaimIds: many }), RangeError);
+    assert.equal(diagnoseCoFiring(many.slice(0, 64).map((id) => P(id, 'menh')), [], { knownClaimIds: many }).length, 64 * 63 / 2);
     const invalid = (() => { try { diagnoseCoFiring([], [syn({ activation: 'approved' })], { knownClaimIds: SYN }); } catch (e) { return e; } })();
     assert.deepEqual(invalid.errors.map((e) => e.code), ['approval_required']);
     assert.throws(() => diagnoseCoFiring([], [syn(), syn()], { knownClaimIds: SYN }), /duplicate/);
