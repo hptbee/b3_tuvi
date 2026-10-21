@@ -1,0 +1,194 @@
+# Public API contract V1 (Tử Vi routes)
+
+**Status:** documentation of the behaviour on `main` at `760c76b`, pinned by `backend/test/publicApiContract.test.mjs` (real HTTP, `createApp()`). It adds no route, changes no source and releases no interpretation. It is a contract for consumers (frontend, integrators), not a domain claim: nothing here asserts that a computed value is astrologically correct.
+
+Companions: [security boundary](PUBLIC_API_SECURITY.md) (why fields are withheld), [reader compatibility and quota configuration](PUBLIC_API_COMPATIBILITY.md), [frontend handoff](FRONTEND_API_HANDOFF.md) (UI mapping, gaps, proposals). The internal meaning schemas in [MEANING_API_V2_CONTRACT.md](MEANING_API_V2_CONTRACT.md) are **not** public: those routes return 403 (section 3).
+
+## 1. Conventions that apply to every route
+
+| Topic | Contract |
+| --- | --- |
+| Base path | `/api`. Anything else under `/api` that is not listed returns 404 `{error, code:"NOT_FOUND"}`. |
+| Transport | JSON only. Requests: `Content-Type: application/json`, body limit **256 KB** (413 above). Responses: `application/json; charset=utf-8`. |
+| Caching | Every `/api` response, including errors, 429 and CORS preflight, carries `Cache-Control: no-store`. A weak `ETag` is also emitted by Express; consumers must not rely on it (a conditional request still returns 200 with a body in practice). |
+| CORS | `Access-Control-Allow-Origin: *`. No cookies, no credentials, no authentication. Preflight (`OPTIONS`) returns 204 and is exempt from the rate budget. |
+| Statelessness | Nothing about a request is stored. Calculation routes are pure functions of the body (same body, byte-identical response). The server computes the chart itself; client-supplied charts or analyses are rejected (`/analyze`, `/ask`) or treated as untrusted input (`/combinations/match`). |
+| Unknown request fields | Ignored. They cannot enable internal, preview, role or release behaviour (tested with forged `includeInternal`, `claims`, `role`, `approved`, auth-like headers). |
+| Rate limit | One shared budget for all non-numerology routes: **120 requests / 60 s per socket address** (`API_RATE_LIMIT`, `API_RATE_WINDOW_MS`; process-local; forwarded headers are ignored). Every response carries `RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset` (epoch seconds). Over budget: 429 with `Retry-After` (seconds) and the E4 envelope. Numerology has its own limiter and is not charged twice. See [PUBLIC_API_SECURITY.md](PUBLIC_API_SECURITY.md). |
+| Privacy | Birth data and names are never persisted or logged (logs contain a fixed route/operation label). `/analyze` and `/ask` do not echo the name. `/charts/generate` echoes the caller's own input in `normalizedChart.input`. Error bodies never echo request data and never contain HTML or stack traces. |
+| Request id | An `x-request-id` header of at most 80 characters is echoed back; longer values are dropped. |
+| Versioning | There is no version segment. Compatibility rules are in section 9. |
+
+### Error envelopes
+
+Five shapes exist today. All are JSON, `no-store`, and free of request data.
+
+| Id | Shape | Where |
+| --- | --- | --- |
+| E1 | `{ error: string }` | malformed JSON (400 `JSON không hợp lệ`), oversize body (413 `Dữ liệu gửi lên quá lớn`), `lunar` conversion failure (400), `POST` handler 500s (`Lỗi tính toán lá số`, `Lỗi đối chiếu cách cục`, `Lỗi phân tích lá số`, `Lỗi hỏi đáp lá số`) |
+| E2 | `{ error: string, code: string }` | 404 `NOT_FOUND`; 403 `INTERPRETATION_WITHHELD`; 400 from `/analyze` (`client_chart_rejected`, `invalid_minor_period`, `invalid_major_period`, `invalid_view_year_branch`, `knowledge_bundle_invalid`); 415 `UNSUPPORTED_CHARSET`/`UNSUPPORTED_ENCODING`; 400 `INVALID_PATH`/`INVALID_BODY`; 500 `INTERNAL_ERROR` |
+| E3 | `{ error: "Dữ liệu lập lá số không hợp lệ", details: string[] }` | birth input validation failure on `/charts/generate` and `/analyze` (messages in section 4) |
+| E4 | `{ ok: false, error: { code, message, fields: [] } }` | 429 `RATE_LIMITED` on **all** routes; every numerology error |
+| E5 | `{ ok: false, error: string, prose: null }` | `/ask` failures: `unknown_question`, `client_analysis_rejected`, `analysis_failed`, `missing_statement` |
+
+Consumers should branch on **HTTP status first**, then on `code` where one exists (E2/E4), and treat `error`/`message` text as non-contractual display text.
+
+## 2. Route inventory
+
+| Method and path | Purpose | Success | Section |
+| --- | --- | --- | --- |
+| `POST /api/charts/generate` | Compute natal chart | 200 chart | 4 |
+| `POST /api/interpretations/analyze` | Structured (non-interpretive) analysis plus time capabilities | 200 analysis | 5 |
+| `POST /api/interpretations/ask` | One of seven structured answers | 200 answer | 6 |
+| `GET /api/combinations` | Formation catalog (identity only) | 200 array | 7 |
+| `POST /api/combinations/match` | Structural formation matches for a chart | 200 `{count, combinations}` | 7 |
+| `ALL /api/meanings/*` | Withheld | 403 always | 3 |
+| `GET /api/health` | Liveness | 200 `{status, database}` | 8 |
+| `/api/numerology/*` | Separate product; own contracts, limiter and E4 envelope | see numerology docs | 8 |
+| `/api/test-direct` | Removed | 404 | 3 |
+
+## 3. Explicitly withheld, removed or unavailable
+
+| Item | Behaviour | Test |
+| --- | --- | --- |
+| Meanings (V1 and V2, every method, any path under `/api/meanings`, case-insensitive) | **403** `{error:"Interpretation content is not publicly released.", code:"INTERPRETATION_WITHHELD"}`. No lookup, no database access, no opt-in parameter, header or role. | yes |
+| Interpretation prose | `prose: null` on every statement, topic and answer; `publicInterpretationReleased: false`. | yes |
+| Claim linkage | `claimIds`, `claimApplicability`, `ruleEvidence`, `sourceReferences`, `supportingEvidence`, `contradictoryEvidence` are always `[]`. No claim id, locator, approval, grant, release-permission or experimental metadata appears anywhere in tested responses. | yes |
+| Availability | Constant: `availabilityStatus: "insufficient_evidence"`, `limitations: ["public_interpretation_withheld"]` per statement. The value is **not** evidence that a chart is unremarkable. | yes |
+| Whole-chart score | `wholeChart.score: null`; each topic has `limitations` containing `no_numeric_life_score`; `suc_khoe` also `not_a_medical_or_life_event_conclusion`. | yes |
+| Time fortune | `time.interpretation: null`; every capability that can carry it has `interpretation: null`, `publicFortune: false`, `interpretationStatus: "blocked"` (never `true`/released). Blocked stubs: `tieu_han`, `luu_nien`, `luu_tinh`, `tu_hoa_han`. | yes |
+| Combination prose | Catalog `description`, `formula_text`, `summary`, `disclaimer` are fixed public strings; `interpretationReleased: false`; `expertVerified: false`; `tags: []`. | yes |
+| `/api/test-direct` | 404 in every environment. | yes |
+
+## 4. `POST /api/charts/generate`
+
+### Request
+
+| Field | Type | Bounds |
+| --- | --- | --- |
+| `day`, `month`, `year` | integer, or integer string (`^-?\d+$`, trimmed) | real Gregorian date; `year` 1200..2199; earliest date **1200-01-31** |
+| `hour` | integer or integer string | 0..23 (clock hour; 23 and 0 both map to Tí) |
+| `gender` | integer | `1` male, `-1` female. No other value. |
+| `name` | optional string, `null` or `""` | trimmed length at most 100 |
+
+Floats, booleans, arrays and objects are not integers. A non-object body (array, string, `null`) is E3 with `details: ["Thiếu dữ liệu lập lá số"]`.
+
+Validation messages (E3 `details`, Vietnamese, may contain several): `Ngày dương lịch không tồn tại`; `Năm phải từ 1200 đến 2199`; `Ngày dương lịch phải từ 31/01/1200 đến 31/12/2199`; `Giờ phải là số nguyên từ 0 đến 23`; `Giới tính phải là 1 (nam) hoặc -1 (nữ)`; `Họ tên phải là chuỗi`; `Họ tên tối đa 100 ký tự`.
+
+### Response 200 (top level, exactly three keys)
+
+| Key | Type | Notes |
+| --- | --- | --- |
+| `lunarInfo` | object | `lunarDay` int 1..30, `lunarMonth` int 1..12, `lunarYear` int, `isLeapMonth` bool, `canName` string, `chiName` string, `canIndex` int 0..9, `chiIndex` int 1..12 (`chiName` = `BRANCHES[chiIndex-1]`, Tí first). Calendar convention, see below. |
+| `tuviInfo` | object | Raw engine output (legacy shape, kept for the chart UI and `/combinations/match`). |
+| `normalizedChart` | object or `null` | Domain model; `null` only if normalization fails (not observed). |
+
+`tuviInfo`: `menh` int 1..12 (branch index), `than` int 1..12, `cucInfo` string (`"... cục"`), `boxes` object keyed `"1".."12"`, `nguHanhBanMenh`, `textAmDuong`, `thuanLy`, `cucKhacMenh`, `chuMenh`, `chuThan` (strings), `anSaoMonth` int, `isLeapMonth` bool, `schoolId` string (`"vn-tam-hop-default"`). Each box: `cungName` string (function label such as `MỆNH`, `PHU THÊ`, possibly `MỆNH / THÂN`), `chiName`, `fullCanChi`, `majorStars`/`goodStars`/`badStars` string arrays (**display strings that embed brightness, e.g. `"Thất Sát (M)"`**), `daiHan` int, `trangSinh` string, `isTuan` bool, `isTriet` bool, `thang` int (the normalizer also accepts an optional `minorStars` list, but the engine does not currently emit it).
+
+`normalizedChart` (exact key set): `ok` true, `version` 1, `schoolId`, `input {name,day,month,year,hour,gender}` (echo; `name` is `""`/`null` when absent), `lunar {lunarDay,lunarMonth,lunarYear,canIndex,chiIndex,canName,chiName,isLeapMonth}`, `menhPalaceId` string `"1".."12"`, `thanPalaceId`, `cuc {name, number}` (number int 2..6), `banMenh`, `amDuong`, `thuanLy`, `cucKhacMenh`, `chuMenh`, `chuThan`, `anSaoMonth`, `palaces[12]`, `byStarId`, `unknownStars[]` (empty for current catalog).
+
+Palace (exact keys): `id` string `"1".."12"` (**earthly-branch position, not function**), `branchId` int, `branchName` string, `functionId` (one of `menh phu_mau phuc_duc dien_trach quan_loc no_boc thien_di tat_ach tai_bach tu_tuc phu_the huynh_de`), `functionLabel`, `functionStatus` (`known`), `isThan`, `isMenh` bool, `daiHan` int, `trangSinh`, `isTuan`, `isTriet`, `fullCanChi`, `thang`, `stars[]`. Thân is an overlay flag on a function palace, never a 13th palace.
+
+Star instance (exact keys): `instanceId` string, `starId` string (stable snake_case id), `canonicalName`, `displayName` (includes `(M)`-style suffix when brightness is known), `status` (`known`), `category` (`chinh_tinh` `phu_tinh` `tu_hoa`), `list` (`major` `good` `bad`; `minor` reserved), `palaceId`, `brightness` (`M V Đ B H` or `null`), `brightnessStatus` (`known` `none` `unparsed`), `brightnessLabel` (`Miếu Vượng Đắc Bình Hãm` or `null`; null iff `brightness` null), `element` (string or `null`), `elementStatus` (`known` `unknown`), `association` (`null` or `{type:"tu_hoa", sourceStarId, sourceName, status:"same_palace"|"unresolved"}`).
+
+`byStarId`: `{ [starId]: [{instanceId, palaceId, brightness, list}] }`.
+
+### Structural facts versus engine conventions
+
+| Field(s) | Class | Basis |
+| --- | --- | --- |
+| Star membership per palace, palace function order, `isTuan`, `isTriet`, `menh`, `than`, `cuc`, `daiHan` labels | Engine output (deterministic) | Computation under the default school `vn-tam-hop-default` (chủ Mệnh by year branch, Phá Toái, Đường Phù, leap month day-15 rule, late-Tí hour keeps solar date, etc.; see `backend/src/engine/schoolProfile.js`). Other schools would place some stars differently. |
+| `brightness`, `brightnessLabel`, `(M)` suffixes | **Engine convention** | Runtime table equal to the Vietnamese source table (Tân Biên), selected as `vn-tam-hop-default`. Source tables disagree on some cells; see [BRIGHTNESS_PROFILES.md](BRIGHTNESS_PROFILES.md). Not a source-neutral fact. UIs should present it as the engine's convention. |
+| `association` (Tứ Hóa), Hóa star placement | **Editorial convention P-VN-EDITORIAL** | Table in `tuHoaMap.json`; Canh Khoa/Kỵ, Tân Quyền, Nhâm Khoa are recorded as convention choices ([CALCULATION_AUDIT.md](quality/CALCULATION_AUDIT.md) H-1). |
+| `lunarInfo` and all lunar fields | **Calendar conventions** | Solar to lunar conversion fixed to UTC+7 (`Asia/Ho_Chi_Minh`); leap-month handling per school; valid only 1200-01-31 to 2199-12-31. |
+| `than`, `menh` indexes, branch relations (`tamHop`, `xungChieu`, `giap`, `tamPhuongTuChinh`) | Structural geometry | Fixed arithmetic on the 12 branch positions. |
+
+## 5. `POST /api/interpretations/analyze`
+
+### Request
+
+The chart fields of section 4 (same validation, same E3), plus optional:
+
+| Field | Type | Bounds |
+| --- | --- | --- |
+| `viewYearBranch` | string; `null`/`""` = absent | Any string accepted. One of the 12 names (`Tí Sửu Dần Mão Thìn Tị Ngọ Mùi Thân Dậu Tuất Hợi`) places Thiên Đức / Nguyệt Đức; others give `reason: "unknown_year_branch"`. A non-string is 400 `invalid_view_year_branch`. |
+| `minorPeriod` | `{profile, nominalAge}` exactly these two own keys | `profile` = `iztro-pinned-age1-sex-triad`; `nominalAge` integer 1..120. Present but invalid (including `null`) is 400 `invalid_minor_period`. |
+| `majorPeriod` | `{profile, nominalAge}` exactly these two own keys | `profile` one of `iztro-pinned-menh-cuc-decadal`, `...-stem`, `...-mutagen`; `nominalAge` integer 1..125. Invalid is 400 `invalid_major_period`. |
+| `normalizedChart` | forbidden | Presence (any value) is 400 `client_chart_rejected`. |
+
+`nominalAge` is **caller supplied**; the server derives no age and applies no calendar boundary (`ageDerivation: "not_applied"`).
+
+### Response 200 (exact root keys)
+
+`ok` true, `usage` `"structured_analysis"`, `schoolId`, `chartSource` `"server"`, `palaceFunctions` (12 function ids in fixed order), `palaceCount` 12, `statements[13]`, `time`, `wholeChart`.
+
+**Statement** (13 = 12 physical palaces + 1 Thân overlay with `thanOverlay: true`, `statementId` `"than:<branch>"`, `topic` `"than"`): exact keys `statementId` (`"palace:<functionId>"`), `palaceId` (branch position string), `functionId`, `topic`, `thanOverlay`, `schoolId`, `stars[]`, `coLocatedStarIds[]`, `markers {tuan, triet}`, `relations {tamHop[2], xungChieu, giap[2], tamPhuongTuChinh[4]}` (branch positions as ints), `formulaEvaluations[]`, `runtimeMatchStatus` (`matched`/`not_matched`), `formationConditions` (`unknown`), `breakingConditions` (`not_implemented`), the six always-empty arrays, `availabilityStatus`, `limitations`, `prose`, `publicInterpretationReleased`, `usage`.
+
+Star in a statement: `starId`, `displayName` (with brightness suffix), `list`, `brightness`, `brightnessStatus`, `tuHoa` (`null` or `{type, sourceStarId, sourceName, status}`; engine convention P-VN-EDITORIAL). It carries no `brightnessLabel`, `category` or `element`.
+
+`formulaEvaluations[]` item (exact keys): `catalogId`, `name`, `sourceProfile` (e.g. `tan-bien`, `modern-108s`: formation conventions are source scoped), `formulaVersion` (`s9-v1`), `formationStatus` (`matched`), `gradeStatus` (`not_applicable` `not_certified` `met` `not_met`), `identityStatus`, `engineeringState`, `publicInterpretationAllowed` (bool), `expertVerified` (always `false`). A matched formation is a structural fact under that profile, not a prediction.
+
+**`time`** (exact keys): `ok`, `usage` `"natal_annotation_only"`, `natalDecadeLabels[12] {palaceId, functionId, daiHan}`, `capabilities`, `interpretation: null`, `research`, `boundaries {timezone:"Asia/Ho_Chi_Minh", leapMonthFortune:"not_evaluated", genderEffect:"not_evaluated", ageConvention:"not_approved"}`.
+
+`capabilities` has exactly ten keys:
+
+| Key | Shape |
+| --- | --- |
+| `dai_han_label` | `{status:"read_existing_natal_annotation", interpretation:"not_approved", fortuneFormula:"not_applied", reason}` |
+| `tieu_han`, `luu_nien`, `luu_tinh`, `tu_hoa_han` | `{id, status:"blocked", reason:"no_approved_formula", interpretation:null}` |
+| `leap_month_fortune` | `{id, status:"not_applied", reason, interpretation:null}` |
+| `thien_duc`, `nguyet_duc` | closed fields `publicFortune:false, interpretation:null, interpretationStatus:"blocked"`, plus `id`, `status` (`not_applied` or `branch_placed`), `reason` (when not applied), `branch`, `branchPlacement`, `palaceMapping`, `palaceId`, `functionId`, `functionLabel`; when placed also `profile:"ziwei-quanshu-wikisource-juan2"`, `convention:"hko-earthly-branch-forward"`. A branch placement, not a fortune. |
+| `dai_han_modern` | `id, profile, nominalAge, sourceId, sourcePin, ageInput:"caller_supplied", ageDerivation:"not_applied", calendarCompatibility, branch, branchPlacement, palaceMapping, palaceId, functionId, functionLabel, decadeIndex, decadeStartAge, decadeEndAge, publicFortune:false, interpretation:null, interpretationStatus:"blocked", boundaries{...}, status, reason`. `status`: `not_applied` (`missing_explicit_profile_and_nominal_age`, `invalid_major_period`, `before_first_period`, `after_last_period`), `blocked` (`modern_*_not_approved`, `invalid_chart`), `branch_placed`. Stem profile adds `heavenlyStem`, `stemPlacement`. Mutagen profile adds `mutagenScope:"natal_physical_palaces"`, `mutagenPlacement`, `mutagens[4]` of `{mutagenId, mutagenLabel, sourceStarId, sourceStarName, palaceId, functionId, functionLabel}` (order Lộc, Quyền, Khoa, Kỵ). `decadeEndAge = decadeStartAge + 9`. |
+| `tieu_han_modern` | same family as above for the minor profile; when placed adds `birthYearBranch`, `birthYearBranchSource:"server_natal_lunar_year"`. |
+
+These are branch/palace placements under the pinned `iztro-modern-software` source (`sourceId`, `sourcePin`); they are **not** full astrolabe computations and carry no fortune meaning.
+
+`research` is a static block of research-status strings (`BLOCKED_SOURCE`, `BRANCH_PLACEMENT_ONLY`, parameter names, repository-relative excerpt paths). It is diagnostic, not a UI contract, and may be removed (see handoff).
+
+**`wholeChart`**: `{score: null, topics[8]}`, topic ids in order `ban_than cong_viec tai_chinh gia_dinh hon_nhan quan_he tai_san suc_khoe`; topic keys `topicId`, `statementIds[]` (ids that exist in `statements`), `availabilityStatus: "insufficient_evidence"`, `limitations[]`, `prose: null`.
+
+## 6. `POST /api/interpretations/ask`
+
+Request: the analyze request (no `analysis` key, which is rejected as `client_analysis_rejected`) plus `questionId` and optional `topic` (default `menh`). The answer is computed from the public-projected analysis only. An unknown `topic` silently falls back to `menh`.
+
+| `questionId` | Response 200 keys (all have `ok: true`, `statementId`, `prose: null`) |
+| --- | --- |
+| `why_menh`, `why_topic` | `availabilityStatus`, `ruleIds` (always `[]`) |
+| `which_stars` | `starIds[]` |
+| `breaking_checked` | `breakingConditions` (`not_implemented`) |
+| `why_contradiction` | `contradictoryEvidence` (always `[]`) |
+| `where_is_source` | `sourceReferences` (always `[]`), `missingSource` (always `true`) |
+| `why_no_conclusion` | `availabilityStatus`, `limitations` |
+
+Failures are E5 with 400 (`unknown_question` for missing/unknown/non-string `questionId`; `analysis_failed` when the birth input is invalid). Note E5 does not carry E3's `details`.
+
+## 7. Combinations
+
+`GET /api/combinations?type=<cat_cach|dac_biet_cach|hung_bai_cach>&sourceProfile=<string>` returns an **array** (not wrapped). Unknown `type` returns `[]`. `sourceProfile` that a formation lacks yields `sourceProfile: null` for it.
+
+Catalog item keys: `name`, `type`, `catalogId` (string/null), `sourceProfile` (string/null), `formulaVersion` (`s9-v1`), `engineeringState` (`ACTIVE VARIANT DISABLED INTERNAL_ONLY`/null), `identityStatus` (e.g. `SOURCE_SCOPED`, `MODERN_VARIANT`, `NAME_MISMATCH`, ...), `structuralMatchAllowed` bool, `publicInterpretationAllowed` (mirror of the previous; a legacy name that means structural display permission, not prose release), `interpretationReleased: false`, `expertVerified: false`, `verification_status` (`matching_ok` `provisional` `disabled`), the four fixed strings, `tags: []`; optional `_id` only if the catalog row has one.
+
+`POST /api/combinations/match` body `{boxes, menhIndex, menhChi?, sourceProfile?}`: `boxes` is the `tuviInfo.boxes` object from `/charts/generate`, `menhIndex` 1..12. Response `{count, combinations[]}`; each item is the catalog item plus `formationStatus: "matched"`, `gradeStatus`, `certainty` (`rule_match_only` or `unverified`), `placements [{star, starId, palaces[1..12]}]`, `evidence {ruleId, palaceId|null, stars[{starId, palaces}]}`. Only items with `structuralMatchAllowed: true` are returned. `sourceRef`, free text and internal evidence are never exposed.
+
+Leniency (by design, pinned): missing/invalid `boxes`, `menhIndex` outside 1..12 or an unknown `sourceProfile` return **200 `{count:0, combinations:[]}`**, never 400. The client chart is untrusted input; a match only describes that supplied chart.
+
+Formation names and profiles are **source-scoped conventions** (`sourceProfile` says which source's wording and conditions were evaluated); a match is structural, never a prediction.
+
+## 8. Health and numerology
+
+`GET /api/health` returns `{status:"server is running", database:"sqlite"|"disconnected"}`; it shares the non-numerology budget, so it is not a robust probe under load ([PUBLIC_API_COMPATIBILITY.md](PUBLIC_API_COMPATIBILITY.md)). `HEAD` works.
+
+`/api/numerology/*` (`GET profiles`, `GET meanings/:metricId/:value`, `POST calculate`) is a separate product with its own limiter and E4 errors (`INVALID_JSON`, `PAYLOAD_TOO_LARGE`, `NOT_FOUND`, validation codes with `fields[]`). The contract test only smoke-checks its envelope and `no-store`; its profile status field is its own domain metadata and is outside this document's "no experimental metadata" guarantee for Tử Vi routes.
+
+## 9. Compatibility rules
+
+1. **Additive only within V1:** new optional keys on objects whose exact key sets are not pinned (`tuviInfo`, box, numerology) and new enum values documented here. Pinned exact-key objects (chart root, `normalizedChart`, palace, star, statement, formulaEvaluation, `time`, `capabilities`, capability stubs, topics, answers, combination items) change only together with this document and `publicApiContract.test.mjs`.
+2. **Never relaxed without owner decision:** any withheld field in section 3. Consumers may rely on them being constant; a future release of interpretation must arrive as a new, explicitly versioned field or route rather than by changing these meanings.
+3. **Convention labels are part of the value:** changing the brightness table, Tứ Hóa table, school defaults or calendar conventions is a behaviour change that must update the convention notes in section 4 even if keys are unchanged.
+4. **Error `code` values and statuses** in section 1 are stable; message text is not. New statuses must keep one of the five envelopes.
+5. **Bounds** (year 1200..2199, `nominalAge` ranges, 100-char name, 256 KB body, quota) may only widen after tests are updated; narrowing is breaking.
+6. **Deprecation:** keep the old field one release alongside its replacement and list both here.
+
+## 10. Test coverage map
+
+`backend/test/publicApiContract.test.mjs` (21 tests, 5 cohort inputs including leap month, 23:00 and both date bounds): chart shape and bounds; analysis exact shape, withheld constants and absence of claim ids/locators/approval/experimental metadata (deep key scan plus every claim id from the claim catalog); time-option shapes, ages and typed errors; seven answers; catalog and match DTOs and leniency; meanings 403 across methods and `test-direct` 404; headers, CORS, preflight, request id; privacy (no name echo or logging); 429 envelope and spoof resistance; error-envelope inventory (E1..E5, no request data, no HTML); numerology envelope smoke. Values are never pinned.
