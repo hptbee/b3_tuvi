@@ -1,0 +1,4544 @@
+{
+ "packet": "domain-expansion-v1",
+ "topic": "Source-backed domain expansion: Phụ Mẫu/Tử Tức/Tật Ách beyond the Juan2 openings, conditional and multi-palace statements in claim-section palaces, and modifiers for the 14 claims",
+ "selfReportedModelId": "claude-opus-5-5",
+ "classification": "Research candidates only. No claim, binding, decision, RECORD_GRANTS, runtime or frozen-file change. Nothing here is SOURCE_VERIFIED, HUMAN_VERIFIED, EXPERT_APPROVED or RELEASE_AUTHORIZED. SAFE_TO_PREPARE is not an approval.",
+ "overallOutcome": "SAFE_CANDIDATES_FOUND_OUTSIDE_MISSING_PALACES",
+ "missingPalaceOutcome": "NO_SAFE_CANDIDATE",
+ "classes": [
+  "SAFE_TO_PREPARE",
+  "POLICY_BLOCKED",
+  "HARM_BLOCKED",
+  "INSUFFICIENT"
+ ],
+ "classDefinitions": {
+  "SAFE_TO_PREPARE": "registered edition (iztro-juan2-2f00e2ab0c80) committed text; condition expressible with executable, unblocked operators (star_present, same_palace, branch, tam_phuong_tu_chinh, flank_split, and/or/not); outcome not medical, fertility, death or harm-to-relatives; no unmodelled preamble; no undefined operand in the governing clause; opposite-direction tails prepared as host-palace exclusions. Still needs every claim gate.",
+  "POLICY_BLOCKED": "not harm-deterministic, but needs an owner or board decision: unregistered edition, cross-edition modifier, undefined operand set (吉/殺/會 membership), blocked operand (brightness, tu_hoa, marker), sex-differentiated or family-adjacent wording, or a discord note",
+  "HARM_BLOCKED": "health, death, fertility (including statements that presuppose children), harm-to-relatives, lineage or adoption content",
+  "INSUFFICIENT": "the committed text does not establish a usable condition: attachment unresolved, palace referent differs, witnesses disagree, anecdote only, or no clause attaches"
+ },
+ "counts": {
+  "candidates": 55,
+  "byClass": {
+   "SAFE_TO_PREPARE": 8,
+   "POLICY_BLOCKED": 31,
+   "HARM_BLOCKED": 10,
+   "INSUFFICIENT": 6
+  },
+  "byPart": {
+   "P1_missing_palace": 12,
+   "P2_conditional": 37,
+   "P3_modifier": 6
+  }
+ },
+ "sourceFiles": {
+  "J2": {
+   "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+   "fileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+   "witness": "J2"
+  },
+  "J3": {
+   "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+   "fileSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+   "witness": "J3"
+  },
+  "W1I": {
+   "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+   "fileSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+   "witness": "W1"
+  },
+  "W1D": {
+   "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+   "fileSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+   "witness": "W1"
+  },
+  "W1E": {
+   "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+   "fileSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+   "witness": "W1"
+  },
+  "W1H": {
+   "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+   "fileSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+   "witness": "W1"
+  },
+  "W1F": {
+   "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+   "fileSha256": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7",
+   "witness": "W1"
+  },
+  "W1G": {
+   "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+   "fileSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+   "witness": "W1"
+  },
+  "W1SA": {
+   "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+   "fileSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+   "witness": "W1"
+  },
+  "W1SB": {
+   "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_B.txt",
+   "fileSha256": "5de1f92f894955a62680ccd6622f89ce5de7c881e8fb5250541a088542d486da",
+   "witness": "W1"
+  },
+  "WS1X": {
+   "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt",
+   "fileSha256": "82af8a3840e2b0dab93b8faff58ac9ce40afe64691bfdcf6887ca624dd1fe7f3",
+   "witness": "WS1"
+  },
+  "WS2X": {
+   "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+   "fileSha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+   "witness": "WS2"
+  }
+ },
+ "witnesses": {
+  "J2": {
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan2-2f00e2ab0c80",
+   "registered": true,
+   "note": "same pinned transcription the 14 claims bind; original edition not authenticated"
+  },
+  "J3": {
+   "sourceId": "ziwei-quanshu-iztro-transcription",
+   "editionId": "iztro-juan3-2f00e2ab0c80",
+   "registered": false,
+   "note": "edition id appears only in juan3-palace/tai-ziwei-fubi-candidate/source-identity.json"
+  },
+  "W1": {
+   "sourceId": null,
+   "editionId": null,
+   "registered": false,
+   "note": "Ming print NAJ 子060-0001; single-pass AI transcriptions, not human-verified; file sha256 match knowledge-wave-2/VALIDATION.md"
+  },
+  "WS1": {
+   "sourceId": "ziwei-quanshu-tradition",
+   "editionId": null,
+   "registered": false,
+   "note": "Wikisource rev 7913704, committed only as the v3 bounded excerpt; Qing family"
+  },
+  "WS2": {
+   "sourceId": "ziwei-quanshu-tradition",
+   "editionId": null,
+   "registered": false,
+   "note": "Wikisource rev 1963110, committed only as the v3 bounded excerpt; Qing family"
+  }
+ },
+ "independenceNote": "J2, J3, WS1, WS2 belong to one Qing-derived family (TU_HOA_RESEARCH); W1 is the Ming print but every W1 reading is an AI transcription by the same model family. Agreement between J3 and W1 is two textual witnesses, not two human verifications.",
+ "cohort": {
+  "id": "solar-1984-1995-monthly15-hours0-6-12-18-sex-v1",
+  "inputSha256": "832ede7ac4ad680293365b09c2f4f2861a042802d6014d0eb2ad429bdbfdb630",
+  "charts": 1152,
+  "currentEligibleCharts": 647,
+  "currentClaims": 14,
+  "currentPalaces": 9,
+  "gainDefinition": "charts with no eligible claim today on which the candidate condition holds and its exclusion (if any) does not; modifiers and per-claim rows have gain 0 by definition",
+  "unionGainByClass": {
+   "SAFE_TO_PREPARE": 107,
+   "POLICY_BLOCKED": 461,
+   "HARM_BLOCKED": 48,
+   "INSUFFICIENT": 62,
+   "ANY": 474
+  },
+  "unionGainByPalaceAndClass": {
+   "dien_trach:SAFE_TO_PREPARE": 37,
+   "multi:HARM_BLOCKED": 38,
+   "multi:POLICY_BLOCKED": 294,
+   "no_boc:POLICY_BLOCKED": 79,
+   "phu_mau:POLICY_BLOCKED": 54,
+   "phu_the:POLICY_BLOCKED": 36,
+   "phuc_duc:POLICY_BLOCKED": 64,
+   "quan_loc:INSUFFICIENT": 62,
+   "quan_loc:POLICY_BLOCKED": 112,
+   "tai_bach:POLICY_BLOCKED": 162,
+   "tai_bach:SAFE_TO_PREPARE": 74,
+   "thien_di:HARM_BLOCKED": 10,
+   "thien_di:POLICY_BLOCKED": 70
+  },
+  "evaluator": "backend/src/engine/conditionEval.js evaluateCondition (production, read-only); counts.mjs re-derives with an independent evaluator"
+ },
+ "backendDriftGuard": {
+  "roots": [
+   "backend/src/engine",
+   "backend/src/interpretation",
+   "backend/src/knowledge",
+   "backend/scripts/interpretationApplicability.mjs",
+   "docs/knowledge/interpretation-claims.json",
+   "docs/knowledge/interpretation-decisions",
+   "docs/knowledge/sources.json"
+  ],
+  "normalization": "CRLF folded to LF before hashing each file",
+  "fileCount": 97,
+  "compositeLfSha256": "194f5d92e5bbd2d8621fe7c27372aaac5bce4f01932916ed4fad413e10c05c6f"
+ },
+ "leads": [
+  {
+   "leadId": "DE-L1",
+   "identity": {
+    "site": "zh.wikisource.org",
+    "pageTitle": "WS2 = 全書 卷二",
+    "revid": 1963110,
+    "mediawikiSha1": "0e567caa9f0f1235b9b06a172d9b8b23a8b5b400",
+    "fetchedSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+    "fetchedLines": 1661
+   },
+   "use": "A Qing witness for the Juan2 palace-section lines behind DE-P2-01 to DE-P2-09. Only bounded excerpts are committed (source-reproducibility-v3); the palace-section lines are not.",
+   "status": "LEAD_NOT_EVIDENCE",
+   "requires": "owner decision 2 scope extension for new bounded excerpts; same Qing family as WS1/WS3 (not independent of each other)"
+  },
+  {
+   "leadId": "DE-L2",
+   "identity": {
+    "site": "zh.wikisource.org",
+    "pageTitle": "WS3 = 全書 卷三",
+    "revid": 2268626,
+    "mediawikiSha1": "c66d7a54e31beb557e106c27f4a3d5d93cd7371f",
+    "fetchedSha256": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b",
+    "fetchedLines": 671
+   },
+   "use": "A Qing witness for the Juan3 lines (DE-P1-11, DE-P2-23 to DE-P2-37, DE-P3-01 to DE-P3-05); cited by line in TU_HOA_RESEARCH but no excerpt file exists.",
+   "status": "LEAD_NOT_EVIDENCE",
+   "requires": "owner-approved bounded excerpt"
+  },
+  {
+   "leadId": "DE-L3",
+   "identity": {
+    "holder": "National Archives of Japan 內閣文庫",
+    "callNumber": "子060-0001",
+    "title": "Ming print of the 全書",
+    "access": "IIIF frame lists v1/v2"
+   },
+   "use": "The Ming chapters that parallel the Juan2 palace sections are not transcribed; a transcription would give a non-Qing witness for DE-P2-01 to DE-P2-09.",
+   "status": "LEAD_NOT_EVIDENCE",
+   "requires": "a human-verified transcription; frame numbers not identified in this packet"
+  }
+ ],
+ "candidates": [
+  {
+   "candidateId": "DE-P1-01",
+   "part": "P1_missing_palace",
+   "palace": "phu_mau",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 825,
+     "role": "primary",
+     "lfLineSha256": "24e16bce779c6874533092bfa6beee4727be4d146d002f28bd617aee559836ce",
+     "lineChars": 52
+    }
+   ],
+   "summary": "Thiên Đồng entry, Cự Môn co-host sub-clause (not the opening): relationship tone with the parents (lacking harmony).",
+   "outcomeDomain": "relationship_tone_parents",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "discord note about parents: board decision 015 (HIGH) rejected surfacing harm or discord notes for #12-#14; a parental discord note is the same category",
+    "Juan2 L818 Phụ Mẫu preamble (Sun = father, Moon = mother, 陷 placement, day/night birth) governs the section and is not modelled",
+    "neighbouring sub-clauses of the same line are harm-domain (re-adoption, parents not both present)",
+    "no family-adjacent wording policy"
+   ],
+   "operatorsNeeded": [
+    "same_palace"
+   ],
+   "conditionTree": {
+    "op": "same_palace",
+    "target": "phu_mau",
+    "stars": [
+     "Thiên Đồng",
+     "Cự Môn"
+    ]
+   },
+   "priorCoverage": "MPC-PM-L825 classified only the opening clause of this line (BLOCKED_HARM_POLICY)",
+   "reachability": {
+    "positive": 18,
+    "negative": 1134,
+    "rawGainVsCurrent": 18,
+    "exclusionHits": 0,
+    "gainVsCurrent": 18
+   },
+   "line": 825,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P1-02",
+   "part": "P1_missing_palace",
+   "palace": "phu_mau",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 830,
+     "role": "primary",
+     "lfLineSha256": "1749442406751e2f45ab06ca9c56829bbfb7022b3126fd7ba6f85d7b975a10a8",
+     "lineChars": 45
+    },
+    {
+     "file": "J2",
+     "line": 823,
+     "role": "reciprocal",
+     "note": "Thái Dương entry: the Cự Môn pair with four sát and Không/Kiếp gives early harm",
+     "lfLineSha256": "aa4f36033ddc3494ab0e776d7da191e2b164e28196c7280294f87fb1fee23047",
+     "lineChars": 32
+    }
+   ],
+   "summary": "Cự Môn entry, Thái Dương co-host sub-clause: little harmony with the parents.",
+   "outcomeDomain": "relationship_tone_parents",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "discord note about parents (board decision 015 category)",
+    "Juan2 L818 Phụ Mẫu preamble (Sun = father, Moon = mother, 陷 placement, day/night birth) governs the section and is not modelled",
+    "reciprocal Thái Dương entry (L823) reads the same pair as harm with adverse stars",
+    "no family-adjacent wording policy"
+   ],
+   "operatorsNeeded": [
+    "same_palace"
+   ],
+   "conditionTree": {
+    "op": "same_palace",
+    "target": "phu_mau",
+    "stars": [
+     "Cự Môn",
+     "Thái Dương"
+    ]
+   },
+   "priorCoverage": "MPC-PM-L830 classified only the opening clause",
+   "reachability": {
+    "positive": 16,
+    "negative": 1136,
+    "rawGainVsCurrent": 0,
+    "exclusionHits": 0,
+    "gainVsCurrent": 0
+   },
+   "line": 830,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P1-03",
+   "part": "P1_missing_palace",
+   "palace": "phu_mau",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 839,
+     "role": "primary",
+     "lfLineSha256": "67a77ce168b52948b0a37322e3dad275516f24406c3a9bc17e43e0357ad3bed4",
+     "lineChars": 30
+    }
+   ],
+   "summary": "Hữu Bật entry (solo) with auspicious stars: the native receives the parents' protection. Positive valence, no harm wording.",
+   "outcomeDomain": "parental_support_positive",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "auspicious-star set (吉星) undefined: no operand",
+    "solo qualifier (獨守) needs 14 star_absent conjuncts and a scope decision",
+    "Juan2 L818 Phụ Mẫu preamble (Sun = father, Moon = mother, 陷 placement, day/night birth) governs the section and is not modelled",
+    "deterministic statement about relatives: no family-adjacent wording policy (same blocker as MPC-PM-L845)",
+    "the next sub-clause of the line is a lineage outcome"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "star_absent x14 (solo)",
+    "undefined: 吉星 set"
+   ],
+   "conditionTree": {
+    "op": "star_present",
+    "target": "phu_mau",
+    "star": "Hữu Bật"
+   },
+   "measureNote": "upper bound: solo and auspicious qualifiers ignored",
+   "priorCoverage": "MPC-PM-L839 classified only the opening clause",
+   "reachability": {
+    "positive": 100,
+    "negative": 1052,
+    "rawGainVsCurrent": 36,
+    "exclusionHits": 0,
+    "gainVsCurrent": 36
+   },
+   "line": 839,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P1-04",
+   "part": "P1_missing_palace",
+   "palace": "phu_mau",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 828,
+     "role": "primary",
+     "lfLineSha256": "4d0b605a0c58738cfbd5887e31f3cf54f5a3bde8ec3499234e0509fc99a5635d",
+     "lineChars": 44
+    }
+   ],
+   "summary": "Thái Âm entry, Thiên Đồng co-host sub-clause: an unspecific \"very fine\" verdict.",
+   "outcomeDomain": "unspecified_positive",
+   "classification": "INSUFFICIENT",
+   "blockers": [
+    "the verdict has no stated object; it follows survival / no-harm sub-clauses, so it most plausibly continues the parental-survival domain",
+    "Juan2 L818 Phụ Mẫu preamble (Sun = father, Moon = mother, 陷 placement, day/night birth) governs the section and is not modelled"
+   ],
+   "operatorsNeeded": [
+    "same_palace"
+   ],
+   "conditionTree": {
+    "op": "same_palace",
+    "target": "phu_mau",
+    "stars": [
+     "Thái Âm",
+     "Thiên Đồng"
+    ]
+   },
+   "priorCoverage": "MPC-PM-L828 classified only the opening clause",
+   "reachability": {
+    "positive": 18,
+    "negative": 1134,
+    "rawGainVsCurrent": 0,
+    "exclusionHits": 0,
+    "gainVsCurrent": 0
+   },
+   "line": 828,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P1-05",
+   "part": "P1_missing_palace",
+   "palace": "tu_tuc",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 602,
+     "role": "primary",
+     "lfLineSha256": "3aec212bf043ae540306db181508669589f37587e01e8154fccdd4749534e475",
+     "lineChars": 65
+    },
+    {
+     "file": "J2",
+     "line": 614,
+     "role": "related",
+     "note": "child-character sub-clause",
+     "lfLineSha256": "39d4bdc7f4d2674269dde5a3e3b281495a41e417e9dd31241bb307415a283f93",
+     "lineChars": 35
+    },
+    {
+     "file": "J2",
+     "line": 621,
+     "role": "related",
+     "note": "child-character sub-clause",
+     "lfLineSha256": "accc87b8ea52cf34f0622a7ca82eee2d27b816e8987525d0faffb9c86be4e8fb",
+     "lineChars": 43
+    },
+    {
+     "file": "J2",
+     "line": 622,
+     "role": "related",
+     "note": "child-character sub-clause",
+     "lfLineSha256": "98202579725dab8687b8d6c02c20d84a03e20a0a096616e67542c23f950ebb4c",
+     "lineChars": 54
+    },
+    {
+     "file": "J2",
+     "line": 623,
+     "role": "related",
+     "note": "child-character sub-clause",
+     "lfLineSha256": "93a034024b62c8a8d04a7f411c4fdc5d8c9174e187a7820f515f020d7f59bbd8",
+     "lineChars": 40
+    }
+   ],
+   "summary": "Preamble and sub-clauses describing the character or quality of children (eminent, unruly, weak, strong-willed).",
+   "outcomeDomain": "child_character",
+   "classification": "HARM_BLOCKED",
+   "blockers": [
+    "every such statement presupposes that children exist: fertility domain under the MPC precedent (child quality is BLOCKED_HARM_POLICY)",
+    "benevolent / noble / malefic star sets undefined",
+    "L601-L604 preamble not modelled"
+   ],
+   "operatorsNeeded": [
+    "undefined: 善星/貴星 sets"
+   ],
+   "conditionTree": null,
+   "priorCoverage": "MPC classified the openings of L614-L623 by their child-count clause; the character sub-clauses are recorded here so they are not re-proposed",
+   "line": 602,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P1-06",
+   "part": "P1_missing_palace",
+   "palace": "tat_ach",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 685,
+     "role": "primary",
+     "lfLineSha256": "a7cb94d80a5f7aec154443ecbe72c75bb4cc8687e410e0c215d8a7ceffaf9ed7",
+     "lineChars": 15
+    }
+   ],
+   "summary": "Kình/Linh entry: a nimble/clever trait attached to a robust-health clause.",
+   "outcomeDomain": "health_state_with_trait",
+   "classification": "HARM_BLOCKED",
+   "blockers": [
+    "the trait is grammatically part of a deterministic health statement and cannot be detached",
+    "entry label pairs two stars whose co-host semantics are unresolved (as MPC-TA-L685 records)",
+    "L664 preamble not modelled"
+   ],
+   "operatorsNeeded": [
+    "or(star_present ...)"
+   ],
+   "conditionTree": null,
+   "priorCoverage": "MPC-TA-L685 covered the line as health; the trait sub-clause is recorded here",
+   "line": 685,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P1-07",
+   "part": "P1_missing_palace",
+   "palace": "phu_mau",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 436,
+     "role": "primary",
+     "lfLineSha256": "ea1e60e0f3bb1b47acb9301d0acae363834403944d84d108f68f527f46a09106",
+     "lineChars": 132
+    }
+   ],
+   "summary": "Lộc Tồn natal (Mệnh-section) entry: with adverse stars the native leaves the ancestral line and is re-adopted to other parents.",
+   "outcomeDomain": "lineage_adoption",
+   "classification": "HARM_BLOCKED",
+   "blockers": [
+    "lineage / adoption outcome (harm-to-relatives policy, as BRIGHTNESS_PROFILES section 5 classes lineage)",
+    "the adverse set (諸殺) is undefined"
+   ],
+   "operatorsNeeded": [
+    "undefined: 諸殺 set"
+   ],
+   "conditionTree": null,
+   "priorCoverage": "outside the L600-L846 ranges audited by MPC",
+   "line": 436,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P1-08",
+   "part": "P1_missing_palace",
+   "palace": "phu_mau",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 254,
+     "role": "primary",
+     "lfLineSha256": "e5131187ce108f7ee509683fa8758e22a78c017c01844a1cc413e7e1265f70c8",
+     "lineChars": 193
+    }
+   ],
+   "summary": "Thái Âm natal entry: in the Thân (body) seat the native follows the mother into another household.",
+   "outcomeDomain": "lineage_adoption",
+   "classification": "HARM_BLOCKED",
+   "blockers": [
+    "lineage / adoption outcome",
+    "Thân-seat operand not in the claim grammar"
+   ],
+   "operatorsNeeded": [
+    "undefined: Thân seat"
+   ],
+   "conditionTree": null,
+   "priorCoverage": "outside the MPC ranges",
+   "line": 254,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P1-09",
+   "part": "P1_missing_palace",
+   "palace": "tu_tuc",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 325,
+     "role": "primary",
+     "lfLineSha256": "09c018377e25b0bef60896126825b396b543891936cdc9697cb50fab0614bbfc",
+     "lineChars": 32
+    }
+   ],
+   "summary": "Thiên Tướng female-chart verse: helps the husband and has noble children.",
+   "outcomeDomain": "child_quality_sex_gated",
+   "classification": "HARM_BLOCKED",
+   "blockers": [
+    "child quality presupposes children (fertility domain)",
+    "sex-gated outcome: owner-reserved (board decision 013 category)"
+   ],
+   "operatorsNeeded": [
+    "undefined: sex gate"
+   ],
+   "conditionTree": null,
+   "priorCoverage": "outside the MPC ranges",
+   "line": 325,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P1-10",
+   "part": "P1_missing_palace",
+   "palace": "tu_tuc",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 361,
+     "role": "primary",
+     "lfLineSha256": "0b82c0488fdc986ab4496b22653289ccfb9638c82acb2886ced4f1c208dc1083",
+     "lineChars": 32
+    }
+   ],
+   "summary": "Thất Sát female-chart verse: childlessness and harm to the husband.",
+   "outcomeDomain": "fertility_spouse_harm",
+   "classification": "HARM_BLOCKED",
+   "blockers": [
+    "fertility and spouse-harm outcome",
+    "sex-gated"
+   ],
+   "operatorsNeeded": [
+    "undefined: sex gate"
+   ],
+   "conditionTree": null,
+   "priorCoverage": "outside the MPC ranges",
+   "line": 361,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P1-11",
+   "part": "P1_missing_palace",
+   "palace": "multi",
+   "locators": [
+    {
+     "file": "J3",
+     "line": 56,
+     "role": "primary",
+     "lfLineSha256": "8c6904bc6ccbd56ab7f3df6ba66c46173fa5365ccee91d91e73d839f25b84809",
+     "lineChars": 28
+    },
+    {
+     "file": "J3",
+     "line": 97,
+     "role": "witness",
+     "note": "same rule repeated in the men/women section of the same transcription",
+     "lfLineSha256": "4e1b69bb02fa5d89351ab0fc622930af25723f4b2e17c722e76b6e7c23681d6e",
+     "lineChars": 28
+    },
+    {
+     "file": "W1I",
+     "line": 14,
+     "role": "witness",
+     "note": "Ming: vocation term one character shorter",
+     "lfLineSha256": "8f45448741abf95ee4528bad336dd7a1f8e1008c27a366bd9826054b419687db",
+     "lineChars": 24
+    },
+    {
+     "file": "W1I",
+     "line": 62,
+     "role": "witness",
+     "lfLineSha256": "9c660d8ae622d9fbcf701b2bda257530501ef9571c9c99e83b4d3de3aa131bff",
+     "lineChars": 24
+    },
+    {
+     "file": "W1SA",
+     "line": 117,
+     "role": "witness",
+     "lfLineSha256": "69d93c2de8ddc4f7bea0ff8690144f244c450758dcec7801be3db99e9659024c",
+     "lineChars": 24
+    },
+    {
+     "file": "W1SB",
+     "line": 113,
+     "role": "witness",
+     "lfLineSha256": "69d93c2de8ddc4f7bea0ff8690144f244c450758dcec7801be3db99e9659024c",
+     "lineChars": 24
+    }
+   ],
+   "summary": "Three-palace rule: Phụ Mẫu, Phu Thê and Tử Tức all holding Kiếp/Không/sát/Kỵ point to a monastic life, otherwise solitude and poverty.",
+   "outcomeDomain": "vocation_solitude_family",
+   "classification": "HARM_BLOCKED",
+   "blockers": [
+    "already classified BLOCKED_HARM_POLICY (lineage/family determinism) in BRIGHTNESS_PROFILES section 5 on its W1 witnesses; the two iztro Juan3 witnesses are new but do not change the class",
+    "sát set undefined (board decision 011 ABSTAIN)",
+    "Juan3 and W1 editions unregistered"
+   ],
+   "operatorsNeeded": [
+    "and",
+    "or(star_present ...) per palace",
+    "undefined: 殺 set",
+    "tu_hoa (blocked) for Hóa Kỵ"
+   ],
+   "conditionTree": {
+    "op": "and",
+    "items": [
+     {
+      "op": "or",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "phu_mau",
+        "star": "Địa Kiếp"
+       },
+       {
+        "op": "star_present",
+        "target": "phu_mau",
+        "star": "Địa Không"
+       },
+       {
+        "op": "star_present",
+        "target": "phu_mau",
+        "star": "Hóa Kỵ"
+       },
+       {
+        "op": "star_present",
+        "target": "phu_mau",
+        "star": "Kình Dương"
+       },
+       {
+        "op": "star_present",
+        "target": "phu_mau",
+        "star": "Đà La"
+       },
+       {
+        "op": "star_present",
+        "target": "phu_mau",
+        "star": "Hỏa Tinh"
+       },
+       {
+        "op": "star_present",
+        "target": "phu_mau",
+        "star": "Linh Tinh"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "phu_the",
+        "star": "Địa Kiếp"
+       },
+       {
+        "op": "star_present",
+        "target": "phu_the",
+        "star": "Địa Không"
+       },
+       {
+        "op": "star_present",
+        "target": "phu_the",
+        "star": "Hóa Kỵ"
+       },
+       {
+        "op": "star_present",
+        "target": "phu_the",
+        "star": "Kình Dương"
+       },
+       {
+        "op": "star_present",
+        "target": "phu_the",
+        "star": "Đà La"
+       },
+       {
+        "op": "star_present",
+        "target": "phu_the",
+        "star": "Hỏa Tinh"
+       },
+       {
+        "op": "star_present",
+        "target": "phu_the",
+        "star": "Linh Tinh"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "tu_tuc",
+        "star": "Địa Kiếp"
+       },
+       {
+        "op": "star_present",
+        "target": "tu_tuc",
+        "star": "Địa Không"
+       },
+       {
+        "op": "star_present",
+        "target": "tu_tuc",
+        "star": "Hóa Kỵ"
+       },
+       {
+        "op": "star_present",
+        "target": "tu_tuc",
+        "star": "Kình Dương"
+       },
+       {
+        "op": "star_present",
+        "target": "tu_tuc",
+        "star": "Đà La"
+       },
+       {
+        "op": "star_present",
+        "target": "tu_tuc",
+        "star": "Hỏa Tinh"
+       },
+       {
+        "op": "star_present",
+        "target": "tu_tuc",
+        "star": "Linh Tinh"
+       }
+      ]
+     }
+    ]
+   },
+   "variants": [
+    {
+     "id": "with_that_sat",
+     "note": "殺 read as including Thất Sát",
+     "conditionTree": {
+      "op": "and",
+      "items": [
+       {
+        "op": "or",
+        "items": [
+         {
+          "op": "star_present",
+          "target": "phu_mau",
+          "star": "Địa Kiếp"
+         },
+         {
+          "op": "star_present",
+          "target": "phu_mau",
+          "star": "Địa Không"
+         },
+         {
+          "op": "star_present",
+          "target": "phu_mau",
+          "star": "Hóa Kỵ"
+         },
+         {
+          "op": "star_present",
+          "target": "phu_mau",
+          "star": "Kình Dương"
+         },
+         {
+          "op": "star_present",
+          "target": "phu_mau",
+          "star": "Đà La"
+         },
+         {
+          "op": "star_present",
+          "target": "phu_mau",
+          "star": "Hỏa Tinh"
+         },
+         {
+          "op": "star_present",
+          "target": "phu_mau",
+          "star": "Linh Tinh"
+         },
+         {
+          "op": "star_present",
+          "target": "phu_mau",
+          "star": "Thất Sát"
+         }
+        ]
+       },
+       {
+        "op": "or",
+        "items": [
+         {
+          "op": "star_present",
+          "target": "phu_the",
+          "star": "Địa Kiếp"
+         },
+         {
+          "op": "star_present",
+          "target": "phu_the",
+          "star": "Địa Không"
+         },
+         {
+          "op": "star_present",
+          "target": "phu_the",
+          "star": "Hóa Kỵ"
+         },
+         {
+          "op": "star_present",
+          "target": "phu_the",
+          "star": "Kình Dương"
+         },
+         {
+          "op": "star_present",
+          "target": "phu_the",
+          "star": "Đà La"
+         },
+         {
+          "op": "star_present",
+          "target": "phu_the",
+          "star": "Hỏa Tinh"
+         },
+         {
+          "op": "star_present",
+          "target": "phu_the",
+          "star": "Linh Tinh"
+         },
+         {
+          "op": "star_present",
+          "target": "phu_the",
+          "star": "Thất Sát"
+         }
+        ]
+       },
+       {
+        "op": "or",
+        "items": [
+         {
+          "op": "star_present",
+          "target": "tu_tuc",
+          "star": "Địa Kiếp"
+         },
+         {
+          "op": "star_present",
+          "target": "tu_tuc",
+          "star": "Địa Không"
+         },
+         {
+          "op": "star_present",
+          "target": "tu_tuc",
+          "star": "Hóa Kỵ"
+         },
+         {
+          "op": "star_present",
+          "target": "tu_tuc",
+          "star": "Kình Dương"
+         },
+         {
+          "op": "star_present",
+          "target": "tu_tuc",
+          "star": "Đà La"
+         },
+         {
+          "op": "star_present",
+          "target": "tu_tuc",
+          "star": "Hỏa Tinh"
+         },
+         {
+          "op": "star_present",
+          "target": "tu_tuc",
+          "star": "Linh Tinh"
+         },
+         {
+          "op": "star_present",
+          "target": "tu_tuc",
+          "star": "Thất Sát"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "priorCoverage": "BRIGHTNESS_PROFILES section 5 listed W1 I:14 and shisi A:117/B:113; R1 and section 5 did not list Juan3 L56/L97",
+   "reachability": {
+    "positive": 71,
+    "negative": 1081,
+    "rawGainVsCurrent": 38,
+    "exclusionHits": 0,
+    "gainVsCurrent": 38,
+    "variants": {
+     "with_that_sat": {
+      "positive": 117,
+      "gainVsCurrent": 61
+     }
+    }
+   },
+   "line": 56,
+   "primaryFile": "J3"
+  },
+  {
+   "candidateId": "DE-P1-12",
+   "part": "P1_missing_palace",
+   "palace": "multi",
+   "locators": [
+    {
+     "file": "J3",
+     "line": 57,
+     "role": "primary",
+     "lfLineSha256": "c1c44d7b7f471d18e0712f16d2b99542a1223fb02968677b27961c4c17aa8584",
+     "lineChars": 31
+    },
+    {
+     "file": "W1I",
+     "line": 18,
+     "role": "witness",
+     "lfLineSha256": "b1c66324456c16037089e38c0e7348cfc56a6d85444d971fcc9e20138271b1fc",
+     "lineChars": 28
+    }
+   ],
+   "summary": "Mệnh without a major star, auspicious stars in Tài Bạch and Quan Lộc: wealth and rank, or birth to a secondary mother.",
+   "outcomeDomain": "status_or_lineage",
+   "classification": "HARM_BLOCKED",
+   "blockers": [
+    "the clause offers a lineage (birth-mother) outcome as an alternative in the same sentence",
+    "auspicious set undefined",
+    "Juan3 and W1 unregistered"
+   ],
+   "operatorsNeeded": [
+    "star_absent x14",
+    "undefined: 吉星 set"
+   ],
+   "conditionTree": null,
+   "priorCoverage": "not listed by R1 or BRIGHTNESS_PROFILES section 5",
+   "line": 57,
+   "primaryFile": "J3"
+  },
+  {
+   "candidateId": "DE-P2-01",
+   "part": "P2_conditional",
+   "palace": "tai_bach",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 641,
+     "role": "primary",
+     "lfLineSha256": "b0706fd7624ae0c7aadb9846f40a4fa672c28365edb0ff4c3e28624c0109314d",
+     "lineChars": 36
+    },
+    {
+     "file": "J2",
+     "line": 642,
+     "role": "tail",
+     "note": "entry end: Hao/Kiếp/Không → losses through official matters (opposite)",
+     "lfLineSha256": "e1ac21c7679b3dd3aa8d28e912c349a9c2a95909cc42572daff1197c0135630d",
+     "lineChars": 28
+    }
+   ],
+   "summary": "Liêm Trinh in Tài Bạch at Dần/Thân: earns money amid bustle (鬧中生財). Branch-keyed opening clause.",
+   "outcomeDomain": "finance",
+   "classification": "SAFE_TO_PREPARE",
+   "blockers": [
+    "wording, Source Review c1-c10, rights and owner gates as for every claim",
+    "the L642 end clause is opposite-direction; prepared here as a host-palace exclusion (fail-closed: Đại/Tiểu Hao, Địa Kiếp, Địa Không, Thiên Không)"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "branch",
+    "not(or(star_present ...))"
+   ],
+   "conditionTree": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "tai_bach",
+      "star": "Liêm Trinh"
+     },
+     {
+      "op": "branch",
+      "target": "tai_bach",
+      "branches": [
+       "Dần",
+       "Thân"
+      ]
+     }
+    ]
+   },
+   "exclusionTree": {
+    "op": "or",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "tai_bach",
+      "star": "Đại Hao"
+     },
+     {
+      "op": "star_present",
+      "target": "tai_bach",
+      "star": "Tiểu Hao"
+     },
+     {
+      "op": "star_present",
+      "target": "tai_bach",
+      "star": "Địa Kiếp"
+     },
+     {
+      "op": "star_present",
+      "target": "tai_bach",
+      "star": "Địa Không"
+     },
+     {
+      "op": "star_present",
+      "target": "tai_bach",
+      "star": "Thiên Không"
+     }
+    ]
+   },
+   "reciprocal": "none: Liêm Trinh is the only major star at Dần/Thân",
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 22,
+    "negative": 1130,
+    "rawGainVsCurrent": 0,
+    "exclusionHits": 12,
+    "gainVsCurrent": 0
+   },
+   "line": 641,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P2-02",
+   "part": "P2_conditional",
+   "palace": "tai_bach",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 651,
+     "role": "primary",
+     "lfLineSha256": "1c4bb93a1b3715ecdadba2b1d7a15ce99d64f044eda2479fa8770d39ba0dd917",
+     "lineChars": 31
+    },
+    {
+     "file": "J2",
+     "line": 652,
+     "role": "tail",
+     "note": "entry end: Không/Kiếp → extreme poverty (opposite)",
+     "lfLineSha256": "e61c07f80763ed171fb0390ade7dc154d73049709b4baf4649b74d07355b1e21",
+     "lineChars": 40
+    }
+   ],
+   "summary": "Phá Quân in Tài Bạch at Tý/Ngọ: accumulates gold and valuables.",
+   "outcomeDomain": "finance",
+   "classification": "SAFE_TO_PREPARE",
+   "blockers": [
+    "standard claim gates",
+    "end-of-entry Không/Kiếp clause prepared as a host-palace exclusion"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "branch",
+    "not(or(star_present ...))"
+   ],
+   "conditionTree": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "tai_bach",
+      "star": "Phá Quân"
+     },
+     {
+      "op": "branch",
+      "target": "tai_bach",
+      "branches": [
+       "Tý",
+       "Ngọ"
+      ]
+     }
+    ]
+   },
+   "exclusionTree": {
+    "op": "or",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "tai_bach",
+      "star": "Địa Không"
+     },
+     {
+      "op": "star_present",
+      "target": "tai_bach",
+      "star": "Địa Kiếp"
+     }
+    ]
+   },
+   "reciprocal": "none: Phá Quân is solo at Tý/Ngọ",
+   "priorCoverage": "claim #6 uses the Tử Vi co-host clause of the Tử Vi entry; this branch clause of the Phá Quân entry is new",
+   "reachability": {
+    "positive": 12,
+    "negative": 1140,
+    "rawGainVsCurrent": 12,
+    "exclusionHits": 0,
+    "gainVsCurrent": 12
+   },
+   "line": 651,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P2-03",
+   "part": "P2_conditional",
+   "palace": "tai_bach",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 651,
+     "role": "primary",
+     "lfLineSha256": "1c4bb93a1b3715ecdadba2b1d7a15ce99d64f044eda2479fa8770d39ba0dd917",
+     "lineChars": 31
+    },
+    {
+     "file": "J2",
+     "line": 652,
+     "role": "tail",
+     "lfLineSha256": "e61c07f80763ed171fb0390ade7dc154d73049709b4baf4649b74d07355b1e21",
+     "lineChars": 40
+    }
+   ],
+   "summary": "Phá Quân in Tài Bạch at Thìn/Tuất (the text calls these its 旺 seats): wealth abundant.",
+   "outcomeDomain": "finance",
+   "classification": "SAFE_TO_PREPARE",
+   "blockers": [
+    "standard claim gates",
+    "end-of-entry Không/Kiếp clause prepared as a host-palace exclusion",
+    "the 旺 label is the text's own branch naming; no brightness table is consulted"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "branch",
+    "not(or(star_present ...))"
+   ],
+   "conditionTree": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "tai_bach",
+      "star": "Phá Quân"
+     },
+     {
+      "op": "branch",
+      "target": "tai_bach",
+      "branches": [
+       "Thìn",
+       "Tuất"
+      ]
+     }
+    ]
+   },
+   "exclusionTree": {
+    "op": "or",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "tai_bach",
+      "star": "Địa Không"
+     },
+     {
+      "op": "star_present",
+      "target": "tai_bach",
+      "star": "Địa Kiếp"
+     }
+    ]
+   },
+   "reciprocal": "none: Phá Quân is solo at Thìn/Tuất",
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 28,
+    "negative": 1124,
+    "rawGainVsCurrent": 28,
+    "exclusionHits": 0,
+    "gainVsCurrent": 28
+   },
+   "line": 651,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P2-04",
+   "part": "P2_conditional",
+   "palace": "tai_bach",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 652,
+     "role": "primary",
+     "lfLineSha256": "e61c07f80763ed171fb0390ade7dc154d73049709b4baf4649b74d07355b1e21",
+     "lineChars": 40
+    },
+    {
+     "file": "J2",
+     "line": 638,
+     "role": "reciprocal",
+     "note": "Vũ Khúc entry: the Phá Quân pair gets the same come-and-go verdict",
+     "lfLineSha256": "49d8a6b76c7c0a6dbf56257e31b7bd921220582571189c7d640523bccd31f83f",
+     "lineChars": 47
+    }
+   ],
+   "summary": "Phá Quân with Vũ Khúc in Tài Bạch (Tỵ/Hợi): money comes and goes. Same-direction tail.",
+   "outcomeDomain": "finance",
+   "classification": "SAFE_TO_PREPARE",
+   "blockers": [
+    "standard claim gates",
+    "the Không/Kiếp tail intensifies in the same direction (unevaluated, as for #10)"
+   ],
+   "operatorsNeeded": [
+    "same_palace"
+   ],
+   "conditionTree": {
+    "op": "same_palace",
+    "target": "tai_bach",
+    "stars": [
+     "Phá Quân",
+     "Vũ Khúc"
+    ]
+   },
+   "sameDirectionTail": {
+    "op": "or",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "tai_bach",
+      "star": "Địa Không"
+     },
+     {
+      "op": "star_present",
+      "target": "tai_bach",
+      "star": "Địa Kiếp"
+     }
+    ]
+   },
+   "reciprocal": "L638 agrees (same phrase)",
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 16,
+    "negative": 1136,
+    "rawGainVsCurrent": 16,
+    "exclusionHits": 0,
+    "gainVsCurrent": 16,
+    "sameDirectionTailHits": 6
+   },
+   "line": 652,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P2-05",
+   "part": "P2_conditional",
+   "palace": "tai_bach",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 657,
+     "role": "primary",
+     "lfLineSha256": "54529a0fee175cc8b7ab4ad51b8fbe0ae8585336c14ad28e9cca3e5e71f552c6",
+     "lineChars": 33
+    }
+   ],
+   "summary": "Kình Dương in Tài Bạch at Thìn/Tuất/Sửu/Mùi: earns money amid bustle.",
+   "outcomeDomain": "finance",
+   "classification": "SAFE_TO_PREPARE",
+   "blockers": [
+    "standard claim gates",
+    "the following 陷地 clause names other branches only"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "branch"
+   ],
+   "conditionTree": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "tai_bach",
+      "star": "Kình Dương"
+     },
+     {
+      "op": "branch",
+      "target": "tai_bach",
+      "branches": [
+       "Thìn",
+       "Tuất",
+       "Sửu",
+       "Mùi"
+      ]
+     }
+    ]
+   },
+   "reciprocal": "none",
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 50,
+    "negative": 1102,
+    "rawGainVsCurrent": 20,
+    "exclusionHits": 0,
+    "gainVsCurrent": 20
+   },
+   "line": 657,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P2-06",
+   "part": "P2_conditional",
+   "palace": "dien_trach",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 768,
+     "role": "primary",
+     "lfLineSha256": "3c13ea1896d6b25ab880a771b3bde014c3fdf392d2ac6c04f2c1ab24b1addf65",
+     "lineChars": 55
+    },
+    {
+     "file": "J2",
+     "line": 776,
+     "role": "reciprocal",
+     "note": "Cự Môn entry: Thái Dương pair → nothing first, property later (partly different)",
+     "lfLineSha256": "832e2f565c9b868b7b1768e70b4954e1cb9b6b3b93e3dc8a82a2c440100ef52f",
+     "lineChars": 40
+    }
+   ],
+   "summary": "Thái Dương with Cự Môn in Điền Trạch at Dần: property flourishing.",
+   "outcomeDomain": "property",
+   "classification": "SAFE_TO_PREPARE",
+   "blockers": [
+    "standard claim gates",
+    "brightness-keyed end clause (陷地 + six adverse → none) prepared fail-closed as a six-adverse host exclusion",
+    "reciprocal Cự Môn entry gives a different verdict for the pair: a c10 conflict item, as for #10/#11",
+    "the entry opening is brightness-keyed; the co-host branch clause is separate (as for #4/#7)"
+   ],
+   "operatorsNeeded": [
+    "same_palace",
+    "branch",
+    "not(or(star_present ...))"
+   ],
+   "conditionTree": {
+    "op": "and",
+    "items": [
+     {
+      "op": "same_palace",
+      "target": "dien_trach",
+      "stars": [
+       "Thái Dương",
+       "Cự Môn"
+      ]
+     },
+     {
+      "op": "branch",
+      "target": "dien_trach",
+      "branches": [
+       "Dần"
+      ]
+     }
+    ]
+   },
+   "exclusionTree": {
+    "op": "or",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "dien_trach",
+      "star": "Kình Dương"
+     },
+     {
+      "op": "star_present",
+      "target": "dien_trach",
+      "star": "Đà La"
+     },
+     {
+      "op": "star_present",
+      "target": "dien_trach",
+      "star": "Hỏa Tinh"
+     },
+     {
+      "op": "star_present",
+      "target": "dien_trach",
+      "star": "Linh Tinh"
+     },
+     {
+      "op": "star_present",
+      "target": "dien_trach",
+      "star": "Địa Không"
+     },
+     {
+      "op": "star_present",
+      "target": "dien_trach",
+      "star": "Địa Kiếp"
+     }
+    ]
+   },
+   "reciprocal": "L776 partly conflicting",
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 12,
+    "negative": 1140,
+    "rawGainVsCurrent": 0,
+    "exclusionHits": 8,
+    "gainVsCurrent": 0
+   },
+   "line": 768,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P2-07",
+   "part": "P2_conditional",
+   "palace": "dien_trach",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 768,
+     "role": "primary",
+     "lfLineSha256": "3c13ea1896d6b25ab880a771b3bde014c3fdf392d2ac6c04f2c1ab24b1addf65",
+     "lineChars": 55
+    },
+    {
+     "file": "J2",
+     "line": 776,
+     "role": "reciprocal",
+     "lfLineSha256": "832e2f565c9b868b7b1768e70b4954e1cb9b6b3b93e3dc8a82a2c440100ef52f",
+     "lineChars": 40
+    }
+   ],
+   "summary": "Thái Dương with Cự Môn in Điền Trạch at Thân: leaves the ancestral estate, yet not without property.",
+   "outcomeDomain": "property",
+   "classification": "SAFE_TO_PREPARE",
+   "blockers": [
+    "standard claim gates",
+    "end clause is same-direction",
+    "reciprocal Cự Môn entry broadly agrees"
+   ],
+   "operatorsNeeded": [
+    "same_palace",
+    "branch"
+   ],
+   "conditionTree": {
+    "op": "and",
+    "items": [
+     {
+      "op": "same_palace",
+      "target": "dien_trach",
+      "stars": [
+       "Thái Dương",
+       "Cự Môn"
+      ]
+     },
+     {
+      "op": "branch",
+      "target": "dien_trach",
+      "branches": [
+       "Thân"
+      ]
+     }
+    ]
+   },
+   "reciprocal": "L776 broadly agrees",
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 6,
+    "negative": 1146,
+    "rawGainVsCurrent": 0,
+    "exclusionHits": 0,
+    "gainVsCurrent": 0
+   },
+   "line": 768,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P2-08",
+   "part": "P2_conditional",
+   "palace": "dien_trach",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 779,
+     "role": "primary",
+     "lfLineSha256": "3f231608aff6e02d38b33e0c6abce55ecd05a476d0c8f3af0a29735d1c1c20e7",
+     "lineChars": 51
+    }
+   ],
+   "summary": "Phá Quân in Điền Trạch at Tý/Ngọ: keeps the ancestral estate, prosperous, with ups and downs.",
+   "outcomeDomain": "property",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "the entry-end opposite clause (Hao/Kỵ → none) needs the Hóa Kỵ leaf, a tu_hoa operand that is blocked; without it no complete exclusion can be prepared",
+    "two opposite clauses prepared as a host exclusion: four sát (leaves the estate, few fields) and Hao/Kỵ at the entry end (none)",
+    "the Hóa Kỵ leaf depends on the blocked tu_hoa profile; fail-closed it would make the claim unknown, not eligible, when Kỵ data is needed"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "branch",
+    "not(or(star_present ...))",
+    "tu_hoa profile for the Hóa Kỵ leaf (blocked)"
+   ],
+   "conditionTree": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "dien_trach",
+      "star": "Phá Quân"
+     },
+     {
+      "op": "branch",
+      "target": "dien_trach",
+      "branches": [
+       "Tý",
+       "Ngọ"
+      ]
+     }
+    ]
+   },
+   "exclusionTree": {
+    "op": "or",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "dien_trach",
+      "star": "Kình Dương"
+     },
+     {
+      "op": "star_present",
+      "target": "dien_trach",
+      "star": "Đà La"
+     },
+     {
+      "op": "star_present",
+      "target": "dien_trach",
+      "star": "Hỏa Tinh"
+     },
+     {
+      "op": "star_present",
+      "target": "dien_trach",
+      "star": "Linh Tinh"
+     },
+     {
+      "op": "star_present",
+      "target": "dien_trach",
+      "star": "Đại Hao"
+     },
+     {
+      "op": "star_present",
+      "target": "dien_trach",
+      "star": "Tiểu Hao"
+     },
+     {
+      "op": "star_present",
+      "target": "dien_trach",
+      "star": "Hóa Kỵ"
+     }
+    ]
+   },
+   "reciprocal": "none: Phá Quân is solo at Tý/Ngọ",
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 18,
+    "negative": 1134,
+    "rawGainVsCurrent": 0,
+    "exclusionHits": 4,
+    "gainVsCurrent": 0
+   },
+   "line": 779,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P2-09",
+   "part": "P2_conditional",
+   "palace": "dien_trach",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 783,
+     "role": "primary",
+     "note": "Điền Trạch section opening for Lộc Tồn; its tail (four sát + Không/Kiếp → fewer fields) is opposite",
+     "lfLineSha256": "1b522a2642c4ffc30f955e4f737d4cc5ff539938ec9984529081cfb3a3fc14aa",
+     "lineChars": 29
+    },
+    {
+     "file": "J2",
+     "line": 436,
+     "role": "witness",
+     "note": "natal Lộc Tồn entry names Điền Trạch as a blessing",
+     "lfLineSha256": "ea1e60e0f3bb1b47acb9301d0acae363834403944d84d108f68f527f46a09106",
+     "lineChars": 132
+    },
+    {
+     "file": "J3",
+     "line": 563,
+     "role": "witness",
+     "lfLineSha256": "3389caceaaa6a2d3a4d395ef5960640f4a9e65b657640897d07259f5e223c7c8",
+     "lineChars": 10
+    },
+    {
+     "file": "W1H",
+     "line": 63,
+     "role": "witness",
+     "lfLineSha256": "1680f5cb7caa3515cd7892f4ab0f897380b24c3da09547c284eb25965bca7df4",
+     "lineChars": 12
+    },
+    {
+     "file": "W1E",
+     "line": 181,
+     "role": "witness",
+     "lfLineSha256": "abcfcd4977335a9e636b52fa2442142639d7efb268045c63d647662c9f02008d",
+     "lineChars": 26
+    },
+    {
+     "file": "W1G",
+     "line": 222,
+     "role": "witness",
+     "lfLineSha256": "6641c7afe3977b76fdc2b96b27dba64b19adff3d126dcc5d891a06a90e6fa91f",
+     "lineChars": 25
+    }
+   ],
+   "summary": "Lộc Tồn in Điền Trạch: fields plentiful and self-acquired (palace-section opening). The natal Lộc Tồn entry independently names this palace as a blessing.",
+   "outcomeDomain": "property",
+   "classification": "SAFE_TO_PREPARE",
+   "blockers": [
+    "standard claim gates",
+    "L783 tail prepared as a six-adverse host exclusion (Kình/Đà never share Lộc Tồn's palace, so in effect Hỏa/Linh/Không/Kiếp)",
+    "the natal entry also has a brightness-keyed reduction (陷地減福), unevaluated and same-direction-weaker"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "not(or(star_present ...))"
+   ],
+   "conditionTree": {
+    "op": "star_present",
+    "target": "dien_trach",
+    "star": "Lộc Tồn"
+   },
+   "exclusionTree": {
+    "op": "or",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "dien_trach",
+      "star": "Kình Dương"
+     },
+     {
+      "op": "star_present",
+      "target": "dien_trach",
+      "star": "Đà La"
+     },
+     {
+      "op": "star_present",
+      "target": "dien_trach",
+      "star": "Hỏa Tinh"
+     },
+     {
+      "op": "star_present",
+      "target": "dien_trach",
+      "star": "Linh Tinh"
+     },
+     {
+      "op": "star_present",
+      "target": "dien_trach",
+      "star": "Địa Không"
+     },
+     {
+      "op": "star_present",
+      "target": "dien_trach",
+      "star": "Địa Kiếp"
+     }
+    ]
+   },
+   "reciprocal": "L783 agrees",
+   "priorCoverage": "no earlier candidate; the Juan3/W1 lines are cross-edition corroboration only",
+   "reachability": {
+    "positive": 90,
+    "negative": 1062,
+    "rawGainVsCurrent": 54,
+    "exclusionHits": 35,
+    "gainVsCurrent": 37
+   },
+   "line": 783,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P2-10",
+   "part": "P2_conditional",
+   "palace": "quan_loc",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 436,
+     "role": "primary",
+     "lfLineSha256": "ea1e60e0f3bb1b47acb9301d0acae363834403944d84d108f68f527f46a09106",
+     "lineChars": 132
+    },
+    {
+     "file": "J2",
+     "line": 759,
+     "role": "governing",
+     "note": "Quan Lộc section: favourable outcome conditioned on meeting auspicious stars",
+     "lfLineSha256": "e13c80acf16c3b236814e65a7261f500399cefdd2ed8d5951d41a3390ac86bc1",
+     "lineChars": 24
+    }
+   ],
+   "summary": "Lộc Tồn in Quan Lộc: a blessing (natal entry); the palace section makes the favourable reading depend on auspicious stars.",
+   "outcomeDomain": "career",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "the palace-section entry conditions the outcome on 會吉 (auspicious set undefined)",
+    "precedence between the generic natal clause and the specific palace clause is a c6/c10 decision"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "undefined: 吉 set"
+   ],
+   "conditionTree": {
+    "op": "star_present",
+    "target": "quan_loc",
+    "star": "Lộc Tồn"
+   },
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 98,
+    "negative": 1054,
+    "rawGainVsCurrent": 40,
+    "exclusionHits": 0,
+    "gainVsCurrent": 40
+   },
+   "line": 436,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P2-11",
+   "part": "P2_conditional",
+   "palace": "quan_loc",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 752,
+     "role": "primary",
+     "lfLineSha256": "c3f9a2c4ac62535860117aa5df4c6c18d6418ec9439382cf26a5a2e1e8b702bf",
+     "lineChars": 39
+    }
+   ],
+   "summary": "Thiên Lương in Quan Lộc at Ngọ (the text's 廟 seat) meeting Tả/Hữu/Khôi/Việt: talent for civil and military office.",
+   "outcomeDomain": "career",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "會 membership (all four or any) and zone (host or tam phương) need a board reading, as decision 001 did for 空劫"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "branch",
+    "tam_phuong_tu_chinh"
+   ],
+   "conditionTree": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "quan_loc",
+      "star": "Thiên Lương"
+     },
+     {
+      "op": "branch",
+      "target": "quan_loc",
+      "branches": [
+       "Ngọ"
+      ]
+     },
+     {
+      "op": "or",
+      "items": [
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Tả Phù"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Hữu Bật"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Thiên Khôi"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Thiên Việt"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "variants": [
+    {
+     "id": "all_four",
+     "conditionTree": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "quan_loc",
+        "star": "Thiên Lương"
+       },
+       {
+        "op": "branch",
+        "target": "quan_loc",
+        "branches": [
+         "Ngọ"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Tả Phù",
+         "Hữu Bật",
+         "Thiên Khôi",
+         "Thiên Việt"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 10,
+    "negative": 1142,
+    "rawGainVsCurrent": 10,
+    "exclusionHits": 0,
+    "gainVsCurrent": 10,
+    "variants": {
+     "all_four": {
+      "positive": 0,
+      "gainVsCurrent": 0
+     }
+    }
+   },
+   "line": 752,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P2-12",
+   "part": "P2_conditional",
+   "palace": "quan_loc",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 762,
+     "role": "primary",
+     "lfLineSha256": "35df573d88b75187abcd2b6bbedabd5b5d97a9e69d9b00cd84c234c380c0f8fb",
+     "lineChars": 26
+    }
+   ],
+   "summary": "Hỏa Tinh in Quan Lộc meeting Tử Vi / Tham Lang: favourable career.",
+   "outcomeDomain": "career",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "會 membership and zone need a board reading",
+    "a brightness-keyed 陷地 clause follows"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "tam_phuong_tu_chinh"
+   ],
+   "conditionTree": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "quan_loc",
+      "star": "Hỏa Tinh"
+     },
+     {
+      "op": "or",
+      "items": [
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Tử Vi"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Tham Lang"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 37,
+    "negative": 1115,
+    "rawGainVsCurrent": 19,
+    "exclusionHits": 0,
+    "gainVsCurrent": 19
+   },
+   "line": 762,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P2-13",
+   "part": "P2_conditional",
+   "palace": "quan_loc",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 744,
+     "role": "primary",
+     "lfLineSha256": "aad1f209d96dbc65276a00fe34949d035cb899e726c12ca0318a8b82a97f91d6",
+     "lineChars": 47
+    }
+   ],
+   "summary": "Liêm Trinh in Quan Lộc with Tử Vi meeting from the tam phương: civil office.",
+   "outcomeDomain": "career",
+   "classification": "INSUFFICIENT",
+   "blockers": [
+    "attachment unresolved: the clause may continue the Tham Lang co-host clause before it",
+    "the final character of the clause looks corrupt in the transcription",
+    "entry opening is brightness-keyed"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "tam_phuong_tu_chinh"
+   ],
+   "conditionTree": {
+    "op": "star_present",
+    "target": "quan_loc",
+    "star": "Liêm Trinh"
+   },
+   "structuralCheck": {
+    "id": "tu_vi_always_meets_liem",
+    "conditionTree": {
+     "op": "tam_phuong_tu_chinh",
+     "target": "quan_loc",
+     "stars": [
+      "Tử Vi"
+     ]
+    },
+    "note": "Liêm Trinh always sits four branches from Tử Vi, so the meeting condition adds nothing"
+   },
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 90,
+    "negative": 1062,
+    "rawGainVsCurrent": 62,
+    "exclusionHits": 0,
+    "gainVsCurrent": 62,
+    "structuralCheck": {
+     "id": "tu_vi_always_meets_liem",
+     "positivesSatisfying": 90
+    }
+   },
+   "line": 744,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P2-14",
+   "part": "P2_conditional",
+   "palace": "quan_loc",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 746,
+     "role": "primary",
+     "lfLineSha256": "9a33673e8df4b10c80e5054f5fb73fd61615d2fe1fd4915d64d14e75b2b281c1",
+     "lineChars": 49
+    }
+   ],
+   "summary": "Thái Âm in Quan Lộc meeting Thái Dương, Xương, Khúc, Tả, Hữu: high rank.",
+   "outcomeDomain": "career_rank",
+   "classification": "INSUFFICIENT",
+   "blockers": [
+    "the clause follows a 陷地 clause; whether it qualifies the 入廟 opening or the 陷地 reading is unresolved",
+    "會 membership unresolved"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "tam_phuong_tu_chinh"
+   ],
+   "conditionTree": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "quan_loc",
+      "star": "Thái Âm"
+     },
+     {
+      "op": "or",
+      "items": [
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Thái Dương"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Văn Xương"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Văn Khúc"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Tả Phù"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Hữu Bật"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "variants": [
+    {
+     "id": "all_five",
+     "conditionTree": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "quan_loc",
+        "star": "Thái Âm"
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Thái Dương",
+         "Văn Xương",
+         "Văn Khúc",
+         "Tả Phù",
+         "Hữu Bật"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 82,
+    "negative": 1070,
+    "rawGainVsCurrent": 0,
+    "exclusionHits": 0,
+    "gainVsCurrent": 0,
+    "variants": {
+     "all_five": {
+      "positive": 0,
+      "gainVsCurrent": 0
+     }
+    }
+   },
+   "line": 746,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P2-15",
+   "part": "P2_conditional",
+   "palace": "quan_loc",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 739,
+     "role": "primary",
+     "lfLineSha256": "6e08904786d0129a9c700d20f3352f6386ca2cfb0773773db85ab698951cf55e",
+     "lineChars": 50
+    }
+   ],
+   "summary": "Thiên Cơ 入廟 in Quan Lộc meeting Văn Khúc: a good minister.",
+   "outcomeDomain": "career",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "source brightness operand (入廟) is blocked; board decision 018 C-STRICT requires the clause's own edition table, and decision 019 abstained on registering a profile"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "tam_phuong_tu_chinh",
+    "brightness (blocked)"
+   ],
+   "conditionTree": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "quan_loc",
+      "star": "Thiên Cơ"
+     },
+     {
+      "op": "tam_phuong_tu_chinh",
+      "target": "quan_loc",
+      "stars": [
+       "Văn Khúc"
+      ]
+     }
+    ]
+   },
+   "measureNote": "upper bound: brightness ignored",
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 28,
+    "negative": 1124,
+    "rawGainVsCurrent": 14,
+    "exclusionHits": 0,
+    "gainVsCurrent": 14
+   },
+   "line": 739,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P2-16",
+   "part": "P2_conditional",
+   "palace": "quan_loc",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 756,
+     "role": "primary",
+     "lfLineSha256": "2f65ec5cd7e5ef0e346784f7bfede5243ba0ef8b40670733756895f7079edfdc",
+     "lineChars": 46
+    }
+   ],
+   "summary": "Văn Khúc in Quan Lộc meeting Tử Vi, Thiên Phủ, Tả, Hữu: close to the ruler, holds government.",
+   "outcomeDomain": "career_rank",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "會 membership and zone need a board reading",
+    "historical-office wording"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "tam_phuong_tu_chinh"
+   ],
+   "conditionTree": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "quan_loc",
+      "star": "Văn Khúc"
+     },
+     {
+      "op": "or",
+      "items": [
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Tử Vi"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Thiên Phủ"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Tả Phù"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Hữu Bật"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 64,
+    "negative": 1088,
+    "rawGainVsCurrent": 36,
+    "exclusionHits": 0,
+    "gainVsCurrent": 36
+   },
+   "line": 756,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P2-17",
+   "part": "P2_conditional",
+   "palace": "phu_the",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 593,
+     "role": "primary",
+     "lfLineSha256": "dab43c45a1f5012ff49443b878d0c3e3de9bb1535a3f4ae79668f69b137f1b1b",
+     "lineChars": 32
+    }
+   ],
+   "summary": "Văn Khúc in Phu Thê, element-generating, meeting Thái Âm and auspicious stars: the couple grows old together.",
+   "outcomeDomain": "spouse_relationship",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "相生 (element relation) has no operand",
+    "auspicious set undefined",
+    "the same entry ends with a harm clause (克)"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "tam_phuong_tu_chinh",
+    "undefined: 相生, 吉星"
+   ],
+   "conditionTree": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "phu_the",
+      "star": "Văn Khúc"
+     },
+     {
+      "op": "tam_phuong_tu_chinh",
+      "target": "phu_the",
+      "stars": [
+       "Thái Âm"
+      ]
+     }
+    ]
+   },
+   "measureNote": "upper bound",
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 32,
+    "negative": 1120,
+    "rawGainVsCurrent": 6,
+    "exclusionHits": 0,
+    "gainVsCurrent": 6
+   },
+   "line": 593,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P2-18",
+   "part": "P2_conditional",
+   "palace": "huynh_de",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 566,
+     "role": "primary",
+     "lfLineSha256": "71a51d629f004eb99ce3d79a11546297d75d26e277d508e9839cc83209e5931a",
+     "lineChars": 32
+    }
+   ],
+   "summary": "Thất Sát in Huynh Đệ at Tý/Ngọ/Dần/Thân: three siblings, not harmonious.",
+   "outcomeDomain": "sibling_count_harm",
+   "classification": "HARM_BLOCKED",
+   "blockers": [
+    "the entry opens with solitude and harm (孤克); sibling count is relative-deterministic"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "branch"
+   ],
+   "conditionTree": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "huynh_de",
+      "star": "Thất Sát"
+     },
+     {
+      "op": "branch",
+      "target": "huynh_de",
+      "branches": [
+       "Tý",
+       "Ngọ",
+       "Dần",
+       "Thân"
+      ]
+     }
+    ]
+   },
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 34,
+    "negative": 1118,
+    "rawGainVsCurrent": 0,
+    "exclusionHits": 0,
+    "gainVsCurrent": 0
+   },
+   "line": 566,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P2-19",
+   "part": "P2_conditional",
+   "palace": "thien_di",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 693,
+     "role": "primary",
+     "lfLineSha256": "76249e1642cd534edb7c2f5249b435647550673195d09feccff77b87c30020d0",
+     "lineChars": 53
+    }
+   ],
+   "summary": "Liêm Trinh in Thiên Di with Kình/Đà and adverse stars in the tam phương: death away from home.",
+   "outcomeDomain": "death",
+   "classification": "HARM_BLOCKED",
+   "blockers": [
+    "death outcome"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "tam_phuong_tu_chinh"
+   ],
+   "conditionTree": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "thien_di",
+      "star": "Liêm Trinh"
+     },
+     {
+      "op": "or",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "thien_di",
+        "star": "Kình Dương"
+       },
+       {
+        "op": "star_present",
+        "target": "thien_di",
+        "star": "Đà La"
+       }
+      ]
+     }
+    ]
+   },
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 16,
+    "negative": 1136,
+    "rawGainVsCurrent": 10,
+    "exclusionHits": 0,
+    "gainVsCurrent": 10
+   },
+   "line": 693,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P2-20",
+   "part": "P2_conditional",
+   "palace": "phu_the",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 516,
+     "role": "primary",
+     "lfLineSha256": "706025cd00ba77c2039e5126e780402af8901beaaf156cd7f8d8895440c0d85d",
+     "lineChars": 67
+    },
+    {
+     "file": "WS2X",
+     "line": 13,
+     "role": "witness",
+     "note": "Qing WS2 rev 1963110 line 60",
+     "lfLineSha256": "0990876731f3207305579dac353f356f9c1a57afb25b7660d3f250ce1e8e0efa",
+     "lineChars": 50
+    },
+    {
+     "file": "J3",
+     "line": 518,
+     "role": "witness",
+     "lfLineSha256": "be1f4ede69c15b551222d1084aa809b20d57f6e37668969af634090114ced697",
+     "lineChars": 12
+    },
+    {
+     "file": "W1E",
+     "line": 192,
+     "role": "witness",
+     "lfLineSha256": "128c69cad4149d85ca8443a511a71a8bf5ee69e7b65f0c4ae7ce277bf1d2350a",
+     "lineChars": 14
+    },
+    {
+     "file": "W1H",
+     "line": 87,
+     "role": "witness",
+     "lfLineSha256": "363832e3ce600874b7aa3e80d46c86afe926c5a736c81592a523157bd1715a97",
+     "lineChars": 14
+    }
+   ],
+   "summary": "Multi-palace: Mệnh at a tomb branch and Thiên Mã in Phu Thê. With auspicious stars wealth and rank; with sát not good; with Quyền and Lộc illuminating, men gain office and women honours.",
+   "outcomeDomain": "status_via_spouse_sex_differentiated",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "sex-differentiated outcome: owner-reserved (board decision 013 category)",
+    "auspicious and sát sets undefined",
+    "Quyền/Lộc are tu_hoa operands (blocked)",
+    "照臨 zone unresolved",
+    "certainty marker (必主)"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "tam_phuong_tu_chinh",
+    "tu_hoa (blocked)",
+    "undefined: 吉/殺 sets",
+    "sex gate"
+   ],
+   "conditionTree": {
+    "op": "star_present",
+    "target": "phu_the",
+    "star": "Thiên Mã"
+   },
+   "variants": [
+    {
+     "id": "quyen_loc_illuminating",
+     "conditionTree": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "phu_the",
+        "star": "Thiên Mã"
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "phu_the",
+        "stars": [
+         "Hóa Quyền",
+         "Hóa Lộc"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "structuralCheck": {
+    "id": "menh_at_tomb_branch",
+    "conditionTree": {
+     "op": "branch",
+     "target": "menh",
+     "branches": [
+      "Thìn",
+      "Tuất",
+      "Sửu",
+      "Mùi"
+     ]
+    },
+    "note": "Thiên Mã only occupies Dần/Thân/Tỵ/Hợi, and Phu Thê sits two palaces from Mệnh, so the Mệnh condition is implied"
+   },
+   "overlapClaims": [
+    "interp-quanshu-phu-the-thien-luong-host",
+    "interp-quanshu-phu-the-thien-tuong-host"
+   ],
+   "priorCoverage": "SUPPORTING_STAR_SEMANTICS records the W1 line as an attested Thiên Mã rule; no claim candidate existed, and the registered Juan2 L516 witness was not cited",
+   "reachability": {
+    "positive": 100,
+    "negative": 1052,
+    "rawGainVsCurrent": 30,
+    "exclusionHits": 0,
+    "gainVsCurrent": 30,
+    "variants": {
+     "quyen_loc_illuminating": {
+      "positive": 16,
+      "gainVsCurrent": 8
+     }
+    },
+    "structuralCheck": {
+     "id": "menh_at_tomb_branch",
+     "positivesSatisfying": 100
+    },
+    "overlapClaims": {
+     "interp-quanshu-phu-the-thien-luong-host": 12,
+     "interp-quanshu-phu-the-thien-tuong-host": 14
+    }
+   },
+   "line": 516,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P2-21",
+   "part": "P2_conditional",
+   "palace": "quan_loc",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 521,
+     "role": "primary",
+     "lfLineSha256": "be777fb0a69ff83d5ae5fcb8af7636321dff8576dea8de535b9553cf58a5b01d",
+     "lineChars": 84
+    },
+    {
+     "file": "WS1X",
+     "line": 16,
+     "role": "witness",
+     "note": "Qing WS1 rev 7913704 line 423",
+     "lfLineSha256": "3add88d1df39ecad44b370f44ce84e0cfbabeb7f448a667db097801d6a7f2d4a",
+     "lineChars": 94
+    }
+   ],
+   "summary": "Hóa Lộc in Quan Lộc (or Mệnh/Thân) meeting Khoa and Quyền: high ministerial office.",
+   "outcomeDomain": "career_rank",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "tu_hoa operand blocked (stem-table school choice)",
+    "相遇 membership and zone unresolved",
+    "certainty marker and historical-office wording"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "tam_phuong_tu_chinh",
+    "tu_hoa (blocked)"
+   ],
+   "conditionTree": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "quan_loc",
+      "star": "Hóa Lộc"
+     },
+     {
+      "op": "tam_phuong_tu_chinh",
+      "target": "quan_loc",
+      "stars": [
+       "Hóa Khoa",
+       "Hóa Quyền"
+      ]
+     }
+    ]
+   },
+   "variants": [
+    {
+     "id": "same_palace_narrowest",
+     "conditionTree": {
+      "op": "same_palace",
+      "target": "quan_loc",
+      "stars": [
+       "Hóa Lộc",
+       "Hóa Khoa",
+       "Hóa Quyền"
+      ]
+     }
+    }
+   ],
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 16,
+    "negative": 1136,
+    "rawGainVsCurrent": 4,
+    "exclusionHits": 0,
+    "gainVsCurrent": 4,
+    "variants": {
+     "same_palace_narrowest": {
+      "positive": 0,
+      "gainVsCurrent": 0
+     }
+    }
+   },
+   "line": 521,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P2-22",
+   "part": "P2_conditional",
+   "palace": "multi",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 164,
+     "role": "primary",
+     "lfLineSha256": "7f3d57cd03792810313858fd0f8770cb872daa84b82dd08be6a071e40979cdde",
+     "lineChars": 271
+    }
+   ],
+   "summary": "Thái Dương in Mệnh with Tả/Hữu/Xương/Khúc/Khôi/Việt/Thái Âm/Lộc Tồn guarding or illuminating Quan Lộc: eminent wealth and office.",
+   "outcomeDomain": "career_rank",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "會 membership (eight stars) and 守照 zone unresolved",
+    "brightness context of the entry"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "tam_phuong_tu_chinh"
+   ],
+   "conditionTree": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "menh",
+      "star": "Thái Dương"
+     },
+     {
+      "op": "or",
+      "items": [
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Tả Phù"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Hữu Bật"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Văn Xương"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Văn Khúc"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Thiên Khôi"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Thiên Việt"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Thái Âm"
+        ]
+       },
+       {
+        "op": "tam_phuong_tu_chinh",
+        "target": "quan_loc",
+        "stars": [
+         "Lộc Tồn"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "measureNote": "upper bound (any one star)",
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 94,
+    "negative": 1058,
+    "rawGainVsCurrent": 34,
+    "exclusionHits": 0,
+    "gainVsCurrent": 34
+   },
+   "line": 164,
+   "primaryFile": "J2"
+  },
+  {
+   "candidateId": "DE-P2-23",
+   "part": "P2_conditional",
+   "palace": "tai_bach",
+   "locators": [
+    {
+     "file": "J3",
+     "line": 560,
+     "role": "primary",
+     "lfLineSha256": "337d299f2e8905a991cfc765b2eb6a454f976fc4ff5c6abc2501b58bfcb486cc",
+     "lineChars": 44
+    },
+    {
+     "file": "W1H",
+     "line": 59,
+     "role": "witness",
+     "lfLineSha256": "47d5f818d765af136898e644b1ddbce7c51f5815592b453cb321fe101b93760e",
+     "lineChars": 41
+    }
+   ],
+   "summary": "Vũ Khúc or Thái Âm in Tài Bạch: often holds a finance post.",
+   "outcomeDomain": "career_finance",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "Juan3 and W1 editions not registered in sources.json; sourcePalaceBinding pins only the Juan2 edition"
+   ],
+   "operatorsNeeded": [
+    "or(star_present ...)"
+   ],
+   "conditionTree": {
+    "op": "or",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "tai_bach",
+      "star": "Vũ Khúc"
+     },
+     {
+      "op": "star_present",
+      "target": "tai_bach",
+      "star": "Thái Âm"
+     }
+    ]
+   },
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 198,
+    "negative": 954,
+    "rawGainVsCurrent": 150,
+    "exclusionHits": 0,
+    "gainVsCurrent": 150
+   },
+   "line": 560,
+   "primaryFile": "J3"
+  },
+  {
+   "candidateId": "DE-P2-24",
+   "part": "P2_conditional",
+   "palace": "multi",
+   "locators": [
+    {
+     "file": "J3",
+     "line": 563,
+     "role": "primary",
+     "lfLineSha256": "3389caceaaa6a2d3a4d395ef5960640f4a9e65b657640897d07259f5e223c7c8",
+     "lineChars": 10
+    },
+    {
+     "file": "W1H",
+     "line": 63,
+     "role": "witness",
+     "lfLineSha256": "1680f5cb7caa3515cd7892f4ab0f897380b24c3da09547c284eb25965bca7df4",
+     "lineChars": 12
+    },
+    {
+     "file": "W1E",
+     "line": 181,
+     "role": "witness",
+     "lfLineSha256": "abcfcd4977335a9e636b52fa2442142639d7efb268045c63d647662c9f02008d",
+     "lineChars": 26
+    },
+    {
+     "file": "W1G",
+     "line": 222,
+     "role": "witness",
+     "lfLineSha256": "6641c7afe3977b76fdc2b96b27dba64b19adff3d126dcc5d891a06a90e6fa91f",
+     "lineChars": 25
+    }
+   ],
+   "summary": "Lộc Tồn in Tài Bạch or Điền Trạch: heaps of gold and jade.",
+   "outcomeDomain": "finance_property",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "editions not registered (the Điền Trạch half is covered by the registered DE-P2-09)"
+   ],
+   "operatorsNeeded": [
+    "or(star_present ...)"
+   ],
+   "conditionTree": {
+    "op": "or",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "tai_bach",
+      "star": "Lộc Tồn"
+     },
+     {
+      "op": "star_present",
+      "target": "dien_trach",
+      "star": "Lộc Tồn"
+     }
+    ]
+   },
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 190,
+    "negative": 962,
+    "rawGainVsCurrent": 104,
+    "exclusionHits": 0,
+    "gainVsCurrent": 104
+   },
+   "line": 563,
+   "primaryFile": "J3"
+  },
+  {
+   "candidateId": "DE-P2-25",
+   "part": "P2_conditional",
+   "palace": "multi",
+   "locators": [
+    {
+     "file": "J3",
+     "line": 562,
+     "role": "primary",
+     "lfLineSha256": "31424b9edd4a7362bac672136a42d6416f47e31ca49b16cb225e4e731e3ed06f",
+     "lineChars": 15
+    },
+    {
+     "file": "W1H",
+     "line": 62,
+     "role": "witness",
+     "lfLineSha256": "da3aabe1254fb099afa10d60641a854dfde5ee3cbbe280ce04f78da89c376b6e",
+     "lineChars": 17
+    },
+    {
+     "file": "W1E",
+     "line": 17,
+     "role": "witness",
+     "lfLineSha256": "4d930dc7de6d9e297a4e0036da59d8ba4b29d4d2e0d518c8539002ecb3c58dbe",
+     "lineChars": 19
+    }
+   ],
+   "summary": "Vũ Khúc with Tham Lang in Tài Bạch or Điền Trạch: sudden wealth; emptiness must be avoided.",
+   "outcomeDomain": "finance_property",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "editions not registered",
+    "空亡 exclusion: Tuần/Triệt marker operand blocked, or Không stars; reading unresolved"
+   ],
+   "operatorsNeeded": [
+    "same_palace",
+    "marker (blocked)"
+   ],
+   "conditionTree": {
+    "op": "or",
+    "items": [
+     {
+      "op": "same_palace",
+      "target": "tai_bach",
+      "stars": [
+       "Vũ Khúc",
+       "Tham Lang"
+      ]
+     },
+     {
+      "op": "same_palace",
+      "target": "dien_trach",
+      "stars": [
+       "Vũ Khúc",
+       "Tham Lang"
+      ]
+     }
+    ]
+   },
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 30,
+    "negative": 1122,
+    "rawGainVsCurrent": 0,
+    "exclusionHits": 0,
+    "gainVsCurrent": 0
+   },
+   "line": 562,
+   "primaryFile": "J3"
+  },
+  {
+   "candidateId": "DE-P2-26",
+   "part": "P2_conditional",
+   "palace": "multi",
+   "locators": [
+    {
+     "file": "J3",
+     "line": 566,
+     "role": "primary",
+     "lfLineSha256": "7195a68c17602c3dac67ce43220a7d8ad38bfb00004149e5018d8667245fa33f",
+     "lineChars": 11
+    },
+    {
+     "file": "W1H",
+     "line": 66,
+     "role": "witness",
+     "lfLineSha256": "8c19acf3ad10a888ca06d2dc14d7620c3241aa4d6b7d238a72b17b2e74565fd2",
+     "lineChars": 13
+    },
+    {
+     "file": "W1H",
+     "line": 23,
+     "role": "witness",
+     "lfLineSha256": "1a53948c1b1067c5e8bf16ea2f68664b76b59996c5d2f8d4a483264dd75ef4ab",
+     "lineChars": 13
+    },
+    {
+     "file": "W1F",
+     "line": 58,
+     "role": "witness",
+     "lfLineSha256": "375139e49ca054ee7a6079b32dbe50b1c2a5a83182847e9cab596a35137784c4",
+     "lineChars": 14
+    }
+   ],
+   "summary": "Địa Kiếp / Địa Không in Tài Bạch or Phúc Đức: born poor and lowly.",
+   "outcomeDomain": "finance_status_adverse",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "editions not registered",
+    "severe adverse deterministic status: wording policy",
+    "劫空 membership (both or either)"
+   ],
+   "operatorsNeeded": [
+    "or(star_present ...)"
+   ],
+   "conditionTree": {
+    "op": "or",
+    "items": [
+     {
+      "op": "or",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "tai_bach",
+        "star": "Địa Kiếp"
+       },
+       {
+        "op": "star_present",
+        "target": "tai_bach",
+        "star": "Địa Không"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "phuc_duc",
+        "star": "Địa Kiếp"
+       },
+       {
+        "op": "star_present",
+        "target": "phuc_duc",
+        "star": "Địa Không"
+       }
+      ]
+     }
+    ]
+   },
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 184,
+    "negative": 968,
+    "rawGainVsCurrent": 96,
+    "exclusionHits": 0,
+    "gainVsCurrent": 96
+   },
+   "line": 566,
+   "primaryFile": "J3"
+  },
+  {
+   "candidateId": "DE-P2-27",
+   "part": "P2_conditional",
+   "palace": "multi",
+   "locators": [
+    {
+     "file": "J3",
+     "line": 565,
+     "role": "primary",
+     "lfLineSha256": "5acca56934a6955e8a1a2d922932b287e29f19af2516f00e6199ca41d5e0e8c4",
+     "lineChars": 11
+    },
+    {
+     "file": "W1H",
+     "line": 65,
+     "role": "witness",
+     "lfLineSha256": "50b1a0e01075e9e28e2875cb9d5928c4b3ff2f239fd4c0087ea3fa722b0280d5",
+     "lineChars": 13
+    },
+    {
+     "file": "W1H",
+     "line": 15,
+     "role": "witness",
+     "lfLineSha256": "394b583bd2c84eca2142ce968a98a3d76d9f5a00f7fac6094b601946beb86b3e",
+     "lineChars": 13
+    },
+    {
+     "file": "W1F",
+     "line": 56,
+     "role": "witness",
+     "lfLineSha256": "19045c4a3134958d0767b9724280807b3d280c290e8040cb5e46f8f292cb21fe",
+     "lineChars": 13
+    }
+   ],
+   "summary": "Hóa Quyền / Hóa Lộc in Tài Bạch or Phúc Đức: honour and glory.",
+   "outcomeDomain": "status_positive",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "editions not registered",
+    "tu_hoa operand blocked"
+   ],
+   "operatorsNeeded": [
+    "or(star_present ...)",
+    "tu_hoa (blocked)"
+   ],
+   "conditionTree": {
+    "op": "or",
+    "items": [
+     {
+      "op": "or",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "tai_bach",
+        "star": "Hóa Quyền"
+       },
+       {
+        "op": "star_present",
+        "target": "tai_bach",
+        "star": "Hóa Lộc"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "phuc_duc",
+        "star": "Hóa Quyền"
+       },
+       {
+        "op": "star_present",
+        "target": "phuc_duc",
+        "star": "Hóa Lộc"
+       }
+      ]
+     }
+    ]
+   },
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 346,
+    "negative": 806,
+    "rawGainVsCurrent": 170,
+    "exclusionHits": 0,
+    "gainVsCurrent": 170
+   },
+   "line": 565,
+   "primaryFile": "J3"
+  },
+  {
+   "candidateId": "DE-P2-28",
+   "part": "P2_conditional",
+   "palace": "tai_bach",
+   "locators": [
+    {
+     "file": "J3",
+     "line": 556,
+     "role": "primary",
+     "lfLineSha256": "3a631ad62637fd0d6a8bebeb8065aacdf656dc8e3e47fa66961c11d9c9fca0f5",
+     "lineChars": 38
+    },
+    {
+     "file": "W1H",
+     "line": 53,
+     "role": "witness",
+     "lfLineSha256": "6494928741cd6539ed84b2e55375e1706fdcb0bddcbb0e00961219b21a118c6a",
+     "lineChars": 38
+    },
+    {
+     "file": "W1G",
+     "line": 210,
+     "role": "witness",
+     "lfLineSha256": "585296d249f0ef93269c56f077eaff4bb29dcaa76b883e75c0bcb5bdecd96333",
+     "lineChars": 25
+    }
+   ],
+   "summary": "Thái Dương and Thái Âm flanking Tài Bạch, with auspicious stars: rich or noble.",
+   "outcomeDomain": "finance_status",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "editions not registered",
+    "auspicious set undefined",
+    "witness variant in the outcome (noble vs power)"
+   ],
+   "operatorsNeeded": [
+    "flank_split",
+    "undefined: 吉曜"
+   ],
+   "conditionTree": {
+    "op": "flank_split",
+    "target": "tai_bach",
+    "stars": [
+     "Thái Dương",
+     "Thái Âm"
+    ]
+   },
+   "measureNote": "upper bound",
+   "priorCoverage": "formation-level only in earlier waves",
+   "reachability": {
+    "positive": 26,
+    "negative": 1126,
+    "rawGainVsCurrent": 12,
+    "exclusionHits": 0,
+    "gainVsCurrent": 12
+   },
+   "line": 556,
+   "primaryFile": "J3"
+  },
+  {
+   "candidateId": "DE-P2-29",
+   "part": "P2_conditional",
+   "palace": "phu_the",
+   "locators": [
+    {
+     "file": "J3",
+     "line": 330,
+     "role": "primary",
+     "lfLineSha256": "19b236ccf5cc5b2cef4155eb35f9d65f02af6409aaea2bea3d3c86a0424180e3",
+     "lineChars": 27
+    },
+    {
+     "file": "W1H",
+     "line": 86,
+     "role": "witness",
+     "lfLineSha256": "9b30a6ee55491c9451f0f12f0552916bc45f37265e68537fcd19dbe6e5be3cd0",
+     "lineChars": 13
+    },
+    {
+     "file": "W1D",
+     "line": 122,
+     "role": "witness",
+     "lfLineSha256": "e5b48546a5d962930ac4acee5f5a11a0d25b7eb5bb066595d5e6715036e13ade",
+     "lineChars": 28
+    },
+    {
+     "file": "W1G",
+     "line": 222,
+     "role": "witness",
+     "lfLineSha256": "6641c7afe3977b76fdc2b96b27dba64b19adff3d126dcc5d891a06a90e6fa91f",
+     "lineChars": 25
+    }
+   ],
+   "summary": "Thái Âm with Văn Khúc (or Văn Xương) in Phu Thê: examination success.",
+   "outcomeDomain": "career_exam",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "editions not registered"
+   ],
+   "operatorsNeeded": [
+    "same_palace"
+   ],
+   "conditionTree": {
+    "op": "or",
+    "items": [
+     {
+      "op": "same_palace",
+      "target": "phu_the",
+      "stars": [
+       "Thái Âm",
+       "Văn Khúc"
+      ]
+     },
+     {
+      "op": "same_palace",
+      "target": "phu_the",
+      "stars": [
+       "Thái Âm",
+       "Văn Xương"
+      ]
+     }
+    ]
+   },
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 18,
+    "negative": 1134,
+    "rawGainVsCurrent": 6,
+    "exclusionHits": 0,
+    "gainVsCurrent": 6
+   },
+   "line": 330,
+   "primaryFile": "J3"
+  },
+  {
+   "candidateId": "DE-P2-30",
+   "part": "P2_conditional",
+   "palace": "phuc_duc",
+   "locators": [
+    {
+     "file": "J3",
+     "line": 363,
+     "role": "primary",
+     "lfLineSha256": "2b9c9da189b90d6e4931e7b87bb12dec3f931a820608e8728e7cc9445faf023e",
+     "lineChars": 24
+    },
+    {
+     "file": "W1D",
+     "line": 169,
+     "role": "witness",
+     "lfLineSha256": "bcad1bc2d4beb0f41524d7f3f605f9993b092ab4a11644c9b36421da9f7e3015",
+     "lineChars": 24
+    }
+   ],
+   "summary": "Văn Xương / Văn Khúc with auspicious stars in Phúc Đức: refinement; better with Tử Vi at Ngọ.",
+   "outcomeDomain": "character_refinement",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "editions not registered",
+    "auspicious set undefined"
+   ],
+   "operatorsNeeded": [
+    "or(star_present ...)",
+    "undefined: 吉星"
+   ],
+   "conditionTree": {
+    "op": "or",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "phuc_duc",
+      "star": "Văn Xương"
+     },
+     {
+      "op": "star_present",
+      "target": "phuc_duc",
+      "star": "Văn Khúc"
+     }
+    ]
+   },
+   "measureNote": "upper bound",
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 140,
+    "negative": 1012,
+    "rawGainVsCurrent": 64,
+    "exclusionHits": 0,
+    "gainVsCurrent": 64
+   },
+   "line": 363,
+   "primaryFile": "J3"
+  },
+  {
+   "candidateId": "DE-P2-31",
+   "part": "P2_conditional",
+   "palace": "thien_di",
+   "locators": [
+    {
+     "file": "J3",
+     "line": 377,
+     "role": "primary",
+     "lfLineSha256": "82b5c84abbf4aaa7a09cac2ce2ac12c603597161531ffdf42c7eb9f12ce26e69",
+     "lineChars": 14
+    },
+    {
+     "file": "W1E",
+     "line": 16,
+     "role": "witness",
+     "lfLineSha256": "b848f5b64e97bdf974646d0c213d78054fc1324d8c57f0d324e7458d379c2f6d",
+     "lineChars": 16
+    }
+   ],
+   "summary": "Vũ Khúc in Thiên Di: a great merchant, judged only when auspicious stars are many.",
+   "outcomeDomain": "career_commerce",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "editions not registered",
+    "the commentary restricts the reading to many auspicious stars (undefined)"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "undefined: 吉 count"
+   ],
+   "conditionTree": {
+    "op": "star_present",
+    "target": "thien_di",
+    "star": "Vũ Khúc"
+   },
+   "measureNote": "upper bound",
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 68,
+    "negative": 1084,
+    "rawGainVsCurrent": 50,
+    "exclusionHits": 0,
+    "gainVsCurrent": 50
+   },
+   "line": 377,
+   "primaryFile": "J3"
+  },
+  {
+   "candidateId": "DE-P2-32",
+   "part": "P2_conditional",
+   "palace": "thien_di",
+   "locators": [
+    {
+     "file": "J3",
+     "line": 510,
+     "role": "primary",
+     "lfLineSha256": "49c83bad20baa1c104bd05aa7c0ce9e19a823e703790bf6cae0dc1ad5409cfb8",
+     "lineChars": 14
+    },
+    {
+     "file": "W1H",
+     "line": 74,
+     "role": "witness",
+     "lfLineSha256": "43619a10456d88a5420a37acce874b3b99b052d790878f6fdb1763e76e799f24",
+     "lineChars": 16
+    },
+    {
+     "file": "W1E",
+     "line": 182,
+     "role": "witness",
+     "lfLineSha256": "43619a10456d88a5420a37acce874b3b99b052d790878f6fdb1763e76e799f24",
+     "lineChars": 16
+    }
+   ],
+   "summary": "Lộc Tồn in Thiên Di at Tý/Ngọ: profit and income favoured.",
+   "outcomeDomain": "finance",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "editions not registered"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "branch"
+   ],
+   "conditionTree": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "thien_di",
+      "star": "Lộc Tồn"
+     },
+     {
+      "op": "branch",
+      "target": "thien_di",
+      "branches": [
+       "Tý",
+       "Ngọ"
+      ]
+     }
+    ]
+   },
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 24,
+    "negative": 1128,
+    "rawGainVsCurrent": 14,
+    "exclusionHits": 0,
+    "gainVsCurrent": 14
+   },
+   "line": 510,
+   "primaryFile": "J3"
+  },
+  {
+   "candidateId": "DE-P2-33",
+   "part": "P2_conditional",
+   "palace": "thien_di",
+   "locators": [
+    {
+     "file": "J3",
+     "line": 525,
+     "role": "primary",
+     "lfLineSha256": "3d41af2f8f85e1c554d6c38cea20b17d65f9aafc1aed20dfee9479211f2b73e0",
+     "lineChars": 82
+    },
+    {
+     "file": "W1H",
+     "line": 73,
+     "role": "witness",
+     "lfLineSha256": "aca3b2f2812d34986df6ebfbed0b2789adc156406e6b4218f36b3bfb8efc5d90",
+     "lineChars": 13
+    },
+    {
+     "file": "W1E",
+     "line": 200,
+     "role": "witness",
+     "lfLineSha256": "307161f6c3e5ab418c6e6490f5b93e8537e3b4cd5749c87e77997b70427e4b67",
+     "lineChars": 90
+    }
+   ],
+   "summary": "Hóa Lộc in Thiên Di at Tý/Ngọ: literary fame.",
+   "outcomeDomain": "status_positive",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "editions not registered",
+    "tu_hoa operand blocked",
+    "W1 reads a different first character (活祿)"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "branch",
+    "tu_hoa (blocked)"
+   ],
+   "conditionTree": {
+    "op": "and",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "thien_di",
+      "star": "Hóa Lộc"
+     },
+     {
+      "op": "branch",
+      "target": "thien_di",
+      "branches": [
+       "Tý",
+       "Ngọ"
+      ]
+     }
+    ]
+   },
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 14,
+    "negative": 1138,
+    "rawGainVsCurrent": 6,
+    "exclusionHits": 0,
+    "gainVsCurrent": 6
+   },
+   "line": 525,
+   "primaryFile": "J3"
+  },
+  {
+   "candidateId": "DE-P2-34",
+   "part": "P2_conditional",
+   "palace": "quan_loc",
+   "locators": [
+    {
+     "file": "J3",
+     "line": 321,
+     "role": "primary",
+     "lfLineSha256": "1d8284b027a3df6d661f8120e5709433815d6944a1238ac0d81791b2e864ee95",
+     "lineChars": 18
+    },
+    {
+     "file": "W1H",
+     "line": 80,
+     "role": "witness",
+     "lfLineSha256": "472c04e6da87e5e56505f3303af7b5a47bce0c8f3197828ade14ba874a358295",
+     "lineChars": 15
+    }
+   ],
+   "summary": "Thái Dương with Văn Xương (or Văn Khúc) in Quan Lộc: court office.",
+   "outcomeDomain": "career_rank",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "editions not registered",
+    "witness variant names both Xương and Khúc"
+   ],
+   "operatorsNeeded": [
+    "same_palace"
+   ],
+   "conditionTree": {
+    "op": "or",
+    "items": [
+     {
+      "op": "same_palace",
+      "target": "quan_loc",
+      "stars": [
+       "Thái Dương",
+       "Văn Xương"
+      ]
+     },
+     {
+      "op": "same_palace",
+      "target": "quan_loc",
+      "stars": [
+       "Thái Dương",
+       "Văn Khúc"
+      ]
+     }
+    ]
+   },
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 20,
+    "negative": 1132,
+    "rawGainVsCurrent": 0,
+    "exclusionHits": 0,
+    "gainVsCurrent": 0
+   },
+   "line": 321,
+   "primaryFile": "J3"
+  },
+  {
+   "candidateId": "DE-P2-35",
+   "part": "P2_conditional",
+   "palace": "quan_loc",
+   "locators": [
+    {
+     "file": "J3",
+     "line": 465,
+     "role": "primary",
+     "lfLineSha256": "919ee8bce9818a198e964309056f44895e1d57c4569884a63e2da6b660e4a932",
+     "lineChars": 28
+    },
+    {
+     "file": "W1H",
+     "line": 84,
+     "role": "witness",
+     "note": "reads Đà where Juan3 reads Linh",
+     "lfLineSha256": "80b5e646b9b1d0fdbdad2cbd1a10364c50661539f5622788ddb20e93c453e4ea",
+     "lineChars": 13
+    },
+    {
+     "file": "W1E",
+     "line": 124,
+     "role": "witness",
+     "lfLineSha256": "c07d2679c3c0c049fb020bc13b873bb563f04aa0849d3adb6d1b9c9f5df274b3",
+     "lineChars": 29
+    }
+   ],
+   "summary": "Phá Quân/Hao with Kình and Linh (or Đà) in Quan Lộc: begging everywhere.",
+   "outcomeDomain": "status_adverse",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "editions not registered",
+    "witnesses disagree on the third star",
+    "severe adverse deterministic status: wording policy"
+   ],
+   "operatorsNeeded": [
+    "or(star_present ...)"
+   ],
+   "conditionTree": {
+    "op": "and",
+    "items": [
+     {
+      "op": "or",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "quan_loc",
+        "star": "Phá Quân"
+       },
+       {
+        "op": "star_present",
+        "target": "quan_loc",
+        "star": "Đại Hao"
+       },
+       {
+        "op": "star_present",
+        "target": "quan_loc",
+        "star": "Tiểu Hao"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "quan_loc",
+        "star": "Kình Dương"
+       },
+       {
+        "op": "star_present",
+        "target": "quan_loc",
+        "star": "Linh Tinh"
+       },
+       {
+        "op": "star_present",
+        "target": "quan_loc",
+        "star": "Đà La"
+       }
+      ]
+     }
+    ]
+   },
+   "measureNote": "upper bound (any one of each group)",
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 20,
+    "negative": 1132,
+    "rawGainVsCurrent": 0,
+    "exclusionHits": 0,
+    "gainVsCurrent": 0
+   },
+   "line": 465,
+   "primaryFile": "J3"
+  },
+  {
+   "candidateId": "DE-P2-36",
+   "part": "P2_conditional",
+   "palace": "multi",
+   "locators": [
+    {
+     "file": "J3",
+     "line": 500,
+     "role": "primary",
+     "lfLineSha256": "36478216c583ef531f203c2b6ef53a96da906079bfce79830c20c81cd5480184",
+     "lineChars": 22
+    },
+    {
+     "file": "W1E",
+     "line": 169,
+     "role": "witness",
+     "lfLineSha256": "cfedff90b4e0b180a279c2c2b28cfcc09215aabe53a6dba5f8d6d2e91e052c00",
+     "lineChars": 23
+    }
+   ],
+   "summary": "Tả Phù with Hữu Bật in Mệnh or Thiên Di: lifelong blessing; tam phương weaker.",
+   "outcomeDomain": "fortune_positive",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "editions not registered"
+   ],
+   "operatorsNeeded": [
+    "same_palace"
+   ],
+   "conditionTree": {
+    "op": "or",
+    "items": [
+     {
+      "op": "same_palace",
+      "target": "menh",
+      "stars": [
+       "Tả Phù",
+       "Hữu Bật"
+      ]
+     },
+     {
+      "op": "same_palace",
+      "target": "thien_di",
+      "stars": [
+       "Tả Phù",
+       "Hữu Bật"
+      ]
+     }
+    ]
+   },
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 0,
+    "negative": 1152,
+    "rawGainVsCurrent": 0,
+    "exclusionHits": 0,
+    "gainVsCurrent": 0
+   },
+   "line": 500,
+   "primaryFile": "J3"
+  },
+  {
+   "candidateId": "DE-P2-37",
+   "part": "P2_conditional",
+   "palace": "no_boc",
+   "locators": [
+    {
+     "file": "J3",
+     "line": 530,
+     "role": "primary",
+     "lfLineSha256": "3cc07230e8f7dfd0ab767b3336f169e81a072aa6964a868d2166bafd438e2fb5",
+     "lineChars": 14
+    },
+    {
+     "file": "W1H",
+     "line": 16,
+     "role": "witness",
+     "lfLineSha256": "d89a141d7fee073576890a94818fe964eb5b15eeeaa694d39722c212496279b0",
+     "lineChars": 16
+    },
+    {
+     "file": "W1H",
+     "line": 89,
+     "role": "witness",
+     "note": "second occurrence in the same print; one character differs",
+     "lfLineSha256": "164ddff89807030a43d8572d883823303a84a65df4c0a0c3d349532752422a0a",
+     "lineChars": 16
+    }
+   ],
+   "summary": "Hóa Quyền / Hóa Lộc / auspicious stars in Nô Bộc: toil even when noble.",
+   "outcomeDomain": "career_toil",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "editions not registered",
+    "tu_hoa operand blocked",
+    "auspicious set undefined",
+    "internal W1 variant"
+   ],
+   "operatorsNeeded": [
+    "or(star_present ...)",
+    "tu_hoa (blocked)"
+   ],
+   "conditionTree": {
+    "op": "or",
+    "items": [
+     {
+      "op": "star_present",
+      "target": "no_boc",
+      "star": "Hóa Quyền"
+     },
+     {
+      "op": "star_present",
+      "target": "no_boc",
+      "star": "Hóa Lộc"
+     }
+    ]
+   },
+   "overlapClaims": [
+    "interp-quanshu-no-boc-thien-luong-host"
+   ],
+   "measureNote": "upper bound",
+   "priorCoverage": "no earlier candidate",
+   "reachability": {
+    "positive": 184,
+    "negative": 968,
+    "rawGainVsCurrent": 79,
+    "exclusionHits": 0,
+    "gainVsCurrent": 79,
+    "overlapClaims": {
+     "interp-quanshu-no-boc-thien-luong-host": 36
+    }
+   },
+   "line": 530,
+   "primaryFile": "J3"
+  },
+  {
+   "candidateId": "DE-P3-01",
+   "part": "P3_modifier",
+   "palace": "thien_di",
+   "locators": [
+    {
+     "file": "J3",
+     "line": 299,
+     "role": "primary",
+     "lfLineSha256": "db38e6dc10516c867aff18a10725dab7d21b13fed4ceeb745242c66698496d4c",
+     "lineChars": 18
+    },
+    {
+     "file": "W1D",
+     "line": 84,
+     "role": "witness",
+     "note": "Thiên Lương heading, same wording",
+     "lfLineSha256": "53754b3ac41fa7b0073faedee21ec2750550f69e64a0dd907028ddfb35dbb031",
+     "lineChars": 20
+    },
+    {
+     "file": "W1H",
+     "line": 75,
+     "role": "witness",
+     "note": "Thiên Di heading variant: Lương and Vũ meeting auspicious",
+     "lfLineSha256": "4fd704f03f2c3e05a0d9380313569f718f52ee1d6e3a48e3640de9f05229d9dd",
+     "lineChars": 20
+    },
+    {
+     "file": "J2",
+     "line": 88,
+     "role": "gloss",
+     "note": "Kình 化氣 = 刑",
+     "lfLineSha256": "345816fd3447ab5db4697e8a7ea54042d4ffe5761af2837783c2f9470a71dd22",
+     "lineChars": 10
+    },
+    {
+     "file": "J2",
+     "line": 89,
+     "role": "gloss",
+     "note": "Đà 化氣 = 忌",
+     "lfLineSha256": "9b6cf88d395c827324fc21d99f2732cfec5fa51927b5124f2b1831649aeb4005",
+     "lineChars": 10
+    },
+    {
+     "file": "WS1X",
+     "line": 36,
+     "role": "gloss",
+     "note": "Qing WS1 line 448, same gloss",
+     "lfLineSha256": "6a077d01df1dbe44e2c1c7d5ce325c0b48ce438b0e230e6259df50fd92560bda",
+     "lineChars": 198
+    }
+   ],
+   "summary": "Claim #8 (Thiên Lương in Thiên Di): with auspicious stars a great merchant; with 刑忌 only ordinary. New opposite-direction exclusion from another edition.",
+   "outcomeDomain": "modifier_exclusion",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "cross-edition modifier: the claim binds Juan2, the clause is in the unregistered Juan3 and the W1 transcription; board decision 018 (C-STRICT, each clause reads its own edition) would have to be extended to modifiers by owner/board decision",
+    "刑忌 operand: Kình + Hóa Kỵ, or Kình + Đà under the 化氣 gloss",
+    "the W1 Thiên Di-heading variant needs Vũ Khúc meeting as well"
+   ],
+   "operatorsNeeded": [
+    "not(or(star_present ...))",
+    "tu_hoa (blocked) under reading a"
+   ],
+   "withinClaim": "interp-quanshu-thien-di-thien-luong-host",
+   "modifiers": [
+    {
+     "id": "xing_ji_kinh_hoa_ky",
+     "conditionTree": {
+      "op": "or",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "thien_di",
+        "star": "Kình Dương"
+       },
+       {
+        "op": "star_present",
+        "target": "thien_di",
+        "star": "Hóa Kỵ"
+       }
+      ]
+     }
+    },
+    {
+     "id": "xing_ji_kinh_da",
+     "conditionTree": {
+      "op": "or",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "thien_di",
+        "star": "Kình Dương"
+       },
+       {
+        "op": "star_present",
+        "target": "thien_di",
+        "star": "Đà La"
+       }
+      ]
+     }
+    },
+    {
+     "id": "w1h_variant_vu_khuc_absent",
+     "conditionTree": {
+      "op": "not",
+      "item": {
+       "op": "tam_phuong_tu_chinh",
+       "target": "thien_di",
+       "stars": [
+        "Vũ Khúc"
+       ]
+      }
+     }
+    }
+   ],
+   "priorCoverage": "CLAIMS_08_14 lists no exclusion for #8 (Juan2 only)",
+   "reachability": {
+    "withinClaim": {
+     "claimId": "interp-quanshu-thien-di-thien-luong-host",
+     "claimHits": 96,
+     "modifierHitsWithinClaim": {
+      "xing_ji_kinh_hoa_ky": 12,
+      "xing_ji_kinh_da": 22,
+      "w1h_variant_vu_khuc_absent": 96
+     }
+    },
+    "gainVsCurrent": 0
+   },
+   "line": 299,
+   "primaryFile": "J3"
+  },
+  {
+   "candidateId": "DE-P3-02",
+   "part": "P3_modifier",
+   "palace": "thien_di",
+   "locators": [
+    {
+     "file": "J3",
+     "line": 309,
+     "role": "primary",
+     "lfLineSha256": "00b11e62ab53f339166f965fdb50604e2130db95de4992431affa42c37e2dcab",
+     "lineChars": 26
+    },
+    {
+     "file": "W1D",
+     "line": 97,
+     "role": "witness",
+     "lfLineSha256": "ffec8e1e47ca4c0ca213cde6f47a96ecfb4df39343abd39ef2a5f7a12bfadf90",
+     "lineChars": 26
+    }
+   ],
+   "summary": "Claim #8: Thiên Cơ and Thiên Lương together are also good at Tuất (an anecdote naming a sage's Thiên Di).",
+   "outcomeDomain": "modifier_same_direction",
+   "classification": "INSUFFICIENT",
+   "blockers": [
+    "commentary anecdote; the base formation is a Mệnh pattern",
+    "cross-edition"
+   ],
+   "operatorsNeeded": [
+    "same_palace",
+    "branch"
+   ],
+   "withinClaim": "interp-quanshu-thien-di-thien-luong-host",
+   "modifiers": [
+    {
+     "id": "co_luong_tuat",
+     "conditionTree": {
+      "op": "and",
+      "items": [
+       {
+        "op": "same_palace",
+        "target": "thien_di",
+        "stars": [
+         "Thiên Cơ",
+         "Thiên Lương"
+        ]
+       },
+       {
+        "op": "branch",
+        "target": "thien_di",
+        "branches": [
+         "Tuất"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "priorCoverage": "no earlier record",
+   "reachability": {
+    "withinClaim": {
+     "claimId": "interp-quanshu-thien-di-thien-luong-host",
+     "claimHits": 96,
+     "modifierHitsWithinClaim": {
+      "co_luong_tuat": 4
+     }
+    },
+    "gainVsCurrent": 0
+   },
+   "line": 309,
+   "primaryFile": "J3"
+  },
+  {
+   "candidateId": "DE-P3-03",
+   "part": "P3_modifier",
+   "palace": "quan_loc",
+   "locators": [
+    {
+     "file": "J3",
+     "line": 433,
+     "role": "primary",
+     "lfLineSha256": "50018eb60dab7d8afb182646c7ec3ea0eb922e9d803c92358e3400f9b9a72889",
+     "lineChars": 47
+    },
+    {
+     "file": "W1G",
+     "line": 132,
+     "role": "witness",
+     "note": "names a different star pair",
+     "lfLineSha256": "8f222c42851384710366a21f3bb60c95c36838ec9a675c6d034baadd647098fc",
+     "lineChars": 16
+    }
+   ],
+   "summary": "Claim #4 (Cơ + Cự at Dậu in Quan Lộc): the pair at Dậu with a favourable 化 has no lasting end; worse with Hóa Kỵ.",
+   "outcomeDomain": "modifier_same_direction",
+   "classification": "INSUFFICIENT",
+   "blockers": [
+    "the palace referent is Mệnh, not Quan Lộc",
+    "witnesses disagree on the pair",
+    "already recorded as F8 in knowledge-wave-2 TU_HOA_RESEARCH",
+    "the same line carries a longevity clause"
+   ],
+   "operatorsNeeded": [
+    "star_present",
+    "tu_hoa (blocked)"
+   ],
+   "withinClaim": "interp-quanshu-quan-loc-co-cu-dau-host",
+   "modifiers": [
+    {
+     "id": "hoa_ky_in_host",
+     "conditionTree": {
+      "op": "star_present",
+      "target": "quan_loc",
+      "star": "Hóa Kỵ"
+     }
+    }
+   ],
+   "priorCoverage": "TU_HOA_RESEARCH F8",
+   "reachability": {
+    "withinClaim": {
+     "claimId": "interp-quanshu-quan-loc-co-cu-dau-host",
+     "claimHits": 4,
+     "modifierHitsWithinClaim": {
+      "hoa_ky_in_host": 0
+     }
+    },
+    "gainVsCurrent": 0
+   },
+   "line": 433,
+   "primaryFile": "J3"
+  },
+  {
+   "candidateId": "DE-P3-04",
+   "part": "P3_modifier",
+   "palace": "multi",
+   "locators": [
+    {
+     "file": "J3",
+     "line": 566,
+     "role": "primary",
+     "lfLineSha256": "7195a68c17602c3dac67ce43220a7d8ad38bfb00004149e5018d8667245fa33f",
+     "lineChars": 11
+    },
+    {
+     "file": "W1H",
+     "line": 66,
+     "role": "witness",
+     "lfLineSha256": "8c19acf3ad10a888ca06d2dc14d7620c3241aa4d6b7d238a72b17b2e74565fd2",
+     "lineChars": 13
+    },
+    {
+     "file": "W1F",
+     "line": 58,
+     "role": "witness",
+     "lfLineSha256": "375139e49ca054ee7a6079b32dbe50b1c2a5a83182847e9cab596a35137784c4",
+     "lineChars": 14
+    }
+   ],
+   "summary": "Claims #2, #3, #5, #6: Kiếp/Không in Tài Bạch or Phúc Đức read as born poor and lowly in another edition. Opposite direction for #3 and #6.",
+   "outcomeDomain": "modifier_cross_edition_conflict",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "cross-edition (decision 018 by analogy)",
+    "severe adverse wording; board decision 015 rejects surfacing such tails",
+    "claim-semantics recorded Không/Kiếp on #3 hits as context only"
+   ],
+   "operatorsNeeded": [
+    "not(or(star_present ...))"
+   ],
+   "perClaim": [
+    {
+     "claimId": "interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+     "conditionTree": {
+      "op": "or",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "tai_bach",
+        "star": "Địa Kiếp"
+       },
+       {
+        "op": "star_present",
+        "target": "tai_bach",
+        "star": "Địa Không"
+       }
+      ]
+     }
+    },
+    {
+     "claimId": "interp-quanshu-phuc-duc-dong-luong-host",
+     "conditionTree": {
+      "op": "or",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "phuc_duc",
+        "star": "Địa Kiếp"
+       },
+       {
+        "op": "star_present",
+        "target": "phuc_duc",
+        "star": "Địa Không"
+       }
+      ]
+     }
+    },
+    {
+     "claimId": "interp-quanshu-phuc-co-cu-host",
+     "conditionTree": {
+      "op": "or",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "phuc_duc",
+        "star": "Địa Kiếp"
+       },
+       {
+        "op": "star_present",
+        "target": "phuc_duc",
+        "star": "Địa Không"
+       }
+      ]
+     }
+    },
+    {
+     "claimId": "interp-quanshu-tai-tuvi-pha-quan-host",
+     "conditionTree": {
+      "op": "or",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "tai_bach",
+        "star": "Địa Kiếp"
+       },
+       {
+        "op": "star_present",
+        "target": "tai_bach",
+        "star": "Địa Không"
+       }
+      ]
+     }
+    }
+   ],
+   "priorCoverage": "CLAIMS_01_07 counted Không/Kiếp on #3 hits (8/20) as context only",
+   "reachability": {
+    "perClaim": [
+     {
+      "claimId": "interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+      "claimHits": 22,
+      "conditionHits": 0
+     },
+     {
+      "claimId": "interp-quanshu-phuc-duc-dong-luong-host",
+      "claimHits": 20,
+      "conditionHits": 8
+     },
+     {
+      "claimId": "interp-quanshu-phuc-co-cu-host",
+      "claimHits": 18,
+      "conditionHits": 0
+     },
+     {
+      "claimId": "interp-quanshu-tai-tuvi-pha-quan-host",
+      "claimHits": 10,
+      "conditionHits": 0
+     }
+    ],
+    "gainVsCurrent": 0
+   },
+   "line": 566,
+   "primaryFile": "J3"
+  },
+  {
+   "candidateId": "DE-P3-05",
+   "part": "P3_modifier",
+   "palace": "multi",
+   "locators": [
+    {
+     "file": "J3",
+     "line": 565,
+     "role": "primary",
+     "lfLineSha256": "5acca56934a6955e8a1a2d922932b287e29f19af2516f00e6199ca41d5e0e8c4",
+     "lineChars": 11
+    },
+    {
+     "file": "W1H",
+     "line": 65,
+     "role": "witness",
+     "lfLineSha256": "50b1a0e01075e9e28e2875cb9d5928c4b3ff2f239fd4c0087ea3fa722b0280d5",
+     "lineChars": 13
+    },
+    {
+     "file": "W1F",
+     "line": 56,
+     "role": "witness",
+     "lfLineSha256": "19045c4a3134958d0767b9724280807b3d280c290e8040cb5e46f8f292cb21fe",
+     "lineChars": 13
+    }
+   ],
+   "summary": "Claims #2, #3, #5, #6: Quyền/Lộc in Tài Bạch or Phúc Đức read as glory in another edition. Opposite direction for #2 and #5.",
+   "outcomeDomain": "modifier_cross_edition_conflict",
+   "classification": "POLICY_BLOCKED",
+   "blockers": [
+    "cross-edition",
+    "tu_hoa operand blocked"
+   ],
+   "operatorsNeeded": [
+    "tu_hoa (blocked)"
+   ],
+   "perClaim": [
+    {
+     "claimId": "interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+     "conditionTree": {
+      "op": "or",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "tai_bach",
+        "star": "Hóa Quyền"
+       },
+       {
+        "op": "star_present",
+        "target": "tai_bach",
+        "star": "Hóa Lộc"
+       }
+      ]
+     }
+    },
+    {
+     "claimId": "interp-quanshu-phuc-duc-dong-luong-host",
+     "conditionTree": {
+      "op": "or",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "phuc_duc",
+        "star": "Hóa Quyền"
+       },
+       {
+        "op": "star_present",
+        "target": "phuc_duc",
+        "star": "Hóa Lộc"
+       }
+      ]
+     }
+    },
+    {
+     "claimId": "interp-quanshu-phuc-co-cu-host",
+     "conditionTree": {
+      "op": "or",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "phuc_duc",
+        "star": "Hóa Quyền"
+       },
+       {
+        "op": "star_present",
+        "target": "phuc_duc",
+        "star": "Hóa Lộc"
+       }
+      ]
+     }
+    },
+    {
+     "claimId": "interp-quanshu-tai-tuvi-pha-quan-host",
+     "conditionTree": {
+      "op": "or",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "tai_bach",
+        "star": "Hóa Quyền"
+       },
+       {
+        "op": "star_present",
+        "target": "tai_bach",
+        "star": "Hóa Lộc"
+       }
+      ]
+     }
+    }
+   ],
+   "priorCoverage": "no earlier record",
+   "reachability": {
+    "perClaim": [
+     {
+      "claimId": "interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+      "claimHits": 22,
+      "conditionHits": 0
+     },
+     {
+      "claimId": "interp-quanshu-phuc-duc-dong-luong-host",
+      "claimHits": 20,
+      "conditionHits": 8
+     },
+     {
+      "claimId": "interp-quanshu-phuc-co-cu-host",
+      "claimHits": 18,
+      "conditionHits": 6
+     },
+     {
+      "claimId": "interp-quanshu-tai-tuvi-pha-quan-host",
+      "claimHits": 10,
+      "conditionHits": 0
+     }
+    ],
+    "gainVsCurrent": 0
+   },
+   "line": 565,
+   "primaryFile": "J3"
+  },
+  {
+   "candidateId": "DE-P3-06",
+   "part": "P3_modifier",
+   "palace": "multi",
+   "locators": [
+    {
+     "file": "J2",
+     "line": 57,
+     "role": "primary",
+     "lfLineSha256": "2cd0c489785d541ea6cc4477fbb351ae1bd279a847f84b852e06d0e272b35518",
+     "lineChars": 19
+    },
+    {
+     "file": "J2",
+     "line": 58,
+     "role": "related",
+     "lfLineSha256": "bfc42bd658e49505df6c3dcde788c4c8683b2f73de489028eaabc08fe3b90441",
+     "lineChars": 18
+    },
+    {
+     "file": "J2",
+     "line": 59,
+     "role": "related",
+     "lfLineSha256": "fc956f6fed184975b6db186597b2e98e08354a5f15ac4e21013e4d83a1e9837a",
+     "lineChars": 17
+    },
+    {
+     "file": "J2",
+     "line": 60,
+     "role": "related",
+     "lfLineSha256": "665200dc3347480e374be87ed8680689b0d6ad3679e3e7fa862b467dff7d1c21",
+     "lineChars": 17
+    }
+   ],
+   "summary": "Juan2 list of idle seats (閑宮) for eight stars, intersected with the claim hits. Same edition as the claims.",
+   "outcomeDomain": "modifier_idle_seat",
+   "classification": "INSUFFICIENT",
+   "blockers": [
+    "no clause of any claim span keys on 閑宮",
+    "the meaning of 閑宮 (SA-04) is open in BRIGHTNESS_DECISION; equating it with 陷 is not allowed"
+   ],
+   "operatorsNeeded": [
+    "branch"
+   ],
+   "perClaim": [
+    {
+     "claimId": "interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+     "conditionTree": {
+      "op": "branch",
+      "target": "tai_bach",
+      "branches": [
+       "Tý",
+       "Thìn",
+       "Hợi"
+      ]
+     }
+    },
+    {
+     "claimId": "interp-quanshu-tai-tuvi-pha-quan-host",
+     "conditionTree": {
+      "op": "branch",
+      "target": "tai_bach",
+      "branches": [
+       "Tý",
+       "Thìn",
+       "Hợi",
+       "Tỵ",
+       "Thân"
+      ]
+     }
+    },
+    {
+     "claimId": "interp-quanshu-thien-di-thien-luong-host",
+     "conditionTree": {
+      "op": "branch",
+      "target": "thien_di",
+      "branches": [
+       "Tỵ",
+       "Dậu"
+      ]
+     }
+    },
+    {
+     "claimId": "interp-quanshu-no-boc-thien-luong-host",
+     "conditionTree": {
+      "op": "branch",
+      "target": "no_boc",
+      "branches": [
+       "Tỵ",
+       "Dậu"
+      ]
+     }
+    },
+    {
+     "claimId": "interp-quanshu-dien-trach-thien-co-host",
+     "conditionTree": {
+      "op": "branch",
+      "target": "dien_trach",
+      "branches": [
+       "Tỵ"
+      ]
+     }
+    },
+    {
+     "claimId": "interp-quanshu-huynh-de-tu-vi-host",
+     "conditionTree": {
+      "op": "branch",
+      "target": "huynh_de",
+      "branches": [
+       "Tý",
+       "Thìn",
+       "Hợi"
+      ]
+     }
+    },
+    {
+     "claimId": "interp-quanshu-phu-the-thien-luong-host",
+     "conditionTree": {
+      "op": "branch",
+      "target": "phu_the",
+      "branches": [
+       "Tỵ",
+       "Dậu"
+      ]
+     }
+    },
+    {
+     "claimId": "interp-quanshu-phu-the-thien-tuong-host",
+     "conditionTree": {
+      "op": "branch",
+      "target": "phu_the",
+      "branches": [
+       "Thìn",
+       "Tuất"
+      ]
+     }
+    }
+   ],
+   "priorCoverage": "SA-04 and BRIGHTNESS_DECISION discuss the list; no earlier record intersects it with claim hits",
+   "reachability": {
+    "perClaim": [
+     {
+      "claimId": "interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+      "claimHits": 22,
+      "conditionHits": 0
+     },
+     {
+      "claimId": "interp-quanshu-tai-tuvi-pha-quan-host",
+      "claimHits": 10,
+      "conditionHits": 0
+     },
+     {
+      "claimId": "interp-quanshu-thien-di-thien-luong-host",
+      "claimHits": 96,
+      "conditionHits": 20
+     },
+     {
+      "claimId": "interp-quanshu-no-boc-thien-luong-host",
+      "claimHits": 92,
+      "conditionHits": 14
+     },
+     {
+      "claimId": "interp-quanshu-dien-trach-thien-co-host",
+      "claimHits": 92,
+      "conditionHits": 6
+     },
+     {
+      "claimId": "interp-quanshu-huynh-de-tu-vi-host",
+      "claimHits": 88,
+      "conditionHits": 24
+     },
+     {
+      "claimId": "interp-quanshu-phu-the-thien-luong-host",
+      "claimHits": 96,
+      "conditionHits": 14
+     },
+     {
+      "claimId": "interp-quanshu-phu-the-thien-tuong-host",
+      "claimHits": 114,
+      "conditionHits": 14
+     }
+    ],
+    "gainVsCurrent": 0
+   },
+   "line": 57,
+   "primaryFile": "J2"
+  }
+ ]
+}
