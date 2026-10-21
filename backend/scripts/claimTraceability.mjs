@@ -18,6 +18,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadBrightnessProfiles } from '../src/knowledge/semantics/brightnessProfiles.js';
+import { buildDiagnosticsReport, parseTuple } from './semanticDiagnosticsReport.mjs';
 
 export const SCHEMA = 'claim-traceability/v1';
 export const DEFAULT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -37,18 +39,33 @@ const P = {
     register: 'docs/engineering/quality/decision-packets/OWNER_DECISION_REGISTER.md',
     packetsDir: 'docs/engineering/quality/decision-packets',
     packagesDir: 'docs/engineering/quality/source-review-packages',
-    packagesReadme: 'docs/engineering/quality/source-review-packages/README.md'
+    packagesReadme: 'docs/engineering/quality/source-review-packages/README.md',
+    report: 'docs/engineering/semantic-engine/diagnostics-report.json',
+    queue: 'docs/engineering/quality/decision-packets/DECISION_QUEUE.json'
 };
+
+// Register rows that are deliberately NOT mapped to a candidate reading. A row that is neither mapped by a
+// scenario reading (dependsOnDecisions) nor listed here makes --check fail; a row listed here that later gains a
+// reading also fails, so the declaration cannot go stale. Reasons are descriptive text, not decisions.
+export const CROSS_CUTTING = Object.freeze({
+    'Q-BR-02': 'brightness registration (metadata only): changes no served evaluation and no candidate reading',
+    'Q-BR-03': 'brightness registration of a second edition: changes no served evaluation and no candidate reading',
+    'X-06': 'approved-wording Han-run policy: wording only, independent of every predicate reading',
+    'X-07': 'kin-marriage phrase policy: wording and safety only, independent of every predicate reading',
+    'X-08': 'delivery route (claim version, decision record, review, pins, sex-gate PR): process, no predicate reading',
+    'X-09': 'certainty wording of claim 1: wording review, independent of the predicate readings'
+});
+const ACTIVE_KEYS = ['approval', 'approved', 'decision', 'status', 'activation', 'grant'];
 const CRITERIA = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10'];
 const STATUS_WORDS = ['EVIDENCE_AVAILABLE', 'EVIDENCE_PARTIAL', 'EVIDENCE_MISSING', 'HUMAN_DECISION_REQUIRED'];
 
 const sha256 = (text) => createHash('sha256').update(text).digest('hex');
 const pad2 = (n) => String(n).padStart(2, '0');
-const normalize = (text) => text.replace(/^﻿/, '').replace(/\r\n?/g, '\n');
-const uniqueSorted = (items) => [...new Set(items)].sort();
+export const normalize = (text) => text.replace(/^﻿/, '').replace(/\r\n?/g, '\n');
+export const uniqueSorted = (items) => [...new Set(items)].sort();
 
 // ------------------------------------------------------------------ input access (recorded)
-function makeFs(root) {
+export function makeFs(root) {
     const inputs = new Set();
     const cache = new Map();
     const abs = (rel) => join(root, rel);
@@ -81,10 +98,10 @@ function splitRow(line) {
     return body.split(/(?<!\\)\|/).map((cell) => cell.replace(/\\\|/g, '|').trim());
 }
 const isRule = (cells) => cells.length > 0 && cells.every((c) => /^:?-{2,}:?$/.test(c));
-const plain = (cell) => cell.replace(/\*\*/g, '').replace(/`/g, '').trim();
+export const plain = (cell) => cell.replace(/\*\*/g, '').replace(/`/g, '').trim();
 
 // Generic markdown table walker: yields { section, header, cells, line } for every body row.
-function* tableRows(text) {
+export function* tableRows(text) {
     const lines = text.split('\n');
     let section = '';
     let header = null;
@@ -229,8 +246,93 @@ function scenarioReadings(json) {
     return uniqueSorted(out);
 }
 
+// ------------------------------------------------------------------ scenario readings (semantic-scenario/v1)
+// Resolve a "#/a/b/c" JSON pointer fragment (RFC 6901) against a parsed document.
+export function resolvePointer(doc, pointer) {
+    if (typeof pointer !== 'string' || !pointer.startsWith('/')) return { found: false };
+    const parts = pointer.slice(1).split('/').map((p) => p.replace(/~1/g, '/').replace(/~0/g, '~'));
+    let cur = doc;
+    for (const part of parts) {
+        if (cur === null || typeof cur !== 'object' || !Object.hasOwn(cur, part)) return { found: false };
+        cur = cur[part];
+    }
+    return { found: true, value: cur, last: parts[parts.length - 1], parentPath: `/${parts.slice(0, 2).join('/')}` };
+}
+
+// Every condition node (reading condition and qualifier conditions): the ops used, and whether any node is a
+// boolean constant (a boolean node, or an op that is a literal/constant). An unresolved or ambiguous reading must
+// be expressed through the `unresolved` placeholder, a SOURCE_AMBIGUITY qualifier or an UNRESOLVED fact, never as true/false.
+const CONSTANT_OPS = new Set(['true', 'false', 'literal', 'const', 'constant', 'boolean', 'bool']);
+function walkConditions(node, visit, path = '') {
+    if (node === null || node === undefined) return;
+    visit(node, path);
+    if (node && typeof node === 'object') {
+        (node.items || []).forEach((item, i) => walkConditions(item, visit, `${path}/items/${i}`));
+        if (node.item) walkConditions(node.item, visit, `${path}/item`);
+    }
+}
+export function conditionFacts(root) {
+    const ops = new Set();
+    const constants = [];
+    walkConditions(root, (node, path) => {
+        if (typeof node === 'boolean') { constants.push(`${path || '/'}=${node}`); return; }
+        if (!node || typeof node !== 'object') return;
+        if (typeof node.op === 'string') {
+            ops.add(node.op);
+            if (CONSTANT_OPS.has(node.op) || typeof node.value === 'boolean') constants.push(`${path || '/'}:${node.op}`);
+        }
+    });
+    return { ops: [...ops].sort(), constants };
+}
+
+// Re-run the witness tuples of every reading through the diagnostics report builder (the one script that is allowed
+// to run the diagnostics; this file only reads its per-reading counts). A batch of N tuples gives the reading's
+// APPLIES / UNRESOLVED counts over exactly those N charts: positive witnesses must all APPLY, negative ones must
+// not, an unrepresentable reading must stay UNRESOLVED on every tuple. Brightness-gated readings are decided on an
+// in-memory copy of the profile with a fixture approval (the report's own "syntheticApprovalCheck"; it is never
+// written and is not a decision) because the real profile is unapproved.
+function batchCounts({ claimId, scenario, profiles, root, tuples }) {
+    const rep = buildDiagnosticsReport({ scenarios: { [claimId]: scenario }, profiles, inputs: tuples.map(parseTuple), root });
+    return new Map(rep.claims[0].readings.map((r) => [r.id, r]));
+}
+function classify(row) {
+    if (row.syntheticApprovalCheck) {
+        const s = row.syntheticApprovalCheck;
+        return s.fires === 1 ? 'APPLIES' : (s.unresolved === 1 ? 'UNRESOLVED' : 'NOT_APPLICABLE');
+    }
+    return ['APPLIES', 'UNRESOLVED', 'EXCLUDED', 'NOT_APPLICABLE'].find((k) => row.counts[k] === 1) || 'NO_RECORD';
+}
+function reproduceWitnesses({ claimId, scenario, profiles, tuplesByReading, root }) {
+    const results = new Map();
+    const run = (tuples) => batchCounts({ claimId, scenario, profiles, root, tuples });
+    for (const reading of [...scenario.readings, ...(scenario.unrepresentableReadings || [])]) {
+        const lists = tuplesByReading.get(reading.id) || { positive: [], negative: [] };
+        const unrepresentable = reading.representable === false;
+        const failures = [];
+        let checked = 0;
+        for (const polarity of ['positive', 'negative']) {
+            const tuples = lists[polarity];
+            if (!tuples.length) continue;
+            checked += tuples.length;
+            const wanted = (row, n) => {
+                const fires = row.syntheticApprovalCheck ? row.syntheticApprovalCheck.fires : row.counts.APPLIES;
+                if (unrepresentable) return row.counts.UNRESOLVED === n;
+                return polarity === 'positive' ? fires === n : fires === 0;
+            };
+            if (wanted(run(tuples).get(reading.id), tuples.length)) continue;
+            // slow path, only on failure: name the tuples
+            for (const tuple of tuples) {
+                const row = run([tuple]).get(reading.id);
+                if (!wanted(row, 1)) failures.push(`${polarity} ${tuple} -> ${classify(row)}`);
+            }
+        }
+        results.set(reading.id, { checked, failures });
+    }
+    return results;
+}
+
 // ------------------------------------------------------------------ builder
-export function buildTraceability({ root = DEFAULT_ROOT } = {}) {
+export function buildTraceability({ root = DEFAULT_ROOT, profiles = null, witnessCache = null } = {}) {
     const fsx = makeFs(root);
     const links = [];
     const fileMissing = new Set();
@@ -272,8 +374,164 @@ export function buildTraceability({ root = DEFAULT_ROOT } = {}) {
         if (text === null) broken.push({ claimId: '*', kind: 'input', to: rel, detail: 'missing' });
     }
 
+    // ---- scenario analysis (candidate readings of the diagnostic scenario files)
+    const report = fsx.json(P.report);
+    let profileSet = profiles;
+    if (profileSet === null) {
+        try { profileSet = loadBrightnessProfiles(); } catch { profileSet = null; }
+    }
+    const decisionMap = new Map(); // canonical register id -> ["claimId#readingId", ...]
+    const nodeOps = (reading) => {
+        const ops = new Set();
+        const constants = [];
+        const take = (root, owner) => {
+            const f = conditionFacts(root);
+            f.ops.forEach((o) => ops.add(o));
+            f.constants.forEach((c) => constants.push(`${owner}${c}`));
+        };
+        take(reading.condition, 'condition');
+        (reading.qualifiers || []).forEach((q) => take(q?.condition, `qualifier ${q?.id}`));
+        return { ops, constants };
+    };
+    function analyseScenario({ scenarioDoc, scenarioRel, claim, claimId, adjDoc, adjFile, readings, ok }) {
+        const out = [];
+        ok('scenario-label', scenarioRel, scenarioDoc.label === 'EXPERIMENTAL_NOT_APPROVED', `label is ${JSON.stringify(scenarioDoc.label)}, expected EXPERIMENTAL_NOT_APPROVED`);
+        ok('scenario-edition', scenarioRel,
+            scenarioDoc.sourceEdition?.sourceId === claim.sourceId && scenarioDoc.sourceEdition?.editionId === claim.editionId && scenarioDoc.sourceRef?.locator === claim.section,
+            'scenario sourceEdition or sourceRef differs from the claim record');
+        const reportClaim = (report?.claims || []).find((c) => c.claimId === claimId) || null;
+        const all = [...(Array.isArray(scenarioDoc.readings) ? scenarioDoc.readings : []), ...(Array.isArray(scenarioDoc.unrepresentableReadings) ? scenarioDoc.unrepresentableReadings : [])]
+            .filter((r) => r && typeof r === 'object' && typeof r.id === 'string');
+        const adjWitness = new Map(readings.map((r) => [r.id, { positive: r.positive, negative: r.negative }]));
+        const tuplesByReading = new Map();
+        for (const reading of all) {
+            const own = reading.witnesses && typeof reading.witnesses === 'object' ? reading.witnesses : {};
+            const adjw = adjWitness.get(reading.id);
+            const pick = (polarity) => uniqueSorted([...(Array.isArray(own[polarity]) ? own[polarity] : []), ...(adjw ? adjw[polarity] : [])]);
+            tuplesByReading.set(reading.id, { positive: pick('positive'), negative: pick('negative') });
+        }
+        // Validity is decided by the diagnostics builder itself (it validates the scenario before running it): one probe chart.
+        // The probe and the witness re-run depend only on the scenario, the witness tuples and the profile approvals, so an
+        // injected cache (options.witnessCache, a Map) can share them between builds without changing any output.
+        const evaluate = () => {
+            let schemaOk = false;
+            let probeError = 'no profiles';
+            if (profileSet) {
+                try {
+                    batchCounts({ claimId, scenario: scenarioDoc, profiles: profileSet, root, tuples: ['1984-01-15 h0 g1'] });
+                    schemaOk = true;
+                } catch (error) {
+                    probeError = String(error.message).replace(/\s+/g, ' ').slice(0, 160);
+                }
+            }
+            const run = schemaOk
+                ? (() => { try { return reproduceWitnesses({ claimId, scenario: scenarioDoc, profiles: profileSet, tuplesByReading, root }); } catch (error) { return new Map([['*', { checked: 0, failures: [`diagnostics error: ${String(error.message).slice(0, 80)}`] }]]); } })()
+                : null;
+            return { schemaOk, probeError, run };
+        };
+        let outcome;
+        if (witnessCache) {
+            const key = sha256(JSON.stringify([claimId, scenarioDoc, [...tuplesByReading], Object.entries(profileSet || {}).map(([k, v]) => [k, v?.contentSha256, v?.approval?.status])]));
+            if (!witnessCache.has(key)) witnessCache.set(key, evaluate());
+            outcome = witnessCache.get(key);
+        } else {
+            outcome = evaluate();
+        }
+        const { schemaOk, probeError, run: witnessRun } = outcome;
+        ok('scenario-valid', scenarioRel, schemaOk, probeError);
+        if (witnessRun?.has('*')) ok('witness-reproduce', scenarioRel, false, witnessRun.get('*').failures.join('; '));
+        for (const reading of all) {
+            const at = `${scenarioRel}#${reading.id}`;
+            const representable = reading.representable !== false;
+            const entry = { id: reading.id, representable, maps: null, decisions: [], brightnessProfile: reading.brightnessProfile ?? null, determinacy: null, witnesses: { positive: 0, negative: 0, reproduced: null } };
+
+            // 1. maps to an adjudication reading, or carries a proposal label
+            const ref = String(reading.adjudicationRef ?? '');
+            const hash = ref.indexOf('#');
+            const hit = hash >= 0 && ref.slice(0, hash) === adjFile ? resolvePointer(adjDoc, ref.slice(hash + 1)) : { found: false };
+            let mapped = false;
+            if (hit.found) {
+                const parent = resolvePointer(adjDoc, hit.parentPath);
+                const idMatches = adjFile === P.adjA ? hit.value?.id === reading.id : hit.last === reading.id;
+                mapped = Boolean(parent.found && parent.value?.claimId === claimId && idMatches && readings.some((r) => r.id === reading.id));
+            }
+            if (mapped) entry.maps = 'ADJUDICATION';
+            else if (typeof reading.label === 'string' && /^PROPOSAL/.test(reading.label)) entry.maps = 'PROPOSAL';
+            ok('scenario-adjudication-map', at, entry.maps !== null, `adjudicationRef ${JSON.stringify(ref)} does not resolve to an adjudication reading of this claim with the same id, and the reading has no PROPOSAL label`);
+
+            // 2. decisions: every dependency is a register row; a candidate depends on at least one
+            const deps = Array.isArray(reading.dependsOnDecisions) ? reading.dependsOnDecisions : [];
+            const unknown = deps.filter((id) => !registerById.has(id));
+            ok('scenario-decision', at, deps.length > 0 && unknown.length === 0, deps.length === 0 ? 'reading depends on no owner decision' : `unknown register id(s): ${unknown.join(', ')}`);
+            entry.decisions = uniqueSorted(deps.filter((id) => registerById.has(id)).map(canonical));
+            for (const id of entry.decisions) {
+                if (!decisionMap.has(id)) decisionMap.set(id, []);
+                decisionMap.get(id).push(`${claimId}#${reading.id}`);
+            }
+
+            // 3. brightness / source-specific condition needs an edition and a profile of that edition
+            const { ops, constants } = nodeOps(reading);
+            if (ops.has('brightness_in') || ops.has('brightness')) {
+                const pid = reading.brightnessProfile;
+                const profile = pid && profileSet ? profileSet[pid] : null;
+                const edition = scenarioDoc.sourceEdition?.editionId;
+                let detail = '';
+                if (!pid) detail = 'brightness condition without brightnessProfile';
+                else if (!edition) detail = 'brightness condition without a scenario sourceEdition.editionId';
+                else if (!profile) detail = `brightness profile ${pid} is not a known profile`;
+                else if (profile.source?.editionId !== edition) detail = `profile ${pid} is for edition ${profile.source?.editionId ?? 'none'}, scenario edition is ${edition}`;
+                ok('brightness-edition-profile', at, detail === '', detail);
+            }
+
+            // 4. no candidate carries an approval or an active qualifier
+            const activeKeys = ACTIVE_KEYS.filter((k) => Object.hasOwn(reading, k));
+            const activeQualifiers = (reading.qualifiers || []).filter((q) => q?.activation !== 'inactive' || Object.hasOwn(q || {}, 'approval')).map((q) => q?.id);
+            ok('candidate-status', at, activeKeys.length === 0 && activeQualifiers.length === 0,
+                `candidate carries ${activeKeys.concat(activeQualifiers.map((id) => `active qualifier ${id}`)).join(', ')}`);
+
+            // 5. unresolved or ambiguous readings are never recorded as a boolean
+            ok('unresolved-not-boolean', at, constants.length === 0, `boolean constant in a condition: ${constants.slice(0, 3).join(', ')}`);
+            if (!representable) ok('unresolved-not-boolean', at, !Object.hasOwn(reading, 'condition'), 'unrepresentable reading carries a condition (it would approximate an unsupported operand)');
+            const rr = reportClaim?.readings?.find((x) => x.id === reading.id) ?? null;
+            ok('diagnostics-report-reading', at, Boolean(rr), 'reading is missing from the committed diagnostics report');
+            if (rr) {
+                const total = Object.values(rr.counts || {}).reduce((s, n) => s + n, 0);
+                if (rr.representable !== representable) ok('unresolved-not-boolean', at, false, 'report and scenario disagree on representable');
+                else if (!representable) {
+                    entry.determinacy = 'NOT_REPRESENTABLE';
+                    ok('unresolved-not-boolean', at, rr.counts.APPLIES === 0 && rr.counts.UNRESOLVED === total && rr.parity === 'NOT_REPRESENTABLE', 'unrepresentable reading is recorded as decided on some chart');
+                } else if (rr.counts.UNRESOLVED > 0) {
+                    entry.determinacy = 'UNRESOLVED_BOUNDED';
+                    entry.firesRange = [rr.fires, rr.fires + rr.counts.UNRESOLVED];
+                    ok('unresolved-not-boolean', at, rr.parity === 'BOUNDED_UNRESOLVED', `${rr.counts.UNRESOLVED} charts are UNRESOLVED but the report records parity ${rr.parity}`);
+                } else {
+                    entry.determinacy = 'DETERMINATE';
+                    ok('diagnostics-parity', at, rr.parity === 'MATCH', `parity ${rr.parity}`);
+                }
+            }
+
+            // 6. witnesses: scenario and adjudication agree, and every tuple reproduces through the runner
+            const lists = tuplesByReading.get(reading.id);
+            entry.witnesses.positive = lists.positive.length;
+            entry.witnesses.negative = lists.negative.length;
+            const own = reading.witnesses && typeof reading.witnesses === 'object' ? reading.witnesses : {};
+            const adjw = adjWitness.get(reading.id);
+            if (adjw) {
+                const same = ['positive', 'negative'].every((p) => JSON.stringify(uniqueSorted(own[p] || [])) === JSON.stringify(uniqueSorted(adjw[p])));
+                ok('witness-parity', at, same, 'scenario witnesses differ from the adjudication witnesses');
+            }
+            const run = witnessRun?.get(reading.id);
+            if (run) {
+                entry.witnesses.reproduced = run.failures.length === 0;
+                ok('witness-reproduce', at, run.failures.length === 0, `${run.failures.length} of ${run.checked} witness tuples do not reproduce: ${run.failures.slice(0, 3).join('; ')}`);
+            }
+            out.push(entry);
+        }
+        return out;
+    }
+
     const claims = claimsDoc?.claims || [];
-    const auditClaims = [...(auditA?.claims || []), ...(auditB?.claims || [])];
+    const auditClaims =[...(auditA?.claims || []), ...(auditB?.claims || [])];
     const records = claims.map((claim, index) => {
         const n = index + 1;
         const claimId = claim.claimId;
@@ -444,13 +702,16 @@ export function buildTraceability({ root = DEFAULT_ROOT } = {}) {
         const scenarioRel = `${SCENARIO_DIR}/${claimId}.json`;
         let scenarioIds = [];
         let scenarioFile = null;
+        let scenarioDoc = null;
         if (fsx.exists(scenarioRel)) {
             scenarioFile = scenarioRel;
             const sj = fsx.json(scenarioRel);
             ok('scenario-file', scenarioRel, sj !== null, 'scenario file is not valid JSON');
             scenarioIds = sj ? scenarioReadings(sj) : [];
+            scenarioDoc = sj;
         }
         rec.scenarioFile = scenarioFile;
+        rec.scenarioReadings = [];
         if (adj) {
             const baseline = readings.filter((r) => /^(I\d+-A|\d+A)$/.test(r.id));
             ok('baseline-reading', adjFile, baseline.length === 1 && /current|status quo/i.test(baseline[0].label || ''), 'exactly one baseline (current/status quo) reading expected');
@@ -474,6 +735,9 @@ export function buildTraceability({ root = DEFAULT_ROOT } = {}) {
                 }))
             };
             rec.witnesses = Object.fromEntries(readings.map((r) => [r.id, { positive: r.positive, negative: r.negative }]));
+            if (scenarioDoc && typeof scenarioDoc === 'object') {
+                rec.scenarioReadings = analyseScenario({ scenarioDoc, scenarioRel, claim, claimId, adjDoc: adjFile === P.adjA ? adjA : adjB, adjFile, readings, ok });
+            }
             rec.implementationStatus = readings.map((r) => ({
                 reading: r.id,
                 status: r.id === baselineId ? 'RUNTIME_CURRENT' : (scenarioIds.includes(r.id) ? 'DIAGNOSTIC_ONLY' : 'NOT_IMPLEMENTED')
@@ -540,6 +804,36 @@ export function buildTraceability({ root = DEFAULT_ROOT } = {}) {
     regOk('register-d13-alias', P.register, d13 && d13.aliases.includes('Q-BR-05') && registerById.get('Q-BR-05')?.duplicateOf === 'D-13', 'D-13 must equal Q-BR-05');
     regOk('claim-count', P.claims, claims.length === 14, `expected 14 claims, found ${claims.length}`);
 
+    // ---- owner decision rows <-> candidate readings; nothing active, nothing decided
+    const decisionMapping = register.distinct.map((row) => {
+        const mappedReadings = uniqueSorted(decisionMap.get(row.id) || []);
+        const crossCutting = Object.hasOwn(CROSS_CUTTING, row.id) ? CROSS_CUTTING[row.id] : null;
+        regOk('decision-reading-map', `${P.register}#${row.id}`, mappedReadings.length > 0 || crossCutting !== null,
+            'owner decision row is mapped to no candidate reading and is not declared cross-cutting');
+        if (crossCutting !== null) {
+            regOk('cross-cutting-declared', `${P.register}#${row.id}`, mappedReadings.length === 0, `declared cross-cutting but readings depend on it: ${mappedReadings.slice(0, 3).join(', ')}`);
+        }
+        regOk('register-status-open', `${P.register}#${row.id}`, row.status === 'OPEN', `status is ${JSON.stringify(row.status)}, only OPEN is allowed`);
+        return { id: row.id, readings: mappedReadings, crossCutting };
+    });
+    for (const id of Object.keys(CROSS_CUTTING)) {
+        regOk('cross-cutting-known', `${P.register}#${id}`, registerById.has(id) && !registerById.get(id).duplicateOf, 'cross-cutting id is not a distinct register row');
+    }
+    regOk('report-label', P.report, report?.label === 'EXPERIMENTAL_NOT_APPROVED', 'diagnostics report is missing or not labelled EXPERIMENTAL_NOT_APPROVED');
+    if (profileSet) {
+        for (const [id, profile] of Object.entries(profileSet)) {
+            regOk('profile-unapproved', `brightness profile ${id}`, profile?.approval?.status === 'unapproved', `profile approval status is ${JSON.stringify(profile?.approval?.status)}, only unapproved is allowed`);
+        }
+    } else {
+        regOk('profile-unapproved', 'brightness profiles', false, 'brightness profiles could not be loaded');
+    }
+    const queue = fsx.json(P.queue);
+    if (queue) {
+        regOk('queue-status-open', P.queue, Array.isArray(queue.entries) && queue.entries.length > 0 && queue.entries.every((e) => e.status === 'OPEN'), 'decision queue has an entry whose status is not OPEN');
+    }
+    const scenarioReadingTotal = records.reduce((s, r) => s + r.scenarioReadings.length, 0);
+    const witnessTotal = records.reduce((s, r) => s + r.scenarioReadings.reduce((t, x) => t + x.witnesses.positive + x.witnesses.negative, 0), 0);
+
     return {
         doc: {
             schema: SCHEMA,
@@ -550,10 +844,15 @@ export function buildTraceability({ root = DEFAULT_ROOT } = {}) {
                 disputed: records.filter((r) => r.disputed).length,
                 registerRows: register.rows.length,
                 registerDistinct: register.distinct.length,
+                scenarioReadings: scenarioReadingTotal,
+                witnessTuples: witnessTotal,
+                decisionsMapped: decisionMapping.filter((d) => d.readings.length > 0).length,
+                decisionsCrossCutting: decisionMapping.filter((d) => d.crossCutting !== null).length,
                 links: records.reduce((s, r) => s + r.links.length, 0) + regRec.links.length,
                 broken: broken.length
             },
             register: register.rows.map((r) => ({ id: r.id, aliases: r.aliases, duplicateOf: r.duplicateOf, section: r.section, claim: r.claim, status: r.status, line: r.line })),
+            decisionMapping,
             brokenLinks: broken,
             claims: records
         },
@@ -569,7 +868,7 @@ export function renderMarkdown(doc) {
     w();
     w('> Generated by `backend/scripts/claimTraceability.mjs --write`. Do not edit by hand. Every value is read from a committed file; counts and witness tuples are copied from the adjudication JSON, never recomputed. This file records no decision, approval or score: every owner decision is shown with the status recorded in the register, and all 14 claims stay `releasePermission: withheld`.');
     w();
-    w(`Schema \`${doc.schema}\`. ${doc.summary.claims} claims, ${doc.summary.disputed} disputed, ${doc.summary.registerRows} register rows (${doc.summary.registerDistinct} distinct; D-13 = Q-BR-05), ${doc.summary.links} links checked, **${doc.summary.broken} BROKEN**.`);
+    w(`Schema \`${doc.schema}\`. ${doc.summary.claims} claims, ${doc.summary.disputed} disputed, ${doc.summary.registerRows} register rows (${doc.summary.registerDistinct} distinct; D-13 = Q-BR-05), ${doc.summary.scenarioReadings} candidate readings and ${doc.summary.witnessTuples} witness tuples re-run, ${doc.summary.links} links checked, **${doc.summary.broken} BROKEN**.`);
     w();
     w('## 1. Claims');
     w();
@@ -618,15 +917,34 @@ export function renderMarkdown(doc) {
         });
     }
     w();
-    w('## 5. Owner decision register (as recorded)');
+    w('## 5. Candidate readings (diagnostic scenarios)');
     w();
-    w('| ID | Also | Section | Claim | Status | Register line |');
-    w('| --- | --- | --- | --- | --- | --- |');
-    for (const r of doc.register.filter((x) => x.duplicateOf === null)) {
-        w(`| ${r.id} | ${r.aliases.join(', ') || '-'} | ${r.section} | ${r.claim === null ? '-' : `#${r.claim}`} | ${r.status} | ${r.line} |`);
+    w('Each scenario reading must map to an adjudication reading (or carry a PROPOSAL label), depend on register rows, name an edition and brightness profile when it reads brightness, stay inactive and unapproved, and reproduce its witness tuples through the diagnostics runner (positive tuples APPLY, negative tuples do not; unrepresentable readings stay UNRESOLVED). "Determinacy" is `UNRESOLVED_BOUNDED` (a range, never a boolean) while a reading reads an unapproved profile, `NOT_REPRESENTABLE` while it needs an operand the grammar lacks, otherwise `DETERMINATE`. Witness tuples are counted as positive/negative.');
+    w();
+    w('| # | Reading | Maps to | Decisions | Profile | Determinacy | Fires range | Witnesses (+/-) | Reproduced |');
+    w('| --- | --- | --- | --- | --- | --- | --- | --- | --- |');
+    for (const c of doc.claims.filter((x) => x.scenarioReadings.length)) {
+        for (const r of c.scenarioReadings) {
+            const range = r.firesRange ? `${r.firesRange[0]}..${r.firesRange[1]}` : '-';
+            const repro = r.witnesses.reproduced === null ? 'n/a' : (r.witnesses.reproduced ? 'yes' : 'NO');
+            w(`| ${c.n} | \`${r.id}\` | ${r.maps || 'BROKEN'} | ${r.decisions.join(', ')} | ${r.brightnessProfile ? `\`${r.brightnessProfile}\`` : '-'} | ${r.determinacy || '-'} | ${range} | ${r.witnesses.positive}/${r.witnesses.negative} | ${repro} |`);
+        }
     }
     w();
-    w('## 6. Links');
+    w('## 6. Owner decision register (as recorded) and its candidate readings');
+    w();
+    w('Every distinct register row maps to at least one candidate reading, or is declared cross-cutting (no predicate reading depends on it). Status is copied from the register; only `OPEN` is accepted.');
+    w();
+    w('| ID | Also | Section | Claim | Status | Register line | Candidate readings | Cross-cutting |');
+    w('| --- | --- | --- | --- | --- | --- | --- | --- |');
+    const mapping = new Map((doc.decisionMapping || []).map((d) => [d.id, d]));
+    for (const r of doc.register.filter((x) => x.duplicateOf === null)) {
+        const m = mapping.get(r.id);
+        const readings = m && m.readings.length ? `${m.readings.length}` : '0';
+        w(`| ${r.id} | ${r.aliases.join(', ') || '-'} | ${r.section} | ${r.claim === null ? '-' : `#${r.claim}`} | ${r.status} | ${r.line} | ${readings} | ${m && m.crossCutting ? m.crossCutting : '-'} |`);
+    }
+    w();
+    w('## 7. Links');
     w();
     if (doc.brokenLinks.length === 0) {
         w('All links resolve. No BROKEN link.');
@@ -649,7 +967,7 @@ export function renderJson(doc) {
 }
 
 // ------------------------------------------------------------------ CLI
-function main(argv) {
+export function main(argv) {
     const write = argv.includes('--write');
     const check = argv.includes('--check');
     if (write && check) {

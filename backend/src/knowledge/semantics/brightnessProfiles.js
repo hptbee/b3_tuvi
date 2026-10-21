@@ -129,7 +129,8 @@ export function validateBrightnessProfile(p) {
             }
         }
     }
-    const text = JSON.stringify(p);
+    let text;
+    try { text = JSON.stringify(p); } catch { err('profile must be acyclic plain JSON data'); return errors; }
     if (FORBIDDEN_WITNESS_CODES.test(text)) err('profile must not carry witness codes T1, V1 or H1');
     if (LONG_HAN_RUN.test(text)) err('profile must not carry a Han run longer than 4 characters');
     if (typeof p.contentSha256 !== 'string' || !SHA256.test(p.contentSha256)) err('contentSha256 malformed');
@@ -183,7 +184,10 @@ function clauseMatches(p, expected) {
 }
 
 /** Approval pinned to content: the approval must name this exact version and the content hash recomputed from the profile. */
-const approvalIsCurrent = (p) => p.approval.version === p.version && p.approval.contentSha256 === profileContentSha256(p);
+const approvalIsCurrent = (p) => {
+    // A caller-supplied profile that cannot be hashed (cyclic or absurdly deep data) is never current.
+    try { return p.approval.version === p.version && p.approval.contentSha256 === profileContentSha256(p); } catch { return false; }
+};
 
 /** Profile-level blockers, in a fixed order. Empty means the profile may serve cells. */
 function profileBlockers(p) {
@@ -206,7 +210,10 @@ function profileBlockers(p) {
  *   printed label itself (no fold applied), the raw-label-only reading.
  * - An INFERRED cell is reported as INFERRED, never as DOCUMENTED.
  */
-export function lookupBrightness({ profileId, starId, branch, version, expected, useRawLabel } = {}, { profiles } = {}) {
+export function lookupBrightness(query, options) {
+    // null is treated like a missing argument (a destructuring default only covers undefined).
+    const { profileId, starId, branch, version, expected, useRawLabel } = query ?? {};
+    const { profiles } = options ?? {};
     const p = profileOf(profiles, profileId);
     const unknown = (reason) => ({ status: 'UNRESOLVED', grade: null, profile: { id: profileId ?? null, version: null, kind: null, registered: null, approval: null }, reasons: [reason] });
     if (!p) return unknown('PROFILE_NOT_FOUND');
@@ -237,6 +244,33 @@ export function lookupBrightness({ profileId, starId, branch, version, expected,
         return { status: 'DOCUMENTED', grade: cell.foldedGrade, ...base, reasons: ['FOLD_APPLIED'] };
     }
     return { status: cell.status, grade: cell.grade, ...base, reasons: cell.status === 'INFERRED' ? ['CELL_INFERRED'] : [] };
+}
+
+/**
+ * Dependency metadata of one cell, for reports: what the named profile records at star x branch, without serving a
+ * grade. Returns null when the profile, star, branch or cell is unusable. `status` is the cell class
+ * (DOCUMENTED / INFERRED / ENGINE_CONVENTION / UNRESOLVED); `folded` marks a printed label folded to another grade;
+ * `inferenceIds` lists what an approval would have to cover; `gapReason` is set on UNRESOLVED cells. Whether the
+ * cell may be served at all is lookupBrightness's answer, never this one.
+ */
+export function describeBrightnessCell(query, options) {
+    const { profileId, starId, branch } = query ?? {};
+    const { profiles } = options ?? {};
+    const p = profileOf(profiles, profileId);
+    if (!p || !usableProfile(p)) return null;
+    const b = typeof branch === 'string' && BRANCH_TEXT.test(branch) ? Number(branch) : branch;
+    if (!Number.isInteger(b) || b < 1 || b > 12) return null;
+    const row = typeof starId === 'string' && Object.hasOwn(p.cells, starId) ? p.cells[starId] : null;
+    const cell = isObj(row) && Object.hasOwn(row, String(b)) ? row[String(b)] : undefined;
+    if (!usableCell(cell)) return null;
+    return {
+        starId,
+        branch: b,
+        status: cell.status,
+        folded: cell.foldedGrade !== undefined,
+        inferenceIds: Array.isArray(cell.inferenceIds) ? [...cell.inferenceIds].sort() : [],
+        gapReason: cell.status === 'UNRESOLVED' ? cell.reason : null
+    };
 }
 
 const LEAF_KEYS = ['op', 'star', 'grades'];

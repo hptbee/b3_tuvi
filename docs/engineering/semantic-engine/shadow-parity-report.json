@@ -1,0 +1,428 @@
+{
+  "schema": "shadow-parity-report/v1",
+  "gate": "internal-shadow-evaluation/v1",
+  "label": "EXPERIMENTAL_NOT_APPROVED",
+  "note": "Internal engineering evidence. Aggregate counts on the fixed engineering cohort, not prevalence. Parity shows the semantic engine and the adapter reproduce the current runtime on this cohort; it says nothing about whether any claim is correct for its source. Not an owner decision, Source Review score, expert verification, approval or release. No birth input, chart payload, wording or source locator is stored.",
+  "cohort": {
+    "id": "solar-1984-1995-monthly15-hours0-6-12-18-sex-v1",
+    "charts": 1152,
+    "inputSha256": "832ede7ac4ad680293365b09c2f4f2861a042802d6014d0eb2ad429bdbfdb630",
+    "applicabilityOutputSha256": "f6ba17c85af1dae369ca8beed70ed9e770e685e0cc33eefd786e2af026052ccb"
+  },
+  "totals": {
+    "claims": 14,
+    "charts": 1152,
+    "chartsWithAnyClaim": 647,
+    "claimHits": 770,
+    "decisions": 16128,
+    "classifications": {
+      "PARITY": 16128,
+      "EXPECTED_UNRESOLVED": 0,
+      "CONTRACT_GAP": 0,
+      "IMPLEMENTATION_DEFECT": 0,
+      "SOURCE_DECISION_REQUIRED": 0
+    }
+  },
+  "parityBasis": {
+    "ADAPTED_PARITY": 14976,
+    "FORMULA_DELEGATED": 1152
+  },
+  "claims": [
+    {
+      "claimId": "interp-tu-phu-dong-cung-giap-menh",
+      "n": 1,
+      "adapterStatus": "FORMULA_BOUND",
+      "sourceProfile": "tan-bien",
+      "decisions": 1152,
+      "legacyEligible": 2,
+      "legacyNotEligible": 1150,
+      "semanticMatch": 2,
+      "semanticNoMatch": 1150,
+      "semanticUnresolved": 0,
+      "classifications": {
+        "PARITY": 1152,
+        "EXPECTED_UNRESOLVED": 0,
+        "CONTRACT_GAP": 0,
+        "IMPLEMENTATION_DEFECT": 0,
+        "SOURCE_DECISION_REQUIRED": 0
+      },
+      "parityBasis": {
+        "ADAPTED_PARITY": 0,
+        "FORMULA_DELEGATED": 1152
+      },
+      "reasonCodes": {
+        "FORMULA_BOUND_DELEGATED": 1152
+      },
+      "legacyNotEligibleReasons": {
+        "formula_runtime_not_matched": 190,
+        "year_stem_not_met": 12,
+        "year_stem_not_met+formula_runtime_not_matched": 948
+      },
+      "fires": 2
+    },
+    {
+      "claimId": "interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+      "n": 2,
+      "adapterStatus": "ADAPTED",
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "decisions": 1152,
+      "legacyEligible": 22,
+      "legacyNotEligible": 1130,
+      "semanticMatch": 22,
+      "semanticNoMatch": 1130,
+      "semanticUnresolved": 0,
+      "classifications": {
+        "PARITY": 1152,
+        "EXPECTED_UNRESOLVED": 0,
+        "CONTRACT_GAP": 0,
+        "IMPLEMENTATION_DEFECT": 0,
+        "SOURCE_DECISION_REQUIRED": 0
+      },
+      "parityBasis": {
+        "ADAPTED_PARITY": 1152,
+        "FORMULA_DELEGATED": 0
+      },
+      "reasonCodes": {},
+      "legacyNotEligibleReasons": {
+        "conditions_not_met": 1130
+      },
+      "fires": 22
+    },
+    {
+      "claimId": "interp-quanshu-phuc-duc-dong-luong-host",
+      "n": 3,
+      "adapterStatus": "ADAPTED",
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "decisions": 1152,
+      "legacyEligible": 20,
+      "legacyNotEligible": 1132,
+      "semanticMatch": 20,
+      "semanticNoMatch": 1132,
+      "semanticUnresolved": 0,
+      "classifications": {
+        "PARITY": 1152,
+        "EXPECTED_UNRESOLVED": 0,
+        "CONTRACT_GAP": 0,
+        "IMPLEMENTATION_DEFECT": 0,
+        "SOURCE_DECISION_REQUIRED": 0
+      },
+      "parityBasis": {
+        "ADAPTED_PARITY": 1152,
+        "FORMULA_DELEGATED": 0
+      },
+      "reasonCodes": {},
+      "legacyNotEligibleReasons": {
+        "conditions_not_met": 1132
+      },
+      "fires": 20
+    },
+    {
+      "claimId": "interp-quanshu-quan-loc-co-cu-dau-host",
+      "n": 4,
+      "adapterStatus": "ADAPTED",
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "decisions": 1152,
+      "legacyEligible": 4,
+      "legacyNotEligible": 1148,
+      "semanticMatch": 4,
+      "semanticNoMatch": 1148,
+      "semanticUnresolved": 0,
+      "classifications": {
+        "PARITY": 1152,
+        "EXPECTED_UNRESOLVED": 0,
+        "CONTRACT_GAP": 0,
+        "IMPLEMENTATION_DEFECT": 0,
+        "SOURCE_DECISION_REQUIRED": 0
+      },
+      "parityBasis": {
+        "ADAPTED_PARITY": 1152,
+        "FORMULA_DELEGATED": 0
+      },
+      "reasonCodes": {},
+      "legacyNotEligibleReasons": {
+        "conditions_not_met": 1148
+      },
+      "fires": 4
+    },
+    {
+      "claimId": "interp-quanshu-phuc-co-cu-host",
+      "n": 5,
+      "adapterStatus": "ADAPTED",
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "decisions": 1152,
+      "legacyEligible": 18,
+      "legacyNotEligible": 1134,
+      "semanticMatch": 18,
+      "semanticNoMatch": 1134,
+      "semanticUnresolved": 0,
+      "classifications": {
+        "PARITY": 1152,
+        "EXPECTED_UNRESOLVED": 0,
+        "CONTRACT_GAP": 0,
+        "IMPLEMENTATION_DEFECT": 0,
+        "SOURCE_DECISION_REQUIRED": 0
+      },
+      "parityBasis": {
+        "ADAPTED_PARITY": 1152,
+        "FORMULA_DELEGATED": 0
+      },
+      "reasonCodes": {},
+      "legacyNotEligibleReasons": {
+        "conditions_not_met": 1134
+      },
+      "fires": 18
+    },
+    {
+      "claimId": "interp-quanshu-tai-tuvi-pha-quan-host",
+      "n": 6,
+      "adapterStatus": "ADAPTED",
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "decisions": 1152,
+      "legacyEligible": 10,
+      "legacyNotEligible": 1142,
+      "semanticMatch": 10,
+      "semanticNoMatch": 1142,
+      "semanticUnresolved": 0,
+      "classifications": {
+        "PARITY": 1152,
+        "EXPECTED_UNRESOLVED": 0,
+        "CONTRACT_GAP": 0,
+        "IMPLEMENTATION_DEFECT": 0,
+        "SOURCE_DECISION_REQUIRED": 0
+      },
+      "parityBasis": {
+        "ADAPTED_PARITY": 1152,
+        "FORMULA_DELEGATED": 0
+      },
+      "reasonCodes": {},
+      "legacyNotEligibleReasons": {
+        "conditions_not_met": 1142
+      },
+      "fires": 10
+    },
+    {
+      "claimId": "interp-quanshu-quan-co-cu-mao-host",
+      "n": 7,
+      "adapterStatus": "ADAPTED",
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "decisions": 1152,
+      "legacyEligible": 18,
+      "legacyNotEligible": 1134,
+      "semanticMatch": 18,
+      "semanticNoMatch": 1134,
+      "semanticUnresolved": 0,
+      "classifications": {
+        "PARITY": 1152,
+        "EXPECTED_UNRESOLVED": 0,
+        "CONTRACT_GAP": 0,
+        "IMPLEMENTATION_DEFECT": 0,
+        "SOURCE_DECISION_REQUIRED": 0
+      },
+      "parityBasis": {
+        "ADAPTED_PARITY": 1152,
+        "FORMULA_DELEGATED": 0
+      },
+      "reasonCodes": {},
+      "legacyNotEligibleReasons": {
+        "conditions_not_met": 1134
+      },
+      "fires": 18
+    },
+    {
+      "claimId": "interp-quanshu-thien-di-thien-luong-host",
+      "n": 8,
+      "adapterStatus": "ADAPTED",
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "decisions": 1152,
+      "legacyEligible": 96,
+      "legacyNotEligible": 1056,
+      "semanticMatch": 96,
+      "semanticNoMatch": 1056,
+      "semanticUnresolved": 0,
+      "classifications": {
+        "PARITY": 1152,
+        "EXPECTED_UNRESOLVED": 0,
+        "CONTRACT_GAP": 0,
+        "IMPLEMENTATION_DEFECT": 0,
+        "SOURCE_DECISION_REQUIRED": 0
+      },
+      "parityBasis": {
+        "ADAPTED_PARITY": 1152,
+        "FORMULA_DELEGATED": 0
+      },
+      "reasonCodes": {},
+      "legacyNotEligibleReasons": {
+        "conditions_not_met": 1056
+      },
+      "fires": 96
+    },
+    {
+      "claimId": "interp-quanshu-no-boc-thien-luong-host",
+      "n": 9,
+      "adapterStatus": "ADAPTED",
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "decisions": 1152,
+      "legacyEligible": 92,
+      "legacyNotEligible": 1060,
+      "semanticMatch": 92,
+      "semanticNoMatch": 1060,
+      "semanticUnresolved": 0,
+      "classifications": {
+        "PARITY": 1152,
+        "EXPECTED_UNRESOLVED": 0,
+        "CONTRACT_GAP": 0,
+        "IMPLEMENTATION_DEFECT": 0,
+        "SOURCE_DECISION_REQUIRED": 0
+      },
+      "parityBasis": {
+        "ADAPTED_PARITY": 1152,
+        "FORMULA_DELEGATED": 0
+      },
+      "reasonCodes": {},
+      "legacyNotEligibleReasons": {
+        "conditions_not_met": 1060
+      },
+      "fires": 92
+    },
+    {
+      "claimId": "interp-quanshu-thien-di-cu-mon-host",
+      "n": 10,
+      "adapterStatus": "ADAPTED",
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "decisions": 1152,
+      "legacyEligible": 98,
+      "legacyNotEligible": 1054,
+      "semanticMatch": 98,
+      "semanticNoMatch": 1054,
+      "semanticUnresolved": 0,
+      "classifications": {
+        "PARITY": 1152,
+        "EXPECTED_UNRESOLVED": 0,
+        "CONTRACT_GAP": 0,
+        "IMPLEMENTATION_DEFECT": 0,
+        "SOURCE_DECISION_REQUIRED": 0
+      },
+      "parityBasis": {
+        "ADAPTED_PARITY": 1152,
+        "FORMULA_DELEGATED": 0
+      },
+      "reasonCodes": {},
+      "legacyNotEligibleReasons": {
+        "conditions_not_met": 1054
+      },
+      "fires": 98
+    },
+    {
+      "claimId": "interp-quanshu-dien-trach-thien-co-host",
+      "n": 11,
+      "adapterStatus": "ADAPTED",
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "decisions": 1152,
+      "legacyEligible": 92,
+      "legacyNotEligible": 1060,
+      "semanticMatch": 92,
+      "semanticNoMatch": 1060,
+      "semanticUnresolved": 0,
+      "classifications": {
+        "PARITY": 1152,
+        "EXPECTED_UNRESOLVED": 0,
+        "CONTRACT_GAP": 0,
+        "IMPLEMENTATION_DEFECT": 0,
+        "SOURCE_DECISION_REQUIRED": 0
+      },
+      "parityBasis": {
+        "ADAPTED_PARITY": 1152,
+        "FORMULA_DELEGATED": 0
+      },
+      "reasonCodes": {},
+      "legacyNotEligibleReasons": {
+        "conditions_not_met": 1060
+      },
+      "fires": 92
+    },
+    {
+      "claimId": "interp-quanshu-huynh-de-tu-vi-host",
+      "n": 12,
+      "adapterStatus": "ADAPTED",
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "decisions": 1152,
+      "legacyEligible": 88,
+      "legacyNotEligible": 1064,
+      "semanticMatch": 88,
+      "semanticNoMatch": 1064,
+      "semanticUnresolved": 0,
+      "classifications": {
+        "PARITY": 1152,
+        "EXPECTED_UNRESOLVED": 0,
+        "CONTRACT_GAP": 0,
+        "IMPLEMENTATION_DEFECT": 0,
+        "SOURCE_DECISION_REQUIRED": 0
+      },
+      "parityBasis": {
+        "ADAPTED_PARITY": 1152,
+        "FORMULA_DELEGATED": 0
+      },
+      "reasonCodes": {},
+      "legacyNotEligibleReasons": {
+        "conditions_not_met": 1064
+      },
+      "fires": 88
+    },
+    {
+      "claimId": "interp-quanshu-phu-the-thien-luong-host",
+      "n": 13,
+      "adapterStatus": "ADAPTED",
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "decisions": 1152,
+      "legacyEligible": 96,
+      "legacyNotEligible": 1056,
+      "semanticMatch": 96,
+      "semanticNoMatch": 1056,
+      "semanticUnresolved": 0,
+      "classifications": {
+        "PARITY": 1152,
+        "EXPECTED_UNRESOLVED": 0,
+        "CONTRACT_GAP": 0,
+        "IMPLEMENTATION_DEFECT": 0,
+        "SOURCE_DECISION_REQUIRED": 0
+      },
+      "parityBasis": {
+        "ADAPTED_PARITY": 1152,
+        "FORMULA_DELEGATED": 0
+      },
+      "reasonCodes": {},
+      "legacyNotEligibleReasons": {
+        "conditions_not_met": 1056
+      },
+      "fires": 96
+    },
+    {
+      "claimId": "interp-quanshu-phu-the-thien-tuong-host",
+      "n": 14,
+      "adapterStatus": "ADAPTED",
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "decisions": 1152,
+      "legacyEligible": 114,
+      "legacyNotEligible": 1038,
+      "semanticMatch": 114,
+      "semanticNoMatch": 1038,
+      "semanticUnresolved": 0,
+      "classifications": {
+        "PARITY": 1152,
+        "EXPECTED_UNRESOLVED": 0,
+        "CONTRACT_GAP": 0,
+        "IMPLEMENTATION_DEFECT": 0,
+        "SOURCE_DECISION_REQUIRED": 0
+      },
+      "parityBasis": {
+        "ADAPTED_PARITY": 1152,
+        "FORMULA_DELEGATED": 0
+      },
+      "reasonCodes": {},
+      "legacyNotEligibleReasons": {
+        "conditions_not_met": 1038
+      },
+      "fires": 114
+    }
+  ]
+}

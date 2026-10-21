@@ -110,7 +110,9 @@ export function validateScenario(doc) {
                 if (isObj(q)) qids.add(q.id);
             });
         }
-        const usesBrightness = treeOps([r.condition, ...(Array.isArray(r.qualifiers) ? r.qualifiers.map((q) => q?.condition) : [])]).has('brightness_in');
+        let ops = null;
+        try { ops = treeOps([r.condition, ...(Array.isArray(r.qualifiers) ? r.qualifiers.map((q) => q?.condition) : [])]); } catch { err(`${at} conditions must be acyclic bounded data`); }
+        const usesBrightness = ops !== null && ops.has('brightness_in');
         if (usesBrightness && !isStr(r.brightnessProfile)) err(`${at} uses brightness_in without a brightnessProfile`);
         if (!usesBrightness && r.brightnessProfile !== null) err(`${at} names a brightnessProfile but has no brightness_in leaf`);
         if (!validWitnesses(r.witnesses)) err(`${at}.witnesses must be {positive[], negative[]} of tuples`);
