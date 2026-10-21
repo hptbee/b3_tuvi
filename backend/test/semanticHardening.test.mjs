@@ -475,9 +475,10 @@ test('contradiction: cyclic and malformed relation metadata is rejected and neve
     // Duplicates are rejected, not merged.
     assert.throws(() => diagnoseCoFiring([fire('c-a')], [decl(), decl()], { knownClaimIds: KNOWN }), TypeError);
     assert.throws(() => diagnoseCoFiring([fire('c-a')], [decl({ id: 'rel-1' }), decl({ id: 'rel-2' })], { knownClaimIds: KNOWN }), TypeError);
-    // A getter-backed field is read by the plain validator, but the data it yields is still validated; it cannot smuggle an approval.
-    assert.equal(validateRelationDeclaration(gettered, { knownClaimIds: KNOWN }).ok, true);
-    assert.equal(effects(diagnoseCoFiring([fire('c-a'), fire('c-b')], [gettered], { knownClaimIds: KNOWN, claims: CLAIMS }))[0], 'NONE');
+    // Hardening V2 (SHADOW-D03 follow-up): a getter-backed field is no longer read at all. The declaration is copied as
+    // bounded plain data first, so an accessor is a structured rejection (not_plain_data) and can never activate anything.
+    assert.deepEqual(validateRelationDeclaration(gettered, { knownClaimIds: KNOWN }), { ok: false, errors: [{ code: 'not_plain_data', path: '' }] });
+    assert.throws(() => diagnoseCoFiring([fire('c-a'), fire('c-b')], [gettered], { knownClaimIds: KNOWN, claims: CLAIMS }), TypeError);
 });
 
 test('contradiction: a profile mismatch or unverified profile never yields an active contradiction', () => {
