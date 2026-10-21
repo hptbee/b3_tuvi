@@ -1,0 +1,6205 @@
+{
+ "schemaVersion": 1,
+ "kind": "claim-adjudication-preparation",
+ "scope": [
+  "#9",
+  "#12",
+  "#13",
+  "#14"
+ ],
+ "status": "AI preparation (worker B, model claude-opus-5-5). Not an owner decision, panel decision, Source Review score, c9 case, human verification, rights conclusion or release. No claim, eligibility, wording, RECORD_GRANTS, runtime, test or frozen file changed.",
+ "baseCommit": "1e82fb9",
+ "quotationPolicy": "Protected text described, not quoted; Han runs at most 4 characters except the title 紫微斗數全書; no T1/V1/H1 text.",
+ "reproducer": "docs/engineering/quality/adjudication/repro_09_12_13_14.mjs",
+ "cohort": {
+  "id": "solar-1984-1995-monthly15-hours0-6-12-18-sex-v1",
+  "inputSha256": "832ede7ac4ad680293365b09c2f4f2861a042802d6014d0eb2ad429bdbfdb630",
+  "charts": 1152,
+  "note": "engineering grid, not prevalence"
+ },
+ "w2Matrix": {
+  "file": "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.json",
+  "sha256": "1b9a65110fb8a051978d96786902af6b6f56cfc92d1868ab56b130e89d8fca86"
+ },
+ "sixAdverseSet": [
+  "Kình Dương",
+  "Đà La",
+  "Hỏa Tinh",
+  "Linh Tinh",
+  "Địa Không",
+  "Địa Kiếp"
+ ],
+ "commonRuntimeContract": "conditionTree star_present(target, host star) evaluated through sourcePalaceConditions (backend/src/interpretation/eligibility.js:85-111) and evaluateCondition (backend/src/engine/conditionEval.js:83); releasePermission withheld (eligibility.js:114-116); binding requires deep equality with the stored record (sourcePalaceBinding.js:271), so every predicate change below needs a new reviewed claim version and binding pin.",
+ "claims": {
+  "9": {
+   "n": 9,
+   "claimId": "interp-quanshu-no-boc-thien-luong-host",
+   "claimLine": "docs/knowledge/interpretation-claims.json:420",
+   "decision": "docs/knowledge/interpretation-decisions/juan2-foundational-no-boc-thien-luong.json",
+   "binding": "backend/src/knowledge/sourcePalaceBinding.js:105",
+   "reviews": [
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/review-a.json:210",
+    "docs/knowledge/research/juan2-palace/foundational-single-star-packet/review-b.json:254"
+   ],
+   "governingStatement": "Opening: many servants who help the master. Thiên Đồng co-host clause: servants who guard the house (same direction). Thiên Cơ co-host clause: servants not of one heart (不一心; opposite direction). No closing adverse tail.",
+   "disputed": [
+    "Precedence of the Thiên Cơ co-host clause (18/92: Thìn 12, Tuất 6) over the opening",
+    "Whether the same-direction Thiên Đồng clause (4/92) also replaces the opening",
+    "Reciprocal Thiên Cơ entry (context line 3, 晚招) is a separate statement; not adjudicated here"
+   ],
+   "axes": {
+    "precedence": [
+     "9A",
+     "9B",
+     "9C",
+     "9D"
+    ]
+   },
+   "wordingImpact": {
+    "9A": "None. Existing wording already says co-host branches are not interpreted; the favourable image still surfaces on the 18 Thiên Cơ charts.",
+    "9B": "None to the sentence. The sentence stops surfacing on the 18 Thiên Cơ co-host charts; the limitation cohost_branches_preserved_not_evaluated would describe only Thiên Đồng.",
+    "9C": "Requires a second, new attributed sentence for the Thiên Cơ branch (not drafted here); the opening sentence is unchanged.",
+    "9D": "None to the sentence; it surfaces only on sole-major and Thái Dương co-host charts."
+   },
+   "safety": "Low to medium. Relationship image (historical servant role). Fail-closed choices (9B, 9D) remove a favourable image where the same sentence says the opposite; 9C adds a negative-valence relationship note that needs its own harm review.",
+   "sourceConfidence": "Medium. Clause boundaries are unambiguous in the span; precedence is not stated by the source (CLAIMS_08_14 §2.4).",
+   "recommendation": {
+    "label": "AI recommendation — not an owner decision",
+    "choice": "9B",
+    "firesAfter": 74,
+    "rationale": "Specific-over-general for an opposite-direction co-host clause of the same sentence; same-direction Thiên Đồng clause stays (consistent with #14 Vũ Khúc treatment). Expressible today with star_absent; needs a new reviewed claim version, not an in-place edit.",
+    "fallback": "9A plus an owner-approved disclosure if the owner rules the claim is a textual attribution only."
+   },
+   "provenance": {
+    "claimId": "interp-quanshu-no-boc-thien-luong-host",
+    "locator": "juan2/奴仆宮/天梁",
+    "editionId": "iztro-juan2-2f00e2ab0c80",
+    "sourceProfile": "quanshu-iztro-2f00e2ab",
+    "span": {
+     "file": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-span.txt",
+     "sha256": "525f6d99ce9ea7241944b550fe9587f318eaad1e32c4d24bca43bc6380549989",
+     "chars": 23,
+     "matchesRecorded": true
+    },
+    "context": {
+     "file": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-context.txt",
+     "sha256": "5c5f7a54b37ec1695bd08f0b6c8691760955c3c3c1bdc33cae4569838986acf2",
+     "spanAtLine": 13,
+     "matchesRecorded": true
+    },
+    "wording": {
+     "sha256": "c3002bfb51953aece27e0871bf9df6bbe60fca73083685f892a503af6f4f130f",
+     "chars": 244,
+     "longestHanRun": 0,
+     "matchesRecorded": true
+    },
+    "releasePermission": "withheld"
+   },
+   "runtimePredicate": {
+    "op": "star_present",
+    "target": "no_boc",
+    "star": "Thiên Lương"
+   },
+   "firesBefore": 92,
+   "firesBeforeBySex": {
+    "male": 46,
+    "female": 46
+   },
+   "structural": {
+    "thienCoCohost": 18,
+    "thienCoBranches": {
+     "Thìn": 12,
+     "Tuất": 6
+    },
+    "thienDongCohost": 4
+   },
+   "interpretations": {
+    "9A": {
+     "label": "Both apply: opening is a textual attribution on every Thiên Lương host chart (status quo)",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "star_present",
+      "target": "no_boc",
+      "star": "Thiên Lương"
+     },
+     "firesBefore": 92,
+     "firesAfter": 92,
+     "removed": 0,
+     "removedBySex": {
+      "male": 0,
+      "female": 0
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1985,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "no_boc",
+       "hostBranch": "Dậu",
+       "hostMajorIds": [
+        "thai_duong",
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        4,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "no_boc",
+       "hostBranch": "Tí",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Hỏa Tinh",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        8,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "no_boc",
+       "hostBranch": "Mão",
+       "hostMajorIds": [
+        "thai_duong",
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "no_boc",
+       "hostBranch": "Dậu",
+       "hostMajorIds": [],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "no_boc",
+       "hostBranch": "Mùi",
+       "hostMajorIds": [
+        "thien_co"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La",
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      }
+     ],
+     "negativeKind": "host_star_absent_from_host_palace(host_star_in_opposite_palace)"
+    },
+    "9B": {
+     "label": "Thiên Cơ co-host clause overrides the opening (ALTERNATIVE_CASE exclusion)",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "no_boc",
+        "star": "Thiên Lương"
+       },
+       {
+        "op": "star_absent",
+        "target": "no_boc",
+        "star": "Thiên Cơ"
+       }
+      ]
+     },
+     "firesBefore": 92,
+     "firesAfter": 74,
+     "removed": 18,
+     "removedBySex": {
+      "male": 9,
+      "female": 9
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1985,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "no_boc",
+       "hostBranch": "Dậu",
+       "hostMajorIds": [
+        "thai_duong",
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        4,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "no_boc",
+       "hostBranch": "Tí",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Hỏa Tinh",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        8,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "no_boc",
+       "hostBranch": "Mão",
+       "hostMajorIds": [
+        "thai_duong",
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1986,
+        11,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "no_boc",
+       "hostBranch": "Thìn",
+       "hostMajorIds": [
+        "thien_co",
+        "thien_luong"
+       ],
+       "sixInHost": [
+        "Đà La"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Đà La"
+       ]
+      },
+      {
+       "input": [
+        1987,
+        12,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "no_boc",
+       "hostBranch": "Thìn",
+       "hostMajorIds": [
+        "thien_co",
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": true,
+       "sixInTamPhuongTuChinh": [
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeKind": "removed_by_this_interpretation"
+    },
+    "9C": {
+     "label": "Both apply, plus a separate alternative-case note on Thiên Cơ co-host charts",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "star_present",
+      "target": "no_boc",
+      "star": "Thiên Lương"
+     },
+     "firesBefore": 92,
+     "firesAfter": 92,
+     "removed": 0,
+     "removedBySex": {
+      "male": 0,
+      "female": 0
+     },
+     "alternativeCaseNoteFires": 18,
+     "positiveCases": [
+      {
+       "input": [
+        1986,
+        11,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "no_boc",
+       "hostBranch": "Thìn",
+       "hostMajorIds": [
+        "thien_co",
+        "thien_luong"
+       ],
+       "sixInHost": [
+        "Đà La"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Đà La"
+       ]
+      },
+      {
+       "input": [
+        1987,
+        12,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "no_boc",
+       "hostBranch": "Thìn",
+       "hostMajorIds": [
+        "thien_co",
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": true,
+       "sixInTamPhuongTuChinh": [
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "no_boc",
+       "hostBranch": "Dậu",
+       "hostMajorIds": [
+        "thai_duong",
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La",
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "no_boc",
+       "hostBranch": "Dậu",
+       "hostMajorIds": [],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "no_boc",
+       "hostBranch": "Mùi",
+       "hostMajorIds": [
+        "thien_co"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La",
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      }
+     ],
+     "negativeKind": "host_star_absent_from_host_palace(host_star_in_opposite_palace)"
+    },
+    "9D": {
+     "label": "Every co-host clause (Thiên Đồng and Thiên Cơ) replaces the opening",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "no_boc",
+        "star": "Thiên Lương"
+       },
+       {
+        "op": "star_absent",
+        "target": "no_boc",
+        "star": "Thiên Cơ"
+       },
+       {
+        "op": "star_absent",
+        "target": "no_boc",
+        "star": "Thiên Đồng"
+       }
+      ]
+     },
+     "firesBefore": 92,
+     "firesAfter": 70,
+     "removed": 22,
+     "removedBySex": {
+      "male": 11,
+      "female": 11
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1985,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "no_boc",
+       "hostBranch": "Dậu",
+       "hostMajorIds": [
+        "thai_duong",
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        4,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "no_boc",
+       "hostBranch": "Tí",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Hỏa Tinh",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        8,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "no_boc",
+       "hostBranch": "Mão",
+       "hostMajorIds": [
+        "thai_duong",
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1985,
+        12,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "no_boc",
+       "hostBranch": "Thân",
+       "hostMajorIds": [
+        "thien_dong",
+        "thien_luong"
+       ],
+       "sixInHost": [
+        "Địa Kiếp"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La",
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1991,
+        9,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "no_boc",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "thien_dong",
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La",
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeKind": "removed_by_this_interpretation"
+    }
+   }
+  },
+  "12": {
+   "n": 12,
+   "claimId": "interp-quanshu-huynh-de-tu-vi-host",
+   "claimLine": "docs/knowledge/interpretation-claims.json:564",
+   "decision": "docs/knowledge/interpretation-decisions/juan2-family-huynh-de-tu-vi.json",
+   "binding": "backend/src/knowledge/sourcePalaceBinding.js:52",
+   "reviews": [
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/review-a.json:96",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/review-b.json:109"
+   ],
+   "governingStatement": "Opening: an elder brother to rely on. Sibling-number clauses for Thiên Phủ, Thiên Tướng and Phá Quân co-hosts; a different-mothers alternative; closing tail: with the six adverse stars, harm (克害), and where siblings exist, lack of harmony (欠和).",
+   "disputed": [
+    "Tail as exclusion vs alternative-case note vs ignore",
+    "Tail scope: host palace (43) vs host incl. Thiên Không (50) vs tam phương tứ chính (73)",
+    "Sibling-count clauses (modifiers, not opposite direction)",
+    "Reciprocal Thiên Phủ / Phá Quân entries give other counts (not adjudicated)"
+   ],
+   "axes": {
+    "precedence": [
+     "12A",
+     "12B-*",
+     "12C-*"
+    ],
+    "tailScope": [
+     "*-host",
+     "*-hostTK",
+     "*-tptc"
+    ]
+   },
+   "wordingImpact": {
+    "12A": "None. Existing wording already says the adverse branches are retained and unevaluated.",
+    "12B": "None to the sentence; the clause about unevaluated adverse branches becomes partly redundant on surfaced charts (owner may later trim; not drafted).",
+    "12C": "Requires a new attributed sibling-harm sentence (not drafted); conflicts with the existing mitigation \"never surface the harm tail as a forecast\" (CLAIM_QUALITY_AUDIT.md:95)."
+   },
+   "safety": "Medium. Family-harm language. 12B removes the reliance image where its own sentence predicts harm; 12C would surface sibling-harm language and needs harm/family policy review; 12A keeps a reliance image on 43 harm-tail charts.",
+   "sourceConfidence": "Medium for the tail direction (harm is unambiguous). Low for tail scope: 加 does not state host vs tam phương; 空 is read as Địa Không by convention (空劫 pair), Thiên Không is not named.",
+   "recommendation": {
+    "label": "AI recommendation — not an owner decision",
+    "choice": "12B-host",
+    "firesAfter": 45,
+    "rationale": "Fail-closed exclusion of the opposite-direction tail at the narrowest defensible scope (host palace, Địa Không/Địa Kiếp). Wider scopes remain a reader question (SOURCE_AMBIGUITY); 12B-tptc would leave 15/88 and is not supported by explicit text.",
+    "fallback": "12A unchanged while withheld, if the owner rules textual attribution only."
+   },
+   "provenance": {
+    "claimId": "interp-quanshu-huynh-de-tu-vi-host",
+    "locator": "juan2/兄弟宮/紫微",
+    "editionId": "iztro-juan2-2f00e2ab0c80",
+    "sourceProfile": "quanshu-iztro-2f00e2ab",
+    "span": {
+     "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-span.txt",
+     "sha256": "fe1d0cd0683232fa5ab9bf3cfd9e81608314f94f9195e673bce0622ee8183e5a",
+     "chars": 50,
+     "matchesRecorded": true
+    },
+    "context": {
+     "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-context.txt",
+     "sha256": "942fc38de490d0204a85ed272da3f982db415162f69da9ae74623930ecfe2c97",
+     "spanAtLine": 2,
+     "matchesRecorded": true
+    },
+    "wording": {
+     "sha256": "13f6fd1a623b3e5b2d1b74517941a8a15a6f7710b2b1dea6f765f6bfa8f877b8",
+     "chars": 324,
+     "longestHanRun": 0,
+     "matchesRecorded": true
+    },
+    "releasePermission": "withheld"
+   },
+   "runtimePredicate": {
+    "op": "star_present",
+    "target": "huynh_de",
+    "star": "Tử Vi"
+   },
+   "firesBefore": 88,
+   "firesBeforeBySex": {
+    "male": 44,
+    "female": 44
+   },
+   "structural": null,
+   "interpretations": {
+    "12A": {
+     "label": "Ignore the tail for eligibility (status quo; tail stays a retained, unevaluated limitation)",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "star_present",
+      "target": "huynh_de",
+      "star": "Tử Vi"
+     },
+     "firesBefore": 88,
+     "firesAfter": 88,
+     "removed": 0,
+     "removedBySex": {
+      "male": 0,
+      "female": 0
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Mùi",
+       "hostMajorIds": [
+        "tu_vi",
+        "pha_quan"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        5,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Sửu",
+       "hostMajorIds": [
+        "tu_vi",
+        "pha_quan"
+       ],
+       "sixInHost": [
+        "Đà La"
+       ],
+       "thienKhongInHost": true,
+       "sixInTamPhuongTuChinh": [
+        "Đà La",
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        9,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "tu_vi",
+        "that_sat"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Đà La",
+        "Hỏa Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        3,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Thân",
+       "hostMajorIds": [
+        "that_sat"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        7,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Dậu",
+       "hostMajorIds": [],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La",
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeKind": "host_star_absent_from_host_palace(host_star_in_opposite_palace)"
+    },
+    "12B-host": {
+     "label": "Tail as EXCLUSION, scope host palace, Không = Địa Không",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "huynh_de",
+        "star": "Tử Vi"
+       },
+       {
+        "op": "star_absent",
+        "target": "huynh_de",
+        "star": "Kình Dương"
+       },
+       {
+        "op": "star_absent",
+        "target": "huynh_de",
+        "star": "Đà La"
+       },
+       {
+        "op": "star_absent",
+        "target": "huynh_de",
+        "star": "Hỏa Tinh"
+       },
+       {
+        "op": "star_absent",
+        "target": "huynh_de",
+        "star": "Linh Tinh"
+       },
+       {
+        "op": "star_absent",
+        "target": "huynh_de",
+        "star": "Địa Không"
+       },
+       {
+        "op": "star_absent",
+        "target": "huynh_de",
+        "star": "Địa Kiếp"
+       }
+      ]
+     },
+     "firesBefore": 88,
+     "firesAfter": 45,
+     "removed": 43,
+     "removedBySex": {
+      "male": 23,
+      "female": 20
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Mùi",
+       "hostMajorIds": [
+        "tu_vi",
+        "pha_quan"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        1,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Ngọ",
+       "hostMajorIds": [
+        "tu_vi"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": []
+      },
+      {
+       "input": [
+        1985,
+        11,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Sửu",
+       "hostMajorIds": [
+        "tu_vi",
+        "pha_quan"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        5,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Sửu",
+       "hostMajorIds": [
+        "tu_vi",
+        "pha_quan"
+       ],
+       "sixInHost": [
+        "Đà La"
+       ],
+       "thienKhongInHost": true,
+       "sixInTamPhuongTuChinh": [
+        "Đà La",
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        9,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "tu_vi",
+        "that_sat"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Đà La",
+        "Hỏa Tinh"
+       ]
+      }
+     ],
+     "negativeKind": "removed_by_this_interpretation"
+    },
+    "12B-hostTK": {
+     "label": "Tail as EXCLUSION, scope host palace, Không includes Thiên Không",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "huynh_de",
+        "star": "Tử Vi"
+       },
+       {
+        "op": "star_absent",
+        "target": "huynh_de",
+        "star": "Kình Dương"
+       },
+       {
+        "op": "star_absent",
+        "target": "huynh_de",
+        "star": "Đà La"
+       },
+       {
+        "op": "star_absent",
+        "target": "huynh_de",
+        "star": "Hỏa Tinh"
+       },
+       {
+        "op": "star_absent",
+        "target": "huynh_de",
+        "star": "Linh Tinh"
+       },
+       {
+        "op": "star_absent",
+        "target": "huynh_de",
+        "star": "Địa Không"
+       },
+       {
+        "op": "star_absent",
+        "target": "huynh_de",
+        "star": "Địa Kiếp"
+       },
+       {
+        "op": "star_absent",
+        "target": "huynh_de",
+        "star": "Thiên Không"
+       }
+      ]
+     },
+     "firesBefore": 88,
+     "firesAfter": 38,
+     "removed": 50,
+     "removedBySex": {
+      "male": 27,
+      "female": 23
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Mùi",
+       "hostMajorIds": [
+        "tu_vi",
+        "pha_quan"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        1,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Ngọ",
+       "hostMajorIds": [
+        "tu_vi"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": []
+      },
+      {
+       "input": [
+        1985,
+        11,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Sửu",
+       "hostMajorIds": [
+        "tu_vi",
+        "pha_quan"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1987,
+        2,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Thìn",
+       "hostMajorIds": [
+        "tu_vi",
+        "thien_tuong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": true,
+       "sixInTamPhuongTuChinh": [
+        "Hỏa Tinh",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1988,
+        4,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "tu_vi",
+        "that_sat"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": true,
+       "sixInTamPhuongTuChinh": [
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeKind": "removed_by_this_interpretation"
+    },
+    "12B-tptc": {
+     "label": "Tail as EXCLUSION, scope tam phương tứ chính (加 reaches the three-and-four)",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "huynh_de",
+        "star": "Tử Vi"
+       },
+       {
+        "op": "not",
+        "item": {
+         "op": "tam_phuong_tu_chinh",
+         "target": "huynh_de",
+         "stars": [
+          "Kình Dương"
+         ]
+        }
+       },
+       {
+        "op": "not",
+        "item": {
+         "op": "tam_phuong_tu_chinh",
+         "target": "huynh_de",
+         "stars": [
+          "Đà La"
+         ]
+        }
+       },
+       {
+        "op": "not",
+        "item": {
+         "op": "tam_phuong_tu_chinh",
+         "target": "huynh_de",
+         "stars": [
+          "Hỏa Tinh"
+         ]
+        }
+       },
+       {
+        "op": "not",
+        "item": {
+         "op": "tam_phuong_tu_chinh",
+         "target": "huynh_de",
+         "stars": [
+          "Linh Tinh"
+         ]
+        }
+       },
+       {
+        "op": "not",
+        "item": {
+         "op": "tam_phuong_tu_chinh",
+         "target": "huynh_de",
+         "stars": [
+          "Địa Không"
+         ]
+        }
+       },
+       {
+        "op": "not",
+        "item": {
+         "op": "tam_phuong_tu_chinh",
+         "target": "huynh_de",
+         "stars": [
+          "Địa Kiếp"
+         ]
+        }
+       }
+      ]
+     },
+     "firesBefore": 88,
+     "firesAfter": 15,
+     "removed": 73,
+     "removedBySex": {
+      "male": 36,
+      "female": 37
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1985,
+        1,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Ngọ",
+       "hostMajorIds": [
+        "tu_vi"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": []
+      },
+      {
+       "input": [
+        1986,
+        3,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "tu_vi",
+        "that_sat"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": []
+      },
+      {
+       "input": [
+        1987,
+        1,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Dậu",
+       "hostMajorIds": [
+        "tu_vi",
+        "tham_lang"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": []
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Mùi",
+       "hostMajorIds": [
+        "tu_vi",
+        "pha_quan"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        11,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Sửu",
+       "hostMajorIds": [
+        "tu_vi",
+        "pha_quan"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeKind": "removed_by_this_interpretation"
+    },
+    "12C-host": {
+     "label": "Tail as ALTERNATIVE_CASE note: opening unchanged, separate tail note (host scope)",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "star_present",
+      "target": "huynh_de",
+      "star": "Tử Vi"
+     },
+     "firesBefore": 88,
+     "firesAfter": 88,
+     "removed": 0,
+     "removedBySex": {
+      "male": 0,
+      "female": 0
+     },
+     "alternativeCaseNoteFires": 43,
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        5,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Sửu",
+       "hostMajorIds": [
+        "tu_vi",
+        "pha_quan"
+       ],
+       "sixInHost": [
+        "Đà La"
+       ],
+       "thienKhongInHost": true,
+       "sixInTamPhuongTuChinh": [
+        "Đà La",
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        9,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "tu_vi",
+        "that_sat"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Đà La",
+        "Hỏa Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Mùi",
+       "hostMajorIds": [
+        "tu_vi",
+        "pha_quan"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        3,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Thân",
+       "hostMajorIds": [
+        "that_sat"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        7,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Dậu",
+       "hostMajorIds": [],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La",
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeKind": "host_star_absent_from_host_palace(host_star_in_opposite_palace)"
+    },
+    "12C-hostTK": {
+     "label": "Tail as ALTERNATIVE_CASE note (host scope incl. Thiên Không)",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "star_present",
+      "target": "huynh_de",
+      "star": "Tử Vi"
+     },
+     "firesBefore": 88,
+     "firesAfter": 88,
+     "removed": 0,
+     "removedBySex": {
+      "male": 0,
+      "female": 0
+     },
+     "alternativeCaseNoteFires": 50,
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        5,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Sửu",
+       "hostMajorIds": [
+        "tu_vi",
+        "pha_quan"
+       ],
+       "sixInHost": [
+        "Đà La"
+       ],
+       "thienKhongInHost": true,
+       "sixInTamPhuongTuChinh": [
+        "Đà La",
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        9,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "tu_vi",
+        "that_sat"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Đà La",
+        "Hỏa Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Mùi",
+       "hostMajorIds": [
+        "tu_vi",
+        "pha_quan"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        3,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Thân",
+       "hostMajorIds": [
+        "that_sat"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        7,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Dậu",
+       "hostMajorIds": [],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La",
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeKind": "host_star_absent_from_host_palace(host_star_in_opposite_palace)"
+    },
+    "12C-tptc": {
+     "label": "Tail as ALTERNATIVE_CASE note (tam phương tứ chính scope)",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "star_present",
+      "target": "huynh_de",
+      "star": "Tử Vi"
+     },
+     "firesBefore": 88,
+     "firesAfter": 88,
+     "removed": 0,
+     "removedBySex": {
+      "male": 0,
+      "female": 0
+     },
+     "alternativeCaseNoteFires": 73,
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Mùi",
+       "hostMajorIds": [
+        "tu_vi",
+        "pha_quan"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        5,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Sửu",
+       "hostMajorIds": [
+        "tu_vi",
+        "pha_quan"
+       ],
+       "sixInHost": [
+        "Đà La"
+       ],
+       "thienKhongInHost": true,
+       "sixInTamPhuongTuChinh": [
+        "Đà La",
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        1,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Ngọ",
+       "hostMajorIds": [
+        "tu_vi"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": []
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        3,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Thân",
+       "hostMajorIds": [
+        "that_sat"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        7,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "huynh_de",
+       "hostBranch": "Dậu",
+       "hostMajorIds": [],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La",
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeKind": "host_star_absent_from_host_palace(host_star_in_opposite_palace)"
+    }
+   }
+  },
+  "13": {
+   "n": 13,
+   "claimId": "interp-quanshu-phu-the-thien-luong-host",
+   "claimLine": "docs/knowledge/interpretation-claims.json:613",
+   "decision": "docs/knowledge/interpretation-decisions/juan2-family-phu-the-thien-luong.json",
+   "binding": "backend/src/knowledge/sourcePalaceBinding.js:65",
+   "reviews": [
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/review-a.json:255-257",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/review-b.json:261-266"
+   ],
+   "governingStatement": "Opening: the wife should be senior (大) and of fine appearance. Thiên Đồng (harmony) and Thiên Cơ (fair, virtuous wife) co-host clauses point the same way. Closing tail: with the six adverse stars, discord (不和順). The transcription has 朵 where 多 is the likely reading; retained, not emended.",
+   "disputed": [
+    "Tail as exclusion vs alternative-case note vs ignore",
+    "Tail scope host (40) / host+Thiên Không (46) / tam phương tứ chính (85)",
+    "Owner sex scope: opening speaks of the wife; section uses 男女 explicitly elsewhere (context lines 10, 11, 16)",
+    "Reading 大 as seniority (review B line 261)",
+    "Approved wording quotes a 5-character Han run (wording-policy item)"
+   ],
+   "axes": {
+    "precedence": [
+     "13A",
+     "13B-*",
+     "13C-*"
+    ],
+    "tailScope": [
+     "*-host",
+     "*-hostTK",
+     "*-tptc"
+    ],
+    "ownerSex": [
+     "13G-male",
+     "13G-neutral",
+     "13G-keep"
+    ]
+   },
+   "wordingImpact": {
+    "13A": "None.",
+    "13B": "None to the sentence; surfaces only on charts without the six in host.",
+    "13C": "Requires a new attributed discord sentence (not drafted).",
+    "13G-male": "None to the sentence; it stops surfacing on female-owner charts. The limitation historical_gender_and_relative_age_preserved still applies.",
+    "13G-neutral": "Material rewrite: the wife/seniority image would be replaced by a spouse-level description. Review A line 257 records that the approved match does not generalise into a gender-neutral claim, so this is a new claim needing new review, not a wording tweak.",
+    "13G-keep": "None; female owners continue to see a wife description of their own spouse palace."
+   },
+   "safety": "Medium. Spouse traits and historical gender/age norms; discord tail on 40 charts. 13G-keep shows a husband-perspective wife description to 48 female-owner charts (category error, not just tone). 13G-neutral risks presenting a reconstructed sentence as source text. Binary sex input only (1/−1); any non-binary policy is outside the current input model.",
+   "sourceConfidence": "Medium for male perspective (the section says 男女 when both apply and this entry does not). Medium for tail direction (不和順 clear despite the 朵 anomaly).",
+   "recommendation": {
+    "label": "AI recommendation — not an owner decision",
+    "choice": "13G-male+B-host",
+    "firesAfter": 30,
+    "rationale": "Male-owner restriction (needs a new owner-sex gate; no grammar operator exists, so a runtime contract change in a separate PR) plus host-scope tail exclusion. Gender-neutral reframing is not recommended because it would no longer be an attribution of this source sentence.",
+    "fallback": "13B-host (56/96) with the existing gendered limitation, if the owner declines a new owner-sex gate."
+   },
+   "provenance": {
+    "claimId": "interp-quanshu-phu-the-thien-luong-host",
+    "locator": "juan2/夫妻宮/天梁",
+    "editionId": "iztro-juan2-2f00e2ab0c80",
+    "sourceProfile": "quanshu-iztro-2f00e2ab",
+    "span": {
+     "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-span.txt",
+     "sha256": "c241087fa39c77a40db731dec371f0e141a00c79c80652ce877fd560baa41aed",
+     "chars": 32,
+     "matchesRecorded": true
+    },
+    "context": {
+     "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-context.txt",
+     "sha256": "edc5f04d128d12cadd447f093e983621b177c61bdf80a7b048bf42fdcfa3ce38",
+     "spanAtLine": 14,
+     "matchesRecorded": true
+    },
+    "wording": {
+     "sha256": "bb6f290924b0bcb1483d8400377f7011c9b1c8a8342a9c65c4348dae8a6ff41d",
+     "chars": 387,
+     "longestHanRun": 5,
+     "matchesRecorded": true
+    },
+    "releasePermission": "withheld"
+   },
+   "runtimePredicate": {
+    "op": "star_present",
+    "target": "phu_the",
+    "star": "Thiên Lương"
+   },
+   "firesBefore": 96,
+   "firesBeforeBySex": {
+    "male": 48,
+    "female": 48
+   },
+   "structural": {
+    "hostTail": 40,
+    "hostTailBySex": {
+     "male": 18,
+     "female": 22
+    }
+   },
+   "interpretations": {
+    "13A": {
+     "label": "Ignore the tail for eligibility (status quo; tail stays a retained, unevaluated limitation)",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "star_present",
+      "target": "phu_the",
+      "star": "Thiên Lương"
+     },
+     "firesBefore": 96,
+     "firesAfter": 96,
+     "removed": 0,
+     "removedBySex": {
+      "male": 0,
+      "female": 0
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        3,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mùi",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        4,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Thân",
+       "hostMajorIds": [
+        "thien_dong",
+        "thien_luong"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        4,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Đà La",
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Thân",
+       "hostMajorIds": [],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        10,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "thien_dong"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Đà La",
+        "Hỏa Tinh"
+       ]
+      }
+     ],
+     "negativeKind": "host_star_absent_from_host_palace(host_star_in_opposite_palace)"
+    },
+    "13B-host": {
+     "label": "Tail as EXCLUSION, scope host palace, Không = Địa Không",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "phu_the",
+        "star": "Thiên Lương"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Kình Dương"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Đà La"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Hỏa Tinh"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Linh Tinh"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Địa Không"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Địa Kiếp"
+       }
+      ]
+     },
+     "firesBefore": 96,
+     "firesAfter": 56,
+     "removed": 40,
+     "removedBySex": {
+      "male": 18,
+      "female": 22
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        3,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mùi",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        4,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Đà La",
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        8,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dậu",
+       "hostMajorIds": [
+        "thai_duong",
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La",
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        4,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Thân",
+       "hostMajorIds": [
+        "thien_dong",
+        "thien_luong"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        5,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mão",
+       "hostMajorIds": [
+        "thai_duong",
+        "thien_luong"
+       ],
+       "sixInHost": [
+        "Kình Dương"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      }
+     ],
+     "negativeKind": "removed_by_this_interpretation"
+    },
+    "13B-hostTK": {
+     "label": "Tail as EXCLUSION, scope host palace, Không includes Thiên Không",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "phu_the",
+        "star": "Thiên Lương"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Kình Dương"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Đà La"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Hỏa Tinh"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Linh Tinh"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Địa Không"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Địa Kiếp"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Thiên Không"
+       }
+      ]
+     },
+     "firesBefore": 96,
+     "firesAfter": 50,
+     "removed": 46,
+     "removedBySex": {
+      "male": 21,
+      "female": 25
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        3,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mùi",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        4,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Đà La",
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        8,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dậu",
+       "hostMajorIds": [
+        "thai_duong",
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La",
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1986,
+        8,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mão",
+       "hostMajorIds": [
+        "thai_duong",
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": true,
+       "sixInTamPhuongTuChinh": []
+      },
+      {
+       "input": [
+        1995,
+        2,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tí",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": true,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương"
+       ]
+      }
+     ],
+     "negativeKind": "removed_by_this_interpretation"
+    },
+    "13B-tptc": {
+     "label": "Tail as EXCLUSION, scope tam phương tứ chính (加 reaches the three-and-four)",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "phu_the",
+        "star": "Thiên Lương"
+       },
+       {
+        "op": "not",
+        "item": {
+         "op": "tam_phuong_tu_chinh",
+         "target": "phu_the",
+         "stars": [
+          "Kình Dương"
+         ]
+        }
+       },
+       {
+        "op": "not",
+        "item": {
+         "op": "tam_phuong_tu_chinh",
+         "target": "phu_the",
+         "stars": [
+          "Đà La"
+         ]
+        }
+       },
+       {
+        "op": "not",
+        "item": {
+         "op": "tam_phuong_tu_chinh",
+         "target": "phu_the",
+         "stars": [
+          "Hỏa Tinh"
+         ]
+        }
+       },
+       {
+        "op": "not",
+        "item": {
+         "op": "tam_phuong_tu_chinh",
+         "target": "phu_the",
+         "stars": [
+          "Linh Tinh"
+         ]
+        }
+       },
+       {
+        "op": "not",
+        "item": {
+         "op": "tam_phuong_tu_chinh",
+         "target": "phu_the",
+         "stars": [
+          "Địa Không"
+         ]
+        }
+       },
+       {
+        "op": "not",
+        "item": {
+         "op": "tam_phuong_tu_chinh",
+         "target": "phu_the",
+         "stars": [
+          "Địa Kiếp"
+         ]
+        }
+       }
+      ]
+     },
+     "firesBefore": 96,
+     "firesAfter": 11,
+     "removed": 85,
+     "removedBySex": {
+      "male": 41,
+      "female": 44
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1985,
+        4,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Hợi",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": []
+      },
+      {
+       "input": [
+        1986,
+        8,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mão",
+       "hostMajorIds": [
+        "thai_duong",
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": true,
+       "sixInTamPhuongTuChinh": []
+      },
+      {
+       "input": [
+        1986,
+        10,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": []
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        3,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mùi",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        4,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Đà La",
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeKind": "removed_by_this_interpretation"
+    },
+    "13C-host": {
+     "label": "Tail as ALTERNATIVE_CASE note: opening unchanged, separate tail note (host scope)",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "star_present",
+      "target": "phu_the",
+      "star": "Thiên Lương"
+     },
+     "firesBefore": 96,
+     "firesAfter": 96,
+     "removed": 0,
+     "removedBySex": {
+      "male": 0,
+      "female": 0
+     },
+     "alternativeCaseNoteFires": 40,
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        4,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Thân",
+       "hostMajorIds": [
+        "thien_dong",
+        "thien_luong"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        5,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mão",
+       "hostMajorIds": [
+        "thai_duong",
+        "thien_luong"
+       ],
+       "sixInHost": [
+        "Kình Dương"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        3,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mùi",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Thân",
+       "hostMajorIds": [],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        10,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "thien_dong"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Đà La",
+        "Hỏa Tinh"
+       ]
+      }
+     ],
+     "negativeKind": "host_star_absent_from_host_palace(host_star_in_opposite_palace)"
+    },
+    "13C-hostTK": {
+     "label": "Tail as ALTERNATIVE_CASE note (host scope incl. Thiên Không)",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "star_present",
+      "target": "phu_the",
+      "star": "Thiên Lương"
+     },
+     "firesBefore": 96,
+     "firesAfter": 96,
+     "removed": 0,
+     "removedBySex": {
+      "male": 0,
+      "female": 0
+     },
+     "alternativeCaseNoteFires": 46,
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        4,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Thân",
+       "hostMajorIds": [
+        "thien_dong",
+        "thien_luong"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        5,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mão",
+       "hostMajorIds": [
+        "thai_duong",
+        "thien_luong"
+       ],
+       "sixInHost": [
+        "Kình Dương"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        3,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mùi",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Thân",
+       "hostMajorIds": [],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        10,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "thien_dong"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Đà La",
+        "Hỏa Tinh"
+       ]
+      }
+     ],
+     "negativeKind": "host_star_absent_from_host_palace(host_star_in_opposite_palace)"
+    },
+    "13C-tptc": {
+     "label": "Tail as ALTERNATIVE_CASE note (tam phương tứ chính scope)",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "star_present",
+      "target": "phu_the",
+      "star": "Thiên Lương"
+     },
+     "firesBefore": 96,
+     "firesAfter": 96,
+     "removed": 0,
+     "removedBySex": {
+      "male": 0,
+      "female": 0
+     },
+     "alternativeCaseNoteFires": 85,
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        3,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mùi",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        4,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Thân",
+       "hostMajorIds": [
+        "thien_dong",
+        "thien_luong"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        4,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Hợi",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": []
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Thân",
+       "hostMajorIds": [],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        10,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "thien_dong"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Đà La",
+        "Hỏa Tinh"
+       ]
+      }
+     ],
+     "negativeKind": "host_star_absent_from_host_palace(host_star_in_opposite_palace)"
+    },
+    "13G-male": {
+     "label": "Restrict to male-owner charts (historical owner-as-husband reading); NOT expressible in the current grammar",
+     "expressibleInCurrentGrammar": false,
+     "predicate": {
+      "op": "star_present",
+      "target": "phu_the",
+      "star": "Thiên Lương",
+      "ownerSexGate": "male (new gate; no grammar operator exists)"
+     },
+     "firesBefore": 96,
+     "firesAfter": 48,
+     "removed": 48,
+     "removedBySex": {
+      "male": 0,
+      "female": 48
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        3,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mùi",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        4,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Thân",
+       "hostMajorIds": [
+        "thien_dong",
+        "thien_luong"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        4,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Đà La",
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        3,
+        15,
+        12,
+        -1
+       ],
+       "owner": "female",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mùi",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        4,
+        15,
+        12,
+        -1
+       ],
+       "owner": "female",
+       "hostPalace": "phu_the",
+       "hostBranch": "Thân",
+       "hostMajorIds": [
+        "thien_dong",
+        "thien_luong"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeKind": "removed_by_this_interpretation"
+    },
+    "13G-neutral": {
+     "label": "Gender-neutral reframing of the wording; predicate unchanged",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "star_present",
+      "target": "phu_the",
+      "star": "Thiên Lương"
+     },
+     "firesBefore": 96,
+     "firesAfter": 96,
+     "removed": 0,
+     "removedBySex": {
+      "male": 0,
+      "female": 0
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        3,
+        15,
+        12,
+        -1
+       ],
+       "owner": "female",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mùi",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        4,
+        15,
+        12,
+        -1
+       ],
+       "owner": "female",
+       "hostPalace": "phu_the",
+       "hostBranch": "Thân",
+       "hostMajorIds": [
+        "thien_dong",
+        "thien_luong"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        4,
+        15,
+        18,
+        -1
+       ],
+       "owner": "female",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Đà La",
+        "Hỏa Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Thân",
+       "hostMajorIds": [],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        10,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "thien_dong"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Đà La",
+        "Hỏa Tinh"
+       ]
+      }
+     ],
+     "negativeKind": "host_star_absent_from_host_palace(host_star_in_opposite_palace)"
+    },
+    "13G-keep": {
+     "label": "Keep historical gendered wording on both owner sexes (status quo)",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "star_present",
+      "target": "phu_the",
+      "star": "Thiên Lương"
+     },
+     "firesBefore": 96,
+     "firesAfter": 96,
+     "removed": 0,
+     "removedBySex": {
+      "male": 0,
+      "female": 0
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        3,
+        15,
+        12,
+        -1
+       ],
+       "owner": "female",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mùi",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        4,
+        15,
+        12,
+        -1
+       ],
+       "owner": "female",
+       "hostPalace": "phu_the",
+       "hostBranch": "Thân",
+       "hostMajorIds": [
+        "thien_dong",
+        "thien_luong"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        4,
+        15,
+        18,
+        -1
+       ],
+       "owner": "female",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Đà La",
+        "Hỏa Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Thân",
+       "hostMajorIds": [],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        10,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "thien_dong"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Đà La",
+        "Hỏa Tinh"
+       ]
+      }
+     ],
+     "negativeKind": "host_star_absent_from_host_palace(host_star_in_opposite_palace)"
+    },
+    "13G-male+B-host": {
+     "label": "Combined: male-owner restriction and host-scope tail exclusion",
+     "expressibleInCurrentGrammar": false,
+     "predicate": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "phu_the",
+        "star": "Thiên Lương"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Kình Dương"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Đà La"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Hỏa Tinh"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Linh Tinh"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Địa Không"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Địa Kiếp"
+       }
+      ],
+      "ownerSexGate": "male (new gate; no grammar operator exists)"
+     },
+     "firesBefore": 96,
+     "firesAfter": 30,
+     "removed": 66,
+     "removedBySex": {
+      "male": 18,
+      "female": 48
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        3,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mùi",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        4,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Đà La",
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        8,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dậu",
+       "hostMajorIds": [
+        "thai_duong",
+        "thien_luong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Đà La",
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        4,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Thân",
+       "hostMajorIds": [
+        "thien_dong",
+        "thien_luong"
+       ],
+       "sixInHost": [
+        "Hỏa Tinh"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Hỏa Tinh",
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        5,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mão",
+       "hostMajorIds": [
+        "thai_duong",
+        "thien_luong"
+       ],
+       "sixInHost": [
+        "Kình Dương"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      }
+     ],
+     "negativeKind": "removed_by_this_interpretation"
+    }
+   }
+  },
+  "14": {
+   "n": 14,
+   "claimId": "interp-quanshu-phu-the-thien-tuong-host",
+   "claimLine": "docs/knowledge/interpretation-claims.json:664",
+   "decision": "docs/knowledge/interpretation-decisions/juan2-family-phu-the-thien-tuong.json",
+   "binding": "backend/src/knowledge/sourcePalaceBinding.js:78",
+   "reviews": [
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/review-a.json:413-415",
+    "docs/knowledge/research/juan2-palace/foundational-family-packet/review-b.json:417-424"
+   ],
+   "governingStatement": "Opening: a fair and virtuous spouse (wife), a husband who should be older, and marriage within kin (親上成親). Co-host clauses: Tử Vi growing old together; Vũ Khúc little harmony (少和; opposite); Liêm Trinh harm avoided if 入廟 (入廟免刑). Closing tail: with the six adverse stars, harm to the spouse (刑克).",
+   "disputed": [
+    "Tail as exclusion vs alternative-case note vs ignore; scope host (52) / host+Thiên Không (54) / tam phương tứ chính (93)",
+    "Vũ Khúc co-host clause precedence (28; 22 also meet the tail)",
+    "入廟 reading L (Liêm Trinh) vs T (shared palace / Thiên Tướng) on 18 Liêm co-host charts",
+    "Owner sex scope: wife traits plus a relational husband-older clause",
+    "Reciprocal Tử Vi entry (context line 2) gives a younger-age reading for the Tử Vi + Thiên Tướng pair (14 hits)",
+    "Kin-marriage phrase (wording/safety item)"
+   ],
+   "axes": {
+    "precedence": [
+     "14A",
+     "14B-*",
+     "14C-*",
+     "14V",
+     "14P-T",
+     "14P-L"
+    ],
+    "tailScope": [
+     "*-host",
+     "*-hostTK",
+     "*-tptc"
+    ],
+    "ruMiao": [
+     "14L",
+     "14T"
+    ],
+    "ownerSex": [
+     "14G-male",
+     "14G-neutral",
+     "14G-keep"
+    ]
+   },
+   "wordingImpact": {
+    "14A": "None.",
+    "14B": "None to the sentence; surfaces only on charts without the six in host.",
+    "14C": "Requires a new attributed spouse-harm sentence (not drafted); spouse-harm language is the highest-risk text in the set.",
+    "14V": "None to the sentence.",
+    "14L": "None to the sentence; the limitation liem_trinh_brightness_branch_retained_not_evaluated would become a recorded exclusion.",
+    "14T": "None; the limitation would record the clause as satisfied by W2 on every Liêm co-host seat (no wording change required).",
+    "14G-male": "None to the sentence; stops surfacing on female-owner charts.",
+    "14G-neutral": "Material rewrite of wife/husband roles into spouse-level text; review B line 419 records that preserving wife and husband was deliberate. New claim, new review.",
+    "14G-keep": "None."
+   },
+   "safety": "Medium to high. Spouse-harm tail on 52 charts, kin-marriage phrase, gendered roles. Exclusion choices withhold the favourable image where its own sentence predicts spouse harm; the kin-marriage phrase stays a wording/policy question independent of the predicate.",
+   "sourceConfidence": "Medium for tail and Vũ Khúc direction. 入廟 reading: AI leans T (natal Thiên Tướng context line 29 ties temple at Tí/Ngọ to sharing with Liêm Trinh; under L the clause is unreachable at every Liêm–Thiên Tướng seat in W2), but this is a reader question (BRIGHTNESS_PROFILES.md:169). Sex scope: medium-low (husband-older clause is relational).",
+   "recommendation": {
+    "label": "AI recommendation — not an owner decision",
+    "choice": "14P-T (+ male-owner gate if adopted for #13)",
+    "firesAfter": 56,
+    "firesAfterWithMaleGate": 29,
+    "rationale": "Exclude the host-scope tail and the opposite-direction Vũ Khúc clause; adopt reading T so the Liêm clause is a same-direction modifier (no exclusion). Apply the same owner-sex decision as #13 for consistency, with lower confidence because 夫宜年長 is relational.",
+    "fallback": "14P-L (41/114) if a reader rules reading L."
+   },
+   "provenance": {
+    "claimId": "interp-quanshu-phu-the-thien-tuong-host",
+    "locator": "juan2/夫妻宮/天相",
+    "editionId": "iztro-juan2-2f00e2ab0c80",
+    "sourceProfile": "quanshu-iztro-2f00e2ab",
+    "span": {
+     "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-span.txt",
+     "sha256": "37ecb598f32da2f117340fa258b14e6c262a6004079f7b42e38b80e52e0fca73",
+     "chars": 45,
+     "matchesRecorded": true
+    },
+    "context": {
+     "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-context.txt",
+     "sha256": "d889dcd19caabb150b5b371fbf20b3bc33d1aed2b7a9e36db4bf03e7b0060104",
+     "spanAtLine": 13,
+     "matchesRecorded": true
+    },
+    "wording": {
+     "sha256": "5a1c85f939f4f0c75b44cbf3d6090fa6509a7397333a0c867260b63677e57f91",
+     "chars": 404,
+     "longestHanRun": 4,
+     "matchesRecorded": true
+    },
+    "releasePermission": "withheld"
+   },
+   "runtimePredicate": {
+    "op": "star_present",
+    "target": "phu_the",
+    "star": "Thiên Tướng"
+   },
+   "firesBefore": 114,
+   "firesBeforeBySex": {
+    "male": 57,
+    "female": 57
+   },
+   "structural": {
+    "liemCohost": 18,
+    "liemCohostBranches": {
+     "Tí": 6,
+     "Ngọ": 12
+    },
+    "liemW2Grades": {
+     "平和": 18
+    },
+    "thienTuongW2GradesOnLiemHits": {
+     "廟": 18
+    },
+    "readingL_exemptionHolds": 0,
+    "readingT_exemptionHolds": 18,
+    "liemCohostAlsoHostTail": 3,
+    "vuKhucCohost": 28,
+    "vuKhucAlsoHostTail": 22,
+    "tuViCohost": 14,
+    "liemSeatsOutsideTyNgo": 0,
+    "hostTail": 52,
+    "hostTailBySex": {
+     "male": 25,
+     "female": 27
+    }
+   },
+   "interpretations": {
+    "14A": {
+     "label": "Ignore the tail for eligibility (status quo; tail stays a retained, unevaluated limitation)",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "star_present",
+      "target": "phu_the",
+      "star": "Thiên Tướng"
+     },
+     "firesBefore": 114,
+     "firesAfter": 114,
+     "removed": 0,
+     "removedBySex": {
+      "male": 0,
+      "female": 0
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "vu_khuc",
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tí",
+       "hostMajorIds": [
+        "thien_tuong",
+        "liem_trinh"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [],
+       "w2LiemTrinhAtHost": "平和",
+       "w2ThienTuongAtHost": "廟"
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mão",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Kình Dương"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Hỏa Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1985,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "pha_quan"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        4,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "vu_khuc",
+        "pha_quan"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": []
+      }
+     ],
+     "negativeKind": "host_star_absent_from_host_palace(host_star_in_opposite_palace)"
+    },
+    "14B-host": {
+     "label": "Tail as EXCLUSION, scope host palace, Không = Địa Không",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "phu_the",
+        "star": "Thiên Tướng"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Kình Dương"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Đà La"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Hỏa Tinh"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Linh Tinh"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Địa Không"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Địa Kiếp"
+       }
+      ]
+     },
+     "firesBefore": 114,
+     "firesAfter": 62,
+     "removed": 52,
+     "removedBySex": {
+      "male": 25,
+      "female": 27
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tí",
+       "hostMajorIds": [
+        "thien_tuong",
+        "liem_trinh"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [],
+       "w2LiemTrinhAtHost": "平和",
+       "w2ThienTuongAtHost": "廟"
+      },
+      {
+       "input": [
+        1984,
+        7,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Hợi",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        2,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dậu",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "vu_khuc",
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mão",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Kình Dương"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Hỏa Tinh"
+       ]
+      }
+     ],
+     "negativeKind": "removed_by_this_interpretation"
+    },
+    "14B-hostTK": {
+     "label": "Tail as EXCLUSION, scope host palace, Không includes Thiên Không",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "phu_the",
+        "star": "Thiên Tướng"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Kình Dương"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Đà La"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Hỏa Tinh"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Linh Tinh"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Địa Không"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Địa Kiếp"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Thiên Không"
+       }
+      ]
+     },
+     "firesBefore": 114,
+     "firesAfter": 60,
+     "removed": 54,
+     "removedBySex": {
+      "male": 26,
+      "female": 28
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tí",
+       "hostMajorIds": [
+        "thien_tuong",
+        "liem_trinh"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [],
+       "w2LiemTrinhAtHost": "平和",
+       "w2ThienTuongAtHost": "廟"
+      },
+      {
+       "input": [
+        1984,
+        7,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Hợi",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        2,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dậu",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1993,
+        7,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tuất",
+       "hostMajorIds": [
+        "tu_vi",
+        "thien_tuong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": true,
+       "sixInTamPhuongTuChinh": [
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "vu_khuc",
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      }
+     ],
+     "negativeKind": "removed_by_this_interpretation"
+    },
+    "14B-tptc": {
+     "label": "Tail as EXCLUSION, scope tam phương tứ chính (加 reaches the three-and-four)",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "phu_the",
+        "star": "Thiên Tướng"
+       },
+       {
+        "op": "not",
+        "item": {
+         "op": "tam_phuong_tu_chinh",
+         "target": "phu_the",
+         "stars": [
+          "Kình Dương"
+         ]
+        }
+       },
+       {
+        "op": "not",
+        "item": {
+         "op": "tam_phuong_tu_chinh",
+         "target": "phu_the",
+         "stars": [
+          "Đà La"
+         ]
+        }
+       },
+       {
+        "op": "not",
+        "item": {
+         "op": "tam_phuong_tu_chinh",
+         "target": "phu_the",
+         "stars": [
+          "Hỏa Tinh"
+         ]
+        }
+       },
+       {
+        "op": "not",
+        "item": {
+         "op": "tam_phuong_tu_chinh",
+         "target": "phu_the",
+         "stars": [
+          "Linh Tinh"
+         ]
+        }
+       },
+       {
+        "op": "not",
+        "item": {
+         "op": "tam_phuong_tu_chinh",
+         "target": "phu_the",
+         "stars": [
+          "Địa Không"
+         ]
+        }
+       },
+       {
+        "op": "not",
+        "item": {
+         "op": "tam_phuong_tu_chinh",
+         "target": "phu_the",
+         "stars": [
+          "Địa Kiếp"
+         ]
+        }
+       }
+      ]
+     },
+     "firesBefore": 114,
+     "firesAfter": 21,
+     "removed": 93,
+     "removedBySex": {
+      "male": 48,
+      "female": 45
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tí",
+       "hostMajorIds": [
+        "thien_tuong",
+        "liem_trinh"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [],
+       "w2LiemTrinhAtHost": "平和",
+       "w2ThienTuongAtHost": "廟"
+      },
+      {
+       "input": [
+        1985,
+        3,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mùi",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": []
+      },
+      {
+       "input": [
+        1990,
+        4,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "vu_khuc",
+        "thien_tuong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": []
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        7,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Hợi",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        2,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dậu",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeKind": "removed_by_this_interpretation"
+    },
+    "14C-host": {
+     "label": "Tail as ALTERNATIVE_CASE note: opening unchanged, separate tail note (host scope)",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "star_present",
+      "target": "phu_the",
+      "star": "Thiên Tướng"
+     },
+     "firesBefore": 114,
+     "firesAfter": 114,
+     "removed": 0,
+     "removedBySex": {
+      "male": 0,
+      "female": 0
+     },
+     "alternativeCaseNoteFires": 52,
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "vu_khuc",
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mão",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Kình Dương"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Hỏa Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tí",
+       "hostMajorIds": [
+        "thien_tuong",
+        "liem_trinh"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [],
+       "w2LiemTrinhAtHost": "平和",
+       "w2ThienTuongAtHost": "廟"
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1985,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "pha_quan"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        4,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "vu_khuc",
+        "pha_quan"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": []
+      }
+     ],
+     "negativeKind": "host_star_absent_from_host_palace(host_star_in_opposite_palace)"
+    },
+    "14C-hostTK": {
+     "label": "Tail as ALTERNATIVE_CASE note (host scope incl. Thiên Không)",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "star_present",
+      "target": "phu_the",
+      "star": "Thiên Tướng"
+     },
+     "firesBefore": 114,
+     "firesAfter": 114,
+     "removed": 0,
+     "removedBySex": {
+      "male": 0,
+      "female": 0
+     },
+     "alternativeCaseNoteFires": 54,
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "vu_khuc",
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mão",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Kình Dương"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Hỏa Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tí",
+       "hostMajorIds": [
+        "thien_tuong",
+        "liem_trinh"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [],
+       "w2LiemTrinhAtHost": "平和",
+       "w2ThienTuongAtHost": "廟"
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1985,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "pha_quan"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        4,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "vu_khuc",
+        "pha_quan"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": []
+      }
+     ],
+     "negativeKind": "host_star_absent_from_host_palace(host_star_in_opposite_palace)"
+    },
+    "14C-tptc": {
+     "label": "Tail as ALTERNATIVE_CASE note (tam phương tứ chính scope)",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "star_present",
+      "target": "phu_the",
+      "star": "Thiên Tướng"
+     },
+     "firesBefore": 114,
+     "firesAfter": 114,
+     "removed": 0,
+     "removedBySex": {
+      "male": 0,
+      "female": 0
+     },
+     "alternativeCaseNoteFires": 93,
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "vu_khuc",
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mão",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Kình Dương"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Hỏa Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tí",
+       "hostMajorIds": [
+        "thien_tuong",
+        "liem_trinh"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [],
+       "w2LiemTrinhAtHost": "平和",
+       "w2ThienTuongAtHost": "廟"
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1985,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "pha_quan"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        4,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "vu_khuc",
+        "pha_quan"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": []
+      }
+     ],
+     "negativeKind": "host_star_absent_from_host_palace(host_star_in_opposite_palace)"
+    },
+    "14G-male": {
+     "label": "Restrict to male-owner charts (historical owner-as-husband reading); NOT expressible in the current grammar",
+     "expressibleInCurrentGrammar": false,
+     "predicate": {
+      "op": "star_present",
+      "target": "phu_the",
+      "star": "Thiên Tướng",
+      "ownerSexGate": "male (new gate; no grammar operator exists)"
+     },
+     "firesBefore": 114,
+     "firesAfter": 57,
+     "removed": 57,
+     "removedBySex": {
+      "male": 0,
+      "female": 57
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "vu_khuc",
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tí",
+       "hostMajorIds": [
+        "thien_tuong",
+        "liem_trinh"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [],
+       "w2LiemTrinhAtHost": "平和",
+       "w2ThienTuongAtHost": "廟"
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mão",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Kình Dương"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Hỏa Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        18,
+        -1
+       ],
+       "owner": "female",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "vu_khuc",
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Hỏa Tinh",
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        0,
+        -1
+       ],
+       "owner": "female",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tí",
+       "hostMajorIds": [
+        "thien_tuong",
+        "liem_trinh"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [],
+       "w2LiemTrinhAtHost": "平和",
+       "w2ThienTuongAtHost": "廟"
+      }
+     ],
+     "negativeKind": "removed_by_this_interpretation"
+    },
+    "14G-neutral": {
+     "label": "Gender-neutral reframing of the wording; predicate unchanged",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "star_present",
+      "target": "phu_the",
+      "star": "Thiên Tướng"
+     },
+     "firesBefore": 114,
+     "firesAfter": 114,
+     "removed": 0,
+     "removedBySex": {
+      "male": 0,
+      "female": 0
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        18,
+        -1
+       ],
+       "owner": "female",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "vu_khuc",
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Hỏa Tinh",
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        0,
+        -1
+       ],
+       "owner": "female",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tí",
+       "hostMajorIds": [
+        "thien_tuong",
+        "liem_trinh"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [],
+       "w2LiemTrinhAtHost": "平和",
+       "w2ThienTuongAtHost": "廟"
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        18,
+        -1
+       ],
+       "owner": "female",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mão",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Kình Dương"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1985,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "pha_quan"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        4,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "vu_khuc",
+        "pha_quan"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": []
+      }
+     ],
+     "negativeKind": "host_star_absent_from_host_palace(host_star_in_opposite_palace)"
+    },
+    "14G-keep": {
+     "label": "Keep historical gendered wording on both owner sexes (status quo)",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "star_present",
+      "target": "phu_the",
+      "star": "Thiên Tướng"
+     },
+     "firesBefore": 114,
+     "firesAfter": 114,
+     "removed": 0,
+     "removedBySex": {
+      "male": 0,
+      "female": 0
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        18,
+        -1
+       ],
+       "owner": "female",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "vu_khuc",
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Hỏa Tinh",
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        0,
+        -1
+       ],
+       "owner": "female",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tí",
+       "hostMajorIds": [
+        "thien_tuong",
+        "liem_trinh"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [],
+       "w2LiemTrinhAtHost": "平和",
+       "w2ThienTuongAtHost": "廟"
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        18,
+        -1
+       ],
+       "owner": "female",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mão",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Kình Dương"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1985,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "pha_quan"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        4,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "vu_khuc",
+        "pha_quan"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": []
+      }
+     ],
+     "negativeKind": "host_star_absent_from_host_palace(host_star_in_opposite_palace)"
+    },
+    "14G-male+B-host": {
+     "label": "Combined: male-owner restriction and host-scope tail exclusion",
+     "expressibleInCurrentGrammar": false,
+     "predicate": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "phu_the",
+        "star": "Thiên Tướng"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Kình Dương"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Đà La"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Hỏa Tinh"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Linh Tinh"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Địa Không"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Địa Kiếp"
+       }
+      ],
+      "ownerSexGate": "male (new gate; no grammar operator exists)"
+     },
+     "firesBefore": 114,
+     "firesAfter": 32,
+     "removed": 82,
+     "removedBySex": {
+      "male": 25,
+      "female": 57
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tí",
+       "hostMajorIds": [
+        "thien_tuong",
+        "liem_trinh"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [],
+       "w2LiemTrinhAtHost": "平和",
+       "w2ThienTuongAtHost": "廟"
+      },
+      {
+       "input": [
+        1984,
+        7,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Hợi",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        2,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dậu",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "vu_khuc",
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mão",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Kình Dương"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Hỏa Tinh"
+       ]
+      }
+     ],
+     "negativeKind": "removed_by_this_interpretation"
+    },
+    "14V": {
+     "label": "Vũ Khúc co-host clause overrides the opening (ALTERNATIVE_CASE exclusion)",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "phu_the",
+        "star": "Thiên Tướng"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Vũ Khúc"
+       }
+      ]
+     },
+     "firesBefore": 114,
+     "firesAfter": 86,
+     "removed": 28,
+     "removedBySex": {
+      "male": 14,
+      "female": 14
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tí",
+       "hostMajorIds": [
+        "thien_tuong",
+        "liem_trinh"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [],
+       "w2LiemTrinhAtHost": "平和",
+       "w2ThienTuongAtHost": "廟"
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mão",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Kình Dương"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Hỏa Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        7,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Hợi",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "vu_khuc",
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1990,
+        1,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Thân",
+       "hostMajorIds": [
+        "vu_khuc",
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Hỏa Tinh",
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      }
+     ],
+     "negativeKind": "removed_by_this_interpretation"
+    },
+    "14L": {
+     "label": "Reading L (入廟 qualifies Liêm Trinh): W2 never temple at the shared seats, exemption fails, Liêm co-host is opposite-direction -> exclude",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "phu_the",
+        "star": "Thiên Tướng"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Liêm Trinh"
+       }
+      ]
+     },
+     "firesBefore": 114,
+     "firesAfter": 96,
+     "removed": 18,
+     "removedBySex": {
+      "male": 9,
+      "female": 9
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "vu_khuc",
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mão",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Kình Dương"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Hỏa Tinh"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        7,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Hợi",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tí",
+       "hostMajorIds": [
+        "thien_tuong",
+        "liem_trinh"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [],
+       "w2LiemTrinhAtHost": "平和",
+       "w2ThienTuongAtHost": "廟"
+      },
+      {
+       "input": [
+        1985,
+        2,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Ngọ",
+       "hostMajorIds": [
+        "thien_tuong",
+        "liem_trinh"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Đà La"
+       ],
+       "w2LiemTrinhAtHost": "平和",
+       "w2ThienTuongAtHost": "廟"
+      }
+     ],
+     "negativeKind": "removed_by_this_interpretation"
+    },
+    "14T": {
+     "label": "Reading T (入廟 qualifies the shared palace / Thiên Tướng): W2 temple at the shared seats, exemption holds, no Liêm exclusion",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "star_present",
+      "target": "phu_the",
+      "star": "Thiên Tướng"
+     },
+     "firesBefore": 114,
+     "firesAfter": 114,
+     "removed": 0,
+     "removedBySex": {
+      "male": 0,
+      "female": 0
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "vu_khuc",
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tí",
+       "hostMajorIds": [
+        "thien_tuong",
+        "liem_trinh"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [],
+       "w2LiemTrinhAtHost": "平和",
+       "w2ThienTuongAtHost": "廟"
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mão",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Kình Dương"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Hỏa Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1985,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "pha_quan"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        4,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tị",
+       "hostMajorIds": [
+        "vu_khuc",
+        "pha_quan"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": []
+      }
+     ],
+     "negativeKind": "host_star_absent_from_host_palace(host_star_in_opposite_palace)"
+    },
+    "14P-T": {
+     "label": "Full specific-over-general precedence under reading T: exclude host tail and Vũ Khúc",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "phu_the",
+        "star": "Thiên Tướng"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Vũ Khúc"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Kình Dương"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Đà La"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Hỏa Tinh"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Linh Tinh"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Địa Không"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Địa Kiếp"
+       }
+      ]
+     },
+     "firesBefore": 114,
+     "firesAfter": 56,
+     "removed": 58,
+     "removedBySex": {
+      "male": 28,
+      "female": 30
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tí",
+       "hostMajorIds": [
+        "thien_tuong",
+        "liem_trinh"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [],
+       "w2LiemTrinhAtHost": "平和",
+       "w2ThienTuongAtHost": "廟"
+      },
+      {
+       "input": [
+        1984,
+        7,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Hợi",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        2,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dậu",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "vu_khuc",
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mão",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Kình Dương"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Hỏa Tinh"
+       ]
+      }
+     ],
+     "negativeKind": "removed_by_this_interpretation"
+    },
+    "14P-L": {
+     "label": "Full specific-over-general precedence under reading L: exclude host tail, Vũ Khúc and Liêm Trinh",
+     "expressibleInCurrentGrammar": true,
+     "predicate": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "phu_the",
+        "star": "Thiên Tướng"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Vũ Khúc"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Liêm Trinh"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Kình Dương"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Đà La"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Hỏa Tinh"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Linh Tinh"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Địa Không"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Địa Kiếp"
+       }
+      ]
+     },
+     "firesBefore": 114,
+     "firesAfter": 41,
+     "removed": 73,
+     "removedBySex": {
+      "male": 36,
+      "female": 37
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        7,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Hợi",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        2,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dậu",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Linh Tinh"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        3,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mùi",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": []
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tí",
+       "hostMajorIds": [
+        "thien_tuong",
+        "liem_trinh"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [],
+       "w2LiemTrinhAtHost": "平和",
+       "w2ThienTuongAtHost": "廟"
+      },
+      {
+       "input": [
+        1985,
+        2,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Ngọ",
+       "hostMajorIds": [
+        "thien_tuong",
+        "liem_trinh"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Đà La"
+       ],
+       "w2LiemTrinhAtHost": "平和",
+       "w2ThienTuongAtHost": "廟"
+      }
+     ],
+     "negativeKind": "removed_by_this_interpretation"
+    },
+    "14P-T+male": {
+     "label": "Reading T precedence combined with the male-owner restriction",
+     "expressibleInCurrentGrammar": false,
+     "predicate": {
+      "op": "and",
+      "items": [
+       {
+        "op": "star_present",
+        "target": "phu_the",
+        "star": "Thiên Tướng"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Vũ Khúc"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Kình Dương"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Đà La"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Hỏa Tinh"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Linh Tinh"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Địa Không"
+       },
+       {
+        "op": "star_absent",
+        "target": "phu_the",
+        "star": "Địa Kiếp"
+       }
+      ],
+      "ownerSexGate": "male (new gate; no grammar operator exists)"
+     },
+     "firesBefore": 114,
+     "firesAfter": 29,
+     "removed": 85,
+     "removedBySex": {
+      "male": 28,
+      "female": 57
+     },
+     "positiveCases": [
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        0,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Tí",
+       "hostMajorIds": [
+        "thien_tuong",
+        "liem_trinh"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [],
+       "w2LiemTrinhAtHost": "平和",
+       "w2ThienTuongAtHost": "廟"
+      },
+      {
+       "input": [
+        1984,
+        7,
+        15,
+        12,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Hợi",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1985,
+        2,
+        15,
+        6,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dậu",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Linh Tinh"
+       ]
+      }
+     ],
+     "negativeCases": [
+      {
+       "input": [
+        1984,
+        1,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Dần",
+       "hostMajorIds": [
+        "vu_khuc",
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Địa Không"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Địa Không",
+        "Địa Kiếp"
+       ]
+      },
+      {
+       "input": [
+        1984,
+        2,
+        15,
+        18,
+        1
+       ],
+       "owner": "male",
+       "hostPalace": "phu_the",
+       "hostBranch": "Mão",
+       "hostMajorIds": [
+        "thien_tuong"
+       ],
+       "sixInHost": [
+        "Kình Dương"
+       ],
+       "thienKhongInHost": false,
+       "sixInTamPhuongTuChinh": [
+        "Kình Dương",
+        "Hỏa Tinh"
+       ]
+      }
+     ],
+     "negativeKind": "removed_by_this_interpretation"
+    }
+   }
+  }
+ }
+}
