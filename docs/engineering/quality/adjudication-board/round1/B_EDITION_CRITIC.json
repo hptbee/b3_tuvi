@@ -1,0 +1,918 @@
+{
+  "schema": "adjudication-board-member/v1",
+  "board": "round1",
+  "member": "B",
+  "role": "INDEPENDENT_SOURCE_EDITION_CRITIC",
+  "model": "claude-opus-5-5",
+  "branch": "claude/board-b",
+  "base": "fc7278b",
+  "date": "2026-10-21",
+  "status": "AI board provisional internal B3 editorial positions. Not human or expert approval, not a Source Review score, not a c7 or c9 record, not a rights conclusion, not publication. Every claim stays releasePermission: withheld.",
+  "independence": "Did not read round1/A*, round1/C* or any Lead view. Prior AI documents were treated as hypotheses.",
+  "textPolicy": "No T1/V1/H1 text; Han runs at most 4 characters except 紫微斗數全書.",
+  "verdictVocabulary": [
+    "PROVISIONAL_B3_EDITORIAL",
+    "KEEP_CURRENT",
+    "REJECT_PROPOSAL",
+    "ABSTAIN_INSUFFICIENT_EVIDENCE"
+  ],
+  "cohort": {
+    "id": "solar-1984-1995-monthly15-hours0-6-12-18-sex-v1",
+    "charts": 1152,
+    "countsFrom": "docs/engineering/semantic-engine/diagnostics-report.json sha256 caacefee6413c70a20c285589b73a91f9d29f7168d9eda76ff90a9e670d951e0",
+    "note": "engineering grid, not prevalence"
+  },
+  "witnesses": {
+    "W2": "iztro pinned 卷二 transcription, git 2f00e2ab0c80, artifact 438d8a20; bookVerified false; bound edition of #2 #7 #9 #12 #13 #14",
+    "WS2": "Wikisource 卷二 rev 1963110; same Qing family; not proven equal to W2",
+    "W1": "Ming print NAJ 子060-0001; palace text in its 卷之四; AI visual reads only; no claim binds it",
+    "T1": "Tan Bien retypeset (cover 1956); bound edition of #1",
+    "RT": "runtime starStatus.json; equals T1 on 168/168 cells",
+    "WQC": "Qing chart in WS2 rev lines 517-565; unregistered"
+  },
+  "crossCuttingFindings": [
+    {
+      "id": "E1",
+      "finding": "W2 punctuation is a modern layer and demonstrably unreliable (comma misplaced after 加 at huynh-de context :15 and phu-the-thien-tuong context :8; missing commas; a modern vernacular interpolation at huynh-de context :7). W1 is unpunctuated. Clause order is textual; clause boundaries are reader decisions.",
+      "refs": [
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-context.txt:2-18 (closing adverse clauses; :7 interpolation, :15 misplaced comma) sha256 942fc38de490d0204a85ed272da3f982db415162f69da9ae74623930ecfe2c97",
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-context.txt:2-21 (:3,:7,:11,:12,:16 age idiom; :8 misplaced comma; :29 natal) sha256 d889dcd19caabb150b5b371fbf20b3bc33d1aed2b7a9e36db4bf03e7b0060104",
+        "docs/knowledge/research/independent-source-research-claude/QUAN_743_ANALYSIS.md section 2 (no punctuation), :72 sha256 c996dd5d08dc2617052e5f7a7f51889b2c890455d47de51a076eea2388ee639f"
+      ]
+    },
+    {
+      "id": "E2",
+      "finding": "All Juan2 palace claims rest on one Qing-family transcription; the W1 collation of the spans is AI-only, mostly at overview resolution; variants at #13 (終 for 朵; no 和 in the Dong clause) and #14 (也尅 for 刑克).",
+      "refs": [
+        "docs/knowledge/research/independent-source-research-claude/TRACK_D_PRINT_COLLATION.md:7,:33-48 sha256 f6e53cd28f8a23e411f6b4c6918896ef2d64ef02377e69a015fe8fc53f4c7545",
+        "docs/knowledge/research/evidence-integration/blind-reading-archive-route.json:34,:47-48,:53 sha256 f3dbc6bc0965972b3fc0858c62c5c2546b5169eea8a574b19c025c39e6036b80",
+        "docs/knowledge/research/evidence-integration/claim-impact-check.json:74,:239,:259 sha256 8c91b58ee0dd0d3c2c1d17f8ec7b5d2d5a0f0134298790ae3c3cc2cc63de7d5c"
+      ]
+    },
+    {
+      "id": "E3",
+      "finding": "The 全書 (W1 juan 3 and WS2) names the hour-placed pair 天空 + 地劫; its placement equals the runtime Dia Khong / Dia Kiep rule; the runtime Thien Khong is year-placed. W2 is internally inconsistent (a 地空 heading versus 天空 elsewhere; 4 地空/天空 disagreements with WS2).",
+      "refs": [
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:60-63 sha256 91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+        "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:31-33 (rev lines 86-90) sha256 e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:92,:220,:314,:505-511,:588,:647,:771 sha256 b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json:322-336 sha256 82475f7d7e0a2cf6c40dad3122e90a6da9adb502fafc99e76204305ffb113f26",
+        "backend/src/engine/tuviRules.mjs:163-164,:226 sha256 42f1e0d16ec25a8f4fcd47571283f875ed7d36498385b99c33177ad9f8796afb",
+        "docs/engineering/KNOWLEDGE_PROJECTION_CONTRACT.md:291 sha256 5a50315b356cb699d96e64d54b447f363154589b4b0852c96f41ddf3dfd93e65"
+      ]
+    },
+    {
+      "id": "E4",
+      "finding": "The spouse section is headed 妻妾 in W1 and in the WS2 heading context; W2 carries the iztro heading. The section addresses a male native.",
+      "refs": [
+        "docs/knowledge/research/independent-source-research-claude/TRACK_D_PRINT_COLLATION.md:7,:33-48 sha256 f6e53cd28f8a23e411f6b4c6918896ef2d64ef02377e69a015fe8fc53f4c7545",
+        "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json:322-336 sha256 82475f7d7e0a2cf6c40dad3122e90a6da9adb502fafc99e76204305ffb113f26",
+        "docs/knowledge/research/knowledge-wave-2/INTERPRETATION_METHOD_COMPARISON.md:203"
+      ]
+    },
+    {
+      "id": "E5",
+      "finding": "Closing adverse 加/見 clauses are section-regular and entry-wide in the sibling and spouse sections.",
+      "refs": [
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-context.txt:2-18 (closing adverse clauses; :7 interpolation, :15 misplaced comma) sha256 942fc38de490d0204a85ed272da3f982db415162f69da9ae74623930ecfe2c97",
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-context.txt:2-21 (:3,:7,:11,:12,:16 age idiom; :8 misplaced comma; :29 natal) sha256 d889dcd19caabb150b5b371fbf20b3bc33d1aed2b7a9e36db4bf03e7b0060104"
+      ]
+    },
+    {
+      "id": "E6",
+      "finding": "Ming commentary names 三方 explicitly for meeting palaces and uses 加 without a zone word in adverse glosses: lexical support for a host default, not a convention.",
+      "refs": [
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:18,:19,:23,:24,:25,:30,:53,:84,:98 sha256 61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1.#2",
+      "claims": [
+        "interp-quanshu-tai-bach-tu-vi-four-adverse-host"
+      ],
+      "verdict": "KEEP_CURRENT",
+      "reading": "The 不旺 clause keeps applying with every co-host. The prior R-CO-by-function rationale is rejected: the clause is mid-entry (after the opening, before the co-host branches), the same layout as the Thien Phu entry, so the R-CO tail limb does not apply by position. Scope is kept because no co-host clause contradicts 不旺 and the reciprocal Phu, Tuong and Pha entries carry same-direction adverse clauses.",
+      "confidence": "low",
+      "evidenceRefs": [
+        "docs/knowledge/research/juan2-palace/tai-tuvi-span.txt:1-2 sha256 e1775da2696c9c9069a6f6229b7bb606bfebad004c9e41dc38bab1eb6928599c",
+        "docs/knowledge/research/juan2-palace/I02-full-section.txt:2-3,:8,:10,:11,:16,:20 sha256 d01cdb3c1b04aefd5a835d6829c416cab5ccdb46a257d55c4466dfb4288430f5",
+        "docs/knowledge/research/independent-source-research-claude/TRACK_D_PRINT_COLLATION.md:7,:33-48 sha256 f6e53cd28f8a23e411f6b4c6918896ef2d64ef02377e69a015fe8fc53f4c7545",
+        "docs/engineering/quality/adjudication/claims_01_02_07.json sha256 175743a7e31ed4ff43889c3d1ad49f066ca50868402a85a14ed85359e32e67e0"
+      ],
+      "cohortImpact": {
+        "cohort": "1152 charts",
+        "before": 22,
+        "after": 22,
+        "afterWithQ3": 28,
+        "alternativeI2D": 11,
+        "source": "diagnostics-report.json I2-A, I2-B, I2-D4"
+      },
+      "reversalConditions": [
+        "Owner rules that any co-host branch displaces every general clause of the entry (then I2-D, 22 -> 11)",
+        "A full-resolution W1 read places 不旺 differently"
+      ]
+    },
+    {
+      "id": "Q1.#9",
+      "claims": [
+        "interp-quanshu-no-boc-thien-luong-host"
+      ],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "9B: and(star_present(no_boc, Thien Luong), star_absent(no_boc, Thien Co)). The Co clause is fixed lexically by 同 and points the opposite way; the same-direction Dong clause is kept.",
+      "confidence": "medium",
+      "evidenceRefs": [
+        "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-span.txt:1 sha256 525f6d99ce9ea7241944b550fe9587f318eaad1e32c4d24bca43bc6380549989",
+        "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-context.txt:3,:13 sha256 5c5f7a54b37ec1695bd08f0b6c8691760955c3c3c1bdc33cae4569838986acf2",
+        "docs/knowledge/research/independent-source-research-claude/TRACK_D_PRINT_COLLATION.md:7,:33-48 sha256 f6e53cd28f8a23e411f6b4c6918896ef2d64ef02377e69a015fe8fc53f4c7545",
+        "docs/engineering/quality/adjudication/claims_09_12_13_14.json sha256 20bfa3902d6a60450f15a163d666b32978515da122b7d490aab6ee782374ec62",
+        "docs/engineering/semantic-engine/diagnostics-report.json sha256 caacefee6413c70a20c285589b73a91f9d29f7168d9eda76ff90a9e670d951e0"
+      ],
+      "cohortImpact": {
+        "before": 92,
+        "after": 74,
+        "removedMale": 9,
+        "removedFemale": 9
+      },
+      "reversalConditions": [
+        "Owner rules textual attribution only (9A, 92)",
+        "A W1 re-read shows the Co clause absent or of other polarity"
+      ],
+      "note": "W1 collation covered only the Dong clause, at overview resolution."
+    },
+    {
+      "id": "Q1.#12",
+      "claims": [
+        "interp-quanshu-huynh-de-tu-vi-host"
+      ],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "12B: the closing six-star harm clause is an entry-wide exclusion (section-regular closing clause; W1 overview agrees on wording).",
+      "confidence": "medium",
+      "evidenceRefs": [
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-span.txt:1 sha256 fe1d0cd0683232fa5ab9bf3cfd9e81608314f94f9195e673bce0622ee8183e5a",
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-context.txt:2-18 (closing adverse clauses; :7 interpolation, :15 misplaced comma) sha256 942fc38de490d0204a85ed272da3f982db415162f69da9ae74623930ecfe2c97",
+        "docs/knowledge/research/independent-source-research-claude/TRACK_D_PRINT_COLLATION.md:7,:33-48 sha256 f6e53cd28f8a23e411f6b4c6918896ef2d64ef02377e69a015fe8fc53f4c7545",
+        "docs/engineering/semantic-engine/diagnostics-report.json sha256 caacefee6413c70a20c285589b73a91f9d29f7168d9eda76ff90a9e670d951e0"
+      ],
+      "cohortImpact": {
+        "before": 88,
+        "afterHost": 45,
+        "removedMale": 23,
+        "removedFemale": 20
+      },
+      "reversalConditions": [
+        "Owner rules textual attribution only (12A)",
+        "A witness or gloss ties the clause only to the preceding different-mothers or Pha clause"
+      ]
+    },
+    {
+      "id": "Q1.#13",
+      "claims": [
+        "interp-quanshu-phu-the-thien-luong-host"
+      ],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "13B: the closing discord clause is an entry-wide exclusion. Direction is edition-robust: W2 has the corrupt 朵, W1 reads 終 (a terminal outcome).",
+      "confidence": "medium",
+      "evidenceRefs": [
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-span.txt:1 sha256 c241087fa39c77a40db731dec371f0e141a00c79c80652ce877fd560baa41aed",
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-context.txt:14 sha256 edc5f04d128d12cadd447f093e983621b177c61bdf80a7b048bf42fdcfa3ce38",
+        "docs/knowledge/research/evidence-integration/blind-reading-archive-route.json:34,:47-48,:53 sha256 f3dbc6bc0965972b3fc0858c62c5c2546b5169eea8a574b19c025c39e6036b80",
+        "docs/knowledge/research/independent-source-research-claude/TRACK_D_PRINT_COLLATION.md:7,:33-48 sha256 f6e53cd28f8a23e411f6b4c6918896ef2d64ef02377e69a015fe8fc53f4c7545",
+        "docs/knowledge/research/evidence-integration/claim-impact-check.json:74,:239,:259 sha256 8c91b58ee0dd0d3c2c1d17f8ec7b5d2d5a0f0134298790ae3c3cc2cc63de7d5c",
+        "docs/engineering/semantic-engine/diagnostics-report.json sha256 caacefee6413c70a20c285589b73a91f9d29f7168d9eda76ff90a9e670d951e0"
+      ],
+      "cohortImpact": {
+        "before": 96,
+        "afterHost": 56,
+        "removedMale": 18,
+        "removedFemale": 22
+      },
+      "reversalConditions": [
+        "Owner rules textual attribution only (13A)"
+      ]
+    },
+    {
+      "id": "Q1.#14",
+      "claims": [
+        "interp-quanshu-phu-the-thien-tuong-host"
+      ],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "14V + 14B-host: the closing harm clause is an entry-wide exclusion (W1 reads 也尅 right after the 免刑 clause, a concessive reading, so the tail outranks the Liem exemption); the Vu Khuc 少和 clause excludes the opening on host co-presence. The Vu clause has no 同 in W2 or W1, so its co-host operand is an inference (lower confidence). Liem clause: see Q8.",
+      "confidence": "medium (tail); low-medium (Vu clause)",
+      "evidenceRefs": [
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-span.txt:1 sha256 37ecb598f32da2f117340fa258b14e6c262a6004079f7b42e38b80e52e0fca73",
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-context.txt:2-21 (:3,:7,:11,:12,:16 age idiom; :8 misplaced comma; :29 natal) sha256 d889dcd19caabb150b5b371fbf20b3bc33d1aed2b7a9e36db4bf03e7b0060104",
+        "docs/knowledge/research/evidence-integration/blind-reading-archive-route.json:34,:47-48,:53 sha256 f3dbc6bc0965972b3fc0858c62c5c2546b5169eea8a574b19c025c39e6036b80",
+        "docs/knowledge/research/independent-source-research-claude/TRACK_D_PRINT_COLLATION.md:7,:33-48 sha256 f6e53cd28f8a23e411f6b4c6918896ef2d64ef02377e69a015fe8fc53f4c7545",
+        "docs/knowledge/research/evidence-integration/claim-impact-check.json:74,:239,:259 sha256 8c91b58ee0dd0d3c2c1d17f8ec7b5d2d5a0f0134298790ae3c3cc2cc63de7d5c",
+        "docs/engineering/semantic-engine/diagnostics-report.json sha256 caacefee6413c70a20c285589b73a91f9d29f7168d9eda76ff90a9e670d951e0",
+        "docs/engineering/quality/adjudication/claims_09_12_13_14.json sha256 20bfa3902d6a60450f15a163d666b32978515da122b7d490aab6ee782374ec62"
+      ],
+      "cohortImpact": {
+        "before": 114,
+        "tailOnlyHost": 62,
+        "vuOnly": 86,
+        "combinedIfQ8TorUnevaluated": 56,
+        "combinedIfQ8L": 41,
+        "diagnosticsUnderUnapprovedW2Profile": "14P-T: 41 APPLIES + 15 UNRESOLVED"
+      },
+      "reversalConditions": [
+        "Owner rules textual attribution only",
+        "A witness prints 武曲同 with a different outcome, or a gloss reads the Vu clause as a meeting-palace condition (a wider exclusion)"
+      ]
+    },
+    {
+      "id": "Q2.#12",
+      "claims": [
+        "interp-quanshu-huynh-de-tu-vi-host"
+      ],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "Host palace, the six named adverse stars. The +Thien Khong scope is rejected (in this edition family the 空 of 空劫 is the hour-placed star). Tam phuong tu chinh is an alternative only.",
+      "confidence": "medium-low",
+      "evidenceRefs": [
+        "docs/knowledge/research/evidence-integration/blind-reading-archive-route.json:34,:47-48,:53 sha256 f3dbc6bc0965972b3fc0858c62c5c2546b5169eea8a574b19c025c39e6036b80",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:18,:19,:23,:24,:25,:30,:53,:84,:98 sha256 61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+        "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:31-33 (rev lines 86-90) sha256 e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:60-63 sha256 91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+        "backend/src/engine/tuviRules.mjs:163-164,:226 sha256 42f1e0d16ec25a8f4fcd47571283f875ed7d36498385b99c33177ad9f8796afb",
+        "docs/engineering/semantic-engine/diagnostics-report.json sha256 caacefee6413c70a20c285589b73a91f9d29f7168d9eda76ff90a9e670d951e0"
+      ],
+      "cohortImpact": {
+        "host": 45,
+        "hostPlusThienKhongRejected": 38,
+        "tamPhuongAlternative": 15
+      },
+      "reversalConditions": [
+        "An authored gloss or second edition assigns 加 + six-star clauses to the meeting palaces",
+        "Owner cites a zone convention for these tails"
+      ]
+    },
+    {
+      "id": "Q2.#13",
+      "claims": [
+        "interp-quanshu-phu-the-thien-luong-host"
+      ],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "Host palace, the six named adverse stars. The +Thien Khong scope is rejected (in this edition family the 空 of 空劫 is the hour-placed star). Tam phuong tu chinh is an alternative only.",
+      "confidence": "medium-low",
+      "evidenceRefs": [
+        "docs/knowledge/research/evidence-integration/blind-reading-archive-route.json:34,:47-48,:53 sha256 f3dbc6bc0965972b3fc0858c62c5c2546b5169eea8a574b19c025c39e6036b80",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:18,:19,:23,:24,:25,:30,:53,:84,:98 sha256 61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+        "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:31-33 (rev lines 86-90) sha256 e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:60-63 sha256 91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+        "backend/src/engine/tuviRules.mjs:163-164,:226 sha256 42f1e0d16ec25a8f4fcd47571283f875ed7d36498385b99c33177ad9f8796afb",
+        "docs/engineering/semantic-engine/diagnostics-report.json sha256 caacefee6413c70a20c285589b73a91f9d29f7168d9eda76ff90a9e670d951e0"
+      ],
+      "cohortImpact": {
+        "host": 56,
+        "hostPlusThienKhongRejected": 50,
+        "tamPhuongAlternative": 11
+      },
+      "reversalConditions": [
+        "An authored gloss or second edition assigns 加 + six-star clauses to the meeting palaces",
+        "Owner cites a zone convention for these tails"
+      ]
+    },
+    {
+      "id": "Q2.#14",
+      "claims": [
+        "interp-quanshu-phu-the-thien-tuong-host"
+      ],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "Host palace, the six named adverse stars. The +Thien Khong scope is rejected (in this edition family the 空 of 空劫 is the hour-placed star). Tam phuong tu chinh is an alternative only.",
+      "confidence": "medium-low",
+      "evidenceRefs": [
+        "docs/knowledge/research/evidence-integration/blind-reading-archive-route.json:34,:47-48,:53 sha256 f3dbc6bc0965972b3fc0858c62c5c2546b5169eea8a574b19c025c39e6036b80",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:18,:19,:23,:24,:25,:30,:53,:84,:98 sha256 61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+        "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:31-33 (rev lines 86-90) sha256 e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:60-63 sha256 91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+        "backend/src/engine/tuviRules.mjs:163-164,:226 sha256 42f1e0d16ec25a8f4fcd47571283f875ed7d36498385b99c33177ad9f8796afb",
+        "docs/engineering/semantic-engine/diagnostics-report.json sha256 caacefee6413c70a20c285589b73a91f9d29f7168d9eda76ff90a9e670d951e0"
+      ],
+      "cohortImpact": {
+        "host": 62,
+        "hostPlusThienKhongRejected": 60,
+        "tamPhuongAlternative": 21
+      },
+      "reversalConditions": [
+        "An authored gloss or second edition assigns 加 + six-star clauses to the meeting palaces",
+        "Owner cites a zone convention for these tails"
+      ]
+    },
+    {
+      "id": "Q2.#7",
+      "claims": [
+        "interp-quanshu-quan-co-cu-mao-host"
+      ],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "Conditional: if any exclusion is adopted (Q4), host palace only; I7-Bz is a bound.",
+      "confidence": "low-medium",
+      "evidenceRefs": [
+        "docs/knowledge/research/juan2-palace/quan-co-cu-mao-source-span.txt:1-2 sha256 ae7aec7a8cb175d88b956f6562e7ccc138b45c65268c7bd0f7a7aba5a0966443",
+        "docs/knowledge/research/juan2-palace/quan-co-cu-mao-context.txt:3,:11,:12-15 sha256 bc5cb3737a70e083f983b4498af51281a266ae35ba2df71aa75fa46e7ad42ba4",
+        "docs/engineering/semantic-engine/diagnostics-report.json sha256 caacefee6413c70a20c285589b73a91f9d29f7168d9eda76ff90a9e670d951e0"
+      ],
+      "cohortImpact": {
+        "current": 18,
+        "host": 14,
+        "tamPhuongBound": 1
+      },
+      "reversalConditions": [
+        "As the Q2 tails; and the Q4 outcome"
+      ]
+    },
+    {
+      "id": "Q2.#2",
+      "claims": [
+        "interp-quanshu-tai-bach-tu-vi-four-adverse-host"
+      ],
+      "verdict": "KEEP_CURRENT",
+      "reading": "Host palace (direct_host_only).",
+      "confidence": "medium",
+      "evidenceRefs": [
+        "docs/knowledge/research/juan2-palace/tai-tuvi-span.txt:1-2 sha256 e1775da2696c9c9069a6f6229b7bb606bfebad004c9e41dc38bab1eb6928599c",
+        "docs/engineering/semantic-engine/diagnostics-report.json sha256 caacefee6413c70a20c285589b73a91f9d29f7168d9eda76ff90a9e670d951e0"
+      ],
+      "cohortImpact": {
+        "current": 22,
+        "zoneBroadeningBoundI2Z6": 72
+      },
+      "reversalConditions": [
+        "A cited convention for a wider zone"
+      ]
+    },
+    {
+      "id": "Q2.#1",
+      "claims": [
+        "interp-tu-phu-dong-cung-giap-menh"
+      ],
+      "verdict": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+      "reading": "See Q7.D02.",
+      "confidence": null,
+      "evidenceRefs": [
+        "docs/knowledge/passages/tu-phu-dong-cung/span.txt:1-2 sha256 107476e3995c1079965e52f718cd90696e226a9dcab0ca27b43d1c0f4b6b559b (described, not quoted)",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:18,:19,:23,:24,:25,:30,:53,:84,:98 sha256 61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:118 sha256 3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988"
+      ],
+      "cohortImpact": {
+        "cohort": "2 under every zone",
+        "outsideScan120": {
+          "B6host": 85,
+          "C6tamPhuong": 35
+        }
+      },
+      "reversalConditions": [
+        "See Q7.D02"
+      ]
+    },
+    {
+      "id": "Q3.membership",
+      "claims": [
+        "interp-quanshu-tai-bach-tu-vi-four-adverse-host"
+      ],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "I2-B: 空劫 = the hour-placed pair. The Ming (W1 juan 3) and Qing (WS2) placement rule names the hour pair 天空 + 地劫 (by birth hour; 劫 forward and 空 backward from 亥), identical to the runtime Dia Khong / Dia Kiep rule. Tai Bach I02:8 writes 四殺 then 空劫, so 空劫 is a pair outside the four. Needs a recorded identity decision, not an alias edit.",
+      "confidence": "medium-high",
+      "evidenceRefs": [
+        "docs/knowledge/research/juan2-palace/tai-tuvi-span.txt:1-2 sha256 e1775da2696c9c9069a6f6229b7bb606bfebad004c9e41dc38bab1eb6928599c",
+        "docs/knowledge/research/juan2-palace/I02-full-section.txt:2-3,:8,:10,:11,:16,:20 sha256 d01cdb3c1b04aefd5a835d6829c416cab5ccdb46a257d55c4466dfb4288430f5",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:60-63 sha256 91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+        "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:31-33 (rev lines 86-90) sha256 e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:92,:220,:314,:505-511,:588,:647,:771 sha256 b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json:322-336 sha256 82475f7d7e0a2cf6c40dad3122e90a6da9adb502fafc99e76204305ffb113f26",
+        "backend/src/engine/tuviRules.mjs:163-164,:226 sha256 42f1e0d16ec25a8f4fcd47571283f875ed7d36498385b99c33177ad9f8796afb",
+        "docs/engineering/KNOWLEDGE_PROJECTION_CONTRACT.md:291 sha256 5a50315b356cb699d96e64d54b447f363154589b4b0852c96f41ddf3dfd93e65",
+        "docs/engineering/semantic-engine/diagnostics-report.json sha256 caacefee6413c70a20c285589b73a91f9d29f7168d9eda76ff90a9e670d951e0"
+      ],
+      "cohortImpact": {
+        "before": 22,
+        "after": 28,
+        "gained": [
+          "1984-03-15 h0 g1",
+          "1984-03-15 h0 g-1",
+          "1987-09-15 h18 g1",
+          "1987-09-15 h18 g-1",
+          "1987-10-15 h18 g1",
+          "1987-10-15 h18 g-1"
+        ]
+      },
+      "reversalConditions": [
+        "A human reader finds that the 天空 of the placement rules is not the hour star",
+        "A 全書 witness glosses 空劫 as including the year-placed star"
+      ]
+    },
+    {
+      "id": "Q3.thienKhong",
+      "claims": [
+        "interp-quanshu-tai-bach-tu-vi-four-adverse-host"
+      ],
+      "verdict": "REJECT_PROPOSAL",
+      "reading": "Reject I2-C and I2-C2 (空 = year-placed Thien Khong): they map the literal 天空 to a modern year star, against the edition family's own placement rule. The same ground rejects every +Thien Khong scope variant (12B, 13B, 14B hostTK).",
+      "confidence": "medium-high",
+      "evidenceRefs": [
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:60-63 sha256 91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+        "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt:31-33 (rev lines 86-90) sha256 e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:92,:220,:314,:505-511,:588,:647,:771 sha256 b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json:322-336 sha256 82475f7d7e0a2cf6c40dad3122e90a6da9adb502fafc99e76204305ffb113f26",
+        "backend/src/engine/tuviRules.mjs:163-164,:226 sha256 42f1e0d16ec25a8f4fcd47571283f875ed7d36498385b99c33177ad9f8796afb",
+        "docs/engineering/KNOWLEDGE_PROJECTION_CONTRACT.md:291 sha256 5a50315b356cb699d96e64d54b447f363154589b4b0852c96f41ddf3dfd93e65"
+      ],
+      "cohortImpact": {
+        "I2C": 34,
+        "I2C2": 34,
+        "kept": 28
+      },
+      "reversalConditions": [
+        "As Q3.membership"
+      ]
+    },
+    {
+      "id": "Q3.cohost",
+      "claims": [
+        "interp-quanshu-tai-bach-tu-vi-four-adverse-host"
+      ],
+      "verdict": "KEEP_CURRENT",
+      "reading": "Every co-host, as Q1.#2.",
+      "confidence": "low",
+      "evidenceRefs": [
+        "docs/knowledge/research/juan2-palace/tai-tuvi-span.txt:1-2 sha256 e1775da2696c9c9069a6f6229b7bb606bfebad004c9e41dc38bab1eb6928599c",
+        "docs/knowledge/research/juan2-palace/I02-full-section.txt:2-3,:8,:10,:11,:16,:20 sha256 d01cdb3c1b04aefd5a835d6829c416cab5ccdb46a257d55c4466dfb4288430f5"
+      ],
+      "cohortImpact": {
+        "I2D": 11,
+        "I2E": 5,
+        "kept": 28
+      },
+      "reversalConditions": [
+        "As Q1.#2"
+      ]
+    },
+    {
+      "id": "Q4",
+      "claims": [
+        "interp-quanshu-quan-co-cu-mao-host"
+      ],
+      "verdict": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+      "reading": "I7-A versus I7-B6 is undecided. 更 presupposes a negative antecedent (the adjacent 陷宮 clause), which favours A; the section habit (the Tham Lang and Tuong entries of the same section close with entry-wide 加 clauses) favours B. The prior counter-evidence in the Co entry is edition-split (W2 prints 巨 plus a comma where W1 reads 不見, which inverts the polarity). The dead-letter status of the 陷宮 clause is W2-specific (no 陷 cell for 巨門 in W2; WQC prints 落陷 at 辰戌). If the board excludes on fail-closed safety grounds, I7-B6 at host scope is the only edition-neutral form.",
+      "confidence": "medium-high (that the question is open)",
+      "evidenceRefs": [
+        "docs/knowledge/research/juan2-palace/quan-co-cu-mao-source-span.txt:1-2 sha256 ae7aec7a8cb175d88b956f6562e7ccc138b45c65268c7bd0f7a7aba5a0966443",
+        "docs/knowledge/research/juan2-palace/quan-co-cu-mao-context.txt:3,:11,:12-15 sha256 bc5cb3737a70e083f983b4498af51281a266ae35ba2df71aa75fa46e7ad42ba4",
+        "docs/knowledge/research/independent-source-research-claude/TRACK_D_PRINT_COLLATION.md:7,:33-48 sha256 f6e53cd28f8a23e411f6b4c6918896ef2d64ef02377e69a015fe8fc53f4c7545",
+        "docs/knowledge/research/evidence-integration/claim-impact-check.json:74,:239,:259 sha256 8c91b58ee0dd0d3c2c1d17f8ec7b5d2d5a0f0134298790ae3c3cc2cc63de7d5c",
+        "docs/knowledge/research/independent-source-research-claude/QUAN_743_ANALYSIS.md section 2 (no punctuation), :72 sha256 c996dd5d08dc2617052e5f7a7f51889b2c890455d47de51a076eea2388ee639f",
+        "docs/knowledge/research/evidence-integration/dispositions.json:2152 sha256 28b3bf2a21607220c246bd488b7fdb1824e9357c99c55321887b1dd02b172cf2",
+        "backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json sha256 3ee7bbdfa21602af2ce42f00cf6c9e40896aa7fbb284213b7a39a9b34c3038d5",
+        "backend/src/data/brightness-profiles/wqc-qing-ws2.v1.json sha256 289fe9cde07bbc7acb4bb14c1cdac77cbf1d0175332aa841ac61c17e5964266a",
+        "docs/engineering/semantic-engine/diagnostics-report.json sha256 caacefee6413c70a20c285589b73a91f9d29f7168d9eda76ff90a9e670d951e0"
+      ],
+      "cohortImpact": {
+        "I7A": 18,
+        "I7B6": 14,
+        "I7B4": 14,
+        "I7Bz": 1,
+        "I7G": "not representable (16 per adjudication)",
+        "lostUnderB6": [
+          "1984-11-15 h0 g1",
+          "1984-11-15 h0 g-1",
+          "1989-11-15 h0 g1",
+          "1989-11-15 h0 g-1"
+        ],
+        "sibling4": "unchanged"
+      },
+      "reversalConditions": [
+        "A full-resolution human read of W1 frame 20 with any punctuation or 圈點",
+        "An authored gloss on this entry"
+      ],
+      "note": "Sub-verdicts: I7-Bz REJECT_PROPOSAL (erases the claim on an unstated zone); I7-G REJECT_PROPOSAL (cross-section import from a block labelled not a Quan qualifier; no stem operand)."
+    },
+    {
+      "id": "Q5",
+      "claims": [
+        "interp-quanshu-no-boc-thien-luong-host"
+      ],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "9B, as Q1.#9. 9C (a negative note) and 9D (drops the same-direction Dong clause) are rejected.",
+      "confidence": "medium",
+      "evidenceRefs": [
+        "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-span.txt:1 sha256 525f6d99ce9ea7241944b550fe9587f318eaad1e32c4d24bca43bc6380549989",
+        "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-thien-luong-context.txt:3,:13 sha256 5c5f7a54b37ec1695bd08f0b6c8691760955c3c3c1bdc33cae4569838986acf2",
+        "docs/knowledge/research/independent-source-research-claude/TRACK_D_PRINT_COLLATION.md:7,:33-48 sha256 f6e53cd28f8a23e411f6b4c6918896ef2d64ef02377e69a015fe8fc53f4c7545",
+        "docs/engineering/semantic-engine/diagnostics-report.json sha256 caacefee6413c70a20c285589b73a91f9d29f7168d9eda76ff90a9e670d951e0"
+      ],
+      "cohortImpact": {
+        "9A": 92,
+        "9B": 74,
+        "9C": "92 plus a note on 18 (rejected)",
+        "9D": "70 (rejected)"
+      },
+      "reversalConditions": [
+        "As Q1.#9"
+      ]
+    },
+    {
+      "id": "Q6.tails",
+      "claims": [
+        "interp-quanshu-huynh-de-tu-vi-host",
+        "interp-quanshu-phu-the-thien-luong-host",
+        "interp-quanshu-phu-the-thien-tuong-host"
+      ],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "Exclusion at host scope for the #12, #13 and #14 tails. Every note option (12C, 13C, 14C) is REJECT_PROPOSAL, because it would surface sibling-harm, spouse-discord or spouse-harm language (no harm-to-relative predictions).",
+      "confidence": "medium",
+      "evidenceRefs": [
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-tu-vi-span.txt:1 sha256 fe1d0cd0683232fa5ab9bf3cfd9e81608314f94f9195e673bce0622ee8183e5a",
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-span.txt:1 sha256 c241087fa39c77a40db731dec371f0e141a00c79c80652ce877fd560baa41aed",
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-span.txt:1 sha256 37ecb598f32da2f117340fa258b14e6c262a6004079f7b42e38b80e52e0fca73",
+        "docs/engineering/semantic-engine/diagnostics-report.json sha256 caacefee6413c70a20c285589b73a91f9d29f7168d9eda76ff90a9e670d951e0"
+      ],
+      "cohortImpact": {
+        "#12": 45,
+        "#13": 56,
+        "#14tailOnly": 62,
+        "rejectedNotes": {
+          "#12": 43,
+          "#13": 40,
+          "#14": 52
+        }
+      },
+      "reversalConditions": [
+        "As Q1 and Q2"
+      ]
+    },
+    {
+      "id": "Q6.#13.zhuo",
+      "claims": [
+        "interp-quanshu-phu-the-thien-luong-host"
+      ],
+      "verdict": "KEEP_CURRENT",
+      "reading": "Keep W2's corrupt 朵 unemended in the bound text (limitation original_adverse_transcription_not_silently_emended); record W1 終 as the alternative reading.",
+      "confidence": "high",
+      "evidenceRefs": [
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-span.txt:1 sha256 c241087fa39c77a40db731dec371f0e141a00c79c80652ce877fd560baa41aed",
+        "docs/knowledge/research/evidence-integration/blind-reading-archive-route.json:34,:47-48,:53 sha256 f3dbc6bc0965972b3fc0858c62c5c2546b5169eea8a574b19c025c39e6036b80",
+        "docs/knowledge/research/evidence-integration/claim-impact-check.json:74,:239,:259 sha256 8c91b58ee0dd0d3c2c1d17f8ec7b5d2d5a0f0134298790ae3c3cc2cc63de7d5c"
+      ],
+      "cohortImpact": {
+        "cohort": "none"
+      },
+      "reversalConditions": [
+        "A human re-read of W1 contradicts 終"
+      ]
+    },
+    {
+      "id": "Q6.#13.da",
+      "claims": [
+        "interp-quanshu-phu-the-thien-luong-host"
+      ],
+      "verdict": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+      "reading": "The meaning of 大 in the quoted opening ('older' in the approved wording) is not edition-secured: the section's age idiom is 年長/長 and 年少/少, never 大; the 妻妾 heading of W1 and WS2 allows a principal-wife sense; adverbial 'greatly' is a third parse. The reciprocal Thien Co entry (天梁同 + 宜年長) supports the age sense for one pair only. The wording should not present 'older' as the only reading until a reader rules. The 5-character Han run (妻宜大 + 美容) is identical in W1 and W2, so shortening it is an owner Han-run policy item (X-06), not a textual problem.",
+      "confidence": "medium (that it is open)",
+      "evidenceRefs": [
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-luong-span.txt:1 sha256 c241087fa39c77a40db731dec371f0e141a00c79c80652ce877fd560baa41aed",
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-context.txt:2-21 (:3,:7,:11,:12,:16 age idiom; :8 misplaced comma; :29 natal) sha256 d889dcd19caabb150b5b371fbf20b3bc33d1aed2b7a9e36db4bf03e7b0060104",
+        "docs/knowledge/research/evidence-integration/blind-reading-archive-route.json:34,:47-48,:53 sha256 f3dbc6bc0965972b3fc0858c62c5c2546b5169eea8a574b19c025c39e6036b80",
+        "docs/knowledge/research/independent-source-research-claude/TRACK_D_PRINT_COLLATION.md:7,:33-48 sha256 f6e53cd28f8a23e411f6b4c6918896ef2d64ef02377e69a015fe8fc53f4c7545",
+        "docs/knowledge/research/knowledge-wave-2/INTERPRETATION_METHOD_COMPARISON.md:203"
+      ],
+      "cohortImpact": {
+        "cohort": "none (wording only)"
+      },
+      "reversalConditions": [
+        "A qualified reader or an authored gloss settles 大"
+      ]
+    },
+    {
+      "id": "Q6.#14.kin",
+      "claims": [
+        "interp-quanshu-phu-the-thien-tuong-host"
+      ],
+      "verdict": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+      "reading": "The kin-marriage phrase 親上成親 is identical in W1, so it is not a transmission artefact; keeping or dropping it is an owner safety call (X-07) outside this lens.",
+      "confidence": null,
+      "evidenceRefs": [
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-span.txt:1 sha256 37ecb598f32da2f117340fa258b14e6c262a6004079f7b42e38b80e52e0fca73",
+        "docs/knowledge/research/evidence-integration/blind-reading-archive-route.json:34,:47-48,:53 sha256 f3dbc6bc0965972b3fc0858c62c5c2546b5169eea8a574b19c025c39e6036b80"
+      ],
+      "cohortImpact": {
+        "cohort": "none"
+      },
+      "reversalConditions": [
+        "Owner X-07 decision"
+      ]
+    },
+    {
+      "id": "Q6.gender.maleGate",
+      "claims": [
+        "interp-quanshu-phu-the-thien-luong-host",
+        "interp-quanshu-phu-the-thien-tuong-host"
+      ],
+      "verdict": "REJECT_PROPOSAL",
+      "reading": "Reject the male-only owner-sex gate (the D-10/D-14 AI recommendation): chart sex is not an operand (policy; CLAIM_SEMANTICS_CONTRACT G-2), and the diagnostics mark every sex-gated reading NOT_REPRESENTABLE.",
+      "confidence": "high",
+      "evidenceRefs": [
+        "docs/engineering/CLAIM_SEMANTICS_CONTRACT.md:82-84 sha256 e8fd06f750d7dd6ddd78a414dfd717aeecd6071c5f57238006e8d19de87096cc",
+        "docs/engineering/semantic-engine/diagnostics-report.json sha256 caacefee6413c70a20c285589b73a91f9d29f7168d9eda76ff90a9e670d951e0",
+        "docs/engineering/quality/adjudication/claims_09_12_13_14.json sha256 20bfa3902d6a60450f15a163d666b32978515da122b7d490aab6ee782374ec62"
+      ],
+      "cohortImpact": {
+        "rejected": {
+          "13G-male": 48,
+          "13G-male+B-host": 30,
+          "14G-male": 57,
+          "14P-T+male": 29
+        }
+      },
+      "reversalConditions": [
+        "Owner changes the policy and admits a sex operand through the operator admission path"
+      ]
+    },
+    {
+      "id": "Q6.gender.neutral",
+      "claims": [
+        "interp-quanshu-phu-the-thien-luong-host",
+        "interp-quanshu-phu-the-thien-tuong-host"
+      ],
+      "verdict": "REJECT_PROPOSAL",
+      "reading": "Reject gender-neutral reframing: W1 heads the section 妻妾, the WS2 heading context shows 三 + 妻妾 where W2 prints the iztro heading, and W1's male palace order uses 妻妾. A spouse-neutral sentence would no longer attribute this text.",
+      "confidence": "medium-high",
+      "evidenceRefs": [
+        "docs/knowledge/research/independent-source-research-claude/TRACK_D_PRINT_COLLATION.md:7,:33-48 sha256 f6e53cd28f8a23e411f6b4c6918896ef2d64ef02377e69a015fe8fc53f4c7545",
+        "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json:322-336 sha256 82475f7d7e0a2cf6c40dad3122e90a6da9adb502fafc99e76204305ffb113f26",
+        "docs/knowledge/research/knowledge-wave-2/INTERPRETATION_METHOD_COMPARISON.md:203",
+        "docs/engineering/CLAIM_SEMANTICS_CONTRACT.md:82-84 sha256 e8fd06f750d7dd6ddd78a414dfd717aeecd6071c5f57238006e8d19de87096cc"
+      ],
+      "cohortImpact": {
+        "cohort": "none"
+      },
+      "reversalConditions": [
+        "A witness shows the section addressed to both sexes"
+      ]
+    },
+    {
+      "id": "Q6.gender.keep",
+      "claims": [
+        "interp-quanshu-phu-the-thien-luong-host",
+        "interp-quanshu-phu-the-thien-tuong-host",
+        "interp-quanshu-huynh-de-tu-vi-host"
+      ],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "Keep the gendered sentences as historical attribution (G-1, G-3 option A) with an explicit disclosure that the source section speaks to a husband about a wife, and that the section title used in the wording is the iztro relabelling. If the owner finds this insufficient for female-owner charts, withhold the claim for everyone rather than reframe it. #12: the elder-brother image concerns the sibling, not the owner; unchanged.",
+      "confidence": "medium",
+      "evidenceRefs": [
+        "docs/knowledge/research/independent-source-research-claude/TRACK_D_PRINT_COLLATION.md:7,:33-48 sha256 f6e53cd28f8a23e411f6b4c6918896ef2d64ef02377e69a015fe8fc53f4c7545",
+        "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json:322-336 sha256 82475f7d7e0a2cf6c40dad3122e90a6da9adb502fafc99e76204305ffb113f26",
+        "docs/knowledge/research/knowledge-wave-2/INTERPRETATION_METHOD_COMPARISON.md:203",
+        "docs/engineering/CLAIM_SEMANTICS_CONTRACT.md:82-84 sha256 e8fd06f750d7dd6ddd78a414dfd717aeecd6071c5f57238006e8d19de87096cc",
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-context.txt:2-21 (:3,:7,:11,:12,:16 age idiom; :8 misplaced comma; :29 natal) sha256 d889dcd19caabb150b5b371fbf20b3bc33d1aed2b7a9e36db4bf03e7b0060104"
+      ],
+      "cohortImpact": {
+        "#13": "96 before tail exclusion",
+        "#14": "114 before exclusions",
+        "#12": 88
+      },
+      "reversalConditions": [
+        "Owner policy change on gendered historical text"
+      ]
+    },
+    {
+      "id": "Q7.D01",
+      "claims": [
+        "interp-tu-phu-dong-cung-giap-menh"
+      ],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "The verse's no-Sat condition governs the commentary sentence. The T1 Giap sentence paraphrases the verse's own consequent. The Ming archetype (W1 juan 5) prints the same verse with an interlinear gloss that restates placement and the Giap outcome without repeating 無殺, so omitting the condition in the gloss is the genre norm. The verdict holds within T1; W1 only corroborates.",
+      "confidence": "medium",
+      "evidenceRefs": [
+        "docs/knowledge/passages/tu-phu-dong-cung/span.txt:1-2 sha256 107476e3995c1079965e52f718cd90696e226a9dcab0ca27b43d1c0f4b6b559b (described, not quoted)",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:18,:19,:23,:24,:25,:30,:53,:84,:98 sha256 61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e"
+      ],
+      "cohortImpact": {
+        "cohort": "2 -> 2 under B and C",
+        "outsideScan120": {
+          "B4": 105,
+          "B6": 85,
+          "C4": 75,
+          "C6": 35
+        }
+      },
+      "reversalConditions": [
+        "A T1 passage or print says the configuration is good regardless of Sat"
+      ]
+    },
+    {
+      "id": "Q7.D02",
+      "claims": [
+        "interp-tu-phu-dong-cung-giap-menh"
+      ],
+      "verdict": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+      "reading": "Membership and zone are undecided. T1 says only 'no Sat'. The archetype's 湊 is a convergence verb, used with 四正 elsewhere in the same Ming corpus, which points wider than the host. Ming glosses of the same chapter split on membership (the four, 羊陀火鈴, versus a set naming 羊鈴 + 空劫). T1's own definition of Sat is not in the repository.",
+      "confidence": null,
+      "evidenceRefs": [
+        "docs/knowledge/passages/tu-phu-dong-cung/span.txt:1-2 sha256 107476e3995c1079965e52f718cd90696e226a9dcab0ca27b43d1c0f4b6b559b (described, not quoted)",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:18,:19,:23,:24,:25,:30,:53,:84,:98 sha256 61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt:162 sha256 1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt:118 sha256 3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988"
+      ],
+      "cohortImpact": {
+        "cohort": "2 under every option",
+        "outsideScan120": {
+          "B6": 85,
+          "C6": 35
+        }
+      },
+      "reversalConditions": [
+        "A T1 passage defining the Sat group",
+        "An owner convention for the 'vo Sat' zone"
+      ]
+    },
+    {
+      "id": "Q7.D03",
+      "claims": [
+        "interp-tu-phu-dong-cung-giap-menh"
+      ],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "Flanks do not count: the tradition names flanking with 夾 as separate configurations, and 湊 (converge) does not naturally include 夾. The relation to the flanking Kinh/Da formation stays an owner item.",
+      "confidence": "medium-low",
+      "evidenceRefs": [
+        "docs/knowledge/passages/tu-phu-dong-cung/span.txt:1-2 sha256 107476e3995c1079965e52f718cd90696e226a9dcab0ca27b43d1c0f4b6b559b (described, not quoted)",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:18,:19,:23,:24,:25,:30,:53,:84,:98 sha256 61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt:29,:35",
+        "docs/engineering/quality/adjudication/claims_01_02_07.json sha256 175743a7e31ed4ff43889c3d1ad49f066ca50868402a85a14ed85359e32e67e0"
+      ],
+      "cohortImpact": {
+        "kept": 2,
+        "rejectedD4D6": 0,
+        "outsideScanD6": 2
+      },
+      "reversalConditions": [
+        "A witness or T1 passage counting flanking Sat stars under 'no Sat'"
+      ]
+    },
+    {
+      "id": "Q7.X09",
+      "claims": [
+        "interp-tu-phu-dong-cung-giap-menh"
+      ],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "The certainty markers must not appear in a B3 product sentence; return the wording to owner review. 'Lifelong' is in the verse (T1 and W1 agree), but the certainty adverb and the 'of course' marker belong to the T1 commentary layer; the Ming gloss for the same verse has neither.",
+      "confidence": "medium-high",
+      "evidenceRefs": [
+        "docs/knowledge/passages/tu-phu-dong-cung/span.txt:1-2 sha256 107476e3995c1079965e52f718cd90696e226a9dcab0ca27b43d1c0f4b6b559b (described, not quoted)",
+        "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt:18,:19,:23,:24,:25,:30,:53,:84,:98 sha256 61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e"
+      ],
+      "cohortImpact": {
+        "cohort": "none"
+      },
+      "reversalConditions": [
+        "None from this lens; an owner wording decision supersedes"
+      ]
+    },
+    {
+      "id": "Q8",
+      "claims": [
+        "interp-quanshu-phu-the-thien-tuong-host"
+      ],
+      "verdict": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+      "reading": "The referent of 入廟 (L: Liem; T: Tuong or the shared seat) is undecided, with a slight lean to T. New edition facts: (1) the T outcome is Qing-family-specific: Thien Tuong at 午 is 廟 in W2, WQC and WS3 but 得地 in the Ming chart W1C (W1V is silent); 12 of the 18 Liem hits are at 午; RT gives 0/18. L fails 18/18 in every 全書 witness and in T1/RT (only V1, a dependent Vietnamese translation, prints mieu at 子午). (2) The W2 cells are printed literally (Tuong 入廟, Liem 和平); no fold is needed. (3) In W1 the clause follows a page turn, and the following tail reads 也尅 (concessive), so on the 3 Liem hits that meet the tail, harm wins under both readings; L versus T matters only for 15 hits.",
+      "confidence": "medium (that it is open)",
+      "evidenceRefs": [
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-span.txt:1 sha256 37ecb598f32da2f117340fa258b14e6c262a6004079f7b42e38b80e52e0fca73",
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-context.txt:2-21 (:3,:7,:11,:12,:16 age idiom; :8 misplaced comma; :29 natal) sha256 d889dcd19caabb150b5b371fbf20b3bc33d1aed2b7a9e36db4bf03e7b0060104",
+        "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:92,:220,:314,:505-511,:588,:647,:771 sha256 b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "docs/engineering/BRIGHTNESS_ADJUDICATION.md:25,:77,:153-170,:179-192,:196-240 sha256 92516d4de5b39c15307dc26ad3fbdf745cf6d14bc83131861cfc487181656ddf",
+        "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md:340-352,:573-600 sha256 f9af3e7b06f394442186ac5168b20ebb8fee135001b728091045eda3ddb5d83e",
+        "docs/knowledge/research/evidence-integration/blind-reading-archive-route.json:34,:47-48,:53 sha256 f3dbc6bc0965972b3fc0858c62c5c2546b5169eea8a574b19c025c39e6036b80",
+        "backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json sha256 3ee7bbdfa21602af2ce42f00cf6c9e40896aa7fbb284213b7a39a9b34c3038d5",
+        "backend/src/data/brightness-profiles/wqc-qing-ws2.v1.json sha256 289fe9cde07bbc7acb4bb14c1cdac77cbf1d0175332aa841ac61c17e5964266a",
+        "backend/src/data/brightness-profiles/rt-engine-convention.v1.json sha256 af7756bcc1cf3a6fb961bb2559eeb6709c9409c9f460a0e4cab5fec3b6e51fae",
+        "docs/engineering/semantic-engine/diagnostics-report.json sha256 caacefee6413c70a20c285589b73a91f9d29f7168d9eda76ff90a9e670d951e0"
+      ],
+      "cohortImpact": {
+        "liemHits": 18,
+        "atNgo": 12,
+        "atTy": 6,
+        "withTail": 3,
+        "combinedT": 56,
+        "combinedL": 41,
+        "diagnostics": "41 APPLIES + 15 UNRESOLVED under the unapproved W2 profile"
+      },
+      "reversalConditions": [
+        "A qualified reader ruling (Q-BR-05)",
+        "A commentary or punctuated witness that segments the clause"
+      ]
+    },
+    {
+      "id": "Q9.selection",
+      "claims": [
+        "interp-quanshu-quan-co-cu-mao-host",
+        "interp-quanshu-phu-the-thien-tuong-host"
+      ],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "C-STRICT: clause-internal brightness qualifiers of W2-bound claims read only the W2 profile (the bound edition's own position lines).",
+      "confidence": "medium",
+      "evidenceRefs": [
+        "backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json sha256 3ee7bbdfa21602af2ce42f00cf6c9e40896aa7fbb284213b7a39a9b34c3038d5",
+        "docs/engineering/BRIGHTNESS_ADJUDICATION.md:25,:77,:153-170,:179-192,:196-240 sha256 92516d4de5b39c15307dc26ad3fbdf745cf6d14bc83131861cfc487181656ddf",
+        "docs/knowledge/sources.json:232-248 sha256 8cd06939ff006bb8945df4c26a101df275b7187eb459bfd0ecbf7b6283a79237"
+      ],
+      "cohortImpact": {
+        "servedEvaluationsChanged": 0
+      },
+      "reversalConditions": [
+        "A recorded approval of another table for a specific clause"
+      ]
+    },
+    {
+      "id": "Q9.RT",
+      "claims": [
+        "interp-quanshu-quan-co-cu-mao-host",
+        "interp-quanshu-phu-the-thien-tuong-host"
+      ],
+      "verdict": "REJECT_PROPOSAL",
+      "reading": "RT must not serve any 全書 claim qualifier: RT equals T1 cell for cell (a profile mismatch) and gives different answers (Tuong V at 子午, so T fails 18/18).",
+      "confidence": "high",
+      "evidenceRefs": [
+        "backend/src/data/brightness-profiles/rt-engine-convention.v1.json sha256 af7756bcc1cf3a6fb961bb2559eeb6709c9409c9f460a0e4cab5fec3b6e51fae",
+        "docs/engineering/BRIGHTNESS_ADJUDICATION.md:25,:77,:153-170,:179-192,:196-240 sha256 92516d4de5b39c15307dc26ad3fbdf745cf6d14bc83131861cfc487181656ddf",
+        "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md:340-352,:573-600 sha256 f9af3e7b06f394442186ac5168b20ebb8fee135001b728091045eda3ddb5d83e"
+      ],
+      "cohortImpact": {
+        "servedEvaluationsChanged": 0
+      },
+      "reversalConditions": [
+        "None from this lens"
+      ]
+    },
+    {
+      "id": "Q9.WQC",
+      "claims": [],
+      "verdict": "REJECT_PROPOSAL",
+      "reading": "Reject Q-BR-03 options 03-C and 03-D (WQC as a substitute for W2 gaps or for W2): cross-edition, with 10 real grade differences, for example a 陷 referent for 巨門 at 辰戌 that W2 does not print. 03-B (own edition only, after INF-WQC-01 approval) is acceptable from this lens; 03-A is the status quo.",
+      "confidence": "medium-high",
+      "evidenceRefs": [
+        "backend/src/data/brightness-profiles/wqc-qing-ws2.v1.json sha256 289fe9cde07bbc7acb4bb14c1cdac77cbf1d0175332aa841ac61c17e5964266a",
+        "docs/engineering/BRIGHTNESS_ADJUDICATION.md:25,:77,:153-170,:179-192,:196-240 sha256 92516d4de5b39c15307dc26ad3fbdf745cf6d14bc83131861cfc487181656ddf",
+        "docs/knowledge/research/knowledge-wave-2/BRIGHTNESS_SOURCE_MATRIX.md:340-352,:573-600 sha256 f9af3e7b06f394442186ac5168b20ebb8fee135001b728091045eda3ddb5d83e"
+      ],
+      "cohortImpact": {
+        "servedEvaluationsChanged": 0
+      },
+      "reversalConditions": [
+        "A claim that binds the Wikisource edition itself"
+      ]
+    },
+    {
+      "id": "Q9.gaps",
+      "claims": [],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "Keep the 9 W2 gaps null (INDETERMINATE): 紫微 子/卯/酉, 天府 子/午, 天梁 巳/亥, 破軍 巳/亥. Do not fill them from co-host position lines (those print the head star's grade: 11 equal versus 57 different over 68 pairs) or from WQC. None touches a current claim cell.",
+      "confidence": "high",
+      "evidenceRefs": [
+        "backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json sha256 3ee7bbdfa21602af2ce42f00cf6c9e40896aa7fbb284213b7a39a9b34c3038d5",
+        "docs/engineering/BRIGHTNESS_ADJUDICATION.md:25,:77,:153-170,:179-192,:196-240 sha256 92516d4de5b39c15307dc26ad3fbdf745cf6d14bc83131861cfc487181656ddf"
+      ],
+      "cohortImpact": {
+        "servedEvaluationsChanged": 0
+      },
+      "reversalConditions": [
+        "W2's own text or a registered same-edition witness prints a grade for a gap cell"
+      ]
+    },
+    {
+      "id": "Q9.folds",
+      "claims": [],
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "Prefer 04-B (raw labels) now: every current claim cell is printed literally (巨門 卯酉 入廟; 天相 子午 入廟; 廉貞 子午 和平). Adopt the versioned fold list (04-A) only when a clause needs it, with the fold recorded.",
+      "confidence": "low-medium",
+      "evidenceRefs": [
+        "backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json sha256 3ee7bbdfa21602af2ce42f00cf6c9e40896aa7fbb284213b7a39a9b34c3038d5",
+        "docs/engineering/BRIGHTNESS_ADJUDICATION.md:25,:77,:153-170,:179-192,:196-240 sha256 92516d4de5b39c15307dc26ad3fbdf745cf6d14bc83131861cfc487181656ddf"
+      ],
+      "cohortImpact": {
+        "servedEvaluationsChanged": 0
+      },
+      "reversalConditions": [
+        "A clause whose printed label differs from the table's label class needs evaluation"
+      ]
+    },
+    {
+      "id": "Q9.QBR02",
+      "claims": [],
+      "verdict": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+      "reading": "Registering RT as the Tan Bien profile: labelling RT as T1-derived is edition-correct (the tuviRules.mjs:28 全書 attribution is wrong), but no current claim reads it, and 02-A versus 02-B is an owner and rights matter.",
+      "confidence": null,
+      "evidenceRefs": [
+        "backend/src/data/brightness-profiles/rt-engine-convention.v1.json sha256 af7756bcc1cf3a6fb961bb2559eeb6709c9409c9f460a0e4cab5fec3b6e51fae",
+        "docs/engineering/BRIGHTNESS_ADJUDICATION.md:25,:77,:153-170,:179-192,:196-240 sha256 92516d4de5b39c15307dc26ad3fbdf745cf6d14bc83131861cfc487181656ddf"
+      ],
+      "cohortImpact": {
+        "servedEvaluationsChanged": 0
+      },
+      "reversalConditions": [
+        "Owner decision"
+      ]
+    }
+  ]
+}
