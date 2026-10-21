@@ -48,7 +48,7 @@
 
 ## 3a. Domain progress (2026-10-21; no single completion percentage)
 
-**Latest sprint report:** [Source Adjudication & Claim Semantics V1](progress/2026-10-21_SOURCE_ADJUDICATION_V1.md), with 26 open owner decisions in its decision register. Its Draft PRs are not on `main` until merged.
+**Latest sprint report:** [Source Adjudication & Claim Semantics V1](progress/2026-10-21_SOURCE_ADJUDICATION_V1.md), with 26 distinct open owner decisions in its decision register (27 rows; D-13 and Q-BR-05 are the same question). Its Draft PRs are not on `main` until merged.
 
 Each domain is assessed separately on evidence. Draft PRs are not on `main` until merged.
 

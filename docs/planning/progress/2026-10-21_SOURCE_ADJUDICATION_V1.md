@@ -17,7 +17,7 @@
 | Confirmed over- or under-match | 0 | 0 | Unchanged; proof standard kept |
 | Independently validated cases (Codex, #140) | 8 HKO calendar cells; 16,128 eligibility decisions | Unchanged | Independent oracle scope is HKO cells only |
 | Source Review readiness items (140) | 52 available, 33 partial, 14 missing, 41 human decision | Unchanged statuses; 7 claims now have decision packets | No item scored or MET |
-| Recorded human approvals for claim semantics | 0 | 0 | 26 open owner decisions registered |
+| Recorded human approvals for claim semantics | 0 | 0 | 26 distinct open owner decisions registered (27 rows; D-13 = Q-BR-05) |
 | Release grants (`RECORD_GRANTS`) | empty | empty | — |
 
 ## Domains
