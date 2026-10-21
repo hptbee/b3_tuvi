@@ -12,6 +12,7 @@
 // SOURCE_PROFILE_DISAGREEMENT (contract §4.1, framework MULTIPLE_TRADITIONS) is inactive-only:
 // it is resolved by profile selection and never yields 'CONTRADICTION', even when approved-shaped.
 
+
 export const RELATION_DECLARATION_VERSION = 'claim-relation/v1';
 export const PROPOSED_RELATIONS_VERSION = 'claim-relations-proposed/v1';
 // SOURCE_PROFILE_DISAGREEMENT was added after the first four. The version stays claim-relation/v1:
@@ -26,6 +27,52 @@ export const ACTIVE_EFFECTS = Object.freeze(['NONE', 'CONTRADICTION']);
 // Upper bound on firing entries per chart (pairs grow quadratically). The catalog has 14
 // interpretation claims, so 64 leaves headroom; more is a caller error and throws (fail closed).
 export const MAX_FIRINGS = 64;
+
+// This module is pure and imports nothing (semanticContradiction test (f)), so the bounded plain-data helpers below are
+// a private copy of ./plainSnapshot.js. Proxy detection uses the util.types check through process.getBuiltinModule
+// (Node >= 22.3, the CI version); where it is unavailable the copy still reads descriptors only inside a try/catch,
+// so a hostile trap becomes a structured rejection and nothing after the copy reads the caller's object.
+const util = globalThis.process?.getBuiltinModule?.('node:util');
+const isProxy = (v) => (util ? util.types.isProxy(v) : false);
+const isSetObject = (v) => (util ? util.types.isSet(v) : v instanceof Set);
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+function snapshotData(value, { nodes, depth, keys: maxKeys, string: maxString }) {
+    let count = 0;
+    const path = new Set();
+    const copy = (v, level) => {
+        if (++count > nodes || level > depth) throw new Error('limit');
+        if (v === null || typeof v === 'boolean' || (typeof v === 'number' && Number.isFinite(v))) return v;
+        if (typeof v === 'string') { if (v.length > maxString) throw new Error('limit'); return v; }
+        if (typeof v !== 'object' || isProxy(v) || path.has(v)) throw new Error('invalid');
+        const isArr = Array.isArray(v);
+        const proto = Object.getPrototypeOf(v);
+        if (isArr ? proto !== Array.prototype : (proto !== Object.prototype && proto !== null)) throw new Error('invalid');
+        if (isArr && v.length > maxKeys) throw new Error('limit');
+        const own = Reflect.ownKeys(v);
+        if (own.length > maxKeys + 1) throw new Error('limit');
+        if (own.some((k) => typeof k !== 'string')) throw new Error('symbol');
+        path.add(v);
+        const descriptors = Object.getOwnPropertyDescriptors(v);
+        const names = Object.keys(descriptors).filter((k) => !(isArr && k === 'length'));
+        if (isArr && (names.length !== v.length || names.some((k, i) => k !== String(i)))) throw new Error('sparse');
+        const out = isArr ? [] : {};
+        for (const key of names) {
+            const d = descriptors[key];
+            if (!d.enumerable || !Object.hasOwn(d, 'value') || FORBIDDEN_KEYS.has(key)) throw new Error('property');
+            out[key] = copy(d.value, level + 1);
+        }
+        path.delete(v);
+        return out;
+    };
+    try { return { ok: true, value: copy(value, 0) }; } catch { return { ok: false, value: undefined }; }
+}
+// Own data property without invoking an accessor or a Proxy trap: { found, data, value }.
+function ownData(holder, key) {
+    if (holder === null || (typeof holder !== 'object' && typeof holder !== 'function') || isProxy(holder)) return { found: false, data: false, value: undefined };
+    const d = Object.getOwnPropertyDescriptor(holder, key);
+    if (!d) return { found: false, data: false, value: undefined };
+    return Object.hasOwn(d, 'value') ? { found: true, data: true, value: d.value } : { found: true, data: false, value: undefined };
+}
 
 const DECLARATION_KEYS = new Set(['version', 'id', 'claims', 'state', 'sourceProfile', 'evidenceRefs', 'activation', 'approval', 'precedence', 'claimProfiles']);
 const REQUIRED_KEYS = ['version', 'id', 'claims', 'state', 'sourceProfile', 'evidenceRefs', 'activation'];
@@ -42,14 +89,39 @@ const PRECEDENCE_STATES = new Set(['DISTINCT_CONTEXT']);
 const ID_PATTERN = /^[a-z0-9][a-z0-9._-]*$/;
 
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+// Caller-supplied relation metadata is never read live: a declaration (or a proposed-relations document) is copied
+// once into bounded plain data, and an accessor, Proxy, hole, symbol, cycle, class instance or over-limit value is a
+// structured 'not_plain_data' error (never a throw, never active). See docs/engineering/semantic-engine/I_HARDENING_V2.md.
+const DECLARATION_LIMITS = Object.freeze({ nodes: 4096, depth: 8, keys: 256, string: 1 << 16 });
+const PROPOSED_LIMITS = Object.freeze({ nodes: 65536, depth: 8, keys: 4096, string: 1 << 16 });
+const MAX_LIST = 65536;
+// Own data property of a caller options bag / claim record (accessors and Proxies read as absent).
+const field = (holder, key) => ownData(holder, key).value;
+// Elements of a caller array through own data descriptors only: undefined for a hole or an accessor element.
+function listItems(list, what) {
+    if (!Array.isArray(list) || isProxy(list)) throw new TypeError(`${what} must be an array`);
+    if (list.length > MAX_LIST) throw new RangeError(`${what} is too long`);
+    const out = [];
+    for (let i = 0; i < list.length; i += 1) out.push(field(list, String(i)));
+    return out;
+}
 const isNonEmptyString = (value) => typeof value === 'string' && value.trim().length > 0 && value === value.trim();
 // Code-unit order: locale independent, so sorting is deterministic on every host.
 const compare = (left, right) => (left < right ? -1 : left > right ? 1 : 0);
 
 function asIdSet(ids) {
     if (ids === undefined || ids === null) return null;
-    if (ids instanceof Set) return ids;
-    if (Array.isArray(ids)) return new Set(ids);
+    if (isSetObject(ids)) return new Set(Set.prototype.values.call(ids));
+    if (Array.isArray(ids) && !isProxy(ids)) {
+        if (ids.length > MAX_LIST) throw new RangeError('id list is too long');
+        const out = new Set();
+        for (let i = 0; i < ids.length; i += 1) {
+            const e = ownData(ids, String(i));
+            if (!e.data) throw new TypeError('knownClaimIds must be a dense array of plain data');
+            out.add(e.value);
+        }
+        return out;
+    }
     throw new TypeError('knownClaimIds must be an array or a Set');
 }
 
@@ -82,8 +154,10 @@ function claimProfileMap(claims) {
     const out = new Map();
     if (claims === undefined || claims === null) return out;
     if (!Array.isArray(claims)) throw new TypeError('claims must be an array');
-    for (const claim of claims) {
-        if (isObject(claim) && typeof claim.claimId === 'string' && isNonEmptyString(claim.sourceProfile)) out.set(claim.claimId, claim.sourceProfile);
+    for (const claim of listItems(claims, 'claims')) {
+        const claimId = field(claim, 'claimId');
+        const sourceProfile = field(claim, 'sourceProfile');
+        if (isObject(claim) && typeof claimId === 'string' && isNonEmptyString(sourceProfile)) out.set(claimId, sourceProfile);
     }
     return out;
 }
@@ -94,14 +168,23 @@ function claimProfileMap(claims) {
  * options.claims (claim records with sourceProfile), when given, checks a SOURCE_PROFILE_DISAGREEMENT
  * against the claims' real profiles.
  */
-export function validateRelationDeclaration(d, options = {}) {
+export function validateRelationDeclaration(input, options = {}) {
+    if (!isObject(input)) return { ok: false, errors: [{ code: 'not_object', path: '' }] };
+    const known = asIdSet(field(options, 'knownClaimIds'));
+    const snap = snapshotData(input, DECLARATION_LIMITS);
+    if (!snap.ok) return { ok: false, errors: [{ code: 'not_plain_data', path: '' }] };
+    return checkDeclaration(snap.value, known, field(options, 'claims'));
+}
+
+// Validate a declaration that is already a bounded plain-data snapshot. `claims` is the caller's claim records
+// (read through own data descriptors only), `known` an id Set or null.
+function checkDeclaration(d, known, claimRecords) {
     const errors = [];
     const fail = (code, path) => errors.push({ code, path });
     if (!isObject(d)) {
         fail('not_object', '');
         return { ok: false, errors };
     }
-    const known = asIdSet(options.knownClaimIds);
     for (const key of Object.keys(d).sort(compare)) if (!DECLARATION_KEYS.has(key)) fail('unknown_key', key);
     for (const key of REQUIRED_KEYS) if (!Object.hasOwn(d, key)) fail('missing_field', key);
 
@@ -133,7 +216,7 @@ export function validateRelationDeclaration(d, options = {}) {
         else if (cp[0] === cp[1]) fail('source_profile_disagreement_needs_two_profiles', 'claimProfiles');
         else {
             if (isNonEmptyString(d.sourceProfile) && !cp.includes(d.sourceProfile)) fail('source_profile_not_in_claim_profiles', 'sourceProfile');
-            const actual = claimProfileMap(options.claims);
+            const actual = claimProfileMap(claimRecords);
             if (claimsOk) d.claims.forEach((id, i) => {
                 if (actual.has(id) && actual.get(id) !== cp[i]) fail('claim_profile_mismatch', `claimProfiles[${i}]`);
             });
@@ -178,16 +261,17 @@ export function validateRelationDeclaration(d, options = {}) {
 }
 
 function normalizeFirings(firings, known, claims) {
-    if (!Array.isArray(firings)) throw new TypeError('firings must be an array');
+    if (!Array.isArray(firings) || isProxy(firings)) throw new TypeError('firings must be an array');
     if (firings.length > MAX_FIRINGS) throw new RangeError(`too many firings: ${firings.length} > ${MAX_FIRINGS}`);
     const palaceOf = new Map();
-    for (const claim of claims || []) {
-        if (isObject(claim) && typeof claim.claimId === 'string') palaceOf.set(claim.claimId, claim.relatedPalaces?.[0]);
+    for (const claim of claims ? listItems(claims, 'claims') : []) {
+        const claimId = field(claim, 'claimId');
+        if (isObject(claim) && typeof claimId === 'string') palaceOf.set(claimId, field(field(claim, 'relatedPalaces'), '0'));
     }
     const byClaim = new Map();
-    for (const entry of firings) {
-        const claimId = typeof entry === 'string' ? entry : entry?.claimId;
-        const palace = typeof entry === 'string' ? palaceOf.get(entry) : entry?.palace;
+    for (const entry of listItems(firings, 'firings')) {
+        const claimId = typeof entry === 'string' ? entry : field(entry, 'claimId');
+        const palace = typeof entry === 'string' ? palaceOf.get(entry) : field(entry, 'palace');
         if (!isNonEmptyString(claimId)) throw new TypeError('each firing needs a claimId');
         if (!known.has(claimId)) throw new RangeError(`unknown claim ${claimId}`);
         if (!isNonEmptyString(palace)) throw new TypeError(`no palace for firing ${claimId}`);
@@ -198,13 +282,19 @@ function normalizeFirings(firings, known, claims) {
 }
 
 function indexDeclarations(declarations, known) {
-    if (!Array.isArray(declarations)) throw new TypeError('declarations must be an array');
+    if (!Array.isArray(declarations) || isProxy(declarations)) throw new TypeError('declarations must be an array');
     const byPair = new Map();
     const seen = new Set();
-    for (const d of declarations) {
-        const result = validateRelationDeclaration(d, { knownClaimIds: known });
+    if (declarations.length > MAX_LIST) throw new RangeError('declarations is too long');
+    for (let index = 0; index < declarations.length; index += 1) {
+        // Each declaration is snapshotted once; validation and every later read use that snapshot only.
+        const entry = ownData(declarations, String(index));
+        const snap = entry.data && isObject(entry.value) ? snapshotData(entry.value, DECLARATION_LIMITS) : { ok: false };
+        const d = snap.ok ? snap.value : null;
+        const result = snap.ok ? checkDeclaration(d, known, undefined)
+            : { ok: false, errors: [{ code: entry.data && !isObject(entry.value) ? 'not_object' : 'not_plain_data', path: '' }] };
         if (!result.ok) {
-            const err = new TypeError(`invalid relation declaration ${isObject(d) ? d.id : ''}`);
+            const err = new TypeError(`invalid relation declaration ${d ? d.id : ''}`);
             err.errors = result.errors;
             throw err;
         }
@@ -233,16 +323,20 @@ function indexDeclarations(declarations, known) {
  *   { pair, sharedPalaces, structuralState, declarationId, declaredState, activeEffect, reasons }.
  */
 export function diagnoseCoFiring(firings, declarations, options = {}) {
-    const known = asIdSet(options.knownClaimIds);
+    // Options and claim records are read through own data descriptors only; an unreadable value is absent.
+    const known = asIdSet(field(options, 'knownClaimIds'));
     if (!known) throw new TypeError('options.knownClaimIds is required');
+    const claimRecords = field(options, 'claims');
+    const sourceProfileOption = field(options, 'sourceProfile');
     const profileOf = new Map();
-    for (const claim of options.claims || []) {
-        if (isObject(claim) && typeof claim.claimId === 'string') profileOf.set(claim.claimId, claim.sourceProfile);
+    for (const claim of claimRecords ? listItems(claimRecords, 'claims') : []) {
+        const claimId = field(claim, 'claimId');
+        if (isObject(claim) && typeof claimId === 'string') profileOf.set(claimId, field(claim, 'sourceProfile'));
     }
     // options.knownProfiles (optional): only these source profiles count as known; any other is unverified.
-    const knownProfiles = asIdSet(options.knownProfiles);
+    const knownProfiles = asIdSet(field(options, 'knownProfiles'));
     if (knownProfiles) for (const [id, profile] of [...profileOf]) if (!knownProfiles.has(profile)) profileOf.delete(id);
-    const byClaim = normalizeFirings(firings, known, options.claims);
+    const byClaim = normalizeFirings(firings, known, claimRecords);
     const byPair = indexDeclarations(declarations, known);
     const ids = [...byClaim.keys()].sort(compare);
     const records = [];
@@ -258,9 +352,9 @@ export function diagnoseCoFiring(firings, declarations, options = {}) {
             if (profileA && profileB && profileA !== profileB) reasons.push('different_source_profiles_not_compared');
 
             let candidates = byPair.get(pair.join('\u0000')) || [];
-            if (options.sourceProfile !== undefined) {
-                if (candidates.some((d) => d.sourceProfile !== options.sourceProfile)) reasons.push('declaration_outside_profile_scope_ignored');
-                candidates = candidates.filter((d) => d.sourceProfile === options.sourceProfile);
+            if (sourceProfileOption !== undefined) {
+                if (candidates.some((d) => d.sourceProfile !== sourceProfileOption)) reasons.push('declaration_outside_profile_scope_ignored');
+                candidates = candidates.filter((d) => d.sourceProfile === sourceProfileOption);
             }
             let declaration = null;
             if (candidates.length === 0) reasons.push('no_declaration');
@@ -327,12 +421,15 @@ function checkRecord(record, path, allowed, fail) {
  * Validate a proposed-relations document. A proposed file may contain nothing approved:
  * every declaration and candidate must be inactive, and no APPROVED_CONTRADICTION may appear.
  */
-export function validateProposedRelations(doc, options = {}) {
+export function validateProposedRelations(input, options = {}) {
     const errors = [];
     const fail = (code, path) => errors.push({ code, path });
-    if (!isObject(doc)) return { ok: false, errors: [{ code: 'not_object', path: '' }] };
-    const knownClaims = asIdSet(options.knownClaimIds);
-    const knownFormations = asIdSet(options.knownFormationIds);
+    if (!isObject(input)) return { ok: false, errors: [{ code: 'not_object', path: '' }] };
+    const knownClaims = asIdSet(field(options, 'knownClaimIds'));
+    const knownFormations = asIdSet(field(options, 'knownFormationIds'));
+    const snap = snapshotData(input, PROPOSED_LIMITS);
+    if (!snap.ok) return { ok: false, errors: [{ code: 'not_plain_data', path: '$' }] };
+    const doc = snap.value;
     checkRecord(doc, '$', FILE_KEYS, fail);
     if (doc.version !== PROPOSED_RELATIONS_VERSION) fail('bad_version', '$.version');
     if (doc.status !== 'proposed_inactive') fail('bad_status', '$.status');
@@ -351,7 +448,7 @@ export function validateProposedRelations(doc, options = {}) {
 
     list('declarations').forEach((d, i) => {
         const path = `$.declarations[${i}]`;
-        const result = validateRelationDeclaration(d, { knownClaimIds: knownClaims });
+        const result = checkDeclaration(d, knownClaims, undefined);
         for (const e of result.errors) fail(e.code, e.path ? `${path}.${e.path}` : path);
         if (!isObject(d)) return;
         if (d.activation !== 'inactive') fail('proposed_must_be_inactive', `${path}.activation`);

@@ -5,7 +5,9 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { types } from 'node:util';
 import { normalizedFacts } from '../conditional/chartFacts.js';
+import { ownData, snapshotData } from './plainSnapshot.js';
 
 export const PROFILE_SCHEMA_VERSION = 'brightness-profile/v1';
 export const PROFILE_KINDS = Object.freeze(['ENGINE_CONVENTION', 'SOURCE_TABLE']);
@@ -21,6 +23,25 @@ const DECISION_REF = /^Q-BR-\d{2}$/;
 const SHA256 = /^[0-9a-f]{64}$/;
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
+// Every caller-supplied object (profile, approval, leaf, clause edition) is copied once into bounded plain data before
+// any field is read: accessors, Proxies, holes, symbols, class instances and over-limit data never reach the
+// validators, so a caller getter or trap can never run (docs/engineering/semantic-engine/I_HARDENING_V2.md).
+// A cycle or over-deep subtree in a PROFILE is truncated and flagged (never current), which keeps the long-standing
+// "unhashable profile is APPROVAL_STALE, never a throw" behaviour; every other violation fails the copy (PROFILE_INVALID).
+export const PROFILE_LIMITS = Object.freeze({ nodes: 20000, depth: 16, keys: 4096, string: 1 << 16, allowUndefined: true, truncate: true });
+const SMALL_LIMITS = Object.freeze({ nodes: 4096, depth: 8, keys: 1024, string: 1 << 16, allowUndefined: false });
+const TRUNCATED = new WeakSet();
+function snapshotProfile(input) {
+    const snap = snapshotData(input, PROFILE_LIMITS);
+    if (snap.ok && snap.truncated && snap.value !== null && typeof snap.value === 'object') TRUNCATED.add(snap.value);
+    return snap;
+}
+// Dense-array predicate: every index 0..length-1 must be an own data element that satisfies `pred` (holes fail).
+const denseEvery = (arr, pred) => {
+    for (let i = 0; i < arr.length; i += 1) if (!Object.hasOwn(arr, i) || !pred(arr[i])) return false;
+    return true;
+};
+
 /** Canonical JSON: object keys sorted recursively, arrays in order. */
 export function canonicalJson(value) {
     if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`;
@@ -30,27 +51,41 @@ export function canonicalJson(value) {
 
 const HASHED_KEYS = ['profileId', 'version', 'kind', 'source', 'gradeVocabulary', 'normalisation', 'starIdentity', 'inferences', 'cells'];
 /** Hash covers content, not the approval record, so an approval can be recorded without changing the content hash. */
-export function profileContentSha256(profile) {
+function hashSnapshot(profile) {
     const subset = {};
     for (const k of HASHED_KEYS) if (profile[k] !== undefined) subset[k] = profile[k];
     return createHash('sha256').update(canonicalJson(subset)).digest('hex');
 }
+export function profileContentSha256(profile) {
+    if (!isObj(profile)) throw new TypeError('profile must be an object');
+    const snap = snapshotData(profile, { ...PROFILE_LIMITS, truncate: false });
+    if (!snap.ok) throw new TypeError('profile must be bounded acyclic plain data');
+    return hashSnapshot(snap.value);
+}
 
 /** Shape errors of an approval record (also used at lookup time on caller-supplied profiles). */
-export function approvalErrors(a) {
+export function approvalErrors(input) {
+    if (!isObj(input)) return ['approval must be an object'];
+    const snap = snapshotData(input, SMALL_LIMITS);
+    if (!snap.ok) return ['approval must be bounded plain data (no accessors, Proxies, holes, symbols or cycles)'];
+    return approvalErrorsOf(snap.value);
+}
+
+// Shape errors of an approval that is already a bounded plain-data snapshot.
+function approvalErrorsOf(a) {
     const errors = [];
     const err = (m) => errors.push(m);
     if (!isObj(a)) return ['approval must be an object'];
     if (!APPROVAL_STATUSES.includes(a.status)) err('approval.status must be approved or unapproved');
     if (!(a.ref === null || (typeof a.ref === 'string' && a.ref))) err('approval.ref must be a string or null');
-    if (!Array.isArray(a.covers) || !a.covers.every((c) => typeof c === 'string')) err('approval.covers must be string[]');
-    if (!Array.isArray(a.reviewers) || !a.reviewers.every((r) => typeof r === 'string' && r)) err('approval.reviewers must be string[]');
+    if (!Array.isArray(a.covers) || !denseEvery(a.covers, (c) => typeof c === 'string')) err('approval.covers must be string[]');
+    if (!Array.isArray(a.reviewers) || !denseEvery(a.reviewers, (r) => typeof r === 'string' && r)) err('approval.reviewers must be string[]');
     if (a.status === 'approved') {
         // Same shape as CLAIM_SEMANTICS_CONTRACT 4.3: a decision record reference and two independent reviewers,
         // plus the table version and content hash the approval is pinned to (BRIGHTNESS_ADJUDICATION section 9).
         if (!a.ref) err('an approved profile needs approval.ref (an approval with no record does not count)');
         if (typeof a.decisionRef !== 'string' || !DECISION_REF.test(a.decisionRef)) err('approval.decisionRef must look like Q-BR-nn');
-        if (!Array.isArray(a.reviewers) || a.reviewers.length < 2 || new Set(a.reviewers).size !== a.reviewers.length) err('approval.reviewers needs at least 2 distinct reviewers');
+        if (!Array.isArray(a.reviewers) || a.reviewers.length < 2 || !denseEvery(a.reviewers, (r) => typeof r === 'string' && r) || new Set(a.reviewers).size !== a.reviewers.length) err('approval.reviewers needs at least 2 distinct reviewers');
         if (!Number.isInteger(a.version) || a.version < 1) err('approval.version must be a positive integer');
         if (typeof a.contentSha256 !== 'string' || !SHA256.test(a.contentSha256)) err('approval.contentSha256 must be a sha256');
     } else if (a.status === 'unapproved') {
@@ -61,10 +96,13 @@ export function approvalErrors(a) {
 }
 
 /** Returns an array of error strings; empty means the profile is structurally valid. */
-export function validateBrightnessProfile(p) {
+export function validateBrightnessProfile(input) {
     const errors = [];
     const err = (m) => errors.push(m);
-    if (!isObj(p)) return ['profile must be an object'];
+    if (!isObj(input)) return ['profile must be an object'];
+    const snap = snapshotProfile(input);
+    if (!snap.ok) return ['profile must be bounded plain data (no accessors, Proxies, holes, symbols or over-limit size)'];
+    const p = snap.value;
     if (p.schemaVersion !== PROFILE_SCHEMA_VERSION) err(`schemaVersion must be ${PROFILE_SCHEMA_VERSION}`);
     if (typeof p.profileId !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.profileId)) err('profileId must be a lowercase kebab id');
     if (!Number.isInteger(p.version) || p.version < 1) err('version must be a positive integer');
@@ -84,7 +122,7 @@ export function validateBrightnessProfile(p) {
     }
     const a = p.approval;
     if (!isObj(a)) err('approval must be an object');
-    else approvalErrors(a).forEach(err);
+    else approvalErrorsOf(a).forEach(err);
     const vocab = p.gradeVocabulary;
     if (!Array.isArray(vocab) || vocab.length === 0 || !vocab.every((g) => typeof g === 'string' && g) || new Set(vocab).size !== vocab.length) err('gradeVocabulary must be a non-empty unique string[]');
     if (!isObj(p.normalisation)) err('normalisation must be an object');
@@ -129,12 +167,14 @@ export function validateBrightnessProfile(p) {
             }
         }
     }
+    // A cycle or over-deep subtree was cut during the copy: not acyclic plain JSON data.
+    if (snap.truncated) { err('profile must be acyclic plain JSON data'); return errors; }
     let text;
     try { text = JSON.stringify(p); } catch { err('profile must be acyclic plain JSON data'); return errors; }
     if (FORBIDDEN_WITNESS_CODES.test(text)) err('profile must not carry witness codes T1, V1 or H1');
     if (LONG_HAN_RUN.test(text)) err('profile must not carry a Han run longer than 4 characters');
     if (typeof p.contentSha256 !== 'string' || !SHA256.test(p.contentSha256)) err('contentSha256 malformed');
-    else if (errors.length === 0 && profileContentSha256(p) !== p.contentSha256) err('contentSha256 does not match content');
+    else if (errors.length === 0 && hashSnapshot(p) !== p.contentSha256) err('contentSha256 does not match content');
     return errors;
 }
 
@@ -151,11 +191,54 @@ export function loadBrightnessProfiles(dir = DEFAULT_PROFILE_DIR) {
     return out;
 }
 
-function profileOf(profiles, profileId) {
-    if (typeof profileId !== 'string' || !profiles) return null;
-    if (profiles instanceof Map) return profiles.get(profileId) ?? null;
-    if (Array.isArray(profiles)) return profiles.find((p) => p?.profileId === profileId) ?? null;
-    return Object.hasOwn(profiles, profileId) ? profiles[profileId] : null;
+/** Own data properties of a caller query/options object; accessors, Proxies and non-objects read as absent (undefined). */
+function readFields(holder, keys) {
+    const out = {};
+    for (const k of keys) { const d = ownData(holder, k); if (d.data) out[k] = d.value; }
+    return out;
+}
+/** The clause's {sourceId, editionId}: undefined stays undefined (no clause binding); anything unreadable is null (never matches). */
+function cleanExpected(expected) {
+    if (expected === undefined) return undefined;
+    const snap = snapshotData(expected, { nodes: 16, depth: 2, keys: 8, string: 4096 });
+    return snap.ok ? snap.value : null;
+}
+
+const MAX_PROFILE_LIST = 4096;
+/**
+ * Find the named profile and return it as a bounded plain-data snapshot. Containers and entries are read through own
+ * data descriptors only (no getter, no Proxy trap, no array iterator). Result kinds: 'none' (no such profile),
+ * 'invalid' (found but unreadable: accessor, Proxy, non-plain, holes, over-limit), 'ok' (p = snapshot).
+ */
+function resolveProfile(profiles, profileId) {
+    const none = { kind: 'none', p: null };
+    const invalid = { kind: 'invalid', p: null };
+    if (typeof profileId !== 'string' || !profiles || typeof profiles !== 'object') return none;
+    if (types.isProxy(profiles)) return invalid;
+    let raw;
+    if (types.isMap(profiles)) raw = Map.prototype.get.call(profiles, profileId);
+    else if (Array.isArray(profiles)) {
+        if (profiles.length > MAX_PROFILE_LIST) return invalid;
+        let unreadable = false;
+        for (let i = 0; i < profiles.length; i += 1) {
+            const el = ownData(profiles, String(i));
+            if (!el.data) { unreadable = true; continue; }
+            if (el.value === null || typeof el.value !== 'object') continue;
+            if (types.isProxy(el.value)) { unreadable = true; continue; }
+            const id = ownData(el.value, 'profileId');
+            if (id.found && !id.data) { unreadable = true; continue; }
+            if (id.data && id.value === profileId) { raw = el.value; unreadable = false; break; }
+        }
+        if (raw === undefined) return unreadable ? invalid : none;
+    } else {
+        const e = ownData(profiles, profileId);
+        if (!e.found) return none;
+        if (!e.data) return invalid;
+        raw = e.value;
+    }
+    if (raw === undefined || raw === null) return none;
+    const snap = snapshotProfile(raw);
+    return snap.ok ? { kind: 'ok', p: snap.value } : invalid;
 }
 
 /**
@@ -165,7 +248,7 @@ function profileOf(profiles, profileId) {
 function usableProfile(p) {
     return isObj(p) && typeof p.profileId === 'string' && Number.isInteger(p.version) && PROFILE_KINDS.includes(p.kind) &&
         isObj(p.source) && typeof p.source.registered === 'boolean' && isObj(p.cells) &&
-        isObj(p.approval) && approvalErrors(p.approval).length === 0;
+        isObj(p.approval) && approvalErrorsOf(p.approval).length === 0;
 }
 const usableCell = (c) => isObj(c) && CELL_STATUSES.includes(c.status) &&
     (c.status !== 'UNRESOLVED' || typeof c.reason === 'string') &&
@@ -185,8 +268,9 @@ function clauseMatches(p, expected) {
 
 /** Approval pinned to content: the approval must name this exact version and the content hash recomputed from the profile. */
 const approvalIsCurrent = (p) => {
-    // A caller-supplied profile that cannot be hashed (cyclic or absurdly deep data) is never current.
-    try { return p.approval.version === p.version && p.approval.contentSha256 === profileContentSha256(p); } catch { return false; }
+    // A caller-supplied profile that cannot be hashed (cyclic or absurdly deep data, cut during the copy) is never current.
+    if (TRUNCATED.has(p)) return false;
+    try { return p.approval.version === p.version && p.approval.contentSha256 === hashSnapshot(p); } catch { return false; }
 };
 
 /** Profile-level blockers, in a fixed order. Empty means the profile may serve cells. */
@@ -212,12 +296,20 @@ function profileBlockers(p) {
  */
 export function lookupBrightness(query, options) {
     // null is treated like a missing argument (a destructuring default only covers undefined).
-    const { profileId, starId, branch, version, expected, useRawLabel } = query ?? {};
-    const { profiles } = options ?? {};
-    const p = profileOf(profiles, profileId);
+    // Query and options are read as own data properties only (no caller getter runs); the profile is a bounded snapshot.
+    const { profileId, starId, branch, version, expected: expectedRaw, useRawLabel } = readFields(query, ['profileId', 'starId', 'branch', 'version', 'expected', 'useRawLabel']);
+    const expected = cleanExpected(expectedRaw);
+    const { profiles } = readFields(options, ['profiles']);
+    const found = resolveProfile(profiles, profileId);
+    const p = found.p;
     const unknown = (reason) => ({ status: 'UNRESOLVED', grade: null, profile: { id: profileId ?? null, version: null, kind: null, registered: null, approval: null }, reasons: [reason] });
-    if (!p) return unknown('PROFILE_NOT_FOUND');
-    if (!usableProfile(p)) return unknown('PROFILE_INVALID');
+    if (found.kind === 'none') return unknown('PROFILE_NOT_FOUND');
+    if (found.kind === 'invalid' || !usableProfile(p)) return unknown('PROFILE_INVALID');
+    return lookupInProfile(p, { starId, branch, version, expected, useRawLabel });
+}
+
+// Lookup in an already-resolved bounded snapshot.
+function lookupInProfile(p, { starId, branch, version, expected, useRawLabel }) {
     const base = { profile: meta(p) };
     const fail = (reason) => ({ status: 'UNRESOLVED', grade: null, ...base, reasons: [reason] });
     if (version !== undefined && version !== p.version) return fail('PROFILE_VERSION_MISMATCH');
@@ -254,10 +346,11 @@ export function lookupBrightness(query, options) {
  * cell may be served at all is lookupBrightness's answer, never this one.
  */
 export function describeBrightnessCell(query, options) {
-    const { profileId, starId, branch } = query ?? {};
-    const { profiles } = options ?? {};
-    const p = profileOf(profiles, profileId);
-    if (!p || !usableProfile(p)) return null;
+    const { profileId, starId, branch } = readFields(query, ['profileId', 'starId', 'branch']);
+    const { profiles } = readFields(options, ['profiles']);
+    const found = resolveProfile(profiles, profileId);
+    const p = found.p;
+    if (found.kind !== 'ok' || !usableProfile(p)) return null;
     const b = typeof branch === 'string' && BRANCH_TEXT.test(branch) ? Number(branch) : branch;
     if (!Number.isInteger(b) || b < 1 || b > 12) return null;
     const row = typeof starId === 'string' && Object.hasOwn(p.cells, starId) ? p.cells[starId] : null;
@@ -292,12 +385,19 @@ function validLeaf(leaf) {
  * {sourceId, editionId}; see lookupBrightness.
  * Returns { result: 'MATCH'|'NO_MATCH'|'UNRESOLVED', lookup, reasons[] }.
  */
-export function evaluateBrightnessLeaf(profileId, leaf, facts, { profiles, expected } = {}) {
+export function evaluateBrightnessLeaf(profileId, leafInput, facts, options) {
     const unresolved = (reasons, lookup = null) => ({ result: 'UNRESOLVED', lookup, reasons });
-    if (!validLeaf(leaf)) return unresolved(['INVALID_LEAF']);
-    const p = profileOf(profiles, profileId);
-    if (!p) return unresolved(['PROFILE_NOT_FOUND']);
-    if (!usableProfile(p)) return unresolved(['PROFILE_INVALID']);
+    // The leaf keeps its documented field-by-field check (semanticHardening: a plain getter on a leaf yields plain data;
+    // leaves reaching here from the condition engine are already copyData snapshots). The options and the clause edition
+    // are read as own data properties / bounded plain data only.
+    if (!validLeaf(leafInput)) return unresolved(['INVALID_LEAF']);
+    const leaf = leafInput;
+    const { profiles, expected: expectedRaw } = readFields(options, ['profiles', 'expected']);
+    const expected = cleanExpected(expectedRaw);
+    const found = resolveProfile(profiles, profileId);
+    const p = found.p;
+    if (found.kind === 'none') return unresolved(['PROFILE_NOT_FOUND']);
+    if (found.kind === 'invalid' || !usableProfile(p)) return unresolved(['PROFILE_INVALID']);
     if (!clauseMatches(p, expected)) return unresolved(['PROFILE_MISMATCH']);
     const blocking = profileBlockers(p);
     if (blocking.length) return unresolved(blocking);
@@ -307,7 +407,7 @@ export function evaluateBrightnessLeaf(profileId, leaf, facts, { profiles, expec
     if (!chart) return unresolved(['INSUFFICIENT_FACTS']);
     const palace = chart.palaces.find((pl) => (leaf.target === undefined || pl.functionId === leaf.target) && pl.stars.some((st) => st.starId === leaf.star));
     if (!palace) return { result: 'NO_MATCH', lookup: null, reasons: ['STAR_NOT_IN_TARGET'] };
-    const lookup = lookupBrightness({ profileId, starId: leaf.star, branch: palace.branchId, expected }, { profiles });
+    const lookup = lookupInProfile(p, { starId: leaf.star, branch: palace.branchId, expected });
     if (lookup.status === 'UNRESOLVED') return unresolved(lookup.reasons, lookup);
     if (lookup.status === 'INFERRED') {
         const covered = new Set(p.approval.covers);
