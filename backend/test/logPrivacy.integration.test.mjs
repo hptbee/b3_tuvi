@@ -137,15 +137,12 @@ try {
         assert.deepEqual(logs, ['console.log: GET *']);
     });
 
-    await test('non-API path 404 is JSON and does not echo the requested path', {
-        todo: 'LEAK: GET /<anything> outside /api falls to Express default finalhandler: text/html "Cannot GET /<path>" '
-            + '(echoes the path, query excluded), no Cache-Control. Repro: curl -i http://localhost:PORT/SENTINELNAME_Quynh_Anh. '
-            + 'Fix: add a terminal app.use(404 JSON) after the /api handler, no echo.'
-    }, async () => {
+    await test('non-API path 404 is JSON and does not echo the requested path', async () => {
         const res = await fetch(`${base}/${NAME}`);
         const text = await res.text();
         assert.match(res.headers.get('content-type') || '', /json/);
         assert.doesNotMatch(text, /SENTINELNAME|<!DOCTYPE/);
+        assert.equal(res.headers.get('cache-control'), 'no-store');
     });
 
     await test('x-request-id: bounded echo, never logged', async () => {

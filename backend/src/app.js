@@ -9,10 +9,13 @@ import { requestLogLine } from './http/requestLog.js';
 import { createNumerologyRateLimit } from './http/numerologyRateLimit.js';
 import { publicRateConfig } from './http/publicRateConfig.js';
 import { apiErrorHandler } from './http/apiErrors.js';
+import { securityHeaders, notFoundHandler } from './http/hardening.js';
 
 export function createApp({ publicRateLimit = {} } = {}) {
     const app = express();
     app.disable('x-powered-by');
+    // First: every response (rate-limit 429, parser errors, 404s) carries the same headers.
+    app.use(securityHeaders);
     app.use('/api', numerologyNoStore);
     app.use(cors());
     app.use('/api/numerology', createNumerologyRateLimit());
@@ -25,7 +28,8 @@ export function createApp({ publicRateLimit = {} } = {}) {
         if (/^\/numerology(?:\/|$)/i.test(req.path)) return next();
         return publicLimiter(req, res, next);
     });
-    app.use(express.json({ limit: '256kb' }));
+    // Only the API parses bodies; any other path never reaches a parser.
+    app.use('/api', express.json({ limit: '256kb' }));
     app.use((req, res, next) => {
         const requestId = typeof req.get('x-request-id') === 'string' && req.get('x-request-id').length <= 80
             ? req.get('x-request-id')
@@ -51,6 +55,9 @@ export function createApp({ publicRateLimit = {} } = {}) {
         ok: false, error: { code: 'NOT_FOUND', message: 'Endpoint không tồn tại.', fields: [] }
     }));
     app.use('/api', (req, res) => res.status(404).json({ error: 'Endpoint không tồn tại.', code: 'NOT_FOUND' }));
+    // Static hosting is nginx's job (DEPLOYMENT.md); the backend serves only /api, so
+    // anything else is a terminal JSON 404 instead of Express's HTML "Cannot GET /<path>".
+    app.use(notFoundHandler);
     app.use('/api/numerology', numerologyErrorHandler);
     app.use(apiErrorHandler);
     return app;
