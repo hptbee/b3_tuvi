@@ -9,12 +9,12 @@ Nothing here is a human, expert or owner approval, a legal clearance or a public
 | Measure | Before | After |
 | --- | --- | --- |
 | Provisional profile independently audited | Codex audit (#152) | Plus a literal oracle over raw chart boxes: 0 mismatches on 1,152 charts; false-positive/false-negative risk under every recorded alternative; 53 witnesses; no bug found |
-| Source-backed candidates prepared beyond the 14 claims | 0 safe | 8 SAFE_TO_PREPARE (Tài Bạch, Điền Trạch; +107 charts hypothetically, **not added**). Phụ Mẫu, Tử Tức, Tật Ách: still none. |
-| Internal temporal structure | Modern Đại hạn/Tiểu hạn placements; derived tuổi mụ | Plus an opt-in lưu niên Thái Tuế palace pointer (Ming/Qing sourced; independent Tết-table oracle) |
+| Source-backed candidates prepared beyond the 14 claims | 0 safe | At least 8 SAFE_TO_PREPARE (Tài Bạch, Điền Trạch), **none added**. They would add at most +107 charts hypothetically, or +74 under the DE-P2-09 Lộc Tồn flank reading ([ERRATA](../../knowledge/research/domain-expansion-v1/ERRATA.md) L3). About 266 unkeyed co-host clauses were not scanned, so 8 is a lower bound (L4). Phụ Mẫu, Tử Tức, Tật Ách: still none. |
+| Internal temporal structure | Modern Đại hạn/Tiểu hạn placements; derived tuổi mụ | Plus an opt-in lưu niên Thái Tuế palace pointer (Ming/Qing sourced; independent Tết-table oracle). The rule rests on one worked example plus the 12 year-branch headings, not on a stated general formula. |
 | Non-API 404 | HTML that echoed the path (a todo) | Terminal JSON 404 with no echo |
 | Backend security headers | None (nginx only) | nosniff, no-referrer, DENY, CSP `default-src 'none'`, CORP same-site, no-store |
 | Repository paths in the public `/analyze` response | Present (`time.research`) | Removed; a value scan in the contract test guards it |
-| Public API contract | Spread across documents | `PUBLIC_API_CONTRACT_V1.md`, a frontend handoff and 21 shape-contract tests |
+| Public API contract | Spread across documents | `PUBLIC_API_CONTRACT_V1.md`, a frontend handoff and 23 contract tests that pin status, code and key shape (not message text); G7/P5 resolved |
 
 ## Domains
 
@@ -34,6 +34,7 @@ Nothing here is a human, expert or owner approval, a legal clearance or a public
 See [FRONTEND_API_HANDOFF.md](../../engineering/FRONTEND_API_HANDOFF.md):
 - the contract and its field mapping;
 - G3: a 429 response shows `[object Object]` in `App.jsx`;
+- G3 applies to both the backend 429 and the nginx 429;
 - 4 pre-existing E2E failures. They fail identically on `main` and this branch.
 
 ## Remaining policy and source blockers
@@ -47,6 +48,6 @@ See [FRONTEND_API_HANDOFF.md](../../engineering/FRONTEND_API_HANDOFF.md):
 ## Next backend priorities
 
 1. Claim packets with dual review for the 8 SAFE candidates, as a separate cohort-changing PR that needs authorization.
-2. Errata-driven readings on domain expansion: DE-P2-07, and DE-P2-09 (the flank reading).
+2. Errata-driven readings on domain expansion: DE-P2-07, DE-P2-09 (the flank reading), and a scan of the roughly 266 unkeyed co-host clauses.
 3. Deploy: `proxy_hide_header` for duplicate headers once deployment is authorised.
 4. Contract proposals P1–P8 that need a backend change (G1, G4–G6, G8), coordinated with Codex.
