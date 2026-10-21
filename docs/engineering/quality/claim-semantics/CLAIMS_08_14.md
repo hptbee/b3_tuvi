@@ -14,7 +14,7 @@ Machine-readable record: [`claims_08_14.json`](claims_08_14.json). Read-only rep
 | 11 | Điền Trạch · Thiên Cơ | **SEMANTICALLY_ALIGNED** | 0/92 | no tail in span |
 | 12 | Huynh Đệ · Tử Vi | **REQUIRES_OWNER_DECISION** | 43/88 (harm tail) | **43/88** |
 | 13 | Phu Thê · Thiên Lương | **REQUIRES_OWNER_DECISION** | 40/96 (discord tail); sex scope 48/96 | 40/96 |
-| 14 | Phu Thê · Thiên Tướng | **REQUIRES_OWNER_DECISION** | 58/114 (tail or Vũ Khúc); 73/114 with Liêm Trinh | **52/114** |
+| 14 | Phu Thê · Thiên Tướng | **REQUIRES_OWNER_DECISION** | 58/114 (tail or Vũ Khúc; Liêm exemption holds); 73/114 (Liêm exemption fails) | **52/114** |
 
 - **OVERMATCH_CONFIRMED: 0. UNDERMATCH_CONFIRMED: 0.** Every over-match in [CLAIM_QUALITY_AUDIT §2](../CLAIM_QUALITY_AUDIT.md) for #8–#14 stays a hypothesis: condition (a) of the confirmation standard fails for all seven (§2 below).
 - **Exact counts replace the proxies.** The tails name exactly the six stars the audit's proxy used (Kình, Đà, Hỏa, Linh, Không, Kiếp → `kinh_duong`, `da_la`, `hoa_tinh`, `linh_tinh`, `dia_khong`, `dia_kiep`). So #12's "≤ 43/88" is **43/88** and #14's "≤ 52/114" is **52/114**. Both are exact for the host-palace reading of the tail. Two source axes are still open: the scope of the tail particle 加, which gives 73/88 and 93/114 if the tam phương tứ chính counts, and whether Không also covers Thiên Không, which gives 50/88 and 54/114.
@@ -25,8 +25,8 @@ Machine-readable record: [`claims_08_14.json`](claims_08_14.json). Read-only rep
 Each span is one entry of the form "host star + opening clause, co-host clauses, optional closing adverse clause". To confirm an over-match, the source would have to make a co-host, a brightness or a no-adverse condition part of the opening clause itself. It does not.
 
 1. None of the seven openings carries a solitary, brightness or no-adverse qualifier.
-2. The same sections write a solitary marker explicitly when they mean one. Examples: 獨守 in the travel section ([context](../../../knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-thien-luong-context.txt) lines 10, 23) and in the servants section (lines 16, 18, 19, 23, 24 of `no-boc-thien-luong-context.txt`); 單居 in the property section (`dien-trach-thien-co-context.txt` line 5). Brightness markers such as 入廟 are also explicit where used.
-3. The co-host clauses (天同同…, 天機同…) are therefore further statements about a star pair. They are not conditions of the opening. So the textual scope of a single-star claim **includes** co-host charts.
+2. Solitary markers are weak evidence either way. The sections do use 獨守 or 單居. In the cited lines, though, only two are major-star entries: Tham Lang in the travel section ([context](../../../knowledge/research/juan2-palace/foundational-single-star-packet/thien-di-thien-luong-context.txt) line 10) and Vũ Khúc in the property section (`dien-trach-thien-co-context.txt` line 5). The other six (travel line 23; `no-boc-thien-luong-context.txt` lines 16, 18, 19, 23, 24) are minor stars. The Tham Lang entry also continues with co-host clauses just as the unmarked entries do. So a missing marker does not show that an opening covers co-host charts.
+3. The co-host clauses (天同同…, 天機同…) are further clauses about a star pair. Nothing in the text makes "no co-host" a condition of the opening. The text therefore **does not exclude** co-host charts from a single-star claim's scope. That is not the same as showing it includes them.
 4. The source never says whether a more specific clause supersedes the opening on the charts it reaches, or whether both are to be reported. The section's own wording points both ways. Constructions with 雖有 keep the base reading and add harm (`huynh-de-tu-vi-context.txt` line 3). Other entries replace the base outcome outright.
 
 Precedence is therefore an owner or panel decision (c6/c10). It cannot be proved from the text. Where a clause of the opposite direction reaches concrete charts, this audit classifies the claim REQUIRES_OWNER_DECISION. Where all clauses are additive or point the same way, it classifies the claim SEMANTICALLY_ALIGNED. A conflicting reciprocal entry (another star's entry in the same section) is a separate governing statement. It is recorded as a conflict and does not by itself change the classification.
@@ -124,11 +124,17 @@ Input tuples are `[year, month, day, hour 0–23, gender]` with gender 1 = male 
 - **Unevaluated exclusions:**
   - Harm tail: **52/114 exact** in the host palace (54 with Thiên Không; 93 if the tam phương tứ chính counts).
   - Vũ Khúc clause: 28 hits, 22 of which also meet the tail.
-  - Tail or Vũ Khúc: **58/114**. Adding Liêm Trinh: **73/114**.
-- **Unevaluated modifiers:** Tử Vi, 14 hits. Liêm Trinh 入廟, 18 hits, where the engine has Liêm V on all 18 and never M. The source brightness mapping is not established, so this sub-axis is INSUFFICIENT_EVIDENCE.
+  - Tail or Vũ Khúc: **58/114**. This count assumes the Liêm Trinh exemption holds.
+  - Adding the Liêm Trinh co-host hits: **73/114**. This count assumes the exemption fails.
+- **Unevaluated modifiers:**
+  - Tử Vi, 14 hits.
+  - Liêm Trinh 入廟, 18 hits (Liêm at Tí 6, Ngọ 12). A brightness table is not the blocker: the claim's own edition W2 has these cells (`docs/engineering/BRIGHTNESS_PROFILES.md` §3 on branch `claude/brightness-profiles`, not yet on main). The blocker is a textual question: which star does 入廟 qualify?
+    - **Reading L** (入廟 qualifies Liêm Trinh): W2 grades Liêm at Tí/Ngọ as level (平和), not temple, on 0/18 hits. The exemption fails, so the implied harm applies, giving 73/114.
+    - **Reading T** (入廟 qualifies the shared palace, Thiên Tướng): W2 gives temple on 18/18. The exemption holds, giving 58/114.
+    - Engine brightness (Liêm V on all 18) answers neither reading. The sub-axis is REQUIRES_OWNER_DECISION on the textual reading.
 - **Sex scope:** the wording is from the husband's side. The predicate fires on 57 female-owner hits, 27 of which meet the tail. Review B (`review-b.json:419`) records that both chart genders deliberately receive the same attributed text, and line 424 calls the harm clause a material qualification.
 - **Negative control:** 0 charts, because the palace opposite Thiên Tướng always holds Phá Quân.
-- **Risk:** medium to high (kin-marriage phrase, gendered traits, unsurfaced harm on 52 charts). False-positive risk is 58/114 (50.9%), or 73/114 (64.0%) including Liêm.
+- **Risk:** medium to high (kin-marriage phrase, gendered traits, unsurfaced harm on 52 charts). False-positive risk is 58/114 (50.9%) under reading T (exemption holds), or 73/114 (64.0%) under reading L (exemption fails).
 - **Cases:** `[1984,1,15,18,1]` Vũ Khúc with Địa Không at Dần (two contrary clauses met) · `[1984,2,15,18,1]` tail (Kình), sole major at Mão · `[1985,2,15,12,1]` Liêm Trinh at engine V, no six, at Ngọ · `[1984,7,15,12,1]` sole major, no six, at Hợi · `[1984,1,15,18,-1]` female owner at Dần.
 
 ## 4. Owner decisions requested (no proposal of wording)
@@ -136,7 +142,7 @@ Input tuples are `[year, month, day, hour 0–23, gender]` with gender 1 = male 
 1. **Precedence (#9, #12, #13, #14):** when a co-host clause or closing clause of the opposite direction is met, should the claim stay eligible as a textual attribution, or be suppressed? This affects 18, 43, 40 and 58–73 charts respectively.
 2. **Scope of the tail particle 加:** host palace only, or the tam phương tứ chính too? Is Không Địa Không only? This decides whether the exact counts above are 43/52/40/30 or up to 73/93/85/91.
 3. **Sex scope (#13, #14):** may male-perspective spouse openings fire on female-owner charts (48 and 57 hits)?
-4. **Liêm Trinh 入廟 (#14):** a source brightness table is needed before the 18 hits can be classified.
+4. **Liêm Trinh 入廟 (#14):** decide whether 入廟 qualifies Liêm Trinh (reading L: exemption fails, 73/114) or the shared palace, Thiên Tướng (reading T: exemption holds, 58/114). The W2 cells already exist, so this is a textual decision, not a missing table.
 5. **Reciprocal conflicts (#10 16 hits, #11 16 hits):** record them as c10 items for the panel. The claims' own sentences are aligned.
 
 ## 5. Unknowns
