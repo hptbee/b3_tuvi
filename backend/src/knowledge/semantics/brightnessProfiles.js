@@ -14,7 +14,9 @@ export const GAP_REASONS = Object.freeze(['UNMARKED_IN_SOURCE', 'OVERLAY_ONLY', 
 export const DEFAULT_PROFILE_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'data', 'brightness-profiles');
 
 const FORBIDDEN_WITNESS_CODES = /\b(?:T1|V1|H1)\b/;
-const LONG_HAN_RUN = /[㐀-鿿]{5,}/;
+// CJK Extension A, unified ideographs, compatibility ideographs, and the supplementary-plane ideograph blocks.
+const LONG_HAN_RUN = /[㐀-鿿豈-﫿\u{20000}-\u{2fa1f}]{5,}/u;
+const DECISION_REF = /^Q-BR-\d{2}$/;
 const SHA256 = /^[0-9a-f]{64}$/;
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -60,9 +62,20 @@ export function validateBrightnessProfile(p) {
     else {
         if (!APPROVAL_STATUSES.includes(a.status)) err('approval.status must be approved or unapproved');
         if (!(a.ref === null || (typeof a.ref === 'string' && a.ref))) err('approval.ref must be a string or null');
-        if (a.status === 'approved' && !a.ref) err('an approved profile needs approval.ref (an approval with no record does not count)');
-        if (a.status === 'unapproved' && a.ref !== null) err('an unapproved profile must have approval.ref null');
-        if (a.covers !== undefined && !(Array.isArray(a.covers) && a.covers.every((c) => typeof c === 'string'))) err('approval.covers must be string[]');
+        if (!Array.isArray(a.covers) || !a.covers.every((c) => typeof c === 'string')) err('approval.covers must be string[]');
+        if (!Array.isArray(a.reviewers) || !a.reviewers.every((r) => typeof r === 'string' && r)) err('approval.reviewers must be string[]');
+        if (a.status === 'approved') {
+            // Same shape as CLAIM_SEMANTICS_CONTRACT 4.3: a decision record reference and two independent reviewers,
+            // plus the table version and content hash the approval is pinned to (BRIGHTNESS_ADJUDICATION section 9).
+            if (!a.ref) err('an approved profile needs approval.ref (an approval with no record does not count)');
+            if (typeof a.decisionRef !== 'string' || !DECISION_REF.test(a.decisionRef)) err('approval.decisionRef must look like Q-BR-nn');
+            if (!Array.isArray(a.reviewers) || a.reviewers.length < 2 || new Set(a.reviewers).size !== a.reviewers.length) err('approval.reviewers needs at least 2 distinct reviewers');
+            if (!Number.isInteger(a.version) || a.version < 1) err('approval.version must be a positive integer');
+            if (typeof a.contentSha256 !== 'string' || !SHA256.test(a.contentSha256)) err('approval.contentSha256 must be a sha256');
+        } else if (a.status === 'unapproved') {
+            if (a.ref !== null) err('an unapproved profile must have approval.ref null');
+            if (a.decisionRef !== null || a.contentSha256 !== null || a.version !== null || (Array.isArray(a.reviewers) && a.reviewers.length) || (Array.isArray(a.covers) && a.covers.length)) err('an unapproved profile carries no decisionRef, reviewers, version, contentSha256 or covers');
+        }
     }
     const vocab = p.gradeVocabulary;
     if (!Array.isArray(vocab) || vocab.length === 0 || !vocab.every((g) => typeof g === 'string' && g) || new Set(vocab).size !== vocab.length) err('gradeVocabulary must be a non-empty unique string[]');
@@ -92,7 +105,16 @@ export function validateBrightnessProfile(p) {
                     if (!GAP_REASONS.includes(c.reason)) err(`${at} UNRESOLVED needs a reason from the gap list`);
                 } else {
                     if (typeof c.grade !== 'string' || !(vocab ?? []).includes(c.grade)) err(`${at}.grade must be a gradeVocabulary member`);
-                    if (c.status === 'INFERRED' && !(Array.isArray(c.inferenceIds) && c.inferenceIds.length && c.inferenceIds.every((id) => inferenceIds.has(id)))) err(`${at} INFERRED needs inferenceIds defined in inferences`);
+                    const idsOk = Array.isArray(c.inferenceIds) && c.inferenceIds.length > 0 && c.inferenceIds.every((id) => inferenceIds.has(id));
+                    if (c.status === 'INFERRED' && !idsOk) err(`${at} INFERRED needs inferenceIds defined in inferences`);
+                    if (c.foldedGrade !== undefined) {
+                        // A folded cell: grade is the printed label (rawLabel), foldedGrade the folded value; serving the
+                        // folded value needs the fold inference approved.
+                        if (c.status !== 'DOCUMENTED') err(`${at} foldedGrade is only valid on a DOCUMENTED cell`);
+                        if (c.rawLabel !== c.grade) err(`${at} folded cell: grade must equal rawLabel`);
+                        if (typeof c.foldedGrade !== 'string' || !(vocab ?? []).includes(c.foldedGrade)) err(`${at}.foldedGrade must be a gradeVocabulary member`);
+                        if (!idsOk) err(`${at} folded cell needs inferenceIds defined in inferences`);
+                    }
                     if (c.status === 'ENGINE_CONVENTION' && p.kind !== 'ENGINE_CONVENTION') err(`${at} ENGINE_CONVENTION cell only valid in an ENGINE_CONVENTION profile`);
                     if (p.kind === 'ENGINE_CONVENTION' && c.status !== 'ENGINE_CONVENTION') err(`${at} must be ENGINE_CONVENTION in an ENGINE_CONVENTION profile`);
                 }
@@ -129,31 +151,64 @@ function profileOf(profiles, profileId) {
 
 const meta = (p) => ({ id: p.profileId, version: p.version, kind: p.kind, registered: p.source.registered, approval: { status: p.approval.status, ref: p.approval.ref } });
 
+/** A clause names the profile it is bound to; a profile may be read only by a clause whose source and edition equal its own. */
+function clauseMatches(p, expected) {
+    if (expected === undefined) return true;
+    return isObj(expected) && typeof expected.sourceId === 'string' && expected.sourceId !== '' &&
+        typeof expected.editionId === 'string' && expected.editionId !== '' &&
+        p.source.sourceId === expected.sourceId && p.source.editionId === expected.editionId;
+}
+
+/** Approval pinned to content: the approval must name this exact version and the content hash recomputed from the profile. */
+const approvalIsCurrent = (p) => p.approval.version === p.version && p.approval.contentSha256 === profileContentSha256(p);
+
+/** Profile-level blockers, in a fixed order. Empty means the profile may serve cells. */
+function profileBlockers(p) {
+    const out = [];
+    if (p.approval.status !== 'approved') out.push('PROFILE_NOT_APPROVED');
+    else if (!approvalIsCurrent(p)) out.push('APPROVAL_STALE');
+    if (p.kind === 'SOURCE_TABLE' && !p.source.registered) out.push('EDITION_NOT_REGISTERED');
+    return out;
+}
+
 /**
  * Look up one star at one branch (1..12 = Tí..Hợi) in ONE named profile. There is never a fallback to another profile.
- * An unapproved profile never yields a usable answer: status is UNRESOLVED with PROFILE_NOT_APPROVED, and the cell is
- * returned only as diagnosticGrade/diagnosticStatus. A SOURCE_TABLE whose edition is not registered is also UNRESOLVED
- * (EDITION_NOT_REGISTERED). An INFERRED cell is reported as INFERRED, never as DOCUMENTED.
+ * - `expected` ({sourceId, editionId} from the clause): a profile whose source or edition differs is PROFILE_MISMATCH,
+ *   with no diagnostics, so a clause bound to one edition can never read another profile.
+ * - An unapproved profile never yields a usable answer: UNRESOLVED / PROFILE_NOT_APPROVED, and the cell is returned
+ *   only as diagnosticGrade/diagnosticStatus. An approval that does not name this version and content hash is
+ *   APPROVAL_STALE. A SOURCE_TABLE whose edition is not registered is EDITION_NOT_REGISTERED.
+ * - A folded cell (printed label folded to another grade) is served as its foldedGrade only when the approval covers the
+ *   fold inference; otherwise UNRESOLVED / FOLD_NOT_APPROVED with diagnosticRawLabel. `useRawLabel: true` asks for the
+ *   printed label itself (no fold applied), the raw-label-only reading.
+ * - An INFERRED cell is reported as INFERRED, never as DOCUMENTED.
  */
-export function lookupBrightness({ profileId, starId, branch, version } = {}, { profiles } = {}) {
+export function lookupBrightness({ profileId, starId, branch, version, expected, useRawLabel } = {}, { profiles } = {}) {
     const p = profileOf(profiles, profileId);
     if (!p) return { status: 'UNRESOLVED', grade: null, profile: { id: profileId ?? null, version: null, kind: null, registered: null, approval: null }, reasons: ['PROFILE_NOT_FOUND'] };
     const base = { profile: meta(p) };
     const fail = (reason) => ({ status: 'UNRESOLVED', grade: null, ...base, reasons: [reason] });
     if (version !== undefined && version !== p.version) return fail('PROFILE_VERSION_MISMATCH');
+    if (!clauseMatches(p, expected)) return fail('PROFILE_MISMATCH');
     const b = typeof branch === 'string' && /^\d+$/.test(branch) ? Number(branch) : branch;
     if (!Number.isInteger(b) || b < 1 || b > 12) return fail('INVALID_BRANCH');
     const row = typeof starId === 'string' && Object.hasOwn(p.cells, starId) ? p.cells[starId] : null;
     if (!row) return fail('STAR_NOT_IN_PROFILE');
     const cell = row[String(b)];
-    const blocking = [];
-    if (p.approval.status !== 'approved') blocking.push('PROFILE_NOT_APPROVED');
-    if (p.kind === 'SOURCE_TABLE' && !p.source.registered) blocking.push('EDITION_NOT_REGISTERED');
-    const cellReasons = cell.status === 'UNRESOLVED' ? ['CELL_UNRESOLVED', cell.reason] : [];
-    if (blocking.length || cell.status === 'UNRESOLVED') {
-        const out = { status: 'UNRESOLVED', grade: null, ...base, reasons: [...blocking, ...cellReasons] };
-        if (cell.status !== 'UNRESOLVED') { out.diagnosticGrade = cell.grade; out.diagnosticStatus = cell.status; }
+    const blocking = profileBlockers(p);
+    const folded = cell.foldedGrade !== undefined;
+    const diagnose = (out) => {
+        if (cell.status !== 'UNRESOLVED') { out.diagnosticGrade = folded ? cell.foldedGrade : cell.grade; out.diagnosticStatus = cell.status; }
+        if (folded) out.diagnosticRawLabel = cell.rawLabel;
         return out;
+    };
+    if (blocking.length) return diagnose({ status: 'UNRESOLVED', grade: null, ...base, reasons: blocking });
+    if (cell.status === 'UNRESOLVED') return { status: 'UNRESOLVED', grade: null, ...base, reasons: ['CELL_UNRESOLVED', cell.reason] };
+    if (folded) {
+        if (useRawLabel === true) return { status: 'DOCUMENTED', grade: cell.rawLabel, ...base, reasons: ['RAW_LABEL'] };
+        const covered = new Set(p.approval.covers);
+        if (!cell.inferenceIds.every((id) => covered.has(id))) return diagnose({ status: 'UNRESOLVED', grade: null, ...base, reasons: ['FOLD_NOT_APPROVED'] });
+        return { status: 'DOCUMENTED', grade: cell.foldedGrade, ...base, reasons: ['FOLD_APPLIED'] };
     }
     return { status: cell.status, grade: cell.grade, ...base, reasons: cell.status === 'INFERRED' ? ['CELL_INFERRED'] : [] };
 }
@@ -161,34 +216,39 @@ export function lookupBrightness({ profileId, starId, branch, version } = {}, { 
 /**
  * Detailed evaluation of a `brightness_in` leaf { op, target?, star, grades[] } against chart facts shaped like
  * conditional/chartFacts.js output ({ ok, palaces:[{ functionId, branchId, starIds }] }). `star` is an engine starId;
- * `target`, when present, is a palace functionId and the star must sit in that palace.
+ * `target`, when present, is a palace functionId and the star must sit in that palace. `expected` is the clause's
+ * {sourceId, editionId}; see lookupBrightness.
  * Returns { result: 'MATCH'|'NO_MATCH'|'UNRESOLVED', lookup, reasons[] }.
  */
-export function evaluateBrightnessLeaf(profileId, leaf, facts, { profiles } = {}) {
+export function evaluateBrightnessLeaf(profileId, leaf, facts, { profiles, expected } = {}) {
     const unresolved = (reasons, lookup = null) => ({ result: 'UNRESOLVED', lookup, reasons });
     if (!isObj(leaf) || leaf.op !== 'brightness_in' || typeof leaf.star !== 'string' || !leaf.star ||
         !Array.isArray(leaf.grades) || leaf.grades.length === 0 || !leaf.grades.every((g) => typeof g === 'string') ||
         (leaf.target !== undefined && typeof leaf.target !== 'string')) return unresolved(['INVALID_LEAF']);
     const p = profileOf(profiles, profileId);
     if (!p) return unresolved(['PROFILE_NOT_FOUND']);
-    if (p.approval.status !== 'approved') return unresolved(['PROFILE_NOT_APPROVED']);
+    if (!clauseMatches(p, expected)) return unresolved(['PROFILE_MISMATCH']);
+    const blocking = profileBlockers(p);
+    if (blocking.length) return unresolved(blocking);
     if (!isObj(facts) || facts.ok !== true || !Array.isArray(facts.palaces)) return unresolved(['INSUFFICIENT_FACTS']);
     const palace = facts.palaces.find((pl) => (leaf.target === undefined || pl.functionId === leaf.target) && Array.isArray(pl.starIds) && pl.starIds.includes(leaf.star));
     if (!palace) return { result: 'NO_MATCH', lookup: null, reasons: ['STAR_NOT_IN_TARGET'] };
-    const lookup = lookupBrightness({ profileId, starId: leaf.star, branch: palace.branchId }, { profiles });
+    const lookup = lookupBrightness({ profileId, starId: leaf.star, branch: palace.branchId, expected }, { profiles });
     if (lookup.status === 'UNRESOLVED') return unresolved(lookup.reasons, lookup);
     if (lookup.status === 'INFERRED') {
-        const covered = new Set(p.approval.covers ?? []);
+        const covered = new Set(p.approval.covers);
         if (!p.cells[leaf.star][String(palace.branchId)].inferenceIds.every((id) => covered.has(id))) return unresolved(['INFERENCE_NOT_APPROVED'], lookup);
     }
     return { result: leaf.grades.includes(lookup.grade) ? 'MATCH' : 'NO_MATCH', lookup, reasons: [] };
 }
 
 /**
- * Resolver for a semantic-condition `brightness_in` leaf, bound to ONE profile: resolver(leaf, facts) returns
- * 'MATCH' | 'NO_MATCH' | 'UNRESOLVED'. An unapproved profile (including the engine convention) is always 'UNRESOLVED';
- * INFERRED cells are 'UNRESOLVED' unless the approval covers their inference ids.
+ * Resolver for a semantic-condition `brightness_in` leaf, bound to ONE profile: resolver(leaf, facts, {expected}?)
+ * returns 'MATCH' | 'NO_MATCH' | 'UNRESOLVED'. `expected` ({sourceId, editionId} of the clause) may be given here or as
+ * the third argument; a mismatch is UNRESOLVED (PROFILE_MISMATCH). An unapproved or stale-approved profile (including the
+ * engine convention) is always 'UNRESOLVED'; INFERRED cells are 'UNRESOLVED' unless the approval covers their inference
+ * ids; folded cells likewise need the fold inference covered.
  */
-export function brightnessResolver(profileId, { profiles } = {}) {
-    return (leaf, facts) => evaluateBrightnessLeaf(profileId, leaf, facts, { profiles }).result;
+export function brightnessResolver(profileId, { profiles, expected } = {}) {
+    return (leaf, facts, call = {}) => evaluateBrightnessLeaf(profileId, leaf, facts, { profiles, expected: call?.expected ?? expected }).result;
 }

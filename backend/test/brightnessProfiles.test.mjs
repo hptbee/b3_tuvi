@@ -4,6 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,8 +19,19 @@ const backend = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repo = path.join(backend, '..');
 const profiles = loadBrightnessProfiles();
 const clone = (v) => structuredClone(v);
-const approve = (p, covers = []) => ({ ...clone(p), approval: { status: 'approved', ref: 'synthetic-test-fixture', covers } });
-const asRegistered = (p) => { const c = clone(p); c.source.registered = true; return c; };
+// Synthetic approval in the full shape (decision ref, two reviewers, pinned to version and content hash).
+const approve = (p, covers = []) => ({
+    ...clone(p),
+    approval: { status: 'approved', ref: 'synthetic-test-fixture', decisionRef: 'Q-BR-99', reviewers: ['synthetic-reviewer-a', 'synthetic-reviewer-b'], version: p.version, contentSha256: profileContentSha256(p), covers }
+});
+// Registering changes content, so an approved fixture is re-pinned; the pin itself stays honest.
+const asRegistered = (p) => { const c = clone(p); c.source.registered = true; if (c.approval.status === 'approved') c.approval.contentSha256 = profileContentSha256(c); return c; };
+const FOLD = 'INF-W2-FOLD-01';
+const W2_EXPECTED = { sourceId: 'ziwei-quanshu-iztro-transcription', editionId: 'iztro-juan2-2f00e2ab0c80' };
+// A W2 cell that is printed in the short form (not folded) and one printed in a long form (folded).
+const w2Cells = Object.entries(profiles['w2-iztro-juan2'].cells).flatMap(([s, r]) => Object.entries(r).map(([b, c]) => ({ s, b: Number(b), c })));
+const PLAIN = w2Cells.find((x) => x.c.status === 'DOCUMENTED' && x.c.foldedGrade === undefined);
+const FOLDED = w2Cells.find((x) => x.c.foldedGrade !== undefined);
 
 // Independent of the generator and of starCatalog: starId and runtime name per major star, in matrix order.
 const MAJORS = [
@@ -46,6 +58,17 @@ test('three profiles load, validate and carry the documented cell counts', () =>
     assert.deepEqual(count(profiles['rt-engine-convention']), { ENGINE_CONVENTION: 168 });
     assert.deepEqual(count(profiles['w2-iztro-juan2']), { DOCUMENTED: 159, UNRESOLVED: 9 });
     assert.deepEqual(count(profiles['wqc-qing-ws2']), { DOCUMENTED: 144, INFERRED: 24 });
+    // W2: the 111 long-form cells keep the printed label, carry the folded grade and name the fold inference; the other 48 do not.
+    const folded = w2Cells.filter((x) => x.c.foldedGrade !== undefined);
+    assert.equal(folded.length, 111);
+    assert.equal(w2Cells.filter((x) => x.c.status === 'DOCUMENTED' && x.c.foldedGrade === undefined).length, 48);
+    const w2 = profiles['w2-iztro-juan2'];
+    for (const { c } of folded) {
+        assert.deepEqual(c.inferenceIds, [FOLD]);
+        assert.equal(c.grade, c.rawLabel);
+        assert.equal(w2.normalisation.gradeFolds[c.rawLabel], c.foldedGrade);
+    }
+    assert.equal(w2.inferences.find((i) => i.id === FOLD).affectedCells, 111);
     assert.equal(profiles['rt-engine-convention'].source.registered, false);
     assert.equal(profiles['w2-iztro-juan2'].source.registered, true);
     assert.equal(profiles['w2-iztro-juan2'].source.editionId, 'iztro-juan2-2f00e2ab0c80');
@@ -103,17 +126,40 @@ test('the generator reproduces the committed files and --check passes', () => {
 test('validation rejects malformed profiles, forbidden witness codes and long Han runs', () => {
     const base = profiles['w2-iztro-juan2'];
     const bad = (mut) => { const p = clone(base); mut(p); return validateBrightnessProfile(p); };
-    assert.ok(bad((p) => { p.cells.tu_vi['2'].grade = '陷'; }).some((e) => e.includes('contentSha256')));
+    assert.ok(bad((p) => { p.source.label = 'edited without regenerating'; }).some((e) => e.includes('contentSha256 does not match')));
     assert.ok(bad((p) => { p.cells.tu_vi['2'].grade = 'zz'; }).some((e) => e.includes('gradeVocabulary')));
+    // fold rules
+    assert.ok(FOLDED.c.rawLabel && bad((p) => { p.cells[FOLDED.s][FOLDED.b].grade = 'zz'; }).some((e) => e.includes('grade must equal rawLabel')));
+    assert.ok(bad((p) => { delete p.cells[FOLDED.s][FOLDED.b].inferenceIds; }).some((e) => e.includes('folded cell needs inferenceIds')));
+    assert.ok(bad((p) => { p.cells[FOLDED.s][FOLDED.b].inferenceIds = ['INF-NOPE']; }).some((e) => e.includes('folded cell needs inferenceIds')));
+    assert.ok(bad((p) => { p.cells[FOLDED.s][FOLDED.b].foldedGrade = 'zz'; }).some((e) => e.includes('foldedGrade')));
+    assert.ok(bad((p) => { p.cells[PLAIN.s][PLAIN.b].status = 'ENGINE_CONVENTION'; }).length > 0);
     assert.ok(bad((p) => { delete p.cells.tu_vi['12']; }).some((e) => e.includes('branches 1..12')));
     assert.ok(bad((p) => { p.cells.tu_vi['1'].reason = 'X'; }).some((e) => e.includes('reason')));
     assert.ok(bad((p) => { p.cells.tu_vi['2'] = { grade: null, status: 'UNRESOLVED' }; }).length > 0);
     assert.ok(bad((p) => { p.approval = { status: 'approved', ref: null }; }).some((e) => e.includes('approval.ref')));
     assert.ok(bad((p) => { p.approval = { status: 'unapproved', ref: 'x' }; }).some((e) => e.includes('approval.ref')));
+    // full approval shape (decision ref Q-BR-nn, at least 2 distinct reviewers, version and content pin)
+    const goodApproval = approve(base).approval;
+    const badApproval = (mut) => bad((p) => { p.approval = { ...goodApproval, reviewers: [...goodApproval.reviewers], covers: [] }; mut(p.approval); });
+    assert.deepEqual(badApproval(() => {}), []);
+    assert.ok(badApproval((a) => { a.decisionRef = 'Q-BR-1'; }).some((e) => e.includes('decisionRef')));
+    assert.ok(badApproval((a) => { delete a.decisionRef; }).some((e) => e.includes('decisionRef')));
+    assert.ok(badApproval((a) => { a.reviewers = ['solo']; }).some((e) => e.includes('reviewers')));
+    assert.ok(badApproval((a) => { a.reviewers = ['same', 'same']; }).some((e) => e.includes('reviewers')));
+    assert.ok(badApproval((a) => { a.version = 0; }).some((e) => e.includes('approval.version')));
+    assert.ok(badApproval((a) => { a.contentSha256 = 'abc'; }).some((e) => e.includes('approval.contentSha256')));
+    assert.ok(bad((p) => { p.approval = { ...goodApproval, status: 'unapproved', ref: null }; }).some((e) => e.includes('unapproved profile carries no')));
+    // Han runs: unified, compatibility (U+F900-FAFF) and supplementary-plane (U+20000-2FA1F) ideographs all count
+    const cp = (...n) => String.fromCodePoint(...n);
+    for (const run5 of [cp(0x4e00, 0x4e8c, 0x4e09, 0x56db, 0x4e94), cp(0xf900, 0xf901, 0xf902, 0xf903, 0xf904), cp(0x20000, 0x20001, 0x20002, 0x20003, 0x20004), cp(0x2f800, 0x2f801, 0x2f802, 0x2f803, 0x2f804), cp(0x4e00, 0xf900, 0x20000, 0x4e8c, 0x4e09)]) {
+        assert.ok(bad((p) => { p.source.label = run5; }).some((e) => e.includes('Han run')), run5);
+    }
+    assert.ok(!bad((p) => { p.source.label = `${cp(0x4e00, 0x4e8c, 0x4e09, 0x56db)} ${cp(0x4e00, 0x4e8c, 0x4e09, 0x56db)}`; }).some((e) => e.includes('Han run')));
     assert.ok(bad((p) => { p.kind = 'ENGINE_CONVENTION'; }).length > 0);
     assert.ok(bad((p) => { p.source.registered = true; p.source.editionId = null; }).length > 0);
     assert.ok(bad((p) => { p.source.label = 'cites T1 text'; }).some((e) => e.includes('T1')));
-    assert.ok(bad((p) => { p.source.label = '一二三四五'; }).some((e) => e.includes('Han run')));
+    assert.ok(bad((p) => { p.source.label = cp(0x4e00, 0x4e8c, 0x4e09, 0x56db, 0x4e94); }).some((e) => e.includes('Han run')));
     const wqc = clone(profiles['wqc-qing-ws2']);
     wqc.cells.thai_duong['1'].inferenceIds = ['INF-NOPE'];
     assert.ok(validateBrightnessProfile(wqc).some((e) => e.includes('INFERRED')));
@@ -133,18 +179,58 @@ test('lookup rule table', () => {
     assert.deepEqual([rt.status, rt.grade, rt.diagnosticGrade, rt.diagnosticStatus, rt.reasons], ['UNRESOLVED', null, 'B', 'ENGINE_CONVENTION', ['PROFILE_NOT_APPROVED']]);
     assert.deepEqual(rt.profile, { id: 'rt-engine-convention', version: 1, kind: 'ENGINE_CONVENTION', registered: false, approval: { status: 'unapproved', ref: null } });
     const w2 = lookupBrightness({ profileId: 'w2-iztro-juan2', starId: 'tu_vi', branch: 3 }, P);
-    assert.deepEqual([w2.status, w2.grade, w2.diagnosticGrade, w2.diagnosticStatus, w2.reasons], ['UNRESOLVED', null, '旺', 'DOCUMENTED', ['PROFILE_NOT_APPROVED']]);
+    assert.deepEqual([w2.status, w2.grade, w2.diagnosticGrade, w2.diagnosticStatus, w2.diagnosticRawLabel, w2.reasons], ['UNRESOLVED', null, '旺', 'DOCUMENTED', '旺地', ['PROFILE_NOT_APPROVED']]);
     const wqc = lookupBrightness({ profileId: 'wqc-qing-ws2', starId: 'thai_duong', branch: 1 }, P);
     assert.equal(wqc.status, 'UNRESOLVED');
     assert.deepEqual(wqc.reasons, ['PROFILE_NOT_APPROVED', 'EDITION_NOT_REGISTERED']);
     assert.equal(wqc.diagnosticStatus, 'INFERRED');
 
-    const A = { profiles: { 'rt-engine-convention': approve(profiles['rt-engine-convention']), 'w2-iztro-juan2': approve(profiles['w2-iztro-juan2']), 'wqc-qing-ws2': approve(profiles['wqc-qing-ws2']) } };
+    const A = { profiles: { 'rt-engine-convention': approve(profiles['rt-engine-convention']), 'w2-iztro-juan2': approve(profiles['w2-iztro-juan2'], [FOLD]), 'wqc-qing-ws2': approve(profiles['wqc-qing-ws2']) } };
     const ok = lookupBrightness({ profileId: 'rt-engine-convention', starId: 'tu_vi', branch: 1 }, A);
     assert.deepEqual([ok.status, ok.grade, ok.reasons, ok.profile.approval.status], ['ENGINE_CONVENTION', 'B', [], 'approved']);
     assert.deepEqual(lookupBrightness({ profileId: 'rt-engine-convention', starId: 'tu_vi', branch: '3' }, A).grade, 'M');
+    // W2: a folded cell is served as its folded grade only when the approval covers the fold inference.
     const doc = lookupBrightness({ profileId: 'w2-iztro-juan2', starId: 'tu_vi', branch: 3 }, A);
-    assert.deepEqual([doc.status, doc.grade, doc.reasons], ['DOCUMENTED', '旺', []]);
+    assert.deepEqual([doc.status, doc.grade, doc.reasons], ['DOCUMENTED', '旺', ['FOLD_APPLIED']]);
+    const noFold = { profiles: { 'w2-iztro-juan2': approve(profiles['w2-iztro-juan2']) } };
+    const nf = lookupBrightness({ profileId: 'w2-iztro-juan2', starId: FOLDED.s, branch: FOLDED.b }, noFold);
+    assert.deepEqual([nf.status, nf.grade, nf.reasons, nf.diagnosticRawLabel, nf.diagnosticGrade, nf.diagnosticStatus], ['UNRESOLVED', null, ['FOLD_NOT_APPROVED'], FOLDED.c.rawLabel, FOLDED.c.foldedGrade, 'DOCUMENTED']);
+    assert.equal(nf.profile.approval.status, 'approved');
+    // Raw labels only (Q-BR-04 option B): the printed label is served with no fold, folded or not.
+    const raw = lookupBrightness({ profileId: 'w2-iztro-juan2', starId: FOLDED.s, branch: FOLDED.b, useRawLabel: true }, noFold);
+    assert.deepEqual([raw.status, raw.grade, raw.reasons], ['DOCUMENTED', FOLDED.c.rawLabel, ['RAW_LABEL']]);
+    assert.equal(lookupBrightness({ profileId: 'w2-iztro-juan2', starId: PLAIN.s, branch: PLAIN.b, useRawLabel: true }, noFold).grade, PLAIN.c.grade);
+    // a short-form cell needs no fold approval
+    const plain = lookupBrightness({ profileId: 'w2-iztro-juan2', starId: PLAIN.s, branch: PLAIN.b }, noFold);
+    assert.deepEqual([plain.status, plain.grade, plain.reasons], ['DOCUMENTED', PLAIN.c.grade, []]);
+    // an unapproved profile never serves a raw label either
+    assert.equal(lookupBrightness({ profileId: 'w2-iztro-juan2', starId: FOLDED.s, branch: FOLDED.b, useRawLabel: true }, P).status, 'UNRESOLVED');
+
+    // M4a: approval pinned to version and content hash
+    const w2p = profiles['w2-iztro-juan2'];
+    const staleHash = approve(w2p, [FOLD]); staleHash.approval.contentSha256 = '0'.repeat(64);
+    const staleVer = approve(w2p, [FOLD]); staleVer.approval.version = 2;
+    const edited = approve(w2p, [FOLD]); edited.cells[PLAIN.s][PLAIN.b].grade = 'zz'; // content changed after the approval was pinned
+    for (const stale of [staleHash, staleVer, edited]) {
+        const r = lookupBrightness({ profileId: 'w2-iztro-juan2', starId: PLAIN.s, branch: PLAIN.b }, { profiles: { 'w2-iztro-juan2': stale } });
+        assert.deepEqual([r.status, r.grade, r.reasons], ['UNRESOLVED', null, ['APPROVAL_STALE']]);
+        assert.equal(brightnessResolver('w2-iztro-juan2', { profiles: { 'w2-iztro-juan2': stale } })({ op: 'brightness_in', star: PLAIN.s, grades: [PLAIN.c.grade] }, adaptChartFacts({ tuviInfo: run(CHARTS[0]) })), 'UNRESOLVED');
+    }
+
+    // M4b: a clause bound to one source and edition can only read a profile with the same source and edition
+    const hit = (profileId, expected, extra = {}) => lookupBrightness({ profileId, starId: 'tu_vi', branch: 3, expected, ...extra }, A);
+    assert.equal(hit('w2-iztro-juan2', W2_EXPECTED).status, 'DOCUMENTED');
+    assert.deepEqual(hit('w2-iztro-juan2', { ...W2_EXPECTED, editionId: 'other-edition' }).reasons, ['PROFILE_MISMATCH']);
+    assert.deepEqual(hit('w2-iztro-juan2', { ...W2_EXPECTED, sourceId: 'other-source' }).reasons, ['PROFILE_MISMATCH']);
+    for (const bad of [{}, { sourceId: W2_EXPECTED.sourceId }, { sourceId: '', editionId: '' }, null, 'w2']) assert.deepEqual(hit('w2-iztro-juan2', bad).reasons, ['PROFILE_MISMATCH']);
+    // a W2 clause can never read WQC (even an approved, registered copy), nor the engine convention
+    const wqcReg = { profiles: { 'wqc-qing-ws2': asRegistered(approve(profiles['wqc-qing-ws2'], ['INF-WQC-01'])), 'rt-engine-convention': approve(profiles['rt-engine-convention']) } };
+    for (const id of ['wqc-qing-ws2', 'rt-engine-convention']) {
+        const r = lookupBrightness({ profileId: id, starId: 'tu_vi', branch: 3, expected: W2_EXPECTED }, wqcReg);
+        assert.deepEqual([r.status, r.grade, r.reasons, r.diagnosticGrade], ['UNRESOLVED', null, ['PROFILE_MISMATCH'], undefined], id);
+    }
+    // mismatch is reported before any diagnostics, even for an unapproved profile
+    assert.deepEqual(lookupBrightness({ profileId: 'w2-iztro-juan2', starId: 'tu_vi', branch: 3, expected: { sourceId: 'x', editionId: 'y' } }, P).diagnosticGrade, undefined);
     // UNRESOLVED cell in an approved, registered profile
     const gap = lookupBrightness({ profileId: 'w2-iztro-juan2', starId: 'tu_vi', branch: 1 }, A);
     assert.deepEqual([gap.status, gap.grade, gap.reasons, gap.diagnosticGrade], ['UNRESOLVED', null, ['CELL_UNRESOLVED', 'UNMARKED_IN_SOURCE'], undefined]);
@@ -170,7 +256,7 @@ test('lookup rule table', () => {
 
 test('no cross-profile fallback', () => {
     const rt = approve(profiles['rt-engine-convention']);
-    const w2 = approve(profiles['w2-iztro-juan2']);
+    const w2 = approve(profiles['w2-iztro-juan2'], [FOLD]);
     // W2 gap cell stays unresolved although the runtime profile has a grade for it.
     const both = { profiles: { 'rt-engine-convention': rt, 'w2-iztro-juan2': w2 } };
     assert.equal(rt.cells.tu_vi['1'].grade, 'B');
@@ -185,7 +271,7 @@ test('no cross-profile fallback', () => {
         const a = lookupBrightness({ profileId: 'rt-engine-convention', starId: id, branch: b }, both).grade;
         const c = lookupBrightness({ profileId: 'w2-iztro-juan2', starId: id, branch: b }, both).grade;
         assert.equal(a, rt.cells[id][b].grade);
-        if (c) assert.equal(c, w2.cells[id][b].grade);
+        if (c) assert.equal(c, (w2.cells[id][b].foldedGrade ?? w2.cells[id][b].grade));
         if (c && a !== c) differing.push(`${id}${b}`);
     }
     assert.ok(differing.length > 100, 'vocabularies differ, nothing is crosswalked');
@@ -239,19 +325,35 @@ test('resolver on real charts', () => {
 });
 
 test('resolver: W2 documented cells and gaps, inferred WQC cells need an approval that covers the inference', () => {
-    const w2 = approve(profiles['w2-iztro-juan2']);
-    const resolve = brightnessResolver('w2-iztro-juan2', { profiles: { 'w2-iztro-juan2': w2 } });
-    let match = 0, unresolved = 0;
+    const w2 = approve(profiles['w2-iztro-juan2'], [FOLD]);
+    const w2NoFold = approve(profiles['w2-iztro-juan2']);
+    const resolve = brightnessResolver('w2-iztro-juan2', { profiles: { 'w2-iztro-juan2': w2 }, expected: W2_EXPECTED });
+    const resolveNoFold = brightnessResolver('w2-iztro-juan2', { profiles: { 'w2-iztro-juan2': w2NoFold } });
+    let match = 0, unresolved = 0, foldBlocked = 0;
     for (const a of CHARTS) {
         const facts = adaptChartFacts({ tuviInfo: run(a) });
         for (const p of facts.palaces) for (const s of p.starIds) {
             const cell = w2.cells[s]?.[p.branchId];
             if (!cell) continue;
-            const r = resolve({ op: 'brightness_in', star: s, grades: cell.grade ? [cell.grade] : ['廟'] }, facts);
+            const served = cell.foldedGrade ?? cell.grade;
+            const r = resolve({ op: 'brightness_in', star: s, grades: served ? [served] : ['廟'] }, facts);
             if (cell.status === 'UNRESOLVED') { assert.equal(r, 'UNRESOLVED'); unresolved++; } else { assert.equal(r, 'MATCH'); match++; }
+            // without the fold approved a folded cell is UNRESOLVED, a short-form cell still resolves
+            const rn = resolveNoFold({ op: 'brightness_in', star: s, grades: served ? [served] : ['廟'] }, facts);
+            if (cell.foldedGrade !== undefined) { assert.equal(rn, 'UNRESOLVED'); foldBlocked++; } else assert.equal(rn, r);
         }
     }
-    assert.ok(match > 400 && unresolved > 0);
+    assert.ok(match > 400 && unresolved > 0 && foldBlocked > 200);
+    // the clause's expected source/edition is checked by the resolver, per call or at construction
+    const factsP = adaptChartFacts({ tuviInfo: run(CHARTS[0]) });
+    const here = factsP.palaces.flatMap((p) => p.starIds.filter((s) => w2.cells[s]?.[p.branchId]?.status === 'DOCUMENTED').map((s) => [s, w2.cells[s][p.branchId]]))[0];
+    const leafP = { op: 'brightness_in', star: here[0], grades: [here[1].foldedGrade ?? here[1].grade] };
+    const withProfile = (call) => brightnessResolver('w2-iztro-juan2', { profiles: { 'w2-iztro-juan2': w2 } })(leafP, factsP, call);
+    assert.equal(withProfile({ expected: W2_EXPECTED }), 'MATCH');
+    assert.equal(withProfile({}), 'MATCH');
+    assert.equal(withProfile({ expected: { sourceId: W2_EXPECTED.sourceId, editionId: 'wikisource-quanshu-juan2-1963110' } }), 'UNRESOLVED');
+    assert.equal(brightnessResolver('wqc-qing-ws2', { profiles: { 'wqc-qing-ws2': asRegistered(approve(profiles['wqc-qing-ws2'], ['INF-WQC-01'])) }, expected: W2_EXPECTED })(leafP, factsP), 'UNRESOLVED');
+    assert.deepEqual(evaluateBrightnessLeaf('wqc-qing-ws2', leafP, factsP, { profiles: { 'wqc-qing-ws2': asRegistered(approve(profiles['wqc-qing-ws2'], ['INF-WQC-01'])) }, expected: W2_EXPECTED }).reasons, ['PROFILE_MISMATCH']);
 
     const wqc = asRegistered(approve(profiles['wqc-qing-ws2']));
     const covered = asRegistered(approve(profiles['wqc-qing-ws2'], ['INF-WQC-01']));
@@ -269,10 +371,14 @@ test('resolver: W2 documented cells and gaps, inferred WQC cells need an approva
 });
 
 test('default chart brightness path is untouched', () => {
-    for (const f of ['backend/src/engine/tuviRules.mjs', 'backend/src/data/starStatus.json']) {
-        const r = spawnSync('git', ['diff', '--quiet', 'origin/main', '--', f], { cwd: repo });
-        if (r.error || ![0, 1].includes(r.status)) continue; // no origin/main ref in this checkout: nothing to compare
-        assert.equal(r.status, 0, `${f} differs from origin/main`);
+    // Pinned LF sha256 of the files as on origin/main (0161af3). Asserted always: CI checkouts are shallow and have no ref.
+    const PINNED = {
+        'src/engine/tuviRules.mjs': '99db0ae45384beb905aa6ecae6c4d1f653ad13d1c31edecbe6227a027e7d1ec1',
+        'src/data/starStatus.json': '2e354de35dd18d3157ba197b0f2339bcc094247987ad3a0bef043f1276b8be3f'
+    };
+    for (const [f, expected] of Object.entries(PINNED)) {
+        const lf = readFileSync(path.join(backend, f), 'utf8').replace(/\r/g, '');
+        assert.equal(createHash('sha256').update(lf).digest('hex'), expected, `${f} changed`);
     }
     const walk = (dir) => spawnSync('git', ['grep', '-l', 'brightnessProfiles', '--', 'backend/src/engine', 'backend/src/routes', 'backend/src/http', 'backend/src/app.js'], { cwd: repo, encoding: 'utf8' });
     const g = walk();
