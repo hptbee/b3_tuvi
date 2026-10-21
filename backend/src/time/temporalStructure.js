@@ -1,10 +1,12 @@
-// Internal, opt-in temporal STRUCTURE only: the lưu niên Thái Tuế palace (流年太歲宮) pointer under the
+// Internal, opt-in temporal STRUCTURE only: the lưu niên Thái Tuế palace (流年 太歲 palace) pointer under the
 // 紫微斗數全書 (Ming print + Qing transcription family) reading. Positions only; never prose, never a
 // fortune claim. Not called by any route, by timeOverlay, by /analyze or by createFortuneTimeContext.
 //
 // Rule (registered rows TEMPORAL_MATRIX TC-18/TC-19, T1 agreement TC-20; ruling E-A9-04 item 2, E-A5-02):
 // in a year whose branch is X, 太歲 stands in the natal palace whose earthly branch is X
-// ("如命在子宮太歲到子", "子年太歲併小限到子宮"). No lưu-niên Mệnh rotation, no function relabelling,
+// (IZ3 derived-juan3.txt L149, one worked example: Mệnh at Tí, Thái Tuế reaches Tí; W1-J and IZ3 L176 ff.:
+// twelve year-branch headings, each a Tí-year style "year X, Thái Tuế with Tiểu hạn at palace X").
+// No lưu-niên Mệnh rotation, no function relabelling,
 // no Tứ Hóa, no annual stars. Trung Châu (reported to differ, unverified) is not applied.
 import { solarToLunar } from '../engine/lunar.js';
 import { validateChartInput } from '../engine/chartInput.js';
