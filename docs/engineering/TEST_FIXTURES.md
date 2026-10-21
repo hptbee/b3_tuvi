@@ -130,6 +130,7 @@ Dữ liệu dựng trong test, database tạm, hoặc lỗi giả. Không dùng 
 - `evidenceV3.test.mjs`
 - `interpretationPipeline.test.mjs`
 - `contradictionHandling.test.mjs`: synthetic contradiction-path fixtures, plus a real-catalog check that 0 contradictions fire over the 1,152 cohort; no claim declarations are changed ([CONTRADICTION_FRAMEWORK.md](CONTRADICTION_FRAMEWORK.md)).
+- `claimSemanticsContract.test.mjs`: internal contract tests for the inactive v1 claim semantics contract: source-to-predicate traceability, public withholding on the 1,152 cohort, reserved-metadata pins, §7 tuple evidence and the opt-in interpretation-claim link check ([CLAIM_SEMANTICS_CONTRACT.md](CLAIM_SEMANTICS_CONTRACT.md)).
 - `sprint11bInterpretation.test.mjs`
 - `sprint11c12Evidence.test.mjs`
 - `internalSlice.test.mjs`
