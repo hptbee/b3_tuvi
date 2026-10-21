@@ -213,6 +213,45 @@ test('#2 widening never removes and never overrides a non-condition gate', () =>
     for (const t of I2B.negatives.map((p) => p.tuple)) assert.equal(recordOf(run(t, profile), ID[2]).appliedDecisions.length, 0);
 });
 
+test('#2 widening applies only when conditions_not_met is the sole runtime failure', () => {
+    const tuple = '1984-03-15 h0 g1';
+    assert.ok(I2B.cohort.gained.includes(tuple), 'a chart the adjudication JSON lists as gained by I2-B');
+    const base = chartOf(tuple);
+    const gateOf = (chart) => {
+        const st = interpretChart(chart).statements.find((s) => s.functionId === 'tai_bach' && !s.thanOverlay);
+        return st.claimApplicability.find((g) => g.claimId === ID[2]);
+    };
+    // Control: the unforged chart is gained.
+    assert.deepEqual(gateOf(base).reasons, ['conditions_not_met']);
+    assert.deepEqual(recordOf(evaluateProvisionalProfile(base, { enabled: true }), ID[2]).appliedDecisions, ['B3-ADJ-v1-001']);
+    // A failing non-condition gate next to conditions_not_met (forged school) and a condition the runtime could not
+    // evaluate (host palace functionStatus unknown) must not be widened. Star placement, and so the I2-B predicate, is unchanged.
+    const school = { ...base, schoolId: 'forged-school' };
+    const unknownHost = { ...base, palaces: base.palaces.map((p) => (p.functionId === 'tai_bach' ? { ...p, functionStatus: 'unknown' } : p)) };
+    for (const [name, chart, reasons] of [['school', school, ['school_mismatch', 'conditions_not_met']], ['functionStatus', unknownHost, ['conditions_not_evaluated']]]) {
+        assert.deepEqual(gateOf(chart).reasons, reasons, `${name} runtime reasons`);
+        for (const options of [{ enabled: true }, { enabled: true, profile: withEnabledDecisions(DEFAULT_PROVISIONAL_PROFILE, ['B3-ADJ-v1-001']) }]) {
+            const r = recordOf(evaluateProvisionalProfile(chart, options), ID[2]);
+            assert.deepEqual([r.defaultEligible, r.provisionalEligible, r.appliedDecisions, r.reasons, r.wordingStatus], [false, false, [], [], null], `${name} not widened`);
+        }
+    }
+});
+
+test('excluded witnesses carry the exact exclusion reason (not a fail-closed reason)', () => {
+    const cases = [
+        [ID[9], adjB(9, '9B').negative, 'B3-ADJ-v1-003', 'ALTERNATIVE_CASE_EXCLUDES', null],
+        [ID[12], adjB(12, '12B-host').negative, 'B3-ADJ-v1-004', 'EXCLUSION_EXCLUDES', null],
+        [ID[13], adjB(13, '13B-host').negative, 'B3-ADJ-v1-005', 'EXCLUSION_EXCLUDES', null]
+    ];
+    for (const [claimId, tuples, id, code] of cases) {
+        assert.ok(tuples.length >= 2);
+        for (const t of tuples) {
+            const r = recordOf(run(t), claimId);
+            assert.deepEqual(r, { claimId, defaultEligible: true, provisionalEligible: false, appliedDecisions: [id], reasons: [`${id}:${code}`], wordingStatus: null, disclosureStatus: null }, `${t} ${id}`);
+        }
+    }
+});
+
 test('B3-ADJ-v1-020: #1 is quarantined on every chart; default unchanged; toggling it off restores the default', () => {
     const i1a = ADJ_A.claims.find((c) => c.claimId === ID[1]).interpretations.find((i) => i.id === 'I1-A');
     const positives = i1a.positives.map((p) => p.tuple);
@@ -364,6 +403,40 @@ test('malformed profiles fail closed: every claim provisionally not eligible, ge
     const res = evaluateProvisionalProfile(chartOf(t), accessorProfile);
     assert.equal(res.ok, false);
     assert.ok(res.records.every((r) => r.provisionalEligible === false));
+});
+
+test('non-throwing getters and nested Proxies are rejected without a single invocation or trap hit', () => {
+    const t = WITNESSES[2].negative[0];
+    let calls = 0;
+    const counted = (value) => ({ get() { calls++; return value; }, enumerable: true, configurable: true });
+    let traps = 0;
+    const trapAll = Object.fromEntries(['get', 'set', 'has', 'ownKeys', 'getOwnPropertyDescriptor', 'getPrototypeOf', 'setPrototypeOf', 'defineProperty',
+        'deleteProperty', 'isExtensible', 'preventExtensions', 'apply', 'construct'].map((name) => [name, (...args) => { traps++; return Reflect[name](...args); }]));
+    const variants = {
+        // Getters that would return perfectly valid values.
+        entryEnabled: () => mutate((p) => Object.defineProperty(E(p, '001'), 'enabled', counted(true))),
+        entryCondition: () => mutate((p) => { const c = E(p, '004').condition; Object.defineProperty(E(p, '004'), 'condition', counted(c)); }),
+        profileStatus: () => mutate((p) => Object.defineProperty(p, 'status', counted(PROVISIONAL_STATUS))),
+        entriesItem: () => mutate((p) => { const e = p.entries[0]; Object.defineProperty(p.entries, '0', counted(e)); }),
+        // Proxies nested below plain data (a counting handler that forwards everything).
+        conditionItems: () => mutate((p) => { E(p, '004').condition.items = new Proxy(E(p, '004').condition.items, trapAll); }),
+        reviewers: () => mutate((p) => { E(p, '001').approval = { decisionRef: 'D-04', reviewers: new Proxy(['a', 'b'], trapAll), evidenceTuple: [1984, 3, 15, 0, -1] }; }),
+        sourceEdition: () => mutate((p) => { E(p, '003').sourceEdition = new Proxy(E(p, '003').sourceEdition, trapAll); }),
+        entriesArray: () => mutate((p) => { p.entries = new Proxy(p.entries, trapAll); })
+    };
+    for (const [name, make] of Object.entries(variants)) {
+        const profile = make();
+        calls = 0; traps = 0;
+        assert.equal(validateProvisionalProfile(profile).ok, false, `${name} validated`);
+        const res = run(t, profile);
+        assert.equal(res.ok, false, name);
+        for (const r of res.records) assert.deepEqual([r.provisionalEligible, r.reasons], [false, ['PROFILE_INVALID']], `${name} ${r.claimId}`);
+        assert.deepEqual([calls, traps], [0, 0], `${name}: getter calls / Proxy trap hits`);
+    }
+    calls = 0;
+    const options = Object.defineProperty({ enabled: true }, 'profile', counted(structuredClone(PROFILE_FILE)));
+    assert.equal(evaluateProvisionalProfile(chartOf(t), options).ok, false);
+    assert.equal(calls, 0, 'profile option getter invoked');
 });
 
 test('unresolved conditions and unavailable runtime gates fail closed', () => {
