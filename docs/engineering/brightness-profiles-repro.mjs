@@ -92,6 +92,19 @@ for (let i = 0; i < WIT.length; i++) for (let j = i + 1; j < WIT.length; j++) {
   console.log(`${a}-${b}`, n, cross ? '-' : same, cross ? '-' : n - same, ps, hard, n - ps - hard, hard ? hardCells.join(' ') : '');
 }
 
+// WQC vs W2 label differences, by kind
+{
+  const kinds = {};
+  for (const k in cell.WQC) {
+    const x = cell.WQC[k], y = cell.W2[k];
+    if (!usable(x) || !usable(y) || JSON.stringify(x.set) === JSON.stringify(y.set)) continue;
+    const pair = `${x.set.join('/')}>${y.set.join('/')}`;
+    (kinds[pair] ??= []).push(k);
+  }
+  console.log('\n== WQC vs W2 label differences by label pair (WQC>W2)');
+  for (const [p, ks] of Object.entries(kinds).sort((a, b) => b[1].length - a[1].length)) console.log(p, ks.length, ks.join(' '));
+}
+
 // ---------- claim qualifiers on the 1,152 cohort
 console.log('\n== claim qualifiers on the fixed cohort');
 const { interpretationApplicabilityReport } = await import(pathToFileURL(path.join(repo, 'backend/scripts/interpretationApplicability.mjs')).href);

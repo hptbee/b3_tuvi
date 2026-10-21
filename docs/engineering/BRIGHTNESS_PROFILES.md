@@ -53,7 +53,7 @@ node docs/engineering/brightness-profiles-repro.mjs
 | H1 | Hàm Số excerpt | Relay of T1 | M V Đ B H (codes) | 160 | 2 | 0 | 0 | 0 | 6 | Not independent: a T1 relay |
 
 Caveats on WQC:
-1. **Abbreviations.** The chart prints one-character star abbreviations. Reading 日 as 太陽 and 月 as 太陰 is an inference, because the chart has no gloss.
+1. **Abbreviations.** The chart prints one-character star abbreviations. Reading 日 as 太陽 and 月 as 太陰 is an inference, because the chart has no gloss. All 24 太陽/太陰 cells (2 stars x 12 branches) therefore rest on an inferred star identity. They are "specified" only under that inference.
 2. **Not the registered edition.** It is a sibling digital transcription of the same Qing family as W2, and it is not the registered edition the claims bind to. W2 itself has no 7-grade chart: `derived-juan2.txt` has no 落陷 line.
 3. **Grades not defined.** No witness defines the order or meaning of the 7 grades. In particular, how 利益 and 不得地 rank against 得地 and 陷 is undefined.
 4. **Not checked by a human.** Nothing has been human-verified.
@@ -99,7 +99,15 @@ Column definitions:
 The script also prints the H1-paired rows and the T1-paired rows. The T1 rows are identical to the RT rows, because T1 = RT.
 
 What the matrix shows:
-1. **No hard conflict inside the Qing tables.** The Qing tabular witnesses (WQC, W2, WS3) have 0 hard conflicts with each other. Their differences are label-level only, mostly 落陷/陷 and 得地/地 vocabulary, plus about 31 real grade differences between WQC and W2.
+1. **No hard conflict inside the Qing tables.** The Qing tabular witnesses (WQC, W2, WS3) have 0 hard conflicts with each other. None of their differences reverses polarity. WQC and W2 differ in label on 31 of 159 compared cells. The script splits these 31 by label pair (WQC > W2):
+   - **18 are vocabulary only:** 落陷 > 陷 on 17 cells and 利益 > 利 on 1.
+   - **3 are 不得地 > 陷.** No source defines how these two grades relate (太陽丑戌, 太陰午).
+   - **10 are real grade differences:**
+     - 旺 > 廟 on 5 cells (太陰寅酉戌, 天梁丑未);
+     - 落陷 > 平和 on 2 (巨門辰戌);
+     - 廟 > 平和 on 1 (廉貞寅);
+     - 得地 > 廟 on 1 (天府卯);
+     - 不得地 > 利益 on 1 (太陰未).
 2. **Hard conflicts with the Vietnamese profile.** Every Chinese tabular witness has hard conflicts with RT/T1: 10 (W1V), 12 (WS3), 13 (W1C), 16 (WQC) and 17 (W2). The conflict set is stable across witnesses (天機丑未, 天梁申酉, 七殺 卯辰酉戌, 貪狼子午, 破軍寅申). So it is a profile difference, not transcription noise.
 3. **Ming against Qing.** The Ming chart W1C is near the Qing chart WQC: 145 of 161 labels are identical, with 1 hard cell (太陰寅). The Ming verse tables W1V are not near either.
 
@@ -197,7 +205,7 @@ What the matrix shows:
 
    The `fortune/` texts are temporal limits, not natal palace readings, so they are out of scope.
 
-Results (line sha256 is over the LF line, 16-hex prefix; length is in characters). Paths are relative to `docs/knowledge/research/knowledge-wave-2/w1-transcriptions/` unless noted. W1 is the Ming print NAJ 子060-0001, a single-pass AI transcription that is not in `sources.json`.
+Results (the sha256 covers the line text without its terminating LF, with CR removed; 16-hex prefix; length is in characters). Paths are relative to `docs/knowledge/research/knowledge-wave-2/w1-transcriptions/` unless noted. W1 is the Ming print NAJ 子060-0001, a single-pass AI transcription that is not in `sources.json`.
 
 | Locator | sha256 | Len | Palace | Content kind (described) | Class |
 | --- | --- | ---: | --- | --- | --- |
