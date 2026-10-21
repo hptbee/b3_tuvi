@@ -27,14 +27,14 @@ Status vocabulary: EVIDENCE_AVAILABLE (a file exists to put before the human), E
 | c2 governing text | EVIDENCE_AVAILABLE | Span, context and full-section files exist; digests recorded. |
 | c3 operands | EVIDENCE_AVAILABLE | Condition tree explicit; operands not yet accepted by a human. |
 | c4 endpoints | EVIDENCE_AVAILABLE | Direct host only, same palace. |
-| c5 modifiers | EVIDENCE_AVAILABLE | No modifier recorded in span by the AI audit; panel must confirm. |
+| c5 modifiers | EVIDENCE_PARTIAL | Co-host, brightness, tail or other clauses retained, not evaluated. |
 | c6 exclusions | HUMAN_DECISION_REQUIRED | Adverse tail or co-host branch scope/precedence is a panel call. |
 | c7 profile / panel | HUMAN_DECISION_REQUIRED | No panel, no TPL-C7 record. |
 | c8 provenance and rights | EVIDENCE_PARTIAL | Span hash and locator exist; rights holder UNKNOWN or unresolved; no owner rights record. |
 | c9 independent cases | EVIDENCE_MISSING | No human designer, no TPL-C9, no TPL-REACH. |
 | c10 ambiguity resolution | HUMAN_DECISION_REQUIRED | Open ambiguities recorded as limitations; no accepted bounded reading. |
 
-Counts for this claim: EVIDENCE_AVAILABLE 5, EVIDENCE_PARTIAL 1, EVIDENCE_MISSING 1, HUMAN_DECISION_REQUIRED 3.
+Counts for this claim: EVIDENCE_AVAILABLE 4, EVIDENCE_PARTIAL 2, EVIDENCE_MISSING 1, HUMAN_DECISION_REQUIRED 3.
 
 ## 2. Item detail
 
@@ -80,10 +80,11 @@ Counts for this claim: EVIDENCE_AVAILABLE 5, EVIDENCE_PARTIAL 1, EVIDENCE_MISSIN
 
 ### c5 modifiers
 
-**Status: EVIDENCE_AVAILABLE**
+**Status: EVIDENCE_PARTIAL**
 
 - Recorded limitations: `literal_source_opening_annotation_only`, `direct_host_only`, `presence_does_not_mean_standalone`, `cohost_branches_preserved_not_evaluated`, `adverse_branches_preserved_not_evaluated`, `not_an_integrated_palace_judgment`, `not_a_whole_chart_judgment`, `natal_star_context_retained_not_imported_as_palace_conditions`, `not_a_brightness_change`, `source_brightness_not_engine_equivalence`, `not_a_verified_life_event`, `no_public_release`, `historical_gender_and_relative_age_preserved`, `not_personal_marriage_advice`, `no_factual_spouse_traits_or_marriage_event_claim`, `original_adverse_transcription_not_silently_emended` (`docs/knowledge/interpretation-claims.json:643`).
-- AI audit note: none (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:119`). Brightness of the host star (engine label, not source brightness): H 20, Đ 18, V 38, M 20 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:55`).
+- Unevaluated items per the parallel semantic audit: Unevaluated: same-direction co-host clauses for Thiên Đồng and Thiên Cơ (audit counts 18 and 14), the discord tail (40/96, host-palace reading) and owner-sex scope (48 female-owner hits, 22 also meet the tail). (`claude/claim-semantics-08-14:docs/engineering/quality/claim-semantics/CLAIMS_08_14.md:106-109`). Counts are AI audit readings; "host-palace reading" assumes the adverse-star particle reaches the host palace only.
+- Earlier checklist note: none (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:119`). Engine brightness label of the host star (not source brightness): H 20, Đ 18, V 38, M 20 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:55`).
 - Needed: accepted modifier semantics, or an explicit scopedOut entry. Silence in the source is not an accepted exclusion (TPL-C7 template :42).
 
 ### c6 exclusions
@@ -93,6 +94,7 @@ Counts for this claim: EVIDENCE_AVAILABLE 5, EVIDENCE_PARTIAL 1, EVIDENCE_MISSIN
 - AI audit note: Discord tail 40/96 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:119`).
 - Measured context (engineering cohort, 1152 charts): fires 96; predicate vs literal clause: As #8; hits with any of the six adverse stars in host: **40/96** hit the discord tail; co-host with own clause: Đồng 18, Cơ 14 (32/96); Thái Dương 20; none 44 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:55`).
 - Inference/harm-risk note (description only): Reads a 3-character phrase as "wife should be older and beautiful" (the age reading of 大 is an interpretive choice a reviewer should check); historical gender preserved; 5-character Han run; 40/96 hits meet a discord tail; severity Medium (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:96`).
+- Exact tail count (semantic audit, replaces the earlier upper-bound proxy): 40/96 hits in the host palace. Assumption: the adverse-star particle reaches the host palace only, and Không means Địa Không. Other readings are an open owner question: 46 (with Thiên Không), 85 (tam phương tứ chính counts) (`claude/claim-semantics-08-14:docs/engineering/quality/claim-semantics/CLAIMS_08_14.md:20, 108`).
 - Needed: panel decision per exclusion item (scoped out, or an operand/condition), and precedence when an opposite-valence branch of the same entry also holds. No claim declares `contradicts` (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:69`).
 
 ### c7 profile / panel (what the panel must decide)
@@ -141,7 +143,7 @@ Owner prerequisites that do not exist yet: scope decision admitting interpretati
 - **Designer-safe material** (give only this section and the c2 locators to a designer, after panel acceptance):
   - Required case kinds under the standard: at least one positive, one negative, and every required boundary partition or a reason it does not apply (`docs/engineering/quality/SOURCE_REVIEW_PREP.md:14`).
   - Dimensions that can vary in a case, taken from the panel-accepted c3 operands: each operand in the c3 list (host palace, each named star, branch where listed).
-  - Source-defined partitions to look for in the source text itself: none identified by the AI audit; the designer decides from the source text.
+  - Source-defined partitions to look for in the source text itself: modifier or clause transitions the panel keeps in scope (see c5 and c10; whether a transition is source-defined is for the designer and panel, not this package).
   - Scope items whose in/out status the panel must fix first, because they decide whether a case is a negative or out of scope: Discord tail 40/96 (`docs/engineering/quality/SOURCE_REVIEW_PREP.md:69`).
   - Conventions every case depends on, each tied to an owner record or open decision: birth-year stem boundary TP-03 (matters especially for stem-bound claims), leap month TP-04, 子 hour and day/night TP-05, temporal boundary HW3-C-10 (`docs/knowledge/research/human-review-preparation-v1/human-review-protocol/PROCESS.md:202-203`, :210). All are owner-pending; none is decided.
   - Boundary kinds to label: SOURCE_DEFINED_PARTITION, CONVENTION_PARTITION, PROFILE_MISMATCH, MALFORMED_OR_UNKNOWN_METADATA (TPL-C9 :52). A convention partition is never filed as source-defined.
@@ -155,6 +157,7 @@ Owner prerequisites that do not exist yet: scope decision admitting interpretati
 
 - Ambiguities recorded by the AI audit: Reading of 大; transcription anomaly not emended (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:119`).
 - Open items carried in readiness: As #12; historical gender and age wording; transcription not emended (`docs/engineering/quality/SOURCE_REVIEW_PREP.md:64`).
+- Parallel AI semantic audit classification (an analysis label, not a review outcome): REQUIRES_OWNER_DECISION (`claude/claim-semantics-08-14:docs/engineering/quality/claim-semantics/CLAIMS_08_14.md`; summary table).
 - Needed: for each predicate-affecting ambiguity, the panel records whether it is bounded by an operand decision or scopedOut entry, or remains open (TPL-C7 optional `c10Bounding`, template :51). Recording that does not score c10.
 
 ## 3. Evidence index (all cites used)

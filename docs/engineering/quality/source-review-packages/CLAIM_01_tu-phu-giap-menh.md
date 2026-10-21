@@ -27,7 +27,7 @@ Status vocabulary: EVIDENCE_AVAILABLE (a file exists to put before the human), E
 | c2 governing text | EVIDENCE_PARTIAL | Span file only; no wider context file; no recorded digest. |
 | c3 operands | EVIDENCE_PARTIAL | Formula id and stem recorded; the no-sát operand has no definition. |
 | c4 endpoints | EVIDENCE_PARTIAL | Formula geometry only; flanking question open. |
-| c5 modifiers | EVIDENCE_PARTIAL | Modifier or numeric clause retained, not evaluated. |
+| c5 modifiers | EVIDENCE_PARTIAL | Co-host, brightness, tail or other clauses retained, not evaluated. |
 | c6 exclusions | HUMAN_DECISION_REQUIRED | Adverse tail or co-host branch scope/precedence is a panel call. |
 | c7 profile / panel | HUMAN_DECISION_REQUIRED | No panel, no TPL-C7 record. |
 | c8 provenance and rights | EVIDENCE_PARTIAL | Span hash and locator exist; rights holder UNKNOWN or unresolved; no owner rights record. |
@@ -81,7 +81,8 @@ Counts for this claim: EVIDENCE_AVAILABLE 0, EVIDENCE_PARTIAL 6, EVIDENCE_MISSIN
 **Status: EVIDENCE_PARTIAL**
 
 - Recorded limitations: `giap_age_only`, `not_a_verified_life_event`, `verse_vo_sat_not_in_approved_sentence`, `grade_not_certified`, `breaking_not_implemented` (`docs/knowledge/interpretation-claims.json:25`).
-- AI audit note: Grade not certified; breaking not implemented (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:107`). Brightness of the host star (engine label, not source brightness): Tử Vi M 2/2 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:43`).
+- Unevaluated items per the parallel semantic audit: Grade and breaking are unevaluated; the verse no-sát condition has no operand in the claim. (`claude/claim-semantics-01-07:docs/engineering/quality/claim-semantics/CLAIMS_01_07.md:45-47`). Counts are AI audit readings; "host-palace reading" assumes the adverse-star particle reaches the host palace only.
+- Earlier checklist note: Grade not certified; breaking not implemented (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:107`). Engine brightness label of the host star (not source brightness): Tử Vi M 2/2 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:43`).
 - Needed: accepted modifier semantics, or an explicit scopedOut entry. Silence in the source is not an accepted exclusion (TPL-C7 template :42).
 
 ### c6 exclusions
@@ -153,6 +154,7 @@ Owner prerequisites that do not exist yet: scope decision admitting interpretati
 
 - Ambiguities recorded by the AI audit: Verse vs commentary authority; certainty wording (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:107`).
 - Open items carried in readiness: Giáp only; breaking not implemented; grade not certified; one verse part outside the wording (`docs/engineering/quality/SOURCE_REVIEW_PREP.md:52`).
+- Parallel AI semantic audit classification (an analysis label, not a review outcome): REQUIRES_OWNER_DECISION (`claude/claim-semantics-01-07:docs/engineering/quality/claim-semantics/CLAIMS_01_07.md`; summary table).
 - Needed: for each predicate-affecting ambiguity, the panel records whether it is bounded by an operand decision or scopedOut entry, or remains open (TPL-C7 optional `c10Bounding`, template :51). Recording that does not score c10.
 
 ## 3. Evidence index (all cites used)

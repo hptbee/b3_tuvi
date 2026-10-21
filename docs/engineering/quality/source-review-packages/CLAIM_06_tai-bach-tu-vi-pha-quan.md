@@ -27,7 +27,7 @@ Status vocabulary: EVIDENCE_AVAILABLE (a file exists to put before the human), E
 | c2 governing text | EVIDENCE_AVAILABLE | Span, context and full-section files exist; digests recorded. |
 | c3 operands | EVIDENCE_AVAILABLE | Condition tree explicit; operands not yet accepted by a human. |
 | c4 endpoints | EVIDENCE_AVAILABLE | Direct host only, same palace. |
-| c5 modifiers | EVIDENCE_PARTIAL | Modifier or numeric clause retained, not evaluated. |
+| c5 modifiers | EVIDENCE_PARTIAL | Co-host, brightness, tail or other clauses retained, not evaluated. |
 | c6 exclusions | HUMAN_DECISION_REQUIRED | Adverse tail or co-host branch scope/precedence is a panel call. |
 | c7 profile / panel | HUMAN_DECISION_REQUIRED | No panel, no TPL-C7 record. |
 | c8 provenance and rights | EVIDENCE_PARTIAL | Span hash and locator exist; rights holder UNKNOWN or unresolved; no owner rights record. |
@@ -54,7 +54,6 @@ Counts for this claim: EVIDENCE_AVAILABLE 4, EVIDENCE_PARTIAL 2, EVIDENCE_MISSIN
 
 - Span: `docs/knowledge/research/juan2-palace/tai-tuvi-pha-complete-spans.txt` · sha256 `97c498dbad297a90345a1817af3c8ec19d8793ec67fb1802f88972123efc5df5` · length 136 chars (402 bytes, LF-normalised) · longest Han run 9 · MATCHES recorded digest.
 - Context: `docs/knowledge/research/juan2-palace/tai-full-section.txt` · sha256 `18e05f3a45cf27553642da48035fa263e267e90d49c9a1211df734a6dc54ee13` · length 1043 chars (3069 bytes, LF-normalised) · longest Han run 13 · MATCHES recorded digest.
-- Full-section file (context for the panel): `docs/knowledge/research/juan2-palace/tai-full-section.txt` · sha256 `18e05f3a45cf27553642da48035fa263e267e90d49c9a1211df734a6dc54ee13` · length 1043 chars (3069 bytes, LF-normalised) · longest Han run 13 · no digest recorded in decision.
 - Claim wording field (product text, for panel comparison): sha256 `21fb32648cbd151dd37c62859254200885d7557a18b06ce4f6cd63bb2ff76fb5` · length 278 chars · longest Han run 4 · MATCHES decision wordingDigest; `docs/knowledge/interpretation-claims.json:295`.
 - Decision-side pins: `spanFile` :30, `contextFile` :31, `conditionTreeDigest` :36, `wordingDigest` :37.
 - Shared-span note: this claim's span overlaps a sibling claim (P-4, `docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:35`); review the pair together.
@@ -84,7 +83,8 @@ Counts for this claim: EVIDENCE_AVAILABLE 4, EVIDENCE_PARTIAL 2, EVIDENCE_MISSIN
 **Status: EVIDENCE_PARTIAL**
 
 - Recorded limitations: `primary_paragraph_baseline_only`, `direct_host_only`, `reciprocal_context_retained_not_harmonized`, `added_adverse_clauses_retained_but_not_evaluated`, `kong_kiep_aliases_not_implemented`, `no_invented_brightness_or_branch_requirement`, `no_age_or_date_prediction`, `not_a_whole_chart_judgment`, `not_a_verified_life_event`, `no_natal_formula_change`, `no_public_release` (`docs/knowledge/interpretation-claims.json:296`).
-- AI audit note: Phá branch brightness (陷宮 clause) (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:112`). Brightness of the host star (engine label, not source brightness): Tử Vi Đ 10/10 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:48`).
+- Unevaluated items per the parallel semantic audit: Unevaluated: the Phá Hãm-palace clause (does not apply per packet context; engine Phá V 10/10), the Không/Kiếp tail (0/10) and the Tử Vi entry four-adverse clause (2/10, overlaps #2). (`claude/claim-semantics-01-07:docs/engineering/quality/claim-semantics/CLAIMS_01_07.md:104-106`). Counts are AI audit readings; "host-palace reading" assumes the adverse-star particle reaches the host palace only.
+- Earlier checklist note: Phá branch brightness (陷宮 clause) (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:112`). Engine brightness label of the host star (not source brightness): Tử Vi Đ 10/10 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:48`).
 - Needed: accepted modifier semantics, or an explicit scopedOut entry. Silence in the source is not an accepted exclusion (TPL-C7 template :42).
 
 ### c6 exclusions
@@ -156,6 +156,7 @@ Owner prerequisites that do not exist yet: scope decision admitting interpretati
 
 - Ambiguities recorded by the AI audit: Reciprocal phrasing; precedence vs #2 (2 co-fire charts) (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:112`).
 - Open items carried in readiness: Reciprocal context; adverse clauses (`docs/engineering/quality/SOURCE_REVIEW_PREP.md:57`).
+- Parallel AI semantic audit classification (an analysis label, not a review outcome): SEMANTICALLY_ALIGNED (`claude/claim-semantics-01-07:docs/engineering/quality/claim-semantics/CLAIMS_01_07.md`; summary table).
 - Needed: for each predicate-affecting ambiguity, the panel records whether it is bounded by an operand decision or scopedOut entry, or remains open (TPL-C7 optional `c10Bounding`, template :51). Recording that does not score c10.
 
 ## 3. Evidence index (all cites used)
@@ -163,7 +164,7 @@ Owner prerequisites that do not exist yet: scope decision admitting interpretati
 - Claim record: `docs/knowledge/interpretation-claims.json:262`–311
 - Decision record: `docs/knowledge/interpretation-decisions/juan2-tai-tuvi-pha.json`
 - Review files: `docs/knowledge/reviews/juan2-palace/review-tai-tuvi-pha-a.json` (decision :63), `docs/knowledge/reviews/juan2-palace/review-tai-tuvi-pha-b.json` (decision :73)
-- Packet files: span `docs/knowledge/research/juan2-palace/tai-tuvi-pha-complete-spans.txt`, context `docs/knowledge/research/juan2-palace/tai-full-section.txt`, full section `docs/knowledge/research/juan2-palace/tai-full-section.txt`, execution `docs/knowledge/research/juan2-palace/execution-tai-tuvi-pha.json`, review bundle `docs/knowledge/research/juan2-palace/review-bundle-tai-tuvi-pha.json`
+- Packet files: span `docs/knowledge/research/juan2-palace/tai-tuvi-pha-complete-spans.txt`, context `docs/knowledge/research/juan2-palace/tai-full-section.txt`, execution `docs/knowledge/research/juan2-palace/execution-tai-tuvi-pha.json`, review bundle `docs/knowledge/research/juan2-palace/review-bundle-tai-tuvi-pha.json`
 - Preparation rows: `docs/engineering/quality/SOURCE_REVIEW_PREP.md:57`; `docs/engineering/quality/INTERPRETATION_READINESS.md:49`; audit `docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:25` (provenance), :48 (applicability), :89 (risk), :112 (checklist)
 - Standard: `docs/knowledge/research/knowledge-first-batch-36/SOURCE_REVIEW_PREFLIGHT.md:13`–22 (as cited at `docs/engineering/quality/SOURCE_REVIEW_PREP.md:9`)
 

@@ -27,7 +27,7 @@ Status vocabulary: EVIDENCE_AVAILABLE (a file exists to put before the human), E
 | c2 governing text | EVIDENCE_AVAILABLE | Span, context and full-section files exist; digests recorded. |
 | c3 operands | EVIDENCE_AVAILABLE | Condition tree explicit; operands not yet accepted by a human. |
 | c4 endpoints | EVIDENCE_AVAILABLE | Direct host only, same palace. |
-| c5 modifiers | EVIDENCE_PARTIAL | Modifier or numeric clause retained, not evaluated. |
+| c5 modifiers | EVIDENCE_PARTIAL | Co-host, brightness, tail or other clauses retained, not evaluated. |
 | c6 exclusions | HUMAN_DECISION_REQUIRED | Adverse tail or co-host branch scope/precedence is a panel call. |
 | c7 profile / panel | HUMAN_DECISION_REQUIRED | No panel, no TPL-C7 record. |
 | c8 provenance and rights | EVIDENCE_PARTIAL | Span hash and locator exist; rights holder UNKNOWN or unresolved; no owner rights record. |
@@ -83,16 +83,18 @@ Counts for this claim: EVIDENCE_AVAILABLE 4, EVIDENCE_PARTIAL 2, EVIDENCE_MISSIN
 **Status: EVIDENCE_PARTIAL**
 
 - Recorded limitations: `literal_source_opening_annotation_only`, `direct_host_only`, `presence_does_not_mean_standalone`, `cohost_branches_preserved_not_evaluated`, `adverse_branches_preserved_not_evaluated`, `not_an_integrated_palace_judgment`, `not_a_whole_chart_judgment`, `natal_star_context_retained_not_imported_as_palace_conditions`, `not_a_brightness_change`, `source_brightness_not_engine_equivalence`, `not_a_verified_life_event`, `no_public_release`, `no_factual_older_brother_or_support_claim`, `cohost_numeric_counts_unevaluated` (`docs/knowledge/interpretation-claims.json:594`).
-- AI audit note: Numeric sibling counts (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:118`). Brightness of the host star (engine label, not source brightness): M 34, V 20, Đ 20, B 14 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:54`).
+- Unevaluated items per the parallel semantic audit: Unevaluated: sibling-count clauses (Phủ 16, Tướng 20, Phá 20 hits) and the harm tail (43/88, host-palace reading). (`claude/claim-semantics-08-14:docs/engineering/quality/claim-semantics/CLAIMS_08_14.md:94-97`). Counts are AI audit readings; "host-palace reading" assumes the adverse-star particle reaches the host palace only.
+- Earlier checklist note: Numeric sibling counts (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:118`). Engine brightness label of the host star (not source brightness): M 34, V 20, Đ 20, B 14 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:54`).
 - Needed: accepted modifier semantics, or an explicit scopedOut entry. Silence in the source is not an accepted exclusion (TPL-C7 template :42).
 
 ### c6 exclusions
 
 **Status: HUMAN_DECISION_REQUIRED**
 
-- AI audit note: Harm tail ≤ 43/88 (proxy); co-host 56/88 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:118`).
-- Measured context (engineering cohort, 1152 charts): fires 88; predicate vs literal clause: As #8; hits with any of the six adverse stars in host: **≤ 43/88** may meet the harm tail (克害): upper bound, counting any of the six adverse stars in the host palace; co-host with own clause: Phủ 16, Tướng 20, Phá 20 (56/88, each with a sibling-count clause); Sát 14, Tham 6, none 12 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:54`).
-- Inference/harm-risk note (description only): Image of relying on an elder brother; disclaims any factual sibling claim; up to 43/88 hits may meet a sibling-harm tail (six-adverse proxy); severity Medium (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:95`).
+- AI audit note: Harm tail 43/88 (host-palace reading, exact); co-host 56/88 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:118`).
+- Measured context (engineering cohort, 1152 charts): fires 88; predicate vs literal clause: As #8; hits with any of the six adverse stars in host: 43/88 meet the closing tail (host-palace reading, exact; replaces the earlier upper-bound proxy); co-host with own clause: Phủ 16, Tướng 20, Phá 20 (56/88, each with a sibling-count clause); Sát 14, Tham 6, none 12 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:54`).
+- Inference/harm-risk note (description only): Image of relying on an elder brother; disclaims any factual sibling claim; 43/88 hits meet a sibling-harm tail (host-palace reading, exact); severity Medium (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:95`).
+- Exact tail count (semantic audit, replaces the earlier upper-bound proxy): 43/88 hits in the host palace. Assumption: the adverse-star particle reaches the host palace only, and Không means Địa Không. Other readings are an open owner question: 50 (with Thiên Không), 73 (tam phương tứ chính counts) (`claude/claim-semantics-08-14:docs/engineering/quality/claim-semantics/CLAIMS_08_14.md:20, 96`).
 - Needed: panel decision per exclusion item (scoped out, or an operand/condition), and precedence when an opposite-valence branch of the same entry also holds. No claim declares `contradicts` (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:69`).
 
 ### c7 profile / panel (what the panel must decide)
@@ -142,7 +144,7 @@ Owner prerequisites that do not exist yet: scope decision admitting interpretati
   - Required case kinds under the standard: at least one positive, one negative, and every required boundary partition or a reason it does not apply (`docs/engineering/quality/SOURCE_REVIEW_PREP.md:14`).
   - Dimensions that can vary in a case, taken from the panel-accepted c3 operands: each operand in the c3 list (host palace, each named star, branch where listed).
   - Source-defined partitions to look for in the source text itself: modifier or clause transitions the panel keeps in scope (see c5 and c10; whether a transition is source-defined is for the designer and panel, not this package).
-  - Scope items whose in/out status the panel must fix first, because they decide whether a case is a negative or out of scope: Harm tail ≤ 43/88 (proxy); co-host 56/88 (`docs/engineering/quality/SOURCE_REVIEW_PREP.md:69`).
+  - Scope items whose in/out status the panel must fix first, because they decide whether a case is a negative or out of scope: Harm tail 43/88 (host-palace reading, exact); co-host 56/88 (`docs/engineering/quality/SOURCE_REVIEW_PREP.md:69`).
   - Conventions every case depends on, each tied to an owner record or open decision: birth-year stem boundary TP-03 (matters especially for stem-bound claims), leap month TP-04, 子 hour and day/night TP-05, temporal boundary HW3-C-10 (`docs/knowledge/research/human-review-preparation-v1/human-review-protocol/PROCESS.md:202-203`, :210). All are owner-pending; none is decided.
   - Boundary kinds to label: SOURCE_DEFINED_PARTITION, CONVENTION_PARTITION, PROFILE_MISMATCH, MALFORMED_OR_UNKNOWN_METADATA (TPL-C9 :52). A convention partition is never filed as source-defined.
   - Unsatisfied predicate versus missing metadata must be stated per negative (TPL-C9 :50).
@@ -155,6 +157,7 @@ Owner prerequisites that do not exist yet: scope decision admitting interpretati
 
 - Ambiguities recorded by the AI audit: Opening vs counts vs tail (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:118`).
 - Open items carried in readiness: Cohost and adverse branches; numeric counts (`docs/engineering/quality/SOURCE_REVIEW_PREP.md:63`).
+- Parallel AI semantic audit classification (an analysis label, not a review outcome): REQUIRES_OWNER_DECISION (`claude/claim-semantics-08-14:docs/engineering/quality/claim-semantics/CLAIMS_08_14.md`; summary table).
 - Needed: for each predicate-affecting ambiguity, the panel records whether it is bounded by an operand decision or scopedOut entry, or remains open (TPL-C7 optional `c10Bounding`, template :51). Recording that does not score c10.
 
 ## 3. Evidence index (all cites used)

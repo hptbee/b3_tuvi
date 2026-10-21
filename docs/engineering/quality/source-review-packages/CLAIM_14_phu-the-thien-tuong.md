@@ -27,7 +27,7 @@ Status vocabulary: EVIDENCE_AVAILABLE (a file exists to put before the human), E
 | c2 governing text | EVIDENCE_AVAILABLE | Span, context and full-section files exist; digests recorded. |
 | c3 operands | EVIDENCE_AVAILABLE | Condition tree explicit; operands not yet accepted by a human. |
 | c4 endpoints | EVIDENCE_AVAILABLE | Direct host only, same palace. |
-| c5 modifiers | EVIDENCE_PARTIAL | Modifier or numeric clause retained, not evaluated. |
+| c5 modifiers | EVIDENCE_PARTIAL | Co-host, brightness, tail or other clauses retained, not evaluated. |
 | c6 exclusions | HUMAN_DECISION_REQUIRED | Adverse tail or co-host branch scope/precedence is a panel call. |
 | c7 profile / panel | HUMAN_DECISION_REQUIRED | No panel, no TPL-C7 record. |
 | c8 provenance and rights | EVIDENCE_PARTIAL | Span hash and locator exist; rights holder UNKNOWN or unresolved; no owner rights record. |
@@ -83,16 +83,18 @@ Counts for this claim: EVIDENCE_AVAILABLE 4, EVIDENCE_PARTIAL 2, EVIDENCE_MISSIN
 **Status: EVIDENCE_PARTIAL**
 
 - Recorded limitations: `literal_source_opening_annotation_only`, `direct_host_only`, `presence_does_not_mean_standalone`, `cohost_branches_preserved_not_evaluated`, `adverse_branches_preserved_not_evaluated`, `not_an_integrated_palace_judgment`, `not_a_whole_chart_judgment`, `natal_star_context_retained_not_imported_as_palace_conditions`, `not_a_brightness_change`, `source_brightness_not_engine_equivalence`, `not_a_verified_life_event`, `no_public_release`, `historical_gender_and_relative_age_preserved`, `not_personal_marriage_advice`, `no_factual_spouse_traits_or_marriage_event_claim`, `historical_kin_marriage_phrase_preserved_not_endorsed`, `liem_trinh_brightness_branch_retained_not_evaluated` (`docs/knowledge/interpretation-claims.json:694`).
-- AI audit note: **Liêm 入廟 (engine V 18/18)** (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:120`). Brightness of the host star (engine label, not source brightness): M 28, V 32, Đ 40, H 14 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:56`).
+- Unevaluated items per the parallel semantic audit: Unevaluated: co-host clauses (Tử Vi 14, Vũ Khúc 28, Liêm Trinh brightness clause 18 hits with engine V never M) and the harm tail (52/114, host-palace reading); 57 female-owner hits (27 meet the tail). (`claude/claim-semantics-08-14:docs/engineering/quality/claim-semantics/CLAIMS_08_14.md:118-129`). Counts are AI audit readings; "host-palace reading" assumes the adverse-star particle reaches the host palace only.
+- Earlier checklist note: **Liêm 入廟 (engine V 18/18)** (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:120`). Engine brightness label of the host star (not source brightness): M 28, V 32, Đ 40, H 14 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:56`).
 - Needed: accepted modifier semantics, or an explicit scopedOut entry. Silence in the source is not an accepted exclusion (TPL-C7 template :42).
 
 ### c6 exclusions
 
 **Status: HUMAN_DECISION_REQUIRED**
 
-- AI audit note: 刑克 tail ≤ 52/114 (proxy); Vũ branch 28 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:120`).
-- Measured context (engineering cohort, 1152 charts): fires 114; predicate vs literal clause: As #8; hits with any of the six adverse stars in host: **≤ 52/114** may meet the 刑克 tail: upper bound, counting any of the six adverse stars in the host palace; co-host with own clause: **Vũ 28 (adverse: 少和; 22 of these also have six-adverse)**, Liêm 18 (source clause needs 入廟; engine gives Liêm V 18/18, never M), Tử 14 (60/114) (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:56`).
-- Inference/harm-risk note (description only): Spouse appearance, husband older, and a kin-marriage phrase (`historical_kin_marriage_phrase_preserved_not_endorsed`); up to 52/114 hits may meet a 刑克 (harm to spouse) tail (six-adverse proxy); 28/114 on an adverse Vũ Khúc branch; severity **Medium–high** (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:97`).
+- AI audit note: 刑克 tail 52/114 (host-palace reading, exact); Vũ branch 28 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:120`).
+- Measured context (engineering cohort, 1152 charts): fires 114; predicate vs literal clause: As #8; hits with any of the six adverse stars in host: 52/114 meet the closing tail (host-palace reading, exact; replaces the earlier upper-bound proxy); co-host with own clause: **Vũ 28 (adverse: 少和; 22 of these also have six-adverse)**, Liêm 18 (source clause needs 入廟; engine gives Liêm V 18/18, never M), Tử 14 (60/114) (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:56`).
+- Inference/harm-risk note (description only): Spouse appearance, husband older, and a kin-marriage phrase (`historical_kin_marriage_phrase_preserved_not_endorsed`); 52/114 hits meet a 刑克 (harm to spouse) tail (host-palace reading, exact); 28/114 on an adverse Vũ Khúc branch; severity **Medium–high** (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:97`).
+- Exact tail count (semantic audit, replaces the earlier upper-bound proxy): 52/114 hits in the host palace. Assumption: the adverse-star particle reaches the host palace only, and Không means Địa Không. Other readings are an open owner question: 54 (with Thiên Không), 93 (tam phương tứ chính counts); tail or Vũ Khúc 58/114; adding Liêm Trinh 73/114 (`claude/claim-semantics-08-14:docs/engineering/quality/claim-semantics/CLAIMS_08_14.md:20, 125-127`).
 - Needed: panel decision per exclusion item (scoped out, or an operand/condition), and precedence when an opposite-valence branch of the same entry also holds. No claim declares `contradicts` (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:69`).
 
 ### c7 profile / panel (what the panel must decide)
@@ -142,7 +144,7 @@ Owner prerequisites that do not exist yet: scope decision admitting interpretati
   - Required case kinds under the standard: at least one positive, one negative, and every required boundary partition or a reason it does not apply (`docs/engineering/quality/SOURCE_REVIEW_PREP.md:14`).
   - Dimensions that can vary in a case, taken from the panel-accepted c3 operands: each operand in the c3 list (host palace, each named star, branch where listed).
   - Source-defined partitions to look for in the source text itself: modifier or clause transitions the panel keeps in scope (see c5 and c10; whether a transition is source-defined is for the designer and panel, not this package).
-  - Scope items whose in/out status the panel must fix first, because they decide whether a case is a negative or out of scope: 刑克 tail ≤ 52/114 (proxy); Vũ branch 28 (`docs/engineering/quality/SOURCE_REVIEW_PREP.md:69`).
+  - Scope items whose in/out status the panel must fix first, because they decide whether a case is a negative or out of scope: 刑克 tail 52/114 (host-palace reading, exact); Vũ branch 28 (`docs/engineering/quality/SOURCE_REVIEW_PREP.md:69`).
   - Conventions every case depends on, each tied to an owner record or open decision: birth-year stem boundary TP-03 (matters especially for stem-bound claims), leap month TP-04, 子 hour and day/night TP-05, temporal boundary HW3-C-10 (`docs/knowledge/research/human-review-preparation-v1/human-review-protocol/PROCESS.md:202-203`, :210). All are owner-pending; none is decided.
   - Boundary kinds to label: SOURCE_DEFINED_PARTITION, CONVENTION_PARTITION, PROFILE_MISMATCH, MALFORMED_OR_UNKNOWN_METADATA (TPL-C9 :52). A convention partition is never filed as source-defined.
   - Unsatisfied predicate versus missing metadata must be stated per negative (TPL-C9 :50).
@@ -155,6 +157,7 @@ Owner prerequisites that do not exist yet: scope decision admitting interpretati
 
 - Ambiguities recorded by the AI audit: Kin-marriage phrase; source vs engine brightness (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:120`).
 - Open items carried in readiness: As #12; Liêm Trinh brightness branch (`docs/engineering/quality/SOURCE_REVIEW_PREP.md:65`).
+- Parallel AI semantic audit classification (an analysis label, not a review outcome): REQUIRES_OWNER_DECISION (`claude/claim-semantics-08-14:docs/engineering/quality/claim-semantics/CLAIMS_08_14.md`; summary table).
 - Needed: for each predicate-affecting ambiguity, the panel records whether it is bounded by an operand decision or scopedOut entry, or remains open (TPL-C7 optional `c10Bounding`, template :51). Recording that does not score c10.
 
 ## 3. Evidence index (all cites used)

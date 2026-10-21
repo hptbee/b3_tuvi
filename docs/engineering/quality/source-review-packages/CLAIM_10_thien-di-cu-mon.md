@@ -27,7 +27,7 @@ Status vocabulary: EVIDENCE_AVAILABLE (a file exists to put before the human), E
 | c2 governing text | EVIDENCE_AVAILABLE | Span, context and full-section files exist; digests recorded. |
 | c3 operands | EVIDENCE_AVAILABLE | Condition tree explicit; operands not yet accepted by a human. |
 | c4 endpoints | EVIDENCE_AVAILABLE | Direct host only, same palace. |
-| c5 modifiers | EVIDENCE_PARTIAL | Modifier or numeric clause retained, not evaluated. |
+| c5 modifiers | EVIDENCE_PARTIAL | Co-host, brightness, tail or other clauses retained, not evaluated. |
 | c6 exclusions | HUMAN_DECISION_REQUIRED | Adverse tail or co-host branch scope/precedence is a panel call. |
 | c7 profile / panel | HUMAN_DECISION_REQUIRED | No panel, no TPL-C7 record. |
 | c8 provenance and rights | EVIDENCE_PARTIAL | Span hash and locator exist; rights holder UNKNOWN or unresolved; no owner rights record. |
@@ -83,7 +83,8 @@ Counts for this claim: EVIDENCE_AVAILABLE 4, EVIDENCE_PARTIAL 2, EVIDENCE_MISSIN
 **Status: EVIDENCE_PARTIAL**
 
 - Recorded limitations: `literal_source_opening_annotation_only`, `direct_host_only`, `not_a_standalone_star_predicate`, `cohost_branches_preserved_not_evaluated`, `not_an_integrated_palace_judgment`, `not_a_whole_chart_judgment`, `natal_star_section_retained_not_imported_as_palace_conditions`, `not_a_brightness_change`, `source_brightness_not_engine_equivalence`, `not_a_verified_life_event`, `no_public_release`, `six_adverse_intensifier_retained_not_evaluated`, `not_a_diagnosis_or_behavior_prediction` (`docs/knowledge/interpretation-claims.json:498`).
-- AI audit note: Hãm 46/98 (span silent) (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:116`). Brightness of the host star (engine label, not source brightness): **H 46/98** (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:52`).
+- Unevaluated items per the parallel semantic audit: The closing six-adverse intensifier (same direction) is unevaluated; 30/98 in the host-palace reading. Engine marks the host star H on 46/98 but the entry has no brightness operand. (`claude/claim-semantics-08-14:docs/engineering/quality/claim-semantics/CLAIMS_08_14.md:67-70`). Counts are AI audit readings; "host-palace reading" assumes the adverse-star particle reaches the host palace only.
+- Earlier checklist note: Hãm 46/98 (span silent) (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:116`). Engine brightness label of the host star (not source brightness): **H 46/98** (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:52`).
 - Needed: accepted modifier semantics, or an explicit scopedOut entry. Silence in the source is not an accepted exclusion (TPL-C7 template :42).
 
 ### c6 exclusions
@@ -93,6 +94,7 @@ Counts for this claim: EVIDENCE_AVAILABLE 4, EVIDENCE_PARTIAL 2, EVIDENCE_MISSIN
 - AI audit note: Intensifier tail 30/98 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:116`).
 - Measured context (engineering cohort, 1152 charts): fires 98; predicate vs literal clause: As #8; adverse opening; hits with any of the six adverse stars in host: **30/98** hit the intensifier tail (`six_adverse_intensifier_retained_not_evaluated`); co-host with own clause: none in span (Thái Dương 16, Đồng 12, Cơ 16 have no own clause) (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:52`).
 - Inference/harm-risk note (description only): Opening image of worry abroad and gossip; discloses unevaluated intensifier; 30/98 hits meet it; severity Medium (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:93`).
+- Exact tail count (semantic audit, replaces the earlier upper-bound proxy): 30/98 hits in the host palace. Assumption: the adverse-star particle reaches the host palace only, and Không means Địa Không. Other readings are an open owner question: 36 (with Thiên Không), 91 (tam phương tứ chính counts) (`claude/claim-semantics-08-14:docs/engineering/quality/claim-semantics/CLAIMS_08_14.md:67-69, 137`).
 - Needed: panel decision per exclusion item (scoped out, or an operand/condition), and precedence when an opposite-valence branch of the same entry also holds. No claim declares `contradicts` (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:69`).
 
 ### c7 profile / panel (what the panel must decide)
@@ -155,6 +157,7 @@ Owner prerequisites that do not exist yet: scope decision admitting interpretati
 
 - Ambiguities recorded by the AI audit: Whether intensifier changes scope (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:116`).
 - Open items carried in readiness: As #8; six-adverse intensifier (`docs/engineering/quality/SOURCE_REVIEW_PREP.md:61`).
+- Parallel AI semantic audit classification (an analysis label, not a review outcome): SEMANTICALLY_ALIGNED (`claude/claim-semantics-08-14:docs/engineering/quality/claim-semantics/CLAIMS_08_14.md`; summary table).
 - Needed: for each predicate-affecting ambiguity, the panel records whether it is bounded by an operand decision or scopedOut entry, or remains open (TPL-C7 optional `c10Bounding`, template :51). Recording that does not score c10.
 
 ## 3. Evidence index (all cites used)

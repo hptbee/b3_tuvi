@@ -27,7 +27,7 @@ Status vocabulary: EVIDENCE_AVAILABLE (a file exists to put before the human), E
 | c2 governing text | EVIDENCE_AVAILABLE | Span, context and full-section files exist; digests recorded. |
 | c3 operands | EVIDENCE_AVAILABLE | Condition tree explicit; operands not yet accepted by a human. |
 | c4 endpoints | EVIDENCE_AVAILABLE | Direct host only, same palace. |
-| c5 modifiers | EVIDENCE_PARTIAL | Modifier or numeric clause retained, not evaluated. |
+| c5 modifiers | EVIDENCE_PARTIAL | Co-host, brightness, tail or other clauses retained, not evaluated. |
 | c6 exclusions | HUMAN_DECISION_REQUIRED | Adverse tail or co-host branch scope/precedence is a panel call. |
 | c7 profile / panel | HUMAN_DECISION_REQUIRED | No panel, no TPL-C7 record. |
 | c8 provenance and rights | EVIDENCE_PARTIAL | Span hash and locator exist; rights holder UNKNOWN or unresolved; no owner rights record. |
@@ -84,7 +84,8 @@ Counts for this claim: EVIDENCE_AVAILABLE 4, EVIDENCE_PARTIAL 2, EVIDENCE_MISSIN
 **Status: EVIDENCE_PARTIAL**
 
 - Recorded limitations: `paragraph_scoped_only`, `textual_branch_clause_only`, `modifier_not_evaluated`, `following_adverse_clause_not_omitted`, `not_an_integrated_career_judgment`, `not_a_whole_chart_judgment`, `not_a_brightness_change`, `source_brightness_not_engine_equivalence`, `not_a_verified_life_event`, `no_public_release` (`docs/knowledge/interpretation-claims.json:359`).
-- AI audit note: 入廟 co-applies 18/18 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:113`). Brightness of the host star (engine label, not source brightness): Cự M 18/18 (入廟 clause also applies, unevaluated) (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:49`).
+- Unevaluated items per the parallel semantic audit: Same-sentence Hãm-palace clause and six-adverse tail of opposite valence are unevaluated; tail met on 4/18; the opening brightness clause co-applies. (`claude/claim-semantics-01-07:docs/engineering/quality/claim-semantics/CLAIMS_01_07.md:113-115`). Counts are AI audit readings; "host-palace reading" assumes the adverse-star particle reaches the host palace only.
+- Earlier checklist note: 入廟 co-applies 18/18 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:113`). Engine brightness label of the host star (not source brightness): Cự M 18/18 (入廟 clause also applies, unevaluated) (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:49`).
 - Needed: accepted modifier semantics, or an explicit scopedOut entry. Silence in the source is not an accepted exclusion (TPL-C7 template :42).
 
 ### c6 exclusions
@@ -156,6 +157,7 @@ Owner prerequisites that do not exist yet: scope decision admitting interpretati
 
 - Ambiguities recorded by the AI audit: As #4 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:113`).
 - Open items carried in readiness: As #4 (`docs/engineering/quality/SOURCE_REVIEW_PREP.md:58`).
+- Parallel AI semantic audit classification (an analysis label, not a review outcome): REQUIRES_OWNER_DECISION (`claude/claim-semantics-01-07:docs/engineering/quality/claim-semantics/CLAIMS_01_07.md`; summary table).
 - Needed: for each predicate-affecting ambiguity, the panel records whether it is bounded by an operand decision or scopedOut entry, or remains open (TPL-C7 optional `c10Bounding`, template :51). Recording that does not score c10.
 
 ## 3. Evidence index (all cites used)

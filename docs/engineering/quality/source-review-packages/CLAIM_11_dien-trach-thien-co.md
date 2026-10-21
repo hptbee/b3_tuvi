@@ -27,7 +27,7 @@ Status vocabulary: EVIDENCE_AVAILABLE (a file exists to put before the human), E
 | c2 governing text | EVIDENCE_AVAILABLE | Span, context and full-section files exist; digests recorded. |
 | c3 operands | EVIDENCE_AVAILABLE | Condition tree explicit; operands not yet accepted by a human. |
 | c4 endpoints | EVIDENCE_AVAILABLE | Direct host only, same palace. |
-| c5 modifiers | EVIDENCE_PARTIAL | Modifier or numeric clause retained, not evaluated. |
+| c5 modifiers | EVIDENCE_PARTIAL | Co-host, brightness, tail or other clauses retained, not evaluated. |
 | c6 exclusions | HUMAN_DECISION_REQUIRED | Adverse tail or co-host branch scope/precedence is a panel call. |
 | c7 profile / panel | HUMAN_DECISION_REQUIRED | No panel, no TPL-C7 record. |
 | c8 provenance and rights | EVIDENCE_PARTIAL | Span hash and locator exist; rights holder UNKNOWN or unresolved; no owner rights record. |
@@ -83,7 +83,8 @@ Counts for this claim: EVIDENCE_AVAILABLE 4, EVIDENCE_PARTIAL 2, EVIDENCE_MISSIN
 **Status: EVIDENCE_PARTIAL**
 
 - Recorded limitations: `literal_source_opening_annotation_only`, `direct_host_only`, `not_a_standalone_star_predicate`, `cohost_branches_preserved_not_evaluated`, `not_an_integrated_palace_judgment`, `not_a_whole_chart_judgment`, `natal_star_section_retained_not_imported_as_palace_conditions`, `not_a_brightness_change`, `source_brightness_not_engine_equivalence`, `not_a_verified_life_event`, `no_public_release`, `mao_dau_cohost_distinction_retained_not_evaluated`, `not_a_property_prediction` (`docs/knowledge/interpretation-claims.json:546`).
-- AI audit note: Mão/Dậu split of Cự branch (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:117`). Brightness of the host star (engine label, not source brightness): M 38, Đ 34, V 8, H 12 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:53`).
+- Unevaluated items per the parallel semantic audit: Four co-host clauses are unevaluated: Cự Môn 22 (Mão 12, Dậu 10), Thiên Lương 16, Thái Âm 12; the span has no tail. (`claude/claim-semantics-08-14:docs/engineering/quality/claim-semantics/CLAIMS_08_14.md:78-85`). Counts are AI audit readings; "host-palace reading" assumes the adverse-star particle reaches the host palace only.
+- Earlier checklist note: Mão/Dậu split of Cự branch (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:117`). Engine brightness label of the host star (not source brightness): M 38, Đ 34, V 8, H 12 (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:53`).
 - Needed: accepted modifier semantics, or an explicit scopedOut entry. Silence in the source is not an accepted exclusion (TPL-C7 template :42).
 
 ### c6 exclusions
@@ -155,6 +156,7 @@ Owner prerequisites that do not exist yet: scope decision admitting interpretati
 
 - Ambiguities recorded by the AI audit: Opening vs co-host precedence (`docs/engineering/quality/CLAIM_QUALITY_AUDIT.md:117`).
 - Open items carried in readiness: As #8; Mão/Dậu cohost distinction (`docs/engineering/quality/SOURCE_REVIEW_PREP.md:62`).
+- Parallel AI semantic audit classification (an analysis label, not a review outcome): SEMANTICALLY_ALIGNED (`claude/claim-semantics-08-14:docs/engineering/quality/claim-semantics/CLAIMS_08_14.md`; summary table).
 - Needed: for each predicate-affecting ambiguity, the panel records whether it is bounded by an operand decision or scopedOut entry, or remains open (TPL-C7 optional `c10Bounding`, template :51). Recording that does not score c10.
 
 ## 3. Evidence index (all cites used)
