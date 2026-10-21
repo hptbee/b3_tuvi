@@ -401,7 +401,8 @@ test('no runtime file imports the diagnostics runner or the scenario files', () 
     const backend = fileURLToPath(BACKEND);
     const files = [];
     const walk = (dir) => { for (const name of readdirSync(dir)) {
-        if (name === 'node_modules' || name === 'test') continue;
+        // Generated/tooling directories (c8 coverage output, dot-directories) are not runtime code.
+        if (name === 'node_modules' || name === 'test' || name === 'coverage' || name.startsWith('.')) continue;
         const full = join(dir, name);
         if (statSync(full).isDirectory()) walk(full); else if (/\.(m?js|cjs|json)$/.test(name)) files.push(full);
     } };
