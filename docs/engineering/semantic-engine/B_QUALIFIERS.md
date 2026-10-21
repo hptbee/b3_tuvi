@@ -53,6 +53,10 @@ An invalid qualifier is never ignored: it appears in `perQualifier` (`effect: 'I
 
 `reasons` entries are `{view: 'active'|'hypothetical'|'both', code, qualifierId}`, in deterministic order (active view, hypothetical view, then evaluator problems).
 
+## Snapshot first
+
+Each qualifier is deep-copied once into plain data before it is validated or evaluated; only the copy is read afterwards. The copy accepts null, booleans, finite numbers, strings, plain objects and dense arrays whose properties are enumerable data properties. It rejects accessors, Proxies (a Proxy `qualifiers` list too), symbol keys, class instances, cycles, `__proto__`/`constructor`/`prototype` keys, holes in arrays, and over-limit size. An entry that cannot be copied is an invalid entry (`effect: 'INVALID'`, `id/kind/activation: null`, reason `INVALID_QUALIFIER`) that taints both views, because its activation cannot be read. So a getter that changes `activation` or `kind` between reads cannot change a result. `validateQualifier` snapshots too. The evaluator receives the copied `condition`, not the caller's object. This is the same policy as `conditional/contract.js` `copyData`, kept local so the module imports no project code (only `node:util`).
+
 ## Purity
 
 Inputs are not mutated (tests run on deep-frozen inputs), results are fresh objects, and output depends only on arguments and the evaluator.

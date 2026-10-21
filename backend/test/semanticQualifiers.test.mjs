@@ -242,7 +242,9 @@ test('invalid approved qualifier fails closed in both views', () => {
 });
 
 test('invalid self-declared inactive qualifier taints hypothetical only', () => {
-  const r = run('MATCH', [{ ...q('a', 'EXCLUSION', 'MATCH'), sourceRef: undefined }]);
+  const noSource = q('a', 'EXCLUSION', 'MATCH');
+  delete noSource.sourceRef;
+  const r = run('MATCH', [noSource]);
   assert.equal(r.activeApplicability, 'APPLIES');
   assert.equal(r.hypotheticalApplicability, 'UNRESOLVED');
   assert.deepEqual(r.reasons, [{ view: 'hypothetical', code: 'INVALID_QUALIFIER', qualifierId: 'a' }]);
@@ -326,4 +328,89 @@ test('pure: no mutation of inputs, deterministic, results are fresh objects', ()
   r1.perQualifier.push('x');
   assert.equal(r2.perQualifier.length, 3);
   assert.doesNotThrow(() => validateQualifier(qs[0]));
+});
+
+// Snapshot-first: live objects are never trusted
+function flipping(obj, key, first, then) {
+  let reads = 0;
+  Object.defineProperty(obj, key, { enumerable: true, configurable: true, get() { reads += 1; return reads === 1 ? first : then; } });
+  return obj;
+}
+
+test('activation getter that flips approved->inactive cannot yield active APPLIES', () => {
+  const e = flipping(q('e', 'EXCLUSION', 'MATCH', 'approved'), 'activation', 'approved', 'inactive');
+  const r = run('MATCH', [e]);
+  assert.equal(r.activeApplicability, 'UNRESOLVED');
+  assert.equal(r.hypotheticalApplicability, 'UNRESOLVED');
+  assert.deepEqual(r.perQualifier, [{ id: null, kind: null, activation: null, conditionStatus: 'NOT_EVALUATED', effect: 'INVALID' }]);
+  assert.ok(r.reasons.some((x) => x.view === 'active' && x.code === 'INVALID_QUALIFIER'));
+  assert.equal(validateQualifier(e).ok, false);
+});
+
+test('kind getter flip is rejected, not trusted', () => {
+  const e = flipping(q('e', 'EXCLUSION', 'MATCH', 'approved'), 'kind', 'EXCLUSION', 'CONTEXTUAL_NOTE');
+  const r = run('MATCH', [e]);
+  assert.equal(r.activeApplicability, 'UNRESOLVED');
+  assert.equal(r.perQualifier[0].effect, 'INVALID');
+});
+
+test('accessors in nested data (sourceRef, approval, condition) are rejected', () => {
+  const a = q('a', 'EXCLUSION', 'MATCH', 'approved');
+  Object.defineProperty(a.sourceRef, 'sourceId', { enumerable: true, get: () => 'src-1' });
+  const b = q('b', 'EXCLUSION', 'MATCH', 'approved');
+  Object.defineProperty(b.approval, 'decisionRef', { enumerable: true, get: () => 'D-07' });
+  const c = q('c', 'EXCLUSION', 'MATCH', 'approved');
+  Object.defineProperty(c.condition, 'value', { enumerable: true, get: () => 'NO_MATCH' });
+  for (const bad of [a, b, c]) {
+    assert.equal(validateQualifier(bad).ok, false);
+    assert.equal(run('MATCH', [bad]).activeApplicability, 'UNRESOLVED');
+  }
+});
+
+test('Proxy qualifiers (and nested Proxies) are rejected without invoking traps', () => {
+  let trapped = 0;
+  const handler = new Proxy({}, { get: () => () => { trapped += 1; } });
+  const p = new Proxy(q('p', 'EXCLUSION', 'MATCH', 'approved'), handler);
+  const nested = q('n', 'EXCLUSION', 'MATCH', 'approved');
+  nested.sourceRef = new Proxy({ ...SRC }, {});
+  assert.equal(validateQualifier(p).ok, false);
+  assert.equal(validateQualifier(nested).ok, false);
+  const r = run('MATCH', [p, nested]);
+  assert.equal(r.activeApplicability, 'UNRESOLVED');
+  assert.deepEqual(r.perQualifier.map((x) => x.effect), ['INVALID', 'INVALID']);
+  assert.equal(trapped, 0);
+  // A Proxy as the qualifiers list is not a valid list.
+  const listProxy = run('MATCH', new Proxy([q('a', 'EXCLUSION', 'NO_MATCH', 'approved')], {}));
+  assert.equal(listProxy.activeApplicability, 'UNRESOLVED');
+  assert.equal(listProxy.reasons[0].code, 'INVALID_QUALIFIER');
+});
+
+test('sparse arrays: holes are invalid entries, never a TypeError', () => {
+  const sparse = [q('a', 'CONTEXTUAL_NOTE', 'MATCH', 'approved')];
+  sparse[2] = q('b', 'CONTEXTUAL_NOTE', 'MATCH', 'inactive');
+  const r = run('MATCH', sparse);
+  assert.equal(r.perQualifier.length, 3);
+  assert.deepEqual(r.perQualifier.map((x) => x.effect), ['NOTE', 'INVALID', 'NOTE']);
+  assert.equal(r.activeApplicability, 'UNRESOLVED');
+  assert.equal(r.hypotheticalApplicability, 'UNRESOLVED');
+  assert.equal(run('MATCH', new Array(2)).activeApplicability, 'UNRESOLVED');
+  const rv = new Array(2); rv[0] = 'a';
+  assert.equal(validateQualifier(q('a', 'EXCLUSION', 'MATCH', 'approved', { approval: { ...APPROVAL, reviewers: rv } })).ok, false);
+});
+
+test('symbol keys, non-plain instances, cycles and non-finite numbers are rejected', () => {
+  const sym = q('s', 'EXCLUSION', 'MATCH'); sym[Symbol('x')] = 1;
+  const inst = q('i', 'EXCLUSION', 'MATCH'); inst.condition = new (class C { constructor() { this.op = 'lit'; this.value = 'MATCH'; } })();
+  const cyc = q('c', 'EXCLUSION', 'MATCH'); cyc.condition.self = cyc.condition;
+  const nan = q('n', 'EXCLUSION', 'MATCH'); nan.condition.x = NaN;
+  for (const bad of [sym, inst, cyc, nan]) assert.equal(validateQualifier(bad).ok, false);
+});
+
+test('evaluator receives a copy: mutating it cannot alter the qualifier or results', () => {
+  const orig = q('e', 'EXCLUSION', 'MATCH', 'approved');
+  const seen = [];
+  const r = applyQualifiers('MATCH', [orig], {}, { evaluate: (node) => { seen.push(node); node.value = 'NO_MATCH'; return { status: 'MATCH' }; } });
+  assert.notEqual(seen[0], orig.condition);
+  assert.equal(orig.condition.value, 'MATCH');
+  assert.equal(r.activeApplicability, 'EXCLUDED');
 });

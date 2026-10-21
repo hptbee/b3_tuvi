@@ -2,10 +2,12 @@
 // Spec: docs/engineering/semantic-engine/B_QUALIFIERS.md
 // Contract: docs/engineering/CLAIM_SEMANTICS_CONTRACT.md section 2.
 //
-// The condition evaluator is injected (`options.evaluate`); this module imports nothing.
+// The condition evaluator is injected (`options.evaluate`); this module imports no project code.
 // Nothing here is wired into routes, the pipeline, eligibility or public output.
 
-export const QUALIFIER_KINDS = Object.freeze([
+import { types } from 'node:util';
+
+export const QUALIFIER_KINDS =Object.freeze([
   'MANDATORY_CONDITION',
   'OPTIONAL_INTENSIFIER',
   'EXCLUSION',
@@ -27,6 +29,43 @@ const isPlainObject = (v) => {
   return proto === Object.prototype || proto === null;
 };
 const isNonEmptyString = (v) => typeof v === 'string' && v.trim().length > 0;
+
+// Plain-data deep copy (same intent as conditional/contract.js copyData, kept
+// local so this module has no project imports). Accepts only null, booleans,
+// finite numbers, strings, plain objects and dense arrays whose own properties
+// are enumerable data properties. Rejects accessors, Proxies, symbols, sparse
+// arrays (holes), cycles, class instances and prototype-pollution keys.
+// Never throws; returns {ok, value}.
+function snapshotData(value, { nodes = 8192, depth = 32 } = {}) {
+  let count = 0;
+  const path = new Set();
+  const copy = (v, level) => {
+    if (++count > nodes || level > depth) throw new Error('limit');
+    if (v === null || typeof v === 'boolean' || (typeof v === 'number' && Number.isFinite(v))) return v;
+    if (typeof v === 'string') return v;
+    if (typeof v !== 'object' || types.isProxy(v) || path.has(v)) throw new Error('invalid');
+    const isArr = Array.isArray(v);
+    if (!isArr && !isPlainObject(v)) throw new Error('invalid');
+    path.add(v);
+    if (Reflect.ownKeys(v).some((k) => typeof k !== 'string')) throw new Error('symbol');
+    const descriptors = Object.getOwnPropertyDescriptors(v);
+    const keys = Object.keys(descriptors).filter((k) => !(isArr && k === 'length'));
+    if (isArr && (keys.length !== v.length || keys.some((k, i) => k !== String(i)))) throw new Error('sparse');
+    const out = isArr ? [] : {};
+    for (const key of keys) {
+      const d = descriptors[key];
+      if (!d.enumerable || !Object.hasOwn(d, 'value') || key === '__proto__' || key === 'constructor' || key === 'prototype') throw new Error('property');
+      out[key] = copy(d.value, level + 1);
+    }
+    path.delete(v);
+    return out;
+  };
+  try {
+    return { ok: true, value: copy(value, 0) };
+  } catch {
+    return { ok: false, value: undefined };
+  }
+}
 
 // Contract 4.2/4.3: an approval carries an owner-decision id, two or more
 // distinct reviewers and a cohort evidence tuple [year, month, day, hour, gender].
@@ -51,7 +90,15 @@ function validateApproval(a, errors) {
   }
 }
 
+// Public validation. The input is snapshotted first so accessors, Proxies and
+// other non-plain-data values are rejected rather than read repeatedly.
 export function validateQualifier(q) {
+  const snap = snapshotData(q);
+  if (!snap.ok) return { ok: false, errors: ['qualifier must be plain data (no accessors, Proxies, holes, symbols or cycles)'] };
+  return checkShape(snap.value);
+}
+
+function checkShape(q) {
   const errors = [];
   if (!isPlainObject(q)) return { ok: false, errors: ['qualifier must be a plain object'] };
 
@@ -215,25 +262,34 @@ export function applyQualifiers(baseStatus, qualifiers, facts, options = {}) {
     return { activeApplicability: 'UNRESOLVED', hypotheticalApplicability: 'UNRESOLVED', perQualifier: [], reasons };
   }
   const list = qualifiers === undefined || qualifiers === null ? [] : qualifiers;
-  if (!Array.isArray(list)) {
+  if (!Array.isArray(list) || types.isProxy(list)) {
     reasons.push({ view: 'both', code: 'INVALID_QUALIFIER', qualifierId: null });
     const failClosed = baseStatus === 'MATCH' ? 'UNRESOLVED' : baseStatus === 'NO_MATCH' ? 'NOT_APPLICABLE' : 'UNRESOLVED';
     return { activeApplicability: failClosed, hypotheticalApplicability: failClosed, perQualifier: [], reasons };
   }
 
-  const idCounts = new Map();
-  for (const q of list) {
-    if (isPlainObject(q) && isNonEmptyString(q.id)) idCounts.set(q.id, (idCounts.get(q.id) ?? 0) + 1);
+  // Snapshot every entry once; everything below reads only the snapshot, never
+  // the caller's live objects. Holes, accessors and Proxies give ok:false.
+  const snaps = [];
+  for (let i = 0; i < list.length; i += 1) {
+    const d = Object.getOwnPropertyDescriptor(list, String(i));
+    snaps.push(d && Object.hasOwn(d, 'value') ? snapshotData(d.value) : { ok: false, value: undefined });
   }
 
-  const rows = list.map((q) => {
-    const check = validateQualifier(q);
+  const idCounts = new Map();
+  for (const s of snaps) {
+    if (s.ok && isPlainObject(s.value) && isNonEmptyString(s.value.id)) idCounts.set(s.value.id, (idCounts.get(s.value.id) ?? 0) + 1);
+  }
+
+  const rows = snaps.map((s) => {
+    const q = s.value;
+    const check = s.ok ? checkShape(q) : { ok: false };
     const duplicate = check.ok && idCounts.get(q.id) > 1;
     if (!check.ok || duplicate) {
       // An invalid qualifier that declares itself activation:'inactive' only
-      // taints the hypothetical view; anything else (approved or unreadable
-      // activation) taints both views.
-      const declaredInactive = isPlainObject(q) && q.activation === 'inactive';
+      // taints the hypothetical view; anything else (approved, or unreadable
+      // activation including non-snapshottable entries) taints both views.
+      const declaredInactive = s.ok && isPlainObject(q) && q.activation === 'inactive';
       return {
         id: isPlainObject(q) && isNonEmptyString(q.id) ? q.id : null,
         kind: isPlainObject(q) && typeof q.kind === 'string' ? q.kind : null,
