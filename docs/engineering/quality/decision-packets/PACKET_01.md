@@ -1,4 +1,4 @@
-# Decision packet 01: claim #1 `interp-tu-phu-dong-cung-giap-menh`
+﻿# Decision packet 01: claim #1 `interp-tu-phu-dong-cung-giap-menh`
 
 > AI-prepared. No decision, approval or scoring. Nothing is MET. For owner, c7 panel and LEAD only; **not for a c9 designer (IND-05)**. Register rows: [D-01, D-02, D-03, X-09](OWNER_DECISION_REGISTER.md). Withheld under every option.
 
@@ -43,7 +43,8 @@ Check on a cast chart: year stem, Mệnh branch, stars in the host, where the si
 | Reading | Positive (fires) | Negative (does not fire) |
 | --- | --- | --- |
 | **Current I1-A** | 1994-02-15 h0 g-1: Giáp, Mệnh Dần, Tử+Phủ; none of six in host, opposite or tam hợp; flanks Sửu (Đà, Hỏa) and Mão (Kình, Linh). **(out)** 1984-02-19 h12 g1: Giáp, Mệnh Thân, Tử+Phủ; Hỏa in host | 1986-11-15 h6 g-1: Bính stem, Mệnh Thân, Tử+Phủ. 1989-05-15 h6 g-1: Kỷ stem, Mệnh Dần, Tử+Phủ |
-| **Alternative I1-C6** (the adjudication's I1-B6 cases are in its section 2.5) | 1994-02-15 h0 g-1 (as above). **(out)** 1984-12-10 h8 g1: Giáp, Thân; none of six in tam phương; Địa Không in flank Mùi only | **(out)** 1984-03-20 h14 g1: Giáp, Thân; host clean, Địa Không in tam hợp (negative under C6 only; host-only B6 keeps it). **(out)** 1984-02-19 h12 g1: Hỏa in host, Linh in tam hợp |
+| **Recommended I1-B6** (host palace, six) | 1994-02-15 h0 g-1: fires (none of six in host; flanks hold Đà, Hỏa, Kình, Linh, not counted). **(out)** 1984-03-20 h14 g1: Giáp, Thân; host clean (Địa Không in tam hợp, Hỏa in flank Dậu) | **(out)** 1984-02-07 h0 g1: Giáp, Dần; Hỏa in host. **(out)** 1984-02-19 h12 g1: Giáp, Thân; Hỏa in host |
+| **Alternative I1-C6** | 1994-02-15 h0 g-1 (as above). **(out)** 1984-12-10 h8 g1: Giáp, Thân; none of six in tam phương; Địa Không in flank Mùi only | **(out)** 1984-03-20 h14 g1: Giáp, Thân; host clean, Địa Không in tam hợp (negative under C6 only; host-only B6 keeps it). **(out)** 1984-02-19 h12 g1: Hỏa in host, Linh in tam hợp |
 
 The chart 1984-02-19 h12 g1 is positive under I1-A and negative under I1-B6 and I1-C6 (Hỏa in the host), so it separates the current reading from both.
 
