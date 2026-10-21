@@ -1,7 +1,15 @@
 import React from 'react';
 import { CATEGORY_LABELS, listLabel, palaceTitle } from '../tuvi/chartModel';
+import { STATE_TEXT } from '../tuvi/vocabulary';
 
 const LISTS = ['major', 'good', 'bad', 'minor'];
+// Distinct wording per analysis state: loading, temporary failure, withheld, missing.
+const RELATION_STATE_TEXT = {
+    loading: 'Đang tải quan hệ cung…',
+    error: `Quan hệ cung: ${STATE_TEXT.temporaryError} Dùng nút “Tải lại cấu trúc cung” ở phần bên dưới lá số.`,
+    withheld: 'Phần quan hệ cung hiện chưa được cung cấp công khai.',
+    missing: `Quan hệ cung: ${STATE_TEXT.missing.toLowerCase()}.`
+};
 
 function names(chart, ids) {
     return ids.map(id => chart.palaces[id]).filter(Boolean).map(palace => `${palaceTitle(palace)} (${palace.branchName || `vị trí ${palace.id}`})`).join(', ');
@@ -66,7 +74,7 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
                     <div><dt>Tam hợp</dt><dd>{names(chart, relations.tamHop) || 'không có'}</dd></div>
                     <div><dt>Xung chiếu</dt><dd>{relations.xungChieu ? names(chart, [relations.xungChieu]) : 'không có'}</dd></div>
                     <div><dt>Giáp</dt><dd>{names(chart, relations.giap) || 'không có'}</dd></div>
-                </dl> : <p className="detail-muted">{analysisStatus === 'loading' ? 'Đang tải quan hệ cung…' : 'Chưa có dữ liệu quan hệ cung từ máy chủ.'}</p>}
+                </dl> : <p className="detail-muted">{RELATION_STATE_TEXT[analysisStatus] || RELATION_STATE_TEXT.missing}</p>}
             </section>
 
             <section aria-labelledby="palace-detail-formations">
@@ -84,7 +92,7 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
 
             <section className="interpretation-unavailable" aria-labelledby="palace-detail-interpretation">
                 <h3 id="palace-detail-interpretation">Lời luận</h3>
-                <p>Lời luận cho cung và sao chưa được phát hành công khai. Đây là chủ ý của dự án, không phải lỗi tải dữ liệu.</p>
+                <p>{STATE_TEXT.interpretationWithheldLong}</p>
             </section>
         </div>
     );

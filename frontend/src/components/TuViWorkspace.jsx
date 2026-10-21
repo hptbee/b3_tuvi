@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { memo, useCallback, useMemo, useState } from 'react';
 import TuViChart from './TuViChart';
 import ChartScroll from './ChartScroll';
 import CachCucPanel from './CachCucPanel';
@@ -8,7 +8,7 @@ import { mapAnalysis } from '../tuvi/chartModel';
 
 // Owns cross-panel state so the chart can show formation and time-position data
 // that the side panels fetch. Each panel stays independently usable.
-export default function TuViWorkspace({ chartData, userInfo }) {
+function TuViWorkspace({ chartData, userInfo }) {
   // Analysis depends on the birth input only; the panels re-report when it changes.
   const birth = [userInfo?.year, userInfo?.month, userInfo?.day, userInfo?.hour, userInfo?.gender].join('-');
   const [analysisState, setAnalysisState] = useState({ birth: null, status: 'loading', body: null });
@@ -35,3 +35,6 @@ export default function TuViWorkspace({ chartData, userInfo }) {
     <StructuredAnalysis userInfo={userInfo} onAnalysis={onAnalysis} />
   </>;
 }
+
+// Memoized: the birth form's draft state lives in App and changes on every keystroke.
+export default memo(TuViWorkspace);

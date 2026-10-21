@@ -1,10 +1,27 @@
-import { publicApiFailure } from './publicApiFailure';
+import { publicApiFailure, WITHHELD_MESSAGE } from './publicApiFailure';
+import { STATE_TEXT, rateLimitText } from '../tuvi/vocabulary.js';
+
 it('distinguishes the exact withheld contract from other forbidden responses', () => {
-  expect(publicApiFailure({ status: 403 }, { code: 'INTERPRETATION_WITHHELD' }).kind).toBe('withheld');
+  const withheld = publicApiFailure({ status: 403 }, { code: 'INTERPRETATION_WITHHELD', error: 'PRIVATE' });
+  expect(withheld).toEqual({ kind: 'withheld', message: WITHHELD_MESSAGE });
+  expect(withheld.message).toBe(STATE_TEXT.interpretationWithheldLong);
   expect(publicApiFailure({ status: 403 }, { error: 'PRIVATE' }).kind).toBe('error');
-  expect(publicApiFailure({ status: 500 }, { error: 'PRIVATE' }).message).not.toContain('PRIVATE');
+  const generic = publicApiFailure({ status: 500 }, { error: 'PRIVATE' });
+  expect(generic).toEqual({ kind: 'error', message: 'Chưa tải được thông tin. Vui lòng thử lại.' });
+  expect(generic.message).not.toContain('PRIVATE');
 });
-it.each(['-1', 'Infinity', '99999', 'PRIVATE', '0', null])('does not render an unsafe retry header %s', value => {
+it.each(['1', '3600'])('shows a bounded retry hint for Retry-After %s', value => {
+  const result = publicApiFailure({ status: 429, headers: { get: () => value } }, { error: 'PRIVATE' });
+  expect(result).toEqual({ kind: 'error', message: `Bạn gửi yêu cầu quá nhanh. Vui lòng chờ ${value} giây rồi thử lại.` });
+});
+it.each(['-1', 'Infinity', '99999', '3601', 'PRIVATE', '0', null])('does not render an unsafe retry header %s', value => {
   const result = publicApiFailure({ status: 429, headers: { get: () => value } });
-  expect(result.message).toBe('Too many requests. Please wait before trying again.');
+  expect(result.message).toBe(rateLimitText(0));
+  expect(result.message).toBe('Bạn gửi yêu cầu quá nhanh. Vui lòng chờ một lát rồi thử lại.');
+});
+it('never contains English UI wording', () => {
+  for (const result of [publicApiFailure({ status: 403 }, { code: 'INTERPRETATION_WITHHELD' }),
+    publicApiFailure({ status: 429, headers: { get: () => '5' } }), publicApiFailure({ status: 500 })]) {
+    expect(result.message).not.toMatch(/please|request|interpretation|unable/i);
+  }
 });

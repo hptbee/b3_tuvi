@@ -7,6 +7,7 @@ import TuViWorkspace from './components/TuViWorkspace';
 import { LuanGiai, KienThuc, TaiLieu, LienHe } from './pages/Pages';
 import { API_BASE } from './apiBase';
 import NumerologyPage from './numerology/NumerologyPage';
+import { STATE_TEXT, rateLimitText } from './tuvi/vocabulary';
 
 const DEFAULT_INPUT = { name: '', day: 1, month: 1, year: 1990, hour: 1, gender: 1 };
 const BRANCHES = ['Tí', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tị', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
@@ -29,6 +30,19 @@ function validateBirthInput(input) {
   if (![1, -1].includes(input.gender)) return 'Chọn giới tính để lập lá số.';
   if (input.name.length > 100) return 'Họ tên không được dài quá 100 ký tự.';
   return '';
+}
+// Only the server's bounded Vietnamese input-validation details are shown; any other
+// failure uses local wording so raw server or parser text never reaches the page.
+function chartFailureMessage(response, body) {
+  const details = response.status === 400 && Array.isArray(body?.details)
+    ? body.details.filter(item => typeof item === 'string' && item.length > 0 && item.length <= 200).slice(0, 5) : [];
+  if (details.length) return `${details.join('. ')}.`;
+  if (response.status === 429) {
+    const raw = response.headers?.get?.('Retry-After');
+    const seconds = typeof raw === 'string' && /^\d{1,4}$/.test(raw) && Number(raw) <= 3600 ? Number(raw) : 0;
+    return rateLimitText(seconds);
+  }
+  return STATE_TEXT.temporaryError;
 }
 function BirthForm({ input, onChange, onSubmit, loading, validationError }) {
   const errorRef = useRef(null);
@@ -142,8 +156,8 @@ function App() {
     const controller = new AbortController();
     fetch(`${API_BASE}/api/charts/generate`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(birth), signal: controller.signal })
       .then(async response => {
-        const body = await response.json();
-        if (!response.ok) throw new Error(body.details?.join('. ') || body.error || 'Không lập được lá số.');
+        const body = await response.json().catch(() => null);
+        if (!response.ok || !body) throw new Error(chartFailureMessage(response, body));
         if (sequence.current !== id) return;
         setRequest({ key: requestKey, status: 'ready', error: '', result: { chart: body, input: birth, query } });
       }).catch(err => {

@@ -89,7 +89,7 @@ it('lists relations, time positions and related formations from API data', async
   expect(within(dialog).queryByText('Không liên quan')).not.toBeInTheDocument();
 });
 
-it.each([['loading', 'Đang tải quan hệ cung…'], ['withheld', 'Chưa có dữ liệu quan hệ cung từ máy chủ.'], ['error', 'Chưa có dữ liệu quan hệ cung từ máy chủ.']])(
+it.each([['loading', 'Đang tải quan hệ cung…'], ['withheld', 'Phần quan hệ cung hiện chưa được cung cấp công khai.'], ['error', /^Quan hệ cung: Chưa tải được thông tin\. Vui lòng thử lại\./], ['ready', 'Quan hệ cung: chưa có dữ liệu.']])(
   'explains missing relations when analysis is %s', async (analysisStatus, message) => {
     const user = userEvent.setup(); show({ analysisStatus });
     await user.click(palace());
@@ -200,4 +200,35 @@ it('labels relation roles in text and returns focus after clearing the selection
   expect(container.querySelector('[data-position="12"] .relation-label')).toHaveTextContent('Giáp');
   await user.click(screen.getByRole('button', { name: 'Bỏ chọn cung' }));
   expect(palace()).toHaveFocus();
+});
+
+it('offers a traditional 12-palace overview in single-palace reading that moves the focused palace', async () => {
+  const user = userEvent.setup();
+  const { container } = show({ analysis: analysis(), analysisStatus: 'ready' });
+  expect(screen.queryByRole('group', { name: 'Sơ đồ 12 cung' })).not.toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: 'Đọc từng cung' }));
+  const overview = screen.getByRole('group', { name: 'Sơ đồ 12 cung' });
+  const cells = within(overview).getAllByRole('button');
+  expect(cells).toHaveLength(12);
+  // Traditional order: Tị (6) first, Hợi (12) last; centre label stays decorative.
+  expect(cells[0]).toHaveAccessibleName(/^Cung 6, Chi 6/);
+  expect(cells.at(-1)).toHaveAccessibleName(/^Cung 12, Chi 12/);
+  expect(within(overview).getByRole('button', { name: /^MỆNH, Tí/ })).toHaveAttribute('aria-current', 'true');
+  expect(within(overview).getByRole('button', { name: /^MỆNH, Tí/ })).toHaveTextContent('ĐH');
+  await user.click(within(overview).getByRole('button', { name: /^TÀI BẠCH, Chi 2/ }));
+  expect(container.querySelector('.chart-focused .is-focused')).toHaveAttribute('data-position', '2');
+  expect(screen.getByRole('combobox', { name: 'Cung đang xem' })).toHaveValue('2');
+  // Relation roles are named in the overview once a palace is selected.
+  await user.click(container.querySelector('[data-position="1"] .cung-name-group'));
+  await user.click(screen.getByRole('button', { name: 'Đóng thông tin' }));
+  expect(within(overview).getByRole('button', { name: /^Cung 7, Chi 7, Xung chiếu/ })).toBeInTheDocument();
+  expect(container.querySelector('.chart-focused .center-wrapper')).not.toBeNull();
+});
+
+it('marks the selected palace with text, not only colour', async () => {
+  const user = userEvent.setup();
+  const { container } = show();
+  await user.click(palace());
+  await user.click(screen.getByRole('button', { name: 'Đóng thông tin' }));
+  expect(container.querySelector('[data-position="1"] .selected-label')).toHaveTextContent('Đang chọn');
 });

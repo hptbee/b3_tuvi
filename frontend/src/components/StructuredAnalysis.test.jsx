@@ -40,17 +40,47 @@ describe('StructuredAnalysis', () => {
     })));
     const user = userEvent.setup();
     render(<StructuredAnalysis userInfo={birth} />);
-    expect(screen.getByRole('status')).toHaveTextContent('Đang đọc');
+    expect(screen.getByRole('status')).toHaveTextContent('Đang tải cấu trúc cung');
     expect(screen.getByRole('combobox', { name: 'Chi năm xem', exact: true })).toBeEnabled();
-    const pick = await screen.findByRole('button', { name: /Mệnh: Interpretation withheld/ });
+    const pick = await screen.findByRole('button', { name: 'Mệnh: lời luận chưa được phát hành' });
     await user.click(pick);
+    expect(screen.getByText('Có dữ liệu cấu trúc. Lời luận chưa được phát hành.')).toBeTruthy();
     expect(screen.getByText(/Công thức chưa được duyệt nguồn/)).toBeTruthy();
-    expect(screen.getByText(/Tử Vi — độ sáng M/)).toBeTruthy();
-    expect(screen.getByText(/Formation-first/)).toBeTruthy();
-    expect(screen.getByText(/thành cách theo nguồn: unknown/i)).toBeTruthy();
-    expect(screen.queryByText(/formula_not_matched/)).toBeNull();
-    expect(screen.getByText(/Internal claims and source associations/)).toBeTruthy();
+    expect(screen.getByText('Tử Vi — độ sáng Miếu (M)')).toBeTruthy();
+    expect(screen.getByText(/Formation-first — chỉ là khớp cấu trúc, không phải lời luận\./)).toBeTruthy();
+    expect(screen.getByText(/Kết quả đối chiếu: Có khớp cấu trúc\. Điều kiện thành cách theo nguồn: Chưa xác định\. Điều kiện phá cách: Chưa kiểm tra \(chưa có công thức được duyệt\)\./)).toBeTruthy();
+    expect(screen.getByText(/không kèm các nhận định nội bộ hay liên kết nguồn/)).toBeTruthy();
     expect(screen.queryByText(/luận giải đã duyệt/i)).toBeTruthy();
+    // Raw enum values, English UI wording and private fields are never displayed.
+    for (const raw of ['matched', 'unknown', 'not_implemented', 'formula_not_matched', 'insufficient_evidence', 'combo-test']) {
+      expect(document.body.textContent).not.toContain(raw);
+    }
+    expect(document.body.textContent).not.toMatch(/Interpretation|withheld|structural match|Internal claims|Public analysis/i);
+  });
+
+  it('names relation targets by palace and never prints unknown raw enum values', async () => {
+    const body = analysisBody();
+    Object.assign(body.statements[0], {
+      palaceId: '1', runtimeMatchStatus: 'RAW-MATCH', formationConditions: 'RAW-FORMATION', breakingConditions: 'checked_clear',
+      stars: [{ starId: 'tu_vi', displayName: 'Tử Vi', brightness: 'RAW-BRIGHT' }, { starId: 'thien_phu', displayName: 'Thiên Phủ' }],
+      relations: { tamHop: [5, 9], xungChieu: 7 }
+    });
+    body.statements.push({ statementId: 'palace:tai_bach', functionId: 'tai_bach', palaceId: '5', availabilityStatus: 'insufficient_evidence' });
+    body.statements.push({ statementId: 'palace:quan_loc', functionId: 'quan_loc', palaceId: '9', availabilityStatus: 'insufficient_evidence' });
+    body.statements.push({ statementId: 'palace:than', functionId: 'than', thanOverlay: true, palaceId: '7', availabilityStatus: 'insufficient_evidence' });
+    body.statements.push({ statementId: 'palace:odd', functionId: 'RAW-FUNCTION', palaceId: '3', availabilityStatus: 'insufficient_evidence' });
+    body.time.capabilities.RAW_CAPABILITY = { status: 'blocked' };
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => body })));
+    const user = userEvent.setup();
+    render(<StructuredAnalysis userInfo={birth} />);
+    await user.click(await screen.findByRole('button', { name: 'Mệnh: lời luận chưa được phát hành' }));
+    expect(screen.getByRole('button', { name: 'Cung chưa xác định: lời luận chưa được phát hành' })).toBeVisible();
+    expect(screen.getByText('Tam hợp: Tài bạch, Quan lộc. Xung chiếu: vị trí 7.')).toBeTruthy();
+    expect(screen.getByText('Tử Vi — độ sáng chưa xác định')).toBeTruthy();
+    expect(screen.getByText('Thiên Phủ — độ sáng chưa có dữ liệu')).toBeTruthy();
+    expect(screen.getByText(/Kết quả đối chiếu: Chưa xác định\. Điều kiện thành cách theo nguồn: Chưa xác định\. Điều kiện phá cách: Đã kiểm tra, không bị phá\./)).toBeTruthy();
+    expect(screen.getByText(/Chưa hỗ trợ cách tính này: Tiểu hạn, cách tính khác — chưa áp dụng vì chưa có công thức được duyệt/)).toBeTruthy();
+    expect(document.body.textContent).not.toMatch(/RAW-|RAW_/);
   });
 
   it('shows an error from a failed response', async () => {
@@ -59,7 +89,7 @@ describe('StructuredAnalysis', () => {
       json: async () => ({ error: 'Lá số không hợp lệ' })
     })));
     render(<StructuredAnalysis userInfo={birth} />);
-    expect(await screen.findByRole('alert')).toHaveTextContent('Unable to load this information. Please try again.');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Chưa tải được thông tin. Vui lòng thử lại.');
   });
 
   it('shows an empty catalog when the response has no palaces', async () => {
@@ -68,7 +98,8 @@ describe('StructuredAnalysis', () => {
       json: async () => ({ statements: [] })
     })));
     render(<StructuredAnalysis userInfo={birth} />);
-    expect(await screen.findByText('Phản hồi không có cung.')).toBeTruthy();
+    expect(await screen.findByText('Chưa có dữ liệu về các cung trong lần tải này.')).toBeTruthy();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
   it('ignores a stale response after the birth hour changes', async () => {
@@ -131,14 +162,14 @@ describe('StructuredAnalysis', () => {
     render(<StructuredAnalysis userInfo={birth} />);
     await screen.findByRole('button', { name: /Mệnh:/ });
     await user.selectOptions(screen.getByLabelText('Chi năm xem'), 'Tí');
-    expect(await screen.findByRole('alert')).toHaveTextContent('Unable to load this information. Please try again.');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Chưa tải được thông tin. Vui lòng thử lại.');
     expect(screen.getByLabelText('Chi năm xem')).toHaveValue('Tí');
-    await user.click(screen.getByRole('button', { name: 'Thử lại chứng cứ' }));
+    await user.click(screen.getByRole('button', { name: 'Tải lại cấu trúc cung' }));
     const pick = await screen.findByRole('button', { name: /Mệnh:/ });
     expect(fetch).toHaveBeenCalledTimes(3);
     expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual({ ...birth, viewYearBranch: 'Tí' });
     expect(JSON.parse(fetch.mock.calls[2][1].body)).toEqual({ ...birth, viewYearBranch: 'Tí' });
-    expect(screen.getByRole('heading', { name: 'Trạng thái chứng cứ' })).toHaveFocus();
+    expect(screen.getByRole('heading', { name: 'Cấu trúc theo từng cung' })).toHaveFocus();
     await user.click(pick);
     await user.click(screen.getByText('Chi tiết kỹ thuật và nguồn đối chiếu', { selector: 'summary' }));
     expect(screen.getByText(/Formation-recovered/)).toBeVisible();
@@ -148,9 +179,11 @@ describe('StructuredAnalysis', () => {
     vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('offline'); }));
     const user = userEvent.setup();
     render(<StructuredAnalysis userInfo={birth} />);
-    const retry = await screen.findByRole('button', { name: 'Thử lại chứng cứ' });
+    const retry = await screen.findByRole('button', { name: 'Tải lại cấu trúc cung' });
+    expect(screen.getByRole('alert')).toHaveTextContent('Không kết nối được máy chủ để tải cấu trúc cung. Vui lòng thử lại.');
+    expect(document.body.textContent).not.toContain('offline');
     await user.click(retry);
-    expect(await screen.findByRole('button', { name: 'Thử lại chứng cứ' })).toHaveFocus();
+    expect(await screen.findByRole('button', { name: 'Tải lại cấu trúc cung' })).toHaveFocus();
   });
 
   it('suppresses an old response with the same birth key after a newer attempt succeeds', async () => {
@@ -162,7 +195,7 @@ describe('StructuredAnalysis', () => {
     const user = userEvent.setup();
     const view = render(<StructuredAnalysis userInfo={birth} />);
     view.rerender(<StructuredAnalysis userInfo={{ ...birth }} />);
-    await user.click(await screen.findByRole('button', { name: 'Thử lại chứng cứ' }));
+    await user.click(await screen.findByRole('button', { name: 'Tải lại cấu trúc cung' }));
     await user.click(await screen.findByRole('button', { name: /Mệnh:/ }));
     await user.click(screen.getByText('Chi tiết kỹ thuật và nguồn đối chiếu', { selector: 'summary' }));
     expect(screen.getByText(/Formation-new/)).toBeVisible();
@@ -189,15 +222,15 @@ describe('StructuredAnalysis', () => {
     const body = analysisBody(); mutate(body);
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => body })));
     render(<StructuredAnalysis userInfo={birth} />);
-    expect(await screen.findByRole('alert')).toHaveTextContent('Phản hồi trạng thái chứng cứ không hợp lệ. Vui lòng thử lại.');
-    expect(screen.getByRole('button', { name: 'Thử lại chứng cứ' })).toBeVisible();
+    expect(await screen.findByRole('alert')).toHaveTextContent('Dữ liệu cấu trúc cung nhận được không hợp lệ. Vui lòng thử lại.');
+    expect(screen.getByRole('button', { name: 'Tải lại cấu trúc cung' })).toBeVisible();
     expect(screen.queryByRole('button', { name: /Mệnh:/ })).not.toBeInTheDocument();
   });
 
   it.each([{}, 'x'.repeat(501)])('uses a constant message for nontext or oversized server errors', async error => {
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, json: async () => ({ error }) })));
     render(<StructuredAnalysis userInfo={birth} />);
-    expect(await screen.findByRole('alert')).toHaveTextContent('Unable to load this information. Please try again.');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Chưa tải được thông tin. Vui lòng thử lại.');
   });
 
   it('handles unreadable JSON and rejects unexpected public prose', async () => {
@@ -210,9 +243,10 @@ describe('StructuredAnalysis', () => {
     vi.stubGlobal('fetch', fetch);
     const user = userEvent.setup();
     render(<StructuredAnalysis userInfo={birth} />);
-    expect(await screen.findByRole('alert')).toHaveTextContent('Phản hồi trạng thái chứng cứ không hợp lệ');
-    await user.click(screen.getByRole('button', { name: 'Thử lại chứng cứ' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('Phản hồi trạng thái chứng cứ không hợp lệ');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Dữ liệu cấu trúc cung nhận được không đọc được. Vui lòng thử lại.');
+    expect(document.body.textContent).not.toContain('private');
+    await user.click(screen.getByRole('button', { name: 'Tải lại cấu trúc cung' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Dữ liệu cấu trúc cung nhận được không hợp lệ');
     expect(screen.queryByRole('button', { name: /constructor:/ })).not.toBeInTheDocument();
     expect(screen.queryByText('FORGED PUBLIC PROSE')).not.toBeInTheDocument();
   });
@@ -282,7 +316,7 @@ describe('StructuredAnalysis', () => {
     };
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => body })));
     render(<StructuredAnalysis userInfo={birth} />);
-    expect(await screen.findByRole('alert')).toHaveTextContent('Phản hồi trạng thái chứng cứ không hợp lệ');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Dữ liệu cấu trúc cung nhận được không hợp lệ');
   });
 
   it('ignores the late placement for a previously selected year', async () => {
@@ -398,7 +432,7 @@ describe('explicit modern minor placement', () => {
     render(<StructuredAnalysis userInfo={birth} />);
     await screen.findByRole('button', { name: /Mệnh:/ });
     await applyMinorAge(user);
-    expect(await screen.findByRole('alert')).toHaveTextContent('Phản hồi trạng thái chứng cứ không hợp lệ');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Dữ liệu cấu trúc cung nhận được không hợp lệ');
     expect(screen.queryByText('Tuổi mụ 1: chi Thìn — cung Mệnh.')).not.toBeInTheDocument();
     expect(screen.queryByText('FORGED PUBLIC PROSE')).not.toBeInTheDocument();
   });
@@ -411,9 +445,9 @@ describe('explicit modern minor placement', () => {
     });
     const user = userEvent.setup();
     render(<StructuredAnalysis userInfo={birth} />);
-    expect(await screen.findByRole('alert')).toHaveTextContent('Phản hồi trạng thái chứng cứ không hợp lệ');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Dữ liệu cấu trúc cung nhận được không hợp lệ');
     await applyMinorAge(user);
-    expect(await screen.findByRole('alert')).toHaveTextContent('Phản hồi trạng thái chứng cứ không hợp lệ');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Dữ liệu cấu trúc cung nhận được không hợp lệ');
   });
 
   it('preserves the chart when accepted-profile evidence is unavailable', async () => {
@@ -489,7 +523,7 @@ describe('explicit modern minor placement', () => {
     await user.clear(screen.getByLabelText('Tuổi mụ nhập trực tiếp'));
     await user.type(screen.getByLabelText('Tuổi mụ nhập trực tiếp'), '121');
     fetch.mockImplementationOnce(() => new Promise((_resolve, reject) => { rejectLate = reject; }));
-    await user.click(screen.getByRole('button', { name: 'Thử lại chứng cứ' }));
+    await user.click(screen.getByRole('button', { name: 'Tải lại cấu trúc cung' }));
     expect(JSON.parse(fetch.mock.calls.at(-1)[1].body)).toMatchObject({ viewYearBranch: 'Tí', minorPeriod: { profile: minorProfile, nominalAge: 1 } });
     view.unmount();
     expect(fetch.mock.calls.at(-1)[1].signal.aborted).toBe(true);
@@ -594,7 +628,7 @@ describe('explicit modern major placement', () => {
     stubMajorFetch((body, request) => { if (request.majorPeriod) Object.assign(body.time.capabilities.dai_han_modern, patch); return body; });
     const user = userEvent.setup(); render(<StructuredAnalysis userInfo={birth} />);
     await screen.findByRole('button', { name: /Mệnh:/ }); await applyMajorAge(user);
-    expect(await screen.findByRole('alert')).toHaveTextContent('Phản hồi trạng thái chứng cứ không hợp lệ');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Dữ liệu cấu trúc cung nhận được không hợp lệ');
     expect(screen.queryByText(/Đại hạn tuổi mụ 6: chi/)).not.toBeInTheDocument();
   });
   it.each([['modern_profile_not_approved', 'not_applied'], ['invalid_chart', 'invalid_chart']])('accepts blocked reason %s with empty placement', async (reason, palaceMapping) => {
@@ -614,7 +648,7 @@ describe('explicit modern major placement', () => {
     stubMajorFetch((body, request) => { if (request.majorPeriod) delete body.time.capabilities.dai_han_modern; return body; });
     const user = userEvent.setup(); render(<StructuredAnalysis userInfo={birth} />);
     await screen.findByRole('button', { name: /Mệnh:/ }); await applyMajorAge(user);
-    expect(await screen.findByRole('alert')).toHaveTextContent('Phản hồi trạng thái chứng cứ không hợp lệ');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Dữ liệu cấu trúc cung nhận được không hợp lệ');
   });
   it('keeps both periods and year independent and rejects an old major response', async () => {
     let finishOld;
@@ -645,9 +679,9 @@ describe('explicit modern major placement', () => {
     let failed = false;
     const fetch = stubMajorFetch((body, request) => { if (request.majorPeriod && !failed) { failed = true; body.time.capabilities.dai_han_modern.sourcePin = 'forged'; } return body; });
     const user = userEvent.setup(); render(<StructuredAnalysis userInfo={birth} />); await screen.findByRole('button', { name: /Mệnh:/ });
-    await applyMajorAge(user); await screen.findByRole('alert'); await user.click(screen.getByRole('button', { name: 'Thử lại chứng cứ' }));
+    await applyMajorAge(user); await screen.findByRole('alert'); await user.click(screen.getByRole('button', { name: 'Tải lại cấu trúc cung' }));
     await screen.findByText(/Đại hạn tuổi mụ 6:/); expect(JSON.parse(fetch.mock.calls.at(-1)[1].body).majorPeriod).toEqual({ profile: majorProfile, nominalAge: 6 });
-    await waitFor(() => expect(screen.getByRole('heading', { name: 'Trạng thái chứng cứ' })).toHaveFocus());
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Cấu trúc theo từng cung' })).toHaveFocus());
   });
 });
 
@@ -683,7 +717,7 @@ describe('explicit modern major stem projection', () => {
     stubMajorFetch((body, request) => { if (request.majorPeriod) Object.assign(body.time.capabilities.dai_han_modern, patch); return body; });
     const user = userEvent.setup(); render(<StructuredAnalysis userInfo={birth} />); await screen.findByRole('button', { name: /Mệnh:/ });
     await applyMajorAge(user, '6', stemProfile);
-    expect(await screen.findByRole('alert')).toHaveTextContent('Phản hồi trạng thái chứng cứ không hợp lệ');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Dữ liệu cấu trúc cung nhận được không hợp lệ');
     expect(screen.queryByText(/Đại hạn tuổi mụ 6:/)).not.toBeInTheDocument();
   });
   it.each(['modern_profile_not_approved', 'modern_stem_profile_not_approved', 'invalid_chart', 'before_first_period', 'after_last_period'])('accepts closed new state %s only without a stem', async reason => {
@@ -728,7 +762,7 @@ describe('explicit modern major stem projection', () => {
     let failed = false;
     const fetch = stubMajorFetch((body, request) => { if (request.majorPeriod && !failed) { failed = true; body.time.capabilities.dai_han_modern.stemPlacement = 'forged'; } return body; });
     const user = userEvent.setup(); const { rerender } = render(<StructuredAnalysis userInfo={birth} />); await screen.findByRole('button', { name: /Mệnh:/ });
-    await applyMajorAge(user, '6', stemProfile); await screen.findByRole('alert'); await user.click(screen.getByRole('button', { name: 'Thử lại chứng cứ' }));
+    await applyMajorAge(user, '6', stemProfile); await screen.findByRole('alert'); await user.click(screen.getByRole('button', { name: 'Tải lại cấu trúc cung' }));
     await screen.findByText(/can Bính, chi Thìn/); expect(JSON.parse(fetch.mock.calls.at(-1)[1].body).majorPeriod).toEqual({ profile: stemProfile, nominalAge: 6 });
     rerender(<StructuredAnalysis userInfo={{ ...birth, gender: -1 }} />); await screen.findByRole('button', { name: /Mệnh:/ });
     rerender(<StructuredAnalysis userInfo={birth} />); await screen.findByRole('button', { name: /Mệnh:/ });
@@ -979,7 +1013,7 @@ describe('explicit modern major source-star associations', () => {
     let failed = false;
     const fetch = stubMutagenFetch((body, request) => { if (request.majorPeriod && !failed) { failed = true; body.time.capabilities.dai_han_modern.mutagens = []; } return body; });
     const user = userEvent.setup(); const { rerender } = render(<StructuredAnalysis userInfo={mutagenBirth} />); await screen.findByRole('button', { name: /Mệnh:/ });
-    await applyMajorAge(user, '24', mutagenProfile); await screen.findByRole('alert'); await user.click(screen.getByRole('button', { name: 'Thử lại chứng cứ' }));
+    await applyMajorAge(user, '24', mutagenProfile); await screen.findByRole('alert'); await user.click(screen.getByRole('button', { name: 'Tải lại cấu trúc cung' }));
     await screen.findByText(/can Nhâm, chi Tuất/); expect(JSON.parse(fetch.mock.calls.at(-1)[1].body).majorPeriod).toEqual({ profile: mutagenProfile, nominalAge: 24 });
     rerender(<StructuredAnalysis userInfo={{ ...mutagenBirth, gender: -1 }} />); await screen.findByRole('button', { name: /Mệnh:/ });
     rerender(<StructuredAnalysis userInfo={mutagenBirth} />); await screen.findByRole('button', { name: /Mệnh:/ });
@@ -998,7 +1032,7 @@ it('prioritizes palace exploration and keeps source metadata behind a disclosure
   const tools = screen.getByRole('heading', { name: 'Công cụ đối chiếu vị trí theo thời gian' });
   expect(pick.compareDocumentPosition(tools) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   await user.click(pick);
-  expect(screen.getByText('Tử Vi — độ sáng M')).toBeVisible();
+  expect(screen.getByText('Tử Vi — độ sáng Miếu (M)')).toBeVisible();
   expect(screen.getByText(/Formation-first/)).not.toBeVisible();
   const disclosure = screen.getByText('Chi tiết kỹ thuật và nguồn đối chiếu', { selector: 'summary' });
   await user.click(disclosure);
@@ -1018,8 +1052,8 @@ it('refuses nonempty private metadata instead of rendering or joining it', async
 it('does not display a retry loop for an explicitly withheld analysis response', async () => {
   vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 403, json: async () => ({ code: 'INTERPRETATION_WITHHELD', error: 'PRIVATE' }) })));
   render(<StructuredAnalysis userInfo={birth} />);
-  expect(await screen.findByText('Public analysis is currently unavailable. Your chart remains available.')).toBeVisible();
-  expect(screen.queryByRole('button', { name: 'Thử lại chứng cứ' })).not.toBeInTheDocument();
+  expect(await screen.findByText('Phần cấu trúc theo từng cung hiện chưa được cung cấp công khai. Lá số của bạn vẫn hiển thị đầy đủ.')).toBeVisible();
+  expect(screen.queryByRole('button', { name: 'Tải lại cấu trúc cung' })).not.toBeInTheDocument();
   expect(document.body.textContent).not.toContain('PRIVATE');
 });
 
@@ -1032,17 +1066,17 @@ it('restores heading focus when a delayed retry ends in withholding', async () =
   const user = userEvent.setup();
   render(<StructuredAnalysis userInfo={birth} />);
   await screen.findByRole('alert');
-  const retry = screen.getByRole('button', { name: 'Thử lại chứng cứ' });
+  const retry = screen.getByRole('button', { name: 'Tải lại cấu trúc cung' });
   await user.click(retry);
   expect(fetch).toHaveBeenCalledTimes(2);
-  expect(screen.getByRole('status')).toHaveTextContent('Đang đọc');
+  expect(screen.getByRole('status')).toHaveTextContent('Đang tải cấu trúc cung');
   await act(async () => finishRetry({
     ok: false, status: 403,
     json: async () => ({ code: 'INTERPRETATION_WITHHELD', error: 'PRIVATE-WITHHELD-ERROR' })
   }));
-  expect(await screen.findByText('Public analysis is currently unavailable. Your chart remains available.')).toBeVisible();
-  expect(screen.queryByRole('button', { name: 'Thử lại chứng cứ' })).not.toBeInTheDocument();
-  expect(screen.getByRole('heading', { name: 'Trạng thái chứng cứ' })).toHaveFocus();
+  expect(await screen.findByText('Phần cấu trúc theo từng cung hiện chưa được cung cấp công khai. Lá số của bạn vẫn hiển thị đầy đủ.')).toBeVisible();
+  expect(screen.queryByRole('button', { name: 'Tải lại cấu trúc cung' })).not.toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Cấu trúc theo từng cung' })).toHaveFocus();
   expect(document.body.textContent).not.toContain('PRIVATE');
 });
 
@@ -1050,8 +1084,8 @@ it('uses a safe quota hint and supports an explicit analysis retry', async () =>
   const fetch = vi.fn().mockResolvedValueOnce({ ok: false, status: 429, headers: { get: () => '3' }, json: async () => ({ error: { code: 'RATE_LIMITED', message: 'PRIVATE' } }) }).mockResolvedValueOnce({ ok: true, json: async () => analysisBody() });
   vi.stubGlobal('fetch', fetch);
   const user = userEvent.setup(); render(<StructuredAnalysis userInfo={birth} />);
-  expect(await screen.findByRole('alert')).toHaveTextContent('Please wait 3 seconds');
-  await user.click(screen.getByRole('button', { name: 'Thử lại chứng cứ' }));
+  expect(await screen.findByRole('alert')).toHaveTextContent('Vui lòng chờ 3 giây');
+  await user.click(screen.getByRole('button', { name: 'Tải lại cấu trúc cung' }));
   expect(await screen.findByRole('button', { name: /Mệnh:/ })).toBeVisible();
   expect(fetch).toHaveBeenCalledTimes(2);
 });

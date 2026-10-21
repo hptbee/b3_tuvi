@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { getStarColor } from '../engine/constants';
 
 // Presentation-only contrast adjustment. Element assignments remain in constants.js.
@@ -72,7 +72,8 @@ function PalaceBox({ palace, position, onStarClick, onPalaceClick, selected = fa
                 </button>
             </div>
 
-            {(isTuan || isTriet || overlays.length > 0 || inFormation || relation) && <div className="palace-boundary-labels">
+            {(isTuan || isTriet || overlays.length > 0 || inFormation || relation || selected) && <div className="palace-boundary-labels">
+                {selected && <span className="selected-label">Đang chọn</span>}
                 {isTuan && <span className="tuan-label">Tuần</span>}
                 {isTriet && <span className="triet-label">Triệt</span>}
                 {overlays.map(overlay => <span key={overlay.id} className={`overlay-label overlay-${overlay.id}`} title={`${overlay.label}: ${overlay.detail} (${overlay.profile})`}>
@@ -100,4 +101,4 @@ function PalaceBox({ palace, position, onStarClick, onPalaceClick, selected = fa
     );
 }
 
-export default PalaceBox;
+export default memo(PalaceBox);

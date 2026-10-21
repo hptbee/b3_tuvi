@@ -55,7 +55,7 @@ it('feeds analysis relations and matched formations into the palace details', as
   const user = userEvent.setup();
   render(<TuViWorkspace chartData={chartData} userInfo={userInfo} />);
   await screen.findByRole('button', { name: 'Xem trên lá số: Thiên Ất Củng Mệnh' });
-  await screen.findByRole('button', { name: /Mệnh: Interpretation withheld/ });
+  await screen.findByRole('button', { name: /^Mệnh:/ });
   await user.click(screen.getByRole('button', { name: /^MỆNH/ }));
   const dialog = screen.getByRole('dialog', { name: 'Cung MỆNH' });
   expect(within(dialog).getByText('Xung chiếu').nextSibling).toHaveTextContent('CUNG 8 (Chi 8)');
