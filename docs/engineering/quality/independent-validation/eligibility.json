@@ -1,0 +1,290 @@
+{
+  "classification": "RULE_DERIVED_ORACLE for predicates; placements unverified",
+  "charts": 1152,
+  "chartHits": 647,
+  "claimHits": 770,
+  "claims": {
+    "interp-tu-phu-dong-cung-giap-menh": {
+      "positive": 2,
+      "negative": 1150
+    },
+    "interp-quanshu-tai-bach-tu-vi-four-adverse-host": {
+      "positive": 22,
+      "negative": 1130
+    },
+    "interp-quanshu-phuc-duc-dong-luong-host": {
+      "positive": 20,
+      "negative": 1132
+    },
+    "interp-quanshu-quan-loc-co-cu-dau-host": {
+      "positive": 4,
+      "negative": 1148
+    },
+    "interp-quanshu-phuc-co-cu-host": {
+      "positive": 18,
+      "negative": 1134
+    },
+    "interp-quanshu-tai-tuvi-pha-quan-host": {
+      "positive": 10,
+      "negative": 1142
+    },
+    "interp-quanshu-quan-co-cu-mao-host": {
+      "positive": 18,
+      "negative": 1134
+    },
+    "interp-quanshu-thien-di-thien-luong-host": {
+      "positive": 96,
+      "negative": 1056
+    },
+    "interp-quanshu-no-boc-thien-luong-host": {
+      "positive": 92,
+      "negative": 1060
+    },
+    "interp-quanshu-thien-di-cu-mon-host": {
+      "positive": 98,
+      "negative": 1054
+    },
+    "interp-quanshu-dien-trach-thien-co-host": {
+      "positive": 92,
+      "negative": 1060
+    },
+    "interp-quanshu-huynh-de-tu-vi-host": {
+      "positive": 88,
+      "negative": 1064
+    },
+    "interp-quanshu-phu-the-thien-luong-host": {
+      "positive": 96,
+      "negative": 1056
+    },
+    "interp-quanshu-phu-the-thien-tuong-host": {
+      "positive": 114,
+      "negative": 1038
+    }
+  },
+  "witnesses": {
+    "interp-tu-phu-dong-cung-giap-menh": {
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      },
+      "positive": {
+        "day": 15,
+        "month": 2,
+        "year": 1994,
+        "hour": 0,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-tai-bach-tu-vi-four-adverse-host": {
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      },
+      "positive": {
+        "day": 15,
+        "month": 6,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-phuc-duc-dong-luong-host": {
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      },
+      "positive": {
+        "day": 15,
+        "month": 3,
+        "year": 1984,
+        "hour": 6,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-quan-loc-co-cu-dau-host": {
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      },
+      "positive": {
+        "day": 15,
+        "month": 8,
+        "year": 1984,
+        "hour": 6,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-phuc-co-cu-host": {
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      },
+      "positive": {
+        "day": 15,
+        "month": 10,
+        "year": 1984,
+        "hour": 6,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-tai-tuvi-pha-quan-host": {
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      },
+      "positive": {
+        "day": 15,
+        "month": 8,
+        "year": 1986,
+        "hour": 18,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-quan-co-cu-mao-host": {
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      },
+      "positive": {
+        "day": 15,
+        "month": 11,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-thien-di-thien-luong-host": {
+      "positive": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      },
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 6,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-no-boc-thien-luong-host": {
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      },
+      "positive": {
+        "day": 15,
+        "month": 1,
+        "year": 1985,
+        "hour": 18,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-thien-di-cu-mon-host": {
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      },
+      "positive": {
+        "day": 15,
+        "month": 7,
+        "year": 1984,
+        "hour": 18,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-dien-trach-thien-co-host": {
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      },
+      "positive": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 12,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-huynh-de-tu-vi-host": {
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      },
+      "positive": {
+        "day": 15,
+        "month": 2,
+        "year": 1984,
+        "hour": 12,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-phu-the-thien-luong-host": {
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      },
+      "positive": {
+        "day": 15,
+        "month": 3,
+        "year": 1984,
+        "hour": 12,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-phu-the-thien-tuong-host": {
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      },
+      "positive": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 18,
+        "gender": -1
+      }
+    }
+  }
+}
