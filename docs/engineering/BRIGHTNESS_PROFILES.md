@@ -103,7 +103,7 @@ What the matrix shows:
    - **18 are vocabulary only:** 落陷 > 陷 on 17 cells and 利益 > 利 on 1.
    - **3 are 不得地 > 陷.** No source defines how these two grades relate (太陽丑戌, 太陰午).
    - **10 are real grade differences:**
-     - 旺 > 廟 on 5 cells (太陰寅酉戌, 天梁丑未);
+     - 旺 > 廟 on 5 cells (太陰 寅酉戌, 天梁丑未);
      - 落陷 > 平和 on 2 (巨門辰戌);
      - 廟 > 平和 on 1 (廉貞寅);
      - 得地 > 廟 on 1 (天府卯);
