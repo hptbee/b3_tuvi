@@ -141,6 +141,7 @@ Dữ liệu dựng trong test, database tạm, hoặc lỗi giả. Không dùng 
 - `semanticQualifiers.test.mjs`: internal qualifier engine decision table (six kinds × condition status × activation) with a stub evaluator; inactive qualifiers never change active applicability ([B_QUALIFIERS.md](semantic-engine/B_QUALIFIERS.md)).
 - `brightnessProfiles.test.mjs`: internal versioned brightness profiles (engine convention, W2, WQC; all unapproved). The engine profile is checked against `starStatus.json` and real `calculateTuVi` output; lookups fail closed ([D_BRIGHTNESS.md](semantic-engine/D_BRIGHTNESS.md)).
 - `claimTraceability.test.mjs`: read-only claim traceability generator: `--check` on committed outputs, broken-link detection on mutated temp copies, determinism. No DB, no network ([traceability](quality/traceability/README.md)).
+- `semanticContradiction.test.mjs`: internal claim-relation diagnostics: declaration schema tables, synthetic co-fire diagnosis, the inactive proposed relation file vs CLAIM_SEMANTICS_CONTRACT §7, `activeEffect` NONE on the 1,152 cohort, and byte-identical pipeline output with and without the file ([C_CONTRADICTION.md](semantic-engine/C_CONTRADICTION.md)).
 - `sprint11bInterpretation.test.mjs`
 - `sprint11c12Evidence.test.mjs`
 - `internalSlice.test.mjs`

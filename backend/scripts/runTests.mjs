@@ -54,6 +54,7 @@ export const unitTests = [
     'test/semanticQualifiers.test.mjs',
     'test/brightnessProfiles.test.mjs',
     'test/claimTraceability.test.mjs',
+    'test/semanticContradiction.test.mjs',
     'test/interpretationBinding.test.mjs',
     'test/interpretationApplicability.test.mjs',
     'test/claimReleaseInvariant.test.mjs',
