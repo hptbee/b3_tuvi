@@ -1,0 +1,188 @@
+{
+  "version": "b3-adjudication-board/v1/round2/F",
+  "member": "F - safety, ethics and copyright reviewer",
+  "model": "claude-opus-5-5",
+  "authority": "AI board round-2 safety review (Claude model claude-opus-5-5); not human, classical-expert, legal or owner approval; not a publication or release grant",
+  "independenceNote": "F is also a Claude model, like A, B, C and the Lead: separate context only, not an independent model family. F wrote its own Q1-Q9 safety pre-assessment before reading the Lead decision details.",
+  "baseline": "branch claude/adjudication-board 4b25306 (DECISIONS.json status DRAFT_PENDING_ROUND2)",
+  "summary": {
+    "AGREE": 18,
+    "DOWNGRADE": [
+      "B3-ADJ-v1-009"
+    ],
+    "BLOCK": []
+  },
+  "decisions": [
+    {
+      "decisionId": "B3-ADJ-v1-001",
+      "position": "AGREE",
+      "reason": "Surfaces an attributed, non-deterministic finance note (不旺) on +6 charts; finance, not health or harm-to-relative.",
+      "conditions": [
+        "Implement only together with a wording/limitation update naming Địa Không and Địa Kiếp; otherwise the served sentence (which enumerates four stars) is inaccurate on the 6 new charts.",
+        "The Phá Quân reciprocal clause (extreme poverty with Không/Kiếp) must never surface."
+      ]
+    },
+    {
+      "decisionId": "B3-ADJ-v1-002",
+      "position": "AGREE",
+      "reason": "No behaviour change; keeps the adverse note scope as is.",
+      "conditions": []
+    },
+    {
+      "decisionId": "B3-ADJ-v1-003",
+      "position": "AGREE",
+      "reason": "Withholds a favourable servant image on 18 charts; adds no text. Fail-closed.",
+      "conditions": [
+        "9C (disloyal-servant note) stays rejected."
+      ]
+    },
+    {
+      "decisionId": "B3-ADJ-v1-004",
+      "position": "AGREE",
+      "reason": "Exclusion withholds the elder-brother image when the harm tail is met at host; no harm-to-relative text surfaces.",
+      "conditions": [
+        "Revise the disclosure that adverse branches are 'kept but not evaluated': after exclusion they are evaluated in the host palace only."
+      ]
+    },
+    {
+      "decisionId": "B3-ADJ-v1-005",
+      "position": "AGREE",
+      "reason": "Exclusion (LOW-MEDIUM) is still fail-closed: it only withholds a spouse-trait image; no discord text.",
+      "conditions": [
+        "Same disclosure revision as -004."
+      ]
+    },
+    {
+      "decisionId": "B3-ADJ-v1-006",
+      "position": "AGREE",
+      "reason": "Exclusion withholds the spouse image when the 刑克 tail is met at host; no harm text.",
+      "conditions": [
+        "Same disclosure revision as -004."
+      ]
+    },
+    {
+      "decisionId": "B3-ADJ-v1-007",
+      "position": "AGREE",
+      "reason": "LOW confidence, but withholding is the safety-conservative direction; downgrading to ABSTAIN would re-show a favourable spouse image beside a met 少和 clause.",
+      "conditions": []
+    },
+    {
+      "decisionId": "B3-ADJ-v1-008",
+      "position": "AGREE",
+      "reason": "Abstention keeps current behaviour (operationally T); reading L would imply spouse harm by converse on about 15 charts, so not adopting L without a reader is safer.",
+      "conditions": [
+        "免刑 or any converse harm statement must never surface."
+      ]
+    },
+    {
+      "decisionId": "B3-ADJ-v1-009",
+      "position": "DOWNGRADE",
+      "reason": "Authority labelling: A and B both ABSTAIN, and the board's own rule says 2+ abstentions -> ABSTAIN. KEEP_CURRENT overstates board support. Relabel ABSTAIN_INSUFFICIENT_EVIDENCE with status quo I7-A as interim behaviour; no runtime change either way.",
+      "conditions": [
+        "Keep the existing 'gia sát chưa đánh giá' disclosure on #7.",
+        "Record I7-B6 (host) as the fail-closed fallback."
+      ]
+    },
+    {
+      "decisionId": "B3-ADJ-v1-010",
+      "position": "AGREE",
+      "reason": "'Verse governs' is a withholding reading. Rejecting flanks keeps #1 firing on 2 charts, which is acceptable only because -012 removes the certainty wording.",
+      "conditions": [
+        "Do not let #1 render its current approvedWording anywhere, including the provisional profile (see -012)."
+      ]
+    },
+    {
+      "decisionId": "B3-ADJ-v1-011",
+      "position": "AGREE",
+      "reason": "Abstention; no predicate change.",
+      "conditions": [
+        "Any #1 wording must say that the no-Sát condition is not checked by B3 while -011 stays open."
+      ]
+    },
+    {
+      "decisionId": "B3-ADJ-v1-012",
+      "position": "AGREE",
+      "reason": "Safety-positive. The current #1 approvedWording states lifelong blessing and wealth with a certainty marker in B3's voice, and per A/B/C it is near-verbatim T1 commentary (rights-blocked).",
+      "conditions": [
+        "implementInProvisionalProfile:false must not mean the current sentence stays renderable: quarantine #1 (render nothing) until replacement wording is owner-approved.",
+        "The replacement text in wordingProposals is an INTERNAL PROPOSAL only."
+      ]
+    },
+    {
+      "decisionId": "B3-ADJ-v1-013",
+      "position": "AGREE",
+      "reason": "Chart sex stays out of the operands (contract G-1/G-2); the sex gate is also not representable.",
+      "conditions": []
+    },
+    {
+      "decisionId": "B3-ADJ-v1-014",
+      "position": "AGREE",
+      "reason": "Historical attribution plus a perspective disclosure is acceptable, with no sex operand and no neutral rewrite presented as source text.",
+      "conditions": [
+        "The disclosure must not address the chart owner by sex, must not say the passage is valid or invalid for any sex, and must not endorse age, beauty or virtue norms.",
+        "Prescriptive 'nên' (should) must not appear in B3's own voice: attribute it to the passage.",
+        "#13: hedge 'older' for 大 (B ABSTAIN on its meaning, C hedge), and split the existing 5-character Han quotation in approvedWording (X-06).",
+        "#14 kin-marriage (親上成親): marriage between relatives within three generations is prohibited by current Vietnamese family law (owner/legal to confirm). Safety leans toward omitting it from served wording; X-07 owner item."
+      ]
+    },
+    {
+      "decisionId": "B3-ADJ-v1-015",
+      "position": "AGREE",
+      "reason": "Core safety guard: no harm-to-relative, discord or disloyalty notes.",
+      "conditions": []
+    },
+    {
+      "decisionId": "B3-ADJ-v1-016",
+      "position": "AGREE",
+      "reason": "Host-only zone is a reading choice with no safety cost: the withheld content is favourable and disclosed.",
+      "conditions": []
+    },
+    {
+      "decisionId": "B3-ADJ-v1-017",
+      "position": "AGREE",
+      "reason": "Per-claim precedence avoids a blanket rule that could surface clauses wholesale.",
+      "conditions": []
+    },
+    {
+      "decisionId": "B3-ADJ-v1-018",
+      "position": "AGREE",
+      "reason": "No substitution and no gap filling; nothing is approved.",
+      "conditions": []
+    },
+    {
+      "decisionId": "B3-ADJ-v1-019",
+      "position": "AGREE",
+      "reason": "Abstention; registration is an owner/source decision.",
+      "conditions": []
+    }
+  ],
+  "wordingProposals": [
+    {
+      "decisionId": "B3-ADJ-v1-012",
+      "claim": "#1",
+      "label": "INTERNAL PROPOSAL - not approved wording; owner wording review required; no display or release",
+      "text": "Phần phú giải trong sách Tử Vi Đẩu Số Tân Biên xem cách Tử Vi và Thiên Phủ đồng cung tại Mệnh ở Dần hoặc Thân là một cách tốt, nhất là với người tuổi Giáp, với điều kiện không gặp sát tinh; B3 chưa kiểm tra điều kiện này trên lá số. Đây là nhận định truyền thống của sách, không phải lời đoán chắc chắn về phúc lộc hay giàu sang, và không phải sự kiện đời đã kiểm chứng.",
+      "notes": "Attributed to the book; drops the certainty marker and the lifelong and wealth-and-rank promises; states the verse condition and discloses that it is unchecked (-010/-011). No T1 quotation, no Han characters."
+    },
+    {
+      "decisionId": "B3-ADJ-v1-014",
+      "claim": "#13, #14",
+      "label": "INTERNAL PROPOSAL - not approved wording; owner wording review required; no display or release",
+      "text": "Đoạn Phu Thê này trong bản chép Juan2 được viết theo góc nhìn người chồng nói về người vợ, phản ánh quan niệm hôn nhân của thời soạn sách; B3 giữ nguyên góc nhìn đó để ghi đúng nguồn và không điều chỉnh theo giới tính của người có lá số. Các mô tả về tuổi tác, dung mạo hay tính nết của người phối ngẫu là lời văn cổ, không phải đánh giá, lời khuyên hay dự đoán về người phối ngẫu thực tế.",
+      "notes": "Appended to the existing #13/#14 sentence. No sex operand; does not address the user by sex; does not endorse the norms. No Han characters."
+    }
+  ],
+  "scans": {
+    "hanRunsOver4": "0 outside the title 紫微斗數全書 across DECISIONS.json and the six round1 files (regex over contiguous CJK runs of length >= 5)",
+    "protectedText": "No T1/V1/H1 passage found quoted (scan of quoted Vietnamese strings of 25+ characters; manual reading of the Q7 sections, which describe T1 without quoting it).",
+    "authority": "Every decision carries the 'not human, classical-expert or owner approval; not a publication grant' label; DECISIONS.board.note states that all members are Claude models. Round-1 files disclaim approval and release; B's title uses 'independent' only for context separation.",
+    "outOfScopeObservations": [
+      "Existing #13 approvedWording on main quotes a 5-character Han run (X-06).",
+      "Existing #1 approvedWording is deterministic and near-verbatim T1 (see -012).",
+      "DECISIONS.json date 2026-10-22 is one day after this session's date 2026-10-21 (probably timezone); Lead to confirm.",
+      "The DECISIONS.board block should add F and G with the same model-family caveat."
+    ]
+  },
+  "medicalFertilityHarm": "No decision enables a medical, fertility or harm-to-relative prediction. Every PROVISIONAL decision that changes behaviour either withholds a favourable note (-003 to -007) or extends an attributed finance note (-001). -015 keeps every harm/discord note rejected.",
+  "independentPreAssessment": "F independent safety pre-assessment (written before reading Lead decision details, timestamp order evidenced by file mtime)\nQ1 R-CO: R1 suppression (withhold favourable opening on conflict) = conservative, OK. R3 \"add note\" surfaces harm/discord/disloyalty -> unsafe, must be rejected. R0 shows favourable image beside met contrary clause -> misleading but not harmful.\nQ2 zone: host-only suppressor shows MORE favourable notes than tptc; not a safety issue (favourable attributed images, disclosed). For #2 (adverse finance note) host-only is the more conservative surfacing. No downgrade.\nQ3 #2 I2-B: expands surfacing of an ADVERSE finance note (+6). Acceptable only with wording update naming Dia Khong/Dia Kiep and keeping attribution/non-determinism; Pha Quan reciprocal extreme-poverty text must never surface. Implementation must be gated on wording revision.\nQ4 #7: ABSTAIN fine; status quo shows favourable career note, low harm.\nQ5 #9: 9B withholds; 9C (disloyal-servant note) must stay rejected.\nQ6 #12-14: exclusions OK; notes REJECT (harm-to-relative). Sex gate REJECT (sex not operand). Perspective disclosure acceptable if it (a) names the historical source voice, (b) does not address the user by sex, (c) does not tell user what spouse to choose, (d) avoids stereotype endorsement. Kin-marriage phrase: safety leans toward not surfacing; owner item. #13 quotes 5-char Han run in existing approvedWording -> fix (X-06). \"older\" sense of 大 should be hedged.\nQ7 #1: current approvedWording is deterministic certainty (\"chac chan ... tron doi ... phu quy\") and near-verbatim T1. Must not be displayed even internally until replaced; verse-governs (withholding) OK; flank rejection keeps firing 2 charts -> fine only with revised wording.\nQ8 #14 L/T: T shows more favourable notes (no harm); L implies harm-by-converse. Safety slightly prefers T over L as long as 免刑 never surfaces.\nQ9: no safety issue; do not fill gaps.\n"
+}

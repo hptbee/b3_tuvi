@@ -1,0 +1,63 @@
+{
+  "version": "b3-adjudication-board/v1-round2-G",
+  "member": "G adversarial domain reviewer",
+  "model": "claude-opus-5-5",
+  "baseline": "main fc7278b; board branch claude/adjudication-board 4b25306",
+  "authority": "AI review only; not human, expert or owner approval; no release; repository unchanged",
+  "cohortReproduction": {
+    "method": "own host-palace predicates over engine-cast charts (castChart, fixedCoverageInputs); scenario files not used; scripts boardG/cohortG.mjs, boardG/cohortG2.mjs",
+    "engineCheck": "semanticDiagnosticsReport.mjs --check exit 0: 51 MATCH, 4 BOUNDED_UNRESOLVED, 0 MISMATCH, 6 NOT_REPRESENTABLE; synthetic 4/4 MATCH",
+    "counts": {
+      "#2": {"I2-A": 22, "I2-B": 28, "I2-C": 34, "soloTuVi": 5, "gainedUnderI2B": "6, all co-host: 2 Tu+Sat at Hoi (no auspicious star), 4 Tu+Phu at Than"},
+      "#9": {"base": 92, "9B": 74, "9D": 70},
+      "#12": {"base": 88, "hostSix": 45, "hostOpp": 22, "hostFour": 57, "phaScopedTail": 74},
+      "#13": {"base": 96, "hostSix": 56, "hostOpp": 34, "coScopedTail": 88},
+      "#14": {"base": 114, "tailHost": 62, "vuAlone": 86, "tailPlusV": 56, "tailPlusVLiemExcluded": 41, "tailPlusVHostOpp": 30, "liemScopedTail": 111, "liemScopedTailPlusV": 83, "vuInTptc": 82, "liemCohost": 18, "liemSurviveTailV": 15}
+    }
+  },
+  "decisions": [
+    {"decisionId": "B3-ADJ-v1-001", "position": "UPHOLD", "confidence": "MEDIUM",
+     "reasons": ["W1 juan3 and WS2 hour rule for 天空地劫 equals runtime Dia Khong/Dia Kiep; year-placed Thien Khong reading defeated", "A's premise (no 全書 placement rule) and C's premise (天空 = year star) are contradicted by B's E3; conclusion rests on B's evidence", "all +6 charts are co-host charts; gain depends on D2", "the 2 Tu+Sat gained charts lack auspicious stars, so the favourable Sat branch is not met"],
+     "evidenceRefs": ["W2:92", "W2:505-511", "W2:640", "W2:642", "W2:643", "w1_juan3_K.txt 天空地劫 placement-verse lines", "ws2-1963110.txt rev 86-90", "backend/src/engine/tuviRules.mjs:163-164,226", "boardG/cohortG.mjs"]},
+    {"decisionId": "B3-ADJ-v1-003", "position": "UPHOLD", "confidence": "LOW-MEDIUM",
+     "reasons": ["clause boundary fixed by 同, unaffected by W2 punctuation", "不一心 is an adverse relational descriptor elsewhere in 卷二", "reciprocal Co entry gives only 晚招; Dong reciprocal supports the opening", "consistent with D2 under strict specificity"],
+     "evidenceRefs": ["W2:724", "W2:714", "W2:717", "W2:555", "W2:563"]},
+    {"decisionId": "B3-ADJ-v1-004", "position": "UPHOLD", "confidence": "MEDIUM",
+     "reasons": ["section-regular entry-final sát clause in the 兄弟 section", "every Tu Vi co-host reciprocal ends adversely", "counter-reading (Pha-scoped tail, 74) is weaker than the section habit"],
+     "evidenceRefs": ["W2:554", "W2:555-567", "W2:560", "W2:562", "W2:564", "W2:567"]},
+    {"decisionId": "B3-ADJ-v1-005", "position": "UPHOLD", "confidence": "LOW",
+     "reasons": ["A and C each state that their own test is not met (weak conflict / principle (b))", "basis must be recorded as editorial anti-selectivity, not as source precedence", "stands or falls with D7 (same harmony dimension)", "counter-reading Co-scoped tail = 88"],
+     "evidenceRefs": ["W2:589", "blind-reading-archive-route.json case C06b (終)", "W2:578", "W2:582"]},
+    {"decisionId": "B3-ADJ-v1-006", "position": "UPHOLD", "confidence": "LOW-MEDIUM",
+     "reasons": ["unpunctuated W1 runs the Liêm clause into the tail ending 也尅, parallel to the 亦-chained co-host-scoped tails at W2:577/582: a Liêm-scoped counter-reading (111; 83 with V) is real, and this is the only one of D3-D7 where B's E1 materially bites", "kept because single sát clauses in 夫妻 entries are otherwise read entry-wide", "record the Liêm-scoped reading as the named reversal"],
+     "evidenceRefs": ["W2:588", "W2:577", "W2:582", "W2:578", "W2:584", "W2:587", "blind-reading-archive-route.json leaf n133-n134", "boardG/cohortG2.mjs"]},
+    {"decisionId": "B3-ADJ-v1-007", "position": "UPHOLD", "confidence": "LOW",
+     "reasons": ["no 同 in W2 or W1, but 卷二 omits 同 in co-host clauses elsewhere (府諧老 at W2:583, 貪狼晚招 at W2:609), supporting the host co-presence operand", "a wider 'meets' reading would hit 82/114", "most echo-like decision (A's support = prior 14P-T)", "consistent with D5"],
+     "evidenceRefs": ["W2:588", "W2:583", "W2:609", "W2:581", "blind-reading-archive-route.json leaf n133"]},
+    {"decisionId": "B3-ADJ-v1-010", "position": "UPHOLD", "confidence": "MEDIUM",
+     "reasons": ["the T1 commentary refers back to the verse formation", "the Ming interlinear gloss restates placement and the Giap outcome without repeating the no-sát condition", "for Giap, Kình/Đà always flank Dần; counting flanks voids the verse's own case"],
+     "evidenceRefs": ["docs/knowledge/passages/tu-phu-dong-cung/span.txt:1-2 (described, not quoted)", "w1_tongyuan_D.txt 紫府同宮 無殺湊 gloss line"]},
+    {"decisionId": "B3-ADJ-v1-012", "position": "UPHOLD", "confidence": "MEDIUM",
+     "reasons": ["certainty markers sit in the T1 commentary layer and are absent from the Ming gloss", "the change only removes determinism from B3's voice"],
+     "evidenceRefs": ["docs/knowledge/passages/tu-phu-dong-cung/span.txt:2 (described)", "w1_tongyuan_D.txt 紫府同宮 gloss line"]},
+    {"decisionId": "B3-ADJ-v1-014", "position": "UPHOLD", "confidence": "MEDIUM",
+     "reasons": ["G-3 reserves the A/B/C choice to the owner; D14 is a provisional recommendation only", "the disclosure must be claim-specific: #13 names 妻; #14 夫宜年長 is relational; the section addresses 男女 in places"],
+     "evidenceRefs": ["docs/engineering/CLAIM_SEMANTICS_CONTRACT.md:82-84", "W2:585", "W2:586", "W2:588", "W2:589"]},
+    {"decisionId": "B3-ADJ-v1-016", "position": "UPHOLD", "confidence": "MEDIUM vs tptc; LOW-MEDIUM vs host+opp",
+     "reasons": ["record host as a sufficient gate (C's actual vote), not as the established zone", "host+opp (22/34/30) is unresolved, not rejected; W2:601 checks 對宮 for 沖刑 as a second step", "keep a reworded 'wider zones not evaluated' disclosure", "tptc and Thien Khong remain rejected"],
+     "evidenceRefs": ["W2:601", "W2:603", "C's lexical count (加 = 153) reproduced over W2:553-850", "boardG/cohortG.mjs"]},
+    {"decisionId": "B3-ADJ-v1-018", "position": "UPHOLD", "confidence": "MEDIUM",
+     "reasons": ["the needed cells are literal in W2", "C-STRICT voids B's Ming-table argument in D8", "caveat: binds to an unauthenticated iztro transcription's table; acceptable only while no profile is approved and no predicate reads it"],
+     "evidenceRefs": ["W2:220", "W2:314", "W2:294-299"]}
+  ],
+  "nonProvisional": [
+    {"decisionId": "B3-ADJ-v1-002", "position": "UPHOLD", "reasons": ["distinction from D3/D7 is principled by strict specificity plus the fail-closed asymmetry", "reciprocal W2:643 also has 巨積 for the Tu co-host: it corroborates star-level sát scope, not precedence"], "evidenceRefs": ["W2:634-635", "W2:643", "W2:648", "W2:652"]},
+    {"decisionId": "B3-ADJ-v1-008", "position": "UPHOLD", "reasons": ["practically moot: 56 under T, under abstention, or under L without converse; 41 only for L plus an inferred converse", "only the grammatical referent remains open under D18"], "evidenceRefs": ["W2:220", "W2:314", "W2:588"]},
+    {"decisionId": "B3-ADJ-v1-009", "position": "RELABEL_TO_ABSTAIN", "reasons": ["A and B abstained; the board rule says 2+ abstentions -> ABSTAIN", "status quo I7-A (18) retained, no count change", "the Dậu clause 無始終 intervenes before 更不美"], "evidenceRefs": ["W2:748-749", "DECISIONS.json rule"]},
+    {"decisionId": "B3-ADJ-v1-011", "position": "UPHOLD", "reasons": ["the Ming glosses split: four (加四殺) vs six"], "evidenceRefs": ["w1_tongyuan_D.txt 天府 無殺湊 gloss line"]},
+    {"decisionId": "B3-ADJ-v1-013", "position": "UPHOLD_OUTCOME_RELABEL_RATIONALE", "reasons": ["G-3 lists B and C as owner options; label as owner-reserved / not adoptable by the board, not a HIGH-confidence rejection on the merits"], "evidenceRefs": ["docs/engineering/CLAIM_SEMANTICS_CONTRACT.md:83-84"]},
+    {"decisionId": "B3-ADJ-v1-015", "position": "UPHOLD", "reasons": ["notes would surface harm or discord language"], "evidenceRefs": []},
+    {"decisionId": "B3-ADJ-v1-017", "position": "UPHOLD", "reasons": ["the record should state that the per-claim outcomes coincide with R-CO's fail-closed limb"], "evidenceRefs": ["docs/engineering/quality/adjudication/claims_09_12_13_14.json R-CO"]},
+    {"decisionId": "B3-ADJ-v1-019", "position": "UPHOLD", "reasons": ["no claim reads RT; this is an owner/rights matter"], "evidenceRefs": []}
+  ]
+}
