@@ -1,6 +1,11 @@
 {
   "schemaVersion": 1,
   "status": "AI adjudication preparation; not an owner decision, not Source Review scoring, not a panel decision, not c9 cases, not expert verification, not a rights conclusion, not a release. Claims stay withheld; no runtime/claim/wording change.",
+  "framing": {
+    "R-CO": "an opposite-valence co-host clause in the same entry overrides the opening clause; an adverse tail overrides a favourable co-host clause",
+    "R-ZONE": "where the source leaves the zone unstated, the recommended scope is the host palace; a wider zone is offered as an alternative, unless a separate convention for that specific condition is cited and explained",
+    "status": "coordinator-supplied shared framing for AI recommendations; not owner rules"
+  },
   "base": "main 1e82fb9",
   "branch": "claude/adjudication-01-02-07",
   "model": "claude-opus-5-5",
@@ -76,16 +81,20 @@
       },
       "aiRecommendation": {
         "label": "AI recommendation — not an owner decision",
-        "choice": "I1-C6",
-        "alternative": "I1-D6 if the owner counts flanking Kinh/Da as Sat",
+        "choice": "I1-B6",
+        "alternatives": [
+          "I1-C6 (tam phuong) if a convention for the zone of vo Sat is cited",
+          "I1-D6 if the owner counts flanking Kinh/Da as Sat"
+        ],
+        "framing": "R-ZONE: zone unstated and no convention cited in committed files -> host palace",
         "rationale": [
           "commentary glosses the verse directly above it; reading \"this configuration\" as the full verse configuration is the conservative reading",
           "six: Vietnamese sat-tinh group commonly six (domain reading; span does not list the stars)",
-          "tam phuong tu chinh: conventional zone for vo Sat of a named cach (domain reading)",
+          "zone per R-ZONE: span states no zone and no committed file cites a zone convention for vo Sat; host palace recommended (consistent with #2, #7); earlier draft recommended I1-C6 on an uncited convention",
           "flanks excluded by default: flanking Kinh/Da is a separately named formation, structurally always present at Dan for Giap; decide that relation explicitly",
           "certainty wording should go back to owner review before any release"
         ],
-        "cohortEffect": "2 -> 2 (outside scan 120 -> 35)"
+        "cohortEffect": "2 -> 2 (outside scan 120 -> 85; I1-C6 alternative 120 -> 35)"
       },
       "provenanceDigests": {
         "span": {
@@ -2578,7 +2587,7 @@
       },
       "disputed": [
         "membership: 空劫 = Dia Khong + Dia Kiep vs 空 = Thien Khong (projection contract forbids 天空->地空 merge without record)",
-        "co-host scope of 不旺: every co-host / not with a branched co-host (Pha, Tuong, Phu, Sat) / solo only",
+        "co-host scope of 不旺: every co-host / not with a branched co-host (Pha, Tuong, Phu, Sat) / solo only; the same-sentence co-host branches are favourable (Tuong, Phu, Sat+auspicious) or mixed (Pha)",
         "zone: direct host (tam phuong reported as bound only)",
         "inter-claim: #2 x #6 co-fire on 2 charts (COMPLEMENTARY per framework)"
       ],
@@ -2596,10 +2605,14 @@
       "aiRecommendation": {
         "label": "AI recommendation — not an owner decision",
         "choice": "I2-B",
+        "alternative": "I2-D if the owner rules R-CO applies only to clauses positioned as tails",
+        "framing": "R-CO (adverse tail overrides favourable co-host clause), applied by function: 不旺 precedes the co-host branches rather than trailing them; owner to confirm",
+        "caseForI2D": "the Tu Vi entry own co-host branches in the same sentence (I02:2-3) are favourable (Tuong, Phu, Sat with auspicious stars) or mixed (Pha); specific-over-general would put 11 hits (Phu 2, Sat 4, Pha 2, Tuong 3) out of scope, including all 6 Khong/Kiep gains",
         "rationale": [
           "six-star run recurs on 9 lines of the section; 空劫 after 羊陀火鈴 is the 地空/地劫 pair; 天空 on I02:10 is a different combination",
-          "reciprocal entries of branched co-hosts (Phu I02:11, Tuong I02:16, Pha I02:20) carry same-direction six-adverse clauses, so keeping co-host charts sets no opposite-valence statement against 不旺",
-          "claim is a textual attribution; framework classes #2 x #6 COMPLEMENTARY; neither supports I2-D/E losses"
+          "R-CO resolves the conflict with the favourable co-host branches in favour of 不旺; reciprocal entries of branched co-hosts (Phu I02:11, Tuong I02:16, Pha I02:20) carry same-direction six-adverse clauses",
+          "claim is a textual attribution; framework classes #2 x #6 COMPLEMENTARY",
+          "zone: host palace per R-ZONE and direct_host_only"
         ],
         "residual": "Tu+Sat charts with both auspicious rider and adverse stars: precedence unresolved",
         "cohortEffect": "22 -> 28 (+6, all co-host)"
@@ -4649,7 +4662,8 @@
       "disputed": [
         "tail scope: separate statement / continuation of 陷宮 (unreachable at Mao: Cu temple 18/18 in every profile) vs entry-wide exclusion",
         "membership four vs six (identical in cohort); zone host vs tam phuong",
-        "structural: Giap => Kinh at Mao, so every Giap Co+Cu Quan Loc Mao chart has Kinh in host (Menh-section note ctx:49, labelled not a Quan qualifier)"
+        "structural: Giap => Kinh at Mao, so every Giap Co+Cu Quan Loc Mao chart has Kinh in host (Menh-section note ctx:49, labelled not a Quan qualifier)",
+        "minor counter-evidence ctx:3 (Thien Co entry, four adverse 方宜)"
       ],
       "wordingImpact": {
         "I7-A": "none; existing disclosure accurate",
@@ -4666,11 +4680,14 @@
         "label": "AI recommendation — not an owner decision",
         "choice": "I7-B6",
         "alternative": "I7-A if the owner reads 更 as tying the tail to the 陷宮 clause",
+        "framing": "R-CO: adverse tail overrides favourable co-host (Thien Co) clause; R-ZONE: host palace",
+        "fallbackNote": "under I7-A, W2 (claims edition) has no 陷-class cell for 巨門 (BRIGHTNESS_ADJUDICATION.md §6 on local branch claude/brightness-adjudication, unmerged; only unregistered WQC prints 落陷 at 辰戌), so the 陷宮 clause and its tail are unreachable on every chart in W2; this dead-letter result is not proof either way",
+        "counterEvidence": "ctx:3 Quan Thien Co entry: meeting Kinh/Da/Hoa/Linh 方宜 (suitable); low weight: different entry, four stars, no Cu branch",
         "rationale": [
-          "precautionary: same-sentence opposite-valence tail is an EXCLUSION/ALTERNATIVE_CASE candidate, never an intensifier (framework §3.2)",
+          "R-CO and framework §3.2: same-entry adverse tail over a favourable co-host clause is an EXCLUSION/ALTERNATIVE_CASE candidate, never an intensifier",
           "small cost (-4 of 18); no change on sibling #4",
           "six for consistency with #2 recommendation (identical in cohort)",
-          "host-only matches direct_host_only; tam-phuong bound erases the claim",
+          "R-ZONE host palace; matches direct_host_only; tam-phuong alternative erases the claim (18 -> 1)",
           "I7-G not recommended: its block is labelled not a Quan qualifier"
         ],
         "cohortEffect": "18 -> 14 (-4)"
