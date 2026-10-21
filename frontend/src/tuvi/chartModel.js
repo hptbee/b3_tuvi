@@ -104,10 +104,10 @@ export function listLabel(list) {
 }
 
 const OVERLAYS = [
-  ['dai_han_modern', 'ĐH', 'Đại hạn'],
-  ['tieu_han_modern', 'TH', 'Tiểu hạn'],
-  ['thien_duc', 'T.Đức', 'Thiên Đức'],
-  ['nguyet_duc', 'N.Đức', 'Nguyệt Đức']
+  ['dai_han_modern', 'ĐH', 'Đại hạn', 'hồ sơ phần mềm iztro'],
+  ['tieu_han_modern', 'TH', 'Tiểu hạn', 'hồ sơ phần mềm iztro'],
+  ['thien_duc', 'T.Đức', 'Thiên Đức', 'Toàn Thư quyển 2, theo chi năm xem'],
+  ['nguyet_duc', 'N.Đức', 'Nguyệt Đức', 'Toàn Thư quyển 2, theo chi năm xem']
 ];
 const relationIds = values => (Array.isArray(values) ? values.map(position).filter(Boolean) : []);
 
@@ -125,7 +125,7 @@ export function mapAnalysis(body) {
     relations[id] = { tamHop: relationIds(tamHop), xungChieu: position(xungChieu), giap: relationIds(giap) };
   }
   const capabilities = body.time?.capabilities || {};
-  const overlays = OVERLAYS.flatMap(([capabilityId, short, label]) => {
+  const overlays = OVERLAYS.flatMap(([capabilityId, short, label, profile]) => {
     const cap = capabilities[capabilityId];
     const id = position(cap?.palaceId);
     if (!cap || cap.status !== 'branch_placed' || cap.palaceMapping !== 'mapped' || !id) return [];
@@ -136,7 +136,6 @@ export function mapAnalysis(body) {
       text(cap.heavenlyStem) ? `can ${cap.heavenlyStem}` : null,
       text(cap.branch) ? `chi ${cap.branch}` : null
     ].filter(Boolean).join(', ');
-    const profile = capabilityId.endsWith('_modern') ? 'hồ sơ phần mềm iztro' : 'Toàn Thư quyển 2, theo chi năm xem';
     return [{ id: capabilityId, palaceId: id, short, label, detail, profile }];
   });
   return { relations, overlays };

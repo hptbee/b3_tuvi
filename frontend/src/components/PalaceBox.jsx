@@ -17,6 +17,7 @@ const starLabel = star => {
     return match ? <>{match[1]}<span className="star-brightness">{match[2]}</span></> : star;
 };
 const RELATION_CLASS = { tamHop: 'rel-tam-hop', xungChieu: 'rel-xung-chieu', giap: 'rel-giap' };
+const RELATION_LABEL = { tamHop: 'Tam hợp', xungChieu: 'Xung chiếu', giap: 'Giáp' };
 
 /**
  * One chart cell. `palace` is a chartModel view model; overlays, formation and
@@ -71,13 +72,14 @@ function PalaceBox({ palace, position, onStarClick, onPalaceClick, selected = fa
                 </button>
             </div>
 
-            {(isTuan || isTriet || overlays.length > 0 || inFormation) && <div className="palace-boundary-labels">
+            {(isTuan || isTriet || overlays.length > 0 || inFormation || relation) && <div className="palace-boundary-labels">
                 {isTuan && <span className="tuan-label">Tuần</span>}
                 {isTriet && <span className="triet-label">Triệt</span>}
                 {overlays.map(overlay => <span key={overlay.id} className={`overlay-label overlay-${overlay.id}`} title={`${overlay.label}: ${overlay.detail} (${overlay.profile})`}>
                     <span aria-hidden="true">{overlay.short}</span><span className="visually-hidden">{overlay.label}</span>
                 </span>)}
                 {inFormation && <span className="formation-label">Cách cục</span>}
+                {RELATION_LABEL[relation] && <span className="relation-label">{RELATION_LABEL[relation]}</span>}
             </div>}
 
             <div className="major-stars-container">

@@ -29,10 +29,8 @@
 .card-arrow { flex-shrink: 0; font-size: .625rem; color: var(--muted); }
 .card-desc { font-size: var(--text-meta); line-height: 1.55; color: var(--ink-soft); }
 .card-status { margin-top: var(--space-1); color: var(--muted); }
-.card-disclaimer { margin-top: var(--space-2); }
 .cach-cuc-panel .card-detail { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px dashed var(--line-strong); font-size: var(--text-meta); line-height: 1.6; }
 .cach-cuc-panel .card-detail[hidden] { display: none; }
-.card-formula, .card-meaning { display: flex; flex-direction: column; gap: 2px; color: var(--ink-soft); }
 .formula-label { font-weight: 600; color: var(--ink); }
 .cach-cuc-card.highlighted { border-color: var(--tone); box-shadow: 0 0 0 2px color-mix(in srgb, var(--tone) 35%, transparent); }
 .card-stars { margin-top: var(--space-1); font-size: var(--text-meta); line-height: 1.55; color: var(--ink-soft); }

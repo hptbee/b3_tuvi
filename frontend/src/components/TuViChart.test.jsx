@@ -180,3 +180,24 @@ it('starts with the natal Mệnh even when it is also labeled Thân', async () =
   await user.click(screen.getByRole('button', { name: 'Đọc từng cung' }));
   expect(container.querySelector('.chart-focused .is-focused')).toHaveAttribute('data-position', '7');
 });
+
+it('falls back to an existing palace in focused view when the Mệnh box is missing', async () => {
+  const info = chart();
+  delete info.boxes[1];
+  const user = userEvent.setup();
+  const { container } = render(<TuViChart tuviInfo={info} lunarInfo={null} userInfo={{ hour: 8 }} />);
+  await user.click(screen.getByRole('button', { name: 'Đọc từng cung' }));
+  expect(container.querySelector('.chart-focused .is-focused')).toHaveAttribute('data-position', '6');
+});
+
+it('labels relation roles in text and returns focus after clearing the selection', async () => {
+  const user = userEvent.setup();
+  const { container } = show({ analysis: analysis(), analysisStatus: 'ready' });
+  await user.click(palace());
+  await user.click(screen.getByRole('button', { name: 'Đóng thông tin' }));
+  expect(container.querySelector('[data-position="7"] .relation-label')).toHaveTextContent('Xung chiếu');
+  expect(container.querySelector('[data-position="5"] .relation-label')).toHaveTextContent('Tam hợp');
+  expect(container.querySelector('[data-position="12"] .relation-label')).toHaveTextContent('Giáp');
+  await user.click(screen.getByRole('button', { name: 'Bỏ chọn cung' }));
+  expect(palace()).toHaveFocus();
+});

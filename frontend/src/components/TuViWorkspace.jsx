@@ -12,9 +12,11 @@ export default function TuViWorkspace({ chartData, userInfo }) {
   // Analysis depends on the birth input only; the panels re-report when it changes.
   const birth = [userInfo?.year, userInfo?.month, userInfo?.day, userInfo?.hour, userInfo?.gender].join('-');
   const [analysisState, setAnalysisState] = useState({ birth: null, status: 'loading', body: null });
-  const [formations, setFormations] = useState([]);
+  const [formationState, setFormationState] = useState({ birth: null, list: [] });
   const [highlight, setHighlight] = useState({ chart: null, id: null });
   const onAnalysis = useCallback((status, body) => setAnalysisState({ birth, status, body }), [birth]);
+  const onFormations = useCallback(list => setFormationState({ birth, list }), [birth]);
+  const formations = formationState.birth === birth ? formationState.list : [];
   const onHighlight = useCallback(id => setHighlight({ chart: chartData, id }), [chartData]);
   const current = analysisState.birth === birth ? analysisState : { status: 'loading', body: null };
   const analysis = useMemo(() => mapAnalysis(current.body), [current.body]);
@@ -29,7 +31,7 @@ export default function TuViWorkspace({ chartData, userInfo }) {
           analysis={analysis} analysisStatus={current.status} formations={formations} formation={formation} onClearFormation={() => onHighlight(null)} />
       </ChartScroll>
     </div>
-    <CachCucPanel chartData={chartData} userInfo={userInfo} onFormations={setFormations} highlightedId={highlightedId} onHighlight={onHighlight} />
+    <CachCucPanel chartData={chartData} userInfo={userInfo} onFormations={onFormations} highlightedId={highlightedId} onHighlight={onHighlight} />
     <StructuredAnalysis userInfo={userInfo} onAnalysis={onAnalysis} />
   </>;
 }

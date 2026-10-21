@@ -23,7 +23,7 @@ function relationRoles(relations) {
  * `formations` are optional; the chart stays usable from the chart response alone.
  */
 function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, analysis = null, analysisStatus = 'idle', formations = [], formation = null, onClearFormation }) {
-    const chart = useMemo(() => mapChart({ tuviInfo, normalizedChart, lunarInfo }), [tuviInfo, normalizedChart, lunarInfo]);
+    const chart = useMemo(() => mapChart({ tuviInfo, normalizedChart }), [tuviInfo, normalizedChart]);
     const [mode, setMode] = useState(() => typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 600px)').matches ? 'focused' : 'traditional');
     const [focusedPosition, setFocusedPosition] = useState(null);
     const [selection, setSelection] = useState(null);
@@ -46,7 +46,7 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, anal
     if (!chart) return null;
     const { palaces } = chart;
     const available = NAV_ORDER.filter(position => palaces[position]);
-    const focusPosition = available.includes(focusedPosition) ? focusedPosition : chart.menhId ?? available.find(position => palaces[position].isMenh) ?? available[0];
+    const focusPosition = available.includes(focusedPosition) ? focusedPosition : (available.includes(chart.menhId) ? chart.menhId : null) ?? available.find(position => palaces[position].isMenh) ?? available[0];
     const movePalace = offset => {
         const index = available.indexOf(focusPosition);
         setFocusedPosition(available[(index + offset + available.length) % available.length]);
@@ -88,12 +88,12 @@ function TuViChart({ lunarInfo, tuviInfo, normalizedChart = null, userInfo, anal
                 </div>}
             </div>
             <p className="chart-reading-guide">{mode === 'traditional' ? 'Giữ bố cục truyền thống. Trên màn hình nhỏ, cuộn ngang hoặc chọn “Đọc từng cung”.' : 'Chọn cung hoặc dùng hai nút mũi tên để đọc. Bạn có thể trở lại toàn bộ lá số bất cứ lúc nào.'}</p>
-            <details className="chart-legend"><summary>Ký hiệu trên lá số</summary><p>Chính tinh được in đậm; các sao phụ nằm ở hai cột bên dưới. Ký hiệu độ sáng giữ nguyên theo dữ liệu: M — Miếu, V — Vượng, Đ — Đắc, B — Bình, H — Hãm. Không có ký hiệu không đồng nghĩa với một mức độ sáng cụ thể.</p><p>Tuần và Triệt được ghi trong từng cung có dữ liệu tương ứng. Số bên cạnh tên cung là nhãn Đại hạn nguyên cục, không phải luận vận hạn đã duyệt. Nhãn nhỏ Lộc, Quyền, Khoa, Kỵ đặt cạnh sao gốc của Tứ Hóa trong cùng cung. ĐH, TH, T.Đức, N.Đức là vị trí theo công cụ đối chiếu thời gian bạn đã chọn. Màu sắc chỉ giúp phân biệt sao.</p></details>
+            <details className="chart-legend"><summary>Ký hiệu trên lá số</summary><p>Chính tinh được in đậm; các sao phụ nằm ở hai cột bên dưới. Ký hiệu độ sáng giữ nguyên theo dữ liệu: M — Miếu, V — Vượng, Đ — Đắc, B — Bình, H — Hãm. Không có ký hiệu không đồng nghĩa với một mức độ sáng cụ thể.</p><p>Tuần và Triệt được ghi trong từng cung có dữ liệu tương ứng. Số bên cạnh tên cung là nhãn Đại hạn nguyên cục, không phải luận vận hạn đã duyệt. Nhãn nhỏ Lộc, Quyền, Khoa, Kỵ đặt cạnh sao gốc của Tứ Hóa trong cùng cung. Khi chọn một cung, các cung Tam hợp (viền liền), Xung chiếu (viền gạch) và Giáp (viền chấm) được ghi nhãn. ĐH, TH, T.Đức, N.Đức là vị trí theo công cụ đối chiếu thời gian bạn đã chọn. Màu sắc chỉ giúp phân biệt sao.</p></details>
             {(selectedPalace || formation) && <div className="chart-highlight-status" role="status">
                 {selectedPalace && !isOpen && <p>Đang chọn cung <strong>{palaceTitle(selectedPalace)}</strong>{analysis?.relations?.[current.palaceId] ? ' — tam hợp, xung chiếu và giáp được đánh dấu trên lá số.' : '.'}
-                    {' '}<button type="button" className="text-button" onClick={() => setSelection(null)}>Bỏ chọn cung</button></p>}
+                    {' '}<button type="button" className="text-button" onClick={() => { const id = current.palaceId; setSelection(null); document.querySelector(`.tuvi-chart [data-position="${id}"] .cung-name-group`)?.focus(); }}>Bỏ chọn cung</button></p>}
                 {formation && <p>Đang đánh dấu cách cục <strong>{formation.name}</strong> trên lá số.{' '}
-                    {onClearFormation && <button type="button" className="text-button" onClick={onClearFormation}>Bỏ đánh dấu</button>}</p>}
+                    {onClearFormation && <button type="button" className="text-button" onClick={() => { onClearFormation(); document.getElementById('cach-cuc-heading')?.focus(); }}>Bỏ đánh dấu</button>}</p>}
             </div>}
             {isOpen && (
                 <dialog className="star-modal-content" ref={dialog} aria-labelledby={headingId} onCancel={event => { event.preventDefault(); closeInfo(); }} onKeyDown={event => {
