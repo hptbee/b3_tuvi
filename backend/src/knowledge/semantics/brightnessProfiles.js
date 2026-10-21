@@ -210,7 +210,10 @@ function profileBlockers(p) {
  *   printed label itself (no fold applied), the raw-label-only reading.
  * - An INFERRED cell is reported as INFERRED, never as DOCUMENTED.
  */
-export function lookupBrightness({ profileId, starId, branch, version, expected, useRawLabel } = {}, { profiles } = {}) {
+export function lookupBrightness(query, options) {
+    // null is treated like a missing argument (a destructuring default only covers undefined).
+    const { profileId, starId, branch, version, expected, useRawLabel } = query ?? {};
+    const { profiles } = options ?? {};
     const p = profileOf(profiles, profileId);
     const unknown = (reason) => ({ status: 'UNRESOLVED', grade: null, profile: { id: profileId ?? null, version: null, kind: null, registered: null, approval: null }, reasons: [reason] });
     if (!p) return unknown('PROFILE_NOT_FOUND');
@@ -250,7 +253,9 @@ export function lookupBrightness({ profileId, starId, branch, version, expected,
  * `inferenceIds` lists what an approval would have to cover; `gapReason` is set on UNRESOLVED cells. Whether the
  * cell may be served at all is lookupBrightness's answer, never this one.
  */
-export function describeBrightnessCell({ profileId, starId, branch } = {}, { profiles } = {}) {
+export function describeBrightnessCell(query, options) {
+    const { profileId, starId, branch } = query ?? {};
+    const { profiles } = options ?? {};
     const p = profileOf(profiles, profileId);
     if (!p || !usableProfile(p)) return null;
     const b = typeof branch === 'string' && BRANCH_TEXT.test(branch) ? Number(branch) : branch;

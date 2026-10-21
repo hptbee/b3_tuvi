@@ -153,3 +153,7 @@ Registered in `backend/scripts/runTests.mjs` `unitTests` and `docs/engineering/T
 - The FORMULA_BOUND gate is delegation to the formula runtime, not a semantic evaluation; the structural core of #1 is not restated here (F's `CONJOINS_RUNTIME_GATE` scenario covers that as an experiment).
 - Brightness and Tứ Hóa clauses are only ever unresolved placeholders; they await an approved profile and an owner decision.
 - The default legacy evaluator runs the whole pipeline once per chart. It is a test and audit tool, not a request-path component.
+
+## Gate scope (engineering review note)
+
+The gate turns on for any in-process options object with an own data property `enabled: true`. That includes null-prototype objects and a Proxy whose `getOwnPropertyDescriptor` trap reports it. Inherited or prototype-polluted values, strings, numbers and arrays do not turn it on. Only in-process callers can reach it: no route, request body, query or environment variable can set it, and the import graph from `backend/server.js` contains no `semantics/` module.
