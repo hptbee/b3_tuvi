@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "status": "AI semantic audit; not Source Review scoring, not a panel decision, not c9 cases, not expert verification, not a rights conclusion, not a release. Claims stay withheld.",
+  "base": "main 681fcdb",
+  "auditor": "claude-opus-5-5",
+  "cohort": {
+    "id": "solar-1984-1995-monthly15-hours0-6-12-18-sex-v1",
+    "charts": 1152,
+    "inputTuple": "{year, month, day:15, hour, gender} cast by backend/scripts/interpretationApplicability.mjs:32-38",
+    "reproducer": "docs/engineering/quality/claim-semantics/repro_01_07.mjs (flags: --cases, --latent)"
+  },
+  "classificationRules": {
+    "OVERMATCH_CONFIRMED": "source makes the qualifier a mandatory condition of the same governing statement AND >=1 cohort chart fires while it fails",
+    "UNDERMATCH_CONFIRMED": "source governing clause is satisfied on >=1 cohort chart where the predicate does not fire",
+    "SEMANTICALLY_ALIGNED": "predicate equals the mandatory conditions of the governing clause; unevaluated clauses are separate and either same-valence or unmet in the cohort",
+    "REQUIRES_OWNER_DECISION": "literal predicate matches, but an authority or clause-scope question that the committed text cannot settle decides whether cohort hits are in scope",
+    "INSUFFICIENT_EVIDENCE": "the committed files cannot establish the governing statement or its conditions"
+  },
+  "sixAdverse": ["kinh_duong", "da_la", "hoa_tinh", "linh_tinh", "dia_khong", "dia_kiep"],
+  "claims": [
+    {
+      "n": 1,
+      "claimId": "interp-tu-phu-dong-cung-giap-menh",
+      "claimRecord": "docs/knowledge/interpretation-claims.json:6-32",
+      "classification": "REQUIRES_OWNER_DECISION",
+      "provenance": {
+        "sourceId": "thai-thu-lang-tan-bien",
+        "editionId": "tan-bien-retypeset-277-cover-1956",
+        "locator": "phu-giai/57",
+        "spanFile": "docs/knowledge/passages/tu-phu-dong-cung/span.txt",
+        "spanSha256": "107476e3995c1079965e52f718cd90696e226a9dcab0ca27b43d1c0f4b6b559b",
+        "formulaSourceDigest": "f58dc4692312e3b8e17dedf7ce2bc33b540716fdc4c72959d47be3572e80f384 (span without final LF; docs/knowledge/decisions/tu-phu-dong-cung.json:13)",
+        "wordingSha256": "59501bc9c1bbffbc59ffdaa0c2658d9ceb96d71dde9262f4d63c7ad2734f034b (not recorded in decision)",
+        "interpretationDecision": "docs/knowledge/interpretation-decisions/tu-phu-dong-cung.json (AI_CROSS_REVIEWED; no sourceDigest/contextFile/wordingDigest fields)",
+        "formulaDecision": "docs/knowledge/decisions/tu-phu-dong-cung.json (AI_ACCEPTED, MATCH)",
+        "reviews": ["docs/knowledge/reviews/tu-phu-dong-cung-interpretation/review-a.json", "docs/knowledge/reviews/tu-phu-dong-cung-interpretation/review-b.json"],
+        "bindingPins": "backend/src/knowledge/interpretationBinding.js:10-37",
+        "rights": "T1, holder UNKNOWN"
+      },
+      "governingStatement": "Span line 1 is a verse: Tử Vi and Thiên Phủ in one palace WITH NO Sát -> a Giáp-year person enjoys lifelong blessing. Line 2 is a modern commentary: it places the configuration in Mệnh at Dần/Thân, then (the approved sentence) states with a certainty marker that Giáp-year people with 'this configuration' are blessed for life and gain wealth and rank; other stems get a weaker favourable sentence.",
+      "runtimePredicate": {
+        "conditionTree": null,
+        "formulaGate": "formulaV1.mjs:94-99 rule {target: menh, branches: [Dần, Thân], samePalace: [Tử Vi, Thiên Phủ]} profile tan-bien; eligibility.js:148 formulaIsCondition, :155-161 bound hit on same palace",
+        "yearStem": "chart.lunar.canName === 'Giáp' (eligibility.js:151-154)",
+        "other": "formation_or_grade_promoted blocks if grade satisfied (eligibility.js:163-165)"
+      },
+      "positiveConditions": ["palace=menh", "branch in {Dần, Thân}", "tu_vi in host", "thien_phu in host", "lunar year stem Giáp"],
+      "negativeConditions": [],
+      "unevaluatedModifiers": ["grade (not_certified)", "breaking (not_implemented)"],
+      "unevaluatedExclusions": ["verse 'vô Sát' (no adverse star) - no operand in the predicate; scope (host / tam phương / flanks) and membership (four vs six stars) undefined"],
+      "unresolvedAmbiguities": [
+        "Authority: whether the commentary sentence ('this configuration') inherits the verse's no-Sát condition or only the preceding commentary sentence's Mệnh Dần/Thân definition",
+        "Scope of Sát: in host only, tam phương tứ chính, or including flanking palaces",
+        "Membership of Sát: four (Kình, Đà, Hỏa, Linh) or six (plus Không, Kiếp)"
+      ],
+      "conflicts": ["formula kinh_da_giap_menh (adverse flanking) matches on the same Mệnh palace in 2/2 cohort hits"],
+      "wordingRisk": "HIGH - certainty marker, lifelong determinism, wealth-and-rank promise, copied from a downstream commentator",
+      "sourceReviewReadiness": "NOT_READY - owner scope decision, HW3-C-08, HRP-01, PANEL-APPOINT, rights record (T1) missing; decision record lacks in-record digests; no context file",
+      "runtimeFalsePositiveRisk": "HIGH (latent): 2/2 cohort hits sit between Kình/Đà and Hỏa/Linh; outside the cohort 35 Giáp Tử-Phủ-Mệnh charts with one of the six adverse stars IN the host fire (--latent)",
+      "independentValidation": "none beyond the two AI reviews; no fixtures; no second witness of the commentary",
+      "overmatchTest": {
+        "a_mandatoryInSameStatement": "met for the verse; not settled for the approved commentary sentence",
+        "b_cohortCaseWhereConditionFails": "0 under host or tam-phương scope; 2 only if flanking counts",
+        "confirmed": false
+      },
+      "cohortCounts": {"fires": 2, "sixInHost": 0, "sixInTamPhuong": 0, "sixInFlanks": 2, "nonGiapTuPhuMenhExcluded": 12},
+      "cases": [
+        {"input": {"year": 1994, "month": 2, "day": 15, "hour": 0, "gender": -1}, "cohort": true, "palace": "menh", "branch": "Dần", "fires": true, "condition": "vô Sát holds in host and tam phương; fails only if flanks count (Kình, Đà, Hỏa, Linh in the two flanking palaces)"},
+        {"input": {"year": 1994, "month": 2, "day": 15, "hour": 0, "gender": 1}, "cohort": true, "palace": "menh", "branch": "Dần", "fires": true, "condition": "same as above"},
+        {"input": {"year": 1986, "month": 11, "day": 15, "hour": 6, "gender": -1}, "cohort": true, "palace": "menh", "branch": "Thân", "fires": false, "condition": "negative: Bính stem (year_stem_not_met); Địa Không in host"},
+        {"input": {"year": 1984, "month": 2, "day": 7, "hour": 0, "gender": 1}, "cohort": false, "palace": "menh", "branch": "Dần", "fires": true, "condition": "OUTSIDE COHORT: Hỏa Tinh in host; fires although verse condition fails under any scope"},
+        {"input": {"year": 1984, "month": 5, "day": 6, "hour": 6, "gender": 1}, "cohort": false, "palace": "menh", "branch": "Dần", "fires": true, "condition": "OUTSIDE COHORT: Địa Kiếp in host; fails under six-star membership"}
+      ]
+    },
+    {
+      "n": 2,
+      "claimId": "interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+      "claimRecord": "docs/knowledge/interpretation-claims.json:33-104",
+      "classification": "UNDERMATCH_CONFIRMED",
+      "secondaryFlags": ["REQUIRES_OWNER_DECISION: scope of the not-prosperous clause over co-host branches"],
+      "provenance": {
+        "sourceId": "ziwei-quanshu-iztro-transcription", "editionId": "iztro-juan2-2f00e2ab0c80", "locator": "juan2/財帛宮/紫微",
+        "spanFile": "docs/knowledge/research/juan2-palace/tai-tuvi-span.txt", "spanSha256": "e1775da2696c9c9069a6f6229b7bb606bfebad004c9e41dc38bab1eb6928599c",
+        "contextFile": "docs/knowledge/research/juan2-palace/I02-full-section.txt", "contextSha256": "d01cdb3c1b04aefd5a835d6829c416cab5ccdb46a257d55c4466dfb4288430f5",
+        "wordingSha256": "9547777c07d6557d074baf62d5669d78b53f03caaa92ed90604a538f39866067",
+        "decision": "docs/knowledge/interpretation-decisions/juan2-tai-tuvi.json", "digestsMatchRecorded": true,
+        "reviews": ["docs/knowledge/reviews/juan2-palace/review-a.json", "docs/knowledge/reviews/juan2-palace/review-b.json"],
+        "sourcePin": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb"
+      },
+      "governingStatement": "Tử Vi entry of the Tài Bạch section (context line 634): opening favourable image; then one clause 'add [list of six adverse stars: Kình, Đà, Hỏa, Linh, Không, Kiếp] -> 不旺'; then five co-host branches (Phá, Tướng, Phủ with a Tả/Hữu rider, Thất Sát with an auspicious rider).",
+      "runtimePredicate": {"conditionTree": "and(star_present tai_bach Tử Vi, or(star_present Kình Dương | Đà La | Hỏa Tinh | Linh Tinh)) - claims.json:53-87; evaluated direct host via eligibility.js:85-111"},
+      "positiveConditions": ["palace=tai_bach", "tu_vi in host", "any of kinh_duong, da_la, hoa_tinh, linh_tinh in host"],
+      "negativeConditions": [],
+      "unevaluatedModifiers": ["co-host branch clauses (Phủ favourable 2/22, Thất Sát needs auspicious rider 4/22, Tham 6, Phá 2, Tướng 3)"],
+      "unevaluatedExclusions": ["Không/Kiếp members of the same alternative list (khong_kiep_aliases_not_implemented)"],
+      "unresolvedAmbiguities": ["Whether the not-prosperous clause governs only the solo opening or every co-host branch", "Alias of 空 (Địa Không vs Thiên Không)"],
+      "conflicts": ["co-fires with #6 on 2 cohort charts (same sentence, different clause)"],
+      "wordingRisk": "MEDIUM - finance adverse; wording names the four stars, so it does not claim the full list",
+      "sourceReviewReadiness": "NOT_READY - shared owner gates; c3 must settle four vs six stars",
+      "runtimeFalsePositiveRisk": "MEDIUM - 17/22 hits have a co-host major whose own branch may govern; 2/22 are Tử+Phủ with a favourable branch",
+      "independentValidation": "model-derived fixtures (fixturesDigest 506cd41c...); batch-shared AI reviews with #3; single iztro witness",
+      "undermatchTest": {"sourceClauseSatisfied": "Tử Vi in host + Địa Không or Địa Kiếp, none of the four", "cohortCases": 6, "confirmed": true, "note": "disclosed by design (direct_host_sufficient_subset_only); confirmation assumes 空劫 = Địa Không/Địa Kiếp"},
+      "cohortCounts": {"fires": 22, "fourInHost": 22, "khongKiepInHost": 0, "coHostMajor": 17, "undermatchCharts": 6},
+      "cases": [
+        {"input": {"year": 1984, "month": 3, "day": 15, "hour": 0, "gender": -1}, "palace": "tai_bach", "branch": "Hợi", "fires": false, "condition": "UNDERMATCH: Tử Vi + Thất Sát with Địa Không and Địa Kiếp in host, none of the four"},
+        {"input": {"year": 1984, "month": 3, "day": 15, "hour": 0, "gender": 1}, "palace": "tai_bach", "branch": "Hợi", "fires": false, "condition": "UNDERMATCH: as above"},
+        {"input": {"year": 1987, "month": 9, "day": 15, "hour": 18, "gender": -1}, "palace": "tai_bach", "branch": "Thân", "fires": false, "condition": "UNDERMATCH: Tử Vi + Thiên Phủ with Địa Kiếp in host"},
+        {"input": {"year": 1987, "month": 10, "day": 15, "hour": 18, "gender": 1}, "palace": "tai_bach", "branch": "Thân", "fires": false, "condition": "UNDERMATCH: Tử Vi + Thiên Phủ with Địa Kiếp in host"},
+        {"input": {"year": 1984, "month": 6, "day": 15, "hour": 0, "gender": -1}, "palace": "tai_bach", "branch": "Dần", "fires": true, "condition": "SCOPE: Tử Vi + Thiên Phủ + Hỏa Tinh; Phủ co-host branch is favourable; whether the not-prosperous clause governs is unresolved"}
+      ]
+    },
+    {
+      "n": 3,
+      "claimId": "interp-quanshu-phuc-duc-dong-luong-host",
+      "claimRecord": "docs/knowledge/interpretation-claims.json:105-149",
+      "classification": "SEMANTICALLY_ALIGNED",
+      "provenance": {
+        "sourceId": "ziwei-quanshu-iztro-transcription", "editionId": "iztro-juan2-2f00e2ab0c80", "locator": "juan2/福德宮/天同",
+        "spanFile": "docs/knowledge/research/juan2-palace/phuc-dong-span.txt", "spanSha256": "d0ef3ada30bc2f7c5a9ec33e3d94ad295a05ba621db929c8812b11cffe711798",
+        "contextFile": "docs/knowledge/research/juan2-palace/I04-full-section.txt", "contextSha256": "94595d84e838faa7e43d2c424c63d0268e10eb77789f0c37a36f857b0b658039",
+        "wordingSha256": "21613f14fa8a4527bd816f43e9ed5b2b894071b77a2df3bb857a17a195ce27bd",
+        "decision": "docs/knowledge/interpretation-decisions/juan2-phuc-dong-luong.json", "digestsMatchRecorded": true,
+        "reviews": ["docs/knowledge/reviews/juan2-palace/review-a.json", "docs/knowledge/reviews/juan2-palace/review-b.json"]
+      },
+      "governingStatement": "Thiên Đồng entry of the Phúc Đức section (context line 796): opening (happiness, blessing, longevity), Cự co-host (more worry), Thái Âm co-host (enjoyment), Lương co-host -> 清閑快樂. The entry has no adverse-star tail. The section has no Thiên Lương entry.",
+      "runtimePredicate": {"conditionTree": "same_palace phuc_duc [Thiên Đồng, Thiên Lương] - claims.json:125-132"},
+      "positiveConditions": ["palace=phuc_duc", "thien_dong in host", "thien_luong in host"],
+      "negativeConditions": [],
+      "unevaluatedModifiers": ["opening clause longevity (wording disclaims it)"],
+      "unevaluatedExclusions": [],
+      "unresolvedAmbiguities": ["Đồng-Cự tension recorded as limitation; not applicable (Cự cannot co-host with Đồng+Lương)"],
+      "conflicts": [],
+      "wordingRisk": "LOW",
+      "sourceReviewReadiness": "NOT_READY - shared owner gates only",
+      "runtimeFalsePositiveRisk": "LOW - Không/Kiếp in host 8/20 is context only; the entry carries no tail to evaluate",
+      "independentValidation": "model-derived fixtures (fixturesDigest ef558ca0...); batch-shared AI reviews with #2",
+      "cohortCounts": {"fires": 20, "sixInHost": 8, "khongKiepInHost": 8},
+      "cases": [
+        {"input": {"year": 1989, "month": 6, "day": 15, "hour": 12, "gender": -1}, "palace": "phuc_duc", "branch": "Dần", "fires": true, "condition": "positive, no adverse star in host/flanks/tam phương"},
+        {"input": {"year": 1984, "month": 3, "day": 15, "hour": 6, "gender": -1}, "palace": "phuc_duc", "branch": "Dần", "fires": true, "condition": "positive; Địa Kiếp in host - no source clause in this entry addresses it"}
+      ]
+    },
+    {
+      "n": 4,
+      "claimId": "interp-quanshu-quan-loc-co-cu-dau-host",
+      "claimRecord": "docs/knowledge/interpretation-claims.json:150-211",
+      "classification": "SEMANTICALLY_ALIGNED",
+      "provenance": {
+        "sourceId": "ziwei-quanshu-iztro-transcription", "editionId": "iztro-juan2-2f00e2ab0c80", "locator": "juan2/官祿宮/巨門",
+        "spanFile": "docs/knowledge/research/juan2-palace/quan-co-cu-dau-source-span.txt", "spanSha256": "fbc4fea90b59869622d5fc3a06dd1ecdbb69060d3d7226135cb0af4d23f60f77",
+        "contextFile": "docs/knowledge/research/juan2-palace/quan-co-cu-dau-review-context.txt", "contextSha256": "e9e86155c9bf6d83741aeb4cbca33bd577033e48f64522cf2da1535ec91062eb",
+        "wordingSha256": "50de43c0de63e3c1476c087ce1405a0da32df7c3039d64595df6261a7b664e1f",
+        "decision": "docs/knowledge/interpretation-decisions/juan2-quan-co-cu-dau.json", "digestsMatchRecorded": true,
+        "reviews": ["docs/knowledge/reviews/juan2-palace/review-quan-a.json", "docs/knowledge/reviews/juan2-palace/review-quan-b.json"]
+      },
+      "governingStatement": "Cự Môn entry of the Quan Lộc section (span lines 1-2): 入廟 opening, Thái Dương co-host, then a Thiên Cơ co-host branch split by host branch (Mão favourable 吉美; Dậu 雖美 but without lasting continuity), then a 陷宮 clause, then 'add six adverse -> 更不美, dismissal'.",
+      "runtimePredicate": {"conditionTree": "and(same_palace quan_loc [Thiên Cơ, Cự Môn], branch quan_loc [Dậu]) - claims.json:170-189"},
+      "positiveConditions": ["palace=quan_loc", "thien_co in host", "cu_mon in host", "host branch Dậu"],
+      "negativeConditions": [],
+      "unevaluatedModifiers": ["入廟 opening clause co-applies (Juan2 Cự block gives Mão/Dậu 入廟; engine Cự M 4/4)"],
+      "unevaluatedExclusions": ["six-adverse tail (0/4 cohort hits have any in host)"],
+      "unresolvedAmbiguities": ["Attachment of the tail: the 更 reads as continuing the 陷宮 clause, which by the source's own branch table does not apply at Mão/Dậu; whole-entry attachment not excluded"],
+      "conflicts": [],
+      "wordingRisk": "LOW-MEDIUM - career; wording embeds a 5-character Han run (cf. RN-4)",
+      "sourceReviewReadiness": "NOT_READY - shared owner gates; source vs engine brightness (c3)",
+      "runtimeFalsePositiveRisk": "LOW",
+      "independentValidation": "model-derived fixtures (fixturesDigest e1aa4f4d...); one review pair",
+      "cohortCounts": {"fires": 4, "sixInHost": 0, "sixInTamPhuong": 3},
+      "cases": [
+        {"input": {"year": 1985, "month": 2, "day": 15, "hour": 18, "gender": 1}, "palace": "quan_loc", "branch": "Dậu", "fires": true, "condition": "positive; tail unmet in host"},
+        {"input": {"year": 1984, "month": 8, "day": 15, "hour": 6, "gender": -1}, "palace": "quan_loc", "branch": "Dậu", "fires": true, "condition": "positive; Kình Dương in opposite palace only - tail is host-silent on scope"}
+      ]
+    },
+    {
+      "n": 5,
+      "claimId": "interp-quanshu-phuc-co-cu-host",
+      "claimRecord": "docs/knowledge/interpretation-claims.json:212-260",
+      "classification": "SEMANTICALLY_ALIGNED",
+      "provenance": {
+        "sourceId": "ziwei-quanshu-iztro-transcription", "editionId": "iztro-juan2-2f00e2ab0c80", "locator": "juan2/福德宮/天機+巨門",
+        "spanFile": "docs/knowledge/research/juan2-palace/phuc-co-cu-complete-spans.txt", "spanSha256": "ecab3739a743b233911914a43ef297847c2328b60254bddbed4e69c559f7b186",
+        "contextFile": "docs/knowledge/research/juan2-palace/phuc-full-section.txt", "contextSha256": "1ad123491278d5fcc8c568956085100468f59e45bc57035339586d3387bc5757",
+        "wordingSha256": "5804e6d68fb5de7bdd03d50decc0280aaf2faaae002296f31409c16ace3fe9ac",
+        "decision": "docs/knowledge/interpretation-decisions/juan2-phuc-co-cu.json", "digestsMatchRecorded": true,
+        "reviews": ["docs/knowledge/reviews/juan2-palace/review-phuc-co-cu-a.json", "docs/knowledge/reviews/juan2-palace/review-phuc-co-cu-b.json"]
+      },
+      "governingStatement": "Two reciprocal entries in Phúc Đức: the Thiên Cơ entry's Cự co-host branch (勞力欠安) and the Cự Môn entry's Thiên Cơ co-host branch (心忙不安); each entry ends with a six-adverse tail of the same (adverse) direction.",
+      "runtimePredicate": {"conditionTree": "same_palace phuc_duc [Thiên Cơ, Cự Môn] - claims.json:232-239"},
+      "positiveConditions": ["palace=phuc_duc", "thien_co in host", "cu_mon in host"],
+      "negativeConditions": [],
+      "unevaluatedModifiers": ["six-adverse tails of both entries (intensifiers, same valence)"],
+      "unevaluatedExclusions": [],
+      "unresolvedAmbiguities": ["whether tail-met hits should add the tail text (under-description, not over-match)"],
+      "conflicts": [],
+      "wordingRisk": "MEDIUM - wellbeing/mental-state imagery; wording disclaims health and personality",
+      "sourceReviewReadiness": "NOT_READY - shared owner gates",
+      "runtimeFalsePositiveRisk": "LOW",
+      "independentValidation": "packet independent-fixtures.json + actual-review-checks (model-run, pinned iztro re-fetch); single witness",
+      "cohortCounts": {"fires": 18, "sixInHost": 6},
+      "cases": [
+        {"input": {"year": 1988, "month": 7, "day": 15, "hour": 12, "gender": -1}, "palace": "phuc_duc", "branch": "Mão", "fires": true, "condition": "positive; tail unmet in host"},
+        {"input": {"year": 1990, "month": 11, "day": 15, "hour": 6, "gender": -1}, "palace": "phuc_duc", "branch": "Dậu", "fires": true, "condition": "positive; tail met (Kình Dương in host) - same direction"},
+        {"input": {"year": 1995, "month": 7, "day": 15, "hour": 12, "gender": -1}, "palace": "phuc_duc", "branch": "Mão", "fires": true, "condition": "positive; tail met (Hỏa Tinh in host)"}
+      ]
+    },
+    {
+      "n": 6,
+      "claimId": "interp-quanshu-tai-tuvi-pha-quan-host",
+      "claimRecord": "docs/knowledge/interpretation-claims.json:261-310",
+      "classification": "SEMANTICALLY_ALIGNED",
+      "secondaryFlags": ["REQUIRES_OWNER_DECISION (inter-claim): precedence vs #2 on 2 cohort charts"],
+      "provenance": {
+        "sourceId": "ziwei-quanshu-iztro-transcription", "editionId": "iztro-juan2-2f00e2ab0c80", "locator": "juan2/財帛宮/紫微+破軍",
+        "spanFile": "docs/knowledge/research/juan2-palace/tai-tuvi-pha-complete-spans.txt", "spanSha256": "97c498dbad297a90345a1817af3c8ec19d8793ec67fb1802f88972123efc5df5",
+        "contextFile": "docs/knowledge/research/juan2-palace/tai-full-section.txt", "contextSha256": "18e05f3a45cf27553642da48035fa263e267e90d49c9a1211df734a6dc54ee13",
+        "wordingSha256": "21fb32648cbd151dd37c62859254200885d7557a18b06ce4f6cd63bb2ff76fb5",
+        "decision": "docs/knowledge/interpretation-decisions/juan2-tai-tuvi-pha.json", "digestsMatchRecorded": true,
+        "reviews": ["docs/knowledge/reviews/juan2-palace/review-tai-tuvi-pha-a.json", "docs/knowledge/reviews/juan2-palace/review-tai-tuvi-pha-b.json"]
+      },
+      "governingStatement": "Tử Vi entry of Tài Bạch, Phá co-host branch -> 先難後易. Reciprocal Phá Quân entry: branch clauses for Tý/Ngọ, Thìn/Tuất and 陷宮, a Vũ co-host clause, a differently worded Tử Vi co-host clause, a Liêm co-host clause, then 'add 空劫 -> 極貧'.",
+      "runtimePredicate": {"conditionTree": "same_palace tai_bach [Tử Vi, Phá Quân] - claims.json:281-288"},
+      "positiveConditions": ["palace=tai_bach", "tu_vi in host", "pha_quan in host"],
+      "negativeConditions": [],
+      "unevaluatedModifiers": ["Tử Vi entry's not-prosperous clause (2/10 have one of the four in host)", "Phá entry 陷宮 clause (not applicable: packet branch-brightness-context gives Phá 旺 at Sửu/Mùi; engine Phá V 10/10)"],
+      "unevaluatedExclusions": ["Phá entry 空劫 tail (0/10 in host)"],
+      "unresolvedAmbiguities": ["reciprocal phrasing not harmonized (same-direction meaning)", "precedence when the not-prosperous clause is also met"],
+      "conflicts": ["co-fires with #2 on 2 cohort charts"],
+      "wordingRisk": "MEDIUM - finance; extreme-poverty tail adjacent in the span must not surface",
+      "sourceReviewReadiness": "NOT_READY - shared owner gates",
+      "runtimeFalsePositiveRisk": "LOW-MEDIUM",
+      "independentValidation": "packet independent-fixtures.json + actual-review-checks (model-run); ERRATA.md corrects an intake statement only",
+      "cohortCounts": {"fires": 10, "fourInHost": 2, "khongKiepInHost": 0, "coFireWith2": 2},
+      "cases": [
+        {"input": {"year": 1986, "month": 8, "day": 15, "hour": 18, "gender": -1}, "palace": "tai_bach", "branch": "Mùi", "fires": true, "condition": "positive; no adverse star in host"},
+        {"input": {"year": 1988, "month": 8, "day": 15, "hour": 6, "gender": -1}, "palace": "tai_bach", "branch": "Sửu", "fires": true, "condition": "Linh Tinh in host: #2 also fires (precedence)"},
+        {"input": {"year": 1991, "month": 2, "day": 15, "hour": 18, "gender": -1}, "palace": "tai_bach", "branch": "Sửu", "fires": true, "condition": "Linh Tinh in host: #2 also fires (precedence)"}
+      ]
+    },
+    {
+      "n": 7,
+      "claimId": "interp-quanshu-quan-co-cu-mao-host",
+      "claimRecord": "docs/knowledge/interpretation-claims.json:311-372",
+      "classification": "REQUIRES_OWNER_DECISION",
+      "provenance": {
+        "sourceId": "ziwei-quanshu-iztro-transcription", "editionId": "iztro-juan2-2f00e2ab0c80", "locator": "juan2/官祿宮/巨門",
+        "spanFile": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-source-span.txt", "spanSha256": "ae7aec7a8cb175d88b956f6562e7ccc138b45c65268c7bd0f7a7aba5a0966443",
+        "contextFile": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-context.txt", "contextSha256": "bc5cb3737a70e083f983b4498af51281a266ae35ba2df71aa75fa46e7ad42ba4",
+        "wordingSha256": "4ac9b9acbb853b7c601c5d2df4e13c2b41522eb489125177ad101fc500efbb62",
+        "decision": "docs/knowledge/interpretation-decisions/juan2-quan-co-cu-mao.json", "digestsMatchRecorded": true,
+        "reviews": ["docs/knowledge/reviews/juan2-palace/review-quan-mao-a.json", "docs/knowledge/reviews/juan2-palace/review-quan-mao-b.json"]
+      },
+      "governingStatement": "Same Cự Môn sentence as #4; the Mão branch of the Thiên Cơ co-host clause -> 吉美 (favourable). The sentence later carries the 陷宮 clause and the six-adverse 更不美 tail of opposite valence.",
+      "runtimePredicate": {"conditionTree": "and(same_palace quan_loc [Thiên Cơ, Cự Môn], branch quan_loc [Mão]) - claims.json:331-350"},
+      "positiveConditions": ["palace=quan_loc", "thien_co in host", "cu_mon in host", "host branch Mão"],
+      "negativeConditions": [],
+      "unevaluatedModifiers": ["入廟 opening clause co-applies 18/18"],
+      "unevaluatedExclusions": ["six-adverse tail of opposite valence - met in host on 4/18 hits"],
+      "unresolvedAmbiguities": ["Tail attachment (陷宮-only vs whole entry) decides whether 4/18 favourable hits are contradicted by the same sentence", "Mệnh-section Cự block (context, labelled not a Quan qualifier) calls Giáp-born Cự at Mão with Kình a broken pattern; cohort case 1984-11-15 h0 matches that configuration in Quan Lộc"],
+      "conflicts": ["intra-sentence opposite valence on 4/18 hits"],
+      "wordingRisk": "LOW - short favourable note; disclaims ranking",
+      "sourceReviewReadiness": "NOT_READY - shared owner gates; c6 must decide tail scope",
+      "runtimeFalsePositiveRisk": "MEDIUM - favourable branch shown on 4/18 hits where the opposite-valence tail is met",
+      "independentValidation": "packet independent-fixtures.json + actual-review-checks (model-run); shares the span with #4",
+      "overmatchTest": {"a_mandatoryInSameStatement": "not met - the tail is a separate clause, not a qualifier of the Mão branch", "b_cohortCaseWhereConditionFails": "4 charts meet the tail", "confirmed": false},
+      "cohortCounts": {"fires": 18, "sixInHost": 4},
+      "cases": [
+        {"input": {"year": 1984, "month": 11, "day": 15, "hour": 0, "gender": -1}, "palace": "quan_loc", "branch": "Mão", "fires": true, "condition": "tail met: Kình Dương in host (Giáp year)"},
+        {"input": {"year": 1984, "month": 11, "day": 15, "hour": 0, "gender": 1}, "palace": "quan_loc", "branch": "Mão", "fires": true, "condition": "tail met: Kình Dương in host (Giáp year)"},
+        {"input": {"year": 1989, "month": 11, "day": 15, "hour": 0, "gender": -1}, "palace": "quan_loc", "branch": "Mão", "fires": true, "condition": "tail met: Hỏa Tinh in host"},
+        {"input": {"year": 1989, "month": 11, "day": 15, "hour": 0, "gender": 1}, "palace": "quan_loc", "branch": "Mão", "fires": true, "condition": "tail met: Hỏa Tinh in host"},
+        {"input": {"year": 1991, "month": 2, "day": 15, "hour": 6, "gender": 1}, "palace": "quan_loc", "branch": "Mão", "fires": true, "condition": "positive; tail unmet in host"}
+      ]
+    }
+  ],
+  "totals": {"OVERMATCH_CONFIRMED": 0, "UNDERMATCH_CONFIRMED": 1, "SEMANTICALLY_ALIGNED": 4, "REQUIRES_OWNER_DECISION": 2, "INSUFFICIENT_EVIDENCE": 0}
+}
