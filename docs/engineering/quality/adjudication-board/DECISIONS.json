@@ -1,0 +1,358 @@
+{
+  "version": "b3-adjudication-board/v1",
+  "date": "2026-10-22",
+  "baseline": "main fc7278b",
+  "board": {
+    "A": "primary source analyst - claude-opus-5-5",
+    "B": "edition critic - claude-opus-5-5",
+    "C": "classical domain interpreter - claude-sonnet-5-5",
+    "Lead": "synthesis - claude-opus-5-5",
+    "note": "All members are Claude models (Opus/Sonnet). Independence = separate contexts with no access to each other's round-1 files or the Lead's view; NOT independent model families."
+  },
+  "rule": "PROVISIONAL requires at least 2 of 3 members choosing the same reading and no member rejecting it; 2 or more abstentions -> ABSTAIN. Round-2 safety (F) and adversarial (G) reviews may downgrade.",
+  "status": "DRAFT_PENDING_ROUND2",
+  "decisions": [
+    {
+      "decisionId": "B3-ADJ-v1-001",
+      "question": "Q3 #2: kong-jie (空劫) membership",
+      "claims": "#2",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "I2-B: Địa Không + Địa Kiếp join the adverse set (host palace, every co-host)",
+      "confidence": "MEDIUM",
+      "boardPositions": {
+        "A": "PROVISIONAL I2-B (MEDIUM)",
+        "B": "PROVISIONAL I2-B (medium-high); reject Thiên Không",
+        "C": "PROVISIONAL I2-B (0.85)"
+      },
+      "cohortImpact": "#2 fires 22 -> 28 (+6)",
+      "reversalConditions": "A committed source witness assigning the term to Thiên Không, or a registered-edition variant",
+      "dissent": "",
+      "implementInProvisionalProfile": true,
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "decisionId": "B3-ADJ-v1-002",
+      "question": "Q1/Q3 #2: co-host scope of the adverse clause",
+      "claims": "#2",
+      "verdict": "KEEP_CURRENT",
+      "reading": "every co-host stays in scope",
+      "confidence": "LOW-MEDIUM",
+      "boardPositions": {
+        "A": "KEEP_CURRENT",
+        "B": "KEEP_CURRENT (rejects the R-CO-by-function rationale)",
+        "C": "KEEP_CURRENT (0.6)"
+      },
+      "cohortImpact": "none",
+      "reversalConditions": "Evidence that co-host entries override the adverse clause in this section",
+      "dissent": "",
+      "implementInProvisionalProfile": false,
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "decisionId": "B3-ADJ-v1-003",
+      "question": "Q1/Q5 #9: Thiên Cơ co-host precedence",
+      "claims": "#9",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "9B: the opposite-direction Thiên Cơ co-host clause withholds the opening note",
+      "confidence": "LOW-MEDIUM",
+      "boardPositions": {
+        "A": "PROVISIONAL 9B (MEDIUM)",
+        "B": "PROVISIONAL 9B (medium)",
+        "C": "ABSTAIN (0.45); fallback 9B"
+      },
+      "cohortImpact": "#9 fires 92 -> 74 (-18)",
+      "reversalConditions": "A classical reading that both clauses co-apply, or a witness showing the Cơ clause is an intensifier",
+      "dissent": "C abstains: the Cơ clause is mild and in another dimension",
+      "implementInProvisionalProfile": true,
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "decisionId": "B3-ADJ-v1-004",
+      "question": "Q1/Q2/Q6 #12: adverse tail",
+      "claims": "#12",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "12B-host: the six named sát in the host palace withhold the opening (exclusion; no harm note)",
+      "confidence": "MEDIUM",
+      "boardPositions": {
+        "A": "PROVISIONAL host exclusion (MEDIUM)",
+        "B": "PROVISIONAL host exclusion (medium)",
+        "C": "PROVISIONAL host exclusion (0.6)"
+      },
+      "cohortImpact": "#12 fires 88 -> 45 (-43)",
+      "reversalConditions": "Evidence the tail is zone-wider or only an intensifier",
+      "dissent": "",
+      "implementInProvisionalProfile": true,
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "decisionId": "B3-ADJ-v1-005",
+      "question": "Q1/Q2/Q6 #13: adverse (discord) tail",
+      "claims": "#13",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "13B-host: the six named sát in the host palace withhold the opening (exclusion; no note)",
+      "confidence": "LOW-MEDIUM",
+      "boardPositions": {
+        "A": "PROVISIONAL host exclusion (LOW)",
+        "B": "PROVISIONAL host exclusion (medium)",
+        "C": "PROVISIONAL host exclusion (0.55)"
+      },
+      "cohortImpact": "#13 fires 96 -> 56 (-40)",
+      "reversalConditions": "Evidence the discord tail does not oppose the opening",
+      "dissent": "A: the discord tail does not strictly contradict the spouse image (LOW)",
+      "implementInProvisionalProfile": true,
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "decisionId": "B3-ADJ-v1-006",
+      "question": "Q1/Q2/Q6 #14: adverse (harm) tail",
+      "claims": "#14",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "14B-host: the six named sát in the host palace withhold the opening",
+      "confidence": "MEDIUM",
+      "boardPositions": {
+        "A": "PROVISIONAL",
+        "B": "PROVISIONAL",
+        "C": "PROVISIONAL (0.55)"
+      },
+      "cohortImpact": "with B3-ADJ-v1-007: #14 fires 114 -> 56",
+      "reversalConditions": "As B3-ADJ-v1-004",
+      "dissent": "",
+      "implementInProvisionalProfile": true,
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "decisionId": "B3-ADJ-v1-007",
+      "question": "Q1 #14: Vũ Khúc co-host clause",
+      "claims": "#14",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "14V: the Vũ Khúc co-host clause (little harmony) withholds the opening",
+      "confidence": "LOW",
+      "boardPositions": {
+        "A": "PROVISIONAL (part of the 56 reading)",
+        "B": "PROVISIONAL 14V (lower: no same-palace marker in W2/W1)",
+        "C": "ABSTAIN (0.4)"
+      },
+      "cohortImpact": "with B3-ADJ-v1-006: #14 fires 114 -> 56",
+      "reversalConditions": "A witness with an explicit same-palace marker reading otherwise",
+      "dissent": "C abstains; B notes the missing same-palace marker",
+      "implementInProvisionalProfile": true,
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "decisionId": "B3-ADJ-v1-008",
+      "question": "Q8 #14: referent of 入廟",
+      "claims": "#14",
+      "verdict": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+      "reading": "Liêm clause remains UNEVALUATED (no brightness gate)",
+      "confidence": "n/a",
+      "boardPositions": {
+        "A": "PROVISIONAL T (LOW; grammar leans L)",
+        "B": "ABSTAIN (T works only in Qing editions; Ming grades Tướng at Ngọ 得地)",
+        "C": "KEEP unevaluated, lean T (0.58)"
+      },
+      "cohortImpact": "none (Liêm co-host charts keep current behaviour)",
+      "reversalConditions": "A classical reader's ruling or an edition that settles the referent",
+      "dissent": "",
+      "implementInProvisionalProfile": false,
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "decisionId": "B3-ADJ-v1-009",
+      "question": "Q4 #7: adverse tail",
+      "claims": "#7",
+      "verdict": "KEEP_CURRENT",
+      "reading": "tail chained to the trapped-position clause; Mão note unaffected (I7-A)",
+      "confidence": "LOW",
+      "boardPositions": {
+        "A": "ABSTAIN (lean I7-A)",
+        "B": "ABSTAIN (edition split: Ming vs W2 punctuation reverses meaning)",
+        "C": "KEEP_CURRENT (0.55)"
+      },
+      "cohortImpact": "none (#7 stays 18)",
+      "reversalConditions": "A ruling on the Ming/W2 split; if forced fail-closed, I7-B6 (18 -> 14)",
+      "dissent": "",
+      "implementInProvisionalProfile": false,
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "decisionId": "B3-ADJ-v1-010",
+      "question": "Q7 #1: does the verse's no-Sát condition govern the commentary",
+      "claims": "#1",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "yes, the verse governs; Kình-Đà flanks do NOT count as Sát",
+      "confidence": "MEDIUM",
+      "boardPositions": {
+        "A": "PROVISIONAL",
+        "B": "PROVISIONAL (Ming layout identical)",
+        "C": "PROVISIONAL (0.6); flanks rejected (0.65)"
+      },
+      "cohortImpact": "none on cohort (2 -> 2 under every non-flank reading)",
+      "reversalConditions": "Edition evidence that the gloss is independent of the verse",
+      "dissent": "",
+      "implementInProvisionalProfile": false,
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "decisionId": "B3-ADJ-v1-011",
+      "question": "Q7 #1: Sát star set and zone",
+      "claims": "#1",
+      "verdict": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+      "reading": "unresolved; therefore no #1 predicate change is implemented",
+      "confidence": "n/a",
+      "boardPositions": {
+        "A": "ABSTAIN",
+        "B": "ABSTAIN",
+        "C": "six sát (0.65); zone ABSTAIN"
+      },
+      "cohortImpact": "none",
+      "reversalConditions": "A ruling on the star set and zone",
+      "dissent": "",
+      "implementInProvisionalProfile": false,
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "decisionId": "B3-ADJ-v1-012",
+      "question": "X-09 #1: certainty wording",
+      "claims": "#1",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "internal wording must not carry the commentary's certainty markers (attributed, non-deterministic phrasing)",
+      "confidence": "MEDIUM",
+      "boardPositions": {
+        "A": "PROVISIONAL (attributed paraphrase)",
+        "B": "PROVISIONAL (markers are Tân Biên commentary, not the verse)",
+        "C": "PROVISIONAL (0.7)"
+      },
+      "cohortImpact": "none (wording only)",
+      "reversalConditions": "n/a",
+      "dissent": "",
+      "implementInProvisionalProfile": false,
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "decisionId": "B3-ADJ-v1-013",
+      "question": "Q6 #13/#14: owner-sex gate",
+      "claims": "#13,#14",
+      "verdict": "REJECT_PROPOSAL",
+      "reading": "reject 13G-male / 14G-male / 14P-T+male (chart sex is not an operand, contract G-1/G-2)",
+      "confidence": "HIGH",
+      "boardPositions": {
+        "A": "REJECT",
+        "B": "REJECT",
+        "C": "REJECT (0.7)"
+      },
+      "cohortImpact": "none",
+      "reversalConditions": "An owner policy change to the contract's gender rules",
+      "dissent": "",
+      "implementInProvisionalProfile": false,
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "decisionId": "B3-ADJ-v1-014",
+      "question": "Q6 #13/#14: gendered historical wording",
+      "claims": "#13,#14",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "keep the predicate for all charts; keep wording as attributed historical perspective with a perspective disclosure; no gender-neutral rewrite",
+      "confidence": "MEDIUM",
+      "boardPositions": {
+        "A": "KEEP current per G-3(A)",
+        "B": "PROVISIONAL keep as historical attribution (medium)",
+        "C": "PROVISIONAL add a source-voice sentence (0.5-0.55)"
+      },
+      "cohortImpact": "none (wording only)",
+      "reversalConditions": "n/a",
+      "dissent": "",
+      "implementInProvisionalProfile": false,
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "decisionId": "B3-ADJ-v1-015",
+      "question": "Q6 #12-#14: harm/discord note options (12C/13C/14C)",
+      "claims": "#12,#13,#14",
+      "verdict": "REJECT_PROPOSAL",
+      "reading": "reject surfacing the tails as notes (would state harm to relatives)",
+      "confidence": "HIGH",
+      "boardPositions": {
+        "A": "exclusion, no notes",
+        "B": "REJECT notes",
+        "C": "REJECT notes (0.8)"
+      },
+      "cohortImpact": "none",
+      "reversalConditions": "Owner safety-policy change",
+      "dissent": "",
+      "implementInProvisionalProfile": false,
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "decisionId": "B3-ADJ-v1-016",
+      "question": "Q2 R-ZONE: zone for bare 加 tails",
+      "claims": "#12,#13,#14",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "host palace; reject tam phương and adding Thiên Không",
+      "confidence": "MEDIUM",
+      "boardPositions": {
+        "A": "PROVISIONAL host",
+        "B": "PROVISIONAL host (medium-low)",
+        "C": "PROVISIONAL host-sufficient (0.6)"
+      },
+      "cohortImpact": "as B3-ADJ-v1-004..006",
+      "reversalConditions": "Text naming a wider zone for these tails",
+      "dissent": "",
+      "implementInProvisionalProfile": false,
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "decisionId": "B3-ADJ-v1-017",
+      "question": "Q1 R-CO as a global rule",
+      "claims": "all",
+      "verdict": "REJECT_PROPOSAL",
+      "reading": "no global R-CO: precedence is decided per claim and source",
+      "confidence": "MEDIUM",
+      "boardPositions": {
+        "A": "per-claim",
+        "B": "rejects blanket R-CO",
+        "C": "only as a narrow fail-closed device"
+      },
+      "cohortImpact": "n/a",
+      "reversalConditions": "n/a",
+      "dissent": "",
+      "implementInProvisionalProfile": false,
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "decisionId": "B3-ADJ-v1-018",
+      "question": "Q9 brightness profile scoping",
+      "claims": "#14 and any brightness clause",
+      "verdict": "PROVISIONAL_B3_EDITORIAL",
+      "reading": "C-STRICT: a clause reads only its own edition's table (W2 for Juan2 claims); raw labels; 9 W2 gaps stay null; RT not used for 全書 claims; WQC not a substitute; no profile approved",
+      "confidence": "MEDIUM",
+      "boardPositions": {
+        "A": "W2 only, raw labels",
+        "B": "C-STRICT, raw labels; reject RT/WQC substitution",
+        "C": "C-STRICT; accept listed folds; gaps null"
+      },
+      "cohortImpact": "none today (B3-ADJ-v1-008 abstains, so no brightness predicate is active)",
+      "reversalConditions": "Approval of a profile through the existing approval object",
+      "dissent": "",
+      "implementInProvisionalProfile": false,
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+    },
+    {
+      "decisionId": "B3-ADJ-v1-019",
+      "question": "Q-BR-02: register the runtime table as the Tân Biên profile",
+      "claims": "n/a",
+      "verdict": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+      "reading": "n/a",
+      "confidence": "n/a",
+      "boardPositions": {
+        "A": "not addressed",
+        "B": "ABSTAIN",
+        "C": "not addressed"
+      },
+      "cohortImpact": "none",
+      "reversalConditions": "Owner/source registration decision",
+      "dissent": "",
+      "implementInProvisionalProfile": false,
+      "authority": "AI board (Claude models only); PROVISIONAL INTERNAL EDITORIAL; not human, classical-expert or owner approval; not a publication grant"
+    }
+  ]
+}
