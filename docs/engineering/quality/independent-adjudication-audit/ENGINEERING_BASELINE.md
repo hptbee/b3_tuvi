@@ -1,0 +1,11 @@
+# Independent engineering baseline — before review conclusions
+
+Observed baseline `fc7278bc2d5edf849d88d8cf8efc5f52ebb911e8`, 2026-10-21. These observations were made from executable probes and current module code before reading Claude's decision-queue recommendations, PR body or review conclusions.
+
+- Ran `node backend/test/fixtures/semanticShadowFindings.mjs`: exit 1. SHADOW-D01 now returns structured `INVALID_SCENARIO` / bounded-data error, with no recursion throw; SHADOW-D02 still invokes a throwing brightness approval getter; SHADOW-D03 still accepts a sparse one-reviewer/length-two array in relation and brightness approval. JSON-null controls reject. Thus the three previous findings are not all fixed.
+- Ran `node backend/scripts/verificationV2Diagnostics.mjs`: exit 0, twelve malformed pilot relation metadata cases now return structured `malformed_json` errors. This is evidence for those tested shapes, not universal metadata safety.
+- Read actual `shadow.js`, `claimConditionAdapter.js`, `brightnessProfiles.js`, relation and qualifier code. The shadow API is a separate own-data `enabled:true` gated runner; default runtime imports remain outside the implementation inspected here. Formula-bound parity explicitly states `FORMULA_DELEGATED`, which must not be counted as an independent formula implementation.
+- Current brightness/relation approval validators use array `every`/distinctness checks that admit sparse holes. Their direct metadata reads execute JavaScript accessors. These are in-process object-input problems; the observed holes/accessors do not survive JSON transport. No public exploit or real approval is established by the synthetic cases.
+- Existing `semanticHardening.test.mjs` sometimes allows either a throw or unresolved as fail-closed. That definition cannot by itself establish the stricter no-accessor/no-throw desired contract. New audit checks will keep the outcomes separate rather than asserting the old unsafe behavior as correct.
+
+No runtime/source/approval files were edited. Planned tests cover new adapter/gate/metadata edge cases with literal expected shapes and exact resource boundaries; explicit desired-contract probes retain uncorrected failures. New mutations will remain bounded transient child experiments, not persistent source writes or source truth.

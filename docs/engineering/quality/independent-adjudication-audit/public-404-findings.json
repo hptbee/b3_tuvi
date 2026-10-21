@@ -1,0 +1,14 @@
+{
+  "id": "PUBLIC-404-TODO",
+  "input": "GET /AUDIT_PRIVATE_PATH_19C2",
+  "outcome": "FAIL",
+  "expected": "JSON 404, no request-path echo, no-store, no sentinel in captured console output",
+  "actual": {
+    "status": 404,
+    "contentType": "text/html; charset=utf-8",
+    "cacheControl": null,
+    "pathEcho": true,
+    "sensitiveLog": false
+  },
+  "scope": "existing non-API request-path reflection; no internal claim/prose or other-user data disclosure shown"
+}

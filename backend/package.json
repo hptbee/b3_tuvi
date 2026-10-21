@@ -5,6 +5,7 @@
   "main": "server.js",
   "type": "module",
   "scripts": {
+    "test:mutation:audit": "node scripts/verificationMutation.mjs --audit",
     "test:mutation:shadow": "node scripts/verificationMutation.mjs --shadow",
     "test:mutation:semantic-v1": "node scripts/verificationMutation.mjs --semantic-v1",
     "test:mutation:v2": "node scripts/verificationMutation.mjs --v2",
