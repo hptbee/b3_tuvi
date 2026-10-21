@@ -4,7 +4,8 @@
 // The frozen fixture file stores, per claim, 2 positive and 2 negative cohort witnesses (plus one boundary negative where
 // one exists) with the LEGACY outcome written by the generator. This test re-reads each witness through the unchanged
 // pipeline gate and through the semantic shadow, so a later change to the legacy gate, the adapter or the condition
-// engine breaks it. No birth field is stored in the report; the fixtures hold cohort indices and synthetic tuple ids only.
+// engine breaks it. NOTE: the fixture's expected.semanticStatus is legacy-derived (eligible ? MATCH : NO_MATCH), not a
+// recorded semantic output; the fixtures test pins the assumption that makes this sound. No birth field is stored in the report; the fixtures hold cohort indices and synthetic tuple ids only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -158,6 +159,22 @@ test('fixtures: committed file equals a fresh computation; every claim has >= 2 
         }
     }
     assert.deepEqual(problems, []);
+    // `expected.semanticStatus` in the fixture is LEGACY-DERIVED (eligible ? MATCH : NO_MATCH), not a semantic output.
+    // That mapping is only sound while every non-eligible decision is a pure condition miss. Pin the assumption:
+    // ADAPTED claims fail with exactly ['conditions_not_met']; the FORMULA_BOUND claim (#1) fails only with its own
+    // delegated formula codes (formula_runtime_not_matched / year_stem_not_met, the documented boundary cases).
+    const formulaCodes = new Set(['formula_runtime_not_matched', 'year_stem_not_met']);
+    for (const claim of CLAIMS) {
+        const f = fixtures.claims[claim.claimId];
+        for (const e of [...f.negative, ...(f.boundaryNegative ? [f.boundaryNegative] : [])]) {
+            const reasons = e.expected.legacyReasons;
+            if (f.adapterStatus === 'FORMULA_BOUND') {
+                assert.ok(reasons.length > 0 && reasons.every((r) => formulaCodes.has(r)), `${claim.claimId} #${e.cohortIndex}: ${reasons}`);
+            } else {
+                assert.deepEqual(reasons, ['conditions_not_met'], `${claim.claimId} #${e.cohortIndex}`);
+            }
+        }
+    }
     assert.equal(boundaries, 7, 'claims 1 to 7 have a boundary negative; 8 to 14 are single star_present leaves');
     // The fixture carries claim ids, cohort indices, synthetic tuple ids, legacy reasons and statuses only.
     const keys = new Set();
