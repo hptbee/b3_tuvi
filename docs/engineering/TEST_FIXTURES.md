@@ -4,6 +4,8 @@ Các file trong `backend/test` được xếp một lần. Regression fixture kh
 
 ## Independent domain reference
 
+- `adjudicationShadowOracle.test.mjs`: independent literal contracts against the shipped shadow comparator and legacy runtime over all fourteen claims/1,152 charts, with explicit adapted versus formula-delegated bases and exact empty release grants. Relative to observed placements; not source authenticity, expert approval or a second independent formula implementation.
+
 - `semanticShadowDifferential.test.mjs`: independent literal contracts against legacy eligibility and translated semantic trees over the fixed cohort; independently specified seven-claim selection oracles against diagnostic readings. Unmapped formulas, unrepresentable operands and unapproved brightness remain explicitly unresolved. Rule-derived selection evidence relative to observed placements, not source approval or expert chart truth.
 
 - `calendarBoundaryExtensionV1.test.mjs`: six new published 2025/2030 astronomical instants support 16 UTC+7 adjacent-day expectations (RULE_DERIVED_ORACLE), including a +7/+8 disagreement; two exact Vietnamese New Year event dates are INDEPENDENT_SOURCE_ORACLE for modern public dating only. No independent leap label or historical/full-chart proof.
@@ -80,6 +82,8 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 - `httpApi.test.mjs`
 
 ## Synthetic test case
+
+- `adjudicationHardeningAudit.test.mjs`: independent approval/profile/relation/adapter shape and gate boundaries, malformed metadata and bounded execution; tests actual safe contracts without treating thrown getters or sparse approvals as proof of hardening. Synthetic fixtures and selected mutation detectors, not source adjudication.
 
 - `semanticShadowAdversarial.test.mjs`: independent host-set algebra, malformed metadata/approval/profile/gate attacks and semantic resource boundaries; fixture-only synthetic approvals never establish an actual decision. Structural and engineering regression evidence, not domain truth.
 - `semanticShadowIsolation.integration.test.mjs`: real HTTP attempts to activate or retrieve internal diagnostics; exact public response parity, withheld interpretation/source arrays, console/SQLite sentinel checks and unchanged SQL write count. Documented public calculation provenance is distinct from withheld semantic sources; not proof of deployed ingress or every persistence/logging sink.

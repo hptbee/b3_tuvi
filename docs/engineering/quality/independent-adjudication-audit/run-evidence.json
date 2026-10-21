@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 1,
+  "observed": "2026-10-21",
+  "timezone": "Asia/Saigon",
+  "node": "v22.23.2",
+  "baseline": "fc7278bc2d5edf849d88d8cf8efc5f52ebb911e8",
+  "branch": "codex/independent-adjudication-audit",
+  "independence": {
+    "agents": 2,
+    "baselineBeforeCurrentRecommendations": true,
+    "blinded": false,
+    "limitation": "inherited prior-audit context and source-identity metadata; current conclusions compared after own baselines"
+  },
+  "source": {
+    "verdictTargets": 10,
+    "localPinsVerified": 12,
+    "freshDigitalWitness": true,
+    "fullFreshRemoteByteHashComparison": false,
+    "freshTanBienFacsimile": "UNAVAILABLE",
+    "historicalAuthenticity": "UNVERIFIED",
+    "expertApproval": false,
+    "legalClearance": false,
+    "finalRecommendation": "ABSTAIN on disputed activation/approval/release"
+  },
+  "currentShadow": {
+    "schemaVersion": 1,
+    "baseline": "fc7278bc2d5edf849d88d8cf8efc5f52ebb911e8",
+    "oracle": "independent literal predicates on observed placements; no source/expert approval",
+    "charts": 1152,
+    "decisions": 16128,
+    "claimHits": 770,
+    "eligibleCharts": 647,
+    "adaptedComparisons": 14976,
+    "formulaDelegatedObservations": 1152,
+    "withheldClaims": 14,
+    "publicRelease": 0,
+    "basisLimit": "formula-delegated parity is not a second independent implementation; literal expectations are separately checked",
+    "grants": {
+      "runtimeApproval": [],
+      "publicRelease": [],
+      "sourceReview": []
+    },
+    "claimsSha256": "3b3f4587a8850c44b57953a783f404663bdd429aaa5fc75e518241e614ec4b7d",
+    "rows": {
+      "interp-tu-phu-dong-cung-giap-menh": {
+        "eligible": 2,
+        "basis": "FORMULA_DELEGATED",
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1994,
+          "hour": 0,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "interp-quanshu-tai-bach-tu-vi-four-adverse-host": {
+        "eligible": 22,
+        "basis": "ADAPTED_PARITY",
+        "positive": {
+          "day": 15,
+          "month": 6,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "interp-quanshu-phuc-duc-dong-luong-host": {
+        "eligible": 20,
+        "basis": "ADAPTED_PARITY",
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 6,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "interp-quanshu-quan-loc-co-cu-dau-host": {
+        "eligible": 4,
+        "basis": "ADAPTED_PARITY",
+        "positive": {
+          "day": 15,
+          "month": 8,
+          "year": 1984,
+          "hour": 6,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "interp-quanshu-phuc-co-cu-host": {
+        "eligible": 18,
+        "basis": "ADAPTED_PARITY",
+        "positive": {
+          "day": 15,
+          "month": 10,
+          "year": 1984,
+          "hour": 6,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "interp-quanshu-tai-tuvi-pha-quan-host": {
+        "eligible": 10,
+        "basis": "ADAPTED_PARITY",
+        "positive": {
+          "day": 15,
+          "month": 8,
+          "year": 1986,
+          "hour": 18,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "interp-quanshu-quan-co-cu-mao-host": {
+        "eligible": 18,
+        "basis": "ADAPTED_PARITY",
+        "positive": {
+          "day": 15,
+          "month": 11,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "interp-quanshu-thien-di-thien-luong-host": {
+        "eligible": 96,
+        "basis": "ADAPTED_PARITY",
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 6,
+          "gender": -1
+        }
+      },
+      "interp-quanshu-no-boc-thien-luong-host": {
+        "eligible": 92,
+        "basis": "ADAPTED_PARITY",
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1985,
+          "hour": 18,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "interp-quanshu-thien-di-cu-mon-host": {
+        "eligible": 98,
+        "basis": "ADAPTED_PARITY",
+        "positive": {
+          "day": 15,
+          "month": 7,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "interp-quanshu-dien-trach-thien-co-host": {
+        "eligible": 92,
+        "basis": "ADAPTED_PARITY",
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "interp-quanshu-huynh-de-tu-vi-host": {
+        "eligible": 88,
+        "basis": "ADAPTED_PARITY",
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "interp-quanshu-phu-the-thien-luong-host": {
+        "eligible": 96,
+        "basis": "ADAPTED_PARITY",
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "interp-quanshu-phu-the-thien-tuong-host": {
+        "eligible": 114,
+        "basis": "ADAPTED_PARITY",
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    }
+  },
+  "publicHTTP": {
+    "scope": "synthetic HTTP activation/DTO/log/SQLite isolation",
+    "responses": 18,
+    "activationAttempts": 12,
+    "routeProbes": 12,
+    "diagnosticRecords": 122,
+    "shadowRecords": 28,
+    "meaningsProbes": 6,
+    "publicRelease": false,
+    "persistedRequestChanges": 0
+  },
+  "checks": {
+    "backendCI": {
+      "command": "cd backend; npm run test:ci",
+      "exitCode": 0,
+      "coverage": {
+        "lines": {
+          "total": 15125,
+          "covered": 14529,
+          "skipped": 0,
+          "pct": 96.05
+        },
+        "statements": {
+          "total": 15125,
+          "covered": 14529,
+          "skipped": 0,
+          "pct": 96.05
+        },
+        "functions": {
+          "total": 753,
+          "covered": 724,
+          "skipped": 0,
+          "pct": 96.14
+        },
+        "branches": {
+          "total": 7910,
+          "covered": 7281,
+          "skipped": 0,
+          "pct": 92.04
+        },
+        "branchesTrue": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "caveat": "existing failed logPrivacy non-API404 TODO: 31tests/30pass/0fail/1TODO, not a passing desired contract"
+    },
+    "researchRegression": {
+      "total": 85,
+      "pass": 84,
+      "fail": 0,
+      "skip": 1,
+      "limitation": "existing Windows symlink case unverified"
+    },
+    "integrity": {
+      "base": "fc7278bc2d5edf849d88d8cf8efc5f52ebb911e8",
+      "frozenFiles": 2169,
+      "records": 187,
+      "comparisons": 182,
+      "problems": 0,
+      "policyChanges": 0
+    },
+    "freeze": {
+      "wouldAdd": 0,
+      "changedExisting": 0
+    },
+    "independentPreviousScenarios": {
+      "readings": 61,
+      "packetCases": 311,
+      "noteCounts": 10,
+      "diagnosticDecisions": 70272,
+      "exact": 51,
+      "bounded": 4,
+      "unrepresentable": 6,
+      "result": "PASS: selected arithmetic only"
+    },
+    "shadowParityReportCheck": {
+      "command": "node backend/scripts/shadowParityReport.mjs --check",
+      "exitCode": 0,
+      "applicabilityOutputSha256": "f6ba17c85af1dae369ca8beed70ed9e770e685e0cc33eefd786e2af026052ccb"
+    },
+    "fixtures": "PASS",
+    "docsLinkTests": "PASS",
+    "docsLinks": "PASS",
+    "diffWhitespace": "PASS",
+    "frontend": "NOT RERUN LOCALLY: no frontend files changed in this audit or between9d3e1e4 andfc7278b; hosted CI observed separately",
+    "browserE2E": "NOT RUN: no browser-specific risk",
+    "environment": "loopback EACCES recovered via escalated HTTP test; failed attempts not counted PASS"
+  },
+  "priorDefectStatus": [
+    {
+      "id": "SHADOW-D01",
+      "outcome": "PASS",
+      "inputClass": "JSON-representable acyclic data; explicit isolated child with 5000 ms timeout"
+    },
+    {
+      "id": "SHADOW-D02",
+      "outcome": "FAIL",
+      "inputClass": "JavaScript caller object; accessor is not JSON-representable"
+    },
+    {
+      "id": "SHADOW-D03",
+      "outcome": "FAIL",
+      "inputClass": "JavaScript sparse hole; JSON round-trip converts hole to null, which must remain a rejecting control"
+    }
+  ],
+  "pilotRelations": {
+    "command": "node backend/scripts/verificationV2Diagnostics.mjs",
+    "exitCode": 0,
+    "testedCases": 12
+  },
+  "public404DesiredContract": {
+    "command": "node backend/test/fixtures/adjudicationPublic404Findings.mjs",
+    "exitCode": 1,
+    "id": "PUBLIC-404-TODO",
+    "input": "GET /AUDIT_PRIVATE_PATH_19C2",
+    "outcome": "FAIL",
+    "expected": "JSON 404, no request-path echo, no-store, no sentinel in captured console output",
+    "actual": {
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "cacheControl": null,
+      "pathEcho": true,
+      "sensitiveLog": false
+    },
+    "scope": "existing non-API request-path reflection; no internal claim/prose or other-user data disclosure shown"
+  },
+  "mutation": {
+    "generated": 40,
+    "KILLED": 40,
+    "SURVIVED": 0,
+    "INVALID": 0,
+    "INCOMPLETE": 0,
+    "command": "cd backend; npm run test:mutation:audit",
+    "hashVerification": "all40source/detectorpairs match; new8artifact also matches; no full-engine coverage claim"
+  },
+  "review": {
+    "independentCrossReview": "complete with fresh focused reruns; no remaining blocker in independent validation changes",
+    "sourceVerdict": "provisional AI only; contested/insufficient targets retain ABSTAIN",
+    "internalHardening": "FAIL for getter/sparse reviewers",
+    "globalPublicPrivacy": "FAIL for existing404desiredcontract; no internal interpretation or other-user disclosure shown",
+    "highCriticalConfirmed": 0,
+    "productionFilesChanged": 0
+  },
+  "prReview": {
+    "pr": 151,
+    "state": "merged",
+    "head": "3cf8178ef840bc10f99e31d1833cafaebbce05bf",
+    "merge": "fc7278bc2d5edf849d88d8cf8efc5f52ebb911e8",
+    "openClaudeDraftPRsObserved": 0,
+    "correctionRoute": "explicit repository handoff; no unavailable draft/request-changes fabricated"
+  },
+  "artifactDigests": {
+    "source-evidence.json": "65f42b5a93da7158bd0b4e9468e4ec8640fe8d5b1be38149346ce57ee3c12bec",
+    "engineering-evidence.json": "a147d02d4010307d31eb92928ffba895e4fc6e95a8b542883bb6e9e97bafa3fc",
+    "shadow-oracle-evidence.json": "c4144376b74cde26a27fceaef3a94dd1a732db4916f1b02c387f93c9c54930e2",
+    "http-evidence.json": "641347b7146d6aaaefeaf9cd6dfa317ffb5ec48f0e5ae6eb2e13a6ae5ed6567f",
+    "mutation.json": "1908e91dbb0f2c924902916c65db8dbcd8a115b91f056be0ead49bccc20eec81",
+    "public-404-findings.json": "a9572a7077cb929a23224a81a17a5868348085b2fe3729a5e6d2a5e622b87ec1"
+  }
+}

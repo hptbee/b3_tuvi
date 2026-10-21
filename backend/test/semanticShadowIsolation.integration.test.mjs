@@ -10,6 +10,8 @@ import { hourBranchIndex } from '../src/engine/hourBranch.js';
 import { loadScenarios, runClaimDiagnostics } from '../src/knowledge/semantics/diagnostics.js';
 import { loadBrightnessProfiles } from '../src/knowledge/semantics/brightnessProfiles.js';
 import interpretationClaims from '../../docs/knowledge/interpretation-claims.json' with { type: 'json' };
+import { runShadowEvaluation } from '../src/knowledge/semantics/shadow.js';
+import { RECORD_GRANTS } from '../src/knowledge/projection/releasePolicy.js';
 
 // Synthetic activation/leak attempts through the real HTTP app. This proves
 // selected request/DTO/SQLite boundaries, not deployed ingress or every sink.
@@ -30,7 +32,8 @@ assert.equal(chart.ok, true);
 const forbiddenKeys = new Set(['claimId', 'locator', 'sourceEdition',
     'internalProse', 'diagnostics', 'semanticShadow', 'hypotheticalApplicability', 'baselineEligible',
     'evaluatedConditions', 'unresolvedOperands', 'reasonCodes', 'readingId', 'qualifiers']);
-let responses = 0, routeProbes = 0, activationAttempts = 0, diagnosticRecords = 0;
+let responses = 0, routeProbes = 0, activationAttempts = 0, diagnosticRecords = 0, shadowRecords = 0, meaningsProbes = 0;
+assert.deepEqual(RECORD_GRANTS, { runtimeApproval: [], publicRelease: [], sourceReview: [] });
 function closed(value) {
     const text = JSON.stringify(value);
     for (const token of [sentinel, secret, ...allClaimIds, 'EXPERIMENTAL_NOT_APPROVED']) assert.equal(text.includes(token), false, token);
@@ -59,6 +62,11 @@ function closed(value) {
     walk(value);
 }
 function diagnose() {
+    assert.equal(runShadowEvaluation(chart).enabled, false);
+    const shadow = runShadowEvaluation(chart, { enabled: true });
+    assert.equal(shadow.ok, true);
+    assert.equal(shadow.records.length, 14);
+    shadowRecords += shadow.records.length;
     for (const id of claimIds) {
         assert.equal(runClaimDiagnostics(id, chart).enabled, false);
         const result = runClaimDiagnostics(id, chart, { enabled: true, scenarios, profiles });
@@ -123,6 +131,12 @@ try {
             routeProbes++;
         }
     }
+    for (const route of ['/api/meanings/star/tu_vi', '/api/meanings/v2/palace/menh']) for (const method of ['GET', 'POST', 'HEAD']) {
+        const response = await fetch(base + route + query, { method, headers });
+        assert.equal(response.status, 403, `${method} ${route}`);
+        closed(await response.text());
+        meaningsProbes++;
+    }
     const rejected = await post(analyze, { ...birth, normalizedChart: chart, diagnostics: secret });
     assert.equal(rejected.status, 400);
     const rejectedAsk = await post(ask, { ...askBody, analysis: { diagnostics: secret } });
@@ -142,6 +156,8 @@ try {
         for (const token of [sentinel, secret]) assert.equal(bytes.includes(Buffer.from(token)), false, `persisted ${token}`);
     }
     assert.equal(diagnosticRecords, 122);
+    assert.equal(shadowRecords, 28);
+    assert.deepEqual(RECORD_GRANTS, { runtimeApproval: [], publicRelease: [], sourceReview: [] });
 } finally {
     if (server) { server.closeAllConnections(); await new Promise(resolveClose => server.close(resolveClose)); }
     sqlite?.closeDatabase();
@@ -152,4 +168,5 @@ try {
     rmSync(directory, { recursive: true, force: true });
 }
 console.log(JSON.stringify({ scope: 'synthetic HTTP activation/DTO/log/SQLite isolation', responses,
-    activationAttempts, routeProbes, diagnosticRecords, publicRelease: false, persistedRequestChanges: 0 }));
+    activationAttempts, routeProbes, diagnosticRecords, shadowRecords, meaningsProbes,
+    publicRelease: false, persistedRequestChanges: 0 }));

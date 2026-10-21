@@ -1,0 +1,14 @@
+# Independent adjudication audit progress
+
+Baseline `fc7278bc2d5edf849d88d8cf8efc5f52ebb911e8`. Implementation progress and source confidence are separate from recorded approval and release. No source or decision file was changed.
+
+- **Source interpretation:** ten requested target verdicts completed against identified contexts. Universal precedence and necessary owner-sex inference are contested; #1/#14/brightness approval remain insufficient. Next: exact counterarguments and missing facsimile/context evidence, with ABSTAIN until justified. Independent AI criticism is not expert certification.
+- **Calculation/calendar/placement:** existing literal cohort and calendar regressions rerun; no formulas/support range changed. Thirty published instants/86 derived UTC+7 checks, two Vietnamese event dates and separate UTC+8 comparisons remain selected evidence. Historical calendars, leap labels and expert full-chart goldens remain gaps.
+- **Formation/cohost:** sixteen literal ring-geometry controls and mutation detectors added. These are mathematical/structural contracts, not proof that every textual cohost clause inherits a generic interpretation. Keep R-CO policy hypotheses separate.
+- **Semantic/shadow execution:** all 16,128 current outcomes independently checked; 14,976 adapted and 1,152 delegated bases kept distinct. Default/public output remains unchanged. Next: preserve this split for every subsequent adapter or policy PR; no automatic activation.
+- **Adjudication scenario arithmetic:** all 61 hypothetical selectors agree, retaining four bounded and six unrepresentable diagnostic readings. Gender-specific combined counts 30 and 29 reproduce. Counts do not resolve source semantics; source-profile approval remains absent.
+- **Hardening:** previous deep JSON and twelve pilot relation failures are fixed for tested inputs. Brightness getter execution and sparse-reviewer approval remain open internal defects. Next: owner fixes safe snapshots/dense arrays and fresh desired-contract retests; do not report comprehensive hardening PASS.
+- **Mutation/reliability:** final selected forty-entry sample detects every entry; eight new barriers added with valid synthetic controls. No exhaustive mutation, speedup, production load/heap or every-sink privacy assurance is claimed.
+- **Public/release safety:** fourteen claims withheld, zero prose/release, exact empty grants, restricted meanings and no tested birth-data logging/persistence. No internal interpretation or other-user data exposure found. Existing non-API 404 path reflection remains a failed privacy TODO and is independently reproduced; global privacy is not PASS. Runtime/source/expert/legal/public approval remains outside this audit's authority.
+
+The [report](../INDEPENDENT_ADJUDICATION_AUDIT_REPORT.md), [handoff](CLAUDE_HANDOFF.md), [PR review](PR_REVIEW.md) and [delivery](DELIVERY.md) provide evidence and remaining work. No merge/deploy was performed.

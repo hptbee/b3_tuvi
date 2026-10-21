@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "baseline": "fc7278bc2d5edf849d88d8cf8efc5f52ebb911e8",
+  "observed": "2026-10-21",
+  "role": "independent AI source/evidence critic, not expert or legal approval",
+  "readingOrder": {
+    "baselineWrittenBeforeCurrentPacketRecommendations": true,
+    "blinded": false,
+    "limits": "Inherited prior-audit context and existing source-selection identity notes; current adjudication recommendations read only after DOMAIN_BASELINE.md was persisted"
+  },
+  "source": {
+    "sourceId": "ziwei-quanshu-iztro-transcription",
+    "editionId": "iztro-juan2-2f00e2ab0c80",
+    "gitCommit": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+    "path": "docs/zh_TW/learn/ancientBook-2.html",
+    "url": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/docs/zh_TW/learn/ancientBook-2.html",
+    "freshConnectorRetrieval": true,
+    "retrievedCharacters": 81009,
+    "relevantContextClausesPresent": true,
+    "fullFreshRemoteByteHashComparison": false,
+    "localRawSha256": "438d8a20c62e9e27168f5b7e2f969d6ea196ce2b83732b8679ab14644118443a",
+    "localGitBlob": "46da42b57e34aa2ae4dadf52ae9b3b051d42394d",
+    "historicalEditionAuthenticated": false,
+    "expertVerified": false,
+    "footerRightsReservedObserved": true
+  },
+  "accessFailures": [
+    {
+      "resource": "GitHub blob/raw ordinary web opens",
+      "actual": "cache miss",
+      "recovery": "exact raw URL fetched using GitHub connector"
+    },
+    {
+      "resource": "GitHub contents API followup",
+      "actual": "connector transport error",
+      "limitation": "fresh whole-byte hash comparison not established"
+    },
+    {
+      "resource": "Tân Biên 277-page PDF",
+      "url": "https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf",
+      "actual": "web timeout",
+      "limitation": "local retained short span only; no fresh facsimile reading"
+    },
+    {
+      "resource": "Wikisource oldid1963110",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=1963110",
+      "actual": "inaccessible via web tool",
+      "limitation": "no fresh independent witness confirmation"
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/knowledge/interpretation-claims.json",
+      "bytes": 30906,
+      "sha256": "3b3f4587a8850c44b57953a783f404663bdd429aaa5fc75e518241e614ec4b7d"
+    },
+    {
+      "path": "docs/knowledge/passages/tu-phu-dong-cung/span.txt",
+      "bytes": 394,
+      "sha256": "107476e3995c1079965e52f718cd90696e226a9dcab0ca27b43d1c0f4b6b559b"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/raw-juan2.html",
+      "bytes": 131129,
+      "sha256": "438d8a20c62e9e27168f5b7e2f969d6ea196ce2b83732b8679ab14644118443a"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/source-identity.json",
+      "bytes": 1215,
+      "sha256": "e64bea56180e457366e8bd134d66310af27ff419954f20593fa2f65c8e656ceb"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/tai-full-section.txt",
+      "bytes": 3069,
+      "sha256": "18e05f3a45cf27553642da48035fa263e267e90d49c9a1211df734a6dc54ee13"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-packet/quan-full-section.txt",
+      "bytes": 3034,
+      "sha256": "e036adb619841d719ea2aff35cb75880ae8b050e4aae7702924382383c0e9743"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-packet/branch-brightness-context.txt",
+      "bytes": 3439,
+      "sha256": "4446d2418ca62dfaa21391a745fe93add1b67477b260178f0c8bcf13252e276a"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/no-boc-full-section.txt",
+      "bytes": 2538,
+      "sha256": "37ae5195d2d4f65fecde82dacecc7572c7ad9944d26905e61057ed841896280e"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/huynh-de-full-section.txt",
+      "bytes": 2665,
+      "sha256": "5f30ae0ba2cf9fb07f273166faa3d99edf795375ddeeba3734b885c04b2fe05d"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-full-section.txt",
+      "bytes": 2693,
+      "sha256": "d1148ac4482c0a605391568d73f275235dfdbe395a80f15c1a82c457bd9ec9f1"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/phu-the-thien-tuong-context.txt",
+      "bytes": 4237,
+      "sha256": "d889dcd19caabb150b5b371fbf20b3bc33d1aed2b7a9e36db4bf03e7b0060104"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/mirror-LICENSE.txt",
+      "bytes": 1073,
+      "sha256": "e6c7b6e313cbda3135b41bccc66c98be132cb8319d0d465903d17e669e748b36"
+    }
+  ],
+  "verdicts": [
+    {
+      "target": "R-CO",
+      "verdict": "CONTESTED",
+      "recommendation": "ABSTAIN on source-established universal precedence",
+      "locator": "Current register X-01/X-04; clause order differs in claim2",
+      "provisionalAIOnly": true
+    },
+    {
+      "target": "R-ZONE",
+      "verdict": "SUPPORTED_WITH_LIMITATIONS",
+      "recommendation": "Provisional explicit experiment only; ABSTAIN on default authorization",
+      "locator": "Current register X-02; no universal source-zone convention established",
+      "provisionalAIOnly": true
+    },
+    {
+      "target": "claim1",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "recommendation": "ABSTAIN on six/zone/verse-commentary precedence",
+      "locator": "phu-giai/57; local short span; fresh PDF unavailable",
+      "provisionalAIOnly": true
+    },
+    {
+      "target": "claim2",
+      "verdict": "SUPPORTED_WITH_LIMITATIONS",
+      "recommendation": "Test six-name hypothesis; contest universal co-host inheritance",
+      "locator": "juan2/財帛宮/紫微",
+      "provisionalAIOnly": true
+    },
+    {
+      "target": "claim7",
+      "verdict": "CONTESTED",
+      "recommendation": "ABSTAIN on adverse-tail attachment",
+      "locator": "juan2/官祿宮/巨門",
+      "provisionalAIOnly": true
+    },
+    {
+      "target": "claim9",
+      "verdict": "SUPPORTED_PROVISIONAL",
+      "recommendation": "Conservative withholding policy only; preserve attribution alternatives",
+      "locator": "juan2/奴仆宮/天梁",
+      "provisionalAIOnly": true
+    },
+    {
+      "target": "claim12",
+      "verdict": "SUPPORTED_WITH_LIMITATIONS",
+      "recommendation": "Tail qualification supported; Boolean exclusion/host scope remain policy hypotheses",
+      "locator": "juan2/兄弟宮/紫微",
+      "provisionalAIOnly": true
+    },
+    {
+      "target": "claim13",
+      "verdict": "CONTESTED",
+      "recommendation": "ABSTAIN on necessary male-owner condition",
+      "locator": "juan2/夫妻宮/天梁",
+      "provisionalAIOnly": true
+    },
+    {
+      "target": "claim14",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "recommendation": "ABSTAIN on temple-subject and sex-gate inference",
+      "locator": "juan2/夫妻宮/天相",
+      "provisionalAIOnly": true
+    },
+    {
+      "target": "brightness",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "recommendation": "ABSTAIN on real approval/substitution; preserve raw-label/profile isolation",
+      "locator": "Q-BR-02/03/04 no selected AI pick; Q-BR-05 unresolved",
+      "provisionalAIOnly": true
+    }
+  ],
+  "openDisagreements": [
+    "DOM-01 universal adverse/co-host precedence is policy, not uniquely source-entailable",
+    "DOM-02 wife-perspective does not entail necessary male-owner input gate",
+    "DOM-03 engineering counts/table vacuity cannot resolve tail attachment or temple-subject grammar"
+  ],
+  "finalRecommendation": "ABSTAIN on disputed semantic activation and public release; source-scoped closed experiments only",
+  "authorization": {
+    "runtimeChanges": false,
+    "sourceApproval": false,
+    "expertApproval": false,
+    "legalClearance": false,
+    "publicRelease": false
+  }
+}

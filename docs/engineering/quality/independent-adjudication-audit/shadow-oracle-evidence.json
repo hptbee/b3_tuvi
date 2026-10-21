@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "baseline": "fc7278bc2d5edf849d88d8cf8efc5f52ebb911e8",
+  "oracle": "independent literal predicates on observed placements; no source/expert approval",
+  "charts": 1152,
+  "decisions": 16128,
+  "claimHits": 770,
+  "eligibleCharts": 647,
+  "adaptedComparisons": 14976,
+  "formulaDelegatedObservations": 1152,
+  "withheldClaims": 14,
+  "publicRelease": 0,
+  "basisLimit": "formula-delegated parity is not a second independent implementation; literal expectations are separately checked",
+  "grants": {
+    "runtimeApproval": [],
+    "publicRelease": [],
+    "sourceReview": []
+  },
+  "claimsSha256": "3b3f4587a8850c44b57953a783f404663bdd429aaa5fc75e518241e614ec4b7d",
+  "rows": {
+    "interp-tu-phu-dong-cung-giap-menh": {
+      "eligible": 2,
+      "basis": "FORMULA_DELEGATED",
+      "positive": {
+        "day": 15,
+        "month": 2,
+        "year": 1994,
+        "hour": 0,
+        "gender": -1
+      },
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-tai-bach-tu-vi-four-adverse-host": {
+      "eligible": 22,
+      "basis": "ADAPTED_PARITY",
+      "positive": {
+        "day": 15,
+        "month": 6,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      },
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-phuc-duc-dong-luong-host": {
+      "eligible": 20,
+      "basis": "ADAPTED_PARITY",
+      "positive": {
+        "day": 15,
+        "month": 3,
+        "year": 1984,
+        "hour": 6,
+        "gender": -1
+      },
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-quan-loc-co-cu-dau-host": {
+      "eligible": 4,
+      "basis": "ADAPTED_PARITY",
+      "positive": {
+        "day": 15,
+        "month": 8,
+        "year": 1984,
+        "hour": 6,
+        "gender": -1
+      },
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-phuc-co-cu-host": {
+      "eligible": 18,
+      "basis": "ADAPTED_PARITY",
+      "positive": {
+        "day": 15,
+        "month": 10,
+        "year": 1984,
+        "hour": 6,
+        "gender": -1
+      },
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-tai-tuvi-pha-quan-host": {
+      "eligible": 10,
+      "basis": "ADAPTED_PARITY",
+      "positive": {
+        "day": 15,
+        "month": 8,
+        "year": 1986,
+        "hour": 18,
+        "gender": -1
+      },
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-quan-co-cu-mao-host": {
+      "eligible": 18,
+      "basis": "ADAPTED_PARITY",
+      "positive": {
+        "day": 15,
+        "month": 11,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      },
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-thien-di-thien-luong-host": {
+      "eligible": 96,
+      "basis": "ADAPTED_PARITY",
+      "positive": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      },
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 6,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-no-boc-thien-luong-host": {
+      "eligible": 92,
+      "basis": "ADAPTED_PARITY",
+      "positive": {
+        "day": 15,
+        "month": 1,
+        "year": 1985,
+        "hour": 18,
+        "gender": -1
+      },
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-thien-di-cu-mon-host": {
+      "eligible": 98,
+      "basis": "ADAPTED_PARITY",
+      "positive": {
+        "day": 15,
+        "month": 7,
+        "year": 1984,
+        "hour": 18,
+        "gender": -1
+      },
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-dien-trach-thien-co-host": {
+      "eligible": 92,
+      "basis": "ADAPTED_PARITY",
+      "positive": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 12,
+        "gender": -1
+      },
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-huynh-de-tu-vi-host": {
+      "eligible": 88,
+      "basis": "ADAPTED_PARITY",
+      "positive": {
+        "day": 15,
+        "month": 2,
+        "year": 1984,
+        "hour": 12,
+        "gender": -1
+      },
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-phu-the-thien-luong-host": {
+      "eligible": 96,
+      "basis": "ADAPTED_PARITY",
+      "positive": {
+        "day": 15,
+        "month": 3,
+        "year": 1984,
+        "hour": 12,
+        "gender": -1
+      },
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      }
+    },
+    "interp-quanshu-phu-the-thien-tuong-host": {
+      "eligible": 114,
+      "basis": "ADAPTED_PARITY",
+      "positive": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 18,
+        "gender": -1
+      },
+      "negative": {
+        "day": 15,
+        "month": 1,
+        "year": 1984,
+        "hour": 0,
+        "gender": -1
+      }
+    }
+  }
+}

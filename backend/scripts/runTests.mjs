@@ -40,6 +40,8 @@ export const unitTests = [
     'test/semanticReliabilityV1.test.mjs',
     'test/semanticShadowDifferential.test.mjs',
     'test/semanticShadowAdversarial.test.mjs',
+    'test/adjudicationShadowOracle.test.mjs',
+    'test/adjudicationHardeningAudit.test.mjs',
     'test/verificationMutationHarness.test.mjs',
     'test/placement.tables.test.mjs',
     'test/combinationMatch.test.mjs',
