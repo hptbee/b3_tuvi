@@ -28,7 +28,7 @@ const WS2 = 'docs/knowledge/research/source-reproducibility-v3/qing-excerpts/exc
 const XIDX = 'docs/knowledge/research/source-reproducibility-v3/qing-excerpts/EXCERPT_INDEX.json';
 const ADJ = 'docs/engineering/BRIGHTNESS_ADJUDICATION.md';
 
-const BRANCH_CHARS = '子丑寅卯辰巳午未申酉戌亥';
+const BRANCH_CHARS = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥']; // array of single characters: no Han run in source text
 
 function loadInputs() {
     const matrix = JSON.parse(lf(MATRIX));
@@ -40,6 +40,8 @@ function loadInputs() {
     }));
     return { matrix, majors, starIdOf, runtime: JSON.parse(lf(RTFILE)), sources: JSON.parse(lf(SOURCES)) };
 }
+
+const unapproved = (note) => ({ status: 'unapproved', ref: null, decisionRef: null, reviewers: [], version: null, contentSha256: null, covers: [], note });
 
 function finish(profile) {
     profile.contentSha256 = profileContentSha256(profile);
@@ -75,12 +77,7 @@ function buildRuntime({ matrix, majors, starIdOf, runtime }) {
             label: 'Runtime star status table (14 major stars x 12 branches), generated from backend/src/data/starStatus.json',
             provenance: [prov(RTFILE, 'runtime table read by getStarStatus in tuviRules.mjs'), prov(ADJ, 'cell classes and the statement that no approval covers the runtime table')]
         },
-        approval: {
-            status: 'unapproved',
-            ref: null,
-            covers: [],
-            note: 'No approval of this table is recorded in the repository (BRIGHTNESS_ADJUDICATION section 1: HUMAN_APPROVED_CONVENTION is empty for every profile). This profile IS the default engine output; it is not a source and is never a fallback for a source-scoped profile.'
-        },
+        approval: unapproved('No approval of this table is recorded in the repository (BRIGHTNESS_ADJUDICATION section 1: HUMAN_APPROVED_CONVENTION is empty for every profile). This profile IS the default engine output; it is not a source and is never a fallback for a source-scoped profile.'),
         gradeVocabulary: order.filter((g) => vocab.has(g)).concat([...vocab].filter((g) => !order.includes(g)).sort()),
         normalisation: { scriptFolds: {}, gradeFolds: {}, dropOverlays: [] },
         cells
@@ -111,11 +108,15 @@ function buildW2({ matrix, majors, starIdOf, sources }) {
     const vocab = new Set();
     for (const z of majors) {
         cells[starIdOf[z]] = {};
-        BRANCH_CHARS.split('').forEach((bc, i) => {
+        BRANCH_CHARS.forEach((bc, i) => {
             const x = parseW2(matrix.stars[z].matrices.W2?.cells?.[bc]);
-            const cell = x.state === 'single'
-                ? { grade: x.grade, status: 'DOCUMENTED', rawLabel: x.raw }
-                : { grade: null, status: 'UNRESOLVED', reason: W2_GAP[x.state] };
+            let cell;
+            if (x.state !== 'single') cell = { grade: null, status: 'UNRESOLVED', reason: W2_GAP[x.state] };
+            else if (x.raw !== x.grade) {
+                // Folded cell: grade is the printed label; the folded grade is served only when INF-W2-FOLD-01 is approved.
+                cell = { grade: x.raw, status: 'DOCUMENTED', rawLabel: x.raw, foldedGrade: x.grade, inferenceIds: ['INF-W2-FOLD-01'] };
+                vocab.add(x.grade);
+            } else cell = { grade: x.grade, status: 'DOCUMENTED', rawLabel: x.raw };
             if (x.overlay) cell.overlay = ['閑'];
             if (cell.grade) vocab.add(cell.grade);
             cells[starIdOf[z]][String(i + 1)] = cell;
@@ -138,12 +139,7 @@ function buildW2({ matrix, majors, starIdOf, sources }) {
                 prov(ADJ, 'cell classes, fold list and the 9 gaps')
             ]
         },
-        approval: {
-            status: 'unapproved',
-            ref: null,
-            covers: [],
-            note: 'Preparation data only. No owner or qualified-reader approval of this table, its fold list or its use for any claim qualifier is recorded (Q-BR-04 is an open draft decision).'
-        },
+        approval: unapproved('Preparation data only. No owner or qualified-reader approval of this table, its fold list or its use for any claim qualifier is recorded (Q-BR-04 is an open draft decision).'),
         gradeVocabulary: [...vocab].sort(),
         normalisation: {
             scriptFolds: { '庙': '廟' },
@@ -153,8 +149,8 @@ function buildW2({ matrix, majors, starIdOf, sources }) {
         inferences: [{
             id: 'INF-W2-FOLD-01',
             kind: 'GRADE_FOLD',
-            statement: 'Long printed labels are treated as the same grade as the short label (fold list in normalisation.gradeFolds). No witness glosses this; rawLabel keeps the printed label.',
-            affectedCells: majors.reduce((n, z) => n + BRANCH_CHARS.split('').filter((bc) => { const x = parseW2(matrix.stars[z].matrices.W2?.cells?.[bc]); return x.state === 'single' && FOLD[x.raw]; }).length, 0)
+            statement: 'Long printed labels are treated as the same grade as the short label (fold list in normalisation.gradeFolds). No witness glosses this; A folded cell keeps its printed label as grade and rawLabel, and foldedGrade is served only when an approval covers this id.',
+            affectedCells: majors.reduce((n, z) => n + BRANCH_CHARS.filter((bc) => { const x = parseW2(matrix.stars[z].matrices.W2?.cells?.[bc]); return x.state === 'single' && x.raw !== x.grade; }).length, 0)
         }],
         cells
     });
@@ -213,7 +209,7 @@ function buildWqc({ matrix, majors, starIdOf }) {
     const vocab = new Set();
     for (const z of majors) {
         cells[starIdOf[z]] = {};
-        BRANCH_CHARS.split('').forEach((bc, i) => {
+        BRANCH_CHARS.forEach((bc, i) => {
             const label = printed[z + bc];
             const grade = gradeFolds[label] ?? label;
             const matrixLabel = matrix.stars[z].matrices.WQC?.cells?.[bc];
@@ -243,12 +239,7 @@ function buildWqc({ matrix, majors, starIdOf }) {
                 prov(ADJ, 'cell classes and INF-WQC-01')
             ]
         },
-        approval: {
-            status: 'unapproved',
-            ref: null,
-            covers: [],
-            note: 'The edition is not registered and INF-WQC-01 is not approved. Q-BR-03 is an open draft decision.'
-        },
+        approval: unapproved('The edition is not registered and INF-WQC-01 is not approved. Q-BR-03 is an open draft decision.'),
         gradeVocabulary: [...vocab].sort(),
         normalisation: { scriptFolds: { ...gradeFolds }, gradeFolds, dropOverlays: [] },
         starIdentity,

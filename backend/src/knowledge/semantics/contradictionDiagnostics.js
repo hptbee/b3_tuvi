@@ -7,16 +7,25 @@
 //   - diagnoses which co-firing claim pairs on one chart are structurally ambiguous;
 //   - never declares a contradiction from structure, never picks a winner.
 // A pair's activeEffect is 'CONTRADICTION' only for an approved APPROVED_CONTRADICTION
-// declaration on a same-palace co-fire; every other combination is 'NONE'.
+// declaration (owner decision, two reviewers, c9 tuple) on a same-palace co-fire whose two claims
+// both belong to the declaration's sourceProfile; every other combination is 'NONE'.
 
 export const RELATION_DECLARATION_VERSION = 'claim-relation/v1';
 export const PROPOSED_RELATIONS_VERSION = 'claim-relations-proposed/v1';
 export const RELATION_STATES = Object.freeze(['COMPLEMENTARY', 'DISTINCT_CONTEXT', 'UNRESOLVED', 'APPROVED_CONTRADICTION']);
 export const ACTIVATIONS = Object.freeze(['inactive', 'approved']);
 export const ACTIVE_EFFECTS = Object.freeze(['NONE', 'CONTRADICTION']);
+// Upper bound on firing entries per chart (pairs grow quadratically). The catalog has 14
+// interpretation claims, so 64 leaves headroom; more is a caller error and throws (fail closed).
+export const MAX_FIRINGS = 64;
 
-const DECLARATION_KEYS = new Set(['version', 'id', 'claims', 'state', 'sourceProfile', 'evidenceRefs', 'activation', 'approvalRef', 'precedence']);
+const DECLARATION_KEYS = new Set(['version', 'id', 'claims', 'state', 'sourceProfile', 'evidenceRefs', 'activation', 'approval', 'precedence']);
 const REQUIRED_KEYS = ['version', 'id', 'claims', 'state', 'sourceProfile', 'evidenceRefs', 'activation'];
+// Approval = an owner decision on a reviewed record, two independent reviewers and a c9 chart on
+// which both units hold (CLAIM_SEMANTICS_CONTRACT §4.2, §4.3 decisionRef/reviewers/evidenceTuple).
+const APPROVAL_KEYS = ['decisionRef', 'reviewers', 'evidenceTuple'];
+// Owner-decision register ids: D-nn, X-nn, Q-<AREA>-nn (e.g. Q-BR-05).
+const DECISION_REF_PATTERN = /^(?:[DX]-\d{2,}|Q-[A-Z]{2,}-\d{2,})$/;
 const PRECEDENCE_KEYS = new Set(['winner', 'scope']);
 const SCOPE_KEYS = new Set(['sourceProfile']);
 // Precedence (specific-over-general) is the documented remedy only for DISTINCT_CONTEXT
@@ -34,6 +43,31 @@ function asIdSet(ids) {
     if (ids instanceof Set) return ids;
     if (Array.isArray(ids)) return new Set(ids);
     throw new TypeError('knownClaimIds must be an array or a Set');
+}
+
+// evidenceTuple is the contract's cohort cast tuple [year, month, day, hour, gender] (§4.3, §7).
+function isEvidenceTuple(t) {
+    if (!Array.isArray(t) || t.length !== 5 || !t.every(Number.isInteger)) return false;
+    const [year, month, day, hour, gender] = t;
+    return year >= 1900 && year <= 2100 && month >= 1 && month <= 12 && day >= 1 && day <= 31
+        && hour >= 0 && hour <= 23 && (gender === 1 || gender === -1);
+}
+
+function checkApproval(a, fail) {
+    if (!isObject(a)) return fail('bad_approval', 'approval');
+    for (const key of Object.keys(a).sort(compare)) if (!APPROVAL_KEYS.includes(key)) fail('unknown_key', `approval.${key}`);
+    for (const key of APPROVAL_KEYS) if (!Object.hasOwn(a, key)) fail('missing_field', `approval.${key}`);
+    if (Object.hasOwn(a, 'decisionRef') && !(typeof a.decisionRef === 'string' && DECISION_REF_PATTERN.test(a.decisionRef))) {
+        fail('bad_decision_ref', 'approval.decisionRef');
+    }
+    if (Object.hasOwn(a, 'reviewers')) {
+        const r = a.reviewers;
+        if (!Array.isArray(r) || r.length < 2 || !r.every(isNonEmptyString) || new Set(r).size !== r.length) {
+            fail('bad_reviewers', 'approval.reviewers');
+        }
+    }
+    if (Object.hasOwn(a, 'evidenceTuple') && !isEvidenceTuple(a.evidenceTuple)) fail('bad_evidence_tuple', 'approval.evidenceTuple');
+    return undefined;
 }
 
 /**
@@ -77,16 +111,15 @@ export function validateRelationDeclaration(d, options = {}) {
 
     const activationOk = Object.hasOwn(d, 'activation') && ACTIVATIONS.includes(d.activation);
     if (Object.hasOwn(d, 'activation') && !activationOk) fail('bad_activation', 'activation');
+    const hasApproval = Object.hasOwn(d, 'approval');
     if (activationOk) {
-        const hasRef = Object.hasOwn(d, 'approvalRef');
-        if (d.activation === 'approved') {
-            if (!hasRef) fail('approval_ref_required', 'approvalRef');
-            else if (!isNonEmptyString(d.approvalRef)) fail('bad_approval_ref', 'approvalRef');
-        } else if (hasRef) fail('approval_ref_forbidden', 'approvalRef');
+        if (d.activation === 'approved' && !hasApproval) fail('approval_required', 'approval');
+        if (d.activation === 'inactive' && hasApproval) fail('approval_forbidden', 'approval');
         if (stateOk && d.state === 'APPROVED_CONTRADICTION' && d.activation !== 'approved') {
             fail('contradiction_requires_approval', 'activation');
         }
-    } else if (Object.hasOwn(d, 'approvalRef') && !isNonEmptyString(d.approvalRef)) fail('bad_approval_ref', 'approvalRef');
+    }
+    if (hasApproval) checkApproval(d.approval, fail);
 
     if (Object.hasOwn(d, 'precedence')) {
         const p = d.precedence;
@@ -109,6 +142,7 @@ export function validateRelationDeclaration(d, options = {}) {
 
 function normalizeFirings(firings, known, claims) {
     if (!Array.isArray(firings)) throw new TypeError('firings must be an array');
+    if (firings.length > MAX_FIRINGS) throw new RangeError(`too many firings: ${firings.length} > ${MAX_FIRINGS}`);
     const palaceOf = new Map();
     for (const claim of claims || []) {
         if (isObject(claim) && typeof claim.claimId === 'string') palaceOf.set(claim.claimId, claim.relatedPalaces?.[0]);
@@ -154,7 +188,9 @@ function indexDeclarations(declarations, known) {
  * Diagnose every pair of distinct claims firing on one chart.
  *   firings: claim ids (palace looked up via options.claims) or { claimId, palace } entries.
  *   declarations: claim-relation/v1 records (validated; invalid input throws).
- *   options.knownClaimIds (required), options.claims (claim records: palace and profile),
+ *   options.knownClaimIds (required), options.claims (claim records: palace and profile; an
+ *   approved contradiction is active only when both claims' sourceProfile is known and equals
+ *   the declaration's, otherwise PROFILE_MISMATCH / PROFILE_UNVERIFIED and NONE),
  *   options.sourceProfile (only declarations of this profile are considered when given).
  * Returns pair records sorted by pair:
  *   { pair, sharedPalaces, structuralState, declarationId, declaredState, activeEffect, reasons }.
@@ -193,9 +229,18 @@ export function diagnoseCoFiring(firings, declarations, options = {}) {
 
             let activeEffect = 'NONE';
             if (declaration) {
+                // A relation is source-scoped (contract §0, §4.1): it binds only when both claims are
+                // known to belong to the declaration's profile. A cross-profile pair is a
+                // SOURCE_PROFILE_DISAGREEMENT, which never yields a contradiction.
+                const profileMismatch = Boolean(profileA && profileA !== declaration.sourceProfile)
+                    || Boolean(profileB && profileB !== declaration.sourceProfile);
+                const profileVerified = !profileMismatch && Boolean(profileA && profileB);
+                if (profileMismatch) reasons.push('PROFILE_MISMATCH');
                 if (declaration.activation !== 'approved') reasons.push('declaration_inactive_no_effect');
                 else if (declaration.state !== 'APPROVED_CONTRADICTION') reasons.push('approved_declaration_no_contradiction_effect');
                 else if (!samePalace) reasons.push('approved_contradiction_cross_palace_no_effect');
+                else if (profileMismatch) reasons.push('approved_contradiction_profile_mismatch_no_effect');
+                else if (!profileVerified) reasons.push('PROFILE_UNVERIFIED');
                 else {
                     activeEffect = 'CONTRADICTION';
                     reasons.push('approved_contradiction_active');
@@ -217,7 +262,9 @@ export function diagnoseCoFiring(firings, declarations, options = {}) {
 }
 
 const FILE_KEYS = new Set(['version', 'status', 'note', 'declarations', 'claimFormationCandidates', 'claimClauseCandidates', 'notEncoded']);
-const FORMATION_KEYS = new Set(['id', 'candidateRef', 'claim', 'formation', 'state', 'contractClass', 'claimSourceProfile', 'formationSourceProfile', 'evidenceRefs', 'activation']);
+const FORMATION_KEYS = new Set(['id', 'candidateRef', 'claim', 'formation', 'state', 'stateReason', 'contractClass', 'claimSourceProfile', 'formationSourceProfile', 'evidenceRefs', 'activation']);
+// Why a formation candidate's relation state is UNRESOLVED regardless of its contract class.
+export const FORMATION_STATE_REASON = 'NO_FORMATION_EDGE_TYPE';
 const CLAUSE_KEYS = new Set(['id', 'candidateRef', 'claim', 'clause', 'state', 'contractClass', 'sourceProfile', 'evidenceRefs', 'activation']);
 const NOT_ENCODED_KEYS = new Set(['candidateRef', 'pairs', 'reason']);
 const CONTRACT_CLASSES = new Set(['COMPLEMENTARY', 'DIFFERENT_CONTEXT', 'UNRESOLVED', 'GENUINE_CONTRADICTION', 'SOURCE_PROFILE_DISAGREEMENT']);
@@ -282,6 +329,7 @@ export function validateProposedRelations(doc, options = {}) {
         // A formation target has no runtime edge type (CLAIM_SEMANTICS_CONTRACT §4.3), so the
         // relation stays UNRESOLVED here whatever its contract class.
         if (c.state !== 'UNRESOLVED') fail('formation_candidate_must_be_unresolved', `${path}.state`);
+        if (c.stateReason !== FORMATION_STATE_REASON) fail('bad_state_reason', `${path}.stateReason`);
         if (!isNonEmptyString(c.formation)) fail('bad_formation', `${path}.formation`);
         else if (knownFormations && !knownFormations.has(c.formation)) fail('unknown_formation', `${path}.formation`);
         for (const key of ['claimSourceProfile', 'formationSourceProfile']) if (!isNonEmptyString(c[key])) fail('bad_source_profile', `${path}.${key}`);

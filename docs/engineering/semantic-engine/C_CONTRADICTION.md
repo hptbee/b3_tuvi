@@ -32,14 +32,14 @@ validateProposedRelations(doc, { knownClaimIds?, knownFormationIds? }) -> { ok, 
 | `sourceProfile` | Non-empty. A relation lives inside one profile (contract §0). |
 | `evidenceRefs` | Non-empty list of unique non-empty strings. |
 | `activation` | `inactive` or `approved`. |
-| `approvalRef` | Required when `approved`, forbidden when `inactive`. |
+| `approval` | Required when `approved`, forbidden when `inactive`. It is `{ decisionRef, reviewers, evidenceTuple }`, no other key (contract §4.2, §4.3). `decisionRef` is an owner-decision register id: `D-nn`, `X-nn` or `Q-<AREA>-nn` such as `Q-BR-05`. A path or free string is rejected. `reviewers` lists at least two distinct non-empty reviewer ids. `evidenceTuple` is the contract's c9 cast tuple `[year, month, day, hour, gender]`: integers, month 1–12, day 1–31, hour 0–23, gender ±1. The earlier `approvalRef` string is gone and is now rejected as an unknown key. |
 | `precedence` (optional) | `{ winner, scope: { sourceProfile } }`. The winner is one of the pair. The scope equals the declaration's profile. It is allowed only on `DISTINCT_CONTEXT`, because specific-over-general is the documented remedy for that class only. A contradiction never selects a winner (`engine/contradiction.js`). |
 
 Any other key is rejected. `APPROVED_CONTRADICTION` requires `activation: 'approved'`. The contract label `DIFFERENT_CONTEXT` is called `DISTINCT_CONTEXT` here. `GENUINE_CONTRADICTION` becomes a state only after approval, as `APPROVED_CONTRADICTION`.
 
 ### 2.2 `diagnoseCoFiring`
 
-Input: the claims that are eligible on one chart, as `{ claimId, palace }`, or as ids whose palace comes from `options.claims`. Unknown ids, missing palaces, invalid declarations, duplicate declaration ids and two declarations for one pair in one profile all throw (fail closed). Output: one record per unordered pair, sorted, independent of input order:
+Input: the claims that are eligible on one chart, as `{ claimId, palace }`, or as ids whose palace comes from `options.claims`. More than `MAX_FIRINGS` (64) firing entries throws a `RangeError`: pairs grow quadratically, and the catalog has 14 claims. Unknown ids, missing palaces, invalid declarations, duplicate declaration ids and two declarations for one pair in one profile all throw (fail closed). Output: one record per unordered pair, sorted, independent of input order:
 
 ```
 { pair, sharedPalaces, structuralState, declarationId, declaredState, activeEffect, reasons }
@@ -47,8 +47,19 @@ Input: the claims that are eligible on one chart, as `{ claimId, palace }`, or a
 
 - `structuralState` depends only on structure. A pair sharing a palace is `UNRESOLVED`, since structure cannot settle it. A cross-palace pair is `DISTINCT_CONTEXT`. Structure never yields `APPROVED_CONTRADICTION`, and a declaration never changes `structuralState`.
 - `declaredState` is the matching declaration's state, or `null`. With `options.sourceProfile`, declarations of other profiles are ignored. Without it, a pair with declarations in more than one profile gets `null` and the reason `several_profile_declarations_select_a_profile`.
-- `activeEffect` is `CONTRADICTION` only for an `approved` `APPROVED_CONTRADICTION` declaration on a pair that shares a palace. This mirrors the runtime edge, which exists only within one statement (`pipeline.js:69`). Every other record has `NONE`. That includes inactive declarations, approved non-contradiction states, cross-palace approved contradictions and recorded precedence.
-- Reason codes: `same_palace_cofire`, `different_palace_cofire`, `different_source_profiles_not_compared`, `no_declaration`, `declaration_outside_profile_scope_ignored`, `several_profile_declarations_select_a_profile`, `declaration_inactive_no_effect`, `approved_declaration_no_contradiction_effect`, `approved_contradiction_cross_palace_no_effect`, `approved_contradiction_active` and `precedence_recorded_no_runtime_effect`.
+- `activeEffect` is `CONTRADICTION` only when all of these hold:
+  - the declaration is an `approved` `APPROVED_CONTRADICTION` with a full `approval`;
+  - the two claims share a palace. This mirrors the runtime edge, which exists only within one statement (`pipeline.js:69`);
+  - both claims' `sourceProfile` values come from `options.claims` and equal the declaration's `sourceProfile`.
+
+  The last condition applies contract §0 and §4.1: a cross-profile pair is a SOURCE_PROFILE_DISAGREEMENT and never yields `contradicts`. Every other record has `NONE`. That covers:
+  - inactive declarations;
+  - approved non-contradiction states;
+  - cross-palace pairs;
+  - a profile mismatch, which reports `PROFILE_MISMATCH` on any declaration, approved or not;
+  - unknown profiles, which report `PROFILE_UNVERIFIED` (fail closed);
+  - recorded precedence.
+- Reason codes: `same_palace_cofire`, `different_palace_cofire`, `different_source_profiles_not_compared`, `no_declaration`, `declaration_outside_profile_scope_ignored`, `several_profile_declarations_select_a_profile`, `PROFILE_MISMATCH`, `declaration_inactive_no_effect`, `approved_declaration_no_contradiction_effect`, `approved_contradiction_cross_palace_no_effect`, `approved_contradiction_profile_mismatch_no_effect`, `PROFILE_UNVERIFIED`, `approved_contradiction_active` and `precedence_recorded_no_runtime_effect`.
 
 `activeEffect` is a diagnostic value. Nothing consumes it. Wiring it into the pipeline would be a separate, owner-approved change.
 
@@ -67,19 +78,22 @@ Input: the claims that are eligible on one chart, as `{ claimId, palace }`, or a
 | `claimClauseCandidates` | C3–C16: one claim against a clause, tail or reciprocal entry of its own source. There is no second claim. | COMPLEMENTARY 5, DISTINCT_CONTEXT 2, UNRESOLVED 7 |
 | `notEncoded` | C19 (cross-palace; derived structurally per chart) and C20 (the four structurally exclusive same-palace pairs, 0 co-fire; the contract assigns no class). | — |
 
-Every record is `activation: 'inactive'`. `validateProposedRelations` rejects anything approved, any `APPROVED_CONTRADICTION`, and a formation candidate whose state is not `UNRESOLVED`. A formation target has no runtime edge type (contract §4.3), so its relation stays `UNRESOLVED` in this layer. Each formation record keeps the §7 label in `contractClass`, so C17 and C18 still read `DIFFERENT_CONTEXT`. Clause candidates keep `contractClass` too. Their `clause` slugs name the clause without quoting protected text. No `contradicts` or `supports` key was added to `interpretation-claims.json`. The test pins this.
+Every record is `activation: 'inactive'`. `validateProposedRelations` rejects anything approved, any `APPROVED_CONTRADICTION`, and a formation candidate whose state is not `UNRESOLVED`. A formation target has no runtime edge type (contract §4.3), so its relation stays `UNRESOLVED` in this layer. Every formation record carries `stateReason: 'NO_FORMATION_EDGE_TYPE'`, and the validator requires it. That marks `UNRESOLVED` as a limitation of this layer, not the relation class. Each formation record keeps the §7 label in `contractClass`, so C17 and C18 still read `DIFFERENT_CONTEXT`. Clause candidates keep `contractClass` too. Their `clause` slugs name the clause without quoting protected text. No `contradicts` or `supports` key was added to `interpretation-claims.json`. The test pins this.
 
 ## 4. Evidence (test `semanticContradiction.test.mjs`)
 
-- **(a)** Accept table (7 cases plus option forms) and reject table (27 cases, exact error codes).
-- **(b)** Synthetic diagnosis covers structure only, determinism under reordering and duplicates, each state × activation, cross-palace approved contradictions, profile scope, precedence and fail-closed inputs.
+- **(a)** Accept table (9 cases plus option forms) and reject table (39 cases, exact error codes). The reject cases include the approval object: missing, legacy `approvalRef`, bad `decisionRef`, fewer than two or duplicate reviewers, and malformed tuple.
+- **(b)** Synthetic diagnosis covers:
+  - structure only, and determinism under reordering and duplicates;
+  - each state × activation, cross-palace approved contradictions, profile scope, precedence and fail-closed inputs;
+  - source scope: an approved contradiction on a cross-profile pair, or one declared in another profile, gives `PROFILE_MISMATCH` and NONE; unknown profiles give `PROFILE_UNVERIFIED` and NONE.
 - **(c)** The real file validates. It covers C1–C20 exactly once. Each state follows the contract's machine block, and each evidence ref resolves to a contract row or framework section. The C20 pairs equal the contract's zero co-fire rows.
 - **(d)** Every §7 tuple is re-cast through `interpretChart` eligibility. The eligible claims at the palace equal the machine block. C1 diagnoses as `{ structuralState: UNRESOLVED, declaredState: COMPLEMENTARY, activeEffect: NONE }`. The formation candidates co-fire at the claim's palace.
 - **(e)** Cohort (1152 charts, 14 claims, 647 charts with a claim, 770 hits):
   - `activeEffect` is NONE on every pair record, and the pipeline reports no `contradiction` anywhere.
   - There are 11 distinct co-firing pairs on 123 charts (CLAIM_QUALITY_AUDIT §3): 2 same-palace records (C1, both `COMPLEMENTARY` as declared) and 121 cross-palace records.
   - Formation co-fire: C2 on 2 charts, C17 on 4, C18 on 2.
-  - Non-vacuity: a synthetic approved contradiction on the C1 pair turns active on exactly the 2 co-fire charts.
+  - Non-vacuity: a synthetic, fully approved contradiction on the C1 pair (both claims `quanshu-iztro-2f00e2ab`) turns active on exactly the 2 co-fire charts.
 - **(f)** Two child processes hash `interpretChart` (internal and default), `synthesize` and `publicAnalysis` over the cohort, one without and one with the module and file loaded. The hashes are equal. No file under `backend/src` other than the module names the module, the file or the schema version, and the module has no imports.
 
 ## 5. Not done (owner or Lead)

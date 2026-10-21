@@ -24,6 +24,10 @@
   "approval": {
     "status": "unapproved",
     "ref": null,
+    "decisionRef": null,
+    "reviewers": [],
+    "version": null,
+    "contentSha256": null,
     "covers": [],
     "note": "No approval of this table is recorded in the repository (BRIGHTNESS_ADJUDICATION section 1: HUMAN_APPROVED_CONVENTION is empty for every profile). This profile IS the default engine output; it is not a source and is never a fallback for a source-scoped profile."
   },
