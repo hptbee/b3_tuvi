@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "observed": "2026-10-21",
+  "timezone": "Asia/Saigon",
+  "node": "v22.23.2",
+  "baseline": "9d3e1e4ec6c7974bc4b013929f0c3fbb84b7f54b",
+  "branch": "codex/semantic-shadow-validation",
+  "integration": {
+    "implementation": "merged PR146/148 condition/qualifier/brightness/contradiction/diagnostics",
+    "shadowAdapter": "UNAVAILABLE: no production adapter on verified baseline",
+    "openClaudePRsObserved": 0,
+    "verdict": "UNKNOWN / INCOMPLETE for direct shadow-adapter integration; available modules tested"
+  },
+  "checks": {
+    "backendCIInitial": {
+      "exitCode": 1,
+      "cause": "new mutation data filename matched unchanged diagnostics no-import guard",
+      "correction": "replace selected diagnostics gate mutation with qualifier-exclusion mutation; guard unchanged"
+    },
+    "backendCIFinal": {
+      "command": "cd backend; npm run test:ci",
+      "exitCode": 0,
+      "coverage": {
+        "lines": {
+          "total": 14309,
+          "covered": 13718,
+          "skipped": 0,
+          "pct": 95.86
+        },
+        "statements": {
+          "total": 14309,
+          "covered": 13718,
+          "skipped": 0,
+          "pct": 95.86
+        },
+        "functions": {
+          "total": 707,
+          "covered": 678,
+          "skipped": 0,
+          "pct": 95.89
+        },
+        "branches": {
+          "total": 7204,
+          "covered": 6568,
+          "skipped": 0,
+          "pct": 91.17
+        },
+        "branchesTrue": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 100
+        }
+      }
+    },
+    "frontend": {
+      "command": "cd frontend; npm run test:ci; npm run lint; npm run build",
+      "tests": 413,
+      "files": 17,
+      "testExit": 0,
+      "lintExit": 0,
+      "buildExit": 0
+    },
+    "researchRegression": {
+      "total": 85,
+      "passed": 84,
+      "failed": 0,
+      "skipped": 1,
+      "skip": "existing Windows generated-directory symlink case; unverified"
+    },
+    "researchIntegrity": {
+      "command": "RESEARCH_CI_BASE=<full baseline> node scripts/research/validate-research.mjs",
+      "frozenFiles": 2169,
+      "records": 187,
+      "comparisons": 182,
+      "problems": 0,
+      "policyChanges": 0
+    },
+    "freeze": {
+      "command": "node scripts/research/freeze-research.mjs --check",
+      "wouldAdd": 0,
+      "changedExisting": 0
+    },
+    "fixtureClassification": "PASS",
+    "docsLinkTests": "PASS",
+    "docsLinks": "PASS",
+    "diffWhitespace": "PASS",
+    "browserE2E": "NOT RUN: no browser-specific risk in this backend-only change",
+    "environment": "Sandbox loopback EACCES recovered by escalated local HTTP/full-backend checks; no failed attempt counted as PASS"
+  },
+  "mutations": {
+    "command": "cd backend; npm run test:mutation:shadow",
+    "generated": 32,
+    "KILLED": 32,
+    "SURVIVED": 0,
+    "INVALID": 0,
+    "INCOMPLETE": 0,
+    "sourceDetectorHashes": "all32 verified against final local files, plus new-eight artifact"
+  },
+  "publicHTTP": {
+    "scope": "synthetic HTTP activation/DTO/log/SQLite isolation",
+    "responses": 18,
+    "activationAttempts": 12,
+    "routeProbes": 12,
+    "diagnosticRecords": 122,
+    "publicRelease": false,
+    "persistedRequestChanges": 0
+  },
+  "desiredInternalContracts": {
+    "command": "node backend/test/fixtures/semanticShadowFindings.mjs",
+    "exitCode": 1,
+    "outcomes": [
+      {
+        "id": "SHADOW-D01",
+        "outcome": "FAIL",
+        "inputClass": "JSON-representable acyclic data; explicit isolated child with 5000 ms timeout"
+      },
+      {
+        "id": "SHADOW-D02",
+        "outcome": "FAIL",
+        "inputClass": "JavaScript caller object; accessor is not JSON-representable"
+      },
+      {
+        "id": "SHADOW-D03",
+        "outcome": "FAIL",
+        "inputClass": "JavaScript sparse hole; JSON round-trip converts hole to null, which must remain a rejecting control"
+      }
+    ]
+  },
+  "strictPublicSourceAbsence": {
+    "command": "node backend/test/fixtures/semanticShadowPublicFindings.mjs",
+    "exitCode": 1,
+    "fields": 10,
+    "scope": "documented calculation provenance; not an interpretation/diagnostics leak"
+  },
+  "review": {
+    "agents": 2,
+    "independentCrossReview": "complete; two precision fixes freshly verified",
+    "precisionFindings": [
+      {
+        "id": "A-R01",
+        "state": "CLOSED",
+        "fix": "pin MAX_FIRINGS to64"
+      },
+      {
+        "id": "B-R01",
+        "state": "CLOSED",
+        "fix": "all14claimIDs in public token scan"
+      }
+    ],
+    "deliveredTestsToolsVerdict": "PASS",
+    "internalRobustnessVerdict": "FAIL: SHADOW-D01/D02/D03 remain Claude-owned handoffs",
+    "sourceApproval": "UNRESOLVED"
+  },
+  "artifactDigests": {
+    "differential-evidence.json": "b97a7a7509c0c94a87479ef9ea85ac92a5526c899bb5cd65723bf1343c52617c",
+    "adversarial-evidence.json": "40a1505796dea2e9682d32ad0d3b052099abcf16c1d381181b1b59150975fe5e",
+    "mutation.json": "9d79487f9a09a77d3f324d74ac734d75c815a6f0abf7357c1b2dba2cf13d90f0",
+    "http-evidence.json": "b78f44c913e8cfa13780a82ad01fbe688cf70344321b63e19ff4be91fd7c4fb2",
+    "desired-contract-findings.json": "3c271d7c8dea0638e2a090ef12c0c1366237ee03fd3e2112d523fa70abb1508c",
+    "public-source-findings.json": "5d69b5153a267c402c822d90b002bdea4fa8ebf1f609a25f297a4c36b101021a"
+  }
+}

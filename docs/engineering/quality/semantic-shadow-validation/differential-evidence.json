@@ -1,0 +1,2106 @@
+{
+  "schemaVersion": 1,
+  "baseline": "9d3e1e4ec6c7974bc4b013929f0c3fbb84b7f54b",
+  "oracle": "independent literal source-contract and selection mathematics on observed placements; not expert/source approval",
+  "mapping": "test-only explicit conversion of current stored trees; no production shadow adapter exists at this baseline",
+  "cohort": {
+    "charts": 1152,
+    "decisions": 16128,
+    "semanticMappedDecisions": 14976,
+    "expectedUnresolvedMappings": 1152,
+    "eligibleCharts": 647,
+    "claimHits": 770,
+    "withheldClaims": 14,
+    "publicClaims": 0,
+    "diagnosticDecisions": 70272
+  },
+  "scenarios": {
+    "exact": 51,
+    "brightnessBounded": 4,
+    "expectedUnresolved": 6,
+    "countDiscrepancies": 0
+  },
+  "sourceDigests": [
+    {
+      "file": "docs/engineering/quality/adjudication/claims_01_02_07.json",
+      "sha256": "cd7dddc1bf03dc9a99865b315c3be81cae872f3445216499c8008313d18bc663"
+    },
+    {
+      "file": "docs/engineering/quality/adjudication/claims_09_12_13_14.json",
+      "sha256": "1faf56155316510207c4cd6c7d99ce3b2109d449f934b6425d59b25642ed67a2"
+    }
+  ],
+  "sourceProfiles": [
+    {
+      "id": "rt-engine-convention",
+      "version": 1,
+      "status": "unapproved",
+      "contentSha256": "0714eccb0d6e6840eb3f9f02aa0570c1b54b2c64086a00a0fc931f9edd5cc226"
+    },
+    {
+      "id": "w2-iztro-juan2",
+      "version": 1,
+      "status": "unapproved",
+      "contentSha256": "f5bfb1c5202d5c0e2de2a4195cdb29b7aa799f3d2b51a3ca4aaab8fe45399555"
+    },
+    {
+      "id": "wqc-qing-ws2",
+      "version": 1,
+      "status": "unapproved",
+      "contentSha256": "46366f42b2dd41c25db1687848af797af12e676c09a7f7aba5b86b2a5a89ef75"
+    }
+  ],
+  "current": {
+    "interp-tu-phu-dong-cung-giap-menh": {
+      "claimNumber": 1,
+      "mapped": false,
+      "expectedEligible": 2,
+      "legacyEligible": 2,
+      "semanticMatch": 0,
+      "semanticNoMatch": 0,
+      "expectedUnresolved": 1152,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1994,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "interp-quanshu-tai-bach-tu-vi-four-adverse-host": {
+      "claimNumber": 2,
+      "mapped": true,
+      "expectedEligible": 22,
+      "legacyEligible": 22,
+      "semanticMatch": 22,
+      "semanticNoMatch": 1130,
+      "expectedUnresolved": 0,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 6,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "interp-quanshu-phuc-duc-dong-luong-host": {
+      "claimNumber": 3,
+      "mapped": true,
+      "expectedEligible": 20,
+      "legacyEligible": 20,
+      "semanticMatch": 20,
+      "semanticNoMatch": 1132,
+      "expectedUnresolved": 0,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 6,
+          "gender": -1
+        }
+      }
+    },
+    "interp-quanshu-quan-loc-co-cu-dau-host": {
+      "claimNumber": 4,
+      "mapped": true,
+      "expectedEligible": 4,
+      "legacyEligible": 4,
+      "semanticMatch": 4,
+      "semanticNoMatch": 1148,
+      "expectedUnresolved": 0,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 8,
+          "year": 1984,
+          "hour": 6,
+          "gender": -1
+        }
+      }
+    },
+    "interp-quanshu-phuc-co-cu-host": {
+      "claimNumber": 5,
+      "mapped": true,
+      "expectedEligible": 18,
+      "legacyEligible": 18,
+      "semanticMatch": 18,
+      "semanticNoMatch": 1134,
+      "expectedUnresolved": 0,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 10,
+          "year": 1984,
+          "hour": 6,
+          "gender": -1
+        }
+      }
+    },
+    "interp-quanshu-tai-tuvi-pha-quan-host": {
+      "claimNumber": 6,
+      "mapped": true,
+      "expectedEligible": 10,
+      "legacyEligible": 10,
+      "semanticMatch": 10,
+      "semanticNoMatch": 1142,
+      "expectedUnresolved": 0,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 8,
+          "year": 1986,
+          "hour": 18,
+          "gender": -1
+        }
+      }
+    },
+    "interp-quanshu-quan-co-cu-mao-host": {
+      "claimNumber": 7,
+      "mapped": true,
+      "expectedEligible": 18,
+      "legacyEligible": 18,
+      "semanticMatch": 18,
+      "semanticNoMatch": 1134,
+      "expectedUnresolved": 0,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 11,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      }
+    },
+    "interp-quanshu-thien-di-thien-luong-host": {
+      "claimNumber": 8,
+      "mapped": true,
+      "expectedEligible": 96,
+      "legacyEligible": 96,
+      "semanticMatch": 96,
+      "semanticNoMatch": 1056,
+      "expectedUnresolved": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 6,
+          "gender": -1
+        }
+      }
+    },
+    "interp-quanshu-no-boc-thien-luong-host": {
+      "claimNumber": 9,
+      "mapped": true,
+      "expectedEligible": 92,
+      "legacyEligible": 92,
+      "semanticMatch": 92,
+      "semanticNoMatch": 1060,
+      "expectedUnresolved": 0,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1985,
+          "hour": 18,
+          "gender": -1
+        }
+      }
+    },
+    "interp-quanshu-thien-di-cu-mon-host": {
+      "claimNumber": 10,
+      "mapped": true,
+      "expectedEligible": 98,
+      "legacyEligible": 98,
+      "semanticMatch": 98,
+      "semanticNoMatch": 1054,
+      "expectedUnresolved": 0,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 7,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        }
+      }
+    },
+    "interp-quanshu-dien-trach-thien-co-host": {
+      "claimNumber": 11,
+      "mapped": true,
+      "expectedEligible": 92,
+      "legacyEligible": 92,
+      "semanticMatch": 92,
+      "semanticNoMatch": 1060,
+      "expectedUnresolved": 0,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        }
+      }
+    },
+    "interp-quanshu-huynh-de-tu-vi-host": {
+      "claimNumber": 12,
+      "mapped": true,
+      "expectedEligible": 88,
+      "legacyEligible": 88,
+      "semanticMatch": 88,
+      "semanticNoMatch": 1064,
+      "expectedUnresolved": 0,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        }
+      }
+    },
+    "interp-quanshu-phu-the-thien-luong-host": {
+      "claimNumber": 13,
+      "mapped": true,
+      "expectedEligible": 96,
+      "legacyEligible": 96,
+      "semanticMatch": 96,
+      "semanticNoMatch": 1056,
+      "expectedUnresolved": 0,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        }
+      }
+    },
+    "interp-quanshu-phu-the-thien-tuong-host": {
+      "claimNumber": 14,
+      "mapped": true,
+      "expectedEligible": 114,
+      "legacyEligible": 114,
+      "semanticMatch": 114,
+      "semanticNoMatch": 1038,
+      "expectedUnresolved": 0,
+      "witnesses": {
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        }
+      }
+    }
+  },
+  "readings": {
+    "I1-A": {
+      "claimNumber": 1,
+      "independentFires": 2,
+      "diagnosticFires": 2,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1994,
+          "hour": 0,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "I1-B4": {
+      "claimNumber": 1,
+      "independentFires": 2,
+      "diagnosticFires": 2,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1994,
+          "hour": 0,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "I1-B6": {
+      "claimNumber": 1,
+      "independentFires": 2,
+      "diagnosticFires": 2,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1994,
+          "hour": 0,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "I1-C4": {
+      "claimNumber": 1,
+      "independentFires": 2,
+      "diagnosticFires": 2,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1994,
+          "hour": 0,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "I1-C6": {
+      "claimNumber": 1,
+      "independentFires": 2,
+      "diagnosticFires": 2,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1994,
+          "hour": 0,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "I1-D4": {
+      "claimNumber": 1,
+      "independentFires": 0,
+      "diagnosticFires": 0,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 2,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": null,
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "I1-D6": {
+      "claimNumber": 1,
+      "independentFires": 0,
+      "diagnosticFires": 0,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 2,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": null,
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "I1-X": {
+      "claimNumber": 1,
+      "independentFires": 0,
+      "diagnosticFires": 0,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 2,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": null,
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "I2-A": {
+      "claimNumber": 2,
+      "independentFires": 22,
+      "diagnosticFires": 22,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 6,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "I2-B": {
+      "claimNumber": 2,
+      "independentFires": 28,
+      "diagnosticFires": 28,
+      "unresolved": 0,
+      "gained": 6,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "I2-C": {
+      "claimNumber": 2,
+      "independentFires": 34,
+      "diagnosticFires": 34,
+      "unresolved": 0,
+      "gained": 12,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "I2-C2": {
+      "claimNumber": 2,
+      "independentFires": 34,
+      "diagnosticFires": 34,
+      "unresolved": 0,
+      "gained": 12,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "I2-D4": {
+      "claimNumber": 2,
+      "independentFires": 11,
+      "diagnosticFires": 11,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 11,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 8,
+          "year": 1985,
+          "hour": 18,
+          "gender": 1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "I2-D6": {
+      "claimNumber": 2,
+      "independentFires": 11,
+      "diagnosticFires": 11,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 11,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 8,
+          "year": 1985,
+          "hour": 18,
+          "gender": 1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "I2-E4": {
+      "claimNumber": 2,
+      "independentFires": 5,
+      "diagnosticFires": 5,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 17,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 8,
+          "year": 1985,
+          "hour": 18,
+          "gender": 1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "I2-E6": {
+      "claimNumber": 2,
+      "independentFires": 5,
+      "diagnosticFires": 5,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 17,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 8,
+          "year": 1985,
+          "hour": 18,
+          "gender": 1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "I2-Z6": {
+      "claimNumber": 2,
+      "independentFires": 72,
+      "diagnosticFires": 72,
+      "unresolved": 0,
+      "gained": 50,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "I7-A": {
+      "claimNumber": 7,
+      "independentFires": 18,
+      "diagnosticFires": 18,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 11,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "I7-B6": {
+      "claimNumber": 7,
+      "independentFires": 14,
+      "diagnosticFires": 14,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 4,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 6,
+          "year": 1985,
+          "hour": 12,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "I7-B4": {
+      "claimNumber": 7,
+      "independentFires": 14,
+      "diagnosticFires": 14,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 4,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 6,
+          "year": 1985,
+          "hour": 12,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "I7-Bz": {
+      "claimNumber": 7,
+      "independentFires": 1,
+      "diagnosticFires": 1,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 17,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1991,
+          "hour": 6,
+          "gender": 1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "I7-G": {
+      "claimNumber": 7,
+      "independentFires": 16,
+      "diagnosticFires": 0,
+      "unresolved": 1152,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 6,
+          "year": 1985,
+          "hour": 12,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "unresolved": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXPECTED_UNRESOLVED"
+    },
+    "9A": {
+      "claimNumber": 9,
+      "independentFires": 92,
+      "diagnosticFires": 92,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1985,
+          "hour": 18,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "9B": {
+      "claimNumber": 9,
+      "independentFires": 74,
+      "diagnosticFires": 74,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 18,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1985,
+          "hour": 18,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "9C": {
+      "claimNumber": 9,
+      "independentFires": 92,
+      "diagnosticFires": 92,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 18,
+      "diagnosticNoteFires": 18,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1985,
+          "hour": 18,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "9D": {
+      "claimNumber": 9,
+      "independentFires": 70,
+      "diagnosticFires": 70,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 22,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1985,
+          "hour": 18,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "12A": {
+      "claimNumber": 12,
+      "independentFires": 88,
+      "diagnosticFires": 88,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "12B-host": {
+      "claimNumber": 12,
+      "independentFires": 45,
+      "diagnosticFires": 45,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 43,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "12C-host": {
+      "claimNumber": 12,
+      "independentFires": 88,
+      "diagnosticFires": 88,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 43,
+      "diagnosticNoteFires": 43,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "12B-hostTK": {
+      "claimNumber": 12,
+      "independentFires": 38,
+      "diagnosticFires": 38,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 50,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "12C-hostTK": {
+      "claimNumber": 12,
+      "independentFires": 88,
+      "diagnosticFires": 88,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 50,
+      "diagnosticNoteFires": 50,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "12B-tptc": {
+      "claimNumber": 12,
+      "independentFires": 15,
+      "diagnosticFires": 15,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 73,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1985,
+          "hour": 12,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "12C-tptc": {
+      "claimNumber": 12,
+      "independentFires": 88,
+      "diagnosticFires": 88,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 73,
+      "diagnosticNoteFires": 73,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "13A": {
+      "claimNumber": 13,
+      "independentFires": 96,
+      "diagnosticFires": 96,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "13B-host": {
+      "claimNumber": 13,
+      "independentFires": 56,
+      "diagnosticFires": 56,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 40,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "13C-host": {
+      "claimNumber": 13,
+      "independentFires": 96,
+      "diagnosticFires": 96,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 40,
+      "diagnosticNoteFires": 40,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "13B-hostTK": {
+      "claimNumber": 13,
+      "independentFires": 50,
+      "diagnosticFires": 50,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 46,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "13C-hostTK": {
+      "claimNumber": 13,
+      "independentFires": 96,
+      "diagnosticFires": 96,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 46,
+      "diagnosticNoteFires": 46,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "13B-tptc": {
+      "claimNumber": 13,
+      "independentFires": 11,
+      "diagnosticFires": 11,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 85,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 4,
+          "year": 1985,
+          "hour": 6,
+          "gender": 1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "13C-tptc": {
+      "claimNumber": 13,
+      "independentFires": 96,
+      "diagnosticFires": 96,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 85,
+      "diagnosticNoteFires": 85,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "13G-male": {
+      "claimNumber": 13,
+      "independentFires": 48,
+      "diagnosticFires": 0,
+      "unresolved": 1152,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": 1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "unresolved": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXPECTED_UNRESOLVED"
+    },
+    "13G-neutral": {
+      "claimNumber": 13,
+      "independentFires": 96,
+      "diagnosticFires": 96,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "13G-keep": {
+      "claimNumber": 13,
+      "independentFires": 96,
+      "diagnosticFires": 96,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "13G-male+B-host": {
+      "claimNumber": 13,
+      "independentFires": 30,
+      "diagnosticFires": 0,
+      "unresolved": 1152,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 3,
+          "year": 1984,
+          "hour": 12,
+          "gender": 1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "unresolved": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXPECTED_UNRESOLVED"
+    },
+    "14A": {
+      "claimNumber": 14,
+      "independentFires": 114,
+      "diagnosticFires": 114,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "14B-host": {
+      "claimNumber": 14,
+      "independentFires": 62,
+      "diagnosticFires": 62,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 52,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "14C-host": {
+      "claimNumber": 14,
+      "independentFires": 114,
+      "diagnosticFires": 114,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 52,
+      "diagnosticNoteFires": 52,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "14B-hostTK": {
+      "claimNumber": 14,
+      "independentFires": 60,
+      "diagnosticFires": 60,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 54,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "14C-hostTK": {
+      "claimNumber": 14,
+      "independentFires": 114,
+      "diagnosticFires": 114,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 54,
+      "diagnosticNoteFires": 54,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "14B-tptc": {
+      "claimNumber": 14,
+      "independentFires": 21,
+      "diagnosticFires": 21,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 93,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "14C-tptc": {
+      "claimNumber": 14,
+      "independentFires": 114,
+      "diagnosticFires": 114,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 93,
+      "diagnosticNoteFires": 93,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "14G-male": {
+      "claimNumber": 14,
+      "independentFires": 57,
+      "diagnosticFires": 0,
+      "unresolved": 1152,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": 1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "unresolved": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXPECTED_UNRESOLVED"
+    },
+    "14G-neutral": {
+      "claimNumber": 14,
+      "independentFires": 114,
+      "diagnosticFires": 114,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "14G-keep": {
+      "claimNumber": 14,
+      "independentFires": 114,
+      "diagnosticFires": 114,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "14G-male+B-host": {
+      "claimNumber": 14,
+      "independentFires": 32,
+      "diagnosticFires": 0,
+      "unresolved": 1152,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 0,
+          "gender": 1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "unresolved": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXPECTED_UNRESOLVED"
+    },
+    "14V": {
+      "claimNumber": 14,
+      "independentFires": 86,
+      "diagnosticFires": 86,
+      "unresolved": 0,
+      "gained": 0,
+      "lost": 28,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXACT_INDEPENDENT_PARITY"
+    },
+    "14L": {
+      "claimNumber": 14,
+      "independentFires": 96,
+      "diagnosticFires": 96,
+      "unresolved": 18,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "unresolved": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "BOUNDED_UNRESOLVED"
+    },
+    "14T": {
+      "claimNumber": 14,
+      "independentFires": 114,
+      "diagnosticFires": 96,
+      "unresolved": 18,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "unresolved": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "BOUNDED_UNRESOLVED"
+    },
+    "14P-T": {
+      "claimNumber": 14,
+      "independentFires": 56,
+      "diagnosticFires": 41,
+      "unresolved": 15,
+      "gained": 0,
+      "lost": 58,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "unresolved": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "BOUNDED_UNRESOLVED"
+    },
+    "14P-L": {
+      "claimNumber": 14,
+      "independentFires": 41,
+      "diagnosticFires": 41,
+      "unresolved": 15,
+      "gained": 0,
+      "lost": 58,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 7,
+          "year": 1984,
+          "hour": 12,
+          "gender": -1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "unresolved": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "BOUNDED_UNRESOLVED"
+    },
+    "14P-T+male": {
+      "claimNumber": 14,
+      "independentFires": 29,
+      "diagnosticFires": 0,
+      "unresolved": 1152,
+      "gained": 0,
+      "lost": 0,
+      "independentNoteFires": 0,
+      "diagnosticNoteFires": 0,
+      "witnesses": {
+        "positive": {
+          "day": 15,
+          "month": 2,
+          "year": 1984,
+          "hour": 0,
+          "gender": 1
+        },
+        "negative": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "unresolved": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        }
+      },
+      "classification": "EXPECTED_UNRESOLVED"
+    }
+  }
+}
