@@ -24,7 +24,7 @@ import { normalizeChart } from '../src/engine/normalizeChart.js';
 import { interpretChart } from '../src/interpretation/pipeline.js';
 import { fixedCoverageInputs } from '../scripts/interpretationApplicability.mjs';
 import {
-    RELATION_STATES, RELATION_DECLARATION_VERSION, MAX_FIRINGS, validateRelationDeclaration, diagnoseCoFiring, validateProposedRelations
+    RELATION_STATES, INACTIVE_ONLY_STATES, RELATION_DECLARATION_VERSION, MAX_FIRINGS, validateRelationDeclaration, diagnoseCoFiring, validateProposedRelations
 } from '../src/knowledge/semantics/contradictionDiagnostics.js';
 
 const ROOT = new URL('../../', import.meta.url);
@@ -62,15 +62,51 @@ const approval = (over = {}) => ({ ...APPROVAL, reviewers: [...APPROVAL.reviewer
 const approved = (over = {}) => ({ activation: 'approved', approval: approval(), ...over });
 
 // ---------------------------------------------------------------- (a) schema
-test('(a) RELATION_STATES is the fixed four-state list', () => {
-    assert.deepEqual([...RELATION_STATES], ['COMPLEMENTARY', 'DISTINCT_CONTEXT', 'UNRESOLVED', 'APPROVED_CONTRADICTION']);
+test('(a) RELATION_STATES is the fixed five-state list; SOURCE_PROFILE_DISAGREEMENT is inactive-only', () => {
+    assert.deepEqual([...RELATION_STATES], ['COMPLEMENTARY', 'DISTINCT_CONTEXT', 'UNRESOLVED', 'SOURCE_PROFILE_DISAGREEMENT', 'APPROVED_CONTRADICTION']);
     assert.ok(Object.isFrozen(RELATION_STATES));
+    assert.deepEqual([...INACTIVE_ONLY_STATES], ['SOURCE_PROFILE_DISAGREEMENT']);
+    assert.ok(Object.isFrozen(INACTIVE_ONLY_STATES));
+    // Backward compatible: the version is unchanged.
+    assert.equal(RELATION_DECLARATION_VERSION, 'claim-relation/v1');
+});
+
+// Synthetic cross-profile pair: #1 (tan-bien) x #2 (quanshu). Real ids, synthetic relation.
+const T1 = 'interp-quanshu-tai-bach-tu-vi-four-adverse-host';
+const T0 = 'interp-tu-phu-dong-cung-giap-menh';
+const spd = (over = {}) => ({ version: RELATION_DECLARATION_VERSION, id: 'rel-spd', claims: [T1, T0], state: 'SOURCE_PROFILE_DISAGREEMENT',
+    sourceProfile: 'tan-bien', claimProfiles: ['quanshu-iztro-2f00e2ab', 'tan-bien'], evidenceRefs: ['docs/engineering/CLAIM_SEMANTICS_CONTRACT.md#C19'],
+    activation: 'inactive', ...over });
+
+test('(a) SOURCE_PROFILE_DISAGREEMENT schema: two different profiles, named and checked against the claims', () => {
+    assert.deepEqual(validateRelationDeclaration(spd(), { knownClaimIds: KNOWN, claims: CLAIMS }), { ok: true, errors: [] });
+    assert.deepEqual(validateRelationDeclaration(spd({ sourceProfile: 'quanshu-iztro-2f00e2ab' }), { claims: CLAIMS }), { ok: true, errors: [] });
+    // Approved-shaped is accepted by the schema (it still never has an effect, see (b)).
+    assert.equal(validateRelationDeclaration(spd(approved()), { knownClaimIds: KNOWN, claims: CLAIMS }).ok, true);
+    const noProfiles = spd();
+    delete noProfiles.claimProfiles;
+    const reject = [
+        ['missing claimProfiles', noProfiles, ['missing_field']],
+        ['claimProfiles on another state', { ...base(), claimProfiles: ['a', 'b'] }, ['claim_profiles_only_for_source_profile_disagreement']],
+        ['one profile', spd({ claimProfiles: ['tan-bien'] }), ['bad_claim_profiles']],
+        ['blank profile', spd({ claimProfiles: ['tan-bien', ' '] }), ['bad_claim_profiles']],
+        ['same profile twice', spd({ claimProfiles: ['tan-bien', 'tan-bien'] }), ['source_profile_disagreement_needs_two_profiles']],
+        ['recording profile outside the pair', spd({ sourceProfile: 'bound-source' }), ['source_profile_not_in_claim_profiles']],
+        ['profiles swapped against the claims', spd({ claimProfiles: ['tan-bien', 'quanshu-iztro-2f00e2ab'] }), ['claim_profile_mismatch', 'claim_profile_mismatch']],
+        ['same-profile claims (C1 pair)', spd({ claims: [A, B], claimProfiles: ['quanshu-iztro-2f00e2ab', 'tan-bien'] }), ['claim_profile_mismatch']],
+        ['precedence on SPD', spd({ precedence: { winner: T0, scope: { sourceProfile: 'tan-bien' } } }), ['precedence_not_allowed_for_state']]
+    ];
+    for (const [label, d, expected] of reject) {
+        const result = validateRelationDeclaration(d, { knownClaimIds: KNOWN, claims: CLAIMS });
+        assert.deepEqual(result.errors.map((e) => e.code), expected, label);
+    }
+    assert.throws(() => validateRelationDeclaration(spd(), { claims: 'x' }), TypeError);
 });
 
 test('(a) schema accept table', () => {
     const accept = [
         ['minimal inactive', base()],
-        ...RELATION_STATES.filter((s) => s !== 'APPROVED_CONTRADICTION').map((state) => [`inactive ${state}`, { ...base(), state }]),
+        ...RELATION_STATES.filter((s) => !['APPROVED_CONTRADICTION', 'SOURCE_PROFILE_DISAGREEMENT'].includes(s)).map((state) => [`inactive ${state}`, { ...base(), state }]),
         ['approved contradiction with full approval', { ...base(), state: 'APPROVED_CONTRADICTION', ...approved() }],
         ['approved complementary', { ...base(), ...approved() }],
         ['X- decision, three reviewers', { ...base(), ...approved({ approval: approval({ decisionRef: 'X-03', reviewers: ['r1', 'r2', 'r3'] }) }) }],
@@ -210,6 +246,28 @@ test('(b) declarations: inactive shows declaredState only; only approved APPROVE
     assert.ok(prec.reasons.includes('precedence_recorded_no_runtime_effect'));
 });
 
+test('(b) SOURCE_PROFILE_DISAGREEMENT never has an effect, even approved-shaped on a same-palace cross-profile pair', () => {
+    const ac = [P('synthetic-a', 'tai_bach'), P('synthetic-c', 'tai_bach')];
+    const d = (over = {}) => syn({ claims: ['synthetic-a', 'synthetic-c'], state: 'SOURCE_PROFILE_DISAGREEMENT', claimProfiles: ['p1', 'p2'], ...over });
+    const run = (decl, options = {}) => diagnoseCoFiring(ac, [decl], { knownClaimIds: SYN, claims: SYN_CLAIMS, ...options })[0];
+    assert.deepEqual(run(d()).reasons, ['same_palace_cofire', 'different_source_profiles_not_compared', 'declaration_inactive_no_effect',
+        'source_profile_disagreement_never_active']);
+    for (const decl of [d(approved()), d({ ...approved(), sourceProfile: 'p2' })]) {
+        const r = run(decl);
+        assert.equal(r.activeEffect, 'NONE');
+        assert.equal(r.declaredState, 'SOURCE_PROFILE_DISAGREEMENT');
+        assert.deepEqual(r.reasons, ['same_palace_cofire', 'different_source_profiles_not_compared', 'source_profile_disagreement_never_active']);
+    }
+    // Declared profiles that disagree with the claims are reported; still no effect.
+    const swapped = run(d({ claimProfiles: ['p2', 'p1'], sourceProfile: 'p2' }));
+    assert.ok(swapped.reasons.includes('PROFILE_MISMATCH'));
+    assert.equal(swapped.activeEffect, 'NONE');
+    // knownProfiles: a profile outside the known list is unverified, so the pair is not called cross-profile.
+    const unknown = run(d(approved()), { knownProfiles: ['p1'] });
+    assert.equal(unknown.reasons.includes('different_source_profiles_not_compared'), false);
+    assert.equal(unknown.activeEffect, 'NONE');
+});
+
 test('(b) source scope: an approved contradiction is never active across or outside its profile', () => {
     const contradiction = (over = {}) => syn({ state: 'APPROVED_CONTRADICTION', ...approved(), ...over });
     const run = (firings, d, claims) => diagnoseCoFiring(firings, [d], { knownClaimIds: SYN, claims })[0];
@@ -316,6 +374,16 @@ test('(c) the proposed file validates, approves nothing, and covers every sectio
     // The C20 pairs are the contract's zero-co-fire same-palace pairs.
     const zero = machineBlock('cofire').filter((r) => r.charts === 0).map((r) => [...r.pair].sort());
     assert.deepEqual(PROPOSED.notEncoded.find((n) => n.candidateRef === 'C20').pairs, zero);
+    // Cross-profile re-check (contract section 7): no recorded pair of two claims crosses profiles, so nothing is a
+    // SOURCE_PROFILE_DISAGREEMENT. C17/C18 pair a quanshu claim with a bound-source formation; the contract keeps them
+    // DIFFERENT_CONTEXT because the formation carries no outcome (an SPD candidate only if one is attached).
+    assert.equal(all.some((r) => r.state === 'SOURCE_PROFILE_DISAGREEMENT' || r.contractClass === 'SOURCE_PROFILE_DISAGREEMENT'), false);
+    const crossFormation = PROPOSED.claimFormationCandidates.filter((c) => c.claimSourceProfile !== c.formationSourceProfile);
+    assert.deepEqual(crossFormation.map((c) => [c.candidateRef, c.contractClass]), [['C17', 'DIFFERENT_CONTEXT'], ['C18', 'DIFFERENT_CONTEXT']]);
+    assert.match(CONTRACT_DOC, /SOURCE_PROFILE_DISAGREEMENT \*\*0\*\*/);
+    // C2 (#1, tan-bien) is a same-profile formation candidate; #1 is the only tan-bien claim and sits alone in Mệnh.
+    assert.deepEqual(CLAIMS.filter((c) => c.sourceProfile === 'tan-bien').map((c) => c.relatedPalaces), [['menh']]);
+    assert.equal(CLAIMS.filter((c) => c.sourceProfile !== 'tan-bien').some((c) => c.relatedPalaces.includes('menh')), false);
     // No claim gains a relation field.
     for (const claim of CLAIMS) for (const key of ['contradicts', 'supports']) assert.equal(Object.hasOwn(claim, key), false, claim.claimId);
 });
@@ -341,6 +409,12 @@ test('(c) proposed-file validator rejects approval, wrong formation state and br
     assert.deepEqual(errs(doc), ['unknown_claim']);
     doc = clone(); doc.claimClauseCandidates[1].candidateRef = 'C3';
     assert.deepEqual(errs(doc), ['duplicate_candidate_ref']);
+    doc = clone(); doc.claimClauseCandidates[0].state = 'SOURCE_PROFILE_DISAGREEMENT';
+    assert.deepEqual(errs(doc), ['clause_candidate_single_profile']);
+    doc = clone(); doc.declarations.push(spd());
+    assert.deepEqual(errs(doc), [], 'an inactive SOURCE_PROFILE_DISAGREEMENT proposal is valid');
+    doc = clone(); doc.declarations.push(spd(approved()));
+    assert.deepEqual(errs(doc), ['proposed_must_be_inactive']);
     doc = clone(); doc.claimClauseCandidates[0].activation = 'approved';
     assert.deepEqual(errs(doc), ['proposed_must_be_inactive']);
     doc = clone(); doc.claimClauseCandidates[0].extra = 1;
@@ -494,12 +568,16 @@ test('(f) no runtime source references the diagnostics module or the proposed fi
     } };
     walk(src);
     const self = join(src, 'knowledge', 'semantics', 'contradictionDiagnostics.js');
+    // The shadow report (H_SHADOW_RELATIONS.md) is the one internal consumer; nothing under src imports it.
+    const shadow = join(src, 'knowledge', 'semantics', 'shadowRelations.js');
     assert.ok(files.includes(self));
+    assert.ok(files.includes(shadow));
     assert.ok(files.length > 50);
     for (const file of files) {
         if (file === self) continue;
         const text = readFileSync(file, 'utf8');
-        for (const token of ['contradictionDiagnostics', 'claim-relations', 'claim-relation/v1']) {
+        const tokens = file === shadow ? ['claim-relations', 'claim-relation/v1'] : ['contradictionDiagnostics', 'claim-relations', 'claim-relation/v1', 'shadowRelations'];
+        for (const token of tokens) {
             assert.equal(text.includes(token), false, `${file}: ${token}`);
         }
     }

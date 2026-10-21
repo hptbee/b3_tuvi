@@ -239,6 +239,31 @@ export function lookupBrightness({ profileId, starId, branch, version, expected,
     return { status: cell.status, grade: cell.grade, ...base, reasons: cell.status === 'INFERRED' ? ['CELL_INFERRED'] : [] };
 }
 
+/**
+ * Dependency metadata of one cell, for reports: what the named profile records at star x branch, without serving a
+ * grade. Returns null when the profile, star, branch or cell is unusable. `status` is the cell class
+ * (DOCUMENTED / INFERRED / ENGINE_CONVENTION / UNRESOLVED); `folded` marks a printed label folded to another grade;
+ * `inferenceIds` lists what an approval would have to cover; `gapReason` is set on UNRESOLVED cells. Whether the
+ * cell may be served at all is lookupBrightness's answer, never this one.
+ */
+export function describeBrightnessCell({ profileId, starId, branch } = {}, { profiles } = {}) {
+    const p = profileOf(profiles, profileId);
+    if (!p || !usableProfile(p)) return null;
+    const b = typeof branch === 'string' && BRANCH_TEXT.test(branch) ? Number(branch) : branch;
+    if (!Number.isInteger(b) || b < 1 || b > 12) return null;
+    const row = typeof starId === 'string' && Object.hasOwn(p.cells, starId) ? p.cells[starId] : null;
+    const cell = isObj(row) && Object.hasOwn(row, String(b)) ? row[String(b)] : undefined;
+    if (!usableCell(cell)) return null;
+    return {
+        starId,
+        branch: b,
+        status: cell.status,
+        folded: cell.foldedGrade !== undefined,
+        inferenceIds: Array.isArray(cell.inferenceIds) ? [...cell.inferenceIds].sort() : [],
+        gapReason: cell.status === 'UNRESOLVED' ? cell.reason : null
+    };
+}
+
 const LEAF_KEYS = ['op', 'star', 'grades'];
 /** Exact keys: op, star, grades, and optionally target. Anything else makes the leaf invalid. */
 function validLeaf(leaf) {

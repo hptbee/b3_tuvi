@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { calculateTuVi } from '../src/engine/tuviRules.mjs';
 import { adaptChartFacts } from '../src/knowledge/conditional/chartFacts.js';
 import {
-    brightnessResolver, evaluateBrightnessLeaf, loadBrightnessProfiles, lookupBrightness, profileContentSha256, validateBrightnessProfile
+    brightnessResolver, describeBrightnessCell, evaluateBrightnessLeaf, loadBrightnessProfiles, lookupBrightness, profileContentSha256, validateBrightnessProfile
 } from '../src/knowledge/semantics/brightnessProfiles.js';
 import { buildProfiles, serialize } from '../scripts/buildBrightnessProfiles.mjs';
 
@@ -505,4 +505,32 @@ test('caller-supplied profiles are checked at lookup time; leaf keys and branch 
         { ...leaf, branch: 1 }, Object.assign(Object.create({ star: star[0] }), { op: leaf.op, grades: [grade], x: 1 })]) {
         assert.equal(resolve(bad, facts), 'UNRESOLVED', JSON.stringify(bad));
     }
+});
+
+test('describeBrightnessCell reports the cell class without serving a grade, approved or not', () => {
+    const w2 = 'w2-iztro-juan2';
+    // The Liêm Trinh / Thiên Tướng co-host seats (Tí 1, Ngọ 7) are folded long-form labels in W2.
+    for (const starId of ['liem_trinh', 'thien_tuong']) for (const branch of [1, 7]) {
+        assert.deepEqual(describeBrightnessCell({ profileId: w2, starId, branch }, { profiles }),
+            { starId, branch, status: 'DOCUMENTED', folded: true, inferenceIds: [FOLD], gapReason: null });
+    }
+    assert.deepEqual(describeBrightnessCell({ profileId: w2, starId: PLAIN.s, branch: PLAIN.b }, { profiles }),
+        { starId: PLAIN.s, branch: PLAIN.b, status: 'DOCUMENTED', folded: false, inferenceIds: [], gapReason: null });
+    const gap = w2Cells.find((x) => x.c.status === 'UNRESOLVED');
+    assert.deepEqual(describeBrightnessCell({ profileId: w2, starId: gap.s, branch: String(gap.b) }, { profiles }),
+        { starId: gap.s, branch: gap.b, status: 'UNRESOLVED', folded: false, inferenceIds: [], gapReason: gap.c.reason });
+    const sun = describeBrightnessCell({ profileId: 'wqc-qing-ws2', starId: 'thai_duong', branch: 1 }, { profiles });
+    assert.equal(sun.status, 'INFERRED');
+    assert.equal(describeBrightnessCell({ profileId: 'rt-engine-convention', starId: 'tu_vi', branch: 1 }, { profiles }).status, 'ENGINE_CONVENTION');
+    // Approval does not change the description; no grade is ever returned.
+    const approvedW2 = { [w2]: approve(profiles[w2], [FOLD]) };
+    assert.deepEqual(describeBrightnessCell({ profileId: w2, starId: 'liem_trinh', branch: 1 }, { profiles: approvedW2 }),
+        describeBrightnessCell({ profileId: w2, starId: 'liem_trinh', branch: 1 }, { profiles }));
+    assert.equal(Object.hasOwn(sun, 'grade'), false);
+    for (const bad of [{ profileId: 'nope', starId: 'tu_vi', branch: 1 }, { profileId: w2, starId: 'nope', branch: 1 },
+        { profileId: w2, starId: 'tu_vi', branch: 0 }, { profileId: w2, starId: 'tu_vi', branch: '01' }]) {
+        assert.equal(describeBrightnessCell(bad, { profiles }), null, JSON.stringify(bad));
+    }
+    assert.equal(describeBrightnessCell({ profileId: w2, starId: 'tu_vi', branch: 1 }, { profiles: { [w2]: { profileId: w2 } } }), null);
+    assert.equal(describeBrightnessCell(), null);
 });
