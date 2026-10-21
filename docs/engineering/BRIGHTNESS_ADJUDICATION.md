@@ -163,11 +163,11 @@ Only the Liêm clause carries a grade word.
 
 **Finding.** W2 does not use this construction uniformly:
 
-- three instances can only fire under the head or palace reading;
-- one can only fire under the co-star reading;
+- three rows can only fire under the head or palace reading. They are about 2 independent cases, not 3: #14 itself, and the 巨門 + 太陽 pair. L647 and L748 are the same pair, and in L748 the 入廟 follows a comma, so it is the weaker of the two;
+- one row (L771) can only fire under the co-star reading;
 - one is undecidable, and in one neither reading fires.
 
-The textual evidence leans slightly toward the palace reading (the 免刑 parallel in item 2 above, and 3 of 5 decidable parallels). It does not settle the question. **#14's 入廟 stays `UNRESOLVED_ALTERNATIVE` between reading L (廉貞) and reading T (the shared palace or 天相).** It needs a reader, Q-BR-05.
+Outside #14, that is one pair each way. The textual evidence leans slightly toward the palace reading, mainly because of the 免刑 parallel in item 2 above. It does not settle the question. **#14's 入廟 stays `UNRESOLVED_ALTERNATIVE` between reading L (廉貞) and reading T (the shared palace or 天相).** It needs a reader, Q-BR-05.
 
 **What each reading means for current hits** (cohort `solar-1984-1995-monthly15-hours0-6-12-18-sex-v1`; [CLAIMS_08_14.md](quality/claim-semantics/CLAIMS_08_14.md) §#14, BRIGHTNESS_PROFILES §3):
 
@@ -186,6 +186,8 @@ The textual evidence leans slightly toward the palace reading (the 免刑 parall
 | #6 | 破軍 + 陷宮, in the reciprocal 破軍 entry | 破軍, the entry's own star | 破軍 卯 and 酉 are 陷地 (L370); 巳亥 are gaps | DOCUMENTED_SOURCE_DATA (卯酉); UNRESOLVED (巳亥) | not reached: the hits are at 丑/未, where 破軍 is 旺 |
 | #6 | 辰戌 + 旺宮 | branches named explicitly | needs no table | — | not reached (hosts at 丑/未) |
 | #14 | 廉貞同 + 入廟 + 免刑 | §5 | 廉貞 子午 和平; 天相 子午 入廟 | UNRESOLVED_ALTERNATIVE (reading) on DOCUMENTED cells | 18 hits; 0 gated today |
+
+Cross-reference: the claims' adjudication document (on a parallel branch) cites the #14 item as Q-BR-05. Its #7 fallback I7-A is affected by the missing 巨門 陷 cell (row 2 above): on W2 alone, the 陷宮 clause that fallback relies on has no referent.
 
 Outcome words (不旺, 旺主, 旺相, 清閑) are not grade lookups (BRIGHTNESS_PROFILES §3). No current hit is gated by any of these qualifiers, so every option in §8 changes 0 served evaluations until a separate PR wires a qualifier into a predicate.
 
