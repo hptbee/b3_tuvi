@@ -1,0 +1,137 @@
+{
+  "baseline": "0161af342d5b2fb962c12c8a491dc8f5f2afa80c",
+  "test": "backend/test/semanticReliabilityV1.test.mjs",
+  "focusedTest": {
+    "classification": "synthetic structural RULE_DERIVED_ORACLE; not source or placement validation",
+    "ambiguityCases": 24,
+    "reservedMetadataCases": 4,
+    "boundedNodeLimits": [
+      64,
+      65
+    ],
+    "boundedDepthLimits": [
+      8,
+      9
+    ],
+    "forgedFacts": 4,
+    "accessorReads": 0,
+    "seed": "0x51a7c0de",
+    "generatedTrees": 64,
+    "booleanCases": 512,
+    "generatedTreeEvaluations": 1536,
+    "elapsedMs": 63,
+    "performanceClaim": "bounded workload measured, no speed threshold or regression claim"
+  },
+  "addedMutationSample": {
+    "schemaVersion": 1,
+    "node": "v22.23.2",
+    "scope": "bounded semantic mutation experiment; not exhaustive or source verification",
+    "timeoutMsPerChild": 30000,
+    "generated": 5,
+    "baselines": {
+      "test/semanticReliabilityV1.test.mjs": {
+        "status": "PASS",
+        "exitCode": 0,
+        "error": null
+      }
+    },
+    "totals": {
+      "KILLED": 5,
+      "SURVIVED": 0,
+      "INVALID": 0,
+      "INCOMPLETE": 0
+    },
+    "results": [
+      {
+        "id": "semantic-v1-ambiguity-bypassed",
+        "file": "src/knowledge/conditional/evaluate.js",
+        "from": "else if (checked.unsupported.length)",
+        "to": "else if (false && checked.unsupported.length)",
+        "test": "test/semanticReliabilityV1.test.mjs",
+        "sourceSha256": "6484c808f3968c16306698e35f82d241f18e6696d4f02aaf2e2756b5d6de9c01",
+        "detectorSha256": "44559377bb32cfdd3215194e60684d513bb8d34e46bcca1c40f87becff1b9e18",
+        "outcome": "KILLED",
+        "exitCode": 1,
+        "error": null,
+        "applied": true,
+        "evidence": [
+          "B3_MUTATION_APPLIED:semantic-v1-ambiguity-bypassed",
+          "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "  code: 'ERR_ASSERTION',"
+        ]
+      },
+      {
+        "id": "semantic-v1-fact-capability-forged",
+        "file": "src/knowledge/conditional/evaluate.js",
+        "from": "const chart = normalizedFacts(facts);",
+        "to": "const chart = normalizedFacts(facts) || facts;",
+        "test": "test/semanticReliabilityV1.test.mjs",
+        "sourceSha256": "6484c808f3968c16306698e35f82d241f18e6696d4f02aaf2e2756b5d6de9c01",
+        "detectorSha256": "44559377bb32cfdd3215194e60684d513bb8d34e46bcca1c40f87becff1b9e18",
+        "outcome": "KILLED",
+        "exitCode": 1,
+        "error": null,
+        "applied": true,
+        "evidence": [
+          "B3_MUTATION_APPLIED:semantic-v1-fact-capability-forged",
+          "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "  code: 'ERR_ASSERTION',"
+        ]
+      },
+      {
+        "id": "semantic-v1-node-limit-off-by-one",
+        "file": "src/knowledge/conditional/contract.js",
+        "from": "++nodes > LIMITS.nodes",
+        "to": "++nodes > LIMITS.nodes + 1",
+        "test": "test/semanticReliabilityV1.test.mjs",
+        "sourceSha256": "0541193d9f7d47ab5026505558f2db6d4b89312d72af939a06c357c04da7fbe4",
+        "detectorSha256": "44559377bb32cfdd3215194e60684d513bb8d34e46bcca1c40f87becff1b9e18",
+        "outcome": "KILLED",
+        "exitCode": 1,
+        "error": null,
+        "applied": true,
+        "evidence": [
+          "B3_MUTATION_APPLIED:semantic-v1-node-limit-off-by-one",
+          "AssertionError [ERR_ASSERTION]: 65 nodes",
+          "  code: 'ERR_ASSERTION',"
+        ]
+      },
+      {
+        "id": "semantic-v1-child-limit-off-by-one",
+        "file": "src/knowledge/conditional/contract.js",
+        "from": "e.items.length > LIMITS.children",
+        "to": "e.items.length > LIMITS.children + 1",
+        "test": "test/semanticReliabilityV1.test.mjs",
+        "sourceSha256": "0541193d9f7d47ab5026505558f2db6d4b89312d72af939a06c357c04da7fbe4",
+        "detectorSha256": "44559377bb32cfdd3215194e60684d513bb8d34e46bcca1c40f87becff1b9e18",
+        "outcome": "KILLED",
+        "exitCode": 1,
+        "error": null,
+        "applied": true,
+        "evidence": [
+          "B3_MUTATION_APPLIED:semantic-v1-child-limit-off-by-one",
+          "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "  code: 'ERR_ASSERTION',"
+        ]
+      },
+      {
+        "id": "semantic-v1-option-accessor-invoked",
+        "file": "src/knowledge/conditional/evaluate.js",
+        "from": "Object.getOwnPropertyDescriptors(options)",
+        "to": "Object.getOwnPropertyDescriptors({ ...options })",
+        "test": "test/semanticReliabilityV1.test.mjs",
+        "sourceSha256": "6484c808f3968c16306698e35f82d241f18e6696d4f02aaf2e2756b5d6de9c01",
+        "detectorSha256": "44559377bb32cfdd3215194e60684d513bb8d34e46bcca1c40f87becff1b9e18",
+        "outcome": "KILLED",
+        "exitCode": 1,
+        "error": null,
+        "applied": true,
+        "evidence": [
+          "B3_MUTATION_APPLIED:semantic-v1-option-accessor-invoked",
+          "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "  code: 'ERR_ASSERTION',"
+        ]
+      }
+    ]
+  }
+}

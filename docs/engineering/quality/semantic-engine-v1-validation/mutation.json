@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "node": "v22.23.2",
+  "scope": "bounded semantic mutation experiment; not exhaustive or source verification",
+  "timeoutMsPerChild": 30000,
+  "generated": 24,
+  "baselines": {
+    "test/independentProperties.test.mjs": {
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    "test/calendarConventions.test.mjs": {
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    "test/calculationAudit.test.mjs": {
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    "test/independentFormation.test.mjs": {
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    "test/conditionalOperators.test.mjs": {
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    "test/independentEligibility.test.mjs": {
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    "test/conditionalBoundariesV2.test.mjs": {
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    "test/contradictionRegressionV2.test.mjs": {
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    "test/calendarUtc7Oracle.test.mjs": {
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    },
+    "test/semanticReliabilityV1.test.mjs": {
+      "status": "PASS",
+      "exitCode": 0,
+      "error": null
+    }
+  },
+  "totals": {
+    "KILLED": 24,
+    "SURVIVED": 0,
+    "INVALID": 0,
+    "INCOMPLETE": 0
+  },
+  "results": [
+    {
+      "id": "calendar-tet-inclusive",
+      "file": "src/engine/lunar.js",
+      "from": "if (jd < ly[0].jd)",
+      "to": "if (jd <= ly[0].jd)",
+      "test": "test/independentProperties.test.mjs",
+      "sourceSha256": "16324a19bc725173d0a498e2fd55d37b138986ff0f82c5ecf7eeba8ceb0d02ae",
+      "detectorSha256": "576a46f2195534f397b8015266a1cd026135f968b754fdd6728523c9cf7e6b9f",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "not ok 1 - published HKO calendar cells: limited Hong Kong comparator, not universal Vietnam oracle",
+        "  code: 'ERR_ASSERTION'",
+        "  name: 'AssertionError'",
+        "B3_MUTATION_APPLIED:calendar-tet-inclusive"
+      ]
+    },
+    {
+      "id": "calendar-leap-day15",
+      "file": "src/engine/tuviRules.mjs",
+      "from": "lunarDay < 15",
+      "to": "lunarDay <= 15",
+      "test": "test/calendarConventions.test.mjs",
+      "sourceSha256": "99db0ae45384beb905aa6ecae6c4d1f653ad13d1c31edecbe6227a027e7d1ec1",
+      "detectorSha256": "2a30dd09dffe113d4577b353e69aabce851e7e5cba1762735dd73529f1ecb601",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "not ok 1 - 1. leap month: day < 15 keeps the month number, day >= 15 uses the next month (12 wraps to 1)",
+        "  code: 'ERR_ASSERTION'",
+        "  name: 'AssertionError'",
+        "B3_MUTATION_APPLIED:calendar-leap-day15"
+      ]
+    },
+    {
+      "id": "palace-hour-direction",
+      "file": "src/engine/tuviRules.mjs",
+      "from": "posThang - (hour - 1)",
+      "to": "posThang + (hour - 1)",
+      "test": "test/calculationAudit.test.mjs",
+      "sourceSha256": "99db0ae45384beb905aa6ecae6c4d1f653ad13d1c31edecbe6227a027e7d1ec1",
+      "detectorSha256": "6a21ae666f048261ec09acfb1eda047b57372981c1ea3e13d2e8ad9ab1b73bca",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "not ok 1 - A1 Mệnh, Thân, palace stems and Cục follow the counting rule and Nạp Âm (all stems × months × hours)",
+        "  code: 'ERR_ASSERTION'",
+        "  name: 'AssertionError'",
+        "not ok 3 - A3 year-stem stars: Lộc Tồn, Kình Dương, Đà La, Khôi, Việt, Tứ Hóa (60 years × 4 sample births)",
+        "  code: 'ERR_ASSERTION'",
+        "  name: 'AssertionError'",
+        "not ok 5 - A5 Tuần, Triệt, Thái Tuế, Tràng Sinh start and Đại hạn direction",
+        "  code: 'ERR_ASSERTION'",
+        "  name: 'AssertionError'",
+        "not ok 7 - A7 formation predicates agree with the rule oracle: Tử Phủ Đồng Cung and Cơ Nguyệt Đồng Lương"
+      ]
+    },
+    {
+      "id": "tuhoa-giap-source",
+      "file": "src/data/tuHoaMap.json",
+      "from": "\"0\": [\n        \"Liêm Trinh\",",
+      "to": "\"0\": [\n        \"Thiên Cơ\",",
+      "test": "test/calculationAudit.test.mjs",
+      "sourceSha256": "9701e02c33471ecccdc60b070e6a419b172e9e86928151230fe92979fcbc7494",
+      "detectorSha256": "6a21ae666f048261ec09acfb1eda047b57372981c1ea3e13d2e8ad9ab1b73bca",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "not ok 3 - A3 year-stem stars: Lộc Tồn, Kình Dương, Đà La, Khôi, Việt, Tứ Hóa (60 years × 4 sample births)",
+        "  code: 'ERR_ASSERTION'",
+        "  name: 'AssertionError'",
+        "B3_MUTATION_APPLIED:tuhoa-giap-source"
+      ]
+    },
+    {
+      "id": "formation-all-to-any",
+      "file": "src/engine/ruleEngine.js",
+      "from": "ids.every((id) => hasStarAtPalace(chart, id, palace.id))",
+      "to": "ids.some((id) => hasStarAtPalace(chart, id, palace.id))",
+      "test": "test/independentFormation.test.mjs",
+      "sourceSha256": "231aa3318d7a99061fc9b465af110a38ef4286c892cbfc29fbc9f6b8dc032dba",
+      "detectorSha256": "370fbfece370ef0db0acf03ae79445f3a1799f74ee0b99c2a13ef74f1da0c64b",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "B3_MUTATION_APPLIED:formation-all-to-any",
+        "AssertionError [ERR_ASSERTION]: thien_co,cu_mon: {\"day\":15,\"month\":1,\"year\":1984,\"hour\":0,\"gender\":-1}",
+        "  code: 'ERR_ASSERTION',"
+      ]
+    },
+    {
+      "id": "conditional-flank-orientation",
+      "file": "src/engine/conditionEval.js",
+      "from": "orientations.some(",
+      "to": "orientations.every(",
+      "test": "test/conditionalOperators.test.mjs",
+      "sourceSha256": "bc353176087ab66dd9fa8f1367e17fc4e1d910b71faa2352956331367b7255f4",
+      "detectorSha256": "7cda5aa4c1665b1d86bd4f8696bf167d58486b35e5458a93318fad134c5e8336",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "B3_MUTATION_APPLIED:conditional-flank-orientation",
+        "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+        "  code: 'ERR_ASSERTION',"
+      ]
+    },
+    {
+      "id": "claim-star-conjunction",
+      "file": "src/engine/conditionEval.js",
+      "from": "ids.every((id) => starsIn(chart, zone, id))",
+      "to": "ids.some((id) => starsIn(chart, zone, id))",
+      "test": "test/independentEligibility.test.mjs",
+      "sourceSha256": "bc353176087ab66dd9fa8f1367e17fc4e1d910b71faa2352956331367b7255f4",
+      "detectorSha256": "3921ba493faadb96d36a3c63be4d67ed43cfcbfb6a62fda0c47bbef493cee893",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "not ok 1 - 14 independent predicate contracts on all 1152 real charts; release remains withheld",
+        "  code: 'ERR_ASSERTION'",
+        "  name: 'AssertionError'",
+        "B3_MUTATION_APPLIED:claim-star-conjunction"
+      ]
+    },
+    {
+      "id": "claim-stem-inverted",
+      "file": "src/interpretation/eligibility.js",
+      "from": "if (stem !== claim.yearStem)",
+      "to": "if (stem === claim.yearStem)",
+      "test": "test/independentEligibility.test.mjs",
+      "sourceSha256": "19c8f7733eed8b2715e566448fac59172dc57975e23cbb7d0e93d7dc831a6a99",
+      "detectorSha256": "3921ba493faadb96d36a3c63be4d67ed43cfcbfb6a62fda0c47bbef493cee893",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "not ok 1 - 14 independent predicate contracts on all 1152 real charts; release remains withheld",
+        "  code: 'ERR_ASSERTION'",
+        "  name: 'AssertionError'",
+        "B3_MUTATION_APPLIED:claim-stem-inverted"
+      ]
+    },
+    {
+      "id": "age-newborn-zero",
+      "file": "src/time/derivedAge.js",
+      "from": "viewLunarYear - natalLunarYear + 1",
+      "to": "viewLunarYear - natalLunarYear + 0",
+      "test": "test/independentProperties.test.mjs",
+      "sourceSha256": "1e8dfc6033349ea6b4aa16d14a8bb14aa922a7d7020d2e7bb28bf80fb3a7abaf",
+      "detectorSha256": "576a46f2195534f397b8015266a1cd026135f968b754fdd6728523c9cf7e6b9f",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "not ok 4 - rule-derived age: every valid difference, translation and invalid boundaries",
+        "  code: 'ERR_ASSERTION'",
+        "  name: 'AssertionError'",
+        "B3_MUTATION_APPLIED:age-newborn-zero"
+      ]
+    },
+    {
+      "id": "age-upper-exclusive",
+      "file": "src/time/derivedAge.js",
+      "from": "age > DERIVED_AGE_RANGE.max",
+      "to": "age >= DERIVED_AGE_RANGE.max",
+      "test": "test/independentProperties.test.mjs",
+      "sourceSha256": "1e8dfc6033349ea6b4aa16d14a8bb14aa922a7d7020d2e7bb28bf80fb3a7abaf",
+      "detectorSha256": "576a46f2195534f397b8015266a1cd026135f968b754fdd6728523c9cf7e6b9f",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "not ok 4 - rule-derived age: every valid difference, translation and invalid boundaries",
+        "  code: 'ERR_ASSERTION'",
+        "  name: 'AssertionError'",
+        "B3_MUTATION_APPLIED:age-upper-exclusive"
+      ]
+    },
+    {
+      "id": "v2-and-false-ignored",
+      "file": "src/engine/conditionEval.js",
+      "from": "if (statuses.includes('not_satisfied')) return 'not_satisfied';",
+      "to": "if (false) return 'not_satisfied';",
+      "test": "test/conditionalBoundariesV2.test.mjs",
+      "sourceSha256": "bc353176087ab66dd9fa8f1367e17fc4e1d910b71faa2352956331367b7255f4",
+      "detectorSha256": "4e54ce5f2ed99193b75f2abcc9bebd7e42dee0cf17cb9a1026df64775e2e6554",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "B3_MUTATION_APPLIED:v2-and-false-ignored",
+        "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+        "  code: 'ERR_ASSERTION',"
+      ]
+    },
+    {
+      "id": "v2-or-true-ignored",
+      "file": "src/engine/conditionEval.js",
+      "from": "if (statuses.includes('satisfied')) return 'satisfied';",
+      "to": "if (false) return 'satisfied';",
+      "test": "test/conditionalBoundariesV2.test.mjs",
+      "sourceSha256": "bc353176087ab66dd9fa8f1367e17fc4e1d910b71faa2352956331367b7255f4",
+      "detectorSha256": "4e54ce5f2ed99193b75f2abcc9bebd7e42dee0cf17cb9a1026df64775e2e6554",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "B3_MUTATION_APPLIED:v2-or-true-ignored",
+        "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+        "  code: 'ERR_ASSERTION',"
+      ]
+    },
+    {
+      "id": "v2-not-unknown-promoted",
+      "file": "src/engine/conditionEval.js",
+      "from": ": child.status;",
+      "to": ": 'satisfied';",
+      "test": "test/conditionalBoundariesV2.test.mjs",
+      "sourceSha256": "bc353176087ab66dd9fa8f1367e17fc4e1d910b71faa2352956331367b7255f4",
+      "detectorSha256": "4e54ce5f2ed99193b75f2abcc9bebd7e42dee0cf17cb9a1026df64775e2e6554",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "B3_MUTATION_APPLIED:v2-not-unknown-promoted",
+        "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+        "  code: 'ERR_ASSERTION',"
+      ]
+    },
+    {
+      "id": "v2-exclusion-inverted",
+      "file": "src/engine/conditionEval.js",
+      "from": "present ? 'not_satisfied' : 'satisfied'",
+      "to": "present ? 'satisfied' : 'not_satisfied'",
+      "test": "test/conditionalBoundariesV2.test.mjs",
+      "sourceSha256": "bc353176087ab66dd9fa8f1367e17fc4e1d910b71faa2352956331367b7255f4",
+      "detectorSha256": "4e54ce5f2ed99193b75f2abcc9bebd7e42dee0cf17cb9a1026df64775e2e6554",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "B3_MUTATION_APPLIED:v2-exclusion-inverted",
+        "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+        "  code: 'ERR_ASSERTION',"
+      ]
+    },
+    {
+      "id": "v2-profile-isolation-ignored",
+      "file": "src/knowledge/conditional/evaluate.js",
+      "from": "checked.ok && !sameProfile(selected, checked.condition.profile)",
+      "to": "false && !sameProfile(selected, checked.condition.profile)",
+      "test": "test/conditionalBoundariesV2.test.mjs",
+      "sourceSha256": "6484c808f3968c16306698e35f82d241f18e6696d4f02aaf2e2756b5d6de9c01",
+      "detectorSha256": "4e54ce5f2ed99193b75f2abcc9bebd7e42dee0cf17cb9a1026df64775e2e6554",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "B3_MUTATION_APPLIED:v2-profile-isolation-ignored",
+        "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:",
+        "  code: 'ERR_ASSERTION',"
+      ]
+    },
+    {
+      "id": "v2-formation-clauses-bypassed",
+      "file": "src/engine/ruleEngine.js",
+      "from": "if (rule.clauses) {",
+      "to": "if (false && rule.clauses) {",
+      "test": "test/conditionalBoundariesV2.test.mjs",
+      "sourceSha256": "231aa3318d7a99061fc9b465af110a38ef4286c892cbfc29fbc9f6b8dc032dba",
+      "detectorSha256": "4e54ce5f2ed99193b75f2abcc9bebd7e42dee0cf17cb9a1026df64775e2e6554",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "B3_MUTATION_APPLIED:v2-formation-clauses-bypassed",
+        "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+        "  code: 'ERR_ASSERTION',"
+      ]
+    },
+    {
+      "id": "v2-public-claimids-exposed",
+      "file": "src/interpretation/publicAnalysis.js",
+      "from": "claimIds: [], claimApplicability: [],",
+      "to": "claimIds: s.claimIds, claimApplicability: [],",
+      "test": "test/contradictionRegressionV2.test.mjs",
+      "sourceSha256": "11f925224c0dfb64041cd0a434c22fc656a7bec1c3ec970bc87f69c48804ecba",
+      "detectorSha256": "124007453a25a02cde0c2a571e311fd549ef460b1920c83b946079462d7cf805",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "B3_MUTATION_APPLIED:v2-public-claimids-exposed",
+        "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+        "  code: 'ERR_ASSERTION',"
+      ]
+    },
+    {
+      "id": "v2-contradiction-winner-invented",
+      "file": "src/engine/contradiction.js",
+      "from": "return { status: 'unresolved', winner: null, sides };",
+      "to": "return { status: 'unresolved', winner: sides[0].fromClaimId, sides };",
+      "test": "test/contradictionRegressionV2.test.mjs",
+      "sourceSha256": "2251e5b3366dc8cfa1c7d9ba3e82b0327ccd68f02adc4bec67ad0e9fca086e76",
+      "detectorSha256": "124007453a25a02cde0c2a571e311fd549ef460b1920c83b946079462d7cf805",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "B3_MUTATION_APPLIED:v2-contradiction-winner-invented",
+        "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+        "  code: 'ERR_ASSERTION',"
+      ]
+    },
+    {
+      "id": "v2-calendar-monthstart-exclusive",
+      "file": "src/engine/lunar.js",
+      "from": "while (jd < ly[i].jd)",
+      "to": "while (jd <= ly[i].jd)",
+      "test": "test/calendarUtc7Oracle.test.mjs",
+      "sourceSha256": "16324a19bc725173d0a498e2fd55d37b138986ff0f82c5ecf7eeba8ceb0d02ae",
+      "detectorSha256": "c5e5ac62e1db79b92ce6e565d545e38c62da79b33bcbe77b0ae90de0205a426f",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "B3_MUTATION_APPLIED:v2-calendar-monthstart-exclusive",
+        "AssertionError [ERR_ASSERTION]: https://www.astropixels.com/almanac/almanac01/almanac2007gmt.html 2007-01-19T04:01:00Z UTC+7",
+        "  code: 'ERR_ASSERTION',"
+      ]
+    },
+    {
+      "id": "semantic-v1-ambiguity-bypassed",
+      "file": "src/knowledge/conditional/evaluate.js",
+      "from": "else if (checked.unsupported.length)",
+      "to": "else if (false && checked.unsupported.length)",
+      "test": "test/semanticReliabilityV1.test.mjs",
+      "sourceSha256": "6484c808f3968c16306698e35f82d241f18e6696d4f02aaf2e2756b5d6de9c01",
+      "detectorSha256": "44559377bb32cfdd3215194e60684d513bb8d34e46bcca1c40f87becff1b9e18",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "B3_MUTATION_APPLIED:semantic-v1-ambiguity-bypassed",
+        "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+        "  code: 'ERR_ASSERTION',"
+      ]
+    },
+    {
+      "id": "semantic-v1-fact-capability-forged",
+      "file": "src/knowledge/conditional/evaluate.js",
+      "from": "const chart = normalizedFacts(facts);",
+      "to": "const chart = normalizedFacts(facts) || facts;",
+      "test": "test/semanticReliabilityV1.test.mjs",
+      "sourceSha256": "6484c808f3968c16306698e35f82d241f18e6696d4f02aaf2e2756b5d6de9c01",
+      "detectorSha256": "44559377bb32cfdd3215194e60684d513bb8d34e46bcca1c40f87becff1b9e18",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "B3_MUTATION_APPLIED:semantic-v1-fact-capability-forged",
+        "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+        "  code: 'ERR_ASSERTION',"
+      ]
+    },
+    {
+      "id": "semantic-v1-node-limit-off-by-one",
+      "file": "src/knowledge/conditional/contract.js",
+      "from": "++nodes > LIMITS.nodes",
+      "to": "++nodes > LIMITS.nodes + 1",
+      "test": "test/semanticReliabilityV1.test.mjs",
+      "sourceSha256": "0541193d9f7d47ab5026505558f2db6d4b89312d72af939a06c357c04da7fbe4",
+      "detectorSha256": "44559377bb32cfdd3215194e60684d513bb8d34e46bcca1c40f87becff1b9e18",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "B3_MUTATION_APPLIED:semantic-v1-node-limit-off-by-one",
+        "AssertionError [ERR_ASSERTION]: 65 nodes",
+        "  code: 'ERR_ASSERTION',"
+      ]
+    },
+    {
+      "id": "semantic-v1-child-limit-off-by-one",
+      "file": "src/knowledge/conditional/contract.js",
+      "from": "e.items.length > LIMITS.children",
+      "to": "e.items.length > LIMITS.children + 1",
+      "test": "test/semanticReliabilityV1.test.mjs",
+      "sourceSha256": "0541193d9f7d47ab5026505558f2db6d4b89312d72af939a06c357c04da7fbe4",
+      "detectorSha256": "44559377bb32cfdd3215194e60684d513bb8d34e46bcca1c40f87becff1b9e18",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "B3_MUTATION_APPLIED:semantic-v1-child-limit-off-by-one",
+        "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+        "  code: 'ERR_ASSERTION',"
+      ]
+    },
+    {
+      "id": "semantic-v1-option-accessor-invoked",
+      "file": "src/knowledge/conditional/evaluate.js",
+      "from": "Object.getOwnPropertyDescriptors(options)",
+      "to": "Object.getOwnPropertyDescriptors({ ...options })",
+      "test": "test/semanticReliabilityV1.test.mjs",
+      "sourceSha256": "6484c808f3968c16306698e35f82d241f18e6696d4f02aaf2e2756b5d6de9c01",
+      "detectorSha256": "44559377bb32cfdd3215194e60684d513bb8d34e46bcca1c40f87becff1b9e18",
+      "outcome": "KILLED",
+      "exitCode": 1,
+      "error": null,
+      "applied": true,
+      "evidence": [
+        "B3_MUTATION_APPLIED:semantic-v1-option-accessor-invoked",
+        "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+        "  code: 'ERR_ASSERTION',"
+      ]
+    }
+  ]
+}
