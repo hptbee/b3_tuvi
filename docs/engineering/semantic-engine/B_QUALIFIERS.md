@@ -15,9 +15,14 @@ The condition evaluator is injected as `options.evaluate(node, facts, ctx) -> {s
 
 ## Qualifier schema
 
-`{id, kind, condition, activation: 'inactive'|'approved', sourceRef: {sourceId, locator}, approvalRef?, note?, precedence?}`
+`{id, kind, condition, activation: 'inactive'|'approved', sourceRef: {sourceId, locator}, approval?, note?, precedence?, direction?, clauseRef?, ambiguityRefs?}`
 
-Rejected: unknown keys (also inside `sourceRef` and `precedence`), unknown kind, non-object or missing `condition`, missing or incomplete `sourceRef`, `approved` without a non-empty `approvalRef`, `approvalRef` on an `inactive` qualifier, non-string `note`. `precedence` is allowed only on `ALTERNATIVE_CASE`: `{decision: 'ALTERNATIVE_OVERRIDES'|'BASE_PREVAILS', sourceId}` and `sourceId` must equal `sourceRef.sourceId` (source-scoped: a ruling from one source never settles another). Duplicate ids in one set are invalid.
+- `approval` is required iff `activation` is `approved` (rejected otherwise): `{decisionRef, reviewers, evidenceTuple}` per contract 4.2/4.3. `decisionRef` matches `D-nn`, `X-nn` or `Q-BR-nn`; `reviewers` has at least 2 distinct non-empty names; `evidenceTuple` is `[year, month, day, hour, gender]` (integers, gender 1 or -1). This replaces the earlier bare `approvalRef` string.
+- `direction`: `SAME|OPPOSITE|NONE` (contract §2 `same|opposite|none`). An `OPTIONAL_INTENSIFIER` with `OPPOSITE` is invalid; opposite-direction tails are EXCLUSION or ALTERNATIVE_CASE candidates.
+- `clauseRef`: `{spanFile, anchor}`, anchor 1 to 4 characters. `ambiguityRefs`: distinct non-empty axis ids (contract §5).
+- `condition` may be `null` for `CONTEXTUAL_NOTE` only (contract: no predicate). It is not evaluated (`conditionStatus: 'NOT_EVALUATED'`, effect `NOTE`).
+
+Rejected: unknown keys (also inside `sourceRef`, `precedence`, `approval`, `clauseRef`), unknown kind, non-object or missing `condition` (except the note case), missing or incomplete `sourceRef`, a missing or malformed `approval` on an approved qualifier, `approval` on an `inactive` qualifier, non-string `note`. `precedence` is allowed only on `ALTERNATIVE_CASE`: `{decision: 'ALTERNATIVE_OVERRIDES'|'BASE_PREVAILS', sourceId}` and `sourceId` must equal `sourceRef.sourceId` (source-scoped: a ruling from one source never settles another). Duplicate ids in one set are invalid.
 
 ## Semantics
 
@@ -38,6 +43,7 @@ Applicability values: `APPLIES`, `EXCLUDED`, `UNRESOLVED`, `NOT_APPLICABLE`.
 SOURCE_AMBIGUITY flags regardless of its condition status: the ambiguity concerns the source, not the chart.
 
 3. Precedence between verdicts: **any determinate EXCLUDE wins over UNRESOLVE** (an exclusion counts only when its condition status is determinate: EXCLUSION MATCH, MANDATORY NO_MATCH, or an overriding ALTERNATIVE MATCH). Otherwise any UNRESOLVE gives `UNRESOLVED`. Otherwise `APPLIES`. Note this deliberately resolves the contract's ordering sentence (SOURCE_AMBIGUITY first) in favour of the determinate exclusion, as the claim is removed whatever the ambiguity.
+   **EXCLUDED_UNDER_AMBIGUITY.** When a determinate exclusion and a valid `SOURCE_AMBIGUITY` are both in the same view, the applicability stays `EXCLUDED` (never `APPLIES`) and that view additionally gets a reason `{view, code: 'EXCLUDED_UNDER_AMBIGUITY', qualifierId: null, ambiguityQualifierIds: [...]}`. The engine cannot tell whether the ambiguity concerns the exclusion's scope, so it flags any co-present ambiguity. What-if counts should treat `EXCLUDED` without this code as a firm removal and `EXCLUDED` with it as a removal conditional on how the ambiguity is ruled.
 4. `activeApplicability` folds only qualifiers with `activation: 'approved'`. `hypotheticalApplicability` folds all. With no approved qualifier, `activeApplicability` equals the base mapping (`MATCH`->`APPLIES`, `NO_MATCH`->`NOT_APPLICABLE`, `UNRESOLVED`->`UNRESOLVED`). This is true of all current data.
 5. `perQualifier[i] = {id, kind, activation, conditionStatus, effect}` in input order. `effect` is what the qualifier does assuming base `MATCH` and is independent of the view.
 

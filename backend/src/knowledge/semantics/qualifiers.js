@@ -17,7 +17,9 @@ export const QUALIFIER_KINDS = Object.freeze([
 const ACTIVATIONS = ['inactive', 'approved'];
 const BASE_STATUSES = ['MATCH', 'NO_MATCH', 'UNRESOLVED'];
 const PRECEDENCE_DECISIONS = ['ALTERNATIVE_OVERRIDES', 'BASE_PREVAILS'];
-const ALLOWED_KEYS = ['id', 'kind', 'condition', 'activation', 'sourceRef', 'approvalRef', 'note', 'precedence'];
+const DIRECTIONS = ['SAME', 'OPPOSITE', 'NONE'];
+const DECISION_REF = /^(?:D|X|Q-BR)-\d{2,}$/;
+const ALLOWED_KEYS = ['id', 'kind', 'condition', 'activation', 'sourceRef', 'approval', 'note', 'precedence', 'direction', 'clauseRef', 'ambiguityRefs'];
 
 const isPlainObject = (v) => {
   if (v === null || typeof v !== 'object' || Array.isArray(v)) return false;
@@ -25,6 +27,29 @@ const isPlainObject = (v) => {
   return proto === Object.prototype || proto === null;
 };
 const isNonEmptyString = (v) => typeof v === 'string' && v.trim().length > 0;
+
+// Contract 4.2/4.3: an approval carries an owner-decision id, two or more
+// distinct reviewers and a cohort evidence tuple [year, month, day, hour, gender].
+function validateApproval(a, errors) {
+  if (!isPlainObject(a)) {
+    errors.push('approval must be {decisionRef, reviewers, evidenceTuple}');
+    return;
+  }
+  for (const key of Object.keys(a)) {
+    if (key !== 'decisionRef' && key !== 'reviewers' && key !== 'evidenceTuple') errors.push(`unknown approval key: ${key}`);
+  }
+  if (typeof a.decisionRef !== 'string' || !DECISION_REF.test(a.decisionRef)) {
+    errors.push('approval.decisionRef must match D-nn, X-nn or Q-BR-nn');
+  }
+  if (!Array.isArray(a.reviewers) || a.reviewers.length < 2 || !a.reviewers.every(isNonEmptyString)
+      || new Set(a.reviewers.map((r) => r.trim())).size !== a.reviewers.length) {
+    errors.push('approval.reviewers must list at least 2 distinct non-empty reviewers');
+  }
+  const t = a.evidenceTuple;
+  if (!Array.isArray(t) || t.length !== 5 || !t.every(Number.isInteger) || (t[4] !== 1 && t[4] !== -1)) {
+    errors.push('approval.evidenceTuple must be [year, month, day, hour, gender] with integers and gender 1 or -1');
+  }
+}
 
 export function validateQualifier(q) {
   const errors = [];
@@ -35,7 +60,11 @@ export function validateQualifier(q) {
   }
   if (!isNonEmptyString(q.id)) errors.push('id must be a non-empty string');
   if (!QUALIFIER_KINDS.includes(q.kind)) errors.push(`unknown kind: ${String(q.kind)}`);
-  if (!isPlainObject(q.condition)) errors.push('condition must be a condition node (plain object)');
+  if (q.kind === 'CONTEXTUAL_NOTE' && q.condition === null) {
+    // Contract section 2: a CONTEXTUAL_NOTE carries no predicate.
+  } else if (!isPlainObject(q.condition)) {
+    errors.push('condition must be a condition node (plain object); only CONTEXTUAL_NOTE may use null');
+  }
   if (!ACTIVATIONS.includes(q.activation)) errors.push(`activation must be one of ${ACTIVATIONS.join('|')}`);
 
   let sourceIdOk = false;
@@ -50,11 +79,36 @@ export function validateQualifier(q) {
     if (!isNonEmptyString(q.sourceRef.locator)) errors.push('sourceRef.locator must be a non-empty string');
   }
 
-  const hasApproval = Object.hasOwn(q, 'approvalRef');
+  const hasApproval = Object.hasOwn(q, 'approval');
   if (q.activation === 'approved') {
-    if (!hasApproval || !isNonEmptyString(q.approvalRef)) errors.push('approved qualifier requires a non-empty approvalRef');
+    if (!hasApproval) errors.push('approved qualifier requires an approval object');
+    else validateApproval(q.approval, errors);
   } else if (hasApproval) {
-    errors.push('approvalRef is only allowed when activation is approved');
+    errors.push('approval is only allowed when activation is approved');
+  }
+
+  if (Object.hasOwn(q, 'direction')) {
+    if (!DIRECTIONS.includes(q.direction)) errors.push(`direction must be one of ${DIRECTIONS.join('|')}`);
+    else if (q.kind === 'OPTIONAL_INTENSIFIER' && q.direction === 'OPPOSITE') {
+      errors.push('an OPTIONAL_INTENSIFIER cannot have direction OPPOSITE (opposite-direction tails are EXCLUSION or ALTERNATIVE_CASE)');
+    }
+  }
+  if (Object.hasOwn(q, 'clauseRef')) {
+    const c = q.clauseRef;
+    if (!isPlainObject(c)) errors.push('clauseRef must be {spanFile, anchor}');
+    else {
+      for (const key of Object.keys(c)) {
+        if (key !== 'spanFile' && key !== 'anchor') errors.push(`unknown clauseRef key: ${key}`);
+      }
+      if (!isNonEmptyString(c.spanFile)) errors.push('clauseRef.spanFile must be a non-empty string');
+      if (!isNonEmptyString(c.anchor) || [...c.anchor].length > 4) errors.push('clauseRef.anchor must be 1 to 4 characters');
+    }
+  }
+  if (Object.hasOwn(q, 'ambiguityRefs')) {
+    const a = q.ambiguityRefs;
+    if (!Array.isArray(a) || !a.every(isNonEmptyString) || new Set(a).size !== a.length) {
+      errors.push('ambiguityRefs must be an array of distinct non-empty axis ids');
+    }
   }
 
   if (Object.hasOwn(q, 'note') && typeof q.note !== 'string') errors.push('note must be a string');
@@ -141,7 +195,13 @@ function fold(view, baseStatus, rows, reasons) {
   }
   if (baseStatus === 'NO_MATCH') return 'NOT_APPLICABLE';
   if (baseStatus === 'UNRESOLVED') return 'UNRESOLVED';
-  if (excluded) return 'EXCLUDED';
+  if (excluded) {
+    // A removal made while a SOURCE_AMBIGUITY is also in view is reported
+    // separately so what-if counts do not overstate firm removals.
+    const ambiguityIds = rows.filter((r) => r.counts[view] && !r.invalid && r.kind === 'SOURCE_AMBIGUITY').map((r) => r.id);
+    if (ambiguityIds.length > 0) reasons.push({ view, code: 'EXCLUDED_UNDER_AMBIGUITY', qualifierId: null, ambiguityQualifierIds: ambiguityIds });
+    return 'EXCLUDED';
+  }
   return unresolved ? 'UNRESOLVED' : 'APPLIES';
 }
 
@@ -185,7 +245,9 @@ export function applyQualifiers(baseStatus, qualifiers, facts, options = {}) {
         counts: { active: !declaredInactive, hypothetical: true },
       };
     }
-    const evaluated = evaluateCondition(q.condition, facts, evaluate, ctx);
+    const evaluated = q.condition === null
+      ? { status: 'NOT_EVALUATED' }
+      : evaluateCondition(q.condition, facts, evaluate, ctx);
     const out = qualifierOutcome(q, evaluated.status);
     return {
       id: q.id,
