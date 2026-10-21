@@ -62,6 +62,7 @@ export const unitTests = [
     'test/semanticHardening.test.mjs',
     'test/shadowEvaluation.test.mjs',
     'test/shadowRelations.test.mjs',
+    'test/shadowDifferential.test.mjs',
     'test/interpretationBinding.test.mjs',
     'test/interpretationApplicability.test.mjs',
     'test/claimReleaseInvariant.test.mjs',
