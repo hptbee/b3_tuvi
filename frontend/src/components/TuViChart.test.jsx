@@ -1,20 +1,29 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach } from 'vitest';
 import TuViChart from './TuViChart';
+import { mapAnalysis } from '../tuvi/chartModel';
 
-const chart = () => ({ boxes: Object.fromEntries(Array.from({ length: 12 }, (_, index) => [index + 1, {
+const chart = () => ({ menh: 1, boxes: Object.fromEntries(Array.from({ length: 12 }, (_, index) => [index + 1, {
   cungName: index === 0 ? 'MỆNH' : index === 1 ? 'TÀI BẠCH' : `Cung ${index + 1}`, majorStars: index === 0 ? ['Tử Vi'] : index === 1 ? ['Thiên Cơ'] : [],
-  goodStars: [], badStars: [], fullCanChi: 'Giáp Tý', chiName: 'Tý', daiHan: 22, trangSinh: 'Tràng Sinh', thang: 1
+  goodStars: [], badStars: [], fullCanChi: 'Giáp Tý', chiName: index === 0 ? 'Tí' : `Chi ${index + 1}`, daiHan: 22, trangSinh: 'Tràng Sinh', thang: 1
 }])) });
-const meaning = (text, { kind = 'GENERAL_STAR_MEANING', palace = 'MỆNH', resolved = 'Mệnh', scope = kind === 'PALACE_REFERENCE_MEANING' ? 'palace_reference' : kind === 'PALACE_SPECIFIC_MEANING' ? 'star_in_palace' : 'star_general' } = {}) => ({
-  text, meta: { responseSchema: 'b3.meaning-response/2', kind, entryScope: kind === 'UNAVAILABLE' ? null : scope, requestedPalace: palace, resolvedPalace: resolved, palaceSpecific: kind === 'PALACE_SPECIFIC_MEANING',
-    ...Object.fromEntries(Object.entries({ verificationStatus: 'legacy_unverified', releaseChannel: 'legacy_public_reference', contentSchema: `b3.legacy-${kind === 'PALACE_REFERENCE_MEANING' ? 'palace' : 'star'}-meanings/1`, contentVersion: 1, contentOrigin: 'legacy_application_seed', expertVerified: false, sourceReview: 'not_executed' }).map(([key, value]) => [key, kind === 'UNAVAILABLE' ? null : value])) }
+// Synthetic normalized model for palace 1 (Tí): server-provided brightness, category, element and Tứ Hóa link.
+const normalized = () => ({ ok: true, menhPalaceId: '1', palaces: [{ id: '1', functionLabel: 'MỆNH', isMenh: true, isThan: false, stars: [
+  { instanceId: '1:tu_vi', starId: 'tu_vi', canonicalName: 'Tử Vi', displayName: 'Tử Vi (M)', list: 'major', category: 'chinh_tinh', brightness: 'M', element: 'Thổ', sourceRef: 'SECRET-LOCATOR' },
+  { instanceId: '1:hoa_khoa', starId: 'hoa_khoa', canonicalName: 'Hóa Khoa', displayName: 'Hóa Khoa', list: 'good', category: 'tu_hoa', association: { type: 'tu_hoa', sourceStarId: 'tu_vi', sourceName: 'Tử Vi', status: 'same_palace' } }
+] }] });
+const analysis = () => mapAnalysis({
+  statements: [{ palaceId: '1', functionId: 'menh', claimIds: [], relations: { tamHop: [5, 9], xungChieu: 7, giap: [12, 2] } }],
+  time: { capabilities: { dai_han_modern: { status: 'branch_placed', palaceMapping: 'mapped', palaceId: '1', nominalAge: 24, decadeStartAge: 22, decadeEndAge: 31, branch: 'Tí' } } }
 });
-const palaceMeaning = (text, palace = 'MỆNH', resolved = 'Mệnh') => ({ items: [{ title: resolved, ...meaning(text, { kind: text === null ? 'UNAVAILABLE' : 'PALACE_REFERENCE_MEANING', palace, resolved }) }], meta: { responseSchema: 'b3.meaning-response/2', requestedPalace: palace } });
-const success = body => ({ ok: true, json: async () => body });
-const show = info => render(<TuViChart tuviInfo={info || chart()} lunarInfo={null} userInfo={{ hour: 8 }} />);
-const star = () => screen.getByRole('button', { name: 'Tử Vi', exact: true });
+// Boxes matching normalized(), as the server returns them together.
+const normalizedBoxes = () => {
+  const info = chart();
+  Object.assign(info.boxes[1], { majorStars: ['Tử Vi (M)'], goodStars: ['Hóa Khoa'] });
+  return info;
+};
+const show = (props = {}) => render(<TuViChart tuviInfo={props.normalizedChart ? normalizedBoxes() : chart()} lunarInfo={null} userInfo={{ hour: 8 }} {...props} />);
 const palace = () => screen.getByRole('button', { name: /^MỆNH/ });
 const nativeShow = Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, 'showModal');
 const nativeClose = Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, 'close');
@@ -25,6 +34,7 @@ beforeEach(() => {
     showModal: { configurable: true, value() { this.setAttribute('open', ''); this.querySelector('button')?.focus(); } },
     close: { configurable: true, value() { this.removeAttribute('open'); } }
   });
+  vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('unexpected network call'); }));
 });
 afterEach(() => {
   cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks();
@@ -34,96 +44,98 @@ afterEach(() => {
   }
 });
 
-it('opens loading immediately, cancels on close and cannot reopen from its delayed result', async () => {
-  let finish;
-  const fetch = vi.fn(() => new Promise(resolve => { finish = resolve; }));
-  vi.stubGlobal('fetch', fetch);
-  const user = userEvent.setup(); show();
-  const origin = star();
-  await user.click(origin);
-  expect(screen.getByRole('dialog', { name: 'Sao Tử Vi' })).toBeVisible();
-  expect(screen.getByRole('status')).toHaveTextContent('Đang tải thông tin');
-  await user.click(screen.getByRole('button', { name: 'Đóng thông tin' }));
-  expect(fetch.mock.calls[0][1].signal.aborted).toBe(true);
-  expect(origin).toHaveFocus();
-  await act(async () => { finish(success({ text: 'Old result' })); });
-  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-});
-
-it.each([
-  ['star', success({ text: { private: 'do not render' } })],
-  ['star', { ok: false, json: async () => ({ error: 'Private Name 1990' }) }],
-  ['palace', success({ error: 'do not map' })],
-  ['palace', success([{ title: 'Mệnh', desc: {} }])],
-  ['palace', { ok: true, json: async () => { throw new SyntaxError('Private JSON'); } }]
-])('rejects malformed or failed %s details without crashing the chart', async (kind, response) => {
-  vi.stubGlobal('fetch', vi.fn(async () => response));
-  const user = userEvent.setup(); show();
-  await user.click(kind === 'star' ? star() : palace());
-  expect(await screen.findByRole('alert')).toHaveTextContent('Unable to load this information. Please try again.');
-  expect(document.body.textContent).not.toContain('Private');
-  expect(screen.getByRole('button', { name: 'Thiên Cơ' })).toBeInTheDocument();
-});
-
-it('retries the same detail and keeps focus on a stable dialog heading', async () => {
-  const fetch = vi.fn().mockResolvedValueOnce({ ok: false }).mockResolvedValueOnce(success(meaning('Existing lookup content')));
-  vi.stubGlobal('fetch', fetch);
-  const user = userEvent.setup(); show();
-  await user.click(star());
-  await screen.findByRole('alert');
-  await user.click(screen.getByRole('button', { name: 'Thử lại' }));
-  expect(await screen.findByText('Existing lookup content')).toBeVisible();
-  expect(fetch.mock.calls[1][0]).toBe(fetch.mock.calls[0][0]);
-  expect(screen.getByRole('heading', { name: 'Sao Tử Vi' })).toHaveFocus();
-});
-
-it('renders a valid palace list and handles native cancellation with focus restoration', async () => {
-  vi.stubGlobal('fetch', vi.fn(async () => success(palaceMeaning('Existing palace content'))));
+it('opens structural palace details without calling the withheld meanings API', async () => {
   const user = userEvent.setup(); show();
   const origin = palace();
   await user.click(origin);
-  await screen.findByText('Existing palace content');
-  fireEvent(screen.getByRole('dialog'), new Event('cancel', { cancelable: true }));
+  const dialog = screen.getByRole('dialog', { name: 'Cung MỆNH' });
+  expect(within(dialog).getByRole('heading', { name: 'Sao trong cung' })).toBeVisible();
+  expect(within(dialog).getByText('Tử Vi')).toBeVisible();
+  expect(within(dialog).getByRole('heading', { name: 'Lời luận' })).toBeVisible();
+  expect(within(dialog).getByText(/chưa được phát hành công khai/)).toBeVisible();
+  expect(within(dialog).queryByRole('alert')).not.toBeInTheDocument();
+  expect(within(dialog).queryByRole('button', { name: 'Thử lại' })).not.toBeInTheDocument();
+  expect(fetch).not.toHaveBeenCalled();
+  await user.click(screen.getByRole('button', { name: 'Đóng thông tin' }));
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   expect(origin).toHaveFocus();
 });
 
-it('ignores an older selection after a new one has completed', async () => {
-  let finish;
-  const fetch = vi.fn().mockImplementationOnce(() => new Promise(resolve => { finish = resolve; })).mockResolvedValueOnce(success(meaning('Latest result', { palace: 'TÀI BẠCH', resolved: 'Tài Bạch' })));
-  vi.stubGlobal('fetch', fetch);
-  const user = userEvent.setup(); show();
-  await user.click(star());
-  await user.click(screen.getByRole('button', { name: 'Đóng thông tin' }));
-  await user.click(screen.getByRole('button', { name: 'Thiên Cơ' }));
-  await screen.findByText('Latest result');
-  await act(async () => { finish(success({ text: 'Stale result' })); });
-  expect(screen.getByRole('dialog', { name: 'Sao Thiên Cơ' })).toBeVisible();
-  expect(screen.queryByText('Stale result')).not.toBeInTheDocument();
+it('shows server brightness, category, element and Tứ Hóa links and marks the chosen star', async () => {
+  const user = userEvent.setup(); show({ normalizedChart: normalized() });
+  await user.click(screen.getByRole('button', { name: 'Tử Vi (M)' }));
+  const dialog = screen.getByRole('dialog', { name: 'Cung MỆNH' });
+  const chosen = within(dialog).getByText('Tử Vi', { selector: '.detail-star-name' }).closest('li');
+  expect(chosen).toHaveAttribute('aria-current', 'true');
+  expect(chosen).toHaveTextContent('mang Hóa Khoa · Miếu (M) · Chính tinh · hành Thổ');
+  expect(within(dialog).getByText('Hóa Khoa gắn với sao gốc Tử Vi (cùng cung)')).toBeVisible();
+  expect(within(dialog).getByText('Cung Mệnh')).toBeVisible();
+  expect(document.body.textContent).not.toContain('SECRET-LOCATOR');
+  // In the grid the source star carries a decorative Tứ Hóa badge.
+  expect(screen.getByRole('button', { name: 'Tử Vi (M)' }).querySelector('.tu-hoa-badge')).toHaveTextContent('Khoa');
 });
 
-it('aborts and hides details when the committed chart changes or the component unmounts', async () => {
-  let finish;
-  const fetch = vi.fn(() => new Promise(resolve => { finish = resolve; }));
-  vi.stubGlobal('fetch', fetch);
+it('lists relations, time positions and related formations from API data', async () => {
+  const formations = [{ id: 'f1', name: 'Cách cục thử', palaceIds: [1, 5], placements: [] }, { id: 'f2', name: 'Không liên quan', palaceIds: [3], placements: [] }];
+  const user = userEvent.setup(); show({ analysis: analysis(), analysisStatus: 'ready', formations });
+  expect(screen.getByRole('region', { name: 'Cung MỆNH' })).toHaveTextContent('ĐH');
+  await user.click(palace());
+  const dialog = screen.getByRole('dialog');
+  expect(within(dialog).getByText('Tam hợp').nextSibling).toHaveTextContent('Cung 5 (Chi 5), Cung 9 (Chi 9)');
+  expect(within(dialog).getByText('Xung chiếu').nextSibling).toHaveTextContent('Cung 7 (Chi 7)');
+  expect(within(dialog).getByText('Giáp').nextSibling).toHaveTextContent('Cung 12 (Chi 12), TÀI BẠCH (Chi 2)');
+  expect(within(dialog).getByText('Đại hạn: tuổi mụ 24, khoảng tuổi mụ 22–31, chi Tí — hồ sơ phần mềm iztro.')).toBeVisible();
+  expect(within(dialog).getByText('Cách cục thử')).toBeVisible();
+  expect(within(dialog).queryByText('Không liên quan')).not.toBeInTheDocument();
+});
+
+it.each([['loading', 'Đang tải quan hệ cung…'], ['withheld', 'Chưa có dữ liệu quan hệ cung từ máy chủ.'], ['error', 'Chưa có dữ liệu quan hệ cung từ máy chủ.']])(
+  'explains missing relations when analysis is %s', async (analysisStatus, message) => {
+    const user = userEvent.setup(); show({ analysisStatus });
+    await user.click(palace());
+    expect(within(screen.getByRole('dialog')).getByText(message)).toBeVisible();
+  });
+
+it('keeps the selection after closing, highlights relations and can clear it', async () => {
+  const user = userEvent.setup();
+  const { container } = show({ analysis: analysis(), analysisStatus: 'ready' });
+  await user.click(palace());
+  await user.click(screen.getByRole('button', { name: 'Đóng thông tin' }));
+  expect(container.querySelector('[data-position="1"]')).toHaveClass('is-selected');
+  expect(container.querySelector('[data-position="5"]')).toHaveClass('rel-tam-hop');
+  expect(container.querySelector('[data-position="7"]')).toHaveClass('rel-xung-chieu');
+  expect(container.querySelector('[data-position="2"]')).toHaveClass('rel-giap');
+  expect(screen.getByRole('status')).toHaveTextContent('Đang chọn cung MỆNH — tam hợp, xung chiếu và giáp được đánh dấu');
+  await user.click(screen.getByRole('button', { name: 'Bỏ chọn cung' }));
+  expect(container.querySelector('.is-selected, [class*="rel-"]')).toBeNull();
+});
+
+it('highlights a formation on the chart and lets the user clear it', async () => {
+  const onClearFormation = vi.fn();
+  const formation = { id: 'f1', name: 'Cách cục thử', palaceIds: [1, 2], placements: [{ starId: 'tu_vi', palaces: [1] }] };
+  const user = userEvent.setup();
+  const { container } = show({ normalizedChart: normalized(), formation, onClearFormation });
+  expect(container.querySelector('[data-position="1"]')).toHaveClass('is-formation');
+  expect(container.querySelector('[data-position="2"]')).toHaveClass('is-formation');
+  expect(container.querySelector('[data-position="3"]')).not.toHaveClass('is-formation');
+  expect(screen.getByRole('button', { name: 'Tử Vi (M)' })).toHaveClass('in-formation');
+  expect(screen.getByRole('status')).toHaveTextContent('Đang đánh dấu cách cục Cách cục thử');
+  await user.click(screen.getByRole('button', { name: 'Bỏ đánh dấu' }));
+  expect(onClearFormation).toHaveBeenCalledTimes(1);
+});
+
+it('closes on native cancellation and resets when the committed chart changes', async () => {
   const user = userEvent.setup();
   const view = show();
-  await user.click(star());
-  view.rerender(<TuViChart tuviInfo={chart()} lunarInfo={null} userInfo={{ hour: 10 }} />);
-  expect(fetch.mock.calls[0][1].signal.aborted).toBe(true);
-  await act(async () => { finish(success({ text: 'Earlier chart' })); });
+  const origin = palace();
+  await user.click(origin);
+  fireEvent(screen.getByRole('dialog'), new Event('cancel', { cancelable: true }));
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-  await user.click(star());
-  view.unmount();
-  expect(fetch.mock.calls[1][1].signal.aborted).toBe(true);
-  await act(async () => { finish(success({ text: 'After unmount' })); });
-});
-
-it.each([['star', meaning(null, { kind: 'UNAVAILABLE' })], ['palace', palaceMeaning(null)]])('explains empty %s lookup content', async (kind, body) => {
-  vi.stubGlobal('fetch', vi.fn(async () => success(body)));
-  const user = userEvent.setup(); show();
-  await user.click(kind === 'star' ? star() : palace());
-  expect(await screen.findByText('Chưa có nội dung tra cứu phù hợp trong tài liệu tham khảo hiện có.')).toBeVisible();
+  expect(origin).toHaveFocus();
+  await user.click(palace());
+  view.rerender(<TuViChart tuviInfo={chart()} lunarInfo={null} userInfo={{ hour: 10 }} />);
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  expect(view.container.querySelector('.is-selected')).toBeNull();
 });
 
 it('preserves traditional palace geometry and offers a single reusable focused view', async () => {
@@ -146,15 +158,14 @@ it('preserves traditional palace geometry and offers a single reusable focused v
 
 it('defaults small screens to focused reading and restores background scrolling after close', async () => {
   vi.stubGlobal('matchMedia', () => ({ matches: true }));
-  vi.stubGlobal('fetch', vi.fn(async () => success(meaning('General historical reference'))));
   const user = userEvent.setup();
   const { container } = show();
   expect(screen.getByRole('button', { name: 'Đọc từng cung' })).toHaveAttribute('aria-pressed', 'true');
   document.body.style.overflow = 'auto';
-  await user.click(star());
+  await user.click(screen.getByRole('button', { name: 'Tử Vi' }));
   expect(document.body.style.overflow).toBe('hidden');
   expect(container.querySelector('[data-position="1"]')).toHaveClass('is-selected');
-  expect(screen.getByText(/Thông tin tra cứu chung/)).toBeVisible();
+  expect(screen.getByText(/Thông tin cấu trúc từ lá số/)).toBeVisible();
   await user.click(screen.getByRole('button', { name: 'Đóng thông tin' }));
   expect(document.body.style.overflow).toBe('auto');
   document.body.style.overflow = '';
@@ -165,103 +176,28 @@ it('starts with the natal Mệnh even when it is also labeled Thân', async () =
   info.menh = 7;
   info.boxes[7].cungName = 'MỆNH / THÂN';
   const user = userEvent.setup();
-  const { container } = show(info);
+  const { container } = render(<TuViChart tuviInfo={info} lunarInfo={null} userInfo={{ hour: 8 }} />);
   await user.click(screen.getByRole('button', { name: 'Đọc từng cung' }));
   expect(container.querySelector('.chart-focused .is-focused')).toHaveAttribute('data-position', '7');
 });
 
-it('labels general reference honestly, uses V2 and leaves its text unchanged', async () => {
-  const text = 'Nội dung sao nguyên gốc.';
-  const fetch = vi.fn(async () => success(meaning(text)));
-  vi.stubGlobal('fetch', fetch); const user = userEvent.setup(); show(); await user.click(star());
-  expect(await screen.findByRole('heading', { name: 'Ý nghĩa chung của sao' })).toBeVisible();
-  expect(screen.getByText(/không dành riêng cho cung đang chọn/)).toBeVisible();
-  expect(screen.getByText(text)).toBeVisible();
-  expect(screen.getByText('Nội dung tham khảo — chưa được xác minh nguồn độc lập')).toBeVisible();
-  expect(screen.queryByText(/^Tại cung/)).not.toBeInTheDocument();
-  expect(fetch.mock.calls[0][0]).toContain('/api/meanings/v2/star/');
+it('falls back to an existing palace in focused view when the Mệnh box is missing', async () => {
+  const info = chart();
+  delete info.boxes[1];
+  const user = userEvent.setup();
+  const { container } = render(<TuViChart tuviInfo={info} lunarInfo={null} userInfo={{ hour: 8 }} />);
+  await user.click(screen.getByRole('button', { name: 'Đọc từng cung' }));
+  expect(container.querySelector('.chart-focused .is-focused')).toHaveAttribute('data-position', '6');
 });
 
-it('uses a palace heading only for explicitly scoped legacy content', async () => {
-  vi.stubGlobal('fetch', vi.fn(async () => success(meaning('Nội dung cung.', { kind: 'PALACE_SPECIFIC_MEANING' }))));
-  const user = userEvent.setup(); show(); await user.click(star());
-  expect(await screen.findByRole('heading', { name: 'Ý nghĩa sao tại cung Mệnh' })).toBeVisible();
-  expect(screen.queryByText(/không dành riêng/)).not.toBeInTheDocument();
-});
-
-it.each([
-  ['escalated verification', data => { data.meta.verificationStatus = 'verified'; }],
-  ['claimed expert review', data => { data.meta.expertVerified = true; }],
-  ['research channel', data => { data.meta.releaseChannel = 'research'; }],
-  ['wrong selected palace', data => { data.meta.requestedPalace = 'TÀI BẠCH'; }],
-  ['wrong resolved palace', data => { data.meta.resolvedPalace = 'Tài Bạch'; }],
-  ['inconsistent scope', data => { data.meta.palaceSpecific = true; }],
-  ['future content version', data => { data.meta.contentVersion = 2; }],
-  ['extra research field', data => { data.research = 'Secret'; }],
-  ['oversized text', data => { data.text = 'x'.repeat(50_001); }]
-])('rejects %s rather than presenting an approval or falling back to V1', async (_, mutate) => {
-  const data = meaning('Should not appear'); mutate(data);
-  const fetch = vi.fn(async () => success(data)); vi.stubGlobal('fetch', fetch);
-  const user = userEvent.setup(); show(); await user.click(star());
-  expect(await screen.findByRole('alert')).toBeVisible();
-  expect(screen.queryByText('Should not appear')).not.toBeInTheDocument();
-  expect(fetch).toHaveBeenCalledTimes(1);
-});
-
-it('preserves function palace then Thân reference order', async () => {
-  const info = chart(); info.boxes[1].cungName = 'MỆNH / THÂN';
-  const items = [palaceMeaning('Mệnh reference').items[0], palaceMeaning('Thân reference', 'THÂN', 'Thân').items[0]].map(item => ({ ...item, meta: { ...item.meta, requestedPalace: 'MỆNH / THÂN' } }));
-  vi.stubGlobal('fetch', vi.fn(async () => success({ items, meta: { responseSchema: 'b3.meaning-response/2', requestedPalace: 'MỆNH / THÂN' } })));
-  const user = userEvent.setup(); show(info); await user.click(palace());
-  expect(await screen.findByRole('heading', { name: 'Thông tin tham khảo về cung' })).toBeVisible();
-  expect(screen.getAllByRole('heading', { level: 4 }).map(node => node.textContent)).toEqual(['Mệnh', 'Thân']);
-});
-
-it('does not assign verification metadata to unavailable content', async () => {
-  vi.stubGlobal('fetch', vi.fn(async () => success(meaning(null, { kind: 'UNAVAILABLE' }))));
-  const user = userEvent.setup(); show(); await user.click(star());
-  expect(await screen.findByText(/Chưa có nội dung tra cứu phù hợp/)).toBeVisible();
-  expect(screen.queryByText('Nội dung tham khảo — chưa được xác minh nguồn độc lập')).not.toBeInTheDocument();
-});
-
-it('rejects reversed combined palace items instead of mislabeling their scope', async () => {
-  const info = chart(); info.boxes[1].cungName = 'MỆNH / THÂN';
-  const items = [palaceMeaning('Thân reference', 'THÂN', 'Thân').items[0], palaceMeaning('Mệnh reference').items[0]].map(item => ({ ...item, meta: { ...item.meta, requestedPalace: 'MỆNH / THÂN' } }));
-  vi.stubGlobal('fetch', vi.fn(async () => success({ items, meta: { responseSchema: 'b3.meaning-response/2', requestedPalace: 'MỆNH / THÂN' } })));
-  const user = userEvent.setup(); show(info); await user.click(palace());
-  expect(await screen.findByRole('alert')).toBeVisible();
-  expect(screen.queryByText('Thân reference')).not.toBeInTheDocument();
-});
-
-it('accepts normalized Vietnamese context without changing original text', async () => {
-  const info = chart(); info.boxes[1].cungName = '  MỆNH  '.normalize('NFD');
-  const original = 'Văn bản tiếng Việt: Ă Â Ê Ô Ơ Ư Đ.';
-  vi.stubGlobal('fetch', vi.fn(async () => success(meaning(original))));
-  const user = userEvent.setup(); show(info); await user.click(star());
-  expect(await screen.findByText(original)).toBeVisible();
-});
-
-
-it.each(['star', 'palace'])('shows deliberate withholding for %s without retry or raw server text', async kind => {
-  vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 403, json: async () => ({ code: 'INTERPRETATION_WITHHELD', error: 'PRIVATE-CLAIM-DO-NOT-SHOW' }) })));
-  const user = userEvent.setup(); show();
-  const origin = kind === 'star' ? star() : palace();
-  await user.click(origin);
-  expect(await screen.findByRole('heading', { name: 'Interpretation not available' })).toBeVisible();
-  expect(screen.getByText(/You can still explore the chart/)).toBeVisible();
-  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-  expect(screen.queryByRole('button', { name: 'Thử lại' })).not.toBeInTheDocument();
-  expect(document.body.textContent).not.toContain('PRIVATE-CLAIM');
+it('labels relation roles in text and returns focus after clearing the selection', async () => {
+  const user = userEvent.setup();
+  const { container } = show({ analysis: analysis(), analysisStatus: 'ready' });
+  await user.click(palace());
   await user.click(screen.getByRole('button', { name: 'Đóng thông tin' }));
-  expect(origin).toHaveFocus();
-});
-
-it('shows a bounded quota hint and permits an explicit retry without exposing raw errors', async () => {
-  const fetch = vi.fn().mockResolvedValueOnce({ ok: false, status: 429, headers: { get: () => '12' }, json: async () => ({ error: 'PRIVATE' }) }).mockResolvedValueOnce(success(meaning('Retained reference contract')));
-  vi.stubGlobal('fetch', fetch);
-  const user = userEvent.setup(); show(); await user.click(star());
-  expect(await screen.findByRole('alert')).toHaveTextContent('Please wait 12 seconds');
-  await user.click(screen.getByRole('button', { name: 'Thử lại' }));
-  expect(await screen.findByText('Retained reference contract')).toBeVisible();
-  expect(fetch).toHaveBeenCalledTimes(2);
+  expect(container.querySelector('[data-position="7"] .relation-label')).toHaveTextContent('Xung chiếu');
+  expect(container.querySelector('[data-position="5"] .relation-label')).toHaveTextContent('Tam hợp');
+  expect(container.querySelector('[data-position="12"] .relation-label')).toHaveTextContent('Giáp');
+  await user.click(screen.getByRole('button', { name: 'Bỏ chọn cung' }));
+  expect(palace()).toHaveFocus();
 });

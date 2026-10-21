@@ -2,13 +2,18 @@ import { test, expect } from '@playwright/test';
 
 const chartUrl = '/la-so?day=15&month=6&year=1990&hour=8&gender=1';
 // Synthetic presentation data: these tests do not certify a domain formation.
-const combination = { _id: 'same-id', name: 'Cách minh họa', type: 'cat_cach', description: 'Mô tả từ catalog.',
-  formula_text: 'Điều kiện được khai báo.', summary: 'Nội dung catalog tham khảo.', tags: ['tham khảo'],
-  verification_status: 'provisional', disclaimer: 'Không phải kết luận chắc chắn về cuộc đời.' };
+// Backend prose fields are withheld English placeholders and must never be rendered.
+const combination = { _id: 'same-id', name: 'Cách minh họa', type: 'cat_cach', catalogId: 'cach_minh_hoa',
+  description: 'Formation identity; catalog interpretation is withheld.',
+  formula_text: 'Structural conditions are evaluated under the selected source profile.',
+  summary: 'Interpretation withheld. This result describes a structural match only.',
+  disclaimer: 'A structural match is not a prediction about a person or their life.', tags: ['tham khảo'],
+  verification_status: 'provisional', sourceProfile: 'modern-108s', formulaVersion: 's9-v1',
+  gradeStatus: 'not_applicable', certainty: 'unverified', placements: [{ star: 'Thiên Khôi', starId: 'thien_khoi', palaces: [2] }] };
 const matched = (name = combination.name) => ({ count: 1, combinations: [{ ...combination, name }] });
 const reply = (route, body, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
 
-test('keyboard opens and closes catalog conditions at 320px with a valid disclosure relationship', async ({ page }) => {
+test('keyboard opens and closes technical details at 320px with a valid disclosure relationship', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });
   await page.route('**/api/combinations/match', route => reply(route, matched()));
   await page.goto(chartUrl);
@@ -22,10 +27,11 @@ test('keyboard opens and closes catalog conditions at 320px with a valid disclos
   await page.keyboard.press('Enter');
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   await expect(detail).toBeVisible();
-  await expect(detail).toContainText(combination.formula_text);
-  await expect(detail).toContainText(combination.summary);
-  await expect(detail).toContainText(combination.disclaimer);
-  await expect(page.getByText('Chưa xác thực — không phải kết luận chắc chắn về cuộc đời.')).toBeVisible();
+  await expect(detail).toContainText('Hồ sơ nguồn: modern-108s · phiên bản công thức s9-v1');
+  const panel = page.locator('.cach-cuc-panel');
+  for (const prose of [combination.description, combination.formula_text, combination.summary, combination.disclaimer]) await expect(panel).not.toContainText(prose);
+  await expect(panel.getByText('Chưa xác thực — không phải kết luận về cuộc đời')).toBeVisible();
+  await expect(panel.getByText('Lời luận cho cách cục này chưa được phát hành.')).toBeVisible();
   const focusedOutline = await toggle.evaluate(element => getComputedStyle(element).outlineStyle);
   expect(focusedOutline).not.toBe('none');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -64,7 +70,7 @@ test('failed match retries the committed chart without another chart generation'
 
 test('malformed successful match data is recoverable and does not replace the chart', async ({ page }) => {
   let recovering = false;
-  await page.route('**/api/combinations/match', route => reply(route, recovering ? matched() : { combinations: [{ ...combination, tags: {} }] }));
+  await page.route('**/api/combinations/match', route => reply(route, recovering ? matched() : { combinations: [{ ...combination, name: '' }] }));
   await page.goto(chartUrl);
   await expect(page.locator('.cach-cuc-panel').getByRole('alert')).toContainText('Không tải được cách cục');
   await expect(page.locator('.palace-box')).toHaveCount(12);

@@ -4,15 +4,29 @@ import CachCucPanel from './CachCucPanel';
 
 const birth = { day: 15, month: 6, year: 1990, hour: 8, gender: 1 };
 const chart = { lunarInfo: { lunarDay: 23, lunarMonth: 5, lunarYear: 1990 }, tuviInfo: { menh: 1, than: 2, boxes: {
-  1: { cungName: 'MỆNH', chiName: 'Tí', majorStars: ['Tử Vi'], goodStars: [], badStars: [] }
+  1: { cungName: 'MỆNH', chiName: 'Tí', majorStars: ['Tử Vi'], goodStars: [], badStars: [] },
+  3: { cungName: 'QUAN LỘC', chiName: 'Dần', majorStars: [], goodStars: ['Thiên Khôi'], badStars: [] },
+  9: { cungName: 'TÀI BẠCH', chiName: 'Thân', majorStars: [], goodStars: ['Thiên Việt'], badStars: [] }
 } } };
-const combination = { _id: 'same-id', name: 'Cách thử', type: 'cat_cach', description: 'Mô tả hiện có.',
-  formula_text: 'Điều kiện từ catalog.', summary: 'Mô tả catalog đã có.', tags: ['cat_cach', 'tham khảo'],
-  verification_status: 'provisional', disclaimer: 'Không phải kết luận chắc chắn về cuộc đời.' };
+// Backend prose fields are withheld English placeholders and must never be rendered.
+const prose = {
+  description: 'Formation identity; catalog interpretation is withheld.',
+  formula_text: 'Structural conditions are evaluated under the selected source profile.',
+  summary: 'Interpretation withheld. This result describes a structural match only.',
+  disclaimer: 'A structural match is not a prediction about a person or their life.'
+};
+const combination = { _id: 'same-id', name: 'Cách thử', type: 'cat_cach', catalogId: 'research_cach_thu', ...prose,
+  tags: ['cat_cach', 'tham khảo'], verification_status: 'provisional', sourceProfile: 'modern-108s', formulaVersion: 's9-v1',
+  gradeStatus: 'not_applicable', certainty: 'unverified',
+  placements: [{ star: 'Thiên Khôi', starId: 'thien_khoi', palaces: [3] }, { star: 'Thiên Việt', starId: 'thien_viet', palaces: [9] }],
+  evidence: { ruleId: 'rule-x', palaceId: 1, stars: [] } };
+const expectNoProse = () => {
+  for (const text of [...Object.values(prose), 'research_cach_thu', 'rule-x', '#tham khảo']) expect(document.body).not.toHaveTextContent(text);
+};
 const success = combinations => ({ ok: true, json: async () => ({ combinations }) });
 afterEach(() => vi.unstubAllGlobals());
 
-it('opens a native disclosure with Enter and closes it with Space, preserving catalog copy', async () => {
+it('opens technical details with Enter and closes them with Space, never rendering backend prose', async () => {
   vi.stubGlobal('fetch', vi.fn(async () => success([combination])));
   const user = userEvent.setup();
   render(<CachCucPanel chartData={chart} userInfo={birth} />);
@@ -24,11 +38,10 @@ it('opens a native disclosure with Enter and closes it with Space, preserving ca
   await user.keyboard('{Enter}');
   expect(toggle).toHaveAttribute('aria-expanded', 'true');
   expect(detail).toBeVisible();
-  expect(detail).toHaveTextContent(combination.formula_text);
-  expect(detail).toHaveTextContent(combination.summary);
-  expect(detail).toHaveTextContent(combination.disclaimer);
-  expect(detail).toHaveTextContent('#tham khảo');
-  expect(screen.getByText('Chưa xác thực — không phải kết luận chắc chắn về cuộc đời.')).toBeVisible();
+  expect(detail).toHaveTextContent('Hồ sơ nguồn: modern-108s · phiên bản công thức s9-v1');
+  expectNoProse();
+  expect(screen.getByText('Chưa xác thực — không phải kết luận về cuộc đời')).toBeVisible();
+  expect(screen.getByText('Lời luận cho cách cục này chưa được phát hành.')).toBeVisible();
   await user.keyboard(' ');
   expect(toggle).toHaveAttribute('aria-expanded', 'false');
   expect(detail).not.toBeVisible();
@@ -66,9 +79,8 @@ it('retries matching with the committed chart payload and keeps the chart availa
 
 it.each([null, {}, { combinations: {} }, { combinations: [null] },
   { combinations: [{ ...combination, type: 'constructor' }] },
-  { combinations: [{ ...combination, summary: {} }] },
-  { combinations: [{ ...combination, tags: ['safe', {}] }] },
-  { combinations: [{ ...combination, disclaimer: {} }] }
+  { combinations: [{ ...combination, name: '' }] },
+  { combinations: [{ ...combination, name: {} }] }
 ])('rejects malformed successful match data without crashing or claiming an empty match: %j', async body => {
   vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => body })));
   render(<CachCucPanel chartData={chart} userInfo={birth} />);
@@ -120,14 +132,14 @@ it.each(['new chart', 'unmount'])('ignores a delayed match after %s and aborts i
 
 it('keeps category labels and rule-only wording for all three existing types', async () => {
   vi.stubGlobal('fetch', vi.fn(async () => success([
-    { ...combination, verification_status: 'matching_ok' },
+    { ...combination, certainty: 'rule_match_only' },
     { ...combination, name: 'Cách đặc biệt', type: 'dac_biet_cach' },
     { ...combination, name: 'Cách hung', type: 'hung_bai_cach' }
   ])));
   render(<CachCucPanel chartData={chart} userInfo={birth} />);
   await screen.findByRole('button', { name: 'Cách thử', exact: true });
   for (const name of ['Cát Cách', 'Đặc Biệt Cách', 'Hung Bại Cách']) expect(screen.getByRole('heading', { name: new RegExp(name) })).toBeVisible();
-  expect(screen.getByText('Chỉ khớp điều kiện sao đã khai báo.')).toBeVisible();
+  expect(screen.getByText('Chỉ khớp điều kiện sao đã khai báo')).toBeVisible();
   expect(within(screen.getByText('Tổng:', { exact: false })).getByText('3')).toBeVisible();
 });
 
@@ -139,4 +151,95 @@ it('explains structural-only results before users open a card', async () => {
   expect(toggle).toHaveAttribute('aria-expanded', 'false');
   expect(screen.getByText(/lời luận công khai chưa được phát hành/)).toBeVisible();
   expect(screen.getByText(/Các nhãn Cát \/ Hung/)).toBeVisible();
+});
+
+it('lists participating stars with palace names, the anchor palace and a neutral grade label', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => success([{ ...combination, gradeStatus: 'not_met',
+    placements: [...combination.placements, { star: 'Sao lạ', palaces: [7, 99] }] }])));
+  render(<CachCucPanel chartData={chart} userInfo={birth} />);
+  const stars = await screen.findByRole('list', { name: 'Sao tham gia' });
+  expect(within(stars).getAllByRole('listitem').map(item => item.textContent)).toEqual([
+    'Thiên Khôi — cung QUAN LỘC (Dần)', 'Thiên Việt — cung TÀI BẠCH (Thân)', 'Sao lạ — vị trí 7'
+  ]);
+  expect(screen.getByText('Cung đối chiếu: MỆNH')).toBeVisible();
+  expect(screen.getByText('Chưa đạt điều kiện phân hạng')).toBeVisible();
+  expectNoProse();
+});
+
+it('tolerates wrong-typed withheld prose fields and unknown types without rendering them', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => success([
+    { ...combination, summary: {}, disclaimer: {}, tags: ['safe', {}], description: 42, gradeStatus: 'mystery' },
+    { ...combination, name: 'Cách không rõ loại', type: 'constructor' }
+  ])));
+  render(<CachCucPanel chartData={chart} userInfo={birth} />);
+  await screen.findByRole('button', { name: 'Cách thử', exact: true });
+  expect(screen.queryByText('Cách không rõ loại')).not.toBeInTheDocument();
+  expect(screen.getByText('Chưa có thông tin phân hạng')).toBeVisible();
+  expect(document.body).not.toHaveTextContent('[object Object]');
+  expect(document.body).not.toHaveTextContent('#safe');
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
+
+it('reports [] while loading and the mapped list once ready', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => success([combination])));
+  const onFormations = vi.fn();
+  render(<CachCucPanel chartData={chart} userInfo={birth} onFormations={onFormations} />);
+  await screen.findByRole('button', { name: 'Cách thử', exact: true });
+  expect(onFormations).toHaveBeenCalledTimes(2);
+  expect(onFormations.mock.calls[0][0]).toEqual([]);
+  const [formation] = onFormations.mock.calls[1][0];
+  expect(formation).toMatchObject({ id: 'research_cach_thu', name: 'Cách thử', anchorPalaceId: 1, palaceIds: [1, 3, 9] });
+  expect(formation).not.toHaveProperty('summary');
+});
+
+it('reports [] after a failed match', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('offline'); }));
+  const onFormations = vi.fn();
+  render(<CachCucPanel chartData={chart} userInfo={birth} onFormations={onFormations} />);
+  await screen.findByRole('alert');
+  expect(onFormations.mock.calls.map(([list]) => list)).toEqual([[], []]);
+});
+
+it('toggles chart highlighting through the parent with aria-pressed', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => success([combination, { ...combination, name: 'Cách khác', catalogId: 'other' }])));
+  const onHighlight = vi.fn();
+  const user = userEvent.setup();
+  const view = render(<CachCucPanel chartData={chart} userInfo={birth} highlightedId={null} onHighlight={onHighlight} />);
+  const button = await screen.findByRole('button', { name: 'Xem trên lá số: Cách thử' });
+  expect(button).toHaveAttribute('aria-pressed', 'false');
+  await user.click(button);
+  expect(onHighlight).toHaveBeenLastCalledWith('research_cach_thu');
+  view.rerender(<CachCucPanel chartData={chart} userInfo={birth} highlightedId="research_cach_thu" onHighlight={onHighlight} />);
+  expect(screen.getByRole('button', { name: 'Xem trên lá số: Cách thử' })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByRole('button', { name: 'Xem trên lá số: Cách khác' })).toHaveAttribute('aria-pressed', 'false');
+  await user.click(screen.getByRole('button', { name: 'Xem trên lá số: Cách thử' }));
+  expect(onHighlight).toHaveBeenLastCalledWith(null);
+});
+
+it('omits the highlight control when no parent handler is given', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => success([combination])));
+  render(<CachCucPanel chartData={chart} userInfo={birth} />);
+  await screen.findByRole('button', { name: 'Cách thử', exact: true });
+  expect(screen.queryByRole('button', { name: /Xem trên lá số/ })).not.toBeInTheDocument();
+});
+
+it('filters formations by palace and resets the filter for a new chart', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => success([
+    combination,
+    { ...combination, name: 'Cách khác', catalogId: 'other', evidence: null, placements: [{ star: 'Sao A', palaces: [9] }] }
+  ])));
+  const user = userEvent.setup();
+  const view = render(<CachCucPanel chartData={chart} userInfo={birth} />);
+  const select = await screen.findByRole('combobox', { name: 'Lọc theo cung' });
+  expect(within(select).getAllByRole('option').map(option => option.textContent)).toEqual(['Tất cả cung', 'MỆNH (Tí)', 'QUAN LỘC (Dần)', 'TÀI BẠCH (Thân)']);
+  await user.selectOptions(select, 'QUAN LỘC (Dần)');
+  expect(screen.getByRole('button', { name: 'Cách thử', exact: true })).toBeVisible();
+  expect(screen.queryByRole('button', { name: 'Cách khác', exact: true })).not.toBeInTheDocument();
+  expect(screen.getByText('Đang hiển thị 1 / 2 cách cục')).toBeVisible();
+  await user.selectOptions(select, 'TÀI BẠCH (Thân)');
+  expect(screen.getByRole('button', { name: 'Cách khác', exact: true })).toBeVisible();
+  view.rerender(<CachCucPanel chartData={chart} userInfo={{ ...birth, hour: 10 }} />);
+  await screen.findByRole('button', { name: 'Cách khác', exact: true });
+  expect(screen.getByRole('combobox', { name: 'Lọc theo cung' })).toHaveValue('');
+  expect(screen.getByRole('button', { name: 'Cách thử', exact: true })).toBeVisible();
 });

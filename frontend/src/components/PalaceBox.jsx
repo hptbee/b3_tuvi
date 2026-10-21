@@ -16,54 +16,83 @@ const starLabel = star => {
     const match = /^(.*\S)(\s+\([^()]+\))$/.exec(star);
     return match ? <>{match[1]}<span className="star-brightness">{match[2]}</span></> : star;
 };
+const RELATION_CLASS = { tamHop: 'rel-tam-hop', xungChieu: 'rel-xung-chieu', giap: 'rel-giap' };
+const RELATION_LABEL = { tamHop: 'Tam hợp', xungChieu: 'Xung chiếu', giap: 'Giáp' };
 
-function PalaceBox({ data, position, onStarClick, onPalaceClick, selected = false, selectedStar, focused = false }) {
-    if (!data) return <div className={`palace-box empty pos-${position}`} />;
+/**
+ * One chart cell. `palace` is a chartModel view model; overlays, formation and
+ * relation props are display hints computed by the parent from API data.
+ */
+function PalaceBox({ palace, position, onStarClick, onPalaceClick, selected = false, selectedStar = null, focused = false,
+    overlays = [], relation = null, formationStars = null, tuHoaBySource = null }) {
+    if (!palace) return <div className={`palace-box empty pos-${position}`} />;
 
-    const { cungName, fullCanChi, chiName, majorStars, goodStars, badStars, trangSinh, daiHan, thang, isTuan, isTriet } = data;
-    const starButton = (star, index, major = false) => (
-        <button
-            key={`${star}-${index}`}
-            type="button"
-            className={`${major ? 'major-star' : 'minor-star'} clickable ${selectedStar === star ? 'is-selected' : ''}`}
-            aria-pressed={selectedStar === star}
-            style={{ color: chartStarColor(star) }}
-            onClick={() => onStarClick?.(star, cungName)}
-        >
-            {starLabel(star)}
-        </button>
-    );
+    const { id, cungName, canChi, branchName, stars, trangSinh, daiHan, thang, isTuan, isTriet, isMenh, isThan } = palace;
+    // Formation membership arrives from the parent as a Set of star ids/names in this palace.
+    const inFormation = Boolean(formationStars);
+    const starButton = star => {
+        const hoa = tuHoaBySource?.[star.starId] || tuHoaBySource?.[star.name];
+        const classes = [
+            star.list === 'major' ? 'major-star' : 'minor-star', 'clickable',
+            star.tuHoaShort ? 'tu-hoa-star' : '',
+            formationStars?.has(star.starId) || formationStars?.has(star.name) ? 'in-formation' : '',
+            selectedStar === star.key ? 'is-selected' : ''
+        ].filter(Boolean).join(' ');
+        return (
+            <button
+                key={star.key}
+                type="button"
+                className={classes}
+                aria-pressed={selectedStar === star.key}
+                style={{ color: chartStarColor(star.displayName) }}
+                onClick={() => onStarClick?.(id, star.key)}
+            >
+                {starLabel(star.displayName)}
+                {hoa && <span className="tu-hoa-badge" aria-hidden="true">{hoa}</span>}
+            </button>
+        );
+    };
+    const byList = list => stars.filter(star => star.list === list);
+    const majors = byList('major');
+    const boxClass = ['palace-box', `pos-${position}`, isTuan && 'has-tuan', isTriet && 'has-triet', isMenh && 'is-menh', isThan && 'is-than',
+        selected && 'is-selected', focused && 'is-focused', inFormation && 'is-formation', relation && RELATION_CLASS[relation]].filter(Boolean).join(' ');
 
     return (
-        <section className={`palace-box pos-${position} ${isTuan ? 'has-tuan' : ''} ${isTriet ? 'has-triet' : ''} ${selected ? 'is-selected' : ''} ${focused ? 'is-focused' : ''}`} data-position={position} aria-label={`Cung ${cungName}`}>
+        <section className={boxClass} data-position={position} aria-label={`Cung ${cungName}`}>
             <div className="box-header">
-                <span className="chi-name">{fullCanChi}</span>
+                <span className="chi-name">{canChi}</span>
                 <button
                     type="button"
                     className="cung-name-group clickable"
-                    onClick={() => onPalaceClick?.(cungName)}
+                    aria-haspopup="dialog"
+                    onClick={() => onPalaceClick?.(id)}
                 >
                     <span className="cung-name">{cungName}</span>
                     <span className="dai-han" title="Nhãn đại hạn trên lá số nguyên cục. Không phải luận vận hạn đã duyệt.">{daiHan}</span>
                 </button>
             </div>
 
-            {(isTuan || isTriet) && <div className="palace-boundary-labels" aria-label="Tuần và Triệt">
+            {(isTuan || isTriet || overlays.length > 0 || inFormation || relation) && <div className="palace-boundary-labels">
                 {isTuan && <span className="tuan-label">Tuần</span>}
                 {isTriet && <span className="triet-label">Triệt</span>}
+                {overlays.map(overlay => <span key={overlay.id} className={`overlay-label overlay-${overlay.id}`} title={`${overlay.label}: ${overlay.detail} (${overlay.profile})`}>
+                    <span aria-hidden="true">{overlay.short}</span><span className="visually-hidden">{overlay.label}</span>
+                </span>)}
+                {inFormation && <span className="formation-label">Cách cục</span>}
+                {RELATION_LABEL[relation] && <span className="relation-label">{RELATION_LABEL[relation]}</span>}
             </div>}
 
             <div className="major-stars-container">
-                {majorStars.length ? majorStars.map((star, index) => starButton(star, index, true)) : <span className="no-major-stars">Không có chính tinh</span>}
+                {majors.length ? majors.map(starButton) : <span className="no-major-stars">Không có chính tinh</span>}
             </div>
 
             <div className="minor-stars-container">
-                <div className="good-stars">{goodStars.map((star, index) => starButton(star, index))}</div>
-                <div className="bad-stars">{badStars.map((star, index) => starButton(star, index))}</div>
+                <div className="good-stars">{byList('good').map(starButton)}</div>
+                <div className="bad-stars">{[...byList('bad'), ...byList('minor')].map(starButton)}</div>
             </div>
 
             <div className="box-footer">
-                <span className="chi-bottom">{chiName}</span>
+                <span className="chi-bottom">{branchName}</span>
                 <span className="trang-sinh">{trangSinh}</span>
                 <span className="thang-lap">Tháng {thang}</span>
             </div>

@@ -80,7 +80,7 @@ function Detail({ statement }) {
   );
 }
 
-export default function StructuredAnalysis({ userInfo }) {
+export default function StructuredAnalysis({ userInfo, onAnalysis }) {
   const key = birthKey(userInfo);
   const [viewYearBranch, setViewYearBranch] = useState('');
   const [attempt, setAttempt] = useState(0);
@@ -195,6 +195,13 @@ export default function StructuredAnalysis({ userInfo }) {
   const blocked = Object.entries(current.body?.time?.capabilities || {}).filter(([, value]) => (
     value && (value.status === 'blocked' || value.status === 'not_applied')
   )).filter(([id]) => !ANNUAL_STARS.includes(id) && id !== 'tieu_han_modern' && id !== 'dai_han_modern');
+
+  // Shares only the validated public body with the chart (relations, overlays).
+  const reportBody = current.status === 'ready' ? current.body : null;
+  const reportStatus = loading ? 'loading' : current.status;
+  const onAnalysisRef = useRef(onAnalysis);
+  useEffect(() => { onAnalysisRef.current = onAnalysis; }, [onAnalysis]);
+  useEffect(() => { onAnalysisRef.current?.(reportStatus, reportBody); }, [reportStatus, reportBody]);
 
   const retry = () => {
     const nextAttempt = attempt + 1;
