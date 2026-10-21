@@ -135,6 +135,13 @@ for (const variant of ['conflicting', 'unknown_release']) {
         assert.equal(result.release.allowed, false); assert.equal(result.evaluation, 'MATCH');
         assert.ok(result.reasonCodes.includes(variant === 'conflicting' ? 'SOURCE_CONFLICT' : 'UNKNOWN_STATUS'));
         assert.ok(!JSON.stringify(result).includes('synthetic_unknown_grant'));
+        // E-06: a cross-palace structural MATCH does not hide an evidence conflict; the conflict is surfaced as a reason
+        // and denies release, while the chart verdict stays separate (Tử Vi at Tý, Địa Không at Ngọ in the fixture).
+        const cross = condition({ op: 'and', items: [{ op: 'tam_phuong_tu_chinh', target: 'menh', starIds: ['tu_vi', 'dia_khong'] },
+            { op: 'nhi_hop', target: 'phu_mau', starId: 'tu_vi' }] });
+        const crossResult = evaluateInternalCondition(cross, facts, { profile, intendedUse: variant === 'conflicting' ? 'research_staging' : 'public_interpretation', evidence });
+        assert.equal(crossResult.evaluation, 'MATCH'); assert.equal(crossResult.release.allowed, false);
+        assert.ok(crossResult.release.reasons.includes(variant === 'conflicting' ? 'SOURCE_CONFLICT' : 'UNKNOWN_STATUS'));
     } finally { fixture.cleanup(); }
 }
 
