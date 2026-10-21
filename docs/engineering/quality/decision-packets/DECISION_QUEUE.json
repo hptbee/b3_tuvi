@@ -29,7 +29,7 @@
   "coverage": {
     "registerRows": 27,
     "registerDistinct": 26,
-    "queueEntries": 16,
+    "queueEntries": 15,
     "queuedIds": 26
   },
   "entries": [
@@ -2496,6 +2496,7 @@
         "D-08",
         "D-09",
         "D-11",
+        "D-12",
         "D-10",
         "D-14"
       ],
@@ -2542,6 +2543,22 @@
           "options": "14A ignore: 114 → 114. 14B exclusion: host 114 → 62; +Thiên Không 60; tam phương tứ chính 21. 14C note: 114 (note on 52 / 54 / 93)",
           "aiRecommendation": "host scope",
           "dependsOn": "X-01, X-02, X-03",
+          "whoDecides": "owner; c7",
+          "requiredExpertise": [
+            "owner",
+            "c7 panel"
+          ],
+          "status": "OPEN"
+        },
+        {
+          "id": "D-12",
+          "aliases": [],
+          "section": "A. Claim decisions",
+          "registerLine": 26,
+          "question": "Does the opposite-direction Vũ Khúc co-host clause (少和) override the opening?",
+          "options": "14V exclude: 114 → 86. None: 114",
+          "aiRecommendation": "Exclude",
+          "dependsOn": "X-01, X-04",
           "whoDecides": "owner; c7",
           "requiredExpertise": [
             "owner",
@@ -3416,6 +3433,33 @@
             "D-11",
             "D-14",
             "X-05"
+          ]
+        },
+        {
+          "claimId": "interp-quanshu-phu-the-thien-tuong-host",
+          "n": 14,
+          "readingId": "14V",
+          "label": "Vũ Khúc co-host clause overrides the opening (ALTERNATIVE_CASE exclusion)",
+          "firesBefore": 114,
+          "firesAfter": 86,
+          "delta": -28,
+          "gained": 0,
+          "lost": 28,
+          "noteFires": null,
+          "baseline": false,
+          "aiRecommended": false,
+          "representable": true,
+          "determinacy": "DETERMINATE",
+          "runner": {
+            "applies": 86,
+            "unresolved": 0,
+            "parity": "MATCH"
+          },
+          "brightnessProfile": null,
+          "dependsOnDecisions": [
+            "D-12",
+            "X-01",
+            "X-04"
           ]
         },
         {
@@ -4379,197 +4423,6 @@
     {
       "rank": 10,
       "key": "DQ-10",
-      "title": "Claim 14: Vũ Khúc co-host clause",
-      "registerIds": [
-        "D-12"
-      ],
-      "aliases": [],
-      "items": [
-        {
-          "id": "D-12",
-          "aliases": [],
-          "section": "A. Claim decisions",
-          "registerLine": 26,
-          "question": "Does the opposite-direction Vũ Khúc co-host clause (少和) override the opening?",
-          "options": "14V exclude: 114 → 86. None: 114",
-          "aiRecommendation": "Exclude",
-          "dependsOn": "X-01, X-04",
-          "whoDecides": "owner; c7",
-          "requiredExpertise": [
-            "owner",
-            "c7 panel"
-          ],
-          "status": "OPEN"
-        }
-      ],
-      "affectedClaims": [
-        {
-          "n": 14,
-          "claimId": "interp-quanshu-phu-the-thien-tuong-host"
-        }
-      ],
-      "aiRecommendationsFromAdjudication": [
-        {
-          "n": 14,
-          "claimId": "interp-quanshu-phu-the-thien-tuong-host",
-          "choice": "14P-T (+ male-owner gate if adopted for #13)",
-          "alternatives": "14P-L (41/114) if Q-BR-05 resolves to reading L.",
-          "firesAfter": 56
-        }
-      ],
-      "evidenceStrength": [
-        {
-          "n": 14,
-          "claimId": "interp-quanshu-phu-the-thien-tuong-host",
-          "sourceConfidence": "Medium for tail and Vũ Khúc direction. 入廟 reading: UNRESOLVED_ALTERNATIVE, evidence leans slightly to T (context line 27: Thiên Tướng transforms Liêm Trinh malefic nature; context line 29: temple at Tí/Ngọ tied to sharing with Liêm Trinh; 免刑 parallel and 3/5 decidable parallels per claude/brightness-adjudication:docs/engineering/BRIGHTNESS_ADJUDICATION.md:170). Vacuity under L and redundancy under T prove nothing (BRIGHTNESS_ADJUDICATION.md:148-151). Reader question Q-BR-05 (BRIGHTNESS_ADJUDICATION.md:234; BRIGHTNESS_PROFILES.md:169). Sex scope: medium-low (husband-older clause is relational).",
-          "packetConfidence": "medium for tail and Vũ Khúc direction; medium-low for sex scope."
-        }
-      ],
-      "hypotheticalCohortDelta": [
-        {
-          "claimId": "interp-quanshu-phu-the-thien-tuong-host",
-          "n": 14,
-          "readingId": "14V",
-          "label": "Vũ Khúc co-host clause overrides the opening (ALTERNATIVE_CASE exclusion)",
-          "firesBefore": 114,
-          "firesAfter": 86,
-          "delta": -28,
-          "gained": 0,
-          "lost": 28,
-          "noteFires": null,
-          "baseline": false,
-          "aiRecommended": false,
-          "representable": true,
-          "determinacy": "DETERMINATE",
-          "runner": {
-            "applies": 86,
-            "unresolved": 0,
-            "parity": "MATCH"
-          },
-          "brightnessProfile": null,
-          "dependsOnDecisions": [
-            "D-12",
-            "X-01",
-            "X-04"
-          ]
-        },
-        {
-          "claimId": "interp-quanshu-phu-the-thien-tuong-host",
-          "n": 14,
-          "readingId": "14P-T",
-          "label": "Full specific-over-general precedence under reading T: exclude host tail and Vũ Khúc",
-          "firesBefore": 114,
-          "firesAfter": 56,
-          "delta": -58,
-          "gained": 0,
-          "lost": 58,
-          "noteFires": null,
-          "baseline": false,
-          "aiRecommended": true,
-          "representable": true,
-          "determinacy": "UNRESOLVED_BOUNDED",
-          "runner": {
-            "applies": 41,
-            "unresolved": 15,
-            "parity": "BOUNDED_UNRESOLVED"
-          },
-          "brightnessProfile": "w2-iztro-juan2",
-          "dependsOnDecisions": [
-            "D-11",
-            "D-12",
-            "D-13",
-            "Q-BR-04",
-            "X-01",
-            "X-02",
-            "X-04"
-          ],
-          "runnerRange": [
-            41,
-            56
-          ]
-        },
-        {
-          "claimId": "interp-quanshu-phu-the-thien-tuong-host",
-          "n": 14,
-          "readingId": "14P-L",
-          "label": "Full specific-over-general precedence under reading L: exclude host tail, Vũ Khúc and Liêm Trinh",
-          "firesBefore": 114,
-          "firesAfter": 41,
-          "delta": -73,
-          "gained": 0,
-          "lost": 73,
-          "noteFires": null,
-          "baseline": false,
-          "aiRecommended": false,
-          "representable": true,
-          "determinacy": "UNRESOLVED_BOUNDED",
-          "runner": {
-            "applies": 41,
-            "unresolved": 15,
-            "parity": "BOUNDED_UNRESOLVED"
-          },
-          "brightnessProfile": "w2-iztro-juan2",
-          "dependsOnDecisions": [
-            "D-11",
-            "D-12",
-            "D-13",
-            "Q-BR-04",
-            "X-01",
-            "X-02",
-            "X-04"
-          ],
-          "runnerRange": [
-            41,
-            56
-          ]
-        },
-        {
-          "claimId": "interp-quanshu-phu-the-thien-tuong-host",
-          "n": 14,
-          "readingId": "14P-T+male",
-          "label": "Reading T precedence combined with the male-owner restriction",
-          "firesBefore": 114,
-          "firesAfter": 29,
-          "delta": -85,
-          "gained": 0,
-          "lost": 85,
-          "noteFires": null,
-          "baseline": false,
-          "aiRecommended": false,
-          "representable": false,
-          "determinacy": "NOT_REPRESENTABLE",
-          "runner": {
-            "applies": 0,
-            "unresolved": 1152,
-            "parity": "NOT_REPRESENTABLE"
-          },
-          "brightnessProfile": null,
-          "dependsOnDecisions": [
-            "D-11",
-            "D-12",
-            "D-13",
-            "D-14",
-            "X-05"
-          ]
-        }
-      ],
-      "noCandidateReading": null,
-      "risks": [
-        {
-          "n": 14,
-          "claimId": "interp-quanshu-phu-the-thien-tuong-host",
-          "safety": "Medium to high. Spouse-harm tail on 52 charts, kin-marriage phrase, gendered roles. Exclusion choices withhold the favourable image where its own sentence predicts spouse harm; the kin-marriage phrase stays a wording/policy question independent of the predicate."
-        }
-      ],
-      "requiredExpertise": [
-        "c7 panel",
-        "owner"
-      ],
-      "status": "OPEN"
-    },
-    {
-      "rank": 11,
-      "key": "DQ-11",
       "title": "Harm and discord tail policy",
       "registerIds": [
         "X-03"
@@ -4975,8 +4828,8 @@
       "status": "OPEN"
     },
     {
-      "rank": 12,
-      "key": "DQ-12",
+      "rank": 11,
+      "key": "DQ-11",
       "title": "Co-host scope rule",
       "registerIds": [
         "X-04"
@@ -5338,8 +5191,8 @@
       "status": "OPEN"
     },
     {
-      "rank": 13,
-      "key": "DQ-13",
+      "rank": 12,
+      "key": "DQ-12",
       "title": "Historical gendered wording policy",
       "registerIds": [
         "X-05"
@@ -5662,8 +5515,8 @@
       "status": "OPEN"
     },
     {
-      "rank": 14,
-      "key": "DQ-14",
+      "rank": 13,
+      "key": "DQ-13",
       "title": "Approved-wording Han-run policy (claim 13)",
       "registerIds": [
         "X-06"
@@ -5729,8 +5582,8 @@
       "status": "OPEN"
     },
     {
-      "rank": 15,
-      "key": "DQ-15",
+      "rank": 14,
+      "key": "DQ-14",
       "title": "Claim 14: kin-marriage phrase",
       "registerIds": [
         "X-07"
@@ -5796,8 +5649,8 @@
       "status": "OPEN"
     },
     {
-      "rank": 16,
-      "key": "DQ-16",
+      "rank": 15,
+      "key": "DQ-15",
       "title": "Delivery route for any adopted predicate",
       "registerIds": [
         "X-08"

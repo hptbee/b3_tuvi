@@ -86,7 +86,7 @@ test('--check passes on the committed outputs and they equal a fresh generation'
 });
 
 test('priority order and coverage: every distinct register decision is queued exactly once', () => {
-    const wanted = [['X-01'], ['X-02'], ['D-04', 'D-05'], ['D-06'], ['D-07'], ['D-08', 'D-09', 'D-11', 'D-10', 'D-14'], ['D-01', 'D-02', 'D-03', 'X-09'], ['D-13'], ['Q-BR-02', 'Q-BR-03', 'Q-BR-04']];
+    const wanted = [['X-01'], ['X-02'], ['D-04', 'D-05'], ['D-06'], ['D-07'], ['D-08', 'D-09', 'D-11', 'D-12', 'D-10', 'D-14'], ['D-01', 'D-02', 'D-03', 'X-09'], ['D-13'], ['Q-BR-02', 'Q-BR-03', 'Q-BR-04']];
     wanted.forEach((ids, i) => assert.deepEqual(built.doc.entries[i].registerIds, ids, `entry ${i + 1}`));
     assert.deepEqual(built.doc.entries.map((e) => e.rank), built.doc.entries.map((_, i) => i + 1));
     // independent read of the register: ids of the first column, Q-BR-05 repeats D-13
@@ -101,6 +101,19 @@ test('priority order and coverage: every distinct register decision is queued ex
     assert.equal(QUEUE_PLAN.flatMap((q) => q.ids).length, 26);
 });
 
+test('ordering rule: every claim-specific decision for claims 12 to 14 sits in DQ-06, whatever it depends on (D-13 has its own slot)', () => {
+    const ids = [];
+    for (const m of registerText.matchAll(/^\| (D-\d{2})[^|]*\| #(\d+)/gm)) if (Number(m[2]) >= 12 && Number(m[2]) <= 14) ids.push(m[1]);
+    assert.deepEqual(ids.sort(), ['D-08', 'D-09', 'D-10', 'D-11', 'D-12', 'D-13', 'D-14']);
+    const group = entryOf('DQ-06').registerIds;
+    for (const id of ids.filter((x) => x !== 'D-13')) assert.ok(group.includes(id), id + ' belongs in DQ-06');
+    assert.ok(!group.includes('D-13'));
+    assert.deepEqual(entryOf('DQ-08').registerIds, ['D-13']);
+    // no #12-#14 decision may rank behind the #1 entry (DQ-07) except D-13
+    const behind = built.doc.entries.filter((e) => e.rank > 7).flatMap((e) => e.registerIds);
+    for (const id of ids.filter((x) => x !== 'D-13')) assert.ok(!behind.includes(id), id + ' ranked after #1');
+});
+
 test('every entry is OPEN; the queue records no decision, approval or release', () => {
     for (const e of built.doc.entries) {
         assert.equal(e.status, 'OPEN');
@@ -110,7 +123,7 @@ test('every entry is OPEN; the queue records no decision, approval or release', 
     assert.equal(/\bMET\b/.test(text.replace(/nothing is MET/g, '')), false);
     assert.equal(/RECORD_GRANTS/.test(text), false);
     const statuses = [...JSON.stringify(built.doc.entries).matchAll(/"status":"([^"]*)"/g)].map((m) => m[1]);
-    assert.ok(statuses.length >= 16 + 26);
+    assert.ok(statuses.length >= 15 + 26);
     assert.ok(statuses.every((v) => v === 'OPEN'), 'no other status value');
     assert.equal(/\b(APPROVED|ADOPTED|DECIDED|ACCEPTED)\b/.test(text), false);
     assert.equal(built.doc.label, 'AI_PREPARED_NOT_A_DECISION');
@@ -186,14 +199,14 @@ test('evidence strength and risks are copied from the adjudication JSON; UNSTATE
         assert.equal(dq09.risks.find((v) => v.n === n).safety, 'UNSTATED');
     }
     // a row with no affected claim at all
-    assert.equal(entryOf('DQ-16').evidenceStrength, 'UNSTATED');
-    assert.equal(entryOf('DQ-16').risks, 'UNSTATED');
+    assert.equal(entryOf('DQ-15').evidenceStrength, 'UNSTATED');
+    assert.equal(entryOf('DQ-15').risks, 'UNSTATED');
     assert.equal(extractPacketConfidence('no such sentence'), 'UNSTATED');
     assert.equal(extractPacketConfidence('x\nConfidence: medium for A; low for B. Next sentence.'), 'medium for A; low for B.');
 });
 
 test('rows without a candidate reading are declared cross-cutting, with the reason, not dropped', () => {
-    for (const key of ['DQ-14', 'DQ-15', 'DQ-16']) {
+    for (const key of ['DQ-13', 'DQ-14', 'DQ-15']) {
         const e = entryOf(key);
         assert.equal(e.hypotheticalCohortDelta.length, 0, key);
         assert.ok(Array.isArray(e.noCandidateReading) && e.noCandidateReading[0].reason.length > 10, key);
