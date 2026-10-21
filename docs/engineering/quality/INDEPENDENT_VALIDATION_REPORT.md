@@ -87,7 +87,11 @@ Environment recovery: sandbox npm installation failed with `Exit handler never c
 
 Independent read-only reviewer examined contracts, properties, harness, source provenance and fixture classification. Confirmed issues: Windows preload URL, leap mutation anchor and synthetic fixture grouping. All three were fixed and independently rechecked. Reviewer independently reproduced zero mismatches over all 16,128 eligibility decisions, verified actual loader mutation application and verified the added formation detector. Written report and evidence artifacts were reviewed with no remaining blocker. Dimensions covered correctness, tests/provenance, tool security/reliability, light performance, maintainability and residue; there is no production runtime/UI change. Delivery identifiers are recorded with the final delivery.
 
-Hosted status: GitHub CLI authentication reports an invalid token. The connector's baseline combined-status response contained no statuses, which is insufficient to establish CI success. Commit/PR identifiers and observed hosted checks will be recorded at delivery; no hosted CI success is claimed here.
+Implementation/evidence commit: `3ac12c435d97c4af66f21b07e5c118b81b630656`. A final documentation commit records delivery state. The [Draft PR description](independent-validation/DRAFT_PR.md) is prepared locally for `hptbee/b3_tuvi`, head `codex/independent-engine-validation`, base `main`.
+
+No PR URL exists: automatic approval review rejected `git push -u origin codex/independent-engine-validation`, citing source/evidence export and insufficient authorization/destination trust. No push or external PR creation occurred; explicit user approval is required to proceed with that rejected action. No workaround was attempted.
+
+Hosted status: NOT RUN for this local branch. GitHub CLI authentication reports an invalid token. The connector's baseline combined-status response contained no statuses, which is insufficient to establish baseline CI success. No hosted CI success is claimed here.
 
 ## 10. Remaining gaps and outcome
 
