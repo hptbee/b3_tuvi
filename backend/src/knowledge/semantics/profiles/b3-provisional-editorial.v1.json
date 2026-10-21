@@ -1,0 +1,302 @@
+{
+  "profileId": "b3-provisional-editorial",
+  "version": "v1",
+  "status": "PROVISIONAL_AI_BOARD",
+  "authority": "AI adjudication board (Claude models only, separate contexts; not independent model families). PROVISIONAL INTERNAL EDITORIAL. Not human, classical-expert, Source Review or owner approval; not a publication or release grant. Internal evaluation only: never merged into eligibility, the pipeline, public output or any route.",
+  "decisionsRef": "docs/engineering/quality/adjudication-board/DECISIONS.json",
+  "entries": [
+    {
+      "decisionId": "B3-ADJ-v1-020",
+      "claimId": "interp-tu-phu-dong-cung-giap-menh",
+      "readingId": null,
+      "kind": "EXCLUSION",
+      "effect": "QUARANTINES",
+      "precedence": null,
+      "condition": null,
+      "sourceProfile": "tan-bien",
+      "sourceEdition": {
+        "sourceId": "thai-thu-lang-tan-bien",
+        "editionId": "tan-bien-retypeset-277-cover-1956"
+      },
+      "confidence": "HIGH (safety)",
+      "reversalConditions": "Approved non-deterministic replacement wording",
+      "wordingStatus": null,
+      "disclosureStatus": null,
+      "enabled": true
+    },
+    {
+      "decisionId": "B3-ADJ-v1-001",
+      "claimId": "interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+      "readingId": "I2-B",
+      "kind": "ALTERNATIVE_CASE",
+      "effect": "WIDENS",
+      "precedence": null,
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "tu_vi"
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dia_kiep"
+              }
+            ]
+          }
+        ]
+      },
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "sourceEdition": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80"
+      },
+      "confidence": "MEDIUM",
+      "reversalConditions": "A committed source witness assigning the term to Thiên Không, or a registered-edition variant",
+      "wordingStatus": "NEEDS_UPDATE_NAMES_DIA_KHONG_DIA_KIEP",
+      "disclosureStatus": null,
+      "enabled": true
+    },
+    {
+      "decisionId": "B3-ADJ-v1-003",
+      "claimId": "interp-quanshu-no-boc-thien-luong-host",
+      "readingId": "9B",
+      "kind": "ALTERNATIVE_CASE",
+      "effect": "EXCLUDES",
+      "precedence": {
+        "decision": "ALTERNATIVE_OVERRIDES",
+        "sourceId": "ziwei-quanshu-iztro-transcription"
+      },
+      "condition": {
+        "op": "star_present",
+        "target": "no_boc",
+        "starId": "thien_co"
+      },
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "sourceEdition": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80"
+      },
+      "confidence": "LOW-MEDIUM",
+      "reversalConditions": "A classical reading that both clauses co-apply, or a witness showing the Cơ clause is an intensifier",
+      "wordingStatus": null,
+      "disclosureStatus": null,
+      "enabled": true
+    },
+    {
+      "decisionId": "B3-ADJ-v1-004",
+      "claimId": "interp-quanshu-huynh-de-tu-vi-host",
+      "readingId": "12B-host",
+      "kind": "EXCLUSION",
+      "effect": "EXCLUDES",
+      "precedence": null,
+      "condition": {
+        "op": "or",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "huynh_de",
+            "starId": "kinh_duong"
+          },
+          {
+            "op": "star_present",
+            "target": "huynh_de",
+            "starId": "da_la"
+          },
+          {
+            "op": "star_present",
+            "target": "huynh_de",
+            "starId": "hoa_tinh"
+          },
+          {
+            "op": "star_present",
+            "target": "huynh_de",
+            "starId": "linh_tinh"
+          },
+          {
+            "op": "star_present",
+            "target": "huynh_de",
+            "starId": "dia_khong"
+          },
+          {
+            "op": "star_present",
+            "target": "huynh_de",
+            "starId": "dia_kiep"
+          }
+        ]
+      },
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "sourceEdition": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80"
+      },
+      "confidence": "MEDIUM",
+      "reversalConditions": "Evidence the tail is zone-wider or only an intensifier",
+      "wordingStatus": null,
+      "disclosureStatus": "HOST_TAIL_EVALUATED_IN_PROFILE",
+      "enabled": true
+    },
+    {
+      "decisionId": "B3-ADJ-v1-005",
+      "claimId": "interp-quanshu-phu-the-thien-luong-host",
+      "readingId": "13B-host",
+      "kind": "EXCLUSION",
+      "effect": "EXCLUDES",
+      "precedence": null,
+      "condition": {
+        "op": "or",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "kinh_duong"
+          },
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "da_la"
+          },
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "hoa_tinh"
+          },
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "linh_tinh"
+          },
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "dia_khong"
+          },
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "dia_kiep"
+          }
+        ]
+      },
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "sourceEdition": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80"
+      },
+      "confidence": "LOW",
+      "reversalConditions": "Evidence the discord tail does not oppose the opening",
+      "wordingStatus": null,
+      "disclosureStatus": "HOST_TAIL_EVALUATED_IN_PROFILE",
+      "enabled": true
+    },
+    {
+      "decisionId": "B3-ADJ-v1-006",
+      "claimId": "interp-quanshu-phu-the-thien-tuong-host",
+      "readingId": "14B-host",
+      "kind": "EXCLUSION",
+      "effect": "EXCLUDES",
+      "precedence": null,
+      "condition": {
+        "op": "or",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "kinh_duong"
+          },
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "da_la"
+          },
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "hoa_tinh"
+          },
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "linh_tinh"
+          },
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "dia_khong"
+          },
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "dia_kiep"
+          }
+        ]
+      },
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "sourceEdition": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80"
+      },
+      "confidence": "LOW-MEDIUM",
+      "reversalConditions": "Named reversal: the Liêm-only tail reading (unpunctuated W1 chains the tail to the Liêm clause, cf. 亦-chained tails at W2:577/582): 114 -> 111, or 83 with -007",
+      "wordingStatus": null,
+      "disclosureStatus": "HOST_TAIL_EVALUATED_IN_PROFILE",
+      "enabled": true
+    },
+    {
+      "decisionId": "B3-ADJ-v1-007",
+      "claimId": "interp-quanshu-phu-the-thien-tuong-host",
+      "readingId": "14V",
+      "kind": "ALTERNATIVE_CASE",
+      "effect": "EXCLUDES",
+      "precedence": {
+        "decision": "ALTERNATIVE_OVERRIDES",
+        "sourceId": "ziwei-quanshu-iztro-transcription"
+      },
+      "condition": {
+        "op": "star_present",
+        "target": "phu_the",
+        "starId": "vu_khuc"
+      },
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "sourceEdition": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80"
+      },
+      "confidence": "LOW",
+      "reversalConditions": "A witness with an explicit same-palace marker reading otherwise",
+      "wordingStatus": null,
+      "disclosureStatus": null,
+      "enabled": true
+    }
+  ]
+}
