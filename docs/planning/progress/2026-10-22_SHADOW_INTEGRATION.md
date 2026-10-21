@@ -7,13 +7,13 @@
 | Measure | Before | After |
 | --- | --- | --- |
 | Claims / charts with a claim / hits / claim-chart decisions | 14 / 647 / 770 / 16,128 | Unchanged (applicability output sha f6ba17c8…) |
-| Shadow comparison, legacy vs semantic | — | 16,128 decisions: 16,128 PARITY. 14,976 are adapted conditions; 1,152 are claim #1 via formula delegation. The other four classes are 0. |
+| Shadow comparison, legacy vs semantic | — | 16,128 decisions: 16,128 PARITY (`parityBasis`: ADAPTED_PARITY 14,976; FORMULA_DELEGATED 1,152 for claim #1, which compares the runtime formula gate with itself, so it is not independent evidence). The other four classes are 0. |
 | Claims the adapter translates exactly | 13 (inside a test only) | 13 ADAPTED as a versioned adapter; #1 is FORMULA_BOUND; 0 unsupported |
 | Frozen differential witnesses | 0 | 2 positive and 2 negative per claim, plus 7 boundary negatives |
 | Disputed-claim readings (61) | 51 exact, 4 bounded, 6 not representable | Unchanged. Cross-checked across the adjudication, the diagnostics report and Codex's domain evidence: AGREE on 73 comparisons |
 | Relation records on the cohort | — | 123 co-firing pairs: 121 distinct-context, 2 unresolved, 0 active |
 | Brightness dependencies | — | 4 readings, all on W2 Liêm/Tướng cells at Tí/Ngọ. Every cell is folded and unapproved, so all stay UNRESOLVED; WQC is never read |
-| Owner decisions | 26 open | 26 open, now in a 16-entry generated queue in the priority order below |
+| Owner decisions | 26 open | 26 open, now in a 15-entry generated queue in the priority order below |
 | Traceability links checked | 471 | 1,059, 0 broken |
 | Codex V1-H01 pilot validator defect | FAIL | Fixed; the default bundle result is identical (sha d7ef2115…) |
 
