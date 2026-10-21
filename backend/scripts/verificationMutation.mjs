@@ -4,6 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { mutants } from './verificationMutants.mjs';
 import { createHash } from 'node:crypto';
+import { mutantsV2 } from './verificationMutantsV2.mjs';
 
 const backend = fileURLToPath(new URL('..', import.meta.url));
 const preload = new URL('./verificationMutationPreload.mjs', import.meta.url).href;
@@ -69,8 +70,8 @@ export function mutationReport(selected = mutants) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-    if (process.argv.length !== 2) throw new Error('Usage: node scripts/verificationMutation.mjs');
-    const report = mutationReport();
+    if (process.argv.length > 3 || (process.argv.length === 3 && process.argv[2] !== '--v2')) throw new Error('Usage: node scripts/verificationMutation.mjs [--v2]');
+    const report = mutationReport(process.argv[2] === '--v2' ? mutantsV2 : mutants);
     console.log(JSON.stringify(report, null, 2));
     if (report.totals.INCOMPLETE || report.totals.INVALID || report.totals.SURVIVED) process.exitCode = 1;
 }
