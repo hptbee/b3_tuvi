@@ -488,9 +488,16 @@ test('no runtime file imports the shadow runner or the adapter', () => {
     const tokens = ['shadow.js', 'claimConditionAdapter', 'runShadowEvaluation', 'adaptClaimCondition', SHADOW_GATE];
     const shadowFile = join(semantics, 'shadow.js');
     const adapterFile = join(semantics, 'claimConditionAdapter.js');
+    // The shadow parity report generator is the one offline consumer outside src (it is not imported by any runtime file).
+    const parityReport = join(backend, 'scripts', 'shadowParityReport.mjs');
     for (const file of files) {
         if (file === shadowFile || file === adapterFile) continue;
+        if (file === parityReport) {
+            assert.equal(file.startsWith(src), false, 'the parity report lives outside src');
+            continue;
+        }
         const text = readFileSync(file, 'utf8');
+        assert.equal(readFileSync(file, 'utf8').includes('shadowParityReport'), false, `${relative(backend, file)} references the parity report`);
         for (const token of tokens) assert.equal(text.includes(token), false, `${relative(backend, file)} references ${token}`);
     }
     for (const rel of ['src/interpretation/pipeline.js', 'src/interpretation/eligibility.js', 'src/interpretation/publicAnalysis.js', 'src/app.js']) {

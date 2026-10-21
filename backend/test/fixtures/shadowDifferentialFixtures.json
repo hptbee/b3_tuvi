@@ -1,0 +1,786 @@
+{
+  "schema": "shadow-differential-fixtures/v1",
+  "gate": "internal-shadow-evaluation/v1",
+  "label": "EXPERIMENTAL_NOT_APPROVED",
+  "note": "Frozen differential witnesses. cohortIndex indexes fixedCoverageInputs() (the fixed engineering cohort); tupleId is the synthetic cohort tuple id already used in diagnostics-report.json. \"expected\" was written from LEGACY output only (the unchanged pipeline gate) and is frozen: a later change to the legacy gate or to the semantic engine / adapter makes shadowDifferential.test.mjs fail. Selection: lowest cohort indices (2 positives and 2 negatives per claim); boundaryNegative = lowest index of the highest boundary rank that is not one of the negatives. No birth field, chart payload or wording is stored.",
+  "selection": {
+    "positivesPerClaim": 2,
+    "negativesPerClaim": 2,
+    "boundaryRank": {
+      "1": "first leaf partly present (formula-bound: year stem met, formula missing)",
+      "2": "first leaf fully present (formula-bound: formula hit, year stem fails) and the claim still fails"
+    }
+  },
+  "cohort": {
+    "id": "solar-1984-1995-monthly15-hours0-6-12-18-sex-v1",
+    "charts": 1152,
+    "inputSha256": "832ede7ac4ad680293365b09c2f4f2861a042802d6014d0eb2ad429bdbfdb630"
+  },
+  "claims": {
+    "interp-tu-phu-dong-cung-giap-menh": {
+      "n": 1,
+      "adapterStatus": "FORMULA_BOUND",
+      "positive": [
+        {
+          "cohortIndex": 968,
+          "tupleId": "1994-02-15 h0 g-1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        },
+        {
+          "cohortIndex": 969,
+          "tupleId": "1994-02-15 h0 g1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        }
+      ],
+      "negative": [
+        {
+          "cohortIndex": 0,
+          "tupleId": "1984-01-15 h0 g-1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "year_stem_not_met",
+              "formula_runtime_not_matched"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        },
+        {
+          "cohortIndex": 1,
+          "tupleId": "1984-01-15 h0 g1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "year_stem_not_met",
+              "formula_runtime_not_matched"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        }
+      ],
+      "boundaryNegative": {
+        "rank": 2,
+        "cohortIndex": 274,
+        "tupleId": "1986-11-15 h6 g-1",
+        "expected": {
+          "legacyEligible": false,
+          "legacyReasons": [
+            "year_stem_not_met"
+          ],
+          "semanticStatus": "NO_MATCH"
+        }
+      }
+    },
+    "interp-quanshu-tai-bach-tu-vi-four-adverse-host": {
+      "n": 2,
+      "adapterStatus": "ADAPTED",
+      "positive": [
+        {
+          "cohortIndex": 40,
+          "tupleId": "1984-06-15 h0 g-1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        },
+        {
+          "cohortIndex": 41,
+          "tupleId": "1984-06-15 h0 g1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        }
+      ],
+      "negative": [
+        {
+          "cohortIndex": 0,
+          "tupleId": "1984-01-15 h0 g-1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        },
+        {
+          "cohortIndex": 1,
+          "tupleId": "1984-01-15 h0 g1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        }
+      ],
+      "boundaryNegative": {
+        "rank": 2,
+        "cohortIndex": 16,
+        "tupleId": "1984-03-15 h0 g-1",
+        "expected": {
+          "legacyEligible": false,
+          "legacyReasons": [
+            "conditions_not_met"
+          ],
+          "semanticStatus": "NO_MATCH"
+        }
+      }
+    },
+    "interp-quanshu-phuc-duc-dong-luong-host": {
+      "n": 3,
+      "adapterStatus": "ADAPTED",
+      "positive": [
+        {
+          "cohortIndex": 18,
+          "tupleId": "1984-03-15 h6 g-1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        },
+        {
+          "cohortIndex": 19,
+          "tupleId": "1984-03-15 h6 g1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        }
+      ],
+      "negative": [
+        {
+          "cohortIndex": 0,
+          "tupleId": "1984-01-15 h0 g-1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        },
+        {
+          "cohortIndex": 1,
+          "tupleId": "1984-01-15 h0 g1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        }
+      ],
+      "boundaryNegative": {
+        "rank": 1,
+        "cohortIndex": 10,
+        "tupleId": "1984-02-15 h6 g-1",
+        "expected": {
+          "legacyEligible": false,
+          "legacyReasons": [
+            "conditions_not_met"
+          ],
+          "semanticStatus": "NO_MATCH"
+        }
+      }
+    },
+    "interp-quanshu-quan-loc-co-cu-dau-host": {
+      "n": 4,
+      "adapterStatus": "ADAPTED",
+      "positive": [
+        {
+          "cohortIndex": 58,
+          "tupleId": "1984-08-15 h6 g-1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        },
+        {
+          "cohortIndex": 59,
+          "tupleId": "1984-08-15 h6 g1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        }
+      ],
+      "negative": [
+        {
+          "cohortIndex": 0,
+          "tupleId": "1984-01-15 h0 g-1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        },
+        {
+          "cohortIndex": 1,
+          "tupleId": "1984-01-15 h0 g1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        }
+      ],
+      "boundaryNegative": {
+        "rank": 2,
+        "cohortIndex": 80,
+        "tupleId": "1984-11-15 h0 g-1",
+        "expected": {
+          "legacyEligible": false,
+          "legacyReasons": [
+            "conditions_not_met"
+          ],
+          "semanticStatus": "NO_MATCH"
+        }
+      }
+    },
+    "interp-quanshu-phuc-co-cu-host": {
+      "n": 5,
+      "adapterStatus": "ADAPTED",
+      "positive": [
+        {
+          "cohortIndex": 74,
+          "tupleId": "1984-10-15 h6 g-1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        },
+        {
+          "cohortIndex": 75,
+          "tupleId": "1984-10-15 h6 g1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        }
+      ],
+      "negative": [
+        {
+          "cohortIndex": 0,
+          "tupleId": "1984-01-15 h0 g-1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        },
+        {
+          "cohortIndex": 1,
+          "tupleId": "1984-01-15 h0 g1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        }
+      ],
+      "boundaryNegative": {
+        "rank": 1,
+        "cohortIndex": 2,
+        "tupleId": "1984-01-15 h6 g-1",
+        "expected": {
+          "legacyEligible": false,
+          "legacyReasons": [
+            "conditions_not_met"
+          ],
+          "semanticStatus": "NO_MATCH"
+        }
+      }
+    },
+    "interp-quanshu-tai-tuvi-pha-quan-host": {
+      "n": 6,
+      "adapterStatus": "ADAPTED",
+      "positive": [
+        {
+          "cohortIndex": 254,
+          "tupleId": "1986-08-15 h18 g-1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        },
+        {
+          "cohortIndex": 255,
+          "tupleId": "1986-08-15 h18 g1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        }
+      ],
+      "negative": [
+        {
+          "cohortIndex": 0,
+          "tupleId": "1984-01-15 h0 g-1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        },
+        {
+          "cohortIndex": 1,
+          "tupleId": "1984-01-15 h0 g1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        }
+      ],
+      "boundaryNegative": {
+        "rank": 1,
+        "cohortIndex": 4,
+        "tupleId": "1984-01-15 h12 g-1",
+        "expected": {
+          "legacyEligible": false,
+          "legacyReasons": [
+            "conditions_not_met"
+          ],
+          "semanticStatus": "NO_MATCH"
+        }
+      }
+    },
+    "interp-quanshu-quan-co-cu-mao-host": {
+      "n": 7,
+      "adapterStatus": "ADAPTED",
+      "positive": [
+        {
+          "cohortIndex": 80,
+          "tupleId": "1984-11-15 h0 g-1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        },
+        {
+          "cohortIndex": 81,
+          "tupleId": "1984-11-15 h0 g1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        }
+      ],
+      "negative": [
+        {
+          "cohortIndex": 0,
+          "tupleId": "1984-01-15 h0 g-1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        },
+        {
+          "cohortIndex": 1,
+          "tupleId": "1984-01-15 h0 g1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        }
+      ],
+      "boundaryNegative": {
+        "rank": 2,
+        "cohortIndex": 58,
+        "tupleId": "1984-08-15 h6 g-1",
+        "expected": {
+          "legacyEligible": false,
+          "legacyReasons": [
+            "conditions_not_met"
+          ],
+          "semanticStatus": "NO_MATCH"
+        }
+      }
+    },
+    "interp-quanshu-thien-di-thien-luong-host": {
+      "n": 8,
+      "adapterStatus": "ADAPTED",
+      "positive": [
+        {
+          "cohortIndex": 0,
+          "tupleId": "1984-01-15 h0 g-1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        },
+        {
+          "cohortIndex": 1,
+          "tupleId": "1984-01-15 h0 g1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        }
+      ],
+      "negative": [
+        {
+          "cohortIndex": 2,
+          "tupleId": "1984-01-15 h6 g-1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        },
+        {
+          "cohortIndex": 3,
+          "tupleId": "1984-01-15 h6 g1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        }
+      ],
+      "boundaryNegative": null
+    },
+    "interp-quanshu-no-boc-thien-luong-host": {
+      "n": 9,
+      "adapterStatus": "ADAPTED",
+      "positive": [
+        {
+          "cohortIndex": 102,
+          "tupleId": "1985-01-15 h18 g-1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        },
+        {
+          "cohortIndex": 103,
+          "tupleId": "1985-01-15 h18 g1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        }
+      ],
+      "negative": [
+        {
+          "cohortIndex": 0,
+          "tupleId": "1984-01-15 h0 g-1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        },
+        {
+          "cohortIndex": 1,
+          "tupleId": "1984-01-15 h0 g1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        }
+      ],
+      "boundaryNegative": null
+    },
+    "interp-quanshu-thien-di-cu-mon-host": {
+      "n": 10,
+      "adapterStatus": "ADAPTED",
+      "positive": [
+        {
+          "cohortIndex": 54,
+          "tupleId": "1984-07-15 h18 g-1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        },
+        {
+          "cohortIndex": 55,
+          "tupleId": "1984-07-15 h18 g1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        }
+      ],
+      "negative": [
+        {
+          "cohortIndex": 0,
+          "tupleId": "1984-01-15 h0 g-1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        },
+        {
+          "cohortIndex": 1,
+          "tupleId": "1984-01-15 h0 g1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        }
+      ],
+      "boundaryNegative": null
+    },
+    "interp-quanshu-dien-trach-thien-co-host": {
+      "n": 11,
+      "adapterStatus": "ADAPTED",
+      "positive": [
+        {
+          "cohortIndex": 4,
+          "tupleId": "1984-01-15 h12 g-1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        },
+        {
+          "cohortIndex": 5,
+          "tupleId": "1984-01-15 h12 g1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        }
+      ],
+      "negative": [
+        {
+          "cohortIndex": 0,
+          "tupleId": "1984-01-15 h0 g-1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        },
+        {
+          "cohortIndex": 1,
+          "tupleId": "1984-01-15 h0 g1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        }
+      ],
+      "boundaryNegative": null
+    },
+    "interp-quanshu-huynh-de-tu-vi-host": {
+      "n": 12,
+      "adapterStatus": "ADAPTED",
+      "positive": [
+        {
+          "cohortIndex": 12,
+          "tupleId": "1984-02-15 h12 g-1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        },
+        {
+          "cohortIndex": 13,
+          "tupleId": "1984-02-15 h12 g1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        }
+      ],
+      "negative": [
+        {
+          "cohortIndex": 0,
+          "tupleId": "1984-01-15 h0 g-1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        },
+        {
+          "cohortIndex": 1,
+          "tupleId": "1984-01-15 h0 g1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        }
+      ],
+      "boundaryNegative": null
+    },
+    "interp-quanshu-phu-the-thien-luong-host": {
+      "n": 13,
+      "adapterStatus": "ADAPTED",
+      "positive": [
+        {
+          "cohortIndex": 20,
+          "tupleId": "1984-03-15 h12 g-1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        },
+        {
+          "cohortIndex": 21,
+          "tupleId": "1984-03-15 h12 g1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        }
+      ],
+      "negative": [
+        {
+          "cohortIndex": 0,
+          "tupleId": "1984-01-15 h0 g-1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        },
+        {
+          "cohortIndex": 1,
+          "tupleId": "1984-01-15 h0 g1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        }
+      ],
+      "boundaryNegative": null
+    },
+    "interp-quanshu-phu-the-thien-tuong-host": {
+      "n": 14,
+      "adapterStatus": "ADAPTED",
+      "positive": [
+        {
+          "cohortIndex": 6,
+          "tupleId": "1984-01-15 h18 g-1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        },
+        {
+          "cohortIndex": 7,
+          "tupleId": "1984-01-15 h18 g1",
+          "expected": {
+            "legacyEligible": true,
+            "legacyReasons": [],
+            "semanticStatus": "MATCH"
+          }
+        }
+      ],
+      "negative": [
+        {
+          "cohortIndex": 0,
+          "tupleId": "1984-01-15 h0 g-1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        },
+        {
+          "cohortIndex": 1,
+          "tupleId": "1984-01-15 h0 g1",
+          "expected": {
+            "legacyEligible": false,
+            "legacyReasons": [
+              "conditions_not_met"
+            ],
+            "semanticStatus": "NO_MATCH"
+          }
+        }
+      ],
+      "boundaryNegative": null
+    }
+  }
+}
