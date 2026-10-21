@@ -65,7 +65,7 @@ Totals: AVAILABLE 4, PARTIAL 2, MISSING 1, HUMAN_DECISION_REQUIRED 3.
 
 ## 8. AI recommendation (not an owner decision)
 
-**13G-male + 13B-host** (30/96): restrict to male-owner charts (new sex gate, separate runtime PR; the claim stays withheld until then) and exclude the tail at host scope. Gender-neutral reframing is not recommended: the result would no longer attribute this source sentence. Fallback: **13B-host** (56/96) with the existing gendered limitation, if the owner declines a sex gate. Confidence: medium for the male perspective and the tail direction. The Han-run item X-06 is a separate wording task.
+**13G-male + 13B-host** (30/96): restrict to male-owner charts (new sex gate, separate runtime PR; the claim stays withheld until then) and exclude the tail at host scope (R-ZONE; under R-CO the tail overrides the favourable Thiên Đồng and Thiên Cơ clauses, since every tail chart is excluded). Gender-neutral reframing is not recommended: the result would no longer attribute this source sentence. Fallback: **13B-host** (56/96) with the existing gendered limitation, if the owner declines a sex gate. Confidence: medium for the male perspective and the tail direction. The Han-run item X-06 is a separate wording task.
 
 ## 9. Full evidence
 

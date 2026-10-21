@@ -21,7 +21,7 @@ When Thiên Tướng is in the Phu Thê palace, the product states the entry's o
 
 1. **D-11 Tail.** Ignore, exclude or note? Scope: host (52), host plus Thiên Không (54), tam phương tứ chính (93).
 2. **D-12 Vũ Khúc.** Does the opposite-direction 少和 clause override the opening (28 hits have Vũ Khúc)?
-3. **D-13 / Q-BR-05 入廟 (reader question).** Reading **L**: 入廟 qualifies Liêm Trinh. In the claim's own edition (W2) Liêm Trinh is 平和 at Tí and Ngọ on 18/18, so the exemption is never met. Reading **T**: it qualifies the shared palace / Thiên Tướng, which W2 grades 廟 on 18/18, so the exemption always holds (redundant). **U**: undeterminable. W2 uses the same construction inconsistently (three parallels can fire only under the palace reading, one only under the co-star reading, one undecidable, one neither); the evidence leans slightly to T and does not settle it. The runtime table (where Tướng and Liêm are both V at Tí/Ngọ) answers neither reading and must not be used.
+3. **D-13 / Q-BR-05 入廟 (reader question).** Reading **L**: 入廟 qualifies Liêm Trinh. In the claim's own edition (W2) Liêm Trinh is 平和 at Tí and Ngọ on 18/18, so the exemption is never met. Reading **T**: it qualifies the shared palace / Thiên Tướng, which W2 grades 廟 on 18/18, so the exemption always holds (redundant). **U**: undeterminable. W2 uses the same construction inconsistently (three rows can fire only under the palace reading, which are about 2 independent cases; one row only under the co-star reading; one undecidable; one neither); the evidence leans slightly to T, mainly the 免刑 parallel (the three T-only parallel rows are about 2 independent cases, not 3), and does not settle it. The runtime table (where Tướng and Liêm are both V at Tí/Ngọ) answers neither reading and must not be used.
 4. **D-14 Owner sex.** Same question as #13; here the older-husband clause reads the same from either side, so the case for restriction is weaker.
 5. **X-07** (independent): keep the kin-marriage phrase in the wording?
 
@@ -72,7 +72,7 @@ Totals: AVAILABLE 4, PARTIAL 2, MISSING 1, HUMAN_DECISION_REQUIRED 3.
 
 ## 8. AI recommendation (not an owner decision)
 
-**14P-T** (56/114): exclude the host-scope tail and the Vũ Khúc clause, and treat the Liêm clause under reading T as a same-direction modifier (T is an AI leaning that only a reader can settle). Apply the D-10 sex decision consistently (14P-T + male gives 29/114), with lower confidence than for #13. Fallback: **14P-L** (41/114) if a reader rules for L. Confidence: medium for tail and Vũ Khúc direction; medium-low for sex scope.
+**14P-T** (56/114), **provisional on Q-BR-05**. Under R-CO, exclude the opposite-valence Vũ Khúc clause; the adverse tail overrides the favourable Tử Vi and Liêm clauses, and on the 3 Liêm hits that meet the tail, the tail wins. Under R-ZONE, exclude the tail at host scope. The Liêm clause stays a same-direction modifier only if Q-BR-05 resolves to T. If a reader rules L, use **14P-L** (41/114). Apply the D-10 sex decision consistently (14P-T + male gives 29/114), with lower confidence than for #13. Confidence: medium for tail and Vũ Khúc direction; medium-low for sex scope.
 
 ## 9. Full evidence
 

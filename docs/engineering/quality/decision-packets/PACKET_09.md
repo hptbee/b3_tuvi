@@ -55,7 +55,7 @@ Totals: AVAILABLE 4, PARTIAL 2, MISSING 1, HUMAN_DECISION_REQUIRED 3.
 
 ## 8. AI recommendation (not an owner decision)
 
-**9B** (74/92): apply "specific over general" to the opposite-direction clause and keep the same-direction Đồng clause, the same treatment as #14's Vũ Khúc. It can be expressed today with `star_absent`. Fallback: 9A with an owner-approved disclosure, if the owner rules the claim a textual attribution only. Confidence: medium that the Cơ clause points the opposite way; low on any precedence reading (an owner call). Both AI reviews kept the Cơ clause as a qualification that does not erase the opening.
+**9B** (74/92): apply "specific over general" to the opposite-direction clause and keep the same-direction Đồng clause, the same treatment as #14's Vũ Khúc. It can be expressed today with `star_absent`. Conforms to R-CO (excludes the opposite-valence Cơ clause, keeps the same-direction Đồng clause); 9D goes beyond R-CO and is not recommended. Fallback: 9A with an owner-approved disclosure, if the owner rules the claim a textual attribution only. Confidence: medium that the Cơ clause points the opposite way; low on any precedence reading (an owner call). Both AI reviews kept the Cơ clause as a qualification that does not erase the opening.
 
 ## 9. Full evidence
 

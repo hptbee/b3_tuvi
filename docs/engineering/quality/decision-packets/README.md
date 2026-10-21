@@ -37,3 +37,7 @@ Status: AI preparation by Worker E (runtime model id `claude-sonnet-5-5`), branc
 ## Where the full evidence lives
 
 [Adjudication #1, #2, #7](../adjudication/CLAIMS_01_02_07.md) · [Adjudication #9, #12, #13, #14](../adjudication/CLAIMS_09_12_13_14.md) · [Brightness adjudication](../../BRIGHTNESS_ADJUDICATION.md) · [Source Review packages](../source-review-packages/README.md) · [Claim semantics #1-#7](../claim-semantics/CLAIMS_01_07.md), [#8-#14](../claim-semantics/CLAIMS_08_14.md) · [Claim quality audit](../CLAIM_QUALITY_AUDIT.md) · [Human review protocol](../../../knowledge/research/human-review-preparation-v1/human-review-protocol/PROCESS.md)
+
+## Shared rules
+
+The updated adjudication documents apply two AI framing rules, not owner decisions: **R-CO** (an opposite-valence co-host clause overrides the opening; an adverse tail overrides a favourable co-host clause) maps onto register rows X-01 and X-04, and **R-ZONE** (host palace unless a specific convention is cited; wider zones as alternatives) maps onto X-02.

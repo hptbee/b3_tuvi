@@ -56,7 +56,7 @@ Totals: AVAILABLE 4, PARTIAL 2, MISSING 1, HUMAN_DECISION_REQUIRED 3.
 
 ## 8. AI recommendation (not an owner decision)
 
-**12B-host** (45/88): exclude the tail, failing closed, at the narrowest defensible scope; the wider scopes stay a reader question (SOURCE_AMBIGUITY). 12B-tptc would leave 15/88 on a scope the text does not state. Fallback: 12A if the owner rules textual attribution only. Reason: 12A keeps the reliance image on 43 charts whose own sentence predicts sibling harm. Confidence: medium for tail direction, low for scope. Reading 空 as Địa Không follows the conventional pairing.
+**12B-host** (45/88): exclude the tail, failing closed. R-ZONE: no tail scope is stated and no tail-specific convention is cited, so host scope; wider scopes are alternatives. The sibling-count clauses are not opposite-valence, and on tail charts the tail overrides them (R-CO). 12B-tptc would leave 15/88 on a scope the text does not state. Fallback: 12A if the owner rules textual attribution only. Reason: 12A keeps the reliance image on 43 charts whose own sentence predicts sibling harm. Confidence: medium for tail direction, low for scope. Reading 空 as Địa Không follows the conventional pairing.
 
 ## 9. Full evidence
 

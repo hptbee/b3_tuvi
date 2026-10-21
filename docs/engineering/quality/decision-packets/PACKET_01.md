@@ -20,7 +20,7 @@ For a Giáp-year chart with Tử Vi and Thiên Phủ in Mệnh at Dần or Thân
 ## 3. Questions to decide
 
 1. **D-01 Authority.** Does "this configuration" in the commentary point back to the verse (which carries no-Sát) or to the commentary's own placement sentence (which does not)?
-2. **D-02 Membership and zone.** If the verse governs: is "Sát" the four (Kình, Đà, Hỏa, Linh) or the six (adding Địa Không, Địa Kiếp)? Host only, or tam phương tứ chính? (The reading "Sát = Thất Sát" was checked structurally and is not proposed: it always sits opposite a Tử-Phủ palace, 120/120.)
+2. **D-02 Membership and zone.** If the verse governs (the updated adjudication applies R-ZONE: host unless a convention is cited): is "Sát" the four (Kình, Đà, Hỏa, Linh) or the six (adding Địa Không, Địa Kiếp)? Host only, or tam phương tứ chính? (The reading "Sát = Thất Sát" was checked structurally and is not proposed: it always sits opposite a Tử-Phủ palace, 120/120.)
 3. **D-03 Flanks.** Does a flanking Kình/Đà pair count? For Giáp at Dần it is always present (72/72 outside-scan Dần charts), so counting it removes the whole Dần half and fires the separate formation `kinh_da_giap_menh` on the same geometry.
 4. **X-09** (separately): should the certainty and lifelong-wealth wording go back to owner review before any release?
 
@@ -31,8 +31,8 @@ Each option keeps the runtime gate and adds one conjunct (new claim version need
 | Option | Reading | Added conjunct | Cohort | Outside scan (120 →) |
 | --- | --- | --- | --- | --- |
 | I1-A (current) | commentary stands alone | none | 2 → 2 | 120 |
-| I1-B4 / B6 | no-Sát, host, four / six | `star_absent(menh, X)`, X in four / six | 2 → 2 | 105 / 85 |
-| I1-C4 / **C6** | no-Sát, tam phương tứ chính, four / six | `star_absent(menh, X, zone: tam_phuong_tu_chinh)` | 2 → 2 | 75 / **35** |
+| I1-B4 / **B6** | no-Sát, host, four / six | `star_absent(menh, X)`, X in four / six | 2 → 2 | 105 / **85** |
+| I1-C4 / C6 | no-Sát, tam phương tứ chính, four / six | `star_absent(menh, X, zone: tam_phuong_tu_chinh)` | 2 → 2 | 75 / 35 |
 | I1-D4 / D6 | C plus flanks | C and `star_absent(menh, X, zone: flanks)` | 2 → 0 (lost: 1994-02-15 h0 g-1 and g1) | 18 / 2 |
 | I1-X | structural check, "Sát" = Thất Sát | `star_absent(menh, Thất Sát, zone: tam_phuong_tu_chinh)` | 2 → 0 | 0 |
 
@@ -43,9 +43,9 @@ Check on a cast chart: year stem, Mệnh branch, stars in the host, where the si
 | Reading | Positive (fires) | Negative (does not fire) |
 | --- | --- | --- |
 | **Current I1-A** | 1994-02-15 h0 g-1: Giáp, Mệnh Dần, Tử+Phủ; none of six in host, opposite or tam hợp; flanks Sửu (Đà, Hỏa) and Mão (Kình, Linh). **(out)** 1984-02-19 h12 g1: Giáp, Mệnh Thân, Tử+Phủ; Hỏa in host | 1986-11-15 h6 g-1: Bính stem, Mệnh Thân, Tử+Phủ. 1989-05-15 h6 g-1: Kỷ stem, Mệnh Dần, Tử+Phủ |
-| **Recommended I1-C6** | 1994-02-15 h0 g-1 (as above). **(out)** 1984-12-10 h8 g1: Giáp, Thân; none of six in tam phương; Địa Không in flank Mùi only | **(out)** 1984-03-20 h14 g1: Giáp, Thân; host clean, Địa Không in tam hợp. **(out)** 1984-02-19 h12 g1: Hỏa in host, Linh in tam hợp |
+| **Alternative I1-C6** (the adjudication's I1-B6 cases are in its section 2.5) | 1994-02-15 h0 g-1 (as above). **(out)** 1984-12-10 h8 g1: Giáp, Thân; none of six in tam phương; Địa Không in flank Mùi only | **(out)** 1984-03-20 h14 g1: Giáp, Thân; host clean, Địa Không in tam hợp (negative under C6 only; host-only B6 keeps it). **(out)** 1984-02-19 h12 g1: Hỏa in host, Linh in tam hợp |
 
-The chart 1984-02-19 h12 g1 is positive under I1-A and negative under I1-C6, so it separates the two readings.
+The chart 1984-02-19 h12 g1 is positive under I1-A and negative under I1-B6 and I1-C6 (Hỏa in the host), so it separates the current reading from both.
 
 ## 6. c1-c10 status (copied from the [Source Review package](../source-review-packages/CLAIM_01_tu-phu-giap-menh.md); not criterion results)
 
@@ -62,7 +62,7 @@ Totals: AVAILABLE 0, PARTIAL 6, MISSING 1, HUMAN_DECISION_REQUIRED 3. Weakest of
 
 ## 8. AI recommendation (not an owner decision)
 
-**I1-C6**: verse governs; Sát = the six; zone = host plus tam phương tứ chính; flanks not counted by default, and the `kinh_da_giap_menh` relation decided explicitly. Cohort effect 2 → 2; outside scan 120 → 35. Confidence in the source is low to medium (one digital witness; the two AI reviews diverge here). The Sát star set and the zone are domain readings, because the span lists neither.
+**I1-B6**: verse governs; Sát = the six; zone = host palace (Mệnh), per R-ZONE, because no source, decision or review cites a convention for a "vô Sát" zone; flanks not counted by default, and the `kinh_da_giap_menh` relation decided explicitly. Cohort effect 2 → 2; outside scan 120 → 85 (the 35 charts with any of the six in Mệnh drop out). **Alternative I1-C6** (tam phương; outside 120 → 35) becomes the reading if the owner or a panel cites a convention for checking the meeting palaces; I1-D6 (plus flanks; 2 → 0, outside 2) is the other alternative. An earlier draft recommended I1-C6 on an uncited convention. Confidence in the source is low to medium (one digital witness; the two AI reviews diverge here). Six rather than four is a domain reading.
 
 ## 9. Full evidence
 
