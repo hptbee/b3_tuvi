@@ -49,6 +49,7 @@ export const unitTests = [
     'test/evidenceV3.test.mjs',
     'test/interpretationPipeline.test.mjs',
     'test/contradictionHandling.test.mjs',
+    'test/claimSemanticsContract.test.mjs',
     'test/interpretationBinding.test.mjs',
     'test/interpretationApplicability.test.mjs',
     'test/claimReleaseInvariant.test.mjs',
