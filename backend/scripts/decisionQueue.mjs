@@ -44,24 +44,25 @@ const P = {
 const ADJ_MD = { A: 'docs/engineering/quality/adjudication/CLAIMS_01_02_07.md', B: 'docs/engineering/quality/adjudication/CLAIMS_09_12_13_14.md' };
 
 // Priority order of the queue. Structure only (which register rows are asked together); nothing numeric.
-// The rows after Q09 are "the rest" in register order.
+// Ordering rule (tested): every claim-specific decision for claims 12 to 14 (register Claim column #12-#14) sits in DQ-06,
+// regardless of its dependencies, except D-13 (= Q-BR-05), which has its own slot (DQ-08) as the requested priority names it separately.
+// The rows after DQ-09 are "the rest" in register order.
 export const QUEUE_PLAN = Object.freeze([
     { key: 'DQ-01', title: 'Precedence of an opposite-direction clause in the same entry (R-CO)', ids: ['X-01'] },
     { key: 'DQ-02', title: 'Scope and star set of an adverse tail (R-ZONE)', ids: ['X-02'] },
     { key: 'DQ-03', title: 'Claim 2: alias identity of the Không/Kiếp pair and co-host scope', ids: ['D-04', 'D-05'] },
     { key: 'DQ-04', title: 'Claim 7: the adverse tail', ids: ['D-06'] },
     { key: 'DQ-05', title: 'Claim 9: co-host precedence', ids: ['D-07'] },
-    { key: 'DQ-06', title: 'Claims 12 to 14: exclusion tails and owner-sex scope', ids: ['D-08', 'D-09', 'D-11', 'D-10', 'D-14'] },
+    { key: 'DQ-06', title: 'Claims 12 to 14: exclusion tails and owner-sex scope', ids: ['D-08', 'D-09', 'D-11', 'D-12', 'D-10', 'D-14'] },
     { key: 'DQ-07', title: 'Claim 1: certainty wording and the no-Sát clause', ids: ['D-01', 'D-02', 'D-03', 'X-09'] },
     { key: 'DQ-08', title: 'Claim 14: brightness reading of the Liêm Trinh clause (Q-BR-05)', ids: ['D-13'] },
     { key: 'DQ-09', title: 'Registration of a source brightness profile (Q-BR-02, Q-BR-03, Q-BR-04)', ids: ['Q-BR-02', 'Q-BR-03', 'Q-BR-04'] },
-    { key: 'DQ-10', title: 'Claim 14: Vũ Khúc co-host clause', ids: ['D-12'] },
-    { key: 'DQ-11', title: 'Harm and discord tail policy', ids: ['X-03'] },
-    { key: 'DQ-12', title: 'Co-host scope rule', ids: ['X-04'] },
-    { key: 'DQ-13', title: 'Historical gendered wording policy', ids: ['X-05'] },
-    { key: 'DQ-14', title: 'Approved-wording Han-run policy (claim 13)', ids: ['X-06'] },
-    { key: 'DQ-15', title: 'Claim 14: kin-marriage phrase', ids: ['X-07'] },
-    { key: 'DQ-16', title: 'Delivery route for any adopted predicate', ids: ['X-08'] }
+    { key: 'DQ-10', title: 'Harm and discord tail policy', ids: ['X-03'] },
+    { key: 'DQ-11', title: 'Co-host scope rule', ids: ['X-04'] },
+    { key: 'DQ-12', title: 'Historical gendered wording policy', ids: ['X-05'] },
+    { key: 'DQ-13', title: 'Approved-wording Han-run policy (claim 13)', ids: ['X-06'] },
+    { key: 'DQ-14', title: 'Claim 14: kin-marriage phrase', ids: ['X-07'] },
+    { key: 'DQ-15', title: 'Delivery route for any adopted predicate', ids: ['X-08'] }
 ]);
 
 const sha256 = (text) => createHash('sha256').update(text).digest('hex');
