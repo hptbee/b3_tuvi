@@ -23,7 +23,7 @@ Nothing reachable from `backend/server.js`, `app.js`, the pipeline, eligibility 
 ```json
 { "profileId": "b3-domain-candidates", "version": "v1", "status": "PROVISIONAL_INTERNAL_CANDIDATE",
   "authority": "... PROVISIONAL INTERNAL ...", "researchRef": "docs/knowledge/research/domain-expansion-v1", "retiredEntryIds": ["B3-DC-v1-005"],
-  "entries": [ { "entryId", "candidateId", "palace", "locators", "sourceEdition", "sourceProfile", "confidence", "decisionCondition", "sensitivity", "condition", "exclusion", "intensifier",
+  "entries": [ { "entryId", "candidateId", "palace", "locators", "sourceEdition", "sourceProfile", "confidence", "boardVerdict", "decisionCondition", "sensitivity", "condition", "exclusion", "intensifier",
                  "unresolvedBehaviour", "erratumRefs", "cohortDelta", "rollback", "enabled" } ] }
 ```
 
@@ -38,6 +38,7 @@ Nothing reachable from `backend/server.js`, `app.js`, the pipeline, eligibility 
 | `sensitivity` | `{level: LOW|MEDIUM|HIGH, codes}`, 1..8 unique UPPER_CASE codes from the spec (no prose) |
 | `intensifier` | optional tree (`null` when absent), see below |
 | `decisionCondition` | code `CONDITIONAL_ON_BOARD_RATIFICATION` (the spec's prose condition: the entry stands only if the board ratifies the record and CO-1) |
+| `boardVerdict` | AI board V3 code: `PROVISIONAL_SUPPORTED`, `PROVISIONAL_SUPPORTED_WITH_LIMITATIONS` (001-004, 006), `CONTESTED` (007), `REJECTED`, `ABSTAIN_INSUFFICIENT_EVIDENCE`. A reason code only: it never changes a result. `REJECTED` and `ABSTAIN_INSUFFICIENT_EVIDENCE` entries can never be enabled (the validator refuses `enabled: true`, and `withEnabledEntries` leaves them disabled). |
 | `confidence` | `LOW` .. `HIGH` label from the evaluation spec (internal note, never wording) |
 | `condition` | required tree; `exclusion` a tree or `null` |
 | `unresolvedBehaviour` | exactly `FAIL_CLOSED` (the spec's prose is summarised by this enum) |
@@ -48,7 +49,7 @@ Nothing reachable from `backend/server.js`, `app.js`, the pipeline, eligibility 
 
 **Retired ids.** `retiredEntryIds` lists ids that were withdrawn (B3-DC-v1-005, formerly DE-P2-06, now ABSTAIN in specs revision 2). The validator rejects an entry that uses one, so an id is never reused.
 
-**Intensifier.** An optional tree (DE-P2-04 only: Dia Khong / Dia Kiep). It is evaluated only when the result is `MATCH`, adds the reason `INTENSIFIER_PRESENT`, and never changes the result or any count except the report's `intensifierHits`.
+**Intensifier.** An optional tree (generic support; no committed entry uses it since the AI board V3 moved DE-P2-04's Dia Khong / Dia Kiep into its host exclusion). It is evaluated only when the result is `MATCH`, adds the reason `INTENSIFIER_PRESENT`, and never changes the result or any count except the report's `intensifierHits`.
 
 **Trees** are `and` / `or` / `not` over the Semantic Engine leaves plus `host_stars`, at most 8 levels, 64 nodes and 8 children per node. Every non-logic leaf goes through the engine's own contract (`validateInternalCondition`): a known function palace and catalog star ids. `unresolved` placeholders (operands brightness, tu_hoa, ...) are allowed: they evaluate UNRESOLVED, so an exclusion that cannot be settled gives `UNRESOLVED`, never `MATCH`; unknown or blocked operators (brightness, marker, tu_hoa) are rejected. Validation is whole-profile fail-closed; the input is first copied as bounded plain data (no getters, Proxies, symbols, holes, cycles, class instances or prototype keys). Unknown keys, duplicate ids and an approval-like status are errors.
 
@@ -80,5 +81,5 @@ evaluateDomainCandidates(normalizedChart, { enabled: true, profile? })
 
 - A result is a structural matching fact. It is not an interpretation, a source approval or a release, and is not shown to users.
 - The research labels (SAFE_TO_PREPARE) are not source approval; an entry exists only after its predicate is bounded and source-supported (plan decision 2).
-- Entries come from [candidate-specs.json](domain-candidates/candidate-specs.json) revision 4 (decision PREPARE_PROVISIONAL): DE-P2-01, 02, 03, 04, 07, 05 as `B3-DC-v1-001, 002, 003, 004, 006, 007`. DE-P2-06 and DE-P2-09 are ABSTAIN and are not entries; 005 is retired.
-- Cohort figures (positives / exclusion hits / unresolved / net / overlap / gain): 01 22/12/6/4/4/0, 02 12/1/6/5/0/5, 03 28/6/12/10/0/10, 04 16/10/1/5/0/5 (intensifier on 6 positives, 2 of them net MATCHes), 05 50/34/9/7/7/0, 07 6/0/0/6/6/0. Union (charts with at least one MATCH): net 35, gain 20, hypothetical coverage 647 to 667; default stays 647 charts / 770 hits. Reproduced exactly by the report and pinned in the test.
+- Entries come from [candidate-specs.json](domain-candidates/candidate-specs.json) revision 5 (decision PREPARE_PROVISIONAL): DE-P2-01, 02, 03, 04, 07, 05 as `B3-DC-v1-001, 002, 003, 004, 006, 007`. DE-P2-06 and DE-P2-09 are ABSTAIN and are not entries; 005 is retired.
+- Cohort figures (positives / exclusion hits / unresolved / net / overlap / gain): 01 22/12/6/4/4/0, 02 12/1/6/5/0/5, 03 28/6/12/10/0/10, 04 16/12/1/3/0/3 (AI board V3: Dia Khong / Dia Kiep moved from the intensifier to the host exclusion, net 5 to 3), 05 50/34/9/7/7/0, 07 6/0/0/6/6/0. Union (charts with at least one MATCH): net 33, gain 18, hypothetical coverage 647 to 665; default stays 647 charts / 770 hits. Reproduced exactly by the report and pinned in the test.

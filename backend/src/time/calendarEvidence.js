@@ -1,5 +1,13 @@
 // Evidence classification of a civil viewing date for the lunar-year pointer.
 // Source: docs/engineering/TEMPORAL_SOURCE_VALIDATION_V2.md rows TSV-12 .. TSV-17 (independent astronomical oracle).
+// V3 evidence (docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md, CONVERTER_AUDIT_V3.md): codes and windows unchanged.
+// 1925-01-24: the published Hong Kong Observatory table gives Tết 1925-01-24, against the converter's 01-25; the Vietnamese
+// date is still unlocated, so the window stays. Meridians: UTC+7 from 1968 is strongly pinned by the data; UTC+8 for
+// 1929-1967 fits moderately, the Beijing-to-UTC+8 switch is only bracketed (1920-11..1933-07), and the China-side change
+// years are supported by published sources; before 1929 the fit is weak. The South zone-7 question (1955-07 to
+// 1959-12) changes no Tết, so it adds no year window.
+// Oracle V3 (docs/engineering/calendar/ORACLE_V3.md): published JPL DE441 instants decide 1916-02-03 and 1954-02-03 in the
+// converter's favour (new-moon margin 1 min up to 2025), so those two near-boundary windows are dropped; 2117-2199 stay.
 // Runtime constants only; the test cross-checks WINDOW_DATES against the oracle fixture lists. It never imports test files.
 // It does not convert dates and never changes the calendar: it only says how far the converter's year identity is trusted.
 
@@ -11,8 +19,6 @@ export const WINDOW_DATES = Object.freeze({
     '1903-01-28': 'UTC7_VS_HISTORICAL_MERIDIAN_YEAR_AMBIGUOUS',
     '1935-02-03': 'UTC7_VS_HISTORICAL_MERIDIAN_YEAR_AMBIGUOUS',
     '1965-02-01': 'UTC7_VS_HISTORICAL_MERIDIAN_YEAR_AMBIGUOUS',
-    '1916-02-03': 'CALENDAR_NEAR_BOUNDARY',
-    '1954-02-03': 'CALENDAR_NEAR_BOUNDARY',
     '1925-01-24': 'CONVERTER_TET_UNEXPLAINED',
     '1968-01-29': 'NORTH_SOUTH_CALENDAR_YEAR_DIVERGENCE',
     '1969-02-16': 'NORTH_SOUTH_CALENDAR_YEAR_DIVERGENCE',

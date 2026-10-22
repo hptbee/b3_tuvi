@@ -70,6 +70,9 @@ jobs:
           cache-dependency-path: backend/package-lock.json
       - run: npm ci
       - run: npm run test:ci
+      # Internal calendar profiles: tables and the full impact report (calendar + chart level) re-derived (~1 min).
+      - run: node scripts/buildCalendarProfiles.mjs --check
+      - run: node scripts/calendarImpactReport.mjs --check
 
   frontend:
     runs-on: ubuntu-latest

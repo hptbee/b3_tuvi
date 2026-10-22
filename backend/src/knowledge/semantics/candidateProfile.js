@@ -26,7 +26,7 @@ export const RESULTS = Object.freeze(['MATCH', 'EXCLUDED', 'NO_MATCH', 'UNRESOLV
 export const UNRESOLVED_BEHAVIOUR = 'FAIL_CLOSED';
 
 const PROFILE_KEYS = ['profileId', 'version', 'status', 'authority', 'researchRef', 'retiredEntryIds', 'entries'];
-const ENTRY_KEYS = ['entryId', 'candidateId', 'palace', 'locators', 'sourceEdition', 'sourceProfile', 'confidence', 'decisionCondition', 'sensitivity', 'condition', 'exclusion', 'intensifier',
+const ENTRY_KEYS = ['entryId', 'candidateId', 'palace', 'locators', 'sourceEdition', 'sourceProfile', 'confidence', 'boardVerdict', 'decisionCondition', 'sensitivity', 'condition', 'exclusion', 'intensifier',
     'unresolvedBehaviour', 'erratumRefs', 'cohortDelta', 'rollback', 'enabled'];
 const LOCATOR_KEYS = ['file', 'entry', 'line', 'lfLineSha256', 'lineChars', 'role'];
 const DELTA_KEYS = ['positives', 'exclusionHits', 'unresolved', 'net', 'overlapWithEligible', 'gain', 'intensifierHits'];
@@ -37,6 +37,9 @@ const CANDIDATE_ID = /^DE-P\d-\d{2}$/;
 const ERRATUM_ID = /^E-\d{1,2}$/;
 const CONFIDENCE = /^(?:LOW|LOW-MEDIUM|MEDIUM|MEDIUM-HIGH|HIGH)$/;
 const LOCATOR_FILE = /^docs\/knowledge\/[A-Za-z0-9._\/-]+$/;
+export const BOARD_VERDICTS = Object.freeze(['PROVISIONAL_SUPPORTED', 'PROVISIONAL_SUPPORTED_WITH_LIMITATIONS', 'CONTESTED', 'REJECTED', 'ABSTAIN_INSUFFICIENT_EVIDENCE']);
+/** Verdicts that can never be enabled, not even in memory. */
+export const NEVER_ENABLED_VERDICTS = Object.freeze(['REJECTED', 'ABSTAIN_INSUFFICIENT_EVIDENCE']);
 const DECISION_CONDITIONS = ['CONDITIONAL_ON_BOARD_RATIFICATION'];
 const HEX64 = /^[0-9a-f]{64}$/;
 const AUTHORITY_MARKER = 'PROVISIONAL INTERNAL';
@@ -136,6 +139,8 @@ function entryProblems(e, i, seen, retired) {
     if (!exactKeys(e.sourceEdition, ['sourceId', 'editionId']) || !isStr(e.sourceEdition.sourceId) || !isStr(e.sourceEdition.editionId)) out.push(`${at}: sourceEdition must be {sourceId, editionId}`);
     if (!isStr(e.sourceProfile)) out.push(`${at}: sourceProfile required`);
     if (typeof e.confidence !== 'string' || !CONFIDENCE.test(e.confidence)) out.push(`${at}: confidence must be LOW, LOW-MEDIUM, MEDIUM, MEDIUM-HIGH or HIGH`);
+    if (!BOARD_VERDICTS.includes(e.boardVerdict)) out.push(`${at}: boardVerdict must be one of ${BOARD_VERDICTS.join('|')}`);
+    else if (NEVER_ENABLED_VERDICTS.includes(e.boardVerdict) && e.enabled !== false) out.push(`${at}: an entry with boardVerdict ${e.boardVerdict} can never be enabled`);
     if (!DECISION_CONDITIONS.includes(e.decisionCondition)) out.push(`${at}: decisionCondition must be ${DECISION_CONDITIONS.join('|')}`);
     const s = e.sensitivity;
     if (!exactKeys(s, ['level', 'codes']) || !SENSITIVITY_LEVELS.includes(s.level) || !Array.isArray(s.codes) || s.codes.length < 1 || s.codes.length > 8
@@ -204,7 +209,8 @@ export const DEFAULT_CANDIDATE_PROFILE = assertCommittedProfile(committedProfile
 export function withEnabledEntries(profile, entryIds) {
     const ids = new Set(entryIds);
     const copy = snapshot(profile);
-    for (const e of copy.entries) e.enabled = ids.has(e.entryId);
+    // A REJECTED or ABSTAIN entry is never enabled, even when listed (fail closed).
+    for (const e of copy.entries) e.enabled = ids.has(e.entryId) && !NEVER_ENABLED_VERDICTS.includes(e.boardVerdict);
     return copy;
 }
 

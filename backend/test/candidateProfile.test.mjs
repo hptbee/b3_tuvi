@@ -33,7 +33,7 @@ const DELTA = { positives: 0, exclusionHits: 0, unresolved: 0, net: 0, overlapWi
 function entry(n, over = {}) {
     return {
         entryId: `B3-DC-v1-${String(n).padStart(3, '0')}`, candidateId: 'DE-P2-01', palace: 'tai_bach', locators: [clone(LOC)],
-        sourceEdition: { sourceId: 'synthetic-source', editionId: 'synthetic-edition' }, sourceProfile: 'synthetic-profile', confidence: 'MEDIUM', decisionCondition: 'CONDITIONAL_ON_BOARD_RATIFICATION', sensitivity: { level: 'MEDIUM', codes: ['FINANCE_OUTCOME'] }, intensifier: null,
+        sourceEdition: { sourceId: 'synthetic-source', editionId: 'synthetic-edition' }, sourceProfile: 'synthetic-profile', confidence: 'MEDIUM', boardVerdict: 'PROVISIONAL_SUPPORTED_WITH_LIMITATIONS', decisionCondition: 'CONDITIONAL_ON_BOARD_RATIFICATION', sensitivity: { level: 'MEDIUM', codes: ['FINANCE_OUTCOME'] }, intensifier: null,
         condition: star('star_present', 'tai_bach', 'tu_vi'), exclusion: star('star_present', 'tai_bach', 'kinh_duong'),
         unresolvedBehaviour: 'FAIL_CLOSED', erratumRefs: [], cohortDelta: clone(DELTA), rollback: 'Set enabled to false or delete the entry; nothing else depends on it.',
         enabled: true, ...over
@@ -352,7 +352,7 @@ const IDS = { 'B3-DC-v1-001': 'DE-P2-01', 'B3-DC-v1-002': 'DE-P2-02', 'B3-DC-v1-
 // positives, exclusionHits, unresolved, net, overlapWithEligible, gain, intensifierHits (candidate-specs.json revision 2 cohort figures)
 const FIGURES = {
     'DE-P2-01': [22, 12, 6, 4, 4, 0, 0], 'DE-P2-02': [12, 1, 6, 5, 0, 5, 0], 'DE-P2-03': [28, 6, 12, 10, 0, 10, 0],
-    'DE-P2-04': [16, 10, 1, 5, 0, 5, 6], 'DE-P2-05': [50, 34, 9, 7, 7, 0, 0], 'DE-P2-07': [6, 0, 0, 6, 6, 0, 0]
+    'DE-P2-04': [16, 12, 1, 3, 0, 3, 0], 'DE-P2-05': [50, 34, 9, 7, 7, 0, 0], 'DE-P2-07': [6, 0, 0, 6, 6, 0, 0]
 };
 
 test('committed entries: prepared set of revision 2, stable ids, DE-P2-06 retired, all disabled, no wording or prose', () => {
@@ -367,8 +367,12 @@ test('committed entries: prepared set of revision 2, stable ids, DE-P2-06 retire
     // ABSTAIN: DE-P2-06 (retired) and DE-P2-09.
     assert.ok(!COMMITTED.some((e) => ['DE-P2-06', 'DE-P2-09'].includes(e.candidateId)));
     COMMITTED.forEach((e) => assert.deepEqual(Object.values(e.cohortDelta), FIGURES[e.candidateId]));
-    // Only DE-P2-04 carries an intensifier, and it is the Khong/Kiep tree.
-    assert.deepEqual(COMMITTED.filter((e) => e.intensifier !== null).map((e) => e.candidateId), ['DE-P2-04']);
+    // AI board V3: DE-P2-04's Khong/Kiep clause is a host exclusion, so no committed entry uses the (generic) intensifier.
+    assert.deepEqual(COMMITTED.filter((e) => e.intensifier !== null), []);
+    const ex4 = JSON.stringify(COMMITTED.find((e) => e.candidateId === 'DE-P2-04').exclusion);
+    assert.ok(ex4.includes('dia_khong') && ex4.includes('dia_kiep'));
+    assert.deepEqual(COMMITTED.map((e) => e.boardVerdict), ['PROVISIONAL_SUPPORTED_WITH_LIMITATIONS', 'PROVISIONAL_SUPPORTED_WITH_LIMITATIONS', 'PROVISIONAL_SUPPORTED_WITH_LIMITATIONS',
+        'PROVISIONAL_SUPPORTED_WITH_LIMITATIONS', 'PROVISIONAL_SUPPORTED_WITH_LIMITATIONS', 'CONTESTED']);
     assert.ok(COMMITTED.every((e) => e.locators.every((l) => Object.keys(l).join() === 'file,entry,line,lfLineSha256,lineChars,role' && l.file.startsWith('docs/knowledge/'))));
 });
 
@@ -390,8 +394,8 @@ test('committed report: per-entry figures, intensifier, union and coverage', () 
     const keys = ['positives', 'exclusionHits', 'unresolved', 'net', 'overlapWithEligible', 'gain', 'intensifierHits'];
     assert.equal(report.entries.length, 6);
     for (const e of report.entries) assert.deepEqual(keys.map((k) => e.cohortDelta[k]), FIGURES[e.candidateId], e.candidateId);
-    assert.deepEqual(report.entries.map((e) => e.intensifierOnNet), [0, 0, 0, 2, 0, 0], 'MATCH subset that carries the intensifier reason');
-    assert.deepEqual(report.union, { net: 35, gain: 20, hypotheticalCoverage: 667 });
+    assert.deepEqual(report.entries.map((e) => e.intensifierOnNet), [0, 0, 0, 0, 0, 0], 'MATCH subset that carries the intensifier reason');
+    assert.deepEqual(report.union, { net: 33, gain: 18, hypotheticalCoverage: 665 });
     assert.deepEqual(report.defaultTotals, { chartsWithAnyClaim: 647, claimHits: 770 });
 });
 
@@ -471,8 +475,8 @@ const FIXTURES = {
     ],
     'DE-P2-04': [
         ['Pha Quan with Vu Khuc at Hoi', T, 12, { [T]: ['pha_quan', 'vu_khuc'] }, 'MATCH'],
-        ['intensifier: Dia Kiep adds INTENSIFIER_PRESENT, still MATCH', T, 6, { [T]: ['pha_quan', 'vu_khuc', 'dia_kiep'] }, 'MATCH', 'INTENSIFIER_PRESENT'],
-        ['intensifier: Dia Khong adds INTENSIFIER_PRESENT', T, 12, { [T]: ['pha_quan', 'vu_khuc', 'dia_khong'] }, 'MATCH', 'INTENSIFIER_PRESENT'],
+        ['board V3 item: Dia Kiep is a host exclusion', T, 6, { [T]: ['pha_quan', 'vu_khuc', 'dia_kiep'] }, 'EXCLUDED'],
+        ['board V3 item: Dia Khong is a host exclusion', T, 12, { [T]: ['pha_quan', 'vu_khuc', 'dia_khong'] }, 'EXCLUDED'],
         ['item 1: Thien Viet excludes', T, 6, { [T]: ['pha_quan', 'vu_khuc', 'thien_viet'] }, 'EXCLUDED'],
         ['item 1: Loc Ton excludes (no intensifier reason on a non-MATCH)', T, 12, { [T]: ['pha_quan', 'vu_khuc', 'loc_ton', 'dia_kiep'] }, 'EXCLUDED'],
         ['item 2: Van Khuc, brightness unevaluated', T, 6, { [T]: ['pha_quan', 'vu_khuc', 'van_khuc'] }, 'UNRESOLVED'],
@@ -530,22 +534,40 @@ test('committed entries: positive, negative, per-exclusion-item and UNRESOLVED f
     assert.ok(count >= 60);
 });
 
-test('intensifier never changes the result: with and without the intensifier tree, results are identical', async () => {
-    const entry4 = COMMITTED.find((e) => e.candidateId === 'DE-P2-04');
-    const withIt = withEnabledEntries({ ...DEFAULT_CANDIDATE_PROFILE, entries: [entry4] }, [entry4.entryId]);
-    const withoutIt = clone(withIt); withoutIt.entries[0].intensifier = null; withoutIt.entries[0].cohortDelta.intensifierHits = 0;
-    for (const [, fn, branchId, layout] of FIXTURES['DE-P2-04']) {
-        const chart = await place(chartAt(fn, branchId), layout);
+test('generic intensifier support: reason code on MATCH only, never changes the result (synthetic entry)', () => {
+    const tree = star('star_present', 'tai_bach', 'tu_vi');
+    const withIt = profileOf([entry(1, { intensifier: tree })]);
+    const withoutIt = profileOf([entry(1)]);
+    for (const chart of [FOUND.match, FOUND.excluded, FOUND.none]) {
         const a = run(chart, withIt).entries[0];
         const b = run(chart, withoutIt).entries[0];
         assert.equal(a.result, b.result);
         assert.deepEqual(a.reasons.filter((r) => r !== 'INTENSIFIER_PRESENT'), b.reasons);
+        assert.equal(a.reasons.includes('INTENSIFIER_PRESENT'), a.result === 'MATCH');
     }
-    // Validation: an intensifier must be a valid bounded tree; intensifierHits may not exceed positives.
-    const bad = clone(withIt); bad.entries[0].intensifier = { op: 'star_present', target: T, starId: 'no_such_star' };
-    assert.equal(validateCandidateProfile(bad).ok, false);
-    const noInt = clone(withoutIt); noInt.entries[0].cohortDelta.intensifierHits = 1;
-    assert.equal(validateCandidateProfile(noInt).ok, false);
+    assert.equal(validateCandidateProfile(profileOf([entry(1, { intensifier: { op: 'star_present', target: T, starId: 'no_such_star' } })])).ok, false);
+    assert.equal(validateCandidateProfile(profileOf([entry(1, { cohortDelta: { ...DELTA, intensifierHits: 1 } })])).ok, false, 'intensifierHits without an intensifier');
+});
+
+test('boardVerdict: strict enum, a reason code only; REJECTED and ABSTAIN entries can never be enabled', () => {
+    for (const verdict of ['PROVISIONAL_SUPPORTED', 'PROVISIONAL_SUPPORTED_WITH_LIMITATIONS', 'CONTESTED']) {
+        assert.equal(validateCandidateProfile(profileOf([entry(1, { boardVerdict: verdict })])).ok, true, verdict);
+    }
+    for (const bad of ['approved', 'supported', '', null, undefined]) assert.equal(validateCandidateProfile(profileOf([entry(1, { boardVerdict: bad })])).ok, false, String(bad));
+    for (const verdict of ['REJECTED', 'ABSTAIN_INSUFFICIENT_EVIDENCE']) {
+        assert.equal(validateCandidateProfile(profileOf([entry(1, { boardVerdict: verdict, enabled: false })])).ok, true, 'a disabled entry may carry it');
+        const enabled = validateCandidateProfile(profileOf([entry(1, { boardVerdict: verdict, enabled: true })]));
+        assert.equal(enabled.ok, false, verdict);
+        assert.match(enabled.errors.join('|'), /can never be enabled/);
+        // Not even through withEnabledEntries: the entry stays disabled and evaluates DISABLED.
+        const base = profileOf([entry(1, { boardVerdict: verdict, enabled: false }), entry(2)]);
+        const toggled = withEnabledEntries(base, ['B3-DC-v1-001', 'B3-DC-v1-002']);
+        assert.deepEqual(toggled.entries.map((e) => e.enabled), [false, true]);
+        assert.deepEqual(run(FOUND.match, toggled).entries.map((e) => e.result), ['DISABLED', 'MATCH']);
+        assert.equal(run(FOUND.match, profileOf([entry(1, { boardVerdict: verdict, enabled: true })])).ok, false, 'a hand-enabled profile is refused whole');
+    }
+    // The verdict is a code only: CONTESTED does not change the result.
+    assert.deepEqual(run(FOUND.match, profileOf([entry(1, { boardVerdict: 'CONTESTED' })])).entries, run(FOUND.match, profileOf([entry(1)])).entries);
 });
 
 test('committed entries: facts failure is UNRESOLVED (never NO_MATCH or MATCH) for every entry', () => {

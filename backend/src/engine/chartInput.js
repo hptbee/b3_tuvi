@@ -17,6 +17,17 @@ function isRealSolarDate(day, month, year) {
 }
 
 /**
+ * A converter result the chart engine can use: integer lunar day 1-30, month 1-12, year > 0.
+ * The converter's tables are damaged before 1800 (CONVERTER_AUDIT_V3 CA-11/CA-12): about 6,000 civil days come back
+ * with a missing day, a month 13-15 or a day 31-59. Those are refused like an out-of-range date; every in-range
+ * well-formed result passes unchanged, so no valid chart changes.
+ */
+export function isUsableLunarDate(lunar) {
+    const int = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
+    return Boolean(lunar) && int(lunar.lunarDay, 1, 30) && int(lunar.lunarMonth, 1, 12) && Number.isInteger(lunar.lunarYear) && lunar.lunarYear > 0;
+}
+
+/**
  * Kiểm tra payload lập lá số trước khi đổi lịch và ghi SQLite.
  * hour là giờ đồng hồ 0–23. gender: 1 nam, -1 nữ.
  */

@@ -32,7 +32,13 @@ export const unitTests = [
     'test/independentEligibility.test.mjs',
     'test/independentFormation.test.mjs',
     'test/calendarUtc7Oracle.test.mjs',
+    'test/publishedCalendarReferences.test.mjs',
     'test/lunisolarOracle.test.mjs',
+    'test/publishedNewMoons.test.mjs',
+    'test/calendarProfiles.test.mjs',
+    'test/calendarProfilesSegments.test.mjs',
+    'test/calendarProfilesVariants.test.mjs',
+    'test/calendarTableDecode.test.mjs',
     'test/semanticRegressionV2.test.mjs',
     'test/contradictionRegressionV2.test.mjs',
     'test/conditionalBoundariesV2.test.mjs',
@@ -74,6 +80,7 @@ export const unitTests = [
     'test/temporalStructure.test.mjs',
     'test/timeContextV2.test.mjs',
     'test/temporalEvidence.test.mjs',
+    'test/thaiTueSources.test.mjs',
     'test/domainCandidateOracle.test.mjs',
     'test/shadowEvaluation.test.mjs',
     'test/shadowRelations.test.mjs',
@@ -162,7 +169,8 @@ export const integrationTests = [
     'test/pcAcceptance.test.mjs',
     'test/logPrivacy.integration.test.mjs',
     'test/backendHardening.test.mjs',
-    'test/domainCandidateSynthetic.test.mjs'
+    'test/domainCandidateSynthetic.test.mjs',
+    'test/lunarOutputGuard.test.mjs'
 ];
 
 const checks = [

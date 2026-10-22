@@ -228,6 +228,6 @@ test('non-interference: default overlay is unchanged, only the internal time con
     assert.equal(ctx.capabilities.luu_nien.status, 'BLOCKED_SOURCE');
     const src = fileURLToPath(new URL('../src/', import.meta.url));
     const walk = dir => readdirSync(dir).flatMap(f => { const p = join(dir, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
-    const importers = walk(src).filter(p => /\.(m?js)$/.test(p) && !p.endsWith('temporalStructure.js') && readFileSync(p, 'utf8').includes('temporalStructure'));
+    const importers = walk(src).filter(p => /\.(m?js)$/.test(p) && !p.endsWith('temporalStructure.js') && /(?:from|import\(?)\s*['"][^'"]*temporalStructure\.js['"]/.test(readFileSync(p, 'utf8')));
     assert.deepEqual(importers.map(p => p.replace(/\\/g, '/').split('/src/')[1]), ['time/timeContext.js']);
 });
