@@ -166,6 +166,20 @@ test('the committed override table is integrity-checked and reproducible', () =>
     assert.throws(() => validateOverridesFile(rehash(outOfRange)), /out of order or range/);
 });
 
+test('lunar-year-uncertain dates equal the independent list and lie inside uncertain spans', async () => {
+    const { b3LunarYearUncertainDates, isB3LunarYearUncertain } = await import('../src/calendar/b3Calendar.js');
+    const expected = EXPECTED.uncertainSpans.flatMap((s) => s.lunarYearChangesOn).sort();
+    assert.deepEqual([...b3LunarYearUncertainDates()], expected);
+    assert.equal(expected.length, 4);
+    for (const iso of expected) {
+        assert.equal(isB3LunarYearUncertain(parts(iso)), true, iso);
+        assert.equal(convertB3(parts(iso)).calendar.certainty, 'BOUNDARY_UNCERTAIN', iso);
+        for (const near of [addDays(iso, -1), addDays(iso, 1)]) assert.equal(isB3LunarYearUncertain(parts(near)), false, near);
+    }
+    assert.equal(isB3LunarYearUncertain(parts('1959-12-31')), false);
+    assert.equal(isB3LunarYearUncertain({ day: 1, month: 1 }), false);
+});
+
 test('the compatibility report is reproducible and holds no birth rows', async () => {
     const { build, JSON_PATH } = await import('../scripts/calendarV4Compatibility.mjs');
     assert.deepEqual(build({ check: true }), [], 'calendarV4Compatibility --check');

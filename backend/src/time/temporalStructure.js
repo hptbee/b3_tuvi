@@ -14,7 +14,8 @@ import { validateChartInput } from '../engine/chartInput.js';
 import { DIA_CHI } from '../engine/constants.js';
 import { copyData } from '../knowledge/conditional/contract.js';
 import { mapAnnualStarToPalace } from './thienDuc.js';
-import { classifyViewDate, isoDate, WINDOW_DATES } from './calendarEvidence.js';
+import { classifyViewDate } from './calendarEvidence.js';
+import { convertB3, isB3LunarYearUncertain } from '../calendar/b3Calendar.js';
 
 export const TEMPORAL_STRUCTURE_VERSION = 'b3.temporal-structure/1';
 export const LUU_THAI_TUE_CAPABILITY_ID = 'luu_thai_tue_position_quanshu';
@@ -68,12 +69,14 @@ function natalConventions(chart) {
     const out = [], l = chart.lunar ?? {}, i = chart.input ?? {};
     if (l.isLeapMonth === true) out.push('NATAL_LEAP_MONTH_CONVENTION');
     if ([i.year, i.month, i.day].every(Number.isInteger)) {
-        if (WINDOW_DATES[isoDate({ year: i.year, month: i.month, day: i.day })]) out.push('NATAL_DATE_IN_AMBIGUOUS_CALENDAR_WINDOW');
+        // Calendar V4: the natal civil date's lunar year is boundary-uncertain under the B3 convention.
+        if (isB3LunarYearUncertain({ year: i.year, month: i.month, day: i.day })) out.push('NATAL_DATE_IN_AMBIGUOUS_CALENDAR_WINDOW');
         // Day rolls at 23:00 under the alternative reading (E-A9-01): a 23:xx birth on the last day before Tet.
         if (i.hour === 23) {
             const next = new Date(Date.UTC(i.year, i.month - 1, i.day + 1));
-            const n = solarToLunar(next.getUTCDate(), next.getUTCMonth() + 1, next.getUTCFullYear());
-            if (n.lunarYear && n.lunarMonth === 1 && n.lunarDay === 1 && !n.isLeapMonth && l.lunarYear === n.lunarYear - 1) out.push('NATAL_YEAR_TY_ROLLOVER_CONVENTION');
+            const conv = convertB3({ day: next.getUTCDate(), month: next.getUTCMonth() + 1, year: next.getUTCFullYear() });
+            const n = conv.ok ? conv.lunar : {};
+            if (n.lunarYear &&n.lunarMonth === 1 && n.lunarDay === 1 && !n.isLeapMonth && l.lunarYear === n.lunarYear - 1) out.push('NATAL_YEAR_TY_ROLLOVER_CONVENTION');
         }
     }
     return out;
@@ -99,7 +102,7 @@ export function luuThaiTuePosition(normalizedChart, rawOptions = {}) {
     if (hasDate) {
         const d = view.date;
         if (!onlyKeys(d, ['day', 'month', 'year']) || Object.keys(d).length !== 3 || ![d.day, d.month, d.year].every(Number.isInteger)
-            || !validateChartInput({ ...d, hour: 0, gender: 1 }, { legacyConverterRange: true }).ok || (d.year === 1200 && d.month === 1 && d.day < 31)) return result('INVALID_INPUT', 'INVALID_VIEW_DATE');
+            || !validateChartInput({ ...d, hour: 0, gender: 1 }).ok) return result('INVALID_INPUT', 'INVALID_VIEW_DATE');
     }
     if (Object.hasOwn(view, 'timezone') && view.timezone !== TIMEZONE) return result('UNSUPPORTED_CONVENTION', 'UNSUPPORTED_TIMEZONE');
     if (Object.hasOwn(conventions, 'yearBoundary') && conventions.yearBoundary !== YEAR_BOUNDARY) return result('UNSUPPORTED_CONVENTION', 'UNSUPPORTED_YEAR_BOUNDARY');
@@ -110,8 +113,9 @@ export function luuThaiTuePosition(normalizedChart, rawOptions = {}) {
     if (hasDate) {
         if (view.timezone !== TIMEZONE) return result('UNSUPPORTED_CONVENTION', 'TIMEZONE_UNSPECIFIED');
         if (conventions.yearBoundary !== YEAR_BOUNDARY) return result('UNSUPPORTED_CONVENTION', 'YEAR_BOUNDARY_UNSPECIFIED');
-        const lunar = solarToLunar(view.date.day, view.date.month, view.date.year);
-        if (!lunar.lunarDay || !lunar.lunarMonth || !lunar.lunarYear || DIA_CHI[lunar.chiIndex] !== lunar.chiName) return result('INVALID_INPUT', 'VIEW_DATE_OUTSIDE_CALENDAR');
+        const conversion = convertB3(view.date);
+        const lunar = conversion.ok ? conversion.lunar : null;
+        if (!lunar || DIA_CHI[lunar.chiIndex] !== lunar.chiName) return result('INVALID_INPUT', 'VIEW_DATE_OUTSIDE_CALENDAR');
         if (hasBranch && view.yearBranch !== lunar.chiName) return result('INVALID_INPUT', 'CONFLICTING_VIEW_BRANCH');
         lunarYear = lunar.lunarYear; yearBranch = lunar.chiName; origin = 'solarToLunar'; viewLunar = lunar;
     }

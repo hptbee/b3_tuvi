@@ -101,14 +101,11 @@ test('Tết boundary: view on Tết day takes the new branch, the day before kee
                 assert.deepEqual([onTet.status, onTet.reason, onTet.branch], ['INVALID_INPUT', 'VIEW_DATE_BEFORE_NATAL_YEAR', null], `${key} ${c.year}`);
                 continue;
             }
-            if (c.year === 1968) {
-                // 1968-01-29 is a North/South calendar divergence date (TSV-13w): the date does not fix the year.
-                assert.deepEqual([onTet.status, onTet.reason, onTet.branch, onTet.palaceId, onTet.functionId], ['UNRESOLVED', 'NORTH_SOUTH_CALENDAR_YEAR_DIVERGENCE', null, null, null], key);
-            } else {
-                assert.equal(onTet.status, 'SUPPORTED');
-                assert.deepEqual([onTet.view.lunarYear, onTet.view.yearBranch, onTet.view.origin, onTet.branch, onTet.palaceId, onTet.functionId],
-                    [c.year, c.chiName, 'solarToLunar', c.chiName, palaceIdOf(c.chiName), n.fn[c.chiName]], `${key} ${c.year} Tết`);
-            }
+            // Calendar V4: 1968-01-29 is an ordinary SUPPORTED date under the B3 UTC+7 convention (the North/South window is
+            // documentation only, OD-CAL-04), so every Tết in the table, 1968 included, takes the new branch.
+            assert.equal(onTet.status, 'SUPPORTED');
+            assert.deepEqual([onTet.view.lunarYear, onTet.view.yearBranch, onTet.view.origin, onTet.branch, onTet.palaceId, onTet.functionId],
+                [c.year, c.chiName, 'solarToLunar', c.chiName, palaceIdOf(c.chiName), n.fn[c.chiName]], `${key} ${c.year} Tết`);
             const eve = luuThaiTuePosition(n.chart, dated(prev.getUTCDate(), prev.getUTCMonth() + 1, prev.getUTCFullYear()));
             if (c.year - 1 < n.year) {
                 // The day before natal Tết is the previous lunar year: no flowing year yet.
@@ -130,8 +127,8 @@ test('Vietnam-specific Tết dates (2007, 1985) are honoured, not the Chinese on
     assert.equal(luuThaiTuePosition(n.chart, dated(19, 2, 1985)).branch, 'Sửu');
     assert.equal(luuThaiTuePosition(n.chart, dated(20, 1, 1985)).branch, 'Tí');
     // 1968: Tết Mậu Thân on 29 Jan in the Vietnamese table (China 30 Jan); natal A is born on it.
-    // Since TSV-13w the Tết day itself is UNRESOLVED (South UTC+8 calendar puts Tết on 30 Jan); the next day is Thân.
-    assert.equal(luuThaiTuePosition(n.chart, dated(29, 1, 1968)).status, 'UNRESOLVED');
+    // Calendar V4: the B3 convention is UTC+7, so the Tết day itself is Thân (the South UTC+8 date, 30 Jan, is a historical note only).
+    assert.equal(luuThaiTuePosition(n.chart, dated(29, 1, 1968)).branch, 'Thân');
     assert.equal(luuThaiTuePosition(n.chart, dated(30, 1, 1968)).branch, 'Thân');
     assert.equal(luuThaiTuePosition(n.chart, dated(28, 1, 1968)).reason, 'VIEW_DATE_BEFORE_NATAL_YEAR');
 });

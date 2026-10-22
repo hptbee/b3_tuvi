@@ -248,7 +248,7 @@ test('isolation: nothing outside backend/src/calendar and the scripts/tests impo
     for (const name of ['engine', 'interpretation', 'routes', 'time']) assert.ok(statSync(join(BACKEND, 'src', name)).isDirectory());
     const own = readFileSync(join(BACKEND, 'src', 'calendar', 'calendarProfiles.js'), 'utf8');
     const imports = [...own.matchAll(/^import .* from '([^']+)'/gm)].map((m) => m[1]);
-    assert.deepEqual(imports.sort(), ['../engine/chartInput.js', '../engine/lunar.js', '../time/calendarEvidence.js', 'node:crypto', 'node:fs']);
+    assert.deepEqual(imports.sort(), ['../engine/chartInput.js', '../engine/lunar.js', './legacyConverterEvidence.js', 'node:crypto', 'node:fs']);
     assert.doesNotMatch(own, /independentLunisolar/);
 });
 

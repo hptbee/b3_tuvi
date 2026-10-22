@@ -324,8 +324,8 @@ test('FIX E-08 L2 (Calendar V4): validateChartInput accepts exactly 1960-01-01..
     // A non-existent date is still reported as such (no range code); a real out-of-range date with other faults keeps the code.
     assert.deepEqual(v(30, 2, 1959).errors, ['Ngày dương lịch không tồn tại']);
     assert.equal(v(30, 2, 1959).code, undefined);
-    // Pre-V4 converter range (31 Jan 1200..), kept only for the time-context view dates until they move to convertB3.
-    const legacy = (day, month, year) => validateChartInput({ day, month, year, hour: 5, gender: 1 }, { legacyConverterRange: true });
-    for (let day = 1; day <= 30; day++) assert.deepEqual(legacy(day, 1, 1200).errors, ['Ngày dương lịch phải từ 31/01/1200 đến 31/12/2199'], `${day}/1/1200`);
-    assert.equal(legacy(31, 1, 1200).ok, true); assert.equal(legacy(31, 12, 2199).ok, true); assert.equal(legacy(1, 1, 1199).ok, false);
+    // The Phase 1 `legacyConverterRange` option (pre-V4 range 31 Jan 1200.. for time-context view dates) is gone: view dates now use
+    // this same gate, and an unknown second argument changes nothing.
+    assert.equal(validateChartInput({ day: 31, month: 1, year: 1200, hour: 5, gender: 1 }, { legacyConverterRange: true }).ok, false);
+    assert.equal(validateChartInput.length, 1);
 });

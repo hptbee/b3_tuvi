@@ -1,5 +1,6 @@
 // Internal temporal context. Calendar observations and source-scoped placements never grant interpretation.
 import { solarToLunar } from '../engine/lunar.js';
+import { B3_SUPPORTED_RANGE, convertB3 } from '../calendar/b3Calendar.js';
 import { validateChartInput } from '../engine/chartInput.js';
 import { THIEN_CAN, DIA_CHI } from '../engine/constants.js';
 import { copyData } from '../knowledge/conditional/contract.js';
@@ -16,8 +17,8 @@ import { luuThaiTuePosition,LUU_THAI_TUE_PROFILE, LUU_THAI_TUE_SOURCES } from '.
 export const TIME_CONTEXT_VERSION = 'b3.fortune-time-context/1';
 export const TIME_CONTEXT_REVISION = 'time-context-v2-additive';
 export const VIETNAM_TIMEZONE = 'Asia/Ho_Chi_Minh';
-// Actual supported converter dates, not the less precise year-only bounds accepted by chartInput.
-export const TIME_CALENDAR_RANGE = Object.freeze({ min: '1200-01-31', max: '2199-12-31' });
+// Calendar V4 (OD-CAL-01): view dates follow the B3 supported range.
+export const TIME_CALENDAR_RANGE = Object.freeze({ min: B3_SUPPORTED_RANGE.from, max: B3_SUPPORTED_RANGE.to });
 const CAPABILITIES = ['dai_han_label', 'dai_han_modern', 'tieu_han', 'tieu_han_modern', 'luu_nien', 'luu_tinh', 'tu_hoa_han', 'leap_month_fortune', 'thien_duc', 'nguyet_duc', 'luu_thai_tue'];
 // Static per-capability identity. A profile or locator change is a one-line edit here.
 const CAPABILITY_META = Object.freeze({ luu_thai_tue: { profile: LUU_THAI_TUE_PROFILE, sources: LUU_THAI_TUE_SOURCES } });
@@ -29,7 +30,8 @@ function rejectInput(code) {
 }
 const object = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const keys = (v, allowed) => object(v) && Object.keys(v).every(k => allowed.includes(k));
-const year = v => Number.isInteger(v) && v >= 1200 && v <= 2199;
+const year = v => Number.isInteger(v) && v >= 1200 && v <= 2199; // natal lunar year of a supplied chart
+const viewYear = v => Number.isInteger(v) && v >= 1960 && v <= 2199; // OD-CAL-01 view range
 const present = (v, k) => Object.hasOwn(v, k);
 const unique = xs => [...new Set(xs)].sort();
 function freeze(value) {
@@ -82,7 +84,7 @@ function parseOptions(raw) {
     const view = opts.view ?? {}, conventions = opts.conventions ?? {};
     if (!keys(view, ['year', 'date', 'nominalAge', 'yearStem', 'yearBranch', 'timezone']) || !keys(conventions, ['ageConvention', 'yearBoundary', 'leapMonth'])) rejectInput('INVALID_TEMPORAL_OPTIONS');
     if (present(opts, 'view') && opts.view === null || present(opts, 'conventions') && opts.conventions === null) rejectInput('INVALID_TEMPORAL_OPTIONS');
-    if (present(view, 'year') && !year(view.year)) rejectInput('INVALID_VIEW_YEAR');
+    if (present(view, 'year') && !viewYear(view.year)) rejectInput('INVALID_VIEW_YEAR');
     if (present(view, 'nominalAge') && (!Number.isInteger(view.nominalAge) || view.nominalAge < 1 || view.nominalAge > 125)) rejectInput('INVALID_NOMINAL_AGE');
     if (present(view, 'yearStem') && !THIEN_CAN.includes(view.yearStem)) rejectInput('INVALID_VIEW_STEM');
     if (present(view, 'yearBranch') && !DIA_CHI.slice(1).includes(view.yearBranch)) rejectInput('INVALID_VIEW_BRANCH');
@@ -104,7 +106,7 @@ function parseOptions(raw) {
     if (present(view, 'date')) {
         const d = view.date;
         if (!keys(d, ['day', 'month', 'year']) || Object.keys(d).length !== 3 || ![d.day, d.month, d.year].every(Number.isInteger) ||
-            !validateChartInput({ ...d, hour: 0, gender: 1 }, { legacyConverterRange: true }).ok || d.year === 1200 && d.month === 1 && d.day < 31) rejectInput('INVALID_VIEW_DATE');
+            !validateChartInput({ ...d, hour: 0, gender: 1 }).ok) rejectInput('INVALID_VIEW_DATE');
         if (present(view, 'year') && view.year !== d.year) rejectInput('CONFLICTING_VIEW_YEAR');
     }
     const ages = [view.nominalAge, opts.majorPeriod?.nominalAge, opts.minorPeriod?.nominalAge].filter(v => v !== undefined);
@@ -114,8 +116,8 @@ function parseOptions(raw) {
     // both supported endpoints without selecting one or filling any missing fields.
     const civilYear = view.year ?? view.date?.year;
     if (civilYear !== undefined && (view.yearStem || view.yearBranch)) {
-        const candidates = [solarToLunar(civilYear === 1200 ? 31 : 1, 1, civilYear), solarToLunar(31, 12, civilYear)];
-        if (!candidates.some(l => l.lunarYear && (!view.yearStem || view.yearStem === l.canName) &&
+        const candidates = [convertB3({ day: 1, month: 1, year: civilYear }), convertB3({ day: 31, month: 12, year: civilYear })].filter(c => c.ok).map(c => c.lunar);
+        if (!candidates.some(l => l.lunarYear &&(!view.yearStem || view.yearStem === l.canName) &&
             (!view.yearBranch || view.yearBranch === l.chiName))) rejectInput('CONFLICTING_VIEW_CAN_CHI');
     }
     return { opts, view, conventions, pending };
@@ -216,8 +218,9 @@ export function createFortuneTimeContext(normalizedChart, rawOptions = {}) {
     if (conventions.leapMonth != null && conventions.leapMonth !== 'not_applied') conventionReasons.push('UNSUPPORTED_LEAP_MONTH_CONVENTION');
     let dateWindow = null;
     if (view.date && timezoneOK && conventions.yearBoundary === 'lunar_new_year') {
-        const lunar = solarToLunar(view.date.day, view.date.month, view.date.year);
-        if (!lunar.lunarDay || !lunar.lunarMonth || !lunar.lunarYear) return invalid(dto, 'VIEW_DATE_OUTSIDE_CALENDAR');
+        const conversion = convertB3(view.date);
+        if (!conversion.ok) return invalid(dto, 'VIEW_DATE_OUTSIDE_CALENDAR');
+        const lunar = conversion.lunar;
         if (lunar.lunarYear < chart.lunar.lunarYear) return invalid(dto, 'VIEW_DATE_BEFORE_NATAL_YEAR');
         const cls = classifyViewDate(view.date);
         if (cls.evidence !== 'SUPPORTED_WITH_CONVENTION') {

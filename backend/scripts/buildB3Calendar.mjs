@@ -46,7 +46,7 @@ const tupleAt = (months, jd) => {
 const key = (t) => t.join('|');
 
 /** Civil day numbers whose lunar date changes when one undecided near event moves across local midnight, by event kind. */
-function uncertainDays(events, info, nominalMonths, lo, hi) {
+function uncertainDays(events, info, nominalMonths, lo, hi, yearDays) {
     const out = new Map(); // jd -> reason
     const nearEvents = [...events.newMoons, ...events.terms].filter((ev) => ['ORACLE_NEAR', 'UNDECIDED'].includes(info.get(ev).state));
     for (const ev of nearEvents) {
@@ -67,6 +67,7 @@ function uncertainDays(events, info, nominalMonths, lo, hi) {
             const ta = tupleAt(a, jd), tb = tupleAt(b, jd);
             if (ta === null || tb === null || key(ta) === key(tb)) continue;
             if (out.get(jd) !== REASONS.newMoon) out.set(jd, reason);
+            if (ta[0] !== tb[0]) yearDays.add(jd); // the lunar YEAR itself changes when this event crosses midnight
         }
     }
     return out;
@@ -79,7 +80,8 @@ export function buildBody() {
     const { events, info } = classifiedEvents(raw, OFFSET);
     const nominalCal = buildCalendar(FIRST_LUNAR_YEAR, LAST_LUNAR_YEAR, { offset: OFFSET, events, margins: MARGIN_SET });
     const nominalMonths = monthList(nominalCal);
-    const uncertain = uncertainDays(events, info, nominalMonths, lo, hi);
+    const yearDays = new Set();
+    const uncertain = uncertainDays(events, info, nominalMonths, lo, hi, yearDays);
 
     const overrides = [], uncertainSpans = [];
     const counts = { days: hi - lo + 1, overrideDays: 0, uncertainDays: 0, uncertainDaysDifferingFromUtc7Nominal: 0, uncertainNewMoonDays: 0, uncertainTermDays: 0 };
@@ -123,7 +125,9 @@ export function buildBody() {
             counts
         },
         overrides,
-        uncertain: uncertainSpans
+        uncertain: uncertainSpans,
+        // Civil dates (all inside an uncertain span) whose lunar YEAR differs if the undecided event crosses midnight.
+        lunarYearUncertain: [...yearDays].sort((x, y) => x - y).map((jd) => isoOf(jd))
     };
 }
 
@@ -132,10 +136,10 @@ export const bodySha256 = (body) => sha256(JSON.stringify(body));
 /** One span per line keeps diffs reviewable. */
 export function serialize(body) {
     const line = (x) => `    ${JSON.stringify(x)}`;
-    const { overrides, uncertain, ...head } = body;
+    const { overrides, uncertain, lunarYearUncertain, ...head } = body;
     const sha = bodySha256(body);
     const headText = JSON.stringify({ ...head, dataSha256: sha }, null, 2);
-    return `${headText.slice(0, -2)},\n  "overrides": [\n${overrides.map(line).join(',\n')}\n  ],\n  "uncertain": [\n${uncertain.map(line).join(',\n')}\n  ]\n}\n`;
+    return `${headText.slice(0, -2)},\n  "overrides": [\n${overrides.map(line).join(',\n')}\n  ],\n  "uncertain": [\n${uncertain.map(line).join(',\n')}\n  ],\n  "lunarYearUncertain": [\n${lunarYearUncertain.map(line).join(',\n')}\n  ]\n}\n`;
 }
 
 export function build({ check = false } = {}) {

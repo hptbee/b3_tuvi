@@ -88,8 +88,8 @@ test('explicit sections: natal, view, age, profiles, structure, provenance, summ
 });
 
 test('view date outside the supported converter range is an explicit status, never a computed value', () => {
-    assert.deepEqual([TIME_CALENDAR_RANGE.min, TIME_CALENDAR_RANGE.max], ['1200-01-31', '2199-12-31']);
-    for (const [d, m, y] of [[1, 1, 2200], [1, 1, 3000], [30, 1, 1200], [1, 1, 1199]]) {
+    assert.deepEqual([TIME_CALENDAR_RANGE.min, TIME_CALENDAR_RANGE.max], ['1960-01-01', '2199-12-31']); // Calendar V4 (OD-CAL-01)
+    for (const [d, m, y] of [[1, 1, 2200], [1, 1, 3000], [30, 1, 1200], [1, 1, 1199], [31, 1, 1200], [31, 12, 1959], [1, 1, 1900]]) {
         const dto = createFortuneTimeContext(natal90, dated(d, m, y));
         assert.equal(dto.status, 'INVALID_INPUT');
         assertClosedPointer(dto, 'INVALID_INPUT', dto.reasons[0]);
@@ -117,8 +117,9 @@ test('view in the natal lunar year, before it, and birth on Tet day', () => {
     const sameYear = createFortuneTimeContext(natalTet68, dated(1, 6, 1968));
     assert.equal(sameYear.status, 'SUPPORTED'); assertPointer(sameYear, natalTet68, 'Thân', 1968);
     // On the birth/Tet day itself the year is already 1968.
-    // 1968-01-29 is a North/South divergence date (TSV-13w), so natal A's own Tet day is UNRESOLVED; natal B (Tet 1985-01-21) is clean.
-    assertClosedPointer(createFortuneTimeContext(natalTet68, dated(29, 1, 1968)), 'UNRESOLVED', 'NORTH_SOUTH_CALENDAR_YEAR_DIVERGENCE');
+    // Calendar V4: 1968-01-29 is a SUPPORTED date under the B3 UTC+7 convention (the North/South divergence is a historical note),
+    // so natal A's own Tet day already carries lunar year 1968 (Than).
+    assertPointer(createFortuneTimeContext(natalTet68, dated(29, 1, 1968)), natalTet68, 'Thân', 1968);
     const natalTet85 = chartForDate(21, 1, 1985);
     assert.equal(natalTet85.lunar.lunarYear, 1985);
     const tetDay = createFortuneTimeContext(natalTet85, dated(21, 1, 1985));
@@ -128,10 +129,14 @@ test('view in the natal lunar year, before it, and birth on Tet day', () => {
     const before = createFortuneTimeContext(natalTet68, dated(28, 1, 1968));
     assert.equal(before.status, 'INVALID_INPUT');
     assertClosedPointer(before, 'INVALID_INPUT', 'VIEW_DATE_BEFORE_NATAL_YEAR');
-    // A much earlier civil year is refused by the earlier year-level guard.
-    assertClosedPointer(createFortuneTimeContext(natalTet68, dated(1, 6, 1950)), 'INVALID_INPUT', 'VIEW_YEAR_BEFORE_NATAL_YEAR');
+    // A much earlier date is refused: 1950 is now outside the product range (INVALID_VIEW_DATE, Calendar V4); an in-range date
+    // before the natal year (1970 for a 1985 natal) is refused by the natal-year guard.
+    assertClosedPointer(createFortuneTimeContext(natalTet68, dated(1, 6, 1950)), 'INVALID_INPUT', 'INVALID_VIEW_DATE');
+    assertClosedPointer(createFortuneTimeContext(natalTet85, dated(1, 6, 1970)), 'INVALID_INPUT', 'VIEW_YEAR_BEFORE_NATAL_YEAR'); // the earlier year-level guard
     // A bare view year before the natal year is refused at context level.
-    assertClosedPointer(createFortuneTimeContext(natalTet68, { view: { year: 1950, timezone: TZ }, conventions: { ...conv } }), 'INVALID_INPUT', 'VIEW_YEAR_BEFORE_NATAL_YEAR');
+    // (the original 1950 probe is now below the 1960 view-year range -> INVALID_VIEW_YEAR; 1965 keeps the natal-year check covered.)
+    assertClosedPointer(createFortuneTimeContext(natalTet68, { view: { year: 1950, timezone: TZ }, conventions: { ...conv } }), 'INVALID_INPUT', 'INVALID_VIEW_YEAR');
+    assertClosedPointer(createFortuneTimeContext(natalTet68, { view: { year: 1965, timezone: TZ }, conventions: { ...conv } }), 'INVALID_INPUT', 'VIEW_YEAR_BEFORE_NATAL_YEAR');
 });
 
 test('a view date inside a leap month does not change the pointer; leap-month fortune stays unsupported', () => {
