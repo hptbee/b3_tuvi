@@ -40,3 +40,6 @@
   .star-meaning-header button { width: 100%; }
 }
 @media print { .star-meaning-panel { display: none !important; } }
+
+.star-meaning-return { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.star-meaning-return button { flex: 1 1 12rem; }

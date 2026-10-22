@@ -139,3 +139,47 @@ it('ignores late results across A to B to A selection, including a transport tha
   expect(screen.getByText('CURRENT_SYNTHETIC')).toBeVisible();
   expect(document.body.textContent).not.toMatch(/STALE_A|STALE_B/);
 });
+
+
+it('opens knowledge directly from the chart-scoped directory without clearing formation or independent time state', async () => {
+  const user = userEvent.setup();
+  const onClearTimeFocus = vi.fn();
+  const props = { tuviInfo: info, onClearTimeFocus,
+    formation: { id: 'fixture', name: 'Cấu trúc thử', palaceIds: [1] },
+    timeFocus: { id: 'dai_han_modern', palaceId: 7, label: 'Đại hạn', detail: 'mẫu' } };
+  const view = render(<TuViChart {...props} />);
+  await user.click(screen.getByText('Tìm sao trên lá số', { selector: 'summary' }));
+  await user.click(screen.getByRole('button', { name: 'Danh mục chính tinh' }));
+  expect(view.container.querySelector('.palace-box.is-selected')).toBeNull();
+  const source = screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi tại cung MỆNH', exact: true });
+  await user.click(source);
+  const panel = screen.getByRole('region', { name: 'Ý nghĩa sao Tử Vi' });
+  expect(panel.querySelector('h3')).toHaveFocus();
+  expect(await within(panel).findByText('Nội dung luận giải chưa được phát hành.')).toBeVisible();
+  expect(view.container.querySelector('[data-position="1"]')).toHaveClass('is-selected', 'is-formation');
+  expect(view.container.querySelector('[data-position="7"]')).toHaveClass('is-time-focused');
+  expect(onClearTimeFocus).not.toHaveBeenCalled();
+  await user.click(within(panel).getByRole('button', { name: 'Đóng ý nghĩa sao' }));
+  expect(screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi', exact: true })).toHaveFocus();
+  await user.click(screen.getByRole('button', { name: 'Đóng thông tin' }));
+  expect(source).toHaveFocus();
+  expect(view.container.querySelector('[data-position="7"]')).toHaveClass('is-time-focused');
+  expect(onClearTimeFocus).not.toHaveBeenCalled();
+  expect(fetch).not.toHaveBeenCalled();
+});
+
+it('uses the same direct knowledge action inline and discards it when changing charts', async () => {
+  const user = userEvent.setup();
+  const view = render(<TuViChart tuviInfo={info} />);
+  await user.click(screen.getByRole('button', { name: 'Đọc liên tục' }));
+  await user.click(screen.getByText('Tìm sao trên lá số', { selector: 'summary' }));
+  await user.click(screen.getByRole('button', { name: 'Danh mục chính tinh' }));
+  await user.click(screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi tại cung MỆNH', exact: true }));
+  const reading = screen.getByRole('region', { name: 'Đọc cấu trúc lá số' });
+  expect(within(reading).getByRole('region', { name: 'Ý nghĩa sao Tử Vi' }).querySelector('h3')).toHaveFocus();
+  expect(screen.queryByRole('dialog')).toBeNull();
+  view.rerender(<TuViChart tuviInfo={{ ...info, boxes: { 2: { cungName: 'CUNG MỚI', majorStars: [], goodStars: [], badStars: [] } } }} />);
+  expect(screen.queryByRole('region', { name: 'Ý nghĩa sao Tử Vi' })).toBeNull();
+  expect(view.container.querySelector('.is-selected')).toBeNull();
+  expect(screen.getByRole('button', { name: 'Tất cả sao' })).toHaveAttribute('aria-pressed', 'true');
+});

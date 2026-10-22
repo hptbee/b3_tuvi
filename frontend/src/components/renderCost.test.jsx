@@ -109,3 +109,19 @@ it('opens and closes star knowledge without re-rendering any of the twelve palac
   expect(container.querySelectorAll('.tuvi-chart')).toHaveLength(1);
   expect(container.querySelectorAll('.palace-box')).toHaveLength(12);
 });
+
+
+it('keeps browsing local and changes only the selected palace for direct directory knowledge', async () => {
+  const user = userEvent.setup();
+  render(<TuViChart tuviInfo={chartData.tuviInfo} />);
+  const before = palaceRenders.count;
+  await user.click(screen.getByText('Tìm sao trên lá số', { selector: 'summary' }));
+  await user.click(screen.getByRole('button', { name: 'Danh mục chính tinh' }));
+  await user.type(screen.getByRole('searchbox', { name: 'Tìm tên sao' }), 'tu vi');
+  expect(palaceRenders.count - before).toBe(0);
+  await user.click(screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi tại cung MỆNH', exact: true }));
+  expect(palaceRenders.count - before).toBe(1);
+  const after = palaceRenders.count;
+  await user.click(screen.getByRole('button', { name: 'Đóng ý nghĩa sao' }));
+  expect(palaceRenders.count - after).toBe(0);
+});

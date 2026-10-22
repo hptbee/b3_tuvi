@@ -8,6 +8,55 @@ import { createRequire } from 'node:module';
 const chartUrl = '/la-so?day=15&month=6&year=1990&hour=8&gender=1';
 const require = createRequire(import.meta.url);
 
+test('main-star directory opens the existing knowledge panel with native focus across reading modes', async ({ page }) => {
+  const forbidden = [];
+  page.on('request', request => { if (/\/api\/(?:meanings|star-knowledge)/.test(request.url())) forbidden.push(request.url()); });
+  const artifactDir = path.resolve('..', '.b3', 'autodev', 'star-knowledge-explorer-v2');
+  await mkdir(artifactDir, { recursive: true });
+  for (const width of [320, 375, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(chartUrl);
+    const inline = width === 320 || width === 390;
+    if (inline) await page.getByRole('button', { name: 'Đọc liên tục', exact: true }).click();
+    await page.locator('.chart-star-explorer > summary').click();
+    const beforeBrowse = await page.locator('.palace-box.is-selected').evaluateAll(nodes => nodes.map(node => node.dataset.position));
+    await page.getByRole('button', { name: 'Danh mục chính tinh', exact: true }).click();
+    await expect(page.locator('.star-explorer-directory-note')).toContainText('14 / 14 chính tinh, 14 vị trí');
+    await expect(page.getByRole('list', { name: 'Kết quả tìm sao' }).getByRole('listitem')).toHaveCount(14);
+    const afterBrowse = await page.locator('.palace-box.is-selected').evaluateAll(nodes => nodes.map(node => node.dataset.position));
+    expect(afterBrowse).toEqual(beforeBrowse);
+    await page.getByRole('searchbox', { name: 'Tìm tên sao' }).fill('tu vi');
+    const source = page.getByRole('button', { name: /^Xem ý nghĩa sao Tử Vi tại cung/ });
+    for (const control of await page.locator('.star-explorer-modes button, .star-explorer-results button:visible').all()) {
+      expect((await control.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    }
+    const finder = page.locator('.chart-star-explorer');
+    expect(await finder.evaluate(node => node.getBoundingClientRect().right <= innerWidth)).toBe(true);
+    await finder.screenshot({ path: path.join(artifactDir, `directory-${width}.png`) });
+    await source.focus();
+    await page.keyboard.press('Enter');
+    const panel = page.getByRole('region', { name: 'Ý nghĩa sao Tử Vi', exact: true });
+    await expect(panel).toBeVisible();
+    await expect(panel.getByRole('heading').first()).toBeFocused();
+    await expect(panel).toContainText('Nội dung luận giải chưa được phát hành.');
+    await expect(page.getByRole('dialog')).toHaveCount(inline ? 0 : 1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+    expect(await panel.evaluate(async node => (await window.axe.run(node)).violations)).toEqual([]);
+    await panel.screenshot({ path: path.join(artifactDir, `knowledge-${width}.png`) });
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi', exact: true })).toBeFocused();
+    if (!inline) {
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      await expect(source).toBeFocused();
+    }
+    await expect(page.locator('.palace-box.is-selected')).toHaveCount(1);
+  }
+  expect(forbidden).toEqual([]);
+});
+
 test('star knowledge consumes Escape before the native palace dialog and restores both focus levels', async ({ page }) => {
   const forbidden = [];
   page.on('request', request => { if (/\/api\/(?:meanings|public-star|star-knowledge)/.test(request.url())) forbidden.push(request.url()); });

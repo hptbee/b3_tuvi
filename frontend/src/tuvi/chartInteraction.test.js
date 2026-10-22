@@ -6,17 +6,17 @@ const act = (type, palaceId, extra = {}) => ({ type, chart, palaceId, ...extra }
 
 it('selects a star at its actual palace, then closes without losing the selection', () => {
   const selected = reduce(INITIAL_INTERACTION, act('select', 3, { starKey: 'star-3' }));
-  expect(selected).toEqual({ chart, palaceId: 3, starKey: 'star-3', focusedPosition: 3, open: true });
-  expect(reduce(selected, { type: 'close', chart })).toEqual({ ...selected, open: false });
-  expect(INITIAL_INTERACTION).toEqual({ chart: null, palaceId: null, starKey: null, focusedPosition: null, open: false });
+  expect(selected).toEqual({ chart, palaceId: 3, starKey: 'star-3', focusedPosition: 3, open: true, knowledgeOpen: false });
+  expect(reduce(selected, { type: 'close', chart })).toEqual({ ...selected, open: false, knowledgeOpen: false });
+  expect(INITIAL_INTERACTION).toEqual({ chart: null, palaceId: null, starKey: null, focusedPosition: null, open: false, knowledgeOpen: false });
 });
 
 it('keeps browsing focus and selection independently clearable', () => {
   const selected = reduce(INITIAL_INTERACTION, act('select', 2, { starKey: 'star-2' }));
   const focused = reduce(selected, act('focus', 8));
-  expect(focused).toMatchObject({ palaceId: 2, starKey: 'star-2', focusedPosition: 8, open: true });
+  expect(focused).toMatchObject({ palaceId: 2, starKey: 'star-2', focusedPosition: 8, open: true, knowledgeOpen: false });
   const cleared = reduce(focused, { type: 'clear_selection', chart });
-  expect(cleared).toEqual({ chart, palaceId: null, starKey: null, focusedPosition: 8, open: false });
+  expect(cleared).toEqual({ chart, palaceId: null, starKey: null, focusedPosition: 8, open: false, knowledgeOpen: false });
   expect(reduce(cleared, { type: 'clear_selection', chart })).toBe(cleared);
 });
 
@@ -24,7 +24,7 @@ it('clears only the selected star while preserving a different reading focus and
   const selected = reduce(INITIAL_INTERACTION, act('select', 2, { starKey: 'star-2' }));
   const focused = reduce(selected, act('focus', 8));
   const cleared = reduce(focused, act('clear_star', 2));
-  expect(cleared).toEqual({ chart, palaceId: 2, starKey: null, focusedPosition: 8, open: true });
+  expect(cleared).toEqual({ chart, palaceId: 2, starKey: null, focusedPosition: 8, open: true, knowledgeOpen: false });
   expect(reduce(cleared, act('clear_star', 2))).toBe(cleared);
   expect(reduce(focused, act('clear_star', 8))).toBe(focused);
   expect(reduce(focused, { type: 'clear_star', chart: { palaces: chart.palaces }, palaceId: 2 })).toBe(focused);
@@ -45,9 +45,9 @@ it('resets a new chart and ignores late close/clear actions from the previous ch
   const previous = reduce(INITIAL_INTERACTION, act('select', 2));
   const nextChart = { palaces: chart.palaces };
   const next = reduce(previous, { type: 'focus', chart: nextChart, palaceId: 7 });
-  expect(next).toEqual({ chart: nextChart, palaceId: null, starKey: null, focusedPosition: 7, open: false });
+  expect(next).toEqual({ chart: nextChart, palaceId: null, starKey: null, focusedPosition: 7, open: false, knowledgeOpen: false });
   for (const type of ['close', 'clear_selection']) expect(reduce(next, { type, chart })).toBe(next);
-  expect(reduce(previous, { type: 'select', chart: nextChart, palaceId: 1, open: false })).toEqual({ chart: nextChart, palaceId: 1, starKey: null, focusedPosition: 1, open: false });
+  expect(reduce(previous, { type: 'select', chart: nextChart, palaceId: 1, open: false })).toEqual({ chart: nextChart, palaceId: 1, starKey: null, focusedPosition: 1, open: false, knowledgeOpen: false });
 });
 
 it('keeps redundant actions referentially stable and ignores unknown commands', () => {
@@ -67,6 +67,23 @@ it('preserves bounded invariants for every pair of physical palace transitions',
     expect(browsed.starKey).toBe(`star-${from}`);
     expect(browsed.focusedPosition).toBe(to);
     const next = reduce(browsed, act('select', to));
-    expect(next).toMatchObject({ palaceId: to, starKey: null, focusedPosition: to, open: true });
+    expect(next).toMatchObject({ palaceId: to, starKey: null, focusedPosition: to, open: true, knowledgeOpen: false });
   }
+});
+
+
+it('owns knowledge visibility with the selected physical star and rejects obsolete chart actions', () => {
+  const selected = reduce(INITIAL_INTERACTION, act('select', 3, { starKey: 'star-3', knowledge: true }));
+  expect(selected).toMatchObject({ palaceId: 3, starKey: 'star-3', knowledgeOpen: true });
+  const focused = reduce(selected, act('focus', 7));
+  expect(focused.knowledgeOpen).toBe(true);
+  const closed = reduce(focused, { type: 'knowledge_visibility', chart, open: false });
+  expect(closed).toEqual({ ...focused, knowledgeOpen: false });
+  expect(reduce(closed, { type: 'knowledge_visibility', chart, open: false })).toBe(closed);
+  expect(reduce(closed, { type: 'knowledge_visibility', chart: { palaces: chart.palaces }, open: true })).toBe(closed);
+  expect(reduce(closed, { type: 'knowledge_visibility', chart, open: 'true' })).toBe(closed);
+  expect(reduce(selected, act('clear_star', 3)).knowledgeOpen).toBe(false);
+  expect(reduce(selected, { type: 'close', chart }).knowledgeOpen).toBe(false);
+  expect(reduce(selected, act('select', 3, { starKey: 'star-3' })).knowledgeOpen).toBe(false);
+  expect(reduce(INITIAL_INTERACTION, act('select', 3, { knowledge: true })).knowledgeOpen).toBe(false);
 });
