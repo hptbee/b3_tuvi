@@ -1,4 +1,4 @@
-﻿# Calendar profiles V3: contract
+# Calendar profiles V3: contract
 
 Status: internal, opt-in, not wired to any runtime path. Plan: [CALENDAR_V3_PLAN](../../planning/CALENDAR_V3_PLAN.md) decisions 2 to 4.
 
