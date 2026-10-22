@@ -813,6 +813,18 @@ test('analysis time.research keeps status enums only: no repository paths or exc
     }
 });
 
+test('analysis time: the lưu niên Thái Tuế pointer stays internal (E-A9-04 REQUIRES_POLICY_CHANGE)', async () => {
+    // Guard, not a feature: a new public temporal field needs an owner decision (FRONTEND_API_HANDOFF.md, G13).
+    for (const body of [BIRTH, { ...BIRTH, viewYearBranch: 'Tí' }, { ...BIRTH, viewYearBranch: 'Ngọ' }]) {
+        const { time } = (await post('/api/interpretations/analyze', body)).json;
+        assert.equal(time.capabilities.luu_nien.status, 'blocked');
+        assert.equal(time.research.luu_nien, 'BLOCKED_SOURCE');
+        assert.equal(Object.hasOwn(time.capabilities, 'luu_thai_tue'), false);
+        const text = JSON.stringify(time);
+        assert.doesNotMatch(text, /luu_thai_tue|quanshu-ming-qing|luuThaiTue|temporal-structure/);
+    }
+});
+
 // ---------------------------------------------------------------- numerology (own contract; shape smoke only)
 
 test('Numerology routes keep their own envelope and share no-store', async () => {
