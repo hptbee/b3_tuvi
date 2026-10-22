@@ -33,7 +33,7 @@ Evidential basis: the rule rests on **one worked example** (Mệnh at Tí, Thái
 - Output (frozen): `{ version, id, status, reason, profile, sources, view: { lunarYear, yearBranch, origin }, branch, palaceId, functionId, boundaries, publicFortune: false, interpretation: null, interpretationStatus: 'blocked', publicRelease: 'withheld' }`. Only ids, branch names and enums appear. There is no `functionLabel` and no text.
 - `boundaries` records what is not applied: `flowYearMenhRotation: 'not_applied'` (TC-18 does not state a lưu-niên Mệnh rotation), `schoolVariant: 'trung_chau_not_applied'` (Trung Châu is reported to differ, `sources.json:143`, secondary and unverified), `leapMonth: 'not_relevant_to_year_pointer'`.
 - Status vocabulary, as in the time context: SUPPORTED, INVALID_INPUT, INSUFFICIENT_INPUT, UNSUPPORTED_CONVENTION. Malformed natal layouts, accessor traps and conflicts are refused, never guessed.
-- Wiring: none. No route, `timeOverlay`, `/analyze`, `createFortuneTimeContext` or any other `backend/src` file imports the module, and a test checks this. `luu_nien` stays `blocked` with `no_approved_formula`, so default outputs are unchanged.
+- Wiring: the only importer is the internal opt-in `createFortuneTimeContext`, which exposes it as capability `luu_thai_tue` (see [TIME_CONTEXT_V2](TIME_CONTEXT_V2.md)); it delegates here and repackages the result. No route, `timeOverlay` or `/analyze` imports the module (a test checks the importer list). `luu_nien` stays `blocked` with `no_approved_formula`, so default outputs are unchanged.
 
 ### 2.3 Independent oracle
 The earlier objection was "positional, low value, tautological oracle". That still holds for the last step: branch to `palaceId` is the engine id convention. The parts that can fail are the year identity and the natal function, and both are checked here against values not produced by the engine.
@@ -74,6 +74,6 @@ Tang Môn is placed "two positions in front of" (前二位) the flowing-year Th�
 
 ## 4. Owner follow-ups
 - Done: the test is registered in `backend/scripts/runTests.mjs` and classified in `docs/engineering/TEST_FIXTURES.md`.
-- Any exposure, UI, wiring into `createFortuneTimeContext` or interpretation requires a policy change (E-A9-04, REQUIRES_POLICY_CHANGE).
+- Any public exposure, UI or interpretation requires a policy change (E-A9-04, REQUIRES_POLICY_CHANGE).
 
 Model: claude-opus-5-5.
