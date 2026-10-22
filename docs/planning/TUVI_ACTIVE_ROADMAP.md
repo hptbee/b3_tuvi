@@ -48,7 +48,7 @@
 
 ## 3a. Domain progress (2026-10-21; no single completion percentage)
 
-**Latest sprint report:** [Backend & domain sprint](progress/2026-10-21_BACKEND_DOMAIN_SPRINT.md) (provisional profile audited, 8 candidates prepared but not added, Thái Tuế pointer, backend hardening, public API contract v1). Previous: [Autonomous adjudication](progress/2026-10-21_AUTONOMOUS_ADJUDICATION.md), [Shadow integration](progress/2026-10-22_SHADOW_INTEGRATION.md), [Semantic Engine V1](progress/2026-10-22_SEMANTIC_ENGINE_V1.md) (the last two misdated; done 2026-10-21).
+**Latest sprint report:** [Domain expansion & time analysis V2](progress/2026-10-22_DOMAIN_TIME_V2.md) (Draft PR #159: 6 disabled internal candidate entries under the fail-closed CO-1 rule, Time Context V2 with Thái Tuế evidence statuses, independent Meeus calendar oracle; nothing public). Previous: [Backend & domain sprint](progress/2026-10-21_BACKEND_DOMAIN_SPRINT.md) (merged in #156), [Autonomous adjudication](progress/2026-10-21_AUTONOMOUS_ADJUDICATION.md), [Shadow integration](progress/2026-10-22_SHADOW_INTEGRATION.md), [Semantic Engine V1](progress/2026-10-22_SEMANTIC_ENGINE_V1.md) (the last two misdated; done 2026-10-21).
 
 Each domain is assessed separately on evidence. Draft PRs are not on `main` until merged.
 
@@ -57,10 +57,11 @@ Each domain is assessed separately on evidence. Draft PRs are not on `main` unti
 | Chart calculation | Engineering sound for 1800–2199 | Audit: 23 of 33 areas MATCH their rule, with independent rule-derived tests. L1/L2 are fixed with byte-identical in-range output (#128). **Open (owner):** the pre-1800 lunar tables are corrupt, and pre-1582 dates are read as Julian by the converter but Gregorian by the input gate. The supported range is OD-CHART sub-decision 3. |
 | Formation matching | Structural matching in place; one grade open | 63 formulas, including combo_15 labelled A1 (#117). E-11 still needs R-B3. |
 | Internal interpretation | 14 claims, 647/1152 cohort charts (56.16%), unchanged; an internal semantic engine v1 is in Draft PR #148, gated and inactive | Four structural operators were added to the conditional contract (#129); eligibility is unchanged. The quality audit (#133) finds over-match on 11/14 claims, 0 declared contradictions, and claim #1 certainty wording. |
+| Candidates beyond the 14 claims | Draft PR #159: 6 internal entries, all disabled; hypothetical +20 charts in Tài Bạch | Conditional on board ratification of each record and of CO-1; DE-P2-06 and DE-P2-09 ABSTAIN. |
 | Missing palaces | 0 claims; **no safe candidate** | 69 of 70 Juan2 opening clauses are blocked by the harm/fertility/health policy. L845 needs a policy change (#131). |
 | Knowledge / source validation | Source Review 0/19; the claims are unscored | c7/c9 prep (#126); readiness checklist (#133). Human gates are unchanged. |
 | Public interpretation | Not released | No grants; rights holders UNKNOWN. |
-| Time-based analysis | Modern Đại hạn/Tiểu hạn placements; opt-in derived tuổi mụ (#130) | 5 capabilities are blocked by evidence (classical periods, Lưu niên, Lưu tinh, Nguyệt hạn) and 3 by owner decision (`docs/engineering/TIME_ANALYSIS_STATUS.md`, #132). |
+| Time-based analysis | Modern Đại hạn/Tiểu hạn placements; opt-in derived tuổi mụ (#130); internal Thái Tuế pointer (#156). Draft PR #159 adds it to the internal time context with evidence statuses, and adds an independent calendar oracle. | 5 capabilities are blocked by evidence (classical periods, Lưu niên, Lưu tinh, Nguyệt hạn) and 3 by owner decision (`docs/engineering/TIME_ANALYSIS_STATUS.md`, #132). Pre-1968 calendar meridian (H-MER) and 1800–1899 acceptance need an owner decision; a public pointer needs a policy change (E-A9-04). |
 | AI narration | Not started (gated) | `narrator.js` returns `text: null`. |
 | Release readiness | See [CHART_ONLY_RELEASE_READINESS.md](CHART_ONLY_RELEASE_READINESS.md) | OD-CHART is undecided. |
 
