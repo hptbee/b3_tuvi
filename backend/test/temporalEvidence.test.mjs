@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { luuThaiTuePosition } from '../src/time/temporalStructure.js';
 import { createFortuneTimeContext } from '../src/time/timeContext.js';
 import { WINDOW_DATES } from '../src/time/calendarEvidence.js';
-import { MERIDIAN_YEAR_WINDOWS, NEAR_BOUNDARY_YEARS, DIVERGENCES } from './fixtures/independentLunisolar.mjs';
+import { MERIDIAN_YEAR_WINDOWS, NEAR_BOUNDARY_YEARS_V3, DIVERGENCES } from './fixtures/independentLunisolar.mjs';
 import { chartForDate } from './fixtures/timeContextChart.mjs';
 
 const TZ = 'Asia/Ho_Chi_Minh';
@@ -28,7 +28,7 @@ function derivedWindows() {
         if (w.kind === 'north_utc7_vs_south_utc8') add(span(w.utc7Tet, w.utc8Tet), 'NORTH_SOUTH_CALENDAR_YEAR_DIVERGENCE');
         else add(span(w.utc7Tet, w.converterTet), 'UTC7_VS_HISTORICAL_MERIDIAN_YEAR_AMBIGUOUS');
     }
-    for (const y of NEAR_BOUNDARY_YEARS) {
+    for (const y of NEAR_BOUNDARY_YEARS_V3) { // oracle V3: DE441-calibrated margins
         if (y.lunarYear < 1900 || !y.nearTet) continue; // near leap months do not move the year
         for (const alt of y.alternatives.tet) {
             const [a, b] = [y.converterTet, alt].sort();
@@ -41,7 +41,7 @@ function derivedWindows() {
 
 test('runtime window constant equals the dates derived from the oracle fixture lists', () => {
     const derived = derivedWindows();
-    assert.equal(Object.keys(derived).length, 12);
+    assert.equal(Object.keys(derived).length, 10);
     assert.deepEqual(WINDOW_DATES, derived);
     assert.ok(Object.isFrozen(WINDOW_DATES));
 });
