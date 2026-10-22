@@ -147,3 +147,12 @@ and reports already up to date. Parent outcome: PASS for this calendar frontend
 scope and executed checks, with physical AT/printers explicitly unverified.
 One Draft PR targets main. Hosted Draft jobs are intentionally skipped by repo
 policy; local validation is not presented as hosted CI. No merge or deployment.
+
+## Delivery
+
+Draft PR [#171](https://github.com/hptbee/b3_tuvi/pull/171) targets main.
+Implementation commit: `8434f77a74c70a23874e2057cdf505eb809b19e3`.
+The final documentation-only commit records delivery facts.
+Hosted [CI run 726](https://github.com/hptbee/b3_tuvi/actions/runs/39831109557)
+for the implementation commit completed SKIPPED under the Draft policy, not PASS.
+Working tree is clean after push. No merge or deployment was performed.
