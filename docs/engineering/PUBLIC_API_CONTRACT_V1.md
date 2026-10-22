@@ -244,7 +244,7 @@ Both success responses gain one root key:
 | Field | Contract |
 | --- | --- |
 | `convention` | Always `b3-vietnamese-utc7/v1` in this version. A different value is a new convention version. |
-| `certainty` | `COMPUTED`: the lunar date follows from the convention with every deciding astronomical event outside its error margin. `BOUNDARY_UNCERTAIN`: a new moon or principal term lies so close to UTC+7 midnight that the lunar date could be one day different. The chart is still produced under the convention. |
+| `certainty` | `COMPUTED`: the lunar date follows from the convention with every deciding astronomical event outside its error margin. `BOUNDARY_UNCERTAIN`: a new moon or principal term that decides this date lies inside the B3 safety margin around UTC+7 midnight (1 min up to 2025; 10 min after, because ΔT is extrapolated). The returned value is the best astronomical estimate. In the uncertain case the date can shift by a day, and in some spans the leap month or the lunar year changes too (e.g. 2183; Tết 2117/2175/2179/2199). For events close to the margin edge this is a conservative flag, not a likelihood. The chart is still produced under the convention. |
 | `reason` | `null` when `COMPUTED`. Otherwise one of the two codes, describing the computation only, not history or interpretation. `PRINCIPAL_TERM_NEAR_LOCAL_MIDNIGHT` applies to no date in V1 but is a valid enum value. |
 | Exact key set | Exactly these three keys. |
 
@@ -264,7 +264,7 @@ The full list is in the expected JSON. On these dates the lunar value is the pre
 
 ### 11.4 Dates whose lunar value changed against the previous converter
 
-The previous converter (`solarToLunar`) followed UTC+8 before 1968. Under the convention, exactly **4 spans (120 civil dates)** change. **None after 1967**, and none in 2101–2199.
+The previous converter (`solarToLunar`) followed UTC+8 before 1968. Under the convention, **4 decided spans (120 civil dates)** change, all before 1968. One further span changes as a flagged best estimate: 2054-05-07..06-05 (30 dates, `BOUNDARY_UNCERTAIN`). There are none in 2101–2199.
 
 | Civil dates | Previous lunar value (first → last day) | Calendar V4 value (first → last day) |
 | --- | --- | --- |
@@ -272,8 +272,9 @@ The previous converter (`solarToLunar`) followed UTC+8 before 1968. Under the co
 | 1964-10-05 to 1964-11-03 | 30/8 → 29/9 Giáp Thìn | 1/9 → 30/9 Giáp Thìn |
 | 1965-02-01 to 1965-03-02 | 30/12 Giáp Thìn → 29/1 Ất Tị | 1/1 → 30/1 Ất Tị (Tết 1965 is 1965-02-01; the lunar year changes on 1965-02-01) |
 | 1967-12-01 to 1967-12-30 | 30/10 → 29/11 Đinh Mùi | 1/11 → 30/11 Đinh Mùi |
+| 2054-05-07 to 2054-06-05 | 1/4 → 30/4 Giáp Tuất | 30/3 → 29/4 Giáp Tuất (best estimate, flagged `BOUNDARY_UNCERTAIN`: the new moon is 28 s after UTC+7 midnight under predicted ΔT) |
 
-On each of these dates the lunar day shifts by one, and the month (and on 1965-02-01 the year) can change. Charts for these dates can therefore change their Mệnh, Thân, Cục and star placements. All 120 dates are `COMPUTED`.
+On each of these dates the lunar day shifts by one, and the month (and on 1965-02-01 the year) can change. Charts for these dates can therefore change their Mệnh, Thân, Cục and star placements. The 120 dates before 1968 are `COMPUTED`; the 30 dates in 2054 are `BOUNDARY_UNCERTAIN`.
 
 ### 11.5 Backward-compatibility impact
 

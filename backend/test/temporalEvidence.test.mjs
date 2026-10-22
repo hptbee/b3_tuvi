@@ -15,6 +15,7 @@ const EXPECTED = JSON.parse(readFileSync(new URL('../../docs/engineering/calenda
 const TZ = 'Asia/Ho_Chi_Minh';
 const YB = 'YEAR_BOUNDARY_TET_VN_CONVENTION';
 const B3 = 'B3_VIETNAMESE_UTC7_V1';
+const FUTURE = 'CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED';
 const UNCERTAIN_YEAR = 'CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN';
 const dated = (iso, extra = {}) => { const [year, month, day] = iso.split('-').map(Number); return { view: { date: { day, month, year }, timezone: TZ }, conventions: { yearBoundary: 'lunar_new_year' }, ...extra }; };
 const natalOld = chartForDate(15, 6, 1250); // natal lunar year 1250: every sampled view is on or after it
@@ -49,18 +50,22 @@ test('classifyViewDate: outside 1960-01-01..2199-12-31 is BLOCKED (OUTSIDE_PRODU
         assert.deepEqual(classifyViewDate({ year, month, day }), { evidence: 'BLOCKED', reason: 'OUTSIDE_PRODUCT_RANGE', conventionReasons: [YB] }, `${year}-${month}-${day}`);
     }
     for (const [year, month, day] of [[1960, 1, 1], [2199, 12, 31]]) {
-        assert.deepEqual(classifyViewDate({ year, month, day }), { evidence: 'SUPPORTED_WITH_CONVENTION', reason: null, conventionReasons: [B3, YB] });
+        assert.deepEqual(classifyViewDate({ year, month, day }), { evidence: 'SUPPORTED_WITH_CONVENTION', reason: null, conventionReasons: year > 2025 ? [B3, FUTURE, YB] : [B3, YB] });
     }
+    // Q3: Delta T is observed to 2025 and extrapolated after; the reason is added on dates after 2025-12-31 and never changes a value.
+    assert.deepEqual(classifyViewDate({ year: 2025, month: 12, day: 31 }).conventionReasons, [B3, YB]);
+    assert.deepEqual(classifyViewDate({ year: 2026, month: 1, day: 1 }).conventionReasons, [B3, FUTURE, YB]);
+    assert.deepEqual(classifyViewDate({ year: 2117, month: 2, day: 1 }).conventionReasons, [B3, FUTURE, YB]);
 });
 
 // [iso date, expected status, expected reason, expected conventionReasons (sorted)]
 const ROWS = [
     // 1960..2199 is one range under the B3 convention (no per-range codes)
     ['1960-01-01', 'SUPPORTED', null, [B3, YB]], ['1968-01-02', 'SUPPORTED', null, [B3, YB]], ['1975-12-31', 'SUPPORTED', null, [B3, YB]],
-    ['1976-01-01', 'SUPPORTED', null, [B3, YB]], ['2024-06-01', 'SUPPORTED', null, [B3, YB]], ['2100-12-31', 'SUPPORTED', null, [B3, YB]],
-    ['2101-01-01', 'SUPPORTED', null, [B3, YB]], ['2199-12-31', 'SUPPORTED', null, [B3, YB]],
+    ['1976-01-01', 'SUPPORTED', null, [B3, YB]], ['2024-06-01', 'SUPPORTED', null, [B3, YB]], ['2100-12-31', 'SUPPORTED', null, [B3, FUTURE, YB]],
+    ['2101-01-01', 'SUPPORTED', null, [B3, FUTURE, YB]], ['2199-12-31', 'SUPPORTED', null, [B3, FUTURE, YB]],
     // The year-uncertain dates
-    ['2117-02-01', 'UNRESOLVED', UNCERTAIN_YEAR, [B3, YB]], ['2199-01-26', 'UNRESOLVED', UNCERTAIN_YEAR, [B3, YB]]
+    ['2117-02-01', 'UNRESOLVED', UNCERTAIN_YEAR, [B3, FUTURE, YB]], ['2199-01-26', 'UNRESOLVED', UNCERTAIN_YEAR, [B3, FUTURE, YB]]
 ];
 
 test('every range row: status, reason and convention codes by view date', () => {
@@ -87,7 +92,7 @@ test('year-uncertain dates are UNRESOLVED with their code and no position; the a
     for (const iso of independentYearUncertain()) {
         const r = luuThaiTuePosition(natalOld, dated(iso));
         assert.deepEqual([iso, r.status, r.reason, r.evidenceStatus, r.branch, r.palaceId, r.functionId], [iso, 'UNRESOLVED', UNCERTAIN_YEAR, 'UNRESOLVED', null, null, null]);
-        assert.deepEqual(r.conventionReasons, [B3, YB], iso);
+        assert.deepEqual(r.conventionReasons, [B3, FUTURE, YB], iso);
         for (const delta of [-1, 1]) {
             const next = toIso(ms(iso) + delta * ONE_DAY);
             const n = luuThaiTuePosition(natalOld, dated(next));
@@ -180,7 +185,7 @@ test('time context surfaces evidenceStatus and conventionReasons; UNRESOLVED and
     const unresolved = ctx('2117-02-01');
     assert.deepEqual([unresolved.capabilities.luu_thai_tue.status, unresolved.capabilities.luu_thai_tue.branch], ['UNRESOLVED', null]);
     assert.deepEqual(unresolved.summary.unresolved.find(u => u.id === 'luu_thai_tue'),
-        { id: 'luu_thai_tue', status: 'UNRESOLVED', reason: UNCERTAIN_YEAR, evidenceStatus: 'UNRESOLVED', conventionReasons: [B3, YB] });
+        { id: 'luu_thai_tue', status: 'UNRESOLVED', reason: UNCERTAIN_YEAR, evidenceStatus: 'UNRESOLVED', conventionReasons: [B3, FUTURE, YB] });
     assert.equal(unresolved.structure.positions.some(p => p.capability === 'luu_thai_tue'), false);
     // Outside the product range the whole context is INVALID_INPUT (INVALID_VIEW_DATE); the pointer is closed and carries no value.
     const blocked = ctx('1500-06-01');

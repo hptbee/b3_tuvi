@@ -336,7 +336,7 @@
       "days": 30,
       "certainty": "BOUNDARY_UNCERTAIN",
       "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
-      "b3Value": "LEGACY",
+      "b3Value": "UTC7_NOMINAL_DE441",
       "legacyEqualsNominal": false,
       "fieldsThatCanChange": [
         "month",
@@ -353,7 +353,8 @@
         "basis": "DE441_UNDECIDED",
         "nominalLocalDay": "2054-05-08",
         "alternativeLocalDay": "2054-05-07"
-      }
+      },
+      "revision": "2026-10-23 Lead ruling M1: undecided spans return the best astronomical estimate (DE441 nominal), flagged"
     },
     {
       "from": "2062-12-30",
@@ -1892,5 +1893,12 @@
       -21.55,
       "ORACLE_ONLY"
     ]
+  ],
+  "revisions": [
+    {
+      "date": "2026-10-23",
+      "by": "Lead",
+      "note": "M1 ruling: on undecided spans the convention returns the DE441 nominal value. Only 2054-05-07..06-05 changes value (b3Value UTC7_NOMINAL_DE441); 1967-07-07..08-05 DE441 nominal (+3.6 s, month starts 07-08) equals legacy. Uncertain set unchanged (37 spans, 1,139 days)."
+    }
   ]
 }

@@ -129,14 +129,17 @@ test('default convention output is byte-identical to before the opt-in conventio
     ];
     // Time Context V2 is additive: project the DTO back to its V1 shape (drop the V2 sections, fields and the
     // luu_thai_tue capability) so these V1 hashes still prove that no V1 field changed.
+    // Calendar V4 adds the opt-in dai_han_classical capability and renames the derivation label 'solarToLunar' to
+    // 'b3_convention' (view dates now go through convertB3); both are mapped back so the V1 hashes stay meaningful.
+    const relabel = v => JSON.parse(JSON.stringify(v).replaceAll('"b3_convention"', '"solarToLunar"'));
     const v1 = d => {
         const { revision, age, profiles, structure, summary, ...rest } = d;
         const { capabilitySources, ...provenance } = rest.provenance;
         const { date, lunarYear, origin, ...view } = rest.view;
-        const { luu_thai_tue, ...capabilities } = rest.capabilities;
-        return { ...rest, provenance, view, capabilities };
+        const { luu_thai_tue, dai_han_classical, ...capabilities } = rest.capabilities;
+        return relabel({ ...rest, provenance, view, capabilities });
     };
-    const v1Diagnostics = g => { const { luu_thai_tue, ...capabilities } = g.capabilities; return { ...g, capabilities }; };
+    const v1Diagnostics = g => { const { luu_thai_tue, dai_han_classical, ...capabilities } = g.capabilities; return relabel({ ...g, capabilities }); };
     for (const [name, opts, hash] of samples) {
         const d = createFortuneTimeContext(chart, opts);
         assert.equal(createHash('sha256').update(JSON.stringify([v1(d), v1Diagnostics(timeContextDiagnostics(d))])).digest('hex'), hash, name);

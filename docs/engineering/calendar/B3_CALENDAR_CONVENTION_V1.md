@@ -42,10 +42,12 @@ Values the adapter returns:
 | --- | --- | --- | --- |
 | Decided, legacy agrees | legacy | `COMPUTED` | `null` |
 | Decided, legacy differs (an override row) | the UTC+7 value | `COMPUTED` | `null` |
-| Undecided (an uncertainty row) | legacy, never an equally uncertain override | `BOUNDARY_UNCERTAIN` | §5 |
+| Undecided (an uncertainty row) | the best astronomical estimate: the nominal date of the full JPL DE441 event fixture (equal to legacy except 2054-05-07..06-05, an override row with basis `NOMINAL_UNDER_UNCERTAINTY`) | `BOUNDARY_UNCERTAIN` | §5 |
+
+*Revision 2026-10-23 (Lead ruling M1).* The first version kept legacy on every undecided day. For 2054-05-07..06-05, DE441 puts the new moon 27.9 s after UTC+7 midnight, so the nominal start is 05-08; legacy has 05-07, which would need a ΔT in 2054 above about 129 s, against 69 s observed in 2025. OD-CAL-02 says the default follows UTC+7 where legacy differs, so the value is now the nominal DE441 date, still flagged. 1967-07-07..08-05 stays legacy because DE441's nominal start (07-08) is the legacy day. The label stays `b3-vietnamese-utc7/v1` (V4 is unreleased). Dates after 2025-12-31 also carry the time-context convention reason `CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED` (ΔT is predicted, not observed); it never changes a value. The expected JSON and the sentences below that say "legacy is kept" on uncertain days (the intro of this section, §6.3, the 2054 and 1967 notes) describe the first version and are updated by the Lead.
 | Outside 1960–2199 | none | none | error `DATE_OUT_OF_SUPPORTED_RANGE` |
 
-On every uncertain date in the range, the legacy value equals one of the two possible UTC+7 outcomes (§6.3, check 2). So "keep legacy and flag" never returns a value outside the convention's own alternatives.
+On every uncertain date in the range, the legacy value equals one of the two possible UTC+7 outcomes (§6.3, check 2). Since the M1 revision the returned value is the DE441 nominal one, which is also one of those two outcomes.
 
 ## 4. Uncertainty policy (OD-CAL-04)
 
@@ -80,7 +82,7 @@ The convention is a product choice (OD-CAL-02), applied across the whole range, 
 - A DE441 instant with observed ΔT (an event up to 2025) lies farther from midnight than its 0.15 min uncertainty. The event is then **decided** by published astronomy.
 - After 2025, a DE441 instant **never** decides an event inside the floor. Its ΔT is the same prediction the oracle uses, and the floor (10 min, 30 min) applies to the published instant too.
 
-Inside 1960–2199 no event needed the first exception: no event up to 2025 lies within its margin and has a DE441 instant. The rule stays in force for later data. Every undecided event has basis `ORACLE_ONLY` (no published instant) or `DE441_UNDECIDED` (a published instant lies within the floor).
+Inside 1960–2199 no event needed the first exception: no event up to 2025 lies within its margin and has a decisive DE441 instant (1967-07-07 has one, but it is 3.6 s from midnight, inside the 1-min margin). The rule stays in force for later data. Every undecided event has basis `ORACLE_ONLY` (no published instant) or `DE441_UNDECIDED` (a published instant lies within the floor).
 
 ### 4.3 Historical usage (documentation only)
 
@@ -225,8 +227,8 @@ In the table below:
 | 2199-01-26 to 2199-02-24 | 30 | 2199-01-26 16:58 | −2.12 | DE441, undecided | 01-26 / 01-27 | year, month, day | computed |
 
 The two bold rows:
-- **1967-07-07.** The new moon is 0.04 min (2.4 s) before UTC+7 midnight, and the fixture has no DE441 instant for it. Legacy (UTC+8 in 1967) starts the month on 07-08. Under UTC+7 the outcome is undecided, so legacy is kept. If it were decided as 07-07, it would be a fifth differing span.
-- **2054-05-07.** The DE441 instant is 0.47 min after midnight, with ΔT predicted. Legacy starts the month on 05-07, the nominal UTC+7 day is 05-08, and legacy is kept.
+- **1967-07-07.** The Meeus oracle puts the new moon 0.04 min before UTC+7 midnight. The DE441 instant ([ORACLE_V4](ORACLE_V4.md)) is 3.6 s *after*, so the nominal start is 07-08, the legacy day. It is inside the margin, so it stays flagged and the value equals legacy.
+- **2054-05-07.** The DE441 instant is 0.47 min after midnight, with ΔT predicted. Legacy starts the month on 05-07; the nominal UTC+7 day is 05-08. Since the M1 revision the convention returns 05-08 (a nominal-under-uncertainty override), still flagged.
 
 ### 6.3 Checks
 
@@ -256,6 +258,8 @@ The two bold rows:
 - **1967-07-07:** the DE441 instant is 3.6 s after midnight, so the nominal start is 07-08, the legacy day. It is inside the margin, so it stays flagged.
 
 **Decision for V1 (Lead).** Keep the 10-minute floor, so the product flags 1,139 days. Over-flagging only adds a cautious notice; under-flagging would conceal uncertainty (OD-CAL-04). Tightening to the DE441 ΔT interval would unflag the 600 days without changing any lunar value, which needs no new label (§7). That is an evidence-backed option for a later revision.
+
+**Year-uncertain dates (review L3).** The four dates (2117-02-01, 2175-01-22, 2179-02-06, 2199-01-26) follow from the 10-minute floor. Under DE441 with the 3σ ΔT interval, only the last three remain; 2117 is uncertain only because of the conservative floor.
 
 ### 6.5 Follow-ups (not done here)
 

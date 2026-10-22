@@ -22,6 +22,7 @@ import { solarToLunar } from '../src/engine/lunar.js';
 import { isUsableLunarDate } from '../src/engine/chartInput.js';
 import { B3_CALENDAR_CONVENTION, B3_SUPPORTED_RANGE } from '../src/calendar/b3Range.js';
 import { MARGIN_SET, classifiedEvents, marginOfEvent, minutesFromLocalMidnight } from './buildCalendarProfiles.mjs';
+import { assembleWith, jdnOf, lunarIn } from '../test/fixtures/b3Utc7References.mjs';
 import { ORACLE_ID, buildCalendar, computeEvents, dayNumber, dayNumberToDate, isoOf, newMoonMarginMinutes } from '../test/fixtures/independentLunisolar.mjs';
 
 export const OVERRIDES_FILE = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'calendar', 'profiles', 'b3-vietnamese-utc7-v1.overrides.json');
@@ -84,7 +85,10 @@ export function buildBody() {
     const uncertain = uncertainDays(events, info, nominalMonths, lo, hi, yearDays);
 
     const overrides = [], uncertainSpans = [];
-    const counts = { days: hi - lo + 1, overrideDays: 0, uncertainDays: 0, uncertainDaysDifferingFromUtc7Nominal: 0, uncertainNewMoonDays: 0, uncertainTermDays: 0 };
+    const de441Months = assembleWith();
+    const tupleDe441 = (jdn) => { const x = lunarIn(de441Months, jdn); return [x.year, x.month, x.leap ? 1 : 0, x.day]; };
+    const counts = { days: hi - lo + 1, overrideDays: 0, overrideDaysDecided: 0, overrideDaysNominal: 0, uncertainDays: 0, uncertainDaysDifferingFromUtc7Nominal: 0,
+        uncertainDaysNominalDiffersFromLegacy: 0, uncertainNewMoonDays: 0, uncertainTermDays: 0 };
     for (let jd = lo; jd <= hi; jd++) {
         const d = dayNumberToDate(jd), iso = isoOf(jd);
         const legacy = solarToLunar(d.day, d.month, d.year);
@@ -92,28 +96,37 @@ export function buildBody() {
         const nominal = tupleAt(nominalMonths, jd);
         if (nominal === null) throw new Error(`no UTC+7 month for ${iso}`);
         const legacyKey = key([legacy.lunarYear, legacy.lunarMonth, legacy.isLeapMonth ? 1 : 0, legacy.lunarDay]);
-        const differs = key(nominal) !== legacyKey;
         const reason = uncertain.get(jd);
+        // Value: decided days take the oracle-plus-published-instants UTC+7 date. Undecided days take the best astronomical estimate,
+        // the nominal date of the full JPL DE441 event fixture (every new moon and term, test/fixtures/de441Utc7Events.mjs).
+        const l = reason ? lunarIn(de441Months, jdnOf(iso)) : null;
+        const value = reason ? [l.year, l.month, l.leap ? 1 : 0, l.day] : nominal;
+        if (!reason && key(nominal) !== key(tupleDe441(jdnOf(iso)))) throw new Error(`oracle and DE441 nominal dates disagree on decided day ${iso}`);
+        const differs = key(value) !== legacyKey;
+        const basis = reason ? 'NOMINAL_UNDER_UNCERTAINTY' : 'DECIDED';
         if (reason) {
             counts.uncertainDays++;
             if (reason === REASONS.newMoon) counts.uncertainNewMoonDays++; else counts.uncertainTermDays++;
-            if (differs) counts.uncertainDaysDifferingFromUtc7Nominal++;
+            if (key(nominal) !== legacyKey) counts.uncertainDaysDifferingFromUtc7Nominal++;
+            if (differs) counts.uncertainDaysNominalDiffersFromLegacy++;
             const p = uncertainSpans.at(-1);
             if (p && p.reason === reason && jdOfIso(p.to) === jd - 1) p.to = iso; else uncertainSpans.push({ from: iso, to: iso, reason });
-        } else if (differs) {
+        }
+        if (differs) {
+            if (reason) counts.overrideDaysNominal++; else counts.overrideDaysDecided++;
             counts.overrideDays++;
-            // One span stays inside one UTC+7 lunar month; lunarStart is [lunarYear, month, isLeap, day] of `from`.
+            // One span stays inside one UTC+7 lunar month and one basis; lunarStart is [lunarYear, month, isLeap, day] of `from`.
             const p = overrides.at(-1);
-            const continues = p && jdOfIso(p.to) === jd - 1 && p.lunarStart[0] === nominal[0] && p.lunarStart[1] === nominal[1] && p.lunarStart[2] === nominal[2]
-                && p.lunarStart[3] + (jdOfIso(p.to) - jdOfIso(p.from)) + 1 === nominal[3];
-            if (continues) p.to = iso; else overrides.push({ from: iso, to: iso, lunarStart: nominal });
+            const continues = p && p.basis === basis && jdOfIso(p.to) === jd - 1 && p.lunarStart[0] === value[0] && p.lunarStart[1] === value[1] && p.lunarStart[2] === value[2]
+                && p.lunarStart[3] + (jdOfIso(p.to) - jdOfIso(p.from)) + 1 === value[3];
+            if (continues) p.to = iso; else overrides.push({ from: iso, to: iso, basis, lunarStart: value });
         }
     }
     return {
         schema: OVERRIDES_SCHEMA,
         convention: B3_CALENDAR_CONVENTION,
         range: B3_SUPPORTED_RANGE,
-        rule: 'Legacy solarToLunar, except: civil dates in `overrides` take the UTC+7 lunar date (decided by the oracle plus published DE441 instants); civil dates in `uncertain` keep the legacy value and are flagged BOUNDARY_UNCERTAIN. A date in both is uncertain.',
+        rule: 'Legacy solarToLunar, except: civil dates in `overrides` take the UTC+7 lunar date. basis DECIDED: decided by the oracle plus published DE441 instants. basis NOMINAL_UNDER_UNCERTAINTY: the date lies in an `uncertain` span and takes the best astronomical estimate, the nominal date of the full JPL DE441 event fixture. Civil dates in `uncertain` are flagged BOUNDARY_UNCERTAIN whatever their value; where no override covers them the value is legacy because the nominal date equals it.',
         generation: {
             oracleId: ORACLE_ID, marginSet: MARGIN_SET, offsetHours: 7, firstLunarYear: FIRST_LUNAR_YEAR, lastLunarYear: LAST_LUNAR_YEAR,
             newMoonMarginMinutes: { upTo2025: newMoonMarginMinutes(2000), after2025: newMoonMarginMinutes(2100) },
