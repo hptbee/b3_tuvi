@@ -5,7 +5,7 @@
     "from": "1960-01-01",
     "to": "2199-12-31"
   },
-  "rule": "Legacy solarToLunar, except: civil dates in `overrides` take the UTC+7 lunar date (decided by the oracle plus published DE441 instants); civil dates in `uncertain` keep the legacy value and are flagged BOUNDARY_UNCERTAIN. A date in both is uncertain.",
+  "rule": "Legacy solarToLunar, except: civil dates in `overrides` take the UTC+7 lunar date. basis DECIDED: decided by the oracle plus published DE441 instants. basis NOMINAL_UNDER_UNCERTAINTY: the date lies in an `uncertain` span and takes the best astronomical estimate, the nominal date of the full JPL DE441 event fixture. Civil dates in `uncertain` are flagged BOUNDARY_UNCERTAIN whatever their value; where no override covers them the value is legacy because the nominal date equals it.",
   "generation": {
     "oracleId": "independent-lunisolar-meeus/2",
     "marginSet": "v3",
@@ -26,19 +26,24 @@
     "overrideLunarStartFormat": "[lunarYear, lunarMonth, isLeap(0|1), lunarDay] of `from`; the day advances by one per civil day",
     "counts": {
       "days": 87659,
-      "overrideDays": 120,
+      "overrideDays": 150,
+      "overrideDaysDecided": 120,
+      "overrideDaysNominal": 30,
       "uncertainDays": 1139,
       "uncertainDaysDifferingFromUtc7Nominal": 60,
+      "uncertainDaysNominalDiffersFromLegacy": 30,
       "uncertainNewMoonDays": 1139,
       "uncertainTermDays": 0
     }
   },
-  "dataSha256": "96394ba4b3de3aa612552dcfbc6c4c854a4f2b366cb1da99eddd75ea004e5e6f",
+  "dataSha256": "97e992c6f39bc3e710392a502e84f275ef88115d0077c272d93c9be8d50dd3f5",
   "overrides": [
-    {"from":"1961-05-14","to":"1961-06-12","lunarStart":[1961,4,0,1]},
-    {"from":"1964-10-05","to":"1964-11-03","lunarStart":[1964,9,0,1]},
-    {"from":"1965-02-01","to":"1965-03-02","lunarStart":[1965,1,0,1]},
-    {"from":"1967-12-01","to":"1967-12-30","lunarStart":[1967,11,0,1]}
+    {"from":"1961-05-14","to":"1961-06-12","basis":"DECIDED","lunarStart":[1961,4,0,1]},
+    {"from":"1964-10-05","to":"1964-11-03","basis":"DECIDED","lunarStart":[1964,9,0,1]},
+    {"from":"1965-02-01","to":"1965-03-02","basis":"DECIDED","lunarStart":[1965,1,0,1]},
+    {"from":"1967-12-01","to":"1967-12-30","basis":"DECIDED","lunarStart":[1967,11,0,1]},
+    {"from":"2054-05-07","to":"2054-05-07","basis":"NOMINAL_UNDER_UNCERTAINTY","lunarStart":[2054,3,0,30]},
+    {"from":"2054-05-08","to":"2054-06-05","basis":"NOMINAL_UNDER_UNCERTAINTY","lunarStart":[2054,4,0,1]}
   ],
   "uncertain": [
     {"from":"1967-07-07","to":"1967-08-05","reason":"NEW_MOON_NEAR_LOCAL_MIDNIGHT"},

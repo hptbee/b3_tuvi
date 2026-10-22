@@ -42,7 +42,9 @@ Values the adapter returns:
 | --- | --- | --- | --- |
 | Decided, legacy agrees | legacy | `COMPUTED` | `null` |
 | Decided, legacy differs (an override row) | the UTC+7 value | `COMPUTED` | `null` |
-| Undecided (an uncertainty row) | legacy, never an equally uncertain override | `BOUNDARY_UNCERTAIN` | §5 |
+| Undecided (an uncertainty row) | the best astronomical estimate: the nominal date of the full JPL DE441 event fixture (equal to legacy except 2054-05-07..06-05, an override row with basis `NOMINAL_UNDER_UNCERTAINTY`) | `BOUNDARY_UNCERTAIN` | §5 |
+
+*Revision 2026-10-23 (Lead ruling M1).* The first version kept legacy on every undecided day. For 2054-05-07..06-05, DE441 puts the new moon 27.9 s after UTC+7 midnight, so the nominal start is 05-08; legacy has 05-07, which would need a ΔT in 2054 above about 129 s, against 69 s observed in 2025. OD-CAL-02 says the default follows UTC+7 where legacy differs, so the value is now the nominal DE441 date, still flagged. 1967-07-07..08-05 stays legacy because DE441's nominal start (07-08) is the legacy day. The label stays `b3-vietnamese-utc7/v1` (V4 is unreleased). Dates after 2025-12-31 also carry the time-context convention reason `CALENDAR_FUTURE_DELTA_T_EXTRAPOLATED` (ΔT is predicted, not observed); it never changes a value. The expected JSON and the sentences below that say "legacy is kept" on uncertain days (the intro of this section, §6.3, the 2054 and 1967 notes) describe the first version and are updated by the Lead.
 | Outside 1960–2199 | none | none | error `DATE_OUT_OF_SUPPORTED_RANGE` |
 
 On every uncertain date in the range, the legacy value equals one of the two possible UTC+7 outcomes (§6.3, check 2). So "keep legacy and flag" never returns a value outside the convention's own alternatives.

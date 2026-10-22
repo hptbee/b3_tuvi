@@ -1,7 +1,7 @@
 {
   "schema": "calendar-v4-compatibility/v1",
   "convention": "b3-vietnamese-utc7/v1",
-  "overridesSha256": "96394ba4b3de3aa612552dcfbc6c4c854a4f2b366cb1da99eddd75ea004e5e6f",
+  "overridesSha256": "97e992c6f39bc3e710392a502e84f275ef88115d0077c272d93c9be8d50dd3f5",
   "classification": "observed differences between solarToLunar and the B3 default convention; internal engineering report, not a correctness claim about either",
   "levels": {
     "calendar": {
@@ -9,26 +9,44 @@
         {
           "from": "1961-05-14",
           "to": "1961-06-12",
-          "days": 30
+          "days": 30,
+          "basis": "DECIDED"
         },
         {
           "from": "1964-10-05",
           "to": "1964-11-03",
-          "days": 30
+          "days": 30,
+          "basis": "DECIDED"
         },
         {
           "from": "1965-02-01",
           "to": "1965-03-02",
-          "days": 30
+          "days": 30,
+          "basis": "DECIDED"
         },
         {
           "from": "1967-12-01",
           "to": "1967-12-30",
-          "days": 30
+          "days": 30,
+          "basis": "DECIDED"
+        },
+        {
+          "from": "2054-05-07",
+          "to": "2054-05-07",
+          "days": 1,
+          "basis": "NOMINAL_UNDER_UNCERTAINTY"
+        },
+        {
+          "from": "2054-05-08",
+          "to": "2054-06-05",
+          "days": 29,
+          "basis": "NOMINAL_UNDER_UNCERTAINTY"
         }
       ],
+      "overriddenDecidedDays": 120,
+      "overriddenNominalUnderUncertaintyDays": 30,
       "overriddenDays": 120,
-      "overriddenDays1960to2100": 120,
+      "overriddenDays1960to2100": 150,
       "overriddenDays2101to2199": 0,
       "uncertainSpanCount": 37,
       "uncertainDays": 1139,
@@ -264,6 +282,7 @@
       "totalDaysInRange": 87659
     },
     "chart": {
+      "basis": "DECIDED",
       "castingCases": "each overridden civil date x 12 hour branches x 2 genders",
       "total": {
         "cases": 2880,
@@ -339,7 +358,55 @@
           "starsMoved": 15012,
           "casesWithEligibilityChange": 534
         }
-      ]
+      ],
+      "nominalUnderUncertainty": {
+        "castingCases": "each nominal-under-uncertainty civil date x 12 hour branches x 2 genders (value flagged BOUNDARY_UNCERTAIN)",
+        "total": {
+          "cases": 720,
+          "casesWithAnyChartChange": 720,
+          "menh": 24,
+          "than": 24,
+          "cuc": 12,
+          "starPlacement": 720,
+          "yearStem": 0,
+          "yearBranch": 0,
+          "tuHoa": 662,
+          "starsMoved": 15084,
+          "casesWithEligibilityChange": 558
+        },
+        "bySpan": [
+          {
+            "from": "2054-05-07",
+            "to": "2054-05-07",
+            "cases": 24,
+            "casesWithAnyChartChange": 24,
+            "menh": 24,
+            "than": 24,
+            "cuc": 12,
+            "starPlacement": 24,
+            "yearStem": 0,
+            "yearBranch": 0,
+            "tuHoa": 22,
+            "starsMoved": 780,
+            "casesWithEligibilityChange": 18
+          },
+          {
+            "from": "2054-05-08",
+            "to": "2054-06-05",
+            "cases": 696,
+            "casesWithAnyChartChange": 696,
+            "menh": 0,
+            "than": 0,
+            "cuc": 0,
+            "starPlacement": 696,
+            "yearStem": 0,
+            "yearBranch": 0,
+            "tuHoa": 640,
+            "starsMoved": 14304,
+            "casesWithEligibilityChange": 540
+          }
+        ]
+      }
     },
     "interpretation": {
       "claimEligibilityOnOverriddenCases": {

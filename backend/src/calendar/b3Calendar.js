@@ -3,8 +3,10 @@
 //
 // Rule: the unchanged legacy converter (lunar.js), plus a committed override table generated offline by
 // backend/scripts/buildB3Calendar.mjs (docs/engineering/calendar/B3_CALENDAR_CONVENTION_V1.md):
-//   - a date in `overrides` takes the UTC+7 lunar date (decided by the independent oracle plus published DE441 instants);
-//   - a date in `uncertain` keeps the legacy value and is flagged BOUNDARY_UNCERTAIN with a reason code;
+//   - a date in `overrides` takes the UTC+7 lunar date: basis DECIDED (independent oracle plus published DE441 instants) or
+//     NOMINAL_UNDER_UNCERTAINTY (an undecided day takes the best astronomical estimate, the nominal date of the full DE441 events);
+//   - a date in `uncertain` is flagged BOUNDARY_UNCERTAIN with a reason code, whatever its value (legacy where the nominal date
+//     equals it, the override otherwise);
 //   - every other date is the legacy value, flagged COMPUTED.
 // No astronomy at runtime; the table is read once, verified against its hash, deep-frozen, and never written. Every result is a new
 // deep-frozen object. A date outside the range, a non-existent date, or a malformed legacy result never yields a lunar value.
@@ -65,9 +67,13 @@ export function validateOverridesFile(file) {
         if (typeof d !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(d) || (i > 0 && d <= file.lunarYearUncertain[i - 1])) fail(`lunarYearUncertain ${d} malformed or unsorted`);
         if (!file.uncertain.some((s) => s.from <= d && d <= s.to)) fail(`lunarYearUncertain ${d} is outside every uncertain span`);
     });
-    // A date is never both overridden and uncertain.
+    // A DECIDED override never touches an uncertain day; a NOMINAL_UNDER_UNCERTAINTY override lies wholly inside one uncertain span.
     const u = file.uncertain;
-    for (const o of file.overrides) if (u.some((s) => s.from <= o.to && o.from <= s.to)) fail(`override ${o.from} overlaps an uncertain span`);
+    for (const o of file.overrides) {
+        if (o.basis === 'DECIDED') { if (u.some((s) => s.from <= o.to && o.from <= s.to)) fail(`decided override ${o.from} overlaps an uncertain span`); }
+        else if (o.basis === 'NOMINAL_UNDER_UNCERTAINTY') { if (!u.some((s) => s.from <= o.from && o.to <= s.to)) fail(`nominal override ${o.from} is not inside one uncertain span`); }
+        else fail(`override ${o.from} basis`);
+    }
     return file;
 }
 
@@ -123,15 +129,17 @@ export function convertB3(date) {
     const legacy = solarToLunar(day, month, year);
     if (!isUsableLunarDate(legacy)) return Object.freeze({ ok: false, code: 'CONVERTER_OUTPUT_MALFORMED' });
 
-    const uncertain = spanAt(TABLE.uncertain, iso);
-    if (uncertain) {
-        return deepFreeze({ ok: true, lunar: { ...legacy }, calendar: { convention: B3_CALENDAR_CONVENTION, certainty: B3_CERTAINTY.BOUNDARY_UNCERTAIN, reason: uncertain.reason } });
-    }
+    // The value: an override (decided, or the best astronomical estimate on an undecided day) else legacy.
+    // The certainty: BOUNDARY_UNCERTAIN on an uncertain span whatever the value, else COMPUTED.
     const override = spanAt(TABLE.overrides, iso);
     const lunar = override
         ? lunarShape(override.lunarStart[0], override.lunarStart[1], override.lunarStart[3] + dayCount(iso) - dayCount(override.from), override.lunarStart[2] === 1)
         : { ...legacy };
-    return deepFreeze({ ok: true, lunar, calendar: { convention: B3_CALENDAR_CONVENTION, certainty: B3_CERTAINTY.COMPUTED, reason: null } });
+    const uncertain = spanAt(TABLE.uncertain, iso);
+    const calendar = uncertain
+        ? { convention: B3_CALENDAR_CONVENTION, certainty: B3_CERTAINTY.BOUNDARY_UNCERTAIN, reason: uncertain.reason }
+        : { convention: B3_CALENDAR_CONVENTION, certainty: B3_CERTAINTY.COMPUTED, reason: null };
+    return deepFreeze({ ok: true, lunar, calendar });
 }
 
 /** The public `calendar` block of a successful conversion: only convention, certainty and reason. */
