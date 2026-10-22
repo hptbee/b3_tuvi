@@ -127,9 +127,19 @@ test('default convention output is byte-identical to before the opt-in conventio
         ['majorMissingAge', { view: { date: { day: 10, month: 2, year: 2024 }, timezone: TZ }, conventions: conv, gender: 1,
             majorPeriod: { profile: MODERN_MAJOR_PROFILE } }, '0044910a39fb1139fab1bbb5fcf04023f3f885993a7f33bbd39d79289ef79592']
     ];
+    // Time Context V2 is additive: project the DTO back to its V1 shape (drop the V2 sections, fields and the
+    // luu_thai_tue capability) so these V1 hashes still prove that no V1 field changed.
+    const v1 = d => {
+        const { revision, age, profiles, structure, summary, ...rest } = d;
+        const { capabilitySources, ...provenance } = rest.provenance;
+        const { date, lunarYear, origin, ...view } = rest.view;
+        const { luu_thai_tue, ...capabilities } = rest.capabilities;
+        return { ...rest, provenance, view, capabilities };
+    };
+    const v1Diagnostics = g => { const { luu_thai_tue, ...capabilities } = g.capabilities; return { ...g, capabilities }; };
     for (const [name, opts, hash] of samples) {
         const d = createFortuneTimeContext(chart, opts);
-        assert.equal(createHash('sha256').update(JSON.stringify([d, timeContextDiagnostics(d)])).digest('hex'), hash, name);
+        assert.equal(createHash('sha256').update(JSON.stringify([v1(d), v1Diagnostics(timeContextDiagnostics(d))])).digest('hex'), hash, name);
         assert.equal(d.derived.age, null, name);
     }
 });

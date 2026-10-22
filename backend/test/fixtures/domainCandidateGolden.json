@@ -1,0 +1,3238 @@
+{
+  "schemaVersion": 1,
+  "oracle": "b3-domain-candidate-literal-oracle/v1",
+  "classification": "internal engineering golden fixture; literal oracle of research candidates; not a claim, approval, source verification or public interpretation",
+  "selfReportedModelId": "claude-opus-5-5",
+  "independence": "Predicates written from the J2 locator lines, CANDIDATES.json and ERRATA.md (E-1, E-2, E-3 binding) over raw calculateTuVi boxes. No condition.js, qualifiers.js, conditionEval.js, claim eligibility, candidate profile or pipeline evaluation decides a candidate; the pipeline is used only for the 647-chart eligibility baseline, pinned by the applicability output sha256. Cohort inputs are synthetic dates, not real people.",
+  "regenerate": "cd backend && node scripts/domainCandidateOracle.mjs --write (rewrites `derived` only); verify with --check",
+  "outcomeCodes": {
+    "POSITIVE": "condition holds and no exclusion of the reading fires",
+    "EXCLUDED": "condition holds and an exclusion of the reading fires",
+    "NEGATIVE": "condition does not hold (host star absent or branch not keyed)"
+  },
+  "findings": [],
+  "observations": [
+    "DE-P2-04: the source line keys the Vũ Khúc co-host clause to Tỵ/Hợi; the packet tree has no branch. The oracle applies the branch literally; on real charts the pair only meets at Tỵ/Hợi, so the counts agree (synthetic case S14 shows the difference on an impossible chart).",
+    "DE-P2-01: dropping Thiên Không (B3-ADJ-v1-016 rejects it for Không tails) changes no cohort chart: 12 exclusion hits either way, gain 0 either way.",
+    "DE-P2-07: E-1 six-star exclusion changes no cohort chart (0 exclusion hits); synthetic case S22 shows it firing.",
+    "DE-P2-09 flank reading: rawGain stays 54 but every positive is excluded, so the candidate contributes nothing (E-2: clause void on every chart)."
+  ],
+  "syntheticCases": [
+    {
+      "caseId": "S01",
+      "candidateId": "DE-P2-01",
+      "derivation": "J2:641 keys Liêm Trinh in Tài Bạch at Thân/Dần; no J2:642 tail star present",
+      "boxes": [
+        {
+          "cungName": "TÀI BẠCH",
+          "chiName": "Dần",
+          "majorStars": [
+            "Liêm Trinh (V)"
+          ],
+          "goodStars": [],
+          "badStars": []
+        }
+      ],
+      "expected": {
+        "packet_with_thien_khong": "POSITIVE",
+        "without_thien_khong": "POSITIVE"
+      }
+    },
+    {
+      "caseId": "S02",
+      "candidateId": "DE-P2-01",
+      "derivation": "Thiên Không alone in the host: an exclusion only if the two-char tail name is read as Thiên Không",
+      "boxes": [
+        {
+          "cungName": "TÀI BẠCH",
+          "chiName": "Thân",
+          "majorStars": [
+            "Liêm Trinh (V)"
+          ],
+          "goodStars": [],
+          "badStars": [
+            "Thiên Không"
+          ]
+        }
+      ],
+      "expected": {
+        "packet_with_thien_khong": "EXCLUDED",
+        "without_thien_khong": "POSITIVE"
+      }
+    },
+    {
+      "caseId": "S03",
+      "candidateId": "DE-P2-01",
+      "derivation": "Tiểu Hao is a Hao star named by the J2:642 tail under both readings",
+      "boxes": [
+        {
+          "cungName": "TÀI BẠCH",
+          "chiName": "Thân",
+          "majorStars": [
+            "Liêm Trinh (V)"
+          ],
+          "goodStars": [],
+          "badStars": [
+            "Tiểu Hao"
+          ]
+        }
+      ],
+      "expected": {
+        "packet_with_thien_khong": "EXCLUDED",
+        "without_thien_khong": "EXCLUDED"
+      }
+    },
+    {
+      "caseId": "S04",
+      "candidateId": "DE-P2-01",
+      "derivation": "Ngọ is not a keyed branch of J2:641",
+      "boxes": [
+        {
+          "cungName": "TÀI BẠCH",
+          "chiName": "Ngọ",
+          "majorStars": [
+            "Liêm Trinh (V)",
+            "Thiên Tướng (V)"
+          ],
+          "goodStars": [],
+          "badStars": []
+        }
+      ],
+      "expected": {
+        "packet_with_thien_khong": "NEGATIVE",
+        "without_thien_khong": "NEGATIVE"
+      }
+    },
+    {
+      "caseId": "S05",
+      "candidateId": "DE-P2-01",
+      "derivation": "Kiếp Sát is not Địa Kiếp; Đại Hao in a neighbouring palace is outside the host palace",
+      "boxes": [
+        {
+          "cungName": "TÀI BẠCH",
+          "chiName": "Dần",
+          "majorStars": [
+            "Liêm Trinh (V)"
+          ],
+          "goodStars": [],
+          "badStars": [
+            "Kiếp Sát"
+          ]
+        },
+        {
+          "cungName": "TẬT ÁCH",
+          "chiName": "Mão",
+          "majorStars": [],
+          "goodStars": [],
+          "badStars": [
+            "Đại Hao"
+          ]
+        }
+      ],
+      "expected": {
+        "packet_with_thien_khong": "POSITIVE",
+        "without_thien_khong": "POSITIVE"
+      }
+    },
+    {
+      "caseId": "S06",
+      "candidateId": "DE-P2-02",
+      "derivation": "J2:651 keys Phá Quân at Tý/Ngọ; engine spelling Tí and a brightness suffix are read through",
+      "boxes": [
+        {
+          "cungName": "TÀI BẠCH",
+          "chiName": "Tí",
+          "majorStars": [
+            "Phá Quân (M)"
+          ],
+          "goodStars": [],
+          "badStars": []
+        }
+      ],
+      "expected": {
+        "packet_host_exclusion": "POSITIVE"
+      }
+    },
+    {
+      "caseId": "S07",
+      "candidateId": "DE-P2-02",
+      "derivation": "J2:652 entry-end Không/Kiếp, opposite direction, host exclusion",
+      "boxes": [
+        {
+          "cungName": "TÀI BẠCH",
+          "chiName": "Ngọ",
+          "majorStars": [
+            "Phá Quân (M)"
+          ],
+          "goodStars": [],
+          "badStars": [
+            "Địa Không"
+          ]
+        }
+      ],
+      "expected": {
+        "packet_host_exclusion": "EXCLUDED"
+      }
+    },
+    {
+      "caseId": "S08",
+      "candidateId": "DE-P2-02",
+      "derivation": "Thìn belongs to the DE-P2-03 clause, not DE-P2-02",
+      "boxes": [
+        {
+          "cungName": "TÀI BẠCH",
+          "chiName": "Thìn",
+          "majorStars": [
+            "Phá Quân (V)"
+          ],
+          "goodStars": [],
+          "badStars": []
+        }
+      ],
+      "expected": {
+        "packet_host_exclusion": "NEGATIVE"
+      }
+    },
+    {
+      "caseId": "S09",
+      "candidateId": "DE-P2-03",
+      "derivation": "J2:651 names Thìn/Tuất as strong seats for Phá Quân",
+      "boxes": [
+        {
+          "cungName": "TÀI BẠCH",
+          "chiName": "Thìn",
+          "majorStars": [
+            "Phá Quân (V)"
+          ],
+          "goodStars": [],
+          "badStars": []
+        }
+      ],
+      "expected": {
+        "packet_host_exclusion": "POSITIVE"
+      }
+    },
+    {
+      "caseId": "S10",
+      "candidateId": "DE-P2-03",
+      "derivation": "Địa Kiếp in the host fires the J2:652 entry-end exclusion",
+      "boxes": [
+        {
+          "cungName": "TÀI BẠCH",
+          "chiName": "Tuất",
+          "majorStars": [
+            "Phá Quân (V)"
+          ],
+          "goodStars": [],
+          "badStars": [
+            "Địa Kiếp"
+          ]
+        }
+      ],
+      "expected": {
+        "packet_host_exclusion": "EXCLUDED"
+      }
+    },
+    {
+      "caseId": "S11",
+      "candidateId": "DE-P2-03",
+      "derivation": "Dần is neither Thìn nor Tuất",
+      "boxes": [
+        {
+          "cungName": "TÀI BẠCH",
+          "chiName": "Dần",
+          "majorStars": [
+            "Phá Quân (H)"
+          ],
+          "goodStars": [],
+          "badStars": []
+        }
+      ],
+      "expected": {
+        "packet_host_exclusion": "NEGATIVE"
+      }
+    },
+    {
+      "caseId": "S12",
+      "candidateId": "DE-P2-04",
+      "derivation": "J2:652 Vũ Khúc co-host at Hợi; the Không/Kiếp tail is same-direction per the packet, not an exclusion",
+      "boxes": [
+        {
+          "cungName": "TÀI BẠCH",
+          "chiName": "Hợi",
+          "majorStars": [
+            "Vũ Khúc (B)",
+            "Phá Quân (H)"
+          ],
+          "goodStars": [],
+          "badStars": [
+            "Địa Kiếp"
+          ]
+        }
+      ],
+      "expected": {
+        "packet_no_exclusion": "POSITIVE"
+      }
+    },
+    {
+      "caseId": "S13",
+      "candidateId": "DE-P2-04",
+      "derivation": "Vũ Khúc without Phá Quân in the host is not the co-host clause",
+      "boxes": [
+        {
+          "cungName": "TÀI BẠCH",
+          "chiName": "Tỵ",
+          "majorStars": [
+            "Vũ Khúc (B)"
+          ],
+          "goodStars": [],
+          "badStars": []
+        }
+      ],
+      "expected": {
+        "packet_no_exclusion": "NEGATIVE"
+      }
+    },
+    {
+      "caseId": "S14",
+      "candidateId": "DE-P2-04",
+      "derivation": "impossible chart: the pair at Dần; the source keys Tỵ/Hợi, so the literal reading is negative (the packet tree, with no branch, would be positive)",
+      "boxes": [
+        {
+          "cungName": "TÀI BẠCH",
+          "chiName": "Dần",
+          "majorStars": [
+            "Vũ Khúc",
+            "Phá Quân"
+          ],
+          "goodStars": [],
+          "badStars": []
+        }
+      ],
+      "expected": {
+        "packet_no_exclusion": "NEGATIVE"
+      }
+    },
+    {
+      "caseId": "S15",
+      "candidateId": "DE-P2-05",
+      "derivation": "J2:657 keys Kình Dương in Tài Bạch at the four tomb branches; Mùi is one",
+      "boxes": [
+        {
+          "cungName": "TÀI BẠCH",
+          "chiName": "Mùi",
+          "majorStars": [],
+          "goodStars": [],
+          "badStars": [
+            "Kình Dương"
+          ]
+        }
+      ],
+      "expected": {
+        "packet_no_exclusion": "POSITIVE"
+      }
+    },
+    {
+      "caseId": "S16",
+      "candidateId": "DE-P2-05",
+      "derivation": "Ngọ is not a tomb branch",
+      "boxes": [
+        {
+          "cungName": "TÀI BẠCH",
+          "chiName": "Ngọ",
+          "majorStars": [],
+          "goodStars": [],
+          "badStars": [
+            "Kình Dương"
+          ]
+        }
+      ],
+      "expected": {
+        "packet_no_exclusion": "NEGATIVE"
+      }
+    },
+    {
+      "caseId": "S17",
+      "candidateId": "DE-P2-05",
+      "derivation": "Kình Dương at Thìn but in Điền Trạch, not in Tài Bạch",
+      "boxes": [
+        {
+          "cungName": "TÀI BẠCH",
+          "chiName": "Tỵ",
+          "majorStars": [],
+          "goodStars": [],
+          "badStars": []
+        },
+        {
+          "cungName": "ĐIỀN TRẠCH",
+          "chiName": "Thìn",
+          "majorStars": [],
+          "goodStars": [],
+          "badStars": [
+            "Kình Dương"
+          ]
+        }
+      ],
+      "expected": {
+        "packet_no_exclusion": "NEGATIVE"
+      }
+    },
+    {
+      "caseId": "S18",
+      "candidateId": "DE-P2-06",
+      "derivation": "J2:768 Cự Môn co-host clause at Dần; no adverse star in the host",
+      "boxes": [
+        {
+          "cungName": "ĐIỀN TRẠCH",
+          "chiName": "Dần",
+          "majorStars": [
+            "Thái Dương (V)",
+            "Cự Môn (V)"
+          ],
+          "goodStars": [],
+          "badStars": []
+        }
+      ],
+      "expected": {
+        "packet_six_adverse_fail_closed": "POSITIVE"
+      }
+    },
+    {
+      "caseId": "S19",
+      "candidateId": "DE-P2-06",
+      "derivation": "Linh Tinh is one of the six stars of the J2:768 entry end (fail-closed, brightness ignored)",
+      "boxes": [
+        {
+          "cungName": "ĐIỀN TRẠCH",
+          "chiName": "Dần",
+          "majorStars": [
+            "Thái Dương (V)",
+            "Cự Môn (V)"
+          ],
+          "goodStars": [],
+          "badStars": [
+            "Linh Tinh"
+          ]
+        }
+      ],
+      "expected": {
+        "packet_six_adverse_fail_closed": "EXCLUDED"
+      }
+    },
+    {
+      "caseId": "S20",
+      "candidateId": "DE-P2-06",
+      "derivation": "Thân is the DE-P2-07 clause, not DE-P2-06",
+      "boxes": [
+        {
+          "cungName": "ĐIỀN TRẠCH",
+          "chiName": "Thân",
+          "majorStars": [
+            "Thái Dương (H)",
+            "Cự Môn (V)"
+          ],
+          "goodStars": [],
+          "badStars": []
+        }
+      ],
+      "expected": {
+        "packet_six_adverse_fail_closed": "NEGATIVE"
+      }
+    },
+    {
+      "caseId": "S21",
+      "candidateId": "DE-P2-07",
+      "derivation": "J2:768 Cự Môn co-host clause at Thân; no adverse star",
+      "boxes": [
+        {
+          "cungName": "ĐIỀN TRẠCH",
+          "chiName": "Thân",
+          "majorStars": [
+            "Thái Dương (H)",
+            "Cự Môn (V)"
+          ],
+          "goodStars": [],
+          "badStars": []
+        }
+      ],
+      "expected": {
+        "packet_original_no_exclusion": "POSITIVE",
+        "errata_e1_six_adverse_fail_closed": "POSITIVE"
+      }
+    },
+    {
+      "caseId": "S22",
+      "candidateId": "DE-P2-07",
+      "derivation": "Đà La in the host with bright labels: the original record has no exclusion; E-1 excludes on the six stars regardless of brightness (fail-closed)",
+      "boxes": [
+        {
+          "cungName": "ĐIỀN TRẠCH",
+          "chiName": "Thân",
+          "majorStars": [
+            "Thái Dương (M)",
+            "Cự Môn (M)"
+          ],
+          "goodStars": [],
+          "badStars": [
+            "Đà La"
+          ]
+        }
+      ],
+      "expected": {
+        "packet_original_no_exclusion": "POSITIVE",
+        "errata_e1_six_adverse_fail_closed": "EXCLUDED"
+      }
+    },
+    {
+      "caseId": "S23",
+      "candidateId": "DE-P2-07",
+      "derivation": "Thái Dương without Cự Môn is not the co-host clause",
+      "boxes": [
+        {
+          "cungName": "ĐIỀN TRẠCH",
+          "chiName": "Thân",
+          "majorStars": [
+            "Thái Dương (H)"
+          ],
+          "goodStars": [],
+          "badStars": []
+        }
+      ],
+      "expected": {
+        "packet_original_no_exclusion": "NEGATIVE",
+        "errata_e1_six_adverse_fail_closed": "NEGATIVE"
+      }
+    },
+    {
+      "caseId": "S24",
+      "candidateId": "DE-P2-09",
+      "derivation": "J2:783 Lộc Tồn in Điền Trạch; Kình/Đà only in the two flanking palaces: host reading positive, E-2 flank reading excluded",
+      "boxes": [
+        {
+          "cungName": "ĐIỀN TRẠCH",
+          "chiName": "Ngọ",
+          "majorStars": [],
+          "goodStars": [
+            "Lộc Tồn (M)"
+          ],
+          "badStars": []
+        },
+        {
+          "cungName": "QUAN LỘC",
+          "chiName": "Tỵ",
+          "majorStars": [],
+          "goodStars": [],
+          "badStars": [
+            "Đà La"
+          ]
+        },
+        {
+          "cungName": "PHÚC ĐỨC",
+          "chiName": "Mùi",
+          "majorStars": [],
+          "goodStars": [],
+          "badStars": [
+            "Kình Dương"
+          ]
+        }
+      ],
+      "expected": {
+        "host_e2": "POSITIVE",
+        "flank_e2": "EXCLUDED"
+      }
+    },
+    {
+      "caseId": "S25",
+      "candidateId": "DE-P2-09",
+      "derivation": "Địa Không in the host fires the J2:783 tail under both readings",
+      "boxes": [
+        {
+          "cungName": "ĐIỀN TRẠCH",
+          "chiName": "Ngọ",
+          "majorStars": [],
+          "goodStars": [
+            "Lộc Tồn (M)"
+          ],
+          "badStars": [
+            "Địa Không"
+          ]
+        },
+        {
+          "cungName": "QUAN LỘC",
+          "chiName": "Tỵ",
+          "majorStars": [],
+          "goodStars": [],
+          "badStars": [
+            "Đà La"
+          ]
+        },
+        {
+          "cungName": "PHÚC ĐỨC",
+          "chiName": "Mùi",
+          "majorStars": [],
+          "goodStars": [],
+          "badStars": [
+            "Kình Dương"
+          ]
+        }
+      ],
+      "expected": {
+        "host_e2": "EXCLUDED",
+        "flank_e2": "EXCLUDED"
+      }
+    },
+    {
+      "caseId": "S26",
+      "candidateId": "DE-P2-09",
+      "derivation": "impossible geometry: Kình on one flank, Đà not on the other; a flank split needs one star on each side",
+      "boxes": [
+        {
+          "cungName": "ĐIỀN TRẠCH",
+          "chiName": "Ngọ",
+          "majorStars": [],
+          "goodStars": [
+            "Lộc Tồn"
+          ],
+          "badStars": []
+        },
+        {
+          "cungName": "QUAN LỘC",
+          "chiName": "Tỵ",
+          "majorStars": [],
+          "goodStars": [],
+          "badStars": []
+        },
+        {
+          "cungName": "PHÚC ĐỨC",
+          "chiName": "Mùi",
+          "majorStars": [],
+          "goodStars": [],
+          "badStars": [
+            "Kình Dương"
+          ]
+        },
+        {
+          "cungName": "PHỤ MẪU",
+          "chiName": "Dậu",
+          "majorStars": [],
+          "goodStars": [],
+          "badStars": [
+            "Đà La"
+          ]
+        }
+      ],
+      "expected": {
+        "host_e2": "POSITIVE",
+        "flank_e2": "POSITIVE"
+      }
+    },
+    {
+      "caseId": "S27",
+      "candidateId": "DE-P2-09",
+      "derivation": "impossible geometry: Kình and Đà both on the same flank is not a split",
+      "boxes": [
+        {
+          "cungName": "ĐIỀN TRẠCH",
+          "chiName": "Ngọ",
+          "majorStars": [],
+          "goodStars": [
+            "Lộc Tồn"
+          ],
+          "badStars": []
+        },
+        {
+          "cungName": "QUAN LỘC",
+          "chiName": "Tỵ",
+          "majorStars": [],
+          "goodStars": [],
+          "badStars": []
+        },
+        {
+          "cungName": "PHÚC ĐỨC",
+          "chiName": "Mùi",
+          "majorStars": [],
+          "goodStars": [],
+          "badStars": [
+            "Kình Dương",
+            "Đà La"
+          ]
+        }
+      ],
+      "expected": {
+        "host_e2": "POSITIVE",
+        "flank_e2": "POSITIVE"
+      }
+    },
+    {
+      "caseId": "S28",
+      "candidateId": "DE-P2-09",
+      "derivation": "Lộc Tồn at Tý: the flanks are Hợi and Sửu (branch wrap-around)",
+      "boxes": [
+        {
+          "cungName": "ĐIỀN TRẠCH",
+          "chiName": "Tí",
+          "majorStars": [],
+          "goodStars": [
+            "Lộc Tồn (M)"
+          ],
+          "badStars": []
+        },
+        {
+          "cungName": "QUAN LỘC",
+          "chiName": "Hợi",
+          "majorStars": [],
+          "goodStars": [],
+          "badStars": [
+            "Đà La"
+          ]
+        },
+        {
+          "cungName": "PHÚC ĐỨC",
+          "chiName": "Sửu",
+          "majorStars": [],
+          "goodStars": [],
+          "badStars": [
+            "Kình Dương"
+          ]
+        }
+      ],
+      "expected": {
+        "host_e2": "POSITIVE",
+        "flank_e2": "EXCLUDED"
+      }
+    },
+    {
+      "caseId": "S29",
+      "candidateId": "DE-P2-09",
+      "derivation": "Lộc Tồn in Tài Bạch, not in Điền Trạch",
+      "boxes": [
+        {
+          "cungName": "ĐIỀN TRẠCH",
+          "chiName": "Ngọ",
+          "majorStars": [],
+          "goodStars": [],
+          "badStars": []
+        },
+        {
+          "cungName": "TÀI BẠCH",
+          "chiName": "Tuất",
+          "majorStars": [],
+          "goodStars": [
+            "Lộc Tồn"
+          ],
+          "badStars": []
+        }
+      ],
+      "expected": {
+        "host_e2": "NEGATIVE",
+        "flank_e2": "NEGATIVE"
+      }
+    },
+    {
+      "caseId": "S30",
+      "candidateId": "DE-P2-02",
+      "derivation": "the host palace is found by function even when it also carries the Thân marker",
+      "boxes": [
+        {
+          "cungName": "TÀI BẠCH / THÂN",
+          "chiName": "Tý",
+          "majorStars": [
+            "Phá Quân (M)"
+          ],
+          "goodStars": [],
+          "badStars": []
+        }
+      ],
+      "expected": {
+        "packet_host_exclusion": "POSITIVE"
+      }
+    },
+    {
+      "caseId": "E01",
+      "candidateId": "DE-P2-02",
+      "expectError": true,
+      "derivation": "no Tài Bạch box: fail loud, never a silent negative",
+      "boxes": [
+        {
+          "cungName": "ĐIỀN TRẠCH",
+          "chiName": "Tý",
+          "majorStars": [
+            "Phá Quân (M)"
+          ],
+          "goodStars": [],
+          "badStars": []
+        }
+      ]
+    },
+    {
+      "caseId": "E02",
+      "candidateId": "DE-P2-06",
+      "expectError": true,
+      "derivation": "two Điền Trạch boxes",
+      "boxes": [
+        {
+          "cungName": "ĐIỀN TRẠCH",
+          "chiName": "Dần",
+          "majorStars": [
+            "Thái Dương",
+            "Cự Môn"
+          ],
+          "goodStars": [],
+          "badStars": []
+        },
+        {
+          "cungName": "ĐIỀN TRẠCH",
+          "chiName": "Mão",
+          "majorStars": [],
+          "goodStars": [],
+          "badStars": []
+        }
+      ]
+    },
+    {
+      "caseId": "E03",
+      "candidateId": "DE-P2-05",
+      "expectError": true,
+      "derivation": "unknown branch label",
+      "boxes": [
+        {
+          "cungName": "TÀI BẠCH",
+          "chiName": "Thin",
+          "majorStars": [],
+          "goodStars": [],
+          "badStars": [
+            "Kình Dương"
+          ]
+        }
+      ]
+    },
+    {
+      "caseId": "E04",
+      "candidateId": "DE-P2-09",
+      "readingId": "flank_e2",
+      "expectError": true,
+      "derivation": "flank reading with a missing flanking box",
+      "boxes": [
+        {
+          "cungName": "ĐIỀN TRẠCH",
+          "chiName": "Ngọ",
+          "majorStars": [],
+          "goodStars": [
+            "Lộc Tồn"
+          ],
+          "badStars": []
+        }
+      ]
+    }
+  ],
+  "derived": {
+    "cohort": {
+      "id": "solar-1984-1995-monthly15-hours0-6-12-18-sex-v1",
+      "charts": 1152,
+      "inputSha256": "832ede7ac4ad680293365b09c2f4f2861a042802d6014d0eb2ad429bdbfdb630",
+      "baselineEligibleCharts": 647,
+      "baselineApplicabilityOutputSha256": "f6ba17c85af1dae369ca8beed70ed9e770e685e0cc33eefd786e2af026052ccb",
+      "baselineSource": "backend/scripts/interpretationApplicability.mjs interpretationApplicabilityReport().chartMatches (a chart with any eligible claim)"
+    },
+    "locators": {
+      "DE-P2-01": [
+        {
+          "file": "J2",
+          "line": 641,
+          "role": "primary",
+          "lfLineSha256": "b0706fd7624ae0c7aadb9846f40a4fa672c28365edb0ff4c3e28624c0109314d",
+          "lineChars": 36
+        },
+        {
+          "file": "J2",
+          "line": 642,
+          "role": "tail",
+          "lfLineSha256": "e1ac21c7679b3dd3aa8d28e912c349a9c2a95909cc42572daff1197c0135630d",
+          "lineChars": 28
+        }
+      ],
+      "DE-P2-02": [
+        {
+          "file": "J2",
+          "line": 651,
+          "role": "primary",
+          "lfLineSha256": "1c4bb93a1b3715ecdadba2b1d7a15ce99d64f044eda2479fa8770d39ba0dd917",
+          "lineChars": 31
+        },
+        {
+          "file": "J2",
+          "line": 652,
+          "role": "tail",
+          "lfLineSha256": "e61c07f80763ed171fb0390ade7dc154d73049709b4baf4649b74d07355b1e21",
+          "lineChars": 40
+        }
+      ],
+      "DE-P2-03": [
+        {
+          "file": "J2",
+          "line": 651,
+          "role": "primary",
+          "lfLineSha256": "1c4bb93a1b3715ecdadba2b1d7a15ce99d64f044eda2479fa8770d39ba0dd917",
+          "lineChars": 31
+        },
+        {
+          "file": "J2",
+          "line": 652,
+          "role": "tail",
+          "lfLineSha256": "e61c07f80763ed171fb0390ade7dc154d73049709b4baf4649b74d07355b1e21",
+          "lineChars": 40
+        }
+      ],
+      "DE-P2-04": [
+        {
+          "file": "J2",
+          "line": 652,
+          "role": "primary",
+          "lfLineSha256": "e61c07f80763ed171fb0390ade7dc154d73049709b4baf4649b74d07355b1e21",
+          "lineChars": 40
+        }
+      ],
+      "DE-P2-05": [
+        {
+          "file": "J2",
+          "line": 657,
+          "role": "primary",
+          "lfLineSha256": "54529a0fee175cc8b7ab4ad51b8fbe0ae8585336c14ad28e9cca3e5e71f552c6",
+          "lineChars": 33
+        }
+      ],
+      "DE-P2-06": [
+        {
+          "file": "J2",
+          "line": 768,
+          "role": "primary",
+          "lfLineSha256": "3c13ea1896d6b25ab880a771b3bde014c3fdf392d2ac6c04f2c1ab24b1addf65",
+          "lineChars": 55
+        }
+      ],
+      "DE-P2-07": [
+        {
+          "file": "J2",
+          "line": 768,
+          "role": "primary",
+          "lfLineSha256": "3c13ea1896d6b25ab880a771b3bde014c3fdf392d2ac6c04f2c1ab24b1addf65",
+          "lineChars": 55
+        }
+      ],
+      "DE-P2-09": [
+        {
+          "file": "J2",
+          "line": 783,
+          "role": "primary",
+          "lfLineSha256": "1b522a2642c4ffc30f955e4f737d4cc5ff539938ec9984529081cfb3a3fc14aa",
+          "lineChars": 29
+        }
+      ]
+    },
+    "candidates": {
+      "DE-P2-01": {
+        "palace": "tai_bach",
+        "hostStars": [
+          "Liêm Trinh"
+        ],
+        "branches": [
+          "Dần",
+          "Thân"
+        ],
+        "source": "J2:641 opening of the Liêm Trinh entry keys Thân/Dần; J2:642 entry end names Hao, Kiếp and Thiên Không (two chars) as an opposite-direction loss clause",
+        "packetReading": "packet_with_thien_khong",
+        "readings": {
+          "packet_with_thien_khong": {
+            "hostExclusion": [
+              "Đại Hao",
+              "Tiểu Hao",
+              "Địa Kiếp",
+              "Địa Không",
+              "Thiên Không"
+            ],
+            "note": "packet exclusion as prepared in CANDIDATES.json (Hao read as Đại and Tiểu Hao; the two-char name read as both Địa Không and Thiên Không)",
+            "positives": 22,
+            "exclusionHits": 12,
+            "net": 10,
+            "overlapWithEligible": 10,
+            "gain": 0,
+            "rawGain": 0
+          },
+          "without_thien_khong": {
+            "hostExclusion": [
+              "Đại Hao",
+              "Tiểu Hao",
+              "Địa Kiếp",
+              "Địa Không"
+            ],
+            "note": "Thiên Không dropped, following the zone record B3-ADJ-v1-016 that rejects Thiên Không for Không tails; the two-char name read as Địa Không only",
+            "positives": 22,
+            "exclusionHits": 12,
+            "net": 10,
+            "overlapWithEligible": 10,
+            "gain": 0,
+            "rawGain": 0
+          }
+        }
+      },
+      "DE-P2-02": {
+        "palace": "tai_bach",
+        "hostStars": [
+          "Phá Quân"
+        ],
+        "branches": [
+          "Tý",
+          "Ngọ"
+        ],
+        "source": "J2:651 Phá Quân entry keys Tý/Ngọ; J2:652 entry end adds Không/Kiếp with an opposite-direction outcome",
+        "packetReading": "packet_host_exclusion",
+        "readings": {
+          "packet_host_exclusion": {
+            "hostExclusion": [
+              "Địa Không",
+              "Địa Kiếp"
+            ],
+            "note": "entry-end Không/Kiếp clause as a host-palace exclusion",
+            "positives": 12,
+            "exclusionHits": 0,
+            "net": 12,
+            "overlapWithEligible": 0,
+            "gain": 12,
+            "rawGain": 12
+          }
+        }
+      },
+      "DE-P2-03": {
+        "palace": "tai_bach",
+        "hostStars": [
+          "Phá Quân"
+        ],
+        "branches": [
+          "Thìn",
+          "Tuất"
+        ],
+        "source": "J2:651 Phá Quân entry keys Thìn/Tuất (the text names them its own strong seats; no brightness table is read); J2:652 entry end as for DE-P2-02",
+        "packetReading": "packet_host_exclusion",
+        "readings": {
+          "packet_host_exclusion": {
+            "hostExclusion": [
+              "Địa Không",
+              "Địa Kiếp"
+            ],
+            "note": "entry-end Không/Kiếp clause as a host-palace exclusion",
+            "positives": 28,
+            "exclusionHits": 0,
+            "net": 28,
+            "overlapWithEligible": 0,
+            "gain": 28,
+            "rawGain": 28
+          }
+        }
+      },
+      "DE-P2-04": {
+        "palace": "tai_bach",
+        "hostStars": [
+          "Phá Quân",
+          "Vũ Khúc"
+        ],
+        "branches": [
+          "Tỵ",
+          "Hợi"
+        ],
+        "source": "J2:652 Vũ Khúc co-host clause of the Phá Quân entry keys Tỵ/Hợi; the Không/Kiếp entry end is recorded by the packet as same-direction (no exclusion), counted as tailHits only",
+        "packetReading": "packet_no_exclusion",
+        "readings": {
+          "packet_no_exclusion": {
+            "hostExclusion": [],
+            "note": "no exclusion; the source branch key Tỵ/Hợi is applied literally (the packet tree has none)",
+            "positives": 16,
+            "exclusionHits": 0,
+            "net": 16,
+            "overlapWithEligible": 0,
+            "gain": 16,
+            "rawGain": 16,
+            "tailHits": 6
+          }
+        }
+      },
+      "DE-P2-05": {
+        "palace": "tai_bach",
+        "hostStars": [
+          "Kình Dương"
+        ],
+        "branches": [
+          "Thìn",
+          "Tuất",
+          "Sửu",
+          "Mùi"
+        ],
+        "source": "J2:657 Kình Dương entry keys the four tomb branches; the following clause covers the other branches only",
+        "packetReading": "packet_no_exclusion",
+        "readings": {
+          "packet_no_exclusion": {
+            "hostExclusion": [],
+            "note": "no exclusion",
+            "positives": 50,
+            "exclusionHits": 0,
+            "net": 50,
+            "overlapWithEligible": 30,
+            "gain": 20,
+            "rawGain": 20
+          }
+        }
+      },
+      "DE-P2-06": {
+        "palace": "dien_trach",
+        "hostStars": [
+          "Thái Dương",
+          "Cự Môn"
+        ],
+        "branches": [
+          "Dần"
+        ],
+        "source": "J2:768 Thái Dương entry, Cự Môn co-host clause at Dần; the entry end (weak seat plus the six adverse stars, opposite) is brightness-keyed, so it is prepared fail-closed on the six stars alone",
+        "packetReading": "packet_six_adverse_fail_closed",
+        "readings": {
+          "packet_six_adverse_fail_closed": {
+            "hostExclusion": [
+              "Kình Dương",
+              "Đà La",
+              "Hỏa Tinh",
+              "Linh Tinh",
+              "Địa Không",
+              "Địa Kiếp"
+            ],
+            "note": "six adverse stars in the host palace, brightness ignored (fail-closed)",
+            "positives": 12,
+            "exclusionHits": 8,
+            "net": 4,
+            "overlapWithEligible": 4,
+            "gain": 0,
+            "rawGain": 0
+          }
+        }
+      },
+      "DE-P2-07": {
+        "palace": "dien_trach",
+        "hostStars": [
+          "Thái Dương",
+          "Cự Môn"
+        ],
+        "branches": [
+          "Thân"
+        ],
+        "source": "J2:768 same entry, Cự Môn co-host clause at Thân; ERRATA E-1 makes the entry end opposite-direction, so the six-star exclusion applies fail-closed",
+        "packetReading": "packet_original_no_exclusion",
+        "readings": {
+          "packet_original_no_exclusion": {
+            "hostExclusion": [],
+            "note": "packet as first recorded (tail labelled same-direction); superseded by E-1, kept for comparison",
+            "positives": 6,
+            "exclusionHits": 0,
+            "net": 6,
+            "overlapWithEligible": 6,
+            "gain": 0,
+            "rawGain": 0
+          },
+          "errata_e1_six_adverse_fail_closed": {
+            "hostExclusion": [
+              "Kình Dương",
+              "Đà La",
+              "Hỏa Tinh",
+              "Linh Tinh",
+              "Địa Không",
+              "Địa Kiếp"
+            ],
+            "note": "ERRATA E-1 (binding): six adverse stars in the host palace, brightness ignored (fail-closed)",
+            "positives": 6,
+            "exclusionHits": 0,
+            "net": 6,
+            "overlapWithEligible": 6,
+            "gain": 0,
+            "rawGain": 0
+          }
+        }
+      },
+      "DE-P2-09": {
+        "palace": "dien_trach",
+        "hostStars": [
+          "Lộc Tồn"
+        ],
+        "branches": null,
+        "source": "J2:783 Lộc Tồn opening of the Điền Trạch section (no branch key); its tail adds Kình/Đà and the four other adverse stars with an opposite outcome",
+        "packetReading": "host_e2",
+        "readings": {
+          "host_e2": {
+            "hostExclusion": [
+              "Kình Dương",
+              "Đà La",
+              "Hỏa Tinh",
+              "Linh Tinh",
+              "Địa Không",
+              "Địa Kiếp"
+            ],
+            "note": "ERRATA E-2 host-palace reading (as prepared): the six stars in the host palace; Kình/Đà can never be there, so in effect Hỏa/Linh/Không/Kiếp",
+            "positives": 90,
+            "exclusionHits": 35,
+            "net": 55,
+            "overlapWithEligible": 18,
+            "gain": 37,
+            "rawGain": 54
+          },
+          "flank_e2": {
+            "hostExclusion": [
+              "Hỏa Tinh",
+              "Linh Tinh",
+              "Địa Không",
+              "Địa Kiếp"
+            ],
+            "flankSplit": [
+              "Kình Dương",
+              "Đà La"
+            ],
+            "note": "ERRATA E-2 flank reading: Kình/Đà read as flanking (one in each palace adjacent by branch); the other four stay host-palace",
+            "positives": 90,
+            "exclusionHits": 90,
+            "net": 0,
+            "overlapWithEligible": 0,
+            "gain": 0,
+            "rawGain": 54
+          }
+        }
+      }
+    },
+    "unions": {
+      "host": {
+        "readings": {
+          "DE-P2-01": "packet_with_thien_khong",
+          "DE-P2-02": "packet_host_exclusion",
+          "DE-P2-03": "packet_host_exclusion",
+          "DE-P2-04": "packet_no_exclusion",
+          "DE-P2-05": "packet_no_exclusion",
+          "DE-P2-06": "packet_six_adverse_fail_closed",
+          "DE-P2-07": "errata_e1_six_adverse_fail_closed",
+          "DE-P2-09": "host_e2"
+        },
+        "gain": 107,
+        "taiBach": 74,
+        "dienTrach": 37,
+        "shared": 4,
+        "coverageAfter": 754
+      },
+      "flank": {
+        "readings": {
+          "DE-P2-01": "packet_with_thien_khong",
+          "DE-P2-02": "packet_host_exclusion",
+          "DE-P2-03": "packet_host_exclusion",
+          "DE-P2-04": "packet_no_exclusion",
+          "DE-P2-05": "packet_no_exclusion",
+          "DE-P2-06": "packet_six_adverse_fail_closed",
+          "DE-P2-07": "errata_e1_six_adverse_fail_closed",
+          "DE-P2-09": "flank_e2"
+        },
+        "gain": 74,
+        "taiBach": 74,
+        "dienTrach": 0,
+        "shared": 0,
+        "coverageAfter": 721
+      },
+      "allCombinations": [
+        {
+          "readings": {
+            "DE-P2-01": "packet_with_thien_khong",
+            "DE-P2-07": "packet_original_no_exclusion",
+            "DE-P2-09": "host_e2"
+          },
+          "gain": 107
+        },
+        {
+          "readings": {
+            "DE-P2-01": "packet_with_thien_khong",
+            "DE-P2-07": "packet_original_no_exclusion",
+            "DE-P2-09": "flank_e2"
+          },
+          "gain": 74
+        },
+        {
+          "readings": {
+            "DE-P2-01": "packet_with_thien_khong",
+            "DE-P2-07": "errata_e1_six_adverse_fail_closed",
+            "DE-P2-09": "host_e2"
+          },
+          "gain": 107
+        },
+        {
+          "readings": {
+            "DE-P2-01": "packet_with_thien_khong",
+            "DE-P2-07": "errata_e1_six_adverse_fail_closed",
+            "DE-P2-09": "flank_e2"
+          },
+          "gain": 74
+        },
+        {
+          "readings": {
+            "DE-P2-01": "without_thien_khong",
+            "DE-P2-07": "packet_original_no_exclusion",
+            "DE-P2-09": "host_e2"
+          },
+          "gain": 107
+        },
+        {
+          "readings": {
+            "DE-P2-01": "without_thien_khong",
+            "DE-P2-07": "packet_original_no_exclusion",
+            "DE-P2-09": "flank_e2"
+          },
+          "gain": 74
+        },
+        {
+          "readings": {
+            "DE-P2-01": "without_thien_khong",
+            "DE-P2-07": "errata_e1_six_adverse_fail_closed",
+            "DE-P2-09": "host_e2"
+          },
+          "gain": 107
+        },
+        {
+          "readings": {
+            "DE-P2-01": "without_thien_khong",
+            "DE-P2-07": "errata_e1_six_adverse_fail_closed",
+            "DE-P2-09": "flank_e2"
+          },
+          "gain": 74
+        }
+      ]
+    },
+    "packetComparison": [
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-01",
+        "readingId": "packet_with_thien_khong",
+        "metric": "positives",
+        "packet": 22,
+        "oracle": 22,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-01",
+        "readingId": "packet_with_thien_khong",
+        "metric": "exclusionHits",
+        "packet": 12,
+        "oracle": 12,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-01",
+        "readingId": "packet_with_thien_khong",
+        "metric": "rawGain",
+        "packet": 0,
+        "oracle": 0,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-01",
+        "readingId": "packet_with_thien_khong",
+        "metric": "gain",
+        "packet": 0,
+        "oracle": 0,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json classification",
+        "candidateId": "DE-P2-01",
+        "metric": "classification",
+        "packet": "SAFE_TO_PREPARE",
+        "oracle": "SAFE_TO_PREPARE",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json locator",
+        "candidateId": "DE-P2-01",
+        "metric": "J2:641 lfLineSha256",
+        "packet": "b0706fd7624ae0c7aadb9846f40a4fa672c28365edb0ff4c3e28624c0109314d",
+        "oracle": "b0706fd7624ae0c7aadb9846f40a4fa672c28365edb0ff4c3e28624c0109314d",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json locator",
+        "candidateId": "DE-P2-01",
+        "metric": "J2:642 lfLineSha256",
+        "packet": "e1ac21c7679b3dd3aa8d28e912c349a9c2a95909cc42572daff1197c0135630d",
+        "oracle": "e1ac21c7679b3dd3aa8d28e912c349a9c2a95909cc42572daff1197c0135630d",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-02",
+        "readingId": "packet_host_exclusion",
+        "metric": "positives",
+        "packet": 12,
+        "oracle": 12,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-02",
+        "readingId": "packet_host_exclusion",
+        "metric": "exclusionHits",
+        "packet": 0,
+        "oracle": 0,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-02",
+        "readingId": "packet_host_exclusion",
+        "metric": "rawGain",
+        "packet": 12,
+        "oracle": 12,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-02",
+        "readingId": "packet_host_exclusion",
+        "metric": "gain",
+        "packet": 12,
+        "oracle": 12,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json classification",
+        "candidateId": "DE-P2-02",
+        "metric": "classification",
+        "packet": "SAFE_TO_PREPARE",
+        "oracle": "SAFE_TO_PREPARE",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json locator",
+        "candidateId": "DE-P2-02",
+        "metric": "J2:651 lfLineSha256",
+        "packet": "1c4bb93a1b3715ecdadba2b1d7a15ce99d64f044eda2479fa8770d39ba0dd917",
+        "oracle": "1c4bb93a1b3715ecdadba2b1d7a15ce99d64f044eda2479fa8770d39ba0dd917",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json locator",
+        "candidateId": "DE-P2-02",
+        "metric": "J2:652 lfLineSha256",
+        "packet": "e61c07f80763ed171fb0390ade7dc154d73049709b4baf4649b74d07355b1e21",
+        "oracle": "e61c07f80763ed171fb0390ade7dc154d73049709b4baf4649b74d07355b1e21",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-03",
+        "readingId": "packet_host_exclusion",
+        "metric": "positives",
+        "packet": 28,
+        "oracle": 28,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-03",
+        "readingId": "packet_host_exclusion",
+        "metric": "exclusionHits",
+        "packet": 0,
+        "oracle": 0,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-03",
+        "readingId": "packet_host_exclusion",
+        "metric": "rawGain",
+        "packet": 28,
+        "oracle": 28,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-03",
+        "readingId": "packet_host_exclusion",
+        "metric": "gain",
+        "packet": 28,
+        "oracle": 28,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json classification",
+        "candidateId": "DE-P2-03",
+        "metric": "classification",
+        "packet": "SAFE_TO_PREPARE",
+        "oracle": "SAFE_TO_PREPARE",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json locator",
+        "candidateId": "DE-P2-03",
+        "metric": "J2:651 lfLineSha256",
+        "packet": "1c4bb93a1b3715ecdadba2b1d7a15ce99d64f044eda2479fa8770d39ba0dd917",
+        "oracle": "1c4bb93a1b3715ecdadba2b1d7a15ce99d64f044eda2479fa8770d39ba0dd917",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json locator",
+        "candidateId": "DE-P2-03",
+        "metric": "J2:652 lfLineSha256",
+        "packet": "e61c07f80763ed171fb0390ade7dc154d73049709b4baf4649b74d07355b1e21",
+        "oracle": "e61c07f80763ed171fb0390ade7dc154d73049709b4baf4649b74d07355b1e21",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-04",
+        "readingId": "packet_no_exclusion",
+        "metric": "positives",
+        "packet": 16,
+        "oracle": 16,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-04",
+        "readingId": "packet_no_exclusion",
+        "metric": "exclusionHits",
+        "packet": 0,
+        "oracle": 0,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-04",
+        "readingId": "packet_no_exclusion",
+        "metric": "rawGain",
+        "packet": 16,
+        "oracle": 16,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-04",
+        "readingId": "packet_no_exclusion",
+        "metric": "gain",
+        "packet": 16,
+        "oracle": 16,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-04",
+        "readingId": "packet_no_exclusion",
+        "metric": "tailHits",
+        "packet": 6,
+        "oracle": 6,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json classification",
+        "candidateId": "DE-P2-04",
+        "metric": "classification",
+        "packet": "SAFE_TO_PREPARE",
+        "oracle": "SAFE_TO_PREPARE",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json locator",
+        "candidateId": "DE-P2-04",
+        "metric": "J2:652 lfLineSha256",
+        "packet": "e61c07f80763ed171fb0390ade7dc154d73049709b4baf4649b74d07355b1e21",
+        "oracle": "e61c07f80763ed171fb0390ade7dc154d73049709b4baf4649b74d07355b1e21",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json locator",
+        "candidateId": "DE-P2-04",
+        "metric": "J2:638 lfLineSha256",
+        "packet": "49d8a6b76c7c0a6dbf56257e31b7bd921220582571189c7d640523bccd31f83f",
+        "oracle": "49d8a6b76c7c0a6dbf56257e31b7bd921220582571189c7d640523bccd31f83f",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-05",
+        "readingId": "packet_no_exclusion",
+        "metric": "positives",
+        "packet": 50,
+        "oracle": 50,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-05",
+        "readingId": "packet_no_exclusion",
+        "metric": "exclusionHits",
+        "packet": 0,
+        "oracle": 0,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-05",
+        "readingId": "packet_no_exclusion",
+        "metric": "rawGain",
+        "packet": 20,
+        "oracle": 20,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-05",
+        "readingId": "packet_no_exclusion",
+        "metric": "gain",
+        "packet": 20,
+        "oracle": 20,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json classification",
+        "candidateId": "DE-P2-05",
+        "metric": "classification",
+        "packet": "SAFE_TO_PREPARE",
+        "oracle": "SAFE_TO_PREPARE",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json locator",
+        "candidateId": "DE-P2-05",
+        "metric": "J2:657 lfLineSha256",
+        "packet": "54529a0fee175cc8b7ab4ad51b8fbe0ae8585336c14ad28e9cca3e5e71f552c6",
+        "oracle": "54529a0fee175cc8b7ab4ad51b8fbe0ae8585336c14ad28e9cca3e5e71f552c6",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-06",
+        "readingId": "packet_six_adverse_fail_closed",
+        "metric": "positives",
+        "packet": 12,
+        "oracle": 12,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-06",
+        "readingId": "packet_six_adverse_fail_closed",
+        "metric": "exclusionHits",
+        "packet": 8,
+        "oracle": 8,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-06",
+        "readingId": "packet_six_adverse_fail_closed",
+        "metric": "rawGain",
+        "packet": 0,
+        "oracle": 0,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-06",
+        "readingId": "packet_six_adverse_fail_closed",
+        "metric": "gain",
+        "packet": 0,
+        "oracle": 0,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json classification",
+        "candidateId": "DE-P2-06",
+        "metric": "classification",
+        "packet": "SAFE_TO_PREPARE",
+        "oracle": "SAFE_TO_PREPARE",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json locator",
+        "candidateId": "DE-P2-06",
+        "metric": "J2:768 lfLineSha256",
+        "packet": "3c13ea1896d6b25ab880a771b3bde014c3fdf392d2ac6c04f2c1ab24b1addf65",
+        "oracle": "3c13ea1896d6b25ab880a771b3bde014c3fdf392d2ac6c04f2c1ab24b1addf65",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json locator",
+        "candidateId": "DE-P2-06",
+        "metric": "J2:776 lfLineSha256",
+        "packet": "832e2f565c9b868b7b1768e70b4954e1cb9b6b3b93e3dc8a82a2c440100ef52f",
+        "oracle": "832e2f565c9b868b7b1768e70b4954e1cb9b6b3b93e3dc8a82a2c440100ef52f",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-07",
+        "readingId": "packet_original_no_exclusion",
+        "metric": "positives",
+        "packet": 6,
+        "oracle": 6,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-07",
+        "readingId": "packet_original_no_exclusion",
+        "metric": "exclusionHits",
+        "packet": 0,
+        "oracle": 0,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-07",
+        "readingId": "packet_original_no_exclusion",
+        "metric": "rawGain",
+        "packet": 0,
+        "oracle": 0,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-07",
+        "readingId": "packet_original_no_exclusion",
+        "metric": "gain",
+        "packet": 0,
+        "oracle": 0,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json classification",
+        "candidateId": "DE-P2-07",
+        "metric": "classification",
+        "packet": "SAFE_TO_PREPARE",
+        "oracle": "SAFE_TO_PREPARE",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json locator",
+        "candidateId": "DE-P2-07",
+        "metric": "J2:768 lfLineSha256",
+        "packet": "3c13ea1896d6b25ab880a771b3bde014c3fdf392d2ac6c04f2c1ab24b1addf65",
+        "oracle": "3c13ea1896d6b25ab880a771b3bde014c3fdf392d2ac6c04f2c1ab24b1addf65",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json locator",
+        "candidateId": "DE-P2-07",
+        "metric": "J2:776 lfLineSha256",
+        "packet": "832e2f565c9b868b7b1768e70b4954e1cb9b6b3b93e3dc8a82a2c440100ef52f",
+        "oracle": "832e2f565c9b868b7b1768e70b4954e1cb9b6b3b93e3dc8a82a2c440100ef52f",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-09",
+        "readingId": "host_e2",
+        "metric": "positives",
+        "packet": 90,
+        "oracle": 90,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-09",
+        "readingId": "host_e2",
+        "metric": "exclusionHits",
+        "packet": 35,
+        "oracle": 35,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-09",
+        "readingId": "host_e2",
+        "metric": "rawGain",
+        "packet": 54,
+        "oracle": 54,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json reachability",
+        "candidateId": "DE-P2-09",
+        "readingId": "host_e2",
+        "metric": "gain",
+        "packet": 37,
+        "oracle": 37,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json classification",
+        "candidateId": "DE-P2-09",
+        "metric": "classification",
+        "packet": "SAFE_TO_PREPARE",
+        "oracle": "SAFE_TO_PREPARE",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json locator",
+        "candidateId": "DE-P2-09",
+        "metric": "J2:783 lfLineSha256",
+        "packet": "1b522a2642c4ffc30f955e4f737d4cc5ff539938ec9984529081cfb3a3fc14aa",
+        "oracle": "1b522a2642c4ffc30f955e4f737d4cc5ff539938ec9984529081cfb3a3fc14aa",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json locator",
+        "candidateId": "DE-P2-09",
+        "metric": "J2:436 lfLineSha256",
+        "packet": "ea1e60e0f3bb1b47acb9301d0acae363834403944d84d108f68f527f46a09106",
+        "oracle": "ea1e60e0f3bb1b47acb9301d0acae363834403944d84d108f68f527f46a09106",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json cohort",
+        "metric": "inputSha256",
+        "packet": "832ede7ac4ad680293365b09c2f4f2861a042802d6014d0eb2ad429bdbfdb630",
+        "oracle": "832ede7ac4ad680293365b09c2f4f2861a042802d6014d0eb2ad429bdbfdb630",
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json cohort",
+        "metric": "charts",
+        "packet": 1152,
+        "oracle": 1152,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json cohort",
+        "metric": "currentEligibleCharts",
+        "packet": 647,
+        "oracle": 647,
+        "agree": true
+      },
+      {
+        "ref": "ERRATA E-1",
+        "candidateId": "DE-P2-07",
+        "readingId": "errata_e1_six_adverse_fail_closed",
+        "metric": "positives",
+        "packet": 6,
+        "oracle": 6,
+        "agree": true
+      },
+      {
+        "ref": "ERRATA E-1",
+        "candidateId": "DE-P2-07",
+        "readingId": "errata_e1_six_adverse_fail_closed",
+        "metric": "exclusionHits",
+        "packet": 0,
+        "oracle": 0,
+        "agree": true
+      },
+      {
+        "ref": "ERRATA E-1",
+        "candidateId": "DE-P2-07",
+        "readingId": "errata_e1_six_adverse_fail_closed",
+        "metric": "gain",
+        "packet": 0,
+        "oracle": 0,
+        "agree": true
+      },
+      {
+        "ref": "ERRATA E-2",
+        "candidateId": "DE-P2-09",
+        "readingId": "host_e2",
+        "metric": "exclusionHits",
+        "packet": 35,
+        "oracle": 35,
+        "agree": true
+      },
+      {
+        "ref": "ERRATA E-2",
+        "candidateId": "DE-P2-09",
+        "readingId": "host_e2",
+        "metric": "gain",
+        "packet": 37,
+        "oracle": 37,
+        "agree": true
+      },
+      {
+        "ref": "ERRATA E-2",
+        "candidateId": "DE-P2-09",
+        "readingId": "flank_e2",
+        "metric": "positives",
+        "packet": 90,
+        "oracle": 90,
+        "agree": true
+      },
+      {
+        "ref": "ERRATA E-2",
+        "candidateId": "DE-P2-09",
+        "readingId": "flank_e2",
+        "metric": "exclusionHits",
+        "packet": 90,
+        "oracle": 90,
+        "agree": true
+      },
+      {
+        "ref": "ERRATA E-2 (clause void on every chart)",
+        "candidateId": "DE-P2-09",
+        "readingId": "flank_e2",
+        "metric": "gain",
+        "packet": 0,
+        "oracle": 0,
+        "agree": true
+      },
+      {
+        "ref": "ERRATA E-2 / README",
+        "union": "host",
+        "metric": "gain",
+        "packet": 107,
+        "oracle": 107,
+        "agree": true
+      },
+      {
+        "ref": "ERRATA E-2",
+        "union": "flank",
+        "metric": "gain",
+        "packet": 74,
+        "oracle": 74,
+        "agree": true
+      },
+      {
+        "ref": "ERRATA E-2 (all in Tài Bạch)",
+        "union": "flank",
+        "metric": "dienTrach",
+        "packet": 0,
+        "oracle": 0,
+        "agree": true
+      },
+      {
+        "ref": "README outcome",
+        "union": "host",
+        "metric": "taiBach",
+        "packet": 74,
+        "oracle": 74,
+        "agree": true
+      },
+      {
+        "ref": "README outcome",
+        "union": "host",
+        "metric": "dienTrach",
+        "packet": 37,
+        "oracle": 37,
+        "agree": true
+      },
+      {
+        "ref": "README outcome",
+        "union": "host",
+        "metric": "shared",
+        "packet": 4,
+        "oracle": 4,
+        "agree": true
+      },
+      {
+        "ref": "README outcome",
+        "union": "host",
+        "metric": "coverageAfter",
+        "packet": 754,
+        "oracle": 754,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json cohort",
+        "metric": "unionGainByClass.SAFE_TO_PREPARE",
+        "union": "host",
+        "packet": 107,
+        "oracle": 107,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json cohort",
+        "metric": "unionGainByPalaceAndClass tai_bach:SAFE",
+        "union": "host",
+        "packet": 74,
+        "oracle": 74,
+        "agree": true
+      },
+      {
+        "ref": "CANDIDATES.json cohort",
+        "metric": "unionGainByPalaceAndClass dien_trach:SAFE",
+        "union": "host",
+        "packet": 37,
+        "oracle": 37,
+        "agree": true
+      }
+    ],
+    "witnesses": {
+      "DE-P2-01": [
+        {
+          "category": "positive_overlap",
+          "input": {
+            "day": 15,
+            "month": 12,
+            "year": 1985,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Thân",
+          "hostRelevantStars": [
+            "Liêm Trinh"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_with_thien_khong": "POSITIVE",
+            "without_thien_khong": "POSITIVE"
+          }
+        },
+        {
+          "category": "positive_overlap",
+          "input": {
+            "day": 15,
+            "month": 6,
+            "year": 1990,
+            "hour": 12,
+            "gender": -1
+          },
+          "hostBranch": "Thân",
+          "hostRelevantStars": [
+            "Liêm Trinh"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_with_thien_khong": "POSITIVE",
+            "without_thien_khong": "POSITIVE"
+          }
+        },
+        {
+          "category": "negative_host_star_absent",
+          "input": {
+            "day": 15,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Dậu",
+          "hostRelevantStars": [
+            "Đại Hao"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_with_thien_khong": "NEGATIVE",
+            "without_thien_khong": "NEGATIVE"
+          }
+        },
+        {
+          "category": "negative_host_star_absent",
+          "input": {
+            "day": 15,
+            "month": 1,
+            "year": 1984,
+            "hour": 6,
+            "gender": -1
+          },
+          "hostBranch": "Ngọ",
+          "hostRelevantStars": [],
+          "eligibleToday": false,
+          "outcomes": {
+            "packet_with_thien_khong": "NEGATIVE",
+            "without_thien_khong": "NEGATIVE"
+          }
+        },
+        {
+          "category": "near_miss_wrong_branch",
+          "input": {
+            "day": 15,
+            "month": 1,
+            "year": 1984,
+            "hour": 12,
+            "gender": -1
+          },
+          "hostBranch": "Mão",
+          "hostRelevantStars": [
+            "Liêm Trinh",
+            "Tiểu Hao"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_with_thien_khong": "NEGATIVE",
+            "without_thien_khong": "NEGATIVE"
+          }
+        },
+        {
+          "category": "near_miss_wrong_branch",
+          "input": {
+            "day": 15,
+            "month": 10,
+            "year": 1984,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Ngọ",
+          "hostRelevantStars": [
+            "Liêm Trinh"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_with_thien_khong": "NEGATIVE",
+            "without_thien_khong": "NEGATIVE"
+          }
+        },
+        {
+          "category": "near_miss_host_exclusion",
+          "input": {
+            "day": 15,
+            "month": 12,
+            "year": 1986,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Thân",
+          "hostRelevantStars": [
+            "Liêm Trinh",
+            "Đại Hao"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_with_thien_khong": "EXCLUDED",
+            "without_thien_khong": "EXCLUDED"
+          }
+        },
+        {
+          "category": "near_miss_host_exclusion",
+          "input": {
+            "day": 15,
+            "month": 6,
+            "year": 1988,
+            "hour": 12,
+            "gender": -1
+          },
+          "hostBranch": "Thân",
+          "hostRelevantStars": [
+            "Liêm Trinh",
+            "Đại Hao"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_with_thien_khong": "EXCLUDED",
+            "without_thien_khong": "EXCLUDED"
+          }
+        }
+      ],
+      "DE-P2-02": [
+        {
+          "category": "positive_gain",
+          "input": {
+            "day": 15,
+            "month": 4,
+            "year": 1987,
+            "hour": 12,
+            "gender": -1
+          },
+          "hostBranch": "Ngọ",
+          "hostRelevantStars": [
+            "Phá Quân"
+          ],
+          "eligibleToday": false,
+          "outcomes": {
+            "packet_host_exclusion": "POSITIVE"
+          }
+        },
+        {
+          "category": "positive_gain",
+          "input": {
+            "day": 15,
+            "month": 2,
+            "year": 1988,
+            "hour": 6,
+            "gender": -1
+          },
+          "hostBranch": "Ngọ",
+          "hostRelevantStars": [
+            "Phá Quân"
+          ],
+          "eligibleToday": false,
+          "outcomes": {
+            "packet_host_exclusion": "POSITIVE"
+          }
+        },
+        {
+          "category": "negative_host_star_absent",
+          "input": {
+            "day": 15,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Dậu",
+          "hostRelevantStars": [],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_host_exclusion": "NEGATIVE"
+          }
+        },
+        {
+          "category": "negative_host_star_absent",
+          "input": {
+            "day": 15,
+            "month": 1,
+            "year": 1984,
+            "hour": 6,
+            "gender": -1
+          },
+          "hostBranch": "Ngọ",
+          "hostRelevantStars": [],
+          "eligibleToday": false,
+          "outcomes": {
+            "packet_host_exclusion": "NEGATIVE"
+          }
+        },
+        {
+          "category": "near_miss_wrong_branch",
+          "input": {
+            "day": 15,
+            "month": 1,
+            "year": 1984,
+            "hour": 12,
+            "gender": -1
+          },
+          "hostBranch": "Mão",
+          "hostRelevantStars": [
+            "Phá Quân"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_host_exclusion": "NEGATIVE"
+          }
+        },
+        {
+          "category": "near_miss_wrong_branch",
+          "input": {
+            "day": 15,
+            "month": 6,
+            "year": 1984,
+            "hour": 6,
+            "gender": -1
+          },
+          "hostBranch": "Hợi",
+          "hostRelevantStars": [
+            "Phá Quân"
+          ],
+          "eligibleToday": false,
+          "outcomes": {
+            "packet_host_exclusion": "NEGATIVE"
+          }
+        }
+      ],
+      "DE-P2-03": [
+        {
+          "category": "positive_gain",
+          "input": {
+            "day": 15,
+            "month": 11,
+            "year": 1984,
+            "hour": 18,
+            "gender": -1
+          },
+          "hostBranch": "Tuất",
+          "hostRelevantStars": [
+            "Phá Quân"
+          ],
+          "eligibleToday": false,
+          "outcomes": {
+            "packet_host_exclusion": "POSITIVE"
+          }
+        },
+        {
+          "category": "positive_gain",
+          "input": {
+            "day": 15,
+            "month": 6,
+            "year": 1985,
+            "hour": 6,
+            "gender": -1
+          },
+          "hostBranch": "Tuất",
+          "hostRelevantStars": [
+            "Phá Quân"
+          ],
+          "eligibleToday": false,
+          "outcomes": {
+            "packet_host_exclusion": "POSITIVE"
+          }
+        },
+        {
+          "category": "negative_host_star_absent",
+          "input": {
+            "day": 15,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Dậu",
+          "hostRelevantStars": [],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_host_exclusion": "NEGATIVE"
+          }
+        },
+        {
+          "category": "negative_host_star_absent",
+          "input": {
+            "day": 15,
+            "month": 1,
+            "year": 1984,
+            "hour": 6,
+            "gender": -1
+          },
+          "hostBranch": "Ngọ",
+          "hostRelevantStars": [],
+          "eligibleToday": false,
+          "outcomes": {
+            "packet_host_exclusion": "NEGATIVE"
+          }
+        },
+        {
+          "category": "near_miss_wrong_branch",
+          "input": {
+            "day": 15,
+            "month": 1,
+            "year": 1984,
+            "hour": 12,
+            "gender": -1
+          },
+          "hostBranch": "Mão",
+          "hostRelevantStars": [
+            "Phá Quân"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_host_exclusion": "NEGATIVE"
+          }
+        },
+        {
+          "category": "near_miss_wrong_branch",
+          "input": {
+            "day": 15,
+            "month": 6,
+            "year": 1984,
+            "hour": 6,
+            "gender": -1
+          },
+          "hostBranch": "Hợi",
+          "hostRelevantStars": [
+            "Phá Quân"
+          ],
+          "eligibleToday": false,
+          "outcomes": {
+            "packet_host_exclusion": "NEGATIVE"
+          }
+        }
+      ],
+      "DE-P2-04": [
+        {
+          "category": "positive_gain",
+          "input": {
+            "day": 15,
+            "month": 6,
+            "year": 1984,
+            "hour": 6,
+            "gender": -1
+          },
+          "hostBranch": "Hợi",
+          "hostRelevantStars": [
+            "Phá Quân",
+            "Vũ Khúc"
+          ],
+          "eligibleToday": false,
+          "outcomes": {
+            "packet_no_exclusion": "POSITIVE"
+          },
+          "tailHit": false
+        },
+        {
+          "category": "positive_gain",
+          "input": {
+            "day": 15,
+            "month": 3,
+            "year": 1986,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Hợi",
+          "hostRelevantStars": [
+            "Phá Quân",
+            "Vũ Khúc",
+            "Địa Không",
+            "Địa Kiếp"
+          ],
+          "eligibleToday": false,
+          "outcomes": {
+            "packet_no_exclusion": "POSITIVE"
+          },
+          "tailHit": true
+        },
+        {
+          "category": "negative_host_star_absent",
+          "input": {
+            "day": 15,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Dậu",
+          "hostRelevantStars": [],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_no_exclusion": "NEGATIVE"
+          }
+        },
+        {
+          "category": "negative_host_star_absent",
+          "input": {
+            "day": 15,
+            "month": 1,
+            "year": 1984,
+            "hour": 6,
+            "gender": -1
+          },
+          "hostBranch": "Ngọ",
+          "hostRelevantStars": [],
+          "eligibleToday": false,
+          "outcomes": {
+            "packet_no_exclusion": "NEGATIVE"
+          }
+        },
+        {
+          "category": "near_miss_partner_absent",
+          "input": {
+            "day": 15,
+            "month": 1,
+            "year": 1984,
+            "hour": 12,
+            "gender": -1
+          },
+          "hostBranch": "Mão",
+          "hostRelevantStars": [
+            "Phá Quân"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_no_exclusion": "NEGATIVE"
+          }
+        },
+        {
+          "category": "near_miss_partner_absent",
+          "input": {
+            "day": 15,
+            "month": 2,
+            "year": 1984,
+            "hour": 18,
+            "gender": -1
+          },
+          "hostBranch": "Sửu",
+          "hostRelevantStars": [
+            "Vũ Khúc"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_no_exclusion": "NEGATIVE"
+          }
+        },
+        {
+          "category": "positive_with_same_direction_tail",
+          "input": {
+            "day": 15,
+            "month": 3,
+            "year": 1987,
+            "hour": 12,
+            "gender": -1
+          },
+          "hostBranch": "Tỵ",
+          "hostRelevantStars": [
+            "Phá Quân",
+            "Vũ Khúc",
+            "Địa Không",
+            "Địa Kiếp"
+          ],
+          "eligibleToday": false,
+          "outcomes": {
+            "packet_no_exclusion": "POSITIVE"
+          },
+          "tailHit": true
+        },
+        {
+          "category": "positive_with_same_direction_tail",
+          "input": {
+            "day": 15,
+            "month": 4,
+            "year": 1988,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Hợi",
+          "hostRelevantStars": [
+            "Phá Quân",
+            "Vũ Khúc",
+            "Địa Không",
+            "Địa Kiếp"
+          ],
+          "eligibleToday": false,
+          "outcomes": {
+            "packet_no_exclusion": "POSITIVE"
+          },
+          "tailHit": true
+        }
+      ],
+      "DE-P2-05": [
+        {
+          "category": "positive_gain",
+          "input": {
+            "day": 15,
+            "month": 2,
+            "year": 1987,
+            "hour": 6,
+            "gender": -1
+          },
+          "hostBranch": "Mùi",
+          "hostRelevantStars": [
+            "Kình Dương"
+          ],
+          "eligibleToday": false,
+          "outcomes": {
+            "packet_no_exclusion": "POSITIVE"
+          }
+        },
+        {
+          "category": "positive_gain",
+          "input": {
+            "day": 15,
+            "month": 5,
+            "year": 1987,
+            "hour": 12,
+            "gender": -1
+          },
+          "hostBranch": "Mùi",
+          "hostRelevantStars": [
+            "Kình Dương"
+          ],
+          "eligibleToday": false,
+          "outcomes": {
+            "packet_no_exclusion": "POSITIVE"
+          }
+        },
+        {
+          "category": "positive_overlap",
+          "input": {
+            "day": 15,
+            "month": 2,
+            "year": 1985,
+            "hour": 12,
+            "gender": -1
+          },
+          "hostBranch": "Thìn",
+          "hostRelevantStars": [
+            "Kình Dương"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_no_exclusion": "POSITIVE"
+          }
+        },
+        {
+          "category": "positive_overlap",
+          "input": {
+            "day": 15,
+            "month": 6,
+            "year": 1985,
+            "hour": 18,
+            "gender": -1
+          },
+          "hostBranch": "Thìn",
+          "hostRelevantStars": [
+            "Kình Dương"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_no_exclusion": "POSITIVE"
+          }
+        },
+        {
+          "category": "negative_host_star_absent",
+          "input": {
+            "day": 15,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Dậu",
+          "hostRelevantStars": [],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_no_exclusion": "NEGATIVE"
+          }
+        },
+        {
+          "category": "negative_host_star_absent",
+          "input": {
+            "day": 15,
+            "month": 1,
+            "year": 1984,
+            "hour": 6,
+            "gender": -1
+          },
+          "hostBranch": "Ngọ",
+          "hostRelevantStars": [],
+          "eligibleToday": false,
+          "outcomes": {
+            "packet_no_exclusion": "NEGATIVE"
+          }
+        },
+        {
+          "category": "near_miss_wrong_branch",
+          "input": {
+            "day": 15,
+            "month": 4,
+            "year": 1984,
+            "hour": 18,
+            "gender": -1
+          },
+          "hostBranch": "Mão",
+          "hostRelevantStars": [
+            "Kình Dương"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_no_exclusion": "NEGATIVE"
+          }
+        },
+        {
+          "category": "near_miss_wrong_branch",
+          "input": {
+            "day": 15,
+            "month": 7,
+            "year": 1984,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Mão",
+          "hostRelevantStars": [
+            "Kình Dương"
+          ],
+          "eligibleToday": false,
+          "outcomes": {
+            "packet_no_exclusion": "NEGATIVE"
+          }
+        }
+      ],
+      "DE-P2-06": [
+        {
+          "category": "positive_overlap",
+          "input": {
+            "day": 15,
+            "month": 11,
+            "year": 1986,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Dần",
+          "hostRelevantStars": [
+            "Thái Dương",
+            "Cự Môn"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_six_adverse_fail_closed": "POSITIVE"
+          }
+        },
+        {
+          "category": "positive_overlap",
+          "input": {
+            "day": 15,
+            "month": 12,
+            "year": 1987,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Dần",
+          "hostRelevantStars": [
+            "Thái Dương",
+            "Cự Môn"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_six_adverse_fail_closed": "POSITIVE"
+          }
+        },
+        {
+          "category": "negative_host_star_absent",
+          "input": {
+            "day": 15,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Thìn",
+          "hostRelevantStars": [],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_six_adverse_fail_closed": "NEGATIVE"
+          }
+        },
+        {
+          "category": "negative_host_star_absent",
+          "input": {
+            "day": 15,
+            "month": 1,
+            "year": 1984,
+            "hour": 6,
+            "gender": -1
+          },
+          "hostBranch": "Sửu",
+          "hostRelevantStars": [
+            "Kình Dương"
+          ],
+          "eligibleToday": false,
+          "outcomes": {
+            "packet_six_adverse_fail_closed": "NEGATIVE"
+          }
+        },
+        {
+          "category": "near_miss_partner_absent",
+          "input": {
+            "day": 15,
+            "month": 2,
+            "year": 1984,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Tỵ",
+          "hostRelevantStars": [
+            "Thái Dương"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_six_adverse_fail_closed": "NEGATIVE"
+          }
+        },
+        {
+          "category": "near_miss_partner_absent",
+          "input": {
+            "day": 15,
+            "month": 6,
+            "year": 1984,
+            "hour": 18,
+            "gender": -1
+          },
+          "hostBranch": "Tý",
+          "hostRelevantStars": [
+            "Thái Dương"
+          ],
+          "eligibleToday": false,
+          "outcomes": {
+            "packet_six_adverse_fail_closed": "NEGATIVE"
+          }
+        },
+        {
+          "category": "near_miss_wrong_branch",
+          "input": {
+            "day": 15,
+            "month": 5,
+            "year": 1992,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Thân",
+          "hostRelevantStars": [
+            "Thái Dương",
+            "Cự Môn"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_six_adverse_fail_closed": "NEGATIVE"
+          }
+        },
+        {
+          "category": "near_miss_wrong_branch",
+          "input": {
+            "day": 15,
+            "month": 6,
+            "year": 1993,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Thân",
+          "hostRelevantStars": [
+            "Thái Dương",
+            "Cự Môn"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_six_adverse_fail_closed": "NEGATIVE"
+          }
+        },
+        {
+          "category": "near_miss_host_exclusion",
+          "input": {
+            "day": 15,
+            "month": 2,
+            "year": 1989,
+            "hour": 6,
+            "gender": -1
+          },
+          "hostBranch": "Dần",
+          "hostRelevantStars": [
+            "Thái Dương",
+            "Cự Môn",
+            "Địa Kiếp"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_six_adverse_fail_closed": "EXCLUDED"
+          }
+        },
+        {
+          "category": "near_miss_host_exclusion",
+          "input": {
+            "day": 15,
+            "month": 2,
+            "year": 1990,
+            "hour": 6,
+            "gender": -1
+          },
+          "hostBranch": "Dần",
+          "hostRelevantStars": [
+            "Thái Dương",
+            "Cự Môn",
+            "Địa Kiếp"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_six_adverse_fail_closed": "EXCLUDED"
+          }
+        }
+      ],
+      "DE-P2-07": [
+        {
+          "category": "positive_overlap",
+          "input": {
+            "day": 15,
+            "month": 5,
+            "year": 1992,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Thân",
+          "hostRelevantStars": [
+            "Thái Dương",
+            "Cự Môn"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_original_no_exclusion": "POSITIVE",
+            "errata_e1_six_adverse_fail_closed": "POSITIVE"
+          }
+        },
+        {
+          "category": "positive_overlap",
+          "input": {
+            "day": 15,
+            "month": 6,
+            "year": 1993,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Thân",
+          "hostRelevantStars": [
+            "Thái Dương",
+            "Cự Môn"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_original_no_exclusion": "POSITIVE",
+            "errata_e1_six_adverse_fail_closed": "POSITIVE"
+          }
+        },
+        {
+          "category": "negative_host_star_absent",
+          "input": {
+            "day": 15,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Thìn",
+          "hostRelevantStars": [],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_original_no_exclusion": "NEGATIVE",
+            "errata_e1_six_adverse_fail_closed": "NEGATIVE"
+          }
+        },
+        {
+          "category": "negative_host_star_absent",
+          "input": {
+            "day": 15,
+            "month": 1,
+            "year": 1984,
+            "hour": 6,
+            "gender": -1
+          },
+          "hostBranch": "Sửu",
+          "hostRelevantStars": [
+            "Kình Dương"
+          ],
+          "eligibleToday": false,
+          "outcomes": {
+            "packet_original_no_exclusion": "NEGATIVE",
+            "errata_e1_six_adverse_fail_closed": "NEGATIVE"
+          }
+        },
+        {
+          "category": "near_miss_partner_absent",
+          "input": {
+            "day": 15,
+            "month": 2,
+            "year": 1984,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Tỵ",
+          "hostRelevantStars": [
+            "Thái Dương"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_original_no_exclusion": "NEGATIVE",
+            "errata_e1_six_adverse_fail_closed": "NEGATIVE"
+          }
+        },
+        {
+          "category": "near_miss_partner_absent",
+          "input": {
+            "day": 15,
+            "month": 6,
+            "year": 1984,
+            "hour": 18,
+            "gender": -1
+          },
+          "hostBranch": "Tý",
+          "hostRelevantStars": [
+            "Thái Dương"
+          ],
+          "eligibleToday": false,
+          "outcomes": {
+            "packet_original_no_exclusion": "NEGATIVE",
+            "errata_e1_six_adverse_fail_closed": "NEGATIVE"
+          }
+        },
+        {
+          "category": "near_miss_wrong_branch",
+          "input": {
+            "day": 15,
+            "month": 11,
+            "year": 1986,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Dần",
+          "hostRelevantStars": [
+            "Thái Dương",
+            "Cự Môn"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_original_no_exclusion": "NEGATIVE",
+            "errata_e1_six_adverse_fail_closed": "NEGATIVE"
+          }
+        },
+        {
+          "category": "near_miss_wrong_branch",
+          "input": {
+            "day": 15,
+            "month": 12,
+            "year": 1987,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Dần",
+          "hostRelevantStars": [
+            "Thái Dương",
+            "Cự Môn"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "packet_original_no_exclusion": "NEGATIVE",
+            "errata_e1_six_adverse_fail_closed": "NEGATIVE"
+          }
+        }
+      ],
+      "DE-P2-09": [
+        {
+          "category": "positive_gain",
+          "input": {
+            "day": 15,
+            "month": 5,
+            "year": 1984,
+            "hour": 12,
+            "gender": -1
+          },
+          "hostBranch": "Dần",
+          "hostRelevantStars": [
+            "Lộc Tồn"
+          ],
+          "eligibleToday": false,
+          "outcomes": {
+            "host_e2": "POSITIVE",
+            "flank_e2": "EXCLUDED"
+          },
+          "flankStars": {
+            "before": [
+              "Đà La"
+            ],
+            "after": [
+              "Kình Dương"
+            ]
+          }
+        },
+        {
+          "category": "positive_gain",
+          "input": {
+            "day": 15,
+            "month": 3,
+            "year": 1985,
+            "hour": 6,
+            "gender": -1
+          },
+          "hostBranch": "Mão",
+          "hostRelevantStars": [
+            "Lộc Tồn"
+          ],
+          "eligibleToday": false,
+          "outcomes": {
+            "host_e2": "POSITIVE",
+            "flank_e2": "EXCLUDED"
+          },
+          "flankStars": {
+            "before": [
+              "Đà La"
+            ],
+            "after": [
+              "Kình Dương"
+            ]
+          }
+        },
+        {
+          "category": "positive_overlap",
+          "input": {
+            "day": 15,
+            "month": 2,
+            "year": 1986,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Tỵ",
+          "hostRelevantStars": [
+            "Lộc Tồn"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "host_e2": "POSITIVE",
+            "flank_e2": "EXCLUDED"
+          },
+          "flankStars": {
+            "before": [
+              "Đà La"
+            ],
+            "after": [
+              "Kình Dương"
+            ]
+          }
+        },
+        {
+          "category": "positive_overlap",
+          "input": {
+            "day": 15,
+            "month": 5,
+            "year": 1986,
+            "hour": 6,
+            "gender": -1
+          },
+          "hostBranch": "Tỵ",
+          "hostRelevantStars": [
+            "Lộc Tồn"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "host_e2": "POSITIVE",
+            "flank_e2": "EXCLUDED"
+          },
+          "flankStars": {
+            "before": [
+              "Đà La"
+            ],
+            "after": [
+              "Kình Dương"
+            ]
+          }
+        },
+        {
+          "category": "negative_host_star_absent",
+          "input": {
+            "day": 15,
+            "month": 1,
+            "year": 1984,
+            "hour": 0,
+            "gender": -1
+          },
+          "hostBranch": "Thìn",
+          "hostRelevantStars": [],
+          "eligibleToday": true,
+          "outcomes": {
+            "host_e2": "NEGATIVE",
+            "flank_e2": "NEGATIVE"
+          },
+          "flankStars": {
+            "before": [],
+            "after": []
+          }
+        },
+        {
+          "category": "negative_host_star_absent",
+          "input": {
+            "day": 15,
+            "month": 1,
+            "year": 1984,
+            "hour": 6,
+            "gender": -1
+          },
+          "hostBranch": "Sửu",
+          "hostRelevantStars": [
+            "Kình Dương"
+          ],
+          "eligibleToday": false,
+          "outcomes": {
+            "host_e2": "NEGATIVE",
+            "flank_e2": "NEGATIVE"
+          },
+          "flankStars": {
+            "before": [],
+            "after": []
+          }
+        },
+        {
+          "category": "near_miss_host_exclusion",
+          "input": {
+            "day": 15,
+            "month": 2,
+            "year": 1984,
+            "hour": 6,
+            "gender": -1
+          },
+          "hostBranch": "Dần",
+          "hostRelevantStars": [
+            "Lộc Tồn",
+            "Địa Kiếp"
+          ],
+          "eligibleToday": false,
+          "outcomes": {
+            "host_e2": "EXCLUDED",
+            "flank_e2": "EXCLUDED"
+          },
+          "flankStars": {
+            "before": [
+              "Đà La"
+            ],
+            "after": [
+              "Kình Dương"
+            ]
+          }
+        },
+        {
+          "category": "near_miss_host_exclusion",
+          "input": {
+            "day": 15,
+            "month": 8,
+            "year": 1984,
+            "hour": 18,
+            "gender": -1
+          },
+          "hostBranch": "Dần",
+          "hostRelevantStars": [
+            "Lộc Tồn",
+            "Địa Không"
+          ],
+          "eligibleToday": true,
+          "outcomes": {
+            "host_e2": "EXCLUDED",
+            "flank_e2": "EXCLUDED"
+          },
+          "flankStars": {
+            "before": [
+              "Đà La"
+            ],
+            "after": [
+              "Kình Dương"
+            ]
+          }
+        },
+        {
+          "category": "near_miss_flank_only",
+          "input": {
+            "day": 15,
+            "month": 7,
+            "year": 1985,
+            "hour": 12,
+            "gender": -1
+          },
+          "hostBranch": "Mão",
+          "hostRelevantStars": [
+            "Lộc Tồn"
+          ],
+          "eligibleToday": false,
+          "outcomes": {
+            "host_e2": "POSITIVE",
+            "flank_e2": "EXCLUDED"
+          },
+          "flankStars": {
+            "before": [
+              "Đà La"
+            ],
+            "after": [
+              "Kình Dương"
+            ]
+          }
+        },
+        {
+          "category": "near_miss_flank_only",
+          "input": {
+            "day": 15,
+            "month": 9,
+            "year": 1985,
+            "hour": 18,
+            "gender": -1
+          },
+          "hostBranch": "Mão",
+          "hostRelevantStars": [
+            "Lộc Tồn"
+          ],
+          "eligibleToday": false,
+          "outcomes": {
+            "host_e2": "POSITIVE",
+            "flank_e2": "EXCLUDED"
+          },
+          "flankStars": {
+            "before": [
+              "Đà La"
+            ],
+            "after": [
+              "Kình Dương"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

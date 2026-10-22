@@ -8,12 +8,18 @@ import { validateMinorPeriod } from './modernMinor.js';
 import { mapAnnualStarToPalace } from './thienDuc.js';
 import { timeOverlay } from './timeEngine.js';
 import { deriveNominalAge, DERIVED_AGE_CONVENTION } from './derivedAge.js';
+import { luuThaiTuePosition, LUU_THAI_TUE_PROFILE, LUU_THAI_TUE_SOURCES } from './temporalStructure.js';
 
+// Version stays /1: V2 only adds fields and one capability (luu_thai_tue); no existing field changed shape or meaning.
+// `revision` lets a consumer detect the additive sections. See docs/engineering/TIME_CONTEXT_V2.md.
 export const TIME_CONTEXT_VERSION = 'b3.fortune-time-context/1';
+export const TIME_CONTEXT_REVISION = 'time-context-v2-additive';
 export const VIETNAM_TIMEZONE = 'Asia/Ho_Chi_Minh';
 // Actual supported converter dates, not the less precise year-only bounds accepted by chartInput.
 export const TIME_CALENDAR_RANGE = Object.freeze({ min: '1200-01-31', max: '2199-12-31' });
-const CAPABILITIES = ['dai_han_label', 'dai_han_modern', 'tieu_han', 'tieu_han_modern', 'luu_nien', 'luu_tinh', 'tu_hoa_han', 'leap_month_fortune', 'thien_duc', 'nguyet_duc'];
+const CAPABILITIES = ['dai_han_label', 'dai_han_modern', 'tieu_han', 'tieu_han_modern', 'luu_nien', 'luu_tinh', 'tu_hoa_han', 'leap_month_fortune', 'thien_duc', 'nguyet_duc', 'luu_thai_tue'];
+// Static per-capability identity. A profile or locator change is a one-line edit here.
+const CAPABILITY_META = Object.freeze({ luu_thai_tue: { profile: LUU_THAI_TUE_PROFILE, sources: LUU_THAI_TUE_SOURCES } });
 const contexts = new WeakSet();
 const inputErrors = new WeakMap();
 function rejectInput(code) {
@@ -28,23 +34,40 @@ function freeze(value) {
     if (value && typeof value === 'object') { Object.values(value).forEach(freeze); Object.freeze(value); }
     return value;
 }
-const closed = (status, reason, nativeStatus = null) => ({ status, nativeStatus, reason, profile: null,
-    sourceId: null, sourcePin: null, nominalAge: null, branch: null, palaceId: null, functionId: null, heavenlyStem: null, mutagens: [], interpretation: null, publicFortune: false });
-function finish(dto) { contexts.add(dto); return freeze(dto); }
+const closed = (status, reason, nativeStatus = null, id = null) => ({ status, nativeStatus, reason, profile: CAPABILITY_META[id]?.profile ?? null,
+    sourceId: null, sourcePin: null, nominalAge: null, branch: null, palaceId: null, functionId: null, heavenlyStem: null, mutagens: [], interpretation: null, publicFortune: false,
+    ...(id === 'luu_thai_tue' ? { evidenceStatus: status === 'SUPPORTED' ? 'SUPPORTED' : ['INSUFFICIENT_INPUT', 'UNRESOLVED'].includes(status) ? 'UNRESOLVED' : 'BLOCKED', conventionReasons: [] } : {}) });
+const closedAll = (status, reason) => Object.fromEntries(CAPABILITIES.map(id => [id, closed(status, reason, null, id)]));
+// Derived, read-only sections: pure projections of fields already computed (no new calculation).
+const evidenceOf = c => ({ evidenceStatus: c.evidenceStatus, conventionReasons: [...c.conventionReasons] });
+function seal(dto) {
+    const caps = CAPABILITIES.map(id => [id, dto.capabilities[id]]);
+    dto.age = { convention: dto.conventions.ageConvention, nominalAge: dto.view.nominalAge, origin: dto.provenance.ageOrigin, derivation: dto.provenance.ageDerivation };
+    dto.profiles = { capabilities: Object.fromEntries(caps.map(([id, c]) => [id, c.profile])), majorPeriod: dto.conventions.profiles.major, minorPeriod: dto.conventions.profiles.minor };
+    dto.structure = { positions: caps.filter(([, c]) => c.status === 'SUPPORTED' && c.palaceId !== null)
+        .map(([id, c]) => ({ capability: id, profile: c.profile, branch: c.branch, palaceId: c.palaceId, functionId: c.functionId })) };
+    dto.provenance.capabilitySources = Object.fromEntries(caps.map(([id, c]) => [id,
+        [...(CAPABILITY_META[id]?.sources ?? []), ...[c.sourceId, c.sourcePin].filter(v => typeof v === 'string')]]));
+    dto.summary = { supported: caps.filter(([, c]) => c.status === 'SUPPORTED').map(([id]) => id),
+        unresolved: caps.filter(([, c]) => c.status !== 'SUPPORTED').map(([id, c]) => ({ id, status: c.status, reason: c.reason, ...(c.evidenceStatus === undefined ? {} : evidenceOf(c)) })),
+        evidence: Object.fromEntries(caps.filter(([, c]) => c.evidenceStatus !== undefined).map(([id, c]) => [id, evidenceOf(c)])) };
+    return dto;
+}
+function finish(dto) { seal(dto); contexts.add(dto); return freeze(dto); }
 function empty() {
-    return { version: TIME_CONTEXT_VERSION, status: 'NOT_APPLIED', reasons: [],
+    return { version: TIME_CONTEXT_VERSION, revision: TIME_CONTEXT_REVISION, status: 'NOT_APPLIED', reasons: [],
         natal: { lunarYear: null, birthYearStem: null, birthYearBranch: null, origin: 'not_available', decadeLabels: 'annotation_only' },
-        view: { year: null, nominalAge: null, yearStem: null, yearBranch: null, timezone: null },
+        view: { year: null, date: null, lunarYear: null, nominalAge: null, yearStem: null, yearBranch: null, origin: 'not_available', timezone: null },
         conventions: { ageConvention: null, yearBoundary: null, leapMonth: null, profiles: { major: null, minor: null } },
         derived: { viewLunarCalendar: null, age: null },
         provenance: { suppliedFields: [], derivedFields: [], ageOrigin: 'not_supplied', ageDerivation: 'not_applied',
             exactBirthTime: 'not_inspected', instantTimezoneConversion: 'not_applied' },
-        capabilities: Object.fromEntries(CAPABILITIES.map(id => [id, closed('NOT_APPLIED', 'CONTEXT_NOT_EVALUATED')])),
+        capabilities: closedAll('NOT_APPLIED', 'CONTEXT_NOT_EVALUATED'),
         interpretation: null, publicFortune: false };
 }
 function invalid(dto, code) {
     dto.status = 'INVALID_INPUT'; dto.reasons = [code];
-    dto.capabilities = Object.fromEntries(CAPABILITIES.map(id => [id, closed('INVALID_INPUT', code)]));
+    dto.capabilities = closedAll('INVALID_INPUT', code);
     return finish(dto);
 }
 
@@ -127,6 +150,19 @@ function summarize(cap) {
         mutagens: (cap.mutagens ?? []).map(({ mutagenId, sourceStarId, palaceId, functionId }) => ({ mutagenId, sourceStarId, palaceId, functionId })) };
 }
 
+/** luu_thai_tue delegates entirely to luuThaiTuePosition; only its result is repackaged. Only caller-supplied identity is forwarded. */
+function thaiTueCapability(chart, view, conventions) {
+    const id = 'luu_thai_tue';
+    // A bare civil year cannot fix the branch (it straddles Tet); say so instead of the generic missing-identity reason.
+    if (view.year !== undefined && !view.date && !view.yearBranch) return { ...closed('INSUFFICIENT_INPUT', 'CIVIL_YEAR_NOT_ACCEPTED', 'INSUFFICIENT_INPUT', id), evidenceStatus: 'BLOCKED' }; // TSV-06
+    const pointerView = {};
+    for (const k of ['date', 'yearBranch', 'timezone']) if (present(view, k)) pointerView[k] = view[k];
+    const pointerConventions = typeof conventions.yearBoundary === 'string' ? { yearBoundary: conventions.yearBoundary } : {};
+    const r = luuThaiTuePosition(chart, { view: pointerView, conventions: pointerConventions });
+    return { ...closed(r.status, r.reason, r.status, id), profile: r.profile, branch: r.branch, palaceId: r.palaceId, functionId: r.functionId,
+        evidenceStatus: r.evidenceStatus, conventionReasons: [...r.conventionReasons] };
+}
+
 /** Opt-in internal adapter. Existing timeOverlay and public routes never call this automatically. */
 export function createFortuneTimeContext(normalizedChart, rawOptions = {}) {
     const dto = empty();
@@ -144,13 +180,14 @@ export function createFortuneTimeContext(normalizedChart, rawOptions = {}) {
     if (problem) {
         if (!problem.startsWith('MISSING_')) return invalid(dto, problem);
         dto.status = 'INSUFFICIENT_INPUT'; dto.reasons = [problem];
-        dto.capabilities = Object.fromEntries(CAPABILITIES.map(id => [id, closed('INSUFFICIENT_INPUT', problem)]));
+        dto.capabilities = closedAll('INSUFFICIENT_INPUT', problem);
         return finish(dto);
     }
     dto.natal = { ...dto.natal, lunarYear: chart.lunar.lunarYear, birthYearStem: chart.lunar.canName, birthYearBranch: chart.lunar.chiName, origin: 'existing_normalized_chart' };
-    dto.view = { year: view.year ?? view.date?.year ?? null,
+    dto.view = { year: view.year ?? view.date?.year ?? null, date: view.date ? { ...view.date } : null, lunarYear: null,
         nominalAge: view.nominalAge ?? opts.majorPeriod?.nominalAge ?? opts.minorPeriod?.nominalAge ?? null,
-        yearStem: view.yearStem ?? null, yearBranch: view.yearBranch ?? null, timezone: view.timezone ?? null };
+        yearStem: view.yearStem ?? null, yearBranch: view.yearBranch ?? null,
+        origin: view.yearBranch || view.yearStem ? 'caller_supplied' : 'not_available', timezone: view.timezone ?? null };
     dto.conventions = { ageConvention: conventions.ageConvention ?? null, yearBoundary: conventions.yearBoundary ?? null, leapMonth: conventions.leapMonth ?? null,
         profiles: { major: opts.majorPeriod?.profile ?? null, minor: opts.minorPeriod?.profile ?? null } };
     dto.provenance.suppliedFields = unique([
@@ -175,7 +212,8 @@ export function createFortuneTimeContext(normalizedChart, rawOptions = {}) {
         if (lunar.lunarYear < chart.lunar.lunarYear) return invalid(dto, 'VIEW_DATE_BEFORE_NATAL_YEAR');
         if (view.yearStem && view.yearStem !== lunar.canName || view.yearBranch && view.yearBranch !== lunar.chiName) return invalid(dto, 'CONFLICTING_VIEW_CAN_CHI');
         dto.derived.viewLunarCalendar = { lunarYear: lunar.lunarYear, yearStem: lunar.canName, yearBranch: lunar.chiName, isLeapMonth: lunar.isLeapMonth, origin: 'solarToLunar' };
-        dto.view.yearStem ??= lunar.canName; dto.view.yearBranch ??= lunar.chiName;
+        dto.view.origin = view.yearStem || view.yearBranch ? 'caller_supplied_checked_against_solarToLunar' : 'solarToLunar';
+        dto.view.yearStem ??= lunar.canName; dto.view.yearBranch ??= lunar.chiName; dto.view.lunarYear = lunar.lunarYear;
         dto.provenance.derivedFields = ['derived.viewLunarCalendar', ...(!view.yearStem ? ['view.yearStem'] : []), ...(!view.yearBranch ? ['view.yearBranch'] : [])].sort();
     }
     let derivedAgeReason = null;
@@ -200,12 +238,13 @@ export function createFortuneTimeContext(normalizedChart, rawOptions = {}) {
         ...(timezoneOK && dto.view.yearBranch ? { viewYearBranch: dto.view.yearBranch } : {}) };
     for (const field of ['majorPeriod', 'minorPeriod']) if (opts[field] && !ageGate && opts.gender !== undefined) nativeOptions[field] = opts[field];
     const overlay = timeOverlay(chart, nativeOptions);
-    for (const id of CAPABILITIES) dto.capabilities[id] = summarize(overlay.capabilities[id]);
+    for (const id of CAPABILITIES) if (overlay.capabilities[id]) dto.capabilities[id] = summarize(overlay.capabilities[id]);
     dto.capabilities.dai_han_label = closed('NOT_APPLIED', 'NATAL_LABEL_IS_NOT_FORTUNE', overlay.capabilities.dai_han_label.status);
     for (const [field, id] of [['majorPeriod', 'dai_han_modern'], ['minorPeriod', 'tieu_han_modern']]) {
         if (!opts[field]) dto.capabilities[id] = closed('NOT_APPLIED', 'NO_EXPLICIT_PERIOD', overlay.capabilities[id].status);
         else if (ageGate || opts.gender === undefined) dto.capabilities[id] = { ...closed(ageGate ? 'UNSUPPORTED_CONVENTION' : 'INSUFFICIENT_INPUT', ageGate ?? 'MISSING_GENDER', overlay.capabilities[id].status), profile: opts[field].profile, nominalAge: opts[field].nominalAge };
     }
+    dto.capabilities.luu_thai_tue = thaiTueCapability(chart, view, conventions);
     if (dto.derived.viewLunarCalendar?.isLeapMonth) dto.capabilities.leap_month_fortune = closed('UNSUPPORTED_CONVENTION', 'NO_APPROVED_LEAP_MONTH_FORTUNE');
     dto.reasons = unique([...conventionReasons, ...(derivedAgeReason ? [derivedAgeReason] : []), ...(dto.view.year === null ? ['MISSING_VIEW_YEAR'] : []),
         ...(opts.gender === undefined && (opts.majorPeriod || opts.minorPeriod) ? ['MISSING_GENDER'] : [])]);
@@ -222,7 +261,7 @@ export function timeContextDiagnostics(dto) {
         capabilities: Object.fromEntries(CAPABILITIES.map(id => {
             const cap = dto.capabilities[id];
             const required = ({ BLOCKED_SOURCE: 'source_scoped_formula_evidence', BLOCKED_APPROVAL: 'valid_existing_source_approval_binding',
-                UNSUPPORTED_CONVENTION: 'explicit_supported_convention', INSUFFICIENT_INPUT: 'explicit_required_inputs', INVALID_INPUT: 'consistent_valid_inputs' })[cap.status] ?? null;
+                UNSUPPORTED_CONVENTION: 'explicit_supported_convention', INSUFFICIENT_INPUT: 'explicit_required_inputs', UNRESOLVED: 'owner_calendar_decision_or_unambiguous_view_date', INVALID_INPUT: 'consistent_valid_inputs' })[cap.status] ?? null;
             return [id, { status: cap.status, reason: cap.reason, required }];
         })),
         calendarDerivation: dto.derived.viewLunarCalendar ? 'solarToLunar' : 'not_applied',
