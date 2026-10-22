@@ -33,6 +33,7 @@ export const unitTests = [
     'test/independentFormation.test.mjs',
     'test/calendarUtc7Oracle.test.mjs',
     'test/lunisolarOracle.test.mjs',
+    'test/calendarProfiles.test.mjs',
     'test/semanticRegressionV2.test.mjs',
     'test/contradictionRegressionV2.test.mjs',
     'test/conditionalBoundariesV2.test.mjs',
