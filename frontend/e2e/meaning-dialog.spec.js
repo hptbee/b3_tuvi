@@ -8,6 +8,84 @@ import { createRequire } from 'node:module';
 const chartUrl = '/la-so?day=15&month=6&year=1990&hour=8&gender=1';
 const require = createRequire(import.meta.url);
 
+test('star knowledge consumes Escape before the native palace dialog and restores both focus levels', async ({ page }) => {
+  const forbidden = [];
+  page.on('request', request => { if (/\/api\/(?:meanings|public-star|star-knowledge)/.test(request.url())) forbidden.push(request.url()); });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(chartUrl);
+  const origin = page.locator('.major-star:visible').first();
+  await origin.focus();
+  await page.keyboard.press('Enter');
+  const dialog = page.getByRole('dialog');
+  const action = dialog.getByRole('button', { name: /^Xem ý nghĩa sao/ });
+  const selected = await page.locator('.palace-box.is-selected').getAttribute('data-position');
+  await action.focus();
+  await page.keyboard.press('Enter');
+  const panel = dialog.locator('.star-meaning-panel');
+  await expect(panel.getByRole('heading').first()).toBeFocused();
+  await expect(panel).toContainText('Nội dung luận giải chưa được phát hành.');
+  await expect(page.getByRole('dialog')).toHaveCount(1);
+  await page.keyboard.press('Tab');
+  expect(await dialog.evaluate(node => node.contains(document.activeElement))).toBe(true);
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  expect((await dialog.boundingBox()).width).toBeLessThanOrEqual(390);
+  expect(await dialog.evaluate(node => node.scrollHeight > node.clientHeight)).toBe(true);
+  await panel.getByRole('button', { name: 'Đóng ý nghĩa sao' }).scrollIntoViewIfNeeded();
+  await expect(panel.getByRole('button', { name: 'Đóng ý nghĩa sao' })).toBeInViewport();
+  await panel.getByRole('button', { name: 'Đóng ý nghĩa sao' }).focus();
+  await page.keyboard.press('Escape');
+  await expect(panel).toHaveCount(0);
+  await expect(action).toBeFocused();
+  await expect(dialog).toBeVisible();
+  await expect(page.locator('.palace-box.is-selected')).toHaveAttribute('data-position', selected);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(origin).toBeFocused();
+  expect(forbidden).toEqual([]);
+});
+
+test('star knowledge fits reading widths, remains keyboard accessible at enlarged text and never prints', async ({ page }) => {
+  const artifactDir = path.resolve('..', '.b3', 'autodev', 'star-meaning-ui-v1');
+  await mkdir(artifactDir, { recursive: true });
+  for (const width of [320, 375, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(chartUrl);
+    await page.getByRole('button', { name: 'Đọc liên tục', exact: true }).click();
+    await page.locator('.chart-star-explorer > summary').click();
+    await page.getByRole('searchbox', { name: 'Tìm tên sao' }).fill('tu vi');
+    await page.getByRole('button', { name: /^Xem sao Tử Vi tại cung/ }).first().click();
+    const action = page.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi', exact: true });
+    await action.focus();
+    await page.keyboard.press('Enter');
+    const panel = page.getByRole('region', { name: 'Ý nghĩa sao Tử Vi', exact: true });
+    await expect(panel.getByRole('heading').first()).toBeFocused();
+    await expect(panel).toContainText('Nội dung luận giải chưa được phát hành.');
+    await expect(panel.getByRole('heading', { name: 'Thuộc tính cấu trúc' })).toBeVisible();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    for (const button of await panel.getByRole('button').all()) {
+      expect((await button.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    }
+    await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+    expect(await panel.evaluate(async node => (await window.axe.run(node)).violations)).toEqual([]);
+    await panel.screenshot({ path: path.join(artifactDir, `meaning-${width}.png`) });
+    if (width === 320) {
+      await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+      const overflow = await page.evaluate(() => [...document.querySelectorAll('body *')].filter(node => {
+        const bounds = node.getBoundingClientRect();
+        return bounds.width && bounds.right > innerWidth + 1;
+      }).map(node => `${node.tagName}.${node.className}`).slice(0, 20));
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), JSON.stringify(overflow)).toBe(true);
+      await panel.getByRole('button', { name: 'Đóng ý nghĩa sao' }).scrollIntoViewIfNeeded();
+      await expect(panel.getByRole('button', { name: 'Đóng ý nghĩa sao' })).toBeInViewport();
+    }
+    await page.emulateMedia({ reducedMotion: 'reduce', media: 'print' });
+    await expect(panel).toBeHidden();
+    await expect(page.locator('.chart-print-summary')).toBeVisible();
+    await page.emulateMedia({ media: 'screen' });
+  }
+});
+
 test('continuous reading supports native keyboard navigation without a second dialog at mobile widths', async ({ page }) => {
   const meaningRequests = [];
   page.on('request', request => { if (request.url().includes('/api/meanings')) meaningRequests.push(request.url()); });

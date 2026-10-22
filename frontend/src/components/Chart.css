@@ -205,7 +205,8 @@
 .tuvi-chart .palace-details h3 { margin: 0 0 var(--space-2); font-family: var(--font-serif); font-size: var(--text-h3); font-weight: 500; color: var(--ink); }
 .tuvi-chart .palace-details h4 { margin: var(--space-3) 0 var(--space-1); font-size: var(--text-meta); font-weight: 600; letter-spacing: .03em; color: var(--accent-strong); }
 .tuvi-chart .palace-details ul { margin: 0; padding-left: 1.1rem; }
-.tuvi-chart .palace-detail-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--space-2) var(--space-4); margin: 0; }
+.tuvi-chart .palace-detail-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--space-2) var(--space-4); margin: 0; }
+.tuvi-chart .palace-detail-facts > div { min-width: 0; overflow-wrap: anywhere; }
 .tuvi-chart .palace-detail-facts dt { font-size: var(--text-micro); color: var(--muted); }
 .tuvi-chart .palace-detail-facts dd { margin: 0; font-weight: 600; color: var(--ink); }
 .tuvi-chart .palace-details .palace-detail-tags { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-3); padding: 0; list-style: none; }

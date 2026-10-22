@@ -96,3 +96,16 @@ it('propagates formation changes only to the participating palaces', () => {
   view.rerender(<TuViChart {...props} formation={null} />);
   expect(palaceRenders.count - highlighted).toBe(2);
 });
+
+it('opens and closes star knowledge without re-rendering any of the twelve palaces', async () => {
+  const user = userEvent.setup();
+  const { container } = render(<TuViChart tuviInfo={chartData.tuviInfo} />);
+  await user.click(container.querySelector('[data-position="2"] .major-star'));
+  const before = palaceRenders.count;
+  await user.click(screen.getByRole('button', { name: 'Xem ý nghĩa sao Tử Vi', exact: true }));
+  expect(await screen.findByText('Nội dung luận giải chưa được phát hành.')).toBeVisible();
+  await user.click(screen.getByRole('button', { name: 'Đóng ý nghĩa sao' }));
+  expect(palaceRenders.count - before).toBe(0);
+  expect(container.querySelectorAll('.tuvi-chart')).toHaveLength(1);
+  expect(container.querySelectorAll('.palace-box')).toHaveLength(12);
+});
