@@ -8,7 +8,8 @@ import { validateMinorPeriod } from './modernMinor.js';
 import { mapAnnualStarToPalace } from './thienDuc.js';
 import { timeOverlay } from './timeEngine.js';
 import { deriveNominalAge, DERIVED_AGE_CONVENTION } from './derivedAge.js';
-import { luuThaiTuePosition, LUU_THAI_TUE_PROFILE, LUU_THAI_TUE_SOURCES } from './temporalStructure.js';
+import { classifyViewDate } from './calendarEvidence.js';
+import { luuThaiTuePosition,LUU_THAI_TUE_PROFILE, LUU_THAI_TUE_SOURCES } from './temporalStructure.js';
 
 // Version stays /1: V2 only adds fields and one capability (luu_thai_tue); no existing field changed shape or meaning.
 // `revision` lets a consumer detect the additive sections. See docs/engineering/TIME_CONTEXT_V2.md.
@@ -48,7 +49,10 @@ function seal(dto) {
         .map(([id, c]) => ({ capability: id, profile: c.profile, branch: c.branch, palaceId: c.palaceId, functionId: c.functionId })) };
     dto.provenance.capabilitySources = Object.fromEntries(caps.map(([id, c]) => [id,
         [...(CAPABILITY_META[id]?.sources ?? []), ...[c.sourceId, c.sourcePin].filter(v => typeof v === 'string')]]));
-    dto.summary = { supported: caps.filter(([, c]) => c.status === 'SUPPORTED').map(([id]) => id),
+    // `supported` is unconditional only; a SUPPORTED result that depends on a named convention is listed separately.
+    const conditional = c => c.status === 'SUPPORTED' && c.evidenceStatus === 'SUPPORTED_WITH_CONVENTION';
+    dto.summary = { supported: caps.filter(([, c]) => c.status === 'SUPPORTED' && !conditional(c)).map(([id]) => id),
+        supportedWithConvention: caps.filter(([, c]) => conditional(c)).map(([id]) => id),
         unresolved: caps.filter(([, c]) => c.status !== 'SUPPORTED').map(([id, c]) => ({ id, status: c.status, reason: c.reason, ...(c.evidenceStatus === undefined ? {} : evidenceOf(c)) })),
         evidence: Object.fromEntries(caps.filter(([, c]) => c.evidenceStatus !== undefined).map(([id, c]) => [id, evidenceOf(c)])) };
     return dto;
@@ -206,19 +210,29 @@ export function createFortuneTimeContext(normalizedChart, rawOptions = {}) {
     if (conventions.yearBoundary != null && conventions.yearBoundary !== 'lunar_new_year') conventionReasons.push('UNSUPPORTED_YEAR_BOUNDARY');
     if (dto.view.year !== null && !conventions.yearBoundary) conventionReasons.push('YEAR_BOUNDARY_UNSPECIFIED');
     if (conventions.leapMonth != null && conventions.leapMonth !== 'not_applied') conventionReasons.push('UNSUPPORTED_LEAP_MONTH_CONVENTION');
+    let dateWindow = null;
     if (view.date && timezoneOK && conventions.yearBoundary === 'lunar_new_year') {
         const lunar = solarToLunar(view.date.day, view.date.month, view.date.year);
         if (!lunar.lunarDay || !lunar.lunarMonth || !lunar.lunarYear) return invalid(dto, 'VIEW_DATE_OUTSIDE_CALENDAR');
         if (lunar.lunarYear < chart.lunar.lunarYear) return invalid(dto, 'VIEW_DATE_BEFORE_NATAL_YEAR');
-        if (view.yearStem && view.yearStem !== lunar.canName || view.yearBranch && view.yearBranch !== lunar.chiName) return invalid(dto, 'CONFLICTING_VIEW_CAN_CHI');
-        dto.derived.viewLunarCalendar = { lunarYear: lunar.lunarYear, yearStem: lunar.canName, yearBranch: lunar.chiName, isLeapMonth: lunar.isLeapMonth, origin: 'solarToLunar' };
-        dto.view.origin = view.yearStem || view.yearBranch ? 'caller_supplied_checked_against_solarToLunar' : 'solarToLunar';
-        dto.view.yearStem ??= lunar.canName; dto.view.yearBranch ??= lunar.chiName; dto.view.lunarYear = lunar.lunarYear;
-        dto.provenance.derivedFields = ['derived.viewLunarCalendar', ...(!view.yearStem ? ['view.yearStem'] : []), ...(!view.yearBranch ? ['view.yearBranch'] : [])].sort();
+        const cls = classifyViewDate(view.date);
+        if (cls.evidence !== 'SUPPORTED_WITH_CONVENTION') {
+            // The date does not fix the lunar year (window date, 1800-1899 or pre-1800). Report no year-derived view field and
+            // do not compare caller identities against the converter's candidate year; year-keyed capabilities close below.
+            dateWindow = cls;
+            dto.view.yearStem = null; dto.view.yearBranch = null; dto.view.origin = 'not_available';
+        } else {
+            if (view.yearStem && view.yearStem !== lunar.canName || view.yearBranch && view.yearBranch !== lunar.chiName) return invalid(dto, 'CONFLICTING_VIEW_CAN_CHI');
+            dto.derived.viewLunarCalendar = { lunarYear: lunar.lunarYear, yearStem: lunar.canName, yearBranch: lunar.chiName, isLeapMonth: lunar.isLeapMonth, origin: 'solarToLunar' };
+            dto.view.origin = view.yearStem || view.yearBranch ? 'caller_supplied_checked_against_solarToLunar' : 'solarToLunar';
+            dto.view.yearStem ??= lunar.canName; dto.view.yearBranch ??= lunar.chiName; dto.view.lunarYear = lunar.lunarYear;
+            dto.provenance.derivedFields = ['derived.viewLunarCalendar', ...(!view.yearStem ? ['view.yearStem'] : []), ...(!view.yearBranch ? ['view.yearBranch'] : [])].sort();
+        }
     }
     let derivedAgeReason = null;
     if (deriving) {
-        if (!dto.derived.viewLunarCalendar) derivedAgeReason = 'DERIVED_AGE_REQUIRES_LUNAR_VIEW_YEAR';
+        // A derived age is keyed to the view lunar year, so it closes when the date does not fix that year.
+        if (!dto.derived.viewLunarCalendar) derivedAgeReason = dateWindow ? dateWindow.reason : 'DERIVED_AGE_REQUIRES_LUNAR_VIEW_YEAR';
         else {
             const { age, reason } = deriveNominalAge({ natalLunarYear: chart.lunar.lunarYear, viewLunarYear: dto.derived.viewLunarCalendar.lunarYear });
             derivedAgeReason = reason;
@@ -243,6 +257,10 @@ export function createFortuneTimeContext(normalizedChart, rawOptions = {}) {
     for (const [field, id] of [['majorPeriod', 'dai_han_modern'], ['minorPeriod', 'tieu_han_modern']]) {
         if (!opts[field]) dto.capabilities[id] = closed('NOT_APPLIED', 'NO_EXPLICIT_PERIOD', overlay.capabilities[id].status);
         else if (ageGate || opts.gender === undefined) dto.capabilities[id] = { ...closed(ageGate ? 'UNSUPPORTED_CONVENTION' : 'INSUFFICIENT_INPUT', ageGate ?? 'MISSING_GENDER', overlay.capabilities[id].status), profile: opts[field].profile, nominalAge: opts[field].nominalAge };
+    }
+    if (dateWindow) {
+        // Every capability keyed to the view year closes with the date's own status and reason; none is computed from the converter's year.
+        for (const id of ['thien_duc', 'nguyet_duc']) dto.capabilities[id] = closed(dateWindow.evidence === 'BLOCKED' ? 'BLOCKED_SOURCE' : 'UNRESOLVED', dateWindow.reason, overlay.capabilities[id].status, id);
     }
     dto.capabilities.luu_thai_tue = thaiTueCapability(chart, view, conventions);
     if (dto.derived.viewLunarCalendar?.isLeapMonth) dto.capabilities.leap_month_fortune = closed('UNSUPPORTED_CONVENTION', 'NO_APPROVED_LEAP_MONTH_FORTUNE');

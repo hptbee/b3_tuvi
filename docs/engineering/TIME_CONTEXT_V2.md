@@ -86,6 +86,14 @@ Natal-side codes are added to `conventionReasons` only where the normalized char
 - `NATAL_DATE_IN_AMBIGUOUS_CALENDAR_WINDOW` (TSV-23): needs the solar birth date in `chart.input`.
 - `NATAL_YEAR_TY_ROLLOVER_CONVENTION` (TSV-22): needs the `chart.input` solar date and `hour === 23`; an unknown hour is not guessed.
 
-Time context: the `luu_thai_tue` capability carries both fields, `summary.evidence[id]` repeats them, and its `summary.unresolved` entry includes them. SUPPORTED with conventions stays in `summary.supported`. Other capabilities do not carry these fields.
+Year-keyed closure (review finding M2). When a dated view (timezone and `lunar_new_year` supplied) classifies as UNRESOLVED or BLOCKED, the context applies it to the whole view, not only to `luu_thai_tue`:
+- `view.lunarYear`, `view.yearStem`, `view.yearBranch` are `null`, `view.origin` is `not_available`, and `derived.viewLunarCalendar` is `null`. Caller-supplied stem and branch are not kept and not compared against the converter's candidate year, because the ambiguity may be exactly which calendar they follow.
+- `thien_duc`, `nguyet_duc` and `luu_thai_tue` close with the date's status (`UNRESOLVED`, or `BLOCKED_SOURCE` before 1800) and reason. None is placed from the converter's year.
+- A derived age (`lunar_year_difference_plus_one`) also closes: it is the difference of lunar years, so it would inherit the ambiguity. `derived.age` is `null` and the window code is added to `reasons`. A caller-supplied age is the caller's fact and is not touched.
+- The context-level `status` is not changed by this closure (capability statuses and `summary.unresolved` carry it). A caller-supplied `yearBranch` with no date is unaffected.
+
+`summary` lists three groups: `supported` (unconditional only), `supportedWithConvention` (SUPPORTED runtime status whose `evidenceStatus` is SUPPORTED_WITH_CONVENTION, for example `luu_thai_tue` on any dated view) and `unresolved` (everything else).
+
+Time context: the `luu_thai_tue` capability carries both fields, `summary.evidence[id]` repeats them, and its `summary.unresolved` entry includes them. SUPPORTED with conventions is listed in `summary.supportedWithConvention`, not in `summary.supported`. Other capabilities do not carry these fields.
 
 TC-20 cites T1 p.268, which is not in the repository, so it cannot be drift-tested; only the matrix row text is. E-A9-03 and ws2 L59/L65 are now in `LUU_THAI_TUE_SOURCES` and pinned in `temporalStructure.test.mjs`.

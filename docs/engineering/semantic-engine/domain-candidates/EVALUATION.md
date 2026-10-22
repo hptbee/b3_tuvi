@@ -4,7 +4,7 @@
 
 **Authority.** AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant. `SAFE_TO_PREPARE` was never source approval, and `PREPARE_PROVISIONAL` here means only that a bounded, opt-in, internal entry is justified. Nothing here changes the 14 claims, `RECORD_GRANTS`, `owner_released`, Tứ Hóa, the calendar or any code. No user-facing wording is proposed.
 
-**Revision 2** applies the independent domain review (G): M1 and L1–L7. The main change is one co-host rule, CO-1 (§2), applied to every prepared record. It replaces the earlier mix of "context only" (DE-P2-03) and "abstain on co-host conflict" (DE-P2-05).
+**Revision 2** applies the independent domain review (G): M1 and L1–L7. The main change is one co-host rule, CO-1 (§2), applied to every prepared record. It replaces the earlier mix of "context only" (DE-P2-03) and "abstain on co-host conflict" (DE-P2-05). **Revision 3** codes the L640 Thiên Đồng late-prosperity opening as against DE-P2-05 (§2, "CO-1 coding of late-prosperity clauses").
 
 ## 1. Result
 
@@ -14,7 +14,7 @@
 | DE-P2-02 | tai_bach | J2:651 `1c4bb93a1b37` 31 | `pha_quan` ∧ branch Tý/Ngọ | Không/Kiếp + CO-1 | PREPARE_PROVISIONAL | 12 | 1 | 6 | 5 | 0 | 5 | LOW |
 | DE-P2-03 | tai_bach | J2:651 `1c4bb93a1b37` 31 | `pha_quan` ∧ branch Thìn/Tuất | Không/Kiếp + CO-1 | PREPARE_PROVISIONAL | 28 | 6 | 12 | 10 | 0 | 10 | LOW |
 | DE-P2-04 | tai_bach | J2:652 `e61c07f80763` 40 | same_palace [`pha_quan`, `vu_khuc`] ∧ branch Tỵ/Hợi | CO-1 (favourable co-host openings); Không/Kiếp intensifier (6) | PREPARE_PROVISIONAL | 16 | 10 | 0 | 6 | 0 | 6 | LOW |
-| DE-P2-05 | tai_bach | J2:657 `54529a0fee17` 33 | `kinh_duong` ∧ branch Sửu/Thìn/Mùi/Tuất | CO-1 (co-host tails and openings) | PREPARE_PROVISIONAL | 50 | 32 | 9 | 9 | 7 | 2 | LOW |
+| DE-P2-05 | tai_bach | J2:657 `54529a0fee17` 33 | `kinh_duong` ∧ branch Sửu/Thìn/Mùi/Tuất | CO-1 (co-host tails and openings) | PREPARE_PROVISIONAL | 50 | 34 | 9 | 7 | 7 | 0 | LOW |
 | DE-P2-06 | dien_trach | J2:768 `3c13ea1896d6` 55 | same_palace [`thai_duong`, `cu_mon`] ∧ branch Dần | — | **ABSTAIN** | 12 | — | — | — | — | — | — |
 | DE-P2-07 | dien_trach | J2:768 `3c13ea1896d6` 55 | same_palace [`thai_duong`, `cu_mon`] ∧ branch Thân | the six sát (E-1) + CO-1 | PREPARE_PROVISIONAL | 6 | 0 | 0 | 6 | 6 | 0 | LOW-MEDIUM |
 | DE-P2-09 | dien_trach | J2:783 `1b522a2642c4` 29 | `loc_ton` | (unlock specs) | **ABSTAIN** | 90 | — | — | — | — | — | — |
@@ -26,8 +26,8 @@
 - The six sát are Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không and Địa Kiếp.
 
 **Totals.**
-- **Six prepared, two abstained.** The prepared union is **38 net charts and 23 gained**, all in Tài Bạch. If every prepared entry were enabled, coverage would rise hypothetically from 647 to **670**.
-- **Revision 1** had 56 gained and DE-P2-05 abstained. CO-1 removes most of that gain: charts where a co-host entry disagrees are now withheld, and charts where it might disagree but only a blocked operand could tell are UNRESOLVED.
+- **Six prepared, two abstained.** The prepared union is **36 net charts and 21 gained**, all in Tài Bạch. If every prepared entry were enabled, coverage would rise hypothetically from 647 to **668**.
+- **Earlier revisions.** Revision 1 had 56 gained, with DE-P2-05 abstained. Revision 2 had 23 gained (670); revision 3 removes DE-P2-05's 2 gained charts. CO-1 removes most of that gain: charts where a co-host entry disagrees are now withheld, and charts where it might disagree but only a blocked operand could tell are UNRESOLVED.
 - **Packet recount.** Revision 1 reproduced every packet figure and the 107-chart SAFE union exactly. The Semantic Engine evaluator and the production `conditionEval.js` agreed on 1,152/1,152 charts per candidate. Revision 2 figures differ from the packet by design.
 
 ## 2. Common findings
@@ -54,6 +54,17 @@
   - Clauses keyed to the undefined auspicious set are not evaluated. In these sections each one sits in the entry of a star that is already excluded, or it is compatible.
 - **What the rule is not.** It states no precedence between entries; it withholds each chart where they disagree. It extends two board positions to co-host entries: the anti-selectivity basis recorded for B3-ADJ-v1-005 (round 2), and the v1-002 stance. It stays within B3-ADJ-v1-017, because member C allowed co-host handling "only as a narrow fail-closed device".
 - **Departure.** It departs from the c10 practice of the 14-claim audits, where reciprocal conflicts were recorded and the claim kept. The 14 claims were never checked against tails from co-host minor-star entries, so the two sets now use different standards; this remains an open item.
+
+**CO-1 coding of late-prosperity clauses (revision 3).**
+- **The disagreement.** Worker E's independent CO-1 derivation matched every prepared record except DE-P2-05, where it differed by 2 charts (1995-05-15 18h, both sexes: Kình Dương with Thiên Đồng alone in Tài Bạch at Thìn).
+  - E coded the L640 Thiên Đồng opening (self-made wealth, prospers late) as a delayed verdict that runs against L657's favourable one.
+  - Revision 2 had coded it compatible.
+- **The ruling** (Lead, fail-closed): when two independent readings of a CO-1 trigger disagree, the record withholds. `thien_dong` therefore joins the DE-P2-05 exclusion.
+- **The coding, applied to every record.** A late-prosperity clause (prospers late; nothing first, later has) runs against a favourable verdict that has no delay. It is compatible with a verdict that has the same delayed shape, or one it restates.
+  - **DE-P2-01/02/03.** The only such clause met is L656 (Lộc Tồn tail, nothing first, later has), which was already coded against.
+  - **DE-P2-04.** L638 restates come-and-go and adds a later gain, so it stays compatible as a mitigating partial difference. E agrees.
+  - **DE-P2-07.** L776 (nothing first, property later) is compatible because DE-P2-07's own verdict has the same delayed shape: it leaves the ancestral estate, yet is not without property.
+  - **DE-P2-06.** L776 against a favourable verdict with no delay is exactly why that record abstains.
 
 ## 3. Per candidate
 
@@ -103,14 +114,14 @@
 - **Exclusion tree.**
 
   ```
-  or( any(tu_vi, thien_co, vu_khuc, thien_phu, cu_mon, thien_tuong, thien_luong),   tails naming the host star (L634 ... L650)
+  or( any(tu_vi, thien_co, vu_khuc, thien_phu, cu_mon, thien_tuong, thien_luong, thien_dong),   tails naming the host star (L634 ... L650); L640 late-prosperity opening (rev. 3)
       any(van_khuc, ta_phu, huu_bat),                                              L654, L655 met by Kình itself
       and(pha_quan, any(dia_khong, dia_kiep)),                                     L652
       and(any(thai_duong, thai_am, tham_lang, van_xuong, hoa_tinh, linh_tinh), unresolved:brightness) )   L637, L644, L645, L653, L659, L660
   ```
 
-- **Compatible co-hosts.** Thiên Đồng (L640, same direction) and Thất Sát (no entry). Liêm Trinh at these seats always sits with Thiên Phủ (excluded) or Thất Sát (the L642 sub-clause is compatible). Lộc Tồn and Đà La never share Kình's palace.
-- **Effect.** 32 excluded, 9 UNRESOLVED, net 9, gain 2.
+- **Compatible co-hosts.** Only Thất Sát, which has no Tài Bạch entry. Liêm Trinh at these seats always sits with Thiên Phủ (excluded) or Thất Sát (the L642 sub-clause is compatible). Lộc Tồn and Đà La never share Kình's palace. Thiên Đồng is now excluded (revision 3).
+- **Effect.** 34 excluded, 9 UNRESOLVED, net 7, overlap 7, **gain 0**. All 7 net charts already have an eligible claim.
 - **Claim #2.** Opposite co-firing with claim #2 is now 0, consistent with v1-002.
 
 ### 3.6 DE-P2-06: Thái Dương + Cự Môn in Điền Trạch at Dần: ABSTAIN
@@ -121,7 +132,7 @@
 
 ### 3.7 DE-P2-07: Thái Dương + Cự Môn in Điền Trạch at Thân: PREPARE_PROVISIONAL (LOW-MEDIUM)
 
-- **E-1 is binding.** The record excludes the six sát. L776's entry-end six-adverse clause states the same outcome for the pair without a brightness key, so the two readings agree on the set. This is softened from the earlier "determinate" claim (L4), because attaching L776's tail to the pair sub-clause is itself a reading. The L776 pair verdict is compatible.
+- **E-1 is binding.** The record excludes the six sát. L776's entry-end six-adverse clause states the same outcome for the pair without a brightness key, so the two readings agree on the set. This is softened from the earlier "determinate" claim (L4), because attaching L776's tail to the pair sub-clause is itself a reading. The L776 pair verdict (nothing first, property later) is compatible because DE-P2-07's own verdict has the same delayed shape (§2, late-prosperity coding).
 - **CO-1 in Điền Trạch.**
   - Tả Phù (L782, has the ancestral estate) runs against: excluded.
   - Văn Khúc (L781, keeps the ancestral estate when vượng) is keyed to brightness: UNRESOLVED.
@@ -154,12 +165,14 @@
 | 07 | #11 | 0 | structurally disjoint |
 | 09 (abstain) | #11 | 6 (host-only reading) | compatible |
 
-## 5. Changes in revision 2 and open items
+## 5. Changes in revisions 2 and 3, and open items
 
-**Changed records.**
+**Revision 3.** DE-P2-05 adds `thien_dong` to its exclusion. Its figures go from 50 / 32 / 9 / 9 / 7 / 2 to 50 / 34 / 9 / 7 / 7 / 0. The prepared union goes from 23 to 21 gained (670 → 668).
+
+**Changed records (revision 2).**
 - **DE-P2-01, -02, -03:** CO-1 exclusion added. Gains: 0→0, 12→5, 28→10.
 - **DE-P2-04:** CO-1 exclusion added (16→6). L638 is now recorded as a partial difference.
-- **DE-P2-05:** ABSTAIN → PREPARE (gain 2).
+- **DE-P2-05:** ABSTAIN → PREPARE (gain 2 in revision 2; 0 after revision 3).
 - **DE-P2-06:** PREPARE → ABSTAIN.
 - **DE-P2-07:** CO-1 exclusion added; cohort figures unchanged.
 
