@@ -37,6 +37,7 @@ export const unitTests = [
     'test/publishedNewMoons.test.mjs',
     'test/calendarProfiles.test.mjs',
     'test/calendarProfilesSegments.test.mjs',
+    'test/calendarProfilesVariants.test.mjs',
     'test/calendarTableDecode.test.mjs',
     'test/semanticRegressionV2.test.mjs',
     'test/contradictionRegressionV2.test.mjs',
