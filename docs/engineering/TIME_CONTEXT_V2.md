@@ -32,7 +32,7 @@ The last five sections are computed in one place (`seal()`), purely from fields 
 
 ## Statuses
 
-Same vocabulary as before: SUPPORTED, NOT_APPLIED, INSUFFICIENT_INPUT, INVALID_INPUT, UNSUPPORTED_CONVENTION, BLOCKED_SOURCE, BLOCKED_APPROVAL. A per-capability change is one edit: a profile or locator in `CAPABILITY_META`, or the status mapping in `thaiTueCapability` / `summarize`.
+The V1 vocabulary is kept: SUPPORTED, NOT_APPLIED, INSUFFICIENT_INPUT, INVALID_INPUT, UNSUPPORTED_CONVENTION, BLOCKED_SOURCE, BLOCKED_APPROVAL. V2 adds **UNRESOLVED** (the input does not fix the answer; no position) for `luu_thai_tue`, `thien_duc` and `nguyet_duc` on ambiguous dates. Inside the context, `luu_thai_tue` follows the same gating as `thien_duc`: if the context gate closes the siblings (for example no timezone), a branch-only pointer closes with their status and reason (the standalone `luuThaiTuePosition` keeps TSV-05). `timeContextDiagnostics` gives `required: 'calendar_range_validation'` for `CONVERTER_RANGE_NOT_VALIDATED`. A per-capability change is one edit: a profile or locator in `CAPABILITY_META`, or the status mapping in `thaiTueCapability` / `summarize`.
 
 ## Handling of edge cases (each tested in `backend/test/timeContextV2.test.mjs`)
 
@@ -48,7 +48,7 @@ Same vocabulary as before: SUPPORTED, NOT_APPLIED, INSUFFICIENT_INPUT, INVALID_I
 
 ## Still blocked
 
-Classical Đại hạn, Tiểu hạn, lưu Tứ Hóa, lưu Lộc, lưu tinh, Nguyệt hạn, lưu niên (`luu_nien`) and any leap-month fortune. The Thái Tuế pointer rests on one worked example plus 12 year-branch headings (see [TEMPORAL_STRUCTURE_V1](TEMPORAL_STRUCTURE_V1.md)); Trung Châu is not applied. Public exposure needs a separate policy decision (E-A9-04).
+Classical Đại hạn, Tiểu hạn, lưu Tứ Hóa, lưu Lộc, lưu tinh, Nguyệt hạn, lưu niên (`luu_nien`) and any leap-month fortune. The Thái Tuế pointer rests on the 12 year-branch headings in both witnesses plus the Qing anchors ws2 L59 and L65; the worked example names no year (TSV-01, see [TEMPORAL_STRUCTURE_V1](TEMPORAL_STRUCTURE_V1.md)); Trung Châu is not applied. Public exposure needs a separate policy decision (E-A9-04).
 
 ## Deliberate test changes
 
@@ -78,7 +78,9 @@ Phase 2 adds `evidenceStatus` and `conventionReasons` (sorted codes) to every `l
 | other `yearBoundary` (TSV-08); view before natal year (TSV-19) | UNSUPPORTED_CONVENTION / INVALID_INPUT | BLOCKED | existing codes |
 | missing view identity | INSUFFICIENT_INPUT | UNRESOLVED | `MISSING_VIEW_YEAR_IDENTITY` |
 
-`BLOCKED_SOURCE` was chosen for the pre-1800 range: INVALID_INPUT would call a date inside `TIME_CALENDAR_RANGE` malformed, and UNSUPPORTED_CONVENTION would blame a convention the caller did not choose. It is the time-context word for "no evidence". Window dates keep the range codes in `conventionReasons`. UNRESOLVED and BLOCKED results never report a branch, palace, function or view lunar year.
+`BLOCKED_SOURCE` was chosen for the pre-1800 range: INVALID_INPUT would call a date inside `TIME_CALENDAR_RANGE` malformed, and UNSUPPORTED_CONVENTION would blame a convention the caller did not choose. It is the time-context word for "no evidence". Window dates keep the range codes in `conventionReasons`. UNRESOLVED and BLOCKED results of the pointer never report a branch, palace or function, and its own `view.lunarYear` and `view.yearBranch` are null. In the context, the same holds for `view.lunarYear`, `view.yearStem`, `view.yearBranch` and `derived.viewLunarCalendar` when the date is classified UNRESOLVED or BLOCKED and the timezone and year boundary are supplied (see the year-keyed closure below). `view.year` (the civil year) and `view.date` are echoed as supplied.
+
+Bare civil year, deliberate exception to TSV-06: the standalone pointer returns INVALID_INPUT, but inside the context an INVALID_INPUT capability turns the whole DTO INVALID_INPUT, and a bare `view.year` is valid input for the other capabilities. The context therefore reports INSUFFICIENT_INPUT / `CIVIL_YEAR_NOT_ACCEPTED` with `evidenceStatus: BLOCKED`. This is the simpler correct option: aligning to INVALID_INPUT would invalidate unrelated capabilities.
 
 Natal-side codes are added to `conventionReasons` only where the normalized chart carries the fact:
 - `NATAL_LEAP_MONTH_CONVENTION` (TSV-11): `chart.lunar.isLeapMonth === true`; it concerns `functionId`.
