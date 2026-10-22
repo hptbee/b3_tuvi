@@ -132,6 +132,7 @@
       },
       "sourceProfile": "quanshu-iztro-2f00e2ab",
       "confidence": "LOW",
+      "boardVerdict": "PROVISIONAL_SUPPORTED_WITH_LIMITATIONS",
       "decisionCondition": "CONDITIONAL_ON_BOARD_RATIFICATION",
       "sensitivity": {
         "level": "MEDIUM",
@@ -554,6 +555,7 @@
       },
       "sourceProfile": "quanshu-iztro-2f00e2ab",
       "confidence": "LOW",
+      "boardVerdict": "PROVISIONAL_SUPPORTED_WITH_LIMITATIONS",
       "decisionCondition": "CONDITIONAL_ON_BOARD_RATIFICATION",
       "sensitivity": {
         "level": "MEDIUM",
@@ -954,6 +956,7 @@
       },
       "sourceProfile": "quanshu-iztro-2f00e2ab",
       "confidence": "LOW",
+      "boardVerdict": "PROVISIONAL_SUPPORTED_WITH_LIMITATIONS",
       "decisionCondition": "CONDITIONAL_ON_BOARD_RATIFICATION",
       "sensitivity": {
         "level": "MEDIUM",
@@ -1357,6 +1360,7 @@
       },
       "sourceProfile": "quanshu-iztro-2f00e2ab",
       "confidence": "LOW",
+      "boardVerdict": "PROVISIONAL_SUPPORTED_WITH_LIMITATIONS",
       "decisionCondition": "CONDITIONAL_ON_BOARD_RATIFICATION",
       "sensitivity": {
         "level": "HIGH",
@@ -1461,36 +1465,37 @@
                 "operand": "formation"
               }
             ]
-          }
-        ]
-      },
-      "intensifier": {
-        "op": "or",
-        "items": [
-          {
-            "op": "star_present",
-            "target": "tai_bach",
-            "starId": "dia_khong"
           },
           {
-            "op": "star_present",
-            "target": "tai_bach",
-            "starId": "dia_kiep"
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dia_kiep"
+              }
+            ]
           }
         ]
       },
+      "intensifier": null,
       "unresolvedBehaviour": "FAIL_CLOSED",
       "erratumRefs": [
         "E-1"
       ],
       "cohortDelta": {
         "positives": 16,
-        "exclusionHits": 10,
+        "exclusionHits": 12,
         "unresolved": 1,
-        "net": 5,
+        "net": 3,
         "overlapWithEligible": 0,
-        "gain": 5,
-        "intensifierHits": 6
+        "gain": 3,
+        "intensifierHits": 0
       },
       "rollback": "Set enabled to false or delete entry B3-DC-v1-004; no other entry, claim or module depends on it.",
       "enabled": false
@@ -1555,6 +1560,7 @@
       },
       "sourceProfile": "quanshu-iztro-2f00e2ab",
       "confidence": "LOW-MEDIUM",
+      "boardVerdict": "PROVISIONAL_SUPPORTED_WITH_LIMITATIONS",
       "decisionCondition": "CONDITIONAL_ON_BOARD_RATIFICATION",
       "sensitivity": {
         "level": "MEDIUM",
@@ -1838,6 +1844,7 @@
       },
       "sourceProfile": "quanshu-iztro-2f00e2ab",
       "confidence": "LOW",
+      "boardVerdict": "CONTESTED",
       "decisionCondition": "CONDITIONAL_ON_BOARD_RATIFICATION",
       "sensitivity": {
         "level": "MEDIUM",
