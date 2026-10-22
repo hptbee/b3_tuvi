@@ -32,7 +32,9 @@ function deepFreeze(value) {
     return value;
 }
 
-const isoOf = (y, m, d) => `${String(y).padStart(4, '0')}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+const keyOfIso = (iso) => Number(iso.slice(0, 4)) * 10000 + Number(iso.slice(5, 7)) * 100 + Number(iso.slice(8, 10));
+const RANGE_KEYS = Object.freeze({ from: keyOfIso(B3_SUPPORTED_RANGE.from), to: keyOfIso(B3_SUPPORTED_RANGE.to) });
+const isoOf =(y, m, d) => `${String(y).padStart(4, '0')}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 const dayCount = (iso) => { const [y, m, d] = iso.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 86400000); };
 const isLeap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
 const daysInMonth = (y, m) => [31, isLeap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
@@ -121,11 +123,15 @@ function lunarShape(lunarYear, lunarMonth, lunarDay, isLeapMonth) {
 export function convertB3(date) {
     if (date === null || typeof date !== 'object' || Array.isArray(date)) return Object.freeze({ ok: false, code: 'INVALID_DATE' });
     const { day, month, year } = date;
-    if (![day, month, year].every(Number.isInteger) || month < 1 || month > 12 || year < 1 || year > 9999 || day < 1 || day > daysInMonth(year, month)) {
+    // Rule (shared with validateChartInput): every field a safe integer, the month 1..12 and the day inside the month under the
+    // proleptic Gregorian leap rule is a real date; a real date outside the range is DATE_OUT_OF_SUPPORTED_RANGE (year 0, -5, 20000
+    // included); anything else (non-integers, non-safe integers such as 1e308, impossible days) is INVALID_DATE.
+    if (![day, month, year].every(Number.isSafeInteger) || month < 1 || month > 12 || day < 1 || day > daysInMonth(year, month)) {
         return Object.freeze({ ok: false, code: 'INVALID_DATE' });
     }
+    const key = year * 10000 + month * 100 + day;
+    if (key < RANGE_KEYS.from || key > RANGE_KEYS.to) return Object.freeze({ ok: false, code: 'DATE_OUT_OF_SUPPORTED_RANGE' });
     const iso = isoOf(year, month, day);
-    if (iso < B3_SUPPORTED_RANGE.from || iso > B3_SUPPORTED_RANGE.to) return Object.freeze({ ok: false, code: 'DATE_OUT_OF_SUPPORTED_RANGE' });
     const legacy = solarToLunar(day, month, year);
     if (!isUsableLunarDate(legacy)) return Object.freeze({ ok: false, code: 'CONVERTER_OUTPUT_MALFORMED' });
 

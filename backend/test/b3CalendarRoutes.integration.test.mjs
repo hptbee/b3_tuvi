@@ -48,6 +48,25 @@ test('a non-existent date keeps the old error and carries no code; details stay 
     }
 });
 
+test('L5 rule over HTTP: the range code for any real date outside 1960..2199 (year 0, -5, 20000, 99999), plain invalid for non-safe integers', async () => {
+    for (const route of ROUTES) {
+        for (const year of [0, -5, 20000, 99999, '99999', '-5']) {
+            const r = await post(route, route.endsWith('/ask') ? { ...birth('2000-06-15'), year, questionId: 'why_menh' } : { ...birth('2000-06-15'), year });
+            assert.equal(r.status, 400, `${route} ${year}`);
+            assert.equal(r.json.code, 'DATE_OUT_OF_SUPPORTED_RANGE', `${route} ${year}`);
+        }
+        for (const year of [1e308, -1e308, 2 ** 53, '9'.repeat(400), 1.5, 'x']) {
+            const r = await post(route, route.endsWith('/ask') ? { ...birth('2000-06-15'), year, questionId: 'why_menh' } : { ...birth('2000-06-15'), year });
+            assert.equal(r.status, 400, `${route} ${String(year).slice(0, 8)}`);
+            assert.equal('code' in r.json, false, `${route} ${String(year).slice(0, 8)}`);
+            if (!route.endsWith('/ask')) assert.ok(Array.isArray(r.json.details) && r.json.details.length >= 1);
+        }
+    }
+    // The generate envelope always has at least one detail.
+    const z = await post('/api/charts/generate', { ...birth('2000-06-15'), year: 0 });
+    assert.deepEqual(z.json.details, [RANGE_MESSAGE]);
+});
+
 test('the range code does not depend on other input faults and details lists every fault', async () => {
     const r = await post('/api/charts/generate', { ...birth('1950-05-05'), hour: 24 });
     assert.equal(r.status, 400); assert.equal(r.json.code, 'DATE_OUT_OF_SUPPORTED_RANGE');

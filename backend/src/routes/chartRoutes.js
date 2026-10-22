@@ -22,10 +22,9 @@ router.post('/generate', async (req, res) => {
         const { name, day, month, year, hour, gender } = parsed.value;
 
         const conversion = convertB3({ day, month, year });
+        // validateChartInput has already refused every date outside 1960-01-01..2199-12-31 (same range, same rule), so the only
+        // reachable failure here is a malformed converter result.
         if (!conversion.ok) {
-            if (conversion.code === 'DATE_OUT_OF_SUPPORTED_RANGE') {
-                return res.status(400).json(invalidChartInputBody({ code: conversion.code, errors: [] }));
-            }
             return res.status(400).json({ error: 'Không đổi được ngày dương sang âm lịch' });
         }
         const ld = conversion.lunar;

@@ -213,6 +213,8 @@ const checkRow = (convertB3, iso, expected, label, stats) => {
     if (expected.certainty === 'UNDECIDED') {
         assert.equal(res.calendar.certainty, 'BOUNDARY_UNCERTAIN', `${label} ${iso}: DE441 undecided (${expected.causes.join('; ')}) but adapter says ${res.calendar.certainty}`);
         assert.ok(expected.candidates.some(c => same(c, got)), `${label} ${iso}: ${show(got)} not in ${expected.candidates.map(show)}`);
+        // M1: on a flagged day the value is the best astronomical estimate, the DE441 nominal date (expected.lunar), not merely a candidate.
+        assert.ok(same(got, expected.lunar), `${label} ${iso}: flagged value ${show(got)} is not the DE441 nominal ${show(expected.lunar)}`);
         stats.uncertainFlagged++;
         return;
     }

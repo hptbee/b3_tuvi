@@ -40,6 +40,16 @@ test('range edges: 1959-12-31 refused, 1960-01-01 and 2199-12-31 accepted, 2200 
     for (const iso of ['1200-01-31', '1800-06-15', '1900-01-01', '2300-01-01']) assert.equal(convertB3(parts(iso)).code, 'DATE_OUT_OF_SUPPORTED_RANGE', iso);
 });
 
+test('L5 rule: a real date (safe-integer fields, month 1..12, day inside the proleptic Gregorian month) outside 1960..2199 is out of range; anything else is invalid', () => {
+    const range = { ok: false, code: 'DATE_OUT_OF_SUPPORTED_RANGE' }, invalid = { ok: false, code: 'INVALID_DATE' };
+    for (const year of [0, -5, 1, 1959, 2200, 9999, 10000, 20000, 99999, 275760, -271821]) assert.deepEqual(convertB3({ day: 15, month: 6, year }), range, `year ${year}`);
+    assert.deepEqual(convertB3({ day: 29, month: 2, year: 0 }), range);   // year 0 is a leap year in the proleptic rule
+    assert.deepEqual(convertB3({ day: 29, month: 2, year: 20000 }), range);
+    assert.deepEqual(convertB3({ day: 29, month: 2, year: 1900 }), invalid); // not leap
+    for (const year of [1e308, -1e308, 2 ** 53, Infinity, NaN, 1.5]) assert.deepEqual(convertB3({ day: 15, month: 6, year }), invalid, `year ${year}`);
+    assert.deepEqual(convertB3({ day: 15, month: 6, year: 2 ** 53 - 1 }), range); // the largest safe integer is still a real, out-of-range date
+});
+
 test('invalid input never yields a value and never throws', () => {
     const bad = [null, undefined, 5, 'x', [], {}, { day: 1, month: 1 }, { day: 1.5, month: 1, year: 2000 }, { day: '1', month: 1, year: 2000 },
         { day: 30, month: 2, year: 2000 }, { day: 29, month: 2, year: 2001 }, { day: 0, month: 1, year: 2000 }, { day: 1, month: 13, year: 2000 },
@@ -148,6 +158,21 @@ test('public calendar block carries exactly convention, certainty and reason; no
     }
 });
 
+test('publicAnalysis carries exactly three calendar fields: extra internal fields never reach the DTO', async () => {
+    const { analyzeChartRequest } = await import('../src/interpretation/analyze.js');
+    const { publicAnalysis } = await import('../src/interpretation/publicAnalysis.js');
+    const internal = analyzeChartRequest({ day: 7, month: 7, year: 1967, hour: 8, gender: 1 }).body;
+    assert.deepEqual(Object.keys(internal.calendar).sort(), ['certainty', 'convention', 'reason']);
+    const leaky = { ...internal, calendar: { ...internal.calendar, oracleNote: 'docs/engineering/calendar/x.md', basis: 'NOMINAL_UNDER_UNCERTAINTY', profile: 'astro-utc7-v1' } };
+    const dto = publicAnalysis(leaky);
+    assert.deepEqual(dto.calendar, { convention: B3_CALENDAR_CONVENTION, certainty: 'BOUNDARY_UNCERTAIN', reason: 'NEW_MOON_NEAR_LOCAL_MIDNIGHT' });
+    assert.deepEqual(Object.keys(dto.calendar).sort(), ['certainty', 'convention', 'reason']);
+    assert.doesNotMatch(JSON.stringify(dto), /oracleNote|NOMINAL_UNDER_UNCERTAINTY|astro-utc7|docs\/engineering/);
+    // No calendar block on the internal analysis: none is invented.
+    const { calendar, ...bare } = internal;
+    assert.equal(Object.hasOwn(publicAnalysis(bare), 'calendar'), false);
+});
+
 test('the committed override table is integrity-checked and reproducible', () => {
     const file = JSON.parse(readFileSync(TABLE_URL, 'utf8'));
     assert.equal(validateOverridesFile(file), file);
@@ -178,6 +203,14 @@ test('the committed override table is integrity-checked and reproducible', () =>
     assert.throws(() => validateOverridesFile(rehash(noBasis)), /basis/);
     const badReason = clone(); badReason.uncertain[0].reason = 'WHATEVER';
     assert.throws(() => validateOverridesFile(rehash(badReason)), /reason/);
+    const strayYear = clone(); strayYear.lunarYearUncertain = ['1990-06-15', ...strayYear.lunarYearUncertain];
+    assert.throws(() => validateOverridesFile(rehash(strayYear)), /outside every uncertain span/);
+    const unsortedYear = clone(); unsortedYear.lunarYearUncertain = [...unsortedYear.lunarYearUncertain].reverse();
+    assert.throws(() => validateOverridesFile(rehash(unsortedYear)), /malformed or unsorted/);
+    for (const [k, v] of [['from', '1959-01-01'], ['to', '2200-12-31']]) {
+        const wrongRange = clone(); wrongRange.range[k] = v;
+        assert.throws(() => validateOverridesFile(rehash(wrongRange)), /range mismatch/, k);
+    }
     const outOfRange = clone(); outOfRange.overrides[0].from = '1959-12-31';
     assert.throws(() => validateOverridesFile(rehash(outOfRange)), /out of order or range/);
 });

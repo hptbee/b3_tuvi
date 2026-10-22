@@ -10,8 +10,9 @@ const dateKey = (y, m, d) => y * 10000 + m * 100 + d;
 const B3_RANGE_KEYS = Object.freeze({ from: keyOfIso(B3_SUPPORTED_RANGE.from), to: keyOfIso(B3_SUPPORTED_RANGE.to) });
 
 function readInt(value) {
-    if (typeof value === 'number' && Number.isInteger(value)) return value;
-    if (typeof value === 'string' && /^-?\d+$/.test(value.trim())) return Number(value.trim());
+    // Safe integers only: a number or digit string beyond 2^53 (1e308, Infinity) is not a date field and reads as invalid, not out of range.
+    if (typeof value === 'number' && Number.isSafeInteger(value)) return value;
+    if (typeof value === 'string' && /^-?\d+$/.test(value.trim())) { const n = Number(value.trim()); return Number.isSafeInteger(n) ? n : null; }
     return null;
 }
 
