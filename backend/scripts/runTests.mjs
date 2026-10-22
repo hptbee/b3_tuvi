@@ -34,6 +34,7 @@ export const unitTests = [
     'test/calendarUtc7Oracle.test.mjs',
     'test/publishedCalendarReferences.test.mjs',
     'test/lunisolarOracle.test.mjs',
+    'test/publishedNewMoons.test.mjs',
     'test/calendarProfiles.test.mjs',
     'test/calendarProfilesSegments.test.mjs',
     'test/calendarTableDecode.test.mjs',
