@@ -1,6 +1,6 @@
-# Errata V3: domain-expansion-v1
+# Erratum E-4 to domain-expansion-v1
 
-This file is append-only. The packet and [ERRATA.md](ERRATA.md) are frozen and unchanged. This note records a finding of the AI board V3 ([DECISIONS](../../../engineering/quality/adjudication-board/candidates-v3/DECISIONS.md)). It is a research correction only: not an approval, and it changes no claim, binding or runtime entry.
+The research packet `docs/knowledge/research/domain-expansion-v1/` and its [ERRATA.md](../../../../knowledge/research/domain-expansion-v1/ERRATA.md) are historical and frozen on `main`. Research CI forbids extending them in place, so this correction lives with the board record that produced it ([DECISIONS](DECISIONS.md)). It is a research correction only: not an approval, and it changes no claim, binding or runtime entry.
 
 ## E-4: the DE-P2-09 flank reading is rejected (corrects E-2)
 

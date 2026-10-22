@@ -58,13 +58,13 @@ Still missing, any one of:
   - The same tail recurs as a stock formula in 8 of the 11 Lộc Tồn entries and in the Ming L656.
 - **Zone: host plus opposite palace is the better-supported reading** for Hỏa, Linh, Không and Kiếp (J2 L436 沖照; Ming W1E:185). Applied fail-closed, this gives net 34 and gain 20, before CO-1.
 - **Still missing:** a CO-1 coding of the Điền Trạch co-host clauses by two independent coders. E1's provisional single-coder figure (net 20, gain 12 indicative) is not enough. No entry is added this round.
-- The erratum to ERRATA E-2 is recorded append-only in the research packet ([ERRATA_V3.md](../../../../knowledge/research/domain-expansion-v1/ERRATA_V3.md)).
+- The erratum to ERRATA E-2 is recorded as [ERRATA_E4.md](ERRATA_E4.md). The historical packet cannot be extended in place.
 
 ## Implemented this round
 
 - B3-DC-v1-004: Địa Không and Địa Kiếp move from intensifier to host exclusion. This is fail-closed. The figures and cross-check pins are regenerated.
 - Every entry carries `boardVerdict`, with the codes above. It is a reason code only: it never enables an entry or changes a result.
-- Append-only erratum: `docs/knowledge/research/domain-expansion-v1/ERRATA_V3.md` records the rejected flank reading and the zone finding.
+- Erratum E-4 ([ERRATA_E4.md](ERRATA_E4.md)) records the rejected flank reading and the zone finding.
 
 ## Not implemented
 
