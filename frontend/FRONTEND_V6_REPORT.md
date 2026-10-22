@@ -1,13 +1,13 @@
 # Frontend V6 — reading, print and accessibility
 
-Latest-main base: `7554456bcbb2b3812cf7baaac8952ac051f2ea31`.
-V5 dependency: `d32ba42acb0ad4b8bab6357c7c8892319f3aa3ee`, PR
-[#163](https://github.com/hptbee/b3_tuvi/pull/163), open at discovery. Its local
-556-test/76-browser verification is documented in the V5 report; hosted CI was
-still queued at discovery. V6 reuses that exact commit rather than copying code.
-Integration base: `d0b7072673e5352c5ffd5ef5211ca13bf006be7b` (latest main plus
-the V5 dependency). Merge order: **#163 first, then V6**. V6 targets main; while
-#163 is unmerged, its inherited diff remains visible in V6's aggregate PR diff.
+Final latest-main base: `0d622cf87ca5b6a47ab8cd61893fd8ff208d9b7d`.
+Original sprint base: `7554456bcbb2b3812cf7baaac8952ac051f2ea31`.
+At discovery, V5 PR [#163](https://github.com/hptbee/b3_tuvi/pull/163) was open;
+we reused its exact locally verified head `d32ba42` through integration base
+`d0b7072673e5352c5ffd5ef5211ca13bf006be7b`. It merged externally during delivery.
+The final branch safely merged latest main at `e83aa9a`; that merge made **no tree
+changes** from the fully tested V6 feature commit `ee010c8`. The PR now contains
+only V6 changes against main and has no outstanding V5 dependency.
 
 ## Prioritized gaps and plan
 
@@ -148,7 +148,17 @@ review outcome: **PASS for this defined frontend scope and automated/browser
 checks**, with physical AT/device/printer and cross-engine checks explicitly
 remaining unverified. No confirmed HIGH/MEDIUM findings remain open.
 
-Latest-main integration check before delivery: fetch origin/main still resolved to
-7554456bcbb2b3812cf7baaac8952ac051f2ea31; merge reported already up to date.
+Final latest-main integration: fetched and merged
+0d622cf87ca5b6a47ab8cd61893fd8ff208d9b7d after #163 merged. The merge changed
+no files; the full validation therefore applies to the same runtime/test tree.
 All V6 changes and inherited V5 changes are confined to frontend/. No backend,
 interpretation approval, domain calculation or release activation was changed.
+
+## Delivery
+
+Draft PR [#165](https://github.com/hptbee/b3_tuvi/pull/165) targets main.
+Feature commit: `ee010c8872116587336d8231b47408f9e97d2131`.
+Latest-main merge: `e83aa9a26b21c469aac4ef92ac83b5461616743c`.
+The final documentation-only commit records these delivery facts. Hosted CI is
+reported separately from completed local checks; queued runs are not a PASS.
+No merge or deployment was performed by this sprint.
