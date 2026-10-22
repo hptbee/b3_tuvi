@@ -13,6 +13,17 @@ const jobBody = name => {
     return jobsBlock.slice(start, next ?? undefined);
 };
 
+const NOT_DRAFT = "github.event_name != 'pull_request' || github.event.pull_request.draft == false";
+
+test('only PRs targeting main run, and never while draft', () => {
+    const on = text.slice(text.indexOf('\non:\n'), text.indexOf('\npermissions:'));
+    assert.match(on, /pull_request:\n    branches: \[main\]\n    types: \[opened, synchronize, reopened, ready_for_review\]/);
+    // Every root job (no needs on another job) and the gate carry the draft guard; the rest inherit it through needs: scope.
+    for (const name of ['scope', 'research', 'e2e']) assert.ok(jobBody(name).includes(`if: ${NOT_DRAFT}`), name);
+    assert.ok(jobBody('ci-gate').includes(`if: always() && (${NOT_DRAFT})`));
+    for (const name of ['docs', 'backend', 'frontend', 'images']) assert.match(jobBody(name), /needs: scope/, name);
+});
+
 test('triggers: PRs, main pushes and manual dispatch only (no duplicate branch push)', () => {
     const on = text.slice(text.indexOf('\non:\n'), text.indexOf('\npermissions:'));
     assert.match(on, /push:\n    branches: \[main\]/);
@@ -43,8 +54,9 @@ test('ci-gate always runs and needs every other job', () => {
     assert.deepEqual(Object.keys(REQUIRED_JOBS).sort(), needs.sort(), 'gate script and workflow list the same jobs');
 });
 
-test('unconditional jobs have no if: research, docs, e2e, scope', () => {
-    for (const name of ['scope', 'docs', 'research', 'e2e']) assert.doesNotMatch(jobBody(name), /\n    if:/, name);
+test('unconditional jobs only carry the draft guard, never a path-based if: research, docs, e2e, scope', () => {
+    assert.doesNotMatch(jobBody('docs'), /\n    if:/);
+    for (const name of ['scope', 'research', 'e2e']) assert.doesNotMatch(jobBody(name).replace(`if: ${NOT_DRAFT}`, ''), /\n    if:/, name);
 });
 
 test('conditional jobs are gated on scope outputs that the gate also knows', () => {

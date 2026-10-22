@@ -1,6 +1,7 @@
 name: ci
 
-# One validation per commit: pull requests validate through `pull_request` (fork PRs included, read-only token),
+# One validation per commit: pull requests targeting `main` validate through `pull_request` (fork PRs included, read-only
+# token). Draft PRs are not validated: every job is skipped until `ready_for_review` (or a new commit once ready).
 # `main` validates through `push`, and `workflow_dispatch` is a manual COMPLETE run. A feature-branch push is
 # deliberately not a trigger: its pull_request run covers the same commit. A branch without an open PR is not
 # validated until a PR is opened (or CI is dispatched manually).
@@ -8,6 +9,8 @@ on:
   push:
     branches: [main]
   pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
     inputs:
       browser_e2e:
@@ -29,6 +32,7 @@ jobs:
   # Classifies the change (see .github/scripts/ci-scope.mjs and docs/engineering/CI_OPTIMIZATION.md).
   # push and workflow_dispatch are always complete; pull_request is path-aware and fails safe to complete.
   scope:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -71,6 +75,7 @@ jobs:
   # and no browser. Historical checkpoint validators are not run against the current tree (they are
   # checkpoint-bound); their frozen artifacts are protected by hash here instead. See scripts/research/README.md.
   research:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -253,6 +258,7 @@ jobs:
         run: $COMPOSE down -v --remove-orphans || true
 
   e2e:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -288,7 +294,7 @@ jobs:
   # cancelled or are intentionally skipped, and passes only when every job the scope selected succeeded.
   ci-gate:
     needs: [scope, docs, research, backend, frontend, images, e2e]
-    if: always()
+    if: always() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

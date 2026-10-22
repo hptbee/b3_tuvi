@@ -18,10 +18,13 @@ No application code is touched. Branch protection and rulesets are **not** chang
 
 | Event | Result |
 | --- | --- |
-| `pull_request` (including forks) | One run, path-aware scope, superseded runs of the same PR are cancelled |
+| `pull_request` targeting `main` (including forks), not draft | One run, path-aware scope, superseded runs of the same PR are cancelled |
 | `push` to `main` | One complete run per commit, never cancelled |
+| Draft PR, or PR targeting another branch | No validation: every job is skipped (draft) or the workflow does not trigger. Marking the PR ready (`ready_for_review`) starts the run |
 | `push` to any other branch | No run (its PR run covers the commit). A branch without a PR is not validated until a PR is opened or CI is dispatched |
 | `workflow_dispatch` | Complete run (all jobs, both OSes, images); `browser_e2e` keeps its meaning |
+
+`ci-gate` is itself skipped on a draft; a draft cannot be merged, and the ready_for_review event produces the real run.
 
 Jobs: `scope` -> {`docs`, `research`, `backend`, `frontend`, `images`, `e2e`} -> `ci-gate`.
 
