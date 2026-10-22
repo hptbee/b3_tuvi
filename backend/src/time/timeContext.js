@@ -183,12 +183,17 @@ function thaiTueCapability(chart, view, conventions) {
 }
 
 const NATAL_UNCERTAIN_REASON = 'NATAL_CALENDAR_BOUNDARY_UNCERTAIN';
+const NATAL_CONFLICT_REASON = 'CONFLICTING_NATAL_CALENDAR';
 /** Natal calendar certainty under the B3 convention, from the chart's own solar date: COMPUTED, BOUNDARY_UNCERTAIN or NOT_CHECKED (no usable date). */
 function natalCertainty(chart) {
     const i = chart.input;
     if (!object(i) || ![i.day, i.month, i.year].every(Number.isInteger)) return 'NOT_CHECKED';
     const c = convertB3({ day: i.day, month: i.month, year: i.year });
-    return c.ok ? c.calendar.certainty : 'NOT_CHECKED';
+    if (!c.ok) return 'NOT_CHECKED';
+    // The chart's own lunar date must be the B3 conversion of its birth date; a chart cast with another converter changes year stem, Mệnh and Cục.
+    const l = chart.lunar;
+    if (!object(l) || ['lunarYear', 'lunarMonth', 'lunarDay', 'isLeapMonth'].some(k => l[k] !== c.lunar[k])) return 'CONFLICTING';
+    return c.calendar.certainty;
 }
 
 /** Opt-in classical Đại hạn: runs only for majorPeriod.profile === quanshu-classical-major-v1; never falls back to or from the modern profile. */
@@ -200,6 +205,7 @@ function classicalCapability(chart, opts, selected, ageGate, natalCert) {
         evidenceStatus: status === 'SUPPORTED' ? 'SUPPORTED_WITH_CONVENTION' : status === 'NOT_APPLIED' ? 'BLOCKED' : 'UNRESOLVED', ...extra });
     if (ageGate) return withEvidence('UNSUPPORTED_CONVENTION', ageGate, null);
     if (opts.gender === undefined) return withEvidence('INSUFFICIENT_INPUT', 'MISSING_GENDER', null);
+    if (natalCert === 'CONFLICTING') return withEvidence('INVALID_INPUT', NATAL_CONFLICT_REASON, null);
     if (natalCert === 'BOUNDARY_UNCERTAIN') return withEvidence('UNRESOLVED', NATAL_UNCERTAIN_REASON, null);
     const r = classicalMajorCapability(chart, { gender: opts.gender, majorPeriod: opts.majorPeriod });
     if (r.status === 'SUPPORTED_WITH_CONVENTION') return withEvidence('SUPPORTED', null, r.status, { branch: r.branch, palaceId: r.palaceId, functionId: r.functionId,
@@ -300,16 +306,20 @@ export function createFortuneTimeContext(normalizedChart, rawOptions = {}) {
     for (const id of V1_CAPABILITIES) dto.capabilities[id] = summarize(overlay.capabilities[id]);
     dto.capabilities.dai_han_label = closed('NOT_APPLIED', 'NATAL_LABEL_IS_NOT_FORTUNE', overlay.capabilities.dai_han_label.status);
     for (const [field, id] of [['majorPeriod', 'dai_han_modern'], ['minorPeriod', 'tieu_han_modern']]) {
-        if (field === 'majorPeriod' && classical) dto.capabilities[id] = closed('NOT_APPLIED', 'CLASSICAL_PROFILE_SELECTED', overlay.capabilities[id].status);
+        if (field === 'majorPeriod' && classical) dto.capabilities[id] = { ...closed('NOT_APPLIED', 'CLASSICAL_PROFILE_SELECTED', overlay.capabilities[id].status), nativeReason: overlay.capabilities[id].reason ?? null }; // proves the classical period never reached timeOverlay
         else if (!opts[field]) dto.capabilities[id] = closed('NOT_APPLIED', 'NO_EXPLICIT_PERIOD', overlay.capabilities[id].status);
         else if (ageGate || opts.gender === undefined) dto.capabilities[id] = { ...closed(ageGate ? 'UNSUPPORTED_CONVENTION' : 'INSUFFICIENT_INPUT', ageGate ?? 'MISSING_GENDER', overlay.capabilities[id].status), profile: opts[field].profile, nominalAge: opts[field].nominalAge };
     }
     const natalCert = natalCertainty(chart);
     dto.capabilities.dai_han_classical = classicalCapability(chart, opts, classical, ageGate, natalCert);
     // The natal Mệnh, Cục and year stem depend on the natal lunar date: an uncertain natal date cannot support a period.
-    if (natalCert === 'BOUNDARY_UNCERTAIN' && dto.capabilities.dai_han_modern.status === 'SUPPORTED') {
+    // A natal date whose chart lunar date conflicts with the B3 conversion closes the natal-dependent capabilities as UNRESOLVED (not INVALID_INPUT):
+    // an INVALID_INPUT capability invalidates the whole context, and an unrequested capability must not take it down. The requested
+    // classical profile is the exception (it returns INVALID_INPUT, below).
+    const natalClosure = natalCert === 'BOUNDARY_UNCERTAIN' ? NATAL_UNCERTAIN_REASON : natalCert === 'CONFLICTING' ? NATAL_CONFLICT_REASON : null;
+    if (natalClosure && dto.capabilities.dai_han_modern.status === 'SUPPORTED') {
         const m = dto.capabilities.dai_han_modern;
-        dto.capabilities.dai_han_modern = { ...closed('UNRESOLVED', NATAL_UNCERTAIN_REASON, m.nativeStatus), profile: m.profile, nominalAge: m.nominalAge };
+        dto.capabilities.dai_han_modern = { ...closed('UNRESOLVED', natalClosure, m.nativeStatus), profile: m.profile, nominalAge: m.nominalAge };
     }
     if (dateWindow) {
         // Every capability keyed to the view year closes with the date's own status and reason; none is computed from the converter's year.
@@ -321,10 +331,13 @@ export function createFortuneTimeContext(normalizedChart, rawOptions = {}) {
     const thaiTue = thaiTueCapability(chart, view, conventions), sibling = dto.capabilities.thien_duc;
     dto.capabilities.luu_thai_tue = thaiTue.status === 'SUPPORTED' && sibling.status !== 'SUPPORTED'
         ? closed(sibling.status, sibling.reason, thaiTue.nativeStatus, 'luu_thai_tue') : thaiTue;
+    if (natalCert === 'CONFLICTING' && dto.capabilities.luu_thai_tue.status === 'SUPPORTED')
+        dto.capabilities.luu_thai_tue = closed('UNRESOLVED', NATAL_CONFLICT_REASON, dto.capabilities.luu_thai_tue.nativeStatus, 'luu_thai_tue');
     if (dto.derived.viewLunarCalendar?.isLeapMonth) dto.capabilities.leap_month_fortune = closed('UNSUPPORTED_CONVENTION', 'NO_APPROVED_LEAP_MONTH_FORTUNE');
     dto.reasons = unique([...conventionReasons, ...(derivedAgeReason ? [derivedAgeReason] : []), ...(dto.view.year === null ? ['MISSING_VIEW_YEAR'] : []),
         ...(opts.gender === undefined && (opts.majorPeriod || opts.minorPeriod) ? ['MISSING_GENDER'] : [])]);
     dto.status = conventionReasons.length ? 'UNSUPPORTED_CONVENTION' : dto.reasons.length ? 'INSUFFICIENT_INPUT' : 'SUPPORTED';
+    if (dto.capabilities.dai_han_classical.reason === NATAL_CONFLICT_REASON) return invalid(dto, NATAL_CONFLICT_REASON);
     if (Object.values(dto.capabilities).some(c => c.status === 'INVALID_INPUT')) return invalid(dto, 'INVALID_CAPABILITY_CHART_FACTS');
     return finish(dto);
 }

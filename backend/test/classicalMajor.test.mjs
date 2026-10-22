@@ -182,4 +182,20 @@ for (const [lunarDay, expected] of [[1, 'BLOCKED'], [14, 'BLOCKED'], [15, 'SUPPO
     assert.equal(c.status, expected);
     if (expected === 'BLOCKED') assert.equal(c.reason, 'LEAP_MONTH_NATAL_CONVENTION_CONFLICT');
 }
+// --- Binding-failure paths via the verifier seam ---------------------------------------------
+const notOk = { verifyBinding: () => ({ ok: false, reason: 'x' }) };
+assert.deepEqual(classicalMajorPeriod(base, notOk), { status: 'BLOCKED', reason: 'BINDING_NOT_VERIFIED' });
+for (const bad of [() => { throw new Error('io'); }, () => null, () => ({ ok: 'yes' }), () => ({})]) assert.deepEqual(classicalMajorPeriod(base, { verifyBinding: bad }), { status: 'BLOCKED', reason: 'BINDING_NOT_VERIFIED' });
+assert.equal(classicalMajorPeriod(base, { verifyBinding: () => ({ ok: true }) }).status, 'SUPPORTED_WITH_CONVENTION');
+// A non-function seam is ignored and the real verifier still runs.
+assert.equal(classicalMajorPeriod(base, { verifyBinding: 'ok' }).status, 'SUPPORTED_WITH_CONVENTION');
+{
+    const c = classicalMajorCapability(chart, ok, notOk);
+    assert.deepEqual([c.status, c.reason, c.branch, c.palaceId], ['BLOCKED', 'classical_profile_not_approved', null, null]);
+    assert.equal(classicalMajorCapability(chart, ok, { verifyBinding: () => { throw new Error('x'); } }).reason, 'classical_profile_not_approved');
+    // Invalid options still win over a failing binding (no binding work for unselected profiles).
+    assert.equal(classicalMajorCapability(chart, {}, notOk).status, 'NOT_APPLIED');
+}
+// The natal leap behaviour is asserted by behaviour, not by a source line number.
+assert.ok(!binding.CLASSICAL_MAJOR_REPO_LOCATORS.some(l => l.path.startsWith('backend/')));
 console.log('classicalMajor tests passed');
