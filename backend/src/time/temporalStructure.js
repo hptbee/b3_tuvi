@@ -9,7 +9,6 @@
 // twelve year-branch headings, each a Tí-year style "year X, Thái Tuế with Tiểu hạn at palace X").
 // No lưu-niên Mệnh rotation, no function relabelling,
 // no Tứ Hóa, no annual stars. Trung Châu (reported to differ, unverified) is not applied.
-import { solarToLunar } from '../engine/lunar.js';
 import { validateChartInput } from '../engine/chartInput.js';
 import { DIA_CHI } from '../engine/constants.js';
 import { copyData } from '../knowledge/conditional/contract.js';

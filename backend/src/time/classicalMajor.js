@@ -24,6 +24,12 @@ export function validateClassicalMajorPeriod(value) {
         && Number.isInteger(value.nominalAge) && value.nominalAge >= A.nominalAgeRange.min && value.nominalAge <= A.nominalAgeRange.max;
 }
 
+// Test seam: `deps.verifyBinding` replaces the evidence check. Anything but a function is ignored; the default stays the real verifier.
+function bindingOk(deps) {
+    const verify = typeof deps?.verifyBinding === 'function' ? deps.verifyBinding : verifyClassicalMajorBinding;
+    try { return verify()?.ok === true; } catch { return false; }
+}
+
 function validNatalLunar(lunar) {
     return isPlain(lunar) && exactKeys(lunar, A.natalLunarFields)
         && Number.isInteger(lunar.lunarMonth) && lunar.lunarMonth >= 1 && lunar.lunarMonth <= 12
@@ -46,9 +52,9 @@ function validInput(input) {
  * Never falls back to the modern Mệnh-anchored rule. No decade stem, no decade Tứ Hóa, no prose.
  * gender: 1 male, -1 female (B3 convention). birthYearStem: THIEN_CAN name (Giáp ... Quý).
  */
-export function classicalMajorPeriod(input) {
+export function classicalMajorPeriod(input, deps = {}) {
     if (!validInput(input)) return closed('BLOCKED', 'INVALID_INPUT');
-    if (!verifyClassicalMajorBinding().ok) return closed('BLOCKED', 'BINDING_NOT_VERIFIED');
+    if (!bindingOk(deps)) return closed('BLOCKED', 'BINDING_NOT_VERIFIED');
     const { menhBranchId, cucNumber, birthYearStem, gender, nominalAge, natalLunar } = input;
     if (natalLunar.isLeapMonth && natalLunar.lunarDay < A.leapDayThreshold) return closed('BLOCKED', 'LEAP_MONTH_NATAL_CONVENTION_CONFLICT');
     const periodIndex = Math.floor((nominalAge - cucNumber) / A.yearsPerPeriod);
@@ -86,19 +92,19 @@ function capabilityClosed(extra) {
  * options.majorPeriod = { profile: 'quanshu-classical-major-v1', nominalAge } and options.gender (1 | -1).
  * Anything else is NOT_APPLIED; it never reuses the modern profile.
  */
-export function classicalMajorCapability(chart, options = {}) {
+export function classicalMajorCapability(chart, options = {}, deps = {}) {
     if (!isPlain(options) || !Object.hasOwn(options, 'majorPeriod'))
         return capabilityClosed({ status: 'NOT_APPLIED', reason: 'missing_explicit_profile_and_nominal_age' });
     if (!validateClassicalMajorPeriod(options.majorPeriod)) return capabilityClosed({ status: 'NOT_APPLIED', reason: 'invalid_major_period' });
     const { profile, nominalAge } = options.majorPeriod;
     const requested = { profile, nominalAge };
-    if (!verifyClassicalMajorBinding().ok) return capabilityClosed({ ...requested, status: 'BLOCKED', reason: 'classical_profile_not_approved' });
+    if (!bindingOk(deps)) return capabilityClosed({ ...requested, status: 'BLOCKED', reason: 'classical_profile_not_approved' });
     const base = trustedInputs(chart, options.gender);
     const lunar = chart?.lunar;
     if (!base || typeof lunar?.canName !== 'string') return capabilityClosed({ ...requested, status: 'BLOCKED', reason: 'INVALID_INPUT', palaceMapping: 'invalid_chart' });
     const period = classicalMajorPeriod({ menhBranchId: base.menhBranchId, cucNumber: base.cucNumber, birthYearStem: lunar.canName,
         gender: base.gender, nominalAge,
-        natalLunar: { lunarMonth: lunar.lunarMonth, lunarDay: lunar.lunarDay, isLeapMonth: lunar.isLeapMonth } });
+        natalLunar: { lunarMonth: lunar.lunarMonth, lunarDay: lunar.lunarDay, isLeapMonth: lunar.isLeapMonth } }, deps);
     if (period.status !== 'SUPPORTED_WITH_CONVENTION') return capabilityClosed({ ...requested, status: period.status, reason: period.reason });
     const mapped = mapAnnualStarToPalace({ status: 'branch_placed', branch: period.branch }, chart);
     if (mapped.palaceMapping !== 'mapped' || mapped.palaceId !== period.palaceId)

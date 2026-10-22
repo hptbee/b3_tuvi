@@ -155,3 +155,36 @@ test('natal date certainty: COMPUTED control is supported and unchanged; absent 
     assert.equal(nc.status, 'SUPPORTED'); assert.equal(nc.palaceId, cl.palaceId);
     assert.deepEqual(nc.conventionReasons, ['NATAL_CALENDAR_CERTAINTY_NOT_CHECKED', 'START_AGE_CLASSICAL_IMPLIED', 'START_AGE_FROM_UNVERIFIED_AI_READ']);
 });
+
+test('natal chart whose lunar date conflicts with the B3 conversion of its birth date', () => {
+    // 1965-02-01 cast with the legacy converter: lunar year 1964 (Giáp); B3 gives 1965 (Ất), so polarity and direction would flip.
+    const legacy = chartWithInput(1, 2, 1965);
+    assert.equal(legacy.lunar.lunarYear, 1964); assert.equal(convertB3({ day: 1, month: 2, year: 1965 }).lunar.lunarYear, 1965);
+    const base = { view: { date: { day: 10, month: 2, year: 2024 }, timezone: TZ }, conventions: { ...conv }, gender: 1 };
+    const cl = createFortuneTimeContext(legacy, { ...base, majorPeriod: { profile: CLASSICAL, nominalAge: 40 } });
+    assert.equal(cl.status, 'INVALID_INPUT'); assert.deepEqual(cl.reasons, ['CONFLICTING_NATAL_CALENDAR']);
+    assert.equal(cl.capabilities.dai_han_classical.status, 'INVALID_INPUT');
+    assert.equal(cl.capabilities.dai_han_classical.palaceId, null);
+    // Modern profile: UNRESOLVED, not INVALID_INPUT, so the context survives; the unrequested classical capability stays NOT_APPLIED.
+    const mo = createFortuneTimeContext(legacy, { ...base, majorPeriod: { profile: MODERN_MAJOR_PROFILE, nominalAge: 40 } });
+    assert.notEqual(mo.status, 'INVALID_INPUT');
+    assert.deepEqual([pick(mo, 'dai_han_modern').status, pick(mo, 'dai_han_modern').reason, pick(mo, 'dai_han_modern').branch], ['UNRESOLVED', 'CONFLICTING_NATAL_CALENDAR', null]);
+    assert.equal(pick(mo, 'dai_han_classical').status, 'NOT_APPLIED');
+    assert.deepEqual([pick(mo, 'luu_thai_tue').status, pick(mo, 'luu_thai_tue').reason, pick(mo, 'luu_thai_tue').palaceId], ['UNRESOLVED', 'CONFLICTING_NATAL_CALENDAR', null]);
+    // A chart that agrees with B3 (control) keeps both supported.
+    const ok = chartWithInput(15, 6, 1990);
+    const good = createFortuneTimeContext(ok, { ...base, majorPeriod: { profile: MODERN_MAJOR_PROFILE, nominalAge: 40 } });
+    assert.equal(pick(good, 'dai_han_modern').status, 'SUPPORTED'); assert.equal(pick(good, 'luu_thai_tue').status, 'SUPPORTED');
+});
+
+test('a classical majorPeriod is never handed to timeOverlay (modern native result is the no-period baseline)', () => {
+    const args = { view: { year: 2024, timezone: TZ }, conventions: { ...conv }, gender: 1 };
+    const baseline = createFortuneTimeContext(natal, args).capabilities.dai_han_modern;
+    const cl = createFortuneTimeContext(natal, { ...args, majorPeriod: { profile: CLASSICAL, nominalAge: 35 } }).capabilities.dai_han_modern;
+    assert.equal(baseline.nativeStatus, 'not_applied');
+    assert.equal(cl.nativeStatus, baseline.nativeStatus);
+    // timeOverlay saw no majorPeriod: its own reason is the no-period one, not 'invalid_major_period'.
+    assert.equal(cl.nativeReason, 'missing_explicit_profile_and_nominal_age');
+    assert.deepEqual([cl.profile, cl.nominalAge, cl.branch, cl.palaceId], [null, null, null, null]);
+    assert.equal(cl.reason, 'CLASSICAL_PROFILE_SELECTED');
+});

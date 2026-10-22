@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { sha256Text } from './sourceBinding.js';
+import { resolveAnSaoMonth } from '../engine/tuviRules.mjs';
 
 /**
  * Binding of the classical Đại hạn profile to docs/engineering/time/classical-dai-han-spec.json.
@@ -88,7 +89,6 @@ export const CLASSICAL_MAJOR_REPO_LOCATORS = freeze([
     ['period_step', `${R}knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt`, 116, '1903986b30dadfc6d7bebd63611a19fd3df39da72aaf47a783098c5335aff5b1'],
     ['period_step', `${R}knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt`, 152, '996ea64004fe1e40b4dc27af58bb8e66767092be1353b41e8060210a76d0854e'],
     ['age_convention', `${R}knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt`, 87, '0956ee660ce13ae672fe68a74ede1eb2b6f62393e728d1599523c3a71460e271'],
-    ['natal_leap_month', 'backend/src/engine/tuviRules.mjs', 24, '384779e31fe71a8f9508f938fe64052827fd9f34084cd2a03d3d547a862dcd83'],
     ['pre_start_and_child_limit', `${R}juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt`, 102, '87e0437943efc7c48ce85546d3312e8f5e5b5fdaec46a01a285b015d17775633'],
     ['pre_start_and_child_limit', `${R}knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt`, 79, '1b9bb2ecdb158c9aaceee3e3c5c31fdb0d5e8248998222b306cf85e52498e28d'],
     ['pre_start_and_child_limit', `${R}knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt`, 88, '25bd2a7a8664632573e20176576cc666d93475c3f98efae9191096c2325f5b76'],
@@ -129,7 +129,8 @@ export function verifyStoredClassicalMajorEvidence({ read } = {}) {
         const pinned = new Map(CLASSICAL_MAJOR_REPO_LOCATORS.map(l => [`${l.component}|${l.path}|${l.line}`, l.lineSha256]));
         let repoSeen = 0;
         for (const c of spec.components) for (const l of c.locators) {
-            if (l.line == null || l.path.startsWith('wikisource:')) continue;
+            // The B3 natal engine locator (tuviRules.mjs) is checked by behaviour below, not by line number.
+            if (l.line == null || l.path.startsWith('wikisource:') || l.path.startsWith('backend/')) continue;
             repoSeen++;
             if (pinned.get(`${c.id}|${l.path}|${l.line}`) !== l.lineSha256) return denied('classical_major_locator_unpinned');
         }
@@ -138,6 +139,10 @@ export function verifyStoredClassicalMajorEvidence({ read } = {}) {
             const line = lf(read(l.path)).split('\n')[l.line - 1];
             if (typeof line !== 'string' || sha256Text(line) !== l.lineSha256) return denied('classical_major_locator_hash_mismatch');
         }
+        // natal_leap_month: B3 natal splits a leap month at day 15 (day < 15 keeps the month number); the classical rule does not.
+        // The gate in classicalMajor.js is only correct while the natal engine behaves this way.
+        if (resolveAnSaoMonth(5, 14, true) !== 5 || resolveAnSaoMonth(5, 15, true) !== 6 || resolveAnSaoMonth(12, 15, true) !== 1
+            || resolveAnSaoMonth(5, 14, false) !== 5) return denied('classical_major_natal_leap_behaviour_changed');
         return { ok: true, reason: null };
     } catch { return denied('classical_major_evidence_invalid'); }
 }
