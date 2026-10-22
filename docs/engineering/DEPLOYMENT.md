@@ -126,6 +126,8 @@ Cross-Origin-Opener-Policy: same-origin
 
 It is deliberately not added here. Before enabling it, a real-browser check must confirm the chart page, numerology page, fonts, chart export and any inline styles or `data:` and `blob:` URLs still work under it. That check needs a browser E2E run, which is out of scope for this change.
 
+**Backend headers on `/api` (since the backend hardening sprint).** The backend now sends its own security headers on every response (`backend/src/http/hardening.js`; [PUBLIC_API_SECURITY.md](PUBLIC_API_SECURITY.md)). Behind this nginx config, proxied `/api` responses inherit the server-level `add_header` values too. So `X-Content-Type-Options`, `Referrer-Policy` and `X-Frame-Options` arrive twice with identical values. Browsers accept identical duplicates, and `deploy/smoke.mjs` checks these headers only on `/`, so nothing breaks. To send a single copy, add `proxy_hide_header` for those three in `location ^~ /api/`; that is a deploy-config follow-up and is not applied here.
+
 ## Privacy of logs
 
 - **Backend:** request lines are `METHOD /route/template` only (`http/requestLog.js`). Errors use fixed labels.

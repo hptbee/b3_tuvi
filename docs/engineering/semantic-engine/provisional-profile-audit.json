@@ -1,0 +1,4996 @@
+{
+  "schema": "provisional-profile-audit/v1",
+  "auditor": "claude-opus-5-5 (AI engineering audit; not a human, expert or owner review)",
+  "status": "INTERNAL_ENGINEERING_AUDIT",
+  "note": "Independent engineering audit of the PROVISIONAL_AI_BOARD profile. Counts are on the fixed synthetic engineering cohort, not prevalence. The independent oracle reads the raw engine placement (calculateTuVi) with literal palace / star-name tables and literal predicates; it shares only the placement engine with the runtime. False positive = the provisional profile fires where the named alternative reading would withhold; false negative = it withholds where that reading would fire. Not an owner decision, Source Review, expert verification, approval or release.",
+  "cohort": {
+    "id": "solar-1984-1995-monthly15-hours0-6-12-18-sex-v1",
+    "charts": 1152,
+    "inputSha256": "832ede7ac4ad680293365b09c2f4f2861a042802d6014d0eb2ad429bdbfdb630"
+  },
+  "oracle": {
+    "source": "calculateTuVi boxes (cungName, chiName, majorStars/goodStars/badStars) with the brightness suffix stripped; exact star names",
+    "sixSat": [
+      "Kình Dương",
+      "Đà La",
+      "Hỏa Tinh",
+      "Linh Tinh",
+      "Địa Không",
+      "Địa Kiếp"
+    ],
+    "notCounted": [
+      "Thiên Không",
+      "Kiếp Sát",
+      "Phi Liêm",
+      "Hóa Kỵ"
+    ],
+    "zone": "host palace (B3-ADJ-v1-016)",
+    "ownerSex": "synthetic tuple gender (1 male, -1 female); checked against the engine label; used only for counts"
+  },
+  "claims": [
+    {
+      "n": 1,
+      "claimId": "interp-tu-phu-dong-cung-giap-menh",
+      "decisions": [
+        "B3-ADJ-v1-020"
+      ],
+      "default": 2,
+      "shadow": 2,
+      "provisional": 0,
+      "independentDefault": 2,
+      "independentProvisional": 0,
+      "chartMismatches": {
+        "default": 0,
+        "provisional": 0,
+        "appliedDecisions": 0,
+        "reasons": 0,
+        "flags": 0,
+        "runtimeGateRead": 0,
+        "shadowVsDefault": 0
+      },
+      "gained": 0,
+      "lost": 2,
+      "causeCounts": {},
+      "starCounts": {},
+      "bySex": {
+        "default": {
+          "male": 1,
+          "female": 1
+        },
+        "provisional": {
+          "male": 0,
+          "female": 0
+        }
+      },
+      "committedReportMatches": true
+    },
+    {
+      "n": 2,
+      "claimId": "interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+      "decisions": [
+        "B3-ADJ-v1-001"
+      ],
+      "default": 22,
+      "shadow": 22,
+      "provisional": 28,
+      "independentDefault": 22,
+      "independentProvisional": 28,
+      "chartMismatches": {
+        "default": 0,
+        "provisional": 0,
+        "appliedDecisions": 0,
+        "reasons": 0,
+        "flags": 0,
+        "runtimeGateRead": 0,
+        "shadowVsDefault": 0
+      },
+      "gained": 6,
+      "lost": 0,
+      "causeCounts": {
+        "B3-ADJ-v1-001": 6
+      },
+      "starCounts": {
+        "Địa Không": 2,
+        "Địa Kiếp": 6
+      },
+      "bySex": {
+        "default": {
+          "male": 10,
+          "female": 12
+        },
+        "provisional": {
+          "male": 13,
+          "female": 15
+        }
+      },
+      "committedReportMatches": true
+    },
+    {
+      "n": 3,
+      "claimId": "interp-quanshu-phuc-duc-dong-luong-host",
+      "decisions": [],
+      "default": 20,
+      "shadow": 20,
+      "provisional": 20,
+      "independentDefault": null,
+      "independentProvisional": null,
+      "chartMismatches": {
+        "default": 0,
+        "provisional": 0,
+        "appliedDecisions": 0,
+        "reasons": 0,
+        "flags": 0,
+        "runtimeGateRead": 0,
+        "shadowVsDefault": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "causeCounts": {},
+      "starCounts": {},
+      "bySex": {
+        "default": {
+          "male": 10,
+          "female": 10
+        },
+        "provisional": {
+          "male": 10,
+          "female": 10
+        }
+      },
+      "committedReportMatches": true
+    },
+    {
+      "n": 4,
+      "claimId": "interp-quanshu-quan-loc-co-cu-dau-host",
+      "decisions": [],
+      "default": 4,
+      "shadow": 4,
+      "provisional": 4,
+      "independentDefault": null,
+      "independentProvisional": null,
+      "chartMismatches": {
+        "default": 0,
+        "provisional": 0,
+        "appliedDecisions": 0,
+        "reasons": 0,
+        "flags": 0,
+        "runtimeGateRead": 0,
+        "shadowVsDefault": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "causeCounts": {},
+      "starCounts": {},
+      "bySex": {
+        "default": {
+          "male": 2,
+          "female": 2
+        },
+        "provisional": {
+          "male": 2,
+          "female": 2
+        }
+      },
+      "committedReportMatches": true
+    },
+    {
+      "n": 5,
+      "claimId": "interp-quanshu-phuc-co-cu-host",
+      "decisions": [],
+      "default": 18,
+      "shadow": 18,
+      "provisional": 18,
+      "independentDefault": null,
+      "independentProvisional": null,
+      "chartMismatches": {
+        "default": 0,
+        "provisional": 0,
+        "appliedDecisions": 0,
+        "reasons": 0,
+        "flags": 0,
+        "runtimeGateRead": 0,
+        "shadowVsDefault": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "causeCounts": {},
+      "starCounts": {},
+      "bySex": {
+        "default": {
+          "male": 9,
+          "female": 9
+        },
+        "provisional": {
+          "male": 9,
+          "female": 9
+        }
+      },
+      "committedReportMatches": true
+    },
+    {
+      "n": 6,
+      "claimId": "interp-quanshu-tai-tuvi-pha-quan-host",
+      "decisions": [],
+      "default": 10,
+      "shadow": 10,
+      "provisional": 10,
+      "independentDefault": null,
+      "independentProvisional": null,
+      "chartMismatches": {
+        "default": 0,
+        "provisional": 0,
+        "appliedDecisions": 0,
+        "reasons": 0,
+        "flags": 0,
+        "runtimeGateRead": 0,
+        "shadowVsDefault": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "causeCounts": {},
+      "starCounts": {},
+      "bySex": {
+        "default": {
+          "male": 5,
+          "female": 5
+        },
+        "provisional": {
+          "male": 5,
+          "female": 5
+        }
+      },
+      "committedReportMatches": true
+    },
+    {
+      "n": 7,
+      "claimId": "interp-quanshu-quan-co-cu-mao-host",
+      "decisions": [],
+      "default": 18,
+      "shadow": 18,
+      "provisional": 18,
+      "independentDefault": 18,
+      "independentProvisional": null,
+      "chartMismatches": {
+        "default": 0,
+        "provisional": 0,
+        "appliedDecisions": 0,
+        "reasons": 0,
+        "flags": 0,
+        "runtimeGateRead": 0,
+        "shadowVsDefault": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "causeCounts": {},
+      "starCounts": {},
+      "bySex": {
+        "default": {
+          "male": 9,
+          "female": 9
+        },
+        "provisional": {
+          "male": 9,
+          "female": 9
+        }
+      },
+      "committedReportMatches": true
+    },
+    {
+      "n": 8,
+      "claimId": "interp-quanshu-thien-di-thien-luong-host",
+      "decisions": [],
+      "default": 96,
+      "shadow": 96,
+      "provisional": 96,
+      "independentDefault": null,
+      "independentProvisional": null,
+      "chartMismatches": {
+        "default": 0,
+        "provisional": 0,
+        "appliedDecisions": 0,
+        "reasons": 0,
+        "flags": 0,
+        "runtimeGateRead": 0,
+        "shadowVsDefault": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "causeCounts": {},
+      "starCounts": {},
+      "bySex": {
+        "default": {
+          "male": 48,
+          "female": 48
+        },
+        "provisional": {
+          "male": 48,
+          "female": 48
+        }
+      },
+      "committedReportMatches": true
+    },
+    {
+      "n": 9,
+      "claimId": "interp-quanshu-no-boc-thien-luong-host",
+      "decisions": [
+        "B3-ADJ-v1-003"
+      ],
+      "default": 92,
+      "shadow": 92,
+      "provisional": 74,
+      "independentDefault": 92,
+      "independentProvisional": 74,
+      "chartMismatches": {
+        "default": 0,
+        "provisional": 0,
+        "appliedDecisions": 0,
+        "reasons": 0,
+        "flags": 0,
+        "runtimeGateRead": 0,
+        "shadowVsDefault": 0
+      },
+      "gained": 0,
+      "lost": 18,
+      "causeCounts": {
+        "B3-ADJ-v1-003": 18
+      },
+      "starCounts": {
+        "Thiên Cơ": 18
+      },
+      "bySex": {
+        "default": {
+          "male": 46,
+          "female": 46
+        },
+        "provisional": {
+          "male": 37,
+          "female": 37
+        }
+      },
+      "committedReportMatches": true
+    },
+    {
+      "n": 10,
+      "claimId": "interp-quanshu-thien-di-cu-mon-host",
+      "decisions": [],
+      "default": 98,
+      "shadow": 98,
+      "provisional": 98,
+      "independentDefault": null,
+      "independentProvisional": null,
+      "chartMismatches": {
+        "default": 0,
+        "provisional": 0,
+        "appliedDecisions": 0,
+        "reasons": 0,
+        "flags": 0,
+        "runtimeGateRead": 0,
+        "shadowVsDefault": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "causeCounts": {},
+      "starCounts": {},
+      "bySex": {
+        "default": {
+          "male": 49,
+          "female": 49
+        },
+        "provisional": {
+          "male": 49,
+          "female": 49
+        }
+      },
+      "committedReportMatches": true
+    },
+    {
+      "n": 11,
+      "claimId": "interp-quanshu-dien-trach-thien-co-host",
+      "decisions": [],
+      "default": 92,
+      "shadow": 92,
+      "provisional": 92,
+      "independentDefault": null,
+      "independentProvisional": null,
+      "chartMismatches": {
+        "default": 0,
+        "provisional": 0,
+        "appliedDecisions": 0,
+        "reasons": 0,
+        "flags": 0,
+        "runtimeGateRead": 0,
+        "shadowVsDefault": 0
+      },
+      "gained": 0,
+      "lost": 0,
+      "causeCounts": {},
+      "starCounts": {},
+      "bySex": {
+        "default": {
+          "male": 46,
+          "female": 46
+        },
+        "provisional": {
+          "male": 46,
+          "female": 46
+        }
+      },
+      "committedReportMatches": true
+    },
+    {
+      "n": 12,
+      "claimId": "interp-quanshu-huynh-de-tu-vi-host",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "default": 88,
+      "shadow": 88,
+      "provisional": 45,
+      "independentDefault": 88,
+      "independentProvisional": 45,
+      "chartMismatches": {
+        "default": 0,
+        "provisional": 0,
+        "appliedDecisions": 0,
+        "reasons": 0,
+        "flags": 0,
+        "runtimeGateRead": 0,
+        "shadowVsDefault": 0
+      },
+      "gained": 0,
+      "lost": 43,
+      "causeCounts": {
+        "B3-ADJ-v1-004": 43
+      },
+      "starCounts": {
+        "Đà La": 10,
+        "Linh Tinh": 6,
+        "Hỏa Tinh": 5,
+        "Địa Không": 8,
+        "Địa Kiếp": 8,
+        "Kình Dương": 14
+      },
+      "bySex": {
+        "default": {
+          "male": 44,
+          "female": 44
+        },
+        "provisional": {
+          "male": 21,
+          "female": 24
+        }
+      },
+      "committedReportMatches": true
+    },
+    {
+      "n": 13,
+      "claimId": "interp-quanshu-phu-the-thien-luong-host",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "default": 96,
+      "shadow": 96,
+      "provisional": 56,
+      "independentDefault": 96,
+      "independentProvisional": 56,
+      "chartMismatches": {
+        "default": 0,
+        "provisional": 0,
+        "appliedDecisions": 0,
+        "reasons": 0,
+        "flags": 0,
+        "runtimeGateRead": 0,
+        "shadowVsDefault": 0
+      },
+      "gained": 0,
+      "lost": 40,
+      "causeCounts": {
+        "B3-ADJ-v1-005": 40
+      },
+      "starCounts": {
+        "Hỏa Tinh": 15,
+        "Kình Dương": 4,
+        "Địa Không": 12,
+        "Linh Tinh": 6,
+        "Đà La": 10,
+        "Địa Kiếp": 8
+      },
+      "bySex": {
+        "default": {
+          "male": 48,
+          "female": 48
+        },
+        "provisional": {
+          "male": 30,
+          "female": 26
+        }
+      },
+      "committedReportMatches": true
+    },
+    {
+      "n": 14,
+      "claimId": "interp-quanshu-phu-the-thien-tuong-host",
+      "decisions": [
+        "B3-ADJ-v1-006",
+        "B3-ADJ-v1-007"
+      ],
+      "default": 114,
+      "shadow": 114,
+      "provisional": 56,
+      "independentDefault": 114,
+      "independentProvisional": 56,
+      "chartMismatches": {
+        "default": 0,
+        "provisional": 0,
+        "appliedDecisions": 0,
+        "reasons": 0,
+        "flags": 0,
+        "runtimeGateRead": 0,
+        "shadowVsDefault": 0
+      },
+      "gained": 0,
+      "lost": 58,
+      "causeCounts": {
+        "B3-ADJ-v1-006+B3-ADJ-v1-007": 22,
+        "B3-ADJ-v1-006": 30,
+        "B3-ADJ-v1-007": 6
+      },
+      "starCounts": {
+        "Địa Không": 16,
+        "Vũ Khúc": 28,
+        "Kình Dương": 4,
+        "Hỏa Tinh": 7,
+        "Địa Kiếp": 18,
+        "Đà La": 14,
+        "Linh Tinh": 6
+      },
+      "bySex": {
+        "default": {
+          "male": 57,
+          "female": 57
+        },
+        "provisional": {
+          "male": 29,
+          "female": 27
+        }
+      },
+      "committedReportMatches": true
+    }
+  ],
+  "quarantine": {
+    "n": 1,
+    "decision": "B3-ADJ-v1-020",
+    "defaultFires": 2,
+    "provisionalFires": 0,
+    "lostTuples": [
+      "1994-02-15 h0 g-1",
+      "1994-02-15 h0 g1"
+    ],
+    "quarantinedRecords": 1152
+  },
+  "changedCharts": [
+    {
+      "tuple": "1984-01-15 h18 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006",
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Địa Không",
+        "Vũ Khúc"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1984-01-15 h18 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006",
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Địa Không",
+        "Vũ Khúc"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1984-02-15 h18 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Kình Dương"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1984-02-15 h18 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Kình Dương"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1984-03-15 h0 g-1",
+      "n": 2,
+      "change": "GAINED",
+      "decisions": [
+        "B3-ADJ-v1-001"
+      ],
+      "stars": [
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1984-03-15 h0 g1",
+      "n": 2,
+      "change": "GAINED",
+      "decisions": [
+        "B3-ADJ-v1-001"
+      ],
+      "stars": [
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1984-04-15 h0 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006",
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Hỏa Tinh",
+        "Vũ Khúc"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1984-04-15 h0 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006",
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Hỏa Tinh",
+        "Vũ Khúc"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1984-04-15 h12 g-1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1984-04-15 h12 g1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1984-04-15 h18 g-1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1984-05-15 h0 g-1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Kình Dương"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1984-05-15 h0 g1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Kình Dương"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1984-05-15 h6 g-1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Đà La",
+        "Linh Tinh"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1984-05-15 h6 g1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Đà La"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1984-07-15 h6 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006",
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Địa Kiếp",
+        "Vũ Khúc"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1984-07-15 h6 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006",
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Địa Kiếp",
+        "Vũ Khúc"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1984-09-15 h6 g1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1984-09-15 h18 g1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1985-01-15 h6 g-1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Địa Không"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1985-01-15 h6 g1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Địa Không"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1985-06-15 h18 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1985-08-15 h6 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006",
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Đà La",
+        "Địa Kiếp",
+        "Vũ Khúc"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1985-08-15 h6 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006",
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Đà La",
+        "Địa Kiếp",
+        "Vũ Khúc"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1985-09-15 h6 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Kình Dương"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1985-09-15 h6 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Kình Dương"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1985-11-15 h6 g-1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1985-11-15 h18 g-1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Linh Tinh"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1985-12-15 h12 g-1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1985-12-15 h12 g-1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Kình Dương",
+        "Linh Tinh"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1985-12-15 h12 g1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1985-12-15 h12 g1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Kình Dương",
+        "Linh Tinh"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1986-01-15 h12 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1986-01-15 h12 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1986-02-15 h18 g-1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Đà La",
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1986-02-15 h18 g1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Đà La"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1986-03-15 h12 g-1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1986-03-15 h12 g1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1986-03-15 h18 g-1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Đà La",
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1986-03-15 h18 g1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Đà La"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1986-04-15 h6 g1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Linh Tinh"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1986-05-15 h0 g-1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Đà La"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1986-05-15 h0 g1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Đà La"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1986-09-15 h6 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Đà La"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1986-09-15 h6 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Đà La",
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1986-11-15 h0 g-1",
+      "n": 9,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-003"
+      ],
+      "stars": [
+        "Thiên Cơ"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1986-11-15 h0 g1",
+      "n": 9,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-003"
+      ],
+      "stars": [
+        "Thiên Cơ"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1986-12-15 h12 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Đà La"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1986-12-15 h12 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Đà La"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1987-01-15 h0 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1987-01-15 h0 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1987-02-15 h12 g-1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Kình Dương"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1987-02-15 h12 g1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Kình Dương"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1987-05-15 h6 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1987-05-15 h18 g-1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Kình Dương"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1987-05-15 h18 g1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Kình Dương",
+        "Linh Tinh"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1987-09-15 h18 g-1",
+      "n": 2,
+      "change": "GAINED",
+      "decisions": [
+        "B3-ADJ-v1-001"
+      ],
+      "stars": [
+        "Địa Kiếp"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1987-09-15 h18 g1",
+      "n": 2,
+      "change": "GAINED",
+      "decisions": [
+        "B3-ADJ-v1-001"
+      ],
+      "stars": [
+        "Địa Kiếp"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1987-10-15 h18 g-1",
+      "n": 2,
+      "change": "GAINED",
+      "decisions": [
+        "B3-ADJ-v1-001"
+      ],
+      "stars": [
+        "Địa Kiếp"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1987-10-15 h18 g1",
+      "n": 2,
+      "change": "GAINED",
+      "decisions": [
+        "B3-ADJ-v1-001"
+      ],
+      "stars": [
+        "Địa Kiếp"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1987-12-15 h0 g-1",
+      "n": 9,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-003"
+      ],
+      "stars": [
+        "Thiên Cơ"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1987-12-15 h0 g1",
+      "n": 9,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-003"
+      ],
+      "stars": [
+        "Thiên Cơ"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1988-02-15 h12 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Đà La",
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1988-02-15 h12 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Đà La",
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1988-04-15 h18 g-1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1988-04-15 h18 g-1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Đà La"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1988-04-15 h18 g1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Đà La"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1988-05-15 h0 g-1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1988-05-15 h0 g1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1988-05-15 h18 g-1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Kình Dương"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1988-05-15 h18 g1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Kình Dương"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1988-06-15 h6 g-1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Địa Kiếp"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1988-06-15 h6 g1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Địa Kiếp"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1988-06-15 h18 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Linh Tinh"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1988-07-15 h0 g-1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Kình Dương"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1988-07-15 h0 g1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Kình Dương"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1989-02-15 h6 g-1",
+      "n": 9,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-003"
+      ],
+      "stars": [
+        "Thiên Cơ"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1989-02-15 h6 g1",
+      "n": 9,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-003"
+      ],
+      "stars": [
+        "Thiên Cơ"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1989-03-15 h18 g-1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Đà La"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1989-03-15 h18 g1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Đà La"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1989-04-15 h18 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Đà La"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1989-04-15 h18 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Đà La"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1989-05-15 h18 g1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1989-12-15 h0 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Linh Tinh"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1989-12-15 h0 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Linh Tinh"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1989-12-15 h6 g-1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Địa Không"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1989-12-15 h6 g1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Địa Không"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1990-01-15 h0 g-1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1990-01-15 h0 g1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1990-01-15 h6 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006",
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Địa Không",
+        "Vũ Khúc"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1990-01-15 h6 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006",
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Địa Không",
+        "Vũ Khúc"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1990-01-15 h12 g-1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Đà La",
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1990-01-15 h12 g1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Đà La",
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1990-02-15 h6 g-1",
+      "n": 9,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-003"
+      ],
+      "stars": [
+        "Thiên Cơ"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1990-02-15 h6 g1",
+      "n": 9,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-003"
+      ],
+      "stars": [
+        "Thiên Cơ"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1990-04-15 h0 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Vũ Khúc"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1990-04-15 h0 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Vũ Khúc"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1990-07-15 h6 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006",
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Địa Kiếp",
+        "Vũ Khúc"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1990-07-15 h6 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006",
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Địa Kiếp",
+        "Vũ Khúc"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1990-10-15 h0 g-1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Đà La"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1990-10-15 h0 g1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Đà La"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1990-11-15 h12 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Vũ Khúc"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1990-11-15 h12 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Vũ Khúc"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1990-12-15 h6 g-1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Linh Tinh"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1991-03-15 h6 g-1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Kình Dương"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1991-03-15 h6 g1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Kình Dương"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1991-05-15 h6 g1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Linh Tinh"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1991-11-15 h12 g-1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1991-11-15 h12 g1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1991-12-15 h18 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Linh Tinh"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1992-01-15 h12 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1992-01-15 h12 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1992-01-15 h18 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006",
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Địa Không",
+        "Vũ Khúc"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1992-01-15 h18 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006",
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Địa Không",
+        "Vũ Khúc"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1992-05-15 h0 g-1",
+      "n": 9,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-003"
+      ],
+      "stars": [
+        "Thiên Cơ"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1992-05-15 h0 g1",
+      "n": 9,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-003"
+      ],
+      "stars": [
+        "Thiên Cơ"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1992-07-15 h6 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006",
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Địa Kiếp",
+        "Vũ Khúc"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1992-07-15 h6 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006",
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Địa Kiếp",
+        "Vũ Khúc"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1992-09-15 h18 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Đà La"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1992-09-15 h18 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Đà La"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1992-12-15 h0 g-1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1992-12-15 h0 g-1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Đà La",
+        "Linh Tinh"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1992-12-15 h0 g1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1992-12-15 h0 g1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Đà La",
+        "Linh Tinh"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1993-02-15 h0 g-1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Kình Dương"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1993-02-15 h0 g1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Kình Dương"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1993-05-15 h0 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1993-05-15 h0 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1993-05-15 h6 g-1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Kình Dương"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1993-05-15 h6 g1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Kình Dương",
+        "Linh Tinh"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1993-06-15 h0 g-1",
+      "n": 9,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-003"
+      ],
+      "stars": [
+        "Thiên Cơ"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1993-06-15 h0 g1",
+      "n": 9,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-003"
+      ],
+      "stars": [
+        "Thiên Cơ"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1993-07-15 h6 g-1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Địa Kiếp"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1993-07-15 h6 g1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Địa Kiếp"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1993-10-15 h12 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Vũ Khúc"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1993-10-15 h12 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Vũ Khúc"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1993-11-15 h12 g-1",
+      "n": 9,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-003"
+      ],
+      "stars": [
+        "Thiên Cơ"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1993-11-15 h12 g1",
+      "n": 9,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-003"
+      ],
+      "stars": [
+        "Thiên Cơ"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1993-12-15 h6 g-1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Linh Tinh"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1993-12-15 h18 g-1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Địa Không"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1993-12-15 h18 g1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Địa Không"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1994-01-15 h12 g-1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1994-01-15 h12 g1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1994-03-15 h12 g-1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1994-03-15 h12 g1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1994-05-15 h6 g-1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Đà La"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1994-05-15 h6 g1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Đà La"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1994-07-15 h6 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006",
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Địa Kiếp",
+        "Vũ Khúc"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1994-07-15 h6 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006",
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Địa Kiếp",
+        "Vũ Khúc"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1994-08-15 h6 g1",
+      "n": 12,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-004"
+      ],
+      "stars": [
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1994-11-15 h6 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Linh Tinh"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1995-01-15 h6 g-1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Địa Không"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1995-01-15 h6 g1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Địa Không"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1995-01-15 h12 g-1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1995-01-15 h12 g1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1995-01-15 h18 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006",
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Địa Không",
+        "Vũ Khúc"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1995-01-15 h18 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006",
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Địa Không",
+        "Vũ Khúc"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1995-05-15 h6 g-1",
+      "n": 13,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-005"
+      ],
+      "stars": [
+        "Hỏa Tinh"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1995-06-15 h6 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006"
+      ],
+      "stars": [
+        "Linh Tinh"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1995-08-15 h18 g-1",
+      "n": 9,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-003"
+      ],
+      "stars": [
+        "Thiên Cơ"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1995-08-15 h18 g1",
+      "n": 9,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-003"
+      ],
+      "stars": [
+        "Thiên Cơ"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1995-11-15 h12 g-1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006",
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Đà La",
+        "Vũ Khúc"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1995-11-15 h12 g1",
+      "n": 14,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-006",
+        "B3-ADJ-v1-007"
+      ],
+      "stars": [
+        "Đà La",
+        "Vũ Khúc"
+      ],
+      "ownerSex": "male"
+    },
+    {
+      "tuple": "1995-12-15 h0 g-1",
+      "n": 9,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-003"
+      ],
+      "stars": [
+        "Thiên Cơ"
+      ],
+      "ownerSex": "female"
+    },
+    {
+      "tuple": "1995-12-15 h0 g1",
+      "n": 9,
+      "change": "LOST",
+      "decisions": [
+        "B3-ADJ-v1-003"
+      ],
+      "stars": [
+        "Thiên Cơ"
+      ],
+      "ownerSex": "male"
+    }
+  ],
+  "soleFailure": {
+    "i2bMatches": 28,
+    "i2bWithDefault": 22,
+    "i2bWidened": 6,
+    "widenedReasons": {
+      "[\"conditions_not_met\"]": 6
+    },
+    "nonConditionOnlyMatches": 0
+  },
+  "alternatives": [
+    {
+      "n": 1,
+      "claimId": "interp-tu-phu-dong-cung-giap-menh",
+      "provisional": 0,
+      "worstFalsePositive": {
+        "reading": null,
+        "count": 0
+      },
+      "worstFalseNegative": {
+        "reading": "I1-A",
+        "count": 2
+      },
+      "readings": [
+        {
+          "id": "I1-A",
+          "basis": "source reading the quarantine overrides (B3-ADJ-v1-020 is safety, not semantics)",
+          "fires": 2,
+          "recordedFires": 2,
+          "matchesRecord": true,
+          "falsePositives": 0,
+          "falseNegatives": 2,
+          "falsePositiveTuples": [],
+          "falseNegativeTuples": [
+            "1994-02-15 h0 g-1",
+            "1994-02-15 h0 g1"
+          ]
+        },
+        {
+          "id": "I1-B6",
+          "basis": "B3-ADJ-v1-010 verse governs; six sát host (star set/zone ABSTAIN, -011)",
+          "fires": 2,
+          "recordedFires": 2,
+          "matchesRecord": true,
+          "falsePositives": 0,
+          "falseNegatives": 2,
+          "falsePositiveTuples": [],
+          "falseNegativeTuples": [
+            "1994-02-15 h0 g-1",
+            "1994-02-15 h0 g1"
+          ]
+        },
+        {
+          "id": "I1-C6",
+          "basis": "B3-ADJ-v1-011 alternative zone: six sát tam phương tứ chính",
+          "fires": 2,
+          "recordedFires": 2,
+          "matchesRecord": true,
+          "falsePositives": 0,
+          "falseNegatives": 2,
+          "falsePositiveTuples": [],
+          "falseNegativeTuples": [
+            "1994-02-15 h0 g-1",
+            "1994-02-15 h0 g1"
+          ]
+        },
+        {
+          "id": "I1-D6",
+          "basis": "flanks counted as Sát (rejected by -010)",
+          "fires": 0,
+          "recordedFires": 0,
+          "matchesRecord": true,
+          "falsePositives": 0,
+          "falseNegatives": 0,
+          "falsePositiveTuples": [],
+          "falseNegativeTuples": []
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "claimId": "interp-quanshu-tai-bach-tu-vi-four-adverse-host",
+      "provisional": 28,
+      "worstFalsePositive": {
+        "reading": "I2-E6",
+        "count": 23
+      },
+      "worstFalseNegative": {
+        "reading": "I2-Z6",
+        "count": 44
+      },
+      "readings": [
+        {
+          "id": "I2-A",
+          "basis": "four stars only (status quo; reversal of -001 to the current runtime)",
+          "fires": 22,
+          "recordedFires": 22,
+          "matchesRecord": true,
+          "falsePositives": 6,
+          "falseNegatives": 0,
+          "falsePositiveTuples": [
+            "1984-03-15 h0 g-1",
+            "1984-03-15 h0 g1",
+            "1987-09-15 h18 g-1",
+            "1987-09-15 h18 g1",
+            "1987-10-15 h18 g-1",
+            "1987-10-15 h18 g1"
+          ],
+          "falseNegativeTuples": []
+        },
+        {
+          "id": "I2-C",
+          "basis": "-001 reversal: 空 = Thiên Không (Thiên Không + Địa Kiếp)",
+          "fires": 34,
+          "recordedFires": 34,
+          "matchesRecord": true,
+          "falsePositives": 0,
+          "falseNegatives": 6,
+          "falsePositiveTuples": [],
+          "falseNegativeTuples": [
+            "1989-10-15 h0 g-1",
+            "1989-10-15 h0 g1",
+            "1992-07-15 h12 g-1",
+            "1992-07-15 h12 g1",
+            "1994-12-15 h18 g-1",
+            "1994-12-15 h18 g1"
+          ]
+        },
+        {
+          "id": "I2-C2",
+          "basis": "-001 variant: Địa Không or Thiên Không (seven stars)",
+          "fires": 34,
+          "recordedFires": 34,
+          "matchesRecord": true,
+          "falsePositives": 0,
+          "falseNegatives": 6,
+          "falsePositiveTuples": [],
+          "falseNegativeTuples": [
+            "1989-10-15 h0 g-1",
+            "1989-10-15 h0 g1",
+            "1992-07-15 h12 g-1",
+            "1992-07-15 h12 g1",
+            "1994-12-15 h18 g-1",
+            "1994-12-15 h18 g1"
+          ]
+        },
+        {
+          "id": "I2-D6",
+          "basis": "-002 reversal: co-host with its own branch (Phá/Tướng/Phủ/Sát) overrides",
+          "fires": 11,
+          "recordedFires": 11,
+          "matchesRecord": true,
+          "falsePositives": 17,
+          "falseNegatives": 0,
+          "falsePositiveTuples": [
+            "1984-03-15 h0 g-1",
+            "1984-03-15 h0 g1",
+            "1984-06-15 h0 g-1",
+            "1984-06-15 h0 g1",
+            "1987-06-15 h18 g-1",
+            "1987-06-15 h18 g1",
+            "1987-09-15 h18 g-1",
+            "1987-09-15 h18 g1",
+            "1987-10-15 h18 g-1",
+            "1987-10-15 h18 g1",
+            "1988-08-15 h6 g-1",
+            "1989-09-15 h0 g-1",
+            "1989-09-15 h0 g1",
+            "1990-05-15 h6 g-1",
+            "1991-02-15 h18 g-1",
+            "1991-03-15 h0 g-1",
+            "1991-03-15 h0 g1"
+          ],
+          "falseNegativeTuples": []
+        },
+        {
+          "id": "I2-E6",
+          "basis": "-002 reversal: solo Tử Vi only",
+          "fires": 5,
+          "recordedFires": 5,
+          "matchesRecord": true,
+          "falsePositives": 23,
+          "falseNegatives": 0,
+          "falsePositiveTuples": [
+            "1984-03-15 h0 g-1",
+            "1984-03-15 h0 g1",
+            "1984-06-15 h0 g-1",
+            "1984-06-15 h0 g1",
+            "1987-06-15 h18 g-1",
+            "1987-06-15 h18 g1",
+            "1987-09-15 h18 g-1",
+            "1987-09-15 h18 g1",
+            "1987-10-15 h18 g-1",
+            "1987-10-15 h18 g1",
+            "1988-02-15 h12 g-1",
+            "1988-02-15 h12 g1",
+            "1988-08-15 h6 g-1",
+            "1989-09-15 h0 g-1",
+            "1989-09-15 h0 g1",
+            "1990-04-15 h6 g-1",
+            "1990-04-15 h6 g1",
+            "1990-05-15 h6 g-1",
+            "1991-02-15 h18 g-1",
+            "1991-03-15 h0 g-1",
+            "1991-03-15 h0 g1",
+            "1992-01-15 h12 g-1",
+            "1992-01-15 h12 g1"
+          ],
+          "falseNegativeTuples": []
+        },
+        {
+          "id": "I2-Z6",
+          "basis": "zone broadening to tam phương tứ chính (low plausibility)",
+          "fires": 72,
+          "recordedFires": 72,
+          "matchesRecord": true,
+          "falsePositives": 0,
+          "falseNegatives": 44,
+          "falsePositiveTuples": [],
+          "falseNegativeTuples": [
+            "1984-05-15 h18 g-1",
+            "1984-05-15 h18 g1",
+            "1984-07-15 h12 g-1",
+            "1984-07-15 h12 g1",
+            "1985-01-15 h18 g-1",
+            "1985-01-15 h18 g1",
+            "1985-07-15 h12 g-1",
+            "1985-07-15 h12 g1",
+            "1985-08-15 h18 g-1",
+            "1986-01-15 h12 g-1",
+            "1986-01-15 h12 g1",
+            "1987-01-15 h0 g-1",
+            "1987-01-15 h0 g1",
+            "1987-07-15 h18 g1",
+            "1987-11-15 h18 g-1",
+            "1987-11-15 h18 g1",
+            "1987-12-15 h12 g-1",
+            "1987-12-15 h12 g1",
+            "1988-08-15 h6 g1",
+            "1989-04-15 h18 g-1",
+            "1989-04-15 h18 g1",
+            "1989-08-15 h0 g-1",
+            "1989-08-15 h0 g1",
+            "1989-10-15 h0 g-1",
+            "1989-10-15 h0 g1",
+            "1989-10-15 h18 g-1",
+            "1989-10-15 h18 g1",
+            "1990-05-15 h6 g1",
+            "1990-08-15 h18 g-1",
+            "1991-02-15 h18 g1",
+            "1991-06-15 h0 g-1",
+            "1991-06-15 h0 g1",
+            "1991-10-15 h6 g-1",
+            "1991-11-15 h0 g-1",
+            "1991-11-15 h0 g1",
+            "1991-12-15 h6 g1",
+            "1992-07-15 h12 g-1",
+            "1992-07-15 h12 g1",
+            "1992-10-15 h0 g-1",
+            "1992-10-15 h0 g1",
+            "1993-01-15 h6 g-1",
+            "1993-01-15 h6 g1",
+            "1994-12-15 h18 g-1",
+            "1994-12-15 h18 g1"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "claimId": "interp-quanshu-quan-co-cu-mao-host",
+      "provisional": 18,
+      "worstFalsePositive": {
+        "reading": "I7-Bz",
+        "count": 17
+      },
+      "worstFalseNegative": {
+        "reading": null,
+        "count": 0
+      },
+      "readings": [
+        {
+          "id": "I7-A",
+          "basis": "interim behaviour (B3-ADJ-v1-009 ABSTAIN; not in the profile)",
+          "fires": 18,
+          "recordedFires": 18,
+          "matchesRecord": true,
+          "falsePositives": 0,
+          "falseNegatives": 0,
+          "falsePositiveTuples": [],
+          "falseNegativeTuples": []
+        },
+        {
+          "id": "I7-B6",
+          "basis": "-009 fail-closed fallback: six sát in host withhold",
+          "fires": 14,
+          "recordedFires": 14,
+          "matchesRecord": true,
+          "falsePositives": 4,
+          "falseNegatives": 0,
+          "falsePositiveTuples": [
+            "1984-11-15 h0 g-1",
+            "1984-11-15 h0 g1",
+            "1989-11-15 h0 g-1",
+            "1989-11-15 h0 g1"
+          ],
+          "falseNegativeTuples": []
+        },
+        {
+          "id": "I7-B4",
+          "basis": "-009 variant: four sát in host withhold",
+          "fires": 14,
+          "recordedFires": 14,
+          "matchesRecord": true,
+          "falsePositives": 4,
+          "falseNegatives": 0,
+          "falsePositiveTuples": [
+            "1984-11-15 h0 g-1",
+            "1984-11-15 h0 g1",
+            "1989-11-15 h0 g-1",
+            "1989-11-15 h0 g1"
+          ],
+          "falseNegativeTuples": []
+        },
+        {
+          "id": "I7-Bz",
+          "basis": "-009 variant: six sát tam phương tứ chính withhold",
+          "fires": 1,
+          "recordedFires": 1,
+          "matchesRecord": true,
+          "falsePositives": 17,
+          "falseNegatives": 0,
+          "falsePositiveTuples": [
+            "1984-11-15 h0 g-1",
+            "1984-11-15 h0 g1",
+            "1985-06-15 h12 g-1",
+            "1985-06-15 h12 g1",
+            "1987-08-15 h18 g-1",
+            "1987-08-15 h18 g1",
+            "1988-11-15 h0 g-1",
+            "1988-11-15 h0 g1",
+            "1989-11-15 h0 g-1",
+            "1989-11-15 h0 g1",
+            "1990-09-15 h18 g-1",
+            "1990-09-15 h18 g1",
+            "1991-02-15 h6 g-1",
+            "1992-02-15 h6 g-1",
+            "1992-02-15 h6 g1",
+            "1992-11-15 h0 g-1",
+            "1992-11-15 h0 g1"
+          ],
+          "falseNegativeTuples": []
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "claimId": "interp-quanshu-no-boc-thien-luong-host",
+      "provisional": 74,
+      "worstFalsePositive": {
+        "reading": "9D",
+        "count": 4
+      },
+      "worstFalseNegative": {
+        "reading": "9A",
+        "count": 18
+      },
+      "readings": [
+        {
+          "id": "9A",
+          "basis": "-003 reversal: both clauses co-apply (C dissent)",
+          "fires": 92,
+          "recordedFires": 92,
+          "matchesRecord": true,
+          "falsePositives": 0,
+          "falseNegatives": 18,
+          "falsePositiveTuples": [],
+          "falseNegativeTuples": [
+            "1986-11-15 h0 g-1",
+            "1986-11-15 h0 g1",
+            "1987-12-15 h0 g-1",
+            "1987-12-15 h0 g1",
+            "1989-02-15 h6 g-1",
+            "1989-02-15 h6 g1",
+            "1990-02-15 h6 g-1",
+            "1990-02-15 h6 g1",
+            "1992-05-15 h0 g-1",
+            "1992-05-15 h0 g1",
+            "1993-06-15 h0 g-1",
+            "1993-06-15 h0 g1",
+            "1993-11-15 h12 g-1",
+            "1993-11-15 h12 g1",
+            "1995-08-15 h18 g-1",
+            "1995-08-15 h18 g1",
+            "1995-12-15 h0 g-1",
+            "1995-12-15 h0 g1"
+          ]
+        },
+        {
+          "id": "9D",
+          "basis": "every co-host clause (Thiên Đồng and Thiên Cơ) replaces the opening",
+          "fires": 70,
+          "recordedFires": 70,
+          "matchesRecord": true,
+          "falsePositives": 4,
+          "falseNegatives": 0,
+          "falsePositiveTuples": [
+            "1985-12-15 h18 g-1",
+            "1985-12-15 h18 g1",
+            "1991-09-15 h0 g-1",
+            "1991-09-15 h0 g1"
+          ],
+          "falseNegativeTuples": []
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "claimId": "interp-quanshu-huynh-de-tu-vi-host",
+      "provisional": 45,
+      "worstFalsePositive": {
+        "reading": "12B-tptc",
+        "count": 30
+      },
+      "worstFalseNegative": {
+        "reading": "12A",
+        "count": 43
+      },
+      "readings": [
+        {
+          "id": "12A",
+          "basis": "-004 reversal: tail is only an intensifier (also 12C note options)",
+          "fires": 88,
+          "recordedFires": 88,
+          "matchesRecord": true,
+          "falsePositives": 0,
+          "falseNegatives": 43,
+          "falsePositiveTuples": [],
+          "falseNegativeTuples": [
+            "1984-05-15 h6 g-1",
+            "1984-05-15 h6 g1",
+            "1984-09-15 h6 g1",
+            "1984-09-15 h18 g1",
+            "1985-11-15 h18 g-1",
+            "1985-12-15 h12 g-1",
+            "1985-12-15 h12 g1",
+            "1986-02-15 h18 g-1",
+            "1986-02-15 h18 g1",
+            "1986-04-15 h6 g1",
+            "1986-05-15 h0 g-1",
+            "1986-05-15 h0 g1",
+            "1987-02-15 h12 g-1",
+            "1987-02-15 h12 g1",
+            "1987-05-15 h18 g-1",
+            "1987-05-15 h18 g1",
+            "1988-04-15 h18 g-1",
+            "1988-05-15 h18 g-1",
+            "1988-05-15 h18 g1",
+            "1988-06-15 h6 g-1",
+            "1988-06-15 h6 g1",
+            "1988-07-15 h0 g-1",
+            "1988-07-15 h0 g1",
+            "1989-03-15 h18 g-1",
+            "1989-03-15 h18 g1",
+            "1989-12-15 h6 g-1",
+            "1989-12-15 h6 g1",
+            "1991-03-15 h6 g-1",
+            "1991-03-15 h6 g1",
+            "1991-05-15 h6 g1",
+            "1992-12-15 h0 g-1",
+            "1992-12-15 h0 g1",
+            "1993-02-15 h0 g-1",
+            "1993-02-15 h0 g1",
+            "1993-05-15 h6 g-1",
+            "1993-05-15 h6 g1",
+            "1993-07-15 h6 g-1",
+            "1993-07-15 h6 g1",
+            "1993-12-15 h18 g-1",
+            "1993-12-15 h18 g1",
+            "1994-05-15 h6 g-1",
+            "1994-05-15 h6 g1",
+            "1994-08-15 h6 g1"
+          ]
+        },
+        {
+          "id": "12B-host+opp",
+          "basis": "-016 unresolved: host + opposite palace",
+          "fires": 22,
+          "recordedFires": 22,
+          "matchesRecord": true,
+          "falsePositives": 23,
+          "falseNegatives": 0,
+          "falsePositiveTuples": [
+            "1984-02-15 h12 g-1",
+            "1984-02-15 h12 g1",
+            "1984-09-15 h6 g-1",
+            "1984-09-15 h18 g-1",
+            "1985-11-15 h18 g1",
+            "1986-04-15 h6 g-1",
+            "1987-05-15 h0 g-1",
+            "1987-05-15 h0 g1",
+            "1988-04-15 h18 g1",
+            "1988-10-15 h18 g-1",
+            "1988-10-15 h18 g1",
+            "1989-05-15 h0 g-1",
+            "1989-05-15 h0 g1",
+            "1989-08-15 h12 g-1",
+            "1989-08-15 h12 g1",
+            "1991-05-15 h6 g-1",
+            "1991-08-15 h6 g-1",
+            "1991-08-15 h6 g1",
+            "1994-08-15 h6 g-1",
+            "1995-03-15 h12 g-1",
+            "1995-03-15 h12 g1",
+            "1995-04-15 h12 g-1",
+            "1995-04-15 h12 g1"
+          ],
+          "falseNegativeTuples": []
+        },
+        {
+          "id": "12B-tptc",
+          "basis": "-016 rejected: tam phương tứ chính",
+          "fires": 15,
+          "recordedFires": 15,
+          "matchesRecord": true,
+          "falsePositives": 30,
+          "falseNegatives": 0,
+          "falsePositiveTuples": [
+            "1984-02-15 h12 g-1",
+            "1984-02-15 h12 g1",
+            "1984-09-15 h6 g-1",
+            "1984-09-15 h18 g-1",
+            "1985-11-15 h18 g1",
+            "1986-04-15 h6 g-1",
+            "1987-02-15 h18 g-1",
+            "1987-02-15 h18 g1",
+            "1987-05-15 h0 g-1",
+            "1987-05-15 h0 g1",
+            "1988-04-15 h18 g1",
+            "1988-10-15 h18 g-1",
+            "1988-10-15 h18 g1",
+            "1989-05-15 h0 g-1",
+            "1989-05-15 h0 g1",
+            "1989-07-15 h0 g-1",
+            "1989-07-15 h0 g1",
+            "1989-08-15 h12 g-1",
+            "1989-08-15 h12 g1",
+            "1991-05-15 h6 g-1",
+            "1991-07-15 h6 g-1",
+            "1991-08-15 h6 g-1",
+            "1991-08-15 h6 g1",
+            "1993-03-15 h12 g-1",
+            "1993-03-15 h12 g1",
+            "1994-08-15 h6 g-1",
+            "1995-03-15 h12 g-1",
+            "1995-03-15 h12 g1",
+            "1995-04-15 h12 g-1",
+            "1995-04-15 h12 g1"
+          ],
+          "falseNegativeTuples": []
+        },
+        {
+          "id": "12B-hostTK",
+          "basis": "-001/-016 rejected: Thiên Không counted",
+          "fires": 38,
+          "recordedFires": 38,
+          "matchesRecord": true,
+          "falsePositives": 7,
+          "falseNegatives": 0,
+          "falsePositiveTuples": [
+            "1987-02-15 h18 g-1",
+            "1987-02-15 h18 g1",
+            "1987-05-15 h0 g-1",
+            "1987-05-15 h0 g1",
+            "1988-04-15 h18 g1",
+            "1989-07-15 h0 g-1",
+            "1989-07-15 h0 g1"
+          ],
+          "falseNegativeTuples": []
+        },
+        {
+          "id": "12B-host-four",
+          "basis": "G: Không/Kiếp not counted (four stars only)",
+          "fires": 57,
+          "recordedFires": 57,
+          "matchesRecord": true,
+          "falsePositives": 0,
+          "falseNegatives": 12,
+          "falsePositiveTuples": [],
+          "falseNegativeTuples": [
+            "1985-12-15 h12 g-1",
+            "1985-12-15 h12 g1",
+            "1988-06-15 h6 g-1",
+            "1988-06-15 h6 g1",
+            "1989-12-15 h6 g-1",
+            "1989-12-15 h6 g1",
+            "1992-12-15 h0 g-1",
+            "1992-12-15 h0 g1",
+            "1993-07-15 h6 g-1",
+            "1993-07-15 h6 g1",
+            "1993-12-15 h18 g-1",
+            "1993-12-15 h18 g1"
+          ]
+        },
+        {
+          "id": "12-PhaScoped",
+          "basis": "G local-scope counter-reading: tail tied to the Phá Quân co-host clause",
+          "fires": 74,
+          "recordedFires": 74,
+          "matchesRecord": true,
+          "falsePositives": 0,
+          "falseNegatives": 29,
+          "falsePositiveTuples": [],
+          "falseNegativeTuples": [
+            "1984-09-15 h6 g1",
+            "1984-09-15 h18 g1",
+            "1985-12-15 h12 g-1",
+            "1985-12-15 h12 g1",
+            "1986-02-15 h18 g-1",
+            "1986-02-15 h18 g1",
+            "1986-04-15 h6 g1",
+            "1986-05-15 h0 g-1",
+            "1986-05-15 h0 g1",
+            "1988-04-15 h18 g-1",
+            "1988-05-15 h18 g-1",
+            "1988-05-15 h18 g1",
+            "1988-06-15 h6 g-1",
+            "1988-06-15 h6 g1",
+            "1988-07-15 h0 g-1",
+            "1988-07-15 h0 g1",
+            "1989-03-15 h18 g-1",
+            "1989-03-15 h18 g1",
+            "1989-12-15 h6 g-1",
+            "1989-12-15 h6 g1",
+            "1991-03-15 h6 g-1",
+            "1991-03-15 h6 g1",
+            "1992-12-15 h0 g-1",
+            "1992-12-15 h0 g1",
+            "1993-07-15 h6 g-1",
+            "1993-07-15 h6 g1",
+            "1993-12-15 h18 g-1",
+            "1993-12-15 h18 g1",
+            "1994-08-15 h6 g1"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "claimId": "interp-quanshu-phu-the-thien-luong-host",
+      "provisional": 56,
+      "worstFalsePositive": {
+        "reading": "13B-tptc",
+        "count": 45
+      },
+      "worstFalseNegative": {
+        "reading": "13A",
+        "count": 40
+      },
+      "readings": [
+        {
+          "id": "13A",
+          "basis": "-005 reversal: the discord tail does not oppose the opening (A LOW)",
+          "fires": 96,
+          "recordedFires": 96,
+          "matchesRecord": true,
+          "falsePositives": 0,
+          "falseNegatives": 40,
+          "falsePositiveTuples": [],
+          "falseNegativeTuples": [
+            "1984-04-15 h12 g-1",
+            "1984-04-15 h12 g1",
+            "1984-04-15 h18 g-1",
+            "1984-05-15 h0 g-1",
+            "1984-05-15 h0 g1",
+            "1985-01-15 h6 g-1",
+            "1985-01-15 h6 g1",
+            "1985-11-15 h6 g-1",
+            "1985-12-15 h12 g-1",
+            "1985-12-15 h12 g1",
+            "1986-03-15 h12 g-1",
+            "1986-03-15 h12 g1",
+            "1986-03-15 h18 g-1",
+            "1986-03-15 h18 g1",
+            "1988-04-15 h18 g-1",
+            "1988-04-15 h18 g1",
+            "1988-05-15 h0 g-1",
+            "1988-05-15 h0 g1",
+            "1989-05-15 h18 g1",
+            "1990-01-15 h0 g-1",
+            "1990-01-15 h0 g1",
+            "1990-01-15 h12 g-1",
+            "1990-01-15 h12 g1",
+            "1990-10-15 h0 g-1",
+            "1990-10-15 h0 g1",
+            "1990-12-15 h6 g-1",
+            "1991-11-15 h12 g-1",
+            "1991-11-15 h12 g1",
+            "1992-12-15 h0 g-1",
+            "1992-12-15 h0 g1",
+            "1993-12-15 h6 g-1",
+            "1994-01-15 h12 g-1",
+            "1994-01-15 h12 g1",
+            "1994-03-15 h12 g-1",
+            "1994-03-15 h12 g1",
+            "1995-01-15 h6 g-1",
+            "1995-01-15 h6 g1",
+            "1995-01-15 h12 g-1",
+            "1995-01-15 h12 g1",
+            "1995-05-15 h6 g-1"
+          ]
+        },
+        {
+          "id": "13B-host+opp",
+          "basis": "-016 unresolved: host + opposite palace",
+          "fires": 34,
+          "recordedFires": 34,
+          "matchesRecord": true,
+          "falsePositives": 22,
+          "falseNegatives": 0,
+          "falsePositiveTuples": [
+            "1984-03-15 h12 g-1",
+            "1984-03-15 h12 g1",
+            "1984-04-15 h18 g1",
+            "1984-08-15 h18 g-1",
+            "1984-08-15 h18 g1",
+            "1985-11-15 h6 g1",
+            "1989-05-15 h18 g-1",
+            "1990-02-15 h18 g-1",
+            "1990-02-15 h18 g1",
+            "1990-06-15 h6 g-1",
+            "1990-06-15 h6 g1",
+            "1990-12-15 h6 g1",
+            "1990-12-15 h12 g-1",
+            "1990-12-15 h12 g1",
+            "1993-12-15 h6 g1",
+            "1994-06-15 h18 g-1",
+            "1994-06-15 h18 g1",
+            "1994-08-15 h18 g-1",
+            "1994-08-15 h18 g1",
+            "1994-12-15 h6 g-1",
+            "1994-12-15 h6 g1",
+            "1995-05-15 h6 g1"
+          ],
+          "falseNegativeTuples": []
+        },
+        {
+          "id": "13B-tptc",
+          "basis": "-016 rejected: tam phương tứ chính",
+          "fires": 11,
+          "recordedFires": 11,
+          "matchesRecord": true,
+          "falsePositives": 45,
+          "falseNegatives": 0,
+          "falsePositiveTuples": [
+            "1984-03-15 h12 g-1",
+            "1984-03-15 h12 g1",
+            "1984-04-15 h18 g1",
+            "1984-08-15 h18 g-1",
+            "1984-08-15 h18 g1",
+            "1984-09-15 h6 g-1",
+            "1984-09-15 h6 g1",
+            "1984-09-15 h18 g-1",
+            "1984-09-15 h18 g1",
+            "1985-04-15 h6 g-1",
+            "1985-05-15 h6 g-1",
+            "1985-11-15 h6 g1",
+            "1986-10-15 h12 g-1",
+            "1986-10-15 h12 g1",
+            "1988-09-15 h0 g-1",
+            "1988-09-15 h0 g1",
+            "1989-03-15 h18 g-1",
+            "1989-03-15 h18 g1",
+            "1989-04-15 h0 g-1",
+            "1989-04-15 h0 g1",
+            "1989-05-15 h18 g-1",
+            "1989-08-15 h6 g-1",
+            "1989-08-15 h6 g1",
+            "1990-02-15 h18 g-1",
+            "1990-02-15 h18 g1",
+            "1990-06-15 h6 g-1",
+            "1990-06-15 h6 g1",
+            "1990-12-15 h6 g1",
+            "1990-12-15 h12 g-1",
+            "1990-12-15 h12 g1",
+            "1993-04-15 h12 g-1",
+            "1993-04-15 h12 g1",
+            "1993-09-15 h6 g-1",
+            "1993-09-15 h6 g1",
+            "1993-12-15 h6 g1",
+            "1994-06-15 h18 g-1",
+            "1994-06-15 h18 g1",
+            "1994-08-15 h18 g-1",
+            "1994-08-15 h18 g1",
+            "1994-12-15 h6 g-1",
+            "1994-12-15 h6 g1",
+            "1995-02-15 h0 g-1",
+            "1995-02-15 h0 g1",
+            "1995-05-15 h6 g1",
+            "1995-08-15 h6 g-1"
+          ],
+          "falseNegativeTuples": []
+        },
+        {
+          "id": "13B-hostTK",
+          "basis": "-001/-016 rejected: Thiên Không counted",
+          "fires": 50,
+          "recordedFires": 50,
+          "matchesRecord": true,
+          "falsePositives": 6,
+          "falseNegatives": 0,
+          "falsePositiveTuples": [
+            "1986-08-15 h6 g-1",
+            "1986-08-15 h6 g1",
+            "1989-05-15 h18 g-1",
+            "1995-02-15 h0 g-1",
+            "1995-02-15 h0 g1",
+            "1995-05-15 h6 g1"
+          ],
+          "falseNegativeTuples": []
+        },
+        {
+          "id": "13-CoScoped",
+          "basis": "G local-scope counter-reading: tail tied to the Thiên Cơ co-host clause",
+          "fires": 88,
+          "recordedFires": 88,
+          "matchesRecord": true,
+          "falsePositives": 0,
+          "falseNegatives": 32,
+          "falsePositiveTuples": [],
+          "falseNegativeTuples": [
+            "1984-04-15 h12 g-1",
+            "1984-04-15 h12 g1",
+            "1984-04-15 h18 g-1",
+            "1984-05-15 h0 g-1",
+            "1984-05-15 h0 g1",
+            "1985-01-15 h6 g-1",
+            "1985-01-15 h6 g1",
+            "1985-11-15 h6 g-1",
+            "1986-03-15 h12 g-1",
+            "1986-03-15 h12 g1",
+            "1988-05-15 h0 g-1",
+            "1988-05-15 h0 g1",
+            "1989-05-15 h18 g1",
+            "1990-01-15 h0 g-1",
+            "1990-01-15 h0 g1",
+            "1990-01-15 h12 g-1",
+            "1990-01-15 h12 g1",
+            "1990-10-15 h0 g-1",
+            "1990-10-15 h0 g1",
+            "1990-12-15 h6 g-1",
+            "1991-11-15 h12 g-1",
+            "1991-11-15 h12 g1",
+            "1993-12-15 h6 g-1",
+            "1994-01-15 h12 g-1",
+            "1994-01-15 h12 g1",
+            "1994-03-15 h12 g-1",
+            "1994-03-15 h12 g1",
+            "1995-01-15 h6 g-1",
+            "1995-01-15 h6 g1",
+            "1995-01-15 h12 g-1",
+            "1995-01-15 h12 g1",
+            "1995-05-15 h6 g-1"
+          ]
+        },
+        {
+          "id": "13G-male",
+          "basis": "-013 owner-reserved, NOT implemented: male-owner gate",
+          "fires": 48,
+          "recordedFires": 48,
+          "matchesRecord": true,
+          "falsePositives": 26,
+          "falseNegatives": 18,
+          "falsePositiveTuples": [
+            "1984-03-15 h12 g-1",
+            "1984-08-15 h18 g-1",
+            "1984-09-15 h6 g-1",
+            "1984-09-15 h18 g-1",
+            "1985-04-15 h6 g-1",
+            "1985-05-15 h6 g-1",
+            "1986-08-15 h6 g-1",
+            "1986-10-15 h6 g-1",
+            "1986-10-15 h12 g-1",
+            "1988-09-15 h0 g-1",
+            "1989-03-15 h18 g-1",
+            "1989-04-15 h0 g-1",
+            "1989-05-15 h18 g-1",
+            "1989-08-15 h6 g-1",
+            "1990-02-15 h18 g-1",
+            "1990-06-15 h6 g-1",
+            "1990-12-15 h12 g-1",
+            "1993-04-15 h12 g-1",
+            "1993-09-15 h6 g-1",
+            "1993-10-15 h0 g-1",
+            "1994-04-15 h12 g-1",
+            "1994-06-15 h18 g-1",
+            "1994-08-15 h18 g-1",
+            "1994-12-15 h6 g-1",
+            "1995-02-15 h0 g-1",
+            "1995-08-15 h6 g-1"
+          ],
+          "falseNegativeTuples": [
+            "1984-04-15 h12 g1",
+            "1984-05-15 h0 g1",
+            "1985-01-15 h6 g1",
+            "1985-12-15 h12 g1",
+            "1986-03-15 h12 g1",
+            "1986-03-15 h18 g1",
+            "1988-04-15 h18 g1",
+            "1988-05-15 h0 g1",
+            "1989-05-15 h18 g1",
+            "1990-01-15 h0 g1",
+            "1990-01-15 h12 g1",
+            "1990-10-15 h0 g1",
+            "1991-11-15 h12 g1",
+            "1992-12-15 h0 g1",
+            "1994-01-15 h12 g1",
+            "1994-03-15 h12 g1",
+            "1995-01-15 h6 g1",
+            "1995-01-15 h12 g1"
+          ]
+        },
+        {
+          "id": "13G-male+B-host",
+          "basis": "-013 owner-reserved, NOT implemented: male gate + host tail",
+          "fires": 30,
+          "recordedFires": 30,
+          "matchesRecord": true,
+          "falsePositives": 26,
+          "falseNegatives": 0,
+          "falsePositiveTuples": [
+            "1984-03-15 h12 g-1",
+            "1984-08-15 h18 g-1",
+            "1984-09-15 h6 g-1",
+            "1984-09-15 h18 g-1",
+            "1985-04-15 h6 g-1",
+            "1985-05-15 h6 g-1",
+            "1986-08-15 h6 g-1",
+            "1986-10-15 h6 g-1",
+            "1986-10-15 h12 g-1",
+            "1988-09-15 h0 g-1",
+            "1989-03-15 h18 g-1",
+            "1989-04-15 h0 g-1",
+            "1989-05-15 h18 g-1",
+            "1989-08-15 h6 g-1",
+            "1990-02-15 h18 g-1",
+            "1990-06-15 h6 g-1",
+            "1990-12-15 h12 g-1",
+            "1993-04-15 h12 g-1",
+            "1993-09-15 h6 g-1",
+            "1993-10-15 h0 g-1",
+            "1994-04-15 h12 g-1",
+            "1994-06-15 h18 g-1",
+            "1994-08-15 h18 g-1",
+            "1994-12-15 h6 g-1",
+            "1995-02-15 h0 g-1",
+            "1995-08-15 h6 g-1"
+          ],
+          "falseNegativeTuples": []
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "claimId": "interp-quanshu-phu-the-thien-tuong-host",
+      "provisional": 56,
+      "worstFalsePositive": {
+        "reading": "14B-tptc+V",
+        "count": 41
+      },
+      "worstFalseNegative": {
+        "reading": "14A",
+        "count": 58
+      },
+      "readings": [
+        {
+          "id": "14A",
+          "basis": "-006 and -007 both reversed (status quo)",
+          "fires": 114,
+          "recordedFires": 114,
+          "matchesRecord": true,
+          "falsePositives": 0,
+          "falseNegatives": 58,
+          "falsePositiveTuples": [],
+          "falseNegativeTuples": [
+            "1984-01-15 h18 g-1",
+            "1984-01-15 h18 g1",
+            "1984-02-15 h18 g-1",
+            "1984-02-15 h18 g1",
+            "1984-04-15 h0 g-1",
+            "1984-04-15 h0 g1",
+            "1984-07-15 h6 g-1",
+            "1984-07-15 h6 g1",
+            "1985-06-15 h18 g1",
+            "1985-08-15 h6 g-1",
+            "1985-08-15 h6 g1",
+            "1985-09-15 h6 g-1",
+            "1985-09-15 h6 g1",
+            "1986-01-15 h12 g-1",
+            "1986-01-15 h12 g1",
+            "1986-09-15 h6 g-1",
+            "1986-09-15 h6 g1",
+            "1986-12-15 h12 g-1",
+            "1986-12-15 h12 g1",
+            "1987-01-15 h0 g-1",
+            "1987-01-15 h0 g1",
+            "1987-05-15 h6 g-1",
+            "1988-02-15 h12 g-1",
+            "1988-02-15 h12 g1",
+            "1988-06-15 h18 g-1",
+            "1989-04-15 h18 g-1",
+            "1989-04-15 h18 g1",
+            "1989-12-15 h0 g-1",
+            "1989-12-15 h0 g1",
+            "1990-01-15 h6 g-1",
+            "1990-01-15 h6 g1",
+            "1990-04-15 h0 g-1",
+            "1990-04-15 h0 g1",
+            "1990-07-15 h6 g-1",
+            "1990-07-15 h6 g1",
+            "1990-11-15 h12 g-1",
+            "1990-11-15 h12 g1",
+            "1991-12-15 h18 g-1",
+            "1992-01-15 h12 g-1",
+            "1992-01-15 h12 g1",
+            "1992-01-15 h18 g-1",
+            "1992-01-15 h18 g1",
+            "1992-07-15 h6 g-1",
+            "1992-07-15 h6 g1",
+            "1992-09-15 h18 g-1",
+            "1992-09-15 h18 g1",
+            "1993-05-15 h0 g-1",
+            "1993-05-15 h0 g1",
+            "1993-10-15 h12 g-1",
+            "1993-10-15 h12 g1",
+            "1994-07-15 h6 g-1",
+            "1994-07-15 h6 g1",
+            "1994-11-15 h6 g-1",
+            "1995-01-15 h18 g-1",
+            "1995-01-15 h18 g1",
+            "1995-06-15 h6 g1",
+            "1995-11-15 h12 g-1",
+            "1995-11-15 h12 g1"
+          ]
+        },
+        {
+          "id": "14B-host",
+          "basis": "-007 reversed (same-palace marker witness); tail only",
+          "fires": 62,
+          "recordedFires": 62,
+          "matchesRecord": true,
+          "falsePositives": 0,
+          "falseNegatives": 6,
+          "falsePositiveTuples": [],
+          "falseNegativeTuples": [
+            "1990-04-15 h0 g-1",
+            "1990-04-15 h0 g1",
+            "1990-11-15 h12 g-1",
+            "1990-11-15 h12 g1",
+            "1993-10-15 h12 g-1",
+            "1993-10-15 h12 g1"
+          ]
+        },
+        {
+          "id": "14V",
+          "basis": "-006 reversed; Vũ Khúc clause only",
+          "fires": 86,
+          "recordedFires": 86,
+          "matchesRecord": true,
+          "falsePositives": 0,
+          "falseNegatives": 30,
+          "falsePositiveTuples": [],
+          "falseNegativeTuples": [
+            "1984-02-15 h18 g-1",
+            "1984-02-15 h18 g1",
+            "1985-06-15 h18 g1",
+            "1985-09-15 h6 g-1",
+            "1985-09-15 h6 g1",
+            "1986-01-15 h12 g-1",
+            "1986-01-15 h12 g1",
+            "1986-09-15 h6 g-1",
+            "1986-09-15 h6 g1",
+            "1986-12-15 h12 g-1",
+            "1986-12-15 h12 g1",
+            "1987-01-15 h0 g-1",
+            "1987-01-15 h0 g1",
+            "1987-05-15 h6 g-1",
+            "1988-02-15 h12 g-1",
+            "1988-02-15 h12 g1",
+            "1988-06-15 h18 g-1",
+            "1989-04-15 h18 g-1",
+            "1989-04-15 h18 g1",
+            "1989-12-15 h0 g-1",
+            "1989-12-15 h0 g1",
+            "1991-12-15 h18 g-1",
+            "1992-01-15 h12 g-1",
+            "1992-01-15 h12 g1",
+            "1992-09-15 h18 g-1",
+            "1992-09-15 h18 g1",
+            "1993-05-15 h0 g-1",
+            "1993-05-15 h0 g1",
+            "1994-11-15 h6 g-1",
+            "1995-06-15 h6 g1"
+          ]
+        },
+        {
+          "id": "14-LiemScoped",
+          "basis": "-006 named reversal: Liêm-only tail (W1 chaining), without -007",
+          "fires": 111,
+          "recordedFires": 111,
+          "matchesRecord": true,
+          "falsePositives": 0,
+          "falseNegatives": 55,
+          "falsePositiveTuples": [],
+          "falseNegativeTuples": [
+            "1984-01-15 h18 g-1",
+            "1984-01-15 h18 g1",
+            "1984-02-15 h18 g-1",
+            "1984-02-15 h18 g1",
+            "1984-04-15 h0 g-1",
+            "1984-04-15 h0 g1",
+            "1984-07-15 h6 g-1",
+            "1984-07-15 h6 g1",
+            "1985-08-15 h6 g-1",
+            "1985-08-15 h6 g1",
+            "1985-09-15 h6 g-1",
+            "1985-09-15 h6 g1",
+            "1986-01-15 h12 g-1",
+            "1986-01-15 h12 g1",
+            "1986-09-15 h6 g-1",
+            "1986-09-15 h6 g1",
+            "1986-12-15 h12 g-1",
+            "1986-12-15 h12 g1",
+            "1987-01-15 h0 g-1",
+            "1987-01-15 h0 g1",
+            "1988-02-15 h12 g-1",
+            "1988-02-15 h12 g1",
+            "1988-06-15 h18 g-1",
+            "1989-04-15 h18 g-1",
+            "1989-04-15 h18 g1",
+            "1989-12-15 h0 g-1",
+            "1989-12-15 h0 g1",
+            "1990-01-15 h6 g-1",
+            "1990-01-15 h6 g1",
+            "1990-04-15 h0 g-1",
+            "1990-04-15 h0 g1",
+            "1990-07-15 h6 g-1",
+            "1990-07-15 h6 g1",
+            "1990-11-15 h12 g-1",
+            "1990-11-15 h12 g1",
+            "1991-12-15 h18 g-1",
+            "1992-01-15 h12 g-1",
+            "1992-01-15 h12 g1",
+            "1992-01-15 h18 g-1",
+            "1992-01-15 h18 g1",
+            "1992-07-15 h6 g-1",
+            "1992-07-15 h6 g1",
+            "1992-09-15 h18 g-1",
+            "1992-09-15 h18 g1",
+            "1993-05-15 h0 g-1",
+            "1993-05-15 h0 g1",
+            "1993-10-15 h12 g-1",
+            "1993-10-15 h12 g1",
+            "1994-07-15 h6 g-1",
+            "1994-07-15 h6 g1",
+            "1995-01-15 h18 g-1",
+            "1995-01-15 h18 g1",
+            "1995-06-15 h6 g1",
+            "1995-11-15 h12 g-1",
+            "1995-11-15 h12 g1"
+          ]
+        },
+        {
+          "id": "14-LiemScoped+V",
+          "basis": "-006 named reversal with -007 kept",
+          "fires": 83,
+          "recordedFires": 83,
+          "matchesRecord": true,
+          "falsePositives": 0,
+          "falseNegatives": 27,
+          "falsePositiveTuples": [],
+          "falseNegativeTuples": [
+            "1984-02-15 h18 g-1",
+            "1984-02-15 h18 g1",
+            "1985-09-15 h6 g-1",
+            "1985-09-15 h6 g1",
+            "1986-01-15 h12 g-1",
+            "1986-01-15 h12 g1",
+            "1986-09-15 h6 g-1",
+            "1986-09-15 h6 g1",
+            "1986-12-15 h12 g-1",
+            "1986-12-15 h12 g1",
+            "1987-01-15 h0 g-1",
+            "1987-01-15 h0 g1",
+            "1988-02-15 h12 g-1",
+            "1988-02-15 h12 g1",
+            "1988-06-15 h18 g-1",
+            "1989-04-15 h18 g-1",
+            "1989-04-15 h18 g1",
+            "1989-12-15 h0 g-1",
+            "1989-12-15 h0 g1",
+            "1991-12-15 h18 g-1",
+            "1992-01-15 h12 g-1",
+            "1992-01-15 h12 g1",
+            "1992-09-15 h18 g-1",
+            "1992-09-15 h18 g1",
+            "1993-05-15 h0 g-1",
+            "1993-05-15 h0 g1",
+            "1995-06-15 h6 g1"
+          ]
+        },
+        {
+          "id": "14B-host+opp+V",
+          "basis": "-016 unresolved: host + opposite palace, with -007",
+          "fires": 30,
+          "recordedFires": 30,
+          "matchesRecord": true,
+          "falsePositives": 26,
+          "falseNegatives": 0,
+          "falsePositiveTuples": [
+            "1984-07-15 h12 g-1",
+            "1984-07-15 h12 g1",
+            "1985-06-15 h18 g-1",
+            "1987-05-15 h6 g1",
+            "1987-11-15 h18 g-1",
+            "1987-11-15 h18 g1",
+            "1988-06-15 h18 g1",
+            "1989-03-15 h0 g-1",
+            "1989-03-15 h0 g1",
+            "1989-10-15 h18 g-1",
+            "1989-10-15 h18 g1",
+            "1991-01-15 h18 g-1",
+            "1991-01-15 h18 g1",
+            "1991-12-15 h18 g1",
+            "1992-07-15 h12 g-1",
+            "1992-07-15 h12 g1",
+            "1992-08-15 h0 g-1",
+            "1992-08-15 h0 g1",
+            "1993-07-15 h12 g-1",
+            "1993-07-15 h12 g1",
+            "1994-11-15 h0 g-1",
+            "1994-11-15 h0 g1",
+            "1994-11-15 h6 g1",
+            "1995-05-15 h0 g-1",
+            "1995-05-15 h0 g1",
+            "1995-06-15 h6 g-1"
+          ],
+          "falseNegativeTuples": []
+        },
+        {
+          "id": "14B-tptc+V",
+          "basis": "-016 rejected: tam phương tứ chính, with -007",
+          "fires": 15,
+          "recordedFires": null,
+          "matchesRecord": null,
+          "falsePositives": 41,
+          "falseNegatives": 0,
+          "falsePositiveTuples": [
+            "1984-07-15 h12 g-1",
+            "1984-07-15 h12 g1",
+            "1985-02-15 h6 g1",
+            "1985-02-15 h12 g-1",
+            "1985-02-15 h12 g1",
+            "1985-06-15 h18 g-1",
+            "1985-09-15 h0 g-1",
+            "1985-09-15 h0 g1",
+            "1987-05-15 h6 g1",
+            "1987-11-15 h18 g-1",
+            "1987-11-15 h18 g1",
+            "1988-06-15 h18 g1",
+            "1989-03-15 h0 g-1",
+            "1989-03-15 h0 g1",
+            "1989-10-15 h18 g-1",
+            "1989-10-15 h18 g1",
+            "1990-04-15 h6 g-1",
+            "1990-04-15 h6 g1",
+            "1991-01-15 h18 g-1",
+            "1991-01-15 h18 g1",
+            "1991-08-15 h0 g-1",
+            "1991-08-15 h0 g1",
+            "1991-10-15 h6 g1",
+            "1991-12-15 h18 g1",
+            "1992-07-15 h12 g-1",
+            "1992-07-15 h12 g1",
+            "1992-08-15 h0 g-1",
+            "1992-08-15 h0 g1",
+            "1993-02-15 h18 g-1",
+            "1993-02-15 h18 g1",
+            "1993-03-15 h18 g-1",
+            "1993-03-15 h18 g1",
+            "1993-07-15 h12 g-1",
+            "1993-07-15 h12 g1",
+            "1994-11-15 h0 g-1",
+            "1994-11-15 h0 g1",
+            "1994-11-15 h6 g1",
+            "1995-02-15 h18 g1",
+            "1995-05-15 h0 g-1",
+            "1995-05-15 h0 g1",
+            "1995-06-15 h6 g-1"
+          ],
+          "falseNegativeTuples": []
+        },
+        {
+          "id": "14B-hostTK+V",
+          "basis": "-001/-016 rejected: Thiên Không counted, with -007",
+          "fires": 54,
+          "recordedFires": null,
+          "matchesRecord": null,
+          "falsePositives": 2,
+          "falseNegatives": 0,
+          "falsePositiveTuples": [
+            "1993-07-15 h12 g-1",
+            "1993-07-15 h12 g1"
+          ],
+          "falseNegativeTuples": []
+        },
+        {
+          "id": "14P-L",
+          "basis": "-008 ABSTAIN alternative: reading L (Liêm co-host also withholds; brightness-dependent in source)",
+          "fires": 41,
+          "recordedFires": 41,
+          "matchesRecord": true,
+          "falsePositives": 15,
+          "falseNegatives": 0,
+          "falsePositiveTuples": [
+            "1984-02-15 h0 g-1",
+            "1984-02-15 h0 g1",
+            "1985-02-15 h12 g-1",
+            "1985-02-15 h12 g1",
+            "1985-06-15 h18 g-1",
+            "1987-02-15 h0 g-1",
+            "1987-02-15 h0 g1",
+            "1987-05-15 h6 g1",
+            "1990-09-15 h0 g-1",
+            "1990-09-15 h0 g1",
+            "1991-08-15 h0 g-1",
+            "1991-08-15 h0 g1",
+            "1992-08-15 h0 g-1",
+            "1992-08-15 h0 g1",
+            "1994-11-15 h6 g1"
+          ],
+          "falseNegativeTuples": []
+        },
+        {
+          "id": "14G-male",
+          "basis": "-013 owner-reserved, NOT implemented: male-owner gate",
+          "fires": 57,
+          "recordedFires": 57,
+          "matchesRecord": true,
+          "falsePositives": 27,
+          "falseNegatives": 28,
+          "falsePositiveTuples": [
+            "1984-02-15 h0 g-1",
+            "1984-07-15 h12 g-1",
+            "1985-02-15 h6 g-1",
+            "1985-02-15 h12 g-1",
+            "1985-03-15 h12 g-1",
+            "1985-06-15 h18 g-1",
+            "1985-09-15 h0 g-1",
+            "1986-12-15 h6 g-1",
+            "1987-02-15 h0 g-1",
+            "1987-11-15 h18 g-1",
+            "1989-03-15 h0 g-1",
+            "1989-10-15 h18 g-1",
+            "1990-04-15 h6 g-1",
+            "1990-09-15 h0 g-1",
+            "1991-01-15 h18 g-1",
+            "1991-08-15 h0 g-1",
+            "1991-10-15 h6 g-1",
+            "1992-03-15 h12 g-1",
+            "1992-07-15 h12 g-1",
+            "1992-08-15 h0 g-1",
+            "1993-02-15 h18 g-1",
+            "1993-03-15 h18 g-1",
+            "1993-07-15 h12 g-1",
+            "1994-11-15 h0 g-1",
+            "1995-02-15 h18 g-1",
+            "1995-05-15 h0 g-1",
+            "1995-06-15 h6 g-1"
+          ],
+          "falseNegativeTuples": [
+            "1984-01-15 h18 g1",
+            "1984-02-15 h18 g1",
+            "1984-04-15 h0 g1",
+            "1984-07-15 h6 g1",
+            "1985-06-15 h18 g1",
+            "1985-08-15 h6 g1",
+            "1985-09-15 h6 g1",
+            "1986-01-15 h12 g1",
+            "1986-09-15 h6 g1",
+            "1986-12-15 h12 g1",
+            "1987-01-15 h0 g1",
+            "1988-02-15 h12 g1",
+            "1989-04-15 h18 g1",
+            "1989-12-15 h0 g1",
+            "1990-01-15 h6 g1",
+            "1990-04-15 h0 g1",
+            "1990-07-15 h6 g1",
+            "1990-11-15 h12 g1",
+            "1992-01-15 h12 g1",
+            "1992-01-15 h18 g1",
+            "1992-07-15 h6 g1",
+            "1992-09-15 h18 g1",
+            "1993-05-15 h0 g1",
+            "1993-10-15 h12 g1",
+            "1994-07-15 h6 g1",
+            "1995-01-15 h18 g1",
+            "1995-06-15 h6 g1",
+            "1995-11-15 h12 g1"
+          ]
+        },
+        {
+          "id": "14P-T+male",
+          "basis": "-013 owner-reserved, NOT implemented: male gate + 14P-T",
+          "fires": 29,
+          "recordedFires": 29,
+          "matchesRecord": true,
+          "falsePositives": 27,
+          "falseNegatives": 0,
+          "falsePositiveTuples": [
+            "1984-02-15 h0 g-1",
+            "1984-07-15 h12 g-1",
+            "1985-02-15 h6 g-1",
+            "1985-02-15 h12 g-1",
+            "1985-03-15 h12 g-1",
+            "1985-06-15 h18 g-1",
+            "1985-09-15 h0 g-1",
+            "1986-12-15 h6 g-1",
+            "1987-02-15 h0 g-1",
+            "1987-11-15 h18 g-1",
+            "1989-03-15 h0 g-1",
+            "1989-10-15 h18 g-1",
+            "1990-04-15 h6 g-1",
+            "1990-09-15 h0 g-1",
+            "1991-01-15 h18 g-1",
+            "1991-08-15 h0 g-1",
+            "1991-10-15 h6 g-1",
+            "1992-03-15 h12 g-1",
+            "1992-07-15 h12 g-1",
+            "1992-08-15 h0 g-1",
+            "1993-02-15 h18 g-1",
+            "1993-03-15 h18 g-1",
+            "1993-07-15 h12 g-1",
+            "1994-11-15 h0 g-1",
+            "1995-02-15 h18 g-1",
+            "1995-05-15 h0 g-1",
+            "1995-06-15 h6 g-1"
+          ],
+          "falseNegativeTuples": []
+        }
+      ]
+    }
+  ],
+  "gender": {
+    "sexOperand": {
+      "evaluatorTokenLines": 0,
+      "profileTokens": false,
+      "leafOps": [
+        "star_present"
+      ],
+      "leafKeys": [
+        "op",
+        "starId",
+        "target"
+      ]
+    },
+    "sexFlipInvariance": {
+      "charts": 1152,
+      "differences": 0
+    },
+    "femaleOwnerProvisionalHits": {
+      "13": 26,
+      "14": 27
+    },
+    "maleOwnerProvisionalHits": {
+      "13": 30,
+      "14": 29
+    }
+  },
+  "brightness": {
+    "evaluatorTokenLines": 0,
+    "profileTokens": false,
+    "liemTrinhInProfile": false,
+    "starIdsInProfile": [
+      "da_la",
+      "dia_khong",
+      "dia_kiep",
+      "hoa_tinh",
+      "kinh_duong",
+      "linh_tinh",
+      "thien_co",
+      "tu_vi",
+      "vu_khuc"
+    ],
+    "invariance": {
+      "charts": 1152,
+      "rotateDifferences": 0,
+      "stripDifferences": 0,
+      "anyRecordChanged": {
+        "rotate": 0,
+        "strip": 0
+      }
+    }
+  },
+  "witnesses": [
+    {
+      "decision": "B3-ADJ-v1-020",
+      "n": 1,
+      "kind": "positive",
+      "label": "default fire quarantined",
+      "tuple": "1994-02-15 h0 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": false,
+        "appliedDecisions": [
+          "B3-ADJ-v1-020"
+        ],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-020",
+      "n": 1,
+      "kind": "positive",
+      "label": "default fire quarantined",
+      "tuple": "1994-02-15 h0 g1",
+      "ownerSex": "male",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": false,
+        "appliedDecisions": [
+          "B3-ADJ-v1-020"
+        ],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-020",
+      "n": 1,
+      "kind": "negative",
+      "label": "no default fire; still quarantined, nothing gained",
+      "tuple": "1984-01-15 h0 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": false,
+        "provisionalEligible": false,
+        "appliedDecisions": [
+          "B3-ADJ-v1-020"
+        ],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-020",
+      "n": 1,
+      "kind": "negative",
+      "label": "no default fire; still quarantined, nothing gained",
+      "tuple": "1984-01-15 h0 g1",
+      "ownerSex": "male",
+      "expected": {
+        "defaultEligible": false,
+        "provisionalEligible": false,
+        "appliedDecisions": [
+          "B3-ADJ-v1-020"
+        ],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-001",
+      "n": 2,
+      "kind": "positive",
+      "label": "gained: Tử Vi + Địa Không/Địa Kiếp only",
+      "tuple": "1984-03-15 h0 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": false,
+        "provisionalEligible": true,
+        "appliedDecisions": [
+          "B3-ADJ-v1-001"
+        ],
+        "stars": [
+          "Địa Không",
+          "Địa Kiếp"
+        ]
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-001",
+      "n": 2,
+      "kind": "positive",
+      "label": "gained: Tử Vi + Địa Không/Địa Kiếp only",
+      "tuple": "1984-03-15 h0 g1",
+      "ownerSex": "male",
+      "expected": {
+        "defaultEligible": false,
+        "provisionalEligible": true,
+        "appliedDecisions": [
+          "B3-ADJ-v1-001"
+        ],
+        "stars": [
+          "Địa Không",
+          "Địa Kiếp"
+        ]
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-001",
+      "n": 2,
+      "kind": "positive",
+      "label": "gained: Tử Vi + Địa Không/Địa Kiếp only",
+      "tuple": "1987-09-15 h18 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": false,
+        "provisionalEligible": true,
+        "appliedDecisions": [
+          "B3-ADJ-v1-001"
+        ],
+        "stars": [
+          "Địa Kiếp"
+        ]
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-001",
+      "n": 2,
+      "kind": "negative",
+      "label": "Tử Vi in Tài Bạch, no sát (not gained)",
+      "tuple": "1984-05-15 h18 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": false,
+        "provisionalEligible": false,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-001",
+      "n": 2,
+      "kind": "negative",
+      "label": "Tử Vi in Tài Bạch, no sát (not gained)",
+      "tuple": "1984-05-15 h18 g1",
+      "ownerSex": "male",
+      "expected": {
+        "defaultEligible": false,
+        "provisionalEligible": false,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-001",
+      "n": 2,
+      "kind": "negative",
+      "label": "Địa Không/Địa Kiếp in Tài Bạch without Tử Vi",
+      "tuple": "1984-03-15 h6 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": false,
+        "provisionalEligible": false,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-001",
+      "n": 2,
+      "kind": "negative",
+      "label": "Địa Không/Địa Kiếp in Tài Bạch without Tử Vi",
+      "tuple": "1984-03-15 h6 g1",
+      "ownerSex": "male",
+      "expected": {
+        "defaultEligible": false,
+        "provisionalEligible": false,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-001",
+      "n": 2,
+      "kind": "negative",
+      "label": "Tử Vi + Thiên Không only (Thiên Không not counted)",
+      "tuple": "1989-10-15 h0 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": false,
+        "provisionalEligible": false,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-001",
+      "n": 2,
+      "kind": "negative",
+      "label": "Tử Vi + Thiên Không only (Thiên Không not counted)",
+      "tuple": "1989-10-15 h0 g1",
+      "ownerSex": "male",
+      "expected": {
+        "defaultEligible": false,
+        "provisionalEligible": false,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-003",
+      "n": 9,
+      "kind": "positive",
+      "label": "Thiên Lương + Thiên Cơ in Nô Bộc (withheld)",
+      "tuple": "1986-11-15 h0 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": false,
+        "appliedDecisions": [
+          "B3-ADJ-v1-003"
+        ],
+        "stars": [
+          "Thiên Cơ"
+        ]
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-003",
+      "n": 9,
+      "kind": "positive",
+      "label": "Thiên Lương + Thiên Cơ in Nô Bộc (withheld)",
+      "tuple": "1986-11-15 h0 g1",
+      "ownerSex": "male",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": false,
+        "appliedDecisions": [
+          "B3-ADJ-v1-003"
+        ],
+        "stars": [
+          "Thiên Cơ"
+        ]
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-003",
+      "n": 9,
+      "kind": "positive",
+      "label": "Thiên Lương + Thiên Cơ in Nô Bộc (withheld)",
+      "tuple": "1987-12-15 h0 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": false,
+        "appliedDecisions": [
+          "B3-ADJ-v1-003"
+        ],
+        "stars": [
+          "Thiên Cơ"
+        ]
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-003",
+      "n": 9,
+      "kind": "negative",
+      "label": "Thiên Lương without Thiên Cơ (fires)",
+      "tuple": "1985-01-15 h18 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": true,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-003",
+      "n": 9,
+      "kind": "negative",
+      "label": "Thiên Lương without Thiên Cơ (fires)",
+      "tuple": "1985-01-15 h18 g1",
+      "ownerSex": "male",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": true,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-003",
+      "n": 9,
+      "kind": "negative",
+      "label": "Thiên Lương without Thiên Cơ (fires)",
+      "tuple": "1985-04-15 h18 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": true,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-004",
+      "n": 12,
+      "kind": "positive",
+      "label": "Tử Vi + sát in Huynh Đệ (withheld)",
+      "tuple": "1984-05-15 h6 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": false,
+        "appliedDecisions": [
+          "B3-ADJ-v1-004"
+        ],
+        "stars": [
+          "Đà La",
+          "Linh Tinh"
+        ]
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-004",
+      "n": 12,
+      "kind": "positive",
+      "label": "Tử Vi + sát in Huynh Đệ (withheld)",
+      "tuple": "1984-05-15 h6 g1",
+      "ownerSex": "male",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": false,
+        "appliedDecisions": [
+          "B3-ADJ-v1-004"
+        ],
+        "stars": [
+          "Đà La"
+        ]
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-004",
+      "n": 12,
+      "kind": "positive",
+      "label": "Tử Vi + sát in Huynh Đệ (withheld)",
+      "tuple": "1984-09-15 h6 g1",
+      "ownerSex": "male",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": false,
+        "appliedDecisions": [
+          "B3-ADJ-v1-004"
+        ],
+        "stars": [
+          "Hỏa Tinh"
+        ]
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-004",
+      "n": 12,
+      "kind": "negative",
+      "label": "Tử Vi, no sát in host (fires)",
+      "tuple": "1984-02-15 h12 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": true,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-004",
+      "n": 12,
+      "kind": "negative",
+      "label": "Tử Vi, no sát in host (fires)",
+      "tuple": "1984-02-15 h12 g1",
+      "ownerSex": "male",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": true,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-004",
+      "n": 12,
+      "kind": "negative",
+      "label": "Tử Vi, no sát in host (fires)",
+      "tuple": "1984-09-15 h6 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": true,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-004",
+      "n": 12,
+      "kind": "negative",
+      "label": "sát only in the opposite palace (host gate keeps the fire)",
+      "tuple": "1984-02-15 h12 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": true,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-004",
+      "n": 12,
+      "kind": "negative",
+      "label": "sát only in the opposite palace (host gate keeps the fire)",
+      "tuple": "1984-02-15 h12 g1",
+      "ownerSex": "male",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": true,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-004",
+      "n": 12,
+      "kind": "negative",
+      "label": "Thiên Không / Kiếp Sát in host only (not one of the six)",
+      "tuple": "1984-09-15 h6 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": true,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-004",
+      "n": 12,
+      "kind": "negative",
+      "label": "Thiên Không / Kiếp Sát in host only (not one of the six)",
+      "tuple": "1987-02-15 h18 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": true,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-005",
+      "n": 13,
+      "kind": "positive",
+      "label": "Thiên Lương + sát in Phu Thê (withheld)",
+      "tuple": "1984-04-15 h12 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": false,
+        "appliedDecisions": [
+          "B3-ADJ-v1-005"
+        ],
+        "stars": [
+          "Hỏa Tinh"
+        ]
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-005",
+      "n": 13,
+      "kind": "positive",
+      "label": "Thiên Lương + sát in Phu Thê (withheld)",
+      "tuple": "1984-04-15 h12 g1",
+      "ownerSex": "male",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": false,
+        "appliedDecisions": [
+          "B3-ADJ-v1-005"
+        ],
+        "stars": [
+          "Hỏa Tinh"
+        ]
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-005",
+      "n": 13,
+      "kind": "positive",
+      "label": "Thiên Lương + sát in Phu Thê (withheld)",
+      "tuple": "1984-04-15 h18 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": false,
+        "appliedDecisions": [
+          "B3-ADJ-v1-005"
+        ],
+        "stars": [
+          "Hỏa Tinh"
+        ]
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-005",
+      "n": 13,
+      "kind": "negative",
+      "label": "Thiên Lương, no sát in host (fires; female owner)",
+      "tuple": "1984-03-15 h12 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": true,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-005",
+      "n": 13,
+      "kind": "negative",
+      "label": "Thiên Lương, no sát in host (fires; female owner)",
+      "tuple": "1984-08-15 h18 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": true,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-005",
+      "n": 13,
+      "kind": "negative",
+      "label": "Thiên Lương, no sát in host (fires; male owner)",
+      "tuple": "1984-03-15 h12 g1",
+      "ownerSex": "male",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": true,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-005",
+      "n": 13,
+      "kind": "negative",
+      "label": "Thiên Lương, no sát in host (fires; male owner)",
+      "tuple": "1984-04-15 h18 g1",
+      "ownerSex": "male",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": true,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-006",
+      "n": 14,
+      "kind": "positive",
+      "label": "Thiên Tướng + sát, no Vũ Khúc (withheld by -006 only)",
+      "tuple": "1984-02-15 h18 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": false,
+        "appliedDecisions": [
+          "B3-ADJ-v1-006"
+        ],
+        "stars": [
+          "Kình Dương"
+        ]
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-006",
+      "n": 14,
+      "kind": "positive",
+      "label": "Thiên Tướng + sát, no Vũ Khúc (withheld by -006 only)",
+      "tuple": "1984-02-15 h18 g1",
+      "ownerSex": "male",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": false,
+        "appliedDecisions": [
+          "B3-ADJ-v1-006"
+        ],
+        "stars": [
+          "Kình Dương"
+        ]
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-006",
+      "n": 14,
+      "kind": "positive",
+      "label": "Thiên Tướng + sát, no Vũ Khúc (withheld by -006 only)",
+      "tuple": "1985-06-15 h18 g1",
+      "ownerSex": "male",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": false,
+        "appliedDecisions": [
+          "B3-ADJ-v1-006"
+        ],
+        "stars": [
+          "Hỏa Tinh"
+        ]
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-007",
+      "n": 14,
+      "kind": "positive",
+      "label": "Thiên Tướng + Vũ Khúc, no sát (withheld by -007 only)",
+      "tuple": "1990-04-15 h0 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": false,
+        "appliedDecisions": [
+          "B3-ADJ-v1-007"
+        ],
+        "stars": [
+          "Vũ Khúc"
+        ]
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-007",
+      "n": 14,
+      "kind": "positive",
+      "label": "Thiên Tướng + Vũ Khúc, no sát (withheld by -007 only)",
+      "tuple": "1990-04-15 h0 g1",
+      "ownerSex": "male",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": false,
+        "appliedDecisions": [
+          "B3-ADJ-v1-007"
+        ],
+        "stars": [
+          "Vũ Khúc"
+        ]
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-007",
+      "n": 14,
+      "kind": "positive",
+      "label": "Thiên Tướng + Vũ Khúc, no sát (withheld by -007 only)",
+      "tuple": "1990-11-15 h12 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": false,
+        "appliedDecisions": [
+          "B3-ADJ-v1-007"
+        ],
+        "stars": [
+          "Vũ Khúc"
+        ]
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-006+007",
+      "n": 14,
+      "kind": "positive",
+      "label": "Thiên Tướng + Vũ Khúc + sát (both)",
+      "tuple": "1984-01-15 h18 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": false,
+        "appliedDecisions": [
+          "B3-ADJ-v1-006",
+          "B3-ADJ-v1-007"
+        ],
+        "stars": [
+          "Địa Không",
+          "Vũ Khúc"
+        ]
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-006+007",
+      "n": 14,
+      "kind": "positive",
+      "label": "Thiên Tướng + Vũ Khúc + sát (both)",
+      "tuple": "1984-01-15 h18 g1",
+      "ownerSex": "male",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": false,
+        "appliedDecisions": [
+          "B3-ADJ-v1-006",
+          "B3-ADJ-v1-007"
+        ],
+        "stars": [
+          "Địa Không",
+          "Vũ Khúc"
+        ]
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-006",
+      "n": 14,
+      "kind": "positive",
+      "label": "Liêm Trinh co-host + sát (withheld; the Liêm-only tail reading would also withhold)",
+      "tuple": "1985-06-15 h18 g1",
+      "ownerSex": "male",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": false,
+        "appliedDecisions": [
+          "B3-ADJ-v1-006"
+        ],
+        "stars": [
+          "Hỏa Tinh"
+        ]
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-006",
+      "n": 14,
+      "kind": "positive",
+      "label": "Liêm Trinh co-host + sát (withheld; the Liêm-only tail reading would also withhold)",
+      "tuple": "1987-05-15 h6 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": false,
+        "appliedDecisions": [
+          "B3-ADJ-v1-006"
+        ],
+        "stars": [
+          "Hỏa Tinh"
+        ]
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-008",
+      "n": 14,
+      "kind": "negative",
+      "label": "Liêm Trinh co-host, no sát, no Vũ (fires: Liêm clause not evaluated)",
+      "tuple": "1984-02-15 h0 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": true,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-008",
+      "n": 14,
+      "kind": "negative",
+      "label": "Liêm Trinh co-host, no sát, no Vũ (fires: Liêm clause not evaluated)",
+      "tuple": "1984-02-15 h0 g1",
+      "ownerSex": "male",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": true,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-008",
+      "n": 14,
+      "kind": "negative",
+      "label": "Liêm Trinh co-host, no sát, no Vũ (fires: Liêm clause not evaluated)",
+      "tuple": "1985-02-15 h12 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": true,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-006",
+      "n": 14,
+      "kind": "negative",
+      "label": "Thiên Tướng, no sát, no Vũ (fires; female owner)",
+      "tuple": "1984-02-15 h0 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": true,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-006",
+      "n": 14,
+      "kind": "negative",
+      "label": "Thiên Tướng, no sát, no Vũ (fires; female owner)",
+      "tuple": "1984-07-15 h12 g-1",
+      "ownerSex": "female",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": true,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-006",
+      "n": 14,
+      "kind": "negative",
+      "label": "Thiên Tướng, no sát, no Vũ (fires; male owner)",
+      "tuple": "1984-02-15 h0 g1",
+      "ownerSex": "male",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": true,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    },
+    {
+      "decision": "B3-ADJ-v1-006",
+      "n": 14,
+      "kind": "negative",
+      "label": "Thiên Tướng, no sát, no Vũ (fires; male owner)",
+      "tuple": "1984-07-15 h12 g1",
+      "ownerSex": "male",
+      "expected": {
+        "defaultEligible": true,
+        "provisionalEligible": true,
+        "appliedDecisions": [],
+        "stars": null
+      }
+    }
+  ],
+  "totals": {
+    "charts": 1152,
+    "changedCharts": 167,
+    "lostCharts": 161,
+    "gainedCharts": 6,
+    "independentMismatches": 0
+  },
+  "checks": {
+    "problems": 0,
+    "status": "PASS"
+  }
+}

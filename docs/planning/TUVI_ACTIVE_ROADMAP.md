@@ -48,7 +48,7 @@
 
 ## 3a. Domain progress (2026-10-21; no single completion percentage)
 
-**Latest sprint report:** [Autonomous adjudication & internal claim refinement](progress/2026-10-21_AUTONOMOUS_ADJUDICATION.md) (AI-board decision record v1; opt-in provisional profile; default unchanged). Previous: [Shadow integration](progress/2026-10-22_SHADOW_INTEGRATION.md), [Semantic Engine V1](progress/2026-10-22_SEMANTIC_ENGINE_V1.md) (both misdated; done 2026-10-21).
+**Latest sprint report:** [Backend & domain sprint](progress/2026-10-21_BACKEND_DOMAIN_SPRINT.md) (provisional profile audited, 8 candidates prepared but not added, Thái Tuế pointer, backend hardening, public API contract v1). Previous: [Autonomous adjudication](progress/2026-10-21_AUTONOMOUS_ADJUDICATION.md), [Shadow integration](progress/2026-10-22_SHADOW_INTEGRATION.md), [Semantic Engine V1](progress/2026-10-22_SEMANTIC_ENGINE_V1.md) (the last two misdated; done 2026-10-21).
 
 Each domain is assessed separately on evidence. Draft PRs are not on `main` until merged.
 

@@ -20,7 +20,16 @@ export function publicAnalysis(analysis) {
     const result = {
         ok: analysis.ok, usage: analysis.usage, schoolId: analysis.schoolId,
         chartSource: analysis.chartSource, palaceFunctions: analysis.palaceFunctions,
-        palaceCount: analysis.palaceCount, statements, time: analysis.time
+        palaceCount: analysis.palaceCount, statements, time: publicTime(analysis.time)
     };
     return { ...result, wholeChart: synthesize(result) };
+}
+
+// Repository file paths are internal source locators (PUBLIC_API_SECURITY.md): the public time block keeps
+// the research status enums but never the excerpt paths.
+const TIME_RESEARCH_LOCATOR_KEYS = new Set(['reviewedExcerpt', 'annualStarExcerpt']);
+function publicTime(time) {
+    if (!time || typeof time !== 'object' || !time.research || typeof time.research !== 'object') return time;
+    const research = Object.fromEntries(Object.entries(time.research).filter(([key]) => !TIME_RESEARCH_LOCATOR_KEYS.has(key)));
+    return { ...time, research };
 }

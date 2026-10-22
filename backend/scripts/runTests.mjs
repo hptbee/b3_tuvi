@@ -67,6 +67,8 @@ export const unitTests = [
     'test/semanticHardening.test.mjs',
     'test/semanticHardeningV2.test.mjs',
     'test/provisionalProfile.test.mjs',
+    'test/provisionalProfileAudit.test.mjs',
+    'test/temporalStructure.test.mjs',
     'test/shadowEvaluation.test.mjs',
     'test/shadowRelations.test.mjs',
     'test/shadowDifferential.test.mjs',
@@ -150,8 +152,10 @@ export const integrationTests = [
     'test/narrator.test.mjs',
     'test/chartGenerate.test.mjs',
     'test/httpApi.test.mjs',
+    'test/publicApiContract.test.mjs',
     'test/pcAcceptance.test.mjs',
-    'test/logPrivacy.integration.test.mjs'
+    'test/logPrivacy.integration.test.mjs',
+    'test/backendHardening.test.mjs'
 ];
 
 const checks = [
