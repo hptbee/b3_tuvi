@@ -69,6 +69,8 @@ export const unitTests = [
     'test/semanticHardeningV2.test.mjs',
     'test/provisionalProfile.test.mjs',
     'test/provisionalProfileAudit.test.mjs',
+    'test/candidateProfile.test.mjs',
+    'test/domainCandidateAgreement.test.mjs',
     'test/temporalStructure.test.mjs',
     'test/timeContextV2.test.mjs',
     'test/temporalEvidence.test.mjs',
