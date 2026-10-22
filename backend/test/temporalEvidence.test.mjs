@@ -148,7 +148,7 @@ test('time context surfaces evidenceStatus and conventionReasons; UNRESOLVED and
     const ok = ctx('2024-06-01').capabilities.luu_thai_tue;
     assert.deepEqual([ok.status, ok.evidenceStatus, ok.conventionReasons], ['SUPPORTED', 'SUPPORTED_WITH_CONVENTION', [YB]]);
     const s = ctx('2024-06-01').summary;
-    assert.ok(s.supported.includes('luu_thai_tue'));
+    assert.ok(s.supportedWithConvention.includes('luu_thai_tue') && !s.supported.includes('luu_thai_tue'));
     assert.deepEqual(s.evidence.luu_thai_tue, { evidenceStatus: 'SUPPORTED_WITH_CONVENTION', conventionReasons: [YB] });
     const unresolved = ctx('1965-02-01');
     assert.deepEqual([unresolved.capabilities.luu_thai_tue.status, unresolved.capabilities.luu_thai_tue.branch], ['UNRESOLVED', null]);
@@ -163,4 +163,43 @@ test('time context surfaces evidenceStatus and conventionReasons; UNRESOLVED and
     assert.deepEqual([branchOnly.capabilities.luu_thai_tue.status, branchOnly.capabilities.luu_thai_tue.evidenceStatus, branchOnly.capabilities.luu_thai_tue.conventionReasons], ['SUPPORTED', 'SUPPORTED', []]);
     // Other capabilities carry no evidence fields.
     assert.equal(Object.hasOwn(ok, 'evidenceStatus') && Object.hasOwn(ctx('2024-06-01').capabilities.thien_duc, 'evidenceStatus'), false);
+});
+
+test('window dates close every year-keyed capability and null the year fields; an ordinary date is the control', () => {
+    const conv = { ageConvention: 'lunar_year_difference_plus_one', yearBoundary: 'lunar_new_year', leapMonth: 'not_applied' };
+    const ctx = (natal, iso) => createFortuneTimeContext(natal, { ...dated(iso), conventions: conv });
+    const cases = [
+        // [natal chart, window date, reason, control date, control lunar year, control branch, control age (lunar year difference + 1)]
+        [chartForDate(15, 6, 1950), '1968-01-29', 'NORTH_SOUTH_CALENDAR_YEAR_DIVERGENCE', '1968-06-01', 1968, 'Thân', 19],
+        [chartForDate(15, 6, 1900), '1925-01-24', 'CONVERTER_TET_UNEXPLAINED', '1925-06-01', 1925, 'Sửu', 26]
+    ];
+    for (const [natal, iso, reason, control, lunarYear, branch, age] of cases) {
+        const w = ctx(natal, iso);
+        assert.deepEqual([w.view.lunarYear, w.view.yearStem, w.view.yearBranch, w.view.origin], [null, null, null, 'not_available'], iso);
+        assert.equal(w.derived.viewLunarCalendar, null); assert.equal(w.derived.age, null);
+        assert.ok(w.reasons.includes(reason), iso); // derived age closes: it is keyed to the lunar year
+        for (const id of ['luu_thai_tue', 'thien_duc', 'nguyet_duc']) {
+            const c = w.capabilities[id];
+            assert.deepEqual([id, c.status, c.reason, c.branch, c.palaceId, c.functionId], [id, 'UNRESOLVED', reason, null, null, null]);
+            assert.ok(w.summary.unresolved.some(u => u.id === id && u.status === 'UNRESOLVED' && u.reason === reason), id);
+            assert.equal([...w.summary.supported, ...w.summary.supportedWithConvention].includes(id), false, id);
+        }
+        assert.equal(w.structure.positions.some(p => ['luu_thai_tue', 'thien_duc', 'nguyet_duc'].includes(p.capability)), false);
+        // Control: the ordinary date reports the year, derives the age and places the annual stars.
+        const c = ctx(natal, control);
+        assert.deepEqual([c.view.lunarYear, c.view.yearBranch, c.derived.age], [lunarYear, branch, age], control);
+        assert.equal(c.capabilities.thien_duc.status, 'SUPPORTED'); assert.equal(c.capabilities.nguyet_duc.status, 'SUPPORTED');
+        assert.equal(c.capabilities.luu_thai_tue.branch, branch);
+        assert.deepEqual(c.summary.supportedWithConvention, ['luu_thai_tue']);
+        assert.deepEqual([...c.summary.supported].sort(), ['nguyet_duc', 'thien_duc']);
+    }
+    // Pre-1800 is BLOCKED_SOURCE for the same capabilities.
+    const plain = { ageConvention: 'caller_supplied_nominal_age', yearBoundary: 'lunar_new_year', leapMonth: 'not_applied' };
+    const old = createFortuneTimeContext(natalOld, { ...dated('1500-06-01'), conventions: plain });
+    for (const id of ['luu_thai_tue', 'thien_duc', 'nguyet_duc']) assert.deepEqual([old.capabilities[id].status, old.capabilities[id].reason], ['BLOCKED_SOURCE', 'CONVERTER_RANGE_NOT_VALIDATED']);
+    assert.equal(old.view.lunarYear, null);
+    // A caller-supplied yearBranch with no date is unaffected: it still places thien_duc, nguyet_duc and the pointer.
+    const bo = createFortuneTimeContext(natalOld, { view: { yearBranch: 'Thân', timezone: TZ }, conventions: plain });
+    assert.deepEqual([bo.view.yearBranch, bo.capabilities.thien_duc.status, bo.capabilities.luu_thai_tue.status], ['Thân', 'SUPPORTED', 'SUPPORTED']);
+    assert.deepEqual(bo.summary.supportedWithConvention, []);
 });

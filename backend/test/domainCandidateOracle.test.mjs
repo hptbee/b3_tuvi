@@ -16,7 +16,7 @@ assert.equal(golden.oracle, ORACLE_ID);
 
 // 1. Hand-built synthetic boxes reproduce the hand-derived expectations.
 const cases = golden.syntheticCases;
-assert.ok(cases.length >= 30, 'synthetic boundary cases present');
+assert.ok(cases.length >= 100, 'synthetic boundary cases present');
 assert.deepEqual(checkSyntheticCases(cases), []);
 for (const id of CANDIDATE_IDS) assert.ok(cases.some(k => k.candidateId === id && !k.expectError), `synthetic case for ${id}`);
 assert.ok(cases.filter(k => k.expectError).length >= 4, 'malformed-chart cases present');
@@ -103,6 +103,37 @@ assert.ok(derived.packetComparison.length >= 70);
 // Neither the DE-P2-01 Thiên Không choice nor the E-1 correction moves the union; only the E-2 reading does.
 assert.deepEqual([...new Set(derived.unions.allCombinations.filter(c => c.readings['DE-P2-09'] === 'host_e2').map(c => c.gain))], [derived.unions.host.gain]);
 assert.deepEqual([...new Set(derived.unions.allCombinations.filter(c => c.readings['DE-P2-09'] === 'flank_e2').map(c => c.gain))], [derived.unions.flank.gain]);
+
+// 4b. Revision 2 (CO-1). Every prepared candidate has the reading and hand-built boxes for its co-host
+// clauses; DE-P2-06 and DE-P2-09 abstain. Worker A's figures are compared after the oracle's own
+// derivation: a difference is allowed only when listed, with a reason, in workerAComparison.
+const PREPARED = ['DE-P2-01', 'DE-P2-02', 'DE-P2-03', 'DE-P2-04', 'DE-P2-05', 'DE-P2-07'];
+for (const id of CANDIDATE_IDS) assert.equal(readingIds(id).includes('co1_fail_closed'), PREPARED.includes(id), id);
+for (const id of PREPARED) {
+    const co = cases.filter(k => k.scope === 'co1' && k.candidateId === id);
+    assert.ok(co.length >= 6, `${id}: CO-1 synthetic cases`);
+    for (const outcome of ['POSITIVE', 'EXCLUDED']) assert.ok(co.some(k => k.expected.co1_fail_closed === outcome), `${id}: ${outcome} case`);
+    const r = derived.candidates[id].readings.co1_fail_closed;
+    assert.equal(r.positives, r.exclusionHits + r.unresolved + r.net);
+    assert.equal(r.net, r.overlapWithEligible + r.gain);
+    // CO-1 can only withhold: never more net charts than the reading without it.
+    const base = derived.candidates[id].readings[id === 'DE-P2-01' ? 'without_thien_khong' : id === 'DE-P2-07' ? 'errata_e1_six_adverse_fail_closed' : derived.candidates[id].packetReading];
+    assert.equal(r.positives, base.positives);
+    assert.ok(r.net <= base.net, `${id}: CO-1 widened the candidate`);
+}
+assert.ok(['DE-P2-01', 'DE-P2-02', 'DE-P2-03', 'DE-P2-05'].every(id => cases.some(k => k.candidateId === id && k.expected?.co1_fail_closed === 'UNRESOLVED')));
+assert.equal(derived.unions.co1.readings['DE-P2-06'], null);
+assert.equal(derived.unions.co1.readings['DE-P2-09'], null);
+const cmp = golden.workerAComparison;
+const listed = new Set(cmp.differences.flatMap(d => d.metrics.map(m => `${d.candidateId || `union:${d.union}`}|${m}`)));
+for (const d of cmp.differences) assert.ok(typeof d.reason === 'string' && d.reason.length > 40);
+for (const [id, figures] of Object.entries(cmp.figures)) for (const [metric, value] of Object.entries(figures)) {
+    const oracle = derived.candidates[id].readings.co1_fail_closed[metric];
+    assert.equal(oracle !== value, listed.has(`${id}|${metric}`), `${id} ${metric}: oracle ${oracle}, Worker A ${value}`);
+}
+assert.equal(derived.unions.co1.gain !== cmp.unionGain, listed.has('union:co1|gain'));
+for (const d of cmp.differences.filter(x => x.charts)) for (const input of d.charts)
+    assert.equal(evaluateCandidate(rawBoxesFor(input), d.candidateId, 'co1_fail_closed').outcome, 'EXCLUDED');
 
 // 5. Independence guard: the oracle does not import the evaluators it is meant to check.
 const source = readFileSync(join(BACKEND, 'scripts', 'domainCandidateOracle.mjs'), 'utf8');
