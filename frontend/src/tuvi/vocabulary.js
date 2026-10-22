@@ -9,8 +9,30 @@ export const STATE_TEXT = Object.freeze({
   missing: 'Chưa có dữ liệu',
   loading: 'Đang tải…',
   temporaryError: 'Chưa tải được thông tin. Vui lòng thử lại.',
+  invalidInput: 'Thông tin gửi lên chưa hợp lệ. Vui lòng kiểm tra các mục đã nhập rồi thử lại.',
+  networkError: 'Chưa kết nối được máy chủ. Vui lòng thử lại sau ít phút.',
   retry: 'Thử lại'
 });
+
+export const TIME_TEXT = Object.freeze({
+  modernConvention: 'Đối chiếu theo quy ước phần mềm hiện đại; lời luận vận hạn chưa được phát hành.',
+  clearMinor: 'Xóa lựa chọn Tiểu hạn',
+  clearMajor: 'Xóa lựa chọn Đại hạn',
+  focusMinor: 'Xem Tiểu hạn trên lá số',
+  focusMajor: 'Xem Đại hạn trên lá số',
+  applied: 'Đã áp dụng',
+  draft: 'Bản nhập chưa áp dụng'
+});
+
+const SOURCE_PROFILE_TEXT = Object.freeze({
+  'tan-bien': 'Tử Vi Đẩu Số Tân Biên',
+  'modern-108s': 'Hồ sơ hiện đại 108 sao'
+});
+
+export function sourceProfileText(profile) {
+  return typeof profile === 'string' && Object.hasOwn(SOURCE_PROFILE_TEXT, profile)
+    ? SOURCE_PROFILE_TEXT[profile] : 'Hồ sơ chưa có tên hiển thị';
+}
 
 export function rateLimitText(seconds) {
   return seconds > 0

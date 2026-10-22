@@ -38,6 +38,15 @@ test('explicit male age1, age2 and age120 map source positions, then clear', asy
   await page.getByLabel('Hồ sơ Tiểu hạn', { exact: true }).selectOption('');
   await expect(panel).toContainText('Chọn hồ sơ và nhập tuổi mụ');
   await expect(panel).not.toContainText('Tuổi mụ 120:');
+  await apply(page, 2);
+  await panel.getByRole('button', { name: 'Xem Tiểu hạn trên lá số', exact: true }).click();
+  await expect(page.locator('.chart-time-focus')).toContainText('Đang đánh dấu thời gian');
+  await expect(page.locator('.palace-box.is-time-focused')).toHaveCount(1);
+  await panel.getByRole('button', { name: 'Xóa lựa chọn Tiểu hạn', exact: true }).click();
+  await expect(page.locator('.palace-box.is-time-focused')).toHaveCount(0);
+  await expect(page.getByLabel('Hồ sơ Tiểu hạn', { exact: true })).toHaveValue('');
+  await expect(page.getByLabel('Tuổi mụ nhập trực tiếp', { exact: true })).toHaveValue('');
+  await expect(panel.getByRole('button', { name: 'Xem Tiểu hạn trên lá số', exact: true })).toHaveCount(0);
 });
 
 test('female explicit ages use the reviewed reverse direction', async ({ page }) => {

@@ -13,6 +13,33 @@ const combination = { _id: 'same-id', name: 'Cách minh họa', type: 'cat_cach'
 const matched = (name = combination.name) => ({ count: 1, combinations: [{ ...combination, name }] });
 const reply = (route, body, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
 
+test('formation filters combine and clear without leaving hidden highlights at 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.route('**/api/combinations/match', route => reply(route, { count: 2, combinations: [combination,
+    { ...combination, _id: 'other-id', catalogId: 'other', name: 'Cách phụ', type: 'dac_biet_cach', placements: [{ star: 'Thiên Việt', starId: 'thien_viet', palaces: [4] }] },
+  ] }));
+  await page.goto(chartUrl);
+  const panel = page.locator('.cach-cuc-panel');
+  await panel.getByRole('button', { name: 'Cách minh họa', exact: true }).click();
+  await panel.getByRole('button', { name: 'Xem trên lá số: Cách minh họa', exact: true }).click();
+  await expect(page.locator('.palace-box.is-formation')).toHaveCount(1);
+  await expect(panel.locator('.cach-cuc-highlight-status')).toContainText('Cách minh họa');
+  await page.getByRole('combobox', { name: 'Lọc theo nhóm', exact: true }).selectOption('dac_biet_cach');
+  await expect(panel.getByRole('button', { name: 'Cách minh họa', exact: true })).toHaveCount(0);
+  await expect(panel.getByRole('button', { name: 'Cách phụ', exact: true })).toBeVisible();
+  // A hidden card's highlight stays explicit and can always be cleared.
+  await panel.getByRole('button', { name: 'Bỏ đánh dấu cách cục', exact: true }).click();
+  await expect(page.locator('.palace-box.is-formation')).toHaveCount(0);
+  await page.getByRole('combobox', { name: 'Lọc theo cung', exact: true }).selectOption('2');
+  await expect(panel.locator('.cach-cuc-card')).toHaveCount(0);
+  await panel.getByRole('button', { name: 'Xóa bộ lọc', exact: true }).focus();
+  await page.keyboard.press('Enter');
+  await expect(panel.locator('.cach-cuc-card')).toHaveCount(2);
+  await expect(page.getByRole('combobox', { name: 'Lọc theo cung', exact: true })).toHaveValue('');
+  await expect(page.getByRole('combobox', { name: 'Lọc theo nhóm', exact: true })).toHaveValue('');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test('keyboard opens and closes technical details at 320px with a valid disclosure relationship', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });
   await page.route('**/api/combinations/match', route => reply(route, matched()));
@@ -27,7 +54,8 @@ test('keyboard opens and closes technical details at 320px with a valid disclosu
   await page.keyboard.press('Enter');
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   await expect(detail).toBeVisible();
-  await expect(detail).toContainText('Hồ sơ nguồn: modern-108s · phiên bản công thức s9-v1');
+  await expect(detail).toContainText('Hồ sơ nguồn: Hồ sơ hiện đại 108 sao · phiên bản công thức s9-v1');
+  await expect(detail).toContainText('Mã hồ sơ: modern-108s');
   const panel = page.locator('.cach-cuc-panel');
   for (const prose of [combination.description, combination.formula_text, combination.summary, combination.disclaimer]) await expect(panel).not.toContainText(prose);
   await expect(panel.getByText('Chưa xác thực — không phải kết luận về cuộc đời')).toBeVisible();
@@ -53,7 +81,7 @@ test('failed match retries the committed chart without another chart generation'
   });
   await page.goto(chartUrl);
   await expect(page.locator('.center-info')).toContainText('8:00 · Thìn');
-  await expect(page.locator('.cach-cuc-panel').getByRole('alert')).toContainText('Không tải được cách cục');
+  await expect(page.locator('.cach-cuc-panel').getByRole('alert')).toContainText('Chưa tải được thông tin. Vui lòng thử lại.');
   await expect(page.locator('.cach-cuc-panel')).not.toContainText('Private');
   await page.getByText('Chỉnh sửa thông tin', { exact: true }).click();
   await page.getByRole('combobox', { name: 'Giờ sinh', exact: true }).selectOption('10');
@@ -72,7 +100,7 @@ test('malformed successful match data is recoverable and does not replace the ch
   let recovering = false;
   await page.route('**/api/combinations/match', route => reply(route, recovering ? matched() : { combinations: [{ ...combination, name: '' }] }));
   await page.goto(chartUrl);
-  await expect(page.locator('.cach-cuc-panel').getByRole('alert')).toContainText('Không tải được cách cục');
+  await expect(page.locator('.cach-cuc-panel').getByRole('alert')).toContainText('Chưa tải được thông tin. Vui lòng thử lại.');
   await expect(page.locator('.palace-box')).toHaveCount(12);
   await expect(page.getByText('Không phát hiện cách cục đặc biệt nào trong lá số này.')).toHaveCount(0);
   recovering = true;

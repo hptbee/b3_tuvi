@@ -1,6 +1,58 @@
 import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 
+// Real server error shape plus non-JSON failures: never render backend content.
+for (const failure of [
+  { status: 400, body: JSON.stringify({ error: { code: 'INVALID_INPUT', message: 'PRIVATE invalid detail' } }), contentType: 'application/json', message: 'Thông tin gửi lên chưa hợp lệ' },
+  { status: 429, body: JSON.stringify({ error: { code: 'RATE_LIMITED', message: 'PRIVATE rate detail' } }), contentType: 'application/json', message: 'Bạn gửi yêu cầu quá nhanh', headers: { 'Retry-After': '7' } },
+  { status: 500, body: '<html>PRIVATE gateway detail</html>', contentType: 'text/html', message: 'Chưa tải được thông tin' },
+]) {
+  test(`chart ${failure.status} is readable and retries without exposing its response`, async ({ page }) => {
+    let recovering = false;
+    await page.route('**/api/charts/generate', route => recovering ? route.continue() : route.fulfill({
+      status: failure.status, body: failure.body, contentType: failure.contentType, headers: failure.headers,
+    }));
+    await page.goto('/la-so?day=15&month=6&year=1990&hour=8&gender=1');
+    const alert = page.getByRole('alert');
+    await expect(alert).toContainText(failure.message);
+    await expect(alert).not.toContainText('PRIVATE');
+    await expect(alert).not.toContainText('[object Object]');
+    await expect(page.locator('.palace-box')).toHaveCount(0);
+    recovering = true;
+    await page.getByRole('button', { name: 'Thử lại', exact: true }).click();
+    await expect(page.locator('.palace-box')).toHaveCount(12);
+    await expect(alert).toHaveCount(0);
+  });
+}
+
+for (const target of [
+  { endpoint: 'interpretations/analyze', panel: '.evidence-panel', retry: 'Tải lại cấu trúc cung' },
+  { endpoint: 'combinations/match', panel: '.cach-cuc-panel', retry: 'Thử lại cách cục' },
+]) {
+  for (const failure of [
+    { status: 400, message: 'Thông tin gửi lên chưa hợp lệ', body: JSON.stringify({ error: { code: 'INVALID_INPUT', message: 'PRIVATE invalid details' } }), contentType: 'application/json' },
+    { status: 429, message: 'Bạn gửi yêu cầu quá nhanh', body: JSON.stringify({ error: { code: 'RATE_LIMITED', message: 'PRIVATE rate details' } }), contentType: 'application/json' },
+    { status: 500, message: 'Chưa tải được thông tin', body: '<html>PRIVATE gateway details</html>', contentType: 'text/html' },
+  ]) {
+    test(`${target.endpoint} ${failure.status} preserves chart and recovers safely`, async ({ page }) => {
+      let recovering = false;
+      await page.route(`**/api/${target.endpoint}`, route => recovering ? route.continue() : route.fulfill({
+        status: failure.status, contentType: failure.contentType, body: failure.body,
+      }));
+      await page.goto('/la-so?day=15&month=6&year=1990&hour=8&gender=1');
+      const panel = page.locator(target.panel);
+      await expect(panel.getByRole('alert')).toContainText(failure.message);
+      await expect(panel).not.toContainText('PRIVATE');
+      await expect(panel).not.toContainText('[object Object]');
+      await expect(page.locator('.palace-box')).toHaveCount(12);
+      recovering = true;
+      await panel.getByRole('button', { name: target.retry, exact: true }).click();
+      await expect(panel.getByRole('alert')).toHaveCount(0);
+      await expect(page.locator('.palace-box')).toHaveCount(12);
+    });
+  }
+}
+
 const chartUrl = '/la-so?day=15&month=6&year=1990&hour=8&gender=1';
 
 test('invalid calendar date is explained and the corrected form succeeds', async ({ page }) => {
@@ -39,7 +91,7 @@ test('a combination API failure does not appear as an empty match result', async
     status: 500, contentType: 'application/json', body: JSON.stringify({ error: 'Lỗi đối chiếu cách cục' })
   }));
   await page.goto(chartUrl);
-  await expect(page.getByRole('alert')).toContainText('Không tải được cách cục');
+  await expect(page.getByRole('alert')).toContainText('Chưa tải được thông tin. Vui lòng thử lại.');
   await expect(page.locator('.palace-box')).toHaveCount(12);
   await expect(page.locator('.cach-cuc-loading')).toHaveCount(0);
   await expect(page.locator('.cach-cuc-empty')).not.toContainText('Không tìm thấy');

@@ -24,7 +24,7 @@ const RELATION_LABEL = { tamHop: 'Tam hợp', xungChieu: 'Xung chiếu', giap: '
  * relation props are display hints computed by the parent from API data.
  */
 function PalaceBox({ palace, position, onStarClick, onPalaceClick, selected = false, selectedStar = null, focused = false,
-    overlays = [], relation = null, formationStars = null, tuHoaBySource = null }) {
+    overlays = [], relation = null, formationStars = null, tuHoaBySource = null, timeFocused = false }) {
     if (!palace) return <div className={`palace-box empty pos-${position}`} />;
 
     const { id, cungName, canChi, branchName, stars, trangSinh, daiHan, thang, isTuan, isTriet, isMenh, isThan } = palace;
@@ -55,7 +55,7 @@ function PalaceBox({ palace, position, onStarClick, onPalaceClick, selected = fa
     const byList = list => stars.filter(star => star.list === list);
     const majors = byList('major');
     const boxClass = ['palace-box', `pos-${position}`, isTuan && 'has-tuan', isTriet && 'has-triet', isMenh && 'is-menh', isThan && 'is-than',
-        selected && 'is-selected', focused && 'is-focused', inFormation && 'is-formation', relation && RELATION_CLASS[relation]].filter(Boolean).join(' ');
+        selected && 'is-selected', focused && 'is-focused', timeFocused && 'is-time-focused', inFormation && 'is-formation', relation && RELATION_CLASS[relation]].filter(Boolean).join(' ');
 
     return (
         <section className={boxClass} data-position={position} aria-label={`Cung ${cungName}`}>
@@ -72,7 +72,8 @@ function PalaceBox({ palace, position, onStarClick, onPalaceClick, selected = fa
                 </button>
             </div>
 
-            {(isTuan || isTriet || overlays.length > 0 || inFormation || relation || selected) && <div className="palace-boundary-labels">
+            {(isTuan || isTriet || overlays.length > 0 || inFormation || relation || selected || timeFocused) && <div className="palace-boundary-labels">
+                {timeFocused && <span className="palace-label time-focus-label">Thời gian đang xem</span>}
                 {selected && <span className="selected-label">Đang chọn</span>}
                 {isTuan && <span className="tuan-label">Tuần</span>}
                 {isTriet && <span className="triet-label">Triệt</span>}

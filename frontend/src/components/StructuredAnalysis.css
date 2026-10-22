@@ -35,6 +35,11 @@
 .modern-minor-controls input, .modern-minor-controls select { width: 100%; min-height: var(--target-min); max-width: 100%; padding: 0 var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font-weight: 400; text-overflow: ellipsis; }
 .modern-minor-controls button { min-height: var(--target-min); padding: 0 var(--space-4); border: 0; border-radius: var(--radius-sm); background: var(--accent); color: var(--on-accent); font-weight: 600; cursor: pointer; }
 .modern-minor-controls button:hover { background: var(--accent-strong); }
+.modern-minor-controls button:disabled { opacity: .55; cursor: default; }
+.modern-time-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+.modern-time-actions button { min-height: var(--target-min); max-width: 100%; padding: var(--space-2) var(--space-4); border: 1px solid var(--accent); border-radius: var(--radius-sm); background: var(--surface); color: var(--accent-strong); font: inherit; font-weight: 600; cursor: pointer; }
+.modern-time-actions button:hover { background: var(--accent-soft); }
+.modern-minor-panel :is(button, input, select, summary):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .modern-minor-controls [aria-invalid="true"] { border-color: var(--danger); }
 
 @media (max-width: 600px) {
@@ -42,4 +47,5 @@
   .evidence-detail, .modern-minor-panel { padding: var(--space-4); }
   .evidence-technical { padding: 0 var(--space-3); }
   .modern-minor-controls label, .modern-minor-controls button { flex-basis: 100%; }
+  .modern-time-actions button { width: 100%; }
 }

@@ -1,6 +1,6 @@
 import {
-  STATE_TEXT, rateLimitText, UNKNOWN_VALUE_TEXT, MATCH_STATUS_TEXT, FORMATION_CONDITION_TEXT,
-  BREAKING_CONDITION_TEXT, enumText, palacePickText
+  STATE_TEXT, TIME_TEXT, rateLimitText, UNKNOWN_VALUE_TEXT, MATCH_STATUS_TEXT, FORMATION_CONDITION_TEXT,
+  BREAKING_CONDITION_TEXT, enumText, palacePickText, sourceProfileText
 } from './vocabulary.js';
 
 it('keeps the five data states distinct', () => {
@@ -22,4 +22,18 @@ it('maps known enum values and never returns an unknown raw value', () => {
 
 it('starts a palace pick name with the palace label', () => {
   expect(palacePickText('Mệnh')).toBe('Mệnh: lời luận chưa được phát hành');
+});
+
+it('labels modern time controls without offering released interpretation', () => {
+  expect(TIME_TEXT.modernConvention).toContain('quy ước phần mềm hiện đại');
+  expect(TIME_TEXT.modernConvention).toContain('lời luận vận hạn chưa được phát hành');
+  expect(new Set([TIME_TEXT.focusMinor, TIME_TEXT.focusMajor, TIME_TEXT.clearMinor, TIME_TEXT.clearMajor]).size).toBe(4);
+});
+
+it('names known source profiles and never echoes unrecognised identifiers', () => {
+  expect(sourceProfileText('tan-bien')).toBe('Tử Vi Đẩu Số Tân Biên');
+  expect(sourceProfileText('modern-108s')).toBe('Hồ sơ hiện đại 108 sao');
+  for (const profile of ['PRIVATE', '__proto__', 'constructor', {}, null]) {
+    expect(sourceProfileText(profile)).toBe('Hồ sơ chưa có tên hiển thị');
+  }
 });

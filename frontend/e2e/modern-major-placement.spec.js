@@ -42,6 +42,16 @@ test('explicit major ages cover first/next/final periods and both nonplacements'
   await page.getByLabel('Hồ sơ Đại hạn', { exact: true }).selectOption('');
   await expect(panel).toContainText('Chọn hồ sơ và nhập tuổi mụ');
   await expect(page.getByLabel('Tuổi mụ cho Đại hạn', { exact: true })).toHaveValue('');
+  await apply(page, 15);
+  await panel.getByRole('button', { name: 'Xem Đại hạn trên lá số', exact: true }).click();
+  await expect(page.locator('.chart-time-focus')).toContainText('Đang đánh dấu thời gian');
+  await expect(page.locator('.palace-box.is-time-focused')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Bỏ đánh dấu thời gian', exact: true }).click();
+  await expect(page.locator('.palace-box.is-time-focused')).toHaveCount(0);
+  await panel.getByRole('button', { name: 'Xóa lựa chọn Đại hạn', exact: true }).click();
+  await expect(page.getByLabel('Hồ sơ Đại hạn', { exact: true })).toHaveValue('');
+  await expect(page.getByLabel('Tuổi mụ cho Đại hạn', { exact: true })).toHaveValue('');
+  await expect(panel.getByRole('button', { name: 'Xem Đại hạn trên lá số', exact: true })).toHaveCount(0);
 });
 
 test('female modern major direction is reversed with the same explicit age convention', async ({ page }) => {

@@ -4,7 +4,7 @@ import './StructuredAnalysis.css';
 import { publicApiFailure, WITHHELD_MESSAGE } from '../utils/publicApiFailure';
 import { BRIGHTNESS_LABELS } from '../tuvi/chartModel.js';
 import {
-  STATE_TEXT, UNKNOWN_VALUE_TEXT, MATCH_STATUS_TEXT, FORMATION_CONDITION_TEXT, BREAKING_CONDITION_TEXT,
+  STATE_TEXT, TIME_TEXT, UNKNOWN_VALUE_TEXT, MATCH_STATUS_TEXT, FORMATION_CONDITION_TEXT, BREAKING_CONDITION_TEXT,
   enumText, palacePickText
 } from '../tuvi/vocabulary.js';
 import {
@@ -99,7 +99,7 @@ function Detail({ statement, statements }) {
   );
 }
 
-export default function StructuredAnalysis({ userInfo, onAnalysis }) {
+export default function StructuredAnalysis({ userInfo, onAnalysis, onTimeFocus }) {
   const key = birthKey(userInfo);
   const [viewYearBranch, setViewYearBranch] = useState('');
   const [attempt, setAttempt] = useState(0);
@@ -167,10 +167,11 @@ export default function StructuredAnalysis({ userInfo, onAnalysis }) {
     })
       .then(async (response) => {
         let body;
+        let unreadable = false;
         try {
           body = await response.json();
         } catch {
-          throw new Error('invalid_json');
+          unreadable = true;
         }
         if (!mounted.current || id !== sequence.current || activeKey.current !== nextRequestKey) return;
         if (!response.ok) {
@@ -178,6 +179,7 @@ export default function StructuredAnalysis({ userInfo, onAnalysis }) {
           setState({ key: nextRequestKey, status: failure.kind, body: null, error: failure.message });
           return;
         }
+        if (unreadable) throw new Error('invalid_json');
         if (!validAnalysisBody(body) || !validMinorResponse(body, minorOption) || !validMajorResponse(body, majorOption)) {
           setState({ key: nextRequestKey, status: 'error', body: null, error: INVALID_ANALYSIS_MESSAGE });
           return;
@@ -222,6 +224,24 @@ export default function StructuredAnalysis({ userInfo, onAnalysis }) {
   useEffect(() => { onAnalysisRef.current = onAnalysis; }, [onAnalysis]);
   useEffect(() => { onAnalysisRef.current?.(reportStatus, reportBody); }, [reportStatus, reportBody]);
 
+  const onTimeFocusRef = useRef(onTimeFocus);
+  useEffect(() => { onTimeFocusRef.current = onTimeFocus; }, [onTimeFocus]);
+  // A changed request or draft invalidates any previously selected time placement.
+  useEffect(() => { onTimeFocusRef.current?.(null); }, [requestKey, minorDraft.profile, minorDraft.age, majorDraft.profile, majorDraft.age]);
+
+  const clearMinor = () => {
+    onTimeFocusRef.current?.(null);
+    setMinorDraftState(null);
+    setMinorCommittedState(null);
+    setMinorError('');
+  };
+  const clearMajor = () => {
+    onTimeFocusRef.current?.(null);
+    setMajorDraftState(null);
+    setMajorCommittedState(null);
+    setMajorError('');
+  };
+
   const retry = () => {
     const nextAttempt = attempt + 1;
     focusAfterRetry.current = `${key}:${viewYearBranch}:${minorKey}:${majorKey}:${nextAttempt}`;
@@ -238,6 +258,7 @@ export default function StructuredAnalysis({ userInfo, onAnalysis }) {
   };
   const applyMinor = (event) => {
     event.preventDefault();
+    onTimeFocusRef.current?.(null);
     const age = Number(minorDraft.age);
     if (minorDraft.profile !== MINOR_PROFILE || minorDraft.age.trim() === ''
       || !Number.isInteger(age) || age < 1 || age > 120) {
@@ -259,6 +280,7 @@ export default function StructuredAnalysis({ userInfo, onAnalysis }) {
   };
   const applyMajor = (event) => {
     event.preventDefault();
+    onTimeFocusRef.current?.(null);
     const age = Number(majorDraft.age);
     if (!MAJOR_PROFILES.includes(majorDraft.profile) || majorDraft.age.trim() === ''
       || !Number.isInteger(age) || age < 1 || age > 125) {
@@ -350,7 +372,8 @@ export default function StructuredAnalysis({ userInfo, onAnalysis }) {
           </section>
         )}
         <section className="modern-minor-panel" aria-labelledby="modern-minor-heading">
-          <h3 id="modern-minor-heading">Vị trí Tiểu hạn — hồ sơ phần mềm iztro</h3>
+          <h3 id="modern-minor-heading" tabIndex={-1}>Vị trí Tiểu hạn — hồ sơ phần mềm iztro</h3>
+          <p>{TIME_TEXT.modernConvention}</p>
           <details className="evidence-technical">
             <summary>Phạm vi đối chiếu Tiểu hạn và cách nhập tuổi</summary>
           <p id="modern-minor-help">Bạn nhập tuổi mụ; ứng dụng không tự tính tuổi từ ngày hoặc năm xem. Chỉ đối chiếu vị trí trên lá số, chưa có luận vận hạn.</p>
@@ -370,7 +393,9 @@ export default function StructuredAnalysis({ userInfo, onAnalysis }) {
                 onChange={event => changeMinorDraft({ age: event.target.value })} />
             </label>
             <button type="submit">Áp dụng tuổi mụ</button>
+            <button type="button" onClick={clearMinor} disabled={!minorDraft.profile && !minorDraft.age && !minorOption}>{TIME_TEXT.clearMinor}</button>
           </form>
+          {minorOption && <p>{minorDirty ? `${TIME_TEXT.draft}. Lựa chọn trước đó` : TIME_TEXT.applied}: Tiểu hạn, tuổi mụ {minorOption.nominalAge}.</p>}
           {minorError && minorDraftState?.key === key && <p id="modern-minor-error" role="alert">{minorError}</p>}
           <div aria-live="polite">
             {minorDirty ? <p>Chưa áp dụng thay đổi. Chọn hồ sơ, nhập tuổi mụ rồi chọn “Áp dụng tuổi mụ”.</p>
@@ -380,10 +405,14 @@ export default function StructuredAnalysis({ userInfo, onAnalysis }) {
                   : current.status === 'ready' ? <p>Chưa thể đối chiếu vị trí theo hồ sơ này; chưa có vị trí được xác nhận.</p>
                     : <p>Chưa có vị trí được xác nhận cho tuổi mụ đã áp dụng.</p>}
           </div>
+          {typeof onTimeFocus === 'function' && !minorDirty && minorOption && current.status === 'ready' && minorPlacement?.status === 'branch_placed' && minorPlacement.palaceMapping === 'mapped' && (
+            <div className="modern-time-actions"><button type="button" onClick={() => onTimeFocusRef.current?.('tieu_han_modern')}>{TIME_TEXT.focusMinor}</button></div>
+          )}
           <p>Nguồn phần mềm: <a href={`https://github.com/SylarLong/iztro/blob/${MINOR_PIN}/src/astro/palace.ts#L185-L233`}>iztro — mã nguồn Tiểu hạn tại phiên bản đã đối chiếu</a>.</p>
         </section>
         <section className="modern-minor-panel" aria-labelledby="modern-major-heading">
-          <h3 id="modern-major-heading">Vị trí Đại hạn — hồ sơ phần mềm iztro</h3>
+          <h3 id="modern-major-heading" tabIndex={-1}>Vị trí Đại hạn — hồ sơ phần mềm iztro</h3>
+          <p>{TIME_TEXT.modernConvention}</p>
           <details className="evidence-technical">
             <summary>Phạm vi đối chiếu Đại hạn và cách nhập tuổi</summary>
           <p id="modern-major-help">Bạn nhập tuổi mụ; ứng dụng không tự tính tuổi từ ngày hoặc năm xem. Chỉ đối chiếu vị trí trên lá số, chưa có luận vận hạn. Hồ sơ can và chi dùng can năm sinh âm lịch do máy chủ tính trên lá số B3, không đồng nhất toàn bộ lịch iztro.</p>
@@ -404,7 +433,9 @@ export default function StructuredAnalysis({ userInfo, onAnalysis }) {
                 aria-invalid={Boolean(majorError)} onChange={event => changeMajorDraft({ age: event.target.value })} />
             </label>
             <button type="submit">Áp dụng tuổi mụ Đại hạn</button>
+            <button type="button" onClick={clearMajor} disabled={!majorDraft.profile && !majorDraft.age && !majorOption}>{TIME_TEXT.clearMajor}</button>
           </form>
+          {majorOption && <p>{majorDirty ? `${TIME_TEXT.draft}. Lựa chọn trước đó` : TIME_TEXT.applied}: Đại hạn, tuổi mụ {majorOption.nominalAge}.</p>}
           {majorError && <p id="modern-major-error" role="alert">{majorError}</p>}
           <div aria-live="polite">
             {majorDirty ? <p>Chưa áp dụng thay đổi Đại hạn. Chọn hồ sơ, nhập tuổi mụ rồi áp dụng.</p>
@@ -417,6 +448,9 @@ export default function StructuredAnalysis({ userInfo, onAnalysis }) {
                       ? <p>Tuổi mụ {majorOption.nominalAge} vượt khoảng Đại hạn cuối cùng theo hồ sơ này; không lặp lại chu kỳ.</p>
                       : <p>Chưa có vị trí Đại hạn được xác nhận cho tuổi mụ đã áp dụng.</p>}
           </div>
+          {typeof onTimeFocus === 'function' && !majorDirty && majorOption && current.status === 'ready' && majorPlacement?.status === 'branch_placed' && majorPlacement.palaceMapping === 'mapped' && (
+            <div className="modern-time-actions"><button type="button" onClick={() => onTimeFocusRef.current?.('dai_han_modern')}>{TIME_TEXT.focusMajor}</button></div>
+          )}
           {!majorDirty && majorOption?.profile === MAJOR_MUTAGEN_PROFILE && current.status === 'ready' && majorPlacement?.status === 'branch_placed' && (
             <div>
               <p>Tứ Hóa theo can Đại hạn, bảng mặc định iztro tại phiên bản ghim nguồn: đối chiếu sao gốc trên các cung vật lý của lá số gốc. Không thêm sao hoặc đổi vai trò cung; chưa có lời luận vận hạn.</p>

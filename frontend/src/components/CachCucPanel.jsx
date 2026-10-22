@@ -2,6 +2,8 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { API_BASE } from '../apiBase';
 import { FORMATION_TYPES, certaintyLabel, gradeLabel, mapFormations, palacePhrase, palaceText } from '../tuvi/formationModel';
 import './CachCucPanel.css';
+import { publicApiFailure } from '../utils/publicApiFailure';
+import { sourceProfileText } from '../tuvi/vocabulary';
 
 // Presentation tones only; the type classification itself comes from the API.
 const TYPE_CONFIG = {
@@ -10,6 +12,9 @@ const TYPE_CONFIG = {
   hung_bai_cach:   { label: 'Hung Bại Cách', color: '#674339', bg: '#f7f0eb', icon: '◇' },
 };
 const toneStyle = cfg => ({ '--tone': cfg.color, '--tone-soft': cfg.bg });
+class FormationRequestError extends Error {
+  constructor(message) { super('Formation request failed'); this.publicMessage = message; }
+}
 
 function chartFingerprint(chartData, userInfo) {
   const tv = chartData?.tuviInfo;
@@ -38,7 +43,7 @@ function chartFingerprint(chartData, userInfo) {
 }
 
 function sourceLine(formation) {
-  const profile = formation.sourceProfile ?? 'chưa khai báo';
+  const profile = sourceProfileText(formation.sourceProfile);
   return formation.formulaVersion
     ? `Hồ sơ nguồn: ${profile} · phiên bản công thức ${formation.formulaVersion}`
     : `Hồ sơ nguồn: ${profile}`;
@@ -52,6 +57,7 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
   const [result, setResult] = useState({ key: '', formations: [], error: '' });
   const [expanded, setExpanded] = useState(null);
   const [palaceFilter, setPalaceFilter] = useState({ key: '', value: '' });
+  const [typeFilter, setTypeFilter] = useState({ key: '', value: '' });
   const heading = useRef(null);
   const retryButton = useRef(null);
   const focusAfterRetry = useRef(null);
@@ -95,8 +101,10 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
       })
     })
       .then(async response => {
-        const data = await response.json();
-        if (!response.ok) throw new Error('Invalid combination response');
+        const data = await response.json().catch(() => null);
+        if (!response.ok) {
+          throw new FormationRequestError(publicApiFailure(response, data).message);
+        }
         return mapFormations(data);
       })
       .then(formations => {
@@ -105,9 +113,11 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
         setExpanded(null);
         onFormationsRef.current?.(formations);
       })
-      .catch(() => {
+      .catch(failure => {
         if (controller.signal.aborted) return;
-        setResult({ key, formations: [], error: 'Không tải được cách cục. Vui lòng thử lại.' });
+        // Only messages constructed above may leave the request boundary.
+        const message = failure instanceof FormationRequestError ? failure.publicMessage : publicApiFailure({ status: failure instanceof TypeError ? 0 : 500 }, null).message;
+        setResult({ key, formations: [], error: message });
         onFormationsRef.current?.([]);
       });
     return () => controller.abort();
@@ -121,7 +131,9 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
   const palaceOptions = [...new Set(formations.flatMap(f => f.palaceIds))].sort((a, b) => a - b);
   const chosen = palaceFilter.key === chartKey ? Number(palaceFilter.value) : 0;
   const activePalace = palaceOptions.includes(chosen) ? chosen : 0;
-  const visible = activePalace ? formations.filter(f => f.palaceIds.includes(activePalace)) : formations;
+  const activeType = typeFilter.key === chartKey && FORMATION_TYPES.includes(typeFilter.value) ? typeFilter.value : '';
+  const visible = formations.filter(f => (!activePalace || f.palaceIds.includes(activePalace)) && (!activeType || f.type === activeType));
+  const highlighted = formations.find(f => f.id === highlightedId);
   const filterId = `${instanceId}-palace-filter`;
 
   const grouped = Object.fromEntries(FORMATION_TYPES.map(type => [type, formations.filter(f => f.type === type)]));
@@ -169,16 +181,31 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
         </div>
       )}
 
-      {!loading && palaceOptions.length > 0 && (
+      {!loading && formations.length > 0 && (
         <div className="cach-cuc-filter">
+          <label htmlFor={`${instanceId}-type-filter`}>Lọc theo nhóm</label>
+          <select id={`${instanceId}-type-filter`} value={activeType} onChange={event => setTypeFilter({ key: chartKey, value: event.target.value })}>
+            <option value="">Tất cả nhóm</option>
+            {FORMATION_TYPES.map(type => <option key={type} value={type}>{TYPE_CONFIG[type].label} ({grouped[type].length})</option>)}
+          </select>
           <label htmlFor={filterId}>Lọc theo cung</label>
           <select id={filterId} value={activePalace || ''} onChange={event => setPalaceFilter({ key: chartKey, value: event.target.value })}>
             <option value="">Tất cả cung</option>
             {palaceOptions.map(id => <option key={id} value={id}>{palaceText(chartData, id)}</option>)}
           </select>
-          {activePalace > 0 && <span className="cach-cuc-filter-count" role="status">Đang hiển thị {visible.length} / {formations.length} cách cục</span>}
+          <span className="cach-cuc-filter-count" role="status">Đang hiển thị {visible.length} / {formations.length} cách cục</span>
+          {(activePalace > 0 || activeType) && <button type="button" onClick={() => {
+            setPalaceFilter({ key: chartKey, value: '' });
+            setTypeFilter({ key: chartKey, value: '' });
+            document.getElementById(`${instanceId}-type-filter`)?.focus();
+          }}>Xóa bộ lọc</button>}
         </div>
       )}
+      {highlighted && <div className="cach-cuc-highlight-status" role="status">
+        <p>Đang đánh dấu cách cục <strong>{highlighted.name}</strong> trên lá số, gồm {highlighted.palaceIds.length} cung.</p>
+        {onHighlight && <button type="button" onClick={() => { onHighlight(null); heading.current?.focus(); }}>Bỏ đánh dấu cách cục</button>}
+      </div>}
+      {!loading && formations.length > 0 && visible.length === 0 && <p className="cach-cuc-empty" role="status">Không có cách cục phù hợp bộ lọc đang chọn. Hãy xóa bộ lọc để xem tất cả kết quả.</p>}
 
       {FORMATION_TYPES.map(type => {
         const list = visible.filter(f => f.type === type);
@@ -227,12 +254,13 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
                   <p className="card-desc card-withheld">Lời luận cho cách cục này chưa được phát hành.</p>
                   {typeof onHighlight === 'function' && (
                     <button type="button" className="cach-cuc-highlight" aria-pressed={isHighlighted} aria-label={`Xem trên lá số: ${formation.name}`} onClick={() => onHighlight(isHighlighted ? null : formation.id)}>
-                      Xem trên lá số
+                      {isHighlighted ? 'Bỏ đánh dấu trên lá số' : 'Xem trên lá số'}
                     </button>
                   )}
                     <div className="card-detail" id={detailId} hidden={!isExpanded}>
                       <span className="formula-label">Chi tiết kỹ thuật</span>
                       <span className="card-source">{sourceLine(formation)}</span>
+                      {formation.sourceProfile && <span className="card-source">Mã hồ sơ: <code>{formation.sourceProfile}</code></span>}
                     </div>
                 </div>
               ); })}
