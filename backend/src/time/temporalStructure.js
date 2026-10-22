@@ -99,7 +99,7 @@ export function luuThaiTuePosition(normalizedChart, rawOptions = {}) {
     if (hasDate) {
         const d = view.date;
         if (!onlyKeys(d, ['day', 'month', 'year']) || Object.keys(d).length !== 3 || ![d.day, d.month, d.year].every(Number.isInteger)
-            || !validateChartInput({ ...d, hour: 0, gender: 1 }).ok || (d.year === 1200 && d.month === 1 && d.day < 31)) return result('INVALID_INPUT', 'INVALID_VIEW_DATE');
+            || !validateChartInput({ ...d, hour: 0, gender: 1 }, { legacyConverterRange: true }).ok || (d.year === 1200 && d.month === 1 && d.day < 31)) return result('INVALID_INPUT', 'INVALID_VIEW_DATE');
     }
     if (Object.hasOwn(view, 'timezone') && view.timezone !== TIMEZONE) return result('UNSUPPORTED_CONVENTION', 'UNSUPPORTED_TIMEZONE');
     if (Object.hasOwn(conventions, 'yearBoundary') && conventions.yearBoundary !== YEAR_BOUNDARY) return result('UNSUPPORTED_CONVENTION', 'UNSUPPORTED_YEAR_BOUNDARY');

@@ -23,7 +23,9 @@ router.post('/ask', (req, res) => {
         }
         const result = analyzeChartRequest(req.body);
         if (result.status !== 200) {
-            return res.status(result.status).json({ ok: false, error: 'analysis_failed', prose: null });
+            // Calendar V4: a birth date outside the supported range carries the same machine code as /analyze and /charts/generate.
+            const code = result.body?.code === 'DATE_OUT_OF_SUPPORTED_RANGE' ? { code: result.body.code } : {};
+            return res.status(result.status).json({ ok: false, error: 'analysis_failed', prose: null, ...code });
         }
         const answer = answerQuestion(publicAnalysis(result.body), req.body.questionId, req.body.topic);
         res.status(answer.ok ? 200 : 400).json(answer);
