@@ -73,8 +73,8 @@ test('explicit sections: natal, view, age, profiles, structure, provenance, summ
     assert.deepEqual(dto.provenance.capabilitySources.luu_nien, []);
     // summary: supported vs unresolved partition all capabilities
     const all = Object.keys(dto.capabilities).sort();
-    assert.deepEqual([...dto.summary.supported, ...dto.summary.unresolved.map(u => u.id)].sort(), all);
-    assert.ok(dto.summary.supported.includes('luu_thai_tue'));
+    assert.deepEqual([...dto.summary.supported, ...dto.summary.supportedWithConvention, ...dto.summary.unresolved.map(u => u.id)].sort(), all);
+    assert.ok(dto.summary.supportedWithConvention.includes('luu_thai_tue') && !dto.summary.supported.includes('luu_thai_tue'));
     for (const id of ['luu_nien', 'luu_tinh', 'tu_hoa_han', 'tieu_han']) {
         assert.equal(dto.capabilities[id].status, 'BLOCKED_SOURCE');
         assert.ok(dto.summary.unresolved.some(u => u.id === id && u.status === 'BLOCKED_SOURCE'));
