@@ -21,9 +21,9 @@
     "claimHits": 770
   },
   "union": {
-    "net": 38,
-    "gain": 23,
-    "hypotheticalCoverage": 670
+    "net": 36,
+    "gain": 21,
+    "hypotheticalCoverage": 668
   },
   "entries": [
     {
@@ -113,11 +113,11 @@
       "enabled": false,
       "cohortDelta": {
         "positives": 50,
-        "exclusionHits": 32,
+        "exclusionHits": 34,
         "unresolved": 9,
-        "net": 9,
+        "net": 7,
         "overlapWithEligible": 7,
-        "gain": 2,
+        "gain": 0,
         "intensifierHits": 0
       },
       "intensifierOnNet": 0

@@ -13,8 +13,9 @@ import { calculateTuVi } from '../src/engine/tuviRules.mjs';
 import { normalizeChart } from '../src/engine/normalizeChart.js';
 import { interpretChart } from '../src/interpretation/pipeline.js';
 import {
-    CANDIDATE_GATE, CANDIDATE_STATUS, DEFAULT_CANDIDATE_PROFILE, evaluateDomainCandidates, validateCandidateProfile, withEnabledEntries
+    CANDIDATE_GATE, CANDIDATE_STATUS, DEFAULT_CANDIDATE_PROFILE, assertCommittedProfile, evaluateDomainCandidates, validateCandidateProfile, withEnabledEntries
 } from '../src/knowledge/semantics/candidateProfile.js';
+import { computeCandidateReport, render as renderReport } from '../scripts/domainCandidateReport.mjs';
 
 const BACKEND = fileURLToPath(new URL('../', import.meta.url));
 const ROOT = path.resolve(BACKEND, '..');
@@ -330,7 +331,7 @@ test('isolation: unreachable from server.js and app.js; no production module ref
     const own = readFileSync(path.join(BACKEND, 'src', 'knowledge', 'semantics', 'candidateProfile.js'), 'utf8');
     const specs = [...own.matchAll(/^import [^;]*?from '([^']+)'/gm)].map((m) => m[1]).sort();
     assert.deepEqual(specs, ['../../engine/palaceCatalog.js', '../../engine/starCatalog.js', '../conditional/contract.js', './condition.js',
-        './profiles/b3-domain-candidates.v1.json', 'node:util']);
+        './plainSnapshot.js', './profiles/b3-domain-candidates.v1.json', 'node:util']);
 });
 
 test('committed report: default totals untouched, synthetic cohort only', () => {
@@ -351,7 +352,7 @@ const IDS = { 'B3-DC-v1-001': 'DE-P2-01', 'B3-DC-v1-002': 'DE-P2-02', 'B3-DC-v1-
 // positives, exclusionHits, unresolved, net, overlapWithEligible, gain, intensifierHits (candidate-specs.json revision 2 cohort figures)
 const FIGURES = {
     'DE-P2-01': [22, 12, 6, 4, 4, 0, 0], 'DE-P2-02': [12, 1, 6, 5, 0, 5, 0], 'DE-P2-03': [28, 6, 12, 10, 0, 10, 0],
-    'DE-P2-04': [16, 10, 0, 6, 0, 6, 6], 'DE-P2-05': [50, 32, 9, 9, 7, 2, 0], 'DE-P2-07': [6, 0, 0, 6, 6, 0, 0]
+    'DE-P2-04': [16, 10, 0, 6, 0, 6, 6], 'DE-P2-05': [50, 34, 9, 7, 7, 0, 0], 'DE-P2-07': [6, 0, 0, 6, 6, 0, 0]
 };
 
 test('committed entries: prepared set of revision 2, stable ids, DE-P2-06 retired, all disabled, no wording or prose', () => {
@@ -390,7 +391,7 @@ test('committed report: per-entry figures, intensifier, union and coverage', () 
     assert.equal(report.entries.length, 6);
     for (const e of report.entries) assert.deepEqual(keys.map((k) => e.cohortDelta[k]), FIGURES[e.candidateId], e.candidateId);
     assert.deepEqual(report.entries.map((e) => e.intensifierOnNet), [0, 0, 0, 2, 0, 0], 'MATCH subset that carries the intensifier reason');
-    assert.deepEqual(report.union, { net: 38, gain: 23, hypotheticalCoverage: 670 });
+    assert.deepEqual(report.union, { net: 36, gain: 21, hypotheticalCoverage: 668 });
     assert.deepEqual(report.defaultTotals, { chartsWithAnyClaim: 647, claimHits: 770 });
 });
 
@@ -481,7 +482,9 @@ const FIXTURES = {
     ],
     'DE-P2-05': [
         ['Kinh Duong alone at Mui', T, 8, { [T]: ['kinh_duong'] }, 'MATCH'],
-        ['Kinh Duong with Thien Dong at Thin', T, 5, { [T]: ['kinh_duong', 'thien_dong'] }, 'MATCH'],
+        ['Kinh Duong with Thien Co at Thin', T, 5, { [T]: ['kinh_duong', 'thien_co'] }, 'EXCLUDED'],
+        ['item 5: Thien Dong opening (fail-closed exclusion)', T, 5, { [T]: ['kinh_duong', 'thien_dong'] }, 'EXCLUDED'],
+        ['Kinh Duong with a minor star only at Thin', T, 5, { [T]: ['kinh_duong', 'thien_khoi'] }, 'MATCH'],
         ['item 1: Tu Vi with Thien Tuong at Thin', T, 5, { [T]: ['kinh_duong', 'tu_vi', 'thien_tuong'] }, 'EXCLUDED'],
         ['item 1: Cu Mon at Thin', T, 5, { [T]: ['kinh_duong', 'cu_mon'] }, 'EXCLUDED'],
         ['item 2: Van Khuc at Mui', T, 8, { [T]: ['kinh_duong', 'van_khuc'] }, 'EXCLUDED'],
@@ -548,4 +551,71 @@ test('intensifier never changes the result: with and without the intensifier tre
 test('committed entries: facts failure is UNRESOLVED (never NO_MATCH or MATCH) for every entry', () => {
     const all = withEnabledEntries(DEFAULT_CANDIDATE_PROFILE, COMMITTED.map((e) => e.entryId));
     for (const bad of [{}, null, { ok: false }]) assert.ok(run(bad, all).entries.every((e) => e.result === 'UNRESOLVED'));
+});
+
+// ---------------------------------------------------------------- hardening (review findings)
+test('assertCommittedProfile: invalid or enabled-by-default profiles throw', () => {
+    assert.equal(assertCommittedProfile(PROFILE_FILE).entries.length, PROFILE_FILE.entries.length);
+    const enabled = clone(PROFILE_FILE);
+    enabled.entries[0].enabled = true;
+    assert.throws(() => assertCommittedProfile(enabled), /enabled false/);
+    assert.equal(validateCandidateProfile(enabled).ok, true, 'structurally valid; only the committed-file rule rejects it');
+    assert.throws(() => assertCommittedProfile({ ...clone(PROFILE_FILE), status: 'approved' }), /invalid committed candidate profile/);
+});
+
+test('prototype-pollution keys and over-long strings are rejected', () => {
+    const text = JSON.stringify(profileOf([entry(1)]));
+    for (const key of ['__proto__', 'constructor', 'prototype']) {
+        const top = JSON.parse(text.replace('"researchRef"', `"${key}":{"x":1},"researchRef"`));
+        assert.equal(validateCandidateProfile(top).ok, false, `${key} at profile level`);
+        const nested = JSON.parse(text.replace('"op":"star_present","target":"tai_bach","starId":"tu_vi"', `"op":"star_present","target":"tai_bach","starId":"tu_vi","${key}":{}`));
+        assert.equal(validateCandidateProfile(nested).ok, false, `${key} inside a condition`);
+    }
+    const long = (n) => 'x'.repeat(n);
+    for (const [label, over] of [['rollback', { rollback: long(1025) }], ['sourceProfile', { sourceProfile: long(1025) }], ['sourceEdition.sourceId', { sourceEdition: { sourceId: long(1025), editionId: 'b' } }],
+        ['locator role', { locators: [{ ...LOC, role: long(1025) }] }], ['locator entry', { locators: [{ ...LOC, entry: long(1025) }] }], ['huge string', { rollback: long(5000) }]]) {
+        assert.equal(validateCandidateProfile(profileOf([entry(1, over)])).ok, false, label);
+    }
+    assert.equal(validateCandidateProfile(profileOf([entry(1, { rollback: long(1024) })])).ok, true, '1024 characters is the bound');
+    assert.equal(validateCandidateProfile(profileOf([], { authority: `PROVISIONAL INTERNAL. Not an approval. Not a publication or release grant. ${long(1100)}` })).ok, false);
+    assert.equal(validateCandidateProfile(profileOf([], { researchRef: long(1025) })).ok, false);
+});
+
+test('bounds: at most 8 erratum refs, locator lineChars a positive integer, locator file under docs/knowledge', () => {
+    const errata = (n) => Array.from({ length: n }, (_, i) => `E-${i + 1}`);
+    assert.equal(validateCandidateProfile(profileOf([entry(1, { erratumRefs: errata(8) })])).ok, true);
+    assert.equal(validateCandidateProfile(profileOf([entry(1, { erratumRefs: errata(9) })])).ok, false);
+    for (const lineChars of [0, -1, 1.5, '3', null]) assert.equal(validateCandidateProfile(profileOf([entry(1, { locators: [{ ...LOC, lineChars }] })])).ok, false, `lineChars ${lineChars}`);
+    for (const line of [0, 1.5, '1']) assert.equal(validateCandidateProfile(profileOf([entry(1, { locators: [{ ...LOC, line }] })])).ok, false, `line ${line}`);
+    assert.equal(validateCandidateProfile(profileOf([entry(1, { locators: Array.from({ length: 33 }, () => clone(LOC)) })])).ok, false, 'at most 32 locators');
+    for (const file of ['../../../../Windows/win.ini', '/etc/passwd', 'docs/knowledge/../../backend/server.js', 'docs/knowledge/./x', 'docs/knowledge//x', 'C:\\Windows\\win.ini',
+        'docs\\knowledge\\x', 'docs/other/x.txt', 'backend/server.js', 'docs/knowledge/', '']) {
+        assert.equal(validateCandidateProfile(profileOf([entry(1, { locators: [{ ...LOC, file }] })])).ok, false, `file ${file}`);
+    }
+    assert.equal(validateCandidateProfile(profileOf([entry(1, { locators: [{ ...LOC, file: 'docs/knowledge/research/a-b/c_d.txt', entry: null }] })])).ok, true);
+});
+
+test('hostile chart: a Proxy or a throwing getter makes every enabled entry UNRESOLVED, never a throw', () => {
+    const all = withEnabledEntries(DEFAULT_CANDIDATE_PROFILE, COMMITTED.map((e) => e.entryId));
+    const good = cast([1990, 3, 15, 6, 1]);
+    const throwingOk = { get ok() { throw new Error('getter invoked'); } };
+    const throwingPalaces = Object.defineProperty({ ...good }, 'palaces', { enumerable: true, get() { throw new Error('getter invoked'); } });
+    const throwingProxy = new Proxy(good, { get() { throw new Error('trap'); }, getPrototypeOf() { throw new Error('trap'); } });
+    for (const hostile of [throwingOk, throwingPalaces, throwingProxy, new Proxy(good, {})]) {
+        let res;
+        assert.doesNotThrow(() => { res = run(hostile, all); });
+        assert.equal(res.ok, true);
+        assert.ok(res.entries.every((e) => e.result === 'UNRESOLVED' && e.reasons.includes('FAIL_CLOSED')));
+        assert.ok(res.entries.every((e) => e.reasons.includes('CHART_UNREADABLE')));
+    }
+    // Disabled entries are not evaluated at all, so a hostile chart is not even read.
+    assert.ok(run(throwingProxy, DEFAULT_CANDIDATE_PROFILE).entries.every((e) => e.result === 'DISABLED'));
+});
+
+test('report script: a fresh computation equals the committed report (so --check runs in CI)', () => {
+    const { report, problems } = computeCandidateReport();
+    assert.deepEqual(problems, []);
+    const committed = JSON.parse(readFileSync(path.join(ROOT, 'docs', 'engineering', 'semantic-engine', 'domain-candidates-report.json'), 'utf8'));
+    assert.deepEqual(report, committed);
+    assert.equal(renderReport(report).replace(/\r\n?/g, '\n'), readFileSync(path.join(ROOT, 'docs', 'engineering', 'semantic-engine', 'domain-candidates-report.json'), 'utf8').replace(/\r\n?/g, '\n'));
 });

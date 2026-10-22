@@ -1661,7 +1661,7 @@
           "line": 640,
           "lfLineSha256": "fb449441ce4a890307d58fd6a47b86e886046ca25605022e5f6c7799144aeaaa",
           "lineChars": 38,
-          "role": "co-host-compatible"
+          "role": "co-host-conflict"
         },
         {
           "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -1833,6 +1833,11 @@
                 "op": "star_present",
                 "target": "tai_bach",
                 "starId": "thien_luong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "thien_dong"
               }
             ]
           },
@@ -1935,11 +1940,11 @@
       ],
       "cohortDelta": {
         "positives": 50,
-        "exclusionHits": 32,
+        "exclusionHits": 34,
         "unresolved": 9,
-        "net": 9,
+        "net": 7,
         "overlapWithEligible": 7,
-        "gain": 2,
+        "gain": 0,
         "intensifierHits": 0
       },
       "rollback": "Set enabled to false or delete entry B3-DC-v1-007; no other entry, claim or module depends on it.",
