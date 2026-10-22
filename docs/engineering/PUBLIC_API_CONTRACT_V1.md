@@ -223,7 +223,7 @@ The basis is:
 400 { "error": "Ngày sinh dương lịch phải từ 01/01/1960 đến 31/12/2199", "code": "DATE_OUT_OF_SUPPORTED_RANGE", "details": [ "Ngày sinh dương lịch phải từ 01/01/1960 đến 31/12/2199" ] }
 ```
 
-- **When.** `code` is present **if and only if** the input is a real Gregorian date outside 1960-01-01..2199-12-31 (for example 1959-12-31 or 2200-01-01). A date that does not exist, such as 30 February, keeps the plain validation error with no `code`. It applies on `/charts/generate` and `/analyze`; `/ask` returns the same code in its E5 failure.
+- **When.** `code` is present **if and only if** day, month and year are safe integers, the month is 1–12, the day exists in that month under the proleptic Gregorian leap rule (years 0 and negative included), and the date lies outside 1960-01-01..2199-12-31. Examples: 1959-12-31, 2200-01-01, year 0, year 99999. Anything else is a plain validation error with no `code`: 30 February, non-integers, values beyond 2^53, 1e308. It applies on `/charts/generate` and `/analyze`; `/ask` returns the same code in its E5 failure.
 - **Envelope.** This is the E3 envelope with an additive `code`, in line with proposal P3 of the frontend handoff. `error` and `details` keep their E3 meaning.
   - `details` stays a `string[]` of advisory display text, which the current chart page joins.
   - It may also contain messages for other invalid fields in the same request.
