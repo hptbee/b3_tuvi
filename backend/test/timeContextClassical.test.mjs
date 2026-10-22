@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createFortuneTimeContext, timeContextDiagnostics } from '../src/time/timeContext.js';
 import { MODERN_MAJOR_PROFILE } from '../src/time/modernMajor.js';
+import { MODERN_MINOR_PROFILE } from '../src/time/modernMinor.js';
 import { chartForDate } from './fixtures/timeContextChart.mjs';
 import { solarToLunar } from '../src/engine/lunar.js';
 import { calculateTuVi } from '../src/engine/tuviRules.mjs';
@@ -187,4 +188,27 @@ test('a classical majorPeriod is never handed to timeOverlay (modern native resu
     assert.equal(cl.nativeReason, 'missing_explicit_profile_and_nominal_age');
     assert.deepEqual([cl.profile, cl.nominalAge, cl.branch, cl.palaceId], [null, null, null, null]);
     assert.equal(cl.reason, 'CLASSICAL_PROFILE_SELECTED');
+});
+
+test('natal-layout closure: tieu_han_modern, thien_duc, nguyet_duc on CONFLICTING; period capabilities on BOUNDARY_UNCERTAIN', () => {
+    const view = { date: { day: 10, month: 2, year: 2124 }, timezone: TZ };
+    const req = (chart, extra) => createFortuneTimeContext(chart, { view, conventions: { ...conv }, gender: 1, minorPeriod: { profile: MODERN_MINOR_PROFILE, nominalAge: 30 }, ...extra });
+    const control = req(chartWithInput(15, 6, 1990), { majorPeriod: { profile: MODERN_MAJOR_PROFILE, nominalAge: 30 } });
+    for (const id of ['dai_han_modern', 'tieu_han_modern', 'thien_duc', 'nguyet_duc', 'luu_thai_tue']) assert.equal(pick(control, id).status, 'SUPPORTED', id);
+    // Legacy-cast 1965-02-01: chart lunar year 1964, B3 1965.
+    const conflict = req(chartWithInput(1, 2, 1965), { majorPeriod: { profile: MODERN_MAJOR_PROFILE, nominalAge: 30 } });
+    assert.notEqual(conflict.status, 'INVALID_INPUT');
+    for (const id of ['dai_han_modern', 'tieu_han_modern', 'thien_duc', 'nguyet_duc', 'luu_thai_tue']) {
+        const c = pick(conflict, id);
+        assert.deepEqual([c.status, c.reason, c.branch, c.palaceId], ['UNRESOLVED', 'CONFLICTING_NATAL_CALENDAR', null, null], id);
+        assert.equal(conflict.structure.positions.some(p => p.capability === id), false, id);
+    }
+    // Boundary-uncertain natal date (2117-02-01): period capabilities close; the year-keyed thien_duc / nguyet_duc are not period capabilities.
+    assert.equal(convertB3({ day: 1, month: 2, year: 2117 }).calendar.certainty, 'BOUNDARY_UNCERTAIN');
+    const uncertain = req(chartWithInput(1, 2, 2117), { view: { date: { day: 10, month: 2, year: 2150 }, timezone: TZ }, majorPeriod: { profile: MODERN_MAJOR_PROFILE, nominalAge: 30 } });
+    for (const id of ['dai_han_modern', 'tieu_han_modern']) {
+        const c = pick(uncertain, id);
+        assert.deepEqual([c.status, c.reason, c.branch, c.palaceId], ['UNRESOLVED', 'NATAL_CALENDAR_BOUNDARY_UNCERTAIN', null, null], id);
+    }
+    assert.equal(pick(uncertain, 'thien_duc').status, 'SUPPORTED');
 });
