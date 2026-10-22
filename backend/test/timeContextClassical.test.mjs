@@ -6,6 +6,10 @@ import { test } from 'node:test';
 import { createFortuneTimeContext, timeContextDiagnostics } from '../src/time/timeContext.js';
 import { MODERN_MAJOR_PROFILE } from '../src/time/modernMajor.js';
 import { chartForDate } from './fixtures/timeContextChart.mjs';
+import { solarToLunar } from '../src/engine/lunar.js';
+import { calculateTuVi } from '../src/engine/tuviRules.mjs';
+import { normalizeChart } from '../src/engine/normalizeChart.js';
+import { convertB3 } from '../src/calendar/b3Calendar.js';
 
 const TZ = 'Asia/Ho_Chi_Minh', CLASSICAL = 'quanshu-classical-major-v1';
 const conv = { ageConvention: 'caller_supplied_nominal_age', yearBoundary: 'lunar_new_year', leapMonth: 'not_applied' };
@@ -93,7 +97,7 @@ test('V2 sections: profiles, provenance, structure and summary', () => {
     assert.equal(natal.palaces.find(p => p.id === c.palaceId).branchName, c.branch);
     assert.ok(dto.summary.supportedWithConvention.includes('dai_han_classical'));
     assert.equal(dto.summary.supported.includes('dai_han_classical'), false);
-    assert.deepEqual(dto.summary.evidence.dai_han_classical, { evidenceStatus: 'SUPPORTED_WITH_CONVENTION', conventionReasons: ['START_AGE_CLASSICAL_IMPLIED'] });
+    assert.deepEqual(dto.summary.evidence.dai_han_classical, { evidenceStatus: 'SUPPORTED_WITH_CONVENTION', conventionReasons: ['NATAL_CALENDAR_CERTAINTY_NOT_CHECKED', 'START_AGE_CLASSICAL_IMPLIED', 'START_AGE_FROM_UNVERIFIED_AI_READ'] });
     assert.equal(dto.summary.unresolved.some(u => u.id === 'dai_han_classical'), false);
     const diag = timeContextDiagnostics(dto);
     assert.equal(diag.capabilities.dai_han_classical.status, 'SUPPORTED');
@@ -109,4 +113,45 @@ test('calendar origin labels follow the B3 convention', () => {
     const checked = createFortuneTimeContext(natal, { view: { date: { day: 10, month: 2, year: 2024 }, yearBranch: 'Thìn', timezone: TZ }, conventions: { ...conv } });
     assert.equal(checked.view.origin, 'caller_supplied_checked_against_b3_convention');
     assert.equal(JSON.stringify([dto, checked]).includes('solarToLunar'), false);
+});
+
+// Natal calendar certainty. The chart carries its solar birth date in chart.input, as the real chart pipeline does.
+function chartWithInput(day, month, year, gender = 1) {
+    const l = solarToLunar(day, month, year);
+    const tuviInfo = calculateTuVi(l.canIndex, l.chiIndex, l.lunarDay, l.lunarMonth, 5, gender, l.isLeapMonth);
+    return normalizeChart({ tuviInfo, lunarInfo: l, input: { day, month, year, hour: 10, gender } });
+}
+const pick = (dto, id) => dto.capabilities[id];
+
+test('natal date certainty: uncertain natal date leaves both Đại hạn capabilities UNRESOLVED', () => {
+    // 2117-02-01 and 2031-05-20 are BOUNDARY_UNCERTAIN under the B3 convention (checked here independently of the context).
+    for (const [d, m, y] of [[1, 2, 2117], [20, 5, 2031]]) {
+        assert.equal(convertB3({ day: d, month: m, year: y }).calendar.certainty, 'BOUNDARY_UNCERTAIN');
+        const chart = chartWithInput(d, m, y);
+        const view = { view: { year: y + 40, timezone: TZ }, conventions: { ...conv }, gender: 1 };
+        const cl = createFortuneTimeContext(chart, { ...view, majorPeriod: { profile: CLASSICAL, nominalAge: 40 } });
+        const c = pick(cl, 'dai_han_classical');
+        assert.deepEqual([c.status, c.reason, c.branch, c.palaceId], ['UNRESOLVED', 'NATAL_CALENDAR_BOUNDARY_UNCERTAIN', null, null], `${y}`);
+        assert.ok(cl.summary.unresolved.some(u => u.id === 'dai_han_classical' && u.reason === 'NATAL_CALENDAR_BOUNDARY_UNCERTAIN'));
+        assert.equal(cl.summary.supportedWithConvention.includes('dai_han_classical'), false);
+        assert.equal(cl.structure.positions.some(p => p.capability === 'dai_han_classical'), false);
+        const mo = createFortuneTimeContext(chart, { ...view, majorPeriod: { profile: MODERN_MAJOR_PROFILE, nominalAge: 40 } });
+        const m2 = pick(mo, 'dai_han_modern');
+        assert.deepEqual([m2.status, m2.reason, m2.branch, m2.palaceId, m2.profile], ['UNRESOLVED', 'NATAL_CALENDAR_BOUNDARY_UNCERTAIN', null, null, MODERN_MAJOR_PROFILE]);
+    }
+});
+
+test('natal date certainty: COMPUTED control is supported and unchanged; absent date is flagged, not blocked', () => {
+    const chart = chartWithInput(15, 6, 1990);
+    assert.equal(convertB3({ day: 15, month: 6, year: 1990 }).calendar.certainty, 'COMPUTED');
+    const args = { view: { year: 2024, timezone: TZ }, conventions: { ...conv }, gender: 1 };
+    const cl = pick(createFortuneTimeContext(chart, { ...args, majorPeriod: { profile: CLASSICAL, nominalAge: 35 } }), 'dai_han_classical');
+    assert.equal(cl.status, 'SUPPORTED');
+    assert.deepEqual(cl.conventionReasons, ['START_AGE_CLASSICAL_IMPLIED', 'START_AGE_FROM_UNVERIFIED_AI_READ']);
+    assert.equal(pick(createFortuneTimeContext(chart, { ...args, majorPeriod: { profile: MODERN_MAJOR_PROFILE, nominalAge: 35 } }), 'dai_han_modern').status, 'SUPPORTED');
+    // Same chart without the solar date: same status and palace, plus the not-checked reason.
+    const bare = JSON.parse(JSON.stringify(chart)); bare.input.day = bare.input.month = bare.input.year = null;
+    const nc = pick(createFortuneTimeContext(bare, { ...args, majorPeriod: { profile: CLASSICAL, nominalAge: 35 } }), 'dai_han_classical');
+    assert.equal(nc.status, 'SUPPORTED'); assert.equal(nc.palaceId, cl.palaceId);
+    assert.deepEqual(nc.conventionReasons, ['NATAL_CALENDAR_CERTAINTY_NOT_CHECKED', 'START_AGE_CLASSICAL_IMPLIED', 'START_AGE_FROM_UNVERIFIED_AI_READ']);
 });

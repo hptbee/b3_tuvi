@@ -211,13 +211,14 @@
         { "source": "W1", "path": "W1 冊2 frame 103 R (IIIF C102812201500 / M2019050811103949308_0103), commentary cols 5-7", "line": null, "lineSha256": null, "quote": "四十三歲 (大限 entry; 木三局, 陽男, Mệnh 辰, palace 酉)" },
         { "source": "W1", "path": "W1 冊2 frame 103 L, commentary cols 5-7", "line": null, "lineSha256": null, "quote": "七十五歲 (大限 entry; 土五局, 陽男, Mệnh 子, palace 申)" },
         { "source": "W1", "path": "W1 冊2 frames 100 R, 100 L, 102 R, 102 L, 105 R, 118 L", "line": null, "lineSha256": null, "quote": "大限 marker at the death age; each fits Cục start (paraphrase)" },
-        { "source": "W1", "path": "W1 冊1 frames 84 L, 85 R, 85 L, 86 L, 86 R (紫微 placement verses)", "line": null, "lineSha256": null, "quote": "二歲行 / 三歲遊 / 四歲花 / 五歲 / 六歲奇" },
-        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 282, "lineSha256": "e1eca1d6e2f6e70ca40be491f36b5b85505e7d9f8948b6c3c85e164adf41df29", "quote": "二岁行" },
-        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 311, "lineSha256": "79454c8ce6179280c10ab695bc3ee0e2f4fbd1d51087906dae123484396b27a9", "quote": "三岁起" },
-        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 341, "lineSha256": "af6b84d52a979d82dd889f6dceb3f0aa9b3d56a95eb160b8244d6cc9dbeb56d1", "quote": "四岁花" },
-        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 371, "lineSha256": "e876cdb0970e3e92e09c40720de111290e31fa8a96c8ef6732290c0b927e193e", "quote": "五龙 (no 岁 in Qing)" },
-        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 403, "lineSha256": "4b3e8860eafbcadfeba205a5b027e94c825a597906170886361e13defa04ee02", "quote": "六岁奇" }
+        { "source": "W1", "path": "W1 冊1 frames 84 L, 85 R, 85 L, 86 L, 86 R (紫微 placement verses)", "line": null, "lineSha256": null, "role": "CORROBORATING_ONLY", "quote": "二歲行 / 三歲遊 / 四歲花 / 五歲 / 六歲奇" },
+        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 282, "lineSha256": "e1eca1d6e2f6e70ca40be491f36b5b85505e7d9f8948b6c3c85e164adf41df29", "role": "CORROBORATING_ONLY", "quote": "二岁行" },
+        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 311, "lineSha256": "79454c8ce6179280c10ab695bc3ee0e2f4fbd1d51087906dae123484396b27a9", "role": "CORROBORATING_ONLY", "quote": "三岁起" },
+        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 341, "lineSha256": "af6b84d52a979d82dd889f6dceb3f0aa9b3d56a95eb160b8244d6cc9dbeb56d1", "role": "CORROBORATING_ONLY", "quote": "四岁花" },
+        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 371, "lineSha256": "e876cdb0970e3e92e09c40720de111290e31fa8a96c8ef6732290c0b927e193e", "role": "CORROBORATING_ONLY", "quote": "五龙 (no 岁 in Qing)" },
+        { "source": "WS2", "path": "wikisource:紫微斗數全書/卷二@1963110", "line": 403, "lineSha256": "4b3e8860eafbcadfeba205a5b027e94c825a597906170886361e13defa04ee02", "role": "CORROBORATING_ONLY", "quote": "六岁奇" }
       ],
+      "locatorRoleNote": "Edited by Worker E (L6, independent domain review): the 歲 numbers in the W1/WS2 紫微-placement verses (二歲行 ... 六歲奇) belong to the 紫微 placement verses, not to 大限. Those locators are CORROBORATING_ONLY; the W1 冊2 卷六 example charts (frames 103 R, 103 L, 100 R/L, 102 R/L, 105 R, 118 L) carry the start-age evidence.",
       "noRuleSentence": "No 全書 witness (W1 卷之三 安大限訣 box; WS1, WS2, IZ3/WS3, J2) contains a sentence of the form 'N局 N歲起大限'. The start age rests on worked examples and on the 歲 wording of the placement verses.",
       "variants": [
         { "id": "QING_EARTH_VERSE", "description": "WS2 earth verse reads 五龍 where W1 reads 五歲; WS2 wood verse reads 起 where W1 reads 遊.", "resolution": "RESOLVED", "why": "Textual variants of verses that are not rule sentences; the examples carry the weight." },
