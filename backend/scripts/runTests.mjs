@@ -37,7 +37,6 @@ export const unitTests = [
     'test/calendarProfiles.test.mjs',
     'test/calendarProfilesSegments.test.mjs',
     'test/calendarTableDecode.test.mjs',
-    'test/lunarOutputGuard.test.mjs',
     'test/semanticRegressionV2.test.mjs',
     'test/contradictionRegressionV2.test.mjs',
     'test/conditionalBoundariesV2.test.mjs',
@@ -168,7 +167,8 @@ export const integrationTests = [
     'test/pcAcceptance.test.mjs',
     'test/logPrivacy.integration.test.mjs',
     'test/backendHardening.test.mjs',
-    'test/domainCandidateSynthetic.test.mjs'
+    'test/domainCandidateSynthetic.test.mjs',
+    'test/lunarOutputGuard.test.mjs'
 ];
 
 const checks = [

@@ -47,7 +47,7 @@ Other exports: `resolveDate` (status, reason, converter-shaped lunar and segment
 
 ### Near-boundary guard
 
-The oracle marks a new moon within 10 minutes of local midnight (and a solar term within 30 minutes) as near. A near **month start** makes day 1 uncertain, so every lunar day number in that month is withheld, as is the last day of the month before. A near **solar term** or a near Táº¿t can change the leap-month placement or Táº¿t, so months at or after the earliest candidate leap month in that lunar year (or the month 1 / month 12 pair for a near Táº¿t) are withheld. The guard is conservative: it is per month, not per day.
+The oracle marks a new moon within 10 minutes of local midnight (and a solar term within 30 minutes) as near. A near **month start** makes day 1 uncertain, so every lunar day number in that month is withheld, as is the last day of the month before. A near **solar term** or a near Tết can change the leap-month placement or Tết, so months at or after the earliest candidate leap month in that lunar year (or the month 1 / month 12 pair for a near Tết) are withheld. The guard is conservative: it is per month, not per day.
 
 ## 4. Table profiles
 
@@ -69,8 +69,8 @@ All three are generated from the oracle. They are **not independent evidence** t
 
 `node scripts/calendarImpactReport.mjs [--write|--check]` writes `docs/engineering/calendar/calendar-impact-report.json`. It runs both sides for everything it counts. Calendar level and chart level are separate sections per profile.
 
-- **Calendar level** (daily sweep 1900-01-01 to 2100-12-31, 73,414 days): asserted vs unresolved days, days whose lunar date differs (and how: year, month, day, leap flag), month-start days that differ, Táº¿t dates and leap-month placements that differ, differing and unresolved date spans, and a split by era. Unresolved days are never counted as differences; those that would differ are counted apart.
-- **Chart level**: for each differing civil date, the chart is cast under both lunar dates for 12 hour branches and both genders with the unchanged engine: Má»‡nh and ThÃ¢n changes, Cá»¥c changes, year-stem changes, Tá»© HÃ³a changes (with and without a stem change), per-star placement changes by star id, and internal eligibility gained/lost per claim (existing pipeline, read-only). Aggregates only.
+- **Calendar level** (daily sweep 1900-01-01 to 2100-12-31, 73,414 days): asserted vs unresolved days, days whose lunar date differs (and how: year, month, day, leap flag), month-start days that differ, Tết dates and leap-month placements that differ, differing and unresolved date spans, and a split by era. Unresolved days are never counted as differences; those that would differ are counted apart.
+- **Chart level**: for each differing civil date, the chart is cast under both lunar dates for 12 hour branches and both genders with the unchanged engine: Mệnh and Thân changes, Cục changes, year-stem changes, Tứ Hóa changes (with and without a stem change), per-star placement changes by star id, and internal eligibility gained/lost per claim (existing pipeline, read-only). Aggregates only.
 
 The report is internal engineering evidence of sensitivity, not a statement about which calendar is correct. `--check` takes about a minute (chart level); the unit test recomputes the calendar level only.
 
@@ -109,4 +109,4 @@ The converter tables are not copied: the profile file holds rows from 1914 only.
 
 ## 7. Published-reference check
 
-`publishedReferenceCheck(profileId)` in the impact report compares each profile with the hand-transcribed fixtures (271 Hong Kong Observatory month starts, 16 dated statements, 6 relative Táº¿t statements). Outcomes per independence level and calendar: agree, disagree, withheld (UNRESOLVED), outsideRange, blocked. HKO rows are the Chinese calendar, so disagreements after 1968 are expected and are classified by the research doc's pinned list (`EXPECTED_MERIDIAN_DIFFERENCE`, `UNEXPLAINED_PRE_1968`). Same-lineage (Há»“ Ngá»c Äá»©c) rows are a separate level and never counted as independent support. Contract: `vn-reference-v1` contradicts no Vietnamese statement, and both unexplained rows (1906-04-24, 1925-01-24) are covered by UNRESOLVED or out-of-range.
+`publishedReferenceCheck(profileId)` in the impact report compares each profile with the hand-transcribed fixtures (271 Hong Kong Observatory month starts, 16 dated statements, 6 relative Tết statements). Outcomes per independence level and calendar: agree, disagree, withheld (UNRESOLVED), outsideRange, blocked. HKO rows are the Chinese calendar, so disagreements after 1968 are expected and are classified by the research doc's pinned list (`EXPECTED_MERIDIAN_DIFFERENCE`, `UNEXPLAINED_PRE_1968`). Same-lineage (Hồ Ngọc Đức) rows are a separate level and never counted as independent support. Contract: `vn-reference-v1` contradicts no Vietnamese statement, and both unexplained rows (1906-04-24, 1925-01-24) are covered by UNRESOLVED or out-of-range.
