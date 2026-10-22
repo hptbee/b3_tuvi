@@ -24,6 +24,54 @@ const expectNoProse = () => {
   for (const text of [...Object.values(prose), 'research_cach_thu', 'rule-x', '#tham khảo']) expect(document.body).not.toHaveTextContent(text);
 };
 const success = combinations => ({ ok: true, json: async () => ({ combinations }) });
+
+it.each([
+  [400, { error: '<h1>private validation</h1>' }, 'Thông tin gửi lên chưa hợp lệ'],
+  [429, { error: { message: 'private throttle' } }, 'Bạn gửi yêu cầu quá nhanh'],
+  [503, null, 'Chưa tải được thông tin']
+])('uses the shared safe error for HTTP %s and recovers', async (status, body, message) => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce({ ok: false, status,
+    headers: new Headers({ 'Retry-After': '12' }), json: async () => { if (!body) throw new SyntaxError('private HTML'); return body; }
+  }).mockResolvedValueOnce(success([combination])));
+  const user = userEvent.setup();
+  render(<CachCucPanel chartData={chart} userInfo={birth} />);
+  expect(await screen.findByRole('alert')).toHaveTextContent(message);
+  expect(document.body).not.toHaveTextContent(/private|\[object Object\]|<h1>/);
+  await user.click(screen.getByRole('button', { name: 'Thử lại cách cục' }));
+  expect(await screen.findByRole('button', { name: 'Cách thử', exact: true })).toBeVisible();
+});
+
+it('combines group and palace filters, distinguishes no matches, and keeps clearing a hidden highlight available', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => success([combination, { ...combination, catalogId: 'other', name: 'Cách khác', type: 'hung_bai_cach' }])));
+  const user = userEvent.setup();
+  const onHighlight = vi.fn();
+  render(<CachCucPanel chartData={chart} userInfo={birth} highlightedId="research_cach_thu" onHighlight={onHighlight} />);
+  const filter = await screen.findByRole('combobox', { name: 'Lọc theo nhóm' });
+  await user.selectOptions(filter, 'dac_biet_cach');
+  expect(screen.getByText(/Không có cách cục phù hợp bộ lọc/)).toBeVisible();
+  expect(screen.queryByRole('button', { name: 'Cách thử', exact: true })).not.toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: 'Bỏ đánh dấu cách cục', exact: true }));
+  expect(onHighlight).toHaveBeenLastCalledWith(null);
+  expect(screen.getByRole('heading', { name: /Cách cục/ })).toHaveFocus();
+  await user.click(screen.getByRole('button', { name: 'Xóa bộ lọc' }));
+  expect(filter).toHaveFocus();
+  expect(screen.getByText('Đang hiển thị 2 / 2 cách cục')).toBeVisible();
+  await user.selectOptions(filter, 'hung_bai_cach');
+  await user.selectOptions(screen.getByRole('combobox', { name: 'Lọc theo cung' }), '3');
+  expect(screen.getByText('Đang hiển thị 1 / 2 cách cục')).toBeVisible();
+  expect(screen.getByRole('button', { name: 'Cách khác', exact: true })).toBeVisible();
+});
+
+it('keeps an unknown profile identifier only in collapsed technical details', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => success([{ ...combination, sourceProfile: 'unknown-profile-123' }])));
+  const user = userEvent.setup();
+  render(<CachCucPanel chartData={chart} userInfo={birth} />);
+  const toggle = await screen.findByRole('button', { name: 'Cách thử', exact: true });
+  expect(screen.getByText('unknown-profile-123')).not.toBeVisible();
+  await user.click(toggle);
+  expect(screen.getByText('unknown-profile-123')).toBeVisible();
+  expect(screen.getByText(/Hồ sơ nguồn: Hồ sơ chưa có tên hiển thị/)).toBeVisible();
+});
 afterEach(() => vi.unstubAllGlobals());
 
 it('opens technical details with Enter and closes them with Space, never rendering backend prose', async () => {
@@ -38,7 +86,8 @@ it('opens technical details with Enter and closes them with Space, never renderi
   await user.keyboard('{Enter}');
   expect(toggle).toHaveAttribute('aria-expanded', 'true');
   expect(detail).toBeVisible();
-  expect(detail).toHaveTextContent('Hồ sơ nguồn: modern-108s · phiên bản công thức s9-v1');
+  expect(detail).toHaveTextContent('Hồ sơ nguồn: Hồ sơ hiện đại 108 sao · phiên bản công thức s9-v1');
+  expect(detail).toHaveTextContent('Mã hồ sơ: modern-108s');
   expectNoProse();
   expect(screen.getByText('Chưa xác thực — không phải kết luận về cuộc đời')).toBeVisible();
   expect(screen.getByText('Lời luận cho cách cục này chưa được phát hành.')).toBeVisible();
@@ -64,7 +113,7 @@ it('retries matching with the committed chart payload and keeps the chart availa
   vi.stubGlobal('fetch', fetch);
   const user = userEvent.setup();
   render(<CachCucPanel chartData={chart} userInfo={birth} />);
-  expect(await screen.findByRole('alert')).toHaveTextContent('Không tải được cách cục');
+  expect(await screen.findByRole('alert')).toHaveTextContent('Chưa tải được thông tin. Vui lòng thử lại.');
   expect(screen.getByRole('alert')).not.toHaveTextContent('private error');
   await user.click(screen.getByRole('button', { name: 'Thử lại cách cục' }));
   await screen.findByRole('button', { name: 'Cách thử', exact: true });
@@ -84,7 +133,7 @@ it.each([null, {}, { combinations: {} }, { combinations: [null] },
 ])('rejects malformed successful match data without crashing or claiming an empty match: %j', async body => {
   vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => body })));
   render(<CachCucPanel chartData={chart} userInfo={birth} />);
-  expect(await screen.findByRole('alert')).toHaveTextContent('Không tải được cách cục');
+  expect(await screen.findByRole('alert')).toHaveTextContent('Chưa tải được thông tin. Vui lòng thử lại.');
   expect(screen.getByRole('button', { name: 'Thử lại cách cục' })).toBeVisible();
   expect(screen.queryByText('Chưa có tổ hợp sao khớp trong phạm vi đang hỗ trợ. Điều này không đánh giá lá số tốt hay xấu.')).not.toBeInTheDocument();
 });

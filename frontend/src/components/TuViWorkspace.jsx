@@ -14,12 +14,16 @@ function TuViWorkspace({ chartData, userInfo }) {
   const [analysisState, setAnalysisState] = useState({ birth: null, status: 'loading', body: null });
   const [formationState, setFormationState] = useState({ birth: null, list: [] });
   const [highlight, setHighlight] = useState({ chart: null, id: null });
+  const [timeSelection, setTimeSelection] = useState(null);
   const onAnalysis = useCallback((status, body) => setAnalysisState({ birth, status, body }), [birth]);
   const onFormations = useCallback(list => setFormationState({ birth, list }), [birth]);
   const formations = formationState.birth === birth ? formationState.list : [];
   const onHighlight = useCallback(id => setHighlight({ chart: chartData, id }), [chartData]);
   const current = analysisState.birth === birth ? analysisState : { status: 'loading', body: null };
   const analysis = useMemo(() => mapAnalysis(current.body), [current.body]);
+  const onTimeFocus = useCallback(id => setTimeSelection(id ? { birth, body: current.body, id } : null), [birth, current.body]);
+  const timeFocus = current.status === 'ready' && timeSelection?.birth === birth && timeSelection?.body === current.body
+    ? analysis.overlays.find(item => item.id === timeSelection.id) || null : null;
   const highlightedId = highlight.chart === chartData ? highlight.id : null;
   const formation = formations.find(item => item.id === highlightedId) || null;
 
@@ -28,11 +32,12 @@ function TuViWorkspace({ chartData, userInfo }) {
       <ChartActions chartData={chartData} />
       <ChartScroll skipTargetId="cach-cuc-heading">
         <TuViChart lunarInfo={chartData.lunarInfo} tuviInfo={chartData.tuviInfo} normalizedChart={chartData.normalizedChart} userInfo={userInfo}
-          analysis={analysis} analysisStatus={current.status} formations={formations} formation={formation} onClearFormation={() => onHighlight(null)} />
+          analysis={analysis} analysisStatus={current.status} formations={formations} formation={formation} onClearFormation={() => onHighlight(null)}
+          timeFocus={timeFocus} onClearTimeFocus={() => onTimeFocus(null)} />
       </ChartScroll>
     </div>
     <CachCucPanel chartData={chartData} userInfo={userInfo} onFormations={onFormations} highlightedId={highlightedId} onHighlight={onHighlight} />
-    <StructuredAnalysis userInfo={userInfo} onAnalysis={onAnalysis} />
+    <StructuredAnalysis userInfo={userInfo} onAnalysis={onAnalysis} onTimeFocus={onTimeFocus} />
   </>;
 }
 

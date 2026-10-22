@@ -25,3 +25,13 @@ it('never contains English UI wording', () => {
     expect(result.message).not.toMatch(/please|request|interpretation|unable/i);
   }
 });
+
+it.each([{ error: { code: 'VALIDATION_FAILED', message: 'PRIVATE' }, details: ['<script>PRIVATE</script>'] }, '<html>PRIVATE</html>', null])('owns validation wording for any response body %j', body => {
+  expect(publicApiFailure({ status: 400 }, body)).toEqual({ kind: 'error', message: STATE_TEXT.invalidInput });
+});
+
+it('keeps network, input, rate limit and temporary failures distinct', () => {
+  const messages = [0, 400, 429, 503].map(status => publicApiFailure({ status }).message);
+  expect(new Set(messages).size).toBe(4);
+  expect(messages.join(' ')).not.toContain('[object Object]');
+});

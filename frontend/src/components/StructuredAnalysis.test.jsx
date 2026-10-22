@@ -1089,3 +1089,56 @@ it('uses a safe quota hint and supports an explicit analysis retry', async () =>
   expect(await screen.findByRole('button', { name: /Mệnh:/ })).toBeVisible();
   expect(fetch).toHaveBeenCalledTimes(2);
 });
+
+it.each([
+  [400, 'Thông tin gửi lên chưa hợp lệ'],
+  [429, 'Vui lòng chờ một lát'],
+  [503, 'Chưa tải được thông tin']
+])('handles non-JSON HTTP %s without exposing parser or server content', async (status, message) => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status, json: async () => { throw new SyntaxError('<html>PRIVATE</html>'); } }));
+  render(<StructuredAnalysis userInfo={birth} />);
+  expect(await screen.findByRole('alert')).toHaveTextContent(message);
+  expect(document.body.textContent).not.toContain('PRIVATE');
+  expect(screen.queryByRole('button', { name: /Xem .* hạn trên lá số/ })).not.toBeInTheDocument();
+});
+
+describe('explicit public time focus and clearing', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('focuses only an applied minor placement and invalidates it on draft edits and reset', async () => {
+    const fetch = stubMajorFetch(); const onTimeFocus = vi.fn(); const user = userEvent.setup();
+    render(<StructuredAnalysis userInfo={birth} onTimeFocus={onTimeFocus} />);
+    await screen.findByRole('button', { name: /Mệnh:/ });
+    expect(screen.queryByRole('button', { name: 'Xem Tiểu hạn trên lá số' })).not.toBeInTheDocument();
+    await applyMinorAge(user, '2');
+    await user.click(await screen.findByRole('button', { name: 'Xem Tiểu hạn trên lá số' }));
+    expect(onTimeFocus).toHaveBeenLastCalledWith('tieu_han_modern');
+    await user.type(screen.getByLabelText('Tuổi mụ nhập trực tiếp'), '3');
+    expect(onTimeFocus).toHaveBeenLastCalledWith(null);
+    expect(screen.queryByRole('button', { name: 'Xem Tiểu hạn trên lá số' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Xóa lựa chọn Tiểu hạn' }));
+    await waitFor(() => expect(JSON.parse(fetch.mock.calls.at(-1)[1].body)).not.toHaveProperty('minorPeriod'));
+    expect(screen.getByLabelText('Tuổi mụ nhập trực tiếp')).toHaveValue(null);
+    expect(screen.getByLabelText('Hồ sơ Tiểu hạn')).toHaveValue('');
+    expect(onTimeFocus.mock.calls.every(([id]) => id === null || id === 'tieu_han_modern')).toBe(true);
+  });
+
+  it('focuses a validated major placement, preserves independent minor input when clearing, and rejects pre-period focus', async () => {
+    const fetch = stubMajorFetch(); const onTimeFocus = vi.fn(); const user = userEvent.setup();
+    render(<StructuredAnalysis userInfo={birth} onTimeFocus={onTimeFocus} />);
+    await screen.findByRole('button', { name: /Mệnh:/ });
+    await applyMinorAge(user, '2');
+    await applyMajorAge(user, '6');
+    await user.click(await screen.findByRole('button', { name: 'Xem Đại hạn trên lá số' }));
+    expect(onTimeFocus).toHaveBeenLastCalledWith('dai_han_modern');
+    expect(screen.getByText('Đã áp dụng: Đại hạn, tuổi mụ 6.')).toBeVisible();
+    await user.click(screen.getByRole('button', { name: 'Xóa lựa chọn Đại hạn' }));
+    await waitFor(() => expect(JSON.parse(fetch.mock.calls.at(-1)[1].body)).not.toHaveProperty('majorPeriod'));
+    expect(JSON.parse(fetch.mock.calls.at(-1)[1].body).minorPeriod).toEqual({ profile: minorProfile, nominalAge: 2 });
+    expect(screen.getByLabelText('Tuổi mụ cho Đại hạn')).toHaveValue(null);
+    expect(onTimeFocus).toHaveBeenLastCalledWith(null);
+    await applyMajorAge(user, '1');
+    await screen.findByText(/chưa đến khoảng Đại hạn đầu tiên/);
+    expect(screen.queryByRole('button', { name: 'Xem Đại hạn trên lá số' })).not.toBeInTheDocument();
+  });
+});

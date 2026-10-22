@@ -62,3 +62,49 @@ it('feeds analysis relations and matched formations into the palace details', as
   expect(within(dialog).getByText('Thiên Ất Củng Mệnh')).toBeVisible();
   expect(dialog.textContent).not.toMatch(/Formation identity|claim|thien_at_cung_menh/);
 });
+
+it('joins only an applied server placement to the chart, clears stale draft focus and returns keyboard focus', async () => {
+  vi.stubGlobal('fetch', vi.fn(async (url, init) => {
+    if (url.endsWith('/api/combinations/match')) return json({ combinations: [combination] });
+    const request = JSON.parse(init.body);
+    const option = request.minorPeriod;
+    return json({ ...analysis, statements: analysis.statements.map(statement => ({ ...statement, palaceId: '5' })), time: { capabilities: { tieu_han_modern: {
+      id: 'tieu_han_modern', publicFortune: false, interpretation: null, interpretationStatus: 'blocked',
+      profile: option?.profile ?? null, nominalAge: option?.nominalAge ?? null,
+      sourceId: 'iztro-modern-software', sourcePin: '2f00e2ab0c80b1632e55bc362f2ae26e121245cb',
+      ageInput: 'caller_supplied', ageDerivation: 'not_applied',
+      calendarCompatibility: 'branch_sex_age_projection_not_full_iztro_astrolabe',
+      ...(option ? { status: 'branch_placed', branch: 'Thìn', branchPlacement: 'supported',
+        palaceMapping: 'mapped', palaceId: '5', functionId: 'menh', functionLabel: 'MỆNH' }
+        : { status: 'not_applied', reason: 'missing_explicit_profile_and_nominal_age', branch: null,
+          branchPlacement: 'not_applied', palaceMapping: 'not_applied', palaceId: null, functionId: null, functionLabel: null })
+    } } } });
+  }));
+  const user = userEvent.setup();
+  const { container } = render(<TuViWorkspace chartData={chartData} userInfo={userInfo} />);
+  await screen.findByRole('button', { name: /^Mệnh:/ });
+  await user.selectOptions(screen.getByLabelText('Hồ sơ Tiểu hạn'), 'iztro-pinned-age1-sex-triad');
+  await user.type(screen.getByLabelText('Tuổi mụ nhập trực tiếp'), '1');
+  expect(container.querySelector('.is-time-focused')).toBeNull();
+  await user.click(screen.getByRole('button', { name: 'Áp dụng tuổi mụ', exact: true }));
+  const show = await screen.findByRole('button', { name: 'Xem Tiểu hạn trên lá số' });
+  await user.click(show);
+  expect(container.querySelector('.is-time-focused')).toHaveAttribute('data-position', '5');
+  expect(within(container.querySelector('.is-time-focused')).getByRole('button', { name: /^CUNG 5/ })).toHaveFocus();
+  expect(container.querySelector('.chart-time-focus')).toHaveTextContent('tuổi mụ 1');
+  await user.click(screen.getByRole('button', { name: 'Bỏ đánh dấu thời gian' }));
+  expect(container.querySelector('.is-time-focused')).toBeNull();
+  expect(document.getElementById('modern-minor-heading')).toHaveFocus();
+  await user.click(show);
+  await user.click(screen.getByRole('button', { name: 'Đọc từng cung' }));
+  await user.click(screen.getByRole('button', { name: 'Cung tiếp theo' }));
+  expect(container.querySelector('.is-time-focused')).toBeNull();
+  expect(screen.getByRole('combobox', { name: 'Cung đang xem' })).not.toHaveValue('5');
+  await user.click(show);
+  await user.selectOptions(screen.getByRole('combobox', { name: 'Chi năm xem', exact: true }), 'Tí');
+  expect(container.querySelector('.is-time-focused')).toBeNull();
+  await user.click(await screen.findByRole('button', { name: 'Xem Tiểu hạn trên lá số' }));
+  await user.type(screen.getByLabelText('Tuổi mụ nhập trực tiếp'), '2');
+  expect(container.querySelector('.is-time-focused')).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Xem Tiểu hạn trên lá số' })).not.toBeInTheDocument();
+});

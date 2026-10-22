@@ -88,8 +88,10 @@ describe('birth input and result flow', () => {
   });
 
   it.each([
-    ['bounded Vietnamese validation details', { ok: false, status: 400, json: async () => ({ error: 'Bad', details: ['Năm phải từ 1200 đến 2199'] }) }, 'Năm phải từ 1200 đến 2199.', 'Bad'],
+    ['validation details with unsafe HTML', { ok: false, status: 400, json: async () => ({ error: 'Bad', details: ['<img src=x onerror=PRIVATE>'] }) }, 'Thông tin gửi lên chưa hợp lệ', 'PRIVATE'],
     ['a rate limit', { ok: false, status: 429, headers: { get: () => '30' }, json: async () => ({ error: 'Too many' }) }, 'Vui lòng chờ 30 giây', 'Too many'],
+    ['a rate limit object', { ok: false, status: 429, headers: { get: () => '9' }, json: async () => ({ error: { code: 'RATE_LIMITED', message: 'PRIVATE' } }) }, 'Vui lòng chờ 9 giây', 'PRIVATE'],
+    ['a non-JSON rate limit', { ok: false, status: 429, json: async () => { throw new SyntaxError('PRIVATE HTML'); } }, 'Vui lòng chờ một lát', 'PRIVATE'],
     ['a non-JSON gateway page', { ok: false, status: 502, json: async () => { throw new SyntaxError('Unexpected token <'); } }, 'Chưa tải được thông tin', 'Unexpected token'],
     ['an English server error', { ok: false, status: 500, json: async () => ({ error: 'Internal Server Error', details: 'x' }) }, 'Chưa tải được thông tin', 'Internal Server Error']
   ])('explains %s in Vietnamese without raw server text', async (_, response, shown, hidden) => {
