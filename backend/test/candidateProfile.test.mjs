@@ -27,12 +27,12 @@ function cast([year, month, day, hour, gender]) {
     return normalizeChart({ input: {}, lunarInfo: l, tuviInfo: calculateTuVi(l.canIndex, l.chiIndex, l.lunarDay, l.lunarMonth, hourBranchIndex(hour), gender, l.isLeapMonth) });
 }
 const star = (op, target, starId) => ({ op, target, starId });
-const LOC = { file: 'docs/knowledge/example.txt', path: 'section', line: 1, lfLineSha256: 'a'.repeat(64), lineChars: 10, role: 'primary' };
-const DELTA = { positives: 0, exclusionHits: 0, unresolved: 0, net: 0, overlapWithEligible: 0, gain: 0 };
+const LOC = { file: 'docs/knowledge/example.txt', entry: 'section', line: 1, lfLineSha256: 'a'.repeat(64), lineChars: 10, role: 'primary' };
+const DELTA = { positives: 0, exclusionHits: 0, unresolved: 0, net: 0, overlapWithEligible: 0, gain: 0, intensifierHits: 0 };
 function entry(n, over = {}) {
     return {
         entryId: `B3-DC-v1-${String(n).padStart(3, '0')}`, candidateId: 'DE-P2-01', palace: 'tai_bach', locators: [clone(LOC)],
-        sourceEdition: { sourceId: 'synthetic-source', editionId: 'synthetic-edition' }, sourceProfile: 'synthetic-profile', confidence: 'MEDIUM',
+        sourceEdition: { sourceId: 'synthetic-source', editionId: 'synthetic-edition' }, sourceProfile: 'synthetic-profile', confidence: 'MEDIUM', sensitivity: { level: 'MEDIUM', codes: ['FINANCE_OUTCOME'] }, intensifier: null,
         condition: star('star_present', 'tai_bach', 'tu_vi'), exclusion: star('star_present', 'tai_bach', 'kinh_duong'),
         unresolvedBehaviour: 'FAIL_CLOSED', erratumRefs: [], cohortDelta: clone(DELTA), rollback: 'Set enabled to false or delete the entry; nothing else depends on it.',
         enabled: true, ...over
@@ -84,7 +84,7 @@ test('gate: off unless an own enumerable data property enabled is exactly true',
 });
 
 test('committed profile: exact keys, six disabled entries, defaults off, authority wording', () => {
-    assert.deepEqual(Object.keys(PROFILE_FILE), ['profileId', 'version', 'status', 'authority', 'researchRef', 'entries']);
+    assert.deepEqual(Object.keys(PROFILE_FILE), ['profileId', 'version', 'status', 'authority', 'researchRef', 'retiredEntryIds', 'entries']);
     assert.equal(PROFILE_FILE.status, 'PROVISIONAL_INTERNAL_CANDIDATE');
     assert.match(PROFILE_FILE.authority, /PROVISIONAL INTERNAL/);
     assert.match(PROFILE_FILE.authority, /Not human, classical-expert, Source Review or owner approval/);
@@ -344,36 +344,58 @@ test('committed report: default totals untouched, synthetic cohort only', () => 
     assert.ok(report.entries.every((e) => e.enabled === false));
 });
 
-// ---------------------------------------------------------------- committed entries (DE-P2-01/02/03/04/06/07)
+// ---------------------------------------------------------------- committed entries (specs revision 2)
 const COMMITTED = DEFAULT_CANDIDATE_PROFILE.entries;
+// entry order in the file: 001 DE-P2-01, 002 DE-P2-02, 003 DE-P2-03, 004 DE-P2-04, 006 DE-P2-07, 007 DE-P2-05 (B3-DC-v1-005 is retired)
+const IDS = { 'B3-DC-v1-001': 'DE-P2-01', 'B3-DC-v1-002': 'DE-P2-02', 'B3-DC-v1-003': 'DE-P2-03', 'B3-DC-v1-004': 'DE-P2-04', 'B3-DC-v1-006': 'DE-P2-07', 'B3-DC-v1-007': 'DE-P2-05' };
+// positives, exclusionHits, unresolved, net, overlapWithEligible, gain, intensifierHits (candidate-specs.json revision 2 cohort figures)
 const FIGURES = {
-    'DE-P2-01': [22, 12, 0, 10, 10, 0], 'DE-P2-02': [12, 0, 0, 12, 0, 12], 'DE-P2-03': [28, 0, 0, 28, 0, 28],
-    'DE-P2-04': [16, 0, 0, 16, 0, 16], 'DE-P2-06': [12, 8, 0, 4, 4, 0], 'DE-P2-07': [6, 0, 0, 6, 6, 0]
-}; // positives, exclusionHits, unresolved, net, overlapWithEligible, gain (candidate-specs.json cohort figures)
+    'DE-P2-01': [22, 12, 6, 4, 4, 0, 0], 'DE-P2-02': [12, 1, 6, 5, 0, 5, 0], 'DE-P2-03': [28, 6, 12, 10, 0, 10, 0],
+    'DE-P2-04': [16, 10, 0, 6, 0, 6, 6], 'DE-P2-05': [50, 32, 9, 9, 7, 2, 0], 'DE-P2-07': [6, 0, 0, 6, 6, 0, 0]
+};
 
-test('committed entries: the six prepared candidates, in order, all disabled, no wording or prose', () => {
-    assert.deepEqual(COMMITTED.map((e) => e.entryId), ['B3-DC-v1-001', 'B3-DC-v1-002', 'B3-DC-v1-003', 'B3-DC-v1-004', 'B3-DC-v1-005', 'B3-DC-v1-006']);
-    assert.deepEqual(COMMITTED.map((e) => e.candidateId), Object.keys(FIGURES));
+test('committed entries: prepared set of revision 2, stable ids, DE-P2-06 retired, all disabled, no wording or prose', () => {
+    assert.deepEqual(COMMITTED.map((e) => [e.entryId, e.candidateId]), Object.entries(IDS));
+    assert.deepEqual(PROFILE_FILE.retiredEntryIds, ['B3-DC-v1-005']);
     assert.ok(COMMITTED.every((e) => e.enabled === false));
     assert.ok(COMMITTED.every((e) => e.unresolvedBehaviour === 'FAIL_CLOSED' && e.rollback.length < 200));
+    assert.ok(COMMITTED.every((e) => ['LOW', 'MEDIUM', 'HIGH'].includes(e.sensitivity.level) && e.sensitivity.codes.length >= 1));
+    assert.deepEqual(COMMITTED.find((e) => e.candidateId === 'DE-P2-04').sensitivity.level, 'HIGH');
     const han = JSON.stringify(PROFILE_FILE).match(/[㐀-鿿]+/g) ?? [];
     assert.ok(han.every((h) => h.length <= 4), 'no long Han runs in the runtime profile');
-    // Not added: DE-P2-05 and DE-P2-09 are ABSTAIN with blockers.
-    assert.ok(!COMMITTED.some((e) => ['DE-P2-05', 'DE-P2-09'].includes(e.candidateId)));
+    // ABSTAIN: DE-P2-06 (retired) and DE-P2-09.
+    assert.ok(!COMMITTED.some((e) => ['DE-P2-06', 'DE-P2-09'].includes(e.candidateId)));
     COMMITTED.forEach((e) => assert.deepEqual(Object.values(e.cohortDelta), FIGURES[e.candidateId]));
+    // Only DE-P2-04 carries an intensifier, and it is the Khong/Kiep tree.
+    assert.deepEqual(COMMITTED.filter((e) => e.intensifier !== null).map((e) => e.candidateId), ['DE-P2-04']);
+    assert.ok(COMMITTED.every((e) => e.locators.every((l) => Object.keys(l).join() === 'file,entry,line,lfLineSha256,lineChars,role' && l.file.startsWith('docs/knowledge/'))));
 });
 
-test('committed report: per-entry cohort figures and union gain', () => {
+test('retired entry ids are rejected and never reusable', () => {
+    const base = clone(PROFILE_FILE);
+    const reuse = { ...clone(COMMITTED[0]), entryId: 'B3-DC-v1-005' };
+    const v = validateCandidateProfile({ ...base, entries: [reuse] });
+    assert.equal(v.ok, false);
+    assert.match(v.errors.join('|'), /retired/);
+    assert.equal(validateCandidateProfile({ ...base, entries: [{ ...reuse, entryId: 'B3-DC-v1-008' }] }).ok, true);
+    assert.equal(validateCandidateProfile({ ...base, retiredEntryIds: ['B3-DC-v1-005', 'B3-DC-v1-005'] }).ok, false);
+    assert.equal(validateCandidateProfile({ ...base, retiredEntryIds: ['x'] }).ok, false);
+    const noRetired = clone(base); delete noRetired.retiredEntryIds;
+    assert.equal(validateCandidateProfile(noRetired).ok, false);
+});
+
+test('committed report: per-entry figures, intensifier, union and coverage', () => {
     const report = JSON.parse(readFileSync(path.join(ROOT, 'docs', 'engineering', 'semantic-engine', 'domain-candidates-report.json'), 'utf8'));
-    const keys = ['positives', 'exclusionHits', 'unresolved', 'net', 'overlapWithEligible', 'gain'];
-    for (const e of report.entries) assert.deepEqual(keys.map((k) => e.cohortDelta[k]), FIGURES[e.candidateId], e.candidateId);
+    const keys = ['positives', 'exclusionHits', 'unresolved', 'net', 'overlapWithEligible', 'gain', 'intensifierHits'];
     assert.equal(report.entries.length, 6);
-    assert.equal(report.entries.reduce((n, e) => n + e.cohortDelta.unresolved, 0), 0);
+    for (const e of report.entries) assert.deepEqual(keys.map((k) => e.cohortDelta[k]), FIGURES[e.candidateId], e.candidateId);
+    assert.deepEqual(report.entries.map((e) => e.intensifierOnNet), [0, 0, 0, 2, 0, 0], 'MATCH subset that carries the intensifier reason');
+    assert.deepEqual(report.union, { net: 38, gain: 23, hypotheticalCoverage: 670 });
     assert.deepEqual(report.defaultTotals, { chartsWithAnyClaim: 647, claimHits: 770 });
 });
 
-// Synthetic fixtures built from the spec witness descriptions: a real chart whose host palace sits on the wanted branch,
-// with the named palaces' stars replaced. Birth hours are irrelevant (the cohort's four hours cannot place every exclusion star).
+// Synthetic fixtures: a real chart whose host palace sits on the wanted branch, with the named palaces' stars replaced.
+// Birth hours are irrelevant (the cohort's four hours cannot place every Dia Khong / Dia Kiep / Van Khuc seat).
 function chartAt(fn, branchId) {
     for (let year = 1984; year <= 1995; year++) for (let month = 1; month <= 12; month++) {
         const chart = cast([year, month, 15, 0, 1]);
@@ -398,72 +420,129 @@ async function place(chart, layout) {
     }
     return out;
 }
-// [description, host fn, branchId (1 = Ty), layout, expected result]
+const T = 'tai_bach';
+const D = 'dien_trach';
+// [description, host fn, branchId (1 = Ty), layout, expected result, optional reason code that must be present]
+// DE-P2-01 exclusion items: (1) Hao/Kiep/Khong set, (2) Van Khuc + sat, (3) Ta/Huu/Loc + sat or Hao, (4) Da La + Khong/Kiep,
+// (5) Van Khuc/Ta/Huu/Loc + tu_hoa placeholder, (6) Van Xuong + sat + brightness placeholder, (7) Da/Hoa/Linh + brightness placeholder.
 const FIXTURES = {
     'DE-P2-01': [
-        ['Liem alone at Dan', 'tai_bach', 3, { tai_bach: ['liem_trinh'] }, 'MATCH'],
-        ['Liem alone at Than', 'tai_bach', 9, { tai_bach: ['liem_trinh'] }, 'MATCH'],
-        ['Than with Dia Kiep', 'tai_bach', 9, { tai_bach: ['liem_trinh', 'dia_kiep'] }, 'EXCLUDED'],
-        ['Than with Thien Khong', 'tai_bach', 9, { tai_bach: ['liem_trinh', 'thien_khong'] }, 'EXCLUDED'],
-        ['Than with Tieu Hao', 'tai_bach', 9, { tai_bach: ['liem_trinh', 'tieu_hao'] }, 'EXCLUDED'],
-        ['Dai Hao and Dia Khong', 'tai_bach', 3, { tai_bach: ['liem_trinh', 'dai_hao', 'dia_khong'] }, 'EXCLUDED'],
-        ['Liem with Tham at Ty (branch fails)', 'tai_bach', 6, { tai_bach: ['liem_trinh', 'tham_lang'] }, 'NO_MATCH'],
-        ['Liem in Quan Loc, Tai Bach other stars (palace fails)', 'tai_bach', 3, { tai_bach: ['tu_vi'], quan_loc: ['liem_trinh'] }, 'NO_MATCH']
+        ['Liem alone at Dan', T, 3, { [T]: ['liem_trinh'] }, 'MATCH'],
+        ['Liem alone at Than', T, 9, { [T]: ['liem_trinh'] }, 'MATCH'],
+        ['item 1: Than with Dia Kiep', T, 9, { [T]: ['liem_trinh', 'dia_kiep'] }, 'EXCLUDED'],
+        ['item 1: Thien Khong', T, 9, { [T]: ['liem_trinh', 'thien_khong'] }, 'EXCLUDED'],
+        ['item 1: Tieu Hao', T, 9, { [T]: ['liem_trinh', 'tieu_hao'] }, 'EXCLUDED'],
+        ['item 2: Van Khuc with Kinh Duong', T, 3, { [T]: ['liem_trinh', 'van_khuc', 'kinh_duong'] }, 'EXCLUDED'],
+        ['item 3: Loc Ton with Kinh Duong', T, 3, { [T]: ['liem_trinh', 'loc_ton', 'kinh_duong'] }, 'EXCLUDED'],
+        ['item 4: Da La with Dia Khong', T, 9, { [T]: ['liem_trinh', 'da_la', 'dia_khong'] }, 'EXCLUDED'],
+        ['item 5: Van Khuc alone, tu_hoa unevaluated', T, 3, { [T]: ['liem_trinh', 'van_khuc'] }, 'UNRESOLVED', 'EXCLUSION_UNSUPPORTED_OPERAND'],
+        ['item 6: Van Xuong with Kinh Duong, brightness unevaluated', T, 9, { [T]: ['liem_trinh', 'van_xuong', 'kinh_duong'] }, 'UNRESOLVED'],
+        ['item 7: Hoa Tinh, brightness unevaluated', T, 3, { [T]: ['liem_trinh', 'hoa_tinh'] }, 'UNRESOLVED'],
+        ['Liem with Tham at Ty (branch fails)', T, 6, { [T]: ['liem_trinh', 'tham_lang'] }, 'NO_MATCH'],
+        ['Liem in Quan Loc, Tai Bach other stars (palace fails)', T, 3, { [T]: ['tu_vi'], quan_loc: ['liem_trinh'] }, 'NO_MATCH']
     ],
     'DE-P2-02': [
-        ['Pha Quan alone at Ty', 'tai_bach', 1, { tai_bach: ['pha_quan'] }, 'MATCH'],
-        ['Pha Quan alone at Ngo', 'tai_bach', 7, { tai_bach: ['pha_quan'] }, 'MATCH'],
-        ['Ngo with Dia Kiep (hour outside the cohort)', 'tai_bach', 7, { tai_bach: ['pha_quan', 'dia_kiep'] }, 'EXCLUDED'],
-        ['Ty with Dia Khong (hour outside the cohort)', 'tai_bach', 1, { tai_bach: ['pha_quan', 'dia_khong'] }, 'EXCLUDED'],
-        ['Thin (branch fails)', 'tai_bach', 5, { tai_bach: ['pha_quan'] }, 'NO_MATCH'],
-        ['Pha Quan in Quan Loc at Ty (palace fails)', 'tai_bach', 1, { tai_bach: ['tu_vi'], quan_loc: ['pha_quan'] }, 'NO_MATCH']
+        ['Pha Quan alone at Ty', T, 1, { [T]: ['pha_quan'] }, 'MATCH'],
+        ['Pha Quan alone at Ngo', T, 7, { [T]: ['pha_quan'] }, 'MATCH'],
+        ['item 1: Ngo with Dia Kiep', T, 7, { [T]: ['pha_quan', 'dia_kiep'] }, 'EXCLUDED'],
+        ['item 1: Ty with Dia Khong', T, 1, { [T]: ['pha_quan', 'dia_khong'] }, 'EXCLUDED'],
+        ['item 2: Van Khuc with Linh Tinh', T, 1, { [T]: ['pha_quan', 'van_khuc', 'linh_tinh'] }, 'EXCLUDED'],
+        ['item 3: Huu Bat with Tieu Hao', T, 7, { [T]: ['pha_quan', 'huu_bat', 'tieu_hao'] }, 'EXCLUDED'],
+        ['item 4: Da La with Dia Kiep', T, 1, { [T]: ['pha_quan', 'da_la', 'dia_kiep'] }, 'EXCLUDED'],
+        ['item 5: Loc Ton, tu_hoa unevaluated', T, 1, { [T]: ['pha_quan', 'loc_ton'] }, 'UNRESOLVED'],
+        ['item 6: Van Xuong with Kinh Duong', T, 7, { [T]: ['pha_quan', 'van_xuong', 'kinh_duong'] }, 'UNRESOLVED'],
+        ['item 7: Da La, brightness unevaluated', T, 1, { [T]: ['pha_quan', 'da_la'] }, 'UNRESOLVED'],
+        ['Thin (branch fails)', T, 5, { [T]: ['pha_quan'] }, 'NO_MATCH'],
+        ['Pha Quan in Quan Loc at Ty (palace fails)', T, 1, { [T]: ['tu_vi'], quan_loc: ['pha_quan'] }, 'NO_MATCH']
     ],
     'DE-P2-03': [
-        ['Pha Quan alone at Thin', 'tai_bach', 5, { tai_bach: ['pha_quan'] }, 'MATCH'],
-        ['Pha Quan alone at Tuat', 'tai_bach', 11, { tai_bach: ['pha_quan'] }, 'MATCH'],
-        ['Thin with Dia Kiep (hour outside the cohort)', 'tai_bach', 5, { tai_bach: ['pha_quan', 'dia_kiep'] }, 'EXCLUDED'],
-        ['Tuat with Dia Khong (hour outside the cohort)', 'tai_bach', 11, { tai_bach: ['pha_quan', 'dia_khong'] }, 'EXCLUDED'],
-        ['Pha Quan with Tu Vi at Suu (branch fails)', 'tai_bach', 2, { tai_bach: ['pha_quan', 'tu_vi'] }, 'NO_MATCH']
+        ['Pha Quan alone at Thin', T, 5, { [T]: ['pha_quan'] }, 'MATCH'],
+        ['Pha Quan alone at Tuat', T, 11, { [T]: ['pha_quan'] }, 'MATCH'],
+        ['item 1: Thin with Dia Kiep', T, 5, { [T]: ['pha_quan', 'dia_kiep'] }, 'EXCLUDED'],
+        ['item 1: Tuat with Dia Khong', T, 11, { [T]: ['pha_quan', 'dia_khong'] }, 'EXCLUDED'],
+        ['item 2: Van Khuc with Da La', T, 5, { [T]: ['pha_quan', 'van_khuc', 'da_la'] }, 'EXCLUDED'],
+        ['item 3: Ta Phu with Linh Tinh', T, 11, { [T]: ['pha_quan', 'ta_phu', 'linh_tinh'] }, 'EXCLUDED'],
+        ['item 4: Da La with Dia Khong', T, 5, { [T]: ['pha_quan', 'da_la', 'dia_khong'] }, 'EXCLUDED'],
+        ['item 5: Ta Phu, tu_hoa unevaluated', T, 5, { [T]: ['pha_quan', 'ta_phu'] }, 'UNRESOLVED'],
+        ['item 6: Van Xuong with Linh Tinh', T, 11, { [T]: ['pha_quan', 'van_xuong', 'linh_tinh'] }, 'UNRESOLVED'],
+        ['item 7: Hoa Tinh, brightness unevaluated', T, 5, { [T]: ['pha_quan', 'hoa_tinh'] }, 'UNRESOLVED'],
+        ['Pha Quan with Tu Vi at Suu (branch fails)', T, 2, { [T]: ['pha_quan', 'tu_vi'] }, 'NO_MATCH']
     ],
     'DE-P2-04': [
-        ['Pha Quan with Vu Khuc at Hoi', 'tai_bach', 12, { tai_bach: ['pha_quan', 'vu_khuc'] }, 'MATCH'],
-        ['Ty with Dia Kiep still matches (no exclusion)', 'tai_bach', 6, { tai_bach: ['pha_quan', 'vu_khuc', 'dia_kiep'] }, 'MATCH'],
-        ['Pha Quan alone (pair fails)', 'tai_bach', 12, { tai_bach: ['pha_quan'] }, 'NO_MATCH'],
-        ['Vu Khuc with Tham Lang (pair fails)', 'tai_bach', 6, { tai_bach: ['vu_khuc', 'tham_lang'] }, 'NO_MATCH'],
-        ['Pair at Phu The, Tai Bach without it (palace fails)', 'tai_bach', 12, { tai_bach: ['tu_vi'], phu_the: ['pha_quan', 'vu_khuc'] }, 'NO_MATCH']
+        ['Pha Quan with Vu Khuc at Hoi', T, 12, { [T]: ['pha_quan', 'vu_khuc'] }, 'MATCH'],
+        ['intensifier: Dia Kiep adds INTENSIFIER_PRESENT, still MATCH', T, 6, { [T]: ['pha_quan', 'vu_khuc', 'dia_kiep'] }, 'MATCH', 'INTENSIFIER_PRESENT'],
+        ['intensifier: Dia Khong adds INTENSIFIER_PRESENT', T, 12, { [T]: ['pha_quan', 'vu_khuc', 'dia_khong'] }, 'MATCH', 'INTENSIFIER_PRESENT'],
+        ['item 1: Thien Viet excludes', T, 6, { [T]: ['pha_quan', 'vu_khuc', 'thien_viet'] }, 'EXCLUDED'],
+        ['item 1: Loc Ton excludes (no intensifier reason on a non-MATCH)', T, 12, { [T]: ['pha_quan', 'vu_khuc', 'loc_ton', 'dia_kiep'] }, 'EXCLUDED'],
+        ['item 2: Van Khuc, brightness unevaluated', T, 6, { [T]: ['pha_quan', 'vu_khuc', 'van_khuc'] }, 'UNRESOLVED'],
+        ['Pha Quan alone (pair fails)', T, 12, { [T]: ['pha_quan'] }, 'NO_MATCH'],
+        ['Vu Khuc with Tham Lang (pair fails)', T, 6, { [T]: ['vu_khuc', 'tham_lang'] }, 'NO_MATCH'],
+        ['Pair at Phu The, Tai Bach without it (palace fails)', T, 12, { [T]: ['tu_vi'], phu_the: ['pha_quan', 'vu_khuc'] }, 'NO_MATCH']
     ],
-    'DE-P2-06': [
-        ['Thai Duong with Cu Mon at Dan', 'dien_trach', 3, { dien_trach: ['thai_duong', 'cu_mon'] }, 'MATCH'],
-        ['with Hoa Tinh', 'dien_trach', 3, { dien_trach: ['thai_duong', 'cu_mon', 'hoa_tinh'] }, 'EXCLUDED'],
-        ['with Dia Kiep', 'dien_trach', 3, { dien_trach: ['thai_duong', 'cu_mon', 'dia_kiep'] }, 'EXCLUDED'],
-        ['at Than (branch fails; DE-P2-07)', 'dien_trach', 9, { dien_trach: ['thai_duong', 'cu_mon'] }, 'NO_MATCH'],
-        ['pair in Phuc Duc at Dan (palace fails)', 'dien_trach', 3, { dien_trach: ['tu_vi'], phuc_duc: ['thai_duong', 'cu_mon'] }, 'NO_MATCH']
+    'DE-P2-05': [
+        ['Kinh Duong alone at Mui', T, 8, { [T]: ['kinh_duong'] }, 'MATCH'],
+        ['Kinh Duong with Thien Dong at Thin', T, 5, { [T]: ['kinh_duong', 'thien_dong'] }, 'MATCH'],
+        ['item 1: Tu Vi with Thien Tuong at Thin', T, 5, { [T]: ['kinh_duong', 'tu_vi', 'thien_tuong'] }, 'EXCLUDED'],
+        ['item 1: Cu Mon at Thin', T, 5, { [T]: ['kinh_duong', 'cu_mon'] }, 'EXCLUDED'],
+        ['item 2: Van Khuc at Mui', T, 8, { [T]: ['kinh_duong', 'van_khuc'] }, 'EXCLUDED'],
+        ['item 3: Pha Quan with Dia Kiep at Suu', T, 2, { [T]: ['kinh_duong', 'pha_quan', 'dia_kiep'] }, 'EXCLUDED'],
+        ['item 4: Tham Lang alone at Tuat, brightness unevaluated', T, 11, { [T]: ['kinh_duong', 'tham_lang'] }, 'UNRESOLVED'],
+        ['Kinh Duong at Ngo (branch fails)', T, 7, { [T]: ['kinh_duong'] }, 'NO_MATCH']
     ],
     'DE-P2-07': [
-        ['Thai Duong with Cu Mon at Than', 'dien_trach', 9, { dien_trach: ['thai_duong', 'cu_mon'] }, 'MATCH'],
-        ['with Da La (no cohort chart)', 'dien_trach', 9, { dien_trach: ['thai_duong', 'cu_mon', 'da_la'] }, 'EXCLUDED'],
-        ['with Linh Tinh', 'dien_trach', 9, { dien_trach: ['thai_duong', 'cu_mon', 'linh_tinh'] }, 'EXCLUDED'],
-        ['at Dan (branch fails)', 'dien_trach', 3, { dien_trach: ['thai_duong', 'cu_mon'] }, 'NO_MATCH']
+        ['Thai Duong with Cu Mon at Than', D, 9, { [D]: ['thai_duong', 'cu_mon'] }, 'MATCH'],
+        ['item 1: Kinh Duong', D, 9, { [D]: ['thai_duong', 'cu_mon', 'kinh_duong'] }, 'EXCLUDED'],
+        ['item 1: Da La (no cohort chart)', D, 9, { [D]: ['thai_duong', 'cu_mon', 'da_la'] }, 'EXCLUDED'],
+        ['item 1: Linh Tinh', D, 9, { [D]: ['thai_duong', 'cu_mon', 'linh_tinh'] }, 'EXCLUDED'],
+        ['item 2: Ta Phu', D, 9, { [D]: ['thai_duong', 'cu_mon', 'ta_phu'] }, 'EXCLUDED'],
+        ['item 3: Van Khuc, brightness unevaluated', D, 9, { [D]: ['thai_duong', 'cu_mon', 'van_khuc'] }, 'UNRESOLVED'],
+        ['at Dan (branch fails)', D, 3, { [D]: ['thai_duong', 'cu_mon'] }, 'NO_MATCH'],
+        ['pair in Phuc Duc at Than (palace fails)', D, 9, { [D]: ['tu_vi'], phuc_duc: ['thai_duong', 'cu_mon'] }, 'NO_MATCH']
     ]
 };
 
-test('committed entries: positive and negative synthetic fixtures per entry (enabled only in memory)', async () => {
+test('committed entries: positive, negative, per-exclusion-item and UNRESOLVED fixtures (enabled only in memory)', async () => {
     const all = withEnabledEntries(DEFAULT_CANDIDATE_PROFILE, COMMITTED.map((e) => e.entryId));
     let count = 0;
     for (const [candidateId, fixtures] of Object.entries(FIXTURES)) {
         const index = COMMITTED.findIndex((e) => e.candidateId === candidateId);
-        assert.ok(fixtures.some((f) => f[4] === 'MATCH') && fixtures.some((f) => f[4] !== 'MATCH'), `${candidateId}: positive and negative`);
-        for (const [description, fn, branchId, layout, expected] of fixtures) {
+        assert.ok(index >= 0, candidateId);
+        for (const result of ['MATCH', 'NO_MATCH']) assert.ok(fixtures.some((f) => f[4] === result), `${candidateId}: ${result} fixture`);
+        assert.ok(fixtures.some((f) => f[4] === 'UNRESOLVED'), `${candidateId}: placeholder-driven UNRESOLVED fixture`);
+        for (const [description, fn, branchId, layout, expected, reason] of fixtures) {
             const chart = await place(chartAt(fn, branchId), layout);
             const res = run(chart, all);
             assert.equal(res.ok, true);
-            assert.equal(res.entries[index].result, expected, `${candidateId}: ${description}`);
+            const got = res.entries[index];
+            assert.equal(got.result, expected, `${candidateId}: ${description}`);
+            if (reason) assert.ok(got.reasons.includes(reason), `${candidateId}: ${description}: ${got.reasons}`);
+            if (got.result !== 'MATCH') assert.ok(!got.reasons.includes('INTENSIFIER_PRESENT'), `${candidateId}: ${description}: intensifier only on MATCH`);
+            if (got.result === 'UNRESOLVED') assert.ok(got.reasons.includes('FAIL_CLOSED') && got.reasons.includes('EXCLUSION_UNRESOLVED'), description);
             // The committed (all disabled) profile never matches.
             assert.equal(evaluateDomainCandidates(chart, { enabled: true }).entries[index].result, 'DISABLED');
             count++;
         }
     }
-    assert.equal(count, 33);
+    assert.equal(count, Object.values(FIXTURES).reduce((n, f) => n + f.length, 0));
+    assert.ok(count >= 60);
+});
+
+test('intensifier never changes the result: with and without the intensifier tree, results are identical', async () => {
+    const entry4 = COMMITTED.find((e) => e.candidateId === 'DE-P2-04');
+    const withIt = withEnabledEntries({ ...DEFAULT_CANDIDATE_PROFILE, entries: [entry4] }, [entry4.entryId]);
+    const withoutIt = clone(withIt); withoutIt.entries[0].intensifier = null; withoutIt.entries[0].cohortDelta.intensifierHits = 0;
+    for (const [, fn, branchId, layout] of FIXTURES['DE-P2-04']) {
+        const chart = await place(chartAt(fn, branchId), layout);
+        const a = run(chart, withIt).entries[0];
+        const b = run(chart, withoutIt).entries[0];
+        assert.equal(a.result, b.result);
+        assert.deepEqual(a.reasons.filter((r) => r !== 'INTENSIFIER_PRESENT'), b.reasons);
+    }
+    // Validation: an intensifier must be a valid bounded tree; intensifierHits may not exceed positives.
+    const bad = clone(withIt); bad.entries[0].intensifier = { op: 'star_present', target: T, starId: 'no_such_star' };
+    assert.equal(validateCandidateProfile(bad).ok, false);
+    const noInt = clone(withoutIt); noInt.entries[0].cohortDelta.intensifierHits = 1;
+    assert.equal(validateCandidateProfile(noInt).ok, false);
 });
 
 test('committed entries: facts failure is UNRESOLVED (never NO_MATCH or MATCH) for every entry', () => {

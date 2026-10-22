@@ -4,6 +4,9 @@
   "status": "PROVISIONAL_INTERNAL_CANDIDATE",
   "authority": "PROVISIONAL INTERNAL candidate claims for engineering evaluation only. Not human, classical-expert, Source Review or owner approval, and not a publication or release grant. Never merged into eligibility, the pipeline, public output or any route.",
   "researchRef": "docs/knowledge/research/domain-expansion-v1",
+  "retiredEntryIds": [
+    "B3-DC-v1-005"
+  ],
   "entries": [
     {
       "entryId": "B3-DC-v1-001",
@@ -12,7 +15,7 @@
       "locators": [
         {
           "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
-          "path": "juan2/財帛宮/廉貞",
+          "entry": "juan2/財帛宮/廉貞",
           "line": 641,
           "lfLineSha256": "b0706fd7624ae0c7aadb9846f40a4fa672c28365edb0ff4c3e28624c0109314d",
           "lineChars": 36,
@@ -20,11 +23,99 @@
         },
         {
           "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
-          "path": "juan2/財帛宮/廉貞",
+          "entry": "juan2/財帛宮/廉貞",
           "line": 642,
           "lfLineSha256": "e1ac21c7679b3dd3aa8d28e912c349a9c2a95909cc42572daff1197c0135630d",
           "lineChars": 28,
           "role": "tail"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": null,
+          "line": 92,
+          "lfLineSha256": "e35ca4b8ff7d5d1335e99ba4466f3d902d62adc4b3bb4ad0868239872b39f8f3",
+          "lineChars": 6,
+          "role": "edition-usage"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": null,
+          "line": 506,
+          "lfLineSha256": "12d162484a20f7ae79f069919d0cf391e776091af91ff3cf178f31e7b97eab4c",
+          "lineChars": 97,
+          "role": "edition-usage"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": null,
+          "line": 511,
+          "lfLineSha256": "040b5f5c2459d6b7c9f10094ab6575937785aca853605390db3d2c70e745d679",
+          "lineChars": 32,
+          "role": "edition-usage"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": null,
+          "line": 499,
+          "lfLineSha256": "fffe1d25e22d42099a5eb49c9039d0de4583f69cfbd1b839736f149dc50cb5d7",
+          "lineChars": 50,
+          "role": "edition-usage"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/文昌",
+          "line": 653,
+          "lfLineSha256": "39ec6c519813378a76c8bcd137f3f605e6cce0b19b3e470e197a676c36ff28d2",
+          "lineChars": 32,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/文曲",
+          "line": 654,
+          "lfLineSha256": "ed00962de837d7fce8e10678094c92ac4a0f9129382db6b702c40f96446a74f2",
+          "lineChars": 34,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/左輔右弼",
+          "line": 655,
+          "lfLineSha256": "a1eabd9931d74f3d8a479ce0adbec314a9907574ef17044cc390fd5ad6ce5fea",
+          "lineChars": 36,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/祿存",
+          "line": 656,
+          "lfLineSha256": "aab191716cda1818188f56a3c117428dadbdf462fd5a50f3a8b412387c0bdb02",
+          "lineChars": 35,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/陀羅",
+          "line": 658,
+          "lfLineSha256": "4b3f08abad1c5795ad4ac3ec8b1e384a5d0c0ddced340acc59e8264dbcd87f31",
+          "lineChars": 24,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/火星",
+          "line": 659,
+          "lfLineSha256": "a38fcf4b581bc1a2f1ed9c1505a2c95a355743f94b15b45d0d25555d7ce68666",
+          "lineChars": 22,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/鈴星",
+          "line": 660,
+          "lfLineSha256": "afb3ca87916377295e4f86007f21134c0240616467c0b91612815e534f09ba56",
+          "lineChars": 18,
+          "role": "co-host-conflict"
         }
       ],
       "sourceEdition": {
@@ -32,7 +123,14 @@
         "editionId": "iztro-juan2-2f00e2ab0c80"
       },
       "sourceProfile": "quanshu-iztro-2f00e2ab",
-      "confidence": "LOW-MEDIUM",
+      "confidence": "LOW",
+      "sensitivity": {
+        "level": "MEDIUM",
+        "codes": [
+          "FINANCE_OUTCOME",
+          "LEGAL_ADJACENT_TAIL"
+        ]
+      },
       "condition": {
         "op": "and",
         "items": [
@@ -55,32 +153,285 @@
         "op": "or",
         "items": [
           {
-            "op": "star_present",
-            "target": "tai_bach",
-            "starId": "dai_hao"
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dai_hao"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "tieu_hao"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dia_kiep"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "thien_khong"
+              }
+            ]
           },
           {
-            "op": "star_present",
-            "target": "tai_bach",
-            "starId": "tieu_hao"
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "van_khuc"
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_kiep"
+                  }
+                ]
+              }
+            ]
           },
           {
-            "op": "star_present",
-            "target": "tai_bach",
-            "starId": "dia_kiep"
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "ta_phu"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "huu_bat"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "loc_ton"
+                  }
+                ]
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_kiep"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dai_hao"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "tieu_hao"
+                  }
+                ]
+              }
+            ]
           },
           {
-            "op": "star_present",
-            "target": "tai_bach",
-            "starId": "dia_khong"
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "da_la"
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_kiep"
+                  }
+                ]
+              }
+            ]
           },
           {
-            "op": "star_present",
-            "target": "tai_bach",
-            "starId": "thien_khong"
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "van_khuc"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "ta_phu"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "huu_bat"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "loc_ton"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "tu_hoa"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "van_xuong"
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_khong"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "brightness"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "linh_tinh"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "brightness"
+              }
+            ]
           }
         ]
       },
+      "intensifier": null,
       "unresolvedBehaviour": "FAIL_CLOSED",
       "erratumRefs": [
         "E-3"
@@ -88,10 +439,11 @@
       "cohortDelta": {
         "positives": 22,
         "exclusionHits": 12,
-        "unresolved": 0,
-        "net": 10,
-        "overlapWithEligible": 10,
-        "gain": 0
+        "unresolved": 6,
+        "net": 4,
+        "overlapWithEligible": 4,
+        "gain": 0,
+        "intensifierHits": 0
       },
       "rollback": "Set enabled to false or delete entry B3-DC-v1-001; no other entry, claim or module depends on it.",
       "enabled": false
@@ -103,7 +455,7 @@
       "locators": [
         {
           "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
-          "path": "juan2/財帛宮/破軍",
+          "entry": "juan2/財帛宮/破軍",
           "line": 651,
           "lfLineSha256": "1c4bb93a1b3715ecdadba2b1d7a15ce99d64f044eda2479fa8770d39ba0dd917",
           "lineChars": 31,
@@ -111,11 +463,75 @@
         },
         {
           "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
-          "path": "juan2/財帛宮/破軍",
+          "entry": "juan2/財帛宮/破軍",
           "line": 652,
           "lfLineSha256": "e61c07f80763ed171fb0390ade7dc154d73049709b4baf4649b74d07355b1e21",
           "lineChars": 40,
           "role": "tail"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/文昌",
+          "line": 653,
+          "lfLineSha256": "39ec6c519813378a76c8bcd137f3f605e6cce0b19b3e470e197a676c36ff28d2",
+          "lineChars": 32,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/文曲",
+          "line": 654,
+          "lfLineSha256": "ed00962de837d7fce8e10678094c92ac4a0f9129382db6b702c40f96446a74f2",
+          "lineChars": 34,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/左輔右弼",
+          "line": 655,
+          "lfLineSha256": "a1eabd9931d74f3d8a479ce0adbec314a9907574ef17044cc390fd5ad6ce5fea",
+          "lineChars": 36,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/祿存",
+          "line": 656,
+          "lfLineSha256": "aab191716cda1818188f56a3c117428dadbdf462fd5a50f3a8b412387c0bdb02",
+          "lineChars": 35,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/擎羊",
+          "line": 657,
+          "lfLineSha256": "54529a0fee175cc8b7ab4ad51b8fbe0ae8585336c14ad28e9cca3e5e71f552c6",
+          "lineChars": 33,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/陀羅",
+          "line": 658,
+          "lfLineSha256": "4b3f08abad1c5795ad4ac3ec8b1e384a5d0c0ddced340acc59e8264dbcd87f31",
+          "lineChars": 24,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/火星",
+          "line": 659,
+          "lfLineSha256": "a38fcf4b581bc1a2f1ed9c1505a2c95a355743f94b15b45d0d25555d7ce68666",
+          "lineChars": 22,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/鈴星",
+          "line": 660,
+          "lfLineSha256": "afb3ca87916377295e4f86007f21134c0240616467c0b91612815e534f09ba56",
+          "lineChars": 18,
+          "role": "co-host-conflict"
         }
       ],
       "sourceEdition": {
@@ -123,7 +539,15 @@
         "editionId": "iztro-juan2-2f00e2ab0c80"
       },
       "sourceProfile": "quanshu-iztro-2f00e2ab",
-      "confidence": "MEDIUM",
+      "confidence": "LOW",
+      "sensitivity": {
+        "level": "MEDIUM",
+        "codes": [
+          "FINANCE_OUTCOME",
+          "DETERMINISTIC_WEALTH_IMAGE",
+          "EXTREME_POVERTY_TAIL"
+        ]
+      },
       "condition": {
         "op": "and",
         "items": [
@@ -146,28 +570,287 @@
         "op": "or",
         "items": [
           {
-            "op": "star_present",
-            "target": "tai_bach",
-            "starId": "dia_khong"
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dia_kiep"
+              }
+            ]
           },
           {
-            "op": "star_present",
-            "target": "tai_bach",
-            "starId": "dia_kiep"
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "van_khuc"
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_kiep"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "ta_phu"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "huu_bat"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "loc_ton"
+                  }
+                ]
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_kiep"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dai_hao"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "tieu_hao"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "da_la"
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_kiep"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "van_khuc"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "ta_phu"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "huu_bat"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "loc_ton"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "tu_hoa"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "van_xuong"
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_khong"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "brightness"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "linh_tinh"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "brightness"
+              }
+            ]
           }
         ]
       },
+      "intensifier": null,
       "unresolvedBehaviour": "FAIL_CLOSED",
       "erratumRefs": [
         "E-3"
       ],
       "cohortDelta": {
         "positives": 12,
-        "exclusionHits": 0,
-        "unresolved": 0,
-        "net": 12,
+        "exclusionHits": 1,
+        "unresolved": 6,
+        "net": 5,
         "overlapWithEligible": 0,
-        "gain": 12
+        "gain": 5,
+        "intensifierHits": 0
       },
       "rollback": "Set enabled to false or delete entry B3-DC-v1-002; no other entry, claim or module depends on it.",
       "enabled": false
@@ -179,7 +862,7 @@
       "locators": [
         {
           "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
-          "path": "juan2/財帛宮/破軍",
+          "entry": "juan2/財帛宮/破軍",
           "line": 651,
           "lfLineSha256": "1c4bb93a1b3715ecdadba2b1d7a15ce99d64f044eda2479fa8770d39ba0dd917",
           "lineChars": 31,
@@ -187,11 +870,67 @@
         },
         {
           "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
-          "path": "juan2/財帛宮/破軍",
+          "entry": "juan2/財帛宮/破軍",
           "line": 652,
           "lfLineSha256": "e61c07f80763ed171fb0390ade7dc154d73049709b4baf4649b74d07355b1e21",
           "lineChars": 40,
           "role": "tail"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/文昌",
+          "line": 653,
+          "lfLineSha256": "39ec6c519813378a76c8bcd137f3f605e6cce0b19b3e470e197a676c36ff28d2",
+          "lineChars": 32,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/文曲",
+          "line": 654,
+          "lfLineSha256": "ed00962de837d7fce8e10678094c92ac4a0f9129382db6b702c40f96446a74f2",
+          "lineChars": 34,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/左輔右弼",
+          "line": 655,
+          "lfLineSha256": "a1eabd9931d74f3d8a479ce0adbec314a9907574ef17044cc390fd5ad6ce5fea",
+          "lineChars": 36,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/祿存",
+          "line": 656,
+          "lfLineSha256": "aab191716cda1818188f56a3c117428dadbdf462fd5a50f3a8b412387c0bdb02",
+          "lineChars": 35,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/陀羅",
+          "line": 658,
+          "lfLineSha256": "4b3f08abad1c5795ad4ac3ec8b1e384a5d0c0ddced340acc59e8264dbcd87f31",
+          "lineChars": 24,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/火星",
+          "line": 659,
+          "lfLineSha256": "a38fcf4b581bc1a2f1ed9c1505a2c95a355743f94b15b45d0d25555d7ce68666",
+          "lineChars": 22,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/鈴星",
+          "line": 660,
+          "lfLineSha256": "afb3ca87916377295e4f86007f21134c0240616467c0b91612815e534f09ba56",
+          "lineChars": 18,
+          "role": "co-host-conflict"
         }
       ],
       "sourceEdition": {
@@ -199,7 +938,15 @@
         "editionId": "iztro-juan2-2f00e2ab0c80"
       },
       "sourceProfile": "quanshu-iztro-2f00e2ab",
-      "confidence": "MEDIUM",
+      "confidence": "LOW",
+      "sensitivity": {
+        "level": "MEDIUM",
+        "codes": [
+          "FINANCE_OUTCOME",
+          "DETERMINISTIC_WEALTH_IMAGE",
+          "EXTREME_POVERTY_TAIL"
+        ]
+      },
       "condition": {
         "op": "and",
         "items": [
@@ -222,28 +969,282 @@
         "op": "or",
         "items": [
           {
-            "op": "star_present",
-            "target": "tai_bach",
-            "starId": "dia_khong"
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dia_kiep"
+              }
+            ]
           },
           {
-            "op": "star_present",
-            "target": "tai_bach",
-            "starId": "dia_kiep"
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "van_khuc"
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_kiep"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "ta_phu"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "huu_bat"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "loc_ton"
+                  }
+                ]
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_kiep"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dai_hao"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "tieu_hao"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "da_la"
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_kiep"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "van_khuc"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "ta_phu"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "huu_bat"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "loc_ton"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "tu_hoa"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "van_xuong"
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "linh_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_khong"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "brightness"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "da_la"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "linh_tinh"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "brightness"
+              }
+            ]
           }
         ]
       },
+      "intensifier": null,
       "unresolvedBehaviour": "FAIL_CLOSED",
       "erratumRefs": [
         "E-3"
       ],
       "cohortDelta": {
         "positives": 28,
-        "exclusionHits": 0,
-        "unresolved": 0,
-        "net": 28,
+        "exclusionHits": 6,
+        "unresolved": 12,
+        "net": 10,
         "overlapWithEligible": 0,
-        "gain": 28
+        "gain": 10,
+        "intensifierHits": 0
       },
       "rollback": "Set enabled to false or delete entry B3-DC-v1-003; no other entry, claim or module depends on it.",
       "enabled": false
@@ -255,7 +1256,7 @@
       "locators": [
         {
           "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
-          "path": "juan2/財帛宮/破軍",
+          "entry": "juan2/財帛宮/破軍",
           "line": 652,
           "lfLineSha256": "e61c07f80763ed171fb0390ade7dc154d73049709b4baf4649b74d07355b1e21",
           "lineChars": 40,
@@ -263,19 +1264,67 @@
         },
         {
           "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
-          "path": "juan2/財帛宮/破軍",
+          "entry": "juan2/財帛宮/武曲",
           "line": 638,
           "lfLineSha256": "49d8a6b76c7c0a6dbf56257e31b7bd921220582571189c7d640523bccd31f83f",
           "lineChars": 47,
-          "role": "reciprocal"
+          "role": "reciprocal-partial"
         },
         {
           "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
-          "path": "juan2/財帛宮/破軍",
+          "entry": "juan2/財帛宮/武曲",
           "line": 639,
           "lfLineSha256": "110f9f07d524d367851458419eb9ffc63dcb39e6e9e96456445696e8b8d042ac",
           "lineChars": 33,
           "role": "reciprocal"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/文昌",
+          "line": 653,
+          "lfLineSha256": "39ec6c519813378a76c8bcd137f3f605e6cce0b19b3e470e197a676c36ff28d2",
+          "lineChars": 32,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/文曲",
+          "line": 654,
+          "lfLineSha256": "ed00962de837d7fce8e10678094c92ac4a0f9129382db6b702c40f96446a74f2",
+          "lineChars": 34,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/左輔右弼",
+          "line": 655,
+          "lfLineSha256": "a1eabd9931d74f3d8a479ce0adbec314a9907574ef17044cc390fd5ad6ce5fea",
+          "lineChars": 36,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/祿存",
+          "line": 656,
+          "lfLineSha256": "aab191716cda1818188f56a3c117428dadbdf462fd5a50f3a8b412387c0bdb02",
+          "lineChars": 35,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/陀羅",
+          "line": 658,
+          "lfLineSha256": "4b3f08abad1c5795ad4ac3ec8b1e384a5d0c0ddced340acc59e8264dbcd87f31",
+          "lineChars": 24,
+          "role": "co-host-compatible"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/魁鉞",
+          "line": 661,
+          "lfLineSha256": "eeb2d12c1dbb3ad075e843ef44c5a899b9eb4836ecc96bcb0be8165bf4e17bd7",
+          "lineChars": 13,
+          "role": "co-host-conflict"
         }
       ],
       "sourceEdition": {
@@ -283,7 +1332,14 @@
         "editionId": "iztro-juan2-2f00e2ab0c80"
       },
       "sourceProfile": "quanshu-iztro-2f00e2ab",
-      "confidence": "MEDIUM",
+      "confidence": "LOW",
+      "sensitivity": {
+        "level": "HIGH",
+        "codes": [
+          "FINANCE_OUTCOME",
+          "EXTREME_POVERTY_INTENSIFIER"
+        ]
+      },
       "condition": {
         "op": "and",
         "items": [
@@ -305,101 +1361,71 @@
           }
         ]
       },
-      "exclusion": null,
-      "unresolvedBehaviour": "FAIL_CLOSED",
-      "erratumRefs": [
-        "E-1"
-      ],
-      "cohortDelta": {
-        "positives": 16,
-        "exclusionHits": 0,
-        "unresolved": 0,
-        "net": 16,
-        "overlapWithEligible": 0,
-        "gain": 16
-      },
-      "rollback": "Set enabled to false or delete entry B3-DC-v1-004; no other entry, claim or module depends on it.",
-      "enabled": false
-    },
-    {
-      "entryId": "B3-DC-v1-005",
-      "candidateId": "DE-P2-06",
-      "palace": "dien_trach",
-      "locators": [
-        {
-          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
-          "path": "juan2/田宅宮/太陽",
-          "line": 768,
-          "lfLineSha256": "3c13ea1896d6b25ab880a771b3bde014c3fdf392d2ac6c04f2c1ab24b1addf65",
-          "lineChars": 55,
-          "role": "primary"
-        },
-        {
-          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
-          "path": "juan2/田宅宮/太陽",
-          "line": 776,
-          "lfLineSha256": "832e2f565c9b868b7b1768e70b4954e1cb9b6b3b93e3dc8a82a2c440100ef52f",
-          "lineChars": 40,
-          "role": "reciprocal"
-        }
-      ],
-      "sourceEdition": {
-        "sourceId": "ziwei-quanshu-iztro-transcription",
-        "editionId": "iztro-juan2-2f00e2ab0c80"
-      },
-      "sourceProfile": "quanshu-iztro-2f00e2ab",
-      "confidence": "LOW",
-      "condition": {
-        "op": "and",
-        "items": [
-          {
-            "op": "same_palace",
-            "target": "dien_trach",
-            "starIds": [
-              "thai_duong",
-              "cu_mon"
-            ]
-          },
-          {
-            "op": "branch",
-            "target": "dien_trach",
-            "branchIds": [
-              3
-            ]
-          }
-        ]
-      },
       "exclusion": {
         "op": "or",
         "items": [
           {
-            "op": "star_present",
-            "target": "dien_trach",
-            "starId": "kinh_duong"
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "van_xuong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "ta_phu"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "huu_bat"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "loc_ton"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "thien_khoi"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "thien_viet"
+              }
+            ]
           },
           {
-            "op": "star_present",
-            "target": "dien_trach",
-            "starId": "da_la"
-          },
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "van_khuc"
+              },
+              {
+                "op": "unresolved",
+                "operand": "brightness"
+              }
+            ]
+          }
+        ]
+      },
+      "intensifier": {
+        "op": "or",
+        "items": [
           {
             "op": "star_present",
-            "target": "dien_trach",
-            "starId": "hoa_tinh"
-          },
-          {
-            "op": "star_present",
-            "target": "dien_trach",
-            "starId": "linh_tinh"
-          },
-          {
-            "op": "star_present",
-            "target": "dien_trach",
+            "target": "tai_bach",
             "starId": "dia_khong"
           },
           {
             "op": "star_present",
-            "target": "dien_trach",
+            "target": "tai_bach",
             "starId": "dia_kiep"
           }
         ]
@@ -409,14 +1435,15 @@
         "E-1"
       ],
       "cohortDelta": {
-        "positives": 12,
-        "exclusionHits": 8,
+        "positives": 16,
+        "exclusionHits": 10,
         "unresolved": 0,
-        "net": 4,
-        "overlapWithEligible": 4,
-        "gain": 0
+        "net": 6,
+        "overlapWithEligible": 0,
+        "gain": 6,
+        "intensifierHits": 6
       },
-      "rollback": "Set enabled to false or delete entry B3-DC-v1-005; no other entry, claim or module depends on it.",
+      "rollback": "Set enabled to false or delete entry B3-DC-v1-004; no other entry, claim or module depends on it.",
       "enabled": false
     },
     {
@@ -426,7 +1453,7 @@
       "locators": [
         {
           "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
-          "path": "juan2/田宅宮/太陽",
+          "entry": "juan2/田宅宮/太陽",
           "line": 768,
           "lfLineSha256": "3c13ea1896d6b25ab880a771b3bde014c3fdf392d2ac6c04f2c1ab24b1addf65",
           "lineChars": 55,
@@ -434,11 +1461,43 @@
         },
         {
           "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
-          "path": "juan2/田宅宮/太陽",
+          "entry": "juan2/田宅宮/巨門",
           "line": 776,
           "lfLineSha256": "832e2f565c9b868b7b1768e70b4954e1cb9b6b3b93e3dc8a82a2c440100ef52f",
           "lineChars": 40,
           "role": "reciprocal"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/田宅宮/文昌",
+          "line": 780,
+          "lfLineSha256": "64ba4bd929a9cc4ded9cbcab40cdb61c1542ed66da5f7c4253f13d7a6ff32ca2",
+          "lineChars": 20,
+          "role": "co-host-compatible"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/田宅宮/文曲",
+          "line": 781,
+          "lfLineSha256": "fc89bd27a538a8628a494043a833cd64936bced6d5f18d414b01d742df07c19d",
+          "lineChars": 30,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/田宅宮/左輔",
+          "line": 782,
+          "lfLineSha256": "5ad3909696411e1a10a3a72b94065376418e253339ab9dc80bc1c41870db6efc",
+          "lineChars": 25,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/田宅宮/祿存",
+          "line": 783,
+          "lfLineSha256": "1b522a2642c4ffc30f955e4f737d4cc5ff539938ec9984529081cfb3a3fc14aa",
+          "lineChars": 29,
+          "role": "co-host-compatible"
         }
       ],
       "sourceEdition": {
@@ -446,7 +1505,15 @@
         "editionId": "iztro-juan2-2f00e2ab0c80"
       },
       "sourceProfile": "quanshu-iztro-2f00e2ab",
-      "confidence": "MEDIUM",
+      "confidence": "LOW-MEDIUM",
+      "sensitivity": {
+        "level": "MEDIUM",
+        "codes": [
+          "PROPERTY_OUTCOME",
+          "ANCESTRAL_ESTATE",
+          "NO_PROPERTY_TAIL"
+        ]
+      },
       "condition": {
         "op": "and",
         "items": [
@@ -471,37 +1538,62 @@
         "op": "or",
         "items": [
           {
-            "op": "star_present",
-            "target": "dien_trach",
-            "starId": "kinh_duong"
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "da_la"
+              },
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "dia_kiep"
+              }
+            ]
           },
           {
             "op": "star_present",
             "target": "dien_trach",
-            "starId": "da_la"
+            "starId": "ta_phu"
           },
           {
-            "op": "star_present",
-            "target": "dien_trach",
-            "starId": "hoa_tinh"
-          },
-          {
-            "op": "star_present",
-            "target": "dien_trach",
-            "starId": "linh_tinh"
-          },
-          {
-            "op": "star_present",
-            "target": "dien_trach",
-            "starId": "dia_khong"
-          },
-          {
-            "op": "star_present",
-            "target": "dien_trach",
-            "starId": "dia_kiep"
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "van_khuc"
+              },
+              {
+                "op": "unresolved",
+                "operand": "brightness"
+              }
+            ]
           }
         ]
       },
+      "intensifier": null,
       "unresolvedBehaviour": "FAIL_CLOSED",
       "erratumRefs": [
         "E-1"
@@ -512,9 +1604,345 @@
         "unresolved": 0,
         "net": 6,
         "overlapWithEligible": 6,
-        "gain": 0
+        "gain": 0,
+        "intensifierHits": 0
       },
       "rollback": "Set enabled to false or delete entry B3-DC-v1-006; no other entry, claim or module depends on it.",
+      "enabled": false
+    },
+    {
+      "entryId": "B3-DC-v1-007",
+      "candidateId": "DE-P2-05",
+      "palace": "tai_bach",
+      "locators": [
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/擎羊",
+          "line": 657,
+          "lfLineSha256": "54529a0fee175cc8b7ab4ad51b8fbe0ae8585336c14ad28e9cca3e5e71f552c6",
+          "lineChars": 33,
+          "role": "primary"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/紫微",
+          "line": 634,
+          "lfLineSha256": "8c0948bf26e93a163c73e63b80fdbf20ab95e5edd062add06d24e4c83bca3d57",
+          "lineChars": 33,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/天機",
+          "line": 636,
+          "lfLineSha256": "dd1d5994e02e6dd83fa9ed03f7e2c1bd449b109fa920554981f0c8988a3f25d0",
+          "lineChars": 50,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/太陽",
+          "line": 637,
+          "lfLineSha256": "0bc87b740110cbb9c4e21f698be8e03e4638489931627df19cc2565ff1fd944b",
+          "lineChars": 50,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/武曲",
+          "line": 639,
+          "lfLineSha256": "110f9f07d524d367851458419eb9ffc63dcb39e6e9e96456445696e8b8d042ac",
+          "lineChars": 33,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/天同",
+          "line": 640,
+          "lfLineSha256": "fb449441ce4a890307d58fd6a47b86e886046ca25605022e5f6c7799144aeaaa",
+          "lineChars": 38,
+          "role": "co-host-compatible"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/天府",
+          "line": 643,
+          "lfLineSha256": "d05a508bc984118f1145d5dde92e09bb5df167390909eab7048882bd38654585",
+          "lineChars": 35,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/太陰",
+          "line": 644,
+          "lfLineSha256": "941ace18565eebd2a4fba1fec7482e80ed89134591d5d8aa19c96ac8ebc60589",
+          "lineChars": 52,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/貪狼",
+          "line": 645,
+          "lfLineSha256": "b30347feda8401a46c8a6aa907a41727d6abfcd0b5b3ba91d451201e759f0281",
+          "lineChars": 44,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/巨門",
+          "line": 647,
+          "lfLineSha256": "d8cc2ff3cc16ecc872bc1c3e470472e0a971a6e7c96d45242a6df4ef0db8c687",
+          "lineChars": 49,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/天相",
+          "line": 648,
+          "lfLineSha256": "5eee3a6b2c3f7622d2123250eafeb4ef465df84a4d41be85189596f54dd65ac0",
+          "lineChars": 48,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/天梁",
+          "line": 650,
+          "lfLineSha256": "fc739eefd74e460bac02123313eaa0a2ef3595a6eed8772e1a970117e200124a",
+          "lineChars": 36,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/破軍",
+          "line": 652,
+          "lfLineSha256": "e61c07f80763ed171fb0390ade7dc154d73049709b4baf4649b74d07355b1e21",
+          "lineChars": 40,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/文昌",
+          "line": 653,
+          "lfLineSha256": "39ec6c519813378a76c8bcd137f3f605e6cce0b19b3e470e197a676c36ff28d2",
+          "lineChars": 32,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/文曲",
+          "line": 654,
+          "lfLineSha256": "ed00962de837d7fce8e10678094c92ac4a0f9129382db6b702c40f96446a74f2",
+          "lineChars": 34,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/左輔右弼",
+          "line": 655,
+          "lfLineSha256": "a1eabd9931d74f3d8a479ce0adbec314a9907574ef17044cc390fd5ad6ce5fea",
+          "lineChars": 36,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/火星",
+          "line": 659,
+          "lfLineSha256": "a38fcf4b581bc1a2f1ed9c1505a2c95a355743f94b15b45d0d25555d7ce68666",
+          "lineChars": 22,
+          "role": "co-host-conflict"
+        },
+        {
+          "file": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "entry": "juan2/財帛宮/鈴星",
+          "line": 660,
+          "lfLineSha256": "afb3ca87916377295e4f86007f21134c0240616467c0b91612815e534f09ba56",
+          "lineChars": 18,
+          "role": "co-host-conflict"
+        }
+      ],
+      "sourceEdition": {
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "editionId": "iztro-juan2-2f00e2ab0c80"
+      },
+      "sourceProfile": "quanshu-iztro-2f00e2ab",
+      "confidence": "LOW",
+      "sensitivity": {
+        "level": "MEDIUM",
+        "codes": [
+          "FINANCE_OUTCOME",
+          "OCCUPATIONAL_IMAGE_IN_HAM_CLAUSE"
+        ]
+      },
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "kinh_duong"
+          },
+          {
+            "op": "branch",
+            "target": "tai_bach",
+            "branchIds": [
+              2,
+              5,
+              8,
+              11
+            ]
+          }
+        ]
+      },
+      "exclusion": {
+        "op": "or",
+        "items": [
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "tu_vi"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "thien_co"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "vu_khuc"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "thien_phu"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "cu_mon"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "thien_tuong"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "thien_luong"
+              }
+            ]
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "van_khuc"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "ta_phu"
+              },
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "huu_bat"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "pha_quan"
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_kiep"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "thai_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "thai_am"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "tham_lang"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "van_xuong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "hoa_tinh"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "linh_tinh"
+                  }
+                ]
+              },
+              {
+                "op": "unresolved",
+                "operand": "brightness"
+              }
+            ]
+          }
+        ]
+      },
+      "intensifier": null,
+      "unresolvedBehaviour": "FAIL_CLOSED",
+      "erratumRefs": [
+        "E-1",
+        "E-3"
+      ],
+      "cohortDelta": {
+        "positives": 50,
+        "exclusionHits": 32,
+        "unresolved": 9,
+        "net": 9,
+        "overlapWithEligible": 7,
+        "gain": 2,
+        "intensifierHits": 0
+      },
+      "rollback": "Set enabled to false or delete entry B3-DC-v1-007; no other entry, claim or module depends on it.",
       "enabled": false
     }
   ]
