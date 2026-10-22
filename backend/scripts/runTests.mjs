@@ -1,11 +1,13 @@
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export const unitTests = [
     'test/publicRateConfig.test.mjs',
+    'test/runTestsPool.test.mjs',
     'test/publicAnalysis.test.mjs',
     'test/numerologyRateStorage.test.mjs',
     'test/timeContext.test.mjs',
@@ -182,6 +184,53 @@ function run(command, args) {
     if (result.status !== 0) process.exit(result.status || 1);
 }
 
+// TEST_JOBS=<n>|auto runs independent test files concurrently (default 1 = the original serial behaviour).
+// Each file is its own `node` process with its own temp paths (pid-scoped) and ephemeral ports, so files do not
+// share state. Output is buffered per file and printed whole when the file ends, so logs never interleave; the
+// first failure prints its file's output, stops the remaining work and exits non-zero (same fail-closed result).
+// c8 still sees every child because NODE_V8_COVERAGE is inherited through the environment.
+export function jobCount(value) {
+    if (value === undefined || value === '' || value === '1') return 1;
+    if (value === 'auto') return Math.max(1, Math.min(os.availableParallelism(), 4));
+    const n = Number(value);
+    if (!Number.isInteger(n) || n < 1 || n > 16) throw new Error(`Invalid TEST_JOBS: ${value}`);
+    return n;
+}
+
+export async function runPool(list, jobs, out = process.stdout) {
+    const queue = [...list];
+    let failed = null;
+    const children = new Set();
+    const worker = async () => {
+        while (!failed && queue.length) {
+            const file = queue.shift();
+            const code = await new Promise(resolve => {
+                const child = spawn('node', [file], { cwd: root, shell: false, stdio: ['ignore', 'pipe', 'pipe'] });
+                children.add(child);
+                const chunks = [];
+                child.stdout.on('data', chunk => chunks.push(chunk));
+                child.stderr.on('data', chunk => chunks.push(chunk));
+                child.on('error', () => { children.delete(child); chunks.push(Buffer.from(`failed to start ${file}
+`)); finish(1); });
+                child.on('close', status => { children.delete(child); finish(status); });
+                const finish = status => {
+                    if (failed && status !== 0) return resolve(status); // already reporting another failure
+                    out.write(`--- ${file}${status === 0 ? '' : ' FAILED'}
+`);
+                    out.write(Buffer.concat(chunks));
+                    resolve(status);
+                };
+            });
+            if (code !== 0 && !failed) {
+                failed = { file, code: code || 1 };
+                for (const child of children) child.kill();
+            }
+        }
+    };
+    await Promise.all(Array.from({ length: Math.min(jobs, list.length) }, worker));
+    return failed;
+}
+
 const mode = process.argv[2] || 'all';
 const files = mode === 'unit'
     ? unitTests
@@ -189,7 +238,14 @@ const files = mode === 'unit'
         ? integrationTests
         : [...unitTests, ...integrationTests];
 
-for (const file of files) run('node', [file]);
-if (mode === 'all' || mode === 'ci') {
-    for (const [command, args] of checks) run(command, args);
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+    const jobs = jobCount(process.env.TEST_JOBS);
+    if (jobs === 1) for (const file of files) run('node', [file]);
+    else {
+        const failed = await runPool(files, jobs);
+        if (failed) { console.error(`Test failed: ${failed.file}`); process.exit(failed.code); }
+    }
+    if (mode === 'all' || mode === 'ci') {
+        for (const [command, args] of checks) run(command, args);
+    }
 }

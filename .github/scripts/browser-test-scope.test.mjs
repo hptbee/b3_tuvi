@@ -6,11 +6,11 @@ import { execFileSync } from 'node:child_process';
 import { requiresBrowser, comparison, run } from './browser-test-scope.mjs';
 
 for (const file of ['backend/src/time/modernMajor.js', 'frontend/src/components/StructuredAnalysis.jsx',
-    'frontend/src/components/StructuredAnalysis.test.jsx', 'docs/engineering/quality/TEST_STRATEGY.md']) {
+    'frontend/src/components/StructuredAnalysis.test.jsx', 'docs/engineering/quality/TEST_STRATEGY.md', 'backend/scripts/runTests.mjs', '.github/scripts/ci-scope.mjs']) {
     assert.equal(requiresBrowser([file]), false, file);
 }
 for (const file of ['frontend/e2e/chart.spec.js', 'frontend/playwright.config.js',
-    'frontend/package.json', 'frontend/package-lock.json']) assert.equal(requiresBrowser([file]), true, file);
+    'frontend/package.json', 'frontend/package-lock.json', '.github/workflows/ci.yml', '.github/scripts/browser-test-scope.mjs']) assert.equal(requiresBrowser([file]), true, file);
 assert.equal(requiresBrowser([], true), true);
 assert.equal(requiresBrowser([]), false);
 const a = 'a'.repeat(40), b = 'b'.repeat(40), zero = '0'.repeat(40);

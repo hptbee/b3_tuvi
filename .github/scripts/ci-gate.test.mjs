@@ -5,7 +5,7 @@ import { evaluate, REQUIRED_JOBS } from './ci-gate.mjs';
 const ok = result => ({ result });
 const allSuccess = () => ({ scope: ok('success'), docs: ok('success'), research: ok('success'), e2e: ok('success'),
     backend: ok('success'), frontend: ok('success'), images: ok('success') });
-const scopeOut = (over = {}) => ({ backend: 'true', frontend: 'true', images: 'true', ...over });
+const scopeOut = (over = {}) => ({ backend: 'true', frontend: 'true', images: 'true', e2e: 'true', ...over });
 const gate = (needs, outputs) => {
     const withScope = { scope: { result: 'success', outputs }, ...needs };
     return evaluate(withScope, outputs);
@@ -41,9 +41,20 @@ test('cancelled and missing jobs fail', () => {
 });
 
 test('unconditional jobs can never be skipped, whatever the scope says', () => {
-    for (const job of ['docs', 'research', 'e2e']) {
+    for (const job of ['docs', 'research']) {
         assert.equal(gate({ ...allSuccess(), [job]: ok('skipped') }, scopeOut({ [job]: 'false' })).ok, false, job);
     }
+});
+
+test('browser E2E: skipped only when the scope did not select it, otherwise it must pass', () => {
+    const skipped = { ...allSuccess(), e2e: ok('skipped') };
+    const { ok: pass, rows } = gate(skipped, scopeOut({ e2e: 'false' }));
+    assert.equal(pass, true);
+    assert.equal(rows.find(r => r.job === 'e2e').verdict, 'SKIPPED (not in scope)');
+    assert.equal(gate(skipped, scopeOut({ e2e: 'true' })).ok, false);
+    assert.equal(gate({ ...allSuccess(), e2e: ok('failure') }, scopeOut({ e2e: 'true' })).ok, false);
+    assert.equal(gate({ ...allSuccess(), e2e: ok('cancelled') }, scopeOut({ e2e: 'true' })).ok, false);
+    assert.equal(gate(skipped, scopeOut({ e2e: undefined })).ok, false, 'unreadable e2e scope is treated as required');
 });
 
 test('scope job failure => skipped dependants are not accepted', () => {

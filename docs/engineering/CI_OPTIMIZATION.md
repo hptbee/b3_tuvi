@@ -79,3 +79,41 @@ Revert the merge commit of the CI optimization PR (`git revert -m 1 <merge>`). T
 jobs and removes `.github/scripts/ci-*.mjs`. If a ruleset was created that requires `ci-gate`, change it back first.
 Single-lever rollback: set the `scope` job's selection to complete by replacing `node .github/scripts/ci-scope.mjs` with a step that
 writes all outputs `true` (or dispatch CI manually for a complete run).
+
+## Performance round 2 (backend concurrency, Playwright image, E2E in the scope job)
+
+Measured on post-#166 runs (job wall time, seconds; `gh run view <id> --json jobs`):
+
+| Job / step | Measured | Cause |
+| --- | --- | --- |
+| `backend (windows)` | 890-903 (test:ci 759) | `runTests.mjs` ran ~170 independent test files one after another; Windows is the critical path of a complete run |
+| `backend (ubuntu)` | 639-644 (test:ci 545, calendar checks 77) | same serial runner |
+| `e2e`, Playwright install | **430** (run 39821206497) vs 22 (run 39819166701) | `playwright install --with-deps` runs `apt` on the runner; its time swings by 20x |
+| `e2e`, `npm run test:e2e` | 88-104 | 76 tests, already within the 3 minute target |
+| `frontend` 48-73, `research` 59-86, `images` 64, `docs` 6-24 | | already short |
+
+Changes:
+
+- **Concurrent backend tests.** `backend/scripts/runTests.mjs` accepts `TEST_JOBS=<n>|auto` (default 1: the old serial behaviour, so local
+  runs and every other caller are unchanged). `auto` is `min(CPU, 4)`. Files stay independent `node` processes (pid-scoped temp paths,
+  ephemeral ports), output is buffered per file so logs do not interleave, the first failure prints its file, kills the siblings and exits
+  non-zero, and `c8` still sees every child. CI sets `TEST_JOBS: auto` on the `test:ci` step. Measured locally (20-core machine, `TEST_JOBS=4`
+  to mimic a 4 vCPU runner): serial 460 s, concurrent 145 s for `runTests.mjs all`; `npm run test:ci` with coverage 156 s and the coverage
+  floor holds (lines 96.37 against a 76.06 floor). CI timings are not yet measured; see the PR for the first run.
+- **Playwright image instead of `install --with-deps`.** The `e2e` job runs in `mcr.microsoft.com/playwright:v1.55.0-noble`, which already
+  contains Chromium and its OS libraries. `ci-workflow.test.mjs` fails if the image tag differs from the `@playwright/test` version in
+  `frontend/package-lock.json`, and the job re-checks `npx playwright --version` and Node 22 at run time. Bump the tag together with the lock.
+  The image is pinned by tag, not digest; pin a digest if supply-chain policy requires it.
+- **No runner for skipped browser runs.** Browser routing (`browser-test-scope.mjs` and its test) now runs inside the `scope` job and exposes
+  `e2e`; the `e2e` job (and its container pull) starts only when selected. `ci-gate` treats `e2e` like `backend`: required when selected,
+  `SKIPPED (not in scope)` otherwise. Selection rules are unchanged, plus edits to `ci.yml` and the browser-scope scripts select the browser
+  job so changes to its own definition are exercised before merge. `workflow_dispatch` with `browser_e2e` still forces it.
+- **Not changed, on purpose.** Browser tests were audited and none was moved to Vitest: all 76 cover keyboard/focus, viewport/overflow,
+  print, download, race-with-navigation or real-API integration, which is the browser-only risk TEST_STRATEGY.md reserves E2E for. A few
+  (numerology and modern-major value checks) also assert calculated values already covered by backend tests; deleting them needs a
+  per-test redundancy review, not a CI change. Windows and Docker image rules are unchanged from the first round: images 64 s and only on
+  relevant changes; Windows is kept for backend-affecting changes because it is the CRLF-sensitive leg.
+
+Expected (estimate until measured on GitHub): complete run critical path (Windows backend) about 890 s -> roughly 400-450 s, ubuntu backend
+about 640 s -> roughly 300 s; E2E job about 560 s worst case -> about 150 s; frontend-only PR without browser scope is unchanged at about 1.5 minutes.
+The 5 minute target is plausible for PRs that do not touch backend, and not guaranteed for backend-affecting PRs on Windows.

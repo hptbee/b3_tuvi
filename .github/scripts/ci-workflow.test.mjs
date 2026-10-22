@@ -19,9 +19,9 @@ test('only PRs targeting main run, and never while draft', () => {
     const on = text.slice(text.indexOf('\non:\n'), text.indexOf('\npermissions:'));
     assert.match(on, /pull_request:\n    branches: \[main\]\n    types: \[opened, synchronize, reopened, ready_for_review\]/);
     // Every root job (no needs on another job) and the gate carry the draft guard; the rest inherit it through needs: scope.
-    for (const name of ['scope', 'research', 'e2e']) assert.ok(jobBody(name).includes(`if: ${NOT_DRAFT}`), name);
+    for (const name of ['scope', 'research']) assert.ok(jobBody(name).includes(`if: ${NOT_DRAFT}`), name);
     assert.ok(jobBody('ci-gate').includes(`if: always() && (${NOT_DRAFT})`));
-    for (const name of ['docs', 'backend', 'frontend', 'images']) assert.match(jobBody(name), /needs: scope/, name);
+    for (const name of ['docs', 'backend', 'frontend', 'images', 'e2e']) assert.match(jobBody(name), /needs: scope/, name);
 });
 
 test('triggers: PRs, main pushes and manual dispatch only (no duplicate branch push)', () => {
@@ -54,13 +54,13 @@ test('ci-gate always runs and needs every other job', () => {
     assert.deepEqual(Object.keys(REQUIRED_JOBS).sort(), needs.sort(), 'gate script and workflow list the same jobs');
 });
 
-test('unconditional jobs only carry the draft guard, never a path-based if: research, docs, e2e, scope', () => {
+test('unconditional jobs only carry the draft guard, never a path-based if: research, docs, scope', () => {
     assert.doesNotMatch(jobBody('docs'), /\n    if:/);
-    for (const name of ['scope', 'research', 'e2e']) assert.doesNotMatch(jobBody(name).replace(`if: ${NOT_DRAFT}`, ''), /\n    if:/, name);
+    for (const name of ['scope', 'research']) assert.doesNotMatch(jobBody(name).replace(`if: ${NOT_DRAFT}`, ''), /\n    if:/, name);
 });
 
 test('conditional jobs are gated on scope outputs that the gate also knows', () => {
-    for (const name of ['backend', 'frontend', 'images']) {
+    for (const name of ['backend', 'frontend', 'images', 'e2e']) {
         assert.match(jobBody(name), new RegExp(`if: needs\.scope\.outputs\.${name} == 'true'`), name);
         assert.match(jobBody(name), /needs: scope/, name);
         assert.equal(REQUIRED_JOBS[name], name);
@@ -80,10 +80,10 @@ test('research keeps full history and its mandatory steps; browser E2E keeps its
     assert.match(research, /fetch-depth: 0/);
     assert.match(research, /validate-research\.mjs/);
     assert.match(research, /freeze-research\.mjs --check/);
-    const e2e = jobBody('e2e');
-    assert.match(e2e, /browser-test-scope\.test\.mjs/);
-    assert.match(e2e, /playwright install --with-deps chromium/);
-    assert.match(e2e, /steps\.browser_scope\.outputs\.run_browser == 'true'/);
+    const scope = jobBody('scope');
+    assert.match(scope, /browser-test-scope\.test\.mjs/);
+    assert.match(scope, /id: browser_scope\n        run: node \.github\/scripts\/browser-test-scope\.mjs/);
+    assert.match(scope, /e2e: \$\{\{ steps\.browser_scope\.outputs\.run_browser \}\}/);
 });
 
 test('image security and log-privacy gates are intact', () => {
@@ -91,4 +91,23 @@ test('image security and log-privacy gates are intact', () => {
     for (const needle of ['Image contracts', 'runs as root', 'Container logs contain no sentinel birth inputs', 'SMOKE_REQUIRE_LOGS']) {
         assert.ok(images.includes(needle), needle);
     }
+});
+
+test('browser E2E runs in the Playwright image pinned to the lockfile version, with no per-run browser install', () => {
+    const lock = JSON.parse(readFileSync(new URL('../../frontend/package-lock.json', import.meta.url), 'utf8'));
+    const version = lock.packages['node_modules/@playwright/test'].version;
+    assert.match(version, /^\d+\.\d+\.\d+$/);
+    const e2e = jobBody('e2e');
+    assert.ok(e2e.includes(`image: mcr.microsoft.com/playwright:v${version}-`), `image tag must match locked @playwright/test ${version}`);
+    assert.ok(e2e.includes(`"Version ${version}"`), 'runtime version guard must match the lock');
+    assert.doesNotMatch(e2e, /playwright install/);
+    assert.match(e2e, /npm run test:e2e/);
+    assert.match(e2e, /image: mcr\.microsoft\.com\/playwright:v[\d.]+-noble/);
+});
+
+test('backend test step parallelises with an explicit, bounded job count', () => {
+    const backend = jobBody('backend');
+    assert.match(backend, /npm run test:ci\n        env:\n          TEST_JOBS: auto/);
+    assert.match(backend, /buildCalendarProfiles\.mjs --check/);
+    assert.match(backend, /calendarImpactReport\.mjs --check/);
 });

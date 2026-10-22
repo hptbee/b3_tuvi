@@ -42,6 +42,7 @@ jobs:
       backend_os: ${{ steps.scope.outputs.backend_os }}
       frontend: ${{ steps.scope.outputs.frontend }}
       images: ${{ steps.scope.outputs.images }}
+      e2e: ${{ steps.browser_scope.outputs.run_browser }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -54,6 +55,11 @@ jobs:
       - name: Select validation scope
         id: scope
         run: node .github/scripts/ci-scope.mjs
+      - name: Verify browser routing without a browser
+        run: node .github/scripts/browser-test-scope.test.mjs
+      - name: Select exceptional browser coverage
+        id: browser_scope
+        run: node .github/scripts/browser-test-scope.mjs
 
   docs:
     needs: scope
@@ -116,7 +122,10 @@ jobs:
           cache: npm
           cache-dependency-path: backend/package-lock.json
       - run: npm ci
+      # Test files run concurrently (TEST_JOBS, see backend/scripts/runTests.mjs); the first failure still fails the step.
       - run: npm run test:ci
+        env:
+          TEST_JOBS: auto
       # Internal calendar profiles: tables and the full impact report (calendar + chart level) re-derived (~1 min).
       - run: node scripts/buildCalendarProfiles.mjs --check
       - run: node scripts/calendarImpactReport.mjs --check
@@ -257,37 +266,29 @@ jobs:
         if: always()
         run: $COMPOSE down -v --remove-orphans || true
 
+  # Browser E2E runs only when browser-test-scope.mjs selects it (scope job) or CI is dispatched with browser_e2e.
+  # It runs inside the official Playwright image, pinned to the @playwright/test version in frontend/package-lock.json
+  # (enforced by .github/scripts/ci-workflow.test.mjs). Chromium and its OS libraries ship in the image, replacing
+  # `playwright install --with-deps`, whose apt step took 22 s to 430 s in measured runs.
   e2e:
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    needs: scope
+    if: needs.scope.outputs.e2e == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.55.0-noble
+      options: --ipc=host
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: |
-            backend/package-lock.json
-            frontend/package-lock.json
-      - name: Verify browser routing without a browser
-        run: node .github/scripts/browser-test-scope.test.mjs
-      - name: Select exceptional browser coverage
-        id: browser_scope
-        run: node .github/scripts/browser-test-scope.mjs
-      - if: steps.browser_scope.outputs.run_browser == 'true'
-        run: npm ci
+      - name: Toolchain matches the pinned lock
+        working-directory: frontend
+        run: |
+          node --version | grep -q '^v22\.' || { echo "::error::Playwright image no longer ships Node 22"; exit 1; }
+          npm ci
+          test "$(npx playwright --version)" = "Version 1.55.0" || { echo "::error::image/lock Playwright version mismatch"; npx playwright --version; exit 1; }
+      - run: npm ci
         working-directory: backend
-      - if: steps.browser_scope.outputs.run_browser == 'true'
-        run: npm ci
-        working-directory: frontend
-      - if: steps.browser_scope.outputs.run_browser == 'true'
-        run: npx playwright install --with-deps chromium
-        working-directory: frontend
-      - if: steps.browser_scope.outputs.run_browser == 'true'
-        run: npm run test:e2e
+      - run: npm run test:e2e
         working-directory: frontend
 
   # The single status to require in branch protection / a ruleset. It always runs, even when jobs fail, are

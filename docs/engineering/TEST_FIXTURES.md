@@ -106,6 +106,7 @@ Giữ hành vi đã có của engine, API, hoặc chuẩn hóa. Kết quả kỳ
 - `verificationMutationHarness.test.mjs`: synthetic classification and real loader controls for assertion kills, survivors, absent hooks, runtime/syntax errors and timeouts. No domain validation is implied.
 
 - `publicRateConfig.test.mjs`: deterministic configuration validation, safe defaults and rejected malformed server settings; no distributed quota claim.
+- `runTestsPool.test.mjs`: synthetic CI-runner test; temporary scripts exercise the opt-in concurrent test runner's job-count parsing, failure exit code, fail-fast termination and fail-closed start, with no domain claim.
 
 - `publicAnalysis.test.mjs`: synthetic private/future-field denial, claim-independent public availability and immutable input; no domain verification.
 - `publicApiSecurity.integration.test.mjs`: actual engine analysis and public chart regressions, all question paths, withheld meaning/debug denial, spoofed role/forwarding inputs, concurrent process-local quotas and reset/parser boundaries; no release grant or expert golden.
