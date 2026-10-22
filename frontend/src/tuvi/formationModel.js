@@ -77,6 +77,22 @@ export function mapFormations(body) {
 export const gradeLabel = status => (Object.hasOwn(GRADE_LABELS, status ?? '') ? GRADE_LABELS[status] : GRADE_FALLBACK);
 export const certaintyLabel = certainty => (certainty === 'rule_match_only' ? CERTAINTY_LABELS.rule_match_only : CERTAINTY_LABELS.unverified);
 
+// A star must participate at this physical palace. An anchor alone is not proof
+// that every selected star in that palace participates in the formation.
+export function formationMatchesSelection(formation, selection) {
+  const palaceId = palaceNumber(selection?.palaceId);
+  if (!palaceId) return false;
+  if (!selection.star) return Array.isArray(formation?.palaceIds) && formation.palaceIds.includes(palaceId);
+  const selectedId = text(selection.star.starId);
+  const selectedName = text(selection.star.name);
+  return Array.isArray(formation?.placements) && formation.placements.some(placement => {
+    if (!Array.isArray(placement?.palaces) || !placement.palaces.includes(palaceId)) return false;
+    const placementId = text(placement.starId);
+    return selectedId && placementId ? selectedId === placementId
+      : Boolean(selectedName && selectedName === text(placement.star));
+  });
+}
+
 // Palace name/branch for a chart position from tuviInfo.boxes, falling back to normalizedChart.
 export function palaceInfo(chartData, id) {
   const box = chartData?.tuviInfo?.boxes?.[id];

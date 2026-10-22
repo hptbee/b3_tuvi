@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { API_BASE } from '../apiBase';
-import { FORMATION_TYPES, certaintyLabel, gradeLabel, mapFormations, palacePhrase, palaceText } from '../tuvi/formationModel';
+import { FORMATION_TYPES, certaintyLabel, formationMatchesSelection, gradeLabel, mapFormations, palacePhrase, palaceText } from '../tuvi/formationModel';
 import './CachCucPanel.css';
 import { publicApiFailure } from '../utils/publicApiFailure';
 import { sourceProfileText } from '../tuvi/vocabulary';
@@ -49,7 +49,7 @@ function sourceLine(formation) {
     : `Hồ sơ nguồn: ${profile}`;
 }
 
-export default function CachCucPanel({ chartData, userInfo, onFormations, highlightedId = null, onHighlight }) {
+export default function CachCucPanel({ chartData, userInfo, onFormations, highlightedId = null, onHighlight, selection = null, onNavigateAnchor }) {
   const chartKey = chartFingerprint(chartData, userInfo);
   const instanceId = useId();
   const [retry, setRetry] = useState(0);
@@ -58,8 +58,10 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
   const [expanded, setExpanded] = useState(null);
   const [palaceFilter, setPalaceFilter] = useState({ key: '', value: '' });
   const [typeFilter, setTypeFilter] = useState({ key: '', value: '' });
+  const [contextFilter, setContextFilter] = useState(null);
   const heading = useRef(null);
   const retryButton = useRef(null);
+  const contextToggle = useRef(null);
   const focusAfterRetry = useRef(null);
   const onFormationsRef = useRef(onFormations);
   const loading = Boolean(chartData?.tuviInfo?.boxes) && result.key !== requestKey;
@@ -132,7 +134,12 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
   const chosen = palaceFilter.key === chartKey ? Number(palaceFilter.value) : 0;
   const activePalace = palaceOptions.includes(chosen) ? chosen : 0;
   const activeType = typeFilter.key === chartKey && FORMATION_TYPES.includes(typeFilter.value) ? typeFilter.value : '';
-  const visible = formations.filter(f => (!activePalace || f.palaceIds.includes(activePalace)) && (!activeType || f.type === activeType));
+  const hasPalace = id => Number.isInteger(id) && id >= 1 && id <= 12 && Boolean(chartData.tuviInfo?.boxes?.[id]
+    || chartData.normalizedChart?.palaces?.some(palace => palace?.id === String(id)));
+  const context = hasPalace(selection?.palaceId) ? selection : null;
+  const activeContext = Boolean(context && contextFilter === chartKey);
+  const visible = formations.filter(f => (!activePalace || f.palaceIds.includes(activePalace)) && (!activeType || f.type === activeType)
+    && (!activeContext || formationMatchesSelection(f, context)));
   const highlighted = formations.find(f => f.id === highlightedId);
   const filterId = `${instanceId}-palace-filter`;
 
@@ -151,6 +158,12 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
       </div>
 
       <p className="cach-cuc-boundary">Chỉ đối chiếu cấu trúc sao, không phải lời luận về cuộc đời. Các nhãn Cát / Hung là tên phân loại truyền thống; lời luận công khai chưa được phát hành.</p>
+      {context && <div className="cach-cuc-selection-context">
+        <p>Đang khám phá: {typeof context.star?.name === 'string' ? `sao ${context.star.name} tại ` : ''}{palaceText(chartData, context.palaceId)}.</p>
+        <button ref={contextToggle} type="button" aria-pressed={activeContext} disabled={loading || formations.length === 0} onClick={() => setContextFilter(activeContext ? null : chartKey)}>Chỉ hiện cách cục liên quan</button>
+        {activeContext && <button type="button" onClick={() => { setContextFilter(null); contextToggle.current?.focus(); }}>Bỏ lọc theo lựa chọn</button>}
+        <p className="field-hint">Bộ lọc này dùng cung hoặc sao đang chọn, kết hợp với bộ lọc nhóm và cung bên dưới.</p>
+      </div>}
 
       {loading && (
         <div className="cach-cuc-loading" role="status">
@@ -249,6 +262,9 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
                   {formation.anchorPalaceId && (
                     <p className="card-desc card-anchor">Cung đối chiếu: {palaceText(chartData, formation.anchorPalaceId, { withBranch: false })}</p>
                   )}
+                  {typeof onNavigateAnchor === 'function' && hasPalace(formation.anchorPalaceId) && <button type="button" className="cach-cuc-anchor" onClick={() => onNavigateAnchor(formation.anchorPalaceId, formation.id)}>
+                    Đến cung đối chiếu: {palaceText(chartData, formation.anchorPalaceId, { withBranch: false })}
+                  </button>}
                   <p className="card-desc card-grade">{gradeLabel(formation.gradeStatus)}</p>
                   <p className="card-desc card-status">{certaintyLabel(formation.certainty)}</p>
                   <p className="card-desc card-withheld">Lời luận cho cách cục này chưa được phát hành.</p>

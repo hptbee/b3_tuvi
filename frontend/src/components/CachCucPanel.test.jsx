@@ -292,3 +292,59 @@ it('filters formations by palace and resets the filter for a new chart', async (
   expect(screen.getByRole('combobox', { name: 'Lọc theo cung' })).toHaveValue('');
   expect(screen.getByRole('button', { name: 'Cách thử', exact: true })).toBeVisible();
 });
+
+it('filters by the selected star at its physical palace while group and context clears remain independent', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => success([
+    combination,
+    { ...combination, catalogId: 'other', name: 'Cách khác', type: 'hung_bai_cach', placements: [{ star: 'Thiên Khôi', starId: 'thien_khoi', palaces: [9] }] }
+  ])));
+  const user = userEvent.setup();
+  render(<CachCucPanel chartData={chart} userInfo={birth} selection={{ palaceId: 3, star: { starId: 'thien_khoi', name: 'Thiên Khôi' } }} />);
+  const toggle = await screen.findByRole('button', { name: 'Chỉ hiện cách cục liên quan' });
+  await screen.findByRole('button', { name: 'Cách khác', exact: true });
+  expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await user.click(toggle);
+  expect(screen.getByRole('button', { name: 'Cách thử', exact: true })).toBeVisible();
+  expect(screen.queryByRole('button', { name: 'Cách khác', exact: true })).not.toBeInTheDocument();
+  expect(screen.getByText('Đang hiển thị 1 / 2 cách cục')).toBeVisible();
+  await user.selectOptions(screen.getByRole('combobox', { name: 'Lọc theo nhóm' }), 'hung_bai_cach');
+  expect(screen.getByText(/Không có cách cục phù hợp bộ lọc/)).toBeVisible();
+  await user.click(screen.getByRole('button', { name: 'Xóa bộ lọc' }));
+  expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByRole('button', { name: 'Cách thử', exact: true })).toBeVisible();
+  await user.selectOptions(screen.getByRole('combobox', { name: 'Lọc theo nhóm' }), 'hung_bai_cach');
+  await user.click(screen.getByRole('button', { name: 'Bỏ lọc theo lựa chọn' }));
+  expect(toggle).toHaveFocus();
+  expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  expect(screen.getByRole('combobox', { name: 'Lọc theo nhóm' })).toHaveValue('hung_bai_cach');
+  expect(screen.getByRole('button', { name: 'Cách khác', exact: true })).toBeVisible();
+  expectNoProse();
+});
+
+it('updates a contextual filter for a new selected palace, resets it on a new chart and never clears highlights', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => success([combination])));
+  const user = userEvent.setup();
+  const onHighlight = vi.fn();
+  const view = render(<CachCucPanel chartData={chart} userInfo={birth} selection={{ palaceId: 3 }} highlightedId="research_cach_thu" onHighlight={onHighlight} />);
+  const toggle = await screen.findByRole('button', { name: 'Chỉ hiện cách cục liên quan' });
+  await screen.findByRole('button', { name: 'Cách thử', exact: true });
+  await user.click(toggle);
+  view.rerender(<CachCucPanel chartData={chart} userInfo={birth} selection={{ palaceId: 1, star: { name: 'Tử Vi' } }} highlightedId="research_cach_thu" onHighlight={onHighlight} />);
+  expect(screen.queryByRole('button', { name: 'Cách thử', exact: true })).not.toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Bỏ đánh dấu cách cục' })).toBeVisible();
+  expect(onHighlight).not.toHaveBeenCalled();
+  view.rerender(<CachCucPanel chartData={chart} userInfo={{ ...birth, hour: 10 }} selection={{ palaceId: 1 }} />);
+  await screen.findByRole('button', { name: 'Cách thử', exact: true });
+  expect(screen.getByRole('button', { name: 'Chỉ hiện cách cục liên quan' })).toHaveAttribute('aria-pressed', 'false');
+});
+
+it('navigates to an existing formation anchor and omits unavailable targets and absent selection controls', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => success([combination, { ...combination, catalogId: 'missing', name: 'Không có cung', evidence: { palaceId: 7 } }])));
+  const user = userEvent.setup();
+  const onNavigateAnchor = vi.fn();
+  render(<CachCucPanel chartData={chart} userInfo={birth} onNavigateAnchor={onNavigateAnchor} selection={{ palaceId: 13 }} />);
+  await user.click(await screen.findByRole('button', { name: 'Đến cung đối chiếu: MỆNH' }));
+  expect(onNavigateAnchor).toHaveBeenLastCalledWith(1, 'research_cach_thu');
+  expect(screen.queryByRole('button', { name: 'Đến cung đối chiếu: vị trí 7' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Chỉ hiện cách cục liên quan' })).not.toBeInTheDocument();
+});
