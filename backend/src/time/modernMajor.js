@@ -50,7 +50,7 @@ function closed(extra) {
         boundaries: { ageConvention: 'caller_supplied_nominal_age', dateBoundary: 'not_evaluated',
             leapMonthFortune: 'not_evaluated', genderConvention: 'sex_matches_birth_year_branch_yin_yang_forward_else_reverse' }, ...extra };
 }
-function trustedInputs(chart, gender) {
+export function trustedInputs(chart, gender) {
     const lunar = chart?.lunar, cuc = chart?.cuc;
     if (!chart?.ok || chart.schoolId !== 'vn-tam-hop-default' || ![1, -1].includes(gender)
         || (chart.input?.gender != null && chart.input.gender !== gender)

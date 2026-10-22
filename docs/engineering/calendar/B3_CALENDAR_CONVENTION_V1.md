@@ -247,6 +247,16 @@ The two bold rows:
   - This reconciliation is arithmetic. The profile file was not opened.
 - **Consequence for the adapter.** It must flag the 1,139 days of §5's per-day rule, not the per-month guard of the research profiles. Otherwise it flags 22 dates whose lunar date is certain.
 
+### 6.4a Independent DE441 sweep (ORACLE_V4) and the conservative floor
+
+[ORACLE_V4](ORACLE_V4.md) gives DE441 instants for every new moon and principal term from 1959 to 2200. Its results:
+- The same 4 override spans.
+- 539 DE441-undecided days, with ΔT uncertainty of 8 s + 3σ after 2025. These are a strict subset of the 1,139 days flagged here.
+- The other 600 flagged days come from 20 events after 2025 that lie inside the oracle's 10-minute floor but outside the DE441 ΔT interval. Legacy equals the DE441 value on every one of them.
+- **1967-07-07:** the DE441 instant is 3.6 s after midnight, so the nominal start is 07-08, the legacy day. It is inside the margin, so it stays flagged.
+
+**Decision for V1 (Lead).** Keep the 10-minute floor, so the product flags 1,139 days. Over-flagging only adds a cautious notice; under-flagging would conceal uncertainty (OD-CAL-04). Tightening to the DE441 ΔT interval would unflag the 600 days without changing any lunar value, which needs no new label (§7). That is an evidence-backed option for a later revision.
+
 ### 6.5 Follow-ups (not done here)
 
 - **1967-07-07.** A DE441 sample of this one new moon would decide the month only if the published instant lies more than 0.15 min from midnight. The oracle is within 0.2 min of DE441, so the sample may still leave it undecided. This is astronomy, not pre-1960 historical research. A change follows §7.

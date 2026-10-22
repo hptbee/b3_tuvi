@@ -19,6 +19,28 @@ const data = {
 const palace = (box = data, normalizedChart = null) => mapChart({ tuviInfo: { boxes: { 1: box }, menh: 1 }, normalizedChart }).palaces[1];
 const keyOf = (item, name) => item.stars.find(star => star.displayName === name).key;
 
+it('marks dense print cells without removing any screen star controls', () => {
+  const names = Array.from({ length: 18 }, (_, index) => `Phụ tinh ${index}`);
+  const { container } = render(<PalaceBox palace={palace({ ...data, goodStars: names })} position={1} />);
+  expect(container.querySelector('.palace-box')).toHaveClass('print-dense-palace');
+  expect(container.querySelector('.print-density-note')).toHaveTextContent('Danh sách sao đầy đủ ở phần chi tiết');
+  names.forEach(name => expect(screen.getByRole('button', { name })).toBeInTheDocument());
+  expect(screen.getByRole('button', { name: 'Tử Vi' })).toBeInTheDocument();
+});
+
+it('also moves unusually long major-star lists to the complete print appendix', () => {
+  const names = Array.from({ length: 6 }, (_, index) => `Chính tinh ${index} (M)`);
+  const { container } = render(<PalaceBox palace={palace({ ...data, majorStars: names })} position={1} />);
+  expect(container.querySelector('.palace-box')).toHaveClass('print-dense-palace', 'print-stars-in-appendix');
+  names.forEach(name => expect(screen.getByRole('button', { name })).toBeInTheDocument());
+});
+
+it('keeps ordinary print cells intact without a density notice', () => {
+  const { container } = render(<PalaceBox palace={palace()} position={1} />);
+  expect(container.querySelector('.palace-box')).not.toHaveClass('print-dense-palace');
+  expect(container.querySelector('.print-density-note')).toBeNull();
+});
+
 it('exposes palace and star controls to the keyboard', async () => {
   const onPalaceClick = vi.fn();
   const onStarClick = vi.fn();
@@ -90,7 +112,7 @@ it('marks the Tứ Hóa source star, time overlays, formation stars and relation
     ] }]
   });
   const overlays = [{ id: 'dai_han_modern', palaceId: 1, short: 'ĐH', label: 'Đại hạn', detail: 'tuổi mụ 36', profile: 'hồ sơ phần mềm iztro' }];
-  render(<PalaceBox palace={model} position={1} overlays={overlays} relation="xungChieu" formationStars={new Set(['thien_khoi'])} tuHoaBySource={{ vu_khuc: 'Quyền' }} />);
+  render(<PalaceBox palace={model} position={1} overlays={overlays} relation="xungChieu" formationStars={new Set([keyOf(model, 'Thiên Khôi')])} tuHoaBySource={{ vu_khuc: 'Quyền' }} />);
   const region = screen.getByRole('region', { name: 'Cung MỆNH' });
   expect(region).toHaveClass('is-formation', 'rel-xung-chieu');
   // The badge is decorative; the accessible name stays the original star text.

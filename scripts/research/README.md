@@ -5,7 +5,7 @@ Read-only citation migration diagnostics are available through
 See the [engineering plan and trust/compatibility limits](../../docs/engineering/CITATION_REMEDIATION_PLAN.md).
 This command neither replaces quotations nor authorizes frozen overrides.
 
-The `research` job in [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) runs on every push and pull request:
+The `research` job in [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) runs on every pull request and every push to `main` (and manual dispatch), unconditionally, never path-filtered:
 1. `node --test scripts/research/validate-research.test.mjs scripts/research/audit-integrity.test.mjs scripts/research/wave2-integrity.test.mjs`
 2. `node scripts/research/validate-research.mjs`
 3. `node scripts/research/freeze-research.mjs --check`

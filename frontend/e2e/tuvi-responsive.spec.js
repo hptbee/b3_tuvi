@@ -111,7 +111,9 @@ test('printing from focused mode restores all palaces and exporting preserves ch
   await expect(page.locator('.chart-toolbar')).toBeHidden();
   await expect(page.locator('.input-column')).toBeHidden();
   expect(await page.locator('.grid-container').evaluate(node => getComputedStyle(node).display)).toBe('grid');
-  await page.pdf({ format: 'A4', preferCSSPageSize: true });
+  const artifactDir = path.resolve('..', '.b3', 'autodev', 'frontend-v6');
+  await mkdir(artifactDir, { recursive: true });
+  await page.pdf({ path: path.join(artifactDir, 'standard-a4.pdf'), format: 'A4', preferCSSPageSize: true, printBackground: true });
 });
 
 test('dense synthetic presentation data retains names, brightness and boundary markers', async ({ page }) => {
@@ -140,4 +142,58 @@ test('dense synthetic presentation data retains names, brightness and boundary m
   })).toBe(true);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   expect(await palace.locator('.major-star').first().evaluate(node => getComputedStyle(node).transitionDuration)).toBe('0s');
+});
+
+test('A4 continuous-reading print retains dense stars and excludes draft and internal metadata', async ({ page }) => {
+  const hidden = ['DEBUG_V6_PRIVATE', 'SOURCE_V6_PRIVATE', 'CLAIM_V6_PRIVATE', 'WITHHELD_V6_PRIVATE'];
+  let expectedStars = [];
+  await page.route('**/api/charts/generate', async route => {
+    const response = await route.fetch();
+    expect(response.ok()).toBe(true);
+    const body = await response.json();
+    const palace = body.tuviInfo.boxes[6];
+    expectedStars = Array.from({ length: 32 }, (_, index) => `Văn Xương (Đ) · mẫu ${index + 1}`);
+    palace.goodStars = expectedStars.slice(0, 16);
+    palace.badStars = expectedStars.slice(16);
+    palace.isTuan = true;
+    palace.isTriet = true;
+    // This synthetic fixture intentionally uses the legacy presentation branch.
+    body.normalizedChart = null;
+    body.debug = hidden[0];
+    body.sourceProfile = hidden[1];
+    body.claimIds = [hidden[2]];
+    body.prose = hidden[3];
+    await route.fulfill({ response, json: body });
+  });
+  await page.route('**/api/combinations/match', route => route.fulfill({ json: { combinations: [{
+    _id: 'synthetic-v6', catalogId: 'synthetic-v6', name: 'Tổ hợp cấu trúc mẫu', type: 'cat_cach',
+    placements: [{ star: 'Văn Xương', palaces: [6] }], evidence: { palaceId: 6 },
+    description: hidden[3], sourceProfile: hidden[1], claimId: hidden[2], debug: hidden[0]
+  }] } }));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${chartUrl}&name=CommittedV6`);
+  await page.getByRole('button', { name: 'Đọc liên tục', exact: true }).click();
+  await expect(page.locator('.cach-cuc-panel')).toContainText('Tổ hợp cấu trúc mẫu');
+  await page.getByText('Chỉnh sửa thông tin', { exact: true }).click();
+  await page.getByRole('textbox', { name: /Họ và tên/ }).fill('DRAFT_V6_PRIVATE');
+  await page.emulateMedia({ media: 'print' });
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator('.palace-box:visible')).toHaveCount(12);
+  await expect(page.locator('.chart-print-summary')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Đọc cấu trúc lá số', exact: true })).toBeHidden();
+  await expect(page.locator('.print-palace-detail')).toHaveCount(12);
+  const inventory = page.locator('.print-palace-inventory');
+  for (const name of expectedStars) await expect(inventory).toContainText(name);
+  await expect(page.locator('.print-formations')).toContainText('Tổ hợp cấu trúc mẫu');
+  for (const secret of [...hidden, 'DRAFT_V6_PRIVATE']) {
+    await expect(page.locator('.chart-print-summary')).not.toContainText(secret);
+    expect(await page.locator('body').evaluate((body, value) => [...body.querySelectorAll('*')]
+      .filter(node => node.children.length === 0 && node.getClientRects().length)
+      .some(node => node.textContent.includes(value)), secret)).toBe(false);
+  }
+  await expect(page.locator('.center-info')).toContainText('CommittedV6');
+  const artifactDir = path.resolve('..', '.b3', 'autodev', 'frontend-v6');
+  await mkdir(artifactDir, { recursive: true });
+  await page.pdf({ path: path.join(artifactDir, 'dense-private-safe-a4.pdf'), format: 'A4', preferCSSPageSize: true, printBackground: true });
+  await page.locator('.chart-print-summary').screenshot({ path: path.join(artifactDir, 'print-inventory.png') });
 });

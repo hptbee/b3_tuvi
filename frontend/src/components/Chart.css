@@ -322,3 +322,8 @@
 .tuvi-chart .overview-giap::after { border: 2px dotted var(--ink-soft); }
 @media print { .tuvi-chart .chart-overview, .tuvi-chart .selected-label { display: none; } .tuvi-chart .chart-focused > .center-wrapper { order: 0; padding: 3mm; border-top: 0; background: #fff; } }
 @media print { .tuvi-chart .chart-time-focus, .tuvi-chart .time-focus-label { display: none; } .tuvi-chart .palace-box.is-time-focused { outline: none; } }
+.palace-detail-navigation { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-2); margin-block: var(--space-3); }
+.palace-detail-navigation label { display: grid; gap: var(--space-1); flex: 1 1 12rem; min-width: 0; }
+.palace-detail-navigation :is(button, select) { min-height: var(--target-min); max-width: 100%; border: var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); padding: var(--space-2); font: inherit; }
+.palace-detail-navigation :is(button, select):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tuvi-chart .natal-anchor-label { padding-inline: var(--space-2); border: 1px solid var(--accent); border-radius: 3px; font-size: var(--text-micro); font-weight: 600; color: var(--accent-strong); background: var(--surface); }

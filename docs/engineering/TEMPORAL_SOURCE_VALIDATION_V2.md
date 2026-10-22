@@ -44,7 +44,7 @@ Suggested output (the implementer decides): keep the runtime `status` enum (`SUP
 | TSV-21 | Birth on Tết day | SUPPORTED | none | view on that Tết returns the natal branch; the day before is TSV-19 |
 | TSV-22 | Natal year depends on the Tý-hour day rollover | SUPPORTED_WITH_CONVENTION | `NATAL_YEAR_TY_ROLLOVER_CONVENTION` | natal lunar date is the last day before a Tết, hour branch Tý, and clock hour 23 or unknown |
 | TSV-23 | Natal solar date is one of the window dates in TSV-13w/14w/14n/14d/15n | SUPPORTED_WITH_CONVENTION (natal side) | `NATAL_DATE_IN_AMBIGUOUS_CALENDAR_WINDOW` | `chart.input` carries that solar date |
-| TSV-24 | Classical Đại hạn | BLOCKED | `NO_START_AGE_IN_QUANSHU` | always |
+| TSV-24 | Classical Đại hạn | BLOCKED (superseded in V4: see [CLASSICAL_DAI_HAN_V1](time/CLASSICAL_DAI_HAN_V1.md)) | `NO_START_AGE_IN_QUANSHU` (V4: no rule sentence; start age implied by the Ming volume-6 example charts) | always |
 | TSV-25 | Classical Tiểu hạn | BLOCKED | `CHILD_LIMIT_HANDOVER_UNDEFINED` | always |
 | TSV-26 | Lưu Tứ Hóa (annual stem) | BLOCKED | `TU_HOA_KEYED_BY_BIRTH_STEM_ONLY` | always |
 | TSV-27 | Lưu Lộc / Kình / Đà | BLOCKED | `TWO_EXAMPLES_NO_GENERAL_RULE` | always |

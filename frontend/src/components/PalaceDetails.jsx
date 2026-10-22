@@ -1,6 +1,8 @@
 import React from 'react';
 import { CATEGORY_LABELS, listLabel, palaceTitle } from '../tuvi/chartModel';
 import { STATE_TEXT } from '../tuvi/vocabulary';
+import { formationMatchesSelection } from '../tuvi/formationModel';
+import './Explorer.css';
 
 const LISTS = ['major', 'good', 'bad', 'minor'];
 // Distinct wording per analysis state: loading, temporary failure, withheld, missing.
@@ -11,11 +13,18 @@ const RELATION_STATE_TEXT = {
     missing: `Quan hệ cung: ${STATE_TEXT.missing.toLowerCase()}.`
 };
 
-function names(chart, ids) {
-    return ids.map(id => chart.palaces[id]).filter(Boolean).map(palace => `${palaceTitle(palace)} (${palace.branchName || `vị trí ${palace.id}`})`).join(', ');
+function RelationTargets({ chart, ids, label, onNavigate }) {
+    const palaces = (ids || []).map(id => chart.palaces[id]).filter(Boolean);
+    if (!palaces.length) return 'không có';
+    const name = palace => `${palaceTitle(palace)} (${palace.branchName || `vị trí ${palace.id}`})`;
+    if (!onNavigate) return palaces.map(name).join(', ');
+    return <span className="detail-relation-links">{palaces.map((palace, index) => <React.Fragment key={palace.id}>
+        {index > 0 && ', '}<button type="button" className="explorer-action"
+            aria-label={`Đi đến cung ${palaceTitle(palace)} — ${label}`} onClick={() => onNavigate(palace.id)}>{name(palace)}</button>
+    </React.Fragment>)}</span>;
 }
 
-function StarRow({ star, selected, hoa }) {
+function StarRow({ star, selected, hoa, onSelect }) {
     const facts = [
         hoa ? `mang ${hoa}` : null,
         star.brightnessLabel ? `${star.brightnessLabel} (${star.brightness})` : null,
@@ -24,7 +33,8 @@ function StarRow({ star, selected, hoa }) {
     ].filter(Boolean);
     return (
         <li className={selected ? 'detail-star is-selected' : 'detail-star'} aria-current={selected ? 'true' : undefined}>
-            <span className="detail-star-name">{star.name}</span>
+            {onSelect ? <button type="button" className="detail-star-name explorer-action" aria-pressed={selected} onClick={onSelect}>{star.name}</button>
+                : <span className="detail-star-name">{star.name}</span>}
             {facts.length > 0 && <span className="detail-star-facts">{facts.join(' · ')}</span>}
             {star.tuHoa && <span className="detail-star-link">{star.name} gắn với sao gốc {star.tuHoa.sourceName}{star.tuHoa.samePalace ? ' (cùng cung)' : ''}</span>}
         </li>
@@ -35,13 +45,15 @@ function StarRow({ star, selected, hoa }) {
  * Structural palace details: everything shown comes from the chart, analysis and
  * formation responses. Interpretation stays withheld (public meanings return 403).
  */
-export default function PalaceDetails({ chart, palaceId, starKey, analysis, analysisStatus, formations }) {
+export default function PalaceDetails({ chart, palaceId, starKey, analysis, analysisStatus, formations, formationsStatus = 'ready', showTimeState = false,
+    onNavigate, onSelectStar, onHighlightFormation, highlightedFormationId = null }) {
     const palace = chart.palaces[palaceId];
     if (!palace) return null;
     const relations = analysis?.relations?.[palaceId];
     const overlays = (analysis?.overlays || []).filter(overlay => overlay.palaceId === palaceId);
     const hoaBySource = Object.fromEntries(palace.stars.filter(star => star.tuHoa).map(star => [star.tuHoa.sourceStarId || star.tuHoa.sourceName, star.name]));
-    const related = (formations || []).filter(formation => formation.palaceIds?.includes(palaceId));
+    const selectedStar = palace.stars.find(star => star.key === starKey);
+    const related = (formations || []).filter(formation => formationMatchesSelection(formation, { palaceId, star: selectedStar }));
     const tags = [
         palace.isMenh && 'Cung Mệnh', palace.isThan && 'Thân cư tại đây', palace.isTuan && 'Tuần', palace.isTriet && 'Triệt'
     ].filter(Boolean);
@@ -63,7 +75,8 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
                     const stars = palace.stars.filter(star => star.list === list);
                     if (!stars.length) return null;
                     return <div key={list} className="detail-star-group"><h4>{listLabel(list)}</h4>
-                        <ul>{stars.map(star => <StarRow key={star.key} star={star} selected={star.key === starKey} hoa={hoaBySource[star.starId] || hoaBySource[star.name]} />)}</ul></div>;
+                        <ul>{stars.map(star => <StarRow key={star.key} star={star} selected={star.key === starKey} hoa={hoaBySource[star.starId] || hoaBySource[star.name]}
+                            onSelect={onSelectStar ? () => onSelectStar(palaceId, star.key) : null} />)}</ul></div>;
                 })}
                 {!palace.stars.some(star => star.list === 'major') && <p className="detail-muted">Không có chính tinh trong cung này.</p>}
             </section>
@@ -71,21 +84,41 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
             <section aria-labelledby="palace-detail-relations">
                 <h3 id="palace-detail-relations">Quan hệ cung</h3>
                 {relations ? <dl className="palace-detail-facts">
-                    <div><dt>Tam hợp</dt><dd>{names(chart, relations.tamHop) || 'không có'}</dd></div>
-                    <div><dt>Xung chiếu</dt><dd>{relations.xungChieu ? names(chart, [relations.xungChieu]) : 'không có'}</dd></div>
-                    <div><dt>Giáp</dt><dd>{names(chart, relations.giap) || 'không có'}</dd></div>
+                    <div><dt>Tam hợp</dt><dd><RelationTargets chart={chart} ids={relations.tamHop} label="Tam hợp" onNavigate={onNavigate} /></dd></div>
+                    <div><dt>Xung chiếu</dt><dd><RelationTargets chart={chart} ids={relations.xungChieu ? [relations.xungChieu] : []} label="Xung chiếu" onNavigate={onNavigate} /></dd></div>
+                    <div><dt>Giáp</dt><dd><RelationTargets chart={chart} ids={relations.giap} label="Giáp" onNavigate={onNavigate} /></dd></div>
                 </dl> : <p className="detail-muted">{RELATION_STATE_TEXT[analysisStatus] || RELATION_STATE_TEXT.missing}</p>}
             </section>
 
             <section aria-labelledby="palace-detail-formations">
                 <h3 id="palace-detail-formations">Cách cục liên quan</h3>
-                {related.length ? <ul>{related.map(formation => <li key={formation.id}>{formation.name}</li>)}</ul>
-                    : <p className="detail-muted">Không có cách cục đã khớp liên quan đến cung này.</p>}
+                {selectedStar && <div className="detail-formation-actions">
+                    <p className="detail-muted">Đang lọc theo sao {selectedStar.name} tại cung này.</p>
+                    {onSelectStar && <button type="button" className="explorer-action" onClick={event => {
+                        // The clear control disappears after the controlled update;
+                        // keep keyboard focus on the star's persistent row button.
+                        event.currentTarget.closest('.palace-details')?.querySelector('.detail-star[aria-current="true"] .detail-star-name')?.focus();
+                        onSelectStar(palaceId, null);
+                    }}>Bỏ chọn sao</button>}
+                </div>}
+                {related.length ? <ul>{related.map(formation => <li key={formation.id}>
+                    <span>{formation.name}</span>
+                    {(onHighlightFormation || (onNavigate && chart.palaces[formation.anchorPalaceId])) && <div className="detail-formation-actions">
+                        {onHighlightFormation && <button type="button" className="explorer-action" aria-pressed={highlightedFormationId === formation.id}
+                            aria-label={`Đánh dấu cách cục ${formation.name}`} onClick={() => onHighlightFormation(highlightedFormationId === formation.id ? null : formation.id)}>
+                            {highlightedFormationId === formation.id ? 'Bỏ đánh dấu cách cục' : 'Đánh dấu trên lá số'}
+                        </button>}
+                        {onNavigate && chart.palaces[formation.anchorPalaceId] && <button type="button" className="explorer-action"
+                            aria-label={`Đi đến cung đối chiếu của ${formation.name}`} onClick={() => onNavigate(formation.anchorPalaceId)}>Đến cung đối chiếu: {palaceTitle(chart.palaces[formation.anchorPalaceId])}</button>}
+                    </div>}
+                </li>)}</ul>
+                    : <p className="detail-muted">{formationsStatus === 'loading' ? 'Đang tải cách cục…' : formationsStatus !== 'ready' ? 'Thông tin cách cục tạm chưa có sẵn. Dùng nút tải lại ở phần cách cục bên dưới lá số.' : selectedStar ? 'Không có cách cục đã khớp liên quan đến sao này tại cung đang xem.' : 'Không có cách cục đã khớp liên quan đến cung này.'}</p>}
                 <p className="detail-muted">Chỉ là đối chiếu cấu trúc sao, không phải lời luận.</p>
             </section>
 
-            {overlays.length > 0 && <section aria-labelledby="palace-detail-time">
+            {(overlays.length > 0 || showTimeState) && <section aria-labelledby="palace-detail-time">
                 <h3 id="palace-detail-time">Vị trí theo thời gian</h3>
+                {!overlays.length && <p className="detail-muted">{analysisStatus === 'loading' ? 'Đang tải vị trí thời gian…' : analysisStatus === 'error' ? 'Vị trí thời gian tạm chưa có sẵn.' : 'Chưa có vị trí thời gian được cung cấp tại cung này.'}</p>}
                 <ul>{overlays.map(overlay => <li key={overlay.id}>{overlay.label}: {overlay.detail} — {overlay.profile}.</li>)}</ul>
                 <p className="detail-muted">Chỉ là vị trí trên lá số, không có luận vận hạn.</p>
             </section>}

@@ -37,6 +37,14 @@ Counts: COMPLETED 2, PARTIAL 2, NOT_IMPLEMENTED 2, BLOCKED_BY_EVIDENCE 5, BLOCKE
 Definitions: Math = mathematical dependency. Source = which source/edition would define it, and what is missing. Oracle = validation strategy. Cx = complexity. Conf = research confidence. Release = restriction.
 
 ### 3.1 Đại hạn, classical (row 1)
+
+**V4 update (2026-10-22).** See [CLASSICAL_DAI_HAN_V1](time/CLASSICAL_DAI_HAN_V1.md):
+- the first palace (Phụ Mẫu forward, Huynh Đệ backward) and the direction are stated directly in the classical text;
+- the start age (= Cục) and ten years per palace are implied by the Ming volume-6 example charts (a single AI read, which needs human confirmation);
+- stem and branch give the same yin/yang;
+- a classical leap-month natal rule gates leap births on days 1–14.
+
+The owner decision asked for below is no longer needed for yin/yang. An internal opt-in engine is in progress; nothing is public.
 - Math: Mệnh palace, Cục number, yin/yang of sex and year, direction, start age, years per palace.
 - Source: 紫微斗數全書 volume 2 (Wikisource transcription, not a photographed edition) gives only the start palace and direction rule (`ziwei-quanshu-juan2-limits.txt:6-7`); no start age or step (`juan2-limit-review.json`). The Vietnamese Mệnh-Cục reading is not located in a verified Vietnamese witness.
 - Unblocks: a located passage or named edition giving start age and years per palace, plus an owner decision on the yin/yang definition (year branch vs year stem vs stem of month).
@@ -167,3 +175,9 @@ Evidence was re-read for each candidate; details and locators are in [TEMPORAL_S
 Counts after update: COMPLETED 3, PARTIAL 3, NOT_IMPLEMENTED 1, BLOCKED_BY_EVIDENCE 4, BLOCKED_BY_OWNER_DECISION 3 (14 rows).
 
 Verification: the cohort applicability sha256 `f6ba17c8…` is unchanged, and a 258-request `/analyze` sample hash is identical before and after. The change only adds files. `backend/test/temporalStructure.test.mjs` passes 10/10. It is registered in `backend/scripts/runTests.mjs` and classified in `docs/engineering/TEST_FIXTURES.md`.
+
+## 9. Update: classical Đại hạn V1 (branch `claude/cv4-daihan-engine`)
+
+| # | Capability | Status now | Change |
+| --- | --- | --- | --- |
+| 3a | Đại hạn, classical (Toàn Thư literal) | PARTIAL (placement only, internal opt-in, SUPPORTED_WITH_CONVENTION) | Profile `quanshu-classical-major-v1`, `backend/src/time/classicalMajor.js`, binding `knowledge/classicalMajorBinding.js`, spec [CLASSICAL_DAI_HAN_V1](time/CLASSICAL_DAI_HAN_V1.md). Palace = Mệnh + d·(k+1); start age = Cục (CLASSICAL_IMPLIED from W1 example charts, one AI read, not human-verified). No decade stem or Tứ Hóa (MODERN_PRACTICE_ONLY), no childhood limit (UNRESOLVED). Leap-month natal day < 15 refused. Wired as time-context capability `dai_han_classical`; no route, overlay or `/analyze` field. `publicFortune: false`, `interpretation: null`. |

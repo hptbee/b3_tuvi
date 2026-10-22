@@ -7,8 +7,8 @@
 | Section | Content | Origin |
 | --- | --- | --- |
 | `natal` | lunar year, birth year stem and branch | existing normalized chart |
-| `view` | `year`, `date`, `lunarYear`, `yearStem`, `yearBranch`, `origin`, `timezone`, `nominalAge` | caller input; `lunarYear`/stem/branch from `solarToLunar` when a dated view is given |
-| `view.origin` | `not_available`, `caller_supplied`, `solarToLunar`, `caller_supplied_checked_against_solarToLunar` | |
+| `view` | `year`, `date`, `lunarYear`, `yearStem`, `yearBranch`, `origin`, `timezone`, `nominalAge` | caller input; `lunarYear`/stem/branch from the B3 calendar convention (`convertB3`) when a dated view is given |
+| `view.origin` | `not_available`, `caller_supplied`, `b3_convention`, `caller_supplied_checked_against_b3_convention` | |
 | `age` | `convention`, `nominalAge`, `origin`, `derivation` | projection of `conventions` and `provenance` |
 | `profiles` | `capabilities[id]` profile id (or `null`), `majorPeriod`, `minorPeriod` | projection of capability entries |
 | `structure.positions` | `{ capability, profile, branch, palaceId, functionId }` for SUPPORTED capabilities that have a palace | projection |
@@ -22,6 +22,7 @@ The last five sections are computed in one place (`seal()`), purely from fields 
 | Id | Source of status | State |
 | --- | --- | --- |
 | `luu_thai_tue` (new) | `luuThaiTuePosition` (`temporalStructure.js`), repackaged | SUPPORTED when a dated view (or an explicit branch) fixes the year branch |
+| `dai_han_classical` (new, internal) | `classicalMajorCapability` (`classicalMajor.js`) | Opt-in: runs only for `majorPeriod: { profile: 'quanshu-classical-major-v1', nominalAge }`; otherwise NOT_APPLIED (`NO_EXPLICIT_CLASSICAL_PROFILE`) |
 | `dai_han_label` | `timeOverlay` | NOT_APPLIED (`NATAL_LABEL_IS_NOT_FORTUNE`) |
 | `dai_han_modern`, `tieu_han_modern` | `timeOverlay` | SUPPORTED only with an explicit period profile, age, gender and conventions |
 | `thien_duc`, `nguyet_duc` | `timeOverlay` | SUPPORTED with a view year branch |
@@ -95,3 +96,11 @@ Year-keyed closure (review finding M2). When a dated view (timezone and `lunar_n
 Time context: the `luu_thai_tue` capability carries both fields, `summary.evidence[id]` repeats them, and its `summary.unresolved` entry includes them. SUPPORTED with conventions is listed in `summary.supportedWithConvention`, not in `summary.supported`. Other capabilities do not carry these fields.
 
 TC-20 cites T1 p.268, which is not in the repository, so it cannot be drift-tested; only the matrix row text is. E-A9-03 and ws2 L59/L65 are now in `LUU_THAI_TUE_SOURCES` and pinned in `temporalStructure.test.mjs`.
+
+## dai_han_classical (classical Đại hạn V1, internal opt-in)
+
+- Selected by the same `majorPeriod` option as the modern profile, but with profile `quanshu-classical-major-v1`. The two profiles are mutually exclusive on one request: a classical `majorPeriod` leaves `dai_han_modern` NOT_APPLIED (`CLASSICAL_PROFILE_SELECTED`) and a modern one leaves `dai_han_classical` NOT_APPLIED. There is never a fallback from one rule to the other. `minorPeriod` is independent.
+- Needs gender, the supported timezone and age convention, like the modern capability. Age gates: `before_first_period` and `after_last_period` are NOT_APPLIED; a natal leap-month birth on lunar day < 15 is UNSUPPORTED_CONVENTION with reason `LEAP_MONTH_NATAL_CONVENTION_CONFLICT` (the classical rule treats every leap day as the next month, the B3 natal chart splits at day 15).
+- A computed result is `status: SUPPORTED` with `evidenceStatus: SUPPORTED_WITH_CONVENTION` and `conventionReasons: ['START_AGE_CLASSICAL_IMPLIED']`, so it is listed in `summary.supportedWithConvention`, not `summary.supported`. Position is in `structure.positions` with its profile.
+- `profiles.capabilities.dai_han_classical` is the profile only when selected (otherwise `null`). `provenance.capabilitySources.dai_han_classical` carries the spec id and `component:<id>:<STATUS>` codes (start age and age convention are CLASSICAL_IMPLIED; decade stem and decade Tứ Hóa are MODERN_PRACTICE_ONLY and not implemented).
+- Spec: [time/CLASSICAL_DAI_HAN_V1.md](time/CLASSICAL_DAI_HAN_V1.md). Tests: `timeContextClassical.test.mjs`. `timeOverlay`, routes and `/analyze` are untouched; `interpretation: null`, `publicFortune: false`.
