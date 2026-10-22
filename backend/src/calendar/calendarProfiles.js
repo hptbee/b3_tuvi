@@ -10,7 +10,7 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { isUsableLunarDate } from '../engine/chartInput.js';
 import { solarToLunar } from '../engine/lunar.js';
-import { classifyViewDate } from '../time/calendarEvidence.js';
+import { classifyLegacyConverterDate } from './legacyConverterEvidence.js';
 
 export const PROFILE_STATUS = Object.freeze({
     SUPPORTED: 'SUPPORTED',
@@ -209,7 +209,7 @@ export function resolveDate(profileId, date) {
     if (iso < record.range.from || iso > record.range.to) return withheld(outsideStatus(record, iso), 'DATE_OUTSIDE_PROFILE_RANGE', null, 'OUTSIDE_RANGE');
 
     if (record.kind === 'DELEGATE') {
-        const evidence = classifyViewDate(date);
+        const evidence = classifyLegacyConverterDate(date);
         const status = PROFILE_STATUS[evidence.evidence];
         if (status === PROFILE_STATUS.UNRESOLVED || status === PROFILE_STATUS.BLOCKED) return withheld(status, evidence.reason);
         const l = solarToLunar(date.day, date.month, date.year);
