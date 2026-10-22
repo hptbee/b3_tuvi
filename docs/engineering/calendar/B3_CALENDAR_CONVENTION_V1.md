@@ -105,7 +105,7 @@ Every result in the range carries `certainty`:
 | `certainty` | Meaning |
 | --- | --- |
 | `COMPUTED` | The lunar date follows from the convention, and every event that determines it is decided under §4.2. `reason` is `null`. |
-| `BOUNDARY_UNCERTAIN` | The lunar date depends on an undecided event. The value returned is the legacy value, which is one of the convention's two possible outcomes. |
+| `BOUNDARY_UNCERTAIN` | The lunar date depends on an undecided event. The value returned is the best astronomical estimate (the DE441 nominal value), which is one of the convention's two possible outcomes (M1 revision). |
 
 `reason` for `BOUNDARY_UNCERTAIN`:
 
