@@ -114,6 +114,11 @@ Changes:
   per-test redundancy review, not a CI change. Windows and Docker image rules are unchanged from the first round: images 64 s and only on
   relevant changes; Windows is kept for backend-affecting changes because it is the CRLF-sensitive leg.
 
+First GitHub run of the PR (measured): `backend (ubuntu)` 349 s (was 639-644), `e2e` 111 s (image init 32 s, tests 63 s; was up to 560),
+Windows backend failed after 171 s because `semanticHardening` asserts a wall-clock budget (2000 lookups, 6000 ms) that a loaded 4 vCPU
+runner exceeded. Fix: `serialTests` in `runTests.mjs` (semanticHardening, backendHardening, perfSmoke) run alone after the concurrent
+phase, and `runTestsPool.test.mjs` fails if another test file adds a wall-clock budget without being listed.
+
 Expected (estimate until measured on GitHub): complete run critical path (Windows backend) about 890 s -> roughly 400-450 s, ubuntu backend
 about 640 s -> roughly 300 s; E2E job about 560 s worst case -> about 150 s; frontend-only PR without browser scope is unchanged at about 1.5 minutes.
 The 5 minute target is plausible for PRs that do not touch backend, and not guaranteed for backend-affecting PRs on Windows.

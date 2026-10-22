@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { runPool, jobCount } from '../scripts/runTests.mjs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { runPool, jobCount, serialTests, unitTests, integrationTests } from '../scripts/runTests.mjs';
 
 // TEST_JOBS parsing: serial by default, bounded when explicit, rejects nonsense (never silently serial/unbounded).
 assert.equal(jobCount(undefined), 1);
@@ -10,6 +11,16 @@ assert.equal(jobCount('1'), 1);
 assert.equal(jobCount('3'), 3);
 assert.ok(jobCount('auto') >= 1 && jobCount('auto') <= 4);
 for (const bad of ['0', '-1', '2.5', 'many', '99']) assert.throws(() => jobCount(bad), /Invalid TEST_JOBS/, bad);
+
+// Wall-clock assertions must be in serialTests (they run alone under TEST_JOBS>1), and serialTests must be registered tests.
+const registered = new Set([...unitTests, ...integrationTests]);
+for (const file of serialTests) assert.ok(registered.has(file), `${file} is not a registered test`);
+const timing = /(?:Date\.now\(\)|performance\.now\(\))\s*-\s*\w+\s*<|\w+Ms\s*<\s*\d|\(budget \d+ ?ms\)|took \$\{[^}]+\} ms \(budget|hrtime\.bigint\(\)[\s\S]*\(budget/;
+const here = new URL('.', import.meta.url);
+for (const name of readdirSync(here).filter(n => n.endsWith('.test.mjs') && n !== 'runTestsPool.test.mjs')) {
+    const timed = timing.test(readFileSync(new URL(name, here), 'utf8'));
+    if (timed) assert.ok(serialTests.includes(`test/${name}`), `${name} asserts a wall-clock budget: add it to serialTests in scripts/runTests.mjs`);
+}
 
 const dir = mkdtempSync(join(tmpdir(), 'b3-pool-'));
 const sink = () => { const chunks = []; return { write: chunk => chunks.push(String(chunk)), text: () => chunks.join('') }; };

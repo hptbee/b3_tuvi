@@ -137,6 +137,15 @@ export const unitTests = [
     'test/perfSmoke.test.mjs'
 ];
 
+// Files that assert a wall-clock budget. Under TEST_JOBS>1 they run alone, after the concurrent phase, so CPU contention
+// from sibling files cannot turn a performance assertion into a flaky failure. (First CI run: semanticHardening's
+// "2000 lookups ... budget 6000 ms" failed on a loaded 4 vCPU Windows runner.) test/runTestsPool.test.mjs scans for new ones.
+export const serialTests = [
+    'test/semanticHardening.test.mjs',
+    'test/backendHardening.test.mjs',
+    'test/perfSmoke.test.mjs',
+];
+
 export const integrationTests = [
     'test/semanticShadowIsolation.integration.test.mjs',
     'test/publicApiSecurity.integration.test.mjs',
@@ -242,8 +251,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const jobs = jobCount(process.env.TEST_JOBS);
     if (jobs === 1) for (const file of files) run('node', [file]);
     else {
-        const failed = await runPool(files, jobs);
+        const alone = new Set(serialTests);
+        const failed = await runPool(files.filter(file => !alone.has(file)), jobs);
         if (failed) { console.error(`Test failed: ${failed.file}`); process.exit(failed.code); }
+        for (const file of files.filter(file => alone.has(file))) run('node', [file]);
     }
     if (mode === 'all' || mode === 'ci') {
         for (const [command, args] of checks) run(command, args);
