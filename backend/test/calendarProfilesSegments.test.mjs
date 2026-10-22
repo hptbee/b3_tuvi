@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { solarToLunar } from '../src/engine/lunar.js';
 import { civilToJdn, convertWithProfile, getProfile, getProfileRows, resolveDate } from '../src/calendar/calendarProfiles.js';
 import * as O from './fixtures/independentLunisolar.mjs';
+import * as PUBN from './fixtures/publishedNewMoons.mjs';
 import { NEAR_MARGINS } from '../scripts/buildCalendarProfiles.mjs';
 import { REPORT_PATH, ROOT, publishedReferenceCheck, publishedReferences } from '../scripts/calendarImpactReport.mjs';
 
@@ -108,11 +109,19 @@ test('vn-historical-experimental-v1: ranges and statuses follow section 7.2; con
         assert.equal(r.reason, 'PLAUSIBLE_UNLOCATED');
         compared++;
     }
-    assert.ok(compared > 30000 && withheld > 1500, `${compared} compared, ${withheld} withheld`);
+    assert.ok(compared > 30000 && withheld > 1000, `${compared} compared, ${withheld} withheld`);
     const reasons = (iso) => at(HIST, iso).reason;
     assert.equal(reasons('1800-06-01'), 'TAY_SON_PERIOD_CALENDAR_UNKNOWN');
     assert.equal(reasons('1906-05-01'), 'HKO_1906_MONTH_4_CONFLICT');
-    for (const d of ['1817-10-10', '1820-12-05', '1849-09-16', '1856-11-27', '1880-11-02']) assert.equal(reasons(d), 'QING_LATER_DAY_MONTH_START', d);
+    // The converter's later-day month starts (oracle DIVERGENCES, decided by published DE441 instants) are windows, with their basis.
+    const windowOf = (iso) => p.segments.flatMap((s) => s.windows).find((w) => iso >= w.from && iso <= w.to);
+    for (const d of ['1817-10-10', '1820-12-05', '1849-09-16', '1856-11-27', '1880-11-02', '1813-04-30', '1823-05-10', '1842-11-02', '1861-11-02', '1869-05-11', '1887-03-24']) {
+        assert.equal(reasons(d), 'CONVERTER_DIVERGES_FROM_ASTRONOMY', d);
+        assert.equal(windowOf(d).basis, 'DE441_DECIDED_CONTRADICTS_CONVERTER', d);
+    }
+    // Every month-start and leap divergence of the oracle V3 list inside 1800-1913 is withheld.
+    for (const d of O.DIVERGENCES.filter((x) => x.kind === 'month_start' && x.date >= '1800-01-01' && x.date <= '1913-12-31')) assert.equal(at(HIST, d.date).lunar, null, d.date);
+    for (const y of [1803, 1808, 1811]) assert.ok(p.segments.some((s) => s.windows.some((w) => w.from.startsWith(String(y)) && w.basis.endsWith('CONTRADICTS_CONVERTER'))), `leap divergence ${y} has a window`);
 });
 
 test('vn-historical-experimental-v1 equals vn-reference-v1 on every day of 1914-2100 and computes 2101-2199 with near rows withheld', () => {
@@ -135,10 +144,14 @@ test('vn-historical-experimental-v1 equals vn-reference-v1 on every day of 1914-
 test('resolveDate reports the segment, and the near-margin is one build parameter recorded in every table', () => {
     assert.equal(resolveDate(REF, day('2024-02-10')).segmentId, 'VR-4');
     assert.equal(resolveDate(HIST, day('2024-02-10')).segmentId, 'VH-3/VR-4');
-    assert.deepEqual({ ...NEAR_MARGINS }, { newMoonMin: O.NEW_MOON_MARGIN_MIN, termMin: O.TERM_MARGIN_MIN });
+    assert.equal(NEAR_MARGINS, O.MARGINS.v3, 'the oracle V3 margin set is the single source');
     for (const id of [REF, HIST, 'astro-utc7-v1']) {
-        assert.equal(getProfile(id).generation.newMoonMarginMin, NEAR_MARGINS.newMoonMin);
-        assert.equal(getProfile(id).generation.termMarginMin, NEAR_MARGINS.termMin);
+        const g = getProfile(id).generation;
+        assert.equal(g.marginSet, 'v3');
+        assert.equal(g.oracleId, O.ORACLE_ID);
+        assert.equal(g.newMoonMarginMinutes.upTo2025, O.newMoonMarginMinutes(2000));
+        assert.equal(g.newMoonMarginMinutes.at2100, Number(O.newMoonMarginMinutes(2100).toFixed(2)));
+        assert.equal(g.termMarginMinutes, O.TERM_MARGIN_MIN);
     }
 });
 
@@ -177,4 +190,35 @@ test('the committed impact report holds the published-reference section for ever
     assert.deepEqual(report.baseline.publishedReference, publishedReferenceCheck('legacy-hnd-tables-v1', refs));
     for (const id of Object.keys(report.profiles)) assert.deepEqual(report.profiles[id].publishedReference, publishedReferenceCheck(id, refs), id);
     assert.ok(ROOT.length > 0);
+});
+
+test('oracle V3 decisions: settled cases are no longer windows, undecided and contradicting ones stay (basis recorded)', () => {
+    // Settled by published DE441 instants and agreeing with the converter: asserted, no window (1916, 1954, 1917 and 1922 leap months).
+    for (const iso of ['1916-02-03', '1916-02-04', '1954-02-03', '1954-02-04', '1917-03-22', '1917-03-23', '1922-06-24', '1922-06-25', '2117-02-01', '2117-02-02']) {
+        const r = at(HIST, iso);
+        assert.ok(r.lunar, `${iso}: ${r.status} ${r.reason}`);
+    }
+    // The HKO rows for the 1917 and 1922 leap months agree with the profile (the oracle's own nominal value was wrong; DE441 corrects it).
+    const pub = publishedReferences();
+    for (const id of ['HKO:1917-03-23', 'HKO:1922-06-25', 'HKO:1916-02-03', 'HKO:1954-02-03']) {
+        const ref = pub.find((x) => x.id === id), got = at(REF, ref.solar);
+        assert.deepEqual([got.lunar.lunarYear, got.lunar.lunarMonth, got.lunar.lunarDay, got.lunar.isLeapMonth], [ref.lunar.year, ref.lunar.month, 1, ref.lunar.leap], id);
+    }
+    // Still undecided under the Delta T uncertainty (BOUNDARY_DECISIONS.undecided): withheld with the DE441_UNDECIDED reason on both days.
+    const undecided = PUBN.BOUNDARY_DECISIONS.filter((d) => d.undecided.includes('utc7'));
+    assert.deepEqual(undecided.map((d) => d.id).sort(), ['near_2175', 'near_2179', 'near_2183', 'near_2199', 'utc7_2054']);
+    for (const d of undecided) {
+        const localDay = d.utc7.slice(0, 10), before = O.isoOf(O.dayNumber(...localDay.split('-').map(Number)) - 1);
+        for (const iso of [localDay, before]) {
+            for (const id of iso <= '2100-12-31' ? [REF, HIST] : [HIST]) {
+                const r = at(id, iso);
+                assert.equal(r.status, 'UNRESOLVED', `${id} ${iso} ${d.id}`);
+                assert.match(r.reason, /DE441_UNDECIDED/);
+            }
+        }
+    }
+    // A decision that contradicts the converter keeps a window: 1805 leap month 7 (DE441) vs the converter's 8.
+    assert.equal(PUBN.NEAR_YEAR_VERDICTS.find((v) => v.lunarYear === 1805).verdict, 'CONVERTER_DIFFERS');
+    const w1805 = getProfile(HIST).segments.flatMap((s) => s.windows).filter((w) => w.from.startsWith('1805') || w.to.startsWith('1805'));
+    assert.ok(w1805.length > 0 && w1805.every((w) => w.status === 'UNRESOLVED'));
 });

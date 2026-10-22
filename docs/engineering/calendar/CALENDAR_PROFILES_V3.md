@@ -18,7 +18,7 @@ There is no astronomy at runtime. A table profile is a lookup in a committed mon
 | `provenance` | `[{kind, ref}]`, `kind` one of `PUBLISHED_REFERENCE`, `PUBLISHED_ASTRONOMY`, `COMPUTED_ASTRONOMY`, `ENGINE_CONVENTION`, `AI_RECALL` |
 | `evidenceStatus` | per sub-range `{from, to, status, note}` |
 | `unsupportedHandling` | what is returned outside the range, near a boundary, or for bad input |
-| `dataSha256` | sha256 of `JSON.stringify(rows)`; verified when the module loads |
+| `dataSha256` | sha256 of the whole profile file (records, segments, windows, statuses, generation and rows, key order as written) without the hash field; verified when the module loads, so any edit without a rebuild is rejected |
 
 No AI-created content is labelled expert-verified. Expected values never come from the converter under test.
 
@@ -39,7 +39,7 @@ convertWithProfile(profileId, { day, month, year })
 | `BLOCKED` | date outside the range where the profile says BLOCKED (`DATE_OUTSIDE_PROFILE_RANGE`), or a malformed converter result (`CONVERTER_OUTPUT_MALFORMED`, via `isUsableLunarDate`) | `null` |
 | `INVALID_INPUT` | not an object, non-integer fields, impossible Gregorian date, year outside 1583-9999, unknown profile | `null` |
 
-Other exports: `resolveDate` (status, reason, converter-shaped lunar and segment id; used by the report), `tableAlternative` (diagnostic table value), `listProfileIds()`, `getProfile(id)` (frozen record), `getProfileRows(id)` (frozen rows), `lookupRaw(id, jd)` (diagnostic lookup that ignores the near guard; used by the impact report only), `civilToJdn`.
+Other exports: `resolveDate` (status, reason, converter-shaped lunar and segment id; used by the report), `unsafeTableAlternative` and `unsafeLookupRaw` (diagnostics that ignore sources, windows and statuses; named unsafe on purpose), `validateTableFile` (the load-time validation, exported for tests), `listProfileIds()`, `getProfile(id)` (frozen record), `getProfileRows(id)` (frozen rows), `lookupRaw(id, jd)` (diagnostic lookup that ignores the near guard; used by the impact report only), `civilToJdn`.
 
 ### Legacy profile
 
@@ -47,11 +47,15 @@ Other exports: `resolveDate` (status, reason, converter-shaped lunar and segment
 
 ### Near-boundary guard
 
-The oracle marks a new moon within 10 minutes of local midnight (and a solar term within 30 minutes) as near. A near **month start** makes day 1 uncertain, so every lunar day number in that month is withheld, as is the last day of the month before. A near **solar term** or a near Tết can change the leap-month placement or Tết, so months at or after the earliest candidate leap month in that lunar year (or the month 1 / month 12 pair for a near Tết) are withheld. The guard is conservative: it is per month, not per day.
+The guard uses the oracle V3 margins (`MARGINS.v3`: new moon 1 minute up to 2025, 10 minutes after; solar term 30 minutes) and the published JPL DE441 instants of `publishedNewMoons.mjs`. Where a published instant exists, it replaces the oracle's own instant when the table is built (this corrects, for example, the 1917 and 1922 leap months), and an event inside its margin is **decided** when the published instant lies farther from local midnight than its uncertainty (0.15 min up to 2025; 8 s plus 3 sigma of the predicted Delta T after). Decided events are not near. What remains near is either **oracle-only** (no published instant) or **DE441-undecided** (2054-05-07, 2175, 2179, 2183 and 2199 at UTC+7).
+
+`near` in a row is a bit set: 1 START (day 1 of the month is not asserted, so every lunar day number of the month is withheld) and 2 NUMBERING (the month number or year depends on an undecided event: a near Tết or leap month). A row can carry both bits. **The day before a START month is always withheld**, because it may be day 1 of the new month (review finding H1: an earlier build let a NUMBERING flag overwrite the START flag and leaked that day). `basis` is 0 for an oracle-only cause and 1 when every cause has a published but undecided instant; it only selects the reason code (`MONTH_START_NEAR_LOCAL_MIDNIGHT` / `MONTH_START_DE441_UNDECIDED`, `MONTH_NUMBERING_DEPENDS_ON_NEAR_EVENT` / `MONTH_NUMBERING_DE441_UNDECIDED`). Near codes above 3 are rejected at load and fail closed (all bits) in the lookup. The guard is per month, not per day.
+
+`calendarProfilesVariants.test.mjs` enforces it: for every undecided near event of each meridian it moves that event across local midnight, rebuilds the calendar, and asserts that every civil day whose lunar date changes is withheld by every profile that holds it (converter-sourced segments included).
 
 ## 4. Table profiles
 
-Tables are JSON under `backend/src/calendar/profiles/<profileId>.json`, generated offline by `backend/scripts/buildCalendarProfiles.mjs` (which may import the test oracle; the runtime module may not). Each file carries the record, the generation parameters (oracle id, offset or model, lunar years built, margins) and rows `[jdOfDay1, lunarYear, month, isLeap, near]` (`near` 0 asserted, 1 start not asserted, 2 numbering not asserted). `node scripts/buildCalendarProfiles.mjs --check` fails if a committed file differs from a fresh build.
+Tables are JSON under `backend/src/calendar/profiles/<profileId>.json`, generated offline by `backend/scripts/buildCalendarProfiles.mjs` (which may import the test oracle; the runtime module may not). Each file carries the record, the generation parameters (oracle id, offset or model, lunar years built, margins) and rows `[jdOfDay1, lunarYear, month, isLeap, near, basis]` (schema `calendar-profile-table/v2`; `near` and `basis` as in section 3). Load-time validation also checks the month range, the leap flag, month lengths of 29 or 30 days, row order, segment contiguity, window shape and TABLE-row coverage. `node scripts/buildCalendarProfiles.mjs --check` fails if a committed file differs from a fresh build.
 
 Starting comparison profiles (range 1900-01-01 to 2100-12-31):
 
@@ -69,7 +73,7 @@ All three are generated from the oracle. They are **not independent evidence** t
 
 `node scripts/calendarImpactReport.mjs [--write|--check]` writes `docs/engineering/calendar/calendar-impact-report.json`. It runs both sides for everything it counts. Calendar level and chart level are separate sections per profile.
 
-- **Calendar level** (daily sweep 1900-01-01 to 2100-12-31, 73,414 days): asserted vs unresolved days, days whose lunar date differs (and how: year, month, day, leap flag), month-start days that differ, Tết dates and leap-month placements that differ, differing and unresolved date spans, and a split by era. Unresolved days are never counted as differences; those that would differ are counted apart.
+- **Calendar level** (daily sweep over each profile's own range: 1900-2100 for the astro-* profiles, 1914-2100 for vn-reference-v1, 1800-2199 for vn-historical-experimental-v1): asserted vs unresolved days, days whose lunar date differs (and how: year, month, day, leap flag), month-start days that differ, Tết dates and leap-month placements that differ, differing and unresolved date spans, and a split by era. Unresolved days are never counted as differences; those that would differ are counted apart.
 - **Chart level**: for each differing civil date, the chart is cast under both lunar dates for 12 hour branches and both genders with the unchanged engine: Mệnh and Thân changes, Cục changes, year-stem changes, Tứ Hóa changes (with and without a stem change), per-star placement changes by star id, and internal eligibility gained/lost per claim (existing pipeline, read-only). Aggregates only.
 
 The report is internal engineering evidence of sensitivity, not a statement about which calendar is correct. `--check` takes about a minute (chart level); the unit test recomputes the calendar level only.
@@ -96,16 +100,33 @@ A segmented profile has contiguous `segments`, each with a `source` (`TABLE` = t
 
 | Segment | Range | Source | Status | Windows |
 | --- | --- | --- | --- | --- |
-| VH-1 | 1800-01-01 to 1813-01-31 | converter (delegated) | SWC, PLAUSIBLE_UNLOCATED (CA-8 mean-term leap rule, CA-13) | 1800-1801 `TAY_SON_PERIOD_CALENDAR_UNKNOWN` (my reading of the research note on 1789-1801); oracle near-boundary months (`ORACLE_NEAR_BOUNDARY_MONTH`) |
-| VH-2 | 1813-02-01 to 1913-12-31 | converter (delegated) | SWC, PLAUSIBLE_UNLOCATED (CA-7: no fixed meridian fits; behaves like UTC+8 with about +-20 min scatter) | 1906-04-23..05-22 `HKO_1906_MONTH_4_CONFLICT`; the five later-day months 1817-10-10, 1820-12-05, 1849-09-16, 1856-11-27, 1880-11-02 (`QING_LATER_DAY_MONTH_START`, whole converter month plus the day before, from the converter); oracle near-boundary months |
+| VH-1 | 1800-01-01 to 1813-01-31 | converter (delegated) | SWC, PLAUSIBLE_UNLOCATED (CA-8 mean-term leap rule, CA-13) | 1800-1801 `TAY_SON_PERIOD_CALENDAR_UNKNOWN` (my reading of the research note on 1789-1801); every day where the corrected oracle table differs from the converter or is near (`CONVERTER_DIVERGES_FROM_ASTRONOMY`, `*_BOUNDARY_MONTH`), derived at build time |
+| VH-2 | 1813-02-01 to 1913-12-31 | converter (delegated) | SWC, PLAUSIBLE_UNLOCATED (CA-7: no fixed meridian fits; behaves like UTC+8 with about +-20 min scatter) | 1906-04-23..05-22 `HKO_1906_MONTH_4_CONFLICT`; every day where the corrected oracle table differs from the converter: the later-day month starts of the oracle V3 divergence list (1817, 1820, 1849, 1856, 1880 and the V3 additions 1813, 1823, 1842, 1861, 1869, 1887) as `CONVERTER_DIVERGES_FROM_ASTRONOMY`, plus near months |
 | VH-3/VR-1..4 | 1914-2100 | table | as vn-reference-v1 (identical on every day, tested) | as vn-reference-v1 |
 | VH-4 | 2101-2199 | table, UTC+7 computed | SWC, reason `COMPUTED_ASTRONOMY_DELTA_T_EXTRAPOLATED` | near-boundary rows UNRESOLVED |
 
 The converter tables are not copied: the profile file holds rows from 1914 only. EXPERIMENTAL: opt-in, never a default.
 
+### Window basis
+
+Every window records its `basis`, and the report counts withheld days by basis:
+
+| Basis | Meaning |
+| --- | --- |
+| `DE441_DECIDED_CONTRADICTS_CONVERTER` | a published DE441 instant decides the astronomical day and the converter differs (e.g. the 1813-04-30 and 1817-10-10 month starts) |
+| `ORACLE_CONTRADICTS_CONVERTER` | the corrected oracle value differs from the converter and no published instant decides it (e.g. the 1803, 1808 and 1811 leap renumbering, the 1805 leap month 7 vs 8) |
+| `DE441_UNDECIDED` | a published instant lies within its uncertainty of local midnight (2054-05-07, 2175, 2179, 2183, 2199 at UTC+7) |
+| `ORACLE_NEAR` | the oracle's event is inside its margin and has no published instant |
+| `PUBLISHED_REFERENCE_CONFLICT` | HKO and the converter disagree (1906-04-24, 1925-01-24) |
+| `REGIONAL_CALENDAR_DIFFERENCE` | North (UTC+7) and South (UTC+8) differ (1968-1975) |
+| `SOUTH_ZONE_UNRESOLVED` | South 1955-1959: zone 7 or 8 for the lunar calendar is unresolved |
+| `TAY_SON_PERIOD_UNKNOWN` | the calendar of the Tây Sơn period is not modelled |
+
+Cases settled by DE441 **and** agreeing with the converter are no longer windows: the 1916-02-03 and 1954-02-03 Tết, 2117, and the 1917 and 1922 leap months (the oracle's nominal value there was wrong; the published instant corrects the table to the converter's value). The 1805 leap month (DE441: 7, converter: 8) stays a window.
+
 ### Near margin as one build parameter
 
-`NEAR_MARGINS` in `buildCalendarProfiles.mjs` (defaults: the oracle's `NEW_MOON_MARGIN_MIN` and `TERM_MARGIN_MIN`) sets the new-moon margin for every table, and is recorded in each file's `generation`. Change the oracle constants (or the object) and rebuild. The solar-term margin that decides leap-month placement is applied inside the oracle and is only read here.
+`NEAR_MARGINS` in `buildCalendarProfiles.mjs` is the oracle's margin set `MARGINS[MARGIN_SET]` (`v3` by default, from `independentLunisolar.mjs`; `MARGIN_SET=v2` reproduces the flat 10 / 30 minute set for comparison). Each file records the oracle id, the margin set and the margins by range. Change the margin set (or the oracle) and rebuild every table with `node scripts/buildCalendarProfiles.mjs`.
 
 ## 7. Published-reference check
 
