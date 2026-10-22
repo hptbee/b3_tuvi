@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "b3-domain-candidate-specs/v1",
-  "revision": 3,
+  "revision": 4,
   "status": "PROVISIONAL_AI_EVALUATION",
   "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant",
   "evaluator": {
@@ -9,7 +9,7 @@
     "model": "claude-opus-5-5 (self-reported)",
     "date": "2026-10-22",
     "branch": "claude/dt2-candidate-eval",
-    "revisionNote": "revision 2 applies the independent domain review (G): M1, L1-L7; adopts the co-host rule CO-1 for every prepared record; revision 3 codes the L640 late-prosperity opening against DE-P2-05 (Lead ruling after Worker E disagreement)"
+    "revisionNote": "revision 2 applies the independent domain review (G): M1, L1-L7; adopts the co-host rule CO-1 for every prepared record; revision 3 codes the L640 late-prosperity opening against DE-P2-05 (Lead ruling after Worker E disagreement); revision 4 closes every case of the Lead synthetic differential where this spec applied and Worker E withheld, adds auspicious-set placeholders, and makes every PREPARE conditional on per-claim ratification"
   },
   "sourcePacket": "docs/knowledge/research/domain-expansion-v1/ (CANDIDATES.json, README.md, ERRATA.md; frozen, read only)",
   "sourceEdition": {
@@ -25,7 +25,7 @@
   },
   "locatorHashConvention": "sha256 of the UTF-8 line text plus one LF; lineChars counts code points; entry = palace section and star entry the line belongs to",
   "conditionVocabulary": "Semantic Engine V1 (backend/src/knowledge/semantics/condition.js): and/or/not, the Sprint 3B structural leaves with catalog starId/starIds and branchIds 1..12 (1 = Tý ... 12 = Hợi), and `unresolved` placeholders (operand brightness or tu_hoa) that always evaluate UNRESOLVED; no brightness, tu_hoa or marker operator",
-  "coHostRule": "CO-1 (this evaluation, fail-closed): withhold the candidate when the entry of a star co-hosting in the host palace, in the same palace section of the same edition, has a clause whose trigger is met and whose verdict runs against the candidate verdict. Determinate trigger: EXCLUSION. Trigger keyed to brightness or Hóa Kỵ: UNRESOLVED. A co-host sub-clause governs its own pair inside an entry; clauses scoped to a solo host are not met when a main star co-hosts; clauses that restate the candidate verdict (with or without an addition) are compatible. Late-prosperity clauses (prospers late; nothing first, later has) run against a favourable verdict that has no delay, and are compatible with a verdict that has the same delayed shape or that they restate; where two independent CO-1 readings of a trigger disagree, the record withholds (revision 3 ruling). CO-1 states no precedence between entries; it withholds per chart wherever they disagree. It extends the anti-selectivity basis recorded for B3-ADJ-v1-005 (round 2) and the v1-002 stance to co-host entries, and departs from the 14-claim c10 practice (reciprocal conflicts recorded, claim kept).",
+  "coHostRule": "CO-1 (this evaluation, fail-closed): withhold the candidate when the entry of a star co-hosting in the host palace, in the same palace section of the same edition, has a clause whose trigger is met and whose verdict runs against the candidate verdict. Determinate trigger: EXCLUSION. Trigger keyed to brightness or Hóa Kỵ: UNRESOLVED. Trigger keyed to the undefined auspicious-star set: UNRESOLVED (placeholder operand formation) where the clause runs against the verdict. A co-host sub-clause governs its own pair inside an entry; clauses scoped to a solo host are not met when a main star co-hosts; clauses that restate the candidate verdict (with or without an addition) are compatible. Late-prosperity clauses (prospers late; nothing first, later has) run against a favourable verdict that has no delay, and are compatible with a verdict that has the same delayed shape or that they restate; where two independent CO-1 readings of a trigger disagree, the record withholds (revision 3 ruling). CO-1 states no precedence between entries; it withholds per chart wherever they disagree. It extends the anti-selectivity basis recorded for B3-ADJ-v1-005 (round 2) and the v1-002 stance to co-host entries, and departs from the 14-claim c10 practice (reciprocal conflicts recorded, claim kept). It is an evaluation-level fail-closed device, not a board ruling: each record needs per-claim ratification, and CO-1 itself is an item for the board. Where two independent readings differ (this evaluation and Worker E), the runtime withholds wherever either withholds.",
   "sensitivityCodes": [
     "FINANCE_OUTCOME",
     "PROPERTY_OUTCOME",
@@ -67,14 +67,14 @@
       "DE-P2-09"
     ],
     "prepareUnion": {
-      "net": 36,
-      "gain": 21,
-      "taiBachGain": 21,
+      "net": 35,
+      "gain": 20,
+      "taiBachGain": 20,
       "dienTrachGain": 0
     },
     "hypotheticalCoverageIfAllPreparedEnabled": {
       "before": 647,
-      "after": 668
+      "after": 667
     },
     "packetRecountAgreement": "revision 1 reproduced every packet count and the 107 SAFE union exactly (Semantic Engine evaluator and production conditionEval agree on 1152/1152 charts per candidate); revision 2 figures differ by design (CO-1)"
   },
@@ -82,6 +82,7 @@
     {
       "candidateId": "DE-P2-01",
       "decision": "PREPARE_PROVISIONAL",
+      "decisionCondition": "conditional on per-claim board ratification of this record and of CO-1",
       "confidence": "LOW",
       "blocker": null,
       "palace": "tai_bach",
@@ -184,6 +185,16 @@
           "role": "co-host-conflict",
           "entry": "juan2/財帛宮/祿存",
           "note": "tail with the six, Hao and Kỵ: nothing first, later has (runs against a favourable opening, as L776 for DE-P2-06)"
+        },
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 657,
+          "lfLineSha256": "54529a0fee175cc8b7ab4ad51b8fbe0ae8585336c14ad28e9cca3e5e71f552c6",
+          "lineChars": 33,
+          "role": "co-host-conflict",
+          "entry": "juan2/財帛宮/擎羊",
+          "note": "hãm clause (Kình at Tý/Ngọ): UNRESOLVED (brightness)"
         },
         {
           "file": "J2",
@@ -494,6 +505,11 @@
                   {
                     "op": "star_present",
                     "target": "tai_bach",
+                    "starId": "kinh_duong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
                     "starId": "da_la"
                   },
                   {
@@ -518,7 +534,7 @@
       },
       "exclusionKind": "EXCLUSION (direction OPPOSITE); own-entry tail plus CO-1",
       "intensifier": null,
-      "coHostScope": "Liêm Trinh is the only main star at Dần/Thân. CO-1 (this evaluation, fail-closed): withhold the candidate when the entry of a star co-hosting in the host palace, in the same palace section of the same edition, has a clause whose trigger is met and whose verdict runs against the candidate verdict. Determinate trigger: EXCLUSION. Trigger keyed to brightness or Hóa Kỵ: UNRESOLVED. A co-host sub-clause governs its own pair inside an entry; clauses scoped to a solo host are not met when a main star co-hosts; clauses that restate the candidate verdict (with or without an addition) are compatible. Late-prosperity clauses (prospers late; nothing first, later has) run against a favourable verdict that has no delay, and are compatible with a verdict that has the same delayed shape or that they restate; where two independent CO-1 readings of a trigger disagree, the record withholds (revision 3 ruling). CO-1 states no precedence between entries; it withholds per chart wherever they disagree. It extends the anti-selectivity basis recorded for B3-ADJ-v1-005 (round 2) and the v1-002 stance to co-host entries, and departs from the 14-claim c10 practice (reciprocal conflicts recorded, claim kept).",
+      "coHostScope": "Liêm Trinh is the only main star at Dần/Thân. CO-1 (this evaluation, fail-closed): withhold the candidate when the entry of a star co-hosting in the host palace, in the same palace section of the same edition, has a clause whose trigger is met and whose verdict runs against the candidate verdict. Determinate trigger: EXCLUSION. Trigger keyed to brightness or Hóa Kỵ: UNRESOLVED. Trigger keyed to the undefined auspicious-star set: UNRESOLVED (placeholder operand formation) where the clause runs against the verdict. A co-host sub-clause governs its own pair inside an entry; clauses scoped to a solo host are not met when a main star co-hosts; clauses that restate the candidate verdict (with or without an addition) are compatible. Late-prosperity clauses (prospers late; nothing first, later has) run against a favourable verdict that has no delay, and are compatible with a verdict that has the same delayed shape or that they restate; where two independent CO-1 readings of a trigger disagree, the record withholds (revision 3 ruling). CO-1 states no precedence between entries; it withholds per chart wherever they disagree. It extends the anti-selectivity basis recorded for B3-ADJ-v1-005 (round 2) and the v1-002 stance to co-host entries, and departs from the 14-claim c10 practice (reciprocal conflicts recorded, claim kept). It is an evaluation-level fail-closed device, not a board ruling: each record needs per-claim ratification, and CO-1 itself is an item for the board. Where two independent readings differ (this evaluation and Worker E), the runtime withholds wherever either withholds.",
       "palaceScope": "host palace only (B3-ADJ-v1-016: host is a sufficient gate; opposite and tam phương not evaluated; wideZoneNotEvaluated disclosure applies)",
       "unresolvedBehaviour": "Fail closed. Condition leaves are structural, so a valid chart never makes the condition UNRESOLVED. The exclusion contains `unresolved` placeholder leaves (operand brightness or tu_hoa) for co-host clauses keyed to a blocked operand: when such a clause's determinate part is met and no determinate exclusion fires, the exclusion is UNRESOLVED (reason UNSUPPORTED_OPERAND) and the candidate must be withheld as UNRESOLVED, never treated as applying or as NO_MATCH. A determinate exclusion MATCH wins (Kleene or). A facts failure snapshot gives UNRESOLVED (INSUFFICIENT_FACTS), also withheld.",
       "erratumRefs": [
@@ -529,7 +545,8 @@
         "Hao = dai_hao + tieu_hao, which the engine places only in the Bác Sĩ ring (tuviRules.mjs:144). A year-ring Hao is not computed by the engine, so that reading cannot be evaluated; the union covers the Bác Sĩ ring only.",
         "Kiếp = Địa Kiếp. Kiếp Sát is not included: J2 L499 glosses Địa Kiếp as the spirit of robbery, which describes Địa Kiếp and does not name the separately placed Kiếp Sát; this section otherwise pairs Kiếp with Không. Measured alternative with kiep_sat: 16 own-tail hits instead of 12, gain 0 either way.",
         "Tail attachment (whole entry vs the Thiên Tướng sub-clause) is ambiguous; the whole-entry reading is fail-closed.",
-        "CO-1 applied (see coHostScope)."
+        "CO-1 applied (see coHostScope).",
+        "Revision 4: kinh_duong joins the brightness group (the L657 hãm clause covers Kình off its four tomb seats; Worker E withholds such charts). Kình is never placed at Dần or Thân, so this changes no real chart; it closes a synthetic-differential case."
       ],
       "conflictsWithClaims": {
         "samePalaceClaims": [
@@ -576,6 +593,7 @@
     {
       "candidateId": "DE-P2-02",
       "decision": "PREPARE_PROVISIONAL",
+      "decisionCondition": "conditional on per-claim board ratification of this record and of CO-1",
       "confidence": "LOW",
       "blocker": null,
       "palace": "tai_bach",
@@ -976,7 +994,7 @@
       },
       "exclusionKind": "EXCLUSION (direction OPPOSITE); own-entry tail plus CO-1",
       "intensifier": null,
-      "coHostScope": "Phá Quân is the only main star at Tý/Ngọ. CO-1 (this evaluation, fail-closed): withhold the candidate when the entry of a star co-hosting in the host palace, in the same palace section of the same edition, has a clause whose trigger is met and whose verdict runs against the candidate verdict. Determinate trigger: EXCLUSION. Trigger keyed to brightness or Hóa Kỵ: UNRESOLVED. A co-host sub-clause governs its own pair inside an entry; clauses scoped to a solo host are not met when a main star co-hosts; clauses that restate the candidate verdict (with or without an addition) are compatible. Late-prosperity clauses (prospers late; nothing first, later has) run against a favourable verdict that has no delay, and are compatible with a verdict that has the same delayed shape or that they restate; where two independent CO-1 readings of a trigger disagree, the record withholds (revision 3 ruling). CO-1 states no precedence between entries; it withholds per chart wherever they disagree. It extends the anti-selectivity basis recorded for B3-ADJ-v1-005 (round 2) and the v1-002 stance to co-host entries, and departs from the 14-claim c10 practice (reciprocal conflicts recorded, claim kept).",
+      "coHostScope": "Phá Quân is the only main star at Tý/Ngọ. CO-1 (this evaluation, fail-closed): withhold the candidate when the entry of a star co-hosting in the host palace, in the same palace section of the same edition, has a clause whose trigger is met and whose verdict runs against the candidate verdict. Determinate trigger: EXCLUSION. Trigger keyed to brightness or Hóa Kỵ: UNRESOLVED. Trigger keyed to the undefined auspicious-star set: UNRESOLVED (placeholder operand formation) where the clause runs against the verdict. A co-host sub-clause governs its own pair inside an entry; clauses scoped to a solo host are not met when a main star co-hosts; clauses that restate the candidate verdict (with or without an addition) are compatible. Late-prosperity clauses (prospers late; nothing first, later has) run against a favourable verdict that has no delay, and are compatible with a verdict that has the same delayed shape or that they restate; where two independent CO-1 readings of a trigger disagree, the record withholds (revision 3 ruling). CO-1 states no precedence between entries; it withholds per chart wherever they disagree. It extends the anti-selectivity basis recorded for B3-ADJ-v1-005 (round 2) and the v1-002 stance to co-host entries, and departs from the 14-claim c10 practice (reciprocal conflicts recorded, claim kept). It is an evaluation-level fail-closed device, not a board ruling: each record needs per-claim ratification, and CO-1 itself is an item for the board. Where two independent readings differ (this evaluation and Worker E), the runtime withholds wherever either withholds.",
       "palaceScope": "host palace only (B3-ADJ-v1-016: host is a sufficient gate; opposite and tam phương not evaluated; wideZoneNotEvaluated disclosure applies)",
       "unresolvedBehaviour": "Fail closed. Condition leaves are structural, so a valid chart never makes the condition UNRESOLVED. The exclusion contains `unresolved` placeholder leaves (operand brightness or tu_hoa) for co-host clauses keyed to a blocked operand: when such a clause's determinate part is met and no determinate exclusion fires, the exclusion is UNRESOLVED (reason UNSUPPORTED_OPERAND) and the candidate must be withheld as UNRESOLVED, never treated as applying or as NO_MATCH. A determinate exclusion MATCH wins (Kleene or). A facts failure snapshot gives UNRESOLVED (INSUFFICIENT_FACTS), also withheld.",
       "erratumRefs": [
@@ -1031,6 +1049,7 @@
     {
       "candidateId": "DE-P2-03",
       "decision": "PREPARE_PROVISIONAL",
+      "decisionCondition": "conditional on per-claim board ratification of this record and of CO-1",
       "confidence": "LOW",
       "blocker": null,
       "palace": "tai_bach",
@@ -1416,7 +1435,7 @@
       },
       "exclusionKind": "EXCLUSION (direction OPPOSITE); own-entry tail plus CO-1",
       "intensifier": null,
-      "coHostScope": "Phá Quân is the only main star at Thìn/Tuất. Kình at Thìn/Tuất sits on its own branch-keyed seats (L657, same direction), so it is not in the brightness group. CO-1 (this evaluation, fail-closed): withhold the candidate when the entry of a star co-hosting in the host palace, in the same palace section of the same edition, has a clause whose trigger is met and whose verdict runs against the candidate verdict. Determinate trigger: EXCLUSION. Trigger keyed to brightness or Hóa Kỵ: UNRESOLVED. A co-host sub-clause governs its own pair inside an entry; clauses scoped to a solo host are not met when a main star co-hosts; clauses that restate the candidate verdict (with or without an addition) are compatible. Late-prosperity clauses (prospers late; nothing first, later has) run against a favourable verdict that has no delay, and are compatible with a verdict that has the same delayed shape or that they restate; where two independent CO-1 readings of a trigger disagree, the record withholds (revision 3 ruling). CO-1 states no precedence between entries; it withholds per chart wherever they disagree. It extends the anti-selectivity basis recorded for B3-ADJ-v1-005 (round 2) and the v1-002 stance to co-host entries, and departs from the 14-claim c10 practice (reciprocal conflicts recorded, claim kept).",
+      "coHostScope": "Phá Quân is the only main star at Thìn/Tuất. Kình at Thìn/Tuất sits on its own branch-keyed seats (L657, same direction), so it is not in the brightness group. CO-1 (this evaluation, fail-closed): withhold the candidate when the entry of a star co-hosting in the host palace, in the same palace section of the same edition, has a clause whose trigger is met and whose verdict runs against the candidate verdict. Determinate trigger: EXCLUSION. Trigger keyed to brightness or Hóa Kỵ: UNRESOLVED. Trigger keyed to the undefined auspicious-star set: UNRESOLVED (placeholder operand formation) where the clause runs against the verdict. A co-host sub-clause governs its own pair inside an entry; clauses scoped to a solo host are not met when a main star co-hosts; clauses that restate the candidate verdict (with or without an addition) are compatible. Late-prosperity clauses (prospers late; nothing first, later has) run against a favourable verdict that has no delay, and are compatible with a verdict that has the same delayed shape or that they restate; where two independent CO-1 readings of a trigger disagree, the record withholds (revision 3 ruling). CO-1 states no precedence between entries; it withholds per chart wherever they disagree. It extends the anti-selectivity basis recorded for B3-ADJ-v1-005 (round 2) and the v1-002 stance to co-host entries, and departs from the 14-claim c10 practice (reciprocal conflicts recorded, claim kept). It is an evaluation-level fail-closed device, not a board ruling: each record needs per-claim ratification, and CO-1 itself is an item for the board. Where two independent readings differ (this evaluation and Worker E), the runtime withholds wherever either withholds.",
       "palaceScope": "host palace only (B3-ADJ-v1-016: host is a sufficient gate; opposite and tam phương not evaluated; wideZoneNotEvaluated disclosure applies)",
       "unresolvedBehaviour": "Fail closed. Condition leaves are structural, so a valid chart never makes the condition UNRESOLVED. The exclusion contains `unresolved` placeholder leaves (operand brightness or tu_hoa) for co-host clauses keyed to a blocked operand: when such a clause's determinate part is met and no determinate exclusion fires, the exclusion is UNRESOLVED (reason UNSUPPORTED_OPERAND) and the candidate must be withheld as UNRESOLVED, never treated as applying or as NO_MATCH. A determinate exclusion MATCH wins (Kleene or). A facts failure snapshot gives UNRESOLVED (INSUFFICIENT_FACTS), also withheld.",
       "erratumRefs": [
@@ -1469,6 +1488,7 @@
     {
       "candidateId": "DE-P2-04",
       "decision": "PREPARE_PROVISIONAL",
+      "decisionCondition": "conditional on per-claim board ratification of this record and of CO-1",
       "confidence": "LOW",
       "blocker": null,
       "palace": "tai_bach",
@@ -1552,9 +1572,19 @@
           "line": 658,
           "lfLineSha256": "4b3f08abad1c5795ad4ac3ec8b1e384a5d0c0ddced340acc59e8264dbcd87f31",
           "lineChars": 24,
-          "role": "co-host-compatible",
+          "role": "co-host-conflict",
           "entry": "juan2/財帛宮/陀羅",
-          "note": "earns amid bustle: compatible"
+          "note": "unkeyed opening earns amid bustle (against come-and-go) vs hãm clause toils to get by (compatible); which governs depends on brightness: UNRESOLVED (revision 4)"
+        },
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 659,
+          "lfLineSha256": "a38fcf4b581bc1a2f1ed9c1505a2c95a355743f94b15b45d0d25555d7ce68666",
+          "lineChars": 22,
+          "role": "co-host-conflict",
+          "entry": "juan2/財帛宮/火星",
+          "note": "auspicious-set clause, much wealth: against; UNRESOLVED (undefined set, revision 4)"
         },
         {
           "file": "J2",
@@ -1630,13 +1660,37 @@
             "op": "and",
             "items": [
               {
-                "op": "star_present",
-                "target": "tai_bach",
-                "starId": "van_khuc"
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "van_khuc"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "da_la"
+                  }
+                ]
               },
               {
                 "op": "unresolved",
                 "operand": "brightness"
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
               }
             ]
           }
@@ -1663,7 +1717,7 @@
         },
         "note": "entry-end Không/Kiếp clause; never changes applicability, never surfaced"
       },
-      "coHostScope": "The pair Phá Quân + Vũ Khúc (only at Tỵ/Hợi; the branch leaf mirrors the text). Inside the Vũ Khúc entry the pair sub-clause (L638) governs, not that entry's opening. CO-1 (this evaluation, fail-closed): withhold the candidate when the entry of a star co-hosting in the host palace, in the same palace section of the same edition, has a clause whose trigger is met and whose verdict runs against the candidate verdict. Determinate trigger: EXCLUSION. Trigger keyed to brightness or Hóa Kỵ: UNRESOLVED. A co-host sub-clause governs its own pair inside an entry; clauses scoped to a solo host are not met when a main star co-hosts; clauses that restate the candidate verdict (with or without an addition) are compatible. Late-prosperity clauses (prospers late; nothing first, later has) run against a favourable verdict that has no delay, and are compatible with a verdict that has the same delayed shape or that they restate; where two independent CO-1 readings of a trigger disagree, the record withholds (revision 3 ruling). CO-1 states no precedence between entries; it withholds per chart wherever they disagree. It extends the anti-selectivity basis recorded for B3-ADJ-v1-005 (round 2) and the v1-002 stance to co-host entries, and departs from the 14-claim c10 practice (reciprocal conflicts recorded, claim kept).",
+      "coHostScope": "The pair Phá Quân + Vũ Khúc (only at Tỵ/Hợi; the branch leaf mirrors the text). Inside the Vũ Khúc entry the pair sub-clause (L638) governs, not that entry's opening. CO-1 (this evaluation, fail-closed): withhold the candidate when the entry of a star co-hosting in the host palace, in the same palace section of the same edition, has a clause whose trigger is met and whose verdict runs against the candidate verdict. Determinate trigger: EXCLUSION. Trigger keyed to brightness or Hóa Kỵ: UNRESOLVED. Trigger keyed to the undefined auspicious-star set: UNRESOLVED (placeholder operand formation) where the clause runs against the verdict. A co-host sub-clause governs its own pair inside an entry; clauses scoped to a solo host are not met when a main star co-hosts; clauses that restate the candidate verdict (with or without an addition) are compatible. Late-prosperity clauses (prospers late; nothing first, later has) run against a favourable verdict that has no delay, and are compatible with a verdict that has the same delayed shape or that they restate; where two independent CO-1 readings of a trigger disagree, the record withholds (revision 3 ruling). CO-1 states no precedence between entries; it withholds per chart wherever they disagree. It extends the anti-selectivity basis recorded for B3-ADJ-v1-005 (round 2) and the v1-002 stance to co-host entries, and departs from the 14-claim c10 practice (reciprocal conflicts recorded, claim kept). It is an evaluation-level fail-closed device, not a board ruling: each record needs per-claim ratification, and CO-1 itself is an item for the board. Where two independent readings differ (this evaluation and Worker E), the runtime withholds wherever either withholds.",
       "palaceScope": "host palace only (v1-016)",
       "unresolvedBehaviour": "Fail closed. Condition leaves are structural, so a valid chart never makes the condition UNRESOLVED. The exclusion contains `unresolved` placeholder leaves (operand brightness or tu_hoa) for co-host clauses keyed to a blocked operand: when such a clause's determinate part is met and no determinate exclusion fires, the exclusion is UNRESOLVED (reason UNSUPPORTED_OPERAND) and the candidate must be withheld as UNRESOLVED, never treated as applying or as NO_MATCH. A determinate exclusion MATCH wins (Kleene or). A facts failure snapshot gives UNRESOLVED (INSUFFICIENT_FACTS), also withheld.",
       "erratumRefs": [
@@ -1673,7 +1727,7 @@
         "Same-direction tail kept as an intensifier, as for claim #10.",
         "L638 adds nothing first, later has: recorded as a c10 partial difference (mitigating), not as full agreement; it restates the candidate verdict, so CO-1 treats it as compatible.",
         "CO-1 applied: favourable co-host openings run against an unfavourable candidate verdict. This departs from the claim #10 practice (unfavourable claim kept against a favourable reciprocal).",
-        "Clauses keyed to the undefined auspicious set are not evaluated; in this section each sits in the entry of a star that the exclusion already covers."
+        "Revision 4 (review G M-A/M-B, Lead differential): Đà La (L658) is UNRESOLVED, not compatible: its unkeyed opening runs against come-and-go while its hãm clause runs with it, and which governs depends on Đà La brightness (blocked; W2 grades Tỵ/Hợi hãm, context only). Worker E codes it a determinate exclusion; both withhold. Hỏa Tinh L659 auspicious-set clause runs against: UNRESOLVED placeholder (operand formation, the nearest class; the grammar has no auspicious-set operand)."
       ],
       "conflictsWithClaims": {
         "samePalaceClaims": [
@@ -1706,10 +1760,10 @@
       "cohort": {
         "positives": 16,
         "exclusionHits": 10,
-        "unresolved": 0,
-        "net": 6,
+        "unresolved": 1,
+        "net": 5,
         "overlapWithEligible": 0,
-        "gain": 6,
+        "gain": 5,
         "intensifierHits": 6
       },
       "authority": "AI evaluation (Claude); PROVISIONAL INTERNAL; not human, classical-expert or owner approval; not a publication grant"
@@ -1717,6 +1771,7 @@
     {
       "candidateId": "DE-P2-05",
       "decision": "PREPARE_PROVISIONAL",
+      "decisionCondition": "conditional on per-claim board ratification of this record and of CO-1",
       "confidence": "LOW",
       "blocker": null,
       "palace": "tai_bach",
@@ -1853,6 +1908,16 @@
           "role": "co-host-conflict",
           "entry": "juan2/財帛宮/破軍",
           "note": "Phá Quân tail with Không/Kiếp: extreme poverty (determinate)"
+        },
+        {
+          "file": "J2",
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 642,
+          "lfLineSha256": "e1ac21c7679b3dd3aa8d28e912c349a9c2a95909cc42572daff1197c0135630d",
+          "lineChars": 28,
+          "role": "co-host-conflict",
+          "entry": "juan2/財帛宮/廉貞",
+          "note": "Liêm Trinh entry-end tail: Hao, Kiếp, Không, Thiên Không (determinate; revision 4)"
         },
         {
           "file": "J2",
@@ -2022,6 +2087,46 @@
             "op": "and",
             "items": [
               {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "liem_trinh"
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dai_hao"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "tieu_hao"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_kiep"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "dia_khong"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "tai_bach",
+                    "starId": "thien_khong"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
                 "op": "or",
                 "items": [
                   {
@@ -2066,7 +2171,7 @@
       },
       "exclusionKind": "EXCLUSION (direction OPPOSITE); CO-1 only (own entry has no tail for these seats)",
       "intensifier": null,
-      "coHostScope": "Any co-host. The host star is itself the adverse operand of the co-host tails, so those tails are met whenever their star co-hosts. Thiên Đồng (L640, prospers late) is excluded per the revision 3 ruling. Liêm Trinh at the tomb seats always sits with Thiên Phủ (excluded) or Thất Sát (L642 sub-clause compatible). Lộc Tồn and Đà La never share Kình's palace. CO-1 (this evaluation, fail-closed): withhold the candidate when the entry of a star co-hosting in the host palace, in the same palace section of the same edition, has a clause whose trigger is met and whose verdict runs against the candidate verdict. Determinate trigger: EXCLUSION. Trigger keyed to brightness or Hóa Kỵ: UNRESOLVED. A co-host sub-clause governs its own pair inside an entry; clauses scoped to a solo host are not met when a main star co-hosts; clauses that restate the candidate verdict (with or without an addition) are compatible. Late-prosperity clauses (prospers late; nothing first, later has) run against a favourable verdict that has no delay, and are compatible with a verdict that has the same delayed shape or that they restate; where two independent CO-1 readings of a trigger disagree, the record withholds (revision 3 ruling). CO-1 states no precedence between entries; it withholds per chart wherever they disagree. It extends the anti-selectivity basis recorded for B3-ADJ-v1-005 (round 2) and the v1-002 stance to co-host entries, and departs from the 14-claim c10 practice (reciprocal conflicts recorded, claim kept).",
+      "coHostScope": "Any co-host. The host star is itself the adverse operand of the co-host tails, so those tails are met whenever their star co-hosts. Thiên Đồng (L640, prospers late) is excluded per the revision 3 ruling. Liêm Trinh at the tomb seats always sits with Thiên Phủ (excluded) or Thất Sát (L642 sub-clause compatible); the L642 entry-end tail (Hao, Kiếp, Không, Thiên Không: losses through official matters) also applies to the whole Liêm Trinh entry, the same fail-closed reading as DE-P2-01 (revision 4). Lộc Tồn and Đà La never share Kình's palace. CO-1 (this evaluation, fail-closed): withhold the candidate when the entry of a star co-hosting in the host palace, in the same palace section of the same edition, has a clause whose trigger is met and whose verdict runs against the candidate verdict. Determinate trigger: EXCLUSION. Trigger keyed to brightness or Hóa Kỵ: UNRESOLVED. Trigger keyed to the undefined auspicious-star set: UNRESOLVED (placeholder operand formation) where the clause runs against the verdict. A co-host sub-clause governs its own pair inside an entry; clauses scoped to a solo host are not met when a main star co-hosts; clauses that restate the candidate verdict (with or without an addition) are compatible. Late-prosperity clauses (prospers late; nothing first, later has) run against a favourable verdict that has no delay, and are compatible with a verdict that has the same delayed shape or that they restate; where two independent CO-1 readings of a trigger disagree, the record withholds (revision 3 ruling). CO-1 states no precedence between entries; it withholds per chart wherever they disagree. It extends the anti-selectivity basis recorded for B3-ADJ-v1-005 (round 2) and the v1-002 stance to co-host entries, and departs from the 14-claim c10 practice (reciprocal conflicts recorded, claim kept). It is an evaluation-level fail-closed device, not a board ruling: each record needs per-claim ratification, and CO-1 itself is an item for the board. Where two independent readings differ (this evaluation and Worker E), the runtime withholds wherever either withholds.",
       "palaceScope": "host palace only (v1-016)",
       "unresolvedBehaviour": "Fail closed. Condition leaves are structural, so a valid chart never makes the condition UNRESOLVED. The exclusion contains `unresolved` placeholder leaves (operand brightness or tu_hoa) for co-host clauses keyed to a blocked operand: when such a clause's determinate part is met and no determinate exclusion fires, the exclusion is UNRESOLVED (reason UNSUPPORTED_OPERAND) and the candidate must be withheld as UNRESOLVED, never treated as applying or as NO_MATCH. A determinate exclusion MATCH wins (Kleene or). A facts failure snapshot gives UNRESOLVED (INSUFFICIENT_FACTS), also withheld.",
       "erratumRefs": [
@@ -2076,7 +2181,8 @@
       "rulingConsistency": [
         "Decision changed from ABSTAIN: the earlier blocker was a missing precedence rule; CO-1 needs none, because it withholds every chart where a co-host entry disagrees. Claim #2 charts (Tử Vi co-host) are excluded, so the opposite co-firing with #2 is now 0, consistent with B3-ADJ-v1-002.",
         "Revision 3: Worker E coded the L640 Thiên Đồng opening (self-made wealth, prospers late) as a delayed verdict against L657; this evaluation had coded it compatible. The two readings differed on 2 charts (1995-05-15 18h, both sexes). Lead ruling under the fail-closed principle: when two independent CO-1 readings of a trigger disagree, the record withholds, so thien_dong joins the exclusion.",
-        "B3-ADJ-v1-017: no global precedence rule is asserted; CO-1 is a fail-closed withholding device, which board member C allowed only in that narrow form."
+        "Revision 4: the L642 Liêm Trinh entry-end tail added (review G M-A; Worker E excluded these charts).",
+        "B3-ADJ-v1-017: no global precedence rule is asserted; CO-1 is an evaluation-level fail-closed device, and each record needs per-claim ratification."
       ],
       "conflictsWithClaims": {
         "samePalaceClaims": [
@@ -2256,6 +2362,7 @@
     {
       "candidateId": "DE-P2-07",
       "decision": "PREPARE_PROVISIONAL",
+      "decisionCondition": "conditional on per-claim board ratification of this record and of CO-1",
       "confidence": "LOW-MEDIUM",
       "blocker": null,
       "palace": "dien_trach",
@@ -2319,9 +2426,9 @@
           "line": 783,
           "lfLineSha256": "1b522a2642c4ffc30f955e4f737d4cc5ff539938ec9984529081cfb3a3fc14aa",
           "lineChars": 29,
-          "role": "co-host-compatible",
+          "role": "co-host-conflict",
           "entry": "juan2/田宅宮/祿存",
-          "note": "self-acquired fields: compatible"
+          "note": "opening self-acquired fields: compatible; auspicious-set clause inherits the ancestral estate: against; UNRESOLVED (undefined set, revision 4)"
         }
       ],
       "condition": {
@@ -2400,12 +2507,26 @@
                 "operand": "brightness"
               }
             ]
+          },
+          {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "loc_ton"
+              },
+              {
+                "op": "unresolved",
+                "operand": "formation"
+              }
+            ]
           }
         ]
       },
       "exclusionKind": "EXCLUSION (direction OPPOSITE); E-1 six plus CO-1",
       "intensifier": null,
-      "coHostScope": "The pair Thái Dương + Cự Môn. Hữu Bật has no entry in this section. CO-1 (this evaluation, fail-closed): withhold the candidate when the entry of a star co-hosting in the host palace, in the same palace section of the same edition, has a clause whose trigger is met and whose verdict runs against the candidate verdict. Determinate trigger: EXCLUSION. Trigger keyed to brightness or Hóa Kỵ: UNRESOLVED. A co-host sub-clause governs its own pair inside an entry; clauses scoped to a solo host are not met when a main star co-hosts; clauses that restate the candidate verdict (with or without an addition) are compatible. Late-prosperity clauses (prospers late; nothing first, later has) run against a favourable verdict that has no delay, and are compatible with a verdict that has the same delayed shape or that they restate; where two independent CO-1 readings of a trigger disagree, the record withholds (revision 3 ruling). CO-1 states no precedence between entries; it withholds per chart wherever they disagree. It extends the anti-selectivity basis recorded for B3-ADJ-v1-005 (round 2) and the v1-002 stance to co-host entries, and departs from the 14-claim c10 practice (reciprocal conflicts recorded, claim kept).",
+      "coHostScope": "The pair Thái Dương + Cự Môn. Hữu Bật has no entry in this section. CO-1 (this evaluation, fail-closed): withhold the candidate when the entry of a star co-hosting in the host palace, in the same palace section of the same edition, has a clause whose trigger is met and whose verdict runs against the candidate verdict. Determinate trigger: EXCLUSION. Trigger keyed to brightness or Hóa Kỵ: UNRESOLVED. Trigger keyed to the undefined auspicious-star set: UNRESOLVED (placeholder operand formation) where the clause runs against the verdict. A co-host sub-clause governs its own pair inside an entry; clauses scoped to a solo host are not met when a main star co-hosts; clauses that restate the candidate verdict (with or without an addition) are compatible. Late-prosperity clauses (prospers late; nothing first, later has) run against a favourable verdict that has no delay, and are compatible with a verdict that has the same delayed shape or that they restate; where two independent CO-1 readings of a trigger disagree, the record withholds (revision 3 ruling). CO-1 states no precedence between entries; it withholds per chart wherever they disagree. It extends the anti-selectivity basis recorded for B3-ADJ-v1-005 (round 2) and the v1-002 stance to co-host entries, and departs from the 14-claim c10 practice (reciprocal conflicts recorded, claim kept). It is an evaluation-level fail-closed device, not a board ruling: each record needs per-claim ratification, and CO-1 itself is an item for the board. Where two independent readings differ (this evaluation and Worker E), the runtime withholds wherever either withholds.",
       "palaceScope": "host palace only (B3-ADJ-v1-016: host is a sufficient gate; opposite and tam phương not evaluated; wideZoneNotEvaluated disclosure applies)",
       "unresolvedBehaviour": "Fail closed. Condition leaves are structural, so a valid chart never makes the condition UNRESOLVED. The exclusion contains `unresolved` placeholder leaves (operand brightness or tu_hoa) for co-host clauses keyed to a blocked operand: when such a clause's determinate part is met and no determinate exclusion fires, the exclusion is UNRESOLVED (reason UNSUPPORTED_OPERAND) and the candidate must be withheld as UNRESOLVED, never treated as applying or as NO_MATCH. A determinate exclusion MATCH wins (Kleene or). A facts failure snapshot gives UNRESOLVED (INSUFFICIENT_FACTS), also withheld.",
       "erratumRefs": [
