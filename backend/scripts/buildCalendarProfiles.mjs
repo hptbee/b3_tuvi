@@ -17,21 +17,23 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { solarToLunar } from '../src/engine/lunar.js';
 import {
-    BEIJING_LMT_HOURS, HISTORICAL_MERIDIAN_SEGMENTS, NEW_MOON_MARGIN_MIN, ORACLE_ID, TERM_MARGIN_MIN,
-    buildCalendar, computeEvents, dayNumber, dayNumberToDate, historicalMeridianHours, isoOf, jdToIsoMinute
+    BEIJING_LMT_HOURS, HISTORICAL_MERIDIAN_SEGMENTS, MARGINS, ORACLE_ID,
+    buildCalendar, computeEvents, dayNumber, dayNumberToDate, historicalMeridianHours, isoOf, jdToIsoMinute, newMoonMarginMinutes
 } from '../test/fixtures/independentLunisolar.mjs';
+import * as PUBN from '../test/fixtures/publishedNewMoons.mjs';
 
 export const PROFILES_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'calendar', 'profiles');
-export const TABLE_SCHEMA = 'calendar-profile-table/v1';
+export const TABLE_SCHEMA = 'calendar-profile-table/v2';
 
 /**
- * The near-boundary margins, in ONE place. A new moon closer than `newMoonMin` minutes to local midnight makes its month
- * start (and every lunar day number of that month) unasserted. The defaults are the oracle's own constants, so updating the
- * oracle (Worker C: margins from published new-moon data) or this object changes every table at the next rebuild.
- * `termMin` (solar terms, which decide leap-month placement) is applied inside the oracle; it can only be read here.
+ * The near-boundary margins, in ONE place: the oracle's margin set (independentLunisolar.mjs MARGINS). 'v3' is the measured
+ * set (new moon: 1 min up to 2025, 10 min after; solar term: 30 min); 'v2' (flat 10 / 30 min) stays reproducible for comparison
+ * (`MARGIN_SET=v2 node scripts/buildCalendarProfiles.mjs --check` fails against the committed v3 tables by design).
+ * An event closer than its margin to local midnight is "near" unless a published DE441 instant decides its side.
  */
-export const NEAR_MARGINS = Object.freeze({ newMoonMin: NEW_MOON_MARGIN_MIN, termMin: TERM_MARGIN_MIN });
-if (NEAR_MARGINS.termMin !== TERM_MARGIN_MIN) throw new Error('the solar-term margin is applied inside the oracle; change it there');
+export const MARGIN_SET = process.env.MARGIN_SET ?? 'v3';
+export const NEAR_MARGINS = MARGINS[MARGIN_SET];
+if (!NEAR_MARGINS) throw new Error(`unknown margin set ${MARGIN_SET}`);
 
 const DOC = 'docs/engineering/calendar/VN_HISTORICAL_CALENDAR_V3.md';
 const ORACLE_REF = 'backend/test/fixtures/independentLunisolar.mjs (Meeus ch. 49 new moons, ch. 25 solar longitude, Espenak & Meeus 2006 Delta T)';
@@ -46,37 +48,120 @@ const isoOfJd = (jd) => isoOf(jd);
 const hoursAt = (offset, ut) => (typeof offset === 'function' ? offset(ut) : offset);
 
 // ---- rows -------------------------------------------------------------------------------------------------------
+// near is a bit set: NEAR_START (1) the month's day 1 is not asserted, NEAR_NUMBERING (2) the month number / year is not asserted.
+// The day before a START month is withheld too (it may be day 1 of the new month). basis: 0 the cause is oracle-only
+// (no published instant), 1 every cause has a published DE441 instant that does not decide the local day.
+export const NEAR_START = 1, NEAR_NUMBERING = 2;
+
+/** Published DE441 instants of new moons and principal terms (publishedNewMoons.mjs), as UT with their uncertainty. */
+function publishedInstants() {
+    const newMoons = PUBN.HORIZONS_NEW_MOONS.map((row) => {
+        const e = PUBN.horizonsNewMoon(row), p = PUBN.publishedUt(e.tt, e.deltaTH);
+        return { ut: p.ut, uncertaintyMin: p.uncertaintyMin };
+    }).sort((a, b) => a.ut - b.ut);
+    const terms = new Map();
+    for (const row of PUBN.HORIZONS_SOLAR_TERMS) {
+        const e = PUBN.horizonsTerm(row);
+        if (typeof e.deltaTH !== 'number' && PUBN.yearOfJd(e.tt) <= PUBN.LAST_OBSERVED_DELTA_T_YEAR) continue;
+        const p = PUBN.publishedUt(e.tt, e.deltaTH);
+        if (!terms.has(e.deg)) terms.set(e.deg, []);
+        terms.get(e.deg).push({ ut: p.ut, uncertaintyMin: p.uncertaintyMin });
+    }
+    return { newMoons, terms };
+}
+const PUBLISHED = publishedInstants();
+const nearestWithin = (list, ut, maxDays) => {
+    let best = null;
+    for (const p of list) { const d = Math.abs(p.ut - ut); if (d < maxDays && (best === null || d < Math.abs(best.ut - ut))) best = p; }
+    return best;
+};
+const publishedFor = (ev) => (ev.kind === 'new_moon' ? nearestWithin(PUBLISHED.newMoons, ev.ut, 0.5) : nearestWithin(PUBLISHED.terms.get(ev.deg) ?? [], ev.ut, 5));
+
+const yearOfUt = (ut) => Math.floor(2000 + (ut - 2451545) / 365.25);
+export const minutesFromLocalMidnight = (ut, offset) => {
+    const local = ut + 0.5 + hoursAt(offset, ut) / 24, frac = local - Math.floor(local);
+    return Math.min(frac, 1 - frac) * 1440;
+};
+/** Margin of an oracle event under the active margin set (minutes). */
+export const marginOfEvent = (ev) => (ev.kind === 'new_moon' ? NEAR_MARGINS.newMoon : NEAR_MARGINS.term)(yearOfUt(ev.ut));
+
+/**
+ * Substitute the published DE441 instant for every oracle event that has one, and classify each event at `offset`:
+ * FAR (outside the margin), DECIDED (inside the margin but the published instant is farther from local midnight than its
+ * uncertainty), UNDECIDED (published, within its uncertainty of midnight) or ORACLE_NEAR (inside the margin, no published instant).
+ */
+export function classifiedEvents(events, offset) {
+    const info = new Map();
+    const sub = (ev) => {
+        const p = publishedFor(ev);
+        const out = p ? { ...ev, ut: p.ut } : ev;
+        const dist = minutesFromLocalMidnight(out.ut, offset);
+        let state = 'FAR';
+        if (dist < marginOfEvent(out)) state = !p ? 'ORACLE_NEAR' : dist > p.uncertaintyMin ? 'DECIDED' : 'UNDECIDED';
+        info.set(out, { state, published: Boolean(p), dist, decidedByPublished: Boolean(p) && dist > p.uncertaintyMin });
+        return out;
+    };
+    return { events: { newMoons: events.newMoons.map(sub), terms: events.terms.map(sub) }, info };
+}
+
 const calendarCache = new Map();
 function oracleCalendar(offsetKey, offset, first, last) {
-    const key = `${offsetKey}|${first}|${last}`;
-    if (!calendarCache.has(key)) calendarCache.set(key, { cal: buildCalendar(first, last, { offset }), events: computeEvents(first, last) });
+    const key = `${offsetKey}|${first}|${last}|${MARGIN_SET}`;
+    if (!calendarCache.has(key)) {
+        const { events, info } = classifiedEvents(computeEvents(first, last), offset);
+        calendarCache.set(key, { cal: buildCalendar(first, last, { offset, events, margins: MARGIN_SET }), events, info });
+    }
     return calendarCache.get(key);
 }
 
 /**
- * Rows [jdOfDay1, lunarYear, month, isLeap(0|1), near] for every month of the oracle calendar.
- * near: 0 asserted; 1 START (the new moon is within NEAR_MARGINS.newMoonMin of local midnight, so day 1 is not asserted);
- * 2 NUMBERING (the month number / year of this month depends on a near solar term or a near Tet; oracle variants).
+ * Rows [jdOfDay1, lunarYear, month, isLeap(0|1), near(0..3), basis(0|1)] for every month of the oracle calendar, built with the
+ * published DE441 instants substituted for the oracle's own. Also returns per-row facts for window derivation.
  */
 function allRows(offsetKey, offset, first, last) {
-    const { cal, events } = oracleCalendar(offsetKey, offset, first, last);
-    const distance = new Map(); // civil day number of a new moon -> minutes from local midnight
-    for (const ev of events.newMoons) {
-        const local = ev.ut + 0.5 + hoursAt(offset, ev.ut) / 24, day = Math.floor(local), frac = local - day;
-        distance.set(day, Math.min(frac, 1 - frac) * 1440);
-    }
-    const rows = new Map();
+    const { cal, events, info } = oracleCalendar(offsetKey, offset, first, last);
+    const startEvent = new Map(); // civil day number -> new-moon event that starts the month
+    for (const ev of events.newMoons) startEvent.set(Math.floor(ev.ut + 0.5 + hoursAt(offset, ev.ut) / 24), ev);
+    const byKey = new Map();
+    for (const ev of [...events.newMoons, ...events.terms]) byKey.set(`${ev.kind}|${ev.deg ?? ''}|${jdToIsoMinute(ev.ut)}`, ev);
+    const rows = new Map(), facts = new Map(), tetStarts = new Map();
     for (const year of cal.years) {
+        // A year's numbering is unasserted when some cause (an event whose move across midnight changes Tet or the leap month)
+        // is not decided by a published instant.
+        let numbering = 0, numberingBasis = 1;
+        for (const c of year.causes) {
+            const ev = byKey.get(`${c.kind}|${c.deg ?? ''}|${c.utIso}`);
+            const st = ev ? info.get(ev).state : 'ORACLE_NEAR';
+            if (st === 'DECIDED') continue;
+            numbering = NEAR_NUMBERING;
+            if (st !== 'UNDECIDED') numberingBasis = 0;
+        }
         const leapCandidates = [year.leapMonth, ...year.alternatives.leapMonth].filter((m) => m !== null);
-        const leapFrom = year.nearBoundary.leap && leapCandidates.length ? Math.min(...leapCandidates) : null;
+        const leapFrom = numbering && year.nearBoundary.leap && leapCandidates.length ? Math.min(...leapCandidates) : null;
         year.months.forEach((m, i) => {
-            let near = distance.get(m.start) < NEAR_MARGINS.newMoonMin ? 1 : 0;
-            if (leapFrom !== null && m.month >= leapFrom) near = 2;
-            if (year.nearBoundary.tet && (m.month === 1 || (year.months[i + 1]?.month === 1 && !year.months[i + 1].leap))) near = 2;
-            rows.set(m.start, [m.start, year.lunarYear, m.month, m.leap ? 1 : 0, near]);
+            const ev = startEvent.get(m.start);
+            const st = ev ? info.get(ev) : null;
+            let near = 0, basis = 1, sawBasis = false;
+            const add = (bit, b) => { near |= bit; basis = sawBasis ? Math.min(basis, b) : b; sawBasis = true; };
+            if (st && (st.state === 'ORACLE_NEAR' || st.state === 'UNDECIDED')) add(NEAR_START, st.state === 'UNDECIDED' ? 1 : 0);
+            if (leapFrom !== null && m.month >= leapFrom) add(NEAR_NUMBERING, numberingBasis);
+            if (numbering && year.nearBoundary.tet && m.month === 1 && !m.leap) { add(NEAR_NUMBERING, numberingBasis); tetStarts.set(m.start, numberingBasis); }
+            rows.set(m.start, [m.start, year.lunarYear, m.month, m.leap ? 1 : 0, near, near ? basis : 0]);
+            facts.set(m.start, { startPublished: Boolean(st?.published), startDecided: Boolean(st?.decidedByPublished) });
         });
     }
-    return { rows: [...rows.values()].sort((a, b) => a[0] - b[0]), nearEvents: cal.nearEventCount };
+    const sorted = [...rows.values()].sort((a, b) => a[0] - b[0]);
+    // A near Tet also leaves the month before it (month 12 of the previous lunar year) unasserted.
+    for (const [start, b] of tetStarts) {
+        const i = sorted.findIndex((r) => r[0] === start);
+        if (i > 0) { const prev = sorted[i - 1]; prev[5] = prev[4] ? Math.min(prev[5], b) : b; prev[4] |= NEAR_NUMBERING; }
+    }
+    const states = [...info.values()];
+    return {
+        rows: sorted, facts,
+        counts: { nearEvents: cal.nearEventCount, publishedInstantsUsed: states.filter((s) => s.published).length,
+            decided: states.filter((s) => s.state === 'DECIDED').length, undecided: states.filter((s) => s.state === 'UNDECIDED').length, oracleNear: states.filter((s) => s.state === 'ORACLE_NEAR').length }
+    };
 }
 
 function sliceRows(rows, from, to, label) {
@@ -100,15 +185,24 @@ const lunarAtRow = (rows, jd) => {
 };
 
 // ---- windows ----------------------------------------------------------------------------------------------------
+// Every window records its basis:
+//   DE441_DECIDED_CONTRADICTS_CONVERTER  a published DE441 instant decides the astronomical day and the converter differs
+//   ORACLE_CONTRADICTS_CONVERTER         the (undecided-by-DE441 or unpublished) oracle value differs from the converter, and the oracle is not near
+//   DE441_UNDECIDED                      a published instant lies within its uncertainty of local midnight
+//   ORACLE_NEAR                          the oracle's event is inside its margin and no published instant exists
+//   PUBLISHED_REFERENCE_CONFLICT         a published calendar (HKO) and the converter disagree
+//   REGIONAL_CALENDAR_DIFFERENCE         North (UTC+7) vs South (UTC+8) differ
+//   SOUTH_ZONE_UNRESOLVED                South 1955-1959: zone 7 or 8 for the lunar calendar is unresolved (one footnote)
+//   TAY_SON_PERIOD_UNKNOWN               calendar of the Tay Son period not modelled
 const mergeSpans = (spans) => {
     const sorted = [...spans].sort((a, b) => a.from - b.from);
     const out = [];
     for (const s of sorted) { const p = out.at(-1); if (p && s.from <= p.to + 1) p.to = Math.max(p.to, s.to); else out.push({ ...s }); }
     return out;
 };
-const toWindows = (spans, reason, segFrom, segTo) => mergeSpans(spans)
+const toWindows = (spans, reason, basis, segFrom, segTo) => mergeSpans(spans)
     .map((s) => ({ from: Math.max(s.from, jdOfIso(segFrom)), to: Math.min(s.to, jdOfIso(segTo)) })).filter((s) => s.from <= s.to)
-    .map((s) => ({ from: isoOfJd(s.from), to: isoOfJd(s.to), status: 'UNRESOLVED', reason }));
+    .map((s) => ({ from: isoOfJd(s.from), to: isoOfJd(s.to), status: 'UNRESOLVED', reason, basis }));
 
 /** Civil days of [from, to] whose lunar date (year, month, leap, day) differs between two row sets. */
 function differingSpans(rowsA, rowsB, from, to) {
@@ -119,28 +213,38 @@ function differingSpans(rowsA, rowsB, from, to) {
     return spans;
 }
 
-/** Month spans of near rows (day before a near start, whole months), as civil-day spans. */
-function nearSpans(rows, from, to) {
-    const lo = jdOfIso(from), hi = jdOfIso(to), spans = [];
-    for (let i = 0; i + 1 < rows.length; i++) {
-        const [start, , , , near] = rows[i];
-        if (near === 0) continue;
-        const end = rows[i + 1][0] - 1;
-        if (end < lo || start - 1 > hi) continue;
-        spans.push({ from: near === 1 ? start - 1 : start, to: end });
-    }
-    return spans;
+/** Row and near state of a civil day, exactly as the runtime reads it (the day before a START month is withheld). */
+function rowStateAt(rows, jd) {
+    let lo = 0, hi = rows.length;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (rows[mid][0] <= jd) lo = mid + 1; else hi = mid; }
+    const i = lo - 1, r = rows[i];
+    let near = r[4], basis = r[5];
+    if (jd === rows[i + 1][0] - 1 && rows[i + 1][4] & NEAR_START) { near |= NEAR_START; basis = near === NEAR_START ? rows[i + 1][5] : Math.min(basis, rows[i + 1][5]); }
+    return { row: r, near, basis, lunar: `${r[1]}|${r[2]}|${r[3]}|${jd - r[0] + 1}` };
 }
 
-/** Month starts the converter places one day later than astronomy (VN_HISTORICAL_CALENDAR_V3.md section 4(b)): the whole converter month. */
-function converterMonthSpan(astronomicalStartIso) {
-    // The listed date is the oracle's (astronomical) start; the converter starts the month one day later.
-    const start = jdOfIso(astronomicalStartIso) + 1, d0 = dayNumberToDate(start);
-    const before = dayNumberToDate(start - 1);
-    if (solarToLunar(d0.day, d0.month, d0.year).lunarDay !== 1 || solarToLunar(before.day, before.month, before.year).lunarDay === 1) throw new Error(`${astronomicalStartIso}: the converter month does not start the next day`);
-    let end = start;
-    for (;;) { const d = dayNumberToDate(end + 1); if (solarToLunar(d.day, d.month, d.year).lunarDay === 1) break; end++; }
-    return { from: start - 1, to: end }; // the day before is lunar day 1 under astronomy and the last day of the old month in the converter
+/**
+ * Windows for a segment that delegates to the converter: every day where the corrected oracle table is near (not asserted) or
+ * differs from the converter. The converter is never silently trusted where astronomy and the converter disagree.
+ */
+function converterWindows(rows, facts, from, to) {
+    const buckets = new Map(); // `${reason}|${basis}` -> spans
+    for (let jd = jdOfIso(from); jd <= jdOfIso(to); jd++) {
+        const st = rowStateAt(rows, jd), d = dayNumberToDate(jd);
+        let key = null;
+        if (st.near) key = st.basis === 1 ? 'DE441_UNDECIDED_BOUNDARY_MONTH|DE441_UNDECIDED' : 'ORACLE_NEAR_BOUNDARY_MONTH|ORACLE_NEAR';
+        else {
+            const l = solarToLunar(d.day, d.month, d.year);
+            if (`${l.lunarYear}|${l.lunarMonth}|${l.isLeapMonth ? 1 : 0}|${l.lunarDay}` !== st.lunar) {
+                key = facts.get(st.row[0])?.startDecided ? 'CONVERTER_DIVERGES_FROM_ASTRONOMY|DE441_DECIDED_CONTRADICTS_CONVERTER' : 'CONVERTER_DIVERGES_FROM_ASTRONOMY|ORACLE_CONTRADICTS_CONVERTER';
+            }
+        }
+        if (!key) continue;
+        if (!buckets.has(key)) buckets.set(key, []);
+        const spans = buckets.get(key), p = spans.at(-1);
+        if (p && p.to === jd - 1) p.to = jd; else spans.push({ from: jd, to: jd });
+    }
+    return [...buckets.entries()].flatMap(([key, spans]) => { const [reason, basis] = key.split('|'); return toWindows(spans, reason, basis, from, to); });
 }
 
 // ---- segments ---------------------------------------------------------------------------------------------------
@@ -168,15 +272,15 @@ function referenceSegments(prefix, ctx) {
     return [
         mk('VR-1', '1914-01-01', '1928-12-31', 'SUPPORTED_WITH_CONVENTION', 'PLAUSIBLE_UNLOCATED', 'Beijing local mean time, 116 25 E = UT+7:45:40',
             'PLAUSIBLE_UNLOCATED', `${DOC} section 7.1 VR-1 (sections 1, 2)`, [ORACLE_PROV, HKO_PROV, YTLIU_PROV],
-            [{ from: '1925-01-24', to: '1925-02-22', status: 'UNRESOLVED', reason: 'CONVERTER_VS_HKO_1925_CONFLICT' }]),
+            [{ from: '1925-01-24', to: '1925-02-22', status: 'UNRESOLVED', reason: 'CONVERTER_VS_HKO_1925_CONFLICT', basis: 'PUBLISHED_REFERENCE_CONFLICT' }]),
         mk('VR-2a', '1929-01-01', '1945-12-31', 'SUPPORTED_WITH_CONVENTION', 'PLAUSIBLE_UNLOCATED', 'UTC+8 (120 E)',
             'PLAUSIBLE_UNLOCATED', `${DOC} section 7.1 VR-2a (section 2: Vietnam following China's 1929 change is not located)`, [ORACLE_PROV, YTLIU_PROV], []),
         mk('VR-2b', '1946-01-01', '1967-12-31', 'SUPPORTED', null, 'UTC+8 (120 E)',
             'SUPPORTED', `${DOC} section 7.1 VR-2b (sections 2 and 3)`, [ORACLE_PROV, HKO_PROV, { kind: 'PUBLISHED_SECONDARY', ref: `${DOC} section 2: Tran Tien Binh, publishers translated Chinese calendars 1946-1967` }],
-            toWindows(ctx.southSpans, 'SOUTH_LUNAR_ZONE_1955_1959_UNRESOLVED', '1946-01-01', '1967-12-31')),
+            toWindows(ctx.southSpans, 'SOUTH_LUNAR_ZONE_1955_1959_UNRESOLVED', 'SOUTH_ZONE_UNRESOLVED', '1946-01-01', '1967-12-31')),
         mk('VR-3', '1968-01-01', '1975-12-31', 'SUPPORTED', null, 'UTC+7 (North Vietnam, Decision 121/CP)',
             'SUPPORTED', `${DOC} section 7.1 VR-3 (section 3; the South, UTC+8, differs in the four windows)`, [ORACLE_PROV, { kind: 'PUBLISHED_SECONDARY', ref: `${DOC} sections 2 and 3: Tran Tien Binh, Nhan Dan 2006 (zone 7 from 1968-01-01)` }],
-            toWindows(regional, 'NORTH_SOUTH_CALENDAR_DIFFERS', '1968-01-01', '1975-12-31')),
+            toWindows(regional, 'NORTH_SOUTH_CALENDAR_DIFFERS', 'REGIONAL_CALENDAR_DIFFERENCE', '1968-01-01', '1975-12-31')),
         mk('VR-4', '1976-01-01', '2100-12-31', 'SUPPORTED', null, 'UTC+7 (105 E)',
             'SUPPORTED', `${DOC} section 7.1 VR-4 (Nhan Dan 2006, SGGP 2006, government holiday notices 2024-2026)`, [ORACLE_PROV, { kind: 'PUBLISHED_SECONDARY', ref: `${DOC} section 8: nine dated Vietnamese statements agree` }], [])
     ];
@@ -256,15 +360,14 @@ export const PROFILE_DEFINITIONS = Object.freeze([
                 meridian: 'none: converter tables (Ho Ngoc Duc reconstruction of Van Toan / Dai Thong); no fixed meridian reproduces them',
                 evidence: { level: 'PLAUSIBLE_UNLOCATED', doc: `${DOC} section 7.2 VH-1 (section 4(a))`, audit: { ref: `${AUDIT_DOC} CA-8, CA-9, CA-13`, strength: 'STRONG', note: 'Mean principal terms place the leap months (5/5 at a +2 to +5 h phase); new-moon scatter about +-30 min; no fixed meridian.' } },
                 provenance: [{ kind: 'ENGINE_CONVENTION', ref: 'solarToLunar (converter tables, delegated, not copied)' }, { kind: 'PUBLISHED_SECONDARY', ref: `${DOC} section 4: Archives VN 2024 (Van Toan to 1812), Ho Ngoc Duc histcal (same lineage)` }],
-                windows: [{ from: '1800-01-01', to: '1801-12-31', status: 'UNRESOLVED', reason: 'TAY_SON_PERIOD_CALENDAR_UNKNOWN' }, ...toWindows(ctx.nearHistoricalSpans, 'ORACLE_NEAR_BOUNDARY_MONTH', '1800-01-01', '1813-01-31')] };
+                windows: [{ from: '1800-01-01', to: '1801-12-31', status: 'UNRESOLVED', reason: 'TAY_SON_PERIOD_CALENDAR_UNKNOWN', basis: 'TAY_SON_PERIOD_UNKNOWN' }, ...ctx.converterWindowsVH1] };
             const s2 = { segmentId: 'VH-2', from: '1813-02-01', to: '1913-12-31', source: 'CONVERTER', status: 'SUPPORTED_WITH_CONVENTION', reason: 'PLAUSIBLE_UNLOCATED',
                 meridian: 'none: converter tables (Qing Thoi Hien calendar, approximated by Beijing local mean time)',
                 evidence: { level: 'PLAUSIBLE_UNLOCATED', doc: `${DOC} section 7.2 VH-2 (section 4(b))`, audit: { ref: `${AUDIT_DOC} CA-7, CA-9, section 5.5`, strength: 'STRONG_COUNT_CAUSE_OPEN', note: '1813-1899 is NOT Beijing LMT: no fixed meridian fits (empty window); the data behave like UTC+8 with about +-20 min of new-moon scatter. 1900-1913 is the weakly supported Beijing-LMT period (CA-6).' } },
                 provenance: [{ kind: 'ENGINE_CONVENTION', ref: 'solarToLunar (converter tables, delegated, not copied)' }, { kind: 'PUBLISHED_SECONDARY', ref: `${DOC} section 4: Archives VN 2024, Tran Tien Binh, Maitre BEFEO 1909 (Hiep Ky = Qing method)` }],
                 windows: [
-                    { from: '1906-04-23', to: '1906-05-22', status: 'UNRESOLVED', reason: 'HKO_1906_MONTH_4_CONFLICT' },
-                    ...toWindows(ctx.laterDaySpans, 'QING_LATER_DAY_MONTH_START', '1813-02-01', '1913-12-31'),
-                    ...toWindows(ctx.nearHistoricalSpans, 'ORACLE_NEAR_BOUNDARY_MONTH', '1813-02-01', '1913-12-31')
+                    { from: '1906-04-23', to: '1906-05-22', status: 'UNRESOLVED', reason: 'HKO_1906_MONTH_4_CONFLICT', basis: 'PUBLISHED_REFERENCE_CONFLICT' },
+                    ...ctx.converterWindowsVH2
                 ].sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : 0)) };
             const s5 = { segmentId: 'VH-4', from: '2101-01-01', to: '2199-12-31', source: 'TABLE', status: 'SUPPORTED_WITH_CONVENTION', reason: 'COMPUTED_ASTRONOMY_DELTA_T_EXTRAPOLATED',
                 meridian: 'UTC+7 (105 E)', evidence: { level: 'COMPUTED_ASTRONOMY', doc: `${DOC} section 7.2 VH-4 (V2 TSV-15)` },
@@ -275,22 +378,23 @@ export const PROFILE_DEFINITIONS = Object.freeze([
 ]);
 
 // Specific windows come first so the most informative reason is reported; the generic oracle near-boundary months come last.
-const rank = (w) => (w.reason === 'ORACLE_NEAR_BOUNDARY_MONTH' ? 1 : 0);
+const rank = (w) => (/BOUNDARY_MONTH$/.test(w.reason) ? 2 : /^(HKO_|CONVERTER_VS_HKO|TAY_SON)/.test(w.reason) ? 0 : 1);
 const sortWindows = (segments) => segments.map((s) => ({ ...s, windows: [...s.windows].sort((a, b) => rank(a) - rank(b) || (a.from < b.from ? -1 : a.from > b.from ? 1 : 0)) }));
 
 /** Window inputs shared by the segmented profiles, all derived from the oracle or the converter (never typed). */
 function segmentContext() {
     const utc7 = allRows('utc7', () => 7, HIST_FIRST_LUNAR_YEAR, HIST_LAST_LUNAR_YEAR).rows;
     const utc8 = allRows('utc8', () => 8, HIST_FIRST_LUNAR_YEAR, HIST_LAST_LUNAR_YEAR).rows;
-    const hmer = allRows('hmer', historicalMeridianHours, HIST_FIRST_LUNAR_YEAR, HIST_LAST_LUNAR_YEAR).rows;
+    const hmer = allRows('hmer', historicalMeridianHours, HIST_FIRST_LUNAR_YEAR, HIST_LAST_LUNAR_YEAR);
+    const hmerRows = hmer.rows;
     const southSpans = differingSpans(utc7, utc8, '1955-07-01', '1959-12-31');
     const northSouthSpans = differingSpans(utc7, utc8, '1968-01-01', '1975-12-31');
     // Worker A section 3 lists the four North/South windows; the oracle must reproduce them exactly or the build stops.
     const stated = ['1968-01-29..1968-02-27', '1969-02-16..1969-03-17', '1974-12-13..1975-01-11', '1975-04-11..1975-05-10'];
     const computed = northSouthSpans.map((s) => `${isoOfJd(s.from)}..${isoOfJd(s.to)}`);
     if (JSON.stringify(stated) !== JSON.stringify(computed)) throw new Error(`North/South windows differ from VN_HISTORICAL_CALENDAR_V3.md section 3: ${computed.join(', ')}`);
-    const laterDaySpans = ['1817-10-10', '1820-12-05', '1849-09-16', '1856-11-27', '1880-11-02'].map(converterMonthSpan);
-    return { southSpans, northSouthSpans, laterDaySpans, nearHistoricalSpans: nearSpans(hmer, '1800-01-01', '1913-12-31') };
+    const hrows = hmerRows, facts = hmer.facts;
+    return { southSpans, northSouthSpans, converterWindowsVH1: converterWindows(hrows, facts, '1800-01-01', '1813-01-31'), converterWindowsVH2: converterWindows(hrows, facts, '1813-02-01', '1913-12-31') };
 }
 
 /** New moons within three days of a meridian change whose local civil day depends on which meridian is used (VR-2a check). */
@@ -310,24 +414,28 @@ function seamChecks() {
 }
 
 // ---- files ------------------------------------------------------------------------------------------------------
+/** sha256 of the whole file with the dataSha256 field removed (key order as written): records, segments, windows and rows. */
+export const fileSha256 = (file) => { const { dataSha256, ...rest } = file; return sha256(JSON.stringify(rest)); };
+
 export function buildProfileFile(definition, ctx) {
     const [first, last] = definition.lunarYears;
-    const { rows: all, nearEvents } = allRows(definition.offsetKey, definition.offset, first, last);
+    const { rows: all, counts } = allRows(definition.offsetKey, definition.offset, first, last);
     const rows = sliceRows(all, definition.rowRange.from, definition.rowRange.to, definition.profileId);
-    const rowsSha256 = sha256(JSON.stringify(rows));
     const segments = definition.segments ? sortWindows(definition.segments(ctx)) : null;
     const generation = {
-        oracleId: ORACLE_ID, offset: definition.generationOffset, firstLunarYear: first, lastLunarYear: last,
-        newMoonMarginMin: NEAR_MARGINS.newMoonMin, termMarginMin: NEAR_MARGINS.termMin, nearEventCount: nearEvents,
+        oracleId: ORACLE_ID, marginSet: MARGIN_SET, offset: definition.generationOffset, firstLunarYear: first, lastLunarYear: last,
+        newMoonMarginMinutes: { upTo2025: newMoonMarginMinutes(2000), at2026: Number(newMoonMarginMinutes(2026).toFixed(2)), at2100: Number(newMoonMarginMinutes(2100).toFixed(2)), at2199: Number(newMoonMarginMinutes(2199).toFixed(2)) },
+        termMarginMinutes: NEAR_MARGINS.term(2000),
+        publishedInstants: { source: 'backend/test/fixtures/publishedNewMoons.mjs (JPL Horizons DE441, PUBLISHED_ASTRONOMY): new moons and principal terms replace the oracle instants where they exist', ...counts },
         rowRange: definition.rowRange,
-        rowFormat: ['jdOfDay1', 'lunarYear', 'month', 'isLeap', 'near(0 asserted|1 start not asserted|2 numbering not asserted)'],
+        rowFormat: ['jdOfDay1', 'lunarYear', 'month', 'isLeap', 'near(bit set: 1 start not asserted, 2 numbering not asserted; the day before a start-flagged month is also withheld)', 'basis(0 oracle-only near event, 1 only published-but-undecided near events)'],
         jdConvention: 'integer Julian Day Number (noon based) of the civil day, Gregorian calendar'
     };
     if (segments) {
-        generation.windowsDerivedFrom = 'oracle rows (UTC+7 vs UTC+8 for the South and North/South windows; H-MER near rows for ORACLE_NEAR_BOUNDARY_MONTH) and the default converter (QING_LATER_DAY_MONTH_START); fixed windows are stated in VN_HISTORICAL_CALENDAR_V3.md';
+        generation.windowsDerivedFrom = 'corrected oracle rows (UTC+7 vs UTC+8 for the South and North/South windows; H-MER near rows and differences from the default converter for the converter segments); fixed windows (1925, 1906, Tay Son) are stated in VN_HISTORICAL_CALENDAR_V3.md';
         generation.meridianSeamChecks = seamChecks();
     }
-    return {
+    const body = {
         schema: TABLE_SCHEMA,
         profileId: definition.profileId, version: definition.version, label: definition.label,
         range: definition.range, timeConvention: definition.timeConvention, provenance: definition.provenance,
@@ -335,10 +443,13 @@ export function buildProfileFile(definition, ctx) {
         unsupportedHandling: { outsideRange: definition.outsideRange ?? 'BLOCKED', nearBoundary: 'UNRESOLVED', invalidInput: 'INVALID_INPUT' },
         ...(segments ? { segments } : {}),
         generation,
-        dataSha256: rowsSha256,
         rowCount: rows.length,
         rows
     };
+    const sha = sha256(JSON.stringify(body));
+    const out = {};
+    for (const [k, v] of Object.entries(body)) { out[k] = v; if (k === 'generation') out.dataSha256 = sha; }
+    return out;
 }
 
 /** One row per line keeps diffs reviewable. */

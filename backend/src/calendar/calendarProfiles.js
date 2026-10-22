@@ -23,11 +23,12 @@ export const PROFILE_STATUS = Object.freeze({
 // VN_HISTORICAL_CALENDAR_V3.md grades most Vietnamese evidence at that level.
 export const PROVENANCE_KINDS = Object.freeze(['PUBLISHED_REFERENCE', 'PUBLISHED_SECONDARY', 'PUBLISHED_ASTRONOMY', 'COMPUTED_ASTRONOMY', 'ENGINE_CONVENTION', 'AI_RECALL']);
 export const LEGACY_PROFILE_ID = 'legacy-hnd-tables-v1';
-export const TABLE_SCHEMA = 'calendar-profile-table/v1';
+export const TABLE_SCHEMA = 'calendar-profile-table/v2';
 
 const CAN_NAMES = ['Canh', 'Tân', 'Nhâm', 'Quý', 'Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ'];
 const CHI_NAMES = ['Thân', 'Dậu', 'Tuất', 'Hợi', 'Tí', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tị', 'Ngọ', 'Mùi'];
-const NEAR_NONE = 0, NEAR_START = 1, NEAR_NUMBERING = 2;
+// near is a bit set: START (1) day 1 of the month is not asserted; NUMBERING (2) its number / year is not asserted. Codes above 3 fail closed.
+const NEAR_START = 1, NEAR_NUMBERING = 2;
 
 function deepFreeze(value) {
     if (value && typeof value === 'object' && !Object.isFrozen(value)) {
@@ -89,7 +90,8 @@ const LEGACY_RECORD = deepFreeze({
     dataSha256: null
 });
 
-function validateTableFile(file, name) {
+/** Throws when a parsed profile file is malformed. Exported for tests; the registry runs it on every file at load. */
+export function validateTableFile(file, name) {
     const fail = (why) => { throw new Error(`calendar profile ${name}: ${why}`); };
     if (!file || file.schema !== TABLE_SCHEMA) fail('bad schema');
     if (typeof file.profileId !== 'string' || `${file.profileId}.json` !== name) fail('profileId does not match the file name');
@@ -98,11 +100,19 @@ function validateTableFile(file, name) {
     if (!Array.isArray(file.provenance) || !file.provenance.length || !file.provenance.every((p) => PROVENANCE_KINDS.includes(p.kind) && typeof p.ref === 'string')) fail('bad provenance');
     if (!Array.isArray(file.evidenceStatus) || !file.evidenceStatus.length) fail('missing evidenceStatus');
     if (!Array.isArray(file.rows) || file.rows.length < 2 || file.rowCount !== file.rows.length) fail('bad rows');
-    if (createHash('sha256').update(JSON.stringify(file.rows)).digest('hex') !== file.dataSha256) fail('dataSha256 mismatch');
-    let previous = -Infinity;
+    // The hash covers the whole file (records, segments, windows, statuses and rows), key order as written, without the hash field.
+    const { dataSha256, ...hashed } = file;
+    if (createHash('sha256').update(JSON.stringify(hashed)).digest('hex') !== dataSha256) fail('dataSha256 mismatch');
+    let previous = null;
     for (const row of file.rows) {
-        if (!Array.isArray(row) || row.length !== 5 || !row.every(Number.isInteger) || row[0] <= previous) fail('rows not sorted integer tuples');
-        previous = row[0];
+        if (!Array.isArray(row) || row.length !== 6 || !row.every(Number.isInteger)) fail('rows are not integer 6-tuples');
+        if (previous !== null && row[0] <= previous[0]) fail('rows not sorted');
+        if (previous !== null && ![29, 30].includes(row[0] - previous[0])) fail(`month length ${row[0] - previous[0]} at jd ${previous[0]}`);
+        if (row[2] < 1 || row[2] > 12) fail(`month ${row[2]} out of range`);
+        if (row[3] !== 0 && row[3] !== 1) fail('leap flag must be 0 or 1');
+        if (row[4] < 0 || row[4] > 3) fail(`near code ${row[4]} is not in 0..3`);
+        if (row[5] !== 0 && row[5] !== 1) fail('basis must be 0 or 1');
+        previous = row;
     }
     if (!file.segments) {
         if (file.rows[0][0] > jdOfIso(file.range.from) || file.rows.at(-1)[0] <= jdOfIso(file.range.to)) fail('rows do not cover the range');
@@ -117,7 +127,7 @@ function validateTableFile(file, name) {
         if (!['TABLE', 'CONVERTER', 'NONE'].includes(s.source)) fail(`segment ${s.segmentId} source`);
         if (!Object.hasOwn(PROFILE_STATUS, s.status) || s.status === 'INVALID_INPUT') fail(`segment ${s.segmentId} status`);
         if (!s.evidence?.level || !s.evidence?.doc || !Array.isArray(s.provenance) || !s.provenance.every((p) => PROVENANCE_KINDS.includes(p.kind) && typeof p.ref === 'string')) fail(`segment ${s.segmentId} evidence`);
-        if (!Array.isArray(s.windows) || !s.windows.every((w) => w.from >= s.from && w.to <= s.to && w.from <= w.to && w.status === 'UNRESOLVED' && typeof w.reason === 'string')) fail(`segment ${s.segmentId} windows`);
+        if (!Array.isArray(s.windows) || !s.windows.every((w) => w.from >= s.from && w.to <= s.to && w.from <= w.to && w.status === 'UNRESOLVED' && typeof w.reason === 'string' && typeof w.basis === 'string')) fail(`segment ${s.segmentId} windows`);
         if (s.source === 'TABLE') { tableFrom ??= s.from; tableTo = s.to; }
     }
     if (isoNextDay(file.range.to) !== expectFrom) fail('segments do not end at the range end');
@@ -155,22 +165,20 @@ const lastRowAtOrBefore = (rows, jd) => {
 };
 
 /**
- * Table lookup without the near-boundary guard. Returns { lunar, near, rowIndex, daysFromMonthStart } or null when the
- * date is outside the table's rows. Diagnostic use only (impact report); never a conversion result.
+ * UNSAFE: table lookup without the segment sources, windows or status. Returns { lunar, near, basis, rowIndex } or null when the
+ * date is outside the table's rows. `near` is the bit set that conversion must honour (the day before a START month counts as
+ * START). Diagnostic use only (impact report, tests); never a conversion result.
  */
-export function lookupRaw(profileId, jd) {
+export function unsafeLookupRaw(profileId, jd) {
     const rows = REGISTRY.tables.get(profileId);
     if (!rows) return null;
     const i = lastRowAtOrBefore(rows, jd);
     if (i < 0 || i + 1 >= rows.length) return null;
-    const [start, year, month, leap, near] = rows[i];
-    const nearNext = rows[i + 1][4];
-    // near 1 (START): the new moon is within the oracle margin of local midnight, so this month's day 1 is not asserted.
-    let nearKind = NEAR_NONE;
-    if (near === NEAR_NUMBERING) nearKind = NEAR_NUMBERING;
-    else if (near === NEAR_START) nearKind = NEAR_START; // day 1 is uncertain, so every lunar day number of this month is too
-    else if (nearNext === NEAR_START && jd === rows[i + 1][0] - 1) nearKind = NEAR_START;
-    return { lunar: lunarShape(year, month, jd - start + 1, leap === 1), near: nearKind, rowIndex: i };
+    const [start, year, month, leap, near, basis] = rows[i];
+    const next = rows[i + 1];
+    let bits = near > 3 || near < 0 ? 3 : near, b = bits ? basis : null; // unknown codes fail closed
+    if (jd === next[0] - 1 && (next[4] & NEAR_START)) { bits |= NEAR_START; b = b === null ? next[5] : Math.min(b, next[5]); }
+    return { lunar: lunarShape(year, month, jd - start + 1, leap === 1), near: bits, basis: bits ? b : null, rowIndex: i };
 }
 
 const result = (status, reason, profileId, lunar) => deepFreeze({ status, reason, profileId, lunar });
@@ -196,8 +204,8 @@ export function resolveDate(profileId, date) {
     const bad = validateDate(date);
     if (bad) return { status: PROFILE_STATUS.INVALID_INPUT, reason: bad, lunarFull: null, segmentId: null, valid: false };
     const iso = isoOf(date.year, date.month, date.day);
-    const withheld = (status, reason, segmentId = null) => ({ status, reason, lunarFull: null, segmentId, valid: true });
-    if (iso < record.range.from || iso > record.range.to) return withheld(outsideStatus(record, iso), 'DATE_OUTSIDE_PROFILE_RANGE');
+    const withheld = (status, reason, segmentId = null, basis = null) => ({ status, reason, lunarFull: null, segmentId, basis, valid: true });
+    if (iso < record.range.from || iso > record.range.to) return withheld(outsideStatus(record, iso), 'DATE_OUTSIDE_PROFILE_RANGE', null, 'OUTSIDE_RANGE');
 
     if (record.kind === 'DELEGATE') {
         const evidence = classifyViewDate(date);
@@ -214,7 +222,7 @@ export function resolveDate(profileId, date) {
         segment = record.segments.find((s) => iso >= s.from && iso <= s.to);
         if (!segment) return withheld(PROFILE_STATUS.BLOCKED, 'NO_SEGMENT');
         const window = segment.windows.find((w) => iso >= w.from && iso <= w.to);
-        if (window) return withheld(PROFILE_STATUS.UNRESOLVED, window.reason, segment.segmentId);
+        if (window) return withheld(PROFILE_STATUS.UNRESOLVED, window.reason, segment.segmentId, window.basis);
         if (segment.source === 'NONE') return withheld(PROFILE_STATUS[segment.status], segment.reason ?? 'SEGMENT_HAS_NO_DATA', segment.segmentId);
         if (segment.source === 'CONVERTER') {
             const l = solarToLunar(date.day, date.month, date.year);
@@ -222,20 +230,20 @@ export function resolveDate(profileId, date) {
             return { status: PROFILE_STATUS[segment.status], reason: segment.reason ?? null, lunarFull: l, segmentId: segment.segmentId, valid: true };
         }
     }
-    const hit = lookupRaw(profileId, jd);
+    const hit = unsafeLookupRaw(profileId, jd);
     const sid = segment?.segmentId ?? null;
     if (!hit) return withheld(PROFILE_STATUS.BLOCKED, 'DATE_OUTSIDE_PROFILE_TABLE', sid);
-    if (hit.near === NEAR_START) return withheld(PROFILE_STATUS.UNRESOLVED, 'MONTH_START_NEAR_LOCAL_MIDNIGHT', sid);
-    if (hit.near === NEAR_NUMBERING) return withheld(PROFILE_STATUS.UNRESOLVED, 'MONTH_NUMBERING_DEPENDS_ON_NEAR_EVENT', sid);
+    if (hit.near & NEAR_START) return withheld(PROFILE_STATUS.UNRESOLVED, hit.basis === 1 ? 'MONTH_START_DE441_UNDECIDED' : 'MONTH_START_NEAR_LOCAL_MIDNIGHT', sid, hit.basis === 1 ? 'DE441_UNDECIDED' : 'ORACLE_NEAR');
+    if (hit.near & NEAR_NUMBERING) return withheld(PROFILE_STATUS.UNRESOLVED, hit.basis === 1 ? 'MONTH_NUMBERING_DE441_UNDECIDED' : 'MONTH_NUMBERING_DEPENDS_ON_NEAR_EVENT', sid, hit.basis === 1 ? 'DE441_UNDECIDED' : 'ORACLE_NEAR');
     return { status: segment ? PROFILE_STATUS[segment.status] : PROFILE_STATUS.SUPPORTED_WITH_CONVENTION, reason: segment?.reason ?? null, lunarFull: hit.lunar, segmentId: sid, valid: true };
 }
 
 /**
- * The table's own value for a date regardless of the near guard, windows and segment source, or null when the profile
+ * UNSAFE: the table's own value for a date regardless of the near guard, windows and segment source, or null when the profile
  * has no table row for it. Diagnostic only (impact report: "would the withheld date have differed?").
  */
-export function tableAlternative(profileId, date) {
-    return lookupRaw(profileId, civilToJdn(date.year, date.month, date.day))?.lunar ?? null;
+export function unsafeTableAlternative(profileId, date) {
+    return unsafeLookupRaw(profileId, civilToJdn(date.year, date.month, date.day))?.lunar ?? null;
 }
 
 /**

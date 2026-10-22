@@ -20,7 +20,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { LEGACY_PROFILE_ID, civilToJdn, convertWithProfile, getProfile, getProfileRows, listProfileIds, resolveDate, tableAlternative } from '../src/calendar/calendarProfiles.js';
+import { LEGACY_PROFILE_ID, civilToJdn, convertWithProfile, getProfile, getProfileRows, listProfileIds, resolveDate, unsafeTableAlternative } from '../src/calendar/calendarProfiles.js';
 import { isUsableLunarDate } from '../src/engine/chartInput.js';
 import { solarToLunar } from '../src/engine/lunar.js';
 import { hourBranchIndex } from '../src/engine/hourBranch.js';
@@ -82,7 +82,7 @@ export function calendarLevel(profileId) {
     const differing = [], differingDates = [], unresolvedDates = [], blockedDates = [];
     const c = { sweepDays: 0, assertedDays: 0, unresolvedDays: 0, blockedDays: 0, unresolvedDaysThatWouldDiffer: 0, differingDays: 0, lunarYearChanged: 0,
         lunarMonthChanged: 0, lunarDayChanged: 0, leapFlagChanged: 0, monthStartDaysDiffer: 0, legacyUnusableDays: 0 };
-    const byEra = {}, unresolvedByReason = {}, blockedByReason = {}, assertedBySegment = {};
+    const byEra = {}, unresolvedByReason = {}, unresolvedByBasis = {}, blockedByReason = {}, assertedBySegment = {};
     for (const date of civilDays(range.from, range.to)) {
         const when = iso(date), eraName = eraOf(when);
         const era = byEra[eraName] ||= { assertedDays: 0, unresolvedDays: 0, blockedDays: 0, differingDays: 0, lunarYearChanged: 0 };
@@ -92,8 +92,8 @@ export function calendarLevel(profileId) {
         const r = resolveDate(profileId, date);
         if (!r.lunarFull) {
             if (r.status === 'BLOCKED') { c.blockedDays++; era.blockedDays++; blockedDates.push({ iso: when, jd: date.jd }); bump(blockedByReason, r.reason); continue; }
-            c.unresolvedDays++; era.unresolvedDays++; unresolvedDates.push({ iso: when, jd: date.jd }); bump(unresolvedByReason, r.reason);
-            const alt = tableAlternative(profileId, date);
+            c.unresolvedDays++; era.unresolvedDays++; unresolvedDates.push({ iso: when, jd: date.jd }); bump(unresolvedByReason, r.reason); bump(unresolvedByBasis, r.basis ?? 'UNSPECIFIED');
+            const alt = unsafeTableAlternative(profileId, date);
             if (alt && !sameLunar(l, alt)) c.unresolvedDaysThatWouldDiffer++;
             continue;
         }
@@ -125,7 +125,7 @@ export function calendarLevel(profileId) {
     const diffSpans = spansOf(differingDates), unresolvedSpans = spansOf(unresolvedDates), blockedSpans = spansOf(blockedDates);
     return {
         calendarLevel: {
-            range, ...c, byEra, assertedBySegment: sortKeys(assertedBySegment), unresolvedByReason: sortKeys(unresolvedByReason), blockedByReason: sortKeys(blockedByReason),
+            range, ...c, byEra, assertedBySegment: sortKeys(assertedBySegment), unresolvedByReason: sortKeys(unresolvedByReason), unresolvedByBasis: sortKeys(unresolvedByBasis), blockedByReason: sortKeys(blockedByReason),
             tetDateDiffers: { years: tetDiffer.length, rows: tetDiffer },
             leapMonthPlacementDiffers: { years: leapDiffer.length, rows: leapDiffer },
             differingSpans: { count: diffSpans.length, spans: diffSpans },
@@ -272,9 +272,10 @@ export function computeReport() {
         const chart = chartLevel(differing);
         timing[id] = { calendarMs: t1 - t0, chartMs: Date.now() - t1 };
         report.profiles[id] = {
+            generation: { oracleId: record.generation.oracleId, marginSet: record.generation.marginSet, publishedInstants: record.generation.publishedInstants },
             version: record.version, dataSha256: record.dataSha256, rowCount: getProfileRows(id).length,
             provenanceKinds: [...new Set(record.provenance.map((p) => p.kind))].sort(), timeConvention: record.timeConvention.code,
-            segments: record.segments ? record.segments.map((s) => ({ segmentId: s.segmentId, from: s.from, to: s.to, source: s.source, status: s.status, reason: s.reason, evidenceLevel: s.evidence.level, windows: s.windows.length })) : null,
+            segments: record.segments ? record.segments.map((s) => ({ segmentId: s.segmentId, from: s.from, to: s.to, source: s.source, status: s.status, reason: s.reason, evidenceLevel: s.evidence.level, windows: s.windows.length, windowBases: Object.fromEntries(Object.entries(s.windows.reduce((m, w) => { m[w.basis] = (m[w.basis] || 0) + 1; return m; }, {})).sort()) })) : null,
             calendarLevel: cal, chartLevel: chart, publishedReference: publishedReferenceCheck(id, refs)
         };
     }
