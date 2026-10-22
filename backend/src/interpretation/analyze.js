@@ -2,7 +2,7 @@ import { validateMajorPeriod } from '../time/modernMajor.js';
 import { validateMinorPeriod } from '../time/modernMinor.js';
 import { solarToLunar } from '../engine/lunar.js';
 import { calculateTuVi } from '../engine/tuviRules.mjs';
-import { validateChartInput } from '../engine/chartInput.js';
+import { isUsableLunarDate, validateChartInput } from '../engine/chartInput.js';
 import { normalizeChart } from '../engine/normalizeChart.js';
 import { hourBranchIndex } from '../engine/hourBranch.js';
 import { PALACE_FUNCTIONS, interpretChart } from './pipeline.js';
@@ -12,7 +12,7 @@ import { timeOverlay } from '../time/timeEngine.js';
 function chartFromBirth(value) {
     const { day, month, year, hour, gender } = value;
     const lunar = solarToLunar(day, month, year);
-    if (!lunar.lunarDay || !lunar.lunarMonth || !lunar.lunarYear) return null;
+    if (!isUsableLunarDate(lunar)) return null;
     const canhGio = hourBranchIndex(hour);
     const tuviInfo = calculateTuVi(
         lunar.canIndex,
