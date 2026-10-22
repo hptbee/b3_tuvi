@@ -13,6 +13,52 @@ const combination = { _id: 'same-id', name: 'Cách minh họa', type: 'cat_cach'
 const matched = (name = combination.name) => ({ count: 1, combinations: [{ ...combination, name }] });
 const reply = (route, body, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
 
+test('selected-star formations and anchor navigation keep filters and highlights independent on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 844 });
+  let anchorPalace;
+  await page.route('**/api/combinations/match', route => {
+    const boxes = route.request().postDataJSON().boxes;
+    const find = name => Number(Object.entries(boxes).find(([, box]) => [...box.majorStars, ...box.goodStars, ...box.badStars].includes(name))?.[0]);
+    const khoi = find('Thiên Khôi');
+    const viet = find('Thiên Việt');
+    anchorPalace = khoi === 1 ? 2 : 1;
+    return reply(route, { combinations: [
+      { ...combination, placements: [{ star: 'Thiên Khôi', starId: 'thien_khoi', palaces: [khoi] }], evidence: { palaceId: anchorPalace } },
+      { ...combination, catalogId: 'another', name: 'Cách sao khác', placements: [{ star: 'Thiên Việt', starId: 'thien_viet', palaces: [viet] }] },
+    ] });
+  });
+  await page.goto(chartUrl);
+  await page.locator('.chart-star-explorer > summary').click();
+  const search = page.getByRole('searchbox', { name: 'Tìm tên sao', exact: true });
+  await search.fill('thien khoi');
+  await page.getByRole('button', { name: /^Xem sao Thiên Khôi tại cung/ }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('button', { name: 'Đánh dấu cách cục Cách minh họa', exact: true })).toBeVisible();
+  await expect(dialog).not.toContainText('Cách sao khác');
+  await dialog.getByRole('button', { name: 'Đánh dấu cách cục Cách minh họa', exact: true }).click();
+  await page.keyboard.press('Escape');
+  const panel = page.locator('.cach-cuc-panel');
+  const context = panel.getByRole('button', { name: 'Chỉ hiện cách cục liên quan', exact: true });
+  await context.click();
+  await expect(panel.locator('.cach-cuc-card')).toHaveCount(1);
+  await page.getByRole('combobox', { name: 'Lọc theo nhóm', exact: true }).selectOption('hung_bai_cach');
+  await expect(panel.locator('.cach-cuc-card')).toHaveCount(0);
+  await panel.getByRole('button', { name: 'Xóa bộ lọc', exact: true }).click();
+  await expect(context).toHaveAttribute('aria-pressed', 'true');
+  await expect(panel.locator('.cach-cuc-card')).toHaveCount(1);
+  const anchor = panel.getByRole('button', { name: /^Đến cung đối chiếu:/ });
+  await anchor.click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(page.locator('.palace-box.is-selected')).toHaveAttribute('data-position', String(anchorPalace));
+  await expect(page.locator('.palace-box.is-selected')).toHaveClass(/is-focused/);
+  await page.keyboard.press('Escape');
+  await expect(anchor).toBeFocused();
+  await panel.getByRole('button', { name: 'Bỏ đánh dấu cách cục', exact: true }).click();
+  await expect(page.locator('.palace-box.is-formation')).toHaveCount(0);
+  await expect(page.locator('.palace-box.is-selected')).toHaveCount(1);
+  await expect(search).toHaveValue('thien khoi');
+});
+
 test('formation filters combine and clear without leaving hidden highlights at 320px', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });
   await page.route('**/api/combinations/match', route => reply(route, { count: 2, combinations: [combination,

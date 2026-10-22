@@ -81,6 +81,7 @@ export const unitTests = [
     'test/domainCandidateAgreement.test.mjs',
     'test/temporalStructure.test.mjs',
     'test/timeContextV2.test.mjs',
+    'test/timeContextClassical.test.mjs',
     'test/temporalEvidence.test.mjs',
     'test/thaiTueSources.test.mjs',
     'test/domainCandidateOracle.test.mjs',

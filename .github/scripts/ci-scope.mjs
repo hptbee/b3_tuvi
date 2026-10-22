@@ -1,0 +1,146 @@
+import { execFileSync } from 'node:child_process';
+import { readFileSync, appendFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+
+// Change classification for the `scope` job of .github/workflows/ci.yml.
+//
+// Fail-safe by construction: an unrecognised path, an unsupported event, an unusable git comparison or a
+// malformed event payload selects EVERY job. The classifier can only ever remove work for paths that are
+// positively recognised as not affecting that job. `research` and `docs` (ubuntu) are never skipped.
+//
+// Evidence that drives the rules (see docs/engineering/CI_OPTIMIZATION.md):
+// - frontend tests import backend/src/** directly, so backend source changes also run the frontend job; the reverse
+//   holds for frontend/src/components/structuredAnalysisContract*.js, which backend tests import;
+// - backend tests read docs/knowledge, docs/engineering, docs/archive, docs/planning and docs/tuvi, so
+//   those trees count as backend-coupled, not as inert documentation;
+// - deploy/backend.Dockerfile copies backend/src, backend/server.js, backend/package*.json and the runtime
+//   subset of docs/knowledge, and the smoke test scans container logs for birth-input leaks.
+
+export const JOBS = ['docs_windows', 'backend', 'backend_windows', 'frontend', 'images'];
+
+const FULL_REASON = 'complete validation';
+
+const RUNTIME_KNOWLEDGE = [
+    /^docs\/knowledge\/[^/]+\.json$/,
+    /^docs\/knowledge\/(?:decisions|interpretation-decisions|passages|reviews)\//,
+    /^docs\/knowledge\/research\/(?:fortune|juan2-palace)\//,
+];
+const BACKEND_COUPLED_DOCS = /^docs\/(?:engineering|archive|planning|tuvi)\//;
+
+/** Returns { category, jobs } for one repository-relative POSIX path. jobs = set of optional jobs it requires. */
+export function classifyPath(file) {
+    const path = String(file).replace(/\\/g, '/');
+    const none = new Set();
+    const all = new Set(JOBS);
+    const backendRun = ['backend', 'backend_windows'];
+    const withBackend = (...extra) => new Set([...backendRun, ...extra]);
+
+    if (/^\.github\//.test(path) || /^deploy\//.test(path) || path === '.dockerignore' || path === '.gitattributes') {
+        return { category: 'deployment', jobs: all };
+    }
+    // Frontend tests import backend/src/**: shared contract, so frontend runs too. The Docker image copies it.
+    if (/^backend\/(?:src\/|server\.js$|package(?:-lock)?\.json$)/.test(path)) {
+        const category = /^backend\/src\/(?:calendar|time|engine|lunar)\//.test(path) ? 'calendar-domain' : 'backend';
+        return { category, jobs: withBackend('frontend', 'images') };
+    }
+    if (/^backend\//.test(path)) return { category: 'backend', jobs: withBackend() }; // test/, scripts/, data/ ...
+    // Reverse coupling: four backend tests import this frontend contract file, so it also runs the backend job.
+    if (/^frontend\/src\/components\/structuredAnalysisContract[^/]*$/.test(path)) {
+        return { category: 'frontend', jobs: withBackend('frontend') };
+    }
+    if (/^frontend\/(?:package(?:-lock)?\.json|vite\.config\.[cm]?js|index\.html|public\/|Dockerfile)/.test(path)) {
+        return { category: 'frontend', jobs: new Set(['frontend', 'images']) };
+    }
+    if (/^frontend\//.test(path)) return { category: 'frontend', jobs: new Set(['frontend']) };
+    if (/^scripts\/research\//.test(path) || /^docs\/knowledge\//.test(path)) {
+        // Research integrity itself always runs; the data is also read by backend tests and (runtime subset) baked into the image.
+        const jobs = withBackend(...(RUNTIME_KNOWLEDGE.some(re => re.test(path)) ? ['images'] : []));
+        return { category: 'research-knowledge', jobs };
+    }
+    if (BACKEND_COUPLED_DOCS.test(path)) return { category: 'documentation-backend-coupled', jobs: withBackend() };
+    if (/^scripts\/(?:check-doc-links(?:\.test)?\.mjs|docs-inventory\.mjs|apply-doc-path-migration\.mjs|doc-path-migration-map\.json)$/.test(path)) {
+        return { category: 'documentation', jobs: new Set(['docs_windows']) };
+    }
+    if (/^(?:docs|rules|\.cursor)\//.test(path) || /^[^/]+\.md$/.test(path)) {
+        return /\.(?:md|mdc|txt)$/i.test(path) ? { category: 'documentation', jobs: none }
+            : { category: 'unknown', jobs: all };
+    }
+    return { category: 'unknown', jobs: all };
+}
+
+/** files === null means "no trustworthy file list": select everything. */
+export function selectScope({ mode, files }) {
+    const selected = new Set();
+    const categories = new Set();
+    let reason;
+    if (mode === 'full' || files === null) {
+        JOBS.forEach(job => selected.add(job));
+        categories.add(mode === 'full' ? 'full' : 'unknown');
+        reason = mode === 'full' ? FULL_REASON : 'change list unavailable, failing safe to complete validation';
+    } else if (files.length === 0) {
+        // An empty diff is suspicious (e.g. a comparison bug): never skip on it.
+        JOBS.forEach(job => selected.add(job));
+        categories.add('unknown');
+        reason = 'empty change list, failing safe to complete validation';
+    } else {
+        for (const file of files) {
+            const { category, jobs } = classifyPath(file);
+            categories.add(category);
+            jobs.forEach(job => selected.add(job));
+        }
+        reason = 'path-aware selection';
+    }
+    // Docs on Windows follows the Windows backend leg, so a full run is always cross-platform.
+    if (selected.has('backend_windows')) selected.add('docs_windows');
+    const result = { mode, reason, categories: [...categories].sort() };
+    for (const job of JOBS) result[job] = selected.has(job);
+    result.backend_os = JSON.stringify(result.backend_windows ? ['ubuntu-latest', 'windows-latest'] : ['ubuntu-latest']);
+    result.docs_os = JSON.stringify(result.docs_windows ? ['ubuntu-latest', 'windows-latest'] : ['ubuntu-latest']);
+    return result;
+}
+
+const sha = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
+
+/**
+ * Event -> { mode, files }. push and workflow_dispatch are always full. A pull_request is diffed from the
+ * merge-base of base and head (the change the PR introduces, not what the base advanced by), with renames
+ * expanded so both the old and the new path are classified. Any failure yields files:null (full).
+ */
+export function comparison(eventName, event, git) {
+    if (eventName === 'push' || eventName === 'workflow_dispatch') return { mode: 'full', files: [] };
+    if (eventName !== 'pull_request') return { mode: 'scoped', files: null };
+    try {
+        const base = event.pull_request?.base?.sha;
+        const head = event.pull_request?.head?.sha;
+        if (!sha(base) || !sha(head)) return { mode: 'scoped', files: null };
+        const mergeBase = git(['merge-base', base, head]).trim();
+        if (!sha(mergeBase)) return { mode: 'scoped', files: null };
+        const out = git(['diff', '--name-only', '--no-renames', '-z', mergeBase, head, '--']);
+        return { mode: 'scoped', files: out.split('\0').filter(Boolean) };
+    } catch {
+        return { mode: 'scoped', files: null };
+    }
+}
+
+export function run(env = process.env) {
+    const git = args => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    let selection;
+    try {
+        const event = JSON.parse(readFileSync(env.GITHUB_EVENT_PATH, 'utf8'));
+        selection = selectScope(comparison(env.GITHUB_EVENT_NAME, event, git));
+    } catch {
+        selection = selectScope({ mode: 'scoped', files: null });
+    }
+    const lines = [`mode=${selection.mode}`, `reason=${selection.reason}`, `categories=${selection.categories.join(',')}`,
+        ...JOBS.map(job => `${job}=${selection[job]}`), `backend_os=${selection.backend_os}`, `docs_os=${selection.docs_os}`];
+    console.log(lines.join('\n'));
+    if (env.GITHUB_OUTPUT) appendFileSync(env.GITHUB_OUTPUT, `${lines.join('\n')}\n`);
+    if (env.GITHUB_STEP_SUMMARY) {
+        appendFileSync(env.GITHUB_STEP_SUMMARY, `### CI scope (${selection.mode}: ${selection.reason})\n\nCategories: ${selection.categories.join(', ')}\n\n` +
+            `| Job | Selected |\n| --- | --- |\n| research (always) | true |\n| docs ubuntu (always) | true |\n` +
+            `${JOBS.map(job => `| ${job} | ${selection[job]} |`).join('\n')}\n`);
+    }
+    return selection;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) run();
