@@ -48,7 +48,7 @@
 
 ## 3a. Domain progress (2026-10-21; no single completion percentage)
 
-**Latest sprint report:** [Calendar correctness & evidence-based domain V3](progress/2026-10-22_CALENDAR_V3.md) (Draft PR #162: published calendar references, converter audit, opt-in calendar profiles with an observed impact report, a guard for 438 malformed pre-1800 dates, board V3 verdicts; default calculation unchanged). Previous: [Domain expansion & time analysis V2](progress/2026-10-22_DOMAIN_TIME_V2.md) (merged in #159), [Backend & domain sprint](progress/2026-10-21_BACKEND_DOMAIN_SPRINT.md) (merged in #156).
+**Latest sprint report:** [Calendar V4 + classical Đại hạn V1](progress/2026-10-23_CALENDAR_V4_DAIHAN.md) (PR #164: owner decisions OD-CAL-01..05; 1960–2199 range; default convention `b3-vietnamese-utc7/v1`; 4 decided changed spans before 1968 plus one flagged 2054 span; internal opt-in classical Đại hạn). Previous: [Calendar V3](progress/2026-10-22_CALENDAR_V3.md) (merged in #162), [Domain expansion & time V2](progress/2026-10-22_DOMAIN_TIME_V2.md) (merged in #159).
 
 Each domain is assessed separately on evidence. Draft PRs are not on `main` until merged.
 
@@ -61,7 +61,7 @@ Each domain is assessed separately on evidence. Draft PRs are not on `main` unti
 | Missing palaces | 0 claims; **no safe candidate** | 69 of 70 Juan2 opening clauses are blocked by the harm/fertility/health policy. L845 needs a policy change (#131). |
 | Knowledge / source validation | Source Review 0/19; the claims are unscored | c7/c9 prep (#126); readiness checklist (#133). Human gates are unchanged. |
 | Public interpretation | Not released | No grants; rights holders UNKNOWN. |
-| Time-based analysis | Modern Đại hạn/Tiểu hạn placements; opt-in derived tuổi mụ (#130); internal Thái Tuế pointer (#156). Draft PR #159 adds it to the internal time context with evidence statuses, and adds an independent calendar oracle. | 5 capabilities are blocked by evidence (classical periods, Lưu niên, Lưu tinh, Nguyệt hạn) and 3 by owner decision (`docs/engineering/TIME_ANALYSIS_STATUS.md`, #132). Pre-1968 calendar meridian (H-MER) and 1800–1899 acceptance need an owner decision; a public pointer needs a policy change (E-A9-04). |
+| Time-based analysis | Modern Đại hạn/Tiểu hạn placements; opt-in derived tuổi mụ (#130); internal Thái Tuế pointer (#156). Draft PR #159 adds it to the internal time context with evidence statuses, and adds an independent calendar oracle. | 5 capabilities are blocked by evidence (classical periods, Lưu niên, Lưu tinh, Nguyệt hạn) and 3 by owner decision (`docs/engineering/TIME_ANALYSIS_STATUS.md`, #132). Pre-1968 calendar meridian (H-MER) and 1800–1899 acceptance need an owner decision; a public pointer needs a policy change (E-A9-04). **V4 (PR #164):** classical Đại hạn (`quanshu-classical-major-v1`) internal and opt-in; the first palace and direction are classical text, the start age is implied by the Ming example charts (needs a human check). Next per OD-CAL-05: classical Tiểu hạn, then Lưu niên. |
 | AI narration | Not started (gated) | `narrator.js` returns `text: null`. |
 | Release readiness | See [CHART_ONLY_RELEASE_READINESS.md](CHART_ONLY_RELEASE_READINESS.md) | OD-CHART is undecided. |
 

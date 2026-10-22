@@ -201,7 +201,7 @@ Formation names and profiles are **source-scoped conventions** (`sourceProfile` 
 
 ## 11. Calendar V4 (versioned contract)
 
-**Status:** contract for the sprint "Calendar V4 + Classical Đại hạn V1". It is implemented by the calendar adapter (Worker B). Until that lands, sections 1, 4 and 5 describe the running behaviour. Once it lands, this section **supersedes** the date bounds and the calendar-convention row in those sections.
+**Status:** contract for the sprint "Calendar V4 + Classical Đại hạn V1". It is implemented on the PR branch (#164). When that PR merges, this section **supersedes** the date bounds and the calendar-convention row in sections 1, 4 and 5; until then, those sections describe `main`.
 
 The basis is:
 - the owner decisions OD-CAL-01 to OD-CAL-04 ([OD_CALENDAR_V4_DECISION_RECORD](../planning/OD_CALENDAR_V4_DECISION_RECORD.md));
@@ -220,7 +220,7 @@ The basis is:
 ### 11.2 Error: date outside the supported range
 
 ```
-400 { "error": "Dữ liệu lập lá số không hợp lệ", "code": "DATE_OUT_OF_SUPPORTED_RANGE", "details": [ "Ngày dương lịch phải từ 01/01/1960 đến 31/12/2199", ... ] }
+400 { "error": "Ngày sinh dương lịch phải từ 01/01/1960 đến 31/12/2199", "code": "DATE_OUT_OF_SUPPORTED_RANGE", "details": [ "Ngày sinh dương lịch phải từ 01/01/1960 đến 31/12/2199" ] }
 ```
 
 - **When.** `code` is present **if and only if** the input is a real Gregorian date outside 1960-01-01..2199-12-31 (for example 1959-12-31 or 2200-01-01). A date that does not exist, such as 30 February, keeps the plain validation error with no `code`. It applies on `/charts/generate` and `/analyze`; `/ask` returns the same code in its E5 failure.
@@ -260,7 +260,7 @@ Every pinned-key change here lands together with `publicApiContract.test.mjs` (c
 - 17 spans in 2031–2099;
 - 19 spans in 2110–2199.
 
-The full list is in the expected JSON. On these dates the lunar value is the previous converter's value. Only on 4 of them can the lunar year itself differ: 2117-02-01, 2175-01-22, 2179-02-06 and 2199-01-26.
+The full list is in the expected JSON. On these dates the lunar value is the best astronomical estimate (DE441 nominal). It equals the previous converter's value on every flagged date except 2054-05-07..06-05. Only on 4 of them can the lunar year itself differ: 2117-02-01, 2175-01-22, 2179-02-06 and 2199-01-26.
 
 ### 11.4 Dates whose lunar value changed against the previous converter
 
@@ -282,6 +282,6 @@ On each of these dates the lunar day shifts by one, and the month (and on 1965-0
 | --- | --- |
 | Dates 1200-01-31..1959-12-31 are now refused with 400 `DATE_OUT_OF_SUPPORTED_RANGE` (previously 200) | Any client that sent pre-1960 dates. The frontend birth form still accepts 1200..2199 (gap G12) and must align (frontend handoff §7). |
 | 120 dates (section 11.4) return different lunar dates and charts | Stored or cached charts for those dates. The API stores nothing. |
-| 1,139 dates carry `certainty: "BOUNDARY_UNCERTAIN"` | Display only. Values are unchanged against the previous converter. |
+| 1,139 dates carry `certainty: "BOUNDARY_UNCERTAIN"` | Display only. Values equal the previous converter's except 2054-05-07..06-05 (best estimate). **The public `time` overlay (modern Đại hạn/Tiểu hạn placements in `/analyze`) is not gated by this flag:** on a flagged birth date the overlay still places periods from the convention's value, and the `calendar` block is the signal. Gating the overlay would be a separate, versioned contract change. |
 | Root key `calendar` on `/charts/generate` and `/analyze` | Consumers that assert exact root keys. The current frontend validators ignore unknown root keys (`validAnalysisBody` reads `statements` and `time.capabilities` only; the chart page reads `lunarInfo`/`tuviInfo`). |
 | Numerology (`/api/numerology/*`) | Not affected. It keeps its own range. |

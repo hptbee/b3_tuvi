@@ -1,6 +1,6 @@
 # Time Context V2 (internal, opt-in, additive)
 
-`createFortuneTimeContext` (`backend/src/time/timeContext.js`) keeps version `b3.fortune-time-context/1`. V2 only adds fields and one capability, and no existing field changed shape or meaning, so the version string is unchanged. The new `revision: 'time-context-v2-additive'` lets a consumer detect the additions. Nothing is wired to a route, `timeOverlay` or `/analyze`. Structure only: no prose, no fortune claim. `interpretation` is `null` and `publicFortune` is `false` on every capability.
+`createFortuneTimeContext` (`backend/src/time/timeContext.js`) keeps version `b3.fortune-time-context/1`. V2 only adds fields and capabilities, so the version string is unchanged. Calendar V4 changed two things of meaning: view dates go through the B3 convention, with the origin label `b3_convention`; and the modern Đại hạn closes as UNRESOLVED on a boundary-uncertain natal date. The `derivedAge` V1 projection maps both back and proves no other V1 field changed. The new `revision: 'time-context-v2-additive'` lets a consumer detect the additions. Nothing is wired to a route, `timeOverlay` or `/analyze`. Structure only: no prose, no fortune claim. `interpretation` is `null` and `publicFortune` is `false` on every capability.
 
 ## Sections
 
